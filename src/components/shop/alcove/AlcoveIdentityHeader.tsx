@@ -3,6 +3,7 @@ import { hasOwnGivenName } from '../../../../shared/catalog/teaIdentity';
 import { LabelStockFilter } from '../../shared/LabelStockFilter';
 import { TEA_PLATE_CLASS, TEA_PLATE_TITLE_CLASS } from '../../shared/teaPlate';
 import type { InventoryItem } from '../../../types';
+import { SupplierSourceLink } from '../../vendors/SupplierSourceLink';
 
 interface AlcoveIdentityHeaderProps {
   item: InventoryItem;
@@ -167,9 +168,7 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
       {/* Vendor / Source: admin-only link to source profile */}
       {item.supplier && isAdmin && (
         <div className="pt-1">
-          <button type="button" onClick={onNavigateSource} className="alcove-source-link">
-            Source: {item.supplier}
-          </button>
+          <SupplierSourceLink supplier={item.supplier} onClick={onNavigateSource} />
         </div>
       )}
     </header>
