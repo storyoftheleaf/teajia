@@ -54,6 +54,7 @@ test('a measured free sample stays private and only confirmation changes Invento
   await confirmation.getByRole('button', { name: 'Record 10 g', exact: true }).click();
   expect(accepted).toBe(true);
   await expect(page.getByRole('link', { name: 'Open tea in Library' })).toHaveAttribute('href', '/admin/compass?tab=library&entry=sample-entry');
+  await expect(page.getByRole('link', { name: 'Waiting, under Samples to taste' })).toHaveAttribute('href', '/admin/compass?tab=library&show=waiting&group=taste');
 });
 
 test('Library possession filters use linked Inventory purpose, never legacy status', async ({ page }) => {

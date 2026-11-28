@@ -1,3 +1,7 @@
+## 2026-11-28: The Stock panel shows where the tea is
+
+A Stock tea's panel did not say what the tea still needed; only its Library page did. The panel now shows the same line of steps, worked out by the same rule, so the two can never disagree (Adrian, 2026-11-28, yes to all). A step done in the Library opens it; a step done on the panel says "Fill it in here". After a sample is recorded, the line also links to Waiting, under Samples to taste.
+
 ## 2026-11-28: Shares and imports wait in Waiting, and the number leaves the Library tab
 
 A tea another shop shared with you sat in its own block at the top of the Library, and the Library tab carried a count of them. An import with teas still to confirm sat under Source. Both are now groups in Waiting (Adrian, 2026-11-28, yes to all): "Shared with you", one line a share with "Take it" or "Not now", and "Imports to finish", one line an import saying how many teas are left to confirm, with Continue. The tab says only "Library". Shares and imports are not yet counted on Today or by `whats_waiting`.

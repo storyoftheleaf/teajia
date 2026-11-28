@@ -59,7 +59,10 @@ export function CapturePurchaseResult({ entryId, teaName, teaType, supplierName,
   return <div className="space-y-2 text-ui-12 text-tea-text-sec">
     {recordedSample ? <div className="flex flex-wrap items-center justify-between gap-x-3" role="status">
       <strong className="text-tea-text">Private sample received · {receiptAmount(recordedSample)}</strong>
-      <Link className={`${primary} inline-flex items-center`} to={sharedTeaRecordHref(entryId)}>Open tea in Library</Link>
+      <span className="flex flex-wrap items-center gap-x-3">
+        <Link className="tap-target min-h-tap inline-flex items-center underline underline-offset-4" to="/admin/compass?tab=library&show=waiting&group=taste">Waiting, under Samples to taste</Link>
+        <Link className={`${primary} inline-flex items-center`} to={sharedTeaRecordHref(entryId)}>Open tea in Library</Link>
+      </span>
     </div> : receipt ? <>
       <p><strong className="text-tea-text">{receiptAmount(receipt)}</strong> · {sample ? 'Private sample' : receipt.purpose === 'working' ? 'Shop stock' : 'Personal stock'} · {receipt.acquisition_kind === 'free_sample' ? 'Free sample' : receipt.acquisition_kind}</p>
       <p>{sample ? 'Confirm only what you received. This sample stays private.' : 'Inventory changes only after you accept this receipt.'}</p>
