@@ -75,4 +75,4 @@ by hand and never skipped: a rerun costs the same five minutes as a fix.
 
 Deploys: a worker deploy skips the suite when Playwright already proved the
 exact tree (a squash merge of a PR that was up to date with main), else runs
-the same six shards.
+the full browser suite, in eight shards.
