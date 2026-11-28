@@ -40,7 +40,10 @@ for(const path of ['/admin/compass?tab=library','/admin/compass/v2?tab=library']
   test(`incoming shares remain fresh and accept/decline invalidate the open inbox: ${path}`,async({page})=>{
     const reads=await prepare(page);
     await page.goto(path);
-    await expect(page.getByText('2 pending shares').filter({visible:true}).first()).toBeVisible();
+    // The first paint waits on the admin and Curate chunks, which a cold dev
+    // server under a full parallel run can take well past 5s to serve: the
+    // same allowance openCompass gives its first look.
+    await expect(page.getByText('2 pending shares').filter({visible:true}).first()).toBeVisible({timeout:15_000});
     const before=reads.length;
     await page.clock.fastForward(61_000);
     await expect.poll(()=>reads.length).toBeGreaterThan(before);
