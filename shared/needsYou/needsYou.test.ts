@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { needsYou, type NeedsYouTea } from './needsYou';
+import { needsYou, stockOnlyTea, type NeedsYouTea } from './needsYou';
 import { teaPath } from './teaPath';
 
 // The rule with plain rows, the way the worker will hand them in.
@@ -21,9 +21,15 @@ describe('needsYou', () => {
   });
 
   it('a typed zero cost is an answer; only a missing cost is asked', () => {
-    const inStock = { stockGrams: 100, status: 'Draft', description: '' };
+    const inStock = { stockGrams: 100, status: 'Draft', description: '', quantityPurchased: 100 };
     expect(groups([tea('blank', { entry: { ...tasted, decision: 'selected' }, stock: { ...inStock, costAmount: null } })])).toEqual({ cost: ['blank'] });
     expect(groups([tea('zero', { entry: { ...tasted, decision: 'selected' }, stock: { ...inStock, costAmount: 0 } })])).toEqual({ writeup: ['zero'] });
+  });
+
+  it('a Stock tea with no Library card shows its gaps once', () => {
+    expect(groups([stockOnlyTea('bulk', { stockGrams: 0, status: 'Draft', costAmount: null })])).toEqual({ amount: ['bulk'] });
+    expect(groups([stockOnlyTea('bulk', { stockGrams: 200, status: 'Draft', costAmount: null })])).toEqual({ cost: ['bulk'] });
+    expect(groups([stockOnlyTea('pot', { stockGrams: 0, quantityUnits: 1, type: 'Teaware', status: 'Draft', costAmount: 90, description: 'A pot.' })])).toEqual({});
   });
 
   it('never asks a sample to be weighed', () => {

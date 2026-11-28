@@ -638,3 +638,19 @@ test.describe('Library Waiting in the address', () => {
     await expect(page.getByRole('button', { name: /^Waiting \d+$/ })).toHaveAttribute('aria-pressed', 'true', { timeout: 15_000 });
   });
 });
+
+test.describe('Library Waiting brings in Stock teas with no Library card', () => {
+  test.beforeEach(async ({ page }) => installCompassHarness(page, {
+    compassEntries: [{ id: 'just-noted', name: 'Just Noted', category: 'tea', status: 'noted', created_at: '2026-11-20T00:00:00.000Z' }],
+    products: [{ id: 'bulk-1', given_name: 'Bulk Intake Oolong', type: 'Oolong', status: 'Draft', stock_grams: 500, cost_amount: null, quantity_purchased: 0, inventory_purpose: 'working' }],
+  }));
+  test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
+
+  test('a Stock tea with no cost waits under what it cost, and opens in Stock', async ({ page }) => {
+    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    const group = page.getByTestId('library-waiting-cost').filter({ visible: true });
+    await expect(group).toContainText('Bulk Intake Oolong', { timeout: 15_000 });
+    await expect(group.getByRole('link', { name: 'Open in Stock' })).toHaveAttribute('href', '/admin/stock?panel=bulk-1');
+    await expect(page.getByText('Nothing is waiting on you.')).toHaveCount(0);
+  });
+});

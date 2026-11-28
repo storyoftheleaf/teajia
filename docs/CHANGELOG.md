@@ -1,3 +1,7 @@
+## 2026-11-28: Waiting catches Stock teas with no Library card, and the bag weight
+
+A tea made in Stock by bulk intake or `create_tea` had no Library card, so its missing amount, cost and write-up never reached Waiting; only the Today page asked for a missing cost. Waiting now lists such a tea, once, under the step it needs, as a row whose one action opens it in Stock (`StockOnlyWaitingRow`). A Stock tea with a cost but no weight bought (so no price can come from it) now waits under "In Stock, what did it cost?" with "How much that cost bought"; teaware is never asked a weight, and a typed 0 cost is still an answer. The rule is `stockOnlyTea()` and the cost step in `shared/needsYou/`. Slice 3 of the Curate and Waiting plan.
+
 ## 2026-11-28: One "needs you" rule, shared by the site and the worker
 
 Adrian said yes to every recommendation in the Curate and Waiting plan. As its slice 2, the rule that decides what waits on him (each tea once, under its next step) moved from `src/components/curate/teaPath.ts` to `shared/needsYou/`, with its own plain input shapes so the worker can read it too: `teaFacts.ts` (sampled, tasted), `teaPath.ts`, `kinds.ts` (group titles and order) and `needsYou.ts`. The Library reads it through `src/components/curate/libraryWaiting.ts`. Nothing on screen changes. Tests under `shared/` now run in `npm run test:src`; before, CI never ran them.
