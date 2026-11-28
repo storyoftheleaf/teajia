@@ -161,6 +161,27 @@ test.describe('Library workspace handoffs', () => {
   });
 });
 
+test('The Stock panel shows the same next step as the tea in the Library', async ({ page }, info) => {
+  if (info.project.name.includes('Mobile')) await page.setViewportSize({ width: 393, height: 851 });
+  const productId = 'inventory-path';
+  await installCompassHarness(page, { compassEntries: [{ ...sourceEntry, draft_product_id: productId }], products: [{
+    id: productId, source_compass_entry_id: entryId, product_name: 'Cloud Peak', given_name: 'Cloud Peak', type: 'Sheng', form: 'Loose', year: 2024,
+    origin_country: 'China', origin_region: 'Yunnan', stock_grams: 100, stock_known_at: '2026-10-01T00:00:00.000Z',
+    cost_amount: 70, cost_currency: 'Yuan', cost_per_gram_usd: 0.1, retail_price_per_gram_usd: 0.3,
+    status: 'Draft', inventory_purpose: 'working', tasting_source: 'common', description: '',
+    vendor: 'Chen Family', is_public: 0, shown_in_shop: 0, can_reorder: 1, shipping_rate_per_kg: null,
+  }] });
+  await page.goto(`/admin/stock?panel=${productId}`, { waitUntil: 'domcontentloaded' });
+  const stockLine = page.getByTestId('stock-path-line').filter({ visible: true });
+  await expect(stockLine).toBeVisible({ timeout: 15_000 });
+  const stockNext = (await stockLine.getByText(/^Next:/).first().innerText()).split(' · ')[0];
+  expect(stockNext).toMatch(/^Next: /);
+  await page.getByTestId('inventory-open-tea-record').filter({ visible: true }).click();
+  await expect(page).toHaveURL(new RegExp(`tab=library&entry=${entryId}`));
+  const libraryLine = page.getByTestId('tea-path').filter({ visible: true }).first();
+  await expect(libraryLine).toContainText(stockNext);
+});
+
 test('Inventory opens the same source record through the Library route', async ({ page }, info) => {
   if (info.project.name.includes('Mobile')) await page.setViewportSize({ width: 393, height: 851 });
   const productId = 'inventory-cloud';

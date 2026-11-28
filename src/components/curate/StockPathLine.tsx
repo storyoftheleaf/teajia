@@ -1,0 +1,26 @@
+import type { Product } from '../../admin/types';
+import { sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
+import { useTeaCompassStore } from '../../lib/teaCompassStore';
+import { TeaPathLine, type TeaPathActions } from './TeaPathLine';
+import { useTeaPath } from './useTeaPath';
+
+/** The tea's path line in the Stock panel, for a Stock tea with a Library
+ *  card: the same line, from the same rule, as the tea's Library page and its
+ *  Waiting row, so the two places can never disagree (the Curate and Waiting
+ *  plan, slice 12). `entryId` is the Library card the panel already found. */
+export function StockPathLine({ product, entryId }: { product: Product; entryId: string }) {
+  const entry = useTeaCompassStore(state => state.entries.find(item => item.id === entryId));
+  const result = useTeaPath(entry, product);
+  if (!entry || !result || result.purchases.isLoading) return null;
+  const { path } = result;
+  const library = { label: 'Open in Library', to: sharedTeaRecordHref(entry.id) };
+  const here = { label: '', hint: 'Fill it in here' };
+  const actions: TeaPathActions = {
+    arrival: library, taste: library, decide: library, stock: library,
+    amount: here, cost: here, writeup: { label: 'Write it up', to: `/admin/products/${encodeURIComponent(product.id)}/story` },
+    priced: here, photo: here, public: here, entry: library,
+  };
+  return <div data-testid="stock-path-line">
+    <TeaPathLine path={path} actions={actions} />
+  </div>;
+}
