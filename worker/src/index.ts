@@ -18475,6 +18475,26 @@ const handleYourTable: Handler = async (request, env) => {
   return hostTableJson(await signedYourTable(env, chosen));
 };
 
+// One photograph of a way in (a step, or a tea space), checked and put under
+// venue-guide/, so it is served private and short-lived (sessionWalkthrough.ts).
+async function storeWayPhoto(request: Request, env: Env, accountId: string, userId: string): Promise<{ key: string } | { error: Response }> {
+  const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${accountId}:${userId}:upload-flyer`);
+  if (limited) return { error: limited };
+  if (!env.MEDIA_BUCKET) return { error: json({ error: 'R2 media bucket not configured' }, 503) };
+  if (!(request.headers.get('Content-Type') || '').includes('multipart/form-data')) {
+    return { error: json({ error: 'Expected multipart/form-data' }, 400) };
+  }
+  const preReadError = validateContentLength(request, MAX_IMAGE_BYTES);
+  if (preReadError) return { error: preReadError };
+  const file = (await request.formData()).get('file') as File | null;
+  if (!file) return { error: json({ error: 'No file provided' }, 400) };
+  const fileError = await validateUpload(file, 'image', MAX_IMAGE_BYTES);
+  if (fileError) return { error: fileError };
+  const key = `accounts/${accountId}/venue-guide/${crypto.randomUUID()}.${safeUploadExtension(file.type)}`;
+  await env.MEDIA_BUCKET.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
+  return { key };
+}
+
 // POST /api/me/your-table/:id/photo (multipart, one photograph already framed
 // in the shared photo editor) and DELETE to take it out: the photograph of one
 // of the host's tea spaces (tea spaces, step 2). Kept under venue-guide/, so it
@@ -18491,21 +18511,9 @@ const handleYourTeaSpacePhoto: Handler = async (request, env, params) => {
     return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)));
   }
   if (!(await findTeaSpace(env.DB, account.id, params.id))) return restError(404, 'That is not one of your tea spaces.', 'tea_space_place');
-  const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${account.id}:${host.userId}:upload-flyer`);
-  if (limited) return limited;
-  if (!env.MEDIA_BUCKET) return json({ error: 'R2 media bucket not configured' }, 503);
-  if (!(request.headers.get('Content-Type') || '').includes('multipart/form-data')) {
-    return json({ error: 'Expected multipart/form-data' }, 400);
-  }
-  const preReadError = validateContentLength(request, MAX_IMAGE_BYTES);
-  if (preReadError) return preReadError;
-  const file = (await request.formData()).get('file') as File | null;
-  if (!file) return json({ error: 'No file provided' }, 400);
-  const fileError = await validateUpload(file, 'image', MAX_IMAGE_BYTES);
-  if (fileError) return fileError;
-  const key = `accounts/${account.id}/venue-guide/${crypto.randomUUID()}.${safeUploadExtension(file.type)}`;
-  await env.MEDIA_BUCKET.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
-  const set = await setTeaSpacePhoto(env.DB, account.id, params.id, `${WAY_MEDIA_ORIGIN}${key}`);
+  const stored = await storeWayPhoto(request, env, account.id, host.userId);
+  if ('error' in stored) return stored.error;
+  const set = await setTeaSpacePhoto(env.DB, account.id, params.id, `${WAY_MEDIA_ORIGIN}${stored.key}`);
   if ('refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
   return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)), 201);
 };
@@ -18588,21 +18596,9 @@ const handleKeepHostedTableWay: Handler = async (request, env, params) => {
 const handleHostedTableWayPhoto: Handler = async (request, env, params) => {
   const own = await requireOwnHostedTable(request, env, params.id);
   if ('error' in own) return own.error;
-  const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${own.table.account_id}:${own.host.userId}:upload-flyer`);
-  if (limited) return limited;
-  if (!env.MEDIA_BUCKET) return json({ error: 'R2 media bucket not configured' }, 503);
-  if (!(request.headers.get('Content-Type') || '').includes('multipart/form-data')) {
-    return json({ error: 'Expected multipart/form-data' }, 400);
-  }
-  const preReadError = validateContentLength(request, MAX_IMAGE_BYTES);
-  if (preReadError) return preReadError;
-  const file = (await request.formData()).get('file') as File | null;
-  if (!file) return json({ error: 'No file provided' }, 400);
-  const fileError = await validateUpload(file, 'image', MAX_IMAGE_BYTES);
-  if (fileError) return fileError;
-  // Under venue-guide/, so it is served private and short-lived (sessionWalkthrough.ts).
-  const key = `accounts/${own.table.account_id}/venue-guide/${crypto.randomUUID()}.${safeUploadExtension(file.type)}`;
-  await env.MEDIA_BUCKET.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
+  const stored = await storeWayPhoto(request, env, own.table.account_id, own.host.userId);
+  if ('error' in stored) return stored.error;
+  const key = stored.key;
   const url = env.JWT_SECRET
     ? await signedWayPhotoUrl(env.JWT_SECRET, key, WAY_HOST, Math.floor(Date.now() / 1000) + WAY_SIGNED_SECONDS)
     : `https://media.teajia.co/${key}`;
