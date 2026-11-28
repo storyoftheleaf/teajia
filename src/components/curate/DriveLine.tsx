@@ -2,9 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, hasToken } from '../../lib/api';
 import { selectIsOwnerTier, useAppStore } from '../../lib/store';
-import { plainFailure } from '../curate/plainFailure';
+import { plainFailure } from './plainFailure';
+import { Button } from '../shared/Button';
 
-const KEY = ['curate', 'drive'] as const;
+export const DRIVE_KEY = ['curate', 'drive'] as const;
+const KEY = DRIVE_KEY;
 
 const RETURN_WORDS: Record<string, string> = {
   connected: 'Drive connected. Earlier photos are being copied now.',
@@ -15,7 +17,7 @@ const RETURN_WORDS: Record<string, string> = {
 };
 
 /**
- * One line on Today: where Curate photos go. Every photo on a tea is copied to
+ * One line in Settings: where Curate photos go. Every photo on a tea is copied to
  * the shop's Google Drive, one folder per vendor and per tea, so it can be
  * opened and edited on a computer and found by an agent without the app.
  */
@@ -59,34 +61,34 @@ export const DriveLine: React.FC = () => {
   if (!s || (!s.connected && !isOwner)) return null;
 
   return (
-    <div className="border-b border-tea-border px-4 py-3" data-testid="curate-drive-line">
+    <div id="drive" className="scroll-mt-6" data-testid="curate-drive-line">
       <div className="flex min-h-tap items-center gap-3">
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-ui-17 text-tea-text">
+          <span className="block text-ui-15 text-tea-text">
             {!s.connected ? 'Save photos to Google Drive' : s.needs_reconnect ? 'Google Drive needs connecting again' : 'Photos are saved to Google Drive'}
           </span>
-          <span className="block truncate font-mono text-ui-12 text-tea-text-sec">
+          <span className="block truncate text-ui-12 text-tea-text-sec">
             {!s.connected ? 'A folder for each vendor and tea' : s.email ?? 'Teajia Curate folder'}
           </span>
         </span>
         {(!s.connected || s.needs_reconnect) && isOwner && (
-          <button type="button" onClick={() => connect.mutate()} disabled={connect.isPending} className="curate-v2-frame is-tall shrink-0 uppercase tracking-[0.14em]">
+          <Button variant="secondary" size="sm" type="button" onClick={() => connect.mutate()} disabled={connect.isPending} className="tap-target shrink-0">
             {s.needs_reconnect ? 'Reconnect' : 'Connect'}
-          </button>
+          </Button>
         )}
         {s.connected && !s.needs_reconnect && s.folder_url && (
-          <a href={s.folder_url} target="_blank" rel="noreferrer" className="curate-v2-word min-h-tap content-center">
+          <a href={s.folder_url} target="_blank" rel="noreferrer" className="tap-target inline-flex min-h-tap items-center text-ui-13 text-tea-text">
             Open folder
           </a>
         )}
         {s.connected && !s.needs_reconnect && !s.folder_url && (
-          <button type="button" onClick={() => saveNow.mutate()} disabled={saveNow.isPending} className="curate-v2-word min-h-tap">
+          <Button variant="ghost" size="sm" type="button" onClick={() => saveNow.mutate()} disabled={saveNow.isPending} className="tap-target shrink-0">
             {saveNow.isPending ? 'Copying…' : 'Copy photos now'}
-          </button>
+          </Button>
         )}
       </div>
       {(note || connect.isError || saveNow.isError) && (
-        <p className={`font-mono text-ui-12 ${connect.isError || saveNow.isError ? 'text-tea-error' : 'text-tea-text-sec'}`}>
+        <p className={`text-ui-12 ${connect.isError || saveNow.isError ? 'text-tea-error' : 'text-tea-text-sec'}`}>
           {connect.isError ? plainFailure(connect.error, 'Connecting Drive') : saveNow.isError ? plainFailure(saveNow.error, 'Copying the photos') : note}
         </p>
       )}

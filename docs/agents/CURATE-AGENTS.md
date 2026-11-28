@@ -435,7 +435,7 @@ skipped and why.
 
 ## Drive: plain folders anyone can read
 
-Once Adrian connects Drive (a line on Curate Today), the shop copies every Curate
+Once Adrian connects Drive (Settings, "Curate photos"), the shop copies every Curate
 photo into his Google Drive, named in words, so he can edit a photo on his
 computer and an agent can read the folder without the app:
 

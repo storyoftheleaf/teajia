@@ -24,7 +24,7 @@ import { LibraryFilterSheet } from './LibraryFilterSheet';
 import { libraryWaiting } from '../curate/libraryWaiting';
 import { StockOnlyWaitingRow } from '../curate/StockOnlyWaitingRow';
 import { useAgentLists } from '../curate/AgentInbox';
-import { WaitingAgentFailed, WaitingFinds, WaitingSuppliers, WaitingTodos } from '../curate/WaitingFromOthers';
+import { useDriveBroken, WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingSuppliers, WaitingTodos } from '../curate/WaitingFromOthers';
 import { suppliersToReach } from '../../../shared/needsYou/suppliersToReach';
 import { matchesShortCode, parseShortCode, teaShortCode } from '../../lib/shortCodes';
 import { useWisdomEntryIds } from '../curate/useWisdomEntryIds';
@@ -251,11 +251,12 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
   // What agents left (finds, to-dos) and suppliers with no way to reach
   // them, in the same Waiting (the Curate and Waiting plan, slice 4).
   const agentLists = useAgentLists();
+  const driveBroken = useDriveBroken();
   const reach = useMemo(() => suppliersToReach(suppliers, entries.map(entry => ({
     supplierId: entry.linkedCustomerId || entry.vendorId || null,
     rejected: libraryEntryRejected(entry) || entry.status === 'pass',
   }))), [suppliers, entries]);
-  const waitingOthers = agentLists.groups.length + agentLists.todos.length + reach.length;
+  const waitingOthers = agentLists.groups.length + agentLists.todos.length + reach.length + (driveBroken ? 1 : 0);
   const rejectedEntries = useMemo(() => scopedEntries.filter(libraryEntryRejected), [scopedEntries]);
   const isChosen = React.useCallback((entry: TeaCompassEntry) => libraryEntryChosen(entry, purchases.stateFor({ entryId: entry.id, productId: entry.draftProductId, chosen: entry.decision === 'selected' }).status), [purchases]);
 
@@ -458,6 +459,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
           {others && !agentLists.todosLoading && <WaitingTodos todos={agentLists.todos} onOpenTea={onOpenDetail ?? onSelectEntry} />}
           {waitingGroups.filter(group => group.id !== 'arrival').map((group, index) => teaGroup(group, index + 1))}
           {others && <WaitingSuppliers suppliers={reach} />}
+          {others && <WaitingDrive broken={driveBroken} />}
         </div>
       );
     }

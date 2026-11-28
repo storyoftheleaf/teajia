@@ -697,3 +697,17 @@ test.describe('Library Waiting holds what agents left and suppliers to reach', (
     await expect(waiting.getByText('What your agent left could not be read', { exact: false })).toBeVisible({ timeout: 15_000 });
   });
 });
+
+test.describe('Library Waiting says when Google Drive needs connecting again', () => {
+  test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
+  test('one row, opening Settings, and only while the link is broken', async ({ page }) => {
+    await installCompassHarness(page, {
+      compassEntries: [{ id: 'just-noted', name: 'Just Noted', category: 'tea', status: 'noted', created_at: '2026-11-20T00:00:00.000Z' }],
+      drive: { connected: true, needs_reconnect: true },
+    });
+    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    const drive = page.getByTestId('library-waiting-drive').filter({ visible: true });
+    await expect(drive).toContainText('Curate photos are not being copied', { timeout: 15_000 });
+    await expect(drive.getByRole('link', { name: 'Reconnect in Settings' })).toHaveAttribute('href', '/admin/account-settings#drive');
+  });
+});

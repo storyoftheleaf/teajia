@@ -17,10 +17,11 @@ export const GROUP_ORDER: readonly WaitingGroupId[] = ['arrival', 'taste', 'deci
 
 /** The groups that are not one tea's next step: what someone left, and
  *  housekeeping. Arrivals stay first; these sit around the tea groups. */
-export type OtherGroupId = 'found' | 'todo' | 'reach';
+export type OtherGroupId = 'found' | 'todo' | 'reach' | 'drive';
 
 export const OTHER_GROUP_TITLES: Record<OtherGroupId, string> = {
   found: 'Found for you',
   todo: 'To do',
   reach: 'Suppliers to reach',
+  drive: 'Google Drive needs connecting again',
 };

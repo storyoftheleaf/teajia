@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Link } from 'react-router-dom';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { api, type CurateSuggestionGroup, type CurateTodo } from '../../lib/api';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { api, hasToken, type CurateSuggestionGroup, type CurateTodo } from '../../lib/api';
+import { DRIVE_KEY } from './DriveLine';
 import { useStepParam } from '../../hooks/useStepParam';
 import { TeaCard, TeaCardMeta, TeaCardTitle } from '../tea/TeaCard';
 import { Button } from '../shared/Button';
@@ -134,6 +135,26 @@ export function WaitingSuppliers({ suppliers }: { suppliers: readonly SupplierRe
           meta={<TeaCardMeta primary="No WeChat, WhatsApp or phone yet" />}
           actions={<Link to={`/admin/vendors/${encodeURIComponent(supplier.id)}`} className="tap-target min-h-tap inline-flex items-center text-ui-12 text-tea-text">Add a way to reach them</Link>} />
       ))}
+    </WaitingSection>
+  );
+}
+
+/** Whether the shop's Google Drive link is broken. Waiting shows only that;
+ *  the line itself lives in Settings (question 8). */
+export function useDriveBroken(): boolean {
+  const status = useQuery({ queryKey: DRIVE_KEY, queryFn: () => api.compass.driveStatus(), enabled: hasToken(), staleTime: 60_000 });
+  return !!status.data?.connected && !!status.data.needs_reconnect;
+}
+
+/** One row, only when the Drive link is broken. */
+export function WaitingDrive({ broken }: { broken: boolean }) {
+  if (!broken) return null;
+  return (
+    <WaitingSection id="drive">
+      <TeaCard testId="library-waiting-drive-row"
+        title={<TeaCardTitle>Curate photos are not being copied</TeaCardTitle>}
+        meta={<TeaCardMeta primary="Google no longer lets Teajia save to the shop's Drive" />}
+        actions={<Link to="/admin/account-settings#drive" className="tap-target min-h-tap inline-flex items-center text-ui-12 text-tea-text">Reconnect in Settings</Link>} />
     </WaitingSection>
   );
 }

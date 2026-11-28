@@ -1,3 +1,7 @@
+## 2026-11-28: The Google Drive line lives in Settings
+
+Connecting the shop's Google Drive, where every Curate photo is copied, was only possible from Curate version 2, and after Google the worker sent the owner back there. The line now sits in Settings under "Curate photos" (`src/components/curate/DriveLine.tsx`, moved out of `CurateV2/`), and Google returns there. When the link breaks, Waiting shows one row, "Google Drive needs connecting again", that opens Settings; otherwise Waiting says nothing about Drive. Slice 5 of the Curate and Waiting plan.
+
 ## 2026-11-28: What agents found, the to-dos and suppliers to reach are in Waiting
 
 Only Curate version 2 showed what an agent left. Waiting in the live Curate now holds three more groups (Adrian, 2026-11-28, yes to the plan): "Found for you", one row per find, whose Pick opens the find (`?find=` in the address, so Back closes it); "To do", where Done leaves the row in place with Undo (`POST /api/curate/todos/:id/undo`, new) and "+ A to-do" adds one; and "Suppliers to reach", every supplier with a tea still in the Library, not rejected, and no WeChat, WhatsApp or phone, each opening the supplier's page. Version 2 showed only the first three suppliers. If what agents left cannot be read, Waiting says so once and the tea groups still show. Parts: `src/components/curate/WaitingFromOthers.tsx`, `shared/needsYou/suppliersToReach.ts`. Slice 4 of the Curate and Waiting plan.

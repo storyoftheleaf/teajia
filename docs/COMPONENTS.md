@@ -166,6 +166,7 @@ Never write `/signin?returnTo=...` by hand.
 | The Library's Waiting groups from the phone's teas, Stock and arrivals | `libraryWaiting()` | `src/components/curate/libraryWaiting.ts` |
 | One tea's path as a line of steps | `TeaPathLine` | `src/components/curate/TeaPathLine.tsx` |
 | What agents left (finds, to-dos) and suppliers with no way to reach them, as Waiting groups | `WaitingFinds`, `WaitingTodos`, `WaitingSuppliers`, `WaitingAgentFailed`; reads `useAgentLists()`; the supplier rule `suppliersToReach()` in `shared/needsYou/` | `src/components/curate/WaitingFromOthers.tsx` |
+| Where Curate photos are copied: connect, reconnect, open the folder, copy now (shown in Settings; Waiting shows only a broken link) | `DriveLine`, `DRIVE_KEY`; Waiting's row `WaitingDrive` with `useDriveBroken()` | `src/components/curate/DriveLine.tsx`, `src/components/curate/WaitingFromOthers.tsx` |
 | A Stock tea with no Library card, as a Waiting row (Open in Stock) | `StockOnlyWaitingRow`; the rule is `stockOnlyTea()` in `shared/needsYou/needsYou.ts` | `src/components/curate/StockOnlyWaitingRow.tsx` |
 
 ## Server side

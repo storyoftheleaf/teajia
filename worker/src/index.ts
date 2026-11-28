@@ -33823,7 +33823,7 @@ const handleDriveConnect: Handler = async (request, env) => {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ error: 'Google is not set up on this server' }, 503);
   if (!env.KEY_ENCRYPTION_SECRET) return json({ error: 'The server has no key to keep the Drive link safe' }, 503);
   const body = await request.json().catch(() => ({})) as { return?: string };
-  const back = typeof body.return === 'string' && body.return.startsWith('/') && !body.return.startsWith('//') ? body.return : '/admin/compass/v2';
+  const back = typeof body.return === 'string' && body.return.startsWith('/') && !body.return.startsWith('//') ? body.return : '/admin/account-settings';
   const state = await signOAuthState(env.JWT_SECRET, `/curate-drive|${ctx.accountId}|${ctx.userId}|${back}`);
   return json({ url: driveConsentUrl(env.GOOGLE_CLIENT_ID, driveRedirectUri(request, env), state, ctx.email) });
 };
@@ -33831,7 +33831,7 @@ const handleDriveConnect: Handler = async (request, env) => {
 async function finishDriveConnect(request: Request, env: Env, code: string, signed: string): Promise<Response> {
   const appOrigin = (env.APP_URL || 'https://www.teajia.com').replace(/\/$/, '');
   const [, accountId, userId, ...rest] = signed.split('|');
-  const back = rest.join('|') || '/admin/compass/v2';
+  const back = rest.join('|') || '/admin/account-settings';
   const sep = back.includes('?') ? '&' : '?';
   // The signed state names the shop; it must still be the same owner when Google sends them back.
   const member = await env.DB.prepare(`SELECT role FROM account_members WHERE account_id = ? AND user_id = ? AND status = 'active'`).bind(accountId, userId).first<{ role: string }>();
