@@ -32,13 +32,13 @@ const routes = [
 ];
 
 async function call(method: string, pattern: string, options: {
-  host?: string; hostUser?: string; user?: string; body?: unknown; params?: Record<string, string>; query?: string;
+  host?: string; hostUser?: string; user?: string; key?: string; body?: unknown; params?: Record<string, string>; query?: string;
 } = {}) {
   const route = routes.find(([verb, path]) => verb === method && path === pattern);
   if (!route) throw new Error(`no route ${method} ${pattern}`);
   const request = new Request(`https://teajia.test${pattern}${options.query ?? ''}`, {
     method,
-    headers: { ...(options.host ? { 'Test-Host': options.host } : {}), ...(options.hostUser ? { 'Test-Host-User': options.hostUser } : {}), ...(options.user ? { 'Test-User': options.user } : {}) },
+    headers: { ...(options.key ? { 'Idempotency-Key': options.key } : {}), ...(options.host ? { 'Test-Host': options.host } : {}), ...(options.hostUser ? { 'Test-Host-User': options.hostUser } : {}), ...(options.user ? { 'Test-User': options.user } : {}) },
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
   });
   const response = await route[2](request, { DB: db as unknown as D1Database, FIRST_TABLE_OPEN: 'false', JWT_SECRET: jwtSecret } as never, options.params ?? {});
@@ -208,6 +208,84 @@ describe('the pour page', () => {
     expect(second.body.sit.teas).toHaveLength(2);
     expect(second.body.sit.teas[1]).toEqual(expect.objectContaining({ grams: null, short: false }));
     expect(stock('scrap').stock_grams).toBe(5);
+  });
+
+  it('replays a concurrent first pour and a retried take back only once', async () => {
+    const record = (grams: number) => call('POST', '/api/admin/pour', { host: 'shop-a', hostUser: 'host',
+      key: 'first-pour', body: { date: today, timezone: 'UTC', product_id: 'liubao', grams } });
+    const [first, retry] = await Promise.all([record(5), record(5)]);
+    expect(first.status).toBe(201);
+    expect(retry.body.poured).toBe(first.body.poured);
+    expect((await record(6)).status).toBe(409);
+    expect(stock('liubao').stock_grams).toBe(95);
+    expect(db.sqlite.prepare('SELECT id FROM events').all()).toHaveLength(1);
+    expect(db.sqlite.prepare('SELECT id FROM event_tea_menu').all()).toHaveLength(1);
+    const undo = () => call('DELETE', '/api/admin/pour/:menuId', { host: 'shop-a', hostUser: 'host',
+      key: 'undo-pour', params: { menuId: first.body.poured } });
+    const [back, backAgain] = await Promise.all([undo(), undo()]);
+    expect(back.status).toBe(200);
+    expect(backAgain.body.sit.teas).toEqual([]);
+    expect(stock('liubao').stock_grams).toBe(100);
+    expect((await record(5)).body.sit.teas).toEqual([]);
+    expect(db.sqlite.prepare('SELECT delta, balance_after FROM stock_ledger ORDER BY rowid').all())
+      .toEqual([{ delta: -5, balance_after: 95 }, { delta: 5, balance_after: 100 }]);
+  });
+
+  it('keeps a stock place and storefront listing consistent through an intervening move', async () => {
+    db.exec(`INSERT INTO tea_profiles (id, slug, originated_by_account_id, curated_by_account_id, name)
+      VALUES ('profile', 'old-basket', 'shop-a', 'shop-a', 'Old Basket');
+      INSERT INTO product_listings (id, account_id, profile_id, legacy_product_id, stock_grams)
+      VALUES ('arbitrary-listing-id', 'shop-a', 'profile', 'liubao', 100);
+      INSERT INTO stock_places (id, account_id, name, position) VALUES ('studio', 'shop-a', 'Studio', 0), ('house', 'shop-a', 'House', 1);
+      INSERT INTO product_stock_places (account_id, product_id, place_id, amount)
+        VALUES ('shop-a', 'liubao', 'studio', 40), ('shop-a', 'liubao', 'house', 60);`);
+    const split = () => db.sqlite.prepare('SELECT place_id, amount FROM product_stock_places ORDER BY place_id').all();
+    const listing = () => db.sqlite.prepare(`SELECT stock_grams FROM product_listings WHERE id = 'arbitrary-listing-id'`).get();
+    const recorded = await pour({ product_id: 'liubao', grams: 5 });
+    expect(listing()).toEqual({ stock_grams: 95 });
+    expect(split()).toEqual([{ place_id: 'house', amount: 60 }, { place_id: 'studio', amount: 35 }]);
+    db.exec(`UPDATE product_stock_places SET amount = amount - 10 WHERE place_id = 'studio';
+      UPDATE product_stock_places SET amount = amount + 10 WHERE place_id = 'house';`);
+    const undone = await call('DELETE', '/api/admin/pour/:menuId', { host: 'shop-a', hostUser: 'host', params: { menuId: recorded.body.poured } });
+    expect(undone.status).toBe(200);
+    expect(listing()).toEqual({ stock_grams: 100 });
+    expect(split()).toEqual([{ place_id: 'house', amount: 70 }, { place_id: 'studio', amount: 30 }]);
+    expect(db.sqlite.prepare('SELECT from_place_id, to_place_id, amount, ledger_id FROM stock_place_moves ORDER BY rowid').all())
+      .toEqual([
+        { from_place_id: 'studio', to_place_id: null, amount: 5, ledger_id: expect.any(String) },
+        { from_place_id: null, to_place_id: 'studio', amount: 5, ledger_id: expect.any(String) },
+      ]);
+  });
+
+  it('rolls back the first sit, shelf debit and take back when the ledger fails', async () => {
+    const refuseLedger = "CREATE TRIGGER fail_ledger BEFORE INSERT ON stock_ledger BEGIN SELECT RAISE(ABORT, 'Synthetic interruption'); END";
+    db.exec(refuseLedger);
+    await expect(pour({ product_id: 'liubao', grams: 5 })).rejects.toThrow('Synthetic interruption');
+    expect(stock('liubao').stock_grams).toBe(100);
+    expect(db.sqlite.prepare('SELECT id FROM events').all()).toHaveLength(0);
+    expect(db.sqlite.prepare('SELECT id FROM event_tea_menu').all()).toHaveLength(0);
+    db.exec('DROP TRIGGER fail_ledger');
+    const first = await pour({ product_id: 'liubao', grams: 5 });
+    db.exec('UPDATE event_tea_menu SET pour_action_id = NULL; DELETE FROM pour_actions;');
+    db.exec(refuseLedger);
+    const undo = () => call('DELETE', '/api/admin/pour/:menuId', { host: 'shop-a', hostUser: 'host',
+      key: 'legacy-undo', params: { menuId: first.body.poured } });
+    await expect(undo()).rejects.toThrow('Synthetic interruption');
+    expect(stock('liubao').stock_grams).toBe(95);
+    expect(db.sqlite.prepare('SELECT id FROM event_tea_menu').all()).toHaveLength(1);
+    db.exec('DROP TRIGGER fail_ledger');
+    expect((await undo()).status).toBe(200);
+    expect(stock('liubao').stock_grams).toBe(100);
+  });
+
+  it('keeps an old interrupted serving when the original debit cannot be determined', async () => {
+    const first = await pour({ product_id: 'liubao', grams: 5 });
+    db.exec('UPDATE event_tea_menu SET pour_action_id = NULL, stock_taken_grams = NULL; DELETE FROM pour_actions;');
+    const result = await call('DELETE', '/api/admin/pour/:menuId', { host: 'shop-a', hostUser: 'host',
+      key: 'ambiguous-undo', params: { menuId: first.body.poured } });
+    expect(result).toMatchObject({ status: 409, body: { code: 'pour_stock_unknown' } });
+    expect(stock('liubao').stock_grams).toBe(95);
+    expect(db.sqlite.prepare('SELECT id FROM event_tea_menu').all()).toEqual([{ id: first.body.poured }]);
   });
 
   it('never refuses a pour for want of stock: it takes what is there', async () => {

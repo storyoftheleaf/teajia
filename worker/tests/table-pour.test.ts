@@ -17,25 +17,25 @@ const routes = tablePourRoutes<Env>({
       : { error: new Response(null, { status: 404 }) };
   },
   shopShelf: async (env, userId) => {
-    if (gatherOnly) return { accountId: 'shop', priced: true, weighs: false };
-    return await isNamedPourer(env.DB, 'shop', userId) ? { accountId: 'shop', priced: false, weighs: true } : null;
+    if (gatherOnly) return { accountId: 'shop', priced: true };
+    return await isNamedPourer(env.DB, 'shop', userId) ? { accountId: 'shop', priced: false } : null;
   },
   requireShopOwner: async request => (request.headers.get('Test-Owner') ? { accountId: 'shop', userId: 'adrian' } : { error: new Response(null, { status: 403 }) }),
 });
 
-async function call(method: string, pattern: string, options: { user?: string; owner?: boolean; body?: unknown; params?: Record<string, string> } = {}) {
+async function call(method: string, pattern: string, options: { user?: string; owner?: boolean; key?: string; body?: unknown; params?: Record<string, string> } = {}) {
   const route = routes.find(([verb, path]) => verb === method && path === pattern);
   if (!route) throw new Error(`no route ${method} ${pattern}`);
   const request = new Request(`https://teajia.test${pattern}`, {
     method,
-    headers: { ...(options.user ? { 'Test-User': options.user } : {}), ...(options.owner ? { 'Test-Owner': '1' } : {}) },
+    headers: { ...(options.key ? { 'Idempotency-Key': options.key } : {}), ...(options.user ? { 'Test-User': options.user } : {}), ...(options.owner ? { 'Test-Owner': '1' } : {}) },
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
   });
   const response = await route[2](request, { DB: db as unknown as D1Database }, options.params ?? {});
   return { status: response.status, body: await response.json().catch(() => null) as any };
 }
-const pour = (body: Record<string, unknown>) => call('POST', '/api/me/tables/:id/pour', { user: 'host', body, params: { id: TABLE.id } });
-const takeBack = (menuId: string) => call('DELETE', '/api/me/tables/:id/pour/:menuId', { user: 'host', params: { id: TABLE.id, menuId } });
+const pour = (body: Record<string, unknown>, key?: string) => call('POST', '/api/me/tables/:id/pour', { user: 'host', key, body, params: { id: TABLE.id } });
+const takeBack = (menuId: string, key?: string) => call('DELETE', '/api/me/tables/:id/pour/:menuId', { user: 'host', key, params: { id: TABLE.id, menuId } });
 const stock = (id: string) => (db.sqlite.prepare('SELECT stock_grams, status FROM products WHERE id = ?').get(id) as { stock_grams: number; status: string });
 const menu = () => db.sqlite.prepare('SELECT id, account_id, product_id, custom_name, poured_grams, stock_taken_grams, poured_at FROM event_tea_menu WHERE event_id = ? ORDER BY brew_order').all(TABLE.id) as any[];
 const name = () => call('POST', '/api/admin/pour/pourers', { owner: true, body: { email: 'host@test.dev' } });
@@ -108,6 +108,31 @@ describe('pouring at a host\'s own table', () => {
     await takeBack('planned');
     expect(menu()).toMatchObject([{ id: 'planned', poured_grams: null, stock_taken_grams: null, poured_at: null }]);
     expect(stock('mine').stock_grams).toBe(40);
+  });
+
+  it('replays a planned pour and its undo after another serving reuses the planned tea', async () => {
+    db.exec(`INSERT INTO event_tea_menu (id, account_id, event_id, product_id, custom_name)
+      VALUES ('planned', 'own-host', 'table-1', 'mine', 'My Longjing')`);
+    const first = await pour({ product_id: 'mine', grams: 5 }, 'first');
+    const retry = await pour({ product_id: 'mine', grams: 5 }, 'first');
+    expect(retry.body.poured).toBe(first.body.poured);
+    expect(stock('mine').stock_grams).toBe(35);
+    expect((await takeBack('planned', 'back')).status).toBe(200);
+    expect(stock('mine').stock_grams).toBe(40);
+    expect((await pour({ product_id: 'mine', grams: 7 }, 'next')).body.poured).toBe('planned');
+    expect((await takeBack('planned', 'back')).status).toBe(200);
+    expect(stock('mine').stock_grams).toBe(33);
+    expect(menu()).toMatchObject([{ stock_taken_grams: 7 }]);
+  });
+
+  it('keeps a named pourer from moving someone else’s holding on that shop’s shelf', async () => {
+    await name();
+    db.exec(`UPDATE accounts SET owner_user_id = 'adrian' WHERE id = 'shop';
+      UPDATE products SET owner_user_id = 'guest' WHERE id = 'liubao';`);
+    const shelf = await call('GET', '/api/me/tables/:id/pour', { user: 'host', params: { id: TABLE.id } });
+    expect(shelf.body.teas.find((tea: any) => tea.id === 'liubao').can_deduct).toBe(false);
+    expect((await pour({ product_id: 'liubao', grams: 5 }, 'forbidden')).status).toBe(403);
+    expect(stock('liubao').stock_grams).toBe(100);
   });
 
   it('stops pouring from the shop the moment the owner takes the name away', async () => {

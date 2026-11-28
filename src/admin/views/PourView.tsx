@@ -13,11 +13,12 @@
 // Steps live in the address (CLAUDE.md, "Back and forward"): `tea` is the
 // number pad open on one tea, `sit` is the sit's own sheet. Day, kind, search
 // and order refine in place.
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Delete, Share2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { API_URL, authedFetch } from '../../lib/api';
+import { API_URL, ApiError, authedFetch } from '../../lib/api';
+import { notifyCommerceChanged } from '../../lib/refreshCommerce';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { TYPOGRAPHY_CLASSES, getTeaLedgerTones } from '../../designTokens';
 import { useTheme } from '../../context/ThemeContext';
@@ -28,16 +29,31 @@ import { PourersSheet } from '../components/PourersSheet';
 import { hostTableQueryKey } from '../../components/host/hostTableParts';
 import { BottomSheet } from '../../components/shared/BottomSheet';
 import { Button } from '../../components/shared/Button';
-import { addKey, byPrice, gramsOf, kindCounts, localDay, pricePerGram, matchesTea, namedKindsFrom, sitForDay, type NamedKind, type PourSit, type PourTea } from './pourPage';
+import { addKey, byPrice, gramsOf, kindCounts, localDay, pricePerGram, matchesTea, namedKindsFrom, sitForDay, type NamedKind, type PouredTea, type PourSit, type PourTea } from './pourPage';
 
 type Place = { id: string; name: string; space: boolean; sat: boolean };
+type PendingAction = {
+  key: string; productId: string | null; label: string;
+} & (
+  { method: 'POST'; path: ''; padId: string; placeId: string; body: { grams: number | null; product_id?: string; name?: string; date?: string; timezone?: string; sit_id?: string } }
+  | { method: 'DELETE'; path: string; body: { pour_id?: string | null } }
+);
+
+function readPendingAction(slot: string): PendingAction | null {
+  try {
+    return JSON.parse(sessionStorage.getItem(slot) ?? 'null') as PendingAction | null;
+  } catch {
+    return null;
+  }
+}
 
 /** The pour doors of the shop, or of one table of the host's own. */
 function pourDoors(tableId?: string) {
   const base = tableId ? `/api/me/tables/${encodeURIComponent(tableId)}/pour` : '/api/admin/pour';
   const api = (path: string, init?: RequestInit) => authedFetch(`${API_URL}${base}${path}`, { reportIncident: false, ...init });
-  const send = (method: string, path: string, body?: unknown) =>
-    api(path, { method, headers: { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const send = (method: string, path: string, body?: unknown, key?: string) =>
+    api(path, { method, headers: { 'Content-Type': 'application/json', ...(key ? { 'Idempotency-Key': key } : {}) },
+      body: body === undefined ? undefined : JSON.stringify(body) });
   return { api, send };
 }
 type Doors = ReturnType<typeof pourDoors>;
@@ -45,10 +61,12 @@ const grams = (value: number | null) => (value === null ? '' : `${value} g`);
 
 export default function PourView({ tableId }: { tableId?: string } = {}) {
   const accountId = useAppStore(state => state.activeAccountId);
-  return <PourShelf key={`${accountId}:${tableId ?? ''}`} tableId={tableId} />;
+  const userEmail = useAppStore(state => state.authUser?.email);
+  const slot = `teajia-pour:${JSON.stringify([userEmail, accountId, tableId])}`;
+  return <PourShelf key={slot} slot={slot} tableId={tableId} />;
 }
 
-function PourShelf({ tableId }: { tableId?: string }) {
+function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
   const { api, send } = useMemo(() => pourDoors(tableId), [tableId]);
   const tablePath = tableId ? `/account/host/${encodeURIComponent(tableId)}` : null;
   const ownsShop = useAppStore(selectIsOwnerTier);
@@ -72,6 +90,17 @@ function PourShelf({ tableId }: { tableId?: string }) {
   const [chosenSit, setChosenSit] = useState<string | null>(null);
   const [failed, setFailed] = useState('');
   const [busy, setBusy] = useState(false);
+  const saving = useRef(false);
+  const [pending, setPending] = useState(() => readPendingAction(slot));
+  const remember = (action: PendingAction | null) => {
+    setPending(action);
+    try {
+      if (action) sessionStorage.setItem(slot, JSON.stringify(action));
+      else sessionStorage.removeItem(slot);
+    } catch {
+      // The action stays available on this screen when browser storage is blocked.
+    }
+  };
 
   useEffect(() => {
     let live = true;
@@ -109,15 +138,16 @@ function PourShelf({ tableId }: { tableId?: string }) {
     setSits(current => (current.some(one => one.id === next.id) ? current.map(one => (one.id === next.id ? next : one)) : [next, ...current]));
     setChosenSit(next.id);
   };
-  const placed = async (next: PourSit): Promise<PourSit> => {
-    if (!placeId || next.place) return next;
-    return send('PUT', `/sits/${encodeURIComponent(next.id)}`, { place_id: placeId }).then(result => result.sit as PourSit, () => next);
+  const placed = async (next: PourSit, requestedPlace = placeId): Promise<PourSit> => {
+    if (!requestedPlace || next.place) return next;
+    return send('PUT', `/sits/${encodeURIComponent(next.id)}`, { place_id: requestedPlace }).then(result => result.sit as PourSit, () => next);
   };
   const guard = async (work: () => Promise<void>) => {
-    if (busy) return;
+    if (saving.current) return;
+    saving.current = true;
     setBusy(true);
     setFailed('');
-    try { await work(); } catch (reason) { setFailed(reason instanceof Error ? reason.message : 'That did not save. Try again.'); } finally { setBusy(false); }
+    try { await work(); } catch (reason) { setFailed(reason instanceof Error ? reason.message : 'That did not save. Try again.'); } finally { saving.current = false; setBusy(false); }
   };
 
   const pouredTotal = Math.round((sit?.teas ?? []).reduce((sum, one) => sum + (one.grams ?? 0), 0) * 10) / 10;
@@ -132,24 +162,60 @@ function PourShelf({ tableId }: { tableId?: string }) {
   const tea = teaId === 'name' ? null : (teas ?? []).find(one => one.id === teaId) ?? null;
   const typedName = query.trim();
 
-  const pour = (weight: number | null) => guard(async () => {
-    const body = {
-      ...(tableId ? {} : { date: day, timezone, sit_id: sit?.id }), grams: weight,
-      ...(tea ? { product_id: tea.id } : { name: typedName }),
-    };
-    const result = await send('POST', '', body);
-    keep(await placed(result.sit));
-    if (tea && weight !== null) {
-      const left = result.sit.teas.find((one: { id: string }) => one.id === result.poured)?.stock_grams;
-      setTeas(current => (current ?? []).map(one => (one.id === tea.id && typeof left === 'number' ? { ...one, stock_grams: left } : one)));
+  const submitAction = (action: PendingAction) => guard(async () => {
+    remember(action);
+    let result;
+    try {
+      result = await send(action.method, action.path, action.body, action.key);
+    } catch (reason) {
+      // A server refusal is final. A lost or incomplete response may hide a
+      // committed write, so hold the original request until it can be replayed.
+      if (reason instanceof ApiError && reason.status >= 400 && reason.status < 500 && ![408, 429].includes(reason.status)) remember(null);
+      throw reason;
     }
-    back();
+    remember(null);
+    if (action.productId) notifyCommerceChanged(undefined, false, [action.productId]);
+    if (action.method === 'POST') {
+      if (result.sit) keep(tableId ? result.sit : await placed(result.sit, action.placeId));
+      if (teaId === action.padId) back();
+    } else {
+      keep(result.sit);
+    }
+    // Read the shelf after acknowledgement: a replay can arrive after another
+    // pour or a take back, so the original serving may no longer be listed.
+    await api(tableId ? '' : '/teas').then(
+      fresh => setTeas(fresh.teas),
+      () => setFailed('Saved. The shelf could not be refreshed.'),
+    );
   });
-  const takeBack = (menuId: string) => guard(async () => {
-    const result = await send('DELETE', `/${encodeURIComponent(menuId)}`);
-    keep(result.sit);
-    setTeas((await api(tableId ? '' : '/teas')).teas);
-  });
+  const pour = (weight: number | null) => {
+    if (pending || !teaId) return;
+    void submitAction({
+      key: crypto.randomUUID(), method: 'POST', path: '', padId: teaId, placeId, productId: tea?.id ?? null, label: tea?.name ?? typedName,
+      body: {
+        ...(tableId ? {} : { date: day, timezone, sit_id: sit?.id }), grams: weight,
+        ...(tea ? { product_id: tea.id } : { name: typedName }),
+      },
+    });
+  };
+  const takeBack = (poured: PouredTea) => {
+    if (pending) return;
+    void submitAction({
+      key: crypto.randomUUID(), method: 'DELETE', path: `/${encodeURIComponent(poured.id)}`,
+      body: { pour_id: poured.pour_id }, productId: poured.product_id, label: poured.name,
+    });
+  };
+  const padOpen = Boolean(teaId) && (Boolean(tea) || (teaId === 'name' && Boolean(typedName)));
+  const recovery = (compact = false) => pending && (
+    <div className="flex flex-wrap items-center justify-between gap-2" role="status">
+      <span className={TYPOGRAPHY_CLASSES.bodyLight}>
+        {busy ? 'Saving…' : 'Waiting for confirmation'}
+        {!compact && ` · ${pending.method === 'POST' ? 'Pour' : 'Take back'} ${pending.label}`}
+        {pending.method === 'POST' && pending.body.grams ? ` · ${pending.body.grams} g` : ''}
+      </span>
+      {!busy && <Button type="button" variant="secondary" className="tap-target" onClick={() => void submitAction(pending)}>Retry</Button>}
+    </div>
+  );
   const openSit = () => guard(async () => {
     if (!sit) keep(await placed((await send('POST', '/sits', { date: day, timezone })).sit));
     setSheet('open');
@@ -209,8 +275,8 @@ function PourShelf({ tableId }: { tableId?: string }) {
                   <span className={`${TYPOGRAPHY_CLASSES.mono} text-tea-text-sec`}>
                     {grams(poured.grams)}{poured.short ? ', more than the shelf held' : ''}
                   </span>
-                  <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={busy || !poured.can_take_back}
-                    aria-label={`Take back ${poured.name}`} onClick={() => takeBack(poured.id)}>Take back</Button>
+                  <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={busy || Boolean(pending) || !poured.can_take_back}
+                    aria-label={`Take back ${poured.name}`} onClick={() => takeBack(poured)}>Take back</Button>
                   {!poured.can_take_back && (
                     <span className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec`}>Stock access needed to take back</span>
                   )}
@@ -221,7 +287,8 @@ function PourShelf({ tableId }: { tableId?: string }) {
           )}
         </section>
 
-        {failed && <p role="alert" className={TYPOGRAPHY_CLASSES.body}>{failed}</p>}
+        {!padOpen && !pending && failed && <p role="alert" className={TYPOGRAPHY_CLASSES.body}>{failed}</p>}
+        {!padOpen && recovery()}
 
         <div className="flex flex-col gap-2">
           <input type="search" value={query} placeholder="Find a tea" aria-label="Find a tea"
@@ -287,11 +354,13 @@ function PourShelf({ tableId }: { tableId?: string }) {
         )}
       </div>
 
-      <NumberPad open={Boolean(teaId) && (Boolean(tea) || (teaId === 'name' && Boolean(typedName)))}
+      <NumberPad open={padOpen}
         name={tea ? tea.name : typedName}
         shelf={tea?.can_deduct ? `${tea.stock_grams ?? 0} g on the shelf` : undefined}
         canWeigh={!tea || tea.can_deduct === true}
-        busy={busy} onClose={back} onPour={pour} />
+        busy={busy || Boolean(pending)} onClose={back} onPour={pour}
+        recovery={recovery(pending?.method === 'POST' && pending.padId === teaId)}
+        error={pending ? '' : failed} />
       {!tableId && ownsShop && <PourersSheet open={pourersOpen === 'open'} onClose={back} />}
       {sit && !tableId && (
         <SitSheet open={sheet === 'open'} sit={sit} busy={busy} onClose={back} api={api}
@@ -303,17 +372,27 @@ function PourShelf({ tableId }: { tableId?: string }) {
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'back'] as const;
 
-function NumberPad({ open, name, shelf, canWeigh, busy, onClose, onPour }: {
+function NumberPad({ open, name, shelf, canWeigh, busy, onClose, onPour, recovery, error }: {
   open: boolean; name: string; shelf?: string; canWeigh: boolean; busy: boolean; onClose: () => void; onPour: (grams: number | null) => void;
+  recovery: React.ReactNode; error: string;
 }) {
   const [typed, setTyped] = useState('');
   useEffect(() => { if (open) setTyped(''); }, [open, name]);
   const weight = gramsOf(typed);
 
+  if (recovery) {
+    return (
+      <BottomSheet open={open} onOpenChange={next => { if (!next) onClose(); }} title={name} description={shelf}>
+        <div className="px-3 pb-2">{recovery}</div>
+      </BottomSheet>
+    );
+  }
+  const feedback = error && <p role="alert" className={`${TYPOGRAPHY_CLASSES.bodyLight} px-3 pb-2`}>{error}</p>;
   if (!canWeigh) {
     return (
       <BottomSheet open={open} onOpenChange={next => { if (!next) onClose(); }} title={name}
         description="Stock access is needed to deduct grams.">
+        {feedback}
         <Button type="button" className="tap-target" disabled={busy} onClick={() => onPour(null)}>Record without weight</Button>
       </BottomSheet>
     );
@@ -322,6 +401,7 @@ function NumberPad({ open, name, shelf, canWeigh, busy, onClose, onPour }: {
   return (
     <BottomSheet open={open} onOpenChange={next => { if (!next) onClose(); }} title={name} description={shelf}>
       <div className="-mx-2 flex flex-col sm:mx-auto sm:w-full sm:max-w-sm">
+        {feedback}
         <output aria-live="polite" aria-label="Weight in grams"
           className="flex h-20 items-baseline justify-end gap-2 px-6">
           <span className="font-sans text-6xl tabular-nums leading-[5rem] text-tea-text">{typed || '0'}</span>

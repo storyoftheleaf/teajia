@@ -27,6 +27,7 @@ import { sitWayHolder, signWayGuide } from './wayMedia';
 import { sessionHasEnded, sessionInstant, sessionEndsAt, sitWayEndsAt, sitWayOpen } from '../../shared/sessionEnd';
 import { approvedSeatSourceSql, attendeeIdentitySql } from './seatRequest';
 import { mayShowWalkthrough } from './sessionWalkthrough';
+import { insertServing, pourConflict, pourStockGuard, preparePourStock, readPourStock, runPourAction } from './pourWrites';
 
 type PourEnv = { DB: D1Database; JWT_SECRET?: string };
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
@@ -38,7 +39,7 @@ type StockAuthority = {
   personal: boolean;
 };
 
-async function readStockAuthority(db: D1Database, host: Host): Promise<StockAuthority> {
+export async function readStockAuthority(db: D1Database, host: Host): Promise<StockAuthority> {
   const userId = host.userId ?? null;
   const row = await db.prepare(
     `SELECT a.owner_user_id, a.personal_inventory_user_id, m.role,
@@ -59,10 +60,10 @@ async function readStockAuthority(db: D1Database, host: Host): Promise<StockAuth
   return { userId: row ? userId : null, ownerId, shopStock, personal };
 }
 
-function canMovePourStock(authority: StockAuthority, holdingOwner: string | null) {
+export function canMovePourStock(authority: StockAuthority, holdingOwner: string | null, named = false) {
   if (authority.personal && !authority.shopStock) return false;
   if (holdingOwner !== null && holdingOwner === authority.userId) return true;
-  return authority.shopStock && (holdingOwner === null || holdingOwner === authority.ownerId);
+  return (authority.shopStock || named) && (holdingOwner === null || holdingOwner === authority.ownerId);
 }
 
 const stockRefusal = () => refuse('Only the stock owner or staff with Stock permission for this shop can change these grams.', 'pour_stock_permission', 403);
@@ -70,6 +71,7 @@ const stockRefusal = () => refuse('Only the stock owner or staff with Stock perm
 type Guest = { userId: string; email?: string | null; name?: string | null };
 
 type Deps<E> = {
+  stockChanged?: (request: Request, env: E, accountId: string | null) => Promise<void>;
   requireHost: (request: Request, env: E) => Promise<Host | { error: Response }>;
   requireUser: (request: Request, env: E) => Promise<Guest | { error: Response }>;
   /** The account that holds the host's own tea spaces (their personal one), when it is not the shop. */
@@ -160,7 +162,7 @@ async function settleSit(db: D1Database, sit: SitRow, now = Date.now()): Promise
 }
 
 type PouredRow = {
-  id: string; product_id: string | null; name: string | null; poured_grams: number | null;
+  id: string; product_id: string | null; name: string | null; poured_grams: number | null; pour_action_id: string | null; poured_at: string | null;
   stock_taken_grams: number | null; stock_owner_id: string | null; stock_product_id: string | null; image_url: string | null; stock_grams: number | null;
 };
 
@@ -168,17 +170,17 @@ async function pouredAt(db: D1Database, sit: { id: string; account_id: string },
   const { results } = await db.prepare(
     `SELECT m.id, m.product_id,
             COALESCE(NULLIF(trim(m.custom_name), ''), NULLIF(trim(p.given_name), ''), NULLIF(trim(p.product_name), '')) AS name,
-            m.poured_grams, m.stock_taken_grams, p.owner_user_id AS stock_owner_id, p.id AS stock_product_id, p.image_url, p.stock_grams
+            m.poured_grams, m.pour_action_id, m.poured_at, m.stock_taken_grams, p.owner_user_id AS stock_owner_id, p.id AS stock_product_id, p.image_url, p.stock_grams
      FROM event_tea_menu m
      LEFT JOIN products p ON p.id = m.product_id AND p.account_id = m.account_id
      WHERE m.account_id = ? AND m.event_id = ?
      ORDER BY m.brew_order ASC NULLS LAST, m.created_at ASC, m.id ASC`,
   ).bind(sit.account_id, sit.id).all<PouredRow>();
   return results.map(row => ({
-    id: row.id, product_id: row.product_id, name: row.name ?? '', grams: row.poured_grams,
+    id: row.id, pour_id: row.pour_action_id, product_id: row.product_id, name: row.name ?? '', grams: row.poured_grams,
     // The shelf held less than was poured: the host sees it, once, on the pour itself.
     short: row.poured_grams !== null && row.stock_taken_grams !== null && row.stock_taken_grams < row.poured_grams,
-    can_take_back: !(Number(row.stock_taken_grams ?? 0) > 0 && row.stock_product_id) || canMovePourStock(authority, row.stock_owner_id),
+    can_take_back: row.poured_at === null && (!(Number(row.stock_taken_grams ?? 0) > 0 && row.stock_product_id) || canMovePourStock(authority, row.stock_owner_id)),
     image_url: row.image_url, stock_grams: row.stock_grams,
   }));
 }
@@ -205,58 +207,26 @@ function readSit(db: D1Database, accountId: string, id: string) {
 }
 
 /** Make a sit for one day. Its day already here, it has happened; otherwise it waits for its day. */
-async function makeSit(db: D1Database, accountId: string, day: string, timezone: string, title?: string): Promise<SitRow> {
-  const id = crypto.randomUUID();
-  const name = title?.trim().slice(0, SIT_TITLE_MAX) || sitTitleFor(day);
+function insertSit(db: D1Database, id: string, accountId: string, day: string, timezone: string, name: string,
+  guard = { sql: '1', binds: [] as unknown[] },
+) {
   const start = sessionInstant(day, timezone);
   const begun = start !== null && start.at <= Date.now();
-  await db.prepare(
+  return db.prepare(
     `INSERT INTO events (
        id, account_id, title, slug, event_date, timezone, total_capacity, requires_approval,
        public_visibility, network_discovery, status, lifecycle_status, claim_window_minutes,
        event_format, gathering_type, recap_status, casual_sit, sit_link_code, created_at, updated_at
-     ) VALUES (?, ?, ?, ?, ?, ?, 12, 0, 'unlisted', 0, ?, ?, 60,
-       'private_tasting', 'private', 'draft', 1, ?, datetime('now'), datetime('now'))`,
+     ) SELECT ?, ?, ?, ?, ?, ?, 12, 0, 'unlisted', 0, ?, ?, 60,
+       'private_tasting', 'private', 'draft', 1, ?, datetime('now'), datetime('now') WHERE ${guard.sql}`,
   ).bind(id, accountId, name, tableSlug(name), day, timezone, begun ? 'closed' : 'active',
-    begun ? 'completed' : 'published', newSitCode()).run();
-  return (await readSit(db, accountId, id))!;
+    begun ? 'completed' : 'published', newSitCode(), ...guard.binds);
 }
 
-/** Take a pour's grams off the shelf: what was typed, or what is there when that is less. Returns what was taken. */
-export async function takeStock(
-  db: D1Database, host: { accountId: string; email?: string | null }, productId: string, grams: number, sitTitle: string,
-  options: { by?: string | null; sellsOut?: boolean } = {},
-): Promise<number> {
-  const note = `Poured at ${sitTitle}${options.by ? ` by ${options.by}` : ''}`.slice(0, 500);
-  // The read is advisory; the guarded statement decides, so two pours at once
-  // cannot take the same grams twice. A lost race reads again, once.
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    const shelf = await db.prepare('SELECT stock_grams FROM products WHERE id = ? AND account_id = ?')
-      .bind(productId, host.accountId).first<{ stock_grams: number | null }>();
-    const amount = Math.min(grams, Math.max(0, Number(shelf?.stock_grams ?? 0)));
-    if (!(amount > 0)) return 0;
-    const taken = await db.prepare(
-      `UPDATE products SET stock_grams = stock_grams - ?1 WHERE id = ?2 AND account_id = ?3 AND stock_grams >= ?1
-       RETURNING stock_grams, status`,
-    ).bind(amount, productId, host.accountId).first<{ stock_grams: number; status: string | null }>();
-    if (!taken) continue;
-    const after = Number(taken.stock_grams);
-    const statements = [
-      db.prepare(`UPDATE product_listings SET stock_grams = MAX(0, stock_grams - ?), updated_at = datetime('now') WHERE id = ? AND account_id = ?`)
-        .bind(amount, `list_${productId}`, host.accountId),
-      db.prepare(
-        `INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, movement_type, user_email, note, account_id)
-         VALUES (?, ?, ?, ?, 'gram', 'SAMPLE', 'sample_use', ?, ?, ?)`,
-      ).bind(crypto.randomUUID(), productId, -amount, after, host.email ?? null, note, host.accountId),
-    ];
-    if (options.sellsOut !== false && after === 0 && taken.status === 'Active') {
-      statements.push(db.prepare(`UPDATE products SET status = 'Sold Out', sold_out_at = datetime('now') WHERE id = ? AND account_id = ?`)
-        .bind(productId, host.accountId));
-    }
-    await db.batch(statements);
-    return amount;
-  }
-  return 0;
+async function makeSit(db: D1Database, accountId: string, day: string, timezone: string, title?: string): Promise<SitRow> {
+  const id = crypto.randomUUID();
+  await insertSit(db, id, accountId, day, timezone, title?.trim().slice(0, SIT_TITLE_MAX) || sitTitleFor(day)).run();
+  return (await readSit(db, accountId, id))!;
 }
 
 /** Every tea on one account's shelf, newest first, as the pour page draws it. `priced` false leaves the price out. */
@@ -287,31 +257,6 @@ export async function shelfTeas<E extends PourEnv>(
       price_per_gram: typeof price === 'number' && Number.isFinite(price) && price > 0 ? price : null,
     };
   });
-}
-
-/** The grams a pour took go back on the shelf it came from, with the listing, the ledger and the tea back on sale. */
-export async function returnStock(
-  db: D1Database, host: { accountId: string; email?: string | null }, productId: string | null, back: number,
-): Promise<void> {
-  if (!productId || !(back > 0)) return;
-  const returned = await db.prepare(
-    `UPDATE products SET stock_grams = COALESCE(stock_grams, 0) + ? WHERE id = ? AND account_id = ? RETURNING stock_grams, status`,
-  ).bind(back, productId, host.accountId).first<{ stock_grams: number; status: string | null }>();
-  if (!returned) return;
-  const statements = [
-    db.prepare(`UPDATE product_listings SET stock_grams = stock_grams + ?, updated_at = datetime('now') WHERE id = ? AND account_id = ?`)
-      .bind(back, `list_${productId}`, host.accountId),
-    db.prepare(
-      `INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, movement_type, user_email, note, account_id)
-       VALUES (?, ?, ?, ?, 'gram', 'MANUAL_ADJUST', 'return', ?, 'A pour taken back', ?)`,
-    ).bind(crypto.randomUUID(), productId, back, Number(returned.stock_grams), host.email ?? null, host.accountId),
-  ];
-  // A tea the pour sold out is on sale again, as a count that finds stock does.
-  if (returned.status === 'Sold Out') {
-    statements.push(db.prepare(`UPDATE products SET status = 'Active', sold_out_at = NULL WHERE id = ? AND account_id = ? AND status = 'Sold Out'`)
-      .bind(productId, host.accountId));
-  }
-  await db.batch(statements);
 }
 
 export function pourSitRoutes<E extends PourEnv>(deps: Deps<E>): [string, string, Handler<E>][] {
@@ -451,70 +396,105 @@ export function pourSitRoutes<E extends PourEnv>(deps: Deps<E>): [string, string
 
     const productId = typeof body?.product_id === 'string' && body.product_id ? body.product_id : null;
     const typed = typeof body?.name === 'string' ? body.name.trim() : '';
-    const authority = await readStockAuthority(env.DB, host);
-    let teaName = typed;
-    if (productId) {
-      const product = await env.DB.prepare(
-        `SELECT COALESCE(NULLIF(trim(given_name), ''), product_name) AS name, owner_user_id FROM products
-         WHERE id = ? AND account_id = ? AND type NOT IN ('Teaware', 'Misc') AND personal_offer_source_id IS NULL`,
-      ).bind(productId, host.accountId).first<{ name: string; owner_user_id: string | null }>();
-      if (!product) return refuse('That tea is not on this shelf.', 'pour_tea', 404);
-      if (grams !== null && !canMovePourStock(authority, product.owner_user_id)) return stockRefusal();
-      teaName = product.name;
-    }
-    if (!teaName || teaName.length > POUR_NAME_MAX) return refuse('Choose a tea, or type its name.', 'pour_tea');
+    const sitId = typeof body?.sit_id === 'string' && body.sit_id ? body.sit_id : null;
+    const day = typeof body?.date === 'string' ? body.date : '';
+    const zone = validZone(body?.timezone);
+    const findCasual = `FROM events e WHERE e.account_id = ? AND e.casual_sit = 1 AND e.event_date = ?
+                         AND e.lifecycle_status NOT IN ('cancelled', 'archived')`;
+    const db = env.DB;
+    const result = await runPourAction(db, request, { ...host, scope: 'admin' },
+      ['pour', sitId ?? [day, zone], productId, productId ? null : typed, grams], async commit => {
+        let teaName = typed;
+        let stock;
+        if (productId) {
+          const product = await db.prepare(
+            `SELECT COALESCE(NULLIF(trim(given_name), ''), product_name) AS name, owner_user_id FROM products
+             WHERE id = ? AND account_id = ? AND type NOT IN ('Teaware', 'Misc') AND personal_offer_source_id IS NULL`,
+          ).bind(productId, host.accountId).first<{ name: string; owner_user_id: string | null }>();
+          if (!product) return refuse('That tea is not on this shelf.', 'pour_tea', 404);
+          if (grams !== null) {
+            const authority = await readStockAuthority(db, host);
+            if (!canMovePourStock(authority, product.owner_user_id)) return stockRefusal();
+            stock = await readPourStock(db, host.accountId, productId);
+            if (!stock || stock.owner_user_id !== product.owner_user_id) return null;
+          }
+          teaName = product.name;
+        }
+        if (!teaName || teaName.length > POUR_NAME_MAX) return refuse('Choose a tea, or type its name.', 'pour_tea');
+        if (!sitId && (!DAY.test(day) || !zone)) return refuse('Say which day.', 'pour_day');
+        const sit = sitId
+          ? await readSit(db, host.accountId, sitId)
+          : await db.prepare(`SELECT ${SIT_COLUMNS} ${findCasual} ORDER BY e.created_at DESC LIMIT 1`)
+            .bind(host.accountId, day).first<SitRow>();
+        if ((sitId && !sit) || sit?.lifecycle_status === 'cancelled' || sit?.lifecycle_status === 'archived') return gone();
 
-    let sit: SitRow | null = null;
-    if (typeof body?.sit_id === 'string' && body.sit_id) {
-      sit = await readSit(env.DB, host.accountId, body.sit_id);
-      if (!sit || sit.lifecycle_status === 'cancelled' || sit.lifecycle_status === 'archived') return gone();
-    } else {
-      const zone = validZone(body?.timezone);
-      if (typeof body?.date !== 'string' || !DAY.test(body.date) || !zone) return refuse('Say which day.', 'pour_day');
-      sit = await env.DB.prepare(
-        `SELECT ${SIT_COLUMNS} FROM events e WHERE e.account_id = ? AND e.casual_sit = 1 AND e.event_date = ?
-           AND e.lifecycle_status NOT IN ('cancelled', 'archived') ORDER BY e.created_at DESC LIMIT 1`,
-      ).bind(host.accountId, body.date).first<SitRow>() ?? await makeSit(env.DB, host.accountId, body.date, zone);
-    }
-    sit = await settleSit(env.DB, sit);
-
-    const menuId = crypto.randomUUID();
-    await env.DB.prepare(
-      `INSERT INTO event_tea_menu (id, account_id, event_id, product_id, custom_name, brew_order, poured_grams)
-       SELECT ?, ?, ?, ?, ?, COALESCE(MAX(brew_order), 0) + 1, ? FROM event_tea_menu WHERE event_id = ? AND account_id = ?`,
-    ).bind(menuId, host.accountId, sit.id, productId, teaName, grams, sit.id, host.accountId).run();
-    if (productId && grams !== null) {
-      const taken = await takeStock(env.DB, host, productId, grams, sit.title);
-      await env.DB.prepare(`UPDATE event_tea_menu SET stock_taken_grams = ? WHERE id = ? AND account_id = ?`)
-        .bind(taken, menuId, host.accountId).run();
-    }
-    return reply({ poured: menuId, sit: await hostSit(deps, env, sit, authority) }, 201);
+        const eventId = sit?.id ?? crypto.randomUUID();
+        const title = sit?.title ?? sitTitleFor(day);
+        return commit({
+          eventId, menuId: crypto.randomUUID(),
+          conditions: [sit ? {
+            sql: "EXISTS (SELECT 1 FROM events WHERE id = ? AND account_id = ? AND lifecycle_status NOT IN ('cancelled', 'archived'))",
+            binds: [eventId, host.accountId],
+          } : { sql: `NOT EXISTS (SELECT 1 ${findCasual})`, binds: [host.accountId, day] }],
+          stock: stock && productId && grams !== null ? await preparePourStock(
+            db, { ...host, productId }, stock, { grams, note: `Poured at ${title}`, sellsOut: true }, pourStockGuard(host.userId),
+          ) : undefined,
+          statements: (action, guard, taken) => [
+            ...(!sit ? [insertSit(db, eventId, host.accountId, day, zone!, title, guard)] : []),
+            insertServing(db, action, guard, { productId, name: teaName, grams, taken }),
+          ],
+        });
+      });
+    if (result instanceof Response) return result;
+    await deps.stockChanged?.(request, env, result.stock_account_id);
+    const sit = await readSit(db, host.accountId, result.event_id);
+    if (!sit) return gone();
+    return reply({ poured: result.menu_id, sit: await hostSit(deps, env, await settleSit(db, sit), await readStockAuthority(db, host)) }, 201);
   };
 
-  // DELETE /api/admin/pour/:menuId: the wrong tea was tapped. The row goes and
-  // the grams it took go back on the shelf.
+  // DELETE /api/admin/pour/:menuId: the grams go back to the shelf they came from.
   const unpour: Handler<E> = async (request, env, { menuId }) => {
     const host = await deps.requireHost(request, env);
     if ('error' in host) return host.error;
-    const row = await env.DB.prepare(
-      `SELECT m.event_id, m.product_id, m.stock_taken_grams, p.id AS stock_product_id, p.owner_user_id
-         FROM event_tea_menu m LEFT JOIN products p ON p.id = m.product_id AND p.account_id = m.account_id
-        WHERE m.id = ? AND m.account_id = ?`,
-    ).bind(menuId, host.accountId).first<{
-      event_id: string; product_id: string | null; stock_taken_grams: number | null;
-      stock_product_id: string | null; owner_user_id: string | null;
-    }>();
-    if (!row) return gone();
-    const back = Number(row.stock_taken_grams ?? 0);
-    const authority = await readStockAuthority(env.DB, host);
-    if (row.stock_product_id && back > 0 && !canMovePourStock(authority, row.owner_user_id)) return stockRefusal();
-    const deleted = await env.DB.prepare(
-      `DELETE FROM event_tea_menu WHERE id = ? AND account_id = ? AND product_id IS ? AND stock_taken_grams IS ?`,
-    ).bind(menuId, host.accountId, row.product_id, row.stock_taken_grams).run();
-    if (!deleted.meta?.changes) return gone();
-    await returnStock(env.DB, host, row.stock_product_id, back);
-    const sit = await readSit(env.DB, host.accountId, row.event_id);
-    return reply({ sit: sit ? await hostSit(deps, env, sit, authority) : null });
+    const body = await request.json().catch(() => null) as { pour_id?: string | null } | null;
+    const expected = body?.pour_id;
+    const db = env.DB;
+    const result = await runPourAction(db, request, { ...host, scope: 'admin' }, ['undo', menuId, expected !== undefined, expected], async commit => {
+      const row = await db.prepare(
+        `SELECT event_id, product_id, poured_grams, stock_taken_grams, pour_action_id FROM event_tea_menu
+          WHERE id = ? AND account_id = ? AND poured_at IS NULL`,
+      ).bind(menuId, host.accountId).first<{
+        event_id: string; product_id: string | null; poured_grams: number | null; stock_taken_grams: number | null; pour_action_id: string | null;
+      }>();
+      if (!row) return gone();
+      if (expected !== undefined && expected !== row.pour_action_id) return pourConflict();
+      if (row.product_id && Number(row.poured_grams) > 0 && row.stock_taken_grams === null) {
+        return refuse('Check Stock before taking back this older pour. Its stock change was never confirmed.', 'pour_stock_unknown', 409);
+      }
+      const back = Number(row.stock_taken_grams ?? 0);
+      const product = row.product_id && back > 0 ? await readPourStock(db, host.accountId, row.product_id) : null;
+      if (back > 0 && !product) return stockRefusal();
+      if (product && !canMovePourStock(await readStockAuthority(db, host), product.owner_user_id)) return stockRefusal();
+      return commit({
+        eventId: row.event_id, menuId,
+        conditions: [{
+          sql: `EXISTS (SELECT 1 FROM event_tea_menu WHERE id = ? AND account_id = ? AND poured_at IS NULL
+                          AND product_id IS ? AND stock_taken_grams IS ? AND pour_action_id IS ?)`,
+          binds: [menuId, host.accountId, row.product_id, row.stock_taken_grams, row.pour_action_id],
+        }],
+        stock: product && row.product_id ? await preparePourStock(
+          db, { ...host, productId: row.product_id }, product, { back, originalId: row.pour_action_id, shop: true }, pourStockGuard(host.userId),
+        ) : undefined,
+        statements: (_action, guard) => [
+          db.prepare(`DELETE FROM event_tea_menu WHERE id = ? AND account_id = ? AND ${guard.sql}`)
+            .bind(menuId, host.accountId, ...guard.binds),
+        ],
+      });
+    });
+    if (result instanceof Response) return result;
+    await deps.stockChanged?.(request, env, result.stock_account_id);
+    const sit = await readSit(db, host.accountId, result.event_id);
+    return reply({ sit: sit ? await hostSit(deps, env, sit, await readStockAuthority(db, host)) : null });
   };
 
   const findByCode = (env: E, code: string) => SIT_CODE_FORMAT.test(code)
