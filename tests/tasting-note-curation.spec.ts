@@ -303,7 +303,11 @@ test('a guest excerpt requires approval and an independent public placement', as
 test('a failed private star rolls the pressed state back beside its section', async ({ page }) => {
   await setup(page, { failStar: true });
   await page.goto('/account/journal');
-  await page.locator('button.w-full.text-left').filter({ hasText: 'Spring Sencha' }).click();
+  // Open the card, not the tea: on a phone the tea's name fills the middle of the card and opens the tea's page.
+  const card = page.locator('button.w-full.text-left').filter({ hasText: 'Spring Sencha' });
+  await expect(card).toBeVisible();
+  const box = (await card.boundingBox())!;
+  await card.click({ position: { x: box.width - 6, y: box.height - 6 } });
   await page.getByRole('textbox', { name: 'Note for this tasting' }).fill('Long mineral finish');
   await page.getByRole('button', { name: 'Star this note for private review' }).click();
   await expect(page.getByRole('button', { name: 'Star this note for private review' })).toHaveAttribute('aria-pressed', 'false');
