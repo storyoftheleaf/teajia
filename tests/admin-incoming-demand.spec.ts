@@ -52,25 +52,3 @@ test('incoming shares remain fresh in Waiting, and Take it and Not now each take
   await rows.first().getByRole('button', { name: 'Not now' }).click();
   await expect(rows).toHaveCount(0);
 });
-
-for(const path of ['/admin/compass/v2?tab=library']) {
-  test(`incoming shares remain fresh and accept/decline invalidate the open inbox: ${path}`,async({page})=>{
-    const reads=await prepare(page);
-    await page.goto(path);
-    // The first paint waits on the admin and Curate chunks, which a cold dev
-    // server under a full parallel run can take well past 5s to serve: the
-    // same allowance openCompass gives its first look.
-    await expect(page.getByText('2 pending shares').filter({visible:true}).first()).toBeVisible({timeout:15_000});
-    const before=reads.length;
-    await page.clock.fastForward(61_000);
-    await expect.poll(()=>reads.length).toBeGreaterThan(before);
-    const beforeAccept=reads.length;
-    await page.getByRole('button',{name:'Accept',exact:true}).first().click();
-    await expect(page.getByText('1 pending share',{exact:true}).filter({visible:true}).first()).toBeVisible();
-    await expect.poll(()=>reads.length).toBeGreaterThan(beforeAccept);
-    const afterAccept=reads.length;
-    await page.getByRole('button',{name:'Decline',exact:true}).first().click();
-    await expect(page.getByText('1 pending share',{exact:true})).toHaveCount(0);
-    await expect.poll(()=>reads.length).toBeGreaterThan(afterAccept);
-  });
-}

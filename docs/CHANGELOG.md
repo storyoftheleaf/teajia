@@ -1,3 +1,7 @@
+## 2026-11-28: Curate version 2 is gone, and its old links land in Curate
+
+Everything version 2 did that the live Curate lacked now lives in Waiting, Settings and the tea's own page, so the second Curate at `/admin/compass/v2` is deleted (Adrian, 2026-11-28, yes to all). An old link still works: Today opens Waiting, Table opens Source, Teas and Vendors open the Library, Orders opens Buying, and a tea named in the link stays named.
+
 ## 2026-11-28: The Stock panel shows where the tea is
 
 A Stock tea's panel did not say what the tea still needed; only its Library page did. The panel now shows the same line of steps, worked out by the same rule, so the two can never disagree (Adrian, 2026-11-28, yes to all). A step done in the Library opens it; a step done on the panel says "Fill it in here". After a sample is recorded, the line also links to Waiting, under Samples to taste.

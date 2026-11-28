@@ -4829,7 +4829,7 @@ body.cart-panel-open .commerce-dock {
 }
 
 /* ── Curate v2 ─────────────────────────────────────────────────────────────
-   The second Curate (src/components/CurateV2, /admin/compass/v2), dressed as
+   Styles first made for the second Curate (deleted 2026-11-28), now used by the live Curate, dressed as
    the shop and Stock are: names in Cormorant, every figure and every small
    capital label in Lora (the site's `num` face), rows with room to breathe,
    and thin frames rather than filled pills or round blobs. Figures are lining
