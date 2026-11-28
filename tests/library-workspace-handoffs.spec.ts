@@ -77,7 +77,7 @@ test.describe('Library workspace handoffs', () => {
     const headerBox = await header.boundingBox();
     expect(headerBox!.height).toBeLessThanOrEqual(80);
     await expect(record(page).getByRole('textbox', { name: 'Add a note', exact: true })).toBeVisible();
-    await expect(record(page).getByTestId('tea-record-scroll').getByRole('button', { name: 'Taste', exact: true })).toBeVisible();
+    await expect(record(page).getByTestId('tea-record-scroll').getByLabel('Taste', { exact: true })).toBeVisible();
     await expect(record(page).getByTestId('tea-record-scroll').getByRole('region', { name: 'Inventory handoff' })).toHaveCount(1);
     await page.screenshot({ path: `/tmp/library-workspace-${info.project.name.includes('Mobile') ? 'phone393' : 'desktop'}-record-top.png`, fullPage: false, animations: 'disabled' });
     await record(page).getByRole('textbox', { name: 'Add a note', exact: true }).fill('The farmer picked this before the spring rain.');

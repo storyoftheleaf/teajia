@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/compassHarness';
 
-test('vendor people, contact channels, addresses and quote lines stay structured', async ({ page }, testInfo) => {
+test('vendor people, addresses and quote lines stay structured', async ({ page }, testInfo) => {
   await installCompassHarness(page, { compassEntries: [{ id: 'tea-1', vendor_id: 'vendor-1', name: 'LKY PE1', category: 'tea', type: 'Shou', status: 'noted', notes: '', photos: '[]', audio_clips: '[]', created_at: '2026-10-08', updated_at: '2026-10-08' }] });
   const legacy = [{ channel: 'email', handle: 'kate@example.com' }, { channel: 'email', handle: 'info@example.com', label: 'Office' }];
   let profile: any = { vendor_id: 'vendor-1', vendor_code: null, contact_people: [], addresses: [], contacts: legacy };
@@ -24,28 +24,21 @@ test('vendor people, contact channels, addresses and quote lines stay structured
   await page.goto('/admin/vendors/vendor-1');
   const vendor = page.getByTestId('curate-vendor-fields');
   await vendor.locator('summary').click();
-  await expect(vendor.getByLabel('Contact 1 value')).toHaveValue('kate@example.com');
-  await expect(vendor.getByLabel('Contact 2 value')).toHaveValue('info@example.com');
-  await vendor.getByLabel('Vendor code').fill('LKY');
+  // On the vendor page the card above edits the contacts and the vendor code,
+  // so this form holds people and addresses and never sends the contacts back.
+  await expect(vendor.getByLabel('Contact 1 value')).toHaveCount(0);
   await vendor.getByRole('button', { name: 'Add contact person', exact: true }).click();
   await vendor.getByLabel('Person 1 name').fill('Kate Ng');
   await vendor.getByLabel('Person 1 title').fill('Assistant Sales & Marketing Manager');
-  await vendor.getByRole('button', { name: 'Add contact channel', exact: true }).click();
-  await vendor.getByLabel('Contact 3 channel').selectOption('fax');
-  await vendor.getByLabel('Contact 3 value').fill('+852 1234 5678');
-  await vendor.getByLabel('Contact 3 person').selectOption({ label: 'Kate Ng' });
-  await vendor.getByRole('button', { name: 'Add contact channel', exact: true }).click();
-  await vendor.getByLabel('Contact 4 channel').selectOption('facebook');
-  await vendor.getByLabel('Contact 4 value').fill('facebook.com/lamkieyuen');
   await vendor.getByRole('button', { name: 'Add address', exact: true }).click();
   await vendor.getByLabel('Address 1 label').fill('Office');
   await vendor.getByLabel('Address 1 address').fill('Queen’s Road');
   await vendor.getByLabel('Address 1 city').fill('Hong Kong');
   await vendor.getByRole('button', { name: 'Save vendor details', exact: true }).click();
   await expect(vendor.getByRole('status')).toHaveText('Vendor details saved');
-  expect(vendorWrites[0]).toMatchObject({ vendor_code: 'LKY', contacts_mode: 'replace', contact_people: [{ name: 'Kate Ng', title: 'Assistant Sales & Marketing Manager' }], addresses: [{ label: 'Office', address: 'Queen’s Road', city: 'Hong Kong' }] });
-  expect(vendorWrites[0].contacts.slice(0, 2)).toEqual(legacy);
-  expect(vendorWrites[0].contacts[2]).toMatchObject({ channel: 'fax', handle: '+852 1234 5678', person_id: vendorWrites[0].contact_people[0].id });
+  expect(vendorWrites[0]).toMatchObject({ contact_people: [{ name: 'Kate Ng', title: 'Assistant Sales & Marketing Manager' }], addresses: [{ label: 'Office', address: 'Queen’s Road', city: 'Hong Kong' }] });
+  expect(vendorWrites[0]).not.toHaveProperty('contacts');
+  expect(vendorWrites[0]).not.toHaveProperty('vendor_code');
 
   const quotes = page.getByTestId('curate-quotes-panel');
   await quotes.locator('summary').first().click();
