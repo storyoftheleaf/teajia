@@ -62,6 +62,10 @@ export async function visitorKey(request: Request, viewerUserId: string | null, 
   return `a:${[...digest.slice(0, 8)].map(b => b.toString(16).padStart(2, '0')).join('')}`;
 }
 
+/** The shop's own people on an account (bind the account id), whose looks and saves are never the person's. */
+const SENDER_USERS_SQL = `SELECT user_id FROM account_members WHERE account_id = ? AND status = 'active' AND role IN ('owner', 'staff')
+     UNION SELECT id FROM users WHERE platform_role IN ('platform_owner', 'platform_admin')`;
+
 /**
  * Whether the person looking is the shop that sent the link: its owner or
  * staff, the platform's own people, or someone named as the sender.
@@ -382,8 +386,11 @@ export async function collectionSendRecord(env: Db & { APP_URL?: string }, accou
     env.DB.prepare(
       `SELECT s.user_id, s.created_at, COALESCE(NULLIF(TRIM(u.name), ''), u.email) AS name
          FROM saved_collections s LEFT JOIN users u ON u.id = s.user_id
-        WHERE s.collection_id = ? AND s.via_slug = ? ORDER BY s.created_at ASC`,
-    ).bind(pub.collection_id, pub.slug).all<Row>(),
+        WHERE s.collection_id = ? AND s.via_slug = ?
+          AND s.user_id IS NOT ?
+          AND s.user_id NOT IN (${SENDER_USERS_SQL})
+        ORDER BY s.created_at ASC`,
+    ).bind(pub.collection_id, pub.slug, pub.created_by_user_id ?? null, accountId).all<Row>(),
     signalsFor(env, { kind: 'collection', publicationId }),
     ordersFromLink(env, accountId, publicationId, String(pub.slug)),
   ]);
