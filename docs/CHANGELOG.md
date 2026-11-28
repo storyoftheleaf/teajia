@@ -1,3 +1,27 @@
+## 2026-11-28: Shares and imports wait in Waiting, and the number leaves the Library tab
+
+A tea another shop shared with you sat in its own block at the top of the Library, and the Library tab carried a count of them. An import with teas still to confirm sat under Source. Both are now groups in Waiting (Adrian, 2026-11-28, yes to all): "Shared with you", one line a share with "Take it" or "Not now", and "Imports to finish", one line an import saying how many teas are left to confirm, with Continue. The tab says only "Library". Shares and imports are not yet counted on Today or by `whats_waiting`.
+
+## 2026-11-28: One arrival sheet, and nothing approved unseen
+
+"Receive" on an order used to approve every tea on it without showing them, and Waiting's Review sent you to Source. Both now open one sheet (Adrian, 2026-11-28, yes to all) that shows each tea that came, with the supplier and what came ("Wang · 357 g"), and lets you approve or reject each on its own; a rejected arrival stays on record. The tea's own page opens the same sheet. Back closes it (`?arrival=` in the address). An order is marked received once none of its teas is left waiting. Part: `src/components/curate/ArrivalReview.tsx`. Slice 10 of the Curate and Waiting plan.
+
+## 2026-11-28: Waiting is one line a tea, with one action
+
+Waiting showed every tea as a full Library card. Each tea is now one line (Adrian, 2026-11-28, yes to all): its photo, its name, the supplier, its code and the one fact the step needs ("40 g sample", "Scored 8", "No cost yet"), and one action: Taste, Want or Reject, Add to Stock, Count, Add cost, Write it up. Want and Reject save in place with Undo. A tea you tap stays where it was and says its next step ("Next: Chosen, not in Stock yet"), so you can carry one tea along without hunting for it; the list re-sorts when you leave Waiting. On a computer the list is at most 720 wide. Parts: `src/components/curate/LibraryWaiting.tsx`, `WaitingRow.tsx`. Slice 9 of the Curate and Waiting plan.
+
+## 2026-11-28: Today shows Curate's Waiting, one line a group
+
+The Manage Today page kept its own list of teas with no cost or bag weight, a second rule beside Waiting's, linking only to Stock. It is gone. Under the orders, Today now shows "In Curate": one line for each Waiting group with something in it, its title and the first few names ("Samples to taste: Old Bush Shui Xian, 2019 Liu Bao and others"), with no counts. Each line opens Waiting scrolled to that group (`&group=` in the address). The lines come from `GET /api/attention`, read by the same rule as Waiting and your agent (`worker/src/needsYouRead.ts`), only for someone who manages Curate; if that read fails, Today says so once and the orders still show. Slice 8 of the Curate and Waiting plan.
+
+## 2026-11-28: Your agent hears the Curate half of what is waiting
+
+Asked what is waiting, an agent heard only orders and payments. `whats_waiting` now goes on, after the orders, with the teas in Waiting's own groups and order (for example "Samples to taste: ten teas"), what agents found, open to-dos and suppliers to reach, read from the shop's rows through the same rule the Library uses (`worker/src/needsYouRead.ts`, `shared/needsYou/`). `kind: "teas"` asks for the Curate half alone. A key with sales only, or someone who does not manage Curate, still hears orders only. Slice 7 of the Curate and Waiting plan.
+
+## 2026-11-28: The Google Drive line lives in Settings
+
+Connecting the shop's Google Drive, where every Curate photo is copied, was only possible from Curate version 2, and after Google the worker sent the owner back there. The line now sits in Settings under "Curate photos" (`src/components/curate/DriveLine.tsx`, moved out of `CurateV2/`), and Google returns there. When the link breaks, Waiting shows one row, "Google Drive needs connecting again", that opens Settings; otherwise Waiting says nothing about Drive. Slice 5 of the Curate and Waiting plan.
+
 ## 2026-11-28: What agents found, the to-dos and suppliers to reach are in Waiting
 
 Only Curate version 2 showed what an agent left. Waiting in the live Curate now holds three more groups (Adrian, 2026-11-28, yes to the plan): "Found for you", one row per find, whose Pick opens the find (`?find=` in the address, so Back closes it); "To do", where Done leaves the row in place with Undo (`POST /api/curate/todos/:id/undo`, new) and "+ A to-do" adds one; and "Suppliers to reach", every supplier with a tea still in the Library, not rejected, and no WeChat, WhatsApp or phone, each opening the supplier's page. Version 2 showed only the first three suppliers. If what agents left cannot be read, Waiting says so once and the tea groups still show. Parts: `src/components/curate/WaitingFromOthers.tsx`, `shared/needsYou/suppliersToReach.ts`. Slice 4 of the Curate and Waiting plan.

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ShippingRoutesSection } from '../components/settings/ShippingRoutesSection';
+import { DriveLine } from '../../components/curate/DriveLine';
 import { CheckCircle2, Circle, Copy, ExternalLink, Loader2, Save, AlertTriangle, ArrowRight, RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { api } from '../../lib/api';
@@ -372,6 +373,12 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
           </div>
         )}
       </form>
+
+      {/* Where Curate photos are copied (the Curate and Waiting plan, slice 5). */}
+      <section aria-labelledby="curate-photos-heading" className="mt-6 bg-tea-surface rounded-xl border border-tea-border p-5 space-y-3">
+        <h2 id="curate-photos-heading" className="label-caps text-tea-text-dim">Curate photos</h2>
+        <DriveLine />
+      </section>
 
       {/* How bought tea travels home (addresses, packing, rounding; no rates); saved row by row, outside the form above. */}
       <ShippingRoutesSection canEdit={canEdit} />

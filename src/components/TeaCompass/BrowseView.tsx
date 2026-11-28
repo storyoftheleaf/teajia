@@ -22,9 +22,9 @@ import { isUntriaged, entryDisplayTitle, entryIsSample, entryHasBeenTasted, entr
 import type { TeaCompassEntry, BrowseFilter, BrowseSort } from './types';
 import { LibraryFilterSheet } from './LibraryFilterSheet';
 import { libraryWaiting } from '../curate/libraryWaiting';
-import { StockOnlyWaitingRow } from '../curate/StockOnlyWaitingRow';
 import { useAgentLists } from '../curate/AgentInbox';
-import { WaitingAgentFailed, WaitingFinds, WaitingSuppliers, WaitingTodos } from '../curate/WaitingFromOthers';
+import { useDriveBroken } from '../curate/WaitingFromOthers';
+import { LibraryWaiting, type WaitingIntake } from '../curate/LibraryWaiting';
 import { suppliersToReach } from '../../../shared/needsYou/suppliersToReach';
 import { matchesShortCode, parseShortCode, teaShortCode } from '../../lib/shortCodes';
 import { useWisdomEntryIds } from '../curate/useWisdomEntryIds';
@@ -71,6 +71,8 @@ interface BrowseViewProps {
   selectedEntryId?: string | null;
   onAcquireEntry?: (id: string) => void;
   onOpenDetail?: (id: string) => void;
+  /** Shares and imports, shown in Waiting. */
+  waitingIntake?: WaitingIntake;
   /**
    * Desktop: when true, cards lay out as a responsive multi-column grid that
    * fills the full width instead of a single stacked column. Used in Library
@@ -138,7 +140,7 @@ const PhotoTile: React.FC<{
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCapture, externalSearchQuery, onSelectEntry, selectedEntryId, gridMode, onAcquireEntry, onOpenDetail, displayPreference }) => {
+export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCapture, externalSearchQuery, onSelectEntry, selectedEntryId, gridMode, onAcquireEntry, onOpenDetail, displayPreference, waitingIntake }) => {
   const { data: rates = [] } = useRates();
   const purchases = useLibraryPurchases();
   const { data: suppliers = [] } = useCustomers();
@@ -251,11 +253,13 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
   // What agents left (finds, to-dos) and suppliers with no way to reach
   // them, in the same Waiting (the Curate and Waiting plan, slice 4).
   const agentLists = useAgentLists();
+  const driveBroken = useDriveBroken();
   const reach = useMemo(() => suppliersToReach(suppliers, entries.map(entry => ({
     supplierId: entry.linkedCustomerId || entry.vendorId || null,
     rejected: libraryEntryRejected(entry) || entry.status === 'pass',
   }))), [suppliers, entries]);
-  const waitingOthers = agentLists.groups.length + agentLists.todos.length + reach.length;
+  const waitingOthers = agentLists.groups.length + agentLists.todos.length + reach.length + (driveBroken ? 1 : 0)
+    + (waitingIntake?.shares.length ?? 0) + (waitingIntake?.imports.length ?? 0);
   const rejectedEntries = useMemo(() => scopedEntries.filter(libraryEntryRejected), [scopedEntries]);
   const isChosen = React.useCallback((entry: TeaCompassEntry) => libraryEntryChosen(entry, purchases.stateFor({ entryId: entry.id, productId: entry.draftProductId, chosen: entry.decision === 'selected' }).status), [purchases]);
 
@@ -422,44 +426,16 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
       return <p className="py-8 text-center text-ui-12 text-tea-text-sec">{message}</p>;
     }
     if (!showRejected && browseFilter === 'waiting') {
-      // Under the step each tea needs, in the path's order, not by supplier.
-      const shown = new Set(result.map(entry => entry.id));
-      // What someone left and housekeeping are not found by a tea search.
-      const others = !searchQuery.trim() && !showTransferred;
-      const teaGroup = (group: (typeof waitingGroups)[number], index: number) => {
-        const list = sortEntries(group.entries.filter(entry => shown.has(entry.id)));
-        // Stock teas with no Library card have nothing for a search to
-        // match here, so they show only when nothing is being searched.
-        const stockOnly = searchQuery.trim() || showTransferred ? [] : group.stockOnly;
-        const total = list.length + stockOnly.length;
-        if (total === 0) return null;
-        return (
-          <section key={group.id} aria-label={group.title} className="library-supplier-group" data-tone={index % 2} data-testid={`library-waiting-${group.id}`}>
-            <div className="library-supplier-header">
-              <span className="library-supplier-heading">
-                <span className="library-supplier-name">{group.title}</span>
-                <span className="library-supplier-count">{total} {total === 1 ? 'tea' : 'teas'}</span>
-              </span>
-            </div>
-            <div className="library-supplier-content">
-              {list.length > 0 && renderEntries(list)}
-              {stockOnly.map(product => <StockOnlyWaitingRow key={product.id} product={product} />)}
-            </div>
-          </section>
-        );
-      };
-      return (
-        <div className="library-supplier-groups" data-testid="library-waiting">
-          {waitingOpen && result.length === 0 && waitingStockOnly === 0 && waitingOthers === 0 && !agentLists.failed && !agentLists.todosLoading
-            && <p className="py-8 text-center text-ui-12 text-tea-text-sec">Nothing is waiting on you.</p>}
-          {agentLists.failed && <WaitingAgentFailed onRetry={agentLists.retry} />}
-          {waitingGroups.filter(group => group.id === 'arrival').map(teaGroup)}
-          {others && <WaitingFinds groups={agentLists.groups} />}
-          {others && !agentLists.todosLoading && <WaitingTodos todos={agentLists.todos} onOpenTea={onOpenDetail ?? onSelectEntry} />}
-          {waitingGroups.filter(group => group.id !== 'arrival').map((group, index) => teaGroup(group, index + 1))}
-          {others && <WaitingSuppliers suppliers={reach} />}
-        </div>
-      );
+      // Under the step each tea needs, in the path's order, one line a tea.
+      return <LibraryWaiting groups={waitingGroups} entries={resolvedEntries} matches={new Set(result.map(entry => entry.id))}
+        searching={!!searchQuery.trim() || showTransferred} agentLists={agentLists} reach={reach} driveBroken={driveBroken}
+        waitingOthers={waitingOthers} intake={waitingIntake} sortEntries={sortEntries} onOpenTodoTea={onOpenDetail ?? onSelectEntry ?? onEditEntry}
+        contextFor={entry => {
+          const stockProductId = sharedStockRecordId(entry, inventoryProducts);
+          return { supplier: entry.vendorName, shortCode: teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber),
+            stockProductId, stockCost: stockProductId ? waitingProducts.find(product => product.id === stockProductId)?.costAmount ?? null : undefined };
+        }}
+        handlers={{ onOpen: entry => (onOpenDetail ?? onSelectEntry ?? onEditEntry)(entry.id), onTaste: setActiveTastingId }} />;
     }
     const groups = librarySupplierGroups(sortEntries(result));
     const supplierId = (group: (typeof groups)[number]) => group.entries[0].linkedCustomerId || group.entries[0].vendorId || null;
@@ -605,7 +581,9 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
     );
   }
 
-  if (entries.length === 0) {
+  // A shop with no Library cards yet still sees what waits on it (a share,
+  // an import, a Stock tea), so the empty page shows only when nothing does.
+  if (entries.length === 0 && waitingOthers === 0 && waitingStockOnly === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 animate-[fadeIn_0.4s_ease-out]">
         <div className="w-20 h-20 rounded-full bg-tea-gold/8 flex items-center justify-center mb-5 shadow-[0_0_30px_var(--tea-accent-sub)]">

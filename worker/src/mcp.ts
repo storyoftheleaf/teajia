@@ -48,6 +48,7 @@ import { pageActionsToolModule } from './mcpTools/pageActions';
 import { writingToolModule } from './mcpTools/writing';
 import { costCurrencyTools } from './mcpTools/costCurrency';
 import { curateIntakeTools, curateManagerAccess } from './mcpTools/curateIntake';
+import { readTeaNeeds, type TeaNeeds } from './needsYouRead';
 import { readCurateHoldings, MAX_CURATE_HOLDINGS_PAGE } from './curateHoldings';
 import { withD1ReadBudget, resolveD1Budget, settleD1Budget, classifyD1Failure } from './d1Budget';
 import { budgetRefusal } from './d1BudgetResponse';
@@ -4939,25 +4940,54 @@ async function gatherAttention(env: Env, accountId: string): Promise<AttentionRe
 // The headline. It answers "what needs me right now" in words, oldest first,
 // across all four kinds. Everything else in this round exists to act on one of
 // the lines it reads out.
-async function toolWhatsWaiting(env: Env, accountId: string, args: any) {
+/** The Curate half in words, one clause a group, in the list's own order
+ *  (Adrian, 2026-11-28: orders and payments first, then teas by group). */
+function teaNeedsWords(needs: TeaNeeds): string[] {
+  const teas = (n: number) => `${countWord(n)} tea${n === 1 ? '' : 's'}`;
+  return [
+    needs.finds ? `${countWord(needs.finds)} find${needs.finds === 1 ? '' : 's'} from your agent to pick from` : null,
+    needs.todos ? `${countWord(needs.todos)} to-do${needs.todos === 1 ? '' : 's'}` : null,
+    ...needs.groups.map(group => `${group.title.toLowerCase()}: ${teas(group.items.length)}${group.items.length <= 3 ? `, ${spokenList(group.items.map(item => item.name))}` : ''}`),
+    needs.suppliers.length ? `${countWord(needs.suppliers.length)} supplier${needs.suppliers.length === 1 ? '' : 's'} with no way to reach them` : null,
+  ].filter((line): line is string => !!line);
+}
+
+async function toolWhatsWaiting(env: Env, auth: McpAuth, args: any) {
+  const accountId = auth.accountId;
   const limit = Math.min(Math.max(Number(args?.limit) || 8, 1), 40);
   const kindArg = args?.kind ? String(args.kind).trim().toLowerCase() : '';
   const wanted: AttentionKind | null =
     kindArg === 'request' || kindArg === 'unpriced' || kindArg === 'claim' || kindArg === 'unsent'
       ? kindArg
       : null;
+  // The tea half is Curate's, so it is read only for someone who manages
+  // Curate with a token that may read the shop's teas.
+  const teasWanted = !wanted && (kindArg === '' || kindArg === 'teas')
+    && hasMcpScope(auth, 'inventory:read') && await curateManagerAccess(env, auth);
+  const teaNeeds = teasWanted ? await readTeaNeeds(env, accountId) : null;
+  const teaLines = teaNeeds ? teaNeedsWords(teaNeeds) : [];
+  if (kindArg === 'teas' && !teasWanted) {
+    return { spoken: 'Curate\'s teas are read out only for someone who manages Curate, with a key that may read the shop\'s teas.', items: [], counts: null, total: 0, shown: 0 };
+  }
+  if (kindArg === 'teas') {
+    return {
+      spoken: teaLines.length ? [`In Curate:`, ...teaLines.map((line, index) => `${index + 1}. ${startSentence(line)}.`)].join('\n') : 'Nothing in Curate is waiting on you.',
+      items: [], counts: null, total: 0, shown: 0, teas: teaNeeds,
+    };
+  }
 
   const { items: all, counts } = await gatherAttention(env, accountId);
   const filtered = wanted ? all.filter(item => item.kind === wanted) : all;
   const shown = filtered.slice(0, limit);
   const total = filtered.length;
 
+  const curateTail = teaLines.length ? ['In Curate:', ...teaLines.map((line, index) => `${index + 1}. ${startSentence(line)}.`)] : [];
   if (total === 0) {
     return {
       spoken: wanted
         ? `Nothing of that kind is waiting on you.`
-        : `Nothing is waiting on you right now. No unanswered order requests, no unpriced orders, no reported payments and nothing paid waiting to be sent.`,
-      items: [], counts, total: 0, shown: 0,
+        : [`No orders or payments are waiting on you: no unanswered order requests, no unpriced orders, no reported payments and nothing paid waiting to be sent.`, ...curateTail].join('\n'),
+      items: [], counts, total: 0, shown: 0, ...(teaNeeds ? { teas: teaNeeds } : {}),
     };
   }
 
@@ -4974,6 +5004,7 @@ async function toolWhatsWaiting(env: Env, accountId: string, args: any) {
     'Oldest first.',
     ...shown.map((item, index) => `${index + 1}. ${item.label}. ${item.meta ?? ''}`.trim()),
     total > shown.length ? startSentence(`${countWord(total - shown.length)} more after that.`) : '',
+    ...curateTail,
   ].filter(Boolean);
 
   return {
@@ -4982,6 +5013,7 @@ async function toolWhatsWaiting(env: Env, accountId: string, args: any) {
     counts,
     total,
     shown: shown.length,
+    ...(teaNeeds ? { teas: teaNeeds } : {}),
   };
 }
 
@@ -7157,12 +7189,12 @@ const TOOL_DEFS: ToolDefinition[] = [
   {
     name: 'whats_waiting',
     scope: 'sales:read',
-    description: 'What needs you right now, oldest first, in words: order requests nobody has answered, orders still unpriced, payments customers have reported and nobody has checked, and orders paid but not yet sent. Start here when asked "what needs me", "what is waiting" or "what should I do first".',
+    description: 'What needs you right now, in words. First the orders and payments, oldest first: order requests nobody has answered, orders still unpriced, payments customers have reported and nobody has checked, and orders paid but not yet sent. Then, for someone who manages Curate, the teas by group, as the Library\'s Waiting lists them: arrivals to approve, agent finds, to-dos, samples to taste, teas to decide, chosen teas not in Stock, Stock teas missing an amount, a cost or a write-up, and suppliers with no way to reach them. Two differences from the Library: a tea whose order is still being drafted on the phone reads as chosen and not in Stock, and the Tea Wisdom entry group is left out. Start here when asked "what needs me", "what is waiting" or "what should I do first".',
     inputSchema: {
       type: 'object',
       properties: {
         limit: { type: 'number', description: 'How many waiting items to read out (default 8, max 40). The counts always cover everything.', default: 8 },
-        kind: { type: 'string', description: 'Narrow to one kind: request, unpriced, claim or unsent. Omit for all four.' },
+        kind: { type: 'string', description: 'Narrow to one kind: request, unpriced, claim or unsent, or teas for the Curate half alone. Omit for everything.' },
       },
     },
   },
@@ -7612,7 +7644,7 @@ async function dispatchTool(env: Env, auth: McpAuth, name: string, args: any) {
     case 'intake_finalize': result = mcpContent(await toolIntakeFinalize(env, auth, args)); break;
     // Round three: the order process. These answer out loud, so their text
     // part is the sentence rather than the JSON.
-    case 'whats_waiting': result = mcpSpokenContent(await toolWhatsWaiting(env, auth.accountId, args)); break;
+    case 'whats_waiting': result = mcpSpokenContent(await toolWhatsWaiting(env, auth, args)); break;
     case 'list_order_requests': result = mcpSpokenContent(await toolListOrderRequests(env, auth.accountId, args)); break;
     case 'convert_order_request': result = mcpSpokenContent(await toolConvertOrderRequest(env, auth, args)); break;
     case 'list_payment_claims': result = mcpSpokenContent(await toolListPaymentClaims(env, auth.accountId, args)); break;

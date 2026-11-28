@@ -1,7 +1,8 @@
-import { useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
-import { Link } from 'react-router-dom';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { api, type CurateSuggestionGroup, type CurateTodo } from '../../lib/api';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { api, hasToken, type CurateSuggestionGroup, type CurateTodo } from '../../lib/api';
+import { DRIVE_KEY } from './DriveLine';
 import { useStepParam } from '../../hooks/useStepParam';
 import { TeaCard, TeaCardMeta, TeaCardTitle } from '../tea/TeaCard';
 import { Button } from '../shared/Button';
@@ -18,7 +19,7 @@ import type { SupplierReach } from '../../../shared/needsYou/suppliersToReach';
 
 function WaitingSection({ id, children, sectionRef }: { id: OtherGroupId; children: ReactNode; sectionRef?: Ref<HTMLElement> }) {
   return (
-    <section ref={sectionRef} aria-label={OTHER_GROUP_TITLES[id]} className="library-supplier-group" data-testid={`library-waiting-${id}`}>
+    <section ref={sectionRef} aria-label={OTHER_GROUP_TITLES[id]} className="library-supplier-group" data-waiting-group={id} data-testid={`library-waiting-${id}`}>
       <div className="library-supplier-header">
         <span className="library-supplier-heading">
           <span className="library-supplier-name">{OTHER_GROUP_TITLES[id]}</span>
@@ -27,6 +28,24 @@ function WaitingSection({ id, children, sectionRef }: { id: OtherGroupId; childr
       <div className="library-supplier-content">{children}</div>
     </section>
   );
+}
+
+/** `&group=<id>` in the address (Today and agents link there) brings that
+ *  group to the top once it is drawn. The Library is drawn twice, so it
+ *  scrolls the copy on screen. */
+export function WaitingScrollToGroup() {
+  const [params] = useSearchParams();
+  const group = params.get('group');
+  const scrolled = useRef<string | null>(null);
+  useEffect(() => {
+    if (!group || scrolled.current === group) return;
+    const target = Array.from(document.querySelectorAll<HTMLElement>('[data-waiting-group]'))
+      .find(element => element.dataset.waitingGroup === group && element.getClientRects().length > 0);
+    if (!target) return;
+    scrolled.current = group;
+    target.scrollIntoView({ block: 'start' });
+  });
+  return null;
 }
 
 /** What an agent left could not be read. Said once, above the tea groups,
@@ -133,6 +152,69 @@ export function WaitingSuppliers({ suppliers }: { suppliers: readonly SupplierRe
           title={<TeaCardTitle>{supplier.name}</TeaCardTitle>}
           meta={<TeaCardMeta primary="No WeChat, WhatsApp or phone yet" />}
           actions={<Link to={`/admin/vendors/${encodeURIComponent(supplier.id)}`} className="tap-target min-h-tap inline-flex items-center text-ui-12 text-tea-text">Add a way to reach them</Link>} />
+      ))}
+    </WaitingSection>
+  );
+}
+
+/** Whether the shop's Google Drive link is broken. Waiting shows only that;
+ *  the line itself lives in Settings (question 8). */
+export function useDriveBroken(): boolean {
+  const status = useQuery({ queryKey: DRIVE_KEY, queryFn: () => api.compass.driveStatus(), enabled: hasToken(), staleTime: 60_000 });
+  return !!status.data?.connected && !!status.data.needs_reconnect;
+}
+
+/** One row, only when the Drive link is broken. */
+export function WaitingDrive({ broken }: { broken: boolean }) {
+  if (!broken) return null;
+  return (
+    <WaitingSection id="drive">
+      <TeaCard testId="library-waiting-drive-row"
+        title={<TeaCardTitle>Curate photos are not being copied</TeaCardTitle>}
+        meta={<TeaCardMeta primary="Google no longer lets Teajia save to the shop's Drive" />}
+        actions={<Link to="/admin/account-settings#drive" className="tap-target min-h-tap inline-flex items-center text-ui-12 text-tea-text">Reconnect in Settings</Link>} />
+    </WaitingSection>
+  );
+}
+
+/** A tea another shop shared, not yet taken or turned down. */
+export interface WaitingShare { id: string; from: string; name: string; detail: string }
+
+/** Teas another shop shared with you (they were the Library tab's number). */
+export function WaitingShares({ shares, acting, onTake, onDecline }: {
+  shares: readonly WaitingShare[];
+  acting: string | null;
+  onTake: (id: string) => void;
+  onDecline: (id: string) => void;
+}) {
+  if (shares.length === 0) return null;
+  return (
+    <WaitingSection id="shared">
+      {shares.map(share => (
+        <TeaCard key={share.id} testId="library-waiting-share-row"
+          title={<TeaCardTitle>{share.name}</TeaCardTitle>}
+          meta={<TeaCardMeta primary={[`From ${share.from}`, share.detail].filter(Boolean).join(' · ')} />}
+          actions={<span className="flex flex-wrap items-center gap-2">
+            <Button variant="quiet" size="sm" type="button" className="tap-target" disabled={acting === share.id} onClick={() => onDecline(share.id)}>Not now</Button>
+            <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={acting === share.id} onClick={() => onTake(share.id)}>Take it</Button>
+          </span>} />
+      ))}
+    </WaitingSection>
+  );
+}
+
+/** An import still in review, with how many teas wait to be confirmed. */
+export interface WaitingImport { id: string; title: string; toConfirm: number }
+
+export function WaitingImports({ imports, onContinue }: { imports: readonly WaitingImport[]; onContinue: (id: string, trigger: HTMLButtonElement) => void }) {
+  if (imports.length === 0) return null;
+  return (
+    <WaitingSection id="imports">
+      {imports.map(item => (
+        <TeaCard key={item.id} testId="library-waiting-import-row"
+          title={<TeaCardTitle>{item.title}</TeaCardTitle>}
+          meta={<TeaCardMeta primary={item.toConfirm === 1 ? 'One tea to confirm' : `${item.toConfirm} teas to confirm`} />}
+          actions={<Button variant="secondary" size="sm" type="button" className="tap-target" onClick={event => onContinue(item.id, event.currentTarget)}>Continue</Button>} />
       ))}
     </WaitingSection>
   );

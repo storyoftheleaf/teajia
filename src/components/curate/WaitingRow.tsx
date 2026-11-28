@@ -1,0 +1,117 @@
+import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { CardImage } from '../shared/CardImage';
+import { TeaCard, TeaCardTitle } from '../tea/TeaCard';
+import { Button } from '../shared/Button';
+import { GROUP_TITLES, type WaitingGroupId } from '../../../shared/needsYou/kinds';
+import { sharedStockRecordHref } from '../../lib/sharedTeaRecord';
+import type { TeaCompassEntry } from '../TeaCompass/types';
+import { plainFailure } from './plainFailure';
+import { saveCompassEntry } from './saveCompassEntry';
+
+/** What a Waiting row knows besides the tea itself. */
+export interface WaitingRowContext {
+  supplier?: string;
+  shortCode?: string | null;
+  stockProductId?: string;
+  /** The Stock tea's cost, for the cost group's one fact. */
+  stockCost?: number | null;
+}
+
+export interface WaitingRowHandlers {
+  onOpen: (entry: TeaCompassEntry) => void;
+  onTaste: (entryId: string) => void;
+  /** Opens the arrival sheet for this tea. */
+  onReview?: (entryId: string) => void;
+}
+
+/** The one fact the step needs, on line 2 (the plan's table). */
+export function waitingFact(group: WaitingGroupId, entry: TeaCompassEntry, context: WaitingRowContext): string {
+  switch (group) {
+    case 'arrival': return 'An arrival waits for your yes';
+    case 'taste': return entry.sampleGrams ? `${entry.sampleGrams} g sample` : 'Sample in hand';
+    case 'decide': {
+      const score = entry.tasting?.quality ?? entry.tasting?.rating;
+      return score != null ? `Scored ${score}` : 'Tasted';
+    }
+    case 'stock': return entry.priceAmount != null && entry.pricePerUnitGrams
+      ? `${entry.priceCurrency} ${entry.priceAmount} for ${entry.pricePerUnitGrams} g` : 'Chosen';
+    case 'amount': return 'No amount counted yet';
+    case 'cost': return context.stockCost == null ? 'No cost yet' : 'Cost in, no bag weight';
+    default: return '';
+  }
+}
+
+const linkClass = 'tap-target min-h-tap inline-flex items-center text-ui-13 text-tea-text underline underline-offset-4';
+
+/** One tea in Waiting: its photo, its name, supplier, code and the one fact
+ *  the step needs, and the one action. After a tap the row stays where it
+ *  is and says the tea's new next step (`now`), so one tea can be carried
+ *  from sample to Stock without hunting for it. */
+export function WaitingRow({ entry, shown, now, context, handlers }: {
+  entry: TeaCompassEntry;
+  /** The group the row sits in. */
+  shown: WaitingGroupId;
+  /** The group the tea needs now; null when nothing more waits on it. */
+  now: WaitingGroupId | null;
+  context: WaitingRowContext;
+  handlers: WaitingRowHandlers;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<{ text: string; retry: () => void } | null>(null);
+  const [undo, setUndo] = useState<Partial<TeaCompassEntry> | null>(null);
+  const name = entry.givenName?.trim() || entry.name?.trim() || 'Unnamed tea';
+  const moved = now !== shown;
+  const rejected = entry.decision === 'passed_on' || entry.status === 'pass';
+
+  const save = (patch: Partial<TeaCompassEntry>, restore: Partial<TeaCompassEntry> | null, what: string) => {
+    const run = async () => {
+      setBusy(true); setFailure(null);
+      try { await saveCompassEntry(entry.id, patch); setUndo(restore); }
+      catch (error) { setFailure({ text: plainFailure(error, what), retry: () => void run() }); }
+      finally { setBusy(false); }
+    };
+    void run();
+  };
+
+  const step = now ?? shown;
+  const stockHref = context.stockProductId ? sharedStockRecordHref(context.stockProductId) : undefined;
+  let action: ReactNode = null;
+  if (undo) {
+    action = <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={busy}
+      onClick={() => save(undo, null, 'Undo')}>Undo</Button>;
+  } else if (!rejected && now) {
+    if (step === 'arrival' && handlers.onReview) action = <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => handlers.onReview!(entry.id)}>Review</Button>;
+    if (step === 'taste') action = <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => handlers.onTaste(entry.id)}>Taste</Button>;
+    if (step === 'decide') action = <span className="flex flex-wrap items-center gap-2">
+      <Button variant="quiet" size="sm" type="button" className="tap-target" disabled={busy}
+        onClick={() => save({ decision: 'passed_on' }, { decision: entry.decision ?? 'considering', status: entry.status }, 'Reject')}>Reject</Button>
+      <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={busy}
+        onClick={() => save({ decision: 'selected' }, { decision: entry.decision ?? 'considering' }, 'Want')}>Want</Button>
+    </span>;
+    if (step === 'stock') action = <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => handlers.onOpen(entry)}>Add to Stock</Button>;
+    if (step === 'amount' && stockHref) action = <Link to={stockHref} className={linkClass}>Count</Link>;
+    if (step === 'cost' && stockHref) action = <Link to={stockHref} className={linkClass}>Add cost</Link>;
+    if (step === 'writeup' && context.stockProductId) action = <Link to={`/admin/products/${encodeURIComponent(context.stockProductId)}/story`} className={linkClass}>Write it up</Link>;
+    if (step === 'entry' && stockHref) action = <Link to={stockHref} className={linkClass}>See</Link>;
+  }
+
+  const line2 = moved
+    ? rejected ? 'Rejected' : now ? `Next: ${GROUP_TITLES[now]}` : 'Nothing more waits on this tea'
+    : [context.supplier, context.shortCode, waitingFact(shown, entry, context)].filter(Boolean).join(' · ');
+  const photo = (entry.photos ?? []).find(Boolean);
+
+  return (
+    <TeaCard teaType={entry.type} testId="library-waiting-row" className="library-waiting-row"
+      title={<span className="flex min-w-0 flex-1 items-center gap-3">
+        <CardImage src={photo} alt="" teaType={entry.type} className="library-waiting-photo shrink-0 rounded" onClick={() => handlers.onOpen(entry)} />
+        <span className="min-w-0">
+          <TeaCardTitle as="h3"><button type="button" className="tap-target text-left" onClick={() => handlers.onOpen(entry)}>{name}</button></TeaCardTitle>
+          <span className="block text-ui-12 text-tea-text-sec" role={failure ? 'alert' : undefined}>{failure ? failure.text : line2}</span>
+        </span>
+      </span>}
+      actions={failure
+        ? <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={failure.retry}>Try again</Button>
+        : action} />
+  );
+}

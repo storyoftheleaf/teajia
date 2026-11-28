@@ -35,6 +35,7 @@ import { teaPath } from '../../../shared/needsYou/teaPath';
 import { recordRequested } from '../curate/recordOnOpen';
 import { StockFromQuote } from '../curate/StockFromQuote';
 import { LeafUsedAfterTasting } from '../curate/LeafUsedAfterTasting';
+import { useArrivalStep } from '../curate/ArrivalReview';
 import { TeaPathLine, type TeaPathActions } from '../curate/TeaPathLine';
 import { useWisdomWriteup, wisdomWriteupHint } from '../curate/useWisdomWriteup';
 import { useWisdomEntryIds } from '../curate/useWisdomEntryIds';
@@ -79,6 +80,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const allNotes = useNotesStore(s => s.notes);
   const purchases = useLibraryPurchases();
   const stockProducts = useProducts({ enabled: !previewEntry });
+  const arrival = useArrivalStep();
   const [tastingOpen, setTastingOpen] = useState(false);
   const [askLeafUsed, setAskLeafUsed] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -134,8 +136,9 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const wisdomEntry = wisdomEntryIds && stockProductId ? wisdomEntryIds.has(stockProductId) : undefined;
   const path = teaPath({ entry, purchaseStatus: purchase.status, arrivalWaiting, stock: stockProduct ?? null, wisdomEntry });
   const storyHref = stockProductId ? `/admin/products/${encodeURIComponent(stockProductId)}/story` : undefined;
+  // The one arrival sheet, opened over this page (the Curate and Waiting plan, slice 10).
   const pathActions: TeaPathActions = {
-    arrival: onAcquire ? { label: 'Review arrival', run: () => onAcquire(entry.id) } : undefined,
+    arrival: { label: 'Review arrival', run: () => arrival.open({ kind: 'tea', entryId: entry.id }) },
     taste: { label: 'Taste', run: () => setTastingOpen(true) },
     decide: { label: '', hint: 'Want or Reject, above' },
     stock: { label: '', hint: 'Add to Stock, below' },

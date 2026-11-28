@@ -7,7 +7,7 @@ import { requestRecordOnOpen } from '../curate/recordOnOpen';
 import { useToast } from '../../admin/components/Toast';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
-import { syncCompassEntries } from '../../lib/teaCompassSync';
+import { saveCompassEntry } from '../curate/saveCompassEntry';
 import { TEA_TYPES } from '../../wisdom';
 import { BottomSheet } from '../shared/BottomSheet';
 import { TeaCup } from '../TeaCupIcon';
@@ -75,7 +75,6 @@ export function getDateGroup(dateStr: string): string {
 
 export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, readOnly = false, tastingRecorded, onOpenTasting, onEdit, onSelect, onOpenDetail, isSelected, onAcquire, pricePreference = DEFAULT_LIBRARY_PRICE, rates, purchaseState, purchaseStatusUnknown, sampleBatch, onOpenSampleBatch, shortCode }) => {
   const { showToast } = useToast();
-  const updateEntry = useTeaCompassStore((state) => state.updateEntry);
   const [typeOpen, setTypeOpen] = useState(false);
   const [typeBusy, setTypeBusy] = useState(false);
   const [typeError, setTypeError] = useState('');
@@ -96,16 +95,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   const knownWeight = entry.pricePerUnitGrams != null && entry.pricePerUnitGrams > 0;
   const savePatch = async (patch: Partial<TeaCompassEntry>) => {
     if (readOnly) throw new Error('This preview is read-only.');
-    const before = useTeaCompassStore.getState();
-    const account = before.accountScopeId;
-    const revision = before.accountScopeRevision;
-    if (!account) throw new Error('Sign in to save changes.');
-    updateEntry(entry.id, patch);
-    await syncCompassEntries(account);
-    const current = useTeaCompassStore.getState();
-    if (current.accountScopeId !== account || current.accountScopeRevision !== revision || !current.getEntry(entry.id)?.synced) {
-      throw new Error('Change kept on this device; not yet synced. Retry.');
-    }
+    await saveCompassEntry(entry.id, patch);
   };
   const saveField = (field: LibraryInlineField) => async (value: string) => savePatch(libraryInlinePatch(useTeaCompassStore.getState().getEntry(entry.id) || entry, field, value));
   const rejected = entry.decision === 'passed_on' || entry.status === 'pass';
