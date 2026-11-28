@@ -3,6 +3,7 @@
 // a hosted table (the Launch 2 "Host a table" page, by request), and Journey
 // lists the old private sits beside the person's hosted tables. With the
 // Launch 3 switch off, Journey is exactly as before.
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from './fixtures';
 
 test.use({ viewport: { width: 390, height: 844 } });
@@ -46,6 +47,10 @@ async function mockApi(page: Page, hosting: Record<string, unknown>) {
     asked.push(`${request.method()} ${path}`);
     if (path === '/api/me/journey') return route.fulfill({ status: 403, json: { error: 'Account access denied' } });
     if (path === '/api/me/hosting') return route.fulfill({ json: hosting });
+    if (path === '/api/me/record') return route.fulfill({ json: {
+      kind: 'teajia-host-record', version: 1, made_at: '2026-11-28T00:00:00Z', host: { name: 'Bo' },
+      tables: [{ title: hostedTable.title, guests: [{ my_note: 'Likes it strong.' }] }],
+    } });
     if (path === '/api/me/tables' && request.method() === 'GET') return route.fulfill({ json: { tables: [hostedTable] } });
     if (path === '/api/me/private-sits') return route.fulfill({ json: { sits: [oldSit] } });
     if (path === `/api/me/private-sits/${oldSit.id}`) return route.fulfill({ json: oldSit });
@@ -69,6 +74,7 @@ test('while anyone may host, the sit door makes a table by request and Journey l
 
   const section = page.locator('section[aria-labelledby="member-sits-title"]');
   await expect(section.getByRole('heading', { name: 'Sits and tables' })).toBeVisible();
+  await expect(section.getByRole('button', { name: 'Download my record' })).toHaveCount(0);
   await expect(section.getByRole('button', { name: 'Start a sit' })).toHaveCount(0);
   const list = section.getByTestId('journey-sits-and-tables');
   const items = list.getByRole('listitem');
@@ -92,22 +98,36 @@ test('while anyone may host, the sit door makes a table by request and Journey l
   await section.getByRole('link', { name: 'Host a table' }).click();
   await expect(page).toHaveURL(/\/account\/host$/);
   await expect(page.getByRole('heading', { name: 'Host a table' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download my record' })).toHaveCount(1);
   await expect(page.getByRole('radio', { name: 'I say yes to each guest' })).toBeChecked();
   await expect(page.getByRole('radio', { name: 'Anyone with the link has a seat' })).toHaveCount(0);
   await noSidewaysScroll(page);
   expect(asked).not.toContain('POST /api/me/private-sits');
 });
 
-test('a stopped host sees their tables and old sits, and no door to make another', async ({ page }) => {
+test('a stopped host can download their record from Journey and cannot make a table', async ({ page }) => {
   await signedIn(page);
   await switches(page, { few: true, anyone: true });
-  await mockApi(page, { approved: false, account_id: 'bo-chest', doors: null, stopped: true });
+  await mockApi(page, { approved: false, account_id: 'bo-chest', doors: null, stopped: true, record_only: true });
   await page.goto(journey);
   const section = page.locator('section[aria-labelledby="member-sits-title"]');
   await expect(section.getByTestId('journey-sits-and-tables').getByRole('listitem')).toHaveCount(2);
   await expect(section.getByRole('link', { name: 'Host a table' })).toHaveCount(0);
   await expect(section.getByRole('button', { name: 'Start a sit' })).toHaveCount(0);
+  const downloadButton = section.getByRole('button', { name: 'Download my record' });
+  await expect(downloadButton).toHaveCount(1);
+  const pendingDownload = page.waitForEvent('download');
+  await downloadButton.click();
+  const download = await pendingDownload;
+  expect(download.suggestedFilename()).toBe('teajia-record-2026-11-28.json');
+  expect(JSON.parse(await readFile(await download.path(), 'utf8'))).toMatchObject({
+    kind: 'teajia-host-record', tables: [{ guests: [{ my_note: 'Likes it strong.' }] }],
+  });
   await noSidewaysScroll(page);
+
+  await page.goto('/account/host');
+  await expect(page.getByText(/New tables are paused/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download my record' })).toHaveCount(1);
 });
 
 test('with the Launch 3 switch off, Journey keeps the private sit door and lists sits only', async ({ page }) => {
