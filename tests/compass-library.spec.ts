@@ -726,3 +726,23 @@ test.describe('Library Waiting opens at a group named in the address', () => {
     await expect(page.getByTestId('library-waiting-taste').filter({ visible: true }).getByText('Sample 0', { exact: true })).not.toBeInViewport();
   });
 });
+
+test.describe('Library Waiting rows stay where they were tapped', () => {
+  test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
+  test('Want saves in place, the row says what is next, and Undo puts it back', async ({ page }) => {
+    await installCompassHarness(page, {
+      compassEntries: [{ id: 'tasted', name: 'Honey Orchid Dancong', category: 'tea', type: 'Oolong', status: 'noted', sample_state: 'received', tasting: JSON.stringify({ quality: 8 }), vendor_name: 'Li', created_at: '2026-11-19T00:00:00.000Z' }],
+    });
+    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    const decide = page.getByTestId('library-waiting-decide').filter({ visible: true });
+    const row = decide.getByTestId('library-waiting-row');
+    await expect(row).toContainText('Li · Scored 8', { timeout: 15_000 });
+    await row.getByRole('button', { name: 'Want' }).click();
+    await expect(row).toContainText('Next: Chosen, not in Stock yet');
+    await row.getByRole('button', { name: 'Undo' }).click();
+    await expect(row.getByRole('button', { name: 'Want' })).toBeVisible();
+    // One line a tea, never wider than the phone.
+    const width = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(width).toBeLessThanOrEqual(0);
+  });
+});

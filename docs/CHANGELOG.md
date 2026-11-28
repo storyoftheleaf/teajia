@@ -1,3 +1,7 @@
+## 2026-11-28: Waiting is one line a tea, with one action
+
+Waiting showed every tea as a full Library card. Each tea is now one line (Adrian, 2026-11-28, yes to all): its photo, its name, the supplier, its code and the one fact the step needs ("40 g sample", "Scored 8", "No cost yet"), and one action: Taste, Want or Reject, Add to Stock, Count, Add cost, Write it up. Want and Reject save in place with Undo. A tea you tap stays where it was and says its next step ("Next: Chosen, not in Stock yet"), so you can carry one tea along without hunting for it; the list re-sorts when you leave Waiting. On a computer the list is at most 720 wide. Parts: `src/components/curate/LibraryWaiting.tsx`, `WaitingRow.tsx`. Slice 9 of the Curate and Waiting plan.
+
 ## 2026-11-28: Today shows Curate's Waiting, one line a group
 
 The Manage Today page kept its own list of teas with no cost or bag weight, a second rule beside Waiting's, linking only to Stock. It is gone. Under the orders, Today now shows "In Curate": one line for each Waiting group with something in it, its title and the first few names ("Samples to taste: Old Bush Shui Xian, 2019 Liu Bao and others"), with no counts. Each line opens Waiting scrolled to that group (`&group=` in the address). The lines come from `GET /api/attention`, read by the same rule as Waiting and your agent (`worker/src/needsYouRead.ts`), only for someone who manages Curate; if that read fails, Today says so once and the orders still show. Slice 8 of the Curate and Waiting plan.
