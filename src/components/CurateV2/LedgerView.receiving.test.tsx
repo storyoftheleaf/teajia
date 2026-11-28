@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import { LedgerView } from './LedgerView';
-import { SHOP_ORDERS_KEY, shopOrderOf } from './shopOrders';
+import { SHOP_ORDERS_KEY, shopOrderOf } from '../curate/shopOrders';
 import type { PurchaseOrder } from '../../lib/api';
 import { LIBRARY_RECEIPTS_KEY } from '../../lib/libraryPurchaseState';
 
