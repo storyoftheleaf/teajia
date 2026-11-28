@@ -1,5 +1,5 @@
 
-import { invoicesWaiting } from './invoicesWaiting';
+import { invoicesTable } from './invoicesWaiting';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Sun, Moon, Loader2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -440,7 +440,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
       return {
         total: invoices.length,
         pending: invoices.filter(i => i.status === 'Pending').length,
-        waiting: invoicesWaiting(invoices),
+        table: invoicesTable(invoices),
       };
     },
   });
@@ -1010,7 +1010,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                 canReadAtlas={canReadAtlas}
                 membershipsCount={memberships.length}
                 pendingInvoiceCount={pendingCount}
-                waitingInvoices={invoiceCountsQuery.data?.waiting ?? null}
+                invoicesTable={invoiceCountsQuery.data?.table ?? null}
                 todayEventCount={todayEventCount}
                 inboundUnreadCount={inboundUnreadCount}
                 journalLastAt={tastingJournal[0]?.createdAt ?? null}

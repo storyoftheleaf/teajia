@@ -1,6 +1,9 @@
 ## 2026-11-28: Each tea space has a photograph, and a table is made in one
 
 The last two pieces of tea spaces step 2 (`todo/plans/tea-spaces.md`). On the host page each tea space takes one photograph, framed in the shared photo editor (`WayStepPhoto`, `freeShape`). It is kept as the space's own "picture of the tea space" in its way in (`saved_locations.venue_guide.space_image_url`, under `venue-guide/`), so it is private and signed for the host alone, never on the tea spaces page or any public answer. `POST` and `DELETE /api/me/your-table/:id/photo`, `setTeaSpacePhoto` in `worker/src/yourTablePlace.ts`. Making a table now asks which tea space it is in when the host has more than one, starting from the last table's, and the area follows the space; with one it is chosen, with none the table is made as before. `POST /api/me/tables` takes `place_id`, checked before the table is made. No migration. Guards: `worker/tests/tea-space-photo.test.ts`, `tests/your-table-place.spec.ts`.
+## 2026-11-28: One "needs you" rule, shared by the site and the worker
+
+Adrian said yes to every recommendation in the Curate and Waiting plan. As its slice 2, the rule that decides what waits on him (each tea once, under its next step) moved from `src/components/curate/teaPath.ts` to `shared/needsYou/`, with its own plain input shapes so the worker can read it too: `teaFacts.ts` (sampled, tasted), `teaPath.ts`, `kinds.ts` (group titles and order) and `needsYou.ts`. The Library reads it through `src/components/curate/libraryWaiting.ts`. Nothing on screen changes. Tests under `shared/` now run in `npm run test:src`; before, CI never ran them.
 
 ## 2026-11-28: Each tea's stock is split by where it is kept
 
@@ -9,6 +12,10 @@ Adrian: "Split stock based on where it is stored, but just have one number." A t
 ## 2026-11-28: The house line says Create
 
 Home's house line now reads "Honor the past. Live in the present. Create for the future.", Adrian's choice over Build.
+
+## 2026-11-28: A payment is confirmed in Your Table, where the invoice sits
+
+Adrian: "understand what the function is, and then figure out how to make it way better." The Invoices section of Your Table now leads with the sum still to come, then each waiting invoice by the person's name with its amount, age and whether the sent link was opened (read from the send records). A buyer's "I've sent payment" shows what they said they sent on the row with "Confirm received", which asks once ("Has $262.35 arrived?") before it counts. On the page a row opens in place, kept in the address as `/account?invoice=<id>`, with the same three parts Sales shows on an order: the pay link (send on WhatsApp, copy), what happened to the send, and the payments with Record payment; Edit invoice and the whole order are one tap from there. Money received in the last seven days shows as a quiet line under the list. Nothing is sent by the site. No new route: it reads `GET /api/invoices`, `GET /api/admin/sends` and the invoice's payments, and writes through the existing confirm and record routes. Where Your Table opens as the overlay, a row still goes to Sales. `NeedsAttention` had no other caller and is gone. The words ("Invoices", "still to come", "Confirm received", "Yes, received", "Whole order") are placeholders for Adrian to name. Files: `src/components/AccountPanel/InvoicesSection.tsx`, `InvoiceInPlace.tsx`, `invoicesWaiting.ts`, `LaunchpadView.tsx`, `index.tsx`, `primitives.tsx`.
 
 ## 2026-11-28: Invoices waiting for payment sit in Your Table
 
