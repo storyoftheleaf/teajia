@@ -1331,6 +1331,13 @@ export async function markTodoDone(env: ToolEnv, auth: Pick<ToolAuth, 'accountId
   return (r.meta?.changes ?? 0) > 0;
 }
 
+/** Undo a tick: the to-do is open again, as it was. */
+export async function markTodoOpen(env: ToolEnv, auth: Pick<ToolAuth, 'accountId'>, todoId: string): Promise<boolean> {
+  const r = await env.DB.prepare(`UPDATE curate_todos SET done_at = NULL WHERE id = ? AND account_id = ? AND done_at IS NOT NULL AND deleted_at IS NULL`)
+    .bind(todoId, auth.accountId).run();
+  return (r.meta?.changes ?? 0) > 0;
+}
+
 async function commitPick(env: ToolEnv, auth: ToolAuth, t: PickTicket) {
   const ids = [...t.pick, ...t.drop];
   const rows = await env.DB.prepare(

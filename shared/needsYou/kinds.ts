@@ -14,3 +14,13 @@ export const GROUP_TITLES: Record<WaitingGroupId, string> = {
 };
 
 export const GROUP_ORDER: readonly WaitingGroupId[] = ['arrival', 'taste', 'decide', 'stock', 'amount', 'cost', 'writeup', 'entry'];
+
+/** The groups that are not one tea's next step: what someone left, and
+ *  housekeeping. Arrivals stay first; these sit around the tea groups. */
+export type OtherGroupId = 'found' | 'todo' | 'reach';
+
+export const OTHER_GROUP_TITLES: Record<OtherGroupId, string> = {
+  found: 'Found for you',
+  todo: 'To do',
+  reach: 'Suppliers to reach',
+};

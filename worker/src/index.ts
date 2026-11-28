@@ -131,7 +131,7 @@ import { CURATOR_FALLBACK_MARKUP } from './markup'; import { mentionNeedles } fr
 import { costNeedsCurrency, createMissingCost, currencyStated, stampCostCurrencySource, canonicalizeCostCurrency, COST_CURRENCY_REQUIRED, COST_REQUIRED_ON_CREATE } from './costCurrency';
 import { nameProductColumns } from './productDefaults';
 import { validateCurateContextPair } from './curateContextValidation';
-import { addTodo, markTodoDone, openTodos, pickSuggestions, waitingSuggestions } from './mcpTools/curateIntake';
+import { addTodo, markTodoDone, markTodoOpen, openTodos, pickSuggestions, waitingSuggestions } from './mcpTools/curateIntake';
 import { decryptSecret, encryptSecret } from './secretSeal';
 import { fileSaid } from './curateSaidFiling';
 import { driveConsentUrl, driveSeal, driveStatus, forgetDrive, saveDriveConsent, savePhotosToDrive, savePhotosToDriveQuietly } from './curateDrive';
@@ -33712,6 +33712,12 @@ const handleCurateTodoDone: Handler = async (request, env, params) => {
   return (await markTodoDone(env, ctx, params.id)) ? json({ done: true }) : json({ error: 'Not found or already done' }, 404);
 };
 
+const handleCurateTodoUndo: Handler = async (request, env, params) => {
+  const ctx = await requireSourcing(request, env);
+  if ('error' in ctx) return ctx.error;
+  return (await markTodoOpen(env, ctx, params.id)) ? json({ done: false }) : json({ error: 'Not found or not done' }, 404);
+};
+
 /** What was said about a tea, split into parts for Adrian to tick. Writes nothing. */
 const handleFileSaid: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'catalog');
@@ -34622,6 +34628,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/curate/todos', handleListCurateTodos],
   ['POST', '/api/curate/todos', handleAddCurateTodo],
   ['POST', '/api/curate/todos/:id/done', handleCurateTodoDone],
+  ['POST', '/api/curate/todos/:id/undo', handleCurateTodoUndo],
   ['GET', '/api/inventory/receipts', handleListInventoryReceipts],
   ['POST', '/api/inventory/receipts', handleCreateInventoryReceipt],
   ['PUT', '/api/inventory/receipts/:id/state', handleUpdateInventoryReceiptState],

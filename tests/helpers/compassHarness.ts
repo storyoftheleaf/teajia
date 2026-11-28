@@ -299,6 +299,7 @@ export async function installCompassHarness(page: Page, options?: { sampleCart?:
       return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ added: true, todo_id: `todo-created-${counts.get(requestKey)}`, text: input.text ?? '' }) });
     }
     if (/^\/api\/curate\/todos\/[^/]+\/done$/.test(path) && route.request().method() === 'POST') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ done: true }) });
+    if (/^\/api\/curate\/todos\/[^/]+\/undo$/.test(path) && route.request().method() === 'POST') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ done: false }) });
     if (requestKey === 'POST /api/curate/said/file') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ parts: options?.saidParts ?? [] }) });
     if (requestKey === 'POST /api/curate/capture-photo' || requestKey === 'POST /api/upload-image') { uploads += 1; return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ url: `https://img.test/upload-${uploads}.jpg` }) }); }
     if (requestKey === 'POST /api/curate/drive/save') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ copied: 2, teas: 1 }) });

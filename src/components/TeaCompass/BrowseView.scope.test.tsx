@@ -13,8 +13,9 @@ vi.mock('./BrowseCard', () => ({ BrowseCard: ({ entry }: { entry: { name: string
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { createEmptyEntry } from './types';
 import { BrowseView } from './BrowseView';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 let show = '';
-const render = () => renderToStaticMarkup(<MemoryRouter initialEntries={[show ? `/admin/compass?tab=library&show=${show}` : '/admin/compass?tab=library']}><BrowseView onEditEntry={() => {}} onNewCapture={() => {}} onOpenDetail={() => {}} /></MemoryRouter>);
+const render = () => renderToStaticMarkup(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[show ? `/admin/compass?tab=library&show=${show}` : '/admin/compass?tab=library']}><BrowseView onEditEntry={() => {}} onNewCapture={() => {}} onOpenDetail={() => {}} /></MemoryRouter></QueryClientProvider>);
 
 beforeEach(() => { show = ''; fixture.state = { ...useTeaCompassStore.getState(), entries: [], browseLayout: 'list', hydrationStatus: 'ready' }; });
 describe('Library active record scope', () => {
