@@ -166,6 +166,7 @@ Never write `/signin?returnTo=...` by hand.
 | The Library's Waiting groups from the phone's teas, Stock and arrivals | `libraryWaiting()` | `src/components/curate/libraryWaiting.ts` |
 | One tea's path as a line of steps | `TeaPathLine` | `src/components/curate/TeaPathLine.tsx` |
 | The same path line on the Stock panel, for a Stock tea with a Library card | `StockPathLine` | `src/components/curate/StockPathLine.tsx` |
+| One tea's path worked out one way for the Library page and the Stock panel (same inputs to `teaPath()`) | `useTeaPath()` | `src/components/curate/useTeaPath.ts` |
 | What came, line by line, each approved or rejected on its own; the one arrival sheet for every door (`?arrival=tea:<id>` or `order:<id>`) | `ArrivalReview`, `useArrivalStep()` | `src/components/curate/ArrivalReview.tsx` |
 | The Library's Waiting tab: the groups in order, one line a tea, a tapped tea kept in place until Waiting is left | `LibraryWaiting` | `src/components/curate/LibraryWaiting.tsx` |
 | One tea in Waiting: photo, name, supplier, code, the step's one fact and its one action; after a tap it says the next step in place | `WaitingRow`, `waitingFact()` | `src/components/curate/WaitingRow.tsx` |

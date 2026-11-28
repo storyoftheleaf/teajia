@@ -31,14 +31,13 @@ import { CreateInventoryRecordAction } from './CreateInventoryRecordAction';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { useLibraryPurchases, purchaseStateLabel } from '../../lib/libraryPurchaseState';
 import { LibraryReceiptActions } from './LibraryReceiptActions';
-import { teaPath } from '../../../shared/needsYou/teaPath';
 import { recordRequested } from '../curate/recordOnOpen';
 import { StockFromQuote } from '../curate/StockFromQuote';
 import { LeafUsedAfterTasting } from '../curate/LeafUsedAfterTasting';
 import { useArrivalStep } from '../curate/ArrivalReview';
 import { TeaPathLine, type TeaPathActions } from '../curate/TeaPathLine';
 import { useWisdomWriteup, wisdomWriteupHint } from '../curate/useWisdomWriteup';
-import { useWisdomEntryIds } from '../curate/useWisdomEntryIds';
+import { useTeaPath } from '../curate/useTeaPath';
 import { TastingSession } from '../tasting/TastingSession';
 import { curateTastingUpdate } from '../../lib/curateTastingSave';
 import type { TastingData } from '../../types';
@@ -97,17 +96,17 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     given_name: entry?.givenName ?? null, chinese_name: entry?.chineseName ?? null,
     origin_region: entry?.originRegion ?? null, origin_country: entry?.originCountry ?? null, year: entry?.year ?? null,
   }, !!entry && entry.category === 'tea' && !previewEntry);
-  const wisdomEntryIds = useWisdomEntryIds(!!entry && entry.category === 'tea' && !previewEntry);
-  if (!entry) return null;
-  const stockProductId = sharedStockRecordId(entry, stockProducts.data || []);
+  const stockProductId = entry ? sharedStockRecordId(entry, stockProducts.data || []) : undefined;
   const stockProduct = stockProducts.data?.find(product => product.id === stockProductId);
+  const teaPathResult = useTeaPath(entry, stockProduct, !previewEntry);
+  if (!entry || !teaPathResult) return null;
+  const { path, purchase } = teaPathResult;
   const workingStock = stockProduct && (stockProduct.inventoryPurpose != null
     ? stockProduct.inventoryPurpose === 'working' : !stockProduct.isSample && !stockProduct.isPersonal);
   const countedWorkingStock = workingStock && (stockProduct.stockKnownAt != null
     || stockProduct.isPublic || stockProduct.shownInShop);
   const validPhotos = (entry.photos || []).filter(Boolean);
   const notes = allNotes.filter(note => !note.deleted && note.accountId === accountScopeId && (note.compassEntryId === entry.id || (!!entry.teaKey && note.teaKey === entry.teaKey)));
-  const purchase = purchases.stateFor({ entryId: entry.id, productId: stockProductId ?? entry.draftProductId, chosen: entry.decision === 'selected' });
   const purchaseLabel = purchase.status === 'chosen' ? '' : purchaseStateLabel(purchase);
   const matchingOrders = purchases.orders.filter(order => !['cancelled', 'received', 'draft'].includes(order.status)
     && order.items.some(item => item.compassEntryId === entry.id || (!!stockProductId && item.productId === stockProductId)));
@@ -132,9 +131,6 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       ? { label: stockProduct?.isPublic && stockProduct?.shownInShop ? 'View in Stock' : 'Review Shop listing', run: openStock }
       : purchaseHref ? { label: 'Open supplier order', run: () => navigate(purchaseHref) }
         : onAcquire && !purchases.isLoading && !purchases.isError ? { label: orderLabel, run: () => onAcquire(entry.id) } : null;
-  const arrivalWaiting = (purchases.receiptProposals ?? []).some(receipt => receipt.status === 'pending' && receipt.compass_entry_id === entry.id);
-  const wisdomEntry = wisdomEntryIds && stockProductId ? wisdomEntryIds.has(stockProductId) : undefined;
-  const path = teaPath({ entry, purchaseStatus: purchase.status, arrivalWaiting, stock: stockProduct ?? null, wisdomEntry });
   const storyHref = stockProductId ? `/admin/products/${encodeURIComponent(stockProductId)}/story` : undefined;
   // The one arrival sheet, opened over this page (the Curate and Waiting plan, slice 10).
   const pathActions: TeaPathActions = {
