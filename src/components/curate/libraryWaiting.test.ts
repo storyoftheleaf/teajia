@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { libraryWaiting, teaPath } from './teaPath';
+import { libraryWaiting } from './libraryWaiting';
+import { teaPath } from '../../../shared/needsYou/teaPath';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 import type { Product } from '../../admin/types';
 import type { CuratePurchaseReceipt } from '../../lib/api';
