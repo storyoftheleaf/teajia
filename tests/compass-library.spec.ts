@@ -654,3 +654,46 @@ test.describe('Library Waiting brings in Stock teas with no Library card', () =>
     await expect(page.getByText('Nothing is waiting on you.')).toHaveCount(0);
   });
 });
+
+test.describe('Library Waiting holds what agents left and suppliers to reach', () => {
+  const find = { batch_id: 'b-1', found_by: 'GrokBot', url: 'https://shop.example', vendor: 'Wang Laoshi', contact: null, note: null, found_at: '2026-11-27T00:00:00Z',
+    teas: [{ id: 's-1', name: 'Yiwu Gushu', category: 'tea', type: 'Puerh', year: 2019, price: null, note: null }, { id: 's-2', name: 'Bulang', category: 'tea', type: 'Puerh', year: null, price: null, note: null }] };
+  const todo = { id: 't-1', text: 'Ask Wang for the 2018', compass_entry_id: null, vendor_id: null, from_agent: 'Hermes', created_at: '2026-11-27T00:00:00Z', tea_name: null, vendor_name: null };
+  test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
+
+  test('a find opens from its row, a to-do ticks and undoes, and a supplier with no way to reach shows', async ({ page }) => {
+    await installCompassHarness(page, {
+      compassEntries: [{ id: 'chen-tea', name: 'Chen Oolong', category: 'tea', status: 'noted', vendor_id: 'vendor-chen', linked_customer_id: 'vendor-chen', vendor_name: 'Chen Family', created_at: '2026-11-20T00:00:00.000Z' }],
+      agentSuggestions: [find], todos: [todo],
+    });
+    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    const found = page.getByTestId('library-waiting-found').filter({ visible: true });
+    await expect(found).toContainText('GrokBot', { timeout: 15_000 });
+    await found.getByRole('button', { name: 'Pick' }).click();
+    await expect(page).toHaveURL(/find=b-1/);
+    await expect(page.getByTestId('agent-finds-sheet')).toBeVisible();
+    await page.goBack();
+    await expect(page.getByTestId('agent-finds-sheet')).toHaveCount(0);
+
+    const todos = page.getByTestId('library-waiting-todo-row').filter({ visible: true });
+    await expect(todos).toContainText('Ask Wang for the 2018');
+    await todos.getByRole('button', { name: 'Done: Ask Wang for the 2018' }).click();
+    await todos.getByRole('button', { name: 'Undo' }).click();
+    await expect(todos.getByRole('button', { name: 'Done: Ask Wang for the 2018' })).toBeVisible();
+
+    const reach = page.getByTestId('library-waiting-reach').filter({ visible: true });
+    await expect(reach).toContainText('Chen Family');
+    await expect(reach.getByRole('link', { name: 'Add a way to reach them' })).toHaveAttribute('href', '/admin/vendors/vendor-chen');
+  });
+
+  test('when what agents left cannot be read, Waiting says so and the tea groups still show', async ({ page }) => {
+    await installCompassHarness(page, {
+      compassEntries: [{ id: 'waiting-sample', name: 'Waiting Sample', category: 'tea', status: 'noted', sample_state: 'received', created_at: '2026-11-20T00:00:00.000Z' }],
+      failRequests: [{ match: 'GET /api/curate/todos', times: 10 }],
+    });
+    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    const waiting = page.getByTestId('library-waiting').filter({ visible: true });
+    await expect(waiting).toContainText('Waiting Sample', { timeout: 15_000 });
+    await expect(waiting.getByText('What your agent left could not be read', { exact: false })).toBeVisible({ timeout: 15_000 });
+  });
+});

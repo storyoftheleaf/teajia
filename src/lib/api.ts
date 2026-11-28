@@ -3264,6 +3264,9 @@ export const api = {
       authedFetch(`${API_URL}/api/curate/working-material`, { method: 'POST', body: JSON.stringify(body), retryTimeouts: false, timeoutMs: 120_000 }),
     todoDone: async (id: string) =>
       authedFetch(`${API_URL}/api/curate/todos/${id}/done`, { method: 'POST' }),
+    /** Undo a tick: the to-do is open again. */
+    todoUndo: async (id: string) =>
+      authedFetch(`${API_URL}/api/curate/todos/${id}/undo`, { method: 'POST' }),
     /** Share a capture card to known accounts and/or generate an invite link for external tasters */
     share: async (params: {
       entryId: string;
