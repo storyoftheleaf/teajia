@@ -13,22 +13,29 @@ test('a cold Tea Master product link loads the owning store and preserves its ad
     contentType: 'application/json',
     body: '[]',
   }));
+  const product = {
+    id: 'rayi-product',
+    product_name: 'Rayi Mountain Oolong',
+    given_name: 'Mountain Oolong',
+    type: 'Oolong',
+    status: 'Active',
+    is_public: 1,
+    shown_in_shop: 1,
+    stock_grams: 100,
+    retail_price_per_gram_usd: 0.4,
+    tasting_notes: [],
+    additional_images: [],
+  };
   await page.route('**/api/s/rayi-selection/products', route => route.fulfill({
     status: 200,
     contentType: 'application/json',
-    body: JSON.stringify([{
-      id: 'rayi-product',
-      product_name: 'Rayi Mountain Oolong',
-      given_name: 'Mountain Oolong',
-      type: 'Oolong',
-      status: 'Active',
-      is_public: 1,
-      shown_in_shop: 1,
-      stock_grams: 100,
-      retail_price_per_gram_usd: 0.4,
-      tasting_notes: [],
-      additional_images: [],
-    }]),
+    body: JSON.stringify([product]),
+  }));
+  // A product link reads its one record too (fetchStoreProduct), so it opens even with no stock.
+  await page.route('**/api/s/rayi-selection/products/rayi-product', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify(product),
   }));
 
   await page.goto('/shop/product/rayi-product?store=rayi-selection');

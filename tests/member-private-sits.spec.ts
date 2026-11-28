@@ -64,6 +64,12 @@ async function mockSits(page: Page, role: 'host' | 'guest') {
 }
 
 test('a person with no shop membership can start one private sit and open it again from Journey', async ({ page }) => {
+  // With hosted tables open, Journey's door is "Host a table" instead; a private
+  // sit starts from Journey only while that launch is off, as here.
+  await page.route(/\/src\/lib\/fewHosts\.ts(?:\?|$)/, route => route.fulfill({
+    contentType: 'application/javascript',
+    body: 'export const FEW_HOSTS_OPEN = false; export const fewHostsOpen = () => FEW_HOSTS_OPEN;',
+  }));
   await signedIn(page, 'host');
   const writes = await mockSits(page, 'host');
   await page.goto(journey);

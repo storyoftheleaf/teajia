@@ -41,7 +41,8 @@ async function openCard(page: Page, menu = teas) {
       return JSON.stringify(path);
     };
     const html = (await response.text()).replace(
-      '<script type="module" src="/src/index.tsx"></script>',
+      // Vite stamps the entry (?t=...) once a source file has changed under a running server.
+      /<script type="module" src="\/src\/index\.tsx(?:\?[^"]*)?"><\/script>/,
       `<script type="module">
         import React from ${dep('react')};
         import ReactDOM from ${dep('react-dom_client')};
