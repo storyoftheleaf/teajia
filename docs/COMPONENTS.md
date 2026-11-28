@@ -158,6 +158,14 @@ Never write `/signin?returnTo=...` by hand.
 | Rendered Markdown | `MarkdownView` | `src/components/shared/MarkdownView.tsx` |
 | Supplier facts in a sheet | `SupplierSheet` | `src/components/shared/SupplierSheet.tsx` |
 
+## What needs you
+
+| Need | Use | Lives in |
+|---|---|---|
+| What waits on the owner across the Library, each tea once under its next step (one rule for the site and the worker) | `needsYou()`, `teaPath()`, group titles and order in `kinds.ts` | `shared/needsYou/` |
+| The Library's Waiting groups from the phone's teas, Stock and arrivals | `libraryWaiting()` | `src/components/curate/libraryWaiting.ts` |
+| One tea's path as a line of steps | `TeaPathLine` | `src/components/curate/TeaPathLine.tsx` |
+
 ## Server side
 
 | Need | Use | Lives in |

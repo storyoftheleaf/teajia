@@ -1,6 +1,6 @@
 # Curate and Waiting: one list of what needs you, and Curate version 2 removed
 
-Planned 2026-11-28 from the code on `main` at `41b6693`. Slice 1 is built (PR 663); the rest waits on the questions in section 5. Nothing here is built without Adrian's yes where a slice says so.
+Planned 2026-11-28 from the code on `main` at `41b6693`. Adrian said yes to every recommendation in section 5 on 2026-11-28. Slice 1 is built (PR 663). Nothing here is built without Adrian's yes where a slice says so.
 
 ## For Adrian, in short
 
@@ -328,7 +328,7 @@ Every slice ships alone, behind `npm run preflight`, as a draft pull request wit
 | # | Slice | Files touched | The check that proves it | Adrian's yes? |
 |---|---|---|---|---|
 | 1 | **Done (PR 663).** Waiting says "Reading Stock…" while loading and offers Try again when the read fails; its dot waits for a full read; the five Library tabs are `?show=`. Moving the Waiting block into `LibraryWaiting.tsx` joins slice 9, so that file changes once | | `BrowseView.scope.test.tsx` and `compass-library.spec.ts` ("Library Waiting in the address") | |
-| 2 | **The rules move to `shared/needsYou/`** with their own input types. No change to what shows | `shared/needsYou/*` (new), `curate/teaPath.ts` (gone), its importers | The moved tests pass unchanged. `npm run lint:worker-types` shows no new error | No |
+| 2 | **Done.** The rules live in `shared/needsYou/` (`teaFacts`, `teaPath`, `kinds`, `needsYou`) with their own input shapes; the Library reads them through `curate/libraryWaiting.ts`. `shared/` tests now run in `test:src` | | `curate/libraryWaiting.test.ts` (the old tests, unchanged), `shared/needsYou/needsYou.test.ts` | |
 | 3 | **Stock teas with no Library card, and the bag weight.** They join the amount, cost and write-up groups. A cost with no bag weight stays in the cost group | `shared/needsYou/needsYou.ts`, `curate/useNeedsYou.ts` (new), `LibraryWaiting.tsx` | Unit cases: a Stock-only tea with no cost is listed once; a typed 0 cost is an answer and is not listed; teaware is never asked a weight | No |
 | 4 | **Agent finds, to-dos and suppliers to reach come into Waiting.** `AgentFindsSheet` opens from its row. To-dos tick and can be added | `shared/needsYou/*`, `useNeedsYou.ts`, `LibraryWaiting.tsx`, `curate/AgentInbox.tsx` | Sandbox: an agent suggests two teas, the row shows, Pick adds one as a sample and the row goes. A to-do ticks and undoes. Agent read fails: its line shows, the tea groups still show | **Yes: the three names [P1] [P4] [P5]** |
 | 5 | **The Drive line gets a home.** `DriveLine` moves to `curate/` and shows in Settings. A broken link is one row in Waiting. The worker returns there after Google | `curate/DriveLine.tsx`, the account settings view, `worker/src/index.ts` (two lines), `useNeedsYou.ts` | Worker test: a connect with no return path comes back to the new place. Sandbox: the line shows in Settings | **Yes: where it lives, and [P6]** |
@@ -342,7 +342,9 @@ Every slice ships alone, behind `npm run preflight`, as a draft pull request wit
 
 If slice 9 is not wanted, everything else still stands: the list is right, complete and shared, in the cards he knows.
 
-## 5. Questions only Adrian can answer
+## 5. Adrian's answers
+
+Adrian, 2026-11-28: "Let's go with all of your leans." Each question below is settled as its recommendation says. Slice 6 still waits for the `owner-approved` label, because it deletes files.
 
 1. **Delete Curate version 2 once agent finds, to-dos and the Drive line have a home in the live Curate?** Recommended: yes. Nothing else in it is in use.
 2. **The names for the new groups.** Placeholders: [P1] "Found for you", [P2] "Shared with you", [P3] "Imports to finish", [P4] "To do", [P5] "Suppliers to reach", [P6] "Google Drive needs connecting again". Recommended: these, unless you hear a better word.

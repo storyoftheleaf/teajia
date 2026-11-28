@@ -31,7 +31,7 @@ import { CreateInventoryRecordAction } from './CreateInventoryRecordAction';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { useLibraryPurchases, purchaseStateLabel } from '../../lib/libraryPurchaseState';
 import { LibraryReceiptActions } from './LibraryReceiptActions';
-import { teaPath } from '../curate/teaPath';
+import { teaPath } from '../../../shared/needsYou/teaPath';
 import { recordRequested } from '../curate/recordOnOpen';
 import { StockFromQuote } from '../curate/StockFromQuote';
 import { LeafUsedAfterTasting } from '../curate/LeafUsedAfterTasting';

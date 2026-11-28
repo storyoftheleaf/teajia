@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import type { TeaPath, TeaPathStepId } from './teaPath';
+import type { TeaPath, TeaPathStepId } from '../../../shared/needsYou/teaPath';
 
 export type TeaPathActions = Partial<Record<TeaPathStepId, { label: string; run?: () => void; to?: string; hint?: string }>>;
 

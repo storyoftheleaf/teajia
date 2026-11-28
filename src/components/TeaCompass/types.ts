@@ -216,18 +216,9 @@ export interface TeaCompassEntry {
   synced: boolean;
 }
 
-/** Durable sample identity. `isSample` is read only as a legacy fallback for
- * rows created before sample_state existed. */
-export function entryIsSample(entry: Pick<TeaCompassEntry, 'sampleState' | 'isSample'>): boolean {
-  return entry.sampleState != null || entry.isSample === true;
-}
-
-/** Shelf lifecycle is tasting evidence even when its notes have not been
- * published into the Curate taxonomy. */
-export function entryHasBeenTasted(entry: Pick<TeaCompassEntry, 'sampleState' | 'tasting'>): boolean {
-  return entry.sampleState === 'tasted' || Boolean(entry.tasting && Object.values(entry.tasting)
-    .some((value) => Array.isArray(value) ? value.length > 0 : value != null));
-}
+// The two tea facts every "needs you" rule reads live once, in shared/needsYou/.
+export { entryHasBeenTasted, entryIsSample } from '../../../shared/needsYou/teaFacts';
+import { entryHasBeenTasted, entryIsSample } from '../../../shared/needsYou/teaFacts';
 
 export function entryNeedsTasting(entry: Pick<TeaCompassEntry, 'sampleState' | 'isSample' | 'tasting' | 'status'>): boolean {
   return !entryHasBeenTasted(entry) && (entryIsSample(entry)
