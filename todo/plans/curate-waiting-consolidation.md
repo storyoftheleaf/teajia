@@ -288,7 +288,7 @@ Kept on purpose: the `.curate-v2-*` styles in `src/styles/card-utilities.css`. A
 
 | Old address | Lands on |
 |---|---|
-| `/admin/compass/v2` and `/admin/curate/v2` | `/admin/compass`, query kept |
+| `/admin/compass/v2` and `/admin/curate/v2`, no tab (version 2 opened on Today) | `/admin/compass?tab=library&show=waiting`, query kept |
 | `...?tab=today` | `/admin/compass?tab=library&show=waiting` |
 | `...?tab=table` | `/admin/compass?tab=sourcing` |
 | `...?tab=teas` | `/admin/compass?tab=library` |

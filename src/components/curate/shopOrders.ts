@@ -11,9 +11,6 @@
  *     pricePerUnit / priceIsPerGram / currency; the admin's order builder writes
  *     product_name / quantity_grams and no price), so a line is read for what it
  *     says and a price nobody wrote is left out, never read as nothing.
- *   - `mergeOrders` lays the shop's orders beside this device's own, one row per
- *     order: a local order the shop already recorded (it keeps the shop's id) is
- *     not shown twice.
  *   - `useShopOrders` is the read, once, with the states a screen has to say.
  *
  * A dollar total the shop could not work out is stored as NULL (migration
@@ -123,11 +120,6 @@ export function shopOrderOf(po: PurchaseOrder): ShopOrder {
   };
 }
 
-/** The words the shop's status is shown in. */
-export function shopStatusWords(status: string): string {
-  return ({ pending: 'pending', confirmed: 'confirmed', sent: 'sent', shipped: 'shipped', ordered: 'ordered', received: 'received', cancelled: 'cancelled' } as Record<string, string>)[status] ?? status;
-}
-
 /** The order as a ledger purchase, so the same arithmetic reads both. Confirmed: the shop only holds orders that were. */
 export function shopOrderAsTransaction(order: ShopOrder): LedgerTransaction {
   return {
@@ -161,42 +153,6 @@ export function shopOrderTotals(order: ShopOrder): ShopOrderTotals {
 
 /** Whether a shop order counts as money spent: not cancelled, and past the builder's "pending". */
 export const shopOrderIsSpend = (order: ShopOrder) => !['cancelled', 'pending'].includes(order.status);
-
-export type OrderRow =
-  | { kind: 'local'; tx: LedgerTransaction; at: number }
-  | { kind: 'shop'; order: ShopOrder; at: number };
-
-const time = (iso: string | undefined) => {
-  const t = iso ? new Date(iso).getTime() : NaN;
-  return Number.isFinite(t) ? t : 0;
-};
-
-/**
- * This device's orders and the shop's, one row per order, newest first. A local
- * order carries the id the shop gave it (`purchaseOrderId`), and that order is
- * ONE row: the local one, which can still be edited or sent.
- */
-export function mergeOrders(local: readonly LedgerTransaction[], shop: readonly ShopOrder[]): OrderRow[] {
-  const held = new Set(local.map((tx) => tx.purchaseOrderId).filter((id): id is string => !!id));
-  const rows: OrderRow[] = [
-    ...local.map((tx): OrderRow => ({ kind: 'local', tx, at: time(tx.updatedAt || tx.createdAt) })),
-    ...shop.filter((order) => !held.has(order.id)).map((order): OrderRow => ({ kind: 'shop', order, at: time(order.createdAt || order.updatedAt) })),
-  ];
-  return rows.sort((a, b) => b.at - a.at);
-}
-
-/** Whether an order belongs to a vendor: by the vendor's id, else by name in any case. */
-export function isVendorOrder(who: { counterpartyId?: string | null; counterpartyName?: string | null }, vendor: { id?: string; name: string }): boolean {
-  if (vendor.id && who.counterpartyId && who.counterpartyId === vendor.id) return true;
-  return (who.counterpartyName ?? '').trim().toLowerCase() === vendor.name.trim().toLowerCase();
-}
-
-/** A vendor's purchase orders, this device's and the shop's, one row per order, newest first. */
-export function vendorOrderRows(local: readonly LedgerTransaction[], shop: readonly ShopOrder[], vendor: { id?: string; name: string }): OrderRow[] {
-  const mine = local.filter((tx) => tx.direction === 'purchase' && isVendorOrder(tx, vendor));
-  const theirs = shop.filter((order) => isVendorOrder({ counterpartyId: order.vendorId, counterpartyName: order.vendorName }, vendor));
-  return mergeOrders(mine, theirs);
-}
 
 export const SHOP_ORDERS_KEY = ['curate', 'purchase-orders'] as const;
 
