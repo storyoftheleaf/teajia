@@ -269,6 +269,7 @@ import { workerReleaseResponse, type WorkerReleaseEnv } from './workerRelease';
 import { handleCurateWorkspace } from './curateWorkspaceRoutes';
 import { validateCompassQuoteLink } from './curateQuotes';
 import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutations';
+import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
 import { RouteRefusal, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
 import { serveCatalogTeaReading } from './catalogTeaReading';
 import { applyReviewedWordingFallback, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
@@ -6085,7 +6086,16 @@ const handleGetAttention: Handler = async (request, env) => {
   // Across the kinds, not within them. Whoever has waited longest is first,
   // whatever kind of waiting it is.
   items.sort((left, right) => left.waiting_since.localeCompare(right.waiting_since));
-  return json({ items: items.slice(0, ATTENTION_TOTAL_LIMIT), counts });
+  // The tea half is Curate's Waiting, read by the same rule, one line a group.
+  // Only for someone who manages Curate; a failed read says so and leaves the
+  // orders standing.
+  let teas: TeaNeedsRow[] | null = null;
+  let teasFailed = false;
+  if (await canManageCurate(env, accountId, ctx.userId)) {
+    try { teas = teaNeedsRows(await readTeaNeeds(env, accountId)); }
+    catch (error) { teasFailed = true; console.error('attention: tea needs read failed', error); }
+  }
+  return json({ items: items.slice(0, ATTENTION_TOTAL_LIMIT), counts, teas, ...(teasFailed ? { teas_failed: true } : {}) });
 };
 
 // ── Invoices ──

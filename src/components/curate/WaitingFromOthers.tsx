@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, hasToken, type CurateSuggestionGroup, type CurateTodo } from '../../lib/api';
 import { DRIVE_KEY } from './DriveLine';
@@ -19,7 +19,7 @@ import type { SupplierReach } from '../../../shared/needsYou/suppliersToReach';
 
 function WaitingSection({ id, children, sectionRef }: { id: OtherGroupId; children: ReactNode; sectionRef?: Ref<HTMLElement> }) {
   return (
-    <section ref={sectionRef} aria-label={OTHER_GROUP_TITLES[id]} className="library-supplier-group" data-testid={`library-waiting-${id}`}>
+    <section ref={sectionRef} aria-label={OTHER_GROUP_TITLES[id]} className="library-supplier-group" data-waiting-group={id} data-testid={`library-waiting-${id}`}>
       <div className="library-supplier-header">
         <span className="library-supplier-heading">
           <span className="library-supplier-name">{OTHER_GROUP_TITLES[id]}</span>
@@ -28,6 +28,24 @@ function WaitingSection({ id, children, sectionRef }: { id: OtherGroupId; childr
       <div className="library-supplier-content">{children}</div>
     </section>
   );
+}
+
+/** `&group=<id>` in the address (Today and agents link there) brings that
+ *  group to the top once it is drawn. The Library is drawn twice, so it
+ *  scrolls the copy on screen. */
+export function WaitingScrollToGroup() {
+  const [params] = useSearchParams();
+  const group = params.get('group');
+  const scrolled = useRef<string | null>(null);
+  useEffect(() => {
+    if (!group || scrolled.current === group) return;
+    const target = Array.from(document.querySelectorAll<HTMLElement>('[data-waiting-group]'))
+      .find(element => element.dataset.waitingGroup === group && element.getClientRects().length > 0);
+    if (!target) return;
+    scrolled.current = group;
+    target.scrollIntoView({ block: 'start' });
+  });
+  return null;
 }
 
 /** What an agent left could not be read. Said once, above the tea groups,

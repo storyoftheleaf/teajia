@@ -24,7 +24,7 @@ import { LibraryFilterSheet } from './LibraryFilterSheet';
 import { libraryWaiting } from '../curate/libraryWaiting';
 import { StockOnlyWaitingRow } from '../curate/StockOnlyWaitingRow';
 import { useAgentLists } from '../curate/AgentInbox';
-import { useDriveBroken, WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingSuppliers, WaitingTodos } from '../curate/WaitingFromOthers';
+import { useDriveBroken, WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingScrollToGroup, WaitingSuppliers, WaitingTodos } from '../curate/WaitingFromOthers';
 import { suppliersToReach } from '../../../shared/needsYou/suppliersToReach';
 import { matchesShortCode, parseShortCode, teaShortCode } from '../../lib/shortCodes';
 import { useWisdomEntryIds } from '../curate/useWisdomEntryIds';
@@ -435,7 +435,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
         const total = list.length + stockOnly.length;
         if (total === 0) return null;
         return (
-          <section key={group.id} aria-label={group.title} className="library-supplier-group" data-tone={index % 2} data-testid={`library-waiting-${group.id}`}>
+          <section key={group.id} aria-label={group.title} className="library-supplier-group" data-tone={index % 2} data-waiting-group={group.id} data-testid={`library-waiting-${group.id}`}>
             <div className="library-supplier-header">
               <span className="library-supplier-heading">
                 <span className="library-supplier-name">{group.title}</span>
@@ -451,6 +451,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
       };
       return (
         <div className="library-supplier-groups" data-testid="library-waiting">
+          <WaitingScrollToGroup />
           {waitingOpen && result.length === 0 && waitingStockOnly === 0 && waitingOthers === 0 && !agentLists.failed && !agentLists.todosLoading
             && <p className="py-8 text-center text-ui-12 text-tea-text-sec">Nothing is waiting on you.</p>}
           {agentLists.failed && <WaitingAgentFailed onRetry={agentLists.retry} />}

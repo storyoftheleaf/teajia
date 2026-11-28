@@ -1,3 +1,7 @@
+## 2026-11-28: Today shows Curate's Waiting, one line a group
+
+The Manage Today page kept its own list of teas with no cost or bag weight, a second rule beside Waiting's, linking only to Stock. It is gone. Under the orders, Today now shows "In Curate": one line for each Waiting group with something in it, its title and the first few names ("Samples to taste: Old Bush Shui Xian, 2019 Liu Bao and others"), with no counts. Each line opens Waiting scrolled to that group (`&group=` in the address). The lines come from `GET /api/attention`, read by the same rule as Waiting and your agent (`worker/src/needsYouRead.ts`), only for someone who manages Curate; if that read fails, Today says so once and the orders still show. Slice 8 of the Curate and Waiting plan.
+
 ## 2026-11-28: Your agent hears the Curate half of what is waiting
 
 Asked what is waiting, an agent heard only orders and payments. `whats_waiting` now goes on, after the orders, with the teas in Waiting's own groups and order (for example "Samples to taste: ten teas"), what agents found, open to-dos and suppliers to reach, read from the shop's rows through the same rule the Library uses (`worker/src/needsYouRead.ts`, `shared/needsYou/`). `kind: "teas"` asks for the Curate half alone. A key with sales only, or someone who does not manage Curate, still hears orders only. Slice 7 of the Curate and Waiting plan.

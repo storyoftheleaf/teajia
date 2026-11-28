@@ -1,6 +1,7 @@
 import { needsYou, stockOnlyTea, type NeedsYouGroup, type NeedsYouTea } from '../../shared/needsYou/needsYou';
 import { suppliersToReach, type SupplierReach } from '../../shared/needsYou/suppliersToReach';
 import type { StockFacts, TeaPurchaseStatus } from '../../shared/needsYou/teaPath';
+import { OTHER_GROUP_TITLES, type WaitingSummaryRow } from '../../shared/needsYou/kinds';
 
 // The tea half of "what needs you", read from the shop's own rows and put
 // through the same rule the Library's Waiting uses (shared/needsYou/). Two
@@ -125,4 +126,25 @@ export async function readTeaNeeds(env: { DB: D1Database }, accountId: string): 
     todos: Number(todoRows?.n ?? 0),
     suppliers: reach.map(({ id, name }) => ({ id, name })),
   };
+}
+
+/** One line on Today for one Waiting group. The order is Waiting's own:
+ *  arrivals, what agents left, the tea groups, then suppliers. */
+export type TeaNeedsRow = WaitingSummaryRow;
+
+const FIRST_NAMES = 3;
+
+export function teaNeedsRows(needs: TeaNeeds): TeaNeedsRow[] {
+  const row = (id: TeaNeedsRow['id'], title: string, names: string[]): TeaNeedsRow =>
+    ({ id, title, names: names.slice(0, FIRST_NAMES), more: names.length > FIRST_NAMES });
+  const tea = (group: NeedsYouGroup<NeedsYouTeaRow>) => row(group.id, group.title, group.items.map(item => item.name));
+  const arrival = needs.groups.filter(group => group.id === 'arrival').map(tea);
+  const rest = needs.groups.filter(group => group.id !== 'arrival').map(tea);
+  return [
+    ...arrival,
+    ...(needs.finds ? [row('found', OTHER_GROUP_TITLES.found, [])] : []),
+    ...(needs.todos ? [row('todo', OTHER_GROUP_TITLES.todo, [])] : []),
+    ...rest,
+    ...(needs.suppliers.length ? [row('reach', OTHER_GROUP_TITLES.reach, needs.suppliers.map(supplier => supplier.name))] : []),
+  ];
 }

@@ -711,3 +711,18 @@ test.describe('Library Waiting says when Google Drive needs connecting again', (
     await expect(drive.getByRole('link', { name: 'Reconnect in Settings' })).toHaveAttribute('href', '/admin/account-settings#drive');
   });
 });
+
+test.describe('Library Waiting opens at a group named in the address', () => {
+  test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
+  test('&group=reach brings Suppliers to reach into view below a long list of samples', async ({ page }) => {
+    const samples = Array.from({ length: 14 }, (_, i) => ({ id: `s-${i}`, name: `Sample ${i}`, category: 'tea', status: 'noted', sample_state: 'received', created_at: '2026-11-20T00:00:00.000Z' }));
+    await installCompassHarness(page, {
+      compassEntries: [...samples, { id: 'chen-tea', name: 'Chen Oolong', category: 'tea', status: 'noted', vendor_id: 'vendor-chen', linked_customer_id: 'vendor-chen', vendor_name: 'Chen Family', created_at: '2026-11-20T00:00:00.000Z' }],
+    });
+    await page.goto('/admin/compass?tab=library&show=waiting&group=reach', { waitUntil: 'domcontentloaded' });
+    const reach = page.getByTestId('library-waiting-reach').filter({ visible: true });
+    await expect(reach).toContainText('Chen Family', { timeout: 15_000 });
+    await expect(reach).toBeInViewport();
+    await expect(page.getByTestId('library-waiting-taste').filter({ visible: true }).getByText('Sample 0', { exact: true })).not.toBeInViewport();
+  });
+});

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import worker from '../src/index';
 import { mcpFetch } from '../src/mcp';
-import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
+import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
 /**
  * Your agent's "what's waiting" reads the same list as the Library's Waiting
@@ -87,5 +88,25 @@ describe('whats_waiting hears the teas', () => {
     expect(sales.spoken).not.toContain('In Curate');
     expect(sales.teas).toBeUndefined();
     expect((await ask(db, SALES_ONLY, { kind: 'teas' })).spoken).toContain('only for someone who manages Curate');
+  });
+
+  it('Today gets the same groups from /api/attention, one line a group, names and no counts; staff without Curate get none', async () => {
+    const db = await seed();
+    const today = async (user: string) => {
+      const token = await signedToken('secret', { sub: user, email: `${user}@test.dev`, name: user, active_account_id: ACCOUNT, platform_role: null });
+      const response = await worker.fetch(new Request('https://worker.test/api/attention', {
+        headers: { Authorization: `Bearer ${token}`, 'X-Teajia-Account': ACCOUNT },
+      }), { DB: asyncDb(db) as any, JWT_SECRET: 'secret', APP_URL: 'https://www.teajia.com' } as any);
+      expect(response.status).toBe(200);
+      return await response.json() as any;
+    };
+    const owner = await today(OWNER);
+    const taste = owner.teas.find((row: any) => row.id === 'taste');
+    expect(taste).toEqual({ id: 'taste', title: 'Samples to taste', names: ['Sample 1', 'Sample 2', 'Sample 3'], more: true });
+    expect(owner.teas.find((row: any) => row.id === 'cost')).toMatchObject({ names: ['Bulk Oolong'], more: false });
+    expect(JSON.stringify(owner.teas)).not.toContain('Rejected one');
+
+    seedIdentity(db, { userId: 'staff-w', accountId: ACCOUNT, role: 'staff', bundles: ['sell'] });
+    expect((await today('staff-w')).teas).toBeNull();
   });
 });
