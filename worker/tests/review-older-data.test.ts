@@ -203,7 +203,7 @@ describe.each([true, false])('old public records with switches open=%s', open =>
       const call = publicCalls(shop, open);
       const read = await call('/api/me/your-table', 'GET', undefined, true);
       expect(read.status).toBe(open ? 200 : 404);
-      if (open) expect((await read.json() as any).places[0]).toEqual({ id: 'legacy-place-1', name: 'Garden 01', area_hint: null, is_table: false, shown: false });
+      if (open) expect((await read.json() as any).places[0]).toEqual({ id: 'legacy-place-1', name: 'Garden 01', area_hint: null, is_table: false, shown: false, photo_url: null });
       const save = await call('/api/me/your-table', 'PUT', { place_id: 'legacy-place-1', area_hint: 'North district' }, true);
       expect(save.status).toBe(open ? 200 : 404);
       const record = shop.sqlite.prepare("SELECT address, area_hint, is_host_table FROM saved_locations WHERE id = 'legacy-place-1'").get();
