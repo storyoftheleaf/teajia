@@ -353,6 +353,12 @@ jobs:
     # 4 became 6 on 2026-10-31, measured: with every shard green but for one
     # screenshot path, shard 2 still took 32 of its 35 minutes and shard 4
     # was cut off at the cap. Six shards put each near 20.
+    #
+    # 6 became 8 on 2026-11-28, measured on the first main run after PR 682:
+    # the shards took 16, 21, 26, 29, 33 and 35+ minutes, and shard 6 (the
+    # phone run of the s to z specs, where the long Stock and Source studies
+    # sit) was cut off at the cap. --shard splits by test count in file
+    # order, so the long tail lands together; eight shards bring it near 25.
     runs-on: ubuntu-latest
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.event_name != 'schedule' && github.event_name != 'pull_request'
@@ -360,7 +366,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
@@ -378,8 +384,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Full browser suite (shard ${{ matrix.shard }}/6)
-        run: npx playwright test --project="Desktop Chrome" --project="Mobile Chrome" --shard=${{ matrix.shard }}/6 --reporter=list
+      - name: Full browser suite (shard ${{ matrix.shard }}/8)
+        run: npx playwright test --project="Desktop Chrome" --project="Mobile Chrome" --shard=${{ matrix.shard }}/8 --reporter=list
 
   e2e-changed-select:
     # Pull requests only: which browser specs this PR changed, against its
