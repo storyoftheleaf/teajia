@@ -146,7 +146,8 @@ test('a host offered the open door sees it as a third way, still saying yes to e
   await expect(ways.getByRole('radio', { name: 'Anyone with the link has a seat' })).toHaveCount(0);
   const open = ways.getByRole('radio', { name: 'People on Teajia can find it, and I say yes to each guest' });
   await expect(open).toBeVisible();
-  await expect(page.getByText(/listed|reach|invitation/i)).toHaveCount(0);
+  // The table form never names the host's reach; the assistant section below it uses "reach" in its own sense.
+  await expect(page.locator('form').filter({ has: ways }).getByText(/listed|reach|invitation/i)).toHaveCount(0);
 
   await page.locator('input[name="date"]').fill(new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10));
   await page.locator('input[name="time"]').fill('16:00');

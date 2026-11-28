@@ -42,6 +42,8 @@ test.describe('Library workspace handoffs', () => {
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
 
   test('opens More directly into the same editable record and saves description separately from notes', async ({ page }, info) => {
+    // One long walk through the record: three themes of the Library, every tab, and two saves.
+    test.slow();
     await openLibrary(page);
     // Per gram is a bare number in the display currency (libraryCardAmounts).
     await expect(row(page).locator('span:text-is("Per gram") + strong')).toHaveText('0.1');
@@ -77,7 +79,8 @@ test.describe('Library workspace handoffs', () => {
     const headerBox = await header.boundingBox();
     expect(headerBox!.height).toBeLessThanOrEqual(80);
     await expect(record(page).getByRole('textbox', { name: 'Add a note', exact: true })).toBeVisible();
-    await expect(record(page).getByTestId('tea-record-scroll').getByRole('button', { name: 'Taste', exact: true })).toBeVisible();
+    // Taste is on the record's own row and again on the tea's path; either opens the tasting.
+    await expect(record(page).getByTestId('tea-record-scroll').getByRole('button', { name: 'Taste', exact: true }).first()).toBeVisible();
     await expect(record(page).getByTestId('tea-record-scroll').getByRole('region', { name: 'Inventory handoff' })).toHaveCount(1);
     await page.screenshot({ path: `/tmp/library-workspace-${info.project.name.includes('Mobile') ? 'phone393' : 'desktop'}-record-top.png`, fullPage: false, animations: 'disabled' });
     await record(page).getByRole('textbox', { name: 'Add a note', exact: true }).fill('The farmer picked this before the spring rain.');

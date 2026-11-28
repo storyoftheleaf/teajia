@@ -61,7 +61,9 @@ test('opens the exact reviewed profile offer and keeps collection, hosting and B
   const sale = page.getByRole('region', { name: 'Teas for sale' });
   await expect(sale.getByText(/50 g available · USD\s25\.00/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open the collection Four teas I return to' })).toHaveAttribute('href', '/c/lin-collection');
-  await expect(page.getByRole('link', { name: /Hosting Spring tea sit/ })).toHaveAttribute('href', '/event/spring-sit');
+  const sessions = page.getByRole('region', { name: 'Sessions' });
+  await expect(sessions.getByText('Spring tea sit', { exact: true })).toBeVisible();
+  await expect(sessions.getByRole('link', { name: 'Ask for a seat' })).toHaveAttribute('href', '/event/spring-sit');
   await page.screenshot({ path: testInfo.outputPath('profile.png'), fullPage: true });
   const listing = sale.getByRole('link', { name: /Autumn oolong/ });
   await expect(listing).toHaveAttribute('href', `/u/${shelf}#offer-autumn-lot`);
@@ -242,7 +244,9 @@ test('an anonymous buyer orders the exact seller pack through the standard cart'
   const listing = page.getByRole('region', { name: 'Teas for sale' }).getByRole('link', { name: /Autumn oolong/ });
   const exactPath = `/shop/product/${offerId}?store=${store}`;
   await expect(listing).toHaveAttribute('href', exactPath);
-  await expect(listing).toContainText(/50 g · USD\s25\.37/);
+  // The listing is the shop's own card: whole currency units, rounded up as the cart charges them.
+  await expect(listing).toContainText(/50\s?g/);
+  await expect(listing).toContainText('$26');
   await page.screenshot({ path: testInfo.outputPath('seller-profile.png'), fullPage: true });
   await listing.click();
   await expect(page).toHaveURL(new RegExp(`\\?store=${store}$`));
