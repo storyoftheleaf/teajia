@@ -1,3 +1,7 @@
+## 2026-11-28: Your agent hears the Curate half of what is waiting
+
+Asked what is waiting, an agent heard only orders and payments. `whats_waiting` now goes on, after the orders, with the teas in Waiting's own groups and order (for example "Samples to taste: ten teas"), what agents found, open to-dos and suppliers to reach, read from the shop's rows through the same rule the Library uses (`worker/src/needsYouRead.ts`, `shared/needsYou/`). `kind: "teas"` asks for the Curate half alone. A key with sales only, or someone who does not manage Curate, still hears orders only. Slice 7 of the Curate and Waiting plan.
+
 ## 2026-11-28: The Google Drive line lives in Settings
 
 Connecting the shop's Google Drive, where every Curate photo is copied, was only possible from Curate version 2, and after Google the worker sent the owner back there. The line now sits in Settings under "Curate photos" (`src/components/curate/DriveLine.tsx`, moved out of `CurateV2/`), and Google returns there. When the link breaks, Waiting shows one row, "Google Drive needs connecting again", that opens Settings; otherwise Waiting says nothing about Drive. Slice 5 of the Curate and Waiting plan.
