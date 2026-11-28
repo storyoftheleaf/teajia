@@ -121,7 +121,7 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
                 </button>
 
                 {invoice.claimed && inPlace && !open && (
-                  <div className="flex flex-wrap items-center justify-end gap-2 pb-3 pl-5">
+                  <div className="flex flex-wrap items-center gap-2 pb-3 pl-5">
                     {asking && claim ? (
                       <>
                         <span className="mr-auto text-ui-13 text-tea-text">Has {formatUsd(claim.amount_usd)} arrived?</span>
@@ -129,9 +129,10 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
                         <Button onClick={() => onConfirm(invoice, claim)} loading={busyId === invoice.id} data-testid="table-invoice-received">Yes, received</Button>
                       </>
                     ) : (
+                      /* Left, while "Yes, received" sits right: a double tap cannot reach the yes. */
                       <Button variant="secondary" onClick={() => (claim ? onAsk(invoice.id) : onToggle(invoice))} data-testid="table-invoice-confirm">Confirm received</Button>
                     )}
-                    {error?.id === invoice.id && <p role="alert" className="basis-full text-right text-ui-12 text-tea-text-sec">{error.message}</p>}
+                    {error?.id === invoice.id && <p role="alert" className="basis-full text-ui-12 text-tea-text-sec">{error.message}</p>}
                   </div>
                 )}
 
