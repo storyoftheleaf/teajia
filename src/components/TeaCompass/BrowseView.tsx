@@ -411,20 +411,14 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
     if (!showRejected && browseFilter === 'waiting' && possessionError) {
       return <LoadFailed className="justify-center py-8" sentence="Stock could not be read, so Waiting can't say what needs you." onRetry={() => { setPossessionError(false); setPossessionLoading(true); setPossessionRetry(n => n + 1); }} />;
     }
-    const waitingShown = !showRejected && !showTransferred && browseFilter === 'waiting' && !searchQuery.trim() && (waitingStockOnly > 0 || waitingOthers > 0 || agentLists.failed);
-    if (result.length === 0 && !waitingShown) {
+    // The Waiting tab keeps one tree even when it empties, so a to-do just
+    // ticked keeps its row and Undo while the list refreshes behind it.
+    const waitingOpen = !showRejected && !showTransferred && browseFilter === 'waiting' && !searchQuery.trim();
+    if (result.length === 0 && !waitingOpen) {
       const message = showRejected ? 'No rejected teas match this view.' : browseFilter === 'selected' ? 'Nothing chosen yet.'
         : browseFilter === 'to_taste' ? 'No teas waiting to be tasted.'
         : browseFilter === 'waiting' ? 'Nothing is waiting on you.'
         : showTransferred ? 'No transferred records match this view.' : 'No active encounters match this view.';
-      if (!showRejected && browseFilter === 'waiting' && !searchQuery.trim() && !showTransferred) {
-        return (
-          <div>
-            <p className="py-8 text-center text-ui-12 text-tea-text-sec">{message}</p>
-            <WaitingTodos todos={[]} onOpenTea={onOpenDetail ?? onSelectEntry} />
-          </div>
-        );
-      }
       return <p className="py-8 text-center text-ui-12 text-tea-text-sec">{message}</p>;
     }
     if (!showRejected && browseFilter === 'waiting') {
@@ -456,6 +450,8 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
       };
       return (
         <div className="library-supplier-groups" data-testid="library-waiting">
+          {waitingOpen && result.length === 0 && waitingStockOnly === 0 && waitingOthers === 0 && !agentLists.failed && !agentLists.todosLoading
+            && <p className="py-8 text-center text-ui-12 text-tea-text-sec">Nothing is waiting on you.</p>}
           {agentLists.failed && <WaitingAgentFailed onRetry={agentLists.retry} />}
           {waitingGroups.filter(group => group.id === 'arrival').map(teaGroup)}
           {others && <WaitingFinds groups={agentLists.groups} />}
