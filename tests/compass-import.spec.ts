@@ -1656,3 +1656,29 @@ test.describe('analyzed inventory import review', () => {
     expect(controlFontSizes.filter(control => control.size < 16), `Mobile import controls below 16px: ${JSON.stringify(controlFontSizes)}`).toEqual([]);
   });
 });
+
+test.describe('Imports to finish wait in the Library', () => {
+  test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
+  test('an import still in review is a Waiting row whose Continue opens it', async ({ page }) => {
+    await installCompassHarness(page, { compassEntries: [{ id: 'just-noted', name: 'Just Noted', category: 'tea', status: 'noted', created_at: '2026-11-20T00:00:00.000Z' }] });
+    const savedImport = {
+      batch: { id: 'batch-w', title: 'Wang price list', review_state: 'reviewing', journey_id: null, visit_id: null, analysis_state: 'completed' },
+      sources: [{ id: 'source-w', batch_id: 'batch-w', kind: 'paste', pasted_text: 'Wang price list', r2_object_key: null, metadata: {} }],
+      groups: [{ id: 'group-w', batch_id: 'batch-w', position: 0, proposed_vendor_name: 'Wang', resolved_vendor_customer_id: 'vendor-w', resolved_vendor_name: 'Wang', confidence: 1, uncertainty: {}, review_state: 'accepted' }],
+      items: [{
+        id: 'item-w', batch_id: 'batch-w', source_id: 'source-w', position: 0, category: 'tea', name: 'Wang Dancong', english_name: null, raw_text: 'Wang Dancong',
+        parsed_data: { disposition: 'library_only', duplicateResolution: 'new' }, confidence: 0.5, uncertainty: { english_name: 'Confirm translation' }, review_state: 'pending', compass_entry_id: null,
+        reserved_compass_entry_id: 'compass-w', blocking_fields: ['english_name'], duplicate_resolution: 'new', vendor_group_id: 'group-w',
+        pack_weight: 500, weight_unit: 'g', pack_count: 1, price_amount: 380, currency: null, price_basis: 'line_total',
+      }],
+    };
+    await page.route('**/api/curate/imports?state=incomplete', route => route.fulfill({ json: { imports: [savedImport] } }));
+    await page.route('**/api/curate/imports/batch-w', route => route.fulfill({ json: savedImport }));
+    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    const row = page.getByTestId('library-waiting-import-row').filter({ visible: true });
+    await expect(row).toContainText('Wang price list', { timeout: 15_000 });
+    await expect(row).toContainText('One tea to confirm');
+    await row.getByRole('button', { name: 'Continue' }).click();
+    await expect(page.getByRole('dialog', { name: 'Import into Curate' })).toBeVisible();
+  });
+});

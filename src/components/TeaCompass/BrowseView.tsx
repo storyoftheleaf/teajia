@@ -24,7 +24,7 @@ import { LibraryFilterSheet } from './LibraryFilterSheet';
 import { libraryWaiting } from '../curate/libraryWaiting';
 import { useAgentLists } from '../curate/AgentInbox';
 import { useDriveBroken } from '../curate/WaitingFromOthers';
-import { LibraryWaiting } from '../curate/LibraryWaiting';
+import { LibraryWaiting, type WaitingIntake } from '../curate/LibraryWaiting';
 import { suppliersToReach } from '../../../shared/needsYou/suppliersToReach';
 import { matchesShortCode, parseShortCode, teaShortCode } from '../../lib/shortCodes';
 import { useWisdomEntryIds } from '../curate/useWisdomEntryIds';
@@ -71,6 +71,8 @@ interface BrowseViewProps {
   selectedEntryId?: string | null;
   onAcquireEntry?: (id: string) => void;
   onOpenDetail?: (id: string) => void;
+  /** Shares and imports, shown in Waiting. */
+  waitingIntake?: WaitingIntake;
   /**
    * Desktop: when true, cards lay out as a responsive multi-column grid that
    * fills the full width instead of a single stacked column. Used in Library
@@ -138,7 +140,7 @@ const PhotoTile: React.FC<{
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCapture, externalSearchQuery, onSelectEntry, selectedEntryId, gridMode, onAcquireEntry, onOpenDetail, displayPreference }) => {
+export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCapture, externalSearchQuery, onSelectEntry, selectedEntryId, gridMode, onAcquireEntry, onOpenDetail, displayPreference, waitingIntake }) => {
   const { data: rates = [] } = useRates();
   const purchases = useLibraryPurchases();
   const { data: suppliers = [] } = useCustomers();
@@ -256,7 +258,8 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
     supplierId: entry.linkedCustomerId || entry.vendorId || null,
     rejected: libraryEntryRejected(entry) || entry.status === 'pass',
   }))), [suppliers, entries]);
-  const waitingOthers = agentLists.groups.length + agentLists.todos.length + reach.length + (driveBroken ? 1 : 0);
+  const waitingOthers = agentLists.groups.length + agentLists.todos.length + reach.length + (driveBroken ? 1 : 0)
+    + (waitingIntake?.shares.length ?? 0) + (waitingIntake?.imports.length ?? 0);
   const rejectedEntries = useMemo(() => scopedEntries.filter(libraryEntryRejected), [scopedEntries]);
   const isChosen = React.useCallback((entry: TeaCompassEntry) => libraryEntryChosen(entry, purchases.stateFor({ entryId: entry.id, productId: entry.draftProductId, chosen: entry.decision === 'selected' }).status), [purchases]);
 
@@ -426,7 +429,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
       // Under the step each tea needs, in the path's order, one line a tea.
       return <LibraryWaiting groups={waitingGroups} entries={resolvedEntries} matches={new Set(result.map(entry => entry.id))}
         searching={!!searchQuery.trim() || showTransferred} agentLists={agentLists} reach={reach} driveBroken={driveBroken}
-        waitingOthers={waitingOthers} sortEntries={sortEntries} onOpenTodoTea={onOpenDetail ?? onSelectEntry ?? onEditEntry}
+        waitingOthers={waitingOthers} intake={waitingIntake} sortEntries={sortEntries} onOpenTodoTea={onOpenDetail ?? onSelectEntry ?? onEditEntry}
         contextFor={entry => {
           const stockProductId = sharedStockRecordId(entry, inventoryProducts);
           return { supplier: entry.vendorName, shortCode: teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber),
@@ -578,7 +581,9 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
     );
   }
 
-  if (entries.length === 0) {
+  // A shop with no Library cards yet still sees what waits on it (a share,
+  // an import, a Stock tea), so the empty page shows only when nothing does.
+  if (entries.length === 0 && waitingOthers === 0 && waitingStockOnly === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 animate-[fadeIn_0.4s_ease-out]">
         <div className="w-20 h-20 rounded-full bg-tea-gold/8 flex items-center justify-center mb-5 shadow-[0_0_30px_var(--tea-accent-sub)]">

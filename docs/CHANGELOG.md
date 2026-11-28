@@ -1,3 +1,7 @@
+## 2026-11-28: Shares and imports wait in Waiting, and the number leaves the Library tab
+
+A tea another shop shared with you sat in its own block at the top of the Library, and the Library tab carried a count of them. An import with teas still to confirm sat under Source. Both are now groups in Waiting (Adrian, 2026-11-28, yes to all): "Shared with you", one line a share with "Take it" or "Not now", and "Imports to finish", one line an import saying how many teas are left to confirm, with Continue. The tab says only "Library". Shares and imports are not yet counted on Today or by `whats_waiting`.
+
 ## 2026-11-28: One arrival sheet, and nothing approved unseen
 
 "Receive" on an order used to approve every tea on it without showing them, and Waiting's Review sent you to Source. Both now open one sheet (Adrian, 2026-11-28, yes to all) that shows each tea that came, with the supplier and what came ("Wang · 357 g"), and lets you approve or reject each on its own; a rejected arrival stays on record. The tea's own page opens the same sheet. Back closes it (`?arrival=` in the address). An order is marked received once none of its teas is left waiting. Part: `src/components/curate/ArrivalReview.tsx`. Slice 10 of the Curate and Waiting plan.

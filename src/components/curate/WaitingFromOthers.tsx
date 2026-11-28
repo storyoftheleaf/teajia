@@ -176,3 +176,46 @@ export function WaitingDrive({ broken }: { broken: boolean }) {
     </WaitingSection>
   );
 }
+
+/** A tea another shop shared, not yet taken or turned down. */
+export interface WaitingShare { id: string; from: string; name: string; detail: string }
+
+/** Teas another shop shared with you (they were the Library tab's number). */
+export function WaitingShares({ shares, acting, onTake, onDecline }: {
+  shares: readonly WaitingShare[];
+  acting: string | null;
+  onTake: (id: string) => void;
+  onDecline: (id: string) => void;
+}) {
+  if (shares.length === 0) return null;
+  return (
+    <WaitingSection id="shared">
+      {shares.map(share => (
+        <TeaCard key={share.id} testId="library-waiting-share-row"
+          title={<TeaCardTitle>{share.name}</TeaCardTitle>}
+          meta={<TeaCardMeta primary={[`From ${share.from}`, share.detail].filter(Boolean).join(' · ')} />}
+          actions={<span className="flex flex-wrap items-center gap-2">
+            <Button variant="quiet" size="sm" type="button" className="tap-target" disabled={acting === share.id} onClick={() => onDecline(share.id)}>Not now</Button>
+            <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={acting === share.id} onClick={() => onTake(share.id)}>Take it</Button>
+          </span>} />
+      ))}
+    </WaitingSection>
+  );
+}
+
+/** An import still in review, with how many teas wait to be confirmed. */
+export interface WaitingImport { id: string; title: string; toConfirm: number }
+
+export function WaitingImports({ imports, onContinue }: { imports: readonly WaitingImport[]; onContinue: (id: string, trigger: HTMLButtonElement) => void }) {
+  if (imports.length === 0) return null;
+  return (
+    <WaitingSection id="imports">
+      {imports.map(item => (
+        <TeaCard key={item.id} testId="library-waiting-import-row"
+          title={<TeaCardTitle>{item.title}</TeaCardTitle>}
+          meta={<TeaCardMeta primary={item.toConfirm === 1 ? 'One tea to confirm' : `${item.toConfirm} teas to confirm`} />}
+          actions={<Button variant="secondary" size="sm" type="button" className="tap-target" onClick={event => onContinue(item.id, event.currentTarget)}>Continue</Button>} />
+      ))}
+    </WaitingSection>
+  );
+}

@@ -6,13 +6,23 @@ import type { SupplierReach } from '../../../shared/needsYou/suppliersToReach';
 import type { WaitingGroup } from './libraryWaiting';
 import { StockOnlyWaitingRow } from './StockOnlyWaitingRow';
 import { WaitingRow, type WaitingRowContext, type WaitingRowHandlers } from './WaitingRow';
-import { WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingScrollToGroup, WaitingSuppliers, WaitingTodos } from './WaitingFromOthers';
+import { WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingImports, WaitingScrollToGroup, WaitingShares, WaitingSuppliers, WaitingTodos, type WaitingImport, type WaitingShare } from './WaitingFromOthers';
 import type { useAgentLists } from './AgentInbox';
 import { useArrivalStep } from './ArrivalReview';
 
 /** The Library's Waiting tab: one list of groups, each row one line with one
  *  action (the Curate and Waiting plan, slice 9). */
-export function LibraryWaiting({ groups, entries, matches, searching, agentLists, reach, driveBroken, waitingOthers, sortEntries, contextFor, handlers, onOpenTodoTea }: {
+/** Shares and imports, which the Curate page reads and acts on. */
+export interface WaitingIntake {
+  shares: readonly WaitingShare[];
+  actingShare: string | null;
+  onTakeShare: (id: string) => void;
+  onDeclineShare: (id: string) => void;
+  imports: readonly WaitingImport[];
+  onContinueImport: (id: string, trigger: HTMLButtonElement) => void;
+}
+
+export function LibraryWaiting({ groups, entries, matches, searching, agentLists, reach, driveBroken, waitingOthers, sortEntries, contextFor, handlers, onOpenTodoTea, intake }: {
   groups: readonly WaitingGroup[];
   /** Every Library card, so a row that has moved on can still be drawn. */
   entries: readonly TeaCompassEntry[];
@@ -28,6 +38,7 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   contextFor: (entry: TeaCompassEntry) => WaitingRowContext;
   handlers: WaitingRowHandlers;
   onOpenTodoTea: (id: string) => void;
+  intake?: WaitingIntake;
 }) {
   // A tea stays in the group it was in when it was tapped until Waiting is
   // left, so it does not jump away under the thumb.
@@ -79,6 +90,8 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
       {agentLists.failed && <WaitingAgentFailed onRetry={agentLists.retry} />}
       {ordered.filter(group => group.id === 'arrival').map(teaGroup)}
       {others && <WaitingFinds groups={agentLists.groups} />}
+      {others && intake && <WaitingShares shares={intake.shares} acting={intake.actingShare} onTake={intake.onTakeShare} onDecline={intake.onDeclineShare} />}
+      {others && intake && <WaitingImports imports={intake.imports} onContinue={intake.onContinueImport} />}
       {others && !agentLists.todosLoading && <WaitingTodos todos={agentLists.todos} onOpenTea={onOpenTodoTea} />}
       {ordered.filter(group => group.id !== 'arrival').map((group, index) => teaGroup(group, index + 1))}
       {others && <WaitingSuppliers suppliers={reach} />}
