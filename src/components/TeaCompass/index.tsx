@@ -1,4 +1,5 @@
 import { useReconcileReceivedSampleDrafts } from '../../lib/libraryPurchaseState';
+import { ArrivalReview } from '../curate/ArrivalReview';
 import { ArTranscriptHandoff } from './ArTranscriptHandoff';
 import { ArCreatePairing } from './ArTeaSources';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -736,6 +737,8 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
 
   return (
     <div className="flex flex-col relative h-full min-h-0 bg-tea-bg">
+      {/* One arrival sheet for a tea, from Waiting or the tea's own page (?arrival=tea:<id>). */}
+      <ArrivalReview accepts="tea" />
       {/* ── HEADER (single row prototype) ──
           [back] [Source ▾] [Tea/Teaware/Samples on sourcing] [share/sync]
 

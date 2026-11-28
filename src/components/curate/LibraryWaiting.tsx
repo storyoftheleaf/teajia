@@ -8,6 +8,7 @@ import { StockOnlyWaitingRow } from './StockOnlyWaitingRow';
 import { WaitingRow, type WaitingRowContext, type WaitingRowHandlers } from './WaitingRow';
 import { WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingScrollToGroup, WaitingSuppliers, WaitingTodos } from './WaitingFromOthers';
 import type { useAgentLists } from './AgentInbox';
+import { useArrivalStep } from './ArrivalReview';
 
 /** The Library's Waiting tab: one list of groups, each row one line with one
  *  action (the Curate and Waiting plan, slice 9). */
@@ -31,6 +32,8 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   // A tea stays in the group it was in when it was tapped until Waiting is
   // left, so it does not jump away under the thumb.
   const pins = useRef(new Map<string, WaitingGroupId>());
+  const arrival = useArrivalStep();
+  const rowHandlers: WaitingRowHandlers = { ...handlers, onReview: entryId => arrival.open({ kind: 'tea', entryId }) };
   const now = new Map<string, WaitingGroupId>();
   for (const group of groups) for (const entry of group.entries) now.set(entry.id, group.id);
   const pin = (entry: TeaCompassEntry) => { const group = now.get(entry.id); if (group && !pins.current.has(entry.id)) pins.current.set(entry.id, group); };
@@ -54,7 +57,7 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
         </div>
         <div className="library-supplier-content library-waiting-rows">
           {list.map(entry => <div key={entry.id} onClickCapture={() => pin(entry)}>
-            <WaitingRow entry={entry} shown={group.id} now={now.get(entry.id) ?? null} context={contextFor(entry)} handlers={handlers} />
+            <WaitingRow entry={entry} shown={group.id} now={now.get(entry.id) ?? null} context={contextFor(entry)} handlers={rowHandlers} />
           </div>)}
           {stockOnly.map((product: Product) => <StockOnlyWaitingRow key={product.id} product={product} />)}
         </div>

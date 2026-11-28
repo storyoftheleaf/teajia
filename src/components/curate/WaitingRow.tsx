@@ -21,7 +21,8 @@ export interface WaitingRowContext {
 export interface WaitingRowHandlers {
   onOpen: (entry: TeaCompassEntry) => void;
   onTaste: (entryId: string) => void;
-  onAcquire?: (entryId: string) => void;
+  /** Opens the arrival sheet for this tea. */
+  onReview?: (entryId: string) => void;
 }
 
 /** The one fact the step needs, on line 2 (the plan's table). */
@@ -80,7 +81,7 @@ export function WaitingRow({ entry, shown, now, context, handlers }: {
     action = <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={busy}
       onClick={() => save(undo, null, 'Undo')}>Undo</Button>;
   } else if (!rejected && now) {
-    if (step === 'arrival' && handlers.onAcquire) action = <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => handlers.onAcquire!(entry.id)}>Review</Button>;
+    if (step === 'arrival' && handlers.onReview) action = <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => handlers.onReview!(entry.id)}>Review</Button>;
     if (step === 'taste') action = <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => handlers.onTaste(entry.id)}>Taste</Button>;
     if (step === 'decide') action = <span className="flex flex-wrap items-center gap-2">
       <Button variant="quiet" size="sm" type="button" className="tap-target" disabled={busy}

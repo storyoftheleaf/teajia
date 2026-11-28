@@ -746,3 +746,26 @@ test.describe('Library Waiting rows stay where they were tapped', () => {
     expect(width).toBeLessThanOrEqual(0);
   });
 });
+
+test.describe('One arrival sheet', () => {
+  test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
+  test('Review in Waiting shows what came; approving one line leaves the other waiting', async ({ page }) => {
+    const receipt = (id: string, quantity: number) => ({ id, compass_entry_id: 'arriving', product_id: null, product_name: 'Jingmai Gushu', purpose: 'working', quantity, unit: 'g', acquisition_kind: 'purchase', created_at: '2026-11-27T00:00:00Z', tea_name: 'Jingmai Gushu', vendor_name: 'Wang', status: 'pending', idempotency_key: id, ledger_id: null });
+    await installCompassHarness(page, {
+      compassEntries: [{ id: 'arriving', name: 'Jingmai Gushu', category: 'tea', type: 'Puerh', status: 'incoming', decision: 'selected', vendor_name: 'Wang', created_at: '2026-11-20T00:00:00.000Z' }],
+      pendingReceipts: [receipt('r-1', 357), receipt('r-2', 200)],
+    });
+    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    const arrivals = page.getByTestId('library-waiting-arrival').filter({ visible: true });
+    await arrivals.getByRole('button', { name: 'Review' }).click({ timeout: 15_000 });
+    await expect(page).toHaveURL(/arrival=tea%3Aarriving|arrival=tea:arriving/);
+    const lines = page.getByTestId('arrival-review').getByTestId('arrival-line');
+    await expect(lines).toHaveCount(2);
+    await expect(lines.nth(0)).toContainText('Wang · 357 g');
+    await lines.nth(0).getByRole('button', { name: 'Approve' }).click();
+    await expect(lines.nth(0)).toContainText('In Stock');
+    await expect(lines.nth(1).getByRole('button', { name: 'Approve' })).toBeVisible();
+    await page.goBack();
+    await expect(page.getByTestId('arrival-review')).toHaveCount(0);
+  });
+});
