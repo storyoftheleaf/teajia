@@ -38,7 +38,10 @@ export const knowThisTeaApi = {
     ? authedFetch(`${base(id)}/thanks`, { method: 'PUT', body: JSON.stringify({ note_id: noteId }) })
     : authedFetch(`${base(id)}/thanks`, { method: 'DELETE' }),
   manage: {
-    list: (): Promise<{ items: KnowThisTeaManageItem[] }> => authedFetch(`${API_URL}/api/admin/tea-table/questions`),
+    list: async (): Promise<{ items: KnowThisTeaManageItem[] }> => {
+      const body: { items?: unknown } | null = await authedFetch(`${API_URL}/api/admin/tea-table/questions`);
+      return { items: Array.isArray(body?.items) ? body.items as KnowThisTeaManageItem[] : [] };
+    },
     hide: (id: string, hidden: boolean): Promise<{ hidden: boolean }> =>
       authedFetch(`${API_URL}/api/admin/tea-table/questions/${encodeURIComponent(id)}/hide`, { method: 'POST', body: JSON.stringify({ hidden }) }),
   },

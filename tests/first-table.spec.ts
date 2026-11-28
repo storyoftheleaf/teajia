@@ -5,6 +5,7 @@
  * Runs against the offline fixture sandbox, never the live shop:
  *   API   http://127.0.0.1:8787  (FIRST_TABLE_OPEN on, worker/sandbox/first-table-fixture.mjs)
  *   site  http://127.0.0.1:7777  (flag on)       http://127.0.0.1:7790  (flag off)
+ * Set FIRST_TABLE_ON_URL (and FIRST_TABLE_OFF_URL) to run it; the default suite skips it.
  * Sign in as the shop owner with sandbox / sandbox, as the guest with mei / mei.
  *
  * The sandbox is shared and keeps its writes, so every check tolerates extra
@@ -20,6 +21,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
+
+test.skip(!process.env.FIRST_TABLE_ON_URL, 'Needs the offline fixture sandbox with the first-table fixture: set FIRST_TABLE_ON_URL and FIRST_TABLE_OFF_URL (see the header).');
 
 const ON_URL = process.env.FIRST_TABLE_ON_URL ?? 'http://127.0.0.1:7777';
 const OFF_URL = process.env.FIRST_TABLE_OFF_URL ?? 'http://127.0.0.1:7790';

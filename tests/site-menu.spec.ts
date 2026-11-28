@@ -58,7 +58,8 @@ test.describe('the site panel', () => {
     const menu = page.getByTestId('site-menu');
     await expect(menu).toBeVisible();
     await expect(menu.getByRole('button', { name: 'Search' })).toBeVisible();
-    await expect(menu.getByRole('link')).toHaveText(['Sessions', 'People', 'Places', 'Tea Wisdom', 'About']);
+    // With the new bar, sessions, people, places and Tea Wisdom live under its words (docs/SECTIONS.md, "Phone menu").
+    await expect(menu.getByRole('link')).toHaveText(['Work with Adrian', 'About']);
     await expect(menu.getByText('Manage', { exact: true })).toHaveCount(0);
     // The panel sits above the bar, never over it.
     const menuBox = await menu.boundingBox();
@@ -72,8 +73,8 @@ test.describe('the site panel', () => {
   test('a row navigates and closes the panel', async ({ page }) => {
     await page.goto('/shop');
     await page.getByTestId('bottom-tab-bar').getByRole('button', { name: 'Menu' }).click();
-    await page.getByTestId('site-menu').getByRole('link', { name: 'People' }).click();
-    await expect(page).toHaveURL(/\/people$/);
+    await page.getByTestId('site-menu').getByRole('link', { name: 'Work with Adrian' }).click();
+    await expect(page).toHaveURL(/\/advise$/);
     await expect(page.getByTestId('site-menu')).toHaveCount(0);
   });
 

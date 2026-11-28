@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/compassHarness';
 
-test('vendor people, addresses and quote lines stay structured', async ({ page }, testInfo) => {
+test('vendor people, contact channels, addresses and quote lines stay structured', async ({ page }, testInfo) => {
   await installCompassHarness(page, { compassEntries: [{ id: 'tea-1', vendor_id: 'vendor-1', name: 'LKY PE1', category: 'tea', type: 'Shou', status: 'noted', notes: '', photos: '[]', audio_clips: '[]', created_at: '2026-10-08', updated_at: '2026-10-08' }] });
   const legacy = [{ channel: 'email', handle: 'kate@example.com' }, { channel: 'email', handle: 'info@example.com', label: 'Office' }];
   let profile: any = { vendor_id: 'vendor-1', vendor_code: null, contact_people: [], addresses: [], contacts: legacy };
@@ -24,9 +24,10 @@ test('vendor people, addresses and quote lines stay structured', async ({ page }
   await page.goto('/admin/vendors/vendor-1');
   const vendor = page.getByTestId('curate-vendor-fields');
   await vendor.locator('summary').click();
-  // On the vendor page the card above edits the contacts and the vendor code,
-  // so this form holds people and addresses and never sends the contacts back.
+  // The vendor page edits its contacts and vendor code in the card above, so this
+  // fold holds only the extra people and addresses, and never sends the contacts back.
   await expect(vendor.getByLabel('Contact 1 value')).toHaveCount(0);
+  await expect(vendor.getByLabel('Vendor code')).toHaveCount(0);
   await vendor.getByRole('button', { name: 'Add contact person', exact: true }).click();
   await vendor.getByLabel('Person 1 name').fill('Kate Ng');
   await vendor.getByLabel('Person 1 title').fill('Assistant Sales & Marketing Manager');
@@ -37,8 +38,8 @@ test('vendor people, addresses and quote lines stay structured', async ({ page }
   await vendor.getByRole('button', { name: 'Save vendor details', exact: true }).click();
   await expect(vendor.getByRole('status')).toHaveText('Vendor details saved');
   expect(vendorWrites[0]).toMatchObject({ contact_people: [{ name: 'Kate Ng', title: 'Assistant Sales & Marketing Manager' }], addresses: [{ label: 'Office', address: 'Queen’s Road', city: 'Hong Kong' }] });
-  expect(vendorWrites[0]).not.toHaveProperty('contacts');
-  expect(vendorWrites[0]).not.toHaveProperty('vendor_code');
+  for (const key of ['contacts', 'contacts_mode', 'vendor_code']) expect(vendorWrites[0]).not.toHaveProperty(key);
+  expect(profile.contacts).toEqual(legacy);
 
   const quotes = page.getByTestId('curate-quotes-panel');
   await quotes.locator('summary').first().click();

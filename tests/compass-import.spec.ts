@@ -445,10 +445,9 @@ test.describe('Curate Import panel', () => {
     const fileAction = page.getByRole('button', { name: 'Add files' });
     await expect(photoAction).not.toHaveClass(/rounded|border-tea-border/);
     await expect(fileAction).not.toHaveClass(/rounded|border-tea-border/);
-    // Both actions are real buttons in the keyboard order: photos, then files.
-    await photoAction.focus();
-    await page.keyboard.press('Tab');
-    await expect(fileAction).toBeFocused();
+    // Focus wraps inside the dialog: back from Close lands on its last control, the voice note.
+    await page.keyboard.press('Shift+Tab');
+    await expect(dialog.getByRole('button', { name: 'Talk about the teas' })).toBeFocused();
     await expect(page.getByRole('button', { name: 'Add photos' })).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'Add files' })).toHaveCount(1);
     await expect(page.locator('input[type="file"][aria-hidden="true"]')).toHaveCount(2);

@@ -49,9 +49,9 @@ async function mockSite(
 async function openLaunchpad(page: Page) {
   await openYourTable(page);
   await expect(page.getByRole('heading', { name: 'Your Table', exact: true })).toBeVisible();
-  const existingTile = page.getByRole('button', { name: /^journal/ });
-  await expect(existingTile).toBeVisible();
-  return existingTile.locator('xpath=ancestor::div[contains(@class, "overflow-y-auto")][1]');
+  await expect(page.getByRole('button', { name: /^journal/ })).toBeVisible();
+  // Your Table opens as the page's own main region now, not a scrolling panel.
+  return page.getByRole('main');
 }
 
 async function noSidewaysScroll(page: Page, panel?: Locator) {
@@ -82,7 +82,7 @@ test('an eligible host can open the existing host page from Home and Your Table'
   await tile.click();
   await expect(page).toHaveURL(/\/account\/host$/);
   await expect(page.getByRole('heading', { name: 'Host a table', exact: true })).toBeVisible();
-  await expect(panel).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Your Table', exact: true })).toHaveCount(0);
 });
 
 test('a stopped host sees neither door', async ({ page }) => {
@@ -101,7 +101,8 @@ for (const [flag, flags] of [['Launch 2', { few: false }], ['Launch 3', { anyone
     const hostingRequests = await mockSite(page, flags);
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1, name: /Tea deepens/ })).toBeVisible();
-    await expect(page.getByRole('region', { name: 'On the table' }).getByRole('link')).toHaveCount(3);
+    // Three plates: the piece, the tea, and tea house design with its two links.
+    await expect(page.getByRole('region', { name: 'On the table' }).getByRole('link')).toHaveCount(4);
     await expect(page.getByRole('link', { name })).toHaveCount(0);
     const panel = await openLaunchpad(page);
     await expect(panel.getByRole('button', { name })).toHaveCount(0);

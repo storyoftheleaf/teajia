@@ -37,6 +37,9 @@ async function prepare(page: Page) {
         product_type: 'Green', tasting: '{}', created_at: '2026-07-12T08:00:00.000Z',
       }] } });
     }
+    if (pathname === '/api/me/favourites') {
+      return route.fulfill({ json: { articles: [], chest_teas: [], shop_teas: [{ id: 'favorite-product', name: favoriteTea, type: 'Oolong', image_url: null, path: '/shop/product/favorite-product' }] } });
+    }
     if (pathname === '/api/user/favorites') {
       return route.fulfill({ json: { favorites: ['favorite-product'], favorite_names: [favoriteTea] } });
     }
@@ -67,7 +70,8 @@ test.describe('personal tea journeys', () => {
     await page.goto('/');
     await openYourTable(page);
     await page.getByRole('button', { name: /remember/i }).click();
-    await expect(page).toHaveURL(/\/account\/collection$/);
+    // Remember opens the kept teas, articles and pieces, now one page (Launch 4).
+    await expect(page).toHaveURL(/\/account\/favourites$/);
     await expect(page.getByText(favoriteTea, { exact: true })).toBeVisible();
     await expect(page.getByText(cellarTea)).toHaveCount(0);
     await expectNoOverflow(page);
@@ -75,7 +79,7 @@ test.describe('personal tea journeys', () => {
     await page.goto('/account/journal');
     await expect(page.getByText(journalTea)).toBeVisible();
     await expect(page.getByText(cellarTea)).toHaveCount(0);
-    await expect(page.getByRole('link', { name: /Favorites/ })).toHaveAttribute('href', '/account/collection');
+    await expect(page.getByRole('link', { name: /Favorites/ })).toHaveAttribute('href', '/account/favourites');
     await expect(page.getByRole('link', { name: /Tea Chest/ })).toHaveAttribute('href', '/account/cellar');
     await expectNoOverflow(page);
 

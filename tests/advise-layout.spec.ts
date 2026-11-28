@@ -31,7 +31,9 @@ test('stays within mobile width and leaves the locked bottom bar unchanged', asy
   await expect(bottomBar).toBeVisible();
   await expect(bottomBar.getByRole('button', { name: 'Read' })).toBeVisible();
   await expect(bottomBar.getByRole('button', { name: 'Craft' })).toHaveCount(0);
-  await expect(bottomBar.getByRole('button', { name: 'Advise' })).toHaveAttribute('aria-current', 'page');
+  // Advise sits under Tea spaces since every switch went on (2026-11-27).
+  await expect(bottomBar.getByRole('button', { name: 'Advise' })).toHaveCount(0);
+  await expect(bottomBar.getByRole('button', { name: 'Tea spaces' })).toHaveAttribute('aria-current', 'page');
   await expect(bottomBar.getByRole('button', { name: 'Shop' })).toBeVisible();
 });
 

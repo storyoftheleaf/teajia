@@ -99,14 +99,15 @@ test('Google cancellation stays on the shared sign-in form with the destination 
   await expect(page.getByText('Gather', { exact: true })).toHaveCount(0);
 });
 
-test('account sign-in preserves its original page and reopens Your Table after the shared flow', async ({ page }) => {
+test('account sign-in from Your Table goes through the shared flow and comes back to Your Table', async ({ page }) => {
   await page.goto('/read?view=books#tea');
+  // Your Table is its own page now (/account), so signing in from it returns there.
   await primaryNav(page).getByRole('button', { name: 'Your Table', exact: true }).click();
   await page.getByRole('button', { name: /^Sign in$/i }).click();
-  await expect(page).toHaveURL(`/signin?returnTo=${encodeURIComponent('/read?view=books&account=1#tea')}`);
+  await expect(page).toHaveURL(`/signin?returnTo=${encodeURIComponent('/account')}`);
   await page.getByLabel('Email or Username').fill('reader@example.com');
   await page.getByRole('textbox', { name: 'Password', exact: true }).fill('password123');
   await page.getByRole('button', { name: /^Sign in$/i }).click();
-  await expect(page.getByText('Routing Reader', { exact: true }).and(page.locator('div'))).toBeVisible();
-  await expect(page).toHaveURL('/read?view=books#tea');
+  await expect(page).toHaveURL('/account');
+  await expect(page.getByText('Routing Reader', { exact: true }).filter({ visible: true }).first()).toBeVisible();
 });

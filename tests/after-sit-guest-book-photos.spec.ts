@@ -125,7 +125,8 @@ test('Guest Book submits one consented entry, retries it in place, and withdraws
   await entry.getByRole('button', { name: 'Edit entry' }).click();
   await expect(entry.getByLabel('Saved photo (optional)')).toHaveCount(0);
   await entry.getByRole('textbox', { name: 'Note', exact: true }).fill(note + ' Thank you.');
-  await entry.getByRole('checkbox', { name: /Share this entry with the host/ }).check();
+  // Without a new photo there is nothing to tick: the entry says once what sending shares.
+  await expect(entry.getByText(/Sending shares this entry with the host/)).toBeVisible();
   await submit.click();
   await expect(entry.getByRole('button', { name: 'Edit entry' })).toBeVisible();
   expect(state.submissions[2]).toEqual({ note: note + ' Thank you.', teaId: null, publicRecap: false });
