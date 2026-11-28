@@ -37,7 +37,7 @@ import { accountHostingStopped, anyoneMayHost, HOSTING_STOPPED_SAYS, hostApprove
 import { HOST_TEA_MEDIA_KEY, isWalkthroughMedia, mayShowWalkthrough, sessionEndsAt, sessionHasEnded, sessionInstant as sessionStart, sessionMoment, type SessionTimes, WALKTHROUGH_MEDIA_CACHE } from './sessionWalkthrough';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL, publicLeadHostSql } from './sessionHost';
 import { areaGivesAwayTheWay, isAreaRefusal, readTableArea } from './hostTableArea';
-import { signedWayPhotoUrl, signWayGuide, SIT_HOLDER, WAY_HOST, WAY_SIGNED_SECONDS, wayMediaVerdict } from './wayMedia';
+import { signedWayPhotoUrl, signWayGuide, SIT_HOLDER, WAY_HOST, WAY_MEDIA_ORIGIN, WAY_SIGNED_SECONDS, wayMediaVerdict, wayPhotoKey } from './wayMedia';
 import { MAX_WAY_FILM_BYTES, WAY_FILM_KEY, wayFilmExtension, wayFilmRange, wayFilmRefusal } from './wayFilm';
 import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } from './guestLinkHolders';
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
@@ -48,7 +48,7 @@ import { hostRecord, hostRecordFileName, hostsAnyTable } from './hostRecord';
 import { advanceWaitingLists, cancelGuestSeat, NEXT_WAITLIST_POSITION_SQL, offerFreedSeats, offerNextAsMain, offerOn, offerShownUntil, recordSeatNotice, releaseSeats, seatNoticesFor, sessionHasBegun } from './waitingList';
 import { hostTableTeas, menuProductJoins, readTableTeas, saveTableTeas, searchTableTeas, shopTeaAddressColumns, shopTeaPath, tableTeaPhotoPrefix } from './hostTableTeas';
 import { guardGuideWrite, keepTableWay, readTableWay, readTableWayInput, saveTableWay, signWayForHost } from './hostTableWay';
-import { addTeaSpace, chooseYourTable, readYourTable, setTableTeaSpace, undoYourTable, withYourTable, yourTableAreaSql } from './yourTablePlace';
+import { addTeaSpace, chooseYourTable, findTeaSpace, readNewTableSpace, readYourTable, setTableTeaSpace, setTeaSpacePhoto, undoYourTable, withYourTable, yourTableAreaSql, type YourTablePlace } from './yourTablePlace';
 import { yourTablePlaceOpen } from '../../src/lib/yourTablePlace';
 import { teaHousesOpen } from '../../src/lib/teaHouses';
 import { launch4RouteClosed, openRoutes } from './launch4Closed';
@@ -18040,6 +18040,9 @@ const handleCreateHostedTable: Handler = async (request, env) => {
     const givesAway = await areaGivesAwayTheWay(env.DB, account.id, null, area);
     if (givesAway) return restError(givesAway.refused.status, givesAway.refused.error, givesAway.refused.code);
   }
+  // Which of the host's tea spaces it is in (tea spaces, step 2), checked before the table is made.
+  const space = yourTableShown(env) ? await readNewTableSpace(env.DB, account.id, body?.place_id) : { place_id: null };
+  if ('refused' in space) return restError(space.refused.status, space.refused.error, space.refused.code);
   const table = await createHostedTable(env.DB, {
     ...input, area: area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),
   });
@@ -18048,6 +18051,7 @@ const handleCreateHostedTable: Handler = async (request, env) => {
   // A refusal from the table writer (a day already past, for one) is the
   // caller's to fix, never a server fault.
   if ('refused' in table) return restError(400, table.refused.error, table.refused.code);
+  if (space.place_id) await setTableTeaSpace(env.DB, { id: table.id, account_id: account.id }, { place_id: space.place_id });
   return json(table, 201);
 };
 
@@ -18439,6 +18443,17 @@ function yourTableShown(env: Env): boolean {
   return yourTablePlaceOpen(env) && fewHostsOpen(env);
 }
 
+// Each tea space's photograph leaves signed for the host alone, as the way's photographs do.
+async function signedYourTable<T extends { places: YourTablePlace[] }>(env: Env, answer: T): Promise<T> {
+  const exp = Math.floor(Date.now() / 1000) + WAY_SIGNED_SECONDS;
+  const places = await Promise.all(answer.places.map(async place => {
+    const key = wayPhotoKey(place.photo_url);
+    if (!key) return { ...place, photo_url: null };
+    return { ...place, photo_url: env.JWT_SECRET ? await signedWayPhotoUrl(env.JWT_SECRET, key, WAY_HOST, exp) : null };
+  }));
+  return { ...answer, places };
+}
+
 const handleYourTable: Handler = async (request, env) => {
   if (!yourTableShown(env)) return fewHostsClosed();
   const host = await requireFewHostsHost(request, env);
@@ -18449,15 +18464,58 @@ const handleYourTable: Handler = async (request, env) => {
     if (!own) return json({ error: 'Your account is unavailable.' }, 409);
     const added = await addTeaSpace(env.DB, own.id, await request.json().catch(() => null) as Record<string, unknown> | null);
     if ('refused' in added) return restError(added.refused.status, added.refused.error, added.refused.code);
-    return hostTableJson(added);
+    return hostTableJson(await signedYourTable(env, added));
   }
   const account = await personalInventoryAccount(env.DB, host.userId);
   if (!account) return hostTableJson({ places: [] });
-  if (request.method === 'GET') return hostTableJson(await readYourTable(env.DB, account.id));
-  if (request.method === 'DELETE') return hostTableJson(await undoYourTable(env.DB, account.id, new URL(request.url).searchParams.get('place_id')));
+  if (request.method === 'GET') return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)));
+  if (request.method === 'DELETE') return hostTableJson(await signedYourTable(env, await undoYourTable(env.DB, account.id, new URL(request.url).searchParams.get('place_id'))));
   const chosen = await chooseYourTable(env.DB, account.id, await request.json().catch(() => null) as Record<string, unknown> | null);
   if ('refused' in chosen) return restError(chosen.refused.status, chosen.refused.error, chosen.refused.code);
-  return hostTableJson(chosen);
+  return hostTableJson(await signedYourTable(env, chosen));
+};
+
+// One photograph of a way in (a step, or a tea space), checked and put under
+// venue-guide/, so it is served private and short-lived (sessionWalkthrough.ts).
+async function storeWayPhoto(request: Request, env: Env, accountId: string, userId: string): Promise<{ key: string } | { error: Response }> {
+  const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${accountId}:${userId}:upload-flyer`);
+  if (limited) return { error: limited };
+  if (!env.MEDIA_BUCKET) return { error: json({ error: 'R2 media bucket not configured' }, 503) };
+  if (!(request.headers.get('Content-Type') || '').includes('multipart/form-data')) {
+    return { error: json({ error: 'Expected multipart/form-data' }, 400) };
+  }
+  const preReadError = validateContentLength(request, MAX_IMAGE_BYTES);
+  if (preReadError) return { error: preReadError };
+  const file = (await request.formData()).get('file') as File | null;
+  if (!file) return { error: json({ error: 'No file provided' }, 400) };
+  const fileError = await validateUpload(file, 'image', MAX_IMAGE_BYTES);
+  if (fileError) return { error: fileError };
+  const key = `accounts/${accountId}/venue-guide/${crypto.randomUUID()}.${safeUploadExtension(file.type)}`;
+  await env.MEDIA_BUCKET.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
+  return { key };
+}
+
+// POST /api/me/your-table/:id/photo (multipart, one photograph already framed
+// in the shared photo editor) and DELETE to take it out: the photograph of one
+// of the host's tea spaces (tea spaces, step 2). Kept under venue-guide/, so it
+// is served private and signed for the host alone.
+const handleYourTeaSpacePhoto: Handler = async (request, env, params) => {
+  if (!yourTableShown(env)) return fewHostsClosed();
+  const host = await requireFewHostsHost(request, env);
+  if ('error' in host) return host.error;
+  const account = await personalInventoryAccount(env.DB, host.userId);
+  if (!account) return restError(404, 'That is not one of your tea spaces.', 'tea_space_place');
+  if (request.method === 'DELETE') {
+    const cleared = await setTeaSpacePhoto(env.DB, account.id, params.id, null);
+    if ('refused' in cleared) return restError(cleared.refused.status, cleared.refused.error, cleared.refused.code);
+    return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)));
+  }
+  if (!(await findTeaSpace(env.DB, account.id, params.id))) return restError(404, 'That is not one of your tea spaces.', 'tea_space_place');
+  const stored = await storeWayPhoto(request, env, account.id, host.userId);
+  if ('error' in stored) return stored.error;
+  const set = await setTeaSpacePhoto(env.DB, account.id, params.id, `${WAY_MEDIA_ORIGIN}${stored.key}`);
+  if ('refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
+  return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)), 201);
 };
 
 // The way to the house, from the host's side (H8): GET and PUT
@@ -18512,7 +18570,7 @@ const handleYourTeaSpaceShown: Handler = async (request, env, params) => {
   const body = await request.json().catch(() => null) as { shown?: unknown } | null;
   const set = await setTeaSpaceShown(env.DB, account.id, params.id, body?.shown);
   if ('refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
-  return hostTableJson(await readYourTable(env.DB, account.id));
+  return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)));
 };
 
 // PUT /api/me/tables/:id/space {place_id | null}: which of the host's tea
@@ -18538,21 +18596,9 @@ const handleKeepHostedTableWay: Handler = async (request, env, params) => {
 const handleHostedTableWayPhoto: Handler = async (request, env, params) => {
   const own = await requireOwnHostedTable(request, env, params.id);
   if ('error' in own) return own.error;
-  const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${own.table.account_id}:${own.host.userId}:upload-flyer`);
-  if (limited) return limited;
-  if (!env.MEDIA_BUCKET) return json({ error: 'R2 media bucket not configured' }, 503);
-  if (!(request.headers.get('Content-Type') || '').includes('multipart/form-data')) {
-    return json({ error: 'Expected multipart/form-data' }, 400);
-  }
-  const preReadError = validateContentLength(request, MAX_IMAGE_BYTES);
-  if (preReadError) return preReadError;
-  const file = (await request.formData()).get('file') as File | null;
-  if (!file) return json({ error: 'No file provided' }, 400);
-  const fileError = await validateUpload(file, 'image', MAX_IMAGE_BYTES);
-  if (fileError) return fileError;
-  // Under venue-guide/, so it is served private and short-lived (sessionWalkthrough.ts).
-  const key = `accounts/${own.table.account_id}/venue-guide/${crypto.randomUUID()}.${safeUploadExtension(file.type)}`;
-  await env.MEDIA_BUCKET.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
+  const stored = await storeWayPhoto(request, env, own.table.account_id, own.host.userId);
+  if ('error' in stored) return stored.error;
+  const key = stored.key;
   const url = env.JWT_SECRET
     ? await signedWayPhotoUrl(env.JWT_SECRET, key, WAY_HOST, Math.floor(Date.now() / 1000) + WAY_SIGNED_SECONDS)
     : `https://media.teajia.co/${key}`;
@@ -34489,6 +34535,8 @@ const routes: [string, string, Handler][] = [
   ['DELETE', '/api/me/your-table', handleYourTable],
   ['POST',   '/api/me/your-table', handleYourTable],
   ['PUT',    '/api/me/your-table/:id/shown', handleYourTeaSpaceShown],
+  ['POST',   '/api/me/your-table/:id/photo', handleYourTeaSpacePhoto],
+  ['DELETE', '/api/me/your-table/:id/photo', handleYourTeaSpacePhoto],
   ['GET',    '/api/me/shelf', handleGetMyShelf],
   ['PUT',    '/api/me/shelf', handleUpdateMyShelf],
   ['POST',   '/api/me/cellar/:id/publish-shelf', handlePublishToShelf],
