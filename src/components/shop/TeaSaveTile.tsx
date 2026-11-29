@@ -13,6 +13,8 @@ interface TeaSaveTileProps {
   mark?: ReactNode;
   /** The kind of tea, shown in the year's place when the tea has no date (Adrian, 2026-11-27). */
   type?: string | null;
+  /** A word under the mark where Save would be, on a tile that does not save (a sent invoice's date). */
+  caption?: string;
 }
 
 /** "Shou Puer" and "Dark Tea" are "Shou" and "Dark" in the tile: one word, so the box keeps its width. */
@@ -22,12 +24,20 @@ function tileTypeWord(type?: string | null): string {
 }
 
 /** The date and action share a single compact tile and a single tap target. */
-export function TeaSaveTile({ year, name, saved, background, savedColor, onToggle, mark, type }: TeaSaveTileProps) {
+export function TeaSaveTile({ year, name, saved, background, savedColor, onToggle, mark, type, caption }: TeaSaveTileProps) {
   const [animateSave, setAnimateSave] = useState(false);
-  const word = year || mark ? '' : tileTypeWord(type);
+  // A mark given as a word is set as the kind is: small, on one line.
+  const word = year ? '' : typeof mark === 'string' ? mark : mark ? '' : tileTypeWord(type);
   const size = word ? ' tea-save-tile-word' : String(year ?? '').length > 4 ? ' tea-save-tile-year-long' : '';
   const date = <span className={`tea-save-tile-year${size}`}>{mark ?? (year || word || '—')}</span>;
-  if (!onToggle) return <span className="tea-save-tile" style={{ backgroundColor: background }}>{date}</span>;
+  if (!onToggle) {
+    return (
+      <span className="tea-save-tile" style={{ backgroundColor: background }}>
+        {date}
+        {caption && <span className={`tea-save-tile-action ${TYPOGRAPHY_CLASSES.label}`}>{caption}</span>}
+      </span>
+    );
+  }
   return (
     <button
       type="button"
