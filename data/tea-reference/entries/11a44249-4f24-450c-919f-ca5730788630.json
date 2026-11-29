@@ -1,0 +1,79 @@
+{
+  "status": "approved",
+  "composedAt": "2026-11-29T12:12:25.769Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "11a44249-4f24-450c-919f-ca5730788630",
+    "name": "Ya Bao Cake",
+    "chineseName": "芽苞",
+    "type": "White",
+    "form": "Cake",
+    "year": null,
+    "origin": null,
+    "stockGrams": 1580,
+    "pricePerGramUsd": 0.61,
+    "tags": []
+  },
+  "entry": {
+    "productId": "11a44249-4f24-450c-919f-ca5730788630",
+    "paragraphs": [
+      {
+        "layer": "grade",
+        "text": "Ya bao (芽苞), the [bud pod](ya-bao:definition), is a picking word: the plump, unopened bud of a Yunnan tea tree, taken before any leaf has come out. This cake is made of those buds alone. Ya bao as a kind [comes from wild or very old trees](ya-bao:how-made-and-sold), which is why there is little of it, and is picked once a year, in winter or early spring. The name tells you what was picked. It does not say which village grew the buds or how old the trees are."
+      },
+      {
+        "layer": "type",
+        "text": "The buds are made as [white tea](white:definition), the style with the fewest steps. They are [withered](white:making) slowly and dried at low heat, never heated to stop their change, never rolled or bruised, so each bud keeps its shape and its white down. Pressed white tea is recent: cakes appeared in the 2000s, mostly made from larger leaf, and the leaf is [pressed](white:pressing) because a cake is easier to keep. Kept that way, the tea goes on changing with the years."
+      }
+    ],
+    "brewing": {
+      "layer": "brewing",
+      "text": "The more delicate the leaf, the cooler the water. Silver Needle and young White Peony take water well below the boil, roughly 75 to 95°C; Shou Mei and aged white tea take water near or at the boil. In a gaiwan or small pot, about 3 to 7 grams to 100 to 150 ml, with short steeps that lengthen each round. White tea is light and bulky, so weigh it rather than measure by the spoon."
+    },
+    "notice": {
+      "layer": "notice",
+      "styleName": "white tea",
+      "text": "In young white tea: a sweet, light cup, often floral, with hay and a honeyed finish. Silver Needle is the softest, with hay and gentle flowers; White Peony is fuller; Gong Mei and Shou Mei are stronger and rounder, with dried fruit and herbs."
+    },
+    "missing": [
+      "A Wisdom entry for its place, or a more specific origin",
+      "The year it was made: unlocks the age paragraph",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "ya-bao:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "ya-bao:how-made-and-sold",
+      "rev": 1
+    },
+    {
+      "claimId": "white:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "white:making",
+      "rev": 1
+    },
+    {
+      "claimId": "white:pressing",
+      "rev": 1
+    },
+    {
+      "claimId": "white:brewing",
+      "rev": 1
+    },
+    {
+      "claimId": "white:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-11-29T12:25:04.825Z"
+}

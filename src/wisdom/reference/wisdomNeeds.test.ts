@@ -98,7 +98,7 @@ describe('gradeIdFor', () => {
 describe('words in the name the Wisdom Base does not explain', () => {
   const pages = GENERATED_DRAFT_PAGES;
   it('reports a word nothing names, as the name writes it', () => {
-    expect(unexplainedNameWords({ product_name: 'Yiwu Gushu', origin_region: 'Yiwu, Yunnan' }, pages)).toEqual(['Gushu']);
+    expect(unexplainedNameWords({ product_name: 'Yiwu Guogai', origin_region: 'Yiwu, Yunnan' }, pages)).toEqual(['Guogai']);
     expect(unexplainedNameWords({ product_name: 'Wulongshan Sticky Rice Pu-erh', origin_region: 'Yunnan' }, pages)).toEqual(['Wulongshan', 'Sticky', 'Rice']);
   });
 
@@ -111,7 +111,7 @@ describe('words in the name the Wisdom Base does not explain', () => {
   });
 
   it('puts each one on the needs list, so it is researched like a missing page', () => {
-    const needs = wisdomNeeds({ product_name: 'Yiwu Gushu', type: 'Shou Puer', origin_region: 'Yiwu, Yunnan', origin_country: 'China' }, withDrafts);
-    expect(find(needs, 'name', 'Gushu')).toMatchObject({ state: 'missing', covered: false });
+    const needs = wisdomNeeds({ product_name: 'Yiwu Guogai', type: 'Shou Puer', origin_region: 'Yiwu, Yunnan', origin_country: 'China' }, withDrafts);
+    expect(find(needs, 'name', 'Guogai')).toMatchObject({ state: 'missing', covered: false });
   });
 });

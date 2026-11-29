@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:51:44.493Z",
+  "composedAt": "2026-11-29T12:13:08.562Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,23 +12,23 @@
     "year": 2019,
     "origin": "Wuliang Mountain, Jingdong County, Pu'er City, Yunnan, China",
     "stockGrams": 1428,
-    "pricePerGramUsd": 0.27,
+    "pricePerGramUsd": 0.25,
     "tags": []
   },
   "entry": {
     "productId": "e342e878-b5c8-4433-8a22-9af8265376c6",
     "paragraphs": [
       {
+        "layer": "grade",
+        "text": "A cake of old-tree leaf, dated 2019. [Gushu](gushu:definition) means old tree, and on a [ripe pu’er](gushu:on-ripe-and-red) it says the leaf that went into the pile came from old trees rather than [plantation bushes](gushu:age-and-plantation), the low clipped rows planted for yield. The line most often drawn is a hundred years. Old trees give little leaf, so there is far less of it, which is [why the trade values it](gushu:why-valued)."
+      },
+      {
         "layer": "place",
-        "text": "This cake comes from [Wuliang Mountain](wuliang-mountain:where), a long range in west-central Yunnan rather than a single peak. It runs south from Nanjian in Dali, past Jingdong, Zhenyuan and Jinggu, and fades out toward Xishuangbanna. The leaf is from Jingdong County, one of the two counties most often named for the range's [old tea trees](wuliang-mountain:trees), which grow wild in the forest and as older plantings in village gardens."
+        "text": "The leaf comes from Jingdong County, toward the north of [Wuliang Mountain](wuliang-mountain:where), a long range in west-central Yunnan that runs beside the Ailao Mountains with the Lancang River on its west. [Wuliang](wuliang-mountain:name) means “without measure,” which the trade reads as a mountain too tall and wide to measure. [A label with the range's name](wuliang-mountain:on-a-label) usually stops there; this one names the county too. Much of the range is still [forest](wuliang-mountain:land-and-climate), and Jingdong is one of the two counties most named for its [old tea trees](wuliang-mountain:trees), wild ones in the forest and older planted ones in village gardens."
       },
       {
         "layer": "type",
-        "text": "It was made into [ripe pu'er](shou:definition) and pressed in 2019. The leaf was wetted and heaped in a [fermenting pile](shou:wet-piling), covered to hold in the heat its own microbes make, and turned about once a week to let air in. The pile exists to give in weeks what raw pu'er reaches only after years of waiting, so a ripe cake is ready soon after it is made."
-      },
-      {
-        "layer": "age",
-        "text": "At seven years the cake has entered the [settling years](shou:age-settling) of the style, the stretch between about five and ten years when what the pile left behind has usually aired away."
+        "text": "The leaf was made into [ripe pu’er](shou:definition), a style developed to give in weeks what Hong Kong and Guangdong drinkers knew from raw pu’er aged for years. In [wet piling](shou:wet-piling), the leaf is wetted and heaped so that heat, moisture and microbes can work on it. Dated 2019, this cake is past the age when [the smell of the pile](shou:age-settling) has usually aired away."
       }
     ],
     "brewing": {
@@ -47,7 +47,35 @@
   },
   "claimUses": [
     {
+      "claimId": "gushu:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:on-ripe-and-red",
+      "rev": 2
+    },
+    {
+      "claimId": "gushu:age-and-plantation",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
+    {
       "claimId": "wuliang-mountain:where",
+      "rev": 1
+    },
+    {
+      "claimId": "wuliang-mountain:name",
+      "rev": 1
+    },
+    {
+      "claimId": "wuliang-mountain:on-a-label",
+      "rev": 1
+    },
+    {
+      "claimId": "wuliang-mountain:land-and-climate",
       "rev": 1
     },
     {
@@ -81,5 +109,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:15.113Z"
+  "approvedAt": "2026-11-29T12:25:06.410Z"
 }

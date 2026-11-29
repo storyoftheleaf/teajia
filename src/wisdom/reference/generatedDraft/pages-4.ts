@@ -375,6 +375,32 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "ya-bao",
+    "slug": "ya-bao",
+    "kind": "leaf_grade",
+    "label": "Ya Bao",
+    "visibility": "public",
+    "nativeName": "芽苞",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ya Bao means",
+        "sourceIds": []
+      },
+      {
+        "key": "how-made-and-sold",
+        "label": "Where it comes from and how it is made",
+        "sourceIds": []
+      },
+      {
+        "key": "what-it-tells",
+        "label": "What it does and does not tell you",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "yancha",
     "slug": "yancha",
     "kind": "tea_type",

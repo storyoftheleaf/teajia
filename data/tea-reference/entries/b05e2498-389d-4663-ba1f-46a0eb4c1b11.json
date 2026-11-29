@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:42:34.392Z",
+  "composedAt": "2026-11-29T12:16:00.382Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": null,
     "origin": "Lincang, Yunnan, China",
     "stockGrams": 118,
-    "pricePerGramUsd": 1.25,
+    "pricePerGramUsd": 1.23,
     "tags": [
       "dark honey",
       "forest floor",
@@ -26,11 +26,15 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "A [red tea](red:definition) from Lincang. Its maker, Shangming Private Reserve Tea, labels it single-tree ancient wild red: leaf from one tree over 600 years old, fully oxidised, then finished by charcoal roasting, a [final drying](dian-hong:making) over heat that fixes the leaf once oxidation is done."
+        "text": "A red tea from Lincang, finished over charcoal (炭焙). Its maker, Shangming Private Reserve (尚茗私房茶), sells it as single tree ancient wild red and puts the tree at over six hundred years."
+      },
+      {
+        "layer": "grade",
+        "text": "[Gushu](gushu:definition), old tree, names where the leaf grew, not how it was made. It separates leaf from full grown trees from the low, clipped [plantation bushes](gushu:age-and-plantation) planted in rows for yield. No record proves a tree's age. Villagers tell it or the trunk suggests it, so the figure on a label is [the seller's word](gushu:selling-word). Old trees give little leaf, and that scarcity is much of [why the trade values it](gushu:why-valued). Leaf from a single tree, kept apart from any other, is scarcer still."
       },
       {
         "layer": "type",
-        "text": "Lincang, in the south-west of Yunnan, holds Fengqing County, the home of [Dian Hong](dian-hong:definition), the red tea made from the province's large-leaf trees. Red tea from [old trees](dian-hong:old-tree-and-sun-dried) is a newer branch sold under the Yunnan red name. There is no agreed standard for it, and the trade has not settled whether it belongs to Dian Hong at all."
+        "text": "Lincang is the home of [Dian Hong](dian-hong:definition), the red tea Yunnan makes from its large leaf trees. Made from old trees, it becomes [old tree red](gushu:on-ripe-and-red). Only the trees are old: [the style itself](dian-hong:history) dates from the late 1930s. The trade has [no agreed standard](dian-hong:old-tree-and-sun-dried) for old tree red and still argues over whether it counts as Dian Hong at all."
       }
     ],
     "brewing": {
@@ -51,16 +55,28 @@
   },
   "claimUses": [
     {
-      "claimId": "red:definition",
+      "claimId": "gushu:definition",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:making",
+      "claimId": "gushu:age-and-plantation",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:selling-word",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:why-valued",
       "rev": 1
     },
     {
       "claimId": "dian-hong:definition",
       "rev": 1
+    },
+    {
+      "claimId": "gushu:on-ripe-and-red",
+      "rev": 2
     },
     {
       "claimId": "dian-hong:old-tree-and-sun-dried",
@@ -77,5 +93,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:52.033Z"
+  "approvedAt": "2026-11-29T12:25:05.431Z"
 }
