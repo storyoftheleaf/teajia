@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../../../components/shared/Button';
 import { SupplierLine } from '../../../../components/shared/SupplierLine';
-import { ChevronDown, ChevronRight, PanelLeft } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Product } from '../../../types';
 import type { IncomingInventorySummary } from '../domain';
 import { fmtNum } from '../../../../utils/formatNumber';
@@ -143,13 +143,13 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
     // The strip scrolls on its own, so it is as tall as the list's scroll area.
     const root = rootRef.current;
     const scroller = root?.closest<HTMLElement>('[data-testid="inventory-scroll"]');
-    if (!root || !scroller || !strip) return;
+    if (!root || !scroller || !rooms) return;
     const fit = () => root.style.setProperty('--stock-strip-h', `${scroller.clientHeight}px`);
     fit();
     const watcher = new ResizeObserver(fit);
     watcher.observe(scroller);
     return () => watcher.disconnect();
-  }, [strip]);
+  }, [rooms]);
   const selecting = selectedIds.size > 0;
   // The tick circles stay hidden until asked for, like iPhone's edit marks: tap
   // Select, or hold a tea. That gives the names the room, and ticking is one
@@ -198,27 +198,30 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
     [priceKey, ware ? '$ ea' : '$/g', 'text-right'],
   ];
 
-  // The fold button stays at the top left in both states: heading the rail
-  // when it is open, first in the column headings when it is folded away.
+  // Folding the rail (Adrian, 2026-11-29): open, a quiet "Hide" heads it;
+  // folded, a flat strip runs the whole height of the list's left edge with a
+  // small pull-out tab at the top, and the whole strip opens the rail again.
   const railWord = groupBy === 'vendor' ? 'suppliers' : groupBy === 'type' ? 'kinds' : 'stages';
   const railToggle = rooms ? <button type="button" onClick={toggleRail} aria-expanded={!railClosed}
     aria-label={railClosed ? `Show ${railWord}` : `Hide ${railWord}`} title={railClosed ? `Show ${railWord}` : `Hide ${railWord}`}
-    data-testid="stock-phone-rail-toggle" className="stock-phone-rail-toggle"><PanelLeft size={18} aria-hidden="true" /></button> : null;
+    data-testid="stock-phone-rail-toggle" className={railClosed ? 'stock-phone-rail-strip' : 'stock-phone-rail-toggle'}>
+    {railClosed ? <span className="stock-phone-rail-pull"><ChevronRight size={16} aria-hidden="true" /></span> : <><ChevronLeft size={15} aria-hidden="true" /><span>Hide</span></>}
+  </button> : null;
 
   return (
-    <div ref={rootRef} data-testid="stock-phone" className={`stock-phone-tone ${samples ? '' : 'stock-phone-quiet'} ${strip ? 'stock-phone-rooms' : ''} ${focused && !selecting ? 'pb-[300px]' : selecting ? 'pb-[170px]' : ''}`}>
+    <div ref={rootRef} data-testid="stock-phone" className={`stock-phone-tone ${samples ? '' : 'stock-phone-quiet'} ${rooms ? 'stock-phone-rooms' : ''} ${rooms && railClosed ? 'stock-phone-folded' : ''} ${focused && !selecting ? 'pb-[300px]' : selecting ? 'pb-[170px]' : ''}`}>
+      {rooms && railClosed && railToggle}
       {strip && <nav aria-label="Groups" data-testid="stock-phone-strip" className="stock-phone-strip hide-scrollbar-always">
         {railToggle}
-        <Button variant="plain" type="button" aria-pressed={everyTea} aria-label={`All, ${products.length} teas`} onClick={() => { setRoom(null); setFocusedId(null); }}><span>All</span><span><span>{products.length}</span></span></Button>
+        <Button variant="plain" type="button" aria-pressed={everyTea} aria-label={`All, ${products.length} teas`} onClick={() => { setRoom(null); setFocusedId(null); }}><span>All</span><span>{products.length} {products.length === 1 ? 'tea' : 'teas'}</span></Button>
         {groups.map(group => <Button key={group.key} variant="plain" type="button" aria-pressed={activeRoom === group.key}
           aria-label={`${group.label}, ${group.count} ${group.count === 1 ? 'tea' : 'teas'}${group.low > 0 ? `, ${group.low} low` : ''}`}
           onClick={() => { setRoom(group.key); setFocusedId(null); }}>
-          <span>{group.label}</span><span><span>{group.count}</span>{group.low > 0 && <em>{group.low}</em>}</span>
+          <span>{group.label}</span><span>{group.count} {group.count === 1 ? 'tea' : 'teas'}{group.low > 0 && <> · <em>{group.low} low</em></>}</span>
         </Button>)}
       </nav>}
       <div className="stock-phone-room">
-      <div role="row" className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${railClosed && rooms ? 'pl-0' : 'pl-4'} pr-3 border-b border-tea-border`}>
-        {railClosed && railToggle}
+      <div role="row" className={`sticky top-0 z-sticky flex items-center bg-tea-bg pl-4 pr-3 border-b border-tea-border`}>
         <div className={`${COLS} flex-1 relative`}>
           {heads.map(([key, label, align]) => {
             const on = sortKey === key;
@@ -274,7 +277,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                 const card = supplierCard?.(group.label, group.products.find(product => product.vendorId)?.vendorId) ?? null;
                 const vendorId = card?.id ?? group.products.find(product => product.vendorId)?.vendorId;
                 return <div className="stock-phone-supplier bg-tea-surface border-b border-tea-border mb-1.5">
-                  <SupplierLine name={group.label} code={card?.code} photo={card?.photo} href={vendorId ? `/admin/vendors/${encodeURIComponent(vendorId)}` : null}
+                  <SupplierLine plain name={group.label} code={card?.code} href={vendorId ? `/admin/vendors/${encodeURIComponent(vendorId)}` : null}
                     expanded={isOpen} onToggle={activeRoom ? undefined : () => toggleGroup(group.key)} actions={supplierAction} />
                   {/* The name keeps the whole first line; grams and value, then what
                       needs him, share the second. The rail already says how many teas. */}
