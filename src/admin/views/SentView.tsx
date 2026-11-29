@@ -88,7 +88,7 @@ export function copiesOf(sends: SendSummary[]): Set<string> {
   return copies;
 }
 
-const stillOwed = (send: SendSummary) => send.live && send.kind === 'invoice' && send.payment_status !== 'paid';
+export const stillOwed = (send: SendSummary) => send.live && send.kind === 'invoice' && send.payment_status !== 'paid';
 
 /**
  * The list as shown: removed ones only when asked, only what is still owed
@@ -293,7 +293,7 @@ const SentView: React.FC = () => {
 
   const live = all.filter(send => send.live);
   const openedCount = live.filter(send => send.opened_times > 0).length;
-  const unpaid = live.filter(send => send.kind === 'invoice' && send.payment_status !== 'paid');
+  const unpaid = live.filter(stillOwed);
   const owed = unpaid.reduce((sum, send) => sum + (send.total_usd ?? 0), 0);
   const paidCount = live.filter(send => send.kind === 'invoice' && send.payment_status === 'paid').length;
 

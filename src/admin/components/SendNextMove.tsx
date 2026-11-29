@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bell, Check } from 'lucide-react';
 import { api } from '../../lib/api';
 import { sendsApi } from '../../lib/sendsApi';
+import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import { Button } from '../../components/shared/Button';
 import { formatUsd } from '../../components/shared/paymentClaimDomain';
 import type { SendSummary } from '../types';
@@ -57,8 +58,7 @@ export const SendNextMove: React.FC<{ send: SendSummary }> = ({ send }) => {
     const tab = window.open('', '_blank');
     try {
       const share = await api.invoices.mintPayLink(send.id);
-      const digits = (share.customer_whatsapp ?? '').replace(/[^0-9]/g, '');
-      const href = `https://wa.me/${digits}?text=${encodeURIComponent(reminderText(send, share.url))}`;
+      const href = buildWhatsAppUrl(share.customer_whatsapp ?? '', reminderText(send, share.url));
       if (tab) tab.location.href = href; else window.location.href = href;
     } catch (err) {
       tab?.close();
