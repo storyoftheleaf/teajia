@@ -154,6 +154,9 @@ async function planLine(env: ToolEnv, auth: ToolAuth, raw: Row, index: number,
     return { line: index, about: asked, ask: 'unit_price_usd must be a number, 0 for a free line.' };
   }
   const fromStock = raw?.from_stock !== false;
+  // Curate records are read straight from the table here, so the key must be allowed to read Curate.
+  const curateOk = calls(env).can('curate_get_tea');
+  const noCurate = { line: index, about: asked, ask: 'This connection may not read Curate, so it cannot use a Curate tea or arrival. Send product_id for a shop record, or make a key with Curate access.' };
 
   let p: Row | null = null; let tea: Row | null = null; let arrival: Row | null = null;
   const productId = str(raw?.product_id, 100); const teaId = str(raw?.curate_tea_id, 100); const arrivalId = str(raw?.arrival_id, 100);
@@ -161,11 +164,13 @@ async function planLine(env: ToolEnv, auth: ToolAuth, raw: Row, index: number,
     p = await product(env, auth, productId);
     if (!p) return { line: index, about: asked, ask: 'No product with that id in this shop.' };
   } else if (arrivalId) {
+    if (!curateOk) return noCurate;
     arrival = await env.DB.prepare("SELECT * FROM curate_receipt_proposals WHERE id = ? AND account_id = ? AND status = 'pending'").bind(arrivalId, auth.accountId).first<Row>();
     if (!arrival) return { line: index, about: asked, ask: 'No pending arrival with that id.' };
     if (arrival.product_id) p = await product(env, auth, String(arrival.product_id));
     if (arrival.compass_entry_id) tea = await curateTea(env, auth, String(arrival.compass_entry_id));
   } else if (teaId) {
+    if (!curateOk) return noCurate;
     tea = await curateTea(env, auth, teaId);
     if (!tea) return { line: index, about: asked, ask: 'No Curate tea with that id in this shop.' };
   } else if (str(raw?.tea, 200)) {
@@ -187,7 +192,7 @@ async function planLine(env: ToolEnv, auth: ToolAuth, raw: Row, index: number,
   }
 
   if (!p && tea) p = await productForTea(env, auth, tea);
-  if (!tea && p?.source_compass_entry_id) tea = await curateTea(env, auth, String(p.source_compass_entry_id));
+  if (!tea && curateOk && p?.source_compass_entry_id) tea = await curateTea(env, auth, String(p.source_compass_entry_id));
   const unit = unitOf(p, tea);
   if (unit === 'unit' && !hasPieces) return { line: index, about: asked, ask: 'This is teaware: give whole pieces, not grams.' };
   if (unit === 'g' && !hasGrams) return { line: index, about: asked, ask: 'This is tea: give grams, not pieces.' };
@@ -197,7 +202,7 @@ async function planLine(env: ToolEnv, auth: ToolAuth, raw: Row, index: number,
   // Stock: what is on hand, and an arrival that is on its way when that is short.
   const before = p ? stockOf(p, unit) : 0;
   let prepare: Prep | null = null;
-  if (!arrival && fromStock && before < quantity) arrival = await pendingArrival(env, auth, tea?.id ?? null, p?.id ?? null);
+  if (!arrival && curateOk && fromStock && before < quantity) arrival = await pendingArrival(env, auth, tea?.id ?? null, p?.id ?? null);
   if (arrival && fromStock) {
     const arrivalUnit: Unit = arrival.unit === 'unit' ? 'unit' : 'g';
     if (arrivalUnit !== unit) return { line: index, about: asked, ask: 'The arrival on its way is in a different unit from this line.' };
@@ -320,7 +325,7 @@ async function buildPlan(env: ToolEnv, auth: ToolAuth, args: Row): Promise<{ pla
   return {
     plan: {
       customer, lines,
-      total_usd: money(lines.reduce((sum, line) => sum + line.line_total_usd, 0)),
+      total_usd: money(lines.reduce((sum, line) => sum + line.quantity * line.unit_price_usd, 0)),
       display_currency: str(args?.display_currency, 10) ?? 'USD',
       notes: str(args?.notes, 2000),
     },
@@ -373,9 +378,13 @@ const makeInvoice: ToolHandler = async (env, auth, args) => {
 
   const agent = agentName(args);
   const done: string[] = [];
+  let written: Row | null = null;
   const stopped = (failure: Row) => ({
     error: 'stopped_partway', failed_step: failure.step, detail: failure.detail ?? failure, done,
-    note: 'The steps listed in done went through and stay. Fix the failed step and call make_invoice again: it picks up from what is now in the shop.',
+    ...(written ? { invoice_id: written.invoice_id, invoice_number: written.invoice_number, pay_url: written.pay_url ?? null } : {}),
+    note: written
+      ? 'The invoice is already written: do NOT call make_invoice again, it would write a second one. Take the remaining stock out with remove_stock, as listed in done.'
+      : 'The steps listed in done went through and stay. Fix the failed step and call make_invoice again: it picks up from what is now in the shop.',
   });
 
   let customerId = plan.customer.id;
@@ -387,15 +396,21 @@ const makeInvoice: ToolHandler = async (env, auth, args) => {
   }
 
   const productIds: (string | null)[] = [];
+  const prepared = new Map<string, string>();
   for (const line of plan.lines) {
     let productId = line.product_id;
-    if (line.prepare) {
+    const preparedKey = line.prepare ? `${line.prepare.tool}:${line.prepare.id}` : '';
+    if (line.prepare && prepared.has(preparedKey)) {
+      // Two lines on one tea or arrival: it is accepted or linked once.
+      productId = prepared.get(preparedKey) ?? productId;
+    } else if (line.prepare) {
       const step = line.prepare.tool === 'curate_approve_arrival'
         ? await confirmStep(env, 'curate_approve_arrival', { arrival_id: line.prepare.id, agent })
         : await confirmStep(env, 'curate_promote_tea', { tea_id: line.prepare.id, agent });
       if (step.error) return stopped(step);
       productId = String(step.product_id ?? step.id ?? productId ?? '');
       if (!productId) return stopped({ step: line.prepare.tool, detail: 'no product id came back' });
+      prepared.set(preparedKey, productId);
       done.push(line.prepare.tool === 'curate_approve_arrival' ? `Accepted ${line.prepare.adds} ${line.unit} of ${line.label} into stock` : `Linked ${line.label} to the shop`);
     }
     if (productId && line.make_live) {
@@ -418,6 +433,7 @@ const makeInvoice: ToolHandler = async (env, auth, args) => {
       : { product_id: productIds[i], grams: line.quantity, price_per_gram_usd: line.unit_price_usd }),
   });
   if (invoice.error) return stopped(invoice);
+  written = invoice;
   done.push(`Wrote invoice ${invoice.invoice_number}`);
 
   // Take the sold stock out, as a sale against this invoice, for the lines that came from stock.
