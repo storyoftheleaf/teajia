@@ -85,7 +85,7 @@ const CONSULT_PHOTO = HOME_PHOTO.pour;
  *  public/home/README.md; they go when the real photographs arrive. */
 const TEMPLATE = {
   piece: '/home/standin-piece.webp',
-  tea: '/home/standin-tea.webp',
+  tea: '/photos/home/featured-fallback.webp',
 };
 
 /** The home page's own slug in the story-content store, for the frames it carries. */

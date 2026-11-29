@@ -93,7 +93,7 @@ The page's text lives in the same draft, so publishing also publishes any text e
 2. **Home, second plate:** shows the featured tea's main shop photo. It fills itself once that tea has a photo (step 3). Nothing to do.
 3. **About (`/about`), hero strip:** an empty frame in `src/AboutPage.tsx`, deliberately left without an `img`. Make it an `EditablePhoto` slot (page `about`, slot `hero`), 16:7 on desktop, 3:2 on a phone.
 
-The stock stand-ins `public/home/standin-piece.webp` and `standin-tea.webp` stop showing on their own as each slot that borrows them gets a real picture. Do not delete the files until no slot falls back to them.
+Since 2026-11-29 the Lessons, Advise, About and home-door frames fall back to Adrian's own photographs in `public/photos/<page>/` (picks and focal points in `todo/photo-slots.csv`, one grade in `todo/photo-grade.md`). A photo dropped into a frame still wins. `standin-tea.webp` and `standin-consult.webp` are no longer read by any page; `standin-piece.webp` still is.
 
 **People, places and sessions** are entered by their owners in their own editors (profile page, store settings, session form). They are not yours to upload unless Adrian hands you a specific person's photos and names the person.
 
