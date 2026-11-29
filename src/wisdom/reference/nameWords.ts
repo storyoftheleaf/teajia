@@ -12,7 +12,7 @@
 import { normalizedWords } from './catalogue';
 import type { WisdomPageRef } from './teaMatching';
 import { CULTIVARS } from '../cultivars';
-import { MARKS, PRODUCERS, STYLES } from '../producers';
+import { MARKS, PRODUCERS, STYLES, aliasesOf } from '../producers';
 import { NAMED_TEAS } from '../namedTeas';
 import { REGIONS } from '../regions';
 import { TEA_PROCESSES, normalizeTeaForm, normalizeTeaType } from '../vocabulary';
@@ -34,9 +34,6 @@ const PLAIN_WORDS = new Set([
 const MOUNTAIN_WORDS = ['mountain', 'mount', 'shan'];
 
 interface Aliased { name: string; chineseName?: string; altNames?: readonly string[] }
-
-const aliasesOf = (entry: Aliased) => [entry.name, entry.chineseName, ...(entry.altNames ?? [])]
-  .filter((alias): alias is string => Boolean(alias?.trim()));
 
 /**
  * The ways one alias can appear in a name: as written, each part of
