@@ -218,6 +218,9 @@
 /* Home's door words: small and close-set on a phone so the photograph shows; body size beside it from lg. */
 .type-door-words      { font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.375; }
 @media (min-width: 1024px) { .type-door-words { font-size: var(--fs-body); line-height: var(--lh-body); } }
+.type-door-title      { font-family: var(--font-display); font-size: clamp(30px, 3.1vw, 44px); font-weight: 300; line-height: 1.06; }
+.type-door-mark::after { content: '家'; font-family: 'Ma Shan Zheng', cursive; font-size: 44px; line-height: 1; }
+@media (min-width: 1024px) { .type-door-mark::after { font-size: 60px; } }
 .type-label           { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: var(--fw-medium); line-height: var(--lh-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
 .type-nav             { font-family: var(--font-sans); font-size: var(--fs-nav); font-weight: var(--fw-medium); line-height: 1.4; letter-spacing: var(--ls-nav); text-transform: uppercase; }
 .type-link            { font-family: var(--font-sans); font-size: var(--fs-link); font-weight: var(--fw-medium); letter-spacing: 0.2px; }
@@ -436,6 +439,17 @@
   --tea-warn: #e0a63f;
   --tea-warn-rgb: 224 166 63;
 
+  /* State inks for the small coloured marks that say what happened to a thing
+     (the Everything sent cards: opened, paid, waiting). --tea-ok is the one
+     green that reads; --tea-green is a tea-type swatch and fails as text.
+     --tea-warn-ink is --tea-warn where it is already readable and darker in
+     light mode, where --tea-warn on a tinted surface is 4.0:1. Measured at
+     12px on their 15% tint over --tea-surface: ok 5.3:1, warn 4.7:1 dark;
+     ok 5.2:1, warn 5.5:1 light (10% tint). */
+  --tea-ok: #9dcb97;
+  --tea-ok-rgb: 157 203 151;
+  --tea-warn-ink: var(--tea-warn);
+
   /* The solid-CTA background. Identical to --tea-gold in dark mode, deliberately
      darker than it in light. See the .alcove-order-btn note for the measurement.
 
@@ -526,6 +540,9 @@
   --tea-vignette-color: rgba(240, 235, 228, 0.10);
   --tea-warn: #8a5510;
   --tea-warn-rgb: 138 85 16;
+  --tea-ok: #2f5a2d;
+  --tea-ok-rgb: 47 90 45;
+  --tea-warn-ink: #6e4308;
   --tea-gold-solid: #806229;
   --tea-gold-solid-hover: #6e5323;
   --tea-shadow-rgb: 24 19 14;
@@ -857,6 +874,10 @@ body {
 /* Sizes */
 .btn-sm { height: var(--control-h-sm); padding: 0 var(--btn-pad-x-sm); font-size: var(--fs-button-sm); }
 .btn-lg, .btn-primary-lg { height: var(--control-h-lg); padding: 0 var(--btn-pad-x-lg); font-size: var(--fs-button-lg); }
+/* .btn-face: the visible face of a button whose 44px touch area is the wrapper
+   around it (a .tap-target button or link holding this span), so the face can
+   stay at its own height on a touch screen. */
+.btn-face { min-height: 0; }
 .btn-icon.btn-sm { width: var(--control-h-sm); padding: 0; }
 .btn-icon.btn-lg { width: var(--control-h-lg); padding: 0; }
 

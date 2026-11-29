@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { libraryWaiting, teaPath } from './teaPath';
+import { libraryWaiting } from './libraryWaiting';
+import { teaPath } from '../../../shared/needsYou/teaPath';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 import type { Product } from '../../admin/types';
 import type { CuratePurchaseReceipt } from '../../lib/api';
@@ -37,8 +38,8 @@ describe('teaPath', () => {
     expect(teaPath({ entry, stock: stock() }).next?.id).toBe('amount');
     expect(teaPath({ entry, stock: stock({ stockGrams: 250 }) }).next?.id).toBe('cost');
     // A typed zero is a cost.
-    expect(teaPath({ entry, stock: stock({ stockGrams: 250, costAmount: 0 }) }).next?.id).toBe('writeup');
-    const done = teaPath({ entry, stock: stock({ stockGrams: 250, costAmount: 0, description: 'A bright sheng.' }) });
+    expect(teaPath({ entry, stock: stock({ stockGrams: 250, costAmount: 0, quantityPurchased: 250 }) }).next?.id).toBe('writeup');
+    const done = teaPath({ entry, stock: stock({ stockGrams: 250, costAmount: 0, quantityPurchased: 250, description: 'A bright sheng.' }) });
     expect(done.next?.id).toBe('priced');
     expect(done.passed).toBe(false);
   });
@@ -95,6 +96,31 @@ describe('libraryWaiting', () => {
     expect(groups).toEqual({});
   });
 
+  it('asks the bag weight of a cost that has none, never of teaware', () => {
+    const entry = tea({ id: 'weightless', ...tasted, decision: 'selected' });
+    const costed = { sourceCompassEntryId: 'weightless', stockGrams: 100, costAmount: 40 };
+    expect(run([entry], [stock({ ...costed, quantityPurchased: 0 })])).toEqual({ cost: ['weightless'] });
+    expect(teaPath({ entry, stock: stock({ ...costed, quantityPurchased: 0 }) }).next?.todoLabel).toBe('How much that cost bought');
+    expect(run([entry], [stock({ ...costed, quantityPurchased: 100 })])).toEqual({ writeup: ['weightless'] });
+    const pot = tea({ id: 'pot', category: 'teaware', decision: 'selected' });
+    expect(run([pot], [stock({ sourceCompassEntryId: 'pot', type: 'Teaware', quantityUnits: 1, costAmount: 300, quantityPurchased: 0 })])).toEqual({ writeup: ['pot'] });
+  });
+
+  it('brings in Stock teas with no Library card, each once', () => {
+    const stockOnly = (over: Partial<Product>, entries: TeaCompassEntry[] = []) => Object.fromEntries(libraryWaiting({
+      entries, products: [stock({ id: 'p-bulk', sourceCompassEntryId: undefined, stockGrams: 500, ...over })], proposals: [], purchaseStatusFor: () => 'none',
+    }).map(group => [group.id, group.stockOnly.map(p => p.id)]));
+    expect(stockOnly({ costAmount: null })).toEqual({ cost: ['p-bulk'] });
+    // A typed 0 is a cost, so only the write-up waits.
+    expect(stockOnly({ costAmount: 0, quantityPurchased: 500 })).toEqual({ writeup: ['p-bulk'] });
+    expect(stockOnly({ costAmount: null, status: 'Archived' })).toEqual({});
+    expect(stockOnly({ costAmount: null, inventoryPurpose: 'sample' })).toEqual({});
+    // A rejected card still owns its Stock record.
+    const rejected = tea({ id: 'gone', decision: 'passed_on', status: 'pass' });
+    expect(Object.keys(Object.fromEntries(libraryWaiting({ entries: [], allEntries: [rejected], products: [stock({ id: 'p-g', sourceCompassEntryId: 'gone' })], proposals: [], purchaseStatusFor: () => 'none' })
+      .map(group => [group.id, group.stockOnly])))).toEqual([]);
+  });
+
   it('shows a bought tea\'s Stock gaps even before it is tasted', () => {
     const groups = run([tea({ id: 'bought', status: 'in_stock' })], [stock({ id: 'p-b', sourceCompassEntryId: 'bought' })]);
     expect(groups).toEqual({ amount: ['bought'] });
@@ -103,7 +129,7 @@ describe('libraryWaiting', () => {
 
 describe('past the write-up', () => {
   const entry = tea({ ...tasted, decision: 'selected' });
-  const ready = { stockGrams: 250, costAmount: 40, description: 'Written.' };
+  const ready = { stockGrams: 250, costAmount: 40, quantityPurchased: 250, description: 'Written.' };
   const onSite = { ...ready, pricePerGramUSD: 0.5, imageUrl: 'https://img/x.jpg', isPublic: true, shownInShop: true, status: 'Active' as const };
 
   it('walks a written-up tea through price, photo and going public', () => {

@@ -58,8 +58,11 @@ describe('a collection link is recorded', () => {
     await post(db, '/api/public/link-tea-opened', { kind: 'collection', slug: 'daniels-samples-ab12', tea: 'y562' }, 'daniel');
     await post(db, '/api/public/link-tea-opened', { kind: 'collection', slug: 'daniels-samples-ab12', tea: 'not-on-it' }, 'daniel');
 
+    // The shop keeping its own link to its account is not the friend keeping it.
+    db.sqlite.exec(`INSERT INTO saved_collections (id, user_id, collection_id, via_slug, created_at, updated_at) VALUES ('k1', 'owner', 'col', 'daniels-samples-ab12', '2026-11-27', '2026-11-27'), ('k2', 'daniel', 'col', 'daniels-samples-ab12', '2026-11-28', '2026-11-28')`);
+
     const record = await collectionSendRecord({ DB: db } as never, 'shop', 'pub');
-    expect(record).toMatchObject({ title: "Daniel's samples", to: 'Daniel', live: true });
+    expect(record).toMatchObject({ title: "Daniel's samples", to: 'Daniel', live: true, kept_by: [{ name: 'Daniel' }] });
     expect(record!.opens).toMatchObject({ times: 1, signed_in: ['Daniel'], by_you: 1, counted_before: { times: 6 } });
     const y562 = record!.teas.find(t => t.product_id === 'y562')!;
     expect(y562).toMatchObject({ times_opened: 1, saved_by: ['Daniel'], price_usd: null });
@@ -96,8 +99,8 @@ describe('an invoice is recorded', () => {
     const db = seed();
     const sends = await listSends({ DB: db } as never, 'shop');
     expect(sends.map(s => s.title).sort()).toEqual(["Daniel's samples", 'TJB-00007']);
-    expect(sends.find(s => s.kind === 'collection')).toMatchObject({ to: 'Daniel', counted_before: 4, teas: 2 });
-    expect(sends.find(s => s.kind === 'invoice')).toMatchObject({ to: 'Tia', total_usd: 262.35 });
+    expect(sends.find(s => s.kind === 'collection')).toMatchObject({ to: 'Daniel', counted_before: 4, teas: 2, collection_id: 'col', link: expect.stringMatching(/\/c\/daniels-samples-ab12$/) });
+    expect(sends.find(s => s.kind === 'invoice')).toMatchObject({ to: 'Tia', total_usd: 262.35, status: 'Draft', payment_reported: true, link: null });
   });
 
   it('is read by the shop only', async () => {

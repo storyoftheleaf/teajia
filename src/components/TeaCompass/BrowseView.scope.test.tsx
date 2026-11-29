@@ -13,8 +13,9 @@ vi.mock('./BrowseCard', () => ({ BrowseCard: ({ entry }: { entry: { name: string
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { createEmptyEntry } from './types';
 import { BrowseView } from './BrowseView';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 let show = '';
-const render = () => renderToStaticMarkup(<MemoryRouter initialEntries={[show ? `/admin/compass?tab=library&show=${show}` : '/admin/compass?tab=library']}><BrowseView onEditEntry={() => {}} onNewCapture={() => {}} onOpenDetail={() => {}} /></MemoryRouter>);
+const render = () => renderToStaticMarkup(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[show ? `/admin/compass?tab=library&show=${show}` : '/admin/compass?tab=library']}><BrowseView onEditEntry={() => {}} onNewCapture={() => {}} onOpenDetail={() => {}} /></MemoryRouter></QueryClientProvider>);
 
 beforeEach(() => { show = ''; fixture.state = { ...useTeaCompassStore.getState(), entries: [], browseLayout: 'list', hydrationStatus: 'ready' }; });
 describe('Library active record scope', () => {
@@ -26,7 +27,7 @@ describe('Library active record scope', () => {
     const markup = render();
     expect(markup).toContain('Received encounter');
     expect(markup).toContain('Promoted encounter');
-    expect(markup).toContain('Recent'); // Transfer-only view remains in View & sort.
+    expect(markup).toContain('aria-label="View and sort"'); // Transferred stays in the View sheet.
     expect(markup).toContain('aria-label="All 2"');
   });
   it('keeps untasted received samples in the queue even after product linking', () => {
@@ -88,7 +89,10 @@ describe('Library workflow decisions', () => {
     expect(markup).not.toContain('Rejected order');
     expect(markup).not.toContain('Unconfirmed draft');
     expect(markup).toContain('aria-label="Chosen 1"');
-    expect(markup).toContain('aria-label="Rejected 1"');
+    show = 'rejected';
+    const rejected = render();
+    expect(rejected).toContain('Rejected order');
+    expect(rejected).not.toContain('Chat order');
   });
   it('uses the shared supplier name instead of the captured name', () => {
     fixture.state.entries = [{ ...createEmptyEntry(), id: '1', name: 'Linked tea', linkedCustomerId: 'supplier-1', vendorName: 'Old name' }];

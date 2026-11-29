@@ -30,9 +30,11 @@ import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { expect, stubBrowserServices, test } from './fixtures';
 import { endTheTable } from './helpers/fewHostsClock';
 
+test.skip(!process.env.FEW_HOSTS_STATE, 'Needs the offline fixture sandbox: set FEW_HOSTS_STATE and the rest (see the header).');
+
 const ON_URL = process.env.FEW_HOSTS_ON_URL ?? 'http://127.0.0.1:7797';
 const OFF_URL = process.env.FEW_HOSTS_OFF_URL ?? 'http://127.0.0.1:7798';
-const SHOT_DIR = process.env.FEW_HOSTS_SHOTS ?? '/tmp/claude-0/-home-claude/35661dde-1186-5f5b-8460-a19d4e6461f6/scratchpad/h13';
+const SHOT_DIR = process.env.FEW_HOSTS_SHOTS ?? join(tmpdir(), 'few-hosts-shots');
 
 const RUN = Date.now().toString(36).slice(-5);
 const ADDRESS = 'Jalan Hantu Teh 12, Ubud';

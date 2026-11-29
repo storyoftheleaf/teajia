@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { curateShelfPreview } from './curatePricing';
 import { calculatePricing } from '../../admin/utils';
 import { isUnrecordedCurrency, rateToUsd } from '../../lib/currency';
-import { SHOP_MARKUP_MULTIPLIER as APP_MARKUP } from '../../lib/markup';
+import { roundPriceUp, SHOP_MARKUP_MULTIPLIER as APP_MARKUP } from '../../lib/markup';
 import { shopFreightDefaultFrom } from '../../lib/shippingRate';
 import type { ExchangeRate } from '../../admin/types';
 
@@ -54,7 +54,7 @@ function shopRetail(c: Case, account: { default_shipping_rate_per_kg?: number | 
     shopDefaultPerKgUsd: shopDefault,
   });
   // The leaf times the markup, then freight at cost (Adrian, 2026-11-27).
-  return Math.round((c.cost / c.qty / rate * SHOP_MARKUP_MULTIPLIER + freight) * 100) / 100;
+  return roundPriceUp(c.cost / c.qty / rate * SHOP_MARKUP_MULTIPLIER + freight);
 }
 
 function v2Retail(c: Case, account: Parameters<typeof shopRetail>[1]) {
@@ -104,10 +104,10 @@ describe('Curate v2 shelf figures against the shop\'s own pricing', () => {
     });
   }
 
-  it('passes freight on at cost: a 1,200 yuan 357 g cake is (1200 / 357 / 7.1) x 3 + 30.345 / 357 / 7.1', () => {
+  it('passes freight on at cost: a 1,200 yuan 357 g cake is (1200 / 357 / 7.1) x 3 + 30.345 / 357 / 7.1, rounded up to the cent', () => {
     const preview = curateShelfPreview({ costAmount: 1200, grams: 357, currency: 'Yuan', rates, shopFreightPerKgUsd: 85 / 7.1 });
     // 85 yuan a kilo on 357 g is 30.345 yuan, and it is multiplied with the rest.
-    expect(preview!.retailPerGramUsd).toBeCloseTo((1200 / 357 / 7.1) * 3 + 30.345 / 357 / 7.1, 10);
+    expect(preview!.retailPerGramUsd).toBeCloseTo(roundPriceUp((1200 / 357 / 7.1) * 3 + 30.345 / 357 / 7.1), 10);
     expect(preview!.freightPerKgSource).toBeCloseTo(85, 10);
   });
 

@@ -8,6 +8,7 @@ vi.mock('./LibraryGivenName', () => ({ LibraryGivenName: () => null }));
 vi.mock('../../lib/teaCompassSync', () => ({ syncCompassEntries: vi.fn() }));
 vi.mock('../shared/BottomSheet', () => ({ BottomSheet: () => null }));
 vi.mock('../tasting/TastingSession', () => ({ TastingSession: () => null }));
+vi.mock('./PhotoCapture', () => ({ PhotoCapture: () => null }));
 import { BrowseCard } from './BrowseCard';
 import { createEmptyEntry } from './types';
 
@@ -77,7 +78,7 @@ describe('Library phone row', () => {
   it('does not label a whole quote as a price per gram when weight is absent', () => {
     const markup = render({ entry: { ...entry, pricePerUnitGrams: null } });
     expect(markup).toContain('>Add<');
-    expect(markup).toContain('>0.0<');
+    expect(markup).toContain('>—<');
     expect(markup).toContain('Per gram unknown');
     expect(markup).toContain('>10.00<');
     expect(markup).not.toContain('>0.1<');
@@ -85,7 +86,7 @@ describe('Library phone row', () => {
   it('asks before using an existing pack weight as the quote basis', () => {
     const markup = render({ entry: { ...entry, pricePerUnitGrams: null, packSizeGrams: 357 } });
     expect(markup).toContain('Confirm quoted grams for Silver Needle');
-    expect(markup).toContain('>0.0<');
+    expect(markup).toContain('>—<');
     expect(markup).not.toContain('>357<');
   });
   it('offers a positive choice and makes it selected for ordered tea', () => {
@@ -114,7 +115,7 @@ describe('Library phone row', () => {
     const markup = render({ readOnly: true });
     expect(markup).not.toContain('>Reject<');
     expect(markup).not.toContain('aria-label="Edit quote');
-    expect(markup).toContain('Edit details for Silver Needle');
+    expect(markup).toContain('Add information for Silver Needle');
   });
   it('retains tea type accents without merging adjacent card backgrounds', () => {
     const white = render();

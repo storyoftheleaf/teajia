@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Button } from '../../../../components/shared/Button';
+import { ListControls } from '../../../../components/shared/ListControls';
 
 type Choice = { value: string; label: string };
 export type StockBrowseProps = {
@@ -21,8 +22,9 @@ export type StockBrowseProps = {
 };
 type Props = StockBrowseProps & {
   children?: ReactNode;
-  /** The phone's 8 October line: which teas and how many, then the children. */
-  phone?: { count: number };
+  /** The phone's one line of controls (Adrian, 2026-11-29): which teas, the
+   *  children (the grouping), then search and view options as icons. */
+  phone?: { search: { value: string; onChange: (value: string) => void; label: string; extra?: ReactNode }; onView: () => void; leading?: ReactNode };
   /** Type, supplier and tasting only, for the phone's View options sheet. */
   sheet?: boolean;
   /** In the sheet: switch the phone to the Cards layout (the list is Table). */
@@ -65,18 +67,18 @@ export function StockBrowseBar(props: Props) {
   if (props.phone) {
     const current = props.views.find(view => view.value === props.view);
     const name = !current || current.filter === 'All' ? 'All' : current.label;
-    // The 8 October line: the view name and its count read as one word; the
-    // native menu sits over it, so the tap opens the phone's own picker.
-    return <><div data-testid="inventory-purpose-row" data-inventory-header-row className="static flex h-11 !min-h-0 w-full max-w-full items-center gap-2 px-3 border-b border-tea-border overflow-visible">
-      <label className="tap-target relative inline-flex min-w-0 items-center gap-1 font-display text-ui-17 font-medium leading-none text-tea-text">
+    // The view name reads as one word with a small arrow; the native menu sits
+    // over it, so the tap opens the phone's own picker. The count left this
+    // line (2026-11-29): the rail beside the list says how many.
+    return <><ListControls testId="inventory-purpose-row" leading={props.phone.leading} search={props.phone.search}
+      onView={props.phone.onView} viewChanged={active.length > 0} viewLabel="View options">
+      <label className="tap-target relative inline-flex min-w-0 shrink-0 items-center gap-1 pr-1 font-display text-ui-17 font-medium leading-none text-tea-text">
         <span className="truncate">{name}</span>
-        <span className="font-mono text-ui-11 text-tea-text-sec">{props.phone.count}</span>
         <ChevronDown size={14} className="shrink-0 text-tea-text-sec" aria-hidden="true" />
         <select aria-label="Show teas" value={props.view} onChange={event => props.onView(event.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">{viewOptions}</select>
       </label>
-      <span className="flex-1" />
       {props.children}
-    </div>{note}</>;
+    </ListControls>{note}</>;
   }
   return <><div className={`stock-browse-bar ${props.tea ? '' : 'stock-browse-teaware'}`} data-testid="inventory-purpose-row" data-inventory-header-row>
     {typeChoice}

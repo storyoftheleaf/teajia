@@ -17,6 +17,7 @@ import { LoadFailed } from '../shared/LoadFailed';
 import type { YourTableAnswer, YourTablePlace } from '../../lib/hostingApi';
 import { hostSmallText, hostText } from './hostTableParts';
 import { SpacePourLink } from './PourLink';
+import { WayStepPhoto } from '../events/WayStepPhoto';
 
 const AREA_MAX = 80;
 const fieldClass = 'btn-field block min-h-tap w-full min-w-0';
@@ -36,6 +37,12 @@ export function YourTablePlaceSection() {
     mutationFn: ({ placeId, shown }: { placeId: string; shown: boolean }) => api.hosting.showTeaSpace(placeId, shown),
     retry: false, onSuccess: settle,
   });
+  const removePhoto = useMutation({ mutationFn: (placeId: string) => api.hosting.removeTeaSpacePhoto(placeId), retry: false, onSuccess: settle });
+  async function uploadPhoto(placeId: string, file: File) {
+    const next = await api.hosting.uploadTeaSpacePhoto(placeId, file);
+    settle(next);
+    return next.places.find(place => place.id === placeId)?.photo_url ?? '';
+  }
 
   const places = answer.data?.places ?? [];
   // A host may have several tea spaces (tea spaces, step 2, 2026-11-27).
@@ -55,9 +62,13 @@ export function YourTablePlaceSection() {
         <div className="space-y-3">
           {spaces.length > 0 ? (
             <ul className="space-y-2" data-testid="your-table-chosen">
-              {spaces.map(space => (
+              {spaces.map((space, index) => (
                 <li key={space.id} className="space-y-1" data-testid="tea-space">
                   <p className={hostText}>{space.name} is your tea space.</p>
+                  {/* One photograph, framed in the shared photo editor, seen by the host alone. */}
+                  <WayStepPhoto step={index + 1} of={space.name} imageUrl={space.photo_url ?? undefined} compact
+                    upload={file => uploadPhoto(space.id, file)}
+                    onChange={url => { if (!url) removePhoto.mutate(space.id); }} />
                   <p className={hostSmallText}>
                     People looking at your sessions there see only “{space.area_hint ?? 'your tea space'}”. The address and the way in stay with guests you say yes to.
                   </p>
@@ -85,6 +96,7 @@ export function YourTablePlaceSection() {
             </p>
           )}
           {undo.isError && <p className={hostSmallText} role="alert">Could not undo. Try again in a moment.</p>}
+          {removePhoto.isError && <p className={hostSmallText} role="alert">Could not take the photograph out. Try again in a moment.</p>}
           {show.isError && <p className={hostSmallText} role="alert">Could not change the tea spaces page. Try again in a moment.</p>}
           <div className="flex flex-wrap items-center gap-2">
             {others.length > 0 && (

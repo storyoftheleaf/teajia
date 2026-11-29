@@ -28,7 +28,6 @@ const CURATE_V2_FILES = [
     'src/components/CurateV2/CreateInventoryRecordAction.tsx',
     'src/components/CurateV2/CuratePrimitives.tsx',
     'src/components/CurateV2/DetailsRow.tsx',
-    'src/components/CurateV2/DriveLine.tsx',
     'src/components/CurateV2/FastTastingSheet.tsx',
     'src/components/CurateV2/FormRow.tsx',
     'src/components/CurateV2/GramSlider.tsx',

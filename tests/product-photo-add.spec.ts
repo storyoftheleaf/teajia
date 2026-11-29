@@ -23,13 +23,16 @@ async function mockCatalog(page: Page) {
 
 for (const width of [320, 390, 1280]) {
   test(`photo placement and sign-up return at ${width}px`, async ({ page }) => {
+    // Six product pages opened cold, one after another, on a shared CI runner.
+    test.slow();
     await mockCatalog(page);
     await page.setViewportSize({ width, height: 850 });
     for (const product of products) {
       const href = `/shop/product/${product.slug}?store=the-test-shop#gallery`;
       await page.goto(href, { waitUntil: 'domcontentloaded' });
       const add = page.getByRole('button', { name: /^Add your (own picture|photo)$/ });
-      await expect(add).toHaveCount(1);
+      // The product page loads behind a short Loading screen; give it the time a cold page takes.
+      await expect(add).toHaveCount(1, { timeout: 15_000 });
       await expect(add).toBeVisible();
       if (product.image_url) {
         await expect(add).toHaveAccessibleName('Add your photo');

@@ -10,8 +10,10 @@
 - `AccountSwitcherChip.tsx`: which table the person is sitting at, and the switch between tables.
 - `TastingJournalView.tsx`, `MyCollection.tsx`, `CellarView.tsx`: personal tea surfaces.
 - `workflows.ts`: the signed-out explore links (`READER_EXPLORE_LINKS`).
-- `invoicesWaiting.ts`: the invoices still owed money that Your Table lists for a seller, each opening `/admin/activity?invoice=<id>`.
-- `primitives.tsx`: `NeedsAttention`, `ListShell` and `daysWord`, the pieces the views still share.
+- `InvoicesSection.tsx`: Invoices for a seller: the sum still to come, each waiting invoice with its age and whether the link was opened, a buyer's report confirmed on its row, money received this week. On the page a row opens in place as `?invoice=<id>`; in the overlay it goes to Sales.
+- `InvoiceInPlace.tsx`: the opened invoice, loaded on demand: Sales' own `OrderPayLink`, `SendRecordPanel` and `OrderPaymentsPanel`, with Edit invoice and the whole order.
+- `invoicesWaiting.ts`: the arithmetic and words behind it (what is waiting, what was received, the sum owed, opened or not).
+- `primitives.tsx`: `ListShell` and `daysWord`, the pieces the views still share.
 - `types.ts`: panel-local view types.
 
 ## Your Table as a page (behind `YOUR_TABLE_PAGE_OPEN`)

@@ -1,3 +1,54 @@
+## 2026-11-29: A new vendor takes the lowest free number, and Stock shows vendor numbers
+
+Adrian: "make sure all of the tea shops have a vendor number... make sure there's no holes earlier in the list." A new vendor now takes the lowest V number nobody holds (migration `0164_vendor_lowest_free_number.sql`, view `curate_used_vendor_numbers`), instead of the next one after the highest ever handed out. A number still held, archived vendors included, or typed by hand on a vendor page is never given again, so one code means one vendor. Tea numbers within a vendor still only count up. Stock's phone supplier lines now show the vendor's code and face like the Library (`useSupplierCards`, finding the card by link or, for shelf teas that carry only the name, by a name that belongs to one card).
+
+## 2026-11-29: Everything sent reads at a glance and can be acted on
+
+Adrian: "I would like this to feel like a super high-end design... there should be a way to delete similar or not needed directly from here. Also a way to copy the links to forward them... The one color thing does not actually work for understandability." Orders › Sent (`/admin/sent`, `SentView.tsx`) is now one card per send with an icon for its kind, the amount, and coloured marks for what happened (opened, paid, waiting on payment, payment reported, teas looked at, orders), with totals at the top (sent, opened, paid, owed). Each card copies its link, sends it on WhatsApp (to the customer's number on an invoice), opens it, edits it, and removes it: a collection link is taken down, an unpaid invoice is voided and leaves the list; one with money on it cannot be removed here. A send that matches a newer one (same kind, title, person and teas) is marked as a copy. Removed ones are hidden unless asked for. The marks are a new shared part, `.tone-mark` (`--tea-ok`, `--tea-warn-ink`, measured in `tokens.css`), also used in the record under each card.
+
+## 2026-11-28: The Stock panel shows where the tea is
+
+A Stock tea's panel did not say what the tea still needed; only its Library page did. The panel now shows the same line of steps, worked out by the same rule, so the two can never disagree (Adrian, 2026-11-28, yes to all). A step done in the Library opens it; a step done on the panel says "Fill it in here". After a sample is recorded, the line also links to Waiting, under Samples to taste.
+
+## 2026-11-28: Shares and imports wait in Waiting, and the number leaves the Library tab
+
+A tea another shop shared with you sat in its own block at the top of the Library, and the Library tab carried a count of them. An import with teas still to confirm sat under Source. Both are now groups in Waiting (Adrian, 2026-11-28, yes to all): "Shared with you", one line a share with "Take it" or "Not now", and "Imports to finish", one line an import saying how many teas are left to confirm, with Continue. The tab says only "Library". Shares and imports are not yet counted on Today or by `whats_waiting`.
+
+## 2026-11-28: One arrival sheet, and nothing approved unseen
+
+"Receive" on an order used to approve every tea on it without showing them, and Waiting's Review sent you to Source. Both now open one sheet (Adrian, 2026-11-28, yes to all) that shows each tea that came, with the supplier and what came ("Wang · 357 g"), and lets you approve or reject each on its own; a rejected arrival stays on record. The tea's own page opens the same sheet. Back closes it (`?arrival=` in the address). An order is marked received once none of its teas is left waiting. Part: `src/components/curate/ArrivalReview.tsx`. Slice 10 of the Curate and Waiting plan.
+
+## 2026-11-28: Waiting is one line a tea, with one action
+
+Waiting showed every tea as a full Library card. Each tea is now one line (Adrian, 2026-11-28, yes to all): its photo, its name, the supplier, its code and the one fact the step needs ("40 g sample", "Scored 8", "No cost yet"), and one action: Taste, Want or Reject, Add to Stock, Count, Add cost, Write it up. Want and Reject save in place with Undo. A tea you tap stays where it was and says its next step ("Next: Chosen, not in Stock yet"), so you can carry one tea along without hunting for it; the list re-sorts when you leave Waiting. On a computer the list is at most 720 wide. Parts: `src/components/curate/LibraryWaiting.tsx`, `WaitingRow.tsx`. Slice 9 of the Curate and Waiting plan.
+
+## 2026-11-28: Today shows Curate's Waiting, one line a group
+
+The Manage Today page kept its own list of teas with no cost or bag weight, a second rule beside Waiting's, linking only to Stock. It is gone. Under the orders, Today now shows "In Curate": one line for each Waiting group with something in it, its title and the first few names ("Samples to taste: Old Bush Shui Xian, 2019 Liu Bao and others"), with no counts. Each line opens Waiting scrolled to that group (`&group=` in the address). The lines come from `GET /api/attention`, read by the same rule as Waiting and your agent (`worker/src/needsYouRead.ts`), only for someone who manages Curate; if that read fails, Today says so once and the orders still show. Slice 8 of the Curate and Waiting plan.
+
+## 2026-11-28: Your agent hears the Curate half of what is waiting
+
+Asked what is waiting, an agent heard only orders and payments. `whats_waiting` now goes on, after the orders, with the teas in Waiting's own groups and order (for example "Samples to taste: ten teas"), what agents found, open to-dos and suppliers to reach, read from the shop's rows through the same rule the Library uses (`worker/src/needsYouRead.ts`, `shared/needsYou/`). `kind: "teas"` asks for the Curate half alone. A key with sales only, or someone who does not manage Curate, still hears orders only. Slice 7 of the Curate and Waiting plan.
+
+## 2026-11-28: The Google Drive line lives in Settings
+
+Connecting the shop's Google Drive, where every Curate photo is copied, was only possible from Curate version 2, and after Google the worker sent the owner back there. The line now sits in Settings under "Curate photos" (`src/components/curate/DriveLine.tsx`, moved out of `CurateV2/`), and Google returns there. When the link breaks, Waiting shows one row, "Google Drive needs connecting again", that opens Settings; otherwise Waiting says nothing about Drive. Slice 5 of the Curate and Waiting plan.
+
+## 2026-11-28: What agents found, the to-dos and suppliers to reach are in Waiting
+
+Only Curate version 2 showed what an agent left. Waiting in the live Curate now holds three more groups (Adrian, 2026-11-28, yes to the plan): "Found for you", one row per find, whose Pick opens the find (`?find=` in the address, so Back closes it); "To do", where Done leaves the row in place with Undo (`POST /api/curate/todos/:id/undo`, new) and "+ A to-do" adds one; and "Suppliers to reach", every supplier with a tea still in the Library, not rejected, and no WeChat, WhatsApp or phone, each opening the supplier's page. Version 2 showed only the first three suppliers. If what agents left cannot be read, Waiting says so once and the tea groups still show. Parts: `src/components/curate/WaitingFromOthers.tsx`, `shared/needsYou/suppliersToReach.ts`. Slice 4 of the Curate and Waiting plan.
+
+## 2026-11-28: Waiting catches Stock teas with no Library card, and the bag weight
+
+A tea made in Stock by bulk intake or `create_tea` had no Library card, so its missing amount, cost and write-up never reached Waiting; only the Today page asked for a missing cost. Waiting now lists such a tea, once, under the step it needs, as a row whose one action opens it in Stock (`StockOnlyWaitingRow`). A Stock tea with a cost but no weight bought (so no price can come from it) now waits under "In Stock, what did it cost?" with "How much that cost bought"; teaware is never asked a weight, and a typed 0 cost is still an answer. The rule is `stockOnlyTea()` and the cost step in `shared/needsYou/`. Slice 3 of the Curate and Waiting plan.
+
+## 2026-11-28: Each tea space has a photograph, and a table is made in one
+
+The last two pieces of tea spaces step 2 (`todo/plans/tea-spaces.md`). On the host page each tea space takes one photograph, framed in the shared photo editor (`WayStepPhoto`, `freeShape`). It is kept as the space's own "picture of the tea space" in its way in (`saved_locations.venue_guide.space_image_url`, under `venue-guide/`), so it is private and signed for the host alone, never on the tea spaces page or any public answer. `POST` and `DELETE /api/me/your-table/:id/photo`, `setTeaSpacePhoto` in `worker/src/yourTablePlace.ts`. Making a table now asks which tea space it is in when the host has more than one, starting from the last table's, and the area follows the space; with one it is chosen, with none the table is made as before. `POST /api/me/tables` takes `place_id`, checked before the table is made. No migration. Guards: `worker/tests/tea-space-photo.test.ts`, `tests/your-table-place.spec.ts`.
+## 2026-11-28: One "needs you" rule, shared by the site and the worker
+
+Adrian said yes to every recommendation in the Curate and Waiting plan. As its slice 2, the rule that decides what waits on him (each tea once, under its next step) moved from `src/components/curate/teaPath.ts` to `shared/needsYou/`, with its own plain input shapes so the worker can read it too: `teaFacts.ts` (sampled, tasted), `teaPath.ts`, `kinds.ts` (group titles and order) and `needsYou.ts`. The Library reads it through `src/components/curate/libraryWaiting.ts`. Nothing on screen changes. Tests under `shared/` now run in `npm run test:src`; before, CI never ran them.
+
 ## 2026-11-28: Each tea's stock is split by where it is kept
 
 Adrian: "Split stock based on where it is stored, but just have one number." A tea still has one stock number, the one the shop sells from. Behind it, each shop now has its own storage places (a studio, a house, the shop), and the stock panel in Manage shows "Where it is kept": how much is at each place and what is not placed yet, typed in on a phone and saved in one tap. The split always adds up to the total: a sale that names no place comes off stock not placed yet first, then the first place. A movement in the panel can name a place, and a recount there counts that place. The connector's `count_stock`, `add_stock` and `remove_stock` take a `place`, and `list_stock_places`, `move_stock_between_places` and `save_stock_place` read and change the split. Customers never see it. Migration `0163_stock_places.sql` (schema only), `worker/src/stockPlaces.ts`, `shared/stockSplit.ts`, `StockPlacesSection.tsx`.
@@ -5,6 +56,10 @@ Adrian: "Split stock based on where it is stored, but just have one number." A t
 ## 2026-11-28: The house line says Create
 
 Home's house line now reads "Honor the past. Live in the present. Create for the future.", Adrian's choice over Build.
+
+## 2026-11-28: A payment is confirmed in Your Table, where the invoice sits
+
+Adrian: "understand what the function is, and then figure out how to make it way better." The Invoices section of Your Table now leads with the sum still to come, then each waiting invoice by the person's name with its amount, age and whether the sent link was opened (read from the send records). A buyer's "I've sent payment" shows what they said they sent on the row with "Confirm received", which asks once ("Has $262.35 arrived?") before it counts. On the page a row opens in place, kept in the address as `/account?invoice=<id>`, with the same three parts Sales shows on an order: the pay link (send on WhatsApp, copy), what happened to the send, and the payments with Record payment; Edit invoice and the whole order are one tap from there. Money received in the last seven days shows as a quiet line under the list. Nothing is sent by the site. No new route: it reads `GET /api/invoices`, `GET /api/admin/sends` and the invoice's payments, and writes through the existing confirm and record routes. Where Your Table opens as the overlay, a row still goes to Sales. `NeedsAttention` had no other caller and is gone. The words ("Invoices", "still to come", "Confirm received", "Yes, received", "Whole order") are placeholders for Adrian to name. Files: `src/components/AccountPanel/InvoicesSection.tsx`, `InvoiceInPlace.tsx`, `invoicesWaiting.ts`, `LaunchpadView.tsx`, `index.tsx`, `primitives.tsx`.
 
 ## 2026-11-28: Invoices waiting for payment sit in Your Table
 

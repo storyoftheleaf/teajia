@@ -146,7 +146,8 @@ test('a contributor is created with an uploaded portrait, framed in the shared e
   expect(gallery).toHaveLength(2);
   // Nothing was published: the create saved a draft only.
   expect(network.writes.some(write => write.path.endsWith('/publish'))).toBe(false);
-  expect(errors.filter(message => !/401|403/.test(message))).toEqual([]);
+  // The on-device face finder (src/lib/faceFrame.ts) prints its TensorFlow Lite start-up line as a console error.
+  expect(errors.filter(message => !/401|403/.test(message) && !/TensorFlow Lite XNNPACK/.test(message))).toEqual([]);
 });
 
 test('the whole photo stays wide enough to find a face at laptop width', async ({ page }, testInfo) => {

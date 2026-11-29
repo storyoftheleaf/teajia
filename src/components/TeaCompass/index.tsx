@@ -1,11 +1,13 @@
 import { useReconcileReceivedSampleDrafts } from '../../lib/libraryPurchaseState';
+import type { WaitingIntake } from '../curate/LibraryWaiting';
+import { buildImportReviewModel } from './import/importReviewDomain';
+import { ArrivalReview } from '../curate/ArrivalReview';
 import { ArTranscriptHandoff } from './ArTranscriptHandoff';
 import { ArCreatePairing } from './ArTeaSources';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { mediaUrl } from '../../lib/mediaUrl';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Check, ChevronDown, ChevronUp, FlaskConical, Loader2, Mic, Plus, Search, Square, X } from 'lucide-react';
+import { ArrowLeft, Check, FlaskConical, Loader2, Mic, Plus, Search, Square, X } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { entryHasDeliberateInput, useTeaCompassStore } from '../../lib/teaCompassStore';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
@@ -437,6 +439,22 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
     setImportOpen(true);
   }, []);
 
+  // Shares and imports wait in the Library's Waiting with everything else
+  // (the Curate and Waiting plan, slice 11), not as a number on the tab.
+  const waitingIntake: WaitingIntake = useMemo(() => ({
+    shares: visibleShares.map(share => {
+      const meta = share.shared_metadata || {};
+      return { id: share.id, from: share.source_user_name || share.source_account_name || 'A taster', name: meta.name || meta.teaName || share.tea_key || 'Unnamed card', detail: [meta.type, meta.year].filter(Boolean).join(' · ') };
+    }),
+    actingShare: actingShareId,
+    onTakeShare: id => acceptShareMutation.mutate(id),
+    onDeclineShare: id => declineShareMutation.mutate(id),
+    imports: (importAccountId === activeAccountId ? importDetails : []).map(detail => ({
+      id: detail.batch.id, title: detail.batch.title || 'Untitled import', toConfirm: detail.items.length - buildImportReviewModel(detail).readyCount,
+    })),
+    onContinueImport: (id, trigger) => { const detail = importDetails.find(item => item.batch.id === id); if (detail) openSavedImport(detail, trigger); },
+  }), [visibleShares, actingShareId, acceptShareMutation, declineShareMutation, importAccountId, activeAccountId, importDetails, openSavedImport]);
+
   const deleteSavedImport = useCallback(async (detail: CurateImportDetail) => {
     const accountId = activeAccountId;
     const importId = detail.batch.id;
@@ -639,7 +657,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   };
   const isPlatformPrivileged = usePlatformPrivilege();
 
-  const pendingIncomingCount = visibleShares.length;
 
   const [captureOption, setCaptureOption] = useState<'tea' | 'teaware'>(initialCaptureOption || 'tea');
   useEffect(() => {
@@ -658,13 +675,14 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   // laptop with nowhere to go.
   const visibleSearchInputRef = useMemo(() => ({
     get current() {
-      return [mobileSearchInputRef.current, desktopSearchInputRef.current]
-        .find(input => !!input && input.getClientRects().length > 0) ?? null;
+      // On a phone the Library search sits behind an icon, so focus returns
+      // to the + that opened Bring in.
+      return [mobileSearchInputRef.current, desktopSearchInputRef.current, libraryAddTriggerRef.current]
+        .find(input => !!input && input.isConnected && input.getClientRects().length > 0) ?? null;
     },
   }), []);
 
   // Per-share preview expand state
-  const [expandedShareIds, setExpandedShareIds] = useState<Set<string>>(new Set());
 
   const { tastingSelectedEntryId, setTastingSelectedEntryId, selectLibraryRecord } = useLibraryRecordSelection();
   const [pendingLibraryAcquisitionId, setPendingLibraryAcquisitionId] = useState<string | null>(null);
@@ -711,7 +729,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   // Tab config
   const tabs: { id: CompassMode; label: string; badge?: number }[] = [
     { id: 'sourcing', label: 'Source' },
-    { id: 'library', label: 'Library', badge: pendingIncomingCount > 0 ? pendingIncomingCount : undefined },
+    { id: 'library', label: 'Library' },
     { id: 'buying', label: 'Orders' },
   ];
   const currentTab = tabs.find((t) => t.id === mode);
@@ -736,6 +754,8 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
 
   return (
     <div className="flex flex-col relative h-full min-h-0 bg-tea-bg">
+      {/* One arrival sheet for a tea, from Waiting or the tea's own page (?arrival=tea:<id>). */}
+      <ArrivalReview accepts="tea" />
       {/* ── HEADER (single row prototype) ──
           [back] [Source ▾] [Tea/Teaware/Samples on sourcing] [share/sync]
 
@@ -815,7 +835,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                 setSampleOrderManaging(false);
                 handleSwitchMode('library');
               }}
-              chromeClassName={flowForm ? 'curate-compact-chrome w-full whitespace-nowrap border-b border-transparent text-ui-13 font-medium lg:px-3' : undefined}
             />
           </div>
 
@@ -952,8 +971,9 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
             ══════════════════════════════════════════════ */}
         <div className="flex flex-col flex-1 min-h-0 lg:hidden">
 
-          {/* Search bar, hidden on sourcing (chips strip takes that role) */}
-          {mode !== 'sourcing' && (
+          {/* Search bar for Orders. Library keeps its search, view and +
+              in its own one row of controls; Source has the chips strip. */}
+          {mode === 'buying' && (
             <div className="shrink-0 flex flex-wrap items-center gap-2 px-4 pt-2.5 pb-1">
               <div className="relative min-w-[120px] flex-1">
                 <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-dim pointer-events-none" />
@@ -962,11 +982,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                   type="text"
                   value={tabSearchQuery}
                   onChange={(e) => setTabSearchQuery(e.target.value)}
-                  placeholder={
-                    mode === 'library'
-                      ? 'Search Library'
-                      : 'Search transactions…'
-                  }
+                  placeholder="Search transactions…"
                   className={`w-full min-h-tap bg-tea-surface border border-tea-border text-tea-text text-ui-16 rounded-md pl-9 ${tabSearchQuery ? 'pr-10' : 'pr-3'} py-2 outline-none placeholder:text-tea-text-sec/70 focus:ring-1 focus:ring-tea-gold/40 transition-colors`}
                 />
                 {tabSearchQuery && (
@@ -980,19 +996,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                   </button>
                 )}
               </div>
-              {mode === 'library' && (
-                <>
-                  <button
-                    type="button"
-                    onClick={event => { libraryAddTriggerRef.current = event.currentTarget; setLibraryAddOpen(true); }}
-                    aria-label="Add to Library"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-tea-border bg-tea-surface text-tea-text hover:bg-tea-elevated"
-                  >
-                    <Plus size={18} />
-                  </button>
-                  <LibraryCurrencyPicker preference={libraryDisplayPreference} onChange={setLibraryDisplayPreference} />
-                </>
-              )}
             </div>
           )}
 
@@ -1084,167 +1087,16 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                   exit={{ opacity: 0, x: 20 }}
                   transition={{ duration: 0.2 }}
                 >
-                  {/* Pending incoming shares, require explicit accept/decline */}
-                  {visibleShares.length > 0 && (
-                    <div className="mb-4 space-y-2">
-                      {/* Header row: count + bulk actions */}
-                      <div className="flex items-center gap-2 px-0.5">
-                        <p className="text-ui-10 uppercase tracking-[0.12em] text-tea-text-dim font-medium flex-1">
-                          {visibleShares.length} pending {visibleShares.length === 1 ? 'share' : 'shares'}
-                        </p>
-                        {visibleShares.length > 1 && (
-                          <div className="flex items-center gap-3">
-                            <button
-                              type="button"
-                              onClick={() => visibleShares.forEach((s) => acceptShareMutation.mutate(s.id))}
-                              disabled={acceptShareMutation.isPending || declineShareMutation.isPending}
-                              className="text-ui-11 text-tea-gold font-semibold hover:text-tea-gold/80 disabled:opacity-40 transition-colors"
-                            >
-                              Accept all
-                            </button>
-                            <span className="text-tea-border text-ui-10">·</span>
-                            <button
-                              type="button"
-                              onClick={() => visibleShares.forEach((s) => declineShareMutation.mutate(s.id))}
-                              disabled={acceptShareMutation.isPending || declineShareMutation.isPending}
-                              className="text-ui-11 text-tea-text-dim font-medium hover:text-tea-text-sec disabled:opacity-40 transition-colors"
-                            >
-                              Decline all
-                            </button>
-                          </div>
-                        )}
-                      </div>
-
-                      {visibleShares.map((share) => {
-                        const meta = share.shared_metadata || {};
-                        const from = share.source_user_name || share.source_account_name || 'A taster';
-                        const isActing = actingShareId === share.id;
-                        const isExpanded = expandedShareIds.has(share.id);
-                        const toggleExpanded = () => setExpandedShareIds((prev) => {
-                          const next = new Set(prev);
-                          if (next.has(share.id)) next.delete(share.id); else next.add(share.id);
-                          return next;
-                        });
-                        return (
-                          <div
-                            key={share.id}
-                            className="rounded-xl bg-tea-surface border border-tea-border px-3 py-2.5 space-y-2"
-                          >
-                            {/* Card header, always visible */}
-                            <div className="flex items-start justify-between gap-2">
-                              <div className="min-w-0 flex-1">
-                                <p className="text-ui-11 text-tea-text-sec mb-0.5">From {from}</p>
-                                <p className="text-sm font-medium text-tea-text truncate">
-                                  {meta.name || 'Unnamed card'}
-                                </p>
-                                {(meta.type || meta.year) && (
-                                  <p className="text-ui-11 text-tea-text-dim">
-                                    {[meta.type, meta.year].filter(Boolean).join(' · ')}
-                                  </p>
-                                )}
-                              </div>
-                              <div className="flex items-start gap-2 shrink-0">
-                                {meta.photo && (
-                                  <img
-                                    src={mediaUrl(meta.photo)}
-                                    alt={meta.name}
-                                    className="w-12 h-12 rounded-md object-cover border border-tea-border"
-                                  />
-                                )}
-                                {/* Preview toggle */}
-                                <button
-                                  type="button"
-                                  onClick={toggleExpanded}
-                                  className="mt-0.5 p-1 text-tea-text-dim hover:text-tea-text-sec transition-colors"
-                                  aria-label={isExpanded ? 'Collapse preview' : 'Expand preview'}
-                                >
-                                  {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-                                </button>
-                              </div>
-                            </div>
-
-                            {/* Inline preview, expanded accordion */}
-                            <AnimatePresence initial={false}>
-                              {isExpanded && (
-                                <motion.div
-                                  initial={{ opacity: 0, height: 0 }}
-                                  animate={{ opacity: 1, height: 'auto' }}
-                                  exit={{ opacity: 0, height: 0 }}
-                                  transition={{ duration: 0.18 }}
-                                  className="overflow-hidden"
-                                >
-                                  <div className="pt-1 pb-0.5 border-t border-tea-border space-y-1.5 text-ui-12">
-                                    {meta.originRegion && (
-                                      <div className="flex gap-2">
-                                        <span className="text-tea-text-dim w-14 shrink-0">Origin</span>
-                                        <span className="text-tea-text-sec">{meta.originRegion}</span>
-                                      </div>
-                                    )}
-                                    {meta.season && (
-                                      <div className="flex gap-2">
-                                        <span className="text-tea-text-dim w-14 shrink-0">Season</span>
-                                        <span className="text-tea-text-sec">{meta.season}</span>
-                                      </div>
-                                    )}
-                                    {meta.form && (
-                                      <div className="flex gap-2">
-                                        <span className="text-tea-text-dim w-14 shrink-0">Form</span>
-                                        <span className="text-tea-text-sec">{meta.form}</span>
-                                      </div>
-                                    )}
-                                    {meta.teawareCategory && (
-                                      <div className="flex gap-2">
-                                        <span className="text-tea-text-dim w-14 shrink-0">Category</span>
-                                        <span className="text-tea-text-sec">{meta.teawareCategory}</span>
-                                      </div>
-                                    )}
-                                    {meta.material && (
-                                      <div className="flex gap-2">
-                                        <span className="text-tea-text-dim w-14 shrink-0">Material</span>
-                                        <span className="text-tea-text-sec">{meta.material}</span>
-                                      </div>
-                                    )}
-                                    {meta.capacityMl && (
-                                      <div className="flex gap-2">
-                                        <span className="text-tea-text-dim w-14 shrink-0">Capacity</span>
-                                        <span className="text-tea-text-sec">{meta.capacityMl} ml</span>
-                                      </div>
-                                    )}
-                                  </div>
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
-
-                            {/* Accept / Decline, always visible */}
-                            <div className="flex gap-2">
-                              <button
-                                type="button"
-                                disabled={isActing}
-                                onClick={() => acceptShareMutation.mutate(share.id)}
-                                className="flex-1 py-1.5 rounded-md bg-tea-gold/10 text-tea-gold text-ui-11 font-semibold uppercase tracking-[0.08em] hover:bg-tea-gold/15 disabled:opacity-50 transition-colors"
-                              >
-                                {isActing ? '…' : 'Accept'}
-                              </button>
-                              <button
-                                type="button"
-                                disabled={isActing}
-                                onClick={() => declineShareMutation.mutate(share.id)}
-                                className="flex-1 py-1.5 rounded-md bg-tea-surface text-tea-text-dim text-ui-11 font-medium hover:text-tea-text-sec disabled:opacity-50 transition-colors border border-tea-border"
-                              >
-                                Decline
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
                   <div className="flex justify-end"><LegacyLocalRecovery /></div>
                   <BrowseView
+                    waitingIntake={waitingIntake}
                     displayPreference={libraryDisplayPreference}
                     onEditEntry={handleEditEntry}
                     onNewCapture={handleNewCapture}
                     externalSearchQuery={tabSearchQuery}
+                    onSearchChange={setTabSearchQuery}
+                    onBringIn={trigger => { libraryAddTriggerRef.current = trigger as HTMLButtonElement; setLibraryAddOpen(true); }}
+                    onDisplayPreferenceChange={setLibraryDisplayPreference}
                     onAcquireEntry={openLibraryAcquisition}
                     onOpenDetail={selectLibraryRecord}
                   />
@@ -1449,162 +1301,9 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                     exit={{ opacity: 0, x: 20 }}
                     transition={{ duration: 0.2 }}
                   >
-                    {/* Pending incoming shares */}
-                    {visibleShares.length > 0 && (
-                      <div className="mb-4 space-y-2">
-                        {/* Header row: count + bulk actions */}
-                        <div className="flex items-center gap-2 px-0.5">
-                          <p className="text-ui-10 uppercase tracking-[0.12em] text-tea-text-dim font-medium flex-1">
-                            {visibleShares.length} pending {visibleShares.length === 1 ? 'share' : 'shares'}
-                          </p>
-                          {visibleShares.length > 1 && (
-                            <div className="flex items-center gap-3">
-                              <button
-                                type="button"
-                                onClick={() => visibleShares.forEach((s) => acceptShareMutation.mutate(s.id))}
-                                disabled={acceptShareMutation.isPending || declineShareMutation.isPending}
-                                className="text-ui-11 text-tea-gold font-semibold hover:text-tea-gold/80 disabled:opacity-40 transition-colors"
-                              >
-                                Accept all
-                              </button>
-                              <span className="text-tea-border text-ui-10">·</span>
-                              <button
-                                type="button"
-                                onClick={() => visibleShares.forEach((s) => declineShareMutation.mutate(s.id))}
-                                disabled={acceptShareMutation.isPending || declineShareMutation.isPending}
-                                className="text-ui-11 text-tea-text-dim font-medium hover:text-tea-text-sec disabled:opacity-40 transition-colors"
-                              >
-                                Decline all
-                              </button>
-                            </div>
-                          )}
-                        </div>
-
-                        {visibleShares.map((share) => {
-                          const meta = share.shared_metadata || {};
-                          const from = share.source_user_name || share.source_account_name || 'A taster';
-                          const isActing = actingShareId === share.id;
-                          const isExpanded = expandedShareIds.has(share.id);
-                          const toggleExpanded = () => setExpandedShareIds((prev) => {
-                            const next = new Set(prev);
-                            if (next.has(share.id)) next.delete(share.id); else next.add(share.id);
-                            return next;
-                          });
-                          return (
-                            <div
-                              key={share.id}
-                              className="rounded-xl bg-tea-surface border border-tea-border px-3 py-2.5 space-y-2"
-                            >
-                              {/* Card header, always visible */}
-                              <div className="flex items-start justify-between gap-2">
-                                <div className="min-w-0 flex-1">
-                                  <p className="text-ui-11 text-tea-text-sec mb-0.5">From {from}</p>
-                                  <p className="text-sm font-medium text-tea-text truncate">
-                                    {meta.name || 'Unnamed card'}
-                                  </p>
-                                  {(meta.type || meta.year) && (
-                                    <p className="text-ui-11 text-tea-text-dim">
-                                      {[meta.type, meta.year].filter(Boolean).join(' · ')}
-                                    </p>
-                                  )}
-                                </div>
-                                <div className="flex items-start gap-2 shrink-0">
-                                  {meta.photo && (
-                                    <img
-                                      src={mediaUrl(meta.photo)}
-                                      alt={meta.name}
-                                      className="w-12 h-12 rounded-md object-cover border border-tea-border"
-                                    />
-                                  )}
-                                  <button
-                                    type="button"
-                                    onClick={toggleExpanded}
-                                    className="mt-0.5 p-1 text-tea-text-dim hover:text-tea-text-sec transition-colors"
-                                    aria-label={isExpanded ? 'Collapse preview' : 'Expand preview'}
-                                  >
-                                    {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-                                  </button>
-                                </div>
-                              </div>
-
-                              {/* Inline preview, expanded accordion */}
-                              <AnimatePresence initial={false}>
-                                {isExpanded && (
-                                  <motion.div
-                                    initial={{ opacity: 0, height: 0 }}
-                                    animate={{ opacity: 1, height: 'auto' }}
-                                    exit={{ opacity: 0, height: 0 }}
-                                    transition={{ duration: 0.18 }}
-                                    className="overflow-hidden"
-                                  >
-                                    <div className="pt-1 pb-0.5 border-t border-tea-border space-y-1.5 text-ui-12">
-                                      {meta.originRegion && (
-                                        <div className="flex gap-2">
-                                          <span className="text-tea-text-dim w-14 shrink-0">Origin</span>
-                                          <span className="text-tea-text-sec">{meta.originRegion}</span>
-                                        </div>
-                                      )}
-                                      {meta.season && (
-                                        <div className="flex gap-2">
-                                          <span className="text-tea-text-dim w-14 shrink-0">Season</span>
-                                          <span className="text-tea-text-sec">{meta.season}</span>
-                                        </div>
-                                      )}
-                                      {meta.form && (
-                                        <div className="flex gap-2">
-                                          <span className="text-tea-text-dim w-14 shrink-0">Form</span>
-                                          <span className="text-tea-text-sec">{meta.form}</span>
-                                        </div>
-                                      )}
-                                      {meta.teawareCategory && (
-                                        <div className="flex gap-2">
-                                          <span className="text-tea-text-dim w-14 shrink-0">Category</span>
-                                          <span className="text-tea-text-sec">{meta.teawareCategory}</span>
-                                        </div>
-                                      )}
-                                      {meta.material && (
-                                        <div className="flex gap-2">
-                                          <span className="text-tea-text-dim w-14 shrink-0">Material</span>
-                                          <span className="text-tea-text-sec">{meta.material}</span>
-                                        </div>
-                                      )}
-                                      {meta.capacityMl && (
-                                        <div className="flex gap-2">
-                                          <span className="text-tea-text-dim w-14 shrink-0">Capacity</span>
-                                          <span className="text-tea-text-sec">{meta.capacityMl} ml</span>
-                                        </div>
-                                      )}
-                                    </div>
-                                  </motion.div>
-                                )}
-                              </AnimatePresence>
-
-                              {/* Accept / Decline, always visible */}
-                              <div className="flex gap-2">
-                                <button
-                                  type="button"
-                                  disabled={isActing}
-                                  onClick={() => acceptShareMutation.mutate(share.id)}
-                                  className="flex-1 py-1.5 rounded-md bg-tea-gold/10 text-tea-gold text-ui-11 font-semibold uppercase tracking-[0.08em] hover:bg-tea-gold/15 disabled:opacity-50 transition-colors"
-                                >
-                                  {isActing ? '…' : 'Accept'}
-                                </button>
-                                <button
-                                  type="button"
-                                  disabled={isActing}
-                                  onClick={() => declineShareMutation.mutate(share.id)}
-                                  className="flex-1 py-1.5 rounded-md bg-tea-surface text-tea-text-dim text-ui-11 font-medium hover:text-tea-text-sec disabled:opacity-50 transition-colors border border-tea-border"
-                                >
-                                  Decline
-                                </button>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
                     <div className="flex justify-end"><LegacyLocalRecovery /></div>
                     <BrowseView
+                      waitingIntake={waitingIntake}
                     displayPreference={libraryDisplayPreference}
                       onEditEntry={handleEditEntry}
                       onNewCapture={handleNewCapture}
@@ -1612,6 +1311,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                       onSelectEntry={selectLibraryRecord}
                       selectedEntryId={tastingSelectedEntryId}
                       gridMode={libraryGrid}
+                      onDisplayPreferenceChange={setLibraryDisplayPreference}
                       onAcquireEntry={openLibraryAcquisition}
                       onOpenDetail={selectLibraryRecord}
                     />

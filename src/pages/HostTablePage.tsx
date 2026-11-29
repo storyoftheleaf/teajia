@@ -152,6 +152,14 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
   const known = tableFormDefaults(doors,
     lastSent ? { seats: lastSent.seats ?? 6, door: lastSent.door ?? 'request', area_hint: lastSent.area ?? null } : tables.data?.tables?.[0],
     places.data?.places);
+  // Which tea space the table is in (tea spaces, step 2): the last table's, else the first; with one, that one.
+  const spaces = (places.data?.places ?? []).filter(place => place.is_table);
+  const lastSpaceId = lastSent ? lastSent.place_id ?? null : tables.data?.tables?.[0]?.space_id ?? null;
+  const defaultSpaceId = spaces.find(space => space.id === lastSpaceId)?.id ?? spaces[0]?.id ?? '';
+  const [pickedSpace, setPickedSpace] = useState<string | undefined>(undefined);
+  const spaceId = pickedSpace !== undefined && (pickedSpace === '' || spaces.some(space => space.id === pickedSpace)) ? pickedSpace : defaultSpaceId;
+  const spaceArea = spaces.find(space => space.id === spaceId)?.area_hint?.trim();
+  const area = spaceArea || known.area;
   const justMade = create.data?.id === tableId && create.variables
     ? { link: create.data.link, day: formatDay(create.variables.date, 'UTC') }
     : undefined;
@@ -169,13 +177,14 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
       door: fields.get('door') === 'link' || fields.get('door') === 'open' ? fields.get('door') as 'link' | 'open' : 'request',
       name: String(fields.get('name')).trim() || null,
       area: String(fields.get('area') ?? '').trim() || null,
+      place_id: spaceId || null,
     }, { onSettled: () => { saving.current = false; } });
   }
 
   return (
     <div className="space-y-4">
       <h1 className={TYPOGRAPHY_CLASSES.h1}>{tableId ? 'Your table is ready' : 'Host a table'}</h1>
-      {tableId && <TableLink key={tableId} id={tableId} justMade={justMade} onAnother={() => { setRound(n => n + 1); setTableId(null); }} />}
+      {tableId && <TableLink key={tableId} id={tableId} justMade={justMade} onAnother={() => { setRound(n => n + 1); setPickedSpace(undefined); setTableId(null); }} />}
       <form key={round} hidden={Boolean(tableId)} className="space-y-3" onSubmit={submit}>
         <div className="flex flex-wrap gap-3">
           <label className={`${labelClass} flex-1`}>
@@ -198,9 +207,22 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
             <input type="text" name="name" className={fieldClass} maxLength={120} />
           </label>
         </div>
+        {spaces.length > 1 && (
+          <label className={labelClass}>
+            Tea space
+            <select className={fieldClass} value={spaceId} data-testid="table-tea-space"
+              onChange={event => setPickedSpace(event.target.value)}>
+              {spaces.map(space => <option key={space.id} value={space.id}>{space.name}</option>)}
+              <option value="">None of them</option>
+            </select>
+          </label>
+        )}
+        {spaces.length === 1 && spaceId && (
+          <p className={textClass} data-testid="table-tea-space-one">At {spaces[0].name}</p>
+        )}
         <label className={labelClass}>
           Area (optional)
-          <input type="text" name="area" key={`area-${known.area}`} defaultValue={known.area} className={fieldClass} maxLength={80} aria-describedby="table-area-hint" />
+          <input type="text" name="area" key={`area-${spaceId}-${area}`} defaultValue={area} className={fieldClass} maxLength={80} aria-describedby="table-area-hint" />
         </label>
         <p id="table-area-hint" className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec`}>{TABLE_AREA_HINT}</p>
         <fieldset>

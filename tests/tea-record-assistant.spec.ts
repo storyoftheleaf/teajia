@@ -24,7 +24,7 @@ test.describe('Shared record source assistant', () => {
     await installCompassHarness(page, { compassEntries: [{ id: teaId, name: 'Assistant tea', category: 'tea', status: 'noted', notes: 'Spring 2019 from Yiwu; 120 yuan per cake. Vendor says excellent and old trees.', photos: '[]', audio_clips: '[]', price_currency: 'Yuan', created_at: '2026-10-21T00:00:00Z', updated_at: '2026-10-21T00:00:00Z' }], saidParts: parts });
     await openCompass(page);
     await page.getByRole('tab', { name: 'Library', exact: true }).click();
-    await page.getByRole('button', { name: 'Edit details for Assistant tea', exact: true }).click();
+    await page.getByRole('button', { name: 'Add information for Assistant tea', exact: true }).click();
     await openRecordSection(page, 'Source material'); // Build this tea lives on the Notes tab
     await page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Build this tea', exact: true }).click();
     const assistant = page.getByRole('dialog', { name: 'Build this tea', exact: true }).getByTestId('tea-record-assistant');
@@ -68,7 +68,7 @@ test.describe('Shared record source assistant', () => {
     await installCompassHarness(page, { compassEntries: [{ id: teaId, name: 'Assistant tea', category: 'tea', status: 'noted', notes: 'Original source details. '.repeat(210), photos: '[]', audio_clips: '[]', created_at: '2026-10-21T00:00:00Z', updated_at: '2026-10-21T00:00:00Z' }], saidParts: [] });
     await openCompass(page);
     await page.getByRole('tab', { name: 'Library', exact: true }).click();
-    await page.getByRole('button', { name: 'Edit details for Assistant tea', exact: true }).click();
+    await page.getByRole('button', { name: 'Add information for Assistant tea', exact: true }).click();
     await openRecordSection(page, 'Source material'); // Build this tea lives on the Notes tab
     await page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Build this tea', exact: true }).click();
     const assistant = page.getByRole('dialog', { name: 'Build this tea', exact: true }).getByTestId('tea-record-assistant');
