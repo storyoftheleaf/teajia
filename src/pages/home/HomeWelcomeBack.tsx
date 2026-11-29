@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { api, type OrderJourney } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
-import { useSignedIn } from '../../hooks/useMayHost';
 import { useMyBoughtTeas, type BoughtTea } from '../../lib/myBoughtTeas';
 import { useInventory } from '../../context/InventoryContext';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../../lib/publicProductNavigation';
-import { authPagePath } from '../../lib/authNavigation';
 import type { InventoryItem } from '../../types';
 
 export type AddToOrder = (item: InventoryItem, grams: number, totalUsd: number) => void;
@@ -23,13 +23,6 @@ export function lastOrderTeas(teas: BoughtTea[]): BoughtTea[] {
 
 /** Placeholder, Adrian to name. */
 export const ORDER_AGAIN_LABEL = 'Order these again';
-/** Placeholder, Adrian to name. */
-export const SIGNED_OUT_QUESTION = 'Already a member?';
-/** Placeholder, Adrian to name. */
-export const SIGN_IN_LABEL = 'Sign in';
-
-/** The slight box: a quiet panel with a hairline, high in the opener's column on the desktop. */
-const BOX = 'mb-6 w-fit max-w-full rounded-md border border-tea-border bg-tea-surface px-4 lg:absolute lg:top-10 lg:mb-0 lg:max-w-md';
 
 /** Whether this person is greeted as a returning buyer: signed in, with a last invoice to show. */
 export function useReturningBuyer(): boolean {
@@ -38,43 +31,61 @@ export function useReturningBuyer(): boolean {
   return Boolean(authUser) && lastOrderTeas(teas.filter(tea => tea.unit === 'g')).length > 0;
 }
 
+/** One tea the welcome names: its words, its page, and its picture when it has one. */
+interface NowTea { key: string; name: string; href: string | null; image: string | null; grams: number | null }
+
+/** The stages of an order that are still happening. A sent or closed order is the past: the welcome falls back to the teas themselves. */
+type LiveStage = Exclude<OrderJourney['stage'], 'sent' | 'closed'>;
+
 /**
- * The welcome to the site (UX upgrade 3, 2026-11-29). Adrian the same day:
- * "only two lines", then "more of a slight box, obviously, separate", "high on
- * the desktop... a welcoming back to the site. It shouldn't be on top of the
- * tea table info", and signed out "already member login, something minimal and
- * clean and easy". So it is one slight box of its own, apart from the headline:
- * on the phone above the opener's words, on the desktop at the top of the
- * opener's column while the headline keeps its place. Someone signed in who
- * has bought before reads their name and, under it, the teas on their last
- * invoice, each a link to its page; the action puts each tea still on the
- * shelf into the order at last time's weight. Two lines at every width: the
- * names keep to one line. Signed out, the box is one line, the way in. Signed
- * in with nothing bought yet, there is no box. No counts, no nudge.
+ * What the person is doing right now, the first of these that is true:
+ * teas waiting in their order, an order on its way through the shop, or the
+ * teas they last took home.
  */
-export const HomeWelcomeBack: React.FC<{ onAddToOrder?: AddToOrder }> = ({ onAddToOrder }) => {
+type Now =
+  | { kind: 'cart'; teas: NowTea[] }
+  | { kind: 'order'; stage: LiveStage; teas: NowTea[] }
+  | { kind: 'last'; teas: NowTea[] };
+
+/** The few words for each state. Placeholders, Adrian to name. */
+const STATE_WORDS: Record<'cart' | 'last' | LiveStage, string> = {
+  cart: 'In your order now',
+  received: 'Your request is with us',
+  confirmed: 'Being put together for you',
+  awaiting_payment: 'Ready for you to pay',
+  part_paid: 'Part paid',
+  paid: 'Paid, and being prepared',
+  last: 'Last on your table',
+};
+
+const stateWords = (now: Now) => STATE_WORDS[now.kind === 'order' ? now.stage : now.kind];
+
+const boughtAsNow = (tea: BoughtTea): NowTea => ({
+  key: tea.product_id,
+  name: tea.tea.name,
+  href: buildPublicProductHref({ id: tea.product_id }, DEFAULT_PUBLIC_STORE_SLUG),
+  image: tea.tea.image_url || null,
+  grams: tea.unit === 'g' ? tea.last_quantity : null,
+});
+
+/** Everything the welcome reads, gathered once. */
+function useWelcome(onAddToOrder?: AddToOrder) {
   const authUser = useAppStore(s => s.authUser);
+  const cart = useAppStore(s => s.publicCart);
+  const openOrder = useAppStore(s => s.setIsCartOpen);
   const { teas } = useMyBoughtTeas();
   const { inventory } = useInventory();
   const [added, setAdded] = React.useState(false);
-  // A token on this device means signed in, even before the account has loaded: no sign-in box flashes for them.
-  const hasToken = useSignedIn();
-
-  if (!authUser) {
-    if (hasToken) return null;
-    return (
-      <p data-testid="home-sign-in" className={`${BOX} font-display text-ui-18 text-tea-text-sec`}>
-        <Link to={authPagePath('signin', '/')} className="tap-target group gap-2">
-          <span>{SIGNED_OUT_QUESTION}</span>
-          <span className="italic text-tea-gold transition-colors duration-300 group-hover:text-tea-gold-lt">{SIGN_IN_LABEL}</span>
-        </Link>
-      </p>
-    );
-  }
+  // The same read the order history page makes, under the same key.
+  const { data: orderData } = useQuery({
+    queryKey: ['me', 'orders'],
+    queryFn: () => api.me.orders(),
+    enabled: Boolean(authUser),
+    staleTime: 60_000,
+    retry: false,
+  });
 
   const last = lastOrderTeas(teas.filter(tea => tea.unit === 'g'));
-  if (last.length === 0) return null;
-
   const onShelf = last
     .map(tea => ({ tea, item: inventory.find(item => item.id === tea.product_id && item.category === 'tea' && (item.stock_g ?? 0) > 0) }))
     .filter((row): row is { tea: BoughtTea; item: InventoryItem } => Boolean(row.item));
@@ -86,26 +97,73 @@ export const HomeWelcomeBack: React.FC<{ onAddToOrder?: AddToOrder }> = ({ onAdd
     }
     setAdded(true);
   };
-  const firstName = authUser.name?.trim().split(/\s+/)[0];
-  const greeting = firstName ? `Welcome back, ${firstName}` : 'Welcome back';
-  const again = 'shrink-0 font-display text-ui-18 italic leading-none text-tea-gold';
+
+  // The newest order that is still happening, and the teas the person's invoices say are on it.
+  const liveOrder = (orderData?.orders ?? [])
+    .filter(order => order.journey && order.journey.stage !== 'sent' && order.journey.stage !== 'closed')
+    .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0];
+
+  let now: Now | null = null;
+  if (cart.length > 0) {
+    now = { kind: 'cart', teas: cart.map(line => ({ key: line.lineKey ?? line.id, name: line.name, href: line.category === 'tea' ? buildPublicProductHref({ id: line.id }, line.storeSlug || DEFAULT_PUBLIC_STORE_SLUG) : null, image: line.image || null, grams: line.category === 'tea' ? line.quantityGrams : null })) };
+  } else if (liveOrder?.journey) {
+    const onIt = teas.filter(tea => tea.invoice_numbers.includes(liveOrder.invoice_number));
+    now = { kind: 'order', stage: liveOrder.journey.stage as LiveStage, teas: onIt.map(boughtAsNow) };
+  } else if (last.length > 0) {
+    now = { kind: 'last', teas: last.map(boughtAsNow) };
+  }
+
+  const linkWords = 'font-display italic text-tea-gold transition-colors duration-300 hover:text-tea-gold-lt';
+  /** The one thing to do next. */
+  const action = (size: string): React.ReactNode => {
+    if (!now) return null;
+    const cls = `tap-target shrink-0 whitespace-nowrap ${linkWords} ${size}`;
+    if (now.kind === 'cart') return <button type="button" onClick={() => openOrder(true)} className={cls}>Open your order</button>;
+    if (now.kind === 'order') return <Link to="/account/orders" className={cls}>See your order</Link>;
+    if (onShelf.length === 0 || !onAddToOrder) return null;
+    return added
+      ? <span role="status" className={`shrink-0 whitespace-nowrap font-display italic text-tea-gold ${size}`}>In your order</span>
+      : <button type="button" onClick={orderAgain} className={cls}>{ORDER_AGAIN_LABEL}</button>;
+  };
+
+  return { authUser, now, action };
+}
+
+/**
+ * Your teas, in the contents (Adrian, 2026-11-29: "Be critical, how would a
+ * good website do this?" He chose to take the welcome off the cover). The cover
+ * stays the brand's alone; a returning buyer finds their teas one scroll down,
+ * a row of the contents under the doors, in the Find row's columns and
+ * hairline: the first tea's picture where a numeral stands, "Your teas" with
+ * what is happening now and the teas' names, and the one action at the right.
+ * Their name sits at the account icon instead of a greeting. Signed out, or
+ * with nothing to show, there is no row: the account icon is the way in.
+ */
+export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: string }> = ({ onAddToOrder, className = '' }) => {
+  const { authUser, now, action } = useWelcome(onAddToOrder);
+  if (!authUser || !now) return null;
+  const first = now.teas[0];
 
   return (
-    <section aria-label="Welcome back" data-testid="home-welcome-back" className={`${BOX} py-3`}>
-      <p className="flex items-center justify-between gap-5">
-        <span title={greeting} className="min-w-0 truncate font-display text-ui-18 text-tea-text">{greeting}</span>
-        {onShelf.length > 0 && onAddToOrder && (added
-          ? <span role="status" className={again}>In your order</span>
-          : <button type="button" onClick={orderAgain} className={`tap-target -my-3 transition-colors duration-300 hover:text-tea-gold-lt ${again}`}>{ORDER_AGAIN_LABEL}</button>)}
-      </p>
-      <p className="mt-1 truncate font-display text-ui-18 italic text-tea-text-sec">
-        {last.map((tea, i) => (
-          <React.Fragment key={tea.product_id}>
-            {i > 0 && <span aria-hidden="true" className="text-tea-gold">{' · '}</span>}
-            <Link to={buildPublicProductHref({ id: tea.product_id }, DEFAULT_PUBLIC_STORE_SLUG)} title={tea.tea.name} className="transition-colors duration-300 hover:text-tea-gold">{tea.tea.name}</Link>
-          </React.Fragment>
-        ))}
-      </p>
+    <section aria-label="Your teas" data-testid="home-your-teas" className={className}>
+      <div className="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-tea-border py-5 lg:grid-cols-[2.25rem_minmax(0,1fr)_auto] lg:py-7">
+        <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center overflow-hidden bg-tea-surface font-display text-ui-12 italic text-tea-gold">
+          {first?.image ? <img src={first.image} alt="" loading="lazy" className="h-full w-full object-cover" /> : (first?.name.charAt(0) ?? '')}
+        </span>
+        <p className="min-w-0 truncate">
+          <span className="type-subtitle text-tea-text-sec">Your teas</span>
+          <span className="ml-3 hidden font-display text-ui-16 italic text-tea-text-dim lg:inline">{stateWords(now)}</span>
+          {now.teas.map((tea, i) => (
+            <React.Fragment key={tea.key}>
+              <span aria-hidden="true" className="font-display text-ui-16 text-tea-text-dim">{i === 0 ? '  ' : ' · '}</span>
+              {tea.href
+                ? <Link to={tea.href} title={tea.name} className="font-display text-ui-16 italic text-tea-text-sec transition-colors duration-300 hover:text-tea-gold">{tea.name}</Link>
+                : <span className="font-display text-ui-16 italic text-tea-text-sec">{tea.name}</span>}
+            </React.Fragment>
+          ))}
+        </p>
+        {action('text-ui-16')}
+      </div>
     </section>
   );
 };

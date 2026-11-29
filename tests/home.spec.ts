@@ -61,7 +61,7 @@ test('home carries its three movements and the tea on the table', async ({ page 
     await expect(door).toBeVisible();
     if (href) await expect(door).toHaveAttribute('href', href);
   }
-  await expect(page.getByRole('link', { name: 'New here? Start here' })).toHaveAttribute('href', '/start');
+  await expect(page.getByRole('link', { name: 'Start here', exact: true })).toHaveAttribute('href', '/start');
   // The plates: the piece, the tea from the mocked catalogue with its price for 50 g, the consult.
   await expect(page.getByRole('heading', { name: 'Porcelain and Tea' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Bamboo Leaf Old Tea', exact: true })).toBeVisible();

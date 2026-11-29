@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { AccountMark } from './AccountMark';
 import { Icons } from './Icons';
 import { LogoEmblem } from './Logos';
 import { Section } from '../types';
@@ -240,10 +241,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             title={siteProblems > 0 ? `Your Table, ${siteProblems} to fix` : 'Your Table'}
             aria-label={siteProblems > 0 ? `Your Table, ${siteProblems} site problem${siteProblems === 1 ? '' : 's'} to fix` : 'Your Table'}
           >
-            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-            </svg>
+            <AccountMark className="w-5 h-5" />
             <span className="sr-only">{accountMetaLine}</span>
           </button>
           <button

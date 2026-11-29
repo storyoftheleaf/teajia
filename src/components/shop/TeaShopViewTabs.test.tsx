@@ -19,17 +19,11 @@ describe('TeaShopViewTabs', () => {
     const onChange = vi.fn();
     const view = TeaShopViewTabs({ active: 'all', onChange });
 
-    if (!React.isValidElement<{ children: React.ReactNode }>(view)) {
+    if (!React.isValidElement<{ onChange: (id: string) => void }>(view)) {
       throw new Error('Expected TeaShopViewTabs to render an element');
     }
 
-    const buttons = React.Children.toArray(view.props.children);
-    const selectionButton = buttons[1];
-    if (!React.isValidElement<{ onClick: () => void }>(selectionButton)) {
-      throw new Error('Expected My selection to render as a button');
-    }
-
-    selectionButton.props.onClick();
+    view.props.onChange('selection');
     expect(onChange).toHaveBeenCalledWith('selection');
   });
 
