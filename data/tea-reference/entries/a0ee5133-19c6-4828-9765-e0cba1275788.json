@@ -29,7 +29,7 @@
     ],
     "brewing": {
       "layer": "brewing",
-      "text": "In a cup or pot, use about 3 grams for 240 ml, with water at 90 to 100°C, and steep about two to five minutes, usually around three. Gongfu style, use about 5 grams in a 100 to 110 ml gaiwan or pot, with short steeps that grow a little longer each round. Too hot or too long and the smoke turns harsh and bitter and covers the tea."
+      "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first."
     },
     "notice": {
       "layer": "notice",
@@ -73,7 +73,7 @@
     },
     {
       "claimId": "lapsang:brewing",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "lapsang:common-impressions",

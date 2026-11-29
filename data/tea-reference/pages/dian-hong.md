@@ -35,7 +35,7 @@ Dian Hong changes in storage, but the trade treats it as best in its first one t
 
 ## Brewing Dian Hong {#brewing}
 
-Dian Hong takes hot water, roughly 90 to 100°C. A common start is about 5 grams to 100 ml, with short steeps that lengthen slowly as the leaf opens.
+Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat.
 
 ## What people often notice {#common-impressions}
 
