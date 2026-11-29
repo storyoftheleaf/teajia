@@ -43,6 +43,13 @@ export function useDragReorder(keys: readonly string[], onReorder: (next: string
   const held = useRef<Held | null>(null);
   const timer = useRef<number | null>(null);
   const dropped = useRef(false);
+  // The frame a new order lands, nothing slides: each line is already where it ends up.
+  const [settling, setSettling] = useState(false);
+  useEffect(() => {
+    if (!settling) return;
+    const frame = window.requestAnimationFrame(() => setSettling(false));
+    return () => window.cancelAnimationFrame(frame);
+  }, [settling]);
 
   const clearTimer = () => { if (timer.current != null) { window.clearTimeout(timer.current); timer.current = null; } };
   useEffect(() => clearTimer, []);
@@ -76,13 +83,13 @@ export function useDragReorder(keys: readonly string[], onReorder: (next: string
     dropped.current = true;
     if (keep) {
       const next = moveKey(keys, now.key, now.over);
-      if (next.some((key, index) => key !== keys[index])) onReorder(next);
+      if (next.some((key, index) => key !== keys[index])) { setSettling(true); onReorder(next); }
     }
   };
 
   /** The lifted line rides with the finger; the lines it passes step aside by its height. */
   const lineStyle = (key: string): CSSProperties | undefined => {
-    if (!drag) return undefined;
+    if (!drag) return settling ? { transition: 'none' } : undefined;
     if (key === drag.key) return { transform: `translateY(${drag.dy}px)`, position: 'relative', zIndex: 2 };
     const index = keys.indexOf(key);
     const from = keys.indexOf(drag.key);
