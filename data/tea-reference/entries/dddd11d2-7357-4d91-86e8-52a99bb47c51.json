@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-23T12:56:33.887Z",
+  "composedAt": "2026-11-29T12:14:19.951Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": null,
     "origin": "Mengsong, Menghai, Yunnan, China",
     "stockGrams": 714,
-    "pricePerGramUsd": 0.21,
+    "pricePerGramUsd": 0.19,
     "tags": [
       "dark floral",
       "smooth sweetness",
@@ -25,10 +25,22 @@
     "productId": "dddd11d2-7357-4d91-86e8-52a99bb47c51",
     "paragraphs": [
       {
+        "layer": "grade",
+        "text": "[Gushu](gushu:definition) means old tree. The word names the trees, not a style, and on a ripe tea it says the leaf that went into the pile was [picked from old trees](gushu:on-ripe-and-red) rather than plantation bushes. Old trees give little leaf, so there is far less of it, and that scarcity is part of [why the trade values it](gushu:why-valued). A tree's age is usually told by the villagers or guessed from the trunk, so on any label the word is [the seller's description](gushu:selling-word)."
+      },
+      {
         "layer": "place",
-        "text": "Naka is a village in [Mengsong](menghai-county:mengsong-naka), one of Menghai County’s tea-growing areas. This tea is a ripe pu’er pressed into a cake."
+        "text": "Naka is a village in [Mengsong](menghai-county:mengsong-naka), one of Menghai County's tea-growing areas, where most of the old gardens were planted by [Lahu villagers](menghai-county:peoples). Buyers look for Menghai's mountains because of the trees. Many are centuries old and grow in and beside [living forest](menghai-county:why-people-value-it) in a warm, wet climate. In the [old gardens](menghai-county:old-gardens) they are left to grow tall with little pruning and little or no fertiliser or spray, so they yield far less than plantation bushes picked again and again through the season."
+      },
+      {
+        "layer": "type",
+        "text": "This leaf was made into [ripe pu’er](shou:definition) and pressed into a cake. Ripe pu’er is made by [wet piling](shou:wet-piling): the leaf is wetted and heaped so that heat, moisture and microbes can work on it, then dried. The pile was developed to do in weeks what years of ageing do for raw pu’er, so this tea is ready to drink now."
       }
     ],
+    "brewing": {
+      "layer": "brewing",
+      "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup. Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
+    },
     "missing": [
       "The year it was made: unlocks the age paragraph",
       "A voice note from you on this lot",
@@ -37,11 +49,55 @@
   },
   "claimUses": [
     {
+      "claimId": "gushu:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:on-ripe-and-red",
+      "rev": 2
+    },
+    {
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:selling-word",
+      "rev": 1
+    },
+    {
       "claimId": "menghai-county:mengsong-naka",
+      "rev": 1
+    },
+    {
+      "claimId": "menghai-county:peoples",
+      "rev": 1
+    },
+    {
+      "claimId": "menghai-county:why-people-value-it",
+      "rev": 2
+    },
+    {
+      "claimId": "menghai-county:old-gardens",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:wet-piling",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:brewing-pressed",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:brewing",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-24T06:28:55.415Z"
+  "approvedAt": "2026-11-29T12:25:05.767Z"
 }

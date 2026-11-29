@@ -1431,6 +1431,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://teajia.com/wisdom/mark/gushu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://teajia.com/wisdom/mark/jia-ji</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -1457,6 +1462,11 @@
   </url>
   <url>
     <loc>https://teajia.com/wisdom/mark/wan-yan</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://teajia.com/wisdom/mark/ya-bao</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>

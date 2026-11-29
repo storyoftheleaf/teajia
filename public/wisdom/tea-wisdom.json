@@ -12,7 +12,7 @@
       "teaVarieties": 316,
       "producers": 10,
       "styles": 10,
-      "marks": 17,
+      "marks": 19,
       "namedTeas": 22,
       "vocabulary": 25,
       "researchSources": 1,
@@ -7656,6 +7656,19 @@
       "description": "One of the three traditional grades of loose Anhua dark tea, made from the finest, most tender tips picked in early spring. The other two grades, named alongside it in the source write-up, are Tianjian and Shengjian (neither has its own product in this collection)."
     },
     {
+      "id": "gushu",
+      "name": "Gushu",
+      "chineseName": "古树",
+      "altNames": [
+        "Gu Shu",
+        "Old Tree",
+        "Ancient Tree",
+        "Old-tree"
+      ],
+      "appliesToTypes": [],
+      "description": "A word about the tree: leaf from old tea trees, usually a hundred years or more. Seen on raw, ripe and red tea from Yunnan."
+    },
+    {
       "id": "jia-ji",
       "name": "Jia Ji",
       "chineseName": "甲级",
@@ -7731,6 +7744,18 @@
         "Dark"
       ],
       "description": "A named premium product line ('Ten Thousand Words') within the Liao Fu dark tea lineage, produced at AAA grade."
+    },
+    {
+      "id": "ya-bao",
+      "name": "Ya Bao",
+      "chineseName": "芽苞",
+      "altNames": [
+        "Yabao",
+        "Ya Bao Cha",
+        "Bud Pod"
+      ],
+      "appliesToTypes": [],
+      "description": "A bud-only tea: the plump unopened buds of wild or old Yunnan trees, sun dried. Seen loose and pressed."
     },
     {
       "id": "yellow-label",

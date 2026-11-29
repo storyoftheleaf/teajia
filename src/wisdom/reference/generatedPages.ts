@@ -1170,6 +1170,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "gushu",
+      "slug": "gushu",
+      "kind": "leaf_grade",
+      "label": "Gushu",
+      "nativeName": "古树",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Gushu means",
+          "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
+          "sourceIds": []
+        },
+        {
+          "key": "age-and-plantation",
+          "label": "How old, and how it differs from plantation tea",
+          "text": "The line most often drawn is 100 years. Some drinkers and sellers hold gushu to a stricter 300 years. You will also meet da shu, big tree: some Chinese sources use it for the same thing as gushu, and one market scheme in English sets it apart as trees of about 50 to 100 years. Either way, both grow as full trees. Plantation tea, tai di cha, is the other end: low, clipped bushes set in rows on terraces from about the 1970s, planted for yield and easy picking. So the word separates old trees from plantation bushes, but where the age line falls is not settled.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-valued",
+          "label": "Why the trade values it",
+          "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-ripe-and-red",
+          "label": "On ripe pu’er and red tea",
+          "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha is Yunnan red tea, dian hong, made from old-tree leaf instead of plantation leaf. It is a group of teas, not one variety, and dian hong itself is a young style from the late 1930s, so only the trees are old.",
+          "sourceIds": []
+        },
+        {
+          "key": "selling-word",
+          "label": "A word sellers use",
+          "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "hsinchu",
       "slug": "hsinchu",
       "kind": "major_region",
@@ -3097,6 +3137,34 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "tibet-trade",
           "label": "Ya'an and the road to Tibet",
           "text": "For about a thousand years Ya'an was where tea for Tibet began its journey. Porters carried the bricks on foot from Ya'an to Kangding, and from there the tea went on to Lhasa and other Tibetan towns. In return Tibet sent horses. This is the reason Ya'an is a dark tea place as well as a green tea place. The making of that tea, the bricks and how they are drunk are on the page for Sichuan border tea.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "ya-bao",
+      "slug": "ya-bao",
+      "kind": "leaf_grade",
+      "label": "Ya Bao",
+      "nativeName": "芽苞",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Ya Bao means",
+          "text": "Ya bao means a bud, sometimes translated bud pod or bud sheath: the plump, unopened bud of a Yunnan tea tree, picked before any leaf has come out. The tea sold under the name is made of buds alone. It is a picking word for the part of the plant, not a place or a style.",
+          "sourceIds": []
+        },
+        {
+          "key": "how-made-and-sold",
+          "label": "Where it comes from and how it is made",
+          "text": "Ya bao comes from wild or very old trees in Yunnan, which is why there is little of it, and it is picked once a year, in winter or early spring. It is usually made in the white tea style. It is sold as loose buds and pressed into cakes, and it is filed under white tea by some and under pu’er by others.",
+          "sourceIds": []
+        },
+        {
+          "key": "what-it-tells",
+          "label": "What it does and does not tell you",
+          "text": "Ya bao tells you the tea is made of buds from wild or old Yunnan trees. It does not settle which tree they came from, exactly how old the trees are, which village grew them, or how the buds were dried.",
           "sourceIds": []
         }
       ]
