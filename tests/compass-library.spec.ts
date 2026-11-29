@@ -232,7 +232,7 @@ test.describe('Curate Library decisions and retrieval', () => {
       return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ id: 'inventory-river', alreadyPromoted: false }) });
     });
     await page.getByRole('button', { name: 'Add information for River Stone', exact: true }).filter({ visible: true }).click();
-    const createAction = page.getByRole('button', { name: 'Add to Stock' });
+    const createAction = page.getByRole('button', { name: 'Add to Stock', exact: true });
     // The control is a .pill now rather than a .tap-target. Both carry the
     // 44px floor, so assert the floor itself: which class delivers it is an
     // implementation detail, and the reason this assertion exists is the
@@ -258,7 +258,7 @@ test.describe('Curate Library decisions and retrieval', () => {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'inventory-river', alreadyPromoted: true }) });
     });
     await page.getByRole('button', { name: 'Add information for River Stone', exact: true }).filter({ visible: true }).click();
-    await page.getByRole('button', { name: 'Add to Stock' }).click();
+    await page.getByRole('button', { name: 'Add to Stock', exact: true }).click();
     await expect(page.getByText('Queued until the connection returns', { exact: true })).toBeVisible();
     expect(await page.evaluate(async () => {
       // @ts-expect-error Vite source import.
@@ -285,7 +285,7 @@ test.describe('Curate Library decisions and retrieval', () => {
       route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'Compass entry not found' }) }),
     );
     await page.getByRole('button', { name: 'Add information for River Stone', exact: true }).filter({ visible: true }).click();
-    await page.getByRole('button', { name: 'Add to Stock' }).click();
+    await page.getByRole('button', { name: 'Add to Stock', exact: true }).click();
     await expect(page.getByText('Could not add to Stock: Compass entry not found', { exact: true })).toBeVisible();
     expect(await page.evaluate(async () => {
       // @ts-expect-error Vite source import.

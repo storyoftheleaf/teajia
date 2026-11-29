@@ -5454,7 +5454,7 @@ body.cart-panel-open .commerce-dock {
 
 .tea-record-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--tea-border); }
 .tea-record-tabs [role="tab"] { color: var(--tea-text-sec); border-bottom: 2px solid transparent; }
-.tea-record-tabs [aria-selected="true"] { color: var(--tea-text); border-bottom-color: var(--tea-gold); background: var(--tea-accent-sub); }
+.tea-record-tabs [aria-selected="true"] { color: var(--tea-text); border-bottom-color: var(--tea-gold); }
 
 /* Library label: full-width name, editable year below, equal pricing fields. */
 .library-card-title-row { display: block; }
@@ -7994,15 +7994,27 @@ body.cart-panel-open .commerce-dock {
 .supplier-line-name { flex: 1; min-width: 0; display: flex; align-items: center; min-height: var(--tap-min); text-align: left; color: var(--tea-text); }
 .supplier-line-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: 'Cormorant Garamond', Georgia, serif; font-size: var(--fs-ui-20); line-height: 1.15; }
 .supplier-line-meta { flex: none; color: var(--tea-text-sec); font-size: var(--fs-ui-12); white-space: nowrap; }
-.tea-path-lead { display: flex; flex-direction: column; gap: var(--space-2); margin-block: var(--space-2); padding: var(--space-3); border-radius: var(--space-3); background: var(--tea-elevated); }
-.tea-path-steps > summary { display: inline-flex; align-items: center; min-height: var(--control-h); cursor: pointer; list-style: none; }
-.tea-path-steps > summary::-webkit-details-marker { display: none; }
-.tea-path-steps[open] > summary { margin-bottom: var(--space-1); }
-.tea-record-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--tea-border); padding-block: var(--space-1); text-align: center; }
-.tea-record-figures > * { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: var(--tap-min); min-width: 0; }
-.tea-record-figures strong { font-size: var(--fs-ui-15); font-weight: 500; color: var(--tea-text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.tea-record-figures span { font-size: var(--fs-ui-11); color: var(--tea-text-sec); }
-.tea-record-choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); padding-block: var(--space-1) var(--space-2); }
-.tea-record-choose > button { min-height: var(--tap-min); border: 1px solid var(--tea-border); border-radius: var(--space-2); color: var(--tea-text-sec); font-size: var(--fs-ui-14); }
-.tea-record-choose > button[aria-pressed='true'] { border-color: var(--tea-gold); background: var(--tea-accent-sub); color: var(--tea-text); }
+.tea-summary-title { font-size: var(--fs-ui-22); line-height: var(--lh-card-title); }
+.tea-summary-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-2); row-gap: 0; min-width: 0; }
+.tea-summary-meta > * + *::before { content: '·'; margin-right: var(--space-2); color: var(--tea-text-sec); }
+.tea-summary-meta > * { display: inline-flex; align-items: center; width: auto; }
+.tea-summary-meta .library-inline-value > button, .tea-summary-meta .library-given-name > button { width: auto; }
+.tea-summary-plain .library-inline-value > button { min-height: var(--tap-min); }
+.tea-path-go { padding: 0; }
+.tea-summary-meta .tap-target { min-width: 0; }
+/* Tea details: next step, Choose and Reject, and one compact action in one row. */
+.tea-path-lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); }
+.tea-path-toggle { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); min-width: 0; text-align: left; }
+.tea-path-actions { display: inline-flex; align-items: center; gap: var(--space-1); margin-left: auto; }
+.tea-path-hint, .tea-path-steps { flex-basis: 100%; }
+.tea-path-steps { padding-bottom: var(--space-2); }
+.tea-record-figures { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--space-2); border-top: 1px solid var(--tea-border); margin-top: var(--space-2); padding-block: var(--space-2); text-align: left; }
+.tea-record-figures > * { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: var(--tap-min); min-width: 0; }
+.tea-record-figures strong { display: inline-flex; align-items: baseline; gap: var(--space-1); min-height: var(--space-6); font-size: var(--fs-ui-16); font-weight: 500; color: var(--tea-text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tea-record-figures small { font-size: var(--fs-ui-11); color: var(--tea-text-sec); }
+.tea-record-figures span { font-size: var(--fs-ui-11); color: var(--tea-text-sec); margin-top: var(--space-1); }
+.tea-record-choose { display: inline-flex; align-items: center; gap: var(--space-1); }
+.tea-record-choose > button { display: inline-flex; align-items: center; min-height: var(--tap-min); padding-inline: var(--space-3); border-radius: var(--space-2); color: var(--tea-text-sec); font-size: var(--fs-ui-13); }
+.tea-record-choose > button:hover { background: var(--tea-accent-sub); color: var(--tea-text); }
+.tea-record-choose > button[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-text); box-shadow: inset 0 -2px var(--tea-gold); }
 .list-controls-search-input:focus, .list-controls-search-input:focus-visible { outline: none; box-shadow: none; }

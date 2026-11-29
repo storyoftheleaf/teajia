@@ -25,12 +25,12 @@ for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
     await expect(tools.getByRole('img', { name: 'agent-leaf.png' })).toBeVisible();
     await tools.getByRole('button', { name: 'Hide photo', exact: true }).click();
     const section = page.getByTestId('structured-tea-fields').filter({ visible: true }).first();
-    // Curate keeps the pack facts under Tea details on the record. Discount,
+    // Curate keeps the pack facts under More fields on the record. Discount,
     // shop, shipping and route prices live on the supplier quote, which
     // tests/curate-vendor-quotes.spec.ts covers.
     const record = page.getByTestId('library-entry-detail').filter({ visible: true });
     await record.getByRole('tablist', { name: 'Tea workspace' }).getByRole('tab', { name: 'Tea', exact: true }).click();
-    await record.getByRole('button', { name: 'Tea details', exact: true }).click();
+    await record.getByRole('button', { name: 'More fields', exact: true }).click();
     await section.getByLabel('Quoted age', { exact: true }).fill('About 20 years old');
     await section.getByLabel('Grade', { exact: true }).fill('Special');
     await section.getByLabel('Pack weight (g)', { exact: true }).fill('357');

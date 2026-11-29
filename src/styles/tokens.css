@@ -874,6 +874,10 @@ body {
 /* Sizes */
 .btn-sm { height: var(--control-h-sm); padding: 0 var(--btn-pad-x-sm); font-size: var(--fs-button-sm); }
 .btn-lg, .btn-primary-lg { height: var(--control-h-lg); padding: 0 var(--btn-pad-x-lg); font-size: var(--fs-button-lg); }
+/* .btn-face: the visible face of a button whose 44px touch area is the wrapper
+   around it (a .tap-target button or link holding this span), so the face can
+   stay at its own height on a touch screen. */
+.btn-face { min-height: 0; }
 .btn-icon.btn-sm { width: var(--control-h-sm); padding: 0; }
 .btn-icon.btn-lg { width: var(--control-h-lg); padding: 0; }
 
