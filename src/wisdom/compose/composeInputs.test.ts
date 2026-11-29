@@ -295,7 +295,7 @@ describe('composeInputs', () => {
     expect(ids(inputs.layers.type).every(id => !/age-|brewing|notice|common-impressions/.test(id))).toBe(true);
     expect(inputs.layers.age).toBeUndefined();
     expect(inputs.fixed.notice).toBeUndefined();
-    expect(inputs.fixed.brewing?.text).toMatch(/^From a cake, brick or tuo/);
+    expect(inputs.fixed.brewing?.text).toMatch(/^Break a cake, brick or tuo/);
     expect(inputs.missing[0]).toMatch(/year/);
   });
 

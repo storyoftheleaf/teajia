@@ -87,7 +87,9 @@ there, so the shop page keeps being the one place the tea is drawn.
 | Where a tea's stock is kept: the one total split privately by the shop's own places | `StockPlacesSection` (in the stock panel); the arithmetic `shared/stockSplit.ts`; server rules and every write `worker/src/stockPlaces.ts` | `src/admin/components/inventory/StockPlacesSection.tsx` |
 | Suppliers matching what is typed in Stock's search, under the field (laptop field and phone line) | `SourceSuggestions` | `src/admin/components/inventory/stock/SourceSuggestions.tsx` |
 | Stock's phone list: groups in a two-line rail that folds away (kept on the device), supplier line, tea rows | `PhoneStockList` | `src/admin/components/inventory/phone/PhoneStockList.tsx` |
-| Choosing grams or packs and adding to the cart | `TeaQuantityPicker`, `TeaWeighControl` | `src/components/shop/` |
+| Choosing grams or packs and adding to the cart; a seller choosing an invoice line's amount (`onChooseGrams` on the picker adds a 5 g sample, half a piece, two pieces and all that is left; `onStep` on the control) | `TeaQuantityPicker`, `TeaWeighControl` | `src/components/shop/` |
+| An invoice line drawn as the shop's own row, and the one add field that finds a tea by code (V1T2), vendor (V1) or name | `InvoiceLineRow`, `InvoiceAddField` | `src/admin/components/` |
+| What an amount of a tea costs at any rate, exactly as the cart prices it | `teaAmountTotalUsd` | `src/lib/shopPurchase.ts` |
 | The cart's contents and actions | the cart in the store | `src/lib/store.ts` |
 | An invoice's pay link to hand to someone (short, `teajia.com/i/<number>-<12 of the token>`) | `short_url` on the invoice's `payment`; built by `invoiceShortPath()` | `shared/invoiceShortLink.ts` |
 | The cart panel (shop, owner order, buying basket, in process) | `CartPanel` with `mode` | `src/components/shared/CartPanel.tsx` (`PublicCart`, `AdminCart`, `BuyingBasket`, `InProcess` sit behind it) |
@@ -97,7 +99,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | Collection cart prices (server) | `collectionCart.ts` | `worker/src/collectionCart.ts` |
 | What happened to a sent invoice or collection link (opened, teas looked at, saved, tasted, ordered, paid) | `SendRecordPanel` (Manage; `plain` inside a sheet), `sendsApi`; record a moment with `recordLinkSignal` | `src/admin/components/SendRecordPanel.tsx`, `src/lib/sendsApi.ts`, `worker/src/sendRecords.ts` |
 | Everything sent (`/admin/sent`): the index and the sheet beside it | `SentView`; one index row `SentIndexRow` (the whole look of a row); one send written out with its actions and the `nextMove` slot `SendSheet`; the states in words `sendStates`; its small type `sendType` | `src/admin/views/SentView.tsx`, `src/admin/components/SentIndexRow.tsx`, `SendSheet.tsx`, `sendStates.ts`, `sendType.tsx` |
-| The shop's small framed tile on a row: a year, a kind or a word, over Save or over a `caption` on a tile that does not save | `TeaSaveTile` | `src/components/shop/TeaSaveTile.tsx` |
+| The shop's small framed tile on a row: a year, a kind or a word, over Save (or another word, `actionLabel`, such as an invoice's Remove) or over a `caption` on a tile that does not save | `TeaSaveTile` | `src/components/shop/TeaSaveTile.tsx` |
 | A seller's waiting invoices in Your Table: the sum owed, a report confirmed on its row, an invoice opened in place | `InvoicesSection` (it composes `OrderPayLink`, `SendRecordPanel` and `OrderPaymentsPanel`; never a second payments form) | `src/components/AccountPanel/InvoicesSection.tsx`, `InvoiceInPlace.tsx`, `invoicesWaiting.ts` |
 | Fixing an invoice: name, date, notes, lines, prices, discount, shipping (any account that sells; opens from Sales as `?edit=<id>`) | `EditOrderModal` | `src/admin/components/EditOrderModal.tsx`; server `PUT /api/invoices/:id/details` and `/items`, edit words in `worker/src/invoiceEdit.ts` |
 

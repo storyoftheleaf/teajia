@@ -859,6 +859,8 @@ type ProductRow = {
   low_stock_threshold: number | null;
   fixed_retail_price_usd: number | null;
   status: string | null;
+  /** One whole cake, brick, tuo or box, in grams; what the shop and invoices offer as "the cake". */
+  piece_weight_g?: number | null;
 };
 
 function productSummary(p: ProductRow, score?: number) {
@@ -879,6 +881,7 @@ function productSummary(p: ProductRow, score?: number) {
     low_stock_threshold: p.low_stock_threshold,
     fixed_retail_price_usd: p.fixed_retail_price_usd,
     status: p.status,
+    piece_weight_g: p.piece_weight_g ?? null,
     ...(typeof score === 'number' ? { match_score: Math.round(score * 100) / 100 } : {}),
   };
 }
@@ -1219,7 +1222,7 @@ async function commitCreateTea(env: Env, m: Extract<PendingMutation, { kind: 'cr
   const row = await env.DB.prepare(
     `SELECT id, given_name, product_name, chinese_name, type, form, year,
             origin_country, origin_region, vendor, stock_grams, quantity_units,
-            low_stock_threshold, fixed_retail_price_usd, status
+            low_stock_threshold, fixed_retail_price_usd, status, piece_weight_g
        FROM products WHERE id = ? AND account_id = ?`
   ).bind(id, m.accountId).first() as ProductRow | null;
 
@@ -1325,7 +1328,7 @@ async function toolSearchTea(env: Env, auth: McpAuth, args: any) {
   const { results } = await env.DB.prepare(
     `SELECT id, given_name, product_name, chinese_name, type, form, year,
             origin_country, origin_region, vendor, stock_grams, quantity_units,
-            low_stock_threshold, fixed_retail_price_usd, status
+            low_stock_threshold, fixed_retail_price_usd, status, piece_weight_g
        FROM products
       WHERE account_id = ? AND status != 'Archived'
       ORDER BY id
@@ -1377,7 +1380,7 @@ async function toolGetTea(env: Env, auth: McpAuth, args: any) {
   const product = await env.DB.prepare(
     `SELECT id, given_name, product_name, chinese_name, type, form, year,
             origin_country, origin_region, vendor, stock_grams, quantity_units,
-            low_stock_threshold, fixed_retail_price_usd, status,
+            low_stock_threshold, fixed_retail_price_usd, status, piece_weight_g,
             description, tasting_notes, cost_amount, cost_currency
        FROM products WHERE id = ? AND account_id = ?`
   ).bind(id, accountId).first() as ProductRow & { description?: string; tasting_notes?: string; cost_amount?: number; cost_currency?: string } | null;
@@ -3822,6 +3825,7 @@ const CATALOG_FIELDS: Record<string, string> = {
   teaware_category: 'teaware_category',
   material: 'material',
   capacity_ml: 'capacity_ml',
+  piece_weight_g: 'piece_weight_g',
 };
 
 async function toolUpdateTeaCatalog(env: Env, auth: McpAuth, args: any) {
@@ -3835,9 +3839,10 @@ async function toolUpdateTeaCatalog(env: Env, auth: McpAuth, args: any) {
   }
   const keys = Object.keys(fields);
   if (keys.length === 0) return { error: 'no_catalog_fields_supplied' };
+  if (fields.piece_weight_g != null && !(Number(fields.piece_weight_g) > 0)) return { error: 'piece_weight_g must be a weight in grams above zero' };
 
   const row = await env.DB.prepare(
-    `SELECT id, given_name, product_name, type, form, status FROM products WHERE account_id = ? AND (id = ? OR id LIKE ?)`
+    `SELECT id, given_name, product_name, type, form, status, piece_weight_g FROM products WHERE account_id = ? AND (id = ? OR id LIKE ?)`
   ).bind(auth.accountId, productId, `${productId}-%`).first();
   if (!row) return { error: 'product_not_found' };
 
@@ -3858,6 +3863,7 @@ async function toolUpdateTeaCatalog(env: Env, auth: McpAuth, args: any) {
       current: {
         type: row.type,
         form: row.form,
+        piece_weight_g: row.piece_weight_g ?? null,
       },
       will_update: Object.fromEntries(keys.map((c) => [c, fields[c]])),
     };
@@ -3904,7 +3910,7 @@ async function commitUpdateTeaCatalog(
   const profBinds: (string | null)[] = [];
   for (const [col, val] of Object.entries(m.fields)) {
     prodSets.push(`${col} = ?`);
-    prodBinds.push(val);
+    prodBinds.push(col === 'piece_weight_g' && val != null ? Number(val) as unknown as string : val);
     const profCol = profileMap[col];
     if (profCol) {
       profSets.push(`${profCol} = ?`);
@@ -6863,7 +6869,7 @@ const TOOL_DEFS: ToolDefinition[] = [
   {
     name: 'update_tea_catalog',
     scope: 'stock:write',
-    description: 'Edit catalog/identity fields (type, form, product_name, given_name, chinese_name, origin_country, origin_region, year, altitude, cultivar, teaware_category, material, capacity_ml) on an existing tea. Mirrors products and tea_profiles. Two-step preview/confirm. Scoped to stock:write so the operator can correct type/form on intake teas.',
+    description: 'Edit catalog/identity fields (type, form, product_name, given_name, chinese_name, origin_country, origin_region, year, altitude, cultivar, teaware_category, material, capacity_ml, piece_weight_g) on an existing tea. piece_weight_g is what one whole cake, brick, tuo or box weighs, so the shop and invoices can offer the whole piece. Mirrors products and tea_profiles. Two-step preview/confirm. Scoped to stock:write so the operator can correct type/form on intake teas.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -6881,6 +6887,7 @@ const TOOL_DEFS: ToolDefinition[] = [
         teaware_category: { type: 'string', description: 'Teaware category if teaware.' },
         material: { type: 'string', description: 'Material (teaware).' },
         capacity_ml: { type: 'string', description: 'Capacity in ml (teaware).' },
+        piece_weight_g: { type: 'number', description: 'What one whole cake, brick, tuo or box weighs, in grams (e.g. 357).' },
         confirm: { type: 'string', description: 'Confirmation token from preview response.' },
       },
       required: ['product_id'],
