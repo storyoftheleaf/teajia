@@ -333,6 +333,39 @@ describe('website order lifecycle', () => {
     expect(await otherStore.json()).toEqual([]);
   });
 
+  it('keeps buyer details and invoice lines behind the selling store’s sell permission', async () => {
+    const db = seed('migrations');
+    const address = '12 Test Lane, Apartment 4';
+    const { result } = await create(db, orderPayload('shop-a', 'guest@example.test', { delivery_address: address }));
+    const stock = seedIdentity(db, { userId: 'stock-staff', accountId: 'shop-a', role: 'staff', bundles: ['stock'] });
+    const sales = seedIdentity(db, { userId: 'sales-staff', accountId: 'shop-a', role: 'staff', bundles: ['sell'] });
+
+    async function read(member: typeof stock, path: string) {
+      const token = await signedToken(SECRET, {
+        sub: member.userId, email: member.email, active_account_id: member.accountId, role: 'staff',
+      });
+      return worker.fetch(new Request(`https://app.test${path}`, {
+        headers: { Authorization: `Bearer ${token}`, 'X-Teajia-Account': member.accountId },
+      }), { DB: db, JWT_SECRET: SECRET } as never);
+    }
+
+    const invoiceItemsPath = `/api/invoices/${result.invoice_id}/items`;
+    const stockInvoices = await read(stock, '/api/invoices?include_deleted=1');
+    expect(stockInvoices.status).toBe(403);
+    expect(await stockInvoices.json()).toMatchObject({ code: 'insufficient_bundle' });
+    expect((await read(stock, invoiceItemsPath)).status).toBe(403);
+    expect((await read(stock, '/api/products')).status).toBe(200);
+
+    const salesInvoices = await read(sales, '/api/invoices');
+    expect(salesInvoices.status).toBe(200);
+    expect(await salesInvoices.json()).toMatchObject([{
+      id: result.invoice_id, customer_name: 'Guest', delivery_address: `${address}\nLos Angeles, CA 90012\nUnited States`,
+    }]);
+    const salesItems = await read(sales, invoiceItemsPath);
+    expect(salesItems.status).toBe(200);
+    expect(await salesItems.json()).toMatchObject([{ product_id: 'tea-a', quantity: 50 }]);
+  });
+
   it('keeps overlapping Shop requests in separate drafts and scopes tracking and buyer access', async () => {
     const db = seed();
     db.sqlite.exec(`
