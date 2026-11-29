@@ -26,7 +26,7 @@ import { entryHasBeenTasted, entryIsRejected, restoreRejectedPatch } from './typ
 import { DEFAULT_LIBRARY_PRICE, type LibraryPricePreference } from './libraryPriceDisplay';
 import type { RateRow } from '../../lib/currency';
 import { type LibraryPurchaseState } from '../../lib/libraryPurchaseState';
-import { useCurateRedesign } from '../curate/curateRedesign';
+import { plainFigures, useCurateRedesign } from '../curate/curateRedesign';
 import { DecisionPair, pairAnswerOf, pairPatch, rejectReasonNotes } from '../curate/DecisionControl';
 import { RejectReasonSheet } from '../curate/RejectReasonSheet';
 
@@ -83,6 +83,8 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   const { showToast } = useToast();
   const redesign = useCurateRedesign();
   const pairOn = !!redesign?.pair && !readOnly;
+  const plain = plainFigures(redesign);
+  const priceWord = plain ? 'Price' : 'Quote';
   const [typeOpen, setTypeOpen] = useState(false);
   const [typeBusy, setTypeBusy] = useState(false);
   const [typeError, setTypeError] = useState('');
@@ -182,10 +184,10 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
           <TeaCardMetric label={entry.category === 'teaware' ? 'Price / piece' : 'Per gram'}>
             <strong className="text-ui-16 text-tea-text" aria-label={entry.category === 'tea' && !knownWeight ? 'Per gram unknown, add weight' : undefined}>{entry.category === 'tea' && !knownWeight ? '—' : amounts.perGram}</strong>
           </TeaCardMetric>
-          <TeaCardMetric label={pricePreference.currency === 'source' ? `Quote · ${amounts.currency}` : 'Quote'}>
+          <TeaCardMetric label={pricePreference.currency === 'source' ? `${priceWord} · ${amounts.currency}` : priceWord}>
             <LibraryInlineValue className="text-ui-16 font-semibold text-tea-text" value={entry.priceAmount == null ? '' : String(entry.priceAmount)} display={amounts.quote} label={`Edit quote in ${amounts.sourceCurrency} for ${title}`} hint={`Original ${amounts.sourceCurrency}`} numeric readOnly={readOnly} onSave={saveField('priceAmount')} />
           </TeaCardMetric>
-          <TeaCardMetric label={entry.category === 'teaware' ? 'Quoted quantity' : 'Weight (g)'}>
+          <TeaCardMetric label={entry.category === 'teaware' ? 'Quoted quantity' : plain ? 'g' : 'Weight (g)'}>
             {entry.category === 'teaware' ? '1 piece' : <LibraryQuoteWeight title={title} weight={entry.pricePerUnitGrams} packWeight={entry.packSizeGrams} form={entry.form} readOnly={readOnly} onSave={(value, form) => savePatch({ ...libraryInlinePatch(entry, 'pricePerUnitGrams', value), ...(form ? { form } : {}) })} />}
           </TeaCardMetric>
         </>}

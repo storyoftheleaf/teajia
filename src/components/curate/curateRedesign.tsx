@@ -46,13 +46,25 @@ export interface CurateRedesign {
    * Optional: which refined draft of look B's tea card is drawn (the preview's
    * `?card=`), in the Library, Waiting and Source. 1 is today's tinted card made
    * sleeker, 2 a ledger with the type as a thin stripe, 3 two columns with the
-   * figures at the right. Left out is B as it was. Styles only
-   * (`html[data-curate-card]` in curate-directions.css).
+   * figures at the right, 4 is 1 with 2's line of figures. Left out is 4, and
+   * 0 is B as it was. The look is styles (`html[data-curate-card]` in
+   * curate-directions.css); 4 also words the figures plainly (`plainFigures`).
    */
   card?: CardDraft;
 }
 
-export type CardDraft = 1 | 2 | 3;
+export type CardDraft = 0 | 1 | 2 | 3 | 4;
+
+/** Which draft of the tea card look B draws: 4 unless another is asked for. Null for B as it was and outside B. */
+export function cardDraft(redesign: CurateRedesign | null): Exclude<CardDraft, 0> | null {
+  if (redesign?.direction !== 'B') return null;
+  return redesign.card === 0 ? null : redesign.card ?? 4;
+}
+
+/** Card 4 words its figures plainly (Adrian, 2026-11-29: "What is quote for?"): the supplier's price, and the weight as its grams. */
+export function plainFigures(redesign: CurateRedesign | null): boolean {
+  return cardDraft(redesign) === 4;
+}
 
 export type WaitingDraft = 0 | 1 | 2 | 3 | 4;
 
@@ -104,7 +116,7 @@ export function CurateRedesignProvider({ value, children }: { value: CurateRedes
   // are drawn outside this part of the page, wear the same look.
   const direction = value.direction;
   const waiting = waitingDraft(value);
-  const card = direction === 'B' ? value.card : undefined;
+  const card = cardDraft(value);
   useEffect(() => {
     if (!direction) return;
     const page = document.documentElement.dataset;

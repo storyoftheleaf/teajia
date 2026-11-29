@@ -33,11 +33,12 @@ const DIRECTIONS = [
   { id: 'C', label: 'C', line: 'C. Every answer under the thumb' },
 ] as const;
 
-// Three refined drafts of look B's tea card (Library, Waiting, Source).
+// Drafts of look B's tea card (Library, Waiting, Source). 4 is what B shows.
 const CARDS = [
   { id: '1', label: '1', line: 'B, card 1. Today\'s tinted card, sleeker' },
   { id: '2', label: '2', line: 'B, card 2. A ledger, the type as a stripe' },
   { id: '3', label: '3', line: 'B, card 3. Two columns, figures at the right' },
+  { id: '4', label: '4', line: 'B, card 4. One and two together' },
 ] as const;
 
 const SCREENS = [{ id: 'curate', label: 'Curate' }, { id: 'stock', label: 'Stock' }] as const;
@@ -62,7 +63,7 @@ function Preview() {
   const [dir, setDir] = useStepParam('dir');
   const direction = current.id === 'new' ? DIRECTIONS.find(x => x.id === dir.toUpperCase()) : undefined;
   const [cardParam, setCard] = useStepParam('card');
-  const card = direction?.id === 'B' ? CARDS.find(x => x.id === cardParam) : undefined;
+  const card = direction?.id === 'B' ? CARDS.find(x => x.id === (cardParam || '4')) : undefined;
   return (
     // Today and New are the whole of Curate, so on a wide screen they get Curate's own width.
     <div className={`mx-auto flex h-dvh w-full min-w-0 flex-col overflow-hidden bg-tea-bg text-tea-text ${rooms ? 'max-w-xl lg:max-w-6xl' : 'max-w-xl'}`} data-testid="ux-preview" data-version={current.id}>
@@ -93,8 +94,8 @@ function Preview() {
               <span role="group" aria-label="Card" className="flex items-center gap-1 border-l border-tea-border pl-1">
                 {CARDS.map(x => (
                   <Button key={x.id} variant="plain" type="button" aria-pressed={x.id === card?.id}
-                    // history: refine (a draft of the same card; tapping the lit one goes back to B as it was)
-                    onClick={() => setCard(x.id === card?.id ? null : x.id, { refine: true })}
+                    // history: refine (a draft of the same card; 4 is what B shows, so it leaves the address)
+                    onClick={() => setCard(x.id === '4' ? null : x.id, { refine: true })}
                     className={switchClass(x.id === card?.id)}>{x.label}</Button>
                 ))}
               </span>

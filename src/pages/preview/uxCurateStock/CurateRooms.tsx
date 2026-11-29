@@ -23,9 +23,9 @@ export function CurateRooms({ version, direction }: { version: 'today' | 'new'; 
   // Waiting in look B is the Library guided; ?wait=1, 2 or 3 are the word-only drafts and ?wait=0 the first board.
   const [wait] = useStepParam('wait');
   const waiting = wait === '0' ? 0 : wait === '1' ? 1 : wait === '2' ? 2 : wait === '3' ? 3 : wait === '4' ? 4 : undefined;
-  // Three refined drafts of look B's tea card: ?card=1, 2 or 3.
+  // Look B's tea card: 4 unless ?card=1, 2 or 3 asks for another draft; ?card=0 is B as it was.
   const [cardParam] = useStepParam('card');
-  const card = cardParam === '1' ? 1 : cardParam === '2' ? 2 : cardParam === '3' ? 3 : undefined;
+  const card = cardParam === '1' ? 1 : cardParam === '2' ? 2 : cardParam === '3' ? 3 : cardParam === '4' ? 4 : cardParam === '0' ? 0 : undefined;
   const curate = (
     <div className="flex min-h-0 flex-1 flex-col font-sans" data-testid="curate-rooms" data-curate-version={version}>
       <TeaCompass
