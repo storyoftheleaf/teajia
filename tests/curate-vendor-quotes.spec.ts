@@ -4,7 +4,7 @@ import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/co
 test('vendor people, contact channels, addresses and quote lines stay structured', async ({ page }, testInfo) => {
   await installCompassHarness(page, { compassEntries: [{ id: 'tea-1', vendor_id: 'vendor-1', name: 'LKY PE1', category: 'tea', type: 'Shou', status: 'noted', notes: '', photos: '[]', audio_clips: '[]', created_at: '2026-10-08', updated_at: '2026-10-08' }] });
   const legacy = [{ channel: 'email', handle: 'kate@example.com' }, { channel: 'email', handle: 'info@example.com', label: 'Office' }];
-  let profile: any = { vendor_id: 'vendor-1', vendor_code: null, contact_people: [], addresses: [], contacts: legacy };
+  let profile: any = { vendor_id: 'vendor-1', vendor_code: 'V4', effective_vendor_code: null, short_code: 'V5', contact_people: [], addresses: [], contacts: legacy };
   let quote: any = null;
   const vendorWrites: any[] = [];
   const quoteWrites: any[] = [];
@@ -22,6 +22,7 @@ test('vendor people, contact channels, addresses and quote lines stay structured
   });
   await page.route('**/api/curate/quotes/quote-1', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(quote) }));
   await page.goto('/admin/vendors/vendor-1');
+  await expect(page.getByTestId('vendor-code')).toHaveText('Code V5');
   const vendor = page.getByTestId('curate-vendor-fields');
   await vendor.locator('summary').click();
   // The vendor page edits its contacts and vendor code in the card above, so this

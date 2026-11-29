@@ -740,8 +740,8 @@ async function commitTeaWrite(env: ToolEnv, auth: ToolAuth, entryId: string, w: 
 // ── Tool: curate_find ─────────────────────────────────────────────────────────
 
 // A vendor's codes: the one typed on the vendor page, else its V code
-// (migration 0149). Either one finds the vendor.
-const typedCode = (vendor: string, account: string) => `(SELECT NULLIF(TRIM(vp.vendor_code), '') FROM curate_vendor_profiles vp WHERE vp.vendor_id = ${vendor} AND vp.account_id = ${account})`;
+// (migrations 0155 and 0168). Either usable code finds the vendor.
+const typedCode = (vendor: string, account: string) => `(SELECT vp.code FROM curate_vendor_code_aliases vp WHERE vp.vendor_id = ${vendor} AND vp.account_id = ${account})`;
 const shortCode = (vendor: string, account: string) => `(SELECT sc.code FROM curate_vendor_short_codes sc WHERE sc.vendor_id = ${vendor} AND sc.account_id = ${account})`;
 const TEA_VENDOR = `COALESCE(NULLIF(tea_compass_entries.linked_customer_id, ''), NULLIF(tea_compass_entries.vendor_id, ''))`;
 const TEA_VENDOR_CODE = `COALESCE(${typedCode(TEA_VENDOR, 'tea_compass_entries.account_id')}, ${shortCode(TEA_VENDOR, 'tea_compass_entries.account_id')})`;

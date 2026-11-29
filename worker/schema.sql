@@ -4288,15 +4288,30 @@ CREATE TABLE IF NOT EXISTS curate_vendor_short_codes (
 CREATE INDEX IF NOT EXISTS idx_compass_vendor_tea_number
   ON tea_compass_entries(account_id, vendor_tea_number);
 
--- Migration 0164: a new vendor takes the lowest free V number.
-CREATE VIEW IF NOT EXISTS curate_used_vendor_numbers AS
+-- Migration 0168: only present vendors reserve V numbers.
+-- A saved alias still belongs to its profile. It is usable only while that
+-- vendor is present and another vendor does not already hold that number.
+-- Archived vendors are still present. Undoing a merge exposes the saved alias
+-- again if no other vendor took the number in the meantime.
+CREATE VIEW curate_vendor_code_aliases AS
+SELECT p.account_id, p.vendor_id, NULLIF(TRIM(p.vendor_code), '') AS code
+  FROM curate_vendor_profiles p
+  JOIN customers c ON c.id = p.vendor_id AND c.account_id = p.account_id
+ WHERE c.merged_into_id IS NULL AND c.deleted_at IS NULL
+   AND NOT EXISTS (
+     SELECT 1 FROM curate_vendor_short_codes sc
+      WHERE sc.account_id = p.account_id AND sc.vendor_id <> p.vendor_id
+        AND UPPER(sc.code) = UPPER(TRIM(p.vendor_code))
+   );
+
+CREATE VIEW curate_used_vendor_numbers AS
 SELECT account_id, CAST(substr(code, 2) AS INTEGER) AS n
   FROM curate_vendor_short_codes
  WHERE UPPER(code) GLOB 'V[1-9]*' AND substr(code, 2) NOT GLOB '*[^0-9]*'
 UNION
-SELECT account_id, CAST(substr(TRIM(vendor_code), 2) AS INTEGER) AS n
-  FROM curate_vendor_profiles
- WHERE UPPER(TRIM(vendor_code)) GLOB 'V[1-9]*' AND substr(TRIM(vendor_code), 2) NOT GLOB '*[^0-9]*';
+SELECT account_id, CAST(substr(code, 2) AS INTEGER) AS n
+  FROM curate_vendor_code_aliases
+ WHERE UPPER(code) GLOB 'V[1-9]*' AND substr(code, 2) NOT GLOB '*[^0-9]*';
 
 -- A new tea with a vendor takes the next number for that vendor (objects
 -- count on their own, migration 0167), and its
@@ -4418,6 +4433,23 @@ BEGIN
             (SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers WHERE account_id = NEW.account_id AND n = 1)),
             (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
                 AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1))));
+END;
+-- Both the People delete action and MCP vendor removal delete the contact row.
+CREATE TRIGGER short_code_vendor_deleted AFTER DELETE ON customers
+BEGIN
+  DELETE FROM curate_vendor_short_codes WHERE vendor_id = OLD.id AND account_id = OLD.account_id;
+END;
+
+-- Every allocator writes through this table. A stale tea link or tag edit
+-- must not let a missing, merged, or deleted contact take a number again.
+CREATE TRIGGER short_code_vendor_requires_contact BEFORE INSERT ON curate_vendor_short_codes
+WHEN NOT EXISTS (
+  SELECT 1 FROM customers
+   WHERE id = NEW.vendor_id AND account_id = NEW.account_id
+     AND merged_into_id IS NULL AND deleted_at IS NULL
+)
+BEGIN
+  SELECT RAISE(IGNORE);
 END;
 -- 0149_host_credit_fills_and_request_keys.sql
 CREATE TABLE IF NOT EXISTS host_credit_fills (

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 import { curateIntakeTools } from '../src/mcpTools/curateIntake';
+import { readVendorStructuredProfile } from '../src/curateVendorProfile';
 
 /*
  * Adrian (2026-11-27): every vendor has a code like V1 and every tea or sample
@@ -14,15 +15,15 @@ const ACCOUNT = 'acc-codes';
 type R = Record<string, any>;
 const auth = { accountId: ACCOUNT, userId: 'adrian', userEmail: 'adrian@test.dev', tokenId: 'tok', creatorTier: 'account_owner' } as any;
 
-function setup() {
-  const db = new SqliteD1('migrations');
+function setup(through?: string) {
+  const db = new SqliteD1('migrations', through);
   seedIdentity(db, { userId: 'adrian', accountId: ACCOUNT, role: 'owner' });
   const run = (sql: string, ...values: unknown[]) => db.sqlite.prepare(sql).run(...values);
   return { db, run, get: (sql: string, ...values: unknown[]) => db.sqlite.prepare(sql).get(...values) as R };
 }
 
 describe('short codes', () => {
-  it('numbers vendors and their teas as they arrive, and never reuses a number', () => {
+  it('numbers vendors and their teas as they arrive, without reusing tea numbers', () => {
     const { db, run, get } = setup();
     run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('huang','Huang Wei',?,'["vendor"]')`, ACCOUNT);
     run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('lin','Lin',?,'["vendor"]')`, ACCOUNT);
@@ -88,6 +89,7 @@ describe('short codes', () => {
     run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('g','g',?,'[]')`, ACCOUNT);
     run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('g',?,' v6 ')`, ACCOUNT);
     run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('d',?,'LKY')`, ACCOUNT);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('h','h',?,'[]')`, ACCOUNT);
     run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('t','adrian',?,'Tea','h')`, ACCOUNT);
     expect(code('h')).toBe('V7');
     // Another account counts on its own.
@@ -98,7 +100,7 @@ describe('short codes', () => {
 
   it('0165 gives Huang Wei V1 and HangJia V27, once, in that shop only', () => {
     // Adrian (2026-11-29) chose "Huang Wei keeps V1, HangJia V27".
-    const { db, run, get } = setup();
+    const { db, run, get } = setup('0164');
     const shop = 'acc_teajia_bali', huang = '0e3a7a3e-7218-4231-b05e-8c31f01bc7b9', hang = '1556fb16-9e08-4345-aa5c-3f614b9841f2';
     run(`INSERT INTO curate_vendor_short_codes(vendor_id,account_id,code) VALUES (?,?,'V1'),(?,?,'V27'),('other',?,'V5')`, hang, shop, huang, shop, shop);
     run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES (?,?,'V1')`, huang, shop);
@@ -176,4 +178,80 @@ describe('short codes', () => {
     expect(number('o3')).toBe(3);
     db.close();
   });
+  it('0168 removes only stale automatic reservations from existing records', () => {
+    const { db, run } = setup('0167');
+    for (const [id, account] of [['active', ACCOUNT], ['archived', ACCOUNT], ['departed', ACCOUNT], ['other', 'acc-other']]) {
+      run(`INSERT INTO customers(id,name,account_id,tags) VALUES (?,?,?,'["vendor"]')`, id, id, account);
+    }
+    run("UPDATE customers SET archived_at=datetime('now') WHERE id='archived'");
+    run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code,story) VALUES ('departed',?,'V9','Keep this')`, ACCOUNT);
+    run("DELETE FROM customers WHERE id='departed'");
+    const codes = () => db.sqlite.prepare('SELECT vendor_id, code FROM curate_vendor_short_codes ORDER BY vendor_id').all();
+    const profiles = () => db.sqlite.prepare('SELECT * FROM curate_vendor_profiles').all();
+    for (const [id, category] of [['tea', 'tea'], ['pot', 'teaware'], ['cup', 'teaware']]) {
+      run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id,category) VALUES (?,?,?,?, 'active', ?)`, id, 'adrian', ACCOUNT, id, category);
+    }
+    const numbers = () => db.sqlite.prepare('SELECT id, category, vendor_tea_number FROM tea_compass_entries ORDER BY id').all();
+    const counters = () => db.sqlite.prepare('SELECT * FROM curate_code_counters ORDER BY account_id, scope').all();
+    const before = { profiles: profiles(), rows: numbers(), counters: counters() };
+    expect(before.rows).toEqual([
+      { id: 'cup', category: 'teaware', vendor_tea_number: 2 },
+      { id: 'pot', category: 'teaware', vendor_tea_number: 1 },
+      { id: 'tea', category: 'tea', vendor_tea_number: 1 },
+    ]);
+    expect(codes()).toEqual([
+      { vendor_id: 'active', code: 'V1' }, { vendor_id: 'archived', code: 'V2' },
+      { vendor_id: 'departed', code: 'V3' }, { vendor_id: 'other', code: 'V1' },
+    ]);
+    db.sqlite.exec(readFileSync(new URL('../migrations/0168_release_inactive_vendor_numbers.sql', import.meta.url), 'utf8'));
+    expect(codes()).toEqual([
+      { vendor_id: 'active', code: 'V1' }, { vendor_id: 'archived', code: 'V2' }, { vendor_id: 'other', code: 'V1' },
+    ]);
+    expect({ profiles: profiles(), rows: numbers(), counters: counters() }).toEqual(before);
+    db.close();
+  });
+
+  it('releases the number on hard delete and never reallocates it to a stale tea link', () => {
+    const { db, run, get } = setup();
+    const code = (id: string) => get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', id)?.code;
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('old','Old',?,'["vendor"]')`, ACCOUNT);
+    run("DELETE FROM customers WHERE id = 'old' AND account_id = ?", ACCOUNT);
+    expect(code('old')).toBeUndefined();
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('stale','adrian',?,'Stale tea','old')`, ACCOUNT);
+    expect(code('old')).toBeUndefined();
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id,category) VALUES ('stale-pot','adrian',?,'Stale pot','old','teaware')`, ACCOUNT);
+    expect(code('old')).toBeUndefined();
+    expect(get("SELECT vendor_tea_number AS n FROM tea_compass_entries WHERE id='stale-pot'").n).toBe(1);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('new','New',?,'["vendor"]')`, ACCOUNT);
+    expect(code('new')).toBe('V1');
+    db.close();
+  });
+
+  it('keeps an inactive alias in its profile and only presents it when the number is available', async () => {
+    const { db, run, get } = setup();
+    const code = (id: string) => get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', id)?.code;
+    const find = (query: string) => curateIntakeTools.handlers.curate_find({ DB: db } as any, auth, { query }) as Promise<R>;
+    for (const id of ['a', 'b']) run(`INSERT INTO customers(id,name,account_id,tags) VALUES (?,?,?,'["vendor"]')`, id, id, ACCOUNT);
+    run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('b',?,'v2')`, ACCOUNT);
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('before','adrian',?,'Original tea','b')`, ACCOUNT);
+    run("UPDATE customers SET merged_into_id='a' WHERE id='b'");
+    run(`UPDATE customers SET tags='["vendor","test"]' WHERE id='b'`);
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('later','adrian',?,'New tea','b')`, ACCOUNT);
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('moved','adrian',?,'Moved tea','a')`, ACCOUNT);
+    run(`UPDATE tea_compass_entries SET linked_customer_id='b' WHERE id='moved'`);
+    expect(code('b')).toBeUndefined();
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('c','New supplier',?,'["vendor"]')`, ACCOUNT);
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('next','adrian',?,'Assigned tea','c')`, ACCOUNT);
+    expect(code('c')).toBe('V2');
+    expect((await find('V2')).teas.map((tea: R) => tea.id)).toEqual(['next']);
+    run("UPDATE customers SET merged_into_id=NULL WHERE id='b'");
+    expect(code('b')).toBe('V3');
+    expect(await readVendorStructuredProfile(db as never, { accountId: ACCOUNT }, 'b')).toMatchObject({
+      vendor_code: 'v2', effective_vendor_code: null, short_code: 'V3',
+    });
+    expect((await find('V2')).teas.map((tea: R) => tea.id)).toEqual(['next']);
+    expect((await find('V3')).teas.map((tea: R) => tea.id).sort()).toEqual(['before', 'later', 'moved']);
+    db.close();
+  });
+
 });
