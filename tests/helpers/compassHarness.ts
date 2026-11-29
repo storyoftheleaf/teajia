@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { fulfillHoldings } from './curateHoldings';
+import type { Bundle } from '../../src/types';
 
 const enc = (s: string) => Buffer.from(s).toString('base64url');
 const memberships = [{ account_id: 'acct-bali', account_name: 'Teajia Bali', role: 'owner', slug: 'teajia-bali' }];
@@ -16,7 +17,13 @@ const purchaseOrdersByPage = new WeakMap<Page, Array<Record<string, any>>>();
 const matches = (match: RequestMatch, key: string) => (typeof match === 'string' ? match === key : match.test(key));
 export const COMPASS_TOKEN = `${enc(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${enc(JSON.stringify({ sub: 'test-admin-uid', email: 'admin@teajia.com', name: 'Test Admin', role: 'owner', platform_role: 'platform_owner', exp: Math.floor(Date.now() / 1000) + 86400, active_account_id: 'acct-bali', memberships }))}.test`;
 
-export async function installCompassHarness(page: Page, options?: { sampleCart?: unknown[]; preserveSamplesOnNavigation?: boolean; preserveSampleCartOnNavigation?: boolean; compassSyncLoseResponses?: number; contextEmpty?: boolean; contextFailOnce?: boolean; contextJourneyFailOnce?: boolean; contextVisitFailOnce?: boolean; products?: unknown[]; compassEntries?: unknown[]; contextByAccount?: Record<string, { journeys: unknown[]; visits: unknown[] }>; contextAfterInitial?: { journeys: unknown[]; visits: unknown[] }; contextDelayByAccount?: Record<string, number>; customers?: Array<Record<string, any>>; todos?: unknown[]; agentSuggestions?: unknown[]; pendingReceipts?: unknown[]; inventoryReceipts?: Array<Record<string, any>>; chineseName?: string | null; chineseNameFails?: boolean; rates?: unknown[]; saidParts?: unknown[]; drive?: Record<string, unknown>; purchaseOrders?: Array<Record<string, any>>; imports?: unknown[]; failRequests?: Array<{ match: RequestMatch; times?: number }>; delayRequests?: Array<{ match: RequestMatch; ms: number }>; sampleHoldings?: Array<{ entryId: string; portions: Array<{ id: string; grams: number | null; status?: string; name?: string }> }> }) {
+export async function installCompassHarness(page: Page, options?: { staffBundles?: Bundle[]; sampleCart?: unknown[]; preserveSamplesOnNavigation?: boolean; preserveSampleCartOnNavigation?: boolean; compassSyncLoseResponses?: number; contextEmpty?: boolean; contextFailOnce?: boolean; contextJourneyFailOnce?: boolean; contextVisitFailOnce?: boolean; products?: unknown[]; compassEntries?: unknown[]; contextByAccount?: Record<string, { journeys: unknown[]; visits: unknown[] }>; contextAfterInitial?: { journeys: unknown[]; visits: unknown[] }; contextDelayByAccount?: Record<string, number>; customers?: Array<Record<string, any>>; todos?: unknown[]; agentSuggestions?: unknown[]; pendingReceipts?: unknown[]; inventoryReceipts?: Array<Record<string, any>>; chineseName?: string | null; chineseNameFails?: boolean; rates?: unknown[]; saidParts?: unknown[]; drive?: Record<string, unknown>; purchaseOrders?: Array<Record<string, any>>; imports?: unknown[]; failRequests?: Array<{ match: RequestMatch; times?: number }>; delayRequests?: Array<{ match: RequestMatch; ms: number }>; sampleHoldings?: Array<{ entryId: string; portions: Array<{ id: string; grams: number | null; status?: string; name?: string }> }> }) {
+  const staffBundles = options?.staffBundles;
+  const viewerMemberships = staffBundles ? [{ ...memberships[0], role: 'staff', bundles: staffBundles }] : memberships;
+  const viewer = { id: 'test-admin-uid', email: 'admin@teajia.com', name: 'Test Admin', role: staffBundles ? 'user' : 'owner', memberships: viewerMemberships, active_account_id: 'acct-bali' };
+  const token = staffBundles
+    ? `${COMPASS_TOKEN.split('.')[0]}.${enc(JSON.stringify({ ...viewer, sub: viewer.id, exp: Math.floor(Date.now() / 1000) + 86400 }))}.test`
+    : COMPASS_TOKEN;
   unhandledByPage.set(page, []);
   requestCounts.set(page, new Map());
   createdCustomersByPage.set(page, []);
@@ -80,7 +87,7 @@ export async function installCompassHarness(page: Page, options?: { sampleCart?:
     if (!preserveSamplesOnNavigation || !hasBooted) localStorage.removeItem('teajia-samples');
     sessionStorage.setItem('compass-harness-booted', '1');
   }, {
-    token: COMPASS_TOKEN,
+    token,
     items: options?.sampleCart ?? [],
     preserveSamplesOnNavigation: options?.preserveSamplesOnNavigation ?? false,
     preserveSampleCartOnNavigation: options?.preserveSampleCartOnNavigation ?? false,
@@ -416,9 +423,9 @@ export async function installCompassHarness(page: Page, options?: { sampleCart?:
     }
     const responses: Record<string, unknown> = {
       'GET /api/curate/attachments': [], 'GET /api/curate/history': { history: [] },
-      'GET /api/auth/me': { id: 'test-admin-uid', email: 'admin@teajia.com', name: 'Test Admin', role: 'owner', memberships, active_account_id: 'acct-bali' },
-      'POST /api/auth/refresh': { token: COMPASS_TOKEN },
-      'GET /api/accounts/me': { memberships, active_account_id: 'acct-bali' },
+      'GET /api/auth/me': viewer,
+      'POST /api/auth/refresh': { token },
+      'GET /api/accounts/me': { memberships: viewerMemberships, active_account_id: 'acct-bali' },
       'GET /api/accounts/acct-bali': { id: 'acct-bali', name: 'Teajia Bali', slug: 'teajia-bali', default_currency: 'USD' },
       'GET /api/accounts/acct-empty': { id: 'acct-empty', name: 'Empty Test Account', slug: 'empty-test', default_currency: 'USD' },
       'GET /api/products': options?.products ?? [], 'GET /api/rates': options?.rates ?? [{ currency: 'USD', rate_to_usd: 1, last_updated: new Date().toISOString() }],

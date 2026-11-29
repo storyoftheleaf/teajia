@@ -5,7 +5,7 @@ import { ArrivalReview } from '../curate/ArrivalReview';
 import { ArTranscriptHandoff } from './ArTranscriptHandoff';
 import { ArCreatePairing } from './ArTeaSources';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Check, FlaskConical, Loader2, Mic, Plus, Search, Square, X } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -18,7 +18,7 @@ import { useLedgerStore } from '../../lib/ledgerStore';
 import { syncCompassEntries } from '../../lib/teaCompassSync';
 import { BottomSheet } from '../shared/BottomSheet';
 import { BringInSheet, usePendingCaptureAction, type BringInKind } from '../curate/BringInSheet';
-import { useAppStore } from '../../lib/store';
+import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { useSampleStore } from '../../samples/sampleStore';
 import type { SampleTasting } from '../../samples/types';
 import { api, hasToken, type CurateImportDetail, type CurateImportFinalizeResult } from '../../lib/api';
@@ -123,6 +123,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   });
 
   const { activeUserId, activeAccountId, activeAccount } = useAppStore();
+  const canViewSavedPurchases = useAppStore(state => selectIsOwnerTier(state) || selectHasBundle(state, 'stock'));
 
   const addSampleTasting = useSampleStore((s) => s.addTasting);
   const samplesList = useSampleStore((s) => s.samples);
@@ -751,6 +752,11 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   // collapses back to rail + detail. Only Library has an "empty right pane"
   // state; Source (editor) and Ledger (overview) always fill their pane.
   const libraryGrid = mode === 'library';
+  const savedPurchasesAction = mode === 'buying' && canViewSavedPurchases && (
+    <Link to="/admin/purchase-orders?view=received" className="btn-secondary btn-sm tap-target shrink-0">
+      View saved purchases
+    </Link>
+  );
 
   return (
     <div className="flex flex-col relative h-full min-h-0 bg-tea-bg">
@@ -839,24 +845,28 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
           </div>
 
           {mode === 'buying' && (
-            <button
-              type="button"
-              onClick={() => handleNewCapture()}
-              className="hidden min-h-tap items-center gap-1 self-center shrink-0 rounded-md border border-tea-gold/40 bg-tea-gold/10 px-3 text-ui-12 text-tea-text sm:flex"
-            >
-              <Plus size={11} />
-              New
-            </button>
+            <div className="hidden shrink-0 items-center gap-2 self-center sm:flex">
+              {savedPurchasesAction}
+              <button
+                type="button"
+                onClick={() => handleNewCapture()}
+                className="flex min-h-tap items-center gap-1 rounded-md border border-tea-gold/40 bg-tea-gold/10 px-3 text-ui-12 text-tea-text"
+              >
+                <Plus size={11} />
+                New
+              </button>
+            </div>
           )}
 
         </div>
 
         {mode === 'buying' && (
-          <div className="flex min-h-tap items-center justify-end border-b border-tea-border px-2 sm:hidden">
+          <div className="flex min-h-tap flex-wrap items-center gap-2 border-b border-tea-border px-2 sm:hidden">
+            {savedPurchasesAction}
             <button
               type="button"
               onClick={() => handleNewCapture()}
-              className="tap-target flex min-h-tap items-center gap-1 rounded-md border border-tea-gold/40 bg-tea-gold/10 px-3 text-ui-12 text-tea-text"
+              className="tap-target ml-auto flex min-h-tap items-center gap-1 rounded-md border border-tea-gold/40 bg-tea-gold/10 px-3 text-ui-12 text-tea-text"
             >
               <Plus size={12} />
               New entry
