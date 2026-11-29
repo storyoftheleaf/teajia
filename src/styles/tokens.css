@@ -439,17 +439,6 @@
   --tea-warn: #e0a63f;
   --tea-warn-rgb: 224 166 63;
 
-  /* State inks for the small coloured marks that say what happened to a thing
-     (the Everything sent cards: opened, paid, waiting). --tea-ok is the one
-     green that reads; --tea-green is a tea-type swatch and fails as text.
-     --tea-warn-ink is --tea-warn where it is already readable and darker in
-     light mode, where --tea-warn on a tinted surface is 4.0:1. Measured at
-     12px on their 15% tint over --tea-surface: ok 5.3:1, warn 4.7:1 dark;
-     ok 5.2:1, warn 5.5:1 light (10% tint). */
-  --tea-ok: #9dcb97;
-  --tea-ok-rgb: 157 203 151;
-  --tea-warn-ink: var(--tea-warn);
-
   /* The solid-CTA background. Identical to --tea-gold in dark mode, deliberately
      darker than it in light. See the .alcove-order-btn note for the measurement.
 
@@ -540,9 +529,6 @@
   --tea-vignette-color: rgba(240, 235, 228, 0.10);
   --tea-warn: #8a5510;
   --tea-warn-rgb: 138 85 16;
-  --tea-ok: #2f5a2d;
-  --tea-ok-rgb: 47 90 45;
-  --tea-warn-ink: #6e4308;
   --tea-gold-solid: #806229;
   --tea-gold-solid-hover: #6e5323;
   --tea-shadow-rgb: 24 19 14;

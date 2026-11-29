@@ -90,6 +90,7 @@ HOW AN ENTRY IS BUILT
 - Add no general tea knowledge of your own: every general statement must come from a claim supplied. If it is not in a claim, leave it out, even if you believe it is true.
 - The product name is a name, not evidence. Never say what a name refers to (a village, a mountain, a maker, a grade) unless the record's origin or a claim says so.
 - Link only words a reader would want to learn about: the tea type, a process, a place, a grade, a term of art. Never link ordinary words such as "a pick" or "boiling water".
+- Every word in the name that sets the tea apart and that a layer explains (its grade and picking words, its place) is explained, with why it matters: for the place, use the section on why people value it when one is supplied (Adrian, 2026-11-29).
 - Let the story flow: one to two paragraphs usually, joined by sense rather than by layer label. Write ages and counts in words ("thirty-six years").
 
 APPROVED ENTRIES, FOR THE VOICE ONLY (they are ripe pu’er; do not reuse their facts or their process for another kind of tea)

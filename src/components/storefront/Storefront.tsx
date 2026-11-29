@@ -117,7 +117,7 @@ export const Storefront: React.FC<StorefrontProps> = ({
   const location = [store.location_city, store.location_country].filter(Boolean).join(', ');
 
   return (
-    <div className="w-full animate-[fadeIn_0.5s_ease-out]">
+    <div className="w-full">
       <Helmet>
         <title>{`${store.name} · Teajia`}</title>
         {store.tagline && <meta name="description" content={store.tagline} />}

@@ -3,8 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { sendsApi } from '../../lib/sendsApi';
 import { parseLedgerTime, relativeTime } from '../../lib/incidentWords';
 import { Eye, Heart, ShoppingBag } from 'lucide-react';
-import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { TeaCup } from '../../components/TeaCupIcon';
+import { CAPS, MICRO, NOTE, Waits, usd } from './sendType';
 import type { SendRecord } from '../types';
 
 /**
@@ -17,21 +17,24 @@ import type { SendRecord } from '../types';
  * an invoice the discount and every payment. The shop's own looks never count
  * as the person's. The Teajia connector reads the same record (get_send).
  *
- * Used on the order panel and under each link a collection was sent by.
+ * Used on the order panel, under each link a collection was sent by, and
+ * inside the sheet on Everything sent (`plain`: the sheet is the frame).
+ *
+ * Set as the invoice reads: each tea in the display face with its amount
+ * beside it and its price in figures, then the discount and the total, then
+ * what the person did in the shop's italic.
  */
-export const SendRecordPanel: React.FC<{ kind: 'invoice' | 'collection'; id: string; className?: string }> = ({ kind, id, className = '' }) => {
+export const SendRecordPanel: React.FC<{ kind: 'invoice' | 'collection'; id: string; className?: string; plain?: boolean }> = ({ kind, id, className = '', plain }) => {
   const { data, isLoading, isError } = useQuery({
     queryKey: ['send-record', kind, id],
     queryFn: () => sendsApi.get(kind, id),
     staleTime: 30_000,
   });
-  if (isLoading) return <p className={`text-ui-12 text-tea-text-sec ${className}`}>Reading what happened to it…</p>;
+  if (isLoading) return <p className={`${NOTE} text-ui-13 ${className}`}>Reading what happened to it…</p>;
   // Anything but a record (an error page, an empty answer) reads as unreadable, never as a crash of the screen around it.
-  if (isError || !data || !Array.isArray(data.teas) || !data.opens) return <p className={`text-ui-12 text-tea-text-sec ${className}`}>What happened to it could not be read just now.</p>;
-  return <SendRecordBody record={data} className={className} />;
+  if (isError || !data || !Array.isArray(data.teas) || !data.opens) return <p className={`${NOTE} text-ui-13 ${className}`}>What happened to it could not be read just now.</p>;
+  return <SendRecordBody record={data} className={className} plain={plain} />;
 };
-
-const usd = (n: number) => `$${n.toFixed(2)}`;
 
 function when(value: string | null | undefined): string {
   const at = parseLedgerTime(value);
@@ -60,41 +63,32 @@ export function openedWords(record: Pick<SendRecord, 'opens'>): string {
   return `Opened ${times}${by}${span}.`;
 }
 
-export const SendRecordBody: React.FC<{ record: SendRecord; className?: string }> = ({ record, className = '' }) => {
+export const SendRecordBody: React.FC<{ record: SendRecord; className?: string; plain?: boolean }> = ({ record, className = '', plain }) => {
   const money = record.money;
+  const above = record.teas.length > 0 || Boolean(money);
   return (
-    <section aria-label="What happened to it" data-testid="send-record" className={`rounded-xl border border-tea-border bg-tea-bg p-4 md:p-5 space-y-4 ${className}`}>
-      <div className="space-y-1">
-        <p className={`${T.label} text-tea-text-sec`}>What happened to it</p>
-        <p className="text-ui-13 text-tea-text">{openedWords(record)}</p>
-        {record.kept_by.length > 0 && (
-          <p className="text-ui-13 text-tea-text-sec">
-            {record.kind === 'invoice' ? 'Saved to the account of ' : 'Kept by '}{names(record.kept_by.map(k => k.name))}.
-          </p>
-        )}
-      </div>
-
+    <section aria-label="What happened to it" data-testid="send-record" className={`${plain ? '' : 'rounded-md border border-tea-border bg-tea-bg px-4 pb-4 md:px-5 md:pb-5'} ${className}`}>
       {record.teas.length > 0 && (
-        <ul className="divide-y divide-tea-border">
+        <ul className={plain ? 'border-t border-tea-border' : ''}>
           {record.teas.map((tea, index) => {
-            const marks: Array<{ icon: React.ReactNode; label: string; variant: 'ok' | 'gold' }> = [];
-            if (tea.times_opened) marks.push({ icon: <Eye size={12} aria-hidden />, label: `looked at ${tea.times_opened === 1 ? 'once' : `${tea.times_opened}×`}`, variant: 'gold' });
-            if (tea.saved_by.length) marks.push({ icon: <Heart size={12} aria-hidden />, label: `saved by ${names(tea.saved_by)}`, variant: 'gold' });
-            if (tea.tasted_by.length) marks.push({ icon: <TeaCup size={12} aria-hidden />, label: `tasted by ${names([...new Set(tea.tasted_by.map(t => t.name))])}`, variant: 'ok' });
-            if (record.kind === 'collection' && tea.ordered) marks.push({ icon: <ShoppingBag size={12} aria-hidden />, label: 'ordered', variant: 'ok' });
+            const marks: Array<{ icon: React.ReactNode; label: string }> = [];
+            if (tea.times_opened) marks.push({ icon: <Eye size={12} aria-hidden />, label: `looked at ${tea.times_opened === 1 ? 'once' : `${tea.times_opened}×`}` });
+            if (tea.saved_by.length) marks.push({ icon: <Heart size={12} aria-hidden />, label: `saved by ${names(tea.saved_by)}` });
+            if (tea.tasted_by.length) marks.push({ icon: <TeaCup size={12} aria-hidden />, label: `tasted by ${names([...new Set(tea.tasted_by.map(t => t.name))])}` });
+            if (record.kind === 'collection' && tea.ordered) marks.push({ icon: <ShoppingBag size={12} aria-hidden />, label: 'ordered' });
             return (
-              <li key={`${tea.product_id ?? 'line'}-${index}`} className="py-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2">
-                <span className="text-ui-14 text-tea-text min-w-0">
-                  {tea.name}
-                  {tea.amount && <span className="text-tea-text-sec"> · {tea.amount}</span>}
+              <li key={`${tea.product_id ?? 'line'}-${index}`} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-b border-tea-border py-2.5">
+                <span className="min-w-0">
+                  <span className="font-display text-ui-18 font-medium leading-tight text-tea-text">{tea.name}</span>
+                  {tea.amount && <span className="num pl-2 text-ui-12 text-tea-text-dim">{tea.amount}</span>}
                 </span>
-                <span className={`text-ui-13 text-tea-text-sec ${tea.price_usd == null ? '' : 'num'}`}>
+                <span className={tea.price_usd ? 'num text-ui-12 font-medium tabular-nums text-tea-text' : `${NOTE} text-ui-13`}>
                   {tea.price_usd == null ? 'Shop price' : tea.price_usd === 0 ? 'Free' : usd(tea.price_usd)}
                 </span>
                 {marks.length > 0 && (
-                  <span className="basis-full flex flex-wrap gap-1.5">
+                  <span className="flex basis-full flex-wrap gap-x-4 gap-y-0.5 font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">
                     {marks.map(mark => (
-                      <span key={mark.label} className={`tone-mark tone-${mark.variant}`}>
+                      <span key={mark.label} className="inline-flex items-center gap-1.5">
                         {mark.icon}{mark.label}
                       </span>
                     ))}
@@ -107,19 +101,22 @@ export const SendRecordBody: React.FC<{ record: SendRecord; className?: string }
       )}
 
       {money && (
-        <div className="space-y-1 text-ui-13 text-tea-text-sec num">
+        <div className="flex flex-col items-end gap-1 pt-3 text-right">
           {money.discount_usd > 0 && (
-            <p>Discount{money.discount_percent != null ? ` ${money.discount_percent}%` : ''}: {usd(money.discount_usd)} off {usd(money.subtotal_usd)}</p>
+            <p className="num text-ui-12 text-tea-text-sec">Discount{money.discount_percent != null ? ` ${money.discount_percent}%` : ''}: {usd(money.discount_usd)} off {usd(money.subtotal_usd)}</p>
           )}
-          {money.shipping_usd > 0 && <p>Shipping {usd(money.shipping_usd)}</p>}
-          <p className="text-tea-text">
-            Total {usd(money.total_usd)}
-            {money.paid_usd > 0 ? ` · paid ${usd(money.paid_usd)}` : ''}
-            {money.claimed_usd > 0 ? ` · ${usd(money.claimed_usd)} reported, waiting for you` : ''}
-            {money.paid_usd === 0 && money.claimed_usd === 0 ? ` · ${money.payment_status === 'paid' ? 'paid' : 'not paid yet'}` : ''}
+          {money.shipping_usd > 0 && <p className="num text-ui-12 text-tea-text-sec">Shipping {usd(money.shipping_usd)}</p>}
+          <p className="flex flex-wrap items-baseline justify-end gap-x-3">
+            <span className={`${CAPS} text-tea-text-sec`}>Total</span>
+            <span className="num text-ui-20 font-medium tabular-nums text-tea-text">{usd(money.total_usd)}</span>
+            {money.paid_usd > 0 && <span className={`${MICRO} text-tea-text-sec`}>paid {usd(money.paid_usd)}</span>}
+            {money.claimed_usd > 0 && <Waits>{usd(money.claimed_usd)} reported, waiting for you</Waits>}
+            {money.paid_usd === 0 && money.claimed_usd === 0 && (
+              money.payment_status === 'paid' ? <span className={`${MICRO} text-tea-text-sec`}>paid</span> : <Waits>not paid yet</Waits>
+            )}
           </p>
           {money.payments.map((p, index) => (
-            <p key={index}>
+            <p key={index} className="num text-ui-12 text-tea-text-sec">
               {usd(p.amount_usd)} {p.status === 'confirmed' ? 'received' : p.status === 'rejected' ? 'turned down' : 'reported'}
               {p.by === 'customer' ? ' by them' : ''}{p.method ? ` by ${p.method}` : ''}
               {p.claimed_at ? `, ${when(p.claimed_at)}` : ''}
@@ -128,11 +125,21 @@ export const SendRecordBody: React.FC<{ record: SendRecord; className?: string }
         </div>
       )}
 
+      <div className={above ? 'mt-6 border-t border-tea-border pt-4' : 'pt-4'}>
+        <p className={`${CAPS} pb-1.5 text-tea-text-sec`}>What happened to it</p>
+        <p className="font-body text-ui-13 italic leading-relaxed text-tea-text">{openedWords(record)}</p>
+        {record.kept_by.length > 0 && (
+          <p className="font-body text-ui-13 italic leading-relaxed text-tea-text-sec">
+            {record.kind === 'invoice' ? 'Saved to the account of ' : 'Kept by '}{names(record.kept_by.map(k => k.name))}.
+          </p>
+        )}
+      </div>
+
       {record.orders.length > 0 && (
-        <div className="space-y-1">
-          <p className={`${T.label} text-tea-text-sec`}>Ordered from it</p>
+        <div className="mt-5 space-y-1">
+          <p className={`${CAPS} text-tea-text-sec`}>Ordered from it</p>
           {record.orders.map(order => (
-            <p key={order.id} className="text-ui-13 text-tea-text num">
+            <p key={order.id} className="num text-ui-12 text-tea-text">
               {order.invoice_number ?? 'Order'} · {usd(order.total_usd)} · {order.payment_status === 'paid' ? 'paid' : 'not paid yet'}
               {order.created_at ? <span className="text-tea-text-sec"> · {when(order.created_at)}</span> : null}
             </p>

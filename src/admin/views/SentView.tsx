@@ -1,34 +1,37 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  Check, ChevronDown, Copy, ExternalLink, Eye, EyeOff, Leaf, MessageCircle, Pencil, Receipt, Search, ShoppingBag, Trash2, Wallet,
-} from 'lucide-react';
+import { Search } from 'lucide-react';
 import { api } from '../../lib/api';
-import { buildWhatsAppUrl } from '../../lib/whatsapp';
-import { payLinkWhatsAppHref } from '../components/OrderPayLink';
 import { sendsApi } from '../../lib/sendsApi';
-import { parseLedgerTime, relativeTime } from '../../lib/incidentWords';
 import { useStepParam } from '../../hooks/useStepParam';
-import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
-import { SendRecordPanel } from '../components/SendRecordPanel';
-import { SendNextMove } from '../components/SendNextMove';
-import { useUxUpgrade } from '../../lib/uxPreviewVariant';
+import { SendSheet } from '../components/SendSheet';
+import { SentIndexRow } from '../components/SentIndexRow';
+import { canRemove, copiesOf, keyOf, sendStates } from '../components/sendStates';
+import { CAPS, NOTE, usd } from '../components/sendType';
 import { useToast } from '../components/Toast';
 import { Button } from '../../components/shared/Button';
+import { CapsTabs } from '../../components/shared/CapsTabs';
 import { ConfirmDialog } from '../../components/shared/ConfirmDialog';
-import type { SendSummary } from '../types';
+
+export { canRemove, copiesOf, sendStates };
+export type { SendState, SendTone } from '../components/sendStates';
 
 /**
  * Everything the shop has sent out, newest first: every invoice and every
  * collection link (Adrian, 2026-11-28: "the list for all the teas going out...
  * this has to not just live for me"). Each seller sees their own account's.
  *
- * Each send is a card that says at a glance whether it was opened and paid
- * (colour carries the state, Adrian 2026-11-29: "the one color thing does not
- * actually work"), and carries what can be done with it: copy the link to
- * forward, open it, edit it, or take a copy or an unneeded one away. A card
- * opens the full record (SendRecordPanel) as a step in the address.
+ * The book and the sheet (Adrian, 2026-11-29, choosing among three: "Option C
+ * is great"): a slim index on the left, one row a send, and the chosen send
+ * written out beside it as the invoice itself reads (SendSheet), with what can
+ * be done with it at its foot. On a phone the sheet opens under its row. The
+ * open send is a step in the address.
+ *
+ * The look is the shop's: its tile, the name in the display face, notes in
+ * italic, labels in small spaced capitals, figures in the numeral face,
+ * hairlines. A state is words, and one that waits on the seller is upright
+ * gold capitals where a settled one is an italic sentence, so they differ by
+ * shape and not by colour alone.
  */
 const KINDS = [
   { id: '', label: 'All' },
@@ -36,235 +39,12 @@ const KINDS = [
   { id: 'collection', label: 'Collection links' },
 ] as const;
 
-function day(value: string | null): string {
-  const at = parseLedgerTime(value);
-  return at === null ? '' : new Date(at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
-
-const usd = (n: number) => `$${n.toFixed(2)}`;
-const keyOf = (send: SendSummary) => `${send.kind}:${send.id}`;
-
-/** ok: done; warn: waiting on someone; gold: something to look at; quiet: nothing yet (tone-* in card-utilities.css). */
-export type SendTone = 'ok' | 'warn' | 'gold' | 'quiet';
-export interface SendState { label: string; variant: SendTone; icon: 'eye' | 'eye-off' | 'wallet' | 'bag' | 'leaf' }
-
-/** The coloured marks on a card: opened or not, paid or not, ordered, taken down. */
-export function sendStates(send: SendSummary): SendState[] {
-  const states: SendState[] = [];
-  if (!send.live) {
-    states.push({ label: send.kind === 'invoice' ? 'Voided' : 'Link taken down', variant: 'quiet', icon: 'eye-off' });
-    return states;
-  }
-  if (send.kind === 'invoice') {
-    if (send.payment_status === 'paid') states.push({ label: 'Paid', variant: 'ok', icon: 'wallet' });
-    else if (send.payment_reported) states.push({ label: 'Payment reported, check it', variant: 'gold', icon: 'wallet' });
-    else if (send.payment_status === 'partial') states.push({ label: 'Part paid', variant: 'warn', icon: 'wallet' });
-    else states.push({ label: 'Not paid yet', variant: 'warn', icon: 'wallet' });
-  }
-  if (send.opened_times > 0) {
-    states.push({ label: `Opened ${send.opened_times === 1 ? 'once' : `${send.opened_times}×`} · ${relativeTime(send.last_opened_at)}`, variant: 'ok', icon: 'eye' });
-  } else {
-    states.push({ label: 'Not opened yet', variant: 'quiet', icon: 'eye-off' });
-  }
-  if (send.teas_opened > 0) states.push({ label: `${send.teas_opened} ${send.teas_opened === 1 ? 'tea' : 'teas'} looked at`, variant: 'gold', icon: 'leaf' });
-  if (send.kind === 'collection' && send.orders > 0) states.push({ label: `${send.orders} ${send.orders === 1 ? 'order' : 'orders'}`, variant: 'ok', icon: 'bag' });
-  return states;
-}
-
-/**
- * Sends that look like copies of a newer one: the same kind, title, person and
- * number of teas. The newest stays plain; the older ones are marked, so a
- * doubled send is easy to take away.
- */
-export function copiesOf(sends: SendSummary[]): Set<string> {
-  const seen = new Set<string>();
-  const copies = new Set<string>();
-  // sends arrive newest first
-  for (const send of sends) {
-    if (!send.live) continue;
-    const key = [send.kind, send.title.trim().toLowerCase(), (send.to ?? '').trim().toLowerCase(), send.teas].join('|');
-    if (seen.has(key)) copies.add(keyOf(send));
-    else seen.add(key);
-  }
-  return copies;
-}
-
-/** Whether this send can be taken away from here without touching money already moved. */
-export function canRemove(send: SendSummary): boolean {
-  if (!send.live) return false;
-  if (send.kind === 'collection') return true;
-  return send.payment_status !== 'paid' && send.payment_status !== 'partial' && !send.payment_reported && send.status !== 'Filled';
-}
-
-const STATE_ICON: Record<SendState['icon'], React.ReactNode> = {
-  eye: <Eye size={13} aria-hidden />,
-  'eye-off': <EyeOff size={13} aria-hidden />,
-  wallet: <Wallet size={13} aria-hidden />,
-  bag: <ShoppingBag size={13} aria-hidden />,
-  leaf: <Leaf size={13} aria-hidden />,
-};
-
-const StateChip: React.FC<{ state: SendState }> = ({ state }) => (
-  <span className={`tone-mark tone-${state.variant}`}>
-    {STATE_ICON[state.icon]}
-    {state.label}
-  </span>
-);
-
-const Tile: React.FC<{ icon: React.ReactNode; label: string; value: string; tone?: SendTone }> = ({ icon, label, value, tone = 'gold' }) => (
-  <div className="rounded-xl border border-tea-border bg-tea-surface px-4 py-4 flex items-center gap-3 min-w-0">
-    <span className={`tone-${tone} flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl`}>{icon}</span>
-    <span className="min-w-0">
-      <span className="block text-ui-20 text-tea-text num leading-tight">{value}</span>
-      <span className="block text-ui-12 text-tea-text-sec truncate">{label}</span>
-    </span>
-  </div>
-);
-
-const SendCard: React.FC<{
-  send: SendSummary;
-  isOpen: boolean;
-  isCopy: boolean;
-  onToggle: () => void;
-  onRemove: () => void;
-}> = ({ send, isOpen, isCopy, onToggle, onRemove }) => {
-  const navigate = useNavigate();
-  const nextMove = useUxUpgrade(2);
-  const { showToast } = useToast();
-  const [copied, setCopied] = React.useState(false);
-  React.useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 2000);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const shareFor = async (): Promise<{ url: string | null; whatsapp: string | null }> => {
-    if (send.link) return { url: send.link, whatsapp: null };
-    const share = await api.invoices.mintPayLink(send.id);
-    return { url: share?.url ?? null, whatsapp: share?.customer_whatsapp ?? null };
-  };
-  const linkFor = async () => (await shareFor()).url;
-  const copyLink = async () => {
-    try {
-      const url = await linkFor();
-      if (!url) throw new Error('This one has no link to send');
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      showToast(`Link for ${send.title} copied.`, 'success');
-    } catch (err) {
-      showToast(err instanceof Error && err.message ? err.message : 'The link could not be copied.', 'error');
-    }
-  };
-  const openLink = async () => {
-    // Open the tab first so a pop-up blocker allows it, then point it at the link.
-    const tab = window.open('', '_blank');
-    try {
-      const url = await linkFor();
-      if (!url) throw new Error('This one has no link to open');
-      if (tab) tab.location.href = url; else window.location.href = url;
-    } catch (err) {
-      tab?.close();
-      showToast(err instanceof Error && err.message ? err.message : 'The link could not be opened.', 'error');
-    }
-  };
-  const whatsApp = async () => {
-    const tab = window.open('', '_blank');
-    try {
-      const { url, whatsapp } = await shareFor();
-      if (!url) throw new Error('This one has no link to send');
-      const href = send.kind === 'invoice'
-        ? payLinkWhatsAppHref(url, send.title, whatsapp)
-        : buildWhatsAppUrl(whatsapp ?? '', url);
-      if (tab) tab.location.href = href; else window.location.href = href;
-    } catch (err) {
-      tab?.close();
-      showToast(err instanceof Error && err.message ? err.message : 'WhatsApp could not be opened.', 'error');
-    }
-  };
-  const edit = () => navigate(send.kind === 'invoice'
-    ? `/admin/activity?tab=orders&edit=${encodeURIComponent(send.id)}`
-    : `/admin/collections/${encodeURIComponent(send.collection_id ?? '')}`);
-
-  const isInvoice = send.kind === 'invoice';
-  const states = sendStates(send);
-  const earlier = send.opened_times === 0 && send.counted_before > 0;
-  return (
-    <li
-      data-testid="sent-card"
-      className={`rounded-xl border bg-tea-surface transition-colors ${isOpen ? 'border-tea-gold' : 'border-tea-border hover:bg-tea-elevated'} ${send.live ? '' : 'opacity-60'}`}
-    >
-      <Button
-        variant="plain"
-        type="button"
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        className="w-full text-left px-5 pt-5 pb-3 flex items-start gap-4"
-      >
-        <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl ${isInvoice ? 'tone-gold' : 'tone-ok'}`}>
-          {isInvoice ? <Receipt size={20} aria-hidden /> : <Leaf size={20} aria-hidden />}
-        </span>
-        <span className="min-w-0 flex-1 space-y-2">
-          <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <span className="text-ui-17 text-tea-text min-w-0">{send.to || 'Open link'}</span>
-            {send.total_usd != null && <span className="text-ui-17 text-tea-text num">{usd(send.total_usd)}</span>}
-          </span>
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ui-13 text-tea-text-sec">
-            <span>{send.title}</span>
-            <span aria-hidden>·</span>
-            <span>{isInvoice ? 'Invoice' : 'Collection link'}</span>
-            <span aria-hidden>·</span>
-            <span>{send.teas} {send.teas === 1 ? 'tea' : 'teas'}</span>
-            <span aria-hidden>·</span>
-            <span>{day(send.sent_at)}</span>
-          </span>
-          <span className="flex flex-wrap items-center gap-2 pt-1">
-            {states.map(state => <StateChip key={state.label} state={state} />)}
-            {isCopy && (
-              <span className="tone-mark tone-warn">
-                <Copy size={13} aria-hidden /> Looks like a copy
-              </span>
-            )}
-          </span>
-          {earlier && (
-            <span className="block text-ui-12 text-tea-text-dim">
-              {send.counted_before} earlier {send.counted_before === 1 ? 'view' : 'views'} before recording began, yours included
-            </span>
-          )}
-        </span>
-        <ChevronDown size={18} aria-hidden className={`mt-3 flex-shrink-0 text-tea-text-dim transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-      </Button>
-
-      {nextMove && <SendNextMove send={send} />}
-
-      {send.live && (
-        <div className="flex flex-wrap items-center gap-1 border-t border-tea-border px-3 py-2">
-          <Button variant="quiet" size="sm" type="button" onClick={copyLink} icon={copied ? <Check size={15} /> : <Copy size={15} />}>
-            {copied ? 'Copied' : 'Copy link'}
-          </Button>
-          <Button variant="quiet" size="sm" type="button" onClick={whatsApp} icon={<MessageCircle size={15} />}>WhatsApp</Button>
-          <Button variant="quiet" size="sm" type="button" onClick={openLink} icon={<ExternalLink size={15} />}>Open</Button>
-          <Button variant="quiet" size="sm" type="button" onClick={edit} icon={<Pencil size={15} />}>Edit</Button>
-          {canRemove(send) && (
-            <Button variant="quiet" size="sm" type="button" onClick={onRemove} icon={<Trash2 size={15} />} className="ml-auto text-tea-error">
-              Remove
-            </Button>
-          )}
-        </div>
-      )}
-
-      {isOpen && <SendRecordPanel kind={send.kind} id={send.id} className="mx-5 mb-5" />}
-    </li>
-  );
-};
-
 const SentView: React.FC = () => {
   const [kind, setKind] = useStepParam('kind');
   const [q, setQ] = useStepParam('q');
   const [shown, setShown] = useStepParam('shown');
   const [open, setOpen] = useStepParam('send');
   const [removing, setRemoving] = useStepParam('remove');
-  const owedFilter = useUxUpgrade(2);
-  const [owedOnly, setOwedOnly] = useStepParam('owed');
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { data, isLoading, isError } = useQuery({
@@ -274,11 +54,7 @@ const SentView: React.FC = () => {
   });
   const all = Array.isArray(data?.sends) ? data.sends : [];
   const showRemoved = shown === 'all';
-  const stillOwed = (send: SendSummary) => send.live && send.kind === 'invoice' && send.payment_status !== 'paid';
-  const sends = (showRemoved ? all : all.filter(send => send.live))
-    .filter(send => !(owedFilter && owedOnly === '1') || stillOwed(send))
-    // Upgrade 2: a buyer who says they paid comes first.
-    .sort((a, b) => (owedFilter ? Number(b.payment_reported && stillOwed(b)) - Number(a.payment_reported && stillOwed(a)) : 0));
+  const sends = showRemoved ? all : all.filter(send => send.live);
   const hiddenCount = all.length - all.filter(send => send.live).length;
   const copies = React.useMemo(() => copiesOf(all), [all]);
 
@@ -287,6 +63,15 @@ const SentView: React.FC = () => {
   const unpaid = live.filter(send => send.kind === 'invoice' && send.payment_status !== 'paid');
   const owed = unpaid.reduce((sum, send) => sum + (send.total_usd ?? 0), 0);
   const paidCount = live.filter(send => send.kind === 'invoice' && send.payment_status === 'paid').length;
+  const totals = [
+    { label: 'Sent', value: String(live.length) },
+    { label: 'Opened', value: String(openedCount) },
+    { label: 'Paid', value: String(paidCount) },
+    { label: `Waiting on ${unpaid.length}`, value: usd(owed) },
+  ];
+
+  // Beside the list a sheet is always written out: the opened send, or the newest until one is opened.
+  const beside = sends.find(send => keyOf(send) === open) ?? sends[0] ?? null;
 
   const target = all.find(send => keyOf(send) === removing) ?? null;
   const remove = async () => {
@@ -310,89 +95,93 @@ const SentView: React.FC = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 md:px-6 py-8 space-y-8 pb-nav">
-      <header className="space-y-2">
-        <h1 className={T.h1}>Everything sent</h1>
-        <p className="text-ui-15 text-tea-text-sec">Every invoice and collection link, and what each person did with it.</p>
+    <div className="mx-auto w-full max-w-6xl px-4 pb-nav md:px-6 lg:pb-16">
+      <header className="flex min-w-0 flex-col gap-0.5 pb-3 pt-6 lg:flex-row lg:items-baseline lg:gap-4">
+        <h1 className="font-display text-ui-26 font-normal leading-tight tracking-[0.02em] text-tea-text lg:text-ui-32">Everything sent</h1>
+        <p className={`${NOTE} text-ui-13`}>Every invoice and collection link, and what each person did with it.</p>
       </header>
 
       {live.length > 0 && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <Tile icon={<Receipt size={18} />} label="Sent" value={String(live.length)} />
-          <Tile icon={<Eye size={18} />} label="Opened" value={String(openedCount)} tone="ok" />
-          <Tile icon={<Wallet size={18} />} label="Paid" value={String(paidCount)} tone="ok" />
-          <Tile icon={<Wallet size={18} />} label={`Waiting on ${unpaid.length}`} value={usd(owed)} tone="warn" />
-        </div>
+        <dl className="flex flex-wrap items-baseline gap-x-8 gap-y-1 border-t border-tea-border py-3">
+          {totals.map(total => (
+            <div key={total.label} className="flex items-baseline gap-2.5">
+              <dt className={`${CAPS} text-tea-text-sec`}>{total.label}</dt>
+              <dd className="num text-ui-17 font-medium tabular-nums text-tea-text">{total.value}</dd>
+            </div>
+          ))}
+        </dl>
       )}
 
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="mode-switch" role="group" aria-label="What to show">
-          {KINDS.map(k => (
-            <Button
-              variant="quiet"
-              size="sm"
-              key={k.id}
-              type="button"
-              aria-pressed={kind === k.id}
-              onClick={() => setKind(k.id || null, { refine: true })} // history: refine
-            >
-              {k.label}
-            </Button>
-          ))}
-        </div>
-        <label className="relative flex-1 min-w-[12rem]">
-          <Search size={16} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-dim" />
+      <div className="flex flex-wrap items-center gap-x-5 border-y border-tea-border">
+        <CapsTabs
+          tabs={KINDS}
+          active={kind === 'invoice' || kind === 'collection' ? kind : ''}
+          onChange={id => setKind(id || null, { refine: true })} // history: refine
+          ariaLabel="What to show"
+        />
+        <label className="flex min-h-tap min-w-[10rem] flex-1 items-center gap-2 sm:ml-auto sm:max-w-[250px]">
+          <Search aria-hidden className="h-3.5 w-3.5 shrink-0 text-tea-text-sec" />
           <input
             type="search"
             value={q}
             onChange={event => setQ(event.target.value || null, { refine: true })} // history: refine
             placeholder="Who it went to"
             aria-label="Who it went to"
-            className="min-h-tap w-full rounded-xl border border-tea-border bg-tea-surface pl-9 pr-3 text-ui-13 text-tea-text focus:border-tea-gold focus:outline-none"
+            className="w-full min-w-0 flex-1 appearance-none !border-0 bg-transparent font-body text-ui-14 text-tea-text outline-none placeholder:text-tea-text-sec focus:!shadow-none focus:!outline-none"
           />
         </label>
-        {owedFilter && (
-          <Button
-            variant="chip"
-            type="button"
-            aria-pressed={owedOnly === '1'}
-            data-testid="sent-still-owed"
-            onClick={() => setOwedOnly(owedOnly === '1' ? null : '1', { refine: true })} // history: refine
-          >
-            Still owed ({unpaid.length})
-          </Button>
-        )}
         {hiddenCount > 0 && (
           <Button
-            variant="chip"
+            variant="plain"
             type="button"
             aria-pressed={showRemoved}
             onClick={() => setShown(showRemoved ? null : 'all', { refine: true })} // history: refine
+            className={`flex min-h-tap shrink-0 items-center ${CAPS} text-tea-text-sec transition-colors hover:text-tea-text`}
           >
             {showRemoved ? 'Hide removed' : `Show removed (${hiddenCount})`}
           </Button>
         )}
       </div>
 
-      {isLoading && <p className="text-ui-13 text-tea-text-sec">Loading…</p>}
-      {isError && <p className="text-ui-13 text-tea-text-sec">The list could not be read just now.</p>}
-      {!isLoading && !isError && sends.length === 0 && <p className="text-ui-13 text-tea-text-sec">Nothing sent yet.</p>}
+      {isLoading && <p className={`${NOTE} pt-6 text-ui-13`}>Loading…</p>}
+      {isError && <p className={`${NOTE} pt-6 text-ui-13`}>The list could not be read just now.</p>}
+      {!isLoading && !isError && sends.length === 0 && <p className={`${NOTE} pt-6 text-ui-13`}>Nothing sent yet.</p>}
 
-      <ul className="space-y-4">
-        {sends.map(send => {
-          const key = keyOf(send);
-          return (
-            <SendCard
-              key={key}
-              send={send}
-              isOpen={open === key}
-              isCopy={copies.has(key)}
-              onToggle={() => setOpen(open === key ? null : key)}
-              onRemove={() => setRemoving(key)}
-            />
-          );
-        })}
-      </ul>
+      {sends.length > 0 && (
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-10 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)]">
+          <ul className="mt-6 self-start overflow-hidden rounded-md border border-tea-border">
+            {sends.map(send => {
+              const key = keyOf(send);
+              const isOpen = open === key;
+              return (
+                <SentIndexRow
+                  key={key}
+                  send={send}
+                  isOpen={isOpen}
+                  isShown={beside === send}
+                  isCopy={copies.has(key)}
+                  onToggle={() => setOpen(isOpen ? null : key)}
+                >
+                  {isOpen && (
+                    <SendSheet send={send} isCopy={copies.has(key)} onRemove={() => setRemoving(key)} className="mx-3 mb-4 mt-1 lg:hidden" />
+                  )}
+                </SentIndexRow>
+              );
+            })}
+          </ul>
+          {beside && (
+            <div className="hidden lg:block">
+              <SendSheet
+                key={keyOf(beside)}
+                send={beside}
+                isCopy={copies.has(keyOf(beside))}
+                onRemove={() => setRemoving(keyOf(beside))}
+                className="sticky top-6 mt-6"
+              />
+            </div>
+          )}
+        </div>
+      )}
 
       <ConfirmDialog
         isOpen={Boolean(target)}
