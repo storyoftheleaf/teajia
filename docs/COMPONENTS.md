@@ -85,7 +85,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | Changing a tea's stock in Manage (receive, use, gift, waste, recount, transfer), at a storage place or not | `StockMovementPanel` (one door, through `POST /api/products/:id/movements`) | `src/admin/components/inventory/StockMovementPanel.tsx` |
 | Where a tea's stock is kept: the one total split privately by the shop's own places | `StockPlacesSection` (in the stock panel); the arithmetic `shared/stockSplit.ts`; server rules and every write `worker/src/stockPlaces.ts` | `src/admin/components/inventory/StockPlacesSection.tsx` |
 | Suppliers matching what is typed in Stock's search, under the field (laptop field and phone line) | `SourceSuggestions` | `src/admin/components/inventory/stock/SourceSuggestions.tsx` |
-| Stock's phone list: groups in a two-line rail that folds away (kept on the device), supplier line, tea rows | `PhoneStockList` | `src/admin/components/inventory/phone/PhoneStockList.tsx` |
+| Stock's phone list: groups in a two-line rail that folds away (kept on the device), supplier line, tea rows; optional `codeOf` (T code on the row), `stockCell` (a caller's control over the Stock column) and `belowRow` | `PhoneStockList` | `src/admin/components/inventory/phone/PhoneStockList.tsx` |
 | Choosing grams or packs and adding to the cart | `TeaQuantityPicker`, `TeaWeighControl` | `src/components/shop/` |
 | The cart's contents and actions | the cart in the store | `src/lib/store.ts` |
 | An invoice's pay link to hand to someone (short, `teajia.com/i/<number>-<12 of the token>`) | `short_url` on the invoice's `payment`; built by `invoiceShortPath()` | `shared/invoiceShortLink.ts` |

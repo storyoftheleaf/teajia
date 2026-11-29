@@ -98,7 +98,13 @@ export interface PhoneStockListProps {
   /** The supplier's card for a group (Adrian, 2026-11-29: every tea shop shows its
    *  vendor number): its page, its V code and its face, found by the group's
    *  linked card or, for teas that only carry the name, by that name. */
-  supplierCard?: (name: string, vendorId: string | undefined) => { id: string; code?: string; photo?: string } | null;
+  supplierCard?: (name: string, vendorId: string | undefined) => { id: string; code?: string; photo?: string; href?: string } | null;
+  /** The tea's short code (V1T3), shown first on the row's second line. */
+  codeOf?: (product: Product) => string | null | undefined;
+  /** Puts its own control in the Stock column (the count typed on the row) in place of the grams. */
+  stockCell?: (product: Product) => React.ReactNode;
+  /** A line under the tea's row, such as what a count just changed. */
+  belowRow?: (product: Product) => React.ReactNode;
 }
 
 export type PhoneSortKey = 'productName' | 'year' | 'stockGrams' | 'pricePerGramUSD' | 'costPerGramUSD';
@@ -110,7 +116,7 @@ function money(n: number): string {
 export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   products, emptyText = 'Nothing matches this view.', groupBy, priceMode, searchActive, selectedIds, incomingByProductId,
   onToggleSelect, onOpenEditor, onUpdate, onMovementRecorded, onOpenSource,
-  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions, supplierCard,
+  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions, supplierCard, codeOf, stockCell, belowRow,
 }) => {
   const [open, setOpen] = useState<Set<string>>(readOpen);
   const [focusedId, setFocusedId] = useState<string | null>(null);
@@ -274,7 +280,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                 const card = supplierCard?.(group.label, group.products.find(product => product.vendorId)?.vendorId) ?? null;
                 const vendorId = card?.id ?? group.products.find(product => product.vendorId)?.vendorId;
                 return <div className="stock-phone-supplier bg-tea-surface border-b border-tea-border mb-1.5">
-                  <SupplierLine name={group.label} code={card?.code} photo={card?.photo} href={vendorId ? `/admin/vendors/${encodeURIComponent(vendorId)}` : null}
+                  <SupplierLine name={group.label} code={card?.code} photo={card?.photo} href={card?.href ?? (vendorId ? `/admin/vendors/${encodeURIComponent(vendorId)}` : null)}
                     expanded={isOpen} onToggle={activeRoom ? undefined : () => toggleGroup(group.key)} actions={supplierAction} />
                   {/* The name keeps the whole first line; grams and value, then what
                       needs him, share the second. The rail already says how many teas. */}
@@ -308,8 +314,12 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
               const comingQty = coming?.hasOpenIncoming ? coming.remainingQuantity : 0;
               const qty = onHand(p);
               const qtyTone = qty <= 0 ? 'text-tea-text-dim' : isLow(p) ? 'text-tea-error' : 'text-tea-text';
+              const code = codeOf?.(p);
+              const ownCell = stockCell?.(p);
+              const below = belowRow?.(p);
               return (
-                <div key={p.id} className={`relative flex items-center ${isSel || isFocused ? 'bg-tea-surface' : ''} after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-tea-border`}>
+                <React.Fragment key={p.id}>
+                <div className={`relative flex items-center ${isSel || isFocused ? 'bg-tea-surface' : ''} after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-tea-border`}>
                   {/* No tick circle (Adrian, 2026-11-28): in select mode a tap ticks the
                       row, a ticked row is lit with its name in gold, and the name keeps
                       the room. The supplier line still counts the teas never counted. */}
@@ -336,6 +346,10 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                           // in the kind's own colour (Adrian, 2026-11-28). No given name, just the kind.
                           const given = (p.givenName || '').trim();
                           const own = given && given.toLowerCase() !== 'unnamed' && given !== p.productName ? given : '';
+                          if (code) return <>
+                            <span className="shrink-0 font-mono tracking-tight">{code}</span>
+                            {own && <span className="truncate">· {own}</span>}
+                          </>;
                           if (groupBy === 'type') return <span className="truncate">{own || p.vendor || p.type}</span>;
                           if (isTeaware(p)) return <span className="truncate">{own || p.teawareCategory || 'Teaware'}</span>;
                           return <>
@@ -347,10 +361,14 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                       </span>
                     </span>
                     <span className={`${NUM} font-mono text-ui-13 tracking-tight text-tea-text tabular-nums`}>{shortYear(p.year) || '—'}</span>
-                    <span className={`${NUM} font-mono text-ui-13 tracking-tight tabular-nums ${qtyTone}`}>{isTeaware(p) ? (p.quantityUnits == null ? '—' : qty) : qty.toLocaleString('en-US')}</span>
+                    <span className={`${NUM} font-mono text-ui-13 tracking-tight tabular-nums ${qtyTone}`}>{ownCell != null ? null : isTeaware(p) ? (p.quantityUnits == null ? '—' : qty) : qty.toLocaleString('en-US')}</span>
                     <span className={`${NUM} font-mono text-ui-13 tracking-tight text-tea-text tabular-nums`}>{price != null ? fmtNum(price) : '—'}</span>
                   </button>
+                  {/* The Stock column's own control sits over the row's button, never inside it. */}
+                  {ownCell != null && <div className="stock-phone-own-cell">{ownCell}</div>}
                 </div>
+                {below}
+                </React.Fragment>
               );
             })}
           </section>
