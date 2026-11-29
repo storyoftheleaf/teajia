@@ -217,7 +217,7 @@ const LineItemRow: React.FC<{
         </>}
         actions={<>
           <div className="min-w-0 flex-1 py-1.5 text-ui-11 text-tea-text-sec">
-            {readOnly && !incomingLine && receiptText && <p>{receiptText}</p>}
+            {readOnly && !incomingLine && !receiptLineUnavailable && receiptText && <p>{receiptText}</p>}
             {arrivalTiming && <p className="mt-0.5 text-tea-text-dim">{arrivalTiming}</p>}
             {quantityToReceive > 0 && checkingRoute && <p role="status">Checking receipt route…</p>}
             {quantityToReceive > 0 && routeUnavailable && canReceive && <p>Open the supplier order to check its receipt route.</p>}
