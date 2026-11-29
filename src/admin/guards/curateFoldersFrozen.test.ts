@@ -3,86 +3,18 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isTestSupportFile, REPO_ROOT } from './sourceFiles.testkit';
 
-// GUARD: the two Curate folders are frozen to fixes.
+// GUARD: the old Curate folder is frozen to fixes.
 //
-// src/components/TeaCompass/ (live at /admin/compass) and
-// src/components/CurateV2/ (at /admin/compass/v2) are being replaced by one new
+// src/components/TeaCompass/ (live at /admin/compass) is being replaced by
 // Curate built in a neutral folder, src/components/curate/ (see
-// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/manage-rebuild.md, root cause 2). So neither folder may gain a
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/manage-rebuild.md, root cause 2). Curate version 2,
+// the second old folder, was deleted on 2026-11-28. So the folder may not gain a
 // file. Fixes to the files already there are fine.
 //
 // Each list below is every non-test file in the folder, subfolders included,
 // on 2026-11-11. A file that is not on its list fails the test. Deleting or
 // renaming a file also fails until the list is updated, which is the one way
 // a list is allowed to change, and it should only ever get shorter.
-
-const CURATE_V2_FILES = [
-    'src/components/CurateV2/ActiveFilterSummary.tsx',
-    'src/components/CurateV2/BatchCaptureRow.tsx',
-    'src/components/CurateV2/BrowseCard.tsx',
-    'src/components/CurateV2/BrowseView.tsx',
-    'src/components/CurateV2/CompareView.tsx',
-    'src/components/CurateV2/CompassEntryDetailPanel.tsx',
-    'src/components/CurateV2/CompassIcon.tsx',
-    'src/components/CurateV2/CompassShareModal.tsx',
-    'src/components/CurateV2/CreateInventoryRecordAction.tsx',
-    'src/components/CurateV2/CuratePrimitives.tsx',
-    'src/components/CurateV2/DetailsRow.tsx',
-    'src/components/CurateV2/FastTastingSheet.tsx',
-    'src/components/CurateV2/FormRow.tsx',
-    'src/components/CurateV2/GramSlider.tsx',
-    'src/components/CurateV2/ImportBatchChip.tsx',
-    'src/components/CurateV2/LedgerOverviewPanel.tsx',
-    'src/components/CurateV2/LedgerPdf.tsx',
-    'src/components/CurateV2/LedgerView.tsx',
-    'src/components/CurateV2/LibraryFilterSheet.tsx',
-    'src/components/CurateV2/LibraryImportsSection.tsx',
-    'src/components/CurateV2/NotesField.tsx',
-    'src/components/CurateV2/OrderBar.tsx',
-    'src/components/CurateV2/OrderSummary.tsx',
-    'src/components/CurateV2/SaidSheet.tsx',
-    'src/components/CurateV2/SampleOrderAction.tsx',
-    'src/components/CurateV2/SampleUseLine.tsx',
-    'src/components/CurateV2/SessionReview.tsx',
-    'src/components/CurateV2/SessionStack.tsx',
-    'src/components/CurateV2/StatusActions.tsx',
-    'src/components/CurateV2/SyncNotice.tsx',
-    'src/components/CurateV2/TableList.tsx',
-    'src/components/CurateV2/TeaFace.tsx',
-    'src/components/CurateV2/TeaTagSheet.tsx',
-    'src/components/CurateV2/TeawarePhotos.tsx',
-    'src/components/CurateV2/TodayView.tsx',
-    'src/components/CurateV2/TypeGrid.tsx',
-    'src/components/CurateV2/VendorCard.tsx',
-    'src/components/CurateV2/VendorHistory.tsx',
-    'src/components/CurateV2/VendorInfoPanel.tsx',
-    'src/components/CurateV2/VendorsView.tsx',
-    'src/components/CurateV2/VoiceRecorder.tsx',
-    'src/components/CurateV2/import/ImportBatchReview.tsx',
-    'src/components/CurateV2/import/ImportBatchSummary.tsx',
-    'src/components/CurateV2/import/ImportCompletionSummary.tsx',
-    'src/components/CurateV2/import/ImportDeleteAction.tsx',
-    'src/components/CurateV2/import/ImportEvidenceCard.tsx',
-    'src/components/CurateV2/import/ImportEvidencePreview.tsx',
-    'src/components/CurateV2/import/ImportFolioHeader.tsx',
-    'src/components/CurateV2/import/ImportInput.tsx',
-    'src/components/CurateV2/import/ImportItemRow.tsx',
-    'src/components/CurateV2/import/ImportJourneyPicker.tsx',
-    'src/components/CurateV2/import/ImportMatchPicker.tsx',
-    'src/components/CurateV2/import/ImportPanel.tsx',
-    'src/components/CurateV2/import/ImportVendorGroup.tsx',
-    'src/components/CurateV2/import/importDraftStorage.ts',
-    'src/components/CurateV2/import/importErrorMessage.ts',
-    'src/components/CurateV2/import/importEvidence.ts',
-    'src/components/CurateV2/import/importEvidenceSelection.ts',
-    'src/components/CurateV2/import/importFolioPresentation.ts',
-    'src/components/CurateV2/import/importIdentityEnrichment.ts',
-    'src/components/CurateV2/import/importReviewDomain.ts',
-    'src/components/CurateV2/import/importTypes.ts',
-    'src/components/CurateV2/index.tsx',
-    'src/components/CurateV2/libraryPossession.ts',
-    'src/components/CurateV2/useCommitAndPromote.ts',
-];
 
 const TEA_COMPASS_FILES = [
     'src/components/TeaCompass/ActiveFilterSummary.tsx',
@@ -212,5 +144,4 @@ function guardFolder(folder: string, snapshot: string[]) {
   });
 }
 
-guardFolder('src/components/CurateV2/', CURATE_V2_FILES);
 guardFolder('src/components/TeaCompass/', TEA_COMPASS_FILES);

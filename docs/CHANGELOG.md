@@ -1,3 +1,15 @@
+## 2026-11-29: Everything sent looks like the shop and the invoice
+
+Adrian: "Your look and your contrast is a bit too much across everything and actually doesn't match the styling on the rest of the site... it needs to feel like it was built by the same designer." The layout and every action on Orders › Sent (`SentView.tsx`) and the record under each card (`SendRecordPanel.tsx`) stay; the look is now the shop's. A card carries the name in the display face, the kind in small capitals leading the line beneath as on a shop row, the amount in the numeral face, and its states as plain words behind a small dot: filled when something happened, an open ring when it has not yet, gold when it wants you, the text colour when it is settled. The four totals are one hairline-divided band with small-capital labels. The coloured icon tiles, the coloured pills and the red Remove are gone (the confirm still warns). The `.tone-mark` part and its `--tea-ok` and `--tea-warn-ink` tokens had no other user and are deleted.
+
+## 2026-11-29: A merged vendor gives its number back
+
+Adrian: "make sure that we are not skipping around numbers." Two duplicate cards were merged (V24 Lao Tong Zhi into V36 Lao Tongzhi Puer; V35 Jingpintang into V17 Lao Zhang, whose four teas are now V17T11 to V17T14). A merged or deleted vendor now gives its V number back so the next new vendor fills the hole (migration `0166_merged_vendor_frees_number.sql`); an archived one keeps it, and an undone merge takes the lowest free number.
+
+## 2026-11-29: Huang Wei keeps V1, HangJia takes V27
+
+"V1" named two vendors: HangJia held V1 underneath, and Huang Wei showed V1 only because it was typed by hand over his own V27. Adrian chose Huang Wei keeps V1 (his teas stay V1T1 to V1T8) and HangJia takes V27 (its teas are shelf teas, so no tea code changes). Migration `0165_huang_wei_keeps_v1.sql` swaps the two rows in `curate_vendor_short_codes` and clears Huang Wei's typed V1, each step guarded by the current value.
+
 ## 2026-11-29: A new vendor takes the lowest free number, and Stock shows vendor numbers
 
 Adrian: "make sure all of the tea shops have a vendor number... make sure there's no holes earlier in the list." A new vendor now takes the lowest V number nobody holds (migration `0164_vendor_lowest_free_number.sql`, view `curate_used_vendor_numbers`), instead of the next one after the highest ever handed out. A number still held, archived vendors included, or typed by hand on a vendor page is never given again, so one code means one vendor. Tea numbers within a vendor still only count up. Stock's phone supplier lines now show the vendor's code and face like the Library (`useSupplierCards`, finding the card by link or, for shelf teas that carry only the name, by a name that belongs to one card).
@@ -5,6 +17,10 @@ Adrian: "make sure all of the tea shops have a vendor number... make sure there'
 ## 2026-11-29: Everything sent reads at a glance and can be acted on
 
 Adrian: "I would like this to feel like a super high-end design... there should be a way to delete similar or not needed directly from here. Also a way to copy the links to forward them... The one color thing does not actually work for understandability." Orders › Sent (`/admin/sent`, `SentView.tsx`) is now one card per send with an icon for its kind, the amount, and coloured marks for what happened (opened, paid, waiting on payment, payment reported, teas looked at, orders), with totals at the top (sent, opened, paid, owed). Each card copies its link, sends it on WhatsApp (to the customer's number on an invoice), opens it, edits it, and removes it: a collection link is taken down, an unpaid invoice is voided and leaves the list; one with money on it cannot be removed here. A send that matches a newer one (same kind, title, person and teas) is marked as a copy. Removed ones are hidden unless asked for. The marks are a new shared part, `.tone-mark` (`--tea-ok`, `--tea-warn-ink`, measured in `tokens.css`), also used in the record under each card.
+
+## 2026-11-28: Curate version 2 is gone, and its old links land in Curate
+
+Everything version 2 did that the live Curate lacked now lives in Waiting, Settings and the tea's own page, so the second Curate at `/admin/compass/v2` is deleted (Adrian, 2026-11-28, yes to all). An old link still works: Today opens Waiting, Table opens Source, Teas and Vendors open the Library, Orders opens Buying, and a tea named in the link stays named.
 
 ## 2026-11-28: The Stock panel shows where the tea is
 
