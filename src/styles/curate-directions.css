@@ -1,0 +1,367 @@
+/* Three looks for the Curate redesign (todo/ux-upgrade/curate-redesign.md, Three looks),
+   for Adrian to pick from in the UX preview (?v=new&dir=A|B|C). Each is the
+   same parts in the same order of work; only the look and where the taps sit
+   differ. The page is told which one by CurateRedesignProvider
+   (html[data-curate-dir]). Loaded by the preview only.
+
+   A  Today, polished: today's cards, with every row on one grid.
+   B  Flat rows, like the shop: no boxes, hairlines edge to edge, spaced capitals.
+   C  Every answer under the thumb: a bar at the bottom, one column of taps at the right. */
+
+html[data-curate-dir] {
+  --cd-gutter: var(--space-4);
+  --cd-inset: 11px; /* the card's border and padding: where its fields start */
+  --cd-caps-size: var(--fs-ui-11);
+  --cd-caps-space: 0.14em;
+  --cd-line: calc(var(--space-6) + var(--space-1)); /* one line of small words in a card */
+  --cd-capsule: calc(var(--space-12) + var(--space-1)); /* the tasting's own bar */
+}
+
+/* ─── Shared by all three: one height, one frame, clean columns ─────────── */
+
+/* The pair is as tall as every button beside it. */
+html[data-curate-dir] .decision-pair { box-sizing: border-box; min-height: var(--tap-min); }
+html[data-curate-dir] .decision-pair-word { min-height: var(--tap-min); }
+html[data-curate-dir] .decision-pair[data-look='1'] { border: 0; box-shadow: inset 0 0 0 var(--border-w) var(--tea-border); }
+/* Every tap on a tea is at least the tap height, the small words included. */
+html[data-curate-dir] .library-tea-card :is(.library-card-name > button, .library-more-action, .tea-card-title > button) { min-height: var(--tap-min); }
+html[data-curate-dir] .library-tea-card .library-card-type { position: relative; }
+html[data-curate-dir] .library-tea-card .library-card-type::after { content: ''; position: absolute; inset: -6px 0; }
+html[data-curate-dir] .gram-slider-num.gram-slider-mark { min-width: var(--tap-min); padding-inline: 0; }
+html[data-curate-dir] .decision-pair[data-look='1'] > .decision-pair-word + .decision-pair-word { border-inline-start-color: var(--tea-border); }
+html[data-curate-dir] .decision-pair-line { min-height: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); }
+html[data-curate-dir] .decision-pair-link { min-height: var(--tap-min); display: inline-flex; align-items: center; }
+
+/* Source: Taste, Sample and Order fill their tap height, as the pair does. */
+html[data-curate-dir] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome {
+  height: var(--tap-min); min-height: var(--tap-min); max-height: var(--tap-min); border-radius: var(--radius-control);
+  font-size: var(--fs-ui-13);
+}
+/* On a wide screen the panel already holds Taste, Sample, Order and Save: the
+   second row of the same buttons under the form is not drawn. */
+html[data-curate-dir] [data-testid='curate-desktop-canvas']:has([data-arrangement='panel']) > [data-testid='capture-action-footer'] { display: none; }
+/* The slider's marks: the lit weight in gold, the rest plain. */
+html[data-curate-dir] .gram-slider-mark { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ═══ A. Today, polished ═══════════════════════════════════════════════════ */
+
+/* Source. The note, the pair and the three actions are one block of rows
+   with one gap; no hairline cuts the pair from its actions. */
+html[data-curate-dir='A'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { border-top: 0; padding-block: 0 var(--space-2); }
+html[data-curate-dir='A'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding-block: var(--space-1); margin-bottom: var(--space-2); border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='A'] [data-form-layout='flow'] .curate-panel-note-row > .shrink-0 { margin-inline-start: calc(var(--space-3) * -1); }
+/* The last row sits on the same three columns as Taste, Sample and Order:
+   Tea details under Taste, Share beside Save, Save under Order. */
+html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-details {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); align-items: center;
+  padding: var(--space-1) var(--cd-inset) var(--space-1);
+}
+html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-details > :first-child button { padding-inline: 0; justify-content: flex-start; }
+html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-details > .pill-quiet { justify-self: end; }
+html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-details > :last-child { align-items: stretch; }
+html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-details > :last-child > button { width: 100%; min-height: var(--tap-min); }
+/* The price row and the slider breathe the same amount. */
+html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-purchase { padding-block: var(--space-2) var(--space-3); }
+
+/* Library card. The pair starts where the name starts; "Add information"
+   ends where the weight ends; the quiet line has its own row. */
+html[data-curate-dir='A'] .library-tea-card[data-testid^='library-entry-'] .library-tea-actions {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-2); align-items: center;
+  padding: var(--space-2) calc(var(--cd-inset) - var(--border-w));
+}
+html[data-curate-dir='A'] .library-tea-card .library-tea-actions > .decision-pair-wrap { display: contents; }
+html[data-curate-dir='A'] .library-tea-card .library-tea-actions .decision-pair { grid-column: 1 / span 2; }
+html[data-curate-dir='A'] .library-tea-card .library-tea-actions .decision-pair-line { grid-column: 1 / -1; grid-row: 2; }
+html[data-curate-dir='A'] .library-tea-card .library-tea-actions > .library-add-information {
+  grid-column: 3; grid-row: 1; margin: 0; padding: 0; min-height: var(--tap-min); justify-content: flex-end; text-align: right; font-size: var(--fs-ui-12);
+}
+/* Waiting. Taste is the pair's twin: same height, same frame. */
+html[data-curate-dir='A'] .library-waiting-row .tea-card-action-row button:not(.decision-pair-word) { min-height: var(--tap-min); border-color: var(--tea-border); border-radius: var(--radius-control); font-weight: 400; color: var(--tea-text-sec); }
+html[data-curate-dir='A'] .library-waiting .library-waiting-row .library-card-title-row > span { padding-inline-start: 0; }
+html[data-curate-dir='A'] .library-waiting .library-tea-card.library-waiting-row { padding-inline: calc(var(--cd-inset) - var(--border-w)); }
+html[data-curate-dir='A'] .library-waiting .library-waiting-row :is(.library-tea-identity, .library-card-title-row) { padding-inline: 0; }
+/* Tea panel. One gap between the pair, the figures and the six buttons. */
+html[data-curate-dir='A'] .tea-panel-one-page .tea-panel-pair-row { padding-block: var(--space-3); }
+html[data-curate-dir='A'] .tea-panel-one-page .tea-panel-figures { margin-top: 0; padding-block: var(--space-3); gap: var(--space-2); }
+html[data-curate-dir='A'] .tea-panel-one-page .tea-panel-actions { padding-block: 0 var(--space-3); }
+html[data-curate-dir='A'] .tea-panel-one-page .tea-panel-actions > button { min-height: var(--tap-min); border-color: var(--tea-border); border-radius: var(--radius-control); font-weight: 400; }
+/* Tasting. The question reads in the tasting's own serif, on its own hairline. */
+html[data-curate-dir='A'] .tasting-end-question > div { border-block: var(--border-w) solid var(--tea-border); padding-block: var(--space-2); }
+html[data-curate-dir='A'] .tasting-end-question > div > span { font-family: var(--font-display); font-size: var(--fs-ui-20); }
+
+/* ═══ B. Flat rows, like the shop ══════════════════════════════════════════ */
+
+/* The shop's spaced capitals, for every word you tap. */
+html[data-curate-dir='B'] .decision-pair-word,
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome,
+html[data-curate-dir='B'] .library-tea-card .library-add-information,
+html[data-curate-dir='B'] .library-waiting-row .tea-card-action-row :is(button:not(.decision-pair-word), a),
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > button,
+html[data-curate-dir='B'] .tasting-end-question button:not(.decision-pair-word),
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details > :first-child button,
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-where :is(.library-supplier-name, .pill-quiet > span, div:last-child button, div:last-child button span) {
+  font-family: var(--font-sans); font-size: var(--cd-caps-size); font-weight: 500; letter-spacing: var(--cd-caps-space);
+  text-transform: uppercase; color: var(--tea-text-sec);
+}
+/* The pair: two words in one row, a hairline between, no frame. */
+html[data-curate-dir='B'] .decision-pair[data-look] { border: 0; border-radius: 0; box-shadow: none; gap: 0; overflow: visible; }
+html[data-curate-dir='B'] .decision-pair-word { min-height: var(--space-12); border: 0; border-radius: 0; padding-inline: var(--space-2); }
+html[data-curate-dir='B'] .decision-pair[data-look] > .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-weight: 600; box-shadow: inset 0 -2px var(--tea-gold); }
+
+/* Source: the boxes go; rows run to the edges of the screen. */
+html[data-curate-dir='B'] [data-form-layout='flow'] .library-supplier-group { margin-inline: calc(var(--cd-gutter) * -1); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='curate-primary-workflow'] { gap: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .library-tea-card.curate-flow-card { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-where { padding-inline: var(--cd-gutter) var(--space-1); border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-where .library-supplier-name { color: var(--tea-gold-lt); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-name { padding: var(--space-2) var(--cd-gutter); border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-name input { font-size: var(--fs-ui-28); line-height: var(--lh-snug); min-height: var(--space-12); }
+/* Origin, Type, Year and Price, Grams, Form: two rows on the same three columns. */
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; height: auto; min-height: var(--space-12);
+  margin: 0; padding: 0; border: 0; border-bottom: var(--border-w) solid var(--tea-border); border-radius: 0; background: transparent;
+}
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band > *,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * {
+  width: auto; min-width: 0; min-height: var(--space-12); margin: 0; padding-inline: var(--cd-gutter) var(--space-2);
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band > * + *,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * + * { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band input,
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase input { padding-inline: 0; text-align: left; font-family: var(--font-display); font-size: var(--fs-ui-20); font-variant-numeric: lining-nums tabular-nums; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band .curate-flow-value { font-family: var(--font-display); font-size: var(--fs-ui-20); }
+/* An empty field reads as its own word in the shop's capitals. */
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band input::placeholder,
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase input::placeholder,
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band .curate-flow-value.text-tea-text-dim,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-form-trigger > span,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-currency-trigger {
+  font-family: var(--font-sans); font-size: var(--cd-caps-size); font-weight: 500; letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-text-dim); opacity: 1;
+}
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band > button.curate-flow-cell,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-form-trigger { justify-content: space-between; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-currency-trigger { padding-inline: 0 var(--space-2); min-width: 0; color: var(--tea-text-sec); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase { padding: 0; border-top: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-quote-labels { display: none; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase .capture-quote { margin: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase .capture-quote > * + * { margin-top: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-mobile-weight-tools { padding: var(--space-2) var(--cd-gutter) var(--space-3); border-bottom: var(--border-w) solid var(--tea-border); }
+/* The note is the shop's curator's note: italic serif on a gold rule. */
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding: var(--space-2) var(--space-1) var(--space-2) var(--space-1); border-top: 0; border-bottom: var(--border-w) solid var(--tea-border); gap: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-panel-note-row .tasting-voice-field { border-inline-start: 2px solid var(--tea-gold); padding-inline-start: var(--space-3); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-panel-note-row .tasting-voice-field textarea { font-family: var(--font-serif) !important; font-style: italic; font-size: var(--fs-ui-17); }
+/* Reject and Want, then Taste, Sample and Order: two rows of words, hairlines only. */
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { padding: 0; border-top: 0; border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .decision-pair-line { padding-inline: var(--cd-gutter); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] { gap: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button { min-height: var(--space-12); }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button + button { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome { height: var(--space-12); min-height: var(--space-12); max-height: var(--space-12); border: 0; border-radius: 0; background: transparent; }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button[aria-expanded='true'] .curate-compact-chrome { color: var(--tea-gold-lt); box-shadow: inset 0 -2px var(--tea-gold); }
+/* Tea details, Share, Save: the same three columns. */
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; padding: var(--space-3) var(--cd-gutter);
+}
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details > :first-child button { padding-inline: 0; justify-content: flex-start; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details > .pill-quiet { justify-self: end; margin-inline-end: var(--space-2); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details > :last-child { align-items: stretch; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details > :last-child > button { width: 100%; min-height: var(--tap-min); border-radius: var(--radius-sm); font-size: var(--cd-caps-size); letter-spacing: var(--cd-caps-space); text-transform: uppercase; }
+
+/* Library: a supplier is a heading, a tea is rows under it, as in the shop. */
+html[data-curate-dir='B'] .library-supplier-groups:not(.library-waiting) .library-supplier-group,
+html[data-curate-dir='B'] .library-waiting .library-supplier-group { margin-inline: calc(var(--cd-gutter) * -1); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='B'] .library-workspace .supplier-line { padding: var(--space-3) var(--cd-gutter) var(--space-2); border-bottom: var(--border-w) solid var(--tea-keyline); }
+html[data-curate-dir='B'] .library-workspace .supplier-line-text { font-size: var(--fs-ui-26); }
+html[data-curate-dir='B'] .library-workspace .library-card-grid { gap: 0; }
+html[data-curate-dir='B'] .library-workspace .library-tea-card[data-testid^='library-entry-'] { padding: var(--space-2) 0 0; border: 0; border-bottom: var(--border-w) solid var(--tea-keyline); border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='B'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-title-row { padding-inline: var(--cd-gutter) var(--space-1); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-card-name { font-size: var(--fs-ui-24); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow { margin: 0; padding-inline: var(--cd-gutter); border: 0; background: transparent; }
+html[data-curate-dir='B'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow > .library-card-year { flex: none; white-space: nowrap; }
+html[data-curate-dir='B'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-workbar { padding-inline: var(--space-1) var(--space-2); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-given-name > button { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-ui-14); color: var(--tea-text-sec); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-card-type,
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-card-year > button,
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-card-code { font-family: var(--font-sans); font-size: var(--fs-ui-10); letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-text-sec); border: 0; background: transparent; }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-card-type { color: var(--tea-gold-lt); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-ribbon-metric > span:first-child { font-size: var(--fs-ui-9); letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-gold-lt); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-ribbon-metric > strong,
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-ribbon-metric .library-inline-value { font-family: var(--font-display); font-size: var(--fs-ui-20); font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
+/* Reject, Want, Add information: three equal words under every tea. */
+html[data-curate-dir='B'] .library-tea-card[data-testid^='library-entry-'] .library-tea-actions {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; min-height: var(--space-12);
+  border-top: var(--border-w) solid var(--tea-border); background: transparent;
+}
+html[data-curate-dir='B'] .library-tea-card .library-tea-actions > .decision-pair-wrap,
+html[data-curate-dir='B'] .library-tea-card .library-tea-actions .decision-pair { display: contents; }
+html[data-curate-dir='B'] .library-tea-card .library-tea-actions .decision-pair-line { grid-column: 1 / -1; grid-row: 2; padding-inline: var(--cd-gutter); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .library-tea-card .library-tea-actions > .library-add-information { grid-row: 1; grid-column: 3; margin: 0; padding-inline: var(--space-1); min-height: var(--space-12); border-radius: 0; border-inline-start: var(--border-w) solid var(--tea-border); font-size: var(--fs-ui-10); letter-spacing: 0.08em; white-space: nowrap; }
+
+/* Waiting: the same rows; the words sit in the right-hand columns of three. */
+html[data-curate-dir='B'] .library-waiting .library-waiting-rows { gap: 0; }
+html[data-curate-dir='B'] .library-waiting .library-supplier-header { padding: var(--space-4) var(--cd-gutter) var(--space-2); border-bottom: var(--border-w) solid var(--tea-keyline); }
+html[data-curate-dir='B'] .library-waiting .library-supplier-header .library-supplier-name { font-size: var(--fs-ui-26); }
+html[data-curate-dir='B'] .library-waiting .library-tea-card.library-waiting-row { display: block; padding: var(--space-3) 0 0; border: 0; border-bottom: var(--border-w) solid var(--tea-keyline); border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row > .library-tea-identity { padding-inline: var(--cd-gutter); padding-bottom: var(--space-3); }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row > .tea-card-action-row { display: block; width: 100%; margin: 0; padding: 0; border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row > .tea-card-action-row:empty { display: none; }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row > .tea-card-action-row > span { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row .tea-card-action-row .decision-pair-word[data-answer='reject'] { grid-column: 2; }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row .tea-card-action-row .decision-pair-word[data-answer='want'] { grid-column: 3; }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row .tea-card-action-row > span > button:last-child { grid-column: 3; border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row .tea-card-action-row > span > button:nth-last-child(2):not(:first-child) { grid-column: 2; border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row .tea-card-action-row .decision-pair > .decision-pair-word[data-answer='reject'] { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row .tea-card-title { font-size: var(--fs-ui-20); }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row .library-card-title-row { padding: 0; }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row .decision-pair-wrap,
+html[data-curate-dir='B'] .library-waiting .library-waiting-row .decision-pair { display: contents; }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row .tea-card-action-row :is(button, a) { line-height: var(--lh-tight); padding-block: 0; }
+html[data-curate-dir='B'] .library-waiting .library-waiting-row .tea-card-action-row :is(button:not(.decision-pair-word), a) { min-height: var(--space-12); width: 100%; margin: 0; border: 0; border-radius: 0; background: transparent; justify-content: center; }
+/* A row with one thing to do: the word runs the width of the row. */
+html[data-curate-dir='B'] .library-waiting .library-tea-card > .tea-card-action-row > :is(a, button) { display: flex; align-items: center; justify-content: center; width: 100%; min-height: var(--space-12); margin: 0; padding: 0; border: 0; border-radius: 0; text-decoration: none;
+  font-family: var(--font-sans); font-size: var(--cd-caps-size); font-weight: 500; letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-text-sec); }
+/* The other rows of Waiting (a supplier to reach, what others left) lie flat too. */
+html[data-curate-dir='B'] .library-waiting .library-tea-card:not(.library-waiting-row) { padding: var(--space-2) 0 0; border: 0; border-bottom: var(--border-w) solid var(--tea-keyline); border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='B'] .library-waiting .library-tea-card:not(.library-waiting-row) :is(.library-card-title-row, .library-card-subrow) { margin: 0; padding-inline: var(--cd-gutter); border: 0; background: transparent; }
+html[data-curate-dir='B'] .library-waiting .library-tea-card:not(.library-waiting-row) > .tea-card-action-row { display: block; margin: var(--space-2) 0 0; padding: 0; border-top: var(--border-w) solid var(--tea-border); }
+
+/* Tea panel: the pair, the figures and the six actions as hairline rows. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-pair-row { margin-inline: calc(var(--space-4) * -1); padding: 0; border-block: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-pair-row .decision-pair-line { padding-inline: var(--space-4); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures { gap: 0; margin: 0 calc(var(--space-4) * -1); padding: 0; border-top: 0; border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures > * { padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures > * + * { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures span { order: -1; margin: 0 0 var(--space-1); font-size: var(--fs-ui-10); letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-gold-lt); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures strong { font-family: var(--font-display); font-size: var(--fs-ui-22); font-variant-numeric: lining-nums tabular-nums; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions { gap: 0; margin-inline: calc(var(--space-4) * -1); padding: 0; border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > * { min-height: var(--space-12); border: 0; border-radius: 0; background: transparent; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(3n + 2),
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(3n + 3) { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(n + 4) { border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button { font-size: var(--cd-caps-size); letter-spacing: var(--cd-caps-space); text-transform: uppercase; flex: 1; justify-content: center; }
+
+/* Tasting: the question in gold capitals, then three equal words. */
+html[data-curate-dir='B'] .tasting-end-question { padding-inline: 0; }
+html[data-curate-dir='B'] .tasting-end-question > div { display: block; padding: 0; border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tasting-end-question > div > span { display: block; padding: var(--space-2) var(--space-4); font-family: var(--font-sans); font-size: var(--cd-caps-size); letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-gold-lt); border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tasting-end-question > div > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+html[data-curate-dir='B'] .tasting-end-question .decision-pair-wrap,
+html[data-curate-dir='B'] .tasting-end-question .decision-pair { display: contents; }
+html[data-curate-dir='B'] .tasting-end-question button:not(.decision-pair-word) { min-height: var(--space-12); border-radius: 0; border-inline-start: var(--border-w) solid var(--tea-border); }
+
+/* ═══ C. Every answer under the thumb ══════════════════════════════════════ */
+
+/* Source: the form fills the screen so the bar rests at the bottom of it.
+   (The preview has no bottom bar of its own; in Curate the bar sits on top of it.) */
+html[data-curate-dir='C'] div:has(> div > [data-curate-source]) { padding-bottom: 0; }
+html[data-curate-dir='C'] div:has(> [data-curate-source]) { display: flex; flex-direction: column; min-block-size: 100%; }
+html[data-curate-dir='C'] [data-curate-source][data-form-layout='flow'] { flex: 1; display: flex; flex-direction: column; padding-bottom: 0; }
+html[data-curate-dir='C'] [data-form-layout='flow'] > .library-supplier-group { flex: 1; display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='C'] [data-form-layout='flow'] [data-testid='curate-primary-workflow'] { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+/* The bar: three columns, two rows. Taste, Sample, Order; Reject, Want, Save. */
+html[data-curate-dir='C'] .curate-dock,
+html[data-curate-dir='C'] .tea-panel-dock,
+html[data-curate-dir='C'] .tasting-end-question {
+  background: var(--tea-surface); border-top: var(--border-w) solid var(--tea-keyline);
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+}
+html[data-curate-dir='C'] .curate-dock {
+  position: sticky; bottom: 0; z-index: 3; margin: auto calc(var(--cd-gutter) * -1) 0;
+  padding: var(--space-3) var(--cd-gutter) calc(var(--space-3) + env(safe-area-inset-bottom, 0));
+  display: grid; gap: var(--space-2);
+}
+html[data-curate-dir='C'] .curate-dock-row > [data-testid='capture-action-footer'] { gap: var(--space-2); }
+html[data-curate-dir='C'] .curate-dock-answer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); align-items: start; }
+html[data-curate-dir='C'] .curate-dock-answer > .decision-pair-wrap { grid-column: 1 / span 2; }
+html[data-curate-dir='C'] .curate-dock-answer > :last-child { align-items: stretch; }
+html[data-curate-dir='C'] .curate-dock-answer > :last-child > button { box-sizing: border-box; width: 100%; min-height: var(--space-12); margin: 0; }
+html[data-curate-dir='C'] .curate-dock .decision-pair { min-height: var(--space-12); background: var(--tea-bg); }
+html[data-curate-dir='C'] .curate-dock .decision-pair-word { min-height: var(--space-12); font-size: var(--fs-ui-14); }
+html[data-curate-dir='C'] .curate-dock [data-testid='capture-action-footer'] > button { min-height: var(--space-12); }
+html[data-curate-dir='C'] .curate-dock [data-testid='capture-action-footer'] .curate-compact-chrome {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  height: var(--space-12); min-height: var(--space-12); max-height: var(--space-12); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--tea-bg); font-size: var(--fs-ui-14);
+}
+html[data-curate-dir='C'] .curate-dock [data-testid='capture-action-footer'] > button[aria-expanded='true'] .curate-compact-chrome { border-color: var(--tea-gold); color: var(--tea-text); }
+html[data-curate-dir='C'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding-block: var(--space-1); }
+html[data-curate-dir='C'] [data-form-layout='flow'] .curate-panel-note-row > .shrink-0 { margin-inline-start: calc(var(--space-3) * -1); }
+html[data-curate-dir='C'] [data-form-layout='flow'] .curate-flow-details { padding-inline: var(--cd-inset) 0; align-items: center; }
+html[data-curate-dir='C'] [data-form-layout='flow'] .curate-flow-where { padding-inline-start: var(--space-2); }
+html[data-curate-dir='C'] [data-form-layout='flow'] .curate-flow-details > :first-child button { padding-inline: 0; }
+
+@media (min-width: 1024px) {
+  html[data-curate-dir='C'] .curate-dock { margin-inline: 0; border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-2xl); bottom: var(--space-4); }
+}
+
+/* Library: every tap of a tea in one column at the right, 132 wide:
+   Talk, Photo, Taste; then Reject and Want; then Add information. */
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] {
+  display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, var(--tap-min)); grid-auto-rows: min-content;
+  column-gap: 0; row-gap: var(--space-1); align-items: center; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+}
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] :is(.library-tea-identity, .library-card-title-row, .library-workbar, .library-quick-actions, .library-tea-actions, .library-tea-actions > .decision-pair-wrap) { display: contents; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-name { grid-column: 1; grid-row: 1; align-self: start; padding-inline-end: var(--space-2); }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-name > button { white-space: normal; overflow: visible; text-overflow: clip; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-code { position: absolute; width: var(--border-w); height: var(--border-w); overflow: hidden; clip-path: inset(50%); }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-more-action { grid-column: 2; grid-row: 1; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions > button:first-of-type { grid-column: 3; grid-row: 1; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions > .library-tea-primary { grid-column: 4; grid-row: 1; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] :is(.library-more-action, .library-quick-actions > button) { width: var(--tap-min); min-width: var(--tap-min); height: var(--tap-min); margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; align-self: start; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow { grid-column: 1; grid-row: 2; height: auto; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 0 var(--space-3); margin: 0; padding: 0 var(--space-2) 0 0; border: 0; background: transparent; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow > .library-given-name { flex: 1 0 100%; border: 0; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow :is(.library-given-name > button, .library-card-year > button, .library-card-type) { height: var(--cd-line); min-height: var(--cd-line); align-items: center; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow .library-card-type { min-width: 0; position: relative; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow .library-card-type::after { content: ''; position: absolute; inset: -8px -8px; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow > :not(.library-given-name) { flex: none; border: 0; padding: 0; text-align: left; justify-content: flex-start; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair { grid-column: 2 / span 3; grid-row: 2; width: 100%; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word { padding-inline: 0; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-prices { grid-column: 1; grid-row: 3; padding-inline-end: var(--space-2); }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric { padding: 0; min-height: var(--tap-min); text-align: left; align-items: flex-start; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric > span:first-child { text-align: left; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button { justify-content: flex-start; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information { grid-column: 2 / span 3; grid-row: 3; width: 100%; margin: 0; padding: 0; min-height: var(--tap-min); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); font-size: var(--fs-ui-12); white-space: nowrap; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-line { grid-column: 1 / -1; grid-row: 4; }
+html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] > :is(.library-sample-batch, p) { grid-column: 1 / -1; }
+
+/* Waiting: the same right-hand column. Taste above the pair. */
+html[data-curate-dir='C'] .library-waiting .library-tea-card.library-waiting-row { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--tap-min) * 3); gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); }
+html[data-curate-dir='C'] .library-waiting .library-waiting-row > .library-tea-identity { padding: 0; min-width: 0; }
+html[data-curate-dir='C'] .library-waiting .library-waiting-row .library-card-title-row { padding: 0; }
+html[data-curate-dir='C'] .library-waiting .library-waiting-row .library-card-title-row > span { padding: 0; align-items: flex-start; }
+html[data-curate-dir='C'] .library-waiting .library-waiting-row > .tea-card-action-row { margin: 0; padding: 0; width: 100%; display: block; }
+html[data-curate-dir='C'] .library-waiting .library-waiting-row > .tea-card-action-row > span { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: var(--space-1); }
+html[data-curate-dir='C'] .library-waiting .library-waiting-row .tea-card-action-row :is(button:not(.decision-pair-word), a) { width: 100%; min-height: var(--tap-min); margin: 0; justify-content: center; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); font-weight: 400; color: var(--tea-text-sec); }
+html[data-curate-dir='C'] .library-waiting .library-waiting-row .tea-card-action-row a { text-decoration: none; }
+html[data-curate-dir='C'] .library-waiting .library-waiting-row .decision-pair-wrap { display: flex; }
+html[data-curate-dir='C'] .library-waiting .library-waiting-row .decision-pair { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+html[data-curate-dir='C'] .library-waiting .library-waiting-row .decision-pair-word { padding-inline: 0; }
+
+/* Tea panel: the pair rests at the bottom of the sheet while the page scrolls;
+   the six actions are one keypad. */
+html[data-curate-dir='C'] .tea-panel-dock {
+  position: sticky; bottom: 0; z-index: 3; margin-inline: calc(var(--space-2) * -1);
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0));
+}
+html[data-curate-dir='C'] .tea-panel-dock .decision-pair { min-height: var(--space-12); background: var(--tea-bg); }
+html[data-curate-dir='C'] .tea-panel-dock .decision-pair-word { min-height: var(--space-12); font-size: var(--fs-ui-14); }
+html[data-curate-dir='C'] .tea-panel-one-page [data-testid='tea-record-scroll'] { padding-bottom: var(--space-6); }
+html[data-curate-dir='C'] div:has(> .tea-panel-one-page) { padding-bottom: 0; scroll-padding-bottom: 0; }
+html[data-curate-dir='C'] .tea-panel-one-page .tea-panel-figures { margin-top: 0; }
+html[data-curate-dir='C'] .tea-panel-one-page .tea-panel-actions > button { min-height: var(--space-12); border-color: var(--tea-border); border-radius: var(--radius-control); font-weight: 400; }
+
+/* Tasting: the question rests on top of the tasting's own bar, as the shop's
+   order bar rests on its bar. */
+html[data-curate-dir='C'] .tasting-end-question {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  max-width: none; padding: var(--space-2) var(--space-4) calc(var(--cd-capsule) + var(--space-2) + var(--space-3) + env(safe-area-inset-bottom, 0) + var(--space-2));
+}
+html[data-curate-dir='C'] .tasting-end-question > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1) var(--space-2); padding: 0; }
+html[data-curate-dir='C'] .tasting-end-question > div > span { grid-column: 1 / -1; font-family: var(--font-display); font-size: var(--fs-ui-20); }
+html[data-curate-dir='C'] .tasting-end-question > div > div { display: contents; }
+html[data-curate-dir='C'] .tasting-end-question .decision-pair-wrap { grid-column: 2 / span 2; grid-row: 2; display: flex; }
+html[data-curate-dir='C'] .tasting-end-question .decision-pair { display: grid; grid-template-columns: 1fr 1fr; width: 100%; min-height: var(--space-12); background: var(--tea-bg); }
+html[data-curate-dir='C'] .tasting-end-question .decision-pair-word { min-height: var(--space-12); font-size: var(--fs-ui-14); }
+html[data-curate-dir='C'] .tasting-end-question button:not(.decision-pair-word) { grid-column: 1; grid-row: 2; width: 100%; min-height: var(--space-12); justify-content: center; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--tea-bg); font-weight: 400; font-size: var(--fs-ui-14); }

@@ -4,7 +4,8 @@
 // answers switched on (src/components/curate/curateRedesign.tsx); every change
 // sits in the real parts behind that switch, so nothing here is a copy.
 import { TeaCompass, type CompassMode } from '../../../components/TeaCompass';
-import { CurateRedesignProvider, NEW_CURATE } from '../../../components/curate/curateRedesign';
+import { CurateRedesignProvider, NEW_CURATE, type CurateDirection } from '../../../components/curate/curateRedesign';
+import '../../../styles/curate-directions.css';
 import { useStepParam } from '../../../hooks/useStepParam';
 import { useAdminBack } from '../../../admin/hooks/useAdminBack';
 import { startPreviewSession } from './previewSession';
@@ -13,7 +14,7 @@ startPreviewSession();
 
 const modeFrom = (tab: string): CompassMode => tab === 'library' ? 'library' : tab === 'buying' || tab === 'orders' ? 'buying' : 'sourcing';
 
-export function CurateRooms({ version }: { version: 'today' | 'new' }) {
+export function CurateRooms({ version, direction }: { version: 'today' | 'new'; direction?: CurateDirection }) {
   const [tab, setTab] = useStepParam('tab', 'sourcing');
   const back = useAdminBack('/ux-preview/curate-stock');
   // The three looks for the pair (pair-look-1/2/3): ?look=2 draws New with the second.
@@ -29,5 +30,5 @@ export function CurateRooms({ version }: { version: 'today' | 'new' }) {
       />
     </div>
   );
-  return version === 'new' ? <CurateRedesignProvider value={{ ...NEW_CURATE, pairLook }}>{curate}</CurateRedesignProvider> : curate;
+  return version === 'new' ? <CurateRedesignProvider value={{ ...NEW_CURATE, pairLook, direction }}>{curate}</CurateRedesignProvider> : curate;
 }

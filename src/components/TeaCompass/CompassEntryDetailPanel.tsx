@@ -42,7 +42,7 @@ import { curateTastingUpdate } from '../../lib/curateTastingSave';
 import type { TastingData } from '../../types';
 import type { TeaCompassEntry } from './types';
 import { entryIsRejected, restoreRejectedPatch } from './types';
-import { useCurateRedesign } from '../curate/curateRedesign';
+import { docksAnswers, useCurateRedesign } from '../curate/curateRedesign';
 import { DecisionPair, pairAnswerOf, pairPatch, rejectReasonNotes } from '../curate/DecisionControl';
 import { RejectReasonSheet } from '../curate/RejectReasonSheet';
 import { SampleChoice } from '../curate/SampleChoice';
@@ -233,6 +233,13 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     keepNoteOnClose.current = newNote.trim() ? addNote : null;
     const actionButton = (label: React.ReactNode, onClick: () => void, extra: Record<string, unknown> = {}) =>
       <Button variant="secondary" type="button" className="min-w-0" onClick={onClick} {...extra}>{label}</Button>;
+    // The pair: under the path line, or (direction C) in a bar at the bottom of the panel.
+    const dockPair = docksAnswers(redesign);
+    const pairRow = <div className={dockPair ? 'tea-panel-dock' : 'tea-panel-pair-row py-2'}>
+      <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry)} label="Want or reject this tea" testId="tea-panel-pair"
+        onAddReason={() => setReasonOpen(true)}
+        onChange={next => { if (next === 'reject' && !redesign!.rejectAtOnce) { setReasonOpen(true); return; } return savePatch(pairPatch(entry, next)); }} />
+    </div>;
     return <div className="tea-record-panel tea-panel-one-page flex h-full min-w-0 flex-col" data-testid="library-entry-detail" data-arrangement="one-page">
     <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-nav-gap" data-testid="tea-record-scroll">
       <div className="flex items-start gap-2 pt-1">
@@ -253,11 +260,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         {onShare && <Button variant="icon" type="button" className="tap-target shrink-0" aria-label="Share" onClick={() => onShare(entryId)}><Share2 size={16} /></Button>}
       </div>
       {!previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions} /> : null}
-      <div className="py-2">
-        <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry)} label="Want or reject this tea" testId="tea-panel-pair"
-          onAddReason={() => setReasonOpen(true)}
-          onChange={next => { if (next === 'reject' && !redesign!.rejectAtOnce) { setReasonOpen(true); return; } return savePatch(pairPatch(entry, next)); }} />
-      </div>
+      {!dockPair && pairRow}
       <div className="tea-record-figures tea-panel-figures" aria-label="Supplier quote figures">
         <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.priceAmount != null ? `Supplier quote ${amounts.currency} ${amounts.quote}, edit` : 'Add supplier quote'}>
           <strong className={entry.priceAmount != null ? undefined : 'text-tea-gold-lt'}>{entry.priceAmount != null ? <><small>{amounts.currency}</small>{amounts.quote}</> : 'Add'}</strong><span>{entry.category === 'teaware' ? 'Quote / piece' : 'Quote'}</span>
@@ -268,7 +271,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         {entry.category === 'tea' && <div><strong>{amounts.perGram}</strong><span>Per gram</span></div>}
       </div>
       {/* Source's rhythm: Taste, Photo, Talk; Sample, Order, Stock. */}
-      <div className="grid grid-cols-3 gap-2 py-2" role="group" aria-label="Do something with this tea" data-testid="tea-panel-actions">
+      <div className="tea-panel-actions grid grid-cols-3 gap-2 py-2" role="group" aria-label="Do something with this tea" data-testid="tea-panel-actions">
         {entry.category !== 'teaware' ? actionButton(entry.tasting ? (tasted != null ? `Tasted ${tasted}/10` : 'Tasted') : 'Taste', () => setTastingOpen(true), { 'data-testid': 'tea-panel-taste' }) : <span />}
         {actionButton('Photo', () => pickPhotos.current?.())}
         {actionButton('Talk', () => { requestRecordOnOpen(entry.id); setTalkKey(k => k + 1); jumpTo('notes'); })}
@@ -348,6 +351,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         </div>
       </section>
     </div>
+    {dockPair && pairRow}
     <ConfirmDialog isOpen={confirmDelete} title="Delete this tea?" message={`${identity.name || 'This tea'} leaves the Library. Its change history keeps a record.`} confirmText="Delete" confirmVariant="danger"
       onConfirm={() => { setConfirmDelete(false); removeEntry(entry.id); onClose(); }} onCancel={() => setConfirmDelete(false)} />
     <RejectReasonSheet open={reasonOpen} onOpenChange={setReasonOpen} submitLabel={redesign!.rejectAtOnce ? 'Save reason' : 'Reject'}

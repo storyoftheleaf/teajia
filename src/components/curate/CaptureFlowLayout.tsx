@@ -67,6 +67,12 @@ export interface CaptureFlowLayoutProps {
   panel?: boolean;
   /** With `panel`: the Save button, at the right of the last row. */
   save?: React.ReactNode;
+  /**
+   * With `panel`: Taste, Sample and Order, then the pair and Save, sit in one
+   * bar at the bottom of the screen, three columns wide, so every answer is
+   * under the thumb (the redesign's direction C).
+   */
+  dock?: boolean;
 }
 
 // The Library card clips its corners; the form's suggestion lists must not be clipped.
@@ -119,8 +125,8 @@ export function CaptureFlowLayout(props: CaptureFlowLayoutProps) {
             </div>
             <div ref={props.setStripSlot} className={`${ROW} curate-flow-strip empty:hidden`} />
             <div className="curate-intent-inline empty:hidden">{props.intent}</div>
-            <div className={`${ROW} curate-flow-buttons`} data-zone="decide">{props.decision}</div>
-            <div className={`${ROW} curate-flow-buttons`} data-testid="curate-cluster-decide">{props.actions}</div>
+            {!props.dock && <div className={`${ROW} curate-flow-buttons`} data-zone="decide">{props.decision}</div>}
+            {!props.dock && <div className={`${ROW} curate-flow-buttons`} data-testid="curate-cluster-decide">{props.actions}</div>}
           </article>
           {props.buyPanel}
           {props.recordTools}
@@ -131,8 +137,14 @@ export function CaptureFlowLayout(props: CaptureFlowLayoutProps) {
           <div className="curate-flow-details" data-testid="curate-details-row">
             <div className="min-w-0 flex-1">{props.details}</div>
             {props.share}
-            {props.save}
+            {!props.dock && props.save}
           </div>
+          {props.dock && (
+            <div className="curate-dock" data-testid="curate-dock">
+              <div className="curate-dock-row" data-testid="curate-cluster-decide">{props.actions}</div>
+              <div className="curate-dock-row curate-dock-answer" data-zone="decide">{props.decision}{props.save}</div>
+            </div>
+          )}
           </> : <>
           <article className={CARD} style={cardStyle} data-testid="curate-cluster-capture" data-zone="capture">
             <div className={`${ROW} curate-flow-buttons grid gap-2 ${props.taste ? 'grid-cols-2' : 'grid-cols-1'}`}>

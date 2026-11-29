@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import { GRAM_PRESETS, type TeaForm } from '../TeaCompass/types';
 
 /**
@@ -27,6 +27,21 @@ export interface CurateRedesign {
   ordersOnly: boolean;
   /** Q8: the four second copies of the same button are removed. */
   oneDoor: boolean;
+  /**
+   * Optional: which of the three looks the redesign is drawn in (the preview's
+   * `?dir=`). A is today's layout, polished; B is flat rows, like the shop; C
+   * keeps every answer under the thumb. Left out is the redesign as first built.
+   * The look itself is in src/styles/curate-directions.css, keyed on
+   * `html[data-curate-dir]`; C also docks the answer row (see `docksAnswers`).
+   */
+  direction?: CurateDirection;
+}
+
+export type CurateDirection = 'A' | 'B' | 'C';
+
+/** Direction C keeps the pair and Save in a bar at the bottom of the panel. */
+export function docksAnswers(redesign: CurateRedesign | null): boolean {
+  return redesign?.direction === 'C';
 }
 
 /** The recommended answer to every question. */
@@ -47,6 +62,14 @@ export function quoteWeightsFor(form: TeaForm | undefined): readonly number[] {
 const CurateRedesignContext = createContext<CurateRedesign | null>(null);
 
 export function CurateRedesignProvider({ value, children }: { value: CurateRedesign; children: ReactNode }) {
+  // The direction is named on the page itself, so sheets and the tasting, which
+  // are drawn outside this part of the page, wear the same look.
+  const direction = value.direction;
+  useEffect(() => {
+    if (!direction) return;
+    document.documentElement.dataset.curateDir = direction;
+    return () => { delete document.documentElement.dataset.curateDir; };
+  }, [direction]);
   return <CurateRedesignContext.Provider value={value}>{children}</CurateRedesignContext.Provider>;
 }
 

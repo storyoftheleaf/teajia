@@ -26,6 +26,13 @@ const VERSIONS = [
   { id: 'new', label: 'New', line: 'New Curate: one panel, Reject and Want on every tea' },
 ] as const;
 
+// Three looks for New, on the same structure (todo/ux-upgrade/curate-redesign.md, Three looks).
+const DIRECTIONS = [
+  { id: 'A', label: 'A', line: 'A. Today, polished' },
+  { id: 'B', label: 'B', line: 'B. Flat rows, like the shop' },
+  { id: 'C', label: 'C', line: 'C. Every answer under the thumb' },
+] as const;
+
 const SCREENS = [{ id: 'curate', label: 'Curate' }, { id: 'stock', label: 'Stock' }] as const;
 
 const switchClass = (on: boolean) => `tap-target min-w-[2.75rem] px-2 text-ui-14 ${on ? 'text-tea-gold font-semibold' : 'text-tea-text-sec hover:text-tea-text'}`;
@@ -44,8 +51,12 @@ function Preview() {
   const [v, setV] = useStepParam('v', 'now');
   const [screen, setScreen] = useStepParam('screen', 'curate');
   const current = VERSIONS.find(x => x.id === v) ?? VERSIONS[0];
+  const rooms = current.id === 'today' || current.id === 'new';
+  const [dir, setDir] = useStepParam('dir');
+  const direction = current.id === 'new' ? DIRECTIONS.find(x => x.id === dir.toUpperCase()) : undefined;
   return (
-    <div className="mx-auto flex h-dvh w-full min-w-0 max-w-xl flex-col overflow-hidden bg-tea-bg text-tea-text" data-testid="ux-preview" data-version={current.id}>
+    // Today and New are the whole of Curate, so on a wide screen they get Curate's own width.
+    <div className={`mx-auto flex h-dvh w-full min-w-0 flex-col overflow-hidden bg-tea-bg text-tea-text ${rooms ? 'max-w-xl lg:max-w-6xl' : 'max-w-xl'}`} data-testid="ux-preview" data-version={current.id}>
       <div className="sticky top-0 z-sticky shrink-0 border-b border-tea-border bg-tea-bg px-3">
         <div role="group" aria-label="Version" className="flex flex-wrap items-center justify-center gap-1">
           {VERSIONS.map(x => (
@@ -60,7 +71,17 @@ function Preview() {
             >{x.label}</Button>
           ))}
         </div>
-        <p className="m-0 pb-1 text-center text-ui-12 text-tea-text-sec" data-testid="version-line">{current.line}</p>
+        <p className="m-0 pb-1 text-center text-ui-12 text-tea-text-sec" data-testid="version-line">{direction?.line ?? current.line}</p>
+        {current.id === 'new' && (
+          <div role="group" aria-label="Look" className="flex items-center justify-center gap-1 pb-1">
+            {DIRECTIONS.map(x => (
+              <Button key={x.id} variant="plain" type="button" aria-pressed={x.id === direction?.id}
+                // history: refine (the look of the same screen; tapping the lit one goes back to New as first built)
+                onClick={() => setDir(x.id === direction?.id ? null : x.id, { refine: true })}
+                className={switchClass(x.id === direction?.id)}>{x.label}</Button>
+            ))}
+          </div>
+        )}
         {current.id === 'now' && (
           <div role="group" aria-label="Screen" className="flex items-center justify-center gap-1 pb-1">
             {SCREENS.map(x => (
@@ -76,7 +97,7 @@ function Preview() {
       {current.id === '1' && <StockScreen version="1" />}
       {current.id === '2' && <StockScreen version="2" />}
       {current.id === '3' && <CurateScreen version="3" />}
-      {(current.id === 'today' || current.id === 'new') && <CurateRooms key={current.id} version={current.id} />}
+      {(current.id === 'today' || current.id === 'new') && <CurateRooms key={current.id} version={current.id} direction={direction?.id} />}
     </div>
   );
 

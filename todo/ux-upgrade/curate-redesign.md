@@ -208,6 +208,14 @@ The leaf-used line follows as today. Nothing shows during the tasting.
 - Orders must read the shop's orders. Today the list is kept on one device. That is a fault to fix, not a design choice.
 - A "sourcing run" in Import is a trip. A "session" is one sitting. "Transferred" is a tea already in Stock. "Graduated" reads "in Stock". Filters use the tasting's Love, Like, Neutral, Dislike.
 
+## Three looks
+
+Built for Adrian's pick, on the structure above, with nothing removed. In the preview: `/ux-preview/curate-stock?v=new&dir=A`, `B` or `C` (the A B C row under New). The look is one file, `src/styles/curate-directions.css`, switched by `direction` in `curateRedesign.tsx`. Pictures of Source, the Library cards, the tea panel, the tasting and Waiting, each as today, A, B and C: `/mnt/project-files/ux-upgrade/curate-directions/`.
+
+- **A. Today, polished.** Today's cards and places. Every button is one height; the pair, the three actions and Save sit on the same columns; "Tea details" and "Add information" line up with the fields above them.
+- **B. Flat rows, like the shop.** No boxes. Rows run edge to edge on hairlines, words you tap are the shop's spaced capitals, an empty field reads as its own word, the note is italic serif on a gold rule. Origin, Type, Year and Price, Grams, Form share three columns with Taste, Sample, Order; a card ends in Reject, Want, Add information.
+- **C. Every answer under the thumb.** Source and the tea panel keep the answers in a bar at the bottom: Taste, Sample, Order over Reject, Want, Save, on three columns. In the Library every tap of a tea is in one column at the right (Talk, Photo, Taste; Reject and Want; Add information). The tasting's question rests on top of its own bar.
+
 ## 4. What stays exactly as it is
 
 - The tasting: impression, "Want to purchase this", "Save in my collection", the ten rating buttons, notes with dated history, "Save notes", his selections, the capsule and centre button, texture, effect, the wheel with its taste and aroma halves, storage and appearance, the save prompt, one record per tasting.
