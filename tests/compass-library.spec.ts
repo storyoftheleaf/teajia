@@ -331,6 +331,9 @@ test.describe('Curate Library decisions and retrieval', () => {
   });
 
   test('applies every supported dimensional filter to the result set', async ({ page }) => {
+    // Seventeen filters, each switching Transferred and Rejected in the View sheet,
+    // whose drawer slides in and out: more than the default 30 seconds on a phone.
+    test.setTimeout(90_000);
     const cases: Array<[Record<string, string>, string]> = [
       [{ decision: 'none' }, 'Cloud Peak'], [{ verdict: 'pass' }, 'River Stone'],
       [{ possession: 'none' }, 'Cloud Peak'], [{ possession: 'sample' }, 'Held Sample'], [{ journey: 'journey-taiwan' }, 'Cloud Peak'],
