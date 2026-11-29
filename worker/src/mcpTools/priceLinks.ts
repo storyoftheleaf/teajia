@@ -77,7 +77,7 @@ async function authorize(env: ToolEnv, auth: ToolAuth, lines: DraftLine[]) {
   try {
     return await authorizeInvoiceLines(env, {
       accountId: auth.accountId, actorUserId: auth.userId, actorRole: actorRole(auth),
-      lines: lines.map(line => ({ product_id: line.productId, quantity: line.grams, price_at_sale: line.pricePerGramUsd, quantity_unit: 'g' })),
+      lines: lines.map(line => ({ product_id: line.productId, quantity: line.grams, price_at_sale: line.pricePerGramUsd })),
     });
   } catch (error) {
     if (error instanceof SalesInvariantError) return { error: error.code, ...(error.details ?? {}) };
@@ -155,9 +155,9 @@ const draftInvoice: ToolHandler = async (env, auth, args) => {
       ...authorized.map(line => env.DB.prepare(
         `INSERT INTO invoice_line_items
            (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale, stock_owner_user_id, sales_grant_id, owner_share_type, owner_share_value, quantity_unit)
-         VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, 'g')`,
+         VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?)`,
       ).bind(crypto.randomUUID(), auth.accountId, invoiceId, line.product_id, line.quantity, line.price_at_sale,
-        line.stock_owner_user_id, line.sales_grant_id, line.owner_share_type, line.owner_share_value)),
+        line.stock_owner_user_id, line.sales_grant_id, line.owner_share_type, line.owner_share_value, line.quantity_unit ?? 'g')),
       env.DB.prepare(
         `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
          VALUES (?, 'INVOICE_CREATED', ?, ?, 'invoice', ?, ?)`,
