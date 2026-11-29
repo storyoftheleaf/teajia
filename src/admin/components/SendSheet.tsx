@@ -7,7 +7,8 @@ import { payLinkWhatsAppHref } from './OrderPayLink';
 import { SendRecordPanel } from './SendRecordPanel';
 import { sendName } from './SentIndexRow';
 import { canRemove, sendStates, sentDay } from './sendStates';
-import { CAPS, Dot, NOTE, Waits } from './sendType';
+import { Sheet } from './Sheet';
+import { CAPS, Dot, Waits } from './sendType';
 import { useToast } from './Toast';
 import type { SendSummary } from '../types';
 
@@ -100,29 +101,27 @@ export const SendSheet: React.FC<{
 }> = ({ send, isCopy, onRemove, nextMove, className = '' }) => {
   const words = sendStates(send).filter(state => state.part !== 'pay');
   return (
-    <article aria-label={`${send.title}, ${sendName(send)}`} className={`overflow-hidden rounded-md border border-tea-border bg-tea-surface ${className}`}>
-      <div className="h-px bg-tea-gold/40" aria-hidden />
-      <div className="px-5 py-6 sm:px-9 sm:py-8">
-        <div className="flex items-baseline justify-between gap-4">
-          <span className={`${CAPS} shrink-0 text-tea-gold`}>{send.kind === 'invoice' ? 'Invoice' : 'Collection link'}</span>
-          <span className={`min-w-0 truncate text-ui-12 text-tea-text-sec ${send.kind === 'invoice' ? 'num tabular-nums' : 'font-sans tracking-[0.02em]'}`}>{send.title}</span>
+    <Sheet
+      label={`${send.title}, ${sendName(send)}`}
+      kind={send.kind === 'invoice' ? 'Invoice' : 'Collection link'}
+      refText={<span className="block truncate">{send.title}</span>}
+      refIsFigure={send.kind === 'invoice'}
+      title={sendName(send)}
+      sub={<>
+        {sentDay(send.sent_at, true)}<Dot />{send.teas} {send.teas === 1 ? 'tea' : 'teas'}
+        {words.map(state => <React.Fragment key={state.part}><Dot />{state.label}</React.Fragment>)}
+        {isCopy && <><Dot /><Waits>Looks like a copy</Waits></>}
+      </>}
+      className={className}
+    >
+      <SendRecordPanel kind={send.kind} id={send.id} plain className="mt-6" />
+
+      {send.live && (
+        <div className="mt-6 border-t border-tea-border pt-2">
+          {nextMove && <div className="pb-1 pt-1">{nextMove}</div>}
+          <SendActions send={send} onRemove={onRemove} />
         </div>
-        <h2 className="mt-3 font-display text-ui-32 font-normal leading-tight tracking-[0.02em] text-tea-text">{sendName(send)}</h2>
-        <p className={`${NOTE} mt-1 text-ui-13`}>
-          {sentDay(send.sent_at, true)}<Dot />{send.teas} {send.teas === 1 ? 'tea' : 'teas'}
-          {words.map(state => <React.Fragment key={state.part}><Dot />{state.label}</React.Fragment>)}
-          {isCopy && <><Dot /><Waits>Looks like a copy</Waits></>}
-        </p>
-
-        <SendRecordPanel kind={send.kind} id={send.id} plain className="mt-6" />
-
-        {send.live && (
-          <div className="mt-6 border-t border-tea-border pt-2">
-            {nextMove && <div className="pb-1 pt-1">{nextMove}</div>}
-            <SendActions send={send} onRemove={onRemove} />
-          </div>
-        )}
-      </div>
-    </article>
+      )}
+    </Sheet>
   );
 };

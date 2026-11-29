@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Leaf, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { ApiError } from '../../lib/api';
 import { hostCreditOpen } from '../../lib/hostCredit';
 import { formatCredit, hostCreditApi, type ShopHostRow, type ShopSpendRequest, type ShopTeaCredit } from '../../lib/hostCreditApi';
@@ -9,6 +9,9 @@ import { useStepParam } from '../../hooks/useStepParam';
 import { Button } from '../../components/shared/Button';
 import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { useAdminBack } from '../hooks/useAdminBack';
+import { Figure, GroupHead, IndexRow, Settled, SubHead } from './IndexRow';
+import { Trouble } from './Sheet';
+import { Dot, NOTE, Waits } from './sendType';
 
 // Launch 5, M1: tea credit for hosts, in Sales > Waiting. The owner approves or
 // declines each use of credit, gives an order over the shop's ceiling its
@@ -62,18 +65,28 @@ export const SpendDecisionControls: React.FC<{
 };
 
 // Closed, nothing below is reached: no store read, no request.
-export const TeaCreditSection: React.FC = () => (hostCreditOpen() ? <OwnerOnly /> : null);
+/**
+ * `id` is where the jump word lands; `onCount` tells the page how many uses of
+ * credit wait on the owner (null while it is not known). It renders one line of
+ * the Waiting index, holding its own list.
+ */
+interface TeaCreditProps { id?: string; onCount?: (waiting: number | null) => void }
+export const TeaCreditSection: React.FC<TeaCreditProps> = props => (hostCreditOpen() ? <OwnerOnly {...props} /> : null);
 
-const OwnerOnly: React.FC = () => {
+const OwnerOnly: React.FC<TeaCreditProps> = props => {
   const isOwner = useAppStore(selectIsOwnerTier);
-  return isOwner ? <TeaCreditSectionOpen /> : null;
+  return isOwner ? <TeaCreditSectionOpen {...props} /> : null;
 };
 
-const TeaCreditSectionOpen: React.FC = () => {
+// The words in the tiles are placeholders (Adrian's to settle).
+const TILE_CREDIT = 'Credit';
+const TILE_HOST = 'Host';
+
+const TeaCreditSectionOpen: React.FC<TeaCreditProps> = ({ id, onCount }) => {
   const scope = usePrivateQueryScope();
   const queryClient = useQueryClient();
   const queryKey = ['host-credit', ...scope.key];
-  const { data, isLoading, isError, error } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey,
     enabled: scope.ready,
     staleTime: 30_000,
@@ -82,6 +95,13 @@ const TeaCreditSectionOpen: React.FC = () => {
   });
   // One host's lines open as a step in the address, so back closes them.
   const [openHost, setOpenHost] = useStepParam('credit');
+  // Which of the settled groups are unfolded: a refinement, kept in the address.
+  const [settled, setSettled] = useStepParam('settled');
+  const settledOpen = settled ? settled.split(',') : [];
+  const foldSettled = (group: string) => {
+    const next = settledOpen.includes(group) ? settledOpen.filter(g => g !== group) : [...settledOpen, group];
+    setSettled(next.join(','), { refine: true }); // history: refine
+  };
   const back = useAdminBack('/admin/activity?tab=waiting');
   const [notice, setNotice] = useState<DecisionNotice>(null);
 
@@ -111,103 +131,88 @@ const TeaCreditSectionOpen: React.FC = () => {
   const busy = decide.isPending || approveOrder.isPending;
   const chosen = openHost ? hosts.find(host => host.host_user_id === openHost) ?? null : null;
 
+  const waiting = held.length + secondLook.length;
+  React.useEffect(() => { onCount?.(data ? waiting : null); }, [data, waiting, onCount]);
+
   return (
-    <section aria-label="Tea credit">
-      <div className="flex items-center gap-2 mb-3">
-        <Leaf size={14} className="text-tea-text-sec" />
-        <h2 className="text-ui-10 uppercase tracking-[0.15em] text-tea-text-sec">Tea credit</h2>
-      </div>
-
-      {(isLoading || !scope.ready) && !data ? (
-        <div className="flex items-center justify-center py-6"><Loader2 size={18} className="animate-spin text-tea-text-dim" /></div>
-      ) : isError || !data ? (
-        <p className="text-sm text-tea-text-sec py-4">Tea credit could not be read just now.</p>
-      ) : chosen ? (
-        <HostLines data={data} host={chosen} onBack={back} notice={notice} busy={busy} onDecide={choice => decide.mutate(choice)} />
-      ) : (
-        <div className="flex flex-col gap-6">
-          <div>
-            <Heading>Asked to use</Heading>
-            {held.length === 0 ? <p className="text-sm text-tea-text-dim py-2">No credit waiting for you.</p> : (
-              <ul className="flex flex-col gap-2.5">
-                {held.map(request => (
-                  <Row key={request.id} label={`${hostName(request.host_name)} asks to use ${formatCredit(request.amount, request.currency)}`}>
-                    <div className="min-w-0 flex-1">
-                      <span className="block font-serif text-base text-tea-text break-words">{hostName(request.host_name)}</span>
-                      <span className="block text-ui-11 text-tea-text-sec mt-0.5">
-                        {[request.invoice_number ? `On order ${request.invoice_number}` : 'On their order', formatDay(request.requested_at)].filter(Boolean).join(' · ')}
-                      </span>
-                      {notice?.id === request.id && <p role="alert" className="text-ui-12 text-tea-text mt-1.5">{notice.text}</p>}
-                    </div>
+    <li className="border-b border-tea-border">
+      <section aria-label="Tea credit">
+        <ul>
+          <GroupHead id={id} label="Tea credit" count={data ? waiting : undefined} />
+          {(isLoading || !scope.ready) && !data ? (
+            <li className="flex items-center justify-center py-6"><Loader2 size={18} className="animate-spin text-tea-text-dim" /></li>
+          ) : isError || !data ? (
+            <li className="px-3 py-3"><Trouble onRetry={() => { void refetch(); }}>Tea credit could not be read just now.</Trouble></li>
+          ) : chosen ? (
+            <li className="px-3 py-4">
+              <HostLines data={data} host={chosen} onBack={back} notice={notice} busy={busy} onDecide={choice => decide.mutate(choice)} />
+            </li>
+          ) : (
+            <>
+              <SubHead small title="Asked to use" />
+              {held.length === 0 ? <li className={`${NOTE} border-b border-tea-border px-3 py-3 text-ui-13`}>No credit waiting for you.</li> : held.map(request => (
+                <IndexRow key={request.id} label={`${hostName(request.host_name)} asks to use ${formatCredit(request.amount, request.currency)}`}
+                  word={TILE_CREDIT} caption={formatDay(request.requested_at)} ground="Yellow" name={hostName(request.host_name)}
+                  note={request.invoice_number ? `On order ${request.invoice_number}` : 'On their order'}
+                  state={<Waits>Asked to use</Waits>}>
+                  <div className="flex flex-wrap items-center justify-end gap-x-3 px-3 pb-3">
+                    {notice?.id === request.id && <p role="alert" className="min-w-0 flex-1 font-body text-ui-13 italic text-tea-text">{notice.text}</p>}
                     <SpendDecisionControls request={request} notice={notice} busy={busy} onDecide={choice => decide.mutate(choice)} />
-                  </Row>
-                ))}
-              </ul>
-            )}
-          </div>
+                  </div>
+                </IndexRow>
+              ))}
 
-          {secondLook.length > 0 && (
-            <div>
-              <Heading>Waiting on a second look</Heading>
-              <p className="text-ui-12 text-tea-text-sec mb-2">These orders earn more than the shop's limit for one order, or were marked Filled by someone other than you. Approve to let the credit through.</p>
-              <ul className="flex flex-col gap-2.5">
-                {secondLook.map(order => (
-                  <Row key={order.invoice_id} label={`Order ${order.invoice_number ?? ''} for ${hostName(order.host_name)}`}>
-                    <div className="min-w-0 flex-1">
-                      <span className="block font-serif text-base text-tea-text break-words">{hostName(order.host_name)}</span>
-                      <span className="block text-ui-11 text-tea-text-sec mt-0.5">
-                        {[order.invoice_number ? `Order ${order.invoice_number}` : 'An order', order.event_title ? `from ${order.event_title}` : null,
-                          order.reason === 'not_filled_by_owner' ? 'marked Filled by your team' : null].filter(Boolean).join(' · ')}
-                      </span>
-                      {notice?.id === order.invoice_id && <p role="alert" className="text-ui-12 text-tea-text mt-1.5">{notice.text}</p>}
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      <span className="num text-sm text-tea-text font-medium">{formatCredit(order.credit_amount, order.currency)}</span>
-                      <Button size="sm" disabled={busy} onClick={() => approveOrder.mutate(order.invoice_id)}>Approve</Button>
-                    </div>
-                  </Row>
-                ))}
-              </ul>
-            </div>
+              {secondLook.length > 0 && (
+                <>
+                  <SubHead small title="Waiting on a second look" />
+                  <li className={`${NOTE} border-b border-tea-border px-3 py-2 text-ui-12`}>These orders earn more than the shop's limit for one order, or were marked Filled by someone other than you. Approve to let the credit through.</li>
+                  {secondLook.map(order => (
+                    <IndexRow key={order.invoice_id} label={`Order ${order.invoice_number ?? ''} for ${hostName(order.host_name)}`}
+                      word={TILE_CREDIT} caption="Order" ground="Yellow" name={hostName(order.host_name)}
+                      note={[order.invoice_number ? `Order ${order.invoice_number}` : 'An order', order.event_title ? `from ${order.event_title}` : null,
+                        order.reason === 'not_filled_by_owner' ? 'marked Filled by your team' : null].filter(Boolean).join(' · ')}
+                      figure={<Figure>{formatCredit(order.credit_amount, order.currency)}</Figure>}
+                      state={<Waits>Waiting on a second look</Waits>}>
+                      <div className="flex flex-wrap items-center justify-end gap-x-3 px-3 pb-3">
+                        {notice?.id === order.invoice_id && <p role="alert" className="min-w-0 flex-1 font-body text-ui-13 italic text-tea-text">{notice.text}</p>}
+                        <Button size="sm" disabled={busy} onClick={() => approveOrder.mutate(order.invoice_id)}>Approve</Button>
+                      </div>
+                    </IndexRow>
+                  ))}
+                </>
+              )}
+
+              {/* What is settled is put away under its heading until it is pressed. */}
+              {shortfalls.length > 0 && (
+                <>
+                  <SubHead small title="Absorbed by the shop" count={shortfalls.length} folded={!settledOpen.includes('absorbed')} onFold={() => foldSettled('absorbed')} />
+                  {settledOpen.includes('absorbed') && (
+                    <>
+                      <li className={`${NOTE} border-b border-tea-border px-3 py-2 text-ui-12`}>An order was voided after its host had already used the credit it earned. The shop keeps the difference; nobody was told.</li>
+                      {shortfalls.map(row => (
+                        <IndexRow key={row.award_entry_id} label={`Absorbed on order ${row.invoice_number ?? ''} for ${hostName(row.host_name)}`}
+                          word={TILE_CREDIT} caption="Order" ground="Yellow" name={hostName(row.host_name)}
+                          note={row.invoice_number ? `Order ${row.invoice_number}` : 'An order'}
+                          figure={<Figure>{formatCredit(row.amount, row.currency)}</Figure>}
+                          state={<Settled>Absorbed by the shop</Settled>} />
+                      ))}
+                    </>
+                  )}
+                </>
+              )}
+
+              <SubHead small title="Hosts" count={hosts.length} folded={!settledOpen.includes('hosts')} onFold={() => foldSettled('hosts')} />
+              {settledOpen.includes('hosts') && (hosts.length === 0 ? <li className={`${NOTE} px-3 py-3 text-ui-13`}>No host has credit yet.</li> : hosts.map(host => (
+                <IndexRow key={`${host.host_user_id}:${host.currency}`} word={TILE_HOST} caption="Ready" ground="Yellow" name={hostName(host.host_name)}
+                  note={<>Earned {formatCredit(Math.max(0, host.earned - host.reversed), host.currency)}<Dot />Waiting {formatCredit(host.pending, host.currency)}<Dot />Held {formatCredit(host.held, host.currency)}</>}
+                  figure={<Figure>{formatCredit(host.available, host.currency)}</Figure>}
+                  onToggle={() => setOpenHost(host.host_user_id)} />
+              )))}
+            </>
           )}
-
-          {shortfalls.length > 0 && (
-            <div>
-              <Heading>Absorbed by the shop</Heading>
-              <p className="text-ui-12 text-tea-text-sec mb-2">An order was voided after its host had already used the credit it earned. The shop keeps the difference; nobody was told.</p>
-              <ul className="flex flex-col gap-2.5">
-                {shortfalls.map(row => (
-                  <Row key={row.award_entry_id} label={`Absorbed on order ${row.invoice_number ?? ''} for ${hostName(row.host_name)}`}>
-                    <div className="min-w-0 flex-1">
-                      <span className="block font-serif text-base text-tea-text break-words">{hostName(row.host_name)}</span>
-                      <span className="block text-ui-11 text-tea-text-sec mt-0.5">{row.invoice_number ? `Order ${row.invoice_number}` : 'An order'}</span>
-                    </div>
-                    <span className="num text-sm text-tea-text font-medium shrink-0">{formatCredit(row.amount, row.currency)}</span>
-                  </Row>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div>
-            <Heading>Hosts</Heading>
-            {hosts.length === 0 ? <p className="text-sm text-tea-text-dim py-2">No host has credit yet.</p> : (
-              <ul className="flex flex-col gap-2.5">
-                {hosts.map(host => (
-                  <li key={`${host.host_user_id}:${host.currency}`}>
-                    <Button variant="plain" onClick={() => setOpenHost(host.host_user_id)}
-                      className="w-full flex flex-wrap items-center justify-between gap-3 bg-tea-surface border border-tea-border rounded-xl px-3.5 py-3 text-left hover:bg-tea-elevated transition-colors">
-                      <span className="min-w-0 flex-1 font-serif text-base text-tea-text break-words">{hostName(host.host_name)}</span>
-                      <HostFigures host={host} />
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
-      )}
-    </section>
+        </ul>
+      </section>
+    </li>
   );
 };
 

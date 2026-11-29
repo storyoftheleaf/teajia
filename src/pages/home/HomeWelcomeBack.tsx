@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { api, type OrderJourney } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
@@ -68,6 +69,12 @@ const boughtAsNow = (tea: BoughtTea): NowTea => ({
   grams: tea.unit === 'g' ? tea.last_quantity : null,
 });
 
+/** The plain way to act: gold serif words with an arrow, a full-height tap, no box. */
+const PLAIN_ACTION = 'group inline-flex whitespace-nowrap min-h-tap items-center gap-2 font-display text-tea-gold transition-colors duration-300 hover:text-tea-gold-lt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg';
+/** The cover's own kicker: small spaced gold capitals. */
+const KICKER = 'font-sans text-ui-12 leading-[1.5] uppercase tracking-[0.14em] text-tea-gold';
+const NAME_LINK = 'transition-colors duration-300 hover:text-tea-gold focus-visible:outline-none focus-visible:text-tea-gold';
+
 /** Everything the welcome reads, gathered once. */
 function useWelcome(onAddToOrder?: AddToOrder) {
   const authUser = useAppStore(s => s.authUser);
@@ -113,63 +120,46 @@ function useWelcome(onAddToOrder?: AddToOrder) {
     now = { kind: 'last', teas: last.map(boughtAsNow) };
   }
 
-  /** The one thing to do next. */
+  /** The one thing to do next: gold words and an arrow, no box. */
   const action = (size: string): React.ReactNode => {
     if (!now) return null;
-    const cls = `btn-secondary btn-sm shrink-0 ${size}`;
-    if (now.kind === 'cart') return <button type="button" onClick={() => openOrder(true)} className={cls}>Open your order</button>;
-    if (now.kind === 'order') return <Link to="/account/orders" className={cls}>See your order</Link>;
+    const cls = `${PLAIN_ACTION} ${size}`;
+    const words = (text: string) => <>{text}<ArrowRight aria-hidden="true" strokeWidth={1.25} className="h-[1em] w-[1em] shrink-0 transition-transform duration-300 group-hover:translate-x-1" /></>;
+    if (now.kind === 'cart') return <button type="button" onClick={() => openOrder(true)} className={cls}>{words('Open your order')}</button>;
+    if (now.kind === 'order') return <Link to="/account/orders" className={cls}>{words('See your order')}</Link>;
     if (onShelf.length === 0 || !onAddToOrder) return null;
     return added
-      ? <span role="status" className={`shrink-0 whitespace-nowrap text-tea-gold ${size}`}>In your order</span>
-      : <button type="button" onClick={orderAgain} className={cls}>{ORDER_AGAIN_LABEL}</button>;
+      ? <span role="status" className={`inline-flex min-h-tap items-center font-display text-tea-text-sec ${size}`}>In your order</span>
+      : <button type="button" onClick={orderAgain} className={cls}>{words(ORDER_AGAIN_LABEL)}</button>;
   };
 
   return { authUser, now, action };
 }
 
 /**
- * Your teas, in the contents (Adrian, 2026-11-29: "Be critical, how would a
- * good website do this?" He chose to take the welcome off the cover). The cover
- * stays the brand's alone; a returning buyer finds their teas right under the cover, full width,
- * from the very edge (no numeral column), with the doors' hairline:
- * two lines, "Your teas" with what is happening now, then the teas' names and
- * the one action, and the first tea's picture at the right where a door's
- * picture stands, large enough to read (Adrian, 2026-11-29: "2 lines with a
- * bigger thumbnail").
- * Their name sits at the account icon instead of a greeting. Signed out, or
- * with nothing to show, there is no row: the account icon is the way in.
+ * Your teas, right under the cover for a returning buyer, as a line of type
+ * (Adrian, 2026-11-29, chose look 3 of three: "Look three is good"). No box,
+ * no picture, no italics: what is happening now in the cover's gold capitals,
+ * the teas' names in full as one centred serif sentence, and the one way to
+ * act under it as gold words with an arrow. The account icon stays a person;
+ * signed out, or with nothing to show, there is no row.
  */
 export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: string }> = ({ onAddToOrder, className = '' }) => {
   const { authUser, now, action } = useWelcome(onAddToOrder);
   if (!authUser || !now) return null;
-  const first = now.teas[0];
-
   return (
     <section aria-label="Your teas" data-testid="home-your-teas" className={className}>
-      <div className="grid grid-cols-[minmax(0,1fr)_3.75rem] items-center gap-x-4 border-b border-tea-border py-5 lg:grid-cols-[minmax(0,1fr)_4.5rem] lg:py-7">
-        <div className="min-w-0">
-          <p className="flex min-w-0 items-baseline justify-between gap-x-4">
-            <span className="min-w-0 truncate">
-              <span className="font-display text-ui-20 text-tea-text">Your teas</span>
-              <span className="ml-3 hidden font-display text-ui-16 text-tea-text-dim sm:inline">{stateWords(now)}</span>
-            </span>
-            {action('')}
-          </p>
-          <p className="mt-2 font-display text-ui-16 leading-snug text-tea-text-sec">
-            {now.teas.map((tea, i) => (
-              <React.Fragment key={tea.key}>
-                {i > 0 && ', '}
-                {tea.href
-                  ? <Link to={tea.href} className="underline decoration-tea-border underline-offset-4 transition-colors duration-300 hover:text-tea-gold hover:decoration-tea-gold">{tea.name}</Link>
-                  : <span>{tea.name}</span>}
-              </React.Fragment>
-            ))}
-          </p>
-        </div>
-        <span aria-hidden="true" className="flex aspect-square w-full items-center justify-center overflow-hidden bg-tea-surface font-display text-ui-20 text-tea-gold">
-          {first?.image ? <img src={first.image} alt="" loading="lazy" className="h-full w-full object-cover saturate-[.85]" /> : (first?.name.charAt(0) ?? '')}
-        </span>
+      <div className="flex flex-col items-center border-b border-tea-border pb-8 pt-10 text-center lg:pb-14 lg:pt-16">
+        <p className={KICKER}>{stateWords(now)}</p>
+        <p className="mt-3 max-w-[30ch] font-display text-ui-26 font-light leading-[1.2] text-tea-text lg:max-w-[44ch] lg:text-ui-34" style={{ textWrap: 'balance' }}>
+          {now.teas.map((tea, i) => (
+            <React.Fragment key={tea.key}>
+              {i > 0 && (i === now.teas.length - 1 ? <span className="text-tea-text-sec"> and </span> : ', ')}
+              {tea.href ? <Link to={tea.href} className={NAME_LINK}>{tea.name}</Link> : <span>{tea.name}</span>}
+            </React.Fragment>
+          ))}
+        </p>
+        <p className="mt-3 lg:mt-5">{action('text-ui-20')}</p>
       </div>
     </section>
   );

@@ -29166,6 +29166,38 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
   return json({ ok: true, invoice_id: link.invoice_id, already: kept.already });
 };
 
+// POST /api/public/people/:slug/pay-access/paid { token }
+// "I've paid" on an invoice's pay link (Adrian picked it, 2026-11-29): the
+// buyer says the money is sent, with no account. Only a holder of this
+// invoice's own link reaches it. It writes a report and nothing else, the
+// same claim the order page makes (createCustomerPaymentClaim), and a second
+// tap while one is waiting is the same report, not another.
+const handlePayLinkPaymentClaim: Handler = async (request, env, params) => {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!checkRateLimit(`payclaim:${ip}`, 6, 600000)) {
+    return restError(429, 'Too many payment reports. Try again shortly.', 'rate_limited');
+  }
+  const contributor = await loadPayContributor(env, params.slug);
+  if (!contributor) return json({ error: 'Not found' }, 404);
+  const body = await request.json().catch(() => ({})) as { token?: unknown };
+  const token = typeof body.token === 'string' ? body.token : null;
+  const viewer = await optionalAuthenticatedUser(request, env);
+  const { link } = await resolvePayAccess(env, contributor, viewer, token);
+  if (!link?.invoice_id) return json({ error: 'Not found' }, 404);
+  // The shop that sent it records money it sees arrive from Sales, not here.
+  if (viewer && await sendsInvoice(env, link.account_id, link.invoice_id, viewer.userId, contributor.user_id)) {
+    return json({ error: 'This is your own invoice', code: 'own_invoice' }, 403);
+  }
+  const invoice = await loadLedgerInvoice(env, link.invoice_id, link.account_id);
+  if (!invoice) return json({ error: 'Not found' }, 404);
+  const ledger = await loadInvoiceLedgerTotals(env, [invoice.id]);
+  if ((ledger.get(invoice.id)?.claims_pending ?? 0) > 0) return json({ already: true, claims_pending: ledger.get(invoice.id)?.claims_pending ?? 1 });
+  return createCustomerPaymentClaim(env, invoice, {}, {
+    name: viewer?.name || invoice.customer_name,
+    contact: viewer?.email ?? null,
+  });
+};
+
 // POST /api/public/people/:slug/pay-access/discount { token, percent }
 // The shop's own view of an invoice's pay sheet offers a percent off
 // (invoiceDiscount.ts). Only the shop that sent it; 0 takes it off.
@@ -34866,6 +34898,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/public/people/:slug/pay-access', handleGetPayAccess],
   ['POST', '/api/public/people/:slug/pay-access/request', handleRequestPayAccess],
   ['POST', '/api/public/people/:slug/pay-access/keep', handleKeepPayInvoice],
+  ['POST', '/api/public/people/:slug/pay-access/paid', handlePayLinkPaymentClaim],
   ['POST', '/api/public/people/:slug/pay-access/discount', handleSetPayInvoiceDiscount],
   ['GET', '/api/public/read/publish-state', handleGetReadPublishState],
   ['GET', '/api/read/access', handleReadAccess],

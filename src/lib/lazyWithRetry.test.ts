@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { importWithRetry, RETRY_DELAYS_MS } from './lazyWithRetry';
@@ -31,5 +31,29 @@ describe('a page that fails to download is asked for again', () => {
       .replace(/\/\/.*$/gm, '');
     expect(src).not.toMatch(/(^|[^A-Za-z])lazy\(/m);
     expect(src).toMatch(/lazyWithRetry\(\(\) => import\('\.\/components\/Reader'\)/);
+  });
+});
+
+describe('lazyPreload', () => {
+  it('shares one download between the preload and the open, and forgets a failed one', async () => {
+    const { lazyPreload } = await import('./lazyWithRetry');
+    let calls = 0;
+    const Page = () => null;
+    const page = lazyPreload(async () => { calls += 1; return { default: Page }; });
+    await page.preload();
+    await page.preload();
+    expect(calls).toBe(1);
+
+    let failing = 0;
+    const flaky = lazyPreload(async () => { failing += 1; throw new Error('offline'); });
+    vi.useFakeTimers();
+    const first = flaky.preload();
+    await vi.runAllTimersAsync();
+    await first;
+    const second = flaky.preload();
+    await vi.runAllTimersAsync();
+    await second;
+    vi.useRealTimers();
+    expect(failing).toBe(8);
   });
 });
