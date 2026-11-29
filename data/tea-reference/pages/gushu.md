@@ -22,7 +22,7 @@ Old trees give little leaf, so there is far less of it than plantation tea. Drin
 
 ## On ripe pu’er and red tea {#on-ripe-and-red}
 
-On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha is Yunnan red tea, dian hong, made from old-tree leaf instead of plantation leaf. It is a group of teas, not one variety, and dian hong itself is a young style from the late 1930s, so only the trees are old.
+On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha means red tea made from old-tree leaf instead of plantation leaf. The word names the trees, not a style of red tea, so it does not tell you how the red tea was made or which kind of red tea it is.
 
 ## A word sellers use {#selling-word}
 
