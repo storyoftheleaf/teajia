@@ -75,7 +75,6 @@ const PLAIN_ACTION = 'group inline-flex whitespace-nowrap min-h-tap items-center
 const KICKER = 'font-sans text-ui-12 leading-[1.5] uppercase tracking-[0.14em] text-tea-gold';
 const NAME_LINK = 'transition-colors duration-300 hover:text-tea-gold focus-visible:outline-none focus-visible:text-tea-gold';
 
-
 /** Everything the welcome reads, gathered once. */
 function useWelcome(onAddToOrder?: AddToOrder) {
   const authUser = useAppStore(s => s.authUser);
@@ -155,7 +154,7 @@ export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: str
         <p className="mt-3 max-w-[30ch] font-display text-ui-26 font-light leading-[1.2] text-tea-text lg:max-w-[44ch] lg:text-ui-34" style={{ textWrap: 'balance' }}>
           {now.teas.map((tea, i) => (
             <React.Fragment key={tea.key}>
-              {i > 0 && (i === now.teas.length - 1 ? <span className="text-tea-text-dim"> and </span> : ', ')}
+              {i > 0 && (i === now.teas.length - 1 ? <span className="text-tea-text-sec"> and </span> : ', ')}
               {tea.href ? <Link to={tea.href} className={NAME_LINK}>{tea.name}</Link> : <span>{tea.name}</span>}
             </React.Fragment>
           ))}
