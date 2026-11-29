@@ -11,7 +11,12 @@ import { collectionSendRecord, invoiceSendRecord, listSends } from '../sendRecor
 const listSendsTool: ToolHandler = async (env, auth, args) => {
   const kind = args?.kind === 'invoice' || args?.kind === 'collection' ? args.kind : undefined;
   const limit = typeof args?.limit === 'number' ? args.limit : 30;
-  const sends = await listSends(env, auth.accountId, { kind, limit, customer: str(args?.customer, 200) });
+  const all = await listSends(env, auth.accountId, { kind, limit, customer: str(args?.customer, 200) });
+  // "Who still owes me": live invoices not paid in full, a reported payment first.
+  const sends = args?.still_owed === true
+    ? all.filter(send => send.live && send.kind === 'invoice' && send.payment_status !== 'paid')
+      .sort((a, b) => Number(b.payment_reported) - Number(a.payment_reported))
+    : all;
   return {
     sends,
     note: 'opened_times, first/last_opened_at and teas_opened count only the person it was sent to, from 2026-11-28. counted_before is the older counter, which included your own looks. get_send gives the teas, saves, tastings, orders and payments.',
@@ -54,6 +59,7 @@ export const sendRecordTools: ToolModule = {
           kind: { type: 'string', enum: ['invoice', 'collection'], description: 'Only invoices or only collection links. Leave out for both.' },
           customer: { type: 'string', description: 'Part of the name it was sent to, or of the collection title.' },
           limit: { type: 'number', description: 'Up to 200, default 30.' },
+          still_owed: { type: 'boolean', description: 'Only invoices not yet paid in full, the ones whose buyer says they paid first. Confirm a reported payment with confirm_payment.' },
         },
       },
     },
