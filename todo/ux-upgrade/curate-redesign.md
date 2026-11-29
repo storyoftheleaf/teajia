@@ -188,6 +188,8 @@ The leaf-used line follows as today. Nothing shows during the tasting.
 
 ## 3. Questions for Adrian
 
+**Answered 2026-11-29 10:41 UTC: yes to all eight.** 1: fold into the pair, words "Want" and "Reject" (his "go with your lean"). 2: Reject is one tap, a reason is possible after. 6: yes, "make sure you fold it in" (the slider marks carry every weight the ruler had). Next: three looks on this structure (one close to today, polished; two very different), by Fable.
+
 1. **Considering / Selected / Passed on.** What do you have "Considering" for? I'm thinking of folding the three into one Reject and Want pair, with "no answer yet" standing for Considering. Would that work? Better because Choose, Chosen, Want, Selected, Passed on, Reject, TO ORDER and PASSED become two words, the same on every tea. Still one tap, on every row and at the top of the panel. And what do you want the two words to be?
 2. **The reason on Reject.** What do you have the reason box coming first for? I'm thinking of making Reject one tap everywhere, with "Add a reason" and "Undo" showing on the row right after. Would that work? Better because a no at the table is one tap, where the card takes three today. The reason is still one tap away and still saved in the notes.
 3. **"Sort your tasting".** What do you have this for? I'm thinking of folding it into Waiting's "Tasted, want it?" group. Would that work? Better because it is the same list of tasted teas with no answer, one tap closer, with Undo. Love and Like stay in the tasting, which the row's cup opens.
