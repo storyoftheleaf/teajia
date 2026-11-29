@@ -1,3 +1,7 @@
+## 2026-11-29: Huang Wei keeps V1, HangJia takes V27
+
+"V1" named two vendors: HangJia held V1 underneath, and Huang Wei showed V1 only because it was typed by hand over his own V27. Adrian chose Huang Wei keeps V1 (his teas stay V1T1 to V1T8) and HangJia takes V27 (its teas are shelf teas, so no tea code changes). Migration `0165_huang_wei_keeps_v1.sql` swaps the two rows in `curate_vendor_short_codes` and clears Huang Wei's typed V1, each step guarded by the current value.
+
 ## 2026-11-29: A new vendor takes the lowest free number, and Stock shows vendor numbers
 
 Adrian: "make sure all of the tea shops have a vendor number... make sure there's no holes earlier in the list." A new vendor now takes the lowest V number nobody holds (migration `0164_vendor_lowest_free_number.sql`, view `curate_used_vendor_numbers`), instead of the next one after the highest ever handed out. A number still held, archived vendors included, or typed by hand on a vendor page is never given again, so one code means one vendor. Tea numbers within a vendor still only count up. Stock's phone supplier lines now show the vendor's code and face like the Library (`useSupplierCards`, finding the card by link or, for shelf teas that carry only the name, by a name that belongs to one card).

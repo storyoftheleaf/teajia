@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 import { curateIntakeTools } from '../src/mcpTools/curateIntake';
@@ -92,6 +93,26 @@ describe('short codes', () => {
     // Another account counts on its own.
     run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('x','x','acc-other','["vendor"]')`);
     expect(code('x')).toBe('V1');
+    db.close();
+  });
+
+  it('0165 gives Huang Wei V1 and HangJia V27, once, in that shop only', () => {
+    // Adrian (2026-11-29) chose "Huang Wei keeps V1, HangJia V27".
+    const { db, run, get } = setup();
+    const shop = 'acc_teajia_bali', huang = '0e3a7a3e-7218-4231-b05e-8c31f01bc7b9', hang = '1556fb16-9e08-4345-aa5c-3f614b9841f2';
+    run(`INSERT INTO curate_vendor_short_codes(vendor_id,account_id,code) VALUES (?,?,'V1'),(?,?,'V27'),('other',?,'V5')`, hang, shop, huang, shop, shop);
+    run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES (?,?,'V1')`, huang, shop);
+    const sql = readFileSync(new URL('../migrations/0165_huang_wei_keeps_v1.sql', import.meta.url), 'utf8');
+    const state = () => ({
+      huang: get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', huang).code,
+      hang: get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', hang).code,
+      typed: get('SELECT vendor_code FROM curate_vendor_profiles WHERE vendor_id = ?', huang).vendor_code,
+      other: get(`SELECT code FROM curate_vendor_short_codes WHERE vendor_id = 'other'`).code,
+    });
+    db.sqlite.exec(sql);
+    expect(state()).toEqual({ huang: 'V1', hang: 'V27', typed: null, other: 'V5' });
+    db.sqlite.exec(sql);
+    expect(state()).toEqual({ huang: 'V1', hang: 'V27', typed: null, other: 'V5' });
     db.close();
   });
 });
