@@ -231,8 +231,21 @@ export default defineConfig(({ command, mode }) => {
             if (id.includes('node_modules/react-router')) {
               return 'router';
             }
-            if (id.includes('node_modules/@tanstack/react-query')) {
+            // All of TanStack Query in one chunk: with only react-query here,
+            // query-core's useQueries half landed in Your table's chunk, which
+            // this chunk then imported, and the first page failed to start.
+            if (id.includes('node_modules/@tanstack/')) {
               return 'query';
+            }
+            // Icons and motion are shared by the first page and by pages that
+            // load later. Left to Rollup, a single icon could land in its own
+            // chunk that imports the entry while the entry imports it, and the
+            // page failed with "Cannot access before initialization".
+            if (id.includes('node_modules/lucide-react') || id.includes('node_modules/@phosphor-icons')) {
+              return 'icons';
+            }
+            if (id.includes('node_modules/framer-motion') || id.includes('node_modules/motion-dom') || id.includes('node_modules/motion-utils')) {
+              return 'motion';
             }
           },
         },

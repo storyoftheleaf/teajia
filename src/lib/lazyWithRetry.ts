@@ -35,3 +35,65 @@ export function lazyWithRetry<C extends ComponentType<any>>(
 ): LazyExoticComponent<C> {
   return lazy(() => importWithRetry(factory));
 }
+
+/** A lazy page whose code can be fetched before it is opened. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type PreloadableComponent<C extends ComponentType<any>> = LazyExoticComponent<C> & {
+  preload: () => Promise<unknown>;
+};
+
+/**
+ * lazyWithRetry that can also be fetched ahead of the tap. Opening a section
+ * used to wait on its code every first time, behind the loading emblem
+ * (Adrian, 2026-11-29: "How come it takes so long to load every area?"). The
+ * page and its preload share one download; a failed preload is forgotten so
+ * the real open tries again.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function lazyPreload<C extends ComponentType<any>>(
+  factory: () => Promise<{ default: C }>,
+): PreloadableComponent<C> {
+  let pending: Promise<{ default: C }> | null = null;
+  const load = () => {
+    if (!pending) {
+      pending = importWithRetry(factory);
+      pending.catch(() => { pending = null; });
+    }
+    return pending;
+  };
+  const component = lazy(load) as PreloadableComponent<C>;
+  component.preload = () => load().catch(() => undefined);
+  return component;
+}
+
+type IdleWindow = Window & {
+  requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+  cancelIdleCallback?: (id: number) => void;
+};
+
+/**
+ * Fetch these pages' code one after another while the browser is idle, so the
+ * next section opens at once. Returns a cancel. Skipped when the visitor has
+ * asked to save data.
+ */
+export function preloadWhenIdle(pages: ReadonlyArray<{ preload: () => Promise<unknown> }>, startDelayMs = 1200): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (connection?.saveData) return () => {};
+  const w = window as IdleWindow;
+  let cancelled = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let idle: number | undefined;
+  const next = (i: number) => {
+    if (cancelled || i >= pages.length) return;
+    const run = () => { void pages[i].preload().then(() => next(i + 1)); };
+    if (w.requestIdleCallback) idle = w.requestIdleCallback(run, { timeout: 2000 });
+    else timer = setTimeout(run, 50);
+  };
+  timer = setTimeout(() => next(0), startDelayMs);
+  return () => {
+    cancelled = true;
+    if (timer) clearTimeout(timer);
+    if (idle !== undefined) w.cancelIdleCallback?.(idle);
+  };
+}
