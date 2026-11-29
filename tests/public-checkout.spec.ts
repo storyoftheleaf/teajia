@@ -277,12 +277,14 @@ test.describe('guest public checkout', () => {
     await page.getByRole('radio', { name: 'WhatsApp', exact: true }).check();
     await fillUsAddress(page);
     await page.getByLabel('Your name', { exact: true }).fill('Guest Customer');
-    await page.getByLabel('Your WhatsApp number', { exact: true }).fill('+6281234567890');
+    // The customer's own number: the store's own (6281234567890) is refused as a customer contact.
+    await page.getByLabel('Your WhatsApp number', { exact: true }).fill('+6281234567891');
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     await expect.poll(() => requests).toHaveLength(1);
     expect(requests[0].source).toBe('website');
-    expect(requests[0].customer_contact).toBe('+6281234567890');
-    expect(requests[0].whatsapp_confirmation_consent).toBe(false);
+    expect(requests[0].customer_contact).toBe('+6281234567891');
+    // WhatsApp updates are agreed by default (WHATSAPP_UPDATES_DEFAULT); no app is opened either way.
+    expect(requests[0].whatsapp_confirmation_consent).toBe(true);
     expect(requests[0].whatsapp_handoff).toBe(false);
     await expect(page.getByText('Your request is saved with Teajia Bali.', { exact: true })).toBeInViewport({ ratio: 1 });
     await expect(page.getByText('Your order request and draft invoice are saved.', { exact: false })).toBeVisible();
@@ -300,11 +302,13 @@ test.describe('guest public checkout', () => {
     const contact = page.getByLabel('Your WhatsApp number', { exact: true });
     await contact.fill('+628111234567');
     const consent = page.getByRole('checkbox', { name: /Send me order and shipping payment updates/ });
-    await expect(consent).not.toBeChecked();
-    await consent.check();
+    // Agreed by default (Adrian, 2026-11-25); unticked, the updates can go to an email instead.
+    await expect(consent).toBeChecked();
+    await consent.uncheck();
+    await expect(page.getByLabel('Email for order updates (optional)')).toBeVisible();
     await contact.fill('+628111234568');
-    await expect(consent).not.toBeChecked();
     await consent.check();
+    await expect(page.getByLabel('Email for order updates (optional)')).toHaveCount(0);
     await consent.scrollIntoViewIfNeeded();
     await page.screenshot({ path: testInfo.outputPath('whatsapp-consent.png'), animations: 'disabled' });
     expect(await page.locator('#checkout-form').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
@@ -321,7 +325,7 @@ test.describe('guest public checkout', () => {
     await page.getByRole('radio', { name: 'WhatsApp', exact: true }).check();
     await fillUsAddress(page);
     await page.getByLabel('Your name', { exact: true }).fill('Guest Customer');
-    await page.getByLabel('Your WhatsApp number', { exact: true }).fill('+6281234567890');
+    await page.getByLabel('Your WhatsApp number', { exact: true }).fill('+6281234567891');
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
     expect(requests).toHaveLength(1);

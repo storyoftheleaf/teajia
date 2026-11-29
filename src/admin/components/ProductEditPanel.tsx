@@ -34,6 +34,7 @@ import { AutocompleteInput } from '../../components/TeaCompass/AutocompleteInput
 import { buildVarietyDataMap, getTeaVarietySuggestions } from '../../data/teaVarieties';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { sharedTeaRecordId, sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
+import { StockPathLine } from '../../components/curate/StockPathLine';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { addTeaToDraftOrder } from '../../components/curate/orderBuy';
@@ -1498,6 +1499,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
               <TeaLine label="From">
                 <VendorPicker value={product.vendor || ''} productId={product.id} onChange={(val) => handleUpdate(product.id, 'vendor', val)} className="w-full bg-transparent border-0 text-right text-ui-15 text-admin-text outline-none" />
               </TeaLine>
+              {sharedRecordId && <StockPathLine product={product} entryId={sharedRecordId} />}
               <div className="tea-page-note flex flex-wrap gap-x-4 gap-y-1">
                 {product.vendor && (onCorrectSupplierName
                   ? <button type="button" className="tap-target text-tea-gold" onClick={() => onCorrectSupplierName(product)}>Correct the supplier name everywhere</button>

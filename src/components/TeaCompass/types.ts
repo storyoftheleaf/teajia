@@ -477,6 +477,16 @@ export function isUntriaged(entry: Pick<TeaCompassEntry, 'verdict' | 'sampleVerd
   return entryHasTasting(entry) && !entry.verdict && !entry.sampleVerdict && entry.status !== 'pass';
 }
 
+/** A tea the shop has passed on (the Library's Rejected). */
+export function entryIsRejected(entry: Pick<TeaCompassEntry, 'decision' | 'status'>): boolean {
+  return entry.decision === 'passed_on' || entry.status === 'pass';
+}
+
+/** The patch that brings a rejected tea back, shared by the card and the record. */
+export function restoreRejectedPatch(entry: Pick<TeaCompassEntry, 'status'>): Partial<TeaCompassEntry> {
+  return { decision: 'considering', ...(entry.status === 'pass' ? { status: 'noted' as const } : {}) };
+}
+
 /** Display title for an entry anywhere a name is expected. Nameless entries
  *  (photo + vendor captures) read as "Vendor · Jun 12" instead of a blank or
  *  generic "Untitled", matching the auto-name they get when promoted. */

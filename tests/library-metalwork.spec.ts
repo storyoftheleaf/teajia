@@ -55,9 +55,10 @@ test('metalwork keeps Library edits and actions at phone and desktop widths', as
  await card.getByRole('button',{name:'Reject',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Reject tea',exact:true})).toBeVisible();
  await page.keyboard.press('Escape');
+ // The photo button opens the phone's photo screen at once, for several photos.
+ const chooser=page.waitForEvent('filechooser');
  await card.getByRole('button',{name:'Photos for Oil-Paper Tea Brick'}).click();
- await expect(page.getByRole('heading',{name:'Tea photos',exact:true})).toBeVisible();
- await page.keyboard.press('Escape');
+ expect((await chooser).isMultiple()).toBe(true);
  await card.getByRole('button',{name:'Taste Oil-Paper Tea Brick',exact:true}).click();
  await expect(page.getByRole('button',{name:/close/i}).last()).toBeVisible();
  await page.keyboard.press('Escape');
@@ -66,7 +67,7 @@ test('metalwork keeps Library edits and actions at phone and desktop widths', as
  await expect(page.getByTestId('library-entry-metal-dark').filter({visible:true})).toBeVisible();
  await page.waitForTimeout(700);
  await page.screenshot({path:'/tmp/library-metalwork-desktop.png'});
- await page.getByTestId('library-entry-metal-dark').filter({visible:true}).getByRole('button',{name:'Edit details for Oil-Paper Tea Brick'}).click();
+ await page.getByTestId('library-entry-metal-dark').filter({visible:true}).getByRole('button',{name:'Add information for Oil-Paper Tea Brick'}).click();
 
  await expect(page.getByTestId('library-entry-detail').filter({visible:true})).toBeVisible();
  await expect(page.getByRole('button',{name:'View in Stock',exact:true})).toBeVisible();

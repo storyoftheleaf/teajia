@@ -132,7 +132,7 @@ export const LearnCurriculum: React.FC<LearnCurriculumProps> = ({ onStoryClick, 
   const selectedPathData = selectedPath ? LEARN_PATHS.find(p => p.id === selectedPath) : null;
 
   return (
-    <div className="w-full animate-[fadeIn_0.5s_ease-out]">
+    <div className="w-full">
 
       {/* View Mode Toggle */}
       <div className="max-w-4xl mx-auto px-2 md:px-0 mb-6">

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from './fixtures';
 import { compassCreatedProducts, expectNoUnhandledCompassApi, installCompassHarness, openCompass } from './helpers/compassHarness';
 import { closeRecord, openRecordSection } from './helpers/teaRecord';
-import { showTransferred } from './helpers/libraryView';
+import { openViewAndSort, showTransferred } from './helpers/libraryView';
 
 const entryId = 'workspace-source-record';
 const photo = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="120" height="120"%3E%3Crect width="120" height="120" fill="%23728b63"/%3E%3C/svg%3E';
@@ -42,6 +42,8 @@ test.describe('Library workspace handoffs', () => {
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
 
   test('opens More directly into the same editable record and saves description separately from notes', async ({ page }, info) => {
+    // One long walk through the record: three themes of the Library, every tab, and two saves.
+    test.slow();
     await openLibrary(page);
     // Per gram is a bare number in the display currency (libraryCardAmounts).
     await expect(row(page).locator('span:text-is("Per gram") + strong')).toHaveText('0.1');
@@ -50,7 +52,7 @@ test.describe('Library workspace handoffs', () => {
     for (const id of ['workspace-white', 'workspace-oolong']) {
       await expect(visible(page, `library-entry-${id}`).getByRole('button', { name: 'Chosen', exact: true })).toHaveAttribute('aria-pressed', 'true');
     }
-    await visible(page, 'library-entry-workspace-oolong').getByRole('button', { name: 'Edit details for Mountain Oolong', exact: true }).click();
+    await visible(page, 'library-entry-workspace-oolong').getByRole('button', { name: 'Add information for Mountain Oolong', exact: true }).click();
     const oolongOrders = await openRecordSection(page, 'Purchasing');
     await expect(oolongOrders.getByRole('region', { name: 'Purchase facts' })).toContainText(/Ordered\s*100/);
     await expect(oolongOrders.getByRole('region', { name: 'Purchase facts' })).toContainText(/Received\s*60/);
@@ -65,7 +67,7 @@ test.describe('Library workspace handoffs', () => {
       await noOverflow(page);
       await page.screenshot({ path: `/tmp/library-workspace-${info.project.name.includes('Mobile') ? 'phone393' : 'desktop'}-${theme}.png`, fullPage: true, animations: 'disabled' });
     }
-    await row(page).getByRole('button', { name: 'Edit details for Cloud Peak', exact: true }).click();
+    await row(page).getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).click();
     await expect(record(page)).toBeVisible();
     // From a card the record opens in the Tea details sheet, whose title row is
     // the record's fixed header; it stays compact and does not scroll away.
@@ -77,7 +79,8 @@ test.describe('Library workspace handoffs', () => {
     const headerBox = await header.boundingBox();
     expect(headerBox!.height).toBeLessThanOrEqual(80);
     await expect(record(page).getByRole('textbox', { name: 'Add a note', exact: true })).toBeVisible();
-    await expect(record(page).getByTestId('tea-record-scroll').getByRole('button', { name: 'Taste', exact: true })).toBeVisible();
+    // Taste is on the record's own row and again on the tea's path; either opens the tasting.
+    await expect(record(page).getByTestId('tea-record-scroll').getByRole('button', { name: 'Taste', exact: true }).first()).toBeVisible();
     await expect(record(page).getByTestId('tea-record-scroll').getByRole('region', { name: 'Inventory handoff' })).toHaveCount(1);
     await page.screenshot({ path: `/tmp/library-workspace-${info.project.name.includes('Mobile') ? 'phone393' : 'desktop'}-record-top.png`, fullPage: false, animations: 'disabled' });
     await record(page).getByRole('textbox', { name: 'Add a note', exact: true }).fill('The farmer picked this before the spring rain.');
@@ -86,6 +89,7 @@ test.describe('Library workspace handoffs', () => {
     await openRecordSection(page, 'Source material');
     await expect(record(page).getByRole('textbox', { name: 'Note from You', exact: true })).toHaveValue('The farmer picked this before the spring rain.');
     await expect(record(page).getByRole('textbox', { name: 'Notes', exact: true })).toHaveValue(sourceEntry.notes);
+    await openRecordSection(page, 'Tea photos');
     await expect(record(page).getByRole('region', { name: 'Tea photos' }).getByAltText('Photo 1').first()).toBeVisible();
     await openRecordSection(page, 'Story & description');
     await record(page).getByRole('textbox', { name: 'Description', exact: true }).fill('Edited description with a clear origin and harvest.');
@@ -125,6 +129,9 @@ test.describe('Library workspace handoffs', () => {
     // The display currency is one choice in Price display; cards always compare per gram.
     const perGram = row(page).locator('span:text-is("Per gram") + strong');
     await expect(perGram).toHaveText('0.1');
+    // On a phone the price currency sits in the View sheet; the desktop keeps its $ button.
+    const priceButton = page.getByRole('button', { name: 'Price display settings' }).filter({ visible: true });
+    if (!(await priceButton.count())) await openViewAndSort(page);
     await page.getByRole('button', { name: 'Price display settings' }).filter({ visible: true }).click();
     await page.getByRole('dialog', { name: 'Price display' }).getByRole('button', { name: /^CNY/ }).click();
     await page.keyboard.press('Escape');
@@ -138,7 +145,7 @@ test.describe('Library workspace handoffs', () => {
 
   test('explicit promotion leaves the active Library and retains its same shared record under Transferred', async ({ page }) => {
     await openLibrary(page);
-    await row(page).getByRole('button', { name: 'Edit details for Cloud Peak', exact: true }).click();
+    await row(page).getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).click();
     await record(page).getByRole('button', { name: 'Add to Stock', exact: true }).click();
     await expect.poll(() => compassCreatedProducts(page).length).toBe(1);
     await expect.poll(async () => (await sourceState(page))?.draftProductId).toBe(`product-${entryId}`);
@@ -149,13 +156,35 @@ test.describe('Library workspace handoffs', () => {
     await showTransferred(page, true);
     await expect(row(page)).toBeVisible();
     await expect(page.getByText('Silver Needle', { exact: true }).filter({ visible: true })).toHaveCount(0);
-    await row(page).getByRole('button', { name: 'Edit details for Cloud Peak', exact: true }).click();
+    await row(page).getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).click();
     await openRecordSection(page, 'Source material');
     await expect(record(page).getByRole('textbox', { name: 'Notes', exact: true })).toHaveValue(sourceEntry.notes);
     await expect(record(page).getByRole('button', { name: /View in Stock/ })).toBeVisible();
+    await openRecordSection(page, 'Tea photos');
     await expect(record(page).getByRole('region', { name: 'Tea photos' }).getByAltText('Photo 1').first()).toBeVisible();
     await noOverflow(page);
   });
+});
+
+test('The Stock panel shows the same next step as the tea in the Library', async ({ page }, info) => {
+  if (info.project.name.includes('Mobile')) await page.setViewportSize({ width: 393, height: 851 });
+  const productId = 'inventory-path';
+  await installCompassHarness(page, { compassEntries: [{ ...sourceEntry, draft_product_id: productId }], products: [{
+    id: productId, source_compass_entry_id: entryId, product_name: 'Cloud Peak', given_name: 'Cloud Peak', type: 'Sheng', form: 'Loose', year: 2024,
+    origin_country: 'China', origin_region: 'Yunnan', stock_grams: 100, stock_known_at: '2026-10-01T00:00:00.000Z',
+    cost_amount: 70, cost_currency: 'Yuan', cost_per_gram_usd: 0.1, retail_price_per_gram_usd: 0.3,
+    status: 'Draft', inventory_purpose: 'working', tasting_source: 'common', description: '',
+    vendor: 'Chen Family', is_public: 0, shown_in_shop: 0, can_reorder: 1, shipping_rate_per_kg: null,
+  }] });
+  await page.goto(`/admin/stock?panel=${productId}`, { waitUntil: 'domcontentloaded' });
+  const stockLine = page.getByTestId('stock-path-line').filter({ visible: true });
+  await expect(stockLine).toBeVisible({ timeout: 15_000 });
+  const stockNext = (await stockLine.getByText(/^Next:/).first().innerText()).split(' · ')[0];
+  expect(stockNext).toMatch(/^Next: /);
+  await page.getByTestId('inventory-open-tea-record').filter({ visible: true }).click();
+  await expect(page).toHaveURL(new RegExp(`tab=library&entry=${entryId}`));
+  const libraryLine = page.getByTestId('tea-path').filter({ visible: true }).first();
+  await expect(libraryLine).toContainText(stockNext);
 });
 
 test('Inventory opens the same source record through the Library route', async ({ page }, info) => {

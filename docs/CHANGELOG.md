@@ -1,3 +1,67 @@
+## 2026-11-29: Objects are numbered apart from teas
+
+Adrian: "they should get object instead of tea ... if it's not for T, it doesn't belong in the T section." Objects (teaware) in Curate are numbered apart from teas: a vendor's teas read V13T1, V13T2, its objects V13O1, V13O2, each with its own counter. A piece moved between tea and teaware takes the next number on its new side. Objects already numbered as teas took object numbers, oldest first (migration `0167_objects_numbered_apart.sql`). "V13O2" finds an object on the site and for the agent.
+
+## 2026-11-29: Everything sent looks like the shop and the invoice
+
+Adrian: "Your look and your contrast is a bit too much across everything and actually doesn't match the styling on the rest of the site... it needs to feel like it was built by the same designer." The layout and every action on Orders › Sent (`SentView.tsx`) and the record under each card (`SendRecordPanel.tsx`) stay; the look is now the shop's. A card carries the name in the display face, the kind in small capitals leading the line beneath as on a shop row, the amount in the numeral face, and its states as plain words behind a small dot: filled when something happened, an open ring when it has not yet, gold when it wants you, the text colour when it is settled. The four totals are one hairline-divided band with small-capital labels. The coloured icon tiles, the coloured pills and the red Remove are gone (the confirm still warns). The `.tone-mark` part and its `--tea-ok` and `--tea-warn-ink` tokens had no other user and are deleted.
+
+## 2026-11-29: A merged vendor gives its number back
+
+Adrian: "make sure that we are not skipping around numbers." Two duplicate cards were merged (V24 Lao Tong Zhi into V36 Lao Tongzhi Puer; V35 Jingpintang into V17 Lao Zhang, whose four teas are now V17T11 to V17T14). A merged or deleted vendor now gives its V number back so the next new vendor fills the hole (migration `0166_merged_vendor_frees_number.sql`); an archived one keeps it, and an undone merge takes the lowest free number.
+
+## 2026-11-29: Huang Wei keeps V1, HangJia takes V27
+
+"V1" named two vendors: HangJia held V1 underneath, and Huang Wei showed V1 only because it was typed by hand over his own V27. Adrian chose Huang Wei keeps V1 (his teas stay V1T1 to V1T8) and HangJia takes V27 (its teas are shelf teas, so no tea code changes). Migration `0165_huang_wei_keeps_v1.sql` swaps the two rows in `curate_vendor_short_codes` and clears Huang Wei's typed V1, each step guarded by the current value.
+
+## 2026-11-29: A new vendor takes the lowest free number, and Stock shows vendor numbers
+
+Adrian: "make sure all of the tea shops have a vendor number... make sure there's no holes earlier in the list." A new vendor now takes the lowest V number nobody holds (migration `0164_vendor_lowest_free_number.sql`, view `curate_used_vendor_numbers`), instead of the next one after the highest ever handed out. A number still held, archived vendors included, or typed by hand on a vendor page is never given again, so one code means one vendor. Tea numbers within a vendor still only count up. Stock's phone supplier lines now show the vendor's code and face like the Library (`useSupplierCards`, finding the card by link or, for shelf teas that carry only the name, by a name that belongs to one card).
+
+## 2026-11-29: Everything sent reads at a glance and can be acted on
+
+Adrian: "I would like this to feel like a super high-end design... there should be a way to delete similar or not needed directly from here. Also a way to copy the links to forward them... The one color thing does not actually work for understandability." Orders › Sent (`/admin/sent`, `SentView.tsx`) is now one card per send with an icon for its kind, the amount, and coloured marks for what happened (opened, paid, waiting on payment, payment reported, teas looked at, orders), with totals at the top (sent, opened, paid, owed). Each card copies its link, sends it on WhatsApp (to the customer's number on an invoice), opens it, edits it, and removes it: a collection link is taken down, an unpaid invoice is voided and leaves the list; one with money on it cannot be removed here. A send that matches a newer one (same kind, title, person and teas) is marked as a copy. Removed ones are hidden unless asked for. The marks are a new shared part, `.tone-mark` (`--tea-ok`, `--tea-warn-ink`, measured in `tokens.css`), also used in the record under each card.
+
+## 2026-11-28: Curate version 2 is gone, and its old links land in Curate
+
+Everything version 2 did that the live Curate lacked now lives in Waiting, Settings and the tea's own page, so the second Curate at `/admin/compass/v2` is deleted (Adrian, 2026-11-28, yes to all). An old link still works: Today opens Waiting, Table opens Source, Teas and Vendors open the Library, Orders opens Buying, and a tea named in the link stays named.
+
+## 2026-11-28: The Stock panel shows where the tea is
+
+A Stock tea's panel did not say what the tea still needed; only its Library page did. The panel now shows the same line of steps, worked out by the same rule, so the two can never disagree (Adrian, 2026-11-28, yes to all). A step done in the Library opens it; a step done on the panel says "Fill it in here". After a sample is recorded, the line also links to Waiting, under Samples to taste.
+
+## 2026-11-28: Shares and imports wait in Waiting, and the number leaves the Library tab
+
+A tea another shop shared with you sat in its own block at the top of the Library, and the Library tab carried a count of them. An import with teas still to confirm sat under Source. Both are now groups in Waiting (Adrian, 2026-11-28, yes to all): "Shared with you", one line a share with "Take it" or "Not now", and "Imports to finish", one line an import saying how many teas are left to confirm, with Continue. The tab says only "Library". Shares and imports are not yet counted on Today or by `whats_waiting`.
+
+## 2026-11-28: One arrival sheet, and nothing approved unseen
+
+"Receive" on an order used to approve every tea on it without showing them, and Waiting's Review sent you to Source. Both now open one sheet (Adrian, 2026-11-28, yes to all) that shows each tea that came, with the supplier and what came ("Wang · 357 g"), and lets you approve or reject each on its own; a rejected arrival stays on record. The tea's own page opens the same sheet. Back closes it (`?arrival=` in the address). An order is marked received once none of its teas is left waiting. Part: `src/components/curate/ArrivalReview.tsx`. Slice 10 of the Curate and Waiting plan.
+
+## 2026-11-28: Waiting is one line a tea, with one action
+
+Waiting showed every tea as a full Library card. Each tea is now one line (Adrian, 2026-11-28, yes to all): its photo, its name, the supplier, its code and the one fact the step needs ("40 g sample", "Scored 8", "No cost yet"), and one action: Taste, Want or Reject, Add to Stock, Count, Add cost, Write it up. Want and Reject save in place with Undo. A tea you tap stays where it was and says its next step ("Next: Chosen, not in Stock yet"), so you can carry one tea along without hunting for it; the list re-sorts when you leave Waiting. On a computer the list is at most 720 wide. Parts: `src/components/curate/LibraryWaiting.tsx`, `WaitingRow.tsx`. Slice 9 of the Curate and Waiting plan.
+
+## 2026-11-28: Today shows Curate's Waiting, one line a group
+
+The Manage Today page kept its own list of teas with no cost or bag weight, a second rule beside Waiting's, linking only to Stock. It is gone. Under the orders, Today now shows "In Curate": one line for each Waiting group with something in it, its title and the first few names ("Samples to taste: Old Bush Shui Xian, 2019 Liu Bao and others"), with no counts. Each line opens Waiting scrolled to that group (`&group=` in the address). The lines come from `GET /api/attention`, read by the same rule as Waiting and your agent (`worker/src/needsYouRead.ts`), only for someone who manages Curate; if that read fails, Today says so once and the orders still show. Slice 8 of the Curate and Waiting plan.
+
+## 2026-11-28: Your agent hears the Curate half of what is waiting
+
+Asked what is waiting, an agent heard only orders and payments. `whats_waiting` now goes on, after the orders, with the teas in Waiting's own groups and order (for example "Samples to taste: ten teas"), what agents found, open to-dos and suppliers to reach, read from the shop's rows through the same rule the Library uses (`worker/src/needsYouRead.ts`, `shared/needsYou/`). `kind: "teas"` asks for the Curate half alone. A key with sales only, or someone who does not manage Curate, still hears orders only. Slice 7 of the Curate and Waiting plan.
+
+## 2026-11-28: The Google Drive line lives in Settings
+
+Connecting the shop's Google Drive, where every Curate photo is copied, was only possible from Curate version 2, and after Google the worker sent the owner back there. The line now sits in Settings under "Curate photos" (`src/components/curate/DriveLine.tsx`, moved out of `CurateV2/`), and Google returns there. When the link breaks, Waiting shows one row, "Google Drive needs connecting again", that opens Settings; otherwise Waiting says nothing about Drive. Slice 5 of the Curate and Waiting plan.
+
+## 2026-11-28: What agents found, the to-dos and suppliers to reach are in Waiting
+
+Only Curate version 2 showed what an agent left. Waiting in the live Curate now holds three more groups (Adrian, 2026-11-28, yes to the plan): "Found for you", one row per find, whose Pick opens the find (`?find=` in the address, so Back closes it); "To do", where Done leaves the row in place with Undo (`POST /api/curate/todos/:id/undo`, new) and "+ A to-do" adds one; and "Suppliers to reach", every supplier with a tea still in the Library, not rejected, and no WeChat, WhatsApp or phone, each opening the supplier's page. Version 2 showed only the first three suppliers. If what agents left cannot be read, Waiting says so once and the tea groups still show. Parts: `src/components/curate/WaitingFromOthers.tsx`, `shared/needsYou/suppliersToReach.ts`. Slice 4 of the Curate and Waiting plan.
+
+## 2026-11-28: Waiting catches Stock teas with no Library card, and the bag weight
+
+A tea made in Stock by bulk intake or `create_tea` had no Library card, so its missing amount, cost and write-up never reached Waiting; only the Today page asked for a missing cost. Waiting now lists such a tea, once, under the step it needs, as a row whose one action opens it in Stock (`StockOnlyWaitingRow`). A Stock tea with a cost but no weight bought (so no price can come from it) now waits under "In Stock, what did it cost?" with "How much that cost bought"; teaware is never asked a weight, and a typed 0 cost is still an answer. The rule is `stockOnlyTea()` and the cost step in `shared/needsYou/`. Slice 3 of the Curate and Waiting plan.
+
 ## 2026-11-28: Each tea space has a photograph, and a table is made in one
 
 The last two pieces of tea spaces step 2 (`todo/plans/tea-spaces.md`). On the host page each tea space takes one photograph, framed in the shared photo editor (`WayStepPhoto`, `freeShape`). It is kept as the space's own "picture of the tea space" in its way in (`saved_locations.venue_guide.space_image_url`, under `venue-guide/`), so it is private and signed for the host alone, never on the tea spaces page or any public answer. `POST` and `DELETE /api/me/your-table/:id/photo`, `setTeaSpacePhoto` in `worker/src/yourTablePlace.ts`. Making a table now asks which tea space it is in when the host has more than one, starting from the last table's, and the area follows the space; with one it is chosen, with none the table is made as before. `POST /api/me/tables` takes `place_id`, checked before the table is made. No migration. Guards: `worker/tests/tea-space-photo.test.ts`, `tests/your-table-place.spec.ts`.

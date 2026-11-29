@@ -82,7 +82,8 @@ for (const viewport of ['Desktop Chrome', 'Mobile Chrome']) {
         await expect(page.getByText(label, { exact: true }).locator('..').getByText(value, { exact: true })).toBeVisible();
       }
       await expect(page.getByText('$0.00 USD', { exact: true })).toBeVisible();
-      await expect(page.getByText('Purchase order · Target Vendor')).toBeVisible();
+      // The row sits on the vendor's own page, so it no longer repeats the vendor's name.
+      await expect(page.getByText('Purchase order', { exact: true })).toBeVisible();
       await expect(page.getByText('Inventory receipt')).toBeVisible();
       await expect(page.getByText('SALE-1')).toHaveCount(0);
       await expect(page.getByText('$90.00 USD')).toHaveCount(0);

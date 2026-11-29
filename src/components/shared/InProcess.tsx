@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
-import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import type { LedgerLineItem } from '../../lib/ledgerStore';
 import { orderMoney } from '../curate/curatePricing';
 import { SHOP_ORDERS_KEY, shopOrderAsTransaction, useShopOrders, type ShopOrder } from '../curate/shopOrders';
 import { OrderMessageSheet } from '../curate/OrderMessageSheet';
-import { AGENT_KEYS } from '../curate/AgentInbox';
+import { ArrivalReview, useArrivalStep } from '../curate/ArrivalReview';
 import { money } from './BuyingBasket';
 import { Icons } from '../Icons';
 import { IN_PROCESS_STATUSES, stepOf } from './inProcessStatus';
@@ -51,9 +50,8 @@ const TrackingField: React.FC<{ order: ShopOrder; onSave: (text: string) => Prom
     className="h-8 flex-1 min-w-0 px-2.5 border border-dashed border-tea-border rounded-md text-left text-ui-12 text-tea-text-sec hover:text-tea-text">Paste a tracking number</button>;
 };
 
-const OrderRow: React.FC<{ order: ShopOrder; onReceived: (text: string) => void }> = ({ order, onReceived }) => {
+const OrderRow: React.FC<{ order: ShopOrder; onReceived: (text: string) => void; onReview: (orderId: string) => void }> = ({ order, onReceived, onReview }) => {
   const queryClient = useQueryClient();
-  const updateEntry = useTeaCompassStore((s) => s.updateEntry);
   const [messaging, setMessaging] = useState(false);
   const [messaged, setMessaged] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -73,18 +71,15 @@ const OrderRow: React.FC<{ order: ShopOrder; onReceived: (text: string) => void 
     // A parcel with a tracking number has left; the agent tool does the same.
     if (text.trim() && order.status !== 'shipped') await api.purchaseOrders.updateStatus(order.id, 'shipped');
   });
+  // Receive opens the one arrival sheet for this order's teas, so nothing is
+  // approved unseen (the Curate and Waiting plan, slice 10). An order with
+  // no tea waiting is simply marked received.
   const receive = () => run(async () => {
     const teaIds = new Set(order.items.map((i) => i.compassEntryId).filter(Boolean) as string[]);
     const { pending } = await api.compass.pendingReceipts();
-    const mine = pending.filter((r) => r.compass_entry_id && teaIds.has(r.compass_entry_id));
-    for (const r of mine) {
-      await api.compass.acceptReceiptProposal(r.id);
-      if (r.compass_entry_id) updateEntry(r.compass_entry_id, { status: 'in_stock' });
-    }
+    if (pending.some((r) => r.compass_entry_id && teaIds.has(r.compass_entry_id))) { onReview(order.id); return; }
     await api.purchaseOrders.updateStatus(order.id, 'received');
-    void queryClient.invalidateQueries({ queryKey: AGENT_KEYS.arriving });
-    // The order leaves this list once received, so the screen says what happened.
-    onReceived(mine.length === 1 ? `${order.vendorName}: one tea is in Stock with what it cost.` : mine.length ? `${order.vendorName}: ${mine.length} teas are in Stock with what they cost.` : `${order.vendorName}: received. No tea on it was waiting to be shelved.`);
+    onReceived(`${order.vendorName}: received. No tea on it was waiting to be shelved.`);
   });
 
   const action = step === 0
@@ -123,7 +118,16 @@ export const InProcess: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const shop = useShopOrders();
   const orders = shop.orders.filter((o) => IN_PROCESS_STATUSES.includes(o.status));
   const [received, setReceived] = useState<string[]>([]);
+  const arrival = useArrivalStep();
+  const queryClient = useQueryClient();
+  const orderDone = async (orderId: string) => {
+    const order = orders.find((o) => o.id === orderId);
+    await api.purchaseOrders.updateStatus(orderId, 'received').catch(() => {});
+    void queryClient.invalidateQueries({ queryKey: SHOP_ORDERS_KEY });
+    if (order) setReceived((r) => [...r, `${order.vendorName}: received, each tea on it approved or rejected.`]);
+  };
   return <>
+    <ArrivalReview accepts="order" orderLines={(id) => orders.find((o) => o.id === id)?.items.map((i) => i.compassEntryId).filter(Boolean) as string[] ?? []} onOrderDone={(id) => void orderDone(id)} />
     <div className="flex items-center gap-2 pl-2 pr-4 min-h-[52px] shrink-0 border-b border-tea-border">
       <button type="button" onClick={onClose} aria-label="Close in process" className="min-w-tap min-h-tap flex items-center justify-center text-tea-text-sec hover:text-tea-text transition-colors">
         <Icons.Close className="w-5 h-5" />
@@ -136,7 +140,7 @@ export const InProcess: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       {shop.loading ? <p className="py-8 text-ui-13 text-tea-text-sec">Loading the orders…</p>
         : shop.failed ? <p role="alert" className="py-8 text-ui-13 text-tea-error">Could not read the orders. Try again in a moment.</p>
         : orders.length === 0 ? <p className="py-8 text-ui-15 text-tea-text">{received.length ? 'Nothing else on its way.' : 'Nothing on its way.'} Orders placed from Buying show here.</p>
-        : orders.map((o) => <OrderRow key={o.id} order={o} onReceived={(text) => setReceived((r) => [...r, text])} />)}
+        : orders.map((o) => <OrderRow key={o.id} order={o} onReceived={(text) => setReceived((r) => [...r, text])} onReview={(id) => arrival.open({ kind: 'order', orderId: id })} />)}
       <p className="py-3 text-ui-12 leading-relaxed text-tea-text-dim">An agent can add tracking too, from a forwarder's email or a WeChat message. Received orders move into Stock.</p>
     </div>
   </>;

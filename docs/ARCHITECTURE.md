@@ -318,7 +318,7 @@ The inventory page (`src/admin/components/InventoryView.tsx`) scrolls via an int
 3. `AdminApp.tsx` AdminContent root (line ~412): `flex flex-col flex-1 min-h-0 h-full`
 4. `AdminApp.tsx` `<main>` (line ~415): `flex-1 relative flex flex-col min-w-0 overflow-hidden`
 5. `AdminApp.tsx` routes wrapper (line ~530): `flex-1 relative min-h-0 overflow-hidden` (for inventory)
-6. `PageTransition` motion.div (line ~94): `h-full`
+6. `AdminPage` div in `AdminApp.tsx`: `h-full`
 7. `InventoryView.tsx` root (line ~2010): `h-full flex flex-col overflow-hidden`
 8. Scroll container (`[data-testid="inventory-scroll"]`): `flex-1 overflow-auto`
 

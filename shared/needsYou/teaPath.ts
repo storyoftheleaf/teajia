@@ -49,6 +49,10 @@ export interface StockFacts {
   imageUrl?: string | null;
   isPublic?: boolean | null;
   shownInShop?: boolean | null;
+  /** The amount the cost paid for (the bag weight). Without it a cost
+   *  gives no price. Teaware is never asked it. */
+  quantityPurchased?: number | null;
+  type?: string | null;
 }
 
 export interface TeaPathInput {
@@ -82,7 +86,12 @@ export function teaPath({ entry, purchaseStatus, arrivalWaiting = false, stock, 
     const amountKnown = inStock && (stock!.stockGrams > 0 || (stock!.quantityUnits ?? 0) > 0
       || stock!.stockVerifiedAt != null || stock!.status === 'Sold Out');
     steps.push({ id: 'amount', doneLabel: 'Amount known', todoLabel: 'How much is there', done: amountKnown });
-    steps.push({ id: 'cost', doneLabel: 'Cost recorded', todoLabel: 'What it cost', done: inStock && stock!.costAmount != null });
+    // A cost only gives a price once it says how much it bought. A typed 0
+    // is a cost; teaware is never asked a weight.
+    const teaware = entry.category === 'teaware' || stock?.type === 'Teaware';
+    const costKnown = inStock && stock!.costAmount != null;
+    const weightKnown = teaware || (inStock && Number(stock!.quantityPurchased) > 0);
+    steps.push({ id: 'cost', doneLabel: 'Cost recorded', todoLabel: costKnown ? 'How much that cost bought' : 'What it cost', done: costKnown && weightKnown });
     steps.push({ id: 'writeup', doneLabel: 'Written up', todoLabel: 'Write it up', done: inStock && !!stock!.description?.trim() });
     // Past the write-up, the tea on the site (Adrian, 2026-11-27, the tea
     // system map's gap 1). A price of zero is a price.

@@ -44,7 +44,7 @@ const MICRO_LABEL = 'font-sans text-ui-10 uppercase tracking-[0.2em]';
  * style. An inline transform replaces the class's transform outright, so the
  * `-translate-x-1/2` half never applied and the band hung off the right edge of
  * every phone, clipped, from its first day. Nothing here relies on a transform
- * for position any more: `left-4 right-4` on the phone, a stated width against
+ * for position any more: the bottom bar's side insets on the phone (`left-1.5 right-1.5`, `min-[375px]:left-2.5 min-[375px]:right-2.5`), a stated width against
  * `right-8` on the desk. Motion is free to own the transform, which is what it
  * assumes anyway.
  *
@@ -97,7 +97,7 @@ export const CartToast: React.FC<CartToastProps> = ({
         <motion.div
           role="status"
           aria-live="polite"
-          className="cart-toast fixed left-4 right-4 z-toast bottom-nav-gap lg:bottom-8 lg:left-auto lg:right-8 lg:w-[380px] pointer-events-none"
+          className="cart-toast fixed left-1.5 right-1.5 min-[375px]:left-2.5 min-[375px]:right-2.5 z-toast bottom-nav-gap lg:bottom-8 lg:left-auto lg:right-8 lg:w-[380px] pointer-events-none"
           initial={{ y: 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 8, opacity: 0 }}

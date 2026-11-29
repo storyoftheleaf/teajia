@@ -54,11 +54,14 @@ test('home renders clean: no overflow, no crash, no 404, no console errors', asy
 
 test('home carries its three movements and the tea on the table', async ({ page }) => {
   await open(page, []);
-  // The opener's four lines are links, and Start here goes to the Start Here page.
-  for (const name of ['Source your tea.', 'Discover the stories.', 'Deepen your practice.', 'Create the spaces to share.']) {
-    await expect(page.getByRole('link', { name })).toBeVisible();
+  // The opener's four doors are links (src/pages/home/homeDoors.ts), and Start here goes to the Start Here page.
+  const doors = page.getByTestId('home-four-doors');
+  for (const [accent, href] of [['Discover', '/read'], ['Source', '/shop'], ['Deepen', null], ['Create', null]] as const) {
+    const door = doors.getByRole('link', { name: new RegExp(`^${accent}\\b`) });
+    await expect(door).toBeVisible();
+    if (href) await expect(door).toHaveAttribute('href', href);
   }
-  await expect(page.getByRole('link', { name: 'New here? Start here' })).toHaveAttribute('href', '/start');
+  await expect(page.getByRole('link', { name: 'Start here', exact: true })).toHaveAttribute('href', '/start');
   // The plates: the piece, the tea from the mocked catalogue with its price for 50 g, the consult.
   await expect(page.getByRole('heading', { name: 'Porcelain and Tea' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Bamboo Leaf Old Tea', exact: true })).toBeVisible();

@@ -299,6 +299,7 @@ export async function installCompassHarness(page: Page, options?: { sampleCart?:
       return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ added: true, todo_id: `todo-created-${counts.get(requestKey)}`, text: input.text ?? '' }) });
     }
     if (/^\/api\/curate\/todos\/[^/]+\/done$/.test(path) && route.request().method() === 'POST') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ done: true }) });
+    if (/^\/api\/curate\/todos\/[^/]+\/undo$/.test(path) && route.request().method() === 'POST') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ done: false }) });
     if (requestKey === 'POST /api/curate/said/file') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ parts: options?.saidParts ?? [] }) });
     if (requestKey === 'POST /api/curate/capture-photo' || requestKey === 'POST /api/upload-image') { uploads += 1; return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ url: `https://img.test/upload-${uploads}.jpg` }) }); }
     if (requestKey === 'POST /api/curate/drive/save') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ copied: 2, teas: 1 }) });
@@ -509,11 +510,4 @@ export async function expectNoUnhandledCompassApi(page: Page) {
 export async function openCompass(page: Page, form?: 'classic') {
   await page.goto(form ? `/admin/compass?form=${form}` : '/admin/compass', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 15_000 });
-}
-
-/** Opens Curate v2 (the rebuilt Curate) on a tab the route can name: today, table, teas or orders. */
-export async function openCurateV2(page: Page, tab: 'today' | 'table' | 'teas' | 'orders' = 'today') {
-  await page.goto(`/admin/compass/v2${tab === 'today' ? '' : `?tab=${tab}`}`, { waitUntil: 'domcontentloaded' });
-  const label = { today: 'Today', table: 'Table', teas: 'Teas', orders: 'Orders' }[tab];
-  await expect(page.getByRole('tab', { name: label, exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 15_000 });
 }

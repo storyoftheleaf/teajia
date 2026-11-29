@@ -172,9 +172,10 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await formSheet.getByLabel('Purchase cost · USD', { exact: true }).fill('5');
   await formSheet.getByLabel('Grams this cost bought', { exact: true }).fill('50');
   await expect(formSheet.getByText('On hand: 100 g.', { exact: true })).toBeVisible();
-  await expect(formSheet.locator('dl')).toContainText('$0.34');
-  await expect(formSheet.locator('dl')).toContainText('$120.11');
-  await expect(formSheet.locator('dl')).toContainText('$62.05');
+  // $0.10/g leaf ×3, plus 85 Yuan/kg freight at cost, not tripled (Adrian, 2026-11-27): $0.312/g.
+  await expect(formSheet.locator('dl')).toContainText('$0.31');
+  await expect(formSheet.locator('dl')).toContainText('$111.44');
+  await expect(formSheet.locator('dl')).toContainText('$57.72');
   for (const width of [320, 390, 740]) {
     await page.setViewportSize({ width, height: 844 });
     const inputBounds = await formSheet.evaluate(root => ['Purchase cost · USD', 'Grams this cost bought'].map(label => {
