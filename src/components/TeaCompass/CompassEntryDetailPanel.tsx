@@ -180,7 +180,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const openMaterial = () => { setActiveSection('tea'); requestAnimationFrame(() => materialRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
   const identity = libraryIdentity(entry);
   const rejected = entryIsRejected(entry);
-  const shortCode = teaShortCode(supplierCodes.get(entry.linkedCustomerId || entry.vendorId || '') ?? null, entry.vendorTeaNumber);
+  const shortCode = teaShortCode(supplierCodes.get(entry.linkedCustomerId || entry.vendorId || '') ?? null, entry.vendorTeaNumber, entry.category);
   const amounts = libraryCardAmounts(entry, 'source');
   const savePatch = async (patch: Partial<typeof entry>) => {
     if (!accountScopeId) throw new Error('Sign in to save changes.');
