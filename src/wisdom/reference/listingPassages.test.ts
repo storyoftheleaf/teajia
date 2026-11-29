@@ -231,13 +231,13 @@ describe('an explicitly linked named history', () => {
 
 // A place never names a style (Adrian, 2026-11-29: "The trap is you assume that
 // certain areas only produce one type of tea"). Contract: docs/_notes/tea-wisdom-claims.md.
-const PLACE_NAMED_STYLES = new Set(['anhua-dark', 'sichuan-dark', 'taiwan-oolong', 'fujian-white', 'yunnan-white']);
+const PLACE_NAMED_STYLES = new Set<string>(['anhua-dark', 'sichuan-dark', 'taiwan-oolong', 'fujian-white', 'yunnan-white']);
 
 describe('style pages: a place never names a style', () => {
   it('no style claim matches on type and place without a name word, outside the place-named categories', async () => {
     const { GENERATED_CLAIMS } = await import('./generatedClaims');
     const { GENERATED_TEA_REFERENCE_REGISTRY } = await import('./generatedPages');
-    const kinds = new Map(GENERATED_TEA_REFERENCE_REGISTRY.pages.map(page => [page.id, page.kind]));
+    const kinds = new Map<string, string>(GENERATED_TEA_REFERENCE_REGISTRY.pages.map(page => [page.id, page.kind]));
     const inferred = GENERATED_CLAIMS
       .filter(item => kinds.get(item.pageId) === 'tea_type' && !PLACE_NAMED_STYLES.has(item.pageId))
       .filter(item => item.appliesWhen.origin_includes && !item.appliesWhen.name_any && !item.appliesWhen.name_includes)
