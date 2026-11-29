@@ -39,7 +39,7 @@ Every step exists and works on its own. What is missing are the joins between st
 - **Photos.** Every photo opens in the one photo editor first (`usePhotoEditor()`).
 - **Agents.** The Teajia connector (`/mcp`, preview then confirm on every write, tools in `worker/src/mcpTools/`), i64os on Adrian's Mac, AR Create's shared word library for voice, and the `/tea-wisdom` chain. Intake to stock: [CURATE-AGENTS.md](CURATE-AGENTS.md). Knowledge: [TEA-WISDOM-AGENTS.md](TEA-WISDOM-AGENTS.md).
 - **Problems** go to `incident_ledger` and `/account/fixes`, never onto a page.
-- **Aside.** Curate version 2 (`/admin/compass/v2`, `/admin/curate/v2`) is not the live Curate. Build in today's Curate.
+- **Aside.** Curate version 2 was deleted on 2026-11-28. Its old addresses (`/admin/compass/v2`, `/admin/curate/v2`) land on the live Curate, Today on Waiting.
 
 ## Connections to check when tracing a tea
 

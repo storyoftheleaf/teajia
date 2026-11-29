@@ -6,6 +6,10 @@ Adrian: "make sure all of the tea shops have a vendor number... make sure there'
 
 Adrian: "I would like this to feel like a super high-end design... there should be a way to delete similar or not needed directly from here. Also a way to copy the links to forward them... The one color thing does not actually work for understandability." Orders › Sent (`/admin/sent`, `SentView.tsx`) is now one card per send with an icon for its kind, the amount, and coloured marks for what happened (opened, paid, waiting on payment, payment reported, teas looked at, orders), with totals at the top (sent, opened, paid, owed). Each card copies its link, sends it on WhatsApp (to the customer's number on an invoice), opens it, edits it, and removes it: a collection link is taken down, an unpaid invoice is voided and leaves the list; one with money on it cannot be removed here. A send that matches a newer one (same kind, title, person and teas) is marked as a copy. Removed ones are hidden unless asked for. The marks are a new shared part, `.tone-mark` (`--tea-ok`, `--tea-warn-ink`, measured in `tokens.css`), also used in the record under each card.
 
+## 2026-11-28: Curate version 2 is gone, and its old links land in Curate
+
+Everything version 2 did that the live Curate lacked now lives in Waiting, Settings and the tea's own page, so the second Curate at `/admin/compass/v2` is deleted (Adrian, 2026-11-28, yes to all). An old link still works: Today opens Waiting, Table opens Source, Teas and Vendors open the Library, Orders opens Buying, and a tea named in the link stays named.
+
 ## 2026-11-28: The Stock panel shows where the tea is
 
 A Stock tea's panel did not say what the tea still needed; only its Library page did. The panel now shows the same line of steps, worked out by the same rule, so the two can never disagree (Adrian, 2026-11-28, yes to all). A step done in the Library opens it; a step done on the panel says "Fill it in here". After a sample is recorded, the line also links to Waiting, under Samples to taste.

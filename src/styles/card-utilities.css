@@ -4880,7 +4880,7 @@ body.cart-panel-open .commerce-dock {
 }
 
 /* ── Curate v2 ─────────────────────────────────────────────────────────────
-   The second Curate (src/components/CurateV2, /admin/compass/v2), dressed as
+   Styles first made for the second Curate (deleted 2026-11-28), now used by the live Curate, dressed as
    the shop and Stock are: names in Cormorant, every figure and every small
    capital label in Lora (the site's `num` face), rows with room to breathe,
    and thin frames rather than filled pills or round blobs. Figures are lining
@@ -4907,7 +4907,6 @@ body.cart-panel-open .commerce-dock {
 .curate-v2 { font-family: 'Lora', 'Noto Serif SC', var(--curate-cjk), Georgia, serif; }
 .curate-v2 .font-mono { font-family: 'Lora', 'Noto Serif SC', var(--curate-cjk), Georgia, serif; }
 .curate-v2 .font-display { font-family: 'Cormorant Garamond', 'Noto Serif SC', var(--curate-cjk), Georgia, serif; }
-.curate-v2 .curate-v2-hanzi { font-family: 'Noto Serif SC', var(--curate-cjk), serif; }
 /* A typed field shows it has focus by its gold underline, not by a ringed box. */
 .curate-v2 input:focus,
 .curate-v2 textarea:focus,
@@ -4979,25 +4978,6 @@ body.cart-panel-open .commerce-dock {
 .curate-v2-frame:hover { color: var(--tea-text); border-color: rgb(var(--tea-gold-rgb) / 0.5); }
 .curate-v2-frame[aria-pressed='true'],
 .curate-v2-frame.is-on { color: var(--curate-gold-text, var(--tea-gold)); border-color: var(--tea-gold); }
-.curate-v2-tabs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-.curate-v2-tab {
-  min-height: 46px;
-  white-space: nowrap;
-  font-family: var(--font-mono);
-  font-size: var(--fs-ui-11);
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--tea-text-dim);
-  box-shadow: inset 0 -1px 0 transparent;
-}
-.curate-v2-tab[aria-selected='true'] {
-  color: var(--curate-gold-text, var(--tea-gold));
-  box-shadow: inset 0 -1px 0 var(--tea-gold);
-}
 
 /* ── Curate v2: the full "Edit all fields" card ────────────────────────────
    The card is TeaFace with every field editable: a Lora capital label down the

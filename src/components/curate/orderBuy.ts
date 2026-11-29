@@ -120,16 +120,3 @@ export function releaseTeaFromOrder(entryId: string): void {
   if (entry.decision === 'selected') patch.decision = null;
   if (Object.keys(patch).length) compass.updateEntry(entryId, patch);
 }
-
-/** Pass or Sample after Buy: the tea comes off its draft order (an order left empty goes too). */
-export function removeTeaFromDraftOrders(entryId: string): void {
-  const ledger = useLedgerStore.getState();
-  for (const tx of ledger.transactions) {
-    if (tx.status !== 'draft' || tx.direction !== 'purchase') continue;
-    const held = tx.items.filter((item) => item.compassEntryId === entryId);
-    if (held.length === 0) continue;
-    for (const item of held) ledger.removeLineItem(tx.id, item.id);
-    if (held.length === tx.items.length) ledger.removeTransaction(tx.id);
-  }
-  releaseTeaFromOrder(entryId);
-}
