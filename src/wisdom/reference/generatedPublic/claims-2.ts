@@ -760,9 +760,15 @@ export const PART: readonly PublicClaim[] = [
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
         "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
       ]
     },
     "terms": [],
@@ -781,9 +787,15 @@ export const PART: readonly PublicClaim[] = [
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
         "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
       ]
     },
     "terms": [
@@ -808,9 +820,15 @@ export const PART: readonly PublicClaim[] = [
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
         "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
       ]
     },
     "terms": [],
@@ -829,9 +847,15 @@ export const PART: readonly PublicClaim[] = [
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
         "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
       ]
     },
     "terms": [
@@ -856,9 +880,15 @@ export const PART: readonly PublicClaim[] = [
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
         "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
       ]
     },
     "terms": [
@@ -888,9 +918,15 @@ export const PART: readonly PublicClaim[] = [
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
         "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
       ]
     },
     "terms": [
@@ -903,58 +939,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Phoenix Dancong style kit",
     "text": "The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancong is the everyday tea of Chaozhou, and gongfu brewing is tied to Chaozhou, where Chaozhou gongfu tea is still made with small vessels, set ways of pouring, and three cups.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:making",
-    "pageId": "dancong",
-    "sectionKey": "making",
-    "label": "How Dancong is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "The leaf is withered in the sun and cooled indoors, then shaken and rested in rounds; this is the step that bruises the leaf edge and builds the scent. It is fixed fast at high heat in a hot pan or drum, rolled into strips, dried, and roasted again as it is refined, sometimes over more than one round. Charcoal is the traditional fire. The roast is a main difference between teas: a light roast keeps the floral scent bright, a heavier one gives a deeper, sweeter cup with caramel in it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:mi-lan-xiang",
-    "pageId": "dancong",
-    "sectionKey": "mi-lan-xiang",
-    "label": "Mi Lan Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_includes": [
-        "mi",
-        "lan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蜜兰香",
-        "pinyin": "mìlán xiāng",
-        "gloss": "honey orchid aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of the most widely made, often named as a good first Dancong. It is described as honey-sweet with an orchid scent, with a cooked sweet potato note, and a liquor from golden amber to orange-red, depending on the roast. The one name covers a range of teas.",
     "sourceIds": [],
     "reviewState": "approved"
   }

@@ -116,13 +116,11 @@ describe('composeInputs for any kit', () => {
     expect(zhengshan.fixed.claimIds).toContain('lapsang:brewing');
   });
 
-  it('keeps the smoke out of a Wuyi red tea that is not Lapsang', () => {
+  it('gives a Wuyi red tea that is not named Lapsang no Lapsang at all: a place never names a style', () => {
     const zhuangyuan = { id: 'zy', product_name: 'Zhuangyuan Hong', type: 'Red', form: 'Loose', year: null, origin_region: 'Wuyi Mountains, Fujian', origin_country: 'China' };
     const inputs = composeInputs(zhuangyuan, claims, { thisYear: 2026, pages });
     const type = ids(inputs.layers.type);
-    expect(type).toContain('lapsang:history');
-    expect(type).not.toContain('lapsang:smoke');
-    expect(type).not.toContain('lapsang:making');
+    expect(type.filter(id => id.startsWith('lapsang:'))).toEqual([]);
     expect(inputs.fixed.claimIds).toEqual(expect.arrayContaining(['red:brewing', 'red:common-impressions']));
     expect(inputs.fixed.claimIds).not.toContain('lapsang:brewing');
     expect(inputs.fixed.notice?.text).not.toMatch(/smoke/i);

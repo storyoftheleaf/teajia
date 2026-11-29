@@ -12,5 +12,6 @@ import { PART as claims9 } from './generatedPublic/claims-9';
 import { PART as claims10 } from './generatedPublic/claims-10';
 import { PART as claims11 } from './generatedPublic/claims-11';
 import { PART as claims12 } from './generatedPublic/claims-12';
+import { PART as claims13 } from './generatedPublic/claims-13';
 
-export const GENERATED_CLAIMS: readonly PublicClaim[] = [...claims1, ...claims2, ...claims3, ...claims4, ...claims5, ...claims6, ...claims7, ...claims8, ...claims9, ...claims10, ...claims11, ...claims12];
+export const GENERATED_CLAIMS: readonly PublicClaim[] = [...claims1, ...claims2, ...claims3, ...claims4, ...claims5, ...claims6, ...claims7, ...claims8, ...claims9, ...claims10, ...claims11, ...claims12, ...claims13];
