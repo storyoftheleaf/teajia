@@ -160,7 +160,7 @@ Never write `/signin?returnTo=...` by hand.
 | A tooltip | `Tooltip` | `src/components/shared/Tooltip.tsx` |
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |
 | Every other icon | `Icons` or `lucide-react` | `src/components/Icons.tsx` |
-| Search across the site | `GlobalSearch` | `src/components/shared/GlobalSearch.tsx` |
+| Search across the site (the desktop rail, Cmd+K, and Home's find row `HomeFind`, which opens App's one instance with `?find=1` through `useFindStep`) | `GlobalSearch` | `src/components/shared/GlobalSearch.tsx` |
 | Notes with voice | `NoteThread`, `useVoiceRecorder` | `src/components/shared/NoteThread.tsx`, `src/hooks/useVoiceRecorder.ts` |
 | Rendered Markdown | `MarkdownView` | `src/components/shared/MarkdownView.tsx` |
 | Supplier facts in a sheet | `SupplierSheet` | `src/components/shared/SupplierSheet.tsx` |
