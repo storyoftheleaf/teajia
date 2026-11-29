@@ -108,7 +108,7 @@ const StateChip: React.FC<{ state: SendState }> = ({ state }) => (
 );
 
 const Tile: React.FC<{ icon: React.ReactNode; label: string; value: string; tone?: SendTone }> = ({ icon, label, value, tone = 'gold' }) => (
-  <div className="rounded-2xl border border-tea-border bg-tea-surface px-4 py-4 flex items-center gap-3 min-w-0">
+  <div className="rounded-xl border border-tea-border bg-tea-surface px-4 py-4 flex items-center gap-3 min-w-0">
     <span className={`tone-${tone} flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl`}>{icon}</span>
     <span className="min-w-0">
       <span className="block text-ui-20 text-tea-text num leading-tight">{value}</span>
@@ -185,7 +185,7 @@ const SendCard: React.FC<{
   return (
     <li
       data-testid="sent-card"
-      className={`rounded-2xl border bg-tea-surface transition-colors ${isOpen ? 'border-tea-gold' : 'border-tea-border hover:bg-tea-elevated'} ${send.live ? '' : 'opacity-60'}`}
+      className={`rounded-xl border bg-tea-surface transition-colors ${isOpen ? 'border-tea-gold' : 'border-tea-border hover:bg-tea-elevated'} ${send.live ? '' : 'opacity-60'}`}
     >
       <Button
         variant="plain"

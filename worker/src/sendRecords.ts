@@ -478,7 +478,7 @@ export interface SendSummary {
 }
 
 /** Every send, newest first: invoices and the collection links sent to people. */
-export async function listSends(env: Db, accountId: string, opts: { kind?: 'invoice' | 'collection'; limit?: number; customer?: string | null } = {}): Promise<SendSummary[]> {
+export async function listSends(env: Db & { APP_URL?: string }, accountId: string, opts: { kind?: 'invoice' | 'collection'; limit?: number; customer?: string | null } = {}): Promise<SendSummary[]> {
   const limit = Math.min(Math.max(Math.floor(opts.limit ?? 30), 1), 200);
   const customer = opts.customer?.trim() ? `%${opts.customer.trim().toLowerCase()}%` : null;
   const out: SendSummary[] = [];
