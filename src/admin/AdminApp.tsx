@@ -176,7 +176,6 @@ const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
 ];
 const ADMIN_RAIL_ROOMS = [TeaCompass, InventoryView, ActivityView, PeopleView, EventsManager, MagazineView, AccountSettingsView];
 
-
 // Suspense fallback for lazy route views. MUST carry `h-full`, it sits inside
 // the InventoryView height chain (CLAUDE.md), and a fallback without a definite
 // height collapses the inventory scroll container to 0px during the load frame.
