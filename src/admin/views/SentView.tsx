@@ -5,6 +5,8 @@ import {
   Check, ChevronDown, Copy, ExternalLink, Eye, EyeOff, Leaf, MessageCircle, Pencil, Receipt, Search, ShoppingBag, Trash2, Wallet,
 } from 'lucide-react';
 import { api } from '../../lib/api';
+import { buildWhatsAppUrl } from '../../lib/whatsapp';
+import { payLinkWhatsAppHref } from '../components/OrderPayLink';
 import { sendsApi } from '../../lib/sendsApi';
 import { parseLedgerTime, relativeTime } from '../../lib/incidentWords';
 import { useStepParam } from '../../hooks/useStepParam';
@@ -167,8 +169,9 @@ const SendCard: React.FC<{
     try {
       const { url, whatsapp } = await shareFor();
       if (!url) throw new Error('This one has no link to send');
-      const to = (whatsapp ?? '').replace(/[^0-9]/g, '');
-      const href = `https://wa.me/${to}?text=${encodeURIComponent(url)}`;
+      const href = send.kind === 'invoice'
+        ? payLinkWhatsAppHref(url, send.title, whatsapp)
+        : buildWhatsAppUrl(whatsapp ?? '', url);
       if (tab) tab.location.href = href; else window.location.href = href;
     } catch (err) {
       tab?.close();
