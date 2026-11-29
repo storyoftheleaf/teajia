@@ -33,25 +33,58 @@ export const HOME_LINES_TODAY = [
 
 export { homeDoorsLaunchFour } from './homeDoors';
 
+/** The site's own home photographs, named once: the plates in HomeV2Page and the door pictures below both use them. */
+export const HOME_PHOTO = {
+  bowl: '/home/porcelain-bowl.webp',
+  pots: '/home/teapots-sepia.webp',
+  pour: '/home/pour-hands.webp',
+} as const;
+
+/** The small picture beside each door, by its word. Create has no photograph yet, so it carries the house's character. */
+const DOOR_PICTURE: Record<string, { src: string; position: string; zoom?: number } | undefined> = {
+  Discover: { src: HOME_PHOTO.bowl, position: '50% 50%' },
+  Source: { src: HOME_PHOTO.pots, position: '70% 62%', zoom: 2.2 },
+  Deepen: { src: HOME_PHOTO.pour, position: '55% 60%' },
+};
+
 /**
- * The four doors under the opener, in place of today's four lines, with the
- * new bar on. On a phone they sit two by two, the few words in the small
- * size, so the photograph of the table shows on the first screen (Adrian,
- * 2026-11-27). From lg they stack as one list beside the photograph. Each
- * door is at least two lines tall, so the 44px floor adds no gap.
+ * The four doors as the page's contents (Adrian chose this direction,
+ * 2026-11-29): under the opener, one row a door, numbered, each with its few
+ * words and a small picture. One column on a phone, two from lg. The number
+ * is drawn by a counter, so a door's text stays its word and its words.
  */
-export const HomeFourDoors: React.FC = () => (
-  <nav aria-label="Homepage destinations" data-testid="home-four-doors" className="mt-6 grid grid-cols-2 gap-x-5 gap-y-3 lg:mt-8 lg:flex lg:flex-col lg:items-start lg:gap-[var(--space-1)]">
-    {homeDoorsLaunchFour().map(door => (
-      <Link
-        key={door.accent}
-        to={door.to}
-        className="group tap-target !items-start !justify-start flex-col min-w-0 max-w-full rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg"
-      >
-        <span className={`${TYPOGRAPHY_CLASSES.body} font-medium tracking-[0.015em] text-tea-gold`}>{door.accent}</span>{' '}
-        <span className={`type-door-words mt-0.5 lg:mt-0 break-words tracking-[0.015em] text-tea-text-sec underline decoration-tea-gold/0 underline-offset-[4px] transition-all duration-300 group-hover:text-tea-text group-hover:decoration-tea-gold/30`}>{door.words}</span>
-      </Link>
-    ))}
+export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <nav aria-label="Homepage destinations" data-testid="home-four-doors" className={`grid grid-cols-1 lg:grid-cols-2 lg:gap-x-14 [counter-reset:door] ${className}`}>
+    {homeDoorsLaunchFour().map(door => {
+      const picture = DOOR_PICTURE[door.accent];
+      return (
+        <Link
+          key={door.accent}
+          to={door.to}
+          className="group grid grid-cols-[1.75rem_minmax(0,1fr)_5.25rem] lg:grid-cols-[2.25rem_minmax(0,1fr)_7.5rem] items-center gap-x-3 border-b border-tea-border py-5 lg:py-7 [counter-increment:door] before:content-[counter(door,lower-roman)] before:font-display before:italic before:text-ui-18 before:text-tea-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg"
+        >
+          <span className="min-w-0">
+            <span className="type-door-title block text-tea-text transition-colors duration-300 group-hover:text-tea-gold">{door.accent}</span>{' '}
+            <span className="type-door-words mt-1 block break-words text-tea-text-sec">{door.words}</span>
+          </span>
+          <span
+            aria-hidden="true"
+            className={`relative aspect-square w-full overflow-hidden bg-tea-surface ${picture ? 'block' : "type-door-mark flex items-center justify-center text-tea-gold"}`}
+          >
+            {picture && (
+              <img
+                src={picture.src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover saturate-[.85]"
+                style={{ objectPosition: picture.position, transform: picture.zoom ? `scale(${picture.zoom})` : undefined, transformOrigin: picture.position }}
+              />
+            )}
+          </span>
+        </Link>
+      );
+    })}
   </nav>
 );
 
