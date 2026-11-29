@@ -234,6 +234,29 @@ test.describe('guest public checkout', () => {
     expect(await productList.locator('[data-testid^="amount-total-"]').evaluateAll(nodes => nodes.map(node => [node.getAttribute('data-testid'), node.textContent]))).toEqual(prices);
   });
 
+  test('the product order toast shares the phone dock and navigation edges', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 850 });
+    await prepare(page, { emptyCart: true });
+    await page.goto('/shop');
+    await page.getByRole('button', { name: 'View Moonlight White', exact: true }).click();
+    const dock = page.locator('.commerce-dock');
+    await dock.getByRole('button', { name: 'Add to order', exact: true }).click();
+    await expect(page.locator('.cart-toast-band')).toBeVisible();
+
+    for (const [width, inset] of [[320, 6], [359, 6], [360, 6], [374, 6], [375, 10], [390, 10]]) {
+      await page.setViewportSize({ width, height: 850 });
+      const edges = await page.locator('.bottom-nav-bar, .commerce-dock, .cart-toast-band').evaluateAll(elements =>
+        elements.map(element => {
+          const { left, right } = element.getBoundingClientRect();
+          return [left, window.innerWidth - right];
+        }),
+      );
+      expect(edges, `shared bottom surface insets at ${width}px`).toEqual([
+        [inset, inset], [inset, inset], [inset, inset],
+      ]);
+    }
+  });
+
   test('custom quantity is added only after confirmation', async ({ page }) => {
     await prepare(page, { emptyCart: true });
     await page.goto('/shop');
