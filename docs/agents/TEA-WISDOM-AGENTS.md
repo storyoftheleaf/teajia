@@ -34,7 +34,8 @@ Subagents are dispatched with these models named explicitly (`model: "sonnet"` /
 ## Step 1. Check what the Wisdom Base lacks
 
 - **Run:** `node scripts/tea-wisdom-compose/needs.mjs --products <file> --ids <id,…>`, where the file is the public product list (`curl -s https://www.teajia.com/api/products/public > $TMPDIR/products.json`). The same check shows on the tea in Curate as its "Wisdom Base" list. With no `--ids` it checks every public tea and ends with the missing pages most teas need.
-- **It prints** one line per need: state (`covered`, `drafted`, `record`, `missing`), kind (`style`, `place`, `grade`, `process`, `producer`, `named`), label and page id.
+- **It prints** one line per need: state (`covered`, `drafted`, `record`, `missing`), kind (`style`, `place`, `grade`, `process`, `producer`, `named`, `name`), label and page id.
+- **A word in the name is a need too (Adrian, 2026-11-29).** Every word that sets a tea apart is explained on its page. A `name` line is a word in the English name that nothing in the base explains (Gushu, Sticky Rice). Research it like any page, then file it under the kind the research shows (a grade or picking word is a mark row plus `leaf_grade` page, a place a region row, a way of making a process), so the check then reads it by that kind.
 - **A missing kit is a need like any other.** When the tea's type or style has no approved kit, the check prints `missing style … No style kit for <type>`. That is "kit missing": step 2 drafts the kit, and the tea's entry waits until Adrian approves it. A drafted kit reads `drafted`.
 - **Hand on:** each `missing` or `record` line becomes one research job for step 2, addressed by the table below. `drafted` means a page is written and waiting for step 3. When everything is `covered`, go straight to step 4.
 - The check's rules are the table in [TEA_WISDOM_BASE.md](../TEA_WISDOM_BASE.md#when-a-new-tea-is-posted-what-the-wisdom-base-needs) and the composer's own matching, so what it calls covered is what step 4 will find.
@@ -45,7 +46,8 @@ Subagents are dispatched with these models named explicitly (`model: "sonnet"` /
 |---|---|---|---|---|---|
 | style | `tea_type` (or `tea_family` for a whole family) | the style's canonical id (`liu-bao`, `yancha`) | its family or type page | `type` | `{type}`, plus `origin_includes` or `name_any` for a style within a type |
 | place | `tea_area` (a village or mountain) or `major_region` (a county or province) | the region row's id in `data/tea-wisdom-source/origins.csv` | the row's parent region | `place` | `{origin_includes: [<place words>]}` |
-| grade | `leaf_grade` | the mark row's id in `marks.csv` | the `tea_type` page it grades | `grade` | `{grade: <id>}` |
+| grade | `leaf_grade` | the mark row's id in `marks.csv` | the `tea_type` page it grades, or `none` for a picking word used across types (Pre-Qingming, Tender bud) | `grade` | `{grade: <id>}` |
+| name | decided by the research: one of the rows above | | | | |
 | process | a section in the style's `tea_type` page, or a `reference_topic` page if it spans types | `<process-id>` | the style page | `process` | `{type}` plus the process words |
 | producer | `reference_topic` | the producer row's id in `producers.csv` | none | `maker_history` | the producer's own match words |
 | named | `named_tea` | the row's id in `named-teas.csv` | none | `named_tea_history` | `{named_tea: <id>}` |

@@ -43,12 +43,18 @@ export function gradeIdsIn(names: readonly string[], pages: readonly WisdomPageR
 }
 
 /**
- * The grade the composer may use: a grade the name carries that has a
- * leaf_grade page. A mark with no grade page (Golden Bull) is not a grade.
+ * The grades the composer may use, in match order: every grade or picking word
+ * the name carries that has a leaf_grade page (Gong Ting, Pre-Qingming, Tender
+ * bud). A mark with no grade page (Golden Bull) is not a grade.
  */
-export function gradeIdFor(names: readonly string[], pages: readonly WisdomPageRef[]): string | undefined {
+export function gradeIdsFor(names: readonly string[], pages: readonly WisdomPageRef[]): string[] {
   const gradePageIds = new Set(pages.filter(page => page.kind === 'leaf_grade').map(page => page.id));
-  return gradeIdsIn(names, pages).find(id => gradePageIds.has(id));
+  return gradeIdsIn(names, pages).filter(id => gradePageIds.has(id));
+}
+
+/** The first of those grades: the one a listing's single grade fact holds. */
+export function gradeIdFor(names: readonly string[], pages: readonly WisdomPageRef[]): string | undefined {
+  return gradeIdsFor(names, pages)[0];
 }
 
 /** Ways of making the names carry (GABA, tea heads), from the one word list in vocabulary.ts. */

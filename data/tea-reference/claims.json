@@ -15363,6 +15363,216 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "pre-qingming:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "pre-qingming"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "明前",
+          "pinyin": "míng qián",
+          "gloss": "before Qingming"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pre-qingming:why-valued",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "pre-qingming"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "明前",
+          "pinyin": "míng qián",
+          "gloss": "before Qingming"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pre-qingming:where-used",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "pre-qingming"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "明前",
+          "pinyin": "míng qián",
+          "gloss": "before Qingming"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pre-qingming:on-puer",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "pre-qingming"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "明前",
+          "pinyin": "míng qián",
+          "gloss": "before Qingming"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pre-qingming:grade-and-quality",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "pre-qingming"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "明前",
+          "pinyin": "míng qián",
+          "gloss": "before Qingming"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tender-bud:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tender-bud"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嫩芽",
+          "pinyin": "nèn yá",
+          "gloss": "tender bud"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tender-bud:why-bud-is-valued",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tender-bud"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嫩芽",
+          "pinyin": "nèn yá",
+          "gloss": "tender bud"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tender-bud:on-pu-er",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tender-bud"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嫩芽",
+          "pinyin": "nèn yá",
+          "gloss": "tender bud"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tender-bud:what-it-tells-you",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tender-bud"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嫩芽",
+          "pinyin": "nèn yá",
+          "gloss": "tender bud"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tender-bud:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tender-bud"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嫩芽",
+          "pinyin": "nèn yá",
+          "gloss": "tender bud"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
     }
   ]
 }
