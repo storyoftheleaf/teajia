@@ -18,6 +18,8 @@ import { GOLD_LINE_STYLE, GOLD_TEXT_ROW, GOLD_TEXT_STYLE } from '../components/p
 import { accountSlugFromPayUrl, recipientSlugFromPayUrl } from '../components/shared/paymentClaimDomain';
 import { recallPayOrderToken } from '../components/shared/payOrderHandoff';
 import { useAuth } from '../hooks/useAuth';
+import { PayInvoicePaid } from '../components/profile/PayInvoicePaid';
+import { formatUsd } from '../components/shared/paymentClaimDomain';
 import { api } from '../lib/api';
 
 // /people/:slug/pay. Pay is private, and approval is permanent.
@@ -299,6 +301,10 @@ export default function ProfilePaymentPage({ onAddToCart }: {
           <section aria-label="Pay" className="mt-4 max-w-2xl">
             {accountLinks}
             <div className={associationRows.length > 0 ? 'mt-4' : ''}>{chooser}</div>
+            {shareToken && !access.invoice?.yours_to_send && !access.invoice?.settled && visibleCount > 0 && (
+              <PayInvoicePaid slug={slug} token={shareToken} seller={firstName(access.contributor.display_name) || access.contributor.display_name}
+                amountLabel={access.invoice?.outstanding_usd ? formatUsd(access.invoice.outstanding_usd) : null} />
+            )}
           </section>
         </div>
       </main>
