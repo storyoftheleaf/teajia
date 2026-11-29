@@ -199,13 +199,13 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   ];
 
   // Folding the rail (Adrian, 2026-11-29): open, a quiet "Hide" heads it;
-  // folded, a flat strip runs the whole height of the list's left edge with a
-  // small pull-out tab at the top, and the whole strip opens the rail again.
+  // folded, a flat strip runs the whole height of the list's left edge, with an
+  // arrow and the grouping's name written down it; the whole strip opens the rail.
   const railWord = groupBy === 'vendor' ? 'suppliers' : groupBy === 'type' ? 'kinds' : 'stages';
   const railToggle = rooms ? <button type="button" onClick={toggleRail} aria-expanded={!railClosed}
     aria-label={railClosed ? `Show ${railWord}` : `Hide ${railWord}`} title={railClosed ? `Show ${railWord}` : `Hide ${railWord}`}
     data-testid="stock-phone-rail-toggle" className={railClosed ? 'stock-phone-rail-strip' : 'stock-phone-rail-toggle'}>
-    {railClosed ? <span className="stock-phone-rail-pull"><ChevronRight size={16} aria-hidden="true" /></span> : <><ChevronLeft size={15} aria-hidden="true" /><span>Hide</span></>}
+    {railClosed ? <><ChevronRight size={16} aria-hidden="true" /><span className="stock-phone-rail-word">{railWord.charAt(0).toUpperCase() + railWord.slice(1)}</span></> : <><ChevronLeft size={15} aria-hidden="true" /><span>Hide</span></>}
   </button> : null;
 
   return (

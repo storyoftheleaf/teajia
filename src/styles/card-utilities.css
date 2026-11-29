@@ -7853,17 +7853,17 @@ body.cart-panel-open .commerce-dock {
 .stock-phone-strip>button[aria-pressed="true"] { box-shadow:inset 2px 0 0 var(--tea-gold-lt); }
 .stock-phone-strip>button:not(.stock-phone-rail-toggle)>span:first-child { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--tea-text-sec); font-size:var(--fs-ui-12); line-height:1.25; }
 .stock-phone-strip>button[aria-pressed="true"]>span:first-child { color:var(--tea-text); }
-/* How many teas, very small under the name, in the serif so it reads apart from the name. */
-.stock-phone-strip>button:not(.stock-phone-rail-toggle)>span:last-child { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-family:var(--font-display); font-style:italic; font-variant-numeric:tabular-nums; font-size:var(--fs-ui-11); line-height:1.2; color:var(--tea-text-dim); }
-.stock-phone-strip em { color:var(--tea-error); font-style:inherit; }
+/* How many teas, very small and plain under the name. */
+.stock-phone-strip>button:not(.stock-phone-rail-toggle)>span:last-child { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-variant-numeric:tabular-nums; font-size:var(--fs-ui-10); line-height:1.25; color:var(--tea-text-dim); }
+.stock-phone-strip em { color:var(--tea-error); font-style:normal; }
 /* Open: a quiet "Hide" heads the rail. */
 .stock-phone-rail-toggle { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:var(--space-1); width:100%; min-height:var(--tap-min); padding:0 var(--space-1); background:var(--tea-bg); color:var(--tea-text-sec); font-size:var(--fs-ui-12); }
 /* Folded: a flat strip the whole height of the list, with a small tab that
    stands out from it at the top. The whole strip is the button. */
-.stock-phone-rail-strip { position:sticky; top:0; z-index:21; flex-shrink:0; align-self:flex-start; width:var(--space-3); height:var(--stock-strip-h, 70dvh); background:var(--tea-elevated); border-right:1px solid var(--tea-border); }
-.stock-phone-rail-pull { position:absolute; top:var(--space-2); left:0; display:flex; align-items:center; justify-content:center; width:calc(var(--space-3) + var(--space-4)); height:var(--tap-min); background:var(--tea-elevated); border:1px solid var(--tea-border); border-left:0; border-radius:0 var(--radius-lg) var(--radius-lg) 0; color:var(--tea-gold-lt); box-shadow:var(--shadow-sm); }
+.stock-phone-rail-strip { position:sticky; top:0; z-index:21; flex-shrink:0; align-self:flex-start; display:flex; flex-direction:column; align-items:center; gap:var(--space-2); width:var(--space-6); height:var(--stock-strip-h, 70dvh); padding-top:var(--space-3); background:var(--tea-elevated); border-right:1px solid var(--tea-border); color:var(--tea-gold-lt); }
+.stock-phone-rail-word { writing-mode:vertical-rl; transform:rotate(180deg); color:var(--tea-text-sec); font-size:var(--fs-ui-11); letter-spacing:.06em; }
 .stock-phone-folded .stock-phone-room { border-top-left-radius:0; }
-.stock-phone-folded .stock-phone-room [role="row"] { border-top-left-radius:0; padding-left:calc(var(--space-4) + var(--space-3)); }
+.stock-phone-folded .stock-phone-room [role="row"] { border-top-left-radius:0; }
 /* Stock's supplier header: the name with its V number beside it, then its facts under the name. */
 .stock-phone-supplier { padding:var(--space-1) 0 var(--space-2) var(--space-3); }
 .stock-phone-supplier .supplier-line { padding:0; }
