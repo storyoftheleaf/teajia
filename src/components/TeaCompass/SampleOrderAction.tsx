@@ -14,12 +14,10 @@ interface SampleOrderActionProps {
   onManagingChange: (managing: boolean) => void;
   onCaptureTea: () => void;
   onBrowseLibrary: () => void;
-  /** Replaces the label's classes (the 'flow' header proposal restyles it). */
-  chromeClassName?: string;
 }
 
 export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
-  open, managing, initialSetId, onOpenChange, onRequestCloseRoute, onManagingChange, onCaptureTea, onBrowseLibrary, chromeClassName,
+  open, managing, initialSetId, onOpenChange, onRequestCloseRoute, onManagingChange, onCaptureTea, onBrowseLibrary,
 }) => {
   const count = useSampleCartStore((state) => state.items.length);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -68,22 +66,22 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
 
   return (
     <>
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => onOpenChange(true)}
-        aria-label={`Sample list (${count})`}
-        className="curate-compact-target min-w-0 flex-1 shrink-0 whitespace-nowrap text-tea-text-sec transition-colors hover:text-tea-text lg:flex-none"
-        data-curate-compact-target
-      >
-        {/* Styled as the fourth screen beside Source, Library and Ledger
-            (2026-09-29, todo/plans/archive/manage-regroup.md): it opens the samples
-            workspace, and reads as a peer rather than a separate button. */}
-        <span className={chromeClassName ?? 'curate-compact-chrome w-full whitespace-nowrap border-b border-transparent text-ui-12 font-medium lg:px-3'} data-curate-compact-chrome>
+      {/* Not a screen tab any more (Adrian, 2026-11-29): the pick list shows
+          as a small pill only while it has teas in it. Sample batches stay
+          reachable from Manage, a card's batch link and the Library's View
+          sheet, all of which open this workspace from the address. */}
+      {count > 0 && (
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => onOpenChange(true)}
+          aria-label={`Sample list (${count})`}
+          className="tap-target ml-1 inline-flex min-h-8 shrink-0 items-center gap-1 self-center whitespace-nowrap rounded-full bg-tea-accent-sub px-3 text-ui-12 text-tea-text transition-colors hover:text-tea-gold"
+        >
           <span>Samples</span>
-          <span className="tabular-nums text-tea-text-dim">({count})</span>
-        </span>
-      </button>
+          <span className="tabular-nums">{count}</span>
+        </button>
+      )}
 
       {open && createPortal((
         <div ref={dialogRef} className="fixed inset-0 z-modal flex bg-tea-bg" role="dialog" aria-modal="true" aria-label="Samples workspace">

@@ -2,7 +2,7 @@ import { CapturePhotoThumbnail } from '../curate/CapturePhotoImage';
 import { Button } from '../shared/Button';
 import React, { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { LoaderCircle, MoreHorizontal, Camera, Mic } from 'lucide-react';
+import { LoaderCircle, Camera, Mic } from 'lucide-react';
 import { requestRecordOnOpen } from '../curate/recordOnOpen';
 import { useToast } from '../../admin/components/Toast';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
@@ -137,7 +137,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         className={isSelected ? 'library-tea-card-selected' : undefined}
         teaType={entry.type}
         title={<LibraryInlineValue multiline className={`${TYPOGRAPHY_CLASSES.h3} library-card-name text-tea-text`} value={identity.name} display={title} label={`Edit tea name: ${title}`} readOnly={readOnly} onSave={saveField('name')} />}
-        trailing={<>{shortCode && <span className="library-card-code text-ui-10 text-tea-text-sec tabular-nums" data-testid="library-card-code" title="Short code: say or type it to find this tea">{shortCode}</span>}{!readOnly && <Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Talk about ${title}`} title="Record a note about this tea" onClick={() => { requestRecordOnOpen(entry.id); openDetail(); }}><Mic size={16} /></Button>}<Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Edit details for ${title}`} title={description || 'Edit tea details'} onClick={openDetail}><MoreHorizontal size={18} /></Button></>}
+        trailing={<>{shortCode && <span className="library-card-code text-ui-10 text-tea-text-sec tabular-nums" data-testid="library-card-code" title="Short code: say or type it to find this tea">{shortCode}</span>}{!readOnly && <Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Talk about ${title}`} title="Record a note about this tea" onClick={() => { requestRecordOnOpen(entry.id); openDetail(); }}><Mic size={16} /></Button>}</>}
         meta={<>
           <LibraryGivenName entry={entry} readOnly={readOnly} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />
           {entry.category !== 'teaware' && (readOnly ? <span className="library-card-type">{entry.type || 'Type not set'}</span> : <Button variant="plain" type="button" className="tap-target library-card-type" aria-label={`Choose tea type for ${title}`} aria-haspopup="dialog" onClick={() => { setTypeError(''); setTypeOpen(true); }}>{entry.type || 'Choose type'}</Button>)}
@@ -164,7 +164,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         metricsLabel={`Prices in ${amounts.currency}`}
         metrics={<>
           <TeaCardMetric label={entry.category === 'teaware' ? 'Price / piece' : 'Per gram'}>
-            <strong className="text-ui-16 text-tea-text" aria-label={entry.category === 'tea' && !knownWeight ? 'Per gram unknown, add weight' : undefined}>{entry.category === 'tea' && !knownWeight ? '0.0' : amounts.perGram}</strong>
+            <strong className="text-ui-16 text-tea-text" aria-label={entry.category === 'tea' && !knownWeight ? 'Per gram unknown, add weight' : undefined}>{entry.category === 'tea' && !knownWeight ? '—' : amounts.perGram}</strong>
           </TeaCardMetric>
           <TeaCardMetric label={pricePreference.currency === 'source' ? `Quote · ${amounts.currency}` : 'Quote'}>
             <LibraryInlineValue className="text-ui-16 font-semibold text-tea-text" value={entry.priceAmount == null ? '' : String(entry.priceAmount)} display={amounts.quote} label={`Edit quote in ${amounts.sourceCurrency} for ${title}`} hint={`Original ${amounts.sourceCurrency}`} numeric readOnly={readOnly} onSave={saveField('priceAmount')} />
@@ -183,7 +183,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
             {actionBusy ? 'Saving…' : chosen ? 'Chosen' : 'Choose'}
           </button>}
           {!readOnly && <button type="button" disabled={actionBusy} className="tap-target library-tea-reject text-ui-12 text-tea-text-sec" onClick={() => rejected ? void runAction({ decision: 'considering', ...(entry.status === 'pass' ? { status: 'noted' as const } : {}) }, 'Restored') : setRejectOpen(true)}>{rejected ? 'Restore' : 'Reject'}</button>}
-          <button type="button" className="tap-target library-add-information text-ui-12 text-tea-text-sec" onClick={openDetail}>Add information</button>
+          <button type="button" className="tap-target library-add-information text-ui-12 text-tea-text-sec" aria-label={`Add information for ${title}`} title={description || undefined} onClick={openDetail}>Add information</button>
         </>}
       >
         {sampleBatch && entry.sampleSetId && onOpenSampleBatch && <Button variant="plain" type="button" className="tap-target library-sample-batch text-ui-11 text-tea-text-sec" title="Open batch in Samples" onClick={() => onOpenSampleBatch(entry.sampleSetId!)}>

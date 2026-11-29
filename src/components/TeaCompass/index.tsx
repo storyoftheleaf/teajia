@@ -675,8 +675,10 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   // laptop with nowhere to go.
   const visibleSearchInputRef = useMemo(() => ({
     get current() {
-      return [mobileSearchInputRef.current, desktopSearchInputRef.current]
-        .find(input => !!input && input.getClientRects().length > 0) ?? null;
+      // On a phone the Library search sits behind an icon, so focus returns
+      // to the + that opened Bring in.
+      return [mobileSearchInputRef.current, desktopSearchInputRef.current, libraryAddTriggerRef.current]
+        .find(input => !!input && input.isConnected && input.getClientRects().length > 0) ?? null;
     },
   }), []);
 
@@ -833,7 +835,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                 setSampleOrderManaging(false);
                 handleSwitchMode('library');
               }}
-              chromeClassName={flowForm ? 'curate-compact-chrome w-full whitespace-nowrap border-b border-transparent text-ui-13 font-medium lg:px-3' : undefined}
             />
           </div>
 
@@ -970,8 +971,9 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
             ══════════════════════════════════════════════ */}
         <div className="flex flex-col flex-1 min-h-0 lg:hidden">
 
-          {/* Search bar, hidden on sourcing (chips strip takes that role) */}
-          {mode !== 'sourcing' && (
+          {/* Search bar for Orders. Library keeps its search, view and +
+              in its own one row of controls; Source has the chips strip. */}
+          {mode === 'buying' && (
             <div className="shrink-0 flex flex-wrap items-center gap-2 px-4 pt-2.5 pb-1">
               <div className="relative min-w-[120px] flex-1">
                 <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-dim pointer-events-none" />
@@ -980,11 +982,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                   type="text"
                   value={tabSearchQuery}
                   onChange={(e) => setTabSearchQuery(e.target.value)}
-                  placeholder={
-                    mode === 'library'
-                      ? 'Search Library'
-                      : 'Search transactions…'
-                  }
+                  placeholder="Search transactions…"
                   className={`w-full min-h-tap bg-tea-surface border border-tea-border text-tea-text text-ui-16 rounded-md pl-9 ${tabSearchQuery ? 'pr-10' : 'pr-3'} py-2 outline-none placeholder:text-tea-text-sec/70 focus:ring-1 focus:ring-tea-gold/40 transition-colors`}
                 />
                 {tabSearchQuery && (
@@ -998,19 +996,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                   </button>
                 )}
               </div>
-              {mode === 'library' && (
-                <>
-                  <button
-                    type="button"
-                    onClick={event => { libraryAddTriggerRef.current = event.currentTarget; setLibraryAddOpen(true); }}
-                    aria-label="Add to Library"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-tea-border bg-tea-surface text-tea-text hover:bg-tea-elevated"
-                  >
-                    <Plus size={18} />
-                  </button>
-                  <LibraryCurrencyPicker preference={libraryDisplayPreference} onChange={setLibraryDisplayPreference} />
-                </>
-              )}
             </div>
           )}
 
@@ -1109,6 +1094,9 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                     onEditEntry={handleEditEntry}
                     onNewCapture={handleNewCapture}
                     externalSearchQuery={tabSearchQuery}
+                    onSearchChange={setTabSearchQuery}
+                    onBringIn={trigger => { libraryAddTriggerRef.current = trigger as HTMLButtonElement; setLibraryAddOpen(true); }}
+                    onDisplayPreferenceChange={setLibraryDisplayPreference}
                     onAcquireEntry={openLibraryAcquisition}
                     onOpenDetail={selectLibraryRecord}
                   />
@@ -1323,6 +1311,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                       onSelectEntry={selectLibraryRecord}
                       selectedEntryId={tastingSelectedEntryId}
                       gridMode={libraryGrid}
+                      onDisplayPreferenceChange={setLibraryDisplayPreference}
                       onAcquireEntry={openLibraryAcquisition}
                       onOpenDetail={selectLibraryRecord}
                     />
