@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { expect, test, type Page } from './fixtures';
 import { injectAuth } from './helpers/inventoryMocks';
 
@@ -8,7 +9,7 @@ const published = {
 const draft = {
   id: 'pot-draft', type: 'Teaware', product_name: 'Private pear-shaped pot', status: 'Draft',
   is_public: 0, shown_in_shop: 0, stock_known_at: null,
-  description: 'Private pot description.', image_url: '/api/media/fixture-pot.jpg', fixed_retail_price_usd: 50,
+  description: 'Private pot description.', image_url: null, teaware_category: 'pot', fixed_retail_price_usd: 50,
 };
 const hidden = {
   id: 'hidden-tea', type: 'Red', product_name: 'Hidden red tea', status: 'Active', is_public: 1, shown_in_shop: 0,
@@ -20,6 +21,8 @@ const stores = [
 
 async function mockShop(page: Page) {
   let privateReads = 0;
+  let galleryReads = 0;
+  let pot = { ...draft, teaware_details: { mark: 'Incised test mark' } };
   await page.route('**/api/**', route => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
@@ -32,13 +35,28 @@ async function mockShop(page: Page) {
       if (request.headers()['x-teajia-account'] !== 'acct-bali' || !request.headers().authorization) {
         return route.fulfill({ status: 401, json: { error: 'Unauthorized' } });
       }
-      return route.fulfill({ json: [draft, hidden, published, { ...draft, id: 'archived-pot', product_name: 'Archived pot', status: 'Archived' }] });
+      return route.fulfill({ json: [pot, hidden, published, { ...draft, id: 'archived-pot', product_name: 'Archived pot', status: 'Archived' }] });
     }
+    if (path === '/api/admin/stock-gallery/previews' || path.startsWith('/api/admin/stock-gallery/pot-draft/')) {
+      galleryReads += 1;
+      if (request.headers()['x-teajia-account'] !== 'acct-bali' || !request.headers().authorization) {
+        return route.fulfill({ status: 401, json: { error: 'Unauthorized' } });
+      }
+      if (path.endsWith('/previews')) return route.fulfill({ json: { 'pot-draft': { proposalId: 'gallery-id', photoCount: 2 } } });
+      const file = path.endsWith('/1') ? 'teapot-on-gold-dish.jpg' : 'lining-in-hand.jpg';
+      return route.fulfill({ path: resolve('public', 'read', 'porcelain-and-tea', file), contentType: 'image/jpeg' });
+    }
+    if (path === '/api/products/pot-draft/catalog' && request.method() === 'PUT') {
+      const patch = request.postDataJSON();
+      pot = { ...pot, teaware_details: { ...pot.teaware_details, ...patch.teaware_details } };
+      return route.fulfill({ json: pot });
+    }
+    if (path === '/api/products/pot-draft') return route.fulfill({ json: pot });
     if (path === '/api/auth/me') return route.fulfill({ json: { id: 'test-admin-uid', email: 'admin@teajia.com', name: 'Test Admin', role: 'owner' } });
     if (path === '/api/network/stores') return route.fulfill({ json: { stores } });
     return route.fulfill({ json: [] });
   });
-  return () => privateReads;
+  return { privateReads: () => privateReads, galleryReads: () => galleryReads };
 }
 
 test('the owner can switch to unpublished items and open a private pot preview', async ({ page }) => {
@@ -54,37 +72,61 @@ test('the owner can switch to unpublished items and open a private pot preview',
   await unpublishedButton.click();
 
   await expect(unpublishedButton).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('heading', { name: 'Unpublished items' })).toBeVisible();
-  await expect(page.getByText('Hidden red tea')).toBeVisible();
+  const browse = page.getByLabel('Unpublished shop preview');
+  await expect(browse.locator('[data-tea-ledger-row]').filter({ hasText: 'Hidden red tea' })).toBeVisible();
   await expect(page.getByText('Archived pot')).toHaveCount(0);
   await expect(page.getByText('Public white tea')).toHaveCount(0);
-  await page.getByRole('searchbox', { name: 'Search unpublished items' }).fill('Teaware');
-  await expect(page.getByText('Hidden red tea')).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Preview Private pear-shaped pot' }).click();
+  await page.getByRole('button', { name: 'Teaware', exact: true }).click();
+  const potRow = page.getByRole('button', { name: 'View Private pear-shaped pot' });
+  await expect(potRow).toBeVisible();
+  await expect(browse.getByRole('button', { name: 'Pots & Kettles', exact: true })).toBeVisible();
+  await browse.getByRole('button', { name: 'Grid View', exact: true }).click();
+  const cover = browse.getByRole('img', { name: 'Private pear-shaped pot' }).first();
+  await expect(cover).toHaveAttribute('src', /^blob:/);
+  await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await browse.getByRole('button', { name: 'List View', exact: true }).click();
+  await potRow.click();
   await expect(page.getByRole('heading', { name: 'Private pear-shaped pot' })).toBeVisible();
-  await expect(page.getByText('Private pot description.')).toBeVisible();
-  await expect(page.getByText('Needs count', { exact: true })).toBeVisible();
+  await expect(page.getByTestId('tea-facts').getByText('Private pot description.')).toBeVisible();
+  const gallery = page.locator('img[src^="blob:"]').first();
+  await expect(gallery).toBeVisible();
+  await expect.poll(() => gallery.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.getByLabel('Draft listing controls')).toContainText('Needs count');
   await expect(page.getByRole('link', { name: 'Open in Stock' })).toHaveAttribute('href', '/admin/stock?panel=pot-draft');
   await expect(page.getByRole('button', { name: /add to (cart|basket|order)/i })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
 
+  const clay = page.getByRole('combobox', { name: 'Clay type' });
+  await expect(clay).toHaveValue('');
+  await clay.selectOption({ label: 'Possibly Duanni' });
+  await page.getByRole('button', { name: 'Save clay' }).click();
+  await expect(page.getByText('Clay saved.')).toBeVisible();
+  await expect(page.getByTestId('tea-facts').getByText('Possibly Duanni', { exact: true })).toBeVisible();
+  await expect(page.getByText('Incised test mark', { exact: true })).toBeVisible();
+
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Private pear-shaped pot' })).toBeVisible();
+  await expect(clay).toHaveValue('Possibly Duanni');
+  await clay.selectOption({ label: 'Unconfirmed' });
+  await page.getByRole('button', { name: 'Save clay' }).click();
+  await expect(page.getByText('Clay cleared.')).toBeVisible();
+  await expect(page.getByText('Incised test mark', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Back to unpublished' }).click();
-  await expect(page.getByRole('heading', { name: 'Unpublished items' })).toBeVisible();
+  await expect(potRow).toBeVisible();
   await publishedButton.click();
   await expect(publishedButton).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Private pear-shaped pot')).toHaveCount(0);
 });
 
 test('a signed-out visitor cannot open the private shop view or request Stock', async ({ page }) => {
-  const privateReads = await mockShop(page);
+  const { privateReads, galleryReads } = await mockShop(page);
   await page.goto('/shop?visibility=unpublished&draft=pot-draft');
   await expect(page.getByText('Public white tea', { exact: true }).first()).toBeVisible();
   await expect(page.getByRole('group', { name: 'Shop visibility' })).toHaveCount(0);
   await expect(page.getByText('Private pear-shaped pot')).toHaveCount(0);
   expect(privateReads()).toBe(0);
+  expect(galleryReads()).toBe(0);
 });
 
 test('the owner cannot review Bali drafts while browsing another shop', async ({ page }) => {

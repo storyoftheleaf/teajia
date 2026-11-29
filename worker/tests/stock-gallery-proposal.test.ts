@@ -18,14 +18,21 @@ function fixture() {
 
   db.prepare("UPDATE products SET year=1980, origin_region='Cangwu, Guangxi', lore='Saved history', experience='Unattributed tasting' WHERE id=?").bind(product).run();
 
-  const objects = new Map<string, { blob: Blob; customMetadata: Record<string, string> }>();
+  const objects = new Map<string, { blob: Blob; customMetadata: Record<string, string>; uploaded: Date }>();
   const bucket = {
     head: (key: string) => objects.get(key) || null,
     put(key: string, blob: Blob, options: R2PutOptions) {
       expect(options.onlyIf).toEqual({ etagDoesNotMatch: '*' });
       if (objects.has(key)) return null;
-      objects.set(key, { blob, customMetadata: options.customMetadata! });
+      objects.set(key, { blob, customMetadata: options.customMetadata!, uploaded: new Date(objects.size + 1) });
       return { key };
+    },
+    list({ prefix, cursor, include }: R2ListOptions & { include?: string[] }) {
+      expect(include).toEqual(['customMetadata']);
+      const matches = [...objects.entries()].filter(([key]) => key.startsWith(prefix || '')).reverse();
+      const index = Number(cursor || 0);
+      return { objects: matches.slice(index, index + 1).map(([key, object]) => ({ key, ...object })),
+        truncated: index + 1 < matches.length, cursor: String(index + 1) };
     },
     get(key: string, { range }: { range: { offset: number; length: number } }) {
       const blob = objects.get(key)?.blob;
@@ -79,6 +86,19 @@ describe('private Stock gallery proposals', () => {
     expect(reversed.status).toBe(201);
     expect(objects.size).toBe(2);
     expect(row()).toEqual(original);
+  });
+  it('lists the latest ordered gallery by product for the matching owner only', async () => {
+    const { call } = fixture();
+    await call(api, 'POST', 'owner', [main]);
+    const newer = await call(api, 'POST', 'owner', [main, detail]);
+    const { id } = await newer.json() as { id: string };
+    const path = '/api/admin/stock-gallery/previews';
+    const index = await call(path);
+    expect(index.headers.get('Cache-Control')).toBe('private, no-store');
+    expect(await index.json()).toEqual({ [product]: { proposalId: id, photoCount: 2 } });
+    expect((await call(path, 'GET', '')).status).toBe(401);
+    expect((await call(path, 'GET', 'staff')).status).toBe(403);
+    expect(await (await call(path, 'GET', 'outside')).json()).toEqual({});
   });
   it('reads object-specific facts for teaware while keeping unknown values empty', async () => {
     const { call, db } = fixture();

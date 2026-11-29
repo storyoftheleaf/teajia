@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../../admin/types';
 import { productToInventoryItem } from '../../admin/utils';
-import { CapturePhotoImage } from '../curate/CapturePhotoImage';
+import { usePrivateQueryScope } from '../../admin/hooks/usePrivateQueryScope';
+import { API_URL, authedFetch } from '../../lib/api';
+import { TEAWARE_CLAY_CHOICES } from '../../wisdom/teawareClay';
 import { Button } from '../shared/Button';
 import { SectionSkeleton } from '../shared/SectionSkeleton';
-import { ProductDetailLayout } from './ProductDetailLayout';
-import { productGallery, productIdentity, teaFacts, teaReading, teaRegionFields, teawareFacts, teawareReading } from './productDetailFields';
+import { ProductDetailContent } from './AlcoveCard';
+import { ProductDetailPageContext } from './ProductDetailLayout';
+import { useStockGalleryPhotos } from './useStockGalleryPreviews';
 
 interface Props {
   products?: Product[];
@@ -15,73 +18,133 @@ interface Props {
   onRetry: () => void;
   draftId: string | null;
   openDraft: (id: string | null) => void;
+  onEdit?: (product: Product) => void;
 }
 
-const productName = (product: Product) => product.givenName || product.productName;
+const tentativeClays = TEAWARE_CLAY_CHOICES.map(clay => 'Possibly ' + clay);
+const knownClays = new Set([...TEAWARE_CLAY_CHOICES, ...tentativeClays]);
 
-function UnpublishedDetail({ product, onBack }: { product: Product; onBack: () => void }) {
-  const item = { ...productToInventoryItem(product), name: productName(product), stock_g: 0, cost_price: '' };
-  const ware = item.category === 'ware';
+function ClayEditor({ id, recorded, onSave }: {
+  id: string;
+  recorded: string;
+  onSave: (value: string | null) => void;
+}) {
+  const [selection, setSelection] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState(false);
+  const scope = usePrivateQueryScope();
+  const choice = selection ?? recorded;
+
+  async function save() {
+    if (!scope.ready || saving || choice === recorded) return;
+    const [accountId, userId] = scope.key;
+    setSaving(true);
+    setMessage('');
+    setError(false);
+    try {
+      await authedFetch(API_URL + '/api/products/' + encodeURIComponent(id) + '/catalog', {
+        method: 'PUT',
+        body: JSON.stringify({ teaware_details: { clay_type: choice || null } }),
+        expectedAuth: { accountId, userId },
+      });
+      onSave(choice || null);
+      setSelection(null);
+      setMessage(choice ? 'Clay saved.' : 'Clay cleared.');
+    } catch (reason) {
+      setError(true);
+      setMessage(reason instanceof Error ? reason.message : 'Could not save the clay choice.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
-    <ProductDetailLayout
-      ownerPreviewNavigation={
-        <nav aria-label="Unpublished product preview" className="flex flex-wrap items-center gap-2 px-4 py-2">
-          <Button type="button" variant="quiet" size="sm" onClick={onBack}>Back to unpublished</Button>
-          <span className="text-ui-12 text-tea-text-sec">Private preview</span>
-          <Link className="btn-quiet btn-sm" to={'/admin/stock?panel=' + encodeURIComponent(product.id)}>Open in Stock</Link>
-          {!product.stockKnownAt && <span className="text-ui-12 text-tea-text-sec">Needs count</span>}
-        </nav>
-      }
-      identity={{ ...productIdentity(item), onNavigateSource: () => {} }}
-      gallery={productGallery(item, 'page')}
-      factsTitle={ware ? 'The Piece' : 'Provenance'}
-      facts={ware ? teawareFacts(item) : teaFacts(item, null, teaRegionFields(item), null)}
-      reading={ware ? teawareReading(item, null) : teaReading(item, 'page')}
-    />
+    <form className="flex min-w-0 max-w-full flex-wrap items-center gap-[var(--space-2)] max-sm:order-last max-sm:w-full" onSubmit={event => {
+      event.preventDefault();
+      void save();
+    }}>
+      <div className="flex min-w-0 max-w-full items-center gap-[var(--space-2)]">
+        <label className="flex min-w-0 items-center gap-[var(--space-2)] text-ui-13">
+          <span className="shrink-0">Clay type</span>
+          <select className="btn-field min-w-0 flex-1" value={choice} disabled={saving || !scope.ready}
+            onChange={event => {
+              setSelection(event.currentTarget.value);
+              setMessage('');
+            }}>
+            <option value="">Unconfirmed</option>
+            {recorded && !knownClays.has(recorded) && <option value={recorded}>{recorded}</option>}
+            <optgroup label="Tentative identification">
+              {tentativeClays.map(clay => <option key={clay} value={clay}>{clay}</option>)}
+            </optgroup>
+            <optgroup label="Confirmed identification">
+              {TEAWARE_CLAY_CHOICES.map(clay => <option key={clay} value={clay}>{clay}</option>)}
+            </optgroup>
+          </select>
+        </label>
+        <Button type="submit" variant="secondary" size="sm" className="shrink-0" disabled={!scope.ready || saving || choice === recorded}>
+          {saving ? 'Saving…' : 'Save clay'}
+        </Button>
+      </div>
+      {message && <span role={error ? 'alert' : 'status'} className="text-ui-13 text-tea-text-sec">{message}</span>}
+    </form>
   );
 }
 
-export default function UnpublishedShop({ products, pending, failed, onRetry, draftId, openDraft }: Props) {
-  const [search, setSearch] = useState('');
+function UnpublishedDetail({ product, onBack, onEdit }: { product: Product; onBack: () => void; onEdit?: (product: Product) => void }) {
+  const recordedClay = typeof product.teawareDetails?.clay_type === 'string' ? product.teawareDetails.clay_type : '';
+  const [saved, setSaved] = useState<{ baseline: string; value: string | null }>();
+  const clay = saved?.baseline === recordedClay ? saved.value : recordedClay;
+  const teawareDetails = product.type === 'Teaware'
+    ? { ...product.teawareDetails, clay_type: clay || undefined }
+    : undefined;
+  const staged = useStockGalleryPhotos(product.id);
+  const item = {
+    ...productToInventoryItem(product),
+    name: product.givenName || product.productName,
+    cost_price: '',
+    cost_currency: undefined,
+    teawareDetails,
+    ...(staged.length ? { image: staged[0], additionalImages: staged.slice(1) } : {}),
+  };
+  const countKnown = Boolean(product.stockKnownAt);
+  const underNav = (
+    <section aria-label="Draft listing controls"
+      className="mx-auto flex w-full max-w-screen-xl flex-wrap items-center gap-x-[var(--space-3)] gap-y-[var(--space-2)] border-b border-tea-border px-[var(--space-3)] py-[var(--space-2)]">
+      <span className="text-ui-13 text-tea-text-sec">Private preview</span>
+      {!countKnown && <span className="text-ui-13 text-tea-text-sec">Needs count</span>}
+      {product.type === 'Teaware' && <ClayEditor id={product.id} recorded={clay ?? ''}
+        onSave={value => setSaved({ baseline: recordedClay, value })} />}
+      {onEdit && <Button type="button" variant="quiet" size="sm" onClick={() => onEdit({ ...product, teawareDetails })}>
+        Edit details
+      </Button>}
+      <Link className="btn-quiet btn-sm" to={'/admin/stock?panel=' + encodeURIComponent(product.id)}>Open in Stock</Link>
+    </section>
+  );
+
+  return (
+    <div className="paper-ground w-full">
+      <ProductDetailPageContext.Provider value={{ shopHref: '/shop', selectedBy: [], cartItemCount: 0, onBack,
+        backLabel: 'Back to unpublished', underNav }}>
+        <ProductDetailContent item={item} privatePreview={{ countKnown }} />
+      </ProductDetailPageContext.Provider>
+    </div>
+  );
+}
+
+export default function UnpublishedShop({ products, pending, failed, onRetry, draftId, openDraft, onEdit }: Props) {
   if (pending) return <SectionSkeleton variant="shop" />;
   if (failed) return <div role="alert" className="mx-4 my-6 text-tea-text">
-    <p>We couldn’t load the unpublished items.</p>
+    <p>We couldn’t load the unpublished item.</p>
     <Button type="button" variant="secondary" size="sm" onClick={onRetry}>Try again</Button>
   </div>;
 
-  const unpublished = (products ?? []).filter(product => product.status !== 'Archived'
-    && (product.status === 'Draft' || !product.isPublic || !product.shownInShop));
-  const selected = unpublished.find(product => product.id === draftId);
-  if (selected) return <UnpublishedDetail key={selected.id} product={selected} onBack={() => openDraft(null)} />;
+  const product = (products ?? []).find(candidate => candidate.id === draftId && candidate.status !== 'Archived'
+    && (candidate.status === 'Draft' || !candidate.isPublic || !candidate.shownInShop));
+  if (product) return <UnpublishedDetail key={product.id} product={product} onBack={() => openDraft(null)} onEdit={onEdit} />;
 
-  const query = search.trim().toLowerCase();
-  const rows = unpublished.filter(product => [product.givenName, product.productName, product.chineseName, product.type].some(value => value?.toLowerCase().includes(query)));
-  return (
-    <section aria-labelledby="unpublished-shop-title" className="mx-auto w-full max-w-5xl px-4 pb-nav pt-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 id="unpublished-shop-title" className="font-display text-ui-20 text-tea-text">Unpublished items</h2>
-        <input aria-label="Search unpublished items" className="btn-field w-full sm:w-auto" type="search"
-          placeholder="Search unpublished items" value={search} onChange={event => setSearch(event.currentTarget.value)} />
-      </div>
-      {draftId && <p role="status" className="mb-3 text-ui-13 text-tea-text-sec">This item is no longer available in the unpublished shop.</p>}
-      {rows.length === 0 ? (
-        <p role="status" className="text-ui-13 text-tea-text-sec">{query ? 'No unpublished items match this search.' : 'No unpublished items in this shop.'}</p>
-      ) : (
-        <ul className="grid grid-cols-1 gap-2 md:grid-cols-2">
-          {rows.map(product => (
-            <li key={product.id} className="flex min-w-0 items-center gap-3 rounded-xl border border-tea-border px-3 py-2">
-              {product.imageUrl && <CapturePhotoImage src={product.imageUrl} stockPreview alt="" loading="lazy"
-                className="aspect-square w-12 shrink-0 rounded-md object-cover" />}
-              <div className="min-w-0 flex-1">
-                <h3 className="break-words text-ui-14 text-tea-text">{productName(product)}</h3>
-                <p className="text-ui-12 text-tea-text-sec">{product.type} · {product.status === 'Draft' ? 'Draft' : 'Hidden'}{!product.stockKnownAt && ' · Needs count'}</p>
-              </div>
-              <Button variant="secondary" size="sm" type="button" aria-label={'Preview ' + productName(product)}
-                onClick={() => openDraft(product.id)}>Preview</Button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-  );
+  return <section className="mx-4 my-6 text-tea-text">
+    <p role="status">This item is no longer available in the unpublished shop.</p>
+    <Button type="button" variant="quiet" size="sm" onClick={() => openDraft(null)}>Back to unpublished</Button>
+  </section>;
 }

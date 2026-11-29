@@ -16,12 +16,13 @@ interface TeawareProductContentProps {
   publicHref?: string;
   availabilityContact?: { href: string; opensNewTab: boolean };
   onAddToCart?: (item: InventoryItem, qty: number, total: number) => void;
+  privatePreview?: { countKnown: boolean };
 }
 
 const keepPieceMode = () => {};
 
 export function TeawareProductContent({
-  item, publicHref, availabilityContact, onAddToCart,
+  item, publicHref, availabilityContact, onAddToCart, privatePreview,
 }: TeawareProductContentProps) {
   const navigate = useNavigate();
   const { search } = useLocation();
@@ -85,9 +86,10 @@ export function TeawareProductContent({
       actions={{ productId: item.id, label: 'Your teaware actions' }}
       facts={teawareFacts(item)}
       factsTitle="The Piece"
-      order={order}
+      order={privatePreview && !privatePreview.countKnown ? undefined : order}
+      privatePreview={Boolean(privatePreview)}
       reading={teawareReading(item, store)}
-      soldOut={!units}
+      soldOut={!units && (!privatePreview || privatePreview.countKnown)}
     />
   );
 }

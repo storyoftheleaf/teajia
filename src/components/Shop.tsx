@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation, useSearchParams, type Location } from 'react-router-dom';
 import { resolveTermLabel } from '../data/tastingTaxonomy';
@@ -29,6 +29,8 @@ import { selectIsOwnerTier, useAppStore } from '../lib/store';
 import { fetchNetworkStores } from '../lib/storefrontApi';
 import { resolveInventoryStoreSlug } from '../lib/publicProductNavigation';
 import { Button } from './shared/Button';
+import { productToInventoryItem } from '../admin/utils';
+import { useStockGalleryCovers } from './shop/useStockGalleryPreviews';
 
 import type { StarterSet } from '../types';
 import type { Product } from '../admin/types';
@@ -71,6 +73,8 @@ const ALL_TABS = [
 const PAUSED_TABS = new Set(['teaware', 'sets']);
 const SHOW_PAUSED_TABS = import.meta.env.VITE_SHOP_SHOW_PAUSED_TABS === '1';
 const TABS = SHOW_PAUSED_TABS ? ALL_TABS : ALL_TABS.filter(tab => !PAUSED_TABS.has(tab.id));
+const PREVIEW_TABS = ALL_TABS.filter(tab => tab.id === 'tea' || tab.id === 'teaware');
+const EMPTY_PRODUCTS: Product[] = [];
 
 export const Shop: React.FC<ShopProps> = ({
   teaInventory,
@@ -92,9 +96,11 @@ export const Shop: React.FC<ShopProps> = ({
      pressed Back landed on Tea and lost their place. Written with replace, so
      switching tabs never adds a history step of its own. */
   const [activeTab, setActiveTabState] = useState<ShopTab>(() => {
-    const fromUrl = new URLSearchParams(window.location.search).get('tab');
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get('tab');
     const known = fromUrl === 'teaware' || fromUrl === 'sets' || fromUrl === 'collection';
-    return known && TABS.some(tab => tab.id === fromUrl) ? fromUrl : 'tea';
+    const tabs = params.get('visibility') === 'unpublished' ? PREVIEW_TABS : TABS;
+    return known && tabs.some(tab => tab.id === fromUrl) ? fromUrl : 'tea';
   });
   const [isAddingToCart, setIsAddingToCart] = useState<Record<string, boolean>>({});
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
@@ -163,17 +169,6 @@ export const Shop: React.FC<ShopProps> = ({
     setSearchParams(next, { replace: true });
   };
 
-  const threadedTea = useMemo(() => {
-    if (!thread) return teaInventory;
-    return teaInventory.filter(item => {
-      if (threadOrigin && !(item.origin ?? '').toLowerCase().includes(threadOrigin.toLowerCase())) return false;
-      if (threadType && (item.type ?? '').toLowerCase() !== threadType.toLowerCase()) return false;
-      if (threadFlavor && !(item.tasting?.flavor ?? []).includes(threadFlavor)) return false;
-      if (threadFeel && !(item.tasting?.feeling ?? []).includes(threadFeel)) return false;
-      return true;
-    });
-  }, [teaInventory, thread, threadOrigin, threadType, threadFlavor, threadFeel]);
-
   // Product URLs are handled by real routing now: grid taps push
   // /shop/product/:id with background state (modal over this component) and
   // cold loads render the standalone ProductPage. There is no ?product= param
@@ -230,26 +225,95 @@ export const Shop: React.FC<ShopProps> = ({
   const showUnpublished = canReview && searchParams.get('visibility') === 'unpublished';
   const unpublishedStock = useProducts({ enabled: showUnpublished });
   const selectedDraft = showUnpublished ? searchParams.get('draft') : null;
+  const tabs = showUnpublished ? PREVIEW_TABS : TABS;
+  const browseTab = tabs.some(tab => tab.id === activeTab) ? activeTab : 'tea';
+  const unpublishedProducts = useMemo(() => (unpublishedStock.data ?? EMPTY_PRODUCTS).filter(product =>
+    product.status !== 'Archived' && (product.status === 'Draft' || !product.isPublic || !product.shownInShop)),
+  [unpublishedStock.data]);
+  const coverIds = useMemo(() => unpublishedProducts
+    .filter(product => (product.type === 'Teaware') === (browseTab === 'teaware'))
+    .map(product => product.id), [unpublishedProducts, browseTab]);
+  const covers = useStockGalleryCovers(showUnpublished, coverIds);
+  const previewInventory = useMemo(() => {
+    const tea: InventoryItem[] = [];
+    const teaware: InventoryItem[] = [];
+    for (const product of unpublishedProducts) {
+      const item = {
+        ...productToInventoryItem(product),
+        name: product.givenName || product.productName,
+        subcategory: product.teawareCategory,
+        image: covers[product.id] || product.imageUrl || '',
+        tastingSource: product.tastingSource,
+        isCurated: product.isCurated,
+        moodTags: product.moodTags,
+        flavorTags: product.flavorTags,
+        cost_price: '',
+      };
+      (item.category === 'ware' ? teaware : tea).push(item);
+    }
+    return { tea, teaware };
+  }, [unpublishedProducts, covers]);
+  const browseTea = showUnpublished ? previewInventory.tea : teaInventory;
+  const browseTeaware = showUnpublished ? previewInventory.teaware : teawareInventory;
+  const browseLoading = showUnpublished ? unpublishedStock.isPending : isLoading;
+  const browseError = showUnpublished ? unpublishedStock.isError : isError;
+  const browseRetry = showUnpublished ? () => { void unpublishedStock.refetch(); } : onRetry;
+  const browseErrorMessage = showUnpublished ? unpublishedStock.error?.message : error?.message;
+  const threadedTea = useMemo(() => {
+    if (!thread) return browseTea;
+    return browseTea.filter(item => {
+      if (threadOrigin && !(item.origin ?? '').toLowerCase().includes(threadOrigin.toLowerCase())) return false;
+      if (threadType && (item.type ?? '').toLowerCase() !== threadType.toLowerCase()) return false;
+      if (threadFlavor && !(item.tasting?.flavor ?? []).includes(threadFlavor)) return false;
+      if (threadFeel && !(item.tasting?.feeling ?? []).includes(threadFeel)) return false;
+      return true;
+    });
+  }, [browseTea, thread, threadOrigin, threadType, threadFlavor, threadFeel]);
+
+  const browseScroll = useRef<number | null>(null);
+  useEffect(() => {
+    if (selectedDraft) window.scrollTo(0, 0);
+    else if (showUnpublished && browseScroll.current !== null) {
+      window.scrollTo(0, browseScroll.current);
+      browseScroll.current = null;
+    }
+  }, [selectedDraft, showUnpublished]);
+
   const setReviewMode = (unpublished: boolean) => {
     const next = new URLSearchParams(searchParams);
     if (unpublished) next.set('visibility', 'unpublished');
     else next.delete('visibility');
     next.delete('draft');
+    const nextTabs = unpublished ? PREVIEW_TABS : TABS;
+    if (!nextTabs.some(tab => tab.id === activeTab)) {
+      next.delete('tab');
+      setActiveTabState('tea');
+    }
+    browseScroll.current = null;
     setSearchParams(next, { replace: true });
   };
   const openDraft = (draftId: string | null) => {
     const next = new URLSearchParams(searchParams);
-    if (draftId) next.set('draft', draftId);
-    else next.delete('draft');
+    if (draftId) {
+      browseScroll.current = window.scrollY;
+      next.set('draft', draftId);
+    } else next.delete('draft');
     setSearchParams(next, { replace: !draftId });
   };
+  const openPreview = showUnpublished ? (item: InventoryItem) => openDraft(item.id) : undefined;
   const { data: rates = [] } = useRates();
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [editing, setEditing] = useState<{ product: Product; draft: boolean } | null>(null);
+  const editingProduct = editing && (editing.draft ? selectedDraft === editing.product.id : isAdmin)
+    ? editing.product
+    : null;
+  const editDraft = (product: Product) => {
+    if (selectedDraft === product.id) setEditing({ product, draft: true });
+  };
   const [showCreateModal, setShowCreateModal] = useState(false);
 
   const handleAdminEdit = (itemId: string) => {
     const product = productMap.get(itemId);
-    if (product) setEditingProduct(product);
+    if (product) setEditing({ product, draft: false });
   };
 
   const handleAddToCart = (item: InventoryItem, qty: number, total: number) => {
@@ -365,11 +429,11 @@ export const Shop: React.FC<ShopProps> = ({
         <title>Shop · Teajia</title>
         <meta name="description" content="Browse curated fine teas and teaware. Oolongs, pu-erh, greens, whites, and handmade vessels, sourced directly from farmers and artisans." />
       </Helmet>
-      <PageHeader
+      {!selectedDraft && <PageHeader
         title="Shop"
         subtitle="Sourced by hand, one lot at a time."
         gutter="mx-3 md:mx-4"
-        onCartClick={onCartClick}
+        onCartClick={showUnpublished ? undefined : onCartClick}
         /* No magnifier and no table on this header. The shop's own body carries
            a search field forty pixels below this row, and the navigation at the
            foot of the screen carries both search and the table, so drawing them
@@ -377,7 +441,7 @@ export const Shop: React.FC<ShopProps> = ({
            the room to be seen. The order stays: it is the only one of the three
            the shop itself is about. */
         showSearch={false}
-        cartItemCount={cartItemCount}
+        cartItemCount={showUnpublished ? 0 : cartItemCount}
         rightContent={
           <div className="flex items-center gap-1">
             <CurrencySelect />
@@ -440,21 +504,21 @@ export const Shop: React.FC<ShopProps> = ({
           </div>
         }
       >
-        {!showUnpublished && <PageHeaderTabs
-          tabs={TABS}
-          activeTab={activeTab}
+        <PageHeaderTabs
+          tabs={tabs}
+          activeTab={browseTab}
           onChange={(tabId) => setActiveTab(tabId as ShopTab)}
           fit
           hairlines={false}
           gutter="mx-3 md:mx-4"
-        />}
+        />
         {canReview && (
           <div role="group" aria-label="Shop visibility" className="mx-3 flex flex-wrap gap-1 px-4 py-2 md:mx-4 md:px-6 lg:px-10">
             <Button type="button" variant="chip" size="sm" aria-pressed={!showUnpublished} onClick={() => setReviewMode(false)}>Published</Button>
             <Button type="button" variant="chip" size="sm" aria-pressed={showUnpublished} onClick={() => setReviewMode(true)}>Unpublished</Button>
           </div>
         )}
-      </PageHeader>
+      </PageHeader>}
 
       {/* Content */}
       {/*
@@ -466,31 +530,34 @@ export const Shop: React.FC<ShopProps> = ({
           mobile: bottom-[calc(56px+env(safe-area-inset-bottom,0px)+12px)]
           desktop: bottom-4 right-4
       */}
-      {showUnpublished ? (
+      {selectedDraft && (
         <Suspense fallback={<SectionSkeleton variant="shop" />}>
-          <UnpublishedShop products={unpublishedStock.data}
+          <UnpublishedShop products={unpublishedProducts}
             pending={unpublishedStock.isPending} failed={unpublishedStock.isError}
             onRetry={() => { void unpublishedStock.refetch(); }}
-            draftId={selectedDraft} openDraft={openDraft} />
+            draftId={selectedDraft} openDraft={openDraft} onEdit={editDraft} />
         </Suspense>
-      ) : <div className="flex-1 max-w-[1400px] mx-auto w-full">
-        {isLoading && !isError && (
-          (activeTab === 'tea' && teaInventory.length === 0) ||
-          (activeTab === 'teaware' && teawareInventory.length === 0)
+      )}
+      <div className={selectedDraft ? 'hidden' : 'flex-1 max-w-[1400px] mx-auto w-full'}
+        role={showUnpublished ? 'region' : undefined}
+        aria-label={showUnpublished ? 'Unpublished shop preview' : undefined}>
+        {browseLoading && !browseError && (
+          (browseTab === 'tea' && browseTea.length === 0) ||
+          (browseTab === 'teaware' && browseTeaware.length === 0)
         ) && (
           <SectionSkeleton variant="shop" />
         )}
 
-        {isError && (
+        {browseError && (
           <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6 animate-[fadeIn_0.5s_ease-out]">
             <Icons.AlertCircle className="w-7 h-7 text-tea-error" strokeWidth={1.25} />
-            <h3 className="font-display text-ui-17 text-tea-text mt-4">Unable to load teas</h3>
+            <h3 className="font-display text-ui-17 text-tea-text mt-4">{showUnpublished ? 'Unable to load unpublished items' : 'Unable to load teas'}</h3>
             <p className="text-ui-12 text-tea-text-sec leading-relaxed mt-2 mb-6">
-              {error?.message || 'We couldn\'t reach the server. Please check your connection and try again.'}
+              {browseErrorMessage || 'We couldn\'t reach the server. Please check your connection and try again.'}
             </p>
-            {onRetry && (
+            {browseRetry && (
               <button
-                onClick={onRetry}
+                onClick={browseRetry}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors text-xs"
               >
                 Try again
@@ -499,7 +566,7 @@ export const Shop: React.FC<ShopProps> = ({
           </div>
         )}
 
-        {!isError && activeTab === 'collection' && (
+        {!browseError && browseTab === 'collection' && (
           <CollectionTab
             inventory={collectionInventory}
             onAddToCart={onAddToCart}
@@ -507,7 +574,7 @@ export const Shop: React.FC<ShopProps> = ({
           />
         )}
 
-        {thread && activeTab === 'tea' && (
+        {thread && browseTab === 'tea' && (
           <div className="mx-auto mb-4 flex w-full max-w-[1200px] items-center gap-3 px-4">
             <span className="font-sans text-ui-10 uppercase tracking-[0.2em] text-tea-text-dim">Following</span>
             <button
@@ -525,40 +592,42 @@ export const Shop: React.FC<ShopProps> = ({
           </div>
         )}
 
-        {!isError && !(isLoading && teaInventory.length === 0) && activeTab === 'tea' && (
+        {!browseError && !(browseLoading && browseTea.length === 0) && browseTab === 'tea' && (
           <TeaInventory
             inventory={threadedTea}
-            onAddToCart={onAddToCart}
+            onAddToCart={showUnpublished ? undefined : onAddToCart}
+            openPreview={openPreview}
             hideHeader
             showViewTabs={false}
-            showShopRecommendations
-            isAdmin={isAdmin}
+            showShopRecommendations={!showUnpublished}
+            isAdmin={!showUnpublished && isAdmin}
             adminProductMap={productMap}
             onAdminEdit={handleAdminEdit}
             modalLocation={modalLocation}
           />
         )}
 
-        {!isError && !(isLoading && teawareInventory.length === 0) && activeTab === 'teaware' && (
+        {!browseError && !(browseLoading && browseTeaware.length === 0) && browseTab === 'teaware' && (
           <TeawareCatalog
-            externalInventory={teawareInventory}
-            onAddToCart={onAddToCart}
+            externalInventory={browseTeaware}
+            onAddToCart={showUnpublished ? undefined : onAddToCart}
+            openPreview={openPreview}
             hideHeader
-            isAdmin={isAdmin}
+            isAdmin={!showUnpublished && isAdmin}
             adminProductMap={productMap}
             onAdminEdit={handleAdminEdit}
             modalLocation={modalLocation}
           />
         )}
 
-        {!isError && activeTab === 'sets' && renderSets()}
+        {!browseError && browseTab === 'sets' && renderSets()}
 
         {/* Recently Viewed was two strips, one here and one inside the tea
             list, both rendering at once on the tea tab. Both are gone: with no
             photography the tiles were placeholder glyphs in a row of empty
             boxes, which is the last thing a visitor saw on the shop floor.
             Worth restoring when the products carry images. */}
-      </div>}
+      </div>
 
       {/* Cart access is now handled by the global CartIndicator in App.tsx */}
 
@@ -585,7 +654,11 @@ export const Shop: React.FC<ShopProps> = ({
             <ProductEditPanel
               product={editingProduct}
               rates={rates}
-              onClose={() => { setEditingProduct(null); refetchProducts(); }}
+              onClose={() => {
+                setEditing(null);
+                refetchProducts();
+                if (showUnpublished) void unpublishedStock.refetch();
+              }}
               onSaveField={async (id, field, value) => {
                 // Persist FIRST. The panel treats a supplied onUpdate as the
                 // whole save path and does not fall back to its own writer, so
@@ -594,7 +667,7 @@ export const Shop: React.FC<ShopProps> = ({
                 const payload = buildProductUpdatePayload(field, value);
                 if (payload) await api.products.updateByDomain(id, payload);
                 // Then reflect it, so the field does not snap back on re-render.
-                setEditingProduct(prev => (prev && prev.id === id ? { ...prev, [field]: value } : prev));
+                setEditing(prev => prev?.product.id === id ? { ...prev, product: { ...prev.product, [field]: value } } : prev);
               }}
             />
           </Suspense>
