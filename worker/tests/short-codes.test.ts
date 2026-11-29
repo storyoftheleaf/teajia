@@ -132,4 +132,48 @@ describe('short codes', () => {
     expect(code('b')).toBe('V4');
     db.close();
   });
+
+  it('numbers objects apart from teas, as V1O1, and finds them by that code', async () => {
+    const { db, run, get } = setup();
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('tb','Taobao',?,'["vendor"]')`, ACCOUNT);
+    const add = (id: string, category: string) => run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id,category) VALUES (?,?,?,?, 'tb', ?)`, id, 'adrian', ACCOUNT, `Piece ${id}`, category);
+    add('t1', 'tea'); add('o1', 'teaware'); add('t2', 'tea'); add('o2', 'teaware');
+    const number = (id: string) => get('SELECT vendor_tea_number AS n FROM tea_compass_entries WHERE id = ?', id)?.n;
+    expect(['t1', 't2', 'o1', 'o2'].map(number)).toEqual([1, 2, 1, 2]);
+    // A tea marked as an object takes the next object number, and back again the next tea number.
+    run(`UPDATE tea_compass_entries SET category = 'teaware' WHERE id = 't2'`);
+    expect(number('t2')).toBe(3);
+    run(`UPDATE tea_compass_entries SET category = 'tea' WHERE id = 't2'`);
+    expect(number('t2')).toBe(3);
+    run(`UPDATE tea_compass_entries SET name = 'renamed' WHERE id = 'o1'`);
+    expect(number('o1')).toBe(1);
+
+    const find = (query: string) => curateIntakeTools.handlers.curate_find({ DB: db } as any, auth, { query }) as Promise<R>;
+    const object = await find('V1O2');
+    expect(object.teas.map((t: R) => [t.id, t.code])).toEqual([['o2', 'V1O2']]);
+    const tea = await find('V1T1');
+    expect(tea.teas.map((t: R) => [t.id, t.code])).toEqual([['t1', 'V1T1']]);
+    db.close();
+  });
+
+  it('0167 gives objects already numbered as teas their own numbers, once', () => {
+    const { db, run, get } = setup();
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('tb','Taobao',?,'["vendor"]')`, ACCOUNT);
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id,category,created_at) VALUES ('o1','adrian',?,'Pot','tb','teaware','2026-01-01')`, ACCOUNT);
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id,category,created_at) VALUES ('o2','adrian',?,'Cup','tb','teaware','2026-02-01')`, ACCOUNT);
+    // As before 0167: objects held tea numbers and there was no object counter.
+    run(`UPDATE tea_compass_entries SET vendor_tea_number = 7 WHERE id = 'o1'`);
+    run(`UPDATE tea_compass_entries SET vendor_tea_number = 9 WHERE id = 'o2'`);
+    run(`DELETE FROM curate_code_counters WHERE scope LIKE 'object:%'`);
+    const sql = readFileSync(new URL('../migrations/0167_objects_numbered_apart.sql', import.meta.url), 'utf8');
+    const number = (id: string) => get('SELECT vendor_tea_number AS n FROM tea_compass_entries WHERE id = ?', id)?.n;
+    db.sqlite.exec(sql);
+    expect([number('o1'), number('o2')]).toEqual([1, 2]);
+    run(`UPDATE tea_compass_entries SET vendor_tea_number = 2 WHERE id = 'o1'`);
+    db.sqlite.exec(sql);
+    expect([number('o1'), number('o2')]).toEqual([2, 2]);
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id,category) VALUES ('o3','adrian',?,'Tray','tb','teaware')`, ACCOUNT);
+    expect(number('o3')).toBe(3);
+    db.close();
+  });
 });

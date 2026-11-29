@@ -4298,19 +4298,20 @@ SELECT account_id, CAST(substr(TRIM(vendor_code), 2) AS INTEGER) AS n
   FROM curate_vendor_profiles
  WHERE UPPER(TRIM(vendor_code)) GLOB 'V[1-9]*' AND substr(TRIM(vendor_code), 2) NOT GLOB '*[^0-9]*';
 
--- A new tea with a vendor takes the next number for that vendor, and its
+-- A new tea with a vendor takes the next number for that vendor (objects
+-- count on their own, migration 0167), and its
 -- vendor gets the lowest free V code if it has none.
 CREATE TRIGGER short_code_tea_insert AFTER INSERT ON tea_compass_entries
 WHEN NEW.vendor_tea_number IS NULL AND NEW.account_id IS NOT NULL
  AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) IS NOT NULL
 BEGIN
   INSERT INTO curate_code_counters (account_id, scope, last_number)
-  VALUES (NEW.account_id, 'tea:' || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), 1)
+  VALUES (NEW.account_id, (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), 1)
   ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   UPDATE tea_compass_entries SET vendor_tea_number = (
     SELECT last_number FROM curate_code_counters
      WHERE account_id = NEW.account_id
-       AND scope = 'tea:' || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
+       AND scope = (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
    WHERE id = NEW.id;
   INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
   SELECT COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), NEW.account_id,
@@ -4332,12 +4333,12 @@ WHEN NEW.account_id IS NOT NULL
  AND NEW.vendor_tea_number IS OLD.vendor_tea_number
 BEGIN
   INSERT INTO curate_code_counters (account_id, scope, last_number)
-  VALUES (NEW.account_id, 'tea:' || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), 1)
+  VALUES (NEW.account_id, (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), 1)
   ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   UPDATE tea_compass_entries SET vendor_tea_number = (
     SELECT last_number FROM curate_code_counters
      WHERE account_id = NEW.account_id
-       AND scope = 'tea:' || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
+       AND scope = (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
    WHERE id = NEW.id;
   INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
   SELECT COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), NEW.account_id,
@@ -4347,6 +4348,28 @@ BEGIN
                AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1)))
    WHERE NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c
                       WHERE c.vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')));
+END;
+
+-- A piece moved between tea and teaware takes the next number on its new
+-- side (Adrian, 2026-11-29: objects count apart from teas), unless the same
+-- write set the number itself (an undo), and not in the same write that moved
+-- its vendor (that trigger already numbered it on the right side).
+CREATE TRIGGER short_code_tea_category_change AFTER UPDATE OF category ON tea_compass_entries
+WHEN NEW.account_id IS NOT NULL
+ AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) IS NOT NULL
+ AND (COALESCE(NEW.category, 'tea') = 'teaware') IS NOT (COALESCE(OLD.category, 'tea') = 'teaware')
+ AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, ''))
+     IS COALESCE(NULLIF(OLD.linked_customer_id, ''), NULLIF(OLD.vendor_id, ''))
+ AND NEW.vendor_tea_number IS OLD.vendor_tea_number
+BEGIN
+  INSERT INTO curate_code_counters (account_id, scope, last_number)
+  VALUES (NEW.account_id, (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), 1)
+  ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
+  UPDATE tea_compass_entries SET vendor_tea_number = (
+    SELECT last_number FROM curate_code_counters
+     WHERE account_id = NEW.account_id
+       AND scope = (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
+   WHERE id = NEW.id;
 END;
 
 -- A new vendor contact, or a contact newly tagged vendor, gets the lowest free V code.

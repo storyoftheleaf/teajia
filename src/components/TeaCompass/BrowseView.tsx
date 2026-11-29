@@ -322,8 +322,8 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
     // "V1T12" finds that one tea, "V1" all of that vendor's teas.
     const code = parseShortCode(searchQuery);
     if (code) {
-      const coded = entries.filter(entry => matchesShortCode(code, entryVendorCode(entry), entry.vendorTeaNumber)
-        || matchesShortCode(code, supplierShortCodes.get(entry.linkedCustomerId || entry.vendorId || ''), entry.vendorTeaNumber));
+      const coded = entries.filter(entry => matchesShortCode(code, entryVendorCode(entry), entry.vendorTeaNumber, entry.category)
+        || matchesShortCode(code, supplierShortCodes.get(entry.linkedCustomerId || entry.vendorId || ''), entry.vendorTeaNumber, entry.category));
       if (coded.length) return new Set(coded.map(entry => entry.id));
     }
     const query = searchQuery.trim().toLowerCase();
@@ -406,7 +406,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
                 purchaseState={purchases.stateFor({ entryId: entry.id, productId: entry.draftProductId, chosen: entry.decision === 'selected' })}
                 isSelected={selectedEntryId === entry.id}
                 onAcquire={onAcquireEntry}
-                shortCode={teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber)}
+                shortCode={teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber, entry.category)}
               />
             </motion.div>
           );
@@ -443,7 +443,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
         waitingOthers={waitingOthers} intake={waitingIntake} sortEntries={sortEntries} onOpenTodoTea={onOpenDetail ?? onSelectEntry ?? onEditEntry}
         contextFor={entry => {
           const stockProductId = sharedStockRecordId(entry, inventoryProducts);
-          return { supplier: entry.vendorName, shortCode: teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber),
+          return { supplier: entry.vendorName, shortCode: teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber, entry.category),
             stockProductId, stockCost: stockProductId ? waitingProducts.find(product => product.id === stockProductId)?.costAmount ?? null : undefined };
         }}
         handlers={{ onOpen: entry => (onOpenDetail ?? onSelectEntry ?? onEditEntry)(entry.id), onTaste: setActiveTastingId }} />;
