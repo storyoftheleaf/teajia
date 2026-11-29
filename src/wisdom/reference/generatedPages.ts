@@ -2043,6 +2043,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "pre-qingming",
+      "slug": "pre-qingming",
+      "kind": "leaf_grade",
+      "label": "Pre-Qingming",
+      "nativeName": "明前",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Pre-Qingming means",
+          "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-valued",
+          "label": "Why the trade values it",
+          "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
+          "sourceIds": []
+        },
+        {
+          "key": "where-used",
+          "label": "Where the word belongs",
+          "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-puer",
+          "label": "On pu’er and ripe pu’er",
+          "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
+          "sourceIds": []
+        },
+        {
+          "key": "grade-and-quality",
+          "label": "What it does and does not tell you",
+          "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "puer",
       "slug": "puer",
       "kind": "tea_family",
@@ -2630,6 +2670,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "common-impressions",
           "label": "What people often notice",
           "text": "Because of the pectin, tea heads give many infusions and a thick, smooth, sweet cup with little bitterness. Sellers name date and woody notes. They are brewed with a rinse first, and they often do not open fully.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "tender-bud",
+      "slug": "tender-bud",
+      "kind": "leaf_grade",
+      "label": "Tender bud",
+      "nativeName": "嫩芽",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What tender bud means",
+          "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-bud-is-valued",
+          "label": "Why the trade values bud",
+          "text": "Young shoots hold more of the free amino acids that taste soft and sweet, and less of the harsh astringency that older leaf carries, so bud-heavy tea tends to drink sweeter and smoother. It also carries a fine coat of white or golden down, which shows in the dry leaf. The down is for looks and for the name; it is not what makes the cup sweet. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-pu-er",
+          "label": "What it means on pu'er",
+          "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
+          "sourceIds": []
+        },
+        {
+          "key": "what-it-tells-you",
+          "label": "What the word does and does not tell you",
+          "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
+          "sourceIds": []
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
           "sourceIds": []
         }
       ]

@@ -199,14 +199,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "before Qingming"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time, the first days of the tea year. In the trade the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
+    "rev": 1,
+    "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
+    "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time, the first days of the tea year. In the trade the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
+        "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every specific in the section is common tea-trade knowledge and appears in the research note's agreed list: ming qian means picked before Qingming, around 4 or 5 April (point 1); yu qian is the next picking, to about 20 April (point 2); and the word belongs to Yangtze valley green tea (point 6). It invents nothing, keeps the picking time apart from type and place, uses no em dashes, and reads clearly without being thinned.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "pre-qingming:grade-and-quality",
@@ -226,14 +235,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "before Qingming"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. Because the date cannot be tasted or tested, it rests on the seller’s word.",
+    "rev": 1,
+    "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
+    "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. Because the date cannot be tasted or tested, it rests on the seller’s word.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
+        "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim matches the research note's commonly agreed list: names a picking time only (point 1), later leaf is held by some to be stronger and to stand more steeps, and the price comes largely from low volume (point 5). It keeps time apart from place, type and quality as rule 4 requires, and it follows the house voice with no em dashes, no hype and no tasting notes.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "pre-qingming:on-puer",
@@ -253,14 +271,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "before Qingming"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and many old trees on high ground do not bud until around or after Qingming. Some say the earliest leaf makes a thinner cup than the main spring picking. No source we read describes a standard for Pre-Qingming on ripe pu’er or says why early leaf would matter to a tea made by wet piling. On a ripe tea it is a seller’s word, and a buyer cannot check it from the cup.",
+    "rev": 1,
+    "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
+    "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and many old trees on high ground do not bud until around or after Qingming. Some say the earliest leaf makes a thinner cup than the main spring picking. No source we read describes a standard for Pre-Qingming on ripe pu’er or says why early leaf would matter to a tea made by wet piling. On a ripe tea it is a seller’s word, and a buyer cannot check it from the cup.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
+        "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim is backed by the research note: points 6 and 7 cover the word being borrowed from Jiangnan green tea and the first, main and late spring division with late budding on high old trees. The ripe sentence claims no more than the note, which found no standard and no source for pre-Qingming leaf in ripe pu'er. The text keeps grade, type and place apart and follows the page rules and house voice.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "pre-qingming:where-used",
@@ -280,14 +307,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "before Qingming"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: southern Chinese tea regions warm earlier, so the date means less there.",
+    "rev": 1,
+    "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
+    "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: southern Chinese tea regions warm earlier, so the date means less there.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
+        "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim, that the word is a green tea word from the Yangtze valley tied to Longjing and Biluochun, borrowed elsewhere, and that the warmer south-west including Yunnan does not use it the same way, matches point 6 of the research note's agreed list and is common trade knowledge; it follows the page rules and house voice, uses no em-dashes and keeps the grade word apart from the places and teas.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "pre-qingming:why-valued",
@@ -307,14 +343,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "before Qingming"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. Sellers and drinkers describe it as fresh and sweet with little bitterness, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
+    "rev": 1,
+    "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
+    "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. Sellers and drinkers describe it as fresh and sweet with little bitterness, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
+        "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim (slow growth after winter, a pick window of days to a couple of weeks, mostly buds or a bud and one leaf, fresher and less bitter, a price above later leaf for both the cup and the scarcity) matches points 3, 4 and 5 of the research note's commonly agreed list and is well-known in the tea trade; it ties the claims to green teas like Longjing and Biluochun instead of tea in general, which keeps the grade apart from types such as pu'er where the word is borrowed; and it says why people care in plain, unhyped words with no em-dashes.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "puer:history",
@@ -890,81 +935,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-24",
         "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "red:whole-and-broken",
-    "pageId": "red",
-    "sectionKey": "whole-and-broken",
-    "label": "Whole leaf and broken leaf",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red"
-    },
-    "terms": [
-      {
-        "original": "工夫红茶",
-        "pinyin": "gōng fu hóng chá",
-        "gloss": "gongfu red tea"
-      },
-      {
-        "original": "红碎茶",
-        "pinyin": "hóng suì chá",
-        "gloss": "broken red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Red tea is made in two families. Whole-leaf strip tea, called gongfu in Chinese and orthodox in English, is rolled with care and is the choice for slow, attentive brewing. Broken-leaf tea, cut or crushed, gives its colour and strength fast, which is why it fills tea bags and suits milk tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "Red tea is made in two families. Whole-leaf strip tea, called gongfu in Chinese and orthodox in English, is rolled with care and is the choice for slow, attentive brewing. Broken-leaf tea, cut or crushed, gives its colour and strength fast, which is why it fills tea bags and suits milk tea.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "san-he-liu-bao:aging-warehouse",
-    "pageId": "san-he-liu-bao",
-    "sectionKey": "aging-warehouse",
-    "label": "A warehouse built for aging",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "san-he-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wuzhou Tea Factory’s aging warehouse as reported in 2019.",
-    "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
-    "sourceIds": [
-      "cns-wuzhou-aging-warehouse"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wuzhou Tea Factory’s aging warehouse as reported in 2019.",
-        "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
-        "approvedAt": "2026-11-23",
-        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
-        "evidenceIds": [
-          "EVIDENCE-AC2A67D3B1B5B15ED4E41970"
-        ]
       }
     ],
     "pageVisibility": "public"

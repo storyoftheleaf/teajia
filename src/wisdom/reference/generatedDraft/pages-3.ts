@@ -183,7 +183,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "pre-qingming",
     "kind": "leaf_grade",
     "label": "Pre-Qingming",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "明前",
     "sourceIds": [],
     "sections": [
@@ -778,7 +778,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "tender-bud",
     "kind": "leaf_grade",
     "label": "Tender bud",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "嫩芽",
     "sourceIds": [],
     "sections": [

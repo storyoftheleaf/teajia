@@ -758,7 +758,11 @@ export const PART: readonly DraftClaim[] = [
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
-    "appliesWhen": {},
+    "appliesWhen": {
+      "origin_includes": [
+        "menghai"
+      ]
+    },
     "terms": [
       {
         "original": "勐海",

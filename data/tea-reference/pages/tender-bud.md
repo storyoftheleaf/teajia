@@ -5,7 +5,7 @@ kind: leaf_grade
 label: Tender bud
 native_name: 嫩芽
 parent: none
-visibility: draft
+visibility: public
 ---
 
 ## What tender bud means {#definition}
@@ -18,7 +18,7 @@ Young shoots hold more of the free amino acids that taste soft and sweet, and le
 
 ## What it means on pu'er {#on-pu-er}
 
-On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting. A name that joins them, such as Pre-Qingming Tender-Bud Palace Tea, is a description from the seller, not a grade you can check.
+On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.
 
 ## What the word does and does not tell you {#what-it-tells-you}
 
