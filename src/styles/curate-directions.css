@@ -321,15 +321,12 @@ html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-supplier-g
 html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-supplier-name { font-family: var(--font-display); font-size: var(--fs-ui-20); font-weight: 500; line-height: var(--lh-tight); letter-spacing: 0; text-transform: none; color: var(--tea-text); }
 html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-supplier-header { padding: var(--space-8) 0 var(--space-2); }
 html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-supplier-group:first-of-type .library-supplier-header { padding-top: var(--space-3); }
-html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-waiting-cards { display: block; margin-inline: calc(var(--cd-gutter) * -1); border-top: var(--border-w) solid var(--tea-keyline); }
-html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-waiting-cards > :is(.library-waiting-more, .library-tea-card:not(.library-guided-card)) { width: auto; margin-inline: var(--cd-gutter); }
-html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-waiting-cards > .library-waiting-more { border-top: 0; }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-waiting-cards { display: grid; gap: var(--space-3); margin: 0; padding-top: var(--space-1); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting :is(.library-waiting-more, [data-testid='library-waiting-add-todo']) { border-top: 0; }
 html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-guided-card { padding-top: 0; }
 html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .tea-card-guide { padding-inline: var(--cd-gutter); font-family: var(--font-sans); }
 html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-guided-card .library-card-title-row { margin-top: calc(var(--space-2) * -1); }
 /* Rows that are not teas: the face at the left, the one action in gold at the right. */
-html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-tea-card:not(.library-guided-card):has(.library-waiting-face) { padding-inline-start: calc(var(--space-12) + var(--space-2)); min-height: calc(var(--space-12) + var(--space-3)); }
-html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-waiting-face { position: absolute; inset-inline-start: 0; top: 50%; transform: translateY(-50%); }
 html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-tea-card:not(.library-guided-card) .tea-card-action-row :is(button:not(.btn-quiet), a) { color: var(--tea-gold-lt); }
 
 /* Draft 2, what is next: every group is one line to tap; the open one reads as the checklist does. */
@@ -550,3 +547,20 @@ html[data-curate-dir] .tea-panel-one-page .tea-panel-section [aria-label='Scan l
 html[data-curate-dir] .tea-panel-one-page .tea-panel-section [data-testid='curate-photo-slot'] { box-sizing: border-box; border-radius: var(--radius-control); background: transparent; }
 html[data-curate-dir] .tea-panel-one-page .tea-panel-section [data-testid='curate-photo-slot'] > button { block-size: 100%; font-size: var(--fs-ui-13); }
 html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button > span[aria-hidden='true'] { display: none; }
+
+/* Each thing its own object (Adrian, 2026-11-29: "I can't tell where one
+   ends and the next one begins"). In B's Library and in Waiting a tea is one
+   card on its own ground: a hairline, the site's small corner, a gap before
+   the next. No shadow, and no frame around a group. */
+html[data-curate-dir='B'] .library-workspace .library-card-grid { gap: var(--space-3); padding: var(--space-3) var(--cd-gutter); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-card-grid { padding: 0; }
+html[data-curate-dir='B'] .library-workspace .library-tea-card[data-testid^='library-entry-'] { --cd-gutter: var(--space-3); padding: var(--space-1) 0 0; overflow: hidden; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); box-shadow: none; }
+html[data-curate-dir='B'] .library-workspace .library-tea-card.library-guided-card[data-testid^='library-entry-'] { padding-top: 0; }
+/* What is not a tea: the same small card, the face inside it at the left. */
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-supplier-content:not(.library-waiting-cards) { display: grid; gap: var(--space-2); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-tea-card:not(.library-guided-card) { min-height: calc(var(--space-12) + var(--space-4)); padding: var(--space-1) var(--space-3); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-tea-card:not(.library-guided-card):has(.library-waiting-face) { padding-inline-start: calc(var(--space-12) + var(--space-4)); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-waiting-face { position: absolute; inset-inline-start: var(--space-3); top: 50%; transform: translateY(-50%); }
+/* Photo, cup and mic: one row of tools, each a full tap wide (Adrian, 2026-11-29). */
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-quick-actions > button { flex: none; width: var(--tap-min); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-workbar { padding-inline: var(--space-1); }

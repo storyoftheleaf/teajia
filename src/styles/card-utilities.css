@@ -5642,7 +5642,7 @@ body.cart-panel-open .commerce-dock {
 .library-tea-card .library-card-name > button, .library-more-action { min-height:40px; }
 .library-tea-card .library-card-subrow { min-height:32px; }
 .library-tea-card .library-given-name > button, .library-tea-card .library-card-year > button { height:32px; min-height:32px; }
-.library-workbar { display:grid; grid-template-columns:76px minmax(0,1fr); align-items:center; }
+.library-workbar { display:grid; grid-template-columns:minmax(76px,auto) minmax(0,1fr); align-items:center; }
 .library-quick-actions { display:flex; align-items:center; }
 .library-quick-actions > button { width:38px; min-height:var(--tap-min); display:flex; align-items:center; justify-content:center; color:var(--tea-text-sec); background:transparent; border:0; padding:0; }
 .library-quick-actions .library-tea-primary.is-tasted { color:var(--library-accent); }

@@ -140,6 +140,10 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   const sampleReadyCup = pairOn && entry.sampleState === 'received' && !tasted;
   const description = [entry.originRegion || entry.originCountry, entry.type || (entry.category === 'teaware' ? 'Teaware' : null)].filter(Boolean).join(' · ');
 
+  const code = shortCode && <span className={`library-card-code text-ui-10 text-tea-text-sec tabular-nums${redesign ? ' library-card-code-stacked' : ''}`} data-testid="library-card-code" title="Short code: say or type it to find this tea" aria-label={shortCode}>{redesign ? (shortCode.match(/^(V\d+)(T\d+)$/)?.slice(1) ?? [shortCode]).map(part => <span key={part} aria-hidden="true">{part}</span>) : shortCode}</span>;
+  // New Curate (Adrian, 2026-11-29): the code stacked V1 over T7 in the card's top right corner, and the mic with the photo and the cup, one row of tools.
+  const mic = !readOnly && <Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Talk about ${title}`} title="Record a note about this tea" onClick={() => { requestRecordOnOpen(entry.id); openDetail(); }}><Mic size={16} /></Button>;
+
   return (
     <>
       <TeaCard
@@ -148,12 +152,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         guide={guide && <TeaCardGuide {...guide} />}
         teaType={entry.type}
         title={<LibraryInlineValue multiline className={`${TYPOGRAPHY_CLASSES.h3} library-card-name text-tea-text`} value={identity.name} display={title} label={`Edit tea name: ${title}`} readOnly={readOnly} onSave={saveField('name')} />}
-        trailing={(() => {
-          const code = shortCode && <span className={`library-card-code text-ui-10 text-tea-text-sec tabular-nums${redesign ? ' library-card-code-stacked' : ''}`} data-testid="library-card-code" title="Short code: say or type it to find this tea" aria-label={shortCode}>{redesign ? (shortCode.match(/^(V\d+)(T\d+)$/)?.slice(1) ?? [shortCode]).map(part => <span key={part} aria-hidden="true">{part}</span>) : shortCode}</span>;
-          const mic = !readOnly && <Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Talk about ${title}`} title="Record a note about this tea" onClick={() => { requestRecordOnOpen(entry.id); openDetail(); }}><Mic size={16} /></Button>;
-          // New Curate (Adrian, 2026-11-29): mic beside the edge, code stacked V1 over T7 at the far right.
-          return redesign ? <>{mic}{code}</> : <>{code}{mic}</>;
-        })()}
+        trailing={redesign ? code : <>{code}{mic}</>}
         meta={<>
           <LibraryGivenName entry={entry} readOnly={readOnly} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />
           {entry.category !== 'teaware' && (readOnly ? <span className="library-card-type">{entry.type || 'Type not set'}</span> : <Button variant="plain" type="button" className="tap-target library-card-type" aria-label={`Choose tea type for ${title}`} aria-haspopup="dialog" onClick={() => { setTypeError(''); setTypeOpen(true); }}>{entry.type || 'Choose type'}</Button>)}
@@ -175,6 +174,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
               ) : <Camera size={17} />}
             </button>
           {entry.category !== 'teaware' && <Button variant="plain" type="button" onClick={() => onOpenTasting ? onOpenTasting(entry.id) : readOnly ? openDetail() : setTastingOpen(true)} className={`tap-target library-tea-primary text-ui-12 ${tasted ? 'is-tasted' : ''}${sampleReadyCup ? ' is-sample-ready' : ''}`} aria-label={sampleReadyCup ? `Taste ${title}, sample ready` : `Taste ${title}`} title={sampleReadyCup ? 'Sample ready' : readOnly && !onOpenTasting ? 'View tasting status (read-only)' : tasted ? 'Edit tasting' : 'Begin tasting'}><TeaCup size={19} strokeWidth={1.5} aria-hidden="true" /><span className="sr-only">Taste</span></Button>}
+          {redesign && mic}
           </div>
         }
         metricsLabel={`Prices in ${amounts.currency}`}
