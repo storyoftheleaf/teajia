@@ -744,9 +744,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -772,9 +778,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -806,9 +818,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -843,9 +861,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -877,9 +901,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -916,9 +946,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -950,9 +986,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -1016,9 +1058,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -1055,9 +1103,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -1407,9 +1461,13 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1435,9 +1493,13 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1472,9 +1534,13 @@
       "axis": "sensory_observation",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1500,9 +1566,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1534,9 +1604,13 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1562,9 +1636,13 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1596,9 +1674,13 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1630,9 +1712,13 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -2822,9 +2908,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Red",
+        "name_any": [
+          "lapsang",
+          "zhengshan",
+          "souchong",
+          "xiaozhong"
         ]
       },
       "attribution": null,
@@ -2866,9 +2958,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Red",
+        "name_any": [
+          "lapsang",
+          "zhengshan",
+          "souchong",
+          "xiaozhong"
         ]
       },
       "attribution": null,
@@ -3094,9 +3192,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3122,9 +3224,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3166,9 +3272,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3203,9 +3313,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3231,9 +3345,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3280,9 +3398,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3314,9 +3436,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3342,9 +3468,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3370,9 +3500,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3398,9 +3532,14 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3426,9 +3565,14 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3454,9 +3598,14 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3482,9 +3631,14 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3519,9 +3673,14 @@
       "axis": "sensory_observation",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3558,9 +3717,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3592,9 +3756,14 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3620,9 +3789,14 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3654,9 +3828,14 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3688,9 +3867,14 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3725,9 +3909,14 @@
       "axis": "sensory_observation",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3759,9 +3948,14 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -6546,9 +6740,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6580,9 +6779,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6617,9 +6821,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6645,9 +6854,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6689,9 +6903,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6728,9 +6947,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6762,9 +6986,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6790,9 +7019,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6829,9 +7063,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6894,9 +7133,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -7426,9 +7670,17 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian"
         ]
       },
       "attribution": null,
@@ -7460,9 +7712,17 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian"
         ]
       },
       "attribution": null,
@@ -7497,9 +7757,17 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian"
         ]
       },
       "attribution": null,
@@ -7569,9 +7837,17 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian"
         ]
       },
       "attribution": null,
@@ -7603,9 +7879,17 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian"
         ]
       },
       "attribution": null,
@@ -7647,9 +7931,17 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian"
         ]
       },
       "attribution": null,
@@ -7675,9 +7967,17 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian"
         ]
       },
       "attribution": null,
@@ -7746,9 +8046,17 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian"
         ]
       },
       "attribution": null,
@@ -7774,9 +8082,17 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian"
         ]
       },
       "attribution": null,
@@ -7818,9 +8134,17 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian"
         ]
       },
       "attribution": null,
@@ -14572,7 +14896,6 @@
       "listing_eligible": false,
       "applies_when": {
         "name_any": [
-          "wuzhou",
           "sanhe",
           "cranes"
         ],
@@ -14615,7 +14938,6 @@
       "listing_eligible": false,
       "applies_when": {
         "name_any": [
-          "wuzhou",
           "sanhe",
           "cranes"
         ],
@@ -14647,7 +14969,6 @@
       "listing_eligible": false,
       "applies_when": {
         "name_any": [
-          "wuzhou",
           "sanhe",
           "cranes"
         ],

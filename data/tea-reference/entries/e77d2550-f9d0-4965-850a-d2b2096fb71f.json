@@ -1,6 +1,6 @@
 {
-  "status": "approved",
-  "composedAt": "2026-11-27T03:58:33.182Z",
+  "status": "draft",
+  "composedAt": "2026-11-29T14:41:51.375Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -20,21 +20,21 @@
     "paragraphs": [
       {
         "layer": "place",
-        "text": "Zhuangyuan Hong (状元红) is an oolong from the [Wuyi Mountains](wuyi-mountains:where-it-is), the range along the border of northern Fujian and Jiangxi, listed as a UNESCO World Heritage site in 1999. The bushes here grow on ledges and between rocks in the ravines, in thin soil that drains fast and under mist that settles on the slopes, and that ground is the reason the trade ties this tea so closely to the rock. [Oolong is traced to this area](fujian:history), and its making is said to have spread from here to Anxi, Guangdong and then Taiwan."
+        "text": "Zhuangyuan Hong (状元红) is an oolong from the [Wuyi Mountains](wuyi-mountains:where-it-is), the protected range along the border of northern Fujian and Jiangxi. The hills there are [steep, wet and misty](wuyi-mountains:nature), and the bushes grow in thin, stony soil in the ravines and between the rocks. Water drains away fast in that ground, so the plants grow slowly. Our record names the range but no zone within it. The trade sorts Wuyi tea by how close it grew to the [true rock core](wuyi-mountains:zones), so this label alone doesn't tell you which part of the mountain the leaf came from."
       },
       {
         "layer": "type",
-        "text": "Like all [Wuyi rock tea](yancha:definition), it is [partly oxidised](oolong:definition): withered in the sun, cooled indoors, shaken and rested, fixed in a hot pan or drum, then twisted into long strips rather than rolled into balls. What sets it apart is the [charcoal roast](yancha:making), given in several rounds with rests of weeks or months between them, which dries the leaf so it keeps. After roasting the tea is rested again before it is drunk, and [the heavier the roast](yancha:roast-levels), the longer that rest."
+        "text": "As an [oolong](oolong:definition), it is partly oxidised, which puts it between green tea and red tea. The maker [tosses the leaf in rounds](oolong:making) with rests in between. Each round bruises the edges of the leaf, and during the rests the change spreads slowly inward. High heat then stops it at the level the maker wants, and the leaf is rolled and dried. North Fujian, where Wuyi lies, is home to the [strip-rolled family](oolong:families) of oolong, which is usually taken further in oxidation and roast than the other three families."
       }
     ],
     "brewing": {
       "layer": "brewing",
-      "text": "Rock tea wants plenty of leaf and water at a full boil, 95 to 100°C; a light roast can take 90 to 95°C. Use about 5 to 8 grams to 100 ml, filling a third of the gaiwan or more; a white porcelain gaiwan shows the tea honestly, and a clay pot holds the heat. Rinse once, pouring it off within a few seconds. Keep the first three steeps under about 20 seconds, then add 10 seconds or so each round. Good rock tea gives seven infusions or more. If the leaf is broken or the cup bitter, use less leaf and pour sooner. An aged rock tea takes the same full boil, in a clay pot that holds the heat."
+      "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat."
     },
     "notice": {
       "layer": "notice",
-      "styleName": "Wuyi rock tea",
-      "text": "Roast and stone fruit, a mineral, rocky texture and a long, sweet, mouth-watering finish. Light roast is bright and floral, medium roast fruity and rounded, full roast charcoal, wood and roasted nuts. Da Hong Pao is often floral, Rougui spicy with cinnamon, young Shui Xian sweet and smooth, and old-bush Shui Xian woody and mossy."
+      "styleName": "oolong",
+      "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character."
     },
     "missing": [
       "The year it was made: unlocks the age paragraph",
@@ -48,11 +48,11 @@
       "rev": 1
     },
     {
-      "claimId": "fujian:history",
+      "claimId": "wuyi-mountains:nature",
       "rev": 1
     },
     {
-      "claimId": "yancha:definition",
+      "claimId": "wuyi-mountains:zones",
       "rev": 1
     },
     {
@@ -60,23 +60,22 @@
       "rev": 1
     },
     {
-      "claimId": "yancha:making",
+      "claimId": "oolong:making",
       "rev": 1
     },
     {
-      "claimId": "yancha:roast-levels",
+      "claimId": "oolong:families",
       "rev": 1
     },
     {
-      "claimId": "yancha:brewing",
+      "claimId": "oolong:brewing",
       "rev": 2
     },
     {
-      "claimId": "yancha:common-impressions",
+      "claimId": "oolong:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:13.521Z"
+  "unsupported": []
 }

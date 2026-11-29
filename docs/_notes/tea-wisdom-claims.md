@@ -135,6 +135,8 @@ On a listing they appear only in the last block, labelled "Style reference", wit
 - `name_any` means at least one value is in `nameTokens`, for a tea sold under two names (Lapsang Souchong, Zhengshan Xiaozhong). It is also valid only together with `origin_includes`.
 - `process_in_name` means at least one value is in `nameTokens`, for a way of making the tea that sellers put in its name (GABA). It names a process, never a place, so it needs `type` and is never combined with `origin_includes`. Added with Adrian's go-ahead, 2026-11-25.
 
+**A place never names a style (Adrian, 2026-11-29).** A region makes more than one kind of tea, so a style page (Dian Hong, Tieguanyin, rock tea, Lapsang, Dancong, Liu Bao, Liu An) never applies from type and place alone: its `applies_when` also needs a `name_any` word the tea is actually sold under. Without one, the tea gets its type page (Red, Oolong, Dark) and its place pages, which describe what is known. Adrian: "The trap is you assume that certain areas only produce one type of tea." Only a category whose name is its place by definition (Anhua dark, Sichuan dark, Taiwan oolong, Fujian white, Yunnan white) may match on type and place, and it is listed in `PLACE_NAMED_STYLES` in `src/wisdom/reference/listingPassages.test.ts`, which fails on any other.
+
 The three pilot cases:
 
 | Case | Claim | applies_when |

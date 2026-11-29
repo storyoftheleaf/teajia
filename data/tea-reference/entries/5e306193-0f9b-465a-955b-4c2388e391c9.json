@@ -1,6 +1,6 @@
 {
-  "status": "approved",
-  "composedAt": "2026-11-25T15:41:07.055Z",
+  "status": "draft",
+  "composedAt": "2026-11-29T14:39:14.598Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": null,
     "origin": "Yunnan, China",
     "stockGrams": 0,
-    "pricePerGramUsd": 1.84,
+    "pricePerGramUsd": null,
     "tags": [
       "honey",
       "dried apricot",
@@ -25,22 +25,22 @@
     "productId": "5e306193-0f9b-465a-955b-4c2388e391c9",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A loose [red tea](red:definition) from Yunnan, finished in the sun. Its last drying was done in sunlight rather than over heat, which makes it a [sun-dried red](dian-hong:old-tree-and-sun-dried). That is a choice of process, not a separate kind of tea."
+        "layer": "grade",
+        "text": "The 古树 in this tea's Chinese name is [gushu](gushu:definition), which means old tree. It tells you the leaf was picked from old tea trees rather than from [plantation bushes](gushu:age-and-plantation), the low, clipped rows planted on terraces from about the 1970s for yield and easy picking. The line most often drawn is a hundred years, and some drinkers hold out for three hundred, so nobody has settled exactly where old begins. A tree's age is usually told by the villagers or guessed from its trunk, which makes the word [the seller's description](gushu:selling-word) rather than a proven fact. It still matters, because old trees give very little leaf, and [that scarcity](gushu:why-valued) is a large part of why the trade values it."
       },
       {
         "layer": "type",
-        "text": "Up to that final step the leaf was [made as every red tea is](dian-hong:making): withered, rolled to break its cells, then left to oxidise fully until it turned from green to reddish brown. Yunnan's own red, [Dian Hong](dian-hong:definition), began with a trial batch Feng Shaoqiu made in Shunning, now Fengqing, in late 1938. The trade still does not agree whether a red dried in the sun belongs under that name."
+        "text": "This leaf grew in Yunnan and was made into [red tea](red:definition), which is what English calls black tea. The Chinese name comes from the colour of the brewed cup, while the English one comes from the dark dry leaf. Red tea is fully oxidised: once the leaf's cells are broken, its own enzymes keep working until it turns from green to reddish brown, and the Chinese trade calls that step fermentation."
       }
     ],
     "brewing": {
       "layer": "brewing",
-      "text": "Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat."
+      "text": "Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with water around 90 to 95°C. Delicate bud teas like the cooler end; robust, larger leaf can go toward the boil. It needs no rinse, or only a quick one. Pour from a little height and pour out quickly: the first few steeps want only 5 to 10 seconds, then add 5 to 10 seconds each round, for eight to ten infusions. Left too long it turns bitter and drying, because time pulls more tannin from the leaf, so if a cup is harsh, pour faster before you lower the heat."
     },
     "notice": {
       "layer": "notice",
-      "styleName": "Dian Hong",
-      "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness."
+      "styleName": "red tea",
+      "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
@@ -51,31 +51,34 @@
   },
   "claimUses": [
     {
+      "claimId": "gushu:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:selling-word",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
+    {
       "claimId": "red:definition",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:old-tree-and-sun-dried",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:making",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:brewing",
+      "claimId": "red:brewing",
       "rev": 2
     },
     {
-      "claimId": "dian-hong:common-impressions",
+      "claimId": "red:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:50.696Z"
+  "unsupported": []
 }

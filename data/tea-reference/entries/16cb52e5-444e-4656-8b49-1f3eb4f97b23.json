@@ -1,6 +1,6 @@
 {
-  "status": "approved",
-  "composedAt": "2026-11-25T15:41:48.728Z",
+  "status": "draft",
+  "composedAt": "2026-11-29T14:42:15.728Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": null,
     "origin": "Yunnan, China",
     "stockGrams": 0,
-    "pricePerGramUsd": 0.49,
+    "pricePerGramUsd": null,
     "tags": [
       "malt",
       "sweet potato",
@@ -25,21 +25,21 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "A loose [red tea](red:definition) from Yunnan, the tea English calls black. The Chinese name follows the red of the brewed cup. Red tea made in this province from the large leaf of its own tea trees is known as [Dian Hong](dian-hong:definition). The garden this leaf came from was not recorded."
+        "text": "Hong cha is Chinese for [red tea](red:definition), the tea English calls black tea. The two names look at the same tea from different sides: the Chinese one goes by the red colour of the brewed cup, and the English one goes by the dark dry leaf. This one comes from Yunnan and is sold as loose leaf, and that is everything its name tells you."
       },
       {
         "layer": "type",
-        "text": "Dian Hong began when the war cut China off from its eastern tea regions, the country needed a new red tea to sell abroad, and the national tea company turned to Yunnan. Feng Shaoqiu made [a trial batch in Shunning](dian-hong:history), now Fengqing, in late 1938, and a factory followed there the next year. For decades nearly all of it went overseas. It was sold widely in China only from the 1980s."
+        "text": "Red tea is the fully oxidised tea, and [every step of its making](red:making) has a reason. First the fresh leaf is withered, which means it is spread out until it loses water and goes soft enough to work. Then it is rolled and bruised so its juices and enzymes meet, and it is left in warm, damp air until it turns from green to reddish brown. The Chinese trade calls that change fermentation. At the end, hot air dries the leaf, which stops the change and keeps the tea stable."
       }
     ],
     "brewing": {
       "layer": "brewing",
-      "text": "Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat."
+      "text": "Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with water around 90 to 95°C. Delicate bud teas like the cooler end; robust, larger leaf can go toward the boil. It needs no rinse, or only a quick one. Pour from a little height and pour out quickly: the first few steeps want only 5 to 10 seconds, then add 5 to 10 seconds each round, for eight to ten infusions. Left too long it turns bitter and drying, because time pulls more tannin from the leaf, so if a cup is harsh, pour faster before you lower the heat."
     },
     "notice": {
       "layer": "notice",
-      "styleName": "Dian Hong",
-      "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness."
+      "styleName": "red tea",
+      "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
@@ -54,23 +54,18 @@
       "rev": 1
     },
     {
-      "claimId": "dian-hong:definition",
+      "claimId": "red:making",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:history",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:brewing",
+      "claimId": "red:brewing",
       "rev": 2
     },
     {
-      "claimId": "dian-hong:common-impressions",
+      "claimId": "red:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:51.499Z"
+  "unsupported": []
 }
