@@ -5179,6 +5179,20 @@ export const api = {
         invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, outstanding_usd: Number(data.invoice.outstanding_usd || 0), settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
       };
     },
+    // "I've paid" on an invoice's pay link: a report the shop then confirms.
+    // Needs no account; the link's own token is the permission.
+    reportPaidFromLink: async (slug: string, token: string): Promise<Partial<PaymentClaimResult> & { already?: boolean }> => {
+      const res = await fetchWithTimeout(`${API_URL}/api/public/people/${encodeURIComponent(slug)}/pay-access/paid`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      });
+      if (!res.ok) {
+        const error = await res.json().catch(() => null) as { error?: string } | null;
+        throw new Error(error?.error || 'That could not be sent. Please try again.');
+      }
+      return res.json();
+    },
     requestPayAccess: async (slug: string): Promise<{ status: 'pending' | 'approved'; grant_id: string }> => {
       return authedFetch(`${API_URL}/api/public/people/${encodeURIComponent(slug)}/pay-access/request`, { method: 'POST', body: '{}' });
     },
