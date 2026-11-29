@@ -46,7 +46,8 @@ describe('OrdersView account request behavior', () => {
     await page.evaluate(() => (window as any).ordersViewTest.confirmAccount('account-b'));
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.orderAccounts())).toEqual(['account-a', 'account-b']);
     await page.evaluate(value => (window as any).ordersViewTest.resolveOrders(1, [value]), order('account-b', 'INV-B', 'Account B buyer'));
-    await expect.poll(() => page.getByText('Account B buyer', { exact: true }).count()).toBe(2);
+    // One list at every width now (the table and the phone cards became one index), so the name shows once.
+    await expect.poll(() => page.getByText('Account B buyer', { exact: true }).count()).toBe(1);
     expect(await page.getByText('Account A buyer', { exact: true }).count()).toBe(0);
   });
 
@@ -234,7 +235,8 @@ describe('cancelled order refund recovery', () => {
     const show = async () => {
       await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.orderAccounts().length)).toBe(1);
       await page.evaluate(value => (window as any).ordersViewTest.resolveOrders(0, [value]), cancelled);
-      await page.getByRole('button', { name: 'INV-REFUND', exact: true }).click();
+      // The row is one button now; its name carries the customer and the state as well as the number.
+      await page.getByRole('button', { name: 'INV-REFUND' }).click();
       await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.itemAccounts().length)).toBe(1);
       await page.evaluate(() => (window as any).ordersViewTest.resolveItems(0, [{ id: 'cup-line', custom_name: 'Cup', quantity: 1, quantity_unit: 'unit', price_at_sale: 27.5 }]));
     };
