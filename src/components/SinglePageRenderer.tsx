@@ -8,6 +8,7 @@ import { SkeletonLoader } from './shared/SkeletonLoader';
 import { sanitizeHTML } from '../utils/sanitize';
 import { useTheme } from '../context/ThemeContext';
 import { usePhotoEditor } from './shared/usePhotoEditor';
+import { VideoEmbed } from './shared/VideoEmbed';
 
 export interface PageData {
   variant: LayoutVariant;
@@ -416,129 +417,6 @@ const EditableImage = ({ src, index, onImageUpdate, className = "", readOnly = f
             onClick={(e) => e.stopPropagation()}
           />
         </div>
-      )}
-    </div>
-  );
-};
-
-// --- Video Embed Component ---
-// Supports YouTube (videoId) and Instagram Reels (instagramId)
-interface VideoEmbedProps {
-  videoId?: string;        // YouTube video ID
-  instagramId?: string;    // Instagram Reel shortcode
-  isVertical?: boolean;
-  className?: string;
-  onPlay?: () => void;
-}
-
-// Global registry of video players for pause-on-swipe
-export const videoPlayerRegistry: Map<string, { pause: () => void }> = new Map();
-
-const VideoEmbed: React.FC<VideoEmbedProps> = ({ videoId, instagramId, isVertical = false, className = "", onPlay }) => {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [thumbnailLoaded, setThumbnailLoaded] = useState(false);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-  const playerIdRef = useRef(`video-${videoId || instagramId}-${Date.now()}`);
-
-  const isInstagram = !!instagramId;
-  const isYouTube = !!videoId;
-
-  // Thumbnail URLs
-  const youtubeThumbnail = videoId ? `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg` : '';
-  const youtubeFallback = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : '';
-  // Instagram doesn't provide easy thumbnail access, use a placeholder approach
-  const thumbnailUrl = isYouTube ? youtubeThumbnail : '';
-  const fallbackThumbnail = isYouTube ? youtubeFallback : '';
-
-  // Register player for external pause control (YouTube only - Instagram doesn't support postMessage control)
-  React.useEffect(() => {
-    if (isPlaying && iframeRef.current && isYouTube) {
-      videoPlayerRegistry.set(playerIdRef.current, {
-        pause: () => {
-          if (iframeRef.current?.contentWindow) {
-            iframeRef.current.contentWindow.postMessage(
-              JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
-              '*'
-            );
-          }
-        }
-      });
-    }
-    return () => {
-      videoPlayerRegistry.delete(playerIdRef.current);
-    };
-  }, [isPlaying, isYouTube]);
-
-  const handlePlay = () => {
-    setIsPlaying(true);
-    onPlay?.();
-  };
-
-  // Build embed URLs
-  const origin = typeof window !== 'undefined' && window.location.origin !== 'null' ? window.location.origin : undefined;
-  const originParam = origin ? `&origin=${encodeURIComponent(origin)}` : '';
-
-  // YouTube embed URL
-  const youtubeEmbedUrl = videoId
-    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1${originParam}`
-    : '';
-
-  // Instagram Reel embed URL
-  const instagramEmbedUrl = instagramId
-    ? `https://www.instagram.com/reel/${instagramId}/embed/`
-    : '';
-
-  const embedUrl = isInstagram ? instagramEmbedUrl : youtubeEmbedUrl;
-
-  return (
-    <div
-      className={`relative overflow-hidden bg-black ${className}`}
-      style={{ aspectRatio: isVertical ? '9/16' : '16/9' }}
-    >
-      {isPlaying ? (
-        <iframe
-          ref={iframeRef}
-          src={embedUrl}
-          className="absolute inset-0 w-full h-full"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-          scrolling="no"
-          title={isInstagram ? "Instagram Reel" : "YouTube video"}
-        />
-      ) : (
-        <>
-          {/* Thumbnail - YouTube only, Instagram shows play button directly */}
-          {isYouTube && thumbnailUrl && (
-            <img
-              src={thumbnailLoaded ? thumbnailUrl : fallbackThumbnail}
-              onLoad={() => setThumbnailLoaded(true)}
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = fallbackThumbnail;
-              }}
-              className="absolute inset-0 w-full h-full object-cover"
-              alt="Video thumbnail"
-            />
-          )}
-
-          {/* Instagram placeholder background */}
-          {isInstagram && (
-            <div className="absolute inset-0 bg-gradient-to-br from-tea-readgold via-tea-readgold to-tea-gold" />
-          )}
-
-          {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-tea-bg/60 via-tea-bg/20 to-tea-bg/40" />
-
-          {/* Custom Play Button - Tea themed */}
-          <button
-            onClick={handlePlay}
-            className="absolute inset-0 flex items-center justify-center group cursor-pointer"
-          >
-            <div className="w-20 h-20 bg-tea-bg/90 backdrop-blur-sm rounded-full flex items-center justify-center border border-tea-border shadow-lg transition-all duration-300 group-hover:bg-tea-surface group-active:scale-95">
-              <Icons.Play className="w-8 h-8 text-tea-text ml-1" />
-            </div>
-          </button>
-        </>
       )}
     </div>
   );

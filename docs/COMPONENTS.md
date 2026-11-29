@@ -40,6 +40,7 @@ cropper or a photo picker that skips the editor.
 | Crop maths, framed output size | `cropToSquareBlob`, `framedOutputSize` | `src/lib/cropImage.ts` |
 | Any stored image URL | `mediaUrl(url)` | `src/lib/mediaUrl.ts` |
 | Shrinking before upload | `compressImage` | `src/lib/imageCompressor.ts` |
+| A YouTube film or Instagram reel: thumbnail, play button, embed loads on tap | `VideoEmbed` (`videoId` or `instagramId`) | `src/components/shared/VideoEmbed.tsx` |
 
 Photos the shop's analysis reads whole (package scans, imports, receipts,
 evidence) skip the editor; the guard above lists each one with its reason.
