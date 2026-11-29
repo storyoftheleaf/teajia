@@ -14,6 +14,7 @@ import { appliesTo } from '../reference/listingPassages';
 import { listingFacts } from '../reference/listingFacts';
 import { gradeIdsFor, kitPagesFor, teaNames, type WisdomPageRef } from '../reference/teaMatching';
 import { reviewedLotProse } from '../reference/namedTeaLots';
+import { lotNameNotes } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
 
 /** The public product fields the writer may see. Mirrors /api/products/public. */
@@ -185,6 +186,7 @@ export function composeInputs(
         reviewedLotProse(product.id, 'lore', product.lore),
         reviewedLotProse(product.id, 'terroir', product.terroir),
         reviewedLotProse(product.id, 'processingNotes', product.processing_notes),
+        ...lotNameNotes(product.id),
       ].map(text => text?.trim()).filter((text): text is string => Boolean(text)),
     },
     layers,
