@@ -234,7 +234,7 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
               practice. Discover your tea lives in Craft now, not here. */}
           {!returning && (
           <p className={`${BODY} italic mt-5 text-tea-text-sec`}>
-            <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">New here? Start here</Link>
+            <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">Start here</Link>
           </p>
           )}
         </div>
