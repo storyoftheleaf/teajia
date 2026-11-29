@@ -21,7 +21,7 @@ Adrian does two things in the whole run: tries the preview, and picks.
 
 ## Order of work
 
-1. **UX first:** this skill picks the flow.
+1. **UX first, with Fable reading along:** this skill picks the flow, building on what is there.
 2. **Then the look:** Fable designs the look of the picked upgrade only
    (Agent tool, model `fable`), on the real tokens in `src/styles/tokens.css`.
 3. **Then build:** a normal PR per the project's ship-fast rules.
@@ -79,6 +79,14 @@ From the code, the Pillar and the tea system map, write in about five lines:
 - **How each job works today:** where it starts, the steps, the choices.
 
 Only ask Adrian if something can't be worked out; otherwise go.
+
+**Keep what is there** (Adrian, 2026-11-29: "Everything in my tasting and
+samples I put in there for a purpose and a reason"). Before testing, write an
+inventory of every part of the area's screens and why it exists, from the
+docs, commit messages and project memory, with Fable (Agent tool, model
+`fable`) as a second reader. Every upgrade in step 3 is an addition on top of
+a screen he already uses, naming the screen it attaches to and what stays
+untouched. An upgrade that replaces or flattens one of his parts is dropped.
 
 ## Step 2: Test it with Teajia's real people
 
