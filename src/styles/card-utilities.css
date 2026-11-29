@@ -7990,6 +7990,15 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .library-waiting-photo { width: var(--tap-min); height: var(--tap-min); }
 .library-waiting-row .tea-card-title > button { white-space: normal; overflow: visible; }
 .library-waiting { max-width: calc(var(--space-12) * 15); }
+/* A tea card's guide line (TeaCardGuide): what the card waits for, dim, and
+   its one action as a gold word. `lead` lights the card's own control instead. */
+.tea-card-guide { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap-min); margin: 0; }
+.tea-card-guide-fact { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-ui-12); color: var(--tea-text-sec); }
+.tea-card-guide-act { display: inline-flex; flex: none; align-items: center; min-height: var(--tap-min); font-size: var(--fs-ui-13); color: var(--tea-gold-lt); white-space: nowrap; }
+.library-guide-lead-pair .decision-pair-word[data-answer='want'][aria-pressed='false'] { color: var(--tea-gold-lt); }
+.library-guide-lead-pair .decision-pair-word[data-answer='reject'][aria-pressed='false'] { color: var(--tea-text); }
+.library-guide-lead-cup .library-quick-actions .library-tea-primary { color: var(--tea-gold); }
+.library-waiting-face { display: block; flex: none; width: calc(var(--space-8) + var(--space-2)); }
 
 /* One row of list controls (ListControls) and one wide supplier line
    (SupplierLine), shared by the Curate Library and Stock's phone list

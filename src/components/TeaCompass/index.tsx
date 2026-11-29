@@ -446,7 +446,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   const waitingIntake: WaitingIntake = useMemo(() => ({
     shares: visibleShares.map(share => {
       const meta = share.shared_metadata || {};
-      return { id: share.id, from: share.source_user_name || share.source_account_name || 'A taster', name: meta.name || meta.teaName || share.tea_key || 'Unnamed card', detail: [meta.type, meta.year].filter(Boolean).join(' · ') };
+      return { id: share.id, from: share.source_user_name || share.source_account_name || 'A taster', name: meta.name || meta.teaName || share.tea_key || 'Unnamed card', detail: [meta.type, meta.year].filter(Boolean).join(' · '), type: meta.type ?? null, photo: (Array.isArray(meta.photos) ? meta.photos.find(Boolean) : undefined) || undefined };
     }),
     actingShare: actingShareId,
     onTakeShare: id => acceptShareMutation.mutate(id),

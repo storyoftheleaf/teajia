@@ -11,7 +11,7 @@ import { saveCompassEntry } from '../curate/saveCompassEntry';
 import { TEA_TYPES } from '../../wisdom';
 import { BottomSheet } from '../shared/BottomSheet';
 import { TeaCup } from '../TeaCupIcon';
-import { TeaCard, TeaCardMetric } from '../tea/TeaCard';
+import { TeaCard, TeaCardGuide, TeaCardMetric, type TeaCardGuideStep } from '../tea/TeaCard';
 import { PhotoCapture } from './PhotoCapture';
 import { layoutFromAddress } from '../curate/captureFormLayout';
 import { LibraryQuoteWeight } from './LibraryQuoteWeight';
@@ -51,6 +51,9 @@ export interface BrowseCardProps {
   onOpenSampleBatch?: (setId: string) => void;
   /** The tea's short code, e.g. V1T12 (Adrian, 2026-11-27), when it has one. */
   shortCode?: string | null;
+  /** Optional: one guide line on top of the card naming its next step and one
+   *  action (Waiting). `lead` lights the card's own pair or cup as that action. */
+  guide?: TeaCardGuideStep;
 }
 
 export function formatRelativeDate(dateStr: string): string {
@@ -76,7 +79,7 @@ export function getDateGroup(dateStr: string): string {
   return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
-export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, readOnly = false, tastingRecorded, onOpenTasting, onEdit, onSelect, onOpenDetail, isSelected, onAcquire, pricePreference = DEFAULT_LIBRARY_PRICE, rates, purchaseState, purchaseStatusUnknown, sampleBatch, onOpenSampleBatch, shortCode }) => {
+export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, readOnly = false, tastingRecorded, onOpenTasting, onEdit, onSelect, onOpenDetail, isSelected, onAcquire, pricePreference = DEFAULT_LIBRARY_PRICE, rates, purchaseState, purchaseStatusUnknown, sampleBatch, onOpenSampleBatch, shortCode, guide }) => {
   const { showToast } = useToast();
   const redesign = useCurateRedesign();
   const pairOn = !!redesign?.pair && !readOnly;
@@ -141,7 +144,8 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
     <>
       <TeaCard
         testId={`library-entry-${entry.id}`}
-        className={isSelected ? 'library-tea-card-selected' : undefined}
+        className={[isSelected && 'library-tea-card-selected', guide && 'library-guided-card', guide?.lead && `library-guide-lead-${guide.lead}`].filter(Boolean).join(' ') || undefined}
+        guide={guide && <TeaCardGuide {...guide} />}
         teaType={entry.type}
         title={<LibraryInlineValue multiline className={`${TYPOGRAPHY_CLASSES.h3} library-card-name text-tea-text`} value={identity.name} display={title} label={`Edit tea name: ${title}`} readOnly={readOnly} onSave={saveField('name')} />}
         trailing={(() => {

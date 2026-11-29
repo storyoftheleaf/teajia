@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CardImage } from '../shared/CardImage';
-import { TeaCard, TeaCardTitle } from '../tea/TeaCard';
+import { TeaCard, TeaCardTitle, type TeaCardGuideStep } from '../tea/TeaCard';
 import { Button } from '../shared/Button';
 import { GROUP_TITLES, type WaitingGroupId } from '../../../shared/needsYou/kinds';
 import { sharedStockRecordHref } from '../../lib/sharedTeaRecord';
@@ -43,6 +43,36 @@ export function waitingFact(group: WaitingGroupId, entry: TeaCompassEntry, conte
     case 'amount': return 'No amount counted yet';
     case 'cost': return context.stockCost == null ? 'No cost yet' : 'Cost in, no bag weight';
     default: return '';
+  }
+}
+
+/** The guide line a tea's Library card wears in Waiting: the step it waits
+ *  for as one fact, and the step's one action. Tasted teas are answered with
+ *  the card's own Reject and Want pair, so the guide lights it and adds no word. */
+export function waitingGuide({ entry, shown, now, context, handlers }: {
+  entry: TeaCompassEntry;
+  shown: WaitingGroupId;
+  now: WaitingGroupId | null;
+  context: WaitingRowContext;
+  handlers: WaitingRowHandlers;
+}): TeaCardGuideStep {
+  // Under its own heading the line says who it is from and the one fact the
+  // heading does not; once a tap has moved the tea on, it names the new step.
+  const moved = now !== shown;
+  const who = (fact?: string) => moved && now ? `Next: ${GROUP_TITLES[now]}` : [context.supplier, fact].filter(Boolean).join(' · ');
+  if (entry.decision === 'passed_on' || entry.status === 'pass') return { fact: [context.supplier, 'Rejected'].filter(Boolean).join(' · ') };
+  if (!now) return { fact: 'Nothing more waits on this tea' };
+  const stockHref = context.stockProductId ? sharedStockRecordHref(context.stockProductId) : undefined;
+  switch (now) {
+    case 'arrival': return { fact: who(), word: 'Review arrival', onAct: handlers.onReview && (() => handlers.onReview!(entry.id)) };
+    case 'taste': return { fact: who(waitingFact('taste', entry, context)), word: 'Taste it', onAct: () => handlers.onTaste(entry.id), lead: 'cup' };
+    case 'decide': return { fact: moved ? who() : who(`${waitingFact('decide', entry, context)}. Want it?`), lead: 'pair' };
+    case 'stock': return { fact: who(), word: 'Add to Stock', onAct: () => handlers.onOpen(entry) };
+    case 'amount': return { fact: who(), word: 'Count it', href: stockHref };
+    case 'cost': return { fact: who(waitingFact('cost', entry, context)), word: 'Add the cost', href: stockHref };
+    case 'writeup': return { fact: who(), word: 'Write it up', href: context.stockProductId ? `/admin/products/${encodeURIComponent(context.stockProductId)}/story` : undefined };
+    case 'entry': return { fact: who(), word: 'See Tea Wisdom', href: stockHref };
+    default: return { fact: who() };
   }
 }
 

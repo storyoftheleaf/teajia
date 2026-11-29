@@ -27,6 +27,7 @@ import { libraryWaiting } from '../curate/libraryWaiting';
 import { useAgentLists } from '../curate/AgentInbox';
 import { useDriveBroken } from '../curate/WaitingFromOthers';
 import { LibraryWaiting, type WaitingIntake } from '../curate/LibraryWaiting';
+import type { TeaCardGuideStep } from '../tea/TeaCard';
 import { suppliersToReach } from '../../../shared/needsYou/suppliersToReach';
 import { matchesShortCode, parseShortCode, teaShortCode } from '../../lib/shortCodes';
 import { useWisdomEntryIds } from '../curate/useWisdomEntryIds';
@@ -426,6 +427,29 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
 
   // ─── Render helpers ───────────────────────────────────────────────────────
 
+  // One tea's Library card, the same wherever the Library draws it; Waiting adds a guide line.
+  const libraryCard = (entry: TeaCompassEntry, tasteQueueActive?: boolean, guide?: TeaCardGuideStep) => (
+              <BrowseCard
+                entry={entry}
+                stockProductId={sharedStockRecordId(entry, inventoryProducts)}
+                onEdit={onEditEntry}
+                onOpenTasting={setActiveTastingId}
+                tasteQueueActive={tasteQueueActive}
+                onSelect={onSelectEntry}
+                onOpenDetail={onOpenDetail}
+                sampleBatch={entry.sampleSetId ? sampleSetNames.get(entry.sampleSetId) : undefined}
+                onOpenSampleBatch={openSampleBatch}
+                pricePreference={pricePreference}
+                rates={rates}
+                purchaseStatusUnknown={purchases.isError ? 'Purchase status unavailable' : purchases.isLoading ? 'Checking orders…' : undefined}
+                purchaseState={purchases.stateFor({ entryId: entry.id, productId: entry.draftProductId, chosen: entry.decision === 'selected' })}
+                isSelected={selectedEntryId === entry.id}
+                onAcquire={onAcquireEntry}
+                shortCode={teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber)}
+                guide={guide}
+              />
+  );
+
 const renderEntries = (list: TeaCompassEntry[], opts?: {
     dimPassed?: boolean;
     dimTasted?: boolean;
@@ -445,24 +469,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
             >
-              <BrowseCard
-                entry={entry}
-                stockProductId={sharedStockRecordId(entry, inventoryProducts)}
-                onEdit={onEditEntry}
-                onOpenTasting={setActiveTastingId}
-                tasteQueueActive={opts?.tasteQueueActive}
-                onSelect={onSelectEntry}
-                onOpenDetail={onOpenDetail}
-                sampleBatch={entry.sampleSetId ? sampleSetNames.get(entry.sampleSetId) : undefined}
-                onOpenSampleBatch={openSampleBatch}
-                pricePreference={pricePreference}
-                rates={rates}
-                purchaseStatusUnknown={purchases.isError ? 'Purchase status unavailable' : purchases.isLoading ? 'Checking orders…' : undefined}
-                purchaseState={purchases.stateFor({ entryId: entry.id, productId: entry.draftProductId, chosen: entry.decision === 'selected' })}
-                isSelected={selectedEntryId === entry.id}
-                onAcquire={onAcquireEntry}
-                shortCode={teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber)}
-              />
+              {libraryCard(entry, opts?.tasteQueueActive)}
             </motion.div>
           );
         })}
@@ -510,7 +517,10 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
             return grams == null ? 'Running low' : `${grams.toLocaleString('en-US')} g left`;
           },
           action: entry => onAcquireEntry ? <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => onAcquireEntry(entry.id)}>Reorder</Button> : null,
-        } : undefined} />;
+          act: entry => onAcquireEntry ? { word: 'Reorder', run: () => onAcquireEntry(entry.id) } : null,
+        } : undefined}
+        renderCard={(entry, guide) => libraryCard(entry, false, guide)}
+        supplierFace={id => ({ photo: supplierPhotos.get(id), code: supplierCodes.get(id) })} />;
     }
     const groups = librarySupplierGroups(sortEntries(result));
     const supplierId = (group: (typeof groups)[number]) => group.entries[0].linkedCustomerId || group.entries[0].vendorId || null;

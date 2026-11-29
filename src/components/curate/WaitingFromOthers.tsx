@@ -11,7 +11,9 @@ import { LoadFailed } from '../shared/LoadFailed';
 import { AGENT_KEYS, AgentFindsSheet, errorText } from './AgentInbox';
 import { listName } from './curateV2Model';
 import { GROUP_SHORT, OTHER_GROUP_TITLES, type OtherGroupId, type WaitingGroupId } from '../../../shared/needsYou/kinds';
-import { useCurateRedesign, waitingDraft, waitingIsBoard } from './curateRedesign';
+import { useCurateRedesign, waitingDraft, waitingIsBoard, waitingIsCards } from './curateRedesign';
+import { CardImage } from '../shared/CardImage';
+import { VendorFace } from '../vendors/VendorFace';
 import type { SupplierReach } from '../../../shared/needsYou/suppliersToReach';
 
 // The parts of Waiting that are not a tea's next step: what an agent found,
@@ -101,10 +103,34 @@ export function WaitingJump({ groups }: { groups: ReadonlyArray<WaitingGroupId |
 
 const FOLD_AFTER = 4;
 
+/** The picture a row that is not a tea leads with, where Waiting is the
+ *  Library guided: a supplier's face, or a tea's photo. Nothing elsewhere. */
+export function WaitingFace({ supplier, photo, code, tea, teaType }: {
+  /** A supplier's name: their face, or their code or initials on gold. */
+  supplier?: string | null;
+  photo?: string;
+  code?: string | null;
+  /** A tea: its photo, or its type's stand-in. */
+  tea?: boolean;
+  teaType?: string | null;
+}) {
+  const cards = waitingIsCards(useCurateRedesign());
+  if (!cards || (!supplier && !tea)) return null;
+  return <span className="library-waiting-face" aria-hidden="true">
+    {tea ? <CardImage src={photo} alt="" teaType={teaType ?? undefined} className="rounded" /> : <VendorFace name={supplier!} photo={photo} size={40} label={code ?? undefined} />}
+  </span>;
+}
+
+/** What Waiting knows about a supplier's face and a tea's photo, for its rows that are not teas. */
+export interface WaitingFaces {
+  supplier?: (id: string) => { photo?: string; code?: string | null } | undefined;
+  tea?: (entryId: string) => { photo?: string; type?: string | null } | undefined;
+}
+
 /** A group's rows. On the board and the checklist drafts a long group shows
- *  its first four and one "Show all" line; anywhere else, and once opened,
- *  every row. */
-export function WaitingRows({ children }: { children: ReactNode }) {
+ *  its first four (`first`) and one "Show all" line; anywhere else, and once
+ *  opened, every row. */
+export function WaitingRows({ children, first = FOLD_AFTER }: { children: ReactNode; first?: number }) {
   const redesign = useCurateRedesign();
   const draft = waitingDraft(redesign);
   const peek = useContext(WaitingPeekContext);
@@ -114,11 +140,11 @@ export function WaitingRows({ children }: { children: ReactNode }) {
   if (peek) return <>{rows.slice(0, 1)}</>;
   // A group opened from its heading shows every row. Never a fold that hides
   // one row: the line would take the room the row does.
-  const folds = waitingIsBoard(redesign) || draft === 1 || draft === 3;
-  if (!folds || all || rows.length <= FOLD_AFTER + 1) return <>{children}</>;
+  const folds = waitingIsBoard(redesign) || draft === 1 || draft === 3 || draft === 4;
+  if (!folds || all || rows.length <= first + 1) return <>{children}</>;
   return (
     <>
-      {rows.slice(0, FOLD_AFTER)}
+      {rows.slice(0, first)}
       <Button variant="plain" type="button" className="library-waiting-more tap-target w-full text-left text-ui-13 text-tea-text-sec" onClick={() => setAll(true)}>Show all</Button>
     </>
   );
@@ -144,7 +170,7 @@ export function WaitingFinds({ groups }: { groups: readonly CurateSuggestionGrou
     <WaitingSection id="found" sectionRef={sectionRef}>
       <WaitingRows>{groups.map(group => (
         <TeaCard key={group.batch_id} testId="library-waiting-find-row"
-          title={<TeaCardTitle>{group.found_by || 'Your agent'}</TeaCardTitle>}
+          title={<><WaitingFace supplier={group.vendor} /><TeaCardTitle>{group.found_by || 'Your agent'}</TeaCardTitle></>}
           meta={<TeaCardMeta primary={[group.vendor, group.teas.map(tea => listName(tea.name)).slice(0, 3).join(', ')].filter(Boolean).join(' · ')} />}
           actions={<Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => setFindId(group.batch_id)}>Pick</Button>} />
       ))}</WaitingRows>
@@ -155,7 +181,7 @@ export function WaitingFinds({ groups }: { groups: readonly CurateSuggestionGrou
 
 /** Open to-dos, yours and your agent's. Done keeps the row where it is with
  *  Undo, so a mistaken tap is one more tap away from right. */
-export function WaitingTodos({ todos, onOpenTea }: { todos: readonly CurateTodo[]; onOpenTea?: (entryId: string) => void }) {
+export function WaitingTodos({ todos, onOpenTea, faces }: { todos: readonly CurateTodo[]; onOpenTea?: (entryId: string) => void; faces?: WaitingFaces }) {
   const queryClient = useQueryClient();
   const [ticked, setTicked] = useState<Map<string, CurateTodo>>(new Map());
   const [text, setText] = useState('');
@@ -199,13 +225,16 @@ export function WaitingTodos({ todos, onOpenTea }: { todos: readonly CurateTodo[
         const isDone = ticked.has(todo.id);
         const subject = listName(todo.tea_name ?? '') || todo.vendor_name || '';
         const title = subject || todo.text;
+        const tea = todo.compass_entry_id ? faces?.tea?.(todo.compass_entry_id) : undefined;
+        const face = tea ? <WaitingFace tea photo={tea.photo} teaType={tea.type} />
+          : todo.vendor_name ? <WaitingFace supplier={todo.vendor_name} {...(todo.vendor_id ? faces?.supplier?.(todo.vendor_id) : undefined)} /> : null;
         return (
           <TeaCard key={todo.id} testId="library-waiting-todo-row" className={isDone ? 'opacity-70' : undefined}
-            title={<TeaCardTitle className={isDone ? 'line-through' : ''}>
+            title={<>{face}<TeaCardTitle className={isDone ? 'line-through' : ''}>
               {todo.compass_entry_id && onOpenTea
                 ? <button type="button" className="text-left" onClick={() => onOpenTea(todo.compass_entry_id!)}>{title}</button>
                 : title}
-            </TeaCardTitle>}
+            </TeaCardTitle></>}
             meta={(subject || todo.from_agent) ? <TeaCardMeta primary={subject ? todo.text : `from ${todo.from_agent}`} /> : undefined}
             actions={isDone
               ? <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => undo.mutate(todo)} disabled={undo.isPending}>Undo</Button>
@@ -219,13 +248,13 @@ export function WaitingTodos({ todos, onOpenTea }: { todos: readonly CurateTodo[
 }
 
 /** Suppliers with a live Library tea and no WeChat, WhatsApp or phone. */
-export function WaitingSuppliers({ suppliers }: { suppliers: readonly SupplierReach[] }) {
+export function WaitingSuppliers({ suppliers, faces }: { suppliers: readonly SupplierReach[]; faces?: WaitingFaces }) {
   if (suppliers.length === 0) return null;
   return (
     <WaitingSection id="reach">
       <WaitingRows>{suppliers.map(supplier => (
         <TeaCard key={supplier.id} testId="library-waiting-supplier-row"
-          title={<TeaCardTitle>{supplier.name}</TeaCardTitle>}
+          title={<><WaitingFace supplier={supplier.name} {...faces?.supplier?.(supplier.id)} /><TeaCardTitle>{supplier.name}</TeaCardTitle></>}
           meta={<TeaCardMeta primary="No WeChat, WhatsApp or phone yet" />}
           actions={<Link to={`/admin/vendors/${encodeURIComponent(supplier.id)}`} className="tap-target min-h-tap inline-flex items-center text-ui-12 text-tea-text">Add a way to reach them</Link>} />
       ))}</WaitingRows>
@@ -254,7 +283,7 @@ export function WaitingDrive({ broken }: { broken: boolean }) {
 }
 
 /** A tea another shop shared, not yet taken or turned down. */
-export interface WaitingShare { id: string; from: string; name: string; detail: string }
+export interface WaitingShare { id: string; from: string; name: string; detail: string; /** Optional: the tea's type and photo, for its picture. */ type?: string | null; photo?: string }
 
 /** Teas another shop shared with you (they were the Library tab's number). */
 export function WaitingShares({ shares, acting, onTake, onDecline }: {
@@ -268,7 +297,7 @@ export function WaitingShares({ shares, acting, onTake, onDecline }: {
     <WaitingSection id="shared">
       <WaitingRows>{shares.map(share => (
         <TeaCard key={share.id} testId="library-waiting-share-row"
-          title={<TeaCardTitle>{share.name}</TeaCardTitle>}
+          title={<><WaitingFace tea photo={share.photo} teaType={share.type} /><TeaCardTitle>{share.name}</TeaCardTitle></>}
           meta={<TeaCardMeta primary={[`From ${share.from}`, share.detail].filter(Boolean).join(' · ')} />}
           actions={<span className="flex flex-wrap items-center gap-2">
             <Button variant="quiet" size="sm" type="button" className="tap-target" disabled={acting === share.id} onClick={() => onDecline(share.id)}>Not now</Button>

@@ -36,15 +36,15 @@ export interface CurateRedesign {
    */
   direction?: CurateDirection;
   /**
-   * Optional: which of the three calm drafts of Waiting look B is drawn in
-   * (the preview's `?wait=`). 1 is a quiet checklist, 2 opens on what is next
-   * with the rest folded to their headings, 3 splits it by where you are.
-   * Left out is the board.
+   * Optional: how look B draws Waiting (the preview's `?wait=`). Left out is 4,
+   * the Library guided: every tea is its own Library card with one guide line
+   * on top naming its next step. 1 to 3 are the word-only drafts (a quiet
+   * checklist, what is next, by where you are) and 0 is the first board.
    */
   waiting?: WaitingDraft;
 }
 
-export type WaitingDraft = 1 | 2 | 3;
+export type WaitingDraft = 0 | 1 | 2 | 3 | 4;
 
 export type CurateDirection = 'A' | 'B' | 'C';
 
@@ -53,15 +53,23 @@ export function docksAnswers(redesign: CurateRedesign | null): boolean {
   return redesign?.direction === 'C';
 }
 
-/** Direction B draws Waiting as a to-do board: a jump row of its groups, and
- *  a long group folded after its first few rows. */
+/** The first draft of look B's Waiting, a to-do board (`?wait=0`): a jump row
+ *  of its groups, and a long group folded after its first few rows. */
 export function waitingIsBoard(redesign: CurateRedesign | null): boolean {
-  return redesign?.direction === 'B' && !redesign.waiting;
+  return redesign?.direction === 'B' && redesign.waiting === 0;
 }
 
-/** The calm draft of Waiting being tried in look B, if any. */
-export function waitingDraft(redesign: CurateRedesign | null): WaitingDraft | null {
-  return redesign?.direction === 'B' ? redesign.waiting ?? null : null;
+/** How look B draws Waiting: 4, the Library guided, unless a draft is asked for. Null for the board and outside B. */
+export function waitingDraft(redesign: CurateRedesign | null): Exclude<WaitingDraft, 0> | null {
+  if (redesign?.direction !== 'B') return null;
+  return redesign.waiting === 0 ? null : redesign.waiting ?? 4;
+}
+
+/** Waiting is the Library, guided (Adrian, 2026-11-29: "Why is it not a card
+ *  like the other library stuff?"): each tea is its Library card under the
+ *  step it waits for. */
+export function waitingIsCards(redesign: CurateRedesign | null): boolean {
+  return waitingDraft(redesign) === 4;
 }
 
 /** The recommended answer to every question. */

@@ -5,11 +5,12 @@ import { GROUP_ORDER, GROUP_TITLES, type OtherGroupId, type WaitingGroupId } fro
 import type { SupplierReach } from '../../../shared/needsYou/suppliersToReach';
 import type { WaitingGroup } from './libraryWaiting';
 import { StockOnlyWaitingRow } from './StockOnlyWaitingRow';
-import { WaitingRow, type WaitingRowContext, type WaitingRowHandlers } from './WaitingRow';
-import { WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingFoldProvider, WaitingGroupSection, WaitingImports, WaitingJump, WaitingRows, WaitingScrollToGroup, WaitingShares, WaitingSuppliers, WaitingTodos, type WaitingImport, type WaitingShare } from './WaitingFromOthers';
+import { WaitingRow, waitingGuide, type WaitingRowContext, type WaitingRowHandlers } from './WaitingRow';
+import type { TeaCardGuideStep } from '../tea/TeaCard';
+import { WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingFoldProvider, WaitingGroupSection, WaitingImports, WaitingJump, WaitingRows, WaitingScrollToGroup, WaitingShares, WaitingSuppliers, WaitingTodos, type WaitingFaces, type WaitingImport, type WaitingShare } from './WaitingFromOthers';
 import type { useAgentLists } from './AgentInbox';
 import { useArrivalStep } from './ArrivalReview';
-import { useCurateRedesign, waitingDraft, waitingIsBoard } from './curateRedesign';
+import { useCurateRedesign, waitingDraft, waitingIsBoard, waitingIsCards } from './curateRedesign';
 import { useStepParam } from '../../hooks/useStepParam';
 import { Button } from '../shared/Button';
 
@@ -35,14 +36,19 @@ export interface WaitingExtraGroup {
   fact: (entry: TeaCompassEntry) => string;
   /** The row's one action. */
   action: (entry: TeaCompassEntry) => ReactNode;
+  /** Optional: the same action as a word, for the tea's Library card. */
+  act?: (entry: TeaCompassEntry) => { word: string; run: () => void } | null;
 }
+
+/** Long groups of cards show this many, then "Show all". */
+const CARDS_FIRST = 3;
 
 /** Draft 3: the two places Waiting is opened from. The words are placeholders; the names are Adrian's. */
 type WaitingPlace = 'table' | 'desk';
 const PLACES: ReadonlyArray<{ id: WaitingPlace; word: string }> = [{ id: 'table', word: 'At the table' }, { id: 'desk', word: 'At the desk' }];
 const TABLE_GROUPS: ReadonlySet<string> = new Set<WaitingGroupId>(['taste', 'decide']);
 
-export function LibraryWaiting({ groups, entries, matches, searching, agentLists, reach, driveBroken, waitingOthers, sortEntries, contextFor, handlers, onOpenTodoTea, intake, extraGroup }: {
+export function LibraryWaiting({ groups, entries, matches, searching, agentLists, reach, driveBroken, waitingOthers, sortEntries, contextFor, handlers, onOpenTodoTea, intake, extraGroup, renderCard, supplierFace }: {
   groups: readonly WaitingGroup[];
   /** Every Library card, so a row that has moved on can still be drawn. */
   entries: readonly TeaCompassEntry[];
@@ -61,7 +67,14 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   intake?: WaitingIntake;
   /** Optional: one more group (the preview's Running low). */
   extraGroup?: WaitingExtraGroup;
+  /** Optional: the tea's own Library card wearing this guide line. Where
+   *  Waiting is the Library guided, every tea is drawn with it. */
+  renderCard?: (entry: TeaCompassEntry, guide: TeaCardGuideStep) => ReactNode;
+  /** Optional: a supplier's face, for the rows that are not teas. */
+  supplierFace?: WaitingFaces['supplier'];
 }) {
+  const redesign = useCurateRedesign();
+  const cards = waitingIsCards(redesign) && renderCard ? renderCard : null;
   // A tea stays in the group it was in when it was tapped until Waiting is
   // left, so it does not jump away under the thumb.
   const pins = useRef(new Map<string, WaitingGroupId>());
@@ -71,6 +84,8 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   for (const group of groups) for (const entry of group.entries) now.set(entry.id, group.id);
   const pin = (entry: TeaCompassEntry) => { const group = now.get(entry.id); if (group && !pins.current.has(entry.id)) pins.current.set(entry.id, group); };
   const byId = new Map(entries.map(entry => [entry.id, entry]));
+  const faces: WaitingFaces = { supplier: supplierFace, tea: id => { const entry = byId.get(id); return entry && { photo: (entry.photos ?? []).find(Boolean), type: entry.type }; } };
+  const rowsClass = cards ? 'library-waiting-rows library-waiting-cards' : 'library-waiting-rows';
   const shownIn = (id: WaitingGroupId): TeaCompassEntry[] => {
     const list: TeaCompassEntry[] = [];
     for (const [entryId, groupId] of now) if (groupId === id && !pins.current.has(entryId)) list.push(byId.get(entryId)!);
@@ -84,10 +99,12 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
     const stockOnly = searching ? [] : group.stockOnly;
     if (list.length + stockOnly.length === 0) return null;
     return (
-      <WaitingGroupSection key={group.id} id={group.id} title={group.title} tone={index % 2} rowsClassName="library-waiting-rows">
-        <WaitingRows>
+      <WaitingGroupSection key={group.id} id={group.id} title={group.title} tone={index % 2} rowsClassName={rowsClass}>
+        <WaitingRows first={cards ? CARDS_FIRST : undefined}>
           {list.map(entry => <div key={entry.id} onClickCapture={() => pin(entry)}>
-            <WaitingRow entry={entry} shown={group.id} now={now.get(entry.id) ?? null} context={contextFor(entry)} handlers={rowHandlers} />
+            {cards
+              ? cards(entry, waitingGuide({ entry, shown: group.id, now: now.get(entry.id) ?? null, context: contextFor(entry), handlers: rowHandlers }))
+              : <WaitingRow entry={entry} shown={group.id} now={now.get(entry.id) ?? null} context={contextFor(entry)} handlers={rowHandlers} />}
           </div>)}
           {stockOnly.map((product: Product) => <StockOnlyWaitingRow key={product.id} product={product} />)}
         </WaitingRows>
@@ -102,10 +119,14 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   const extraList = extraGroup ? sortEntries(extraGroup.entries.filter(entry => matches.has(entry.id))) : [];
   const teaCount = ordered.reduce((sum, group) => sum + shownIn(group.id).length + (searching ? 0 : group.stockOnly.length), 0) + extraList.length;
   const extraSection = (index: number) => extraGroup && extraList.length > 0 && (
-    <WaitingGroupSection key={`extra-${extraGroup.id}`} id={extraGroup.id} title={extraGroup.title} tone={index % 2} rowsClassName="library-waiting-rows">
-      <WaitingRows>
-        {extraList.map(entry => <WaitingRow key={entry.id} entry={entry} shown={extraGroup.after} now={extraGroup.after} context={contextFor(entry)}
-          handlers={rowHandlers} fact={extraGroup.fact(entry)} action={extraGroup.action(entry)} />)}
+    <WaitingGroupSection key={`extra-${extraGroup.id}`} id={extraGroup.id} title={extraGroup.title} tone={index % 2} rowsClassName={rowsClass}>
+      <WaitingRows first={cards ? CARDS_FIRST : undefined}>
+        {extraList.map(entry => {
+          const act = extraGroup.act?.(entry);
+          return cards ? <div key={entry.id}>{cards(entry, { fact: [contextFor(entry).supplier, extraGroup.fact(entry)].filter(Boolean).join(' · '), word: act?.word, onAct: act?.run })}</div>
+          : <WaitingRow key={entry.id} entry={entry} shown={extraGroup.after} now={extraGroup.after} context={contextFor(entry)}
+          handlers={rowHandlers} fact={extraGroup.fact(entry)} action={extraGroup.action(entry)} />;
+        })}
       </WaitingRows>
     </WaitingGroupSection>
   );
@@ -116,7 +137,6 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   })() : -1;
   const others = !searching;
   // The groups that hold something, in the order they are drawn.
-  const redesign = useCurateRedesign();
   const board = waitingIsBoard(redesign);
   const draft = waitingDraft(redesign);
   const drawn = (id: WaitingGroupId) => ordered.some(group => group.id === id && shownIn(id).length + (searching ? 0 : group.stockOnly.length) > 0);
@@ -159,13 +179,13 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
       {desk && <WaitingFinds groups={agentLists.groups} />}
       {desk && intake && <WaitingShares shares={intake.shares} acting={intake.actingShare} onTake={intake.onTakeShare} onDecline={intake.onDeclineShare} />}
       {desk && intake && <WaitingImports imports={intake.imports} onContinue={intake.onContinueImport} />}
-      {desk && !agentLists.todosLoading && <WaitingTodos todos={agentLists.todos} onOpenTea={onOpenTodoTea} />}
+      {desk && !agentLists.todosLoading && <WaitingTodos todos={agentLists.todos} onOpenTea={onOpenTodoTea} faces={faces} />}
       {later.flatMap((group, index) => {
         const tea = here(group.id) ? teaGroup(group, index + (extraAt >= 0 && index >= extraAt ? 2 : 1)) : null;
         return index === extraAt && extraGroup && here(extraGroup.id) ? [extraSection(index + 1), tea] : [tea];
       })}
       {extraAt === later.length && extraGroup && here(extraGroup.id) && extraSection(later.length + 1)}
-      {desk && <WaitingSuppliers suppliers={reach} />}
+      {desk && <WaitingSuppliers suppliers={reach} faces={faces} />}
       {desk && <WaitingDrive broken={driveBroken} />}
     </>
   );
