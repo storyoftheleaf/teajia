@@ -99,8 +99,8 @@ describe('an invoice is recorded', () => {
     const db = seed();
     const sends = await listSends({ DB: db } as never, 'shop');
     expect(sends.map(s => s.title).sort()).toEqual(["Daniel's samples", 'TJB-00007']);
-    expect(sends.find(s => s.kind === 'collection')).toMatchObject({ to: 'Daniel', counted_before: 4, teas: 2 });
-    expect(sends.find(s => s.kind === 'invoice')).toMatchObject({ to: 'Tia', total_usd: 262.35 });
+    expect(sends.find(s => s.kind === 'collection')).toMatchObject({ to: 'Daniel', counted_before: 4, teas: 2, collection_id: 'col', link: expect.stringMatching(/\/c\/daniels-samples-ab12$/) });
+    expect(sends.find(s => s.kind === 'invoice')).toMatchObject({ to: 'Tia', total_usd: 262.35, status: 'Draft', payment_reported: true, link: null });
   });
 
   it('is read by the shop only', async () => {
