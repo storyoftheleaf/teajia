@@ -262,6 +262,42 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "gushu",
+    "slug": "gushu",
+    "kind": "leaf_grade",
+    "label": "Gushu",
+    "visibility": "public",
+    "nativeName": "古树",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Gushu means",
+        "sourceIds": []
+      },
+      {
+        "key": "age-and-plantation",
+        "label": "How old, and how it differs from plantation tea",
+        "sourceIds": []
+      },
+      {
+        "key": "why-valued",
+        "label": "Why the trade values it",
+        "sourceIds": []
+      },
+      {
+        "key": "on-ripe-and-red",
+        "label": "On ripe pu’er and red tea",
+        "sourceIds": []
+      },
+      {
+        "key": "selling-word",
+        "label": "A word sellers use",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "hengfengyuan",
     "slug": "hengfengyuan",
     "kind": "reference_topic",

@@ -6,14 +6,15 @@
  *
  * The layer stack, most specific first: lot, maker, grade, place, age, type,
  * then brewing and what people often notice. A layer the tea lacks is left out,
- * never guessed. The name supplies one thing only: a grade word that has a
- * grade page (Palace Grade is Gong Ting), matched by teaMatching.ts.
+ * never guessed. The name supplies one thing only: the grade and picking words
+ * that have a grade page (Palace Grade is Gong Ting, Pre-Qingming), matched by teaMatching.ts.
  */
 import type { PublicClaim } from '../reference/claims';
 import { appliesTo } from '../reference/listingPassages';
 import { listingFacts } from '../reference/listingFacts';
-import { gradeIdFor, kitPagesFor, teaNames, type WisdomPageRef } from '../reference/teaMatching';
+import { gradeIdsFor, kitPagesFor, teaNames, type WisdomPageRef } from '../reference/teaMatching';
 import { reviewedLotProse } from '../reference/namedTeaLots';
+import { lotNameNotes } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
 
 /** The public product fields the writer may see. Mirrors /api/products/public. */
@@ -104,8 +105,10 @@ export function composeInputs(
   options: { thisYear: number; noNotice?: readonly string[]; pages: readonly WisdomPageRef[] },
 ): ComposeInputs {
   const origin = [product.origin_region, product.origin_country].filter(Boolean).join(', ');
-  // A grade word in the name (Palace Grade, Gong Ting) that has a grade page fills the grade layer.
-  const gradeId = gradeIdFor(teaNames(product), options.pages);
+  // Every grade or picking word in the name that has a grade page fills the grade layer:
+  // Palace Grade is Gong Ting, and Pre-Qingming and Tender-Bud each have their own page.
+  const gradeIds = gradeIdsFor(teaNames(product), options.pages);
+  const gradeId = gradeIds[0];
   const facts = listingFacts({ id: product.id, type: product.type, form: product.form, originRegion: origin, name: product.product_name, grade: gradeId });
   const live = claims.filter(usable);
   const kinds = new Map(options.pages.map(page => [page.id, page]));
@@ -133,7 +136,7 @@ export function composeInputs(
   const place = live.filter(claim => claim.axis === 'place' && appliesTo(claim.appliesWhen, facts));
   if (place.length) layers.place = place;
   else missing.push('A Wisdom entry for its place, or a more specific origin');
-  const grade = facts.grade ? live.filter(claim => claim.axis === 'grade' && appliesTo(claim.appliesWhen, facts)) : [];
+  const grade = gradeIds.flatMap(id => live.filter(claim => claim.axis === 'grade' && appliesTo(claim.appliesWhen, { ...facts, grade: id })));
   if (grade.length) layers.grade = grade;
   if (ageYears !== undefined && mainKit) {
     const band = onType(ageBand(ageYears)) ?? onType('ageing');
@@ -183,6 +186,7 @@ export function composeInputs(
         reviewedLotProse(product.id, 'lore', product.lore),
         reviewedLotProse(product.id, 'terroir', product.terroir),
         reviewedLotProse(product.id, 'processingNotes', product.processing_notes),
+        ...lotNameNotes(product.id),
       ].map(text => text?.trim()).filter((text): text is string => Boolean(text)),
     },
     layers,

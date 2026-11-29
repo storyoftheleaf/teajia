@@ -247,10 +247,12 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
         </div>
       </section>
 
+      {/* Your teas, for a returning buyer: right under the cover, full width (Adrian, 2026-11-29). */}
+      {launchFour && <HomeYourTeas className={`${EDGE} px-6 sm:px-10 mt-4 lg:mt-10`} onAddToOrder={onAddToCart} />}
+
       {/* The contents: the four doors, each a row with its picture. */}
       {launchFour && <HomeFourDoors className={`${EDGE} px-6 sm:px-10 mt-2 lg:mt-12`} />}
       {launchFour && <HomeFind className={`${EDGE} px-6 sm:px-10 mt-2`} />}
-      {launchFour && <HomeYourTeas className={`${EDGE} px-6 sm:px-10`} onAddToOrder={onAddToCart} />}
 
       {/* The table: three plates of equal width, in the order the line under
           the headline names them: the magazine, the shelf, tea house design. */}

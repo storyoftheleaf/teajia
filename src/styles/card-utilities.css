@@ -6230,6 +6230,7 @@ body.cart-panel-open .commerce-dock {
 /* Stock as rooms: the left room lists the groups. One soft tone marks the open
    one; nothing here is separated by a rule. */
 .stock-rooms-rail { width:14rem; flex-shrink:0; overflow-x:hidden; overflow-y:auto; padding:var(--space-2) var(--space-2) var(--space-4); }
+@media (max-width:1279px) { .stock-rooms-rail { width:12rem; } }
 /* The open tea's room: five words, one short page each. Laptop only; a phone
    keeps its one long page with its own jump buttons. */
 .stock-room-tabs { display:none; }
@@ -7882,6 +7883,7 @@ body.cart-panel-open .commerce-dock {
   .stock-view .stock-layout-actions { gap:calc(var(--space-1) / 2); padding:calc(var(--space-1) * .75); border-radius:var(--radius-3xl); background:var(--tea-surface); }
   .stock-view .stock-group-switch-rail { margin:0 var(--space-1) var(--space-3); padding:calc(var(--space-1) * .75); }
   .stock-view .stock-group-switch-rail>button { flex:1; }
+  @media (max-width:1279px) { .stock-view .stock-group-switch-rail>button { padding-inline:var(--space-1); font-size:var(--fs-ui-12); } }
   .stock-view .stock-group-switch>button,
   .stock-view .stock-layout-actions button { color:var(--tea-text-sec); font-size:var(--fs-ui-13); }
   .stock-rooms thead th,
@@ -8043,3 +8045,7 @@ body.cart-panel-open .commerce-dock {
 .tea-record-choose > button:hover { background: var(--tea-accent-sub); color: var(--tea-text); }
 .tea-record-choose > button[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-text); box-shadow: inset 0 -2px var(--tea-gold); }
 .list-controls-search-input:focus, .list-controls-search-input:focus-visible { outline: none; box-shadow: none; }
+
+/* Hold a supplier on the phone rail and drag it (Adrian, 2026-11-29). */
+.stock-phone-strip>[data-reorder-key] { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; transition:transform var(--dur-micro) var(--ease-default); }
+.stock-phone-strip>[data-dragging="true"] { transition:none; background:var(--tea-elevated); box-shadow:inset 2px 0 0 var(--tea-gold), var(--shadow-lg); }

@@ -8,7 +8,7 @@ import { PhoneTeaTools, phoneCardStudy } from './inventory/stock/PhoneTeaTools';
 import { SupplierActionsMenu } from './inventory/stock/SupplierActionsMenu';
 import { StockCardSections, useStockLayout, useStockGroupFolds } from './inventory/stock/StockCardSections';
 import { Button } from '../../components/shared/Button';
-import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, useStockRowEditing, ROOMS_MIN_WIDTH, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
+import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
 import { StockViewOptions } from './inventory/stock/StockViewOptions';
 import { UnknownSupplierSheet } from './inventory/stock/UnknownSupplierSheet';
 import { formPricingPreview } from './inventory/stock/formPricingModel';
@@ -881,8 +881,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     if (filterType === 'Samples') {
       return visibleCols.map((c) => c.key === 'stockGrams' ? { ...c, label: 'Quote' } : c.key === 'pricePerGramUSD' ? { ...c, label: 'Cost/g' } : c);
     }
-    return visibleCols;
-  }, [isMobile, splitView, splitViewCols, visibleCols, unifiedLayout, inventoryCategory, filterType]);
+    return rooms.rail ? colsBesideRail(visibleCols, winWidth, (inventoryGroupBy || 'vendor') === 'vendor') : visibleCols;
+  }, [isMobile, splitView, splitViewCols, visibleCols, unifiedLayout, inventoryCategory, filterType, rooms.rail !== null, winWidth, inventoryGroupBy]);
   const renderSplitCols = useMemo(() => filterType === 'Samples'
     ? splitViewCols.map(col => col.key === 'stockGrams' ? { ...col, label: 'Quote' }
       : col.key === 'pricePerGramUSD' ? { ...col, label: 'Cost/g' } : col)

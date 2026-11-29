@@ -1785,9 +1785,27 @@ async function invalidatePublicCatalogue(request:Request,env:Env){
  const wholesale=url.pathname.match(/^\/api\/wholesale\/orders\/([^/]+)/);
  if(wholesale){const order=await env.DB.prepare('SELECT supplier_account_id,buyer_account_id FROM wholesale_orders WHERE id=? AND (supplier_account_id=? OR buyer_account_id=?)').bind(wholesale[1],accountId,accountId).first() as any;if(order){accountIds.add(order.supplier_account_id);accountIds.add(order.buyer_account_id);}}
  if(url.pathname.startsWith('/api/rates')){const accounts=await env.DB.prepare("SELECT id FROM accounts WHERE status='active' LIMIT 1000").all();for(const account of accounts.results as any[])accountIds.add(account.id);}
- const paths:string[]=[];
- for(const id of accountIds){const account=await env.DB.prepare('SELECT slug FROM accounts WHERE id=?').bind(id).first() as any;if(account?.slug)paths.push(`/api/s/${encodeURIComponent(account.slug)}/products`);if(id===BALI_ACCOUNT_ID)paths.push('/api/products/public');}
- await Promise.all(paths.map(path=>cache.delete(edgeCacheKey(url.origin,path))));
+ await invalidatePublicCatalogueAccounts(url.origin, env, accountIds, cache);
+}
+
+async function invalidatePublicCatalogueAccounts(origin: string, env: Env, accountIds: Iterable<string>, cache: Cache) {
+  const paths: string[] = [];
+  for (const id of accountIds) {
+    const account = await env.DB.prepare('SELECT slug FROM accounts WHERE id = ?').bind(id).first<{ slug: string }>();
+    if (account?.slug) paths.push(`/api/s/${encodeURIComponent(account.slug)}/products`);
+    if (id === BALI_ACCOUNT_ID) paths.push('/api/products/public');
+  }
+  await Promise.all(paths.map(path => cache.delete(edgeCacheKey(origin, path))));
+}
+
+async function invalidatePouredCatalogue(request: Request, env: Env, accountId: string | null) {
+  const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
+  if (!accountId || !cache) return;
+  try {
+    await invalidatePublicCatalogueAccounts(new URL(request.url).origin, env, [accountId], cache);
+  } catch (error) {
+    console.error('Catalogue invalidation failed after saved pour', error);
+  }
 }
 
 function swrJson(data: unknown, sMaxAge: number, swr: number, status = 200): Response {
@@ -18142,7 +18160,7 @@ const handleGetHostedTable: Handler = async (request, env, params) => {
  * for someone who runs its sessions (they see its prices) or a person its
  * owner named as a pourer (they see names and weights only). Null for anyone else.
  */
-async function tablePourShelf(env: Env, userId: string): Promise<{ accountId: string; priced: boolean; weighs: boolean } | null> {
+async function tablePourShelf(env: Env, userId: string): Promise<{ accountId: string; priced: boolean } | null> {
   const shop = await env.DB.prepare(
     "SELECT id, kind FROM accounts WHERE is_platform_owner = 1 AND status = 'active' ORDER BY created_at ASC LIMIT 1",
   ).first<{ id: string; kind: string | null }>();
@@ -18156,9 +18174,9 @@ async function tablePourShelf(env: Env, userId: string): Promise<{ accountId: st
   const platform = who.platform_role === 'platform_owner' || who.platform_role === 'platform_admin';
   const bundles = who.role !== null ? resolveBundles(who.role as never, (shop.kind ?? 'location') as never, who.permissions) : [];
   // Running the shop's sessions opens its shelf; taking grams off it stays with those who may change its stock (pourSit.ts).
-  if (platform || bundles.includes('gather')) return { accountId: shop.id, priced: true, weighs: platform || who.role === 'owner' || bundles.includes('stock') };
+  if (platform || bundles.includes('gather')) return { accountId: shop.id, priced: true };
   // A person the owner named pours by weight: the naming is the owner's own word for exactly that.
-  return await isNamedPourer(env.DB, shop.id, userId) ? { accountId: shop.id, priced: false, weighs: true } : null;
+  return await isNamedPourer(env.DB, shop.id, userId) ? { accountId: shop.id, priced: false } : null;
 }
 
 async function requireOwnHostedTable(request: Request, env: Env, eventId: string) {
@@ -34332,6 +34350,7 @@ const routes: [string, string, Handler][] = [
     },
   }),
   ...tablePourRoutes<Env>({
+    stockChanged: invalidatePouredCatalogue,
     requireOwnTable: async (request, env, tableId) => {
       const own = await requireOwnHostedTable(request, env, tableId);
       if ('error' in own) return own;
@@ -34348,6 +34367,7 @@ const routes: [string, string, Handler][] = [
     },
   }),
   ...pourSitRoutes<Env>({
+    stockChanged: invalidatePouredCatalogue,
     requireHost: (request, env) => requireBundle(request, env, 'gather'),
     requireUser: requireAuthenticatedUser,
     limit: (_request, env, key) => enforceDurableLimit(env.AFTER_SIT_LIMITER, 'AFTER_SIT_LIMITER', 'after-sit:' + key),

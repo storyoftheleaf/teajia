@@ -243,6 +243,12 @@ describe('composeInputs for a grade the name carries', () => {
     expect(ids(inputs.layers.grade).every(id => id.startsWith('gong-ting:'))).toBe(true);
   });
 
+  it('fills the grade layer from every grade and picking word in the name, not only the first', () => {
+    const menghai = { id: 'menghai', product_name: 'Menghai Pre-Qingming Tender-Bud Palace Tea', chinese_name: '勐海明前嫩芽宫廷', type: 'Shou Puer', form: 'Loose', year: null, origin_region: 'Menghai', origin_country: null };
+    const pageIds = new Set(ids(composeInputs(menghai, claims, { thisYear: 2026, pages }).layers.grade).map(id => id.split(':')[0]));
+    expect([...pageIds].sort()).toEqual(['gong-ting', 'pre-qingming', 'tender-bud']);
+  });
+
   it('leaves the grade layer out when the name carries no grade with a page', () => {
     expect(composeInputs(brick, claims, { thisYear: 2026, pages }).layers.grade).toBeUndefined();
     const bull = { ...palace, product_name: 'Golden Bull Hengfengyuan Shou Cha' };

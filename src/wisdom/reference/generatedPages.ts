@@ -1170,6 +1170,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "gushu",
+      "slug": "gushu",
+      "kind": "leaf_grade",
+      "label": "Gushu",
+      "nativeName": "古树",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Gushu means",
+          "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
+          "sourceIds": []
+        },
+        {
+          "key": "age-and-plantation",
+          "label": "How old, and how it differs from plantation tea",
+          "text": "The line most often drawn is 100 years. Some drinkers and sellers hold gushu to a stricter 300 years. You will also meet da shu, big tree: some Chinese sources use it for the same thing as gushu, and one market scheme in English sets it apart as trees of about 50 to 100 years. Either way, both grow as full trees. Plantation tea, tai di cha, is the other end: low, clipped bushes set in rows on terraces from about the 1970s, planted for yield and easy picking. So the word separates old trees from plantation bushes, but where the age line falls is not settled.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-valued",
+          "label": "Why the trade values it",
+          "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-ripe-and-red",
+          "label": "On ripe pu’er and red tea",
+          "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha is Yunnan red tea, dian hong, made from old-tree leaf instead of plantation leaf. It is a group of teas, not one variety, and dian hong itself is a young style from the late 1930s, so only the trees are old.",
+          "sourceIds": []
+        },
+        {
+          "key": "selling-word",
+          "label": "A word sellers use",
+          "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "hsinchu",
       "slug": "hsinchu",
       "kind": "major_region",
@@ -2043,6 +2083,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "pre-qingming",
+      "slug": "pre-qingming",
+      "kind": "leaf_grade",
+      "label": "Pre-Qingming",
+      "nativeName": "明前",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Pre-Qingming means",
+          "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-valued",
+          "label": "Why the trade values it",
+          "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
+          "sourceIds": []
+        },
+        {
+          "key": "where-used",
+          "label": "Where the word belongs",
+          "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-puer",
+          "label": "On pu’er and ripe pu’er",
+          "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
+          "sourceIds": []
+        },
+        {
+          "key": "grade-and-quality",
+          "label": "What it does and does not tell you",
+          "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "puer",
       "slug": "puer",
       "kind": "tea_family",
@@ -2635,6 +2715,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "tender-bud",
+      "slug": "tender-bud",
+      "kind": "leaf_grade",
+      "label": "Tender bud",
+      "nativeName": "嫩芽",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What tender bud means",
+          "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-bud-is-valued",
+          "label": "Why the trade values bud",
+          "text": "Young shoots hold more of the free amino acids that taste soft and sweet, and less of the harsh astringency that older leaf carries, so bud-heavy tea tends to drink sweeter and smoother. It also carries a fine coat of white or golden down, which shows in the dry leaf. The down is for looks and for the name; it is not what makes the cup sweet. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-pu-er",
+          "label": "What it means on pu'er",
+          "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
+          "sourceIds": []
+        },
+        {
+          "key": "what-it-tells-you",
+          "label": "What the word does and does not tell you",
+          "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
+          "sourceIds": []
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "three-cranes",
       "slug": "three-cranes",
       "kind": "leaf_grade",
@@ -3017,6 +3137,34 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "tibet-trade",
           "label": "Ya'an and the road to Tibet",
           "text": "For about a thousand years Ya'an was where tea for Tibet began its journey. Porters carried the bricks on foot from Ya'an to Kangding, and from there the tea went on to Lhasa and other Tibetan towns. In return Tibet sent horses. This is the reason Ya'an is a dark tea place as well as a green tea place. The making of that tea, the bricks and how they are drunk are on the page for Sichuan border tea.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "ya-bao",
+      "slug": "ya-bao",
+      "kind": "leaf_grade",
+      "label": "Ya Bao",
+      "nativeName": "芽苞",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Ya Bao means",
+          "text": "Ya bao means a bud, sometimes translated bud pod or bud sheath: the plump, unopened bud of a Yunnan tea tree, picked before any leaf has come out. The tea sold under the name is made of buds alone. It is a picking word for the part of the plant, not a place or a style.",
+          "sourceIds": []
+        },
+        {
+          "key": "how-made-and-sold",
+          "label": "Where it comes from and how it is made",
+          "text": "Ya bao comes from wild or very old trees in Yunnan, which is why there is little of it, and it is picked once a year, in winter or early spring. It is usually made in the white tea style. It is sold as loose buds and pressed into cakes, and it is filed under white tea by some and under pu’er by others.",
+          "sourceIds": []
+        },
+        {
+          "key": "what-it-tells",
+          "label": "What it does and does not tell you",
+          "text": "Ya bao tells you the tea is made of buds from wild or old Yunnan trees. It does not settle which tree they came from, exactly how old the trees are, which village grew them, or how the buds were dried.",
           "sourceIds": []
         }
       ]
