@@ -1046,24 +1046,6 @@ input[type="number"]::-webkit-outer-spin-button {
   color: var(--tea-text);
 }
 
-/* State marks: a small rounded mark that says, in colour, what happened to a
-   thing. ok (done: opened, paid, ordered), warn (waiting on someone), gold
-   (something to look at), quiet (nothing yet). Inks are measured in tokens.css. */
-.tone-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  border-radius: var(--radius-3xl);
-  padding: var(--space-1) var(--chip-pad-x);
-  font-size: var(--fs-ui-12);
-}
-.tone-ok { background: rgb(var(--tea-ok-rgb) / 0.15); color: var(--tea-ok); }
-.tone-warn { background: rgb(var(--tea-warn-rgb) / 0.15); color: var(--tea-warn-ink); }
-.tone-gold { background: rgb(var(--tea-gold-rgb) / 0.14); color: var(--tea-text); box-shadow: inset 0 0 0 1px rgb(var(--tea-gold-rgb) / 0.35); }
-.tone-quiet { background: rgb(var(--tea-text-sec-rgb) / 0.10); color: var(--tea-text-sec); }
-.light .tone-ok { background-color: rgb(var(--tea-ok-rgb) / 0.10); }
-.light .tone-warn { background-color: rgb(var(--tea-warn-rgb) / 0.10); }
-
 /* --- Tag/Chip (selected item display) --- */
 /* Use on: tasting notes, current profile tags, filter tags */
 .tag {
