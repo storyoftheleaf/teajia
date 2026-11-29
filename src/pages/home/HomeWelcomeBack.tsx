@@ -159,14 +159,14 @@ export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: str
             {action('text-ui-16')}
           </p>
           <p className="mt-1 truncate">
-              {now.teas.map((tea, i) => (
-                <React.Fragment key={tea.key}>
-                  {i > 0 && <span aria-hidden="true" className="font-display text-ui-16 text-tea-text-dim">{' · '}</span>}
-                  {tea.href
-                    ? <Link to={tea.href} title={tea.name} className="font-display text-ui-16 italic text-tea-text-sec transition-colors duration-300 hover:text-tea-gold">{tea.name}</Link>
-                    : <span className="font-display text-ui-16 italic text-tea-text-sec">{tea.name}</span>}
-                </React.Fragment>
-              ))}
+            {now.teas.map((tea, i) => (
+              <React.Fragment key={tea.key}>
+                {i > 0 && <span aria-hidden="true" className="font-display text-ui-16 text-tea-text-dim">{' · '}</span>}
+                {tea.href
+                  ? <Link to={tea.href} title={tea.name} className="font-display text-ui-16 italic text-tea-text-sec transition-colors duration-300 hover:text-tea-gold">{tea.name}</Link>
+                  : <span className="font-display text-ui-16 italic text-tea-text-sec">{tea.name}</span>}
+              </React.Fragment>
+            ))}
           </p>
         </div>
         <span aria-hidden="true" className="flex aspect-square w-full items-center justify-center overflow-hidden bg-tea-surface font-display text-ui-20 italic text-tea-gold">
