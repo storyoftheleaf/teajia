@@ -26,7 +26,7 @@ import { LibraryFilterSheet } from './LibraryFilterSheet';
 import { libraryWaiting } from '../curate/libraryWaiting';
 import { useAgentLists } from '../curate/AgentInbox';
 import { useDriveBroken } from '../curate/WaitingFromOthers';
-import { LibraryWaiting, type WaitingIntake } from '../curate/LibraryWaiting';
+import { LibraryWaiting, type WaitingIntake } from '../curate/LibraryWaitingPanel';
 import { suppliersToReach } from '../../../shared/needsYou/suppliersToReach';
 import { matchesShortCode, parseShortCode, teaShortCode } from '../../lib/shortCodes';
 import { useWisdomEntryIds } from '../curate/useWisdomEntryIds';

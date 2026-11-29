@@ -1,5 +1,5 @@
 import { useReconcileReceivedSampleDrafts } from '../../lib/libraryPurchaseState';
-import type { WaitingIntake } from '../curate/LibraryWaiting';
+import type { WaitingIntake } from '../curate/LibraryWaitingPanel';
 import { buildImportReviewModel } from './import/importReviewDomain';
 import { ArrivalReview } from '../curate/ArrivalReview';
 import { ArTranscriptHandoff } from './ArTranscriptHandoff';

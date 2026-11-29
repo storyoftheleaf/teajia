@@ -51,6 +51,7 @@ export default defineConfig(({ command, mode }) => {
   // showed the connection notice on every page. Same-origin works on any port.
   // TEAJIA_API_PROXY wins; otherwise VITE_API_URL (from .env.local) is the target.
   const env = loadEnv(mode, process.cwd(), '');
+  const iphonePreviewHost = command === 'serve' ? process.env.TEAJIA_PREVIEW_HOST : undefined;
   const apiProxyTarget = command === 'serve' && mode !== 'test'
     ? (process.env.TEAJIA_API_PROXY || env.TEAJIA_API_PROXY || env.VITE_API_URL || '').replace(/\/+$/, '')
     : '';
@@ -60,11 +61,18 @@ export default defineConfig(({ command, mode }) => {
       __BUILD_ID__: JSON.stringify(BUILD_ID),
       __API_SAME_ORIGIN__: JSON.stringify(Boolean(apiProxyTarget)),
     },
+    ...(iphonePreviewHost ? { optimizeDeps: { entries: ['index.html'] } } : {}),
     server: {
       port: 7777,
       strictPort: true,
       host: 'localhost',
-      cors: true,
+      cors: !iphonePreviewHost,
+      ...(iphonePreviewHost ? {
+        allowedHosts: [iphonePreviewHost],
+        fs: {
+          deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.wrangler/**', '**/.dev.vars*', '**/.npmrc'],
+        },
+      } : {}),
       // Opt-in same-origin API proxy. The worker's CORS allowlist is pinned to
       // port 7777, so a second sandbox site on any other port cannot reach it
       // directly. Set TEAJIA_API_PROXY=http://localhost:8787 to route /api
@@ -82,10 +90,9 @@ export default defineConfig(({ command, mode }) => {
             },
           }
         : undefined,
-      watch: {
-        usePolling: true,
-        interval: 500,
-      },
+      watch: iphonePreviewHost
+        ? { usePolling: false }
+        : { usePolling: true, interval: 500 },
     },
     preview: {
       port: 4173,

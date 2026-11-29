@@ -1,0 +1,4 @@
+// The HTTPS port is assigned by Tailscale Serve, not Vite.
+TEAJIA_PREVIEW_HOST =
+TEAJIA_PREVIEW_PORT = 10005
+#include? "LocalPreview.xcconfig"
