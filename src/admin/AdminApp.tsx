@@ -5,7 +5,6 @@ import { AlertTriangle } from 'lucide-react';
 import { usePullToRefresh } from '../hooks/usePullToRefresh';
 import { PullToRefreshIndicator } from '../components/shared/PullToRefreshIndicator';
 import { EmblemLoader } from '../components/shared/EmblemLoader';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   isConfigured,
@@ -40,7 +39,7 @@ import { TeaTable } from './components/TeaTable';
 import { TeawareCatalog } from './components/TeawareCatalog';
 // Code-split (Wave 1): the three heaviest admin surfaces load on demand so the
 // admin shell isn't gated on a single ~1.8 MB download. Their route elements
-// are wrapped in Suspense via PageTransition below. Dashboard going lazy also
+// are wrapped in Suspense via AdminPage below. Dashboard going lazy also
 // evicts recharts from the shell chunk. Further splitting depends on measured bundle cost.
 const InventoryView = lazy(() => import('./components/InventoryView').then((m) => ({ default: m.InventoryView })));
 import { CartPanel } from '../components/shared/CartPanel';
@@ -204,22 +203,23 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 // Suspense fallback for lazy route views. MUST carry `h-full`, it sits inside
 // the InventoryView height chain (CLAUDE.md), and a fallback without a definite
 // height collapses the inventory scroll container to 0px during the load frame.
+// The emblem itself sits at the centre of the screen (EmblemLoader), the same
+// place as the app shell's loader before it, so the two read as one wait.
 const ViewFallback = () => (
   <div className="h-full flex items-center justify-center">
     <EmblemLoader />
   </div>
 );
 
-const PageTransition = ({ children }: { children: React.ReactNode }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 10 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -10 }}
-    transition={{ duration: 0.3, ease: "easeOut" }}
-    className="h-full"
-  >
+// Every admin page sits in this box. It does not fade or slide in: a page that
+// started invisible and slid up after its loader read on a phone as the
+// section loading a second time (Adrian, 2026-11-29), and a transform here
+// would also make fixed children (the Stock action rail, the loader) resolve
+// against this box instead of the screen.
+const AdminPage = ({ children }: { children: React.ReactNode }) => (
+  <div className="h-full">
     <Suspense fallback={<ViewFallback />}>{children}</Suspense>
-  </motion.div>
+  </div>
 );
 
 const ProtectedRoute = ({ hasAccess, isLoggingIn, children }: { hasAccess: boolean; isLoggingIn?: boolean; children: React.ReactNode }) => {
@@ -541,36 +541,36 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               {/* Member tools, all authenticated members */}
               <Route path="compass" element={
                 <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
+                  <AdminPage>
                     <CompassWithMode onBack={curateBack} />
-                  </PageTransition>
+                  </AdminPage>
                 </ProtectedRoute>
               } />
               <Route path="compass/v2" element={
                 <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
+                  <AdminPage>
                     <CurateV2WithMode onBack={curateBack} />
-                  </PageTransition>
+                  </AdminPage>
                 </ProtectedRoute>
               } />
               <Route path="curate/v2" element={<Navigate to={carryQuery("/admin/compass/v2", location.search)} replace />} />
               <Route path="compass-playbook" element={
                 <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
+                  <AdminPage>
                     <CompassWithMode onBack={curateBack} />
-                  </PageTransition>
+                  </AdminPage>
                 </ProtectedRoute>
               } />
               <Route path="compass-current" element={
                 <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
+                  <AdminPage>
                     <CompassWithMode onBack={curateBack} />
-                  </PageTransition>
+                  </AdminPage>
                 </ProtectedRoute>
               } />
               <Route path="capture" element={
                 <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
+                  <AdminPage>
                     <DraftsView
                       showTeaReading={isOwnerTier}
                       products={products}
@@ -580,28 +580,28 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       onAddClick={() => navigate('/admin/compass?tab=library&bring=1')}
                       rates={rates}
                     />
-                  </PageTransition>
+                  </AdminPage>
                 </ProtectedRoute>
               } />
 
               {/* Member tools, events + samples open to all members */}
-              <Route path="pour" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><PourView /></PageTransition></ProtectedRoute>} />
-              <Route path="events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><EventsManager /></PageTransition></ProtectedRoute>} />
-              <Route path="events/:id" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><EventDetail /></PageTransition></ProtectedRoute>} />
+              <Route path="pour" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><PourView /></AdminPage></ProtectedRoute>} />
+              <Route path="events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><EventsManager /></AdminPage></ProtectedRoute>} />
+              <Route path="events/:id" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><EventDetail /></AdminPage></ProtectedRoute>} />
               {tableCardOpen() && <Route path="events/:slug/card" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><SessionCardPage /></ProtectedRoute>} />}
-              <Route path="tasting-events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><TastingEventsList /></PageTransition></ProtectedRoute>} />
-              <Route path="tasting-events/new" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><TastingEventForm /></PageTransition></ProtectedRoute>} />
-              <Route path="tasting-events/:sessionId" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><TastingControlRoom /></PageTransition></ProtectedRoute>} />
-              <Route path="tasting-events/:sessionId/live" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><TastingControlRoom /></PageTransition></ProtectedRoute>} />
-              <Route path="venues" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><VenueManager /></PageTransition></ProtectedRoute>} />
+              <Route path="tasting-events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingEventsList /></AdminPage></ProtectedRoute>} />
+              <Route path="tasting-events/new" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingEventForm /></AdminPage></ProtectedRoute>} />
+              <Route path="tasting-events/:sessionId" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingControlRoom /></AdminPage></ProtectedRoute>} />
+              <Route path="tasting-events/:sessionId/live" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingControlRoom /></AdminPage></ProtectedRoute>} />
+              <Route path="venues" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><VenueManager /></AdminPage></ProtectedRoute>} />
               <Route path="samples" element={<Navigate to={carryQuery("/admin/compass?sampleOrder=manage", location.search)} replace />} />
 
               {/* Operations: staff, admin, owner */}
-              <Route path="sent" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><PageTransition><SentView /></PageTransition></ProtectedRoute>} />
-              <Route path="activity" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><PageTransition><ActivityView products={products} canManageInventory={canManageInventory} /></PageTransition></ProtectedRoute>} />
+              <Route path="sent" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><SentView /></AdminPage></ProtectedRoute>} />
+              <Route path="activity" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><ActivityView products={products} canManageInventory={canManageInventory} /></AdminPage></ProtectedRoute>} />
               <Route path="activity-logs" element={<Navigate to={carryQuery("/admin/activity?tab=log", location.search)} replace />} />
-              <Route path="people" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><PageTransition><PeopleView userRole={userRole || 'user'} /></PageTransition></ProtectedRoute>} />
-              <Route path="people/:customerId" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><PageTransition><CustomerProfilePage /></PageTransition></ProtectedRoute>} />
+              <Route path="people" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><PeopleView userRole={userRole || 'user'} /></AdminPage></ProtectedRoute>} />
+              <Route path="people/:customerId" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><CustomerProfilePage /></AdminPage></ProtectedRoute>} />
               {/* Tags are one tab of People; the standalone page was a second door to the same screen. */}
               <Route path="contact-tags" element={<Navigate to={carryQuery("/admin/people?tab=tags", location.search)} replace />} />
 
@@ -609,7 +609,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                   /admin/inventory redirects to it (query string preserved for ?panel= deep links). */}
               <Route path="stock" element={
                 <ProtectedRoute hasAccess={new URLSearchParams(location.search).get('view') === 'drafts' ? hasCatalogBundle : canManageInventory} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
+                  <AdminPage>
                     <InventoryView
                       canReviewDrafts={hasCatalogBundle}
                       products={products}
@@ -629,18 +629,18 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       externalShowOptions={inventoryOptionsOpen}
                       onOptionsToggle={setInventoryOptionsOpen}
                     />
-                  </PageTransition>
+                  </AdminPage>
                 </ProtectedRoute>
               } />
               <Route path="inventory" element={<Navigate to={carryQuery("/admin/stock", location.search)} replace />} />
-              <Route path="intake" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><PageTransition><IntakeWorkspace onRefresh={refetchProducts} rates={rates} /></PageTransition></ProtectedRoute>} />
-              <Route path="dashboard" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><DashboardView products={products} isLoading={loading} /></PageTransition></ProtectedRoute>} />
-              <Route path="vendors/:vendorId" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><PageTransition><VendorProfileView /></PageTransition></ProtectedRoute>} />
-              <Route path="products/:id/story" element={<ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}><PageTransition><ProductStoryView /></PageTransition></ProtectedRoute>} />
+              <Route path="intake" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><IntakeWorkspace onRefresh={refetchProducts} rates={rates} /></AdminPage></ProtectedRoute>} />
+              <Route path="dashboard" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><DashboardView products={products} isLoading={loading} /></AdminPage></ProtectedRoute>} />
+              <Route path="vendors/:vendorId" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><VendorProfileView /></AdminPage></ProtectedRoute>} />
+              <Route path="products/:id/story" element={<ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}><AdminPage><ProductStoryView /></AdminPage></ProtectedRoute>} />
               {/* Purchases live in Curate (bringing tea in) and the audit in Settings
                   since 2026-09-29; both were People tabs. Same gates as before. */}
-              <Route path="purchase-orders" element={<ProtectedRoute hasAccess={isOwnerTier || hasStockBundle} isLoggingIn={!isLoggedIn}><PageTransition><PurchaseOrdersPage /></PageTransition></ProtectedRoute>} />
-              <Route path="audit" element={<ProtectedRoute hasAccess={isOwnerTier || hasMembersBundle} isLoggingIn={!isLoggedIn}><PageTransition><PeopleAuditView /></PageTransition></ProtectedRoute>} />
+              <Route path="purchase-orders" element={<ProtectedRoute hasAccess={isOwnerTier || hasStockBundle} isLoggingIn={!isLoggedIn}><AdminPage><PurchaseOrdersPage /></AdminPage></ProtectedRoute>} />
+              <Route path="audit" element={<ProtectedRoute hasAccess={isOwnerTier || hasMembersBundle} isLoggingIn={!isLoggedIn}><AdminPage><PeopleAuditView /></AdminPage></ProtectedRoute>} />
               <Route path="team" element={<Navigate to={carryQuery("/admin/access", location.search)} replace />} />
               {/* The Manage list calls this room Members, so /admin/members is a
                   natural address to type. The page lives at /admin/access. */}
@@ -651,45 +651,45 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                   page it shared a component with is untouched. Anyone holding the old
                   link lands on the checklist that reads live data instead. */}
               <Route path="launch-playbook" element={<Navigate to={carryQuery("/admin/account-settings", location.search)} replace />} />
-              <Route path="access" element={<ProtectedRoute hasAccess={hasMembersBundle} isLoggingIn={!isLoggedIn}><PageTransition><AccessView /></PageTransition></ProtectedRoute>} />
-              <Route path="access/platform" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><PageTransition><PlatformAccessView /></PageTransition></ProtectedRoute>} />
-              <Route path="currency" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><PageTransition><CurrencyRatesView /></PageTransition></ProtectedRoute>} />
-              <Route path="mcp-tokens" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><MCPTokensView /></PageTransition></ProtectedRoute>} />
-              <Route path="oauth-consent" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><OAuthConsentView /></PageTransition></ProtectedRoute>} />
+              <Route path="access" element={<ProtectedRoute hasAccess={hasMembersBundle} isLoggingIn={!isLoggedIn}><AdminPage><AccessView /></AdminPage></ProtectedRoute>} />
+              <Route path="access/platform" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><PlatformAccessView /></AdminPage></ProtectedRoute>} />
+              <Route path="currency" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><CurrencyRatesView /></AdminPage></ProtectedRoute>} />
+              <Route path="mcp-tokens" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><MCPTokensView /></AdminPage></ProtectedRoute>} />
+              <Route path="oauth-consent" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><OAuthConsentView /></AdminPage></ProtectedRoute>} />
               {/* A signed-in host who is not a shop owner connects their own assistant on the site's page instead. */}
-              <Route path="oauth-consent/:requestId" element={isLoggedIn && !isOwnerTier ? <HostConsentRedirect /> : <ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><OAuthConsentView /></PageTransition></ProtectedRoute>} />
-              <Route path="tasting-notes" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><CustomerNotesView /></PageTransition></ProtectedRoute>} />
+              <Route path="oauth-consent/:requestId" element={isLoggedIn && !isOwnerTier ? <HostConsentRedirect /> : <ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><OAuthConsentView /></AdminPage></ProtectedRoute>} />
+              <Route path="tasting-notes" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><CustomerNotesView /></AdminPage></ProtectedRoute>} />
               <Route path="catalog-review/teas/:groupId?" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><Suspense fallback={null}><CatalogTeaReading /></Suspense></ProtectedRoute>} />
               <Route path="stock/gallery-proposals/:stockId/:proposalId?" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><Suspense fallback={null}><StockGalleryProposal /></Suspense></ProtectedRoute>} />
               <Route path="yixing/*" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><Suspense fallback={null}><OwnerYixing /></Suspense></ProtectedRoute>} />
-              <Route path="wisdom" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><WisdomView /></PageTransition></ProtectedRoute>} />
+              <Route path="wisdom" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><WisdomView /></AdminPage></ProtectedRoute>} />
               {/* Network hub, single page with tabbed surfaces */}
-              <Route path="network" element={<ProtectedRoute hasAccess={canUseNetwork} isLoggingIn={!isLoggedIn}><PageTransition><NetworkLanding /></PageTransition></ProtectedRoute>} />
+              <Route path="network" element={<ProtectedRoute hasAccess={canUseNetwork} isLoggingIn={!isLoggedIn}><AdminPage><NetworkLanding /></AdminPage></ProtectedRoute>} />
               {/* Legacy destination routes redirect into the hub with their tab */}
               <Route path="network/catalog" element={<Navigate to={carryQuery("/admin/network?tab=catalog", location.search)} replace />} />
               <Route path="network/suggestions" element={<Navigate to={carryQuery("/admin/network?tab=suggestions", location.search)} replace />} />
               <Route path="network/wholesale" element={<Navigate to={carryQuery("/admin/network?tab=wholesale", location.search)} replace />} />
               <Route path="network/adoptions" element={<Navigate to={carryQuery("/admin/network?tab=adoptions", location.search)} replace />} />
               {/* Deep sub-pages keep their own URLs */}
-              <Route path="network/listings/:listingId" element={<ProtectedRoute hasAccess={canUseNetwork} isLoggingIn={!isLoggedIn}><PageTransition><PartnerListingEdit /></PageTransition></ProtectedRoute>} />
-              <Route path="network/wholesale/new" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><PageTransition><WholesaleOrderDraft /></PageTransition></ProtectedRoute>} />
-              <Route path="network/wholesale/:orderId" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><PageTransition><WholesaleOrderDraft /></PageTransition></ProtectedRoute>} />
-              <Route path="network/wholesale/:orderId/timeline" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><PageTransition><WholesaleOrderTimeline /></PageTransition></ProtectedRoute>} />
-              <Route path="account-settings" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><AccountSettingsView /></PageTransition></ProtectedRoute>} />
-              <Route path="platform" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><PageTransition><PlatformAdminView /></PageTransition></ProtectedRoute>} />
-              <Route path="platform/audit-log" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><PageTransition><PlatformAuditLogPage /></PageTransition></ProtectedRoute>} />
-              <Route path="platform/all-stock" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><PageTransition><MovementStockView /></PageTransition></ProtectedRoute>} />
-              <Route path="magazine" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><MagazineView /></PageTransition></ProtectedRoute>} />
-              <Route path="contributors" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><ContributorsView /></PageTransition></ProtectedRoute>} />
-              <Route path="collections" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><CollectionsView /></PageTransition></ProtectedRoute>} />
-              <Route path="collections/inbound/:pubId" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><InboundCollectionView /></PageTransition></ProtectedRoute>} />
-              <Route path="collections/:id" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><CollectionEditView /></PageTransition></ProtectedRoute>} />
+              <Route path="network/listings/:listingId" element={<ProtectedRoute hasAccess={canUseNetwork} isLoggingIn={!isLoggedIn}><AdminPage><PartnerListingEdit /></AdminPage></ProtectedRoute>} />
+              <Route path="network/wholesale/new" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><WholesaleOrderDraft /></AdminPage></ProtectedRoute>} />
+              <Route path="network/wholesale/:orderId" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><WholesaleOrderDraft /></AdminPage></ProtectedRoute>} />
+              <Route path="network/wholesale/:orderId/timeline" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><WholesaleOrderTimeline /></AdminPage></ProtectedRoute>} />
+              <Route path="account-settings" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><AccountSettingsView /></AdminPage></ProtectedRoute>} />
+              <Route path="platform" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><PlatformAdminView /></AdminPage></ProtectedRoute>} />
+              <Route path="platform/audit-log" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><PlatformAuditLogPage /></AdminPage></ProtectedRoute>} />
+              <Route path="platform/all-stock" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><MovementStockView /></AdminPage></ProtectedRoute>} />
+              <Route path="magazine" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><MagazineView /></AdminPage></ProtectedRoute>} />
+              <Route path="contributors" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><ContributorsView /></AdminPage></ProtectedRoute>} />
+              <Route path="collections" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><CollectionsView /></AdminPage></ProtectedRoute>} />
+              <Route path="collections/inbound/:pubId" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><InboundCollectionView /></AdminPage></ProtectedRoute>} />
+              <Route path="collections/:id" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><CollectionEditView /></AdminPage></ProtectedRoute>} />
 
               {/* Legacy routes, redirect to new unified views */}
               <Route path="catalog" element={
                 activeMembership?.is_platform_account
                   ? <Navigate to={carryQuery("/admin/stock", location.search)} replace />
-                  : <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}><PageTransition><CatalogView /></PageTransition></ProtectedRoute>
+                  : <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}><AdminPage><CatalogView /></AdminPage></ProtectedRoute>
               } />
               <Route path="teaware" element={<Navigate to={carryQuery("/admin/stock", location.search)} replace />} />
               <Route path="personal" element={<Navigate to={carryQuery("/admin/stock", location.search)} replace />} />

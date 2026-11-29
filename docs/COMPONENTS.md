@@ -155,7 +155,7 @@ Never write `/signin?returnTo=...` by hand.
 | A menu that opens from a button | `AnchoredMenu` | `src/components/shared/AnchoredMenu.tsx` |
 | Nothing here yet | `EmptyState` | `src/components/shared/EmptyState.tsx` |
 | Something didn't load | `LoadFailed` | `src/components/shared/LoadFailed.tsx` |
-| Loading | `LoadingSpinner`, `SkeletonLoader`, `SectionSkeleton` | `src/components/shared/` |
+| Loading | `EmblemLoader` (every page-level wait: one emblem at the centre of the screen on one breath, so waits in a row read as one), `LoadingSpinner`, `SkeletonLoader`, `SectionSkeleton` | `src/components/shared/` |
 | A short message | `useToast`, `ToastContainer` | `src/hooks/useToast.ts`, `src/components/shared/Toast.tsx` |
 | A tooltip | `Tooltip` | `src/components/shared/Tooltip.tsx` |
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |

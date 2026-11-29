@@ -959,7 +959,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       setContainerHeight(el.clientHeight);
 
       // Dev-only guard: the scroll container relies on a chain of ancestor heights
-      // (h-full / flex-1 / min-h-0) up through PageTransition, the routes wrapper,
+      // (h-full / flex-1 / min-h-0) up through AdminPage, the routes wrapper,
       // <main>, AdminContent root, and App.tsx's outer h-screen container. If any
       // of those lose their height contract (a wrapper inserted without h-full,
       // a flex parent missing min-h-0, etc.) this element collapses to 0 and the
