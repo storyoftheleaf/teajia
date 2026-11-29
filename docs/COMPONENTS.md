@@ -149,6 +149,7 @@ Never write `/signin?returnTo=...` by hand.
 | A sheet from the bottom, its options | `BottomSheet`, `SheetOption`, `SheetRow` (label left, value and › right) | `src/components/shared/BottomSheet.tsx` |
 | A phone list's one row of controls: tabs or chips, then search (opens in place), view (gold when changed) and + as icons | `ListControls` | `src/components/shared/ListControls.tsx` |
 | A supplier as one wide line over their teas: code inside the face, name on one line, folds the group | `SupplierLine` (face is `VendorFace` with `label`) | `src/components/shared/SupplierLine.tsx` |
+| A supplier's card (page, V code, face) found for a tea group by its link or, for shelf teas that carry only the name, by a name that belongs to one card | `useSupplierCards` | `src/admin/components/inventory/useSupplierCards.ts` |
 | Are you sure | `ConfirmDialog` | `src/components/shared/ConfirmDialog.tsx` |
 | A menu that opens from a button | `AnchoredMenu` | `src/components/shared/AnchoredMenu.tsx` |
 | Nothing here yet | `EmptyState` | `src/components/shared/EmptyState.tsx` |
