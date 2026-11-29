@@ -164,7 +164,7 @@ Never write `/signin?returnTo=...` by hand.
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |
 | Every other icon | `Icons` or `lucide-react` | `src/components/Icons.tsx` |
 | Search across the site (the desktop rail, Cmd+K, and Home's find row `HomeFind`, which opens App's one instance with `?find=1` through `useFindStep`) | `GlobalSearch` | `src/components/shared/GlobalSearch.tsx` |
-| The account glyph on the rail and the phone bar (the person's initial in a thin circle when signed in, the person glyph otherwise) | `AccountMark` | `src/components/AccountMark.tsx` |
+| The account glyph on the rail and the phone bar (the person's head and shoulders) | `AccountMark` | `src/components/AccountMark.tsx` |
 | Notes with voice | `NoteThread`, `useVoiceRecorder` | `src/components/shared/NoteThread.tsx`, `src/hooks/useVoiceRecorder.ts` |
 | Rendered Markdown | `MarkdownView` | `src/components/shared/MarkdownView.tsx` |
 | Supplier facts in a sheet | `SupplierSheet` | `src/components/shared/SupplierSheet.tsx` |
