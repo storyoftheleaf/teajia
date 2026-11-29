@@ -1,6 +1,6 @@
 import { CapturePhotoThumbnail } from '../curate/CapturePhotoImage';
 import { Button } from '../shared/Button';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { LoaderCircle, Camera, Mic } from 'lucide-react';
 import { requestRecordOnOpen } from '../curate/recordOnOpen';
@@ -79,6 +79,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   const [typeBusy, setTypeBusy] = useState(false);
   const [typeError, setTypeError] = useState('');
   const [photosOpen, setPhotosOpen] = useState(false);
+  const pickPhotos = useRef<(() => void) | null>(null);
   // 'flow': a tea with a photo opens the photo viewer (with Add) instead of the sheet.
   const [viewerOpen, setViewerOpen] = useState(false);
   const [tastingOpen, setTastingOpen] = useState(false);
@@ -146,7 +147,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         </>}
         metricsLeading={
           <div className="library-quick-actions">
-            <button type="button" className="tap-target" aria-label={`Photos for ${title}`} title={showPhotoThumb && !readOnly ? 'View photos or add another' : 'Take photo or open photo library'} onClick={() => (showPhotoThumb && !readOnly ? setViewerOpen(true) : setPhotosOpen(true))}>
+            <button type="button" className="tap-target" aria-label={`Photos for ${title}`} title={showPhotoThumb && !readOnly ? 'View photos or add another' : 'Take photo or open photo library'} onClick={() => (readOnly ? setPhotosOpen(true) : showPhotoThumb ? setViewerOpen(true) : pickPhotos.current?.())}>
               {/* The tea's own photo stands where the camera is (not with
                   `?form=classic`): same footprint, the count inside it past one. */}
               {showPhotoThumb ? (
@@ -208,12 +209,15 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: [...current.photos, url] }).catch(error => showToast(String(error.message), 'error')); }}
         onPhotoReplaced={readOnly ? undefined : (oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: current.photos.map(url => url === oldUrl ? newUrl : url) }).catch(error => showToast(String(error.message), 'error')); }}
         onExtracted={data => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}) }).catch(error => showToast(String(error.message), 'error')); }} />}
-      <BottomSheet open={photosOpen} onOpenChange={setPhotosOpen} title="Tea photos" description={title}>
-        {readOnly ? <p className="text-ui-12 text-tea-text-sec">Open the tea details to view source material.</p> : <PhotoCapture entryId={entry.id} allowShopReview={!!stockProductId} photos={validPhotos}
+      {/* The photo button opens the phone's own photo screen at once (library,
+          camera or scan, several at a time); Adrian, 2026-11-29. */}
+      {!readOnly && <PhotoCapture entryId={entry.id} variant="picker" pickerRef={pickPhotos} allowShopReview={!!stockProductId} photos={validPhotos}
           onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: [...current.photos, url] }).catch(error => showToast(String(error.message), 'error')); }}
           onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: current.photos.map(url => url === oldUrl ? newUrl : url) }).catch(error => showToast(String(error.message), 'error')); }}
           onExtracted={data => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}) }).catch(error => showToast(String(error.message), 'error')); }} />}
-      </BottomSheet>
+      {readOnly && <BottomSheet open={photosOpen} onOpenChange={setPhotosOpen} title="Tea photos" description={title}>
+        <p className="text-ui-12 text-tea-text-sec">Open the tea details to view source material.</p>
+      </BottomSheet>}
       {!readOnly && <BottomSheet open={rejectOpen} onOpenChange={setRejectOpen} title="Reject tea" description="Keep this tea in Rejected, where you can find and restore it.">
         <label className="block text-ui-13 text-tea-text">Reason (optional)
           <textarea className="w-full rounded border border-tea-border bg-tea-surface text-tea-text p-3" rows={3} value={rejectReason} onChange={event => setRejectReason(event.target.value)} />
