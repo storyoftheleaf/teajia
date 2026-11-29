@@ -26,6 +26,16 @@ what kind of leaf it is, how it drinks. It answers:
   is welcome ("velvet stillness") but never decorative filler.
 - **Plain, confident prose.** Short sentences. No fluff, no hedging, no
   "perhaps you will find".
+- **Conversational and direct, never an encyclopedia (Adrian, 2026-11-29).**
+  "It feels very dry, like an encyclopedia. I'd rather it sound conversational,
+  but direct." Write the way you'd explain the tea to a friend across the
+  table: say "you" and "we" where it reads naturally, tell them what a word
+  means and why they should care, and let one thought lead to the next. Every
+  sentence is a whole sentence with a subject and a verb; no fragments, no
+  clipped catalogue phrases ("Sorted out for its small leaf." / "Here it names
+  where the leaf grew."). No trade jargon left unexplained ("a separate claim",
+  "the picking ladder", "a market name") and no stacked definitions in a row.
+  Facts stay exactly as sourced; only the telling changes.
 
 ## Structure
 
@@ -62,9 +72,8 @@ these — not the raw sections and not the internal notes.
 - **NEVER fabricate lore.** If the objective history for a tea is not known and
   cannot be researched from a real source, do NOT write it — leave the field
   empty. An invented story is worse than no story.
-- **Write it tersely**: 1–3 short factual sentences. Do not tell a narrative,
-  do not editorialize, do not pad for prose. Every sentence must carry a
-  verifiable fact.
+- **Keep it short**: 1–3 sentences, told plainly to a reader, not padded.
+  Do not editorialize. Every fact must be verifiable.
 - **This is different from the subjective sections (feelings, mood, character
   descriptions) which cannot be AI-authored.** Lore is objective background the
   AI CAN write IF sourced. Keep the two clearly separate.
@@ -75,7 +84,7 @@ these — not the raw sections and not the internal notes.
 - Use ONLY the verified facts for that tea. When in doubt about processing/pressing, state only what is known (e.g. "wo dui fermented" if verified; do NOT add "stone-pressed").
 - **NO em-dashes (—) anywhere, ever, on any writing.** Do not use them. Avoid hyphens where an alternative reads cleaner.
 - **Minimize word repetition.** Repeating a place name (e.g. "Yiwu") 3+ times across sections is sloppy. Use it once per section, then "the area", "this micro-origin", "the region".
-- **Terse, plain, educational tea card** — not a book. Short sentences. Flag unverified facts to Adrian rather than writing them.
+- **Plain, conversational tea card**, not a book and not an encyclopedia. Short, whole sentences. Flag unverified facts to Adrian rather than writing them.
 - Writing quality is high-stakes (false-advertising risk). Use a strong model (Opus, headless) for the drafting, then verify every claim against the known facts.
 
 ## Tastes and flavors NEVER go in the description

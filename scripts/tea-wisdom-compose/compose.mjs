@@ -87,6 +87,7 @@ HOW AN ENTRY IS BUILT
 - From the record notes, keep only statements about this lot's own history, storage or making. Ignore tree age, altitude and anything about taste in them.
 - Every number you write must come from the inputs. Write ages in words where it reads better. No dashes of any kind, no superlatives, no exclamation marks.
 - Write in your own words; do not copy claim sentences whole.
+- Sound conversational but direct, like the shop owner explaining the tea to a friend at the table, never like an encyclopedia or a catalogue. Tell the reader what each word in the name means and why it matters to them. Every sentence is a whole sentence with a subject and a verb: no fragments, no clipped label phrases. Explain any trade term you use in plain words, or leave it out (Adrian, 2026-11-29).
 - Add no general tea knowledge of your own: every general statement must come from a claim supplied. If it is not in a claim, leave it out, even if you believe it is true.
 - The product name is a name, not evidence. Never say what a name refers to (a village, a mountain, a maker, a grade) unless the record's origin or a claim says so.
 - Link only words a reader would want to learn about: the tea type, a process, a place, a grade, a term of art. Never link ordinary words such as "a pick" or "boiling water".
