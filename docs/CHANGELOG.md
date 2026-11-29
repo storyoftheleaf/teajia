@@ -1,3 +1,7 @@
+## 2026-11-29: Everything sent looks like the shop and the invoice
+
+Adrian: "Your look and your contrast is a bit too much across everything and actually doesn't match the styling on the rest of the site... it needs to feel like it was built by the same designer." The layout and every action on Orders › Sent (`SentView.tsx`) and the record under each card (`SendRecordPanel.tsx`) stay; the look is now the shop's. A card carries the name in the display face, the kind in small capitals leading the line beneath as on a shop row, the amount in the numeral face, and its states as plain words behind a small dot: filled when something happened, an open ring when it has not yet, gold when it wants you, the text colour when it is settled. The four totals are one hairline-divided band with small-capital labels. The coloured icon tiles, the coloured pills and the red Remove are gone (the confirm still warns). The `.tone-mark` part and its `--tea-ok` and `--tea-warn-ink` tokens had no other user and are deleted.
+
 ## 2026-11-29: A merged vendor gives its number back
 
 Adrian: "make sure that we are not skipping around numbers." Two duplicate cards were merged (V24 Lao Tong Zhi into V36 Lao Tongzhi Puer; V35 Jingpintang into V17 Lao Zhang, whose four teas are now V17T11 to V17T14). A merged or deleted vendor now gives its V number back so the next new vendor fills the hole (migration `0166_merged_vendor_frees_number.sql`); an archived one keeps it, and an undone merge takes the lowest free number.

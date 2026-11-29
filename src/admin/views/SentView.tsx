@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  Check, ChevronDown, Copy, ExternalLink, Eye, EyeOff, Leaf, MessageCircle, Pencil, Receipt, Search, ShoppingBag, Trash2, Wallet,
+  Check, ChevronDown, Copy, ExternalLink, Leaf, MessageCircle, Pencil, Receipt, Search, Trash2,
 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { buildWhatsAppUrl } from '../../lib/whatsapp';
@@ -22,11 +22,17 @@ import type { SendSummary } from '../types';
  * collection link (Adrian, 2026-11-28: "the list for all the teas going out...
  * this has to not just live for me"). Each seller sees their own account's.
  *
- * Each send is a card that says at a glance whether it was opened and paid
- * (colour carries the state, Adrian 2026-11-29: "the one color thing does not
- * actually work"), and carries what can be done with it: copy the link to
- * forward, open it, edit it, or take a copy or an unneeded one away. A card
- * opens the full record (SendRecordPanel) as a step in the address.
+ * Each send is a card that says at a glance whether it was opened and paid,
+ * and carries what can be done with it: copy the link to forward, open it,
+ * edit it, or take a copy or an unneeded one away. A card opens the full
+ * record (SendRecordPanel) as a step in the address.
+ *
+ * The look is the shop's and the invoice's (Adrian, 2026-11-29: "it needs to
+ * feel like it was built by the same designer"): the name in the display face
+ * and the kind in small capitals as on a shop row, figures in the numeral
+ * face, hairlines, and a state said in words behind a small dot, never a
+ * coloured pill. The dot still tells states apart ("the one color thing does
+ * not actually work"): see STATE_DOT.
  */
 const KINDS = [
   { id: '', label: 'All' },
@@ -42,30 +48,30 @@ function day(value: string | null): string {
 const usd = (n: number) => `$${n.toFixed(2)}`;
 const keyOf = (send: SendSummary) => `${send.kind}:${send.id}`;
 
-/** ok: done; warn: waiting on someone; gold: something to look at; quiet: nothing yet (tone-* in card-utilities.css). */
+/** ok: done; warn: waiting on someone; gold: something to look at; quiet: nothing yet. */
 export type SendTone = 'ok' | 'warn' | 'gold' | 'quiet';
-export interface SendState { label: string; variant: SendTone; icon: 'eye' | 'eye-off' | 'wallet' | 'bag' | 'leaf' }
+export interface SendState { label: string; variant: SendTone }
 
-/** The coloured marks on a card: opened or not, paid or not, ordered, taken down. */
+/** The marks on a card: opened or not, paid or not, ordered, taken down. */
 export function sendStates(send: SendSummary): SendState[] {
   const states: SendState[] = [];
   if (!send.live) {
-    states.push({ label: send.kind === 'invoice' ? 'Voided' : 'Link taken down', variant: 'quiet', icon: 'eye-off' });
+    states.push({ label: send.kind === 'invoice' ? 'Voided' : 'Link taken down', variant: 'quiet' });
     return states;
   }
   if (send.kind === 'invoice') {
-    if (send.payment_status === 'paid') states.push({ label: 'Paid', variant: 'ok', icon: 'wallet' });
-    else if (send.payment_reported) states.push({ label: 'Payment reported, check it', variant: 'gold', icon: 'wallet' });
-    else if (send.payment_status === 'partial') states.push({ label: 'Part paid', variant: 'warn', icon: 'wallet' });
-    else states.push({ label: 'Not paid yet', variant: 'warn', icon: 'wallet' });
+    if (send.payment_status === 'paid') states.push({ label: 'Paid', variant: 'ok' });
+    else if (send.payment_reported) states.push({ label: 'Payment reported, check it', variant: 'gold' });
+    else if (send.payment_status === 'partial') states.push({ label: 'Part paid', variant: 'warn' });
+    else states.push({ label: 'Not paid yet', variant: 'warn' });
   }
   if (send.opened_times > 0) {
-    states.push({ label: `Opened ${send.opened_times === 1 ? 'once' : `${send.opened_times}×`} · ${relativeTime(send.last_opened_at)}`, variant: 'ok', icon: 'eye' });
+    states.push({ label: `Opened ${send.opened_times === 1 ? 'once' : `${send.opened_times}×`} · ${relativeTime(send.last_opened_at)}`, variant: 'ok' });
   } else {
-    states.push({ label: 'Not opened yet', variant: 'quiet', icon: 'eye-off' });
+    states.push({ label: 'Not opened yet', variant: 'quiet' });
   }
-  if (send.teas_opened > 0) states.push({ label: `${send.teas_opened} ${send.teas_opened === 1 ? 'tea' : 'teas'} looked at`, variant: 'gold', icon: 'leaf' });
-  if (send.kind === 'collection' && send.orders > 0) states.push({ label: `${send.orders} ${send.orders === 1 ? 'order' : 'orders'}`, variant: 'ok', icon: 'bag' });
+  if (send.teas_opened > 0) states.push({ label: `${send.teas_opened} ${send.teas_opened === 1 ? 'tea' : 'teas'} looked at`, variant: 'gold' });
+  if (send.kind === 'collection' && send.orders > 0) states.push({ label: `${send.orders} ${send.orders === 1 ? 'order' : 'orders'}`, variant: 'ok' });
   return states;
 }
 
@@ -94,28 +100,29 @@ export function canRemove(send: SendSummary): boolean {
   return send.payment_status !== 'paid' && send.payment_status !== 'partial' && !send.payment_reported && send.status !== 'Filled';
 }
 
-const STATE_ICON: Record<SendState['icon'], React.ReactNode> = {
-  eye: <Eye size={13} aria-hidden />,
-  'eye-off': <EyeOff size={13} aria-hidden />,
-  wallet: <Wallet size={13} aria-hidden />,
-  bag: <ShoppingBag size={13} aria-hidden />,
-  leaf: <Leaf size={13} aria-hidden />,
+/**
+ * The dot in front of a state's words. Filled means something happened, an
+ * open ring means it has not yet; gold means it wants the seller, the text
+ * colour means it is settled.
+ */
+const STATE_DOT: Record<SendTone, string> = {
+  ok: 'bg-tea-text/70',
+  gold: 'bg-tea-gold',
+  warn: 'ring-1 ring-inset ring-tea-gold',
+  quiet: 'ring-1 ring-inset ring-tea-text-sec/70',
 };
 
-const StateChip: React.FC<{ state: SendState }> = ({ state }) => (
-  <span className={`tone-mark tone-${state.variant}`}>
-    {STATE_ICON[state.icon]}
+const StateMark: React.FC<{ state: SendState }> = ({ state }) => (
+  <span className={`inline-flex items-center gap-2 ${state.variant === 'quiet' ? 'text-tea-text-sec' : 'text-tea-text'}`}>
+    <span aria-hidden className={`h-2 w-2 flex-shrink-0 rounded-full ${STATE_DOT[state.variant]}`} />
     {state.label}
   </span>
 );
 
-const Tile: React.FC<{ icon: React.ReactNode; label: string; value: string; tone?: SendTone }> = ({ icon, label, value, tone = 'gold' }) => (
-  <div className="rounded-xl border border-tea-border bg-tea-surface px-4 py-4 flex items-center gap-3 min-w-0">
-    <span className={`tone-${tone} flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl`}>{icon}</span>
-    <span className="min-w-0">
-      <span className="block text-ui-20 text-tea-text num leading-tight">{value}</span>
-      <span className="block text-ui-12 text-tea-text-sec truncate">{label}</span>
-    </span>
+const Tile: React.FC<{ label: string; value: string }> = ({ label, value }) => (
+  <div className="bg-tea-surface px-4 py-3 min-w-0">
+    <span className="label-caps block truncate">{label}</span>
+    <span className="num block text-ui-20 leading-tight text-tea-text mt-1">{value}</span>
   </div>
 );
 
@@ -188,51 +195,51 @@ const SendCard: React.FC<{
   return (
     <li
       data-testid="sent-card"
-      className={`rounded-xl border bg-tea-surface transition-colors ${isOpen ? 'border-tea-gold' : 'border-tea-border hover:bg-tea-elevated'} ${send.live ? '' : 'opacity-60'}`}
+      className={`rounded-xl border border-tea-border bg-tea-surface ${send.live ? '' : 'opacity-60'}`}
     >
       <Button
         variant="plain"
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="w-full text-left px-5 pt-5 pb-3 flex items-start gap-4"
+        className="w-full rounded-xl text-left px-4 md:px-5 py-4 flex items-start gap-3 md:gap-4 transition-colors hover:bg-tea-text/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/30"
       >
-        <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl ${isInvoice ? 'tone-gold' : 'tone-ok'}`}>
-          {isInvoice ? <Receipt size={20} aria-hidden /> : <Leaf size={20} aria-hidden />}
+        <span className="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md border border-tea-border bg-tea-bg text-tea-text-sec">
+          {isInvoice ? <Receipt size={18} strokeWidth={1.5} aria-hidden /> : <Leaf size={18} strokeWidth={1.5} aria-hidden />}
         </span>
-        <span className="min-w-0 flex-1 space-y-2">
-          <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <span className="text-ui-17 text-tea-text min-w-0">{send.to || 'Open link'}</span>
-            {send.total_usd != null && <span className="text-ui-17 text-tea-text num">{usd(send.total_usd)}</span>}
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <span className="min-w-0 font-display text-ui-20 font-medium leading-tight text-tea-text">{send.to || 'Open link'}</span>
+            {send.total_usd != null && <span className="num text-ui-17 text-tea-text">{usd(send.total_usd)}</span>}
           </span>
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ui-13 text-tea-text-sec">
-            <span>{send.title}</span>
+          <span className="mt-1 flex flex-wrap items-center gap-x-1.5 font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">
+            <span className="uppercase">{isInvoice ? 'Invoice' : 'Collection link'}</span>
             <span aria-hidden>·</span>
-            <span>{isInvoice ? 'Invoice' : 'Collection link'}</span>
+            <span>{send.title}</span>
             <span aria-hidden>·</span>
             <span>{send.teas} {send.teas === 1 ? 'tea' : 'teas'}</span>
             <span aria-hidden>·</span>
             <span>{day(send.sent_at)}</span>
           </span>
-          <span className="flex flex-wrap items-center gap-2 pt-1">
-            {states.map(state => <StateChip key={state.label} state={state} />)}
+          <span className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-ui-13">
+            {states.map(state => <StateMark key={state.label} state={state} />)}
             {isCopy && (
-              <span className="tone-mark tone-warn">
-                <Copy size={13} aria-hidden /> Looks like a copy
+              <span className="inline-flex items-center gap-2 text-tea-text">
+                <Copy size={12} aria-hidden className="text-tea-gold" /> Looks like a copy
               </span>
             )}
           </span>
           {earlier && (
-            <span className="block text-ui-12 text-tea-text-dim">
+            <span className="mt-1 block text-ui-12 text-tea-text-sec">
               {send.counted_before} earlier {send.counted_before === 1 ? 'view' : 'views'} before recording began, yours included
             </span>
           )}
         </span>
-        <ChevronDown size={18} aria-hidden className={`mt-3 flex-shrink-0 text-tea-text-dim transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown size={16} aria-hidden className={`mt-1.5 flex-shrink-0 text-tea-text-sec transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </Button>
 
       {send.live && (
-        <div className="flex flex-wrap items-center gap-1 border-t border-tea-border px-3 py-2">
+        <div className="flex flex-wrap items-center gap-1 border-t border-tea-border px-2 md:px-3 py-1.5">
           <Button variant="quiet" size="sm" type="button" onClick={copyLink} icon={copied ? <Check size={15} /> : <Copy size={15} />}>
             {copied ? 'Copied' : 'Copy link'}
           </Button>
@@ -240,14 +247,14 @@ const SendCard: React.FC<{
           <Button variant="quiet" size="sm" type="button" onClick={openLink} icon={<ExternalLink size={15} />}>Open</Button>
           <Button variant="quiet" size="sm" type="button" onClick={edit} icon={<Pencil size={15} />}>Edit</Button>
           {canRemove(send) && (
-            <Button variant="quiet" size="sm" type="button" onClick={onRemove} icon={<Trash2 size={15} />} className="ml-auto text-tea-error">
+            <Button variant="quiet" size="sm" type="button" onClick={onRemove} icon={<Trash2 size={15} />} className="ml-auto">
               Remove
             </Button>
           )}
         </div>
       )}
 
-      {isOpen && <SendRecordPanel kind={send.kind} id={send.id} className="mx-5 mb-5" />}
+      {isOpen && <SendRecordPanel kind={send.kind} id={send.id} className="mx-4 md:mx-5 mb-4 md:mb-5" />}
     </li>
   );
 };
@@ -299,18 +306,18 @@ const SentView: React.FC = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 md:px-6 py-8 space-y-8 pb-nav">
-      <header className="space-y-2">
+    <div className="max-w-3xl mx-auto px-4 md:px-6 py-8 space-y-6 pb-nav">
+      <header className="space-y-1">
         <h1 className={T.h1}>Everything sent</h1>
-        <p className="text-ui-15 text-tea-text-sec">Every invoice and collection link, and what each person did with it.</p>
+        <p className={`${T.bodyLight} text-tea-text-sec`}>Every invoice and collection link, and what each person did with it.</p>
       </header>
 
       {live.length > 0 && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <Tile icon={<Receipt size={18} />} label="Sent" value={String(live.length)} />
-          <Tile icon={<Eye size={18} />} label="Opened" value={String(openedCount)} tone="ok" />
-          <Tile icon={<Wallet size={18} />} label="Paid" value={String(paidCount)} tone="ok" />
-          <Tile icon={<Wallet size={18} />} label={`Waiting on ${unpaid.length}`} value={usd(owed)} tone="warn" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-xl border border-tea-border bg-tea-border">
+          <Tile label="Sent" value={String(live.length)} />
+          <Tile label="Opened" value={String(openedCount)} />
+          <Tile label="Paid" value={String(paidCount)} />
+          <Tile label={`Waiting on ${unpaid.length}`} value={usd(owed)} />
         </div>
       )}
 
@@ -330,14 +337,14 @@ const SentView: React.FC = () => {
           ))}
         </div>
         <label className="relative flex-1 min-w-[12rem]">
-          <Search size={16} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-dim" />
+          <Search size={15} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-sec" />
           <input
             type="search"
             value={q}
             onChange={event => setQ(event.target.value || null, { refine: true })} // history: refine
             placeholder="Who it went to"
             aria-label="Who it went to"
-            className="min-h-tap w-full rounded-xl border border-tea-border bg-tea-surface pl-9 pr-3 text-ui-13 text-tea-text focus:border-tea-gold focus:outline-none"
+            className="min-h-tap w-full rounded-md border border-tea-border bg-tea-surface pl-9 pr-3 text-ui-13 text-tea-text placeholder:text-tea-text-sec focus:border-tea-gold focus:outline-none transition-colors"
           />
         </label>
         {hiddenCount > 0 && (
@@ -356,7 +363,7 @@ const SentView: React.FC = () => {
       {isError && <p className="text-ui-13 text-tea-text-sec">The list could not be read just now.</p>}
       {!isLoading && !isError && sends.length === 0 && <p className="text-ui-13 text-tea-text-sec">Nothing sent yet.</p>}
 
-      <ul className="space-y-4">
+      <ul className="space-y-3">
         {sends.map(send => {
           const key = keyOf(send);
           return (
