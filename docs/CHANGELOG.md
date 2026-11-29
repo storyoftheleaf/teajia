@@ -1,3 +1,7 @@
+## 2026-11-29: Objects are numbered apart from teas
+
+Adrian: "they should get object instead of tea ... if it's not for T, it doesn't belong in the T section." Objects (teaware) in Curate are numbered apart from teas: a vendor's teas read V13T1, V13T2, its objects V13O1, V13O2, each with its own counter. A piece moved between tea and teaware takes the next number on its new side. Objects already numbered as teas took object numbers, oldest first (migration `0167_objects_numbered_apart.sql`). "V13O2" finds an object on the site and for the agent.
+
 ## 2026-11-29: Everything sent looks like the shop and the invoice
 
 Adrian: "Your look and your contrast is a bit too much across everything and actually doesn't match the styling on the rest of the site... it needs to feel like it was built by the same designer." The layout and every action on Orders › Sent (`SentView.tsx`) and the record under each card (`SendRecordPanel.tsx`) stay; the look is now the shop's. A card carries the name in the display face, the kind in small capitals leading the line beneath as on a shop row, the amount in the numeral face, and its states as plain words behind a small dot: filled when something happened, an open ring when it has not yet, gold when it wants you, the text colour when it is settled. The four totals are one hairline-divided band with small-capital labels. The coloured icon tiles, the coloured pills and the red Remove are gone (the confirm still warns). The `.tone-mark` part and its `--tea-ok` and `--tea-warn-ink` tokens had no other user and are deleted.
