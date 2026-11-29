@@ -2,6 +2,7 @@ import React from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bell, Check } from 'lucide-react';
 import { api } from '../../lib/api';
+import { sendsApi } from '../../lib/sendsApi';
 import { Button } from '../../components/shared/Button';
 import { formatUsd } from '../../components/shared/paymentClaimDomain';
 import type { SendSummary } from '../types';
@@ -29,6 +30,15 @@ export const SendNextMove: React.FC<{ send: SendSummary }> = ({ send }) => {
     queryFn: () => api.invoices.getPayments(send.id),
   });
   const claim = (claims.data ?? []).find(row => row.status === 'claimed') ?? null;
+  // What is still owed, from the send record: the total after any discount,
+  // less what is already paid. The card's own total is the whole bill.
+  const record = useQuery({
+    queryKey: ['send-record', send.kind, send.id],
+    enabled: asking === 'record',
+    queryFn: () => sendsApi.get(send.kind, send.id),
+  });
+  const money = record.data?.money ?? null;
+  const owed = money ? Math.round((money.total_usd - money.paid_usd) * 100) / 100 : null;
 
   if (!send.live || send.kind !== 'invoice' || send.payment_status === 'paid') return null;
 
@@ -56,7 +66,6 @@ export const SendNextMove: React.FC<{ send: SendSummary }> = ({ send }) => {
     }
   };
 
-  const amount = claim?.amount_usd ?? send.total_usd ?? 0;
   return (
     <div className="border-t border-tea-border px-5 py-3" data-testid="send-next-move">
       {send.payment_reported && asking !== 'record' ? (
@@ -74,9 +83,12 @@ export const SendNextMove: React.FC<{ send: SendSummary }> = ({ send }) => {
         )
       ) : asking === 'record' ? (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-auto text-ui-14 text-tea-text">Record {formatUsd(amount)} received?</span>
+          <span className="mr-auto text-ui-14 text-tea-text">
+            {owed === null ? (record.isError ? 'The amount owed could not be read.' : 'Checking what is owed…') : `Record ${formatUsd(owed)} received?`}
+          </span>
           <Button variant="quiet" size="sm" onClick={() => setAsking(null)}>Cancel</Button>
-          <Button size="sm" loading={busy} onClick={() => run(() => api.invoices.recordPayment(send.id, { amount_usd: amount, request_id: crypto.randomUUID() }))} icon={<Check size={15} />}>Yes, paid</Button>
+          <Button size="sm" loading={busy} disabled={owed === null || owed <= 0}
+            onClick={() => owed !== null && run(() => api.invoices.recordPayment(send.id, { amount_usd: owed, request_id: crypto.randomUUID() }))} icon={<Check size={15} />}>Yes, paid</Button>
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-2">
