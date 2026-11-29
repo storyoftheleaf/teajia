@@ -66,7 +66,7 @@ test('metalwork keeps Library edits and actions at phone and desktop widths', as
  await expect(page.getByTestId('library-entry-metal-dark').filter({visible:true})).toBeVisible();
  await page.waitForTimeout(700);
  await page.screenshot({path:'/tmp/library-metalwork-desktop.png'});
- await page.getByTestId('library-entry-metal-dark').filter({visible:true}).getByRole('button',{name:'Edit details for Oil-Paper Tea Brick'}).click();
+ await page.getByTestId('library-entry-metal-dark').filter({visible:true}).getByRole('button',{name:'Add information for Oil-Paper Tea Brick'}).click();
 
  await expect(page.getByTestId('library-entry-detail').filter({visible:true})).toBeVisible();
  await expect(page.getByRole('button',{name:'View in Stock',exact:true})).toBeVisible();

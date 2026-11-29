@@ -17,7 +17,7 @@ test('tea details read shared supplier, exact shipment and store facts after rel
     await openCompass(page);
     // Select a saved fixture through the app's existing library/editor controls.
     await page.getByRole('tab',{name:'Library',exact:true}).filter({visible:true}).click();
-    await page.getByRole('button',{name:`Edit details for ${entry.name}`,exact:true}).click();
+    await page.getByRole('button',{name:`Add information for ${entry.name}`,exact:true}).click();
     await page.getByRole('tab',{name:'Tea',exact:true}).filter({visible:true}).click();
     await page.getByRole('button',{name:'Tea details',exact:true}).click();
     const details=page.getByRole('dialog',{name:'Tea details',exact:true}).last();
