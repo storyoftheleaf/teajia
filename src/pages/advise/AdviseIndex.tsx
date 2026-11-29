@@ -278,7 +278,7 @@ const AdviseLeadCover: React.FC<{ onOpen: () => void }> = ({ onOpen }) => (
     }}
   >
     <div className="tj-advise-photo" style={{ position: 'absolute', inset: 0 }}>
-      <EditablePhoto slot="cover-conversation" alt="" fill placeholderBg="var(--tj-read-bg)" />
+      <EditablePhoto slot="cover-conversation" alt="" fill placeholderBg="var(--tj-read-bg)" defaultPhoto={advisePhoto('cover-conversation')} />
     </div>
     <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 64% 56% at 60% 28%, rgb(var(--tj-read-gold-rgb) / 0.10), transparent 64%)' }} />
     <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.92), transparent 52%)' }} />
@@ -297,6 +297,10 @@ const AdviseLeadCover: React.FC<{ onOpen: () => void }> = ({ onOpen }) => (
 );
 
 // ── Secondary cover, reused for the Design / Sourcing / Projects slots.
+/** Adrian's own photographs, shipped as site files, under each Advise frame until he drops another in (2026-11-29). */
+const ADVISE_PHOTOS = new Set(['cover-conversation', 'cover-design', 'cover-sourcing', 'soon-projects', 'soon-journeys']);
+const advisePhoto = (slot: string) => (ADVISE_PHOTOS.has(slot) ? { url: `/photos/advise/${slot}.webp` } : undefined);
+
 // Renders a Link when `to` is given (Projects, once live), a button opening
 // the form otherwise. ───────────────────────────────────────────────────────
 const AdviseSecondaryCover: React.FC<{
@@ -309,7 +313,7 @@ const AdviseSecondaryCover: React.FC<{
   const inner = (
     <>
       <div className="tj-advise-photo" style={{ position: 'absolute', inset: 0 }}>
-        <EditablePhoto slot={slot} alt="" fill placeholderBg="var(--tj-read-bg)" />
+        <EditablePhoto slot={slot} alt="" fill placeholderBg="var(--tj-read-bg)" defaultPhoto={advisePhoto(slot)} />
       </div>
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.86), transparent 64%)' }} />
       <div style={{ position: 'relative', padding: '16px 18px' }}>
@@ -354,7 +358,7 @@ const AdviseSecondaryCover: React.FC<{
 const AdviseComingSoonPanel: React.FC<{ slot: string; title: string; dek: string }> = ({ slot, title, dek }) => (
   <div style={{ position: 'relative', minHeight: 150, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.16)', overflow: 'hidden' }}>
     <div className="tj-advise-photo" style={{ position: 'absolute', inset: 0 }}>
-      <EditablePhoto slot={slot} alt="" fill placeholderBg="var(--tj-read-bg)" />
+      <EditablePhoto slot={slot} alt="" fill placeholderBg="var(--tj-read-bg)" defaultPhoto={advisePhoto(slot)} />
     </div>
     <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'rgb(var(--tj-read-bg-rgb) / 0.78)' }} />
     <div style={{ position: 'relative', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '16px 18px' }}>

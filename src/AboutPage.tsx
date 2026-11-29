@@ -2,7 +2,6 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Icons } from './components/Icons';
-import { LogoEmblem } from './components/Logos/LogoEmblem';
 
 
 export default function AboutPage() {
@@ -23,9 +22,7 @@ export default function AboutPage() {
 
       {/* Hero image: full-width editorial strip */}
       <div className="aspect-[3/2] md:aspect-[16/7] bg-tea-elevated rounded-xl mb-12 md:mb-16 overflow-hidden border border-tea-border">
-        {/* Photograph slot: "Teajia, the practice". Left as an empty frame on purpose.
-            Rendering an img with an empty src makes the browser refetch the
-            whole page, so the image arrives with the photograph, not before. */}
+        <img src="/photos/about/hero.webp" alt="" className="h-full w-full object-cover object-[50%_60%]" />
       </div>
 
       {/* What Teajia is */}
@@ -44,14 +41,10 @@ export default function AboutPage() {
       {/* Editorial image pair: sourcing / origin context */}
       <div className="mb-16 md:mb-20 grid grid-cols-2 gap-3 md:gap-4">
         <div className="aspect-[4/3] bg-tea-elevated rounded-xl overflow-hidden border border-tea-border">
-          {/* Photograph slot: "Origin sourcing". Left as an empty frame on purpose.
-              Rendering an img with an empty src makes the browser refetch the
-              whole page, so the image arrives with the photograph, not before. */}
+          <img src="/photos/about/pair-sourcing.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_62%]" />
         </div>
         <div className="aspect-[4/3] bg-tea-elevated rounded-xl overflow-hidden border border-tea-border">
-          {/* Photograph slot: "Tea session". Left as an empty frame on purpose.
-              Rendering an img with an empty src makes the browser refetch the
-              whole page, so the image arrives with the photograph, not before. */}
+          <img src="/photos/about/pair-session.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
         </div>
       </div>
 
@@ -64,24 +57,15 @@ export default function AboutPage() {
         <p className="subtitle mb-8">Twenty years in tea culture. Taiwan, China, Bali, and beyond.</p>
 
         <div className="flex flex-col md:flex-row gap-8 md:gap-12">
-          {/* Founder identity plate */}
+          {/* Founder plate: his photograph under his name */}
           <div
             className="relative isolate w-full md:w-[280px] aspect-[3/2] md:aspect-[4/5] overflow-hidden bg-tea-elevated rounded-xl border border-tea-border shrink-0 flex flex-col justify-between p-6 md:p-7"
             role="img"
-            aria-label="Founder identity plate for Adrian Rasmussen"
+            aria-label="Adrian Rasmussen"
           >
-            <div className="absolute inset-0 opacity-[0.035] grain-texture pointer-events-none" aria-hidden="true" />
-            <div className="flex items-center justify-between border-b border-tea-border pb-3">
-              <span className="label-caps text-tea-text-sec">Founder</span>
-              <span className="text-ui-9 font-mono uppercase tracking-caps text-tea-text-dim">Twenty years in tea</span>
-            </div>
-            <LogoEmblem
-              size={88}
-              color="var(--tea-gold)"
-              className="self-center opacity-70"
-              ariaLabel="Teajia emblem"
-            />
-            <div className="border-t border-tea-border pt-4">
+            <img src="/photos/about/founder.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_45%]" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-tea-bg" aria-hidden="true" />
+            <div className="mt-auto pt-4">
               <p className="font-display text-ui-28 leading-tight text-tea-text">Adrian</p>
               <p className="font-display text-ui-20 leading-tight text-tea-text-sec">Rasmussen</p>
             </div>
@@ -104,9 +88,7 @@ export default function AboutPage() {
 
       {/* Wide contextual image */}
       <div className="mb-16 md:mb-20 aspect-[3/1] bg-tea-elevated rounded-xl overflow-hidden border border-tea-border">
-        {/* Photograph slot: "The practice". Left as an empty frame on purpose.
-            Rendering an img with an empty src makes the browser refetch the
-            whole page, so the image arrives with the photograph, not before. */}
+        <img src="/photos/about/practice-wide.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_60%]" />
       </div>
 
       {/* Pull quote */}

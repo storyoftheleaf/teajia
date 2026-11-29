@@ -210,7 +210,7 @@ const LessonGroupBlock: React.FC<{ group: LessonGroup; isOwner: boolean; states:
 type CoverSpec = { to: string; kicker: string; title: React.ReactNode; line: string; slot?: string; placeholder?: string };
 
 const COVERS: CoverSpec[] = [
-  { to: '/discover', kicker: 'Tool', title: <>Discover <span style={{ fontStyle: 'italic', color: C.gold }}>your tea</span></>, line: 'A few quiet questions, and a first tea to brew tonight.', slot: 'cover-discover', placeholder: '/home/standin-tea.webp' },
+  { to: '/discover', kicker: 'Tool', title: <>Discover <span style={{ fontStyle: 'italic', color: C.gold }}>your tea</span></>, line: 'A few quiet questions, and a first tea to brew tonight.', slot: 'cover-discover', placeholder: '/photos/lessons/cover-discover.webp' },
 ];
 
 const LeadCover: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
@@ -318,8 +318,8 @@ const SecondaryCover: React.FC<{ to: string; kicker: string; title: React.ReactN
 type SoonPanelSpec = { key: string; slot: string; placeholder: string; title: string; dek: string; /** focal point of the photo, as CSS object-position */ position?: string };
 
 const SOON_PANELS: SoonPanelSpec[] = [
-  { key: 'brew-by-type', slot: 'soon-brew', placeholder: '/home/standin-tea.webp', title: 'Brewing by Tea Type', dek: "Green, white, oolong, black, pu'er, yellow." },
-  { key: 'journeys', slot: 'soon-journeys', placeholder: '/craft/three-journeys.jpg', position: '50% 74%', title: 'Three Journeys', dek: 'Guided tastings, step by step, to shape your palate.' },
+  { key: 'brew-by-type', slot: 'soon-brew', placeholder: '/photos/lessons/soon-brew.webp', title: 'Brewing by Tea Type', dek: "Green, white, oolong, black, pu'er, yellow." },
+  { key: 'journeys', slot: 'soon-journeys', placeholder: '/photos/lessons/soon-journeys.webp', position: '50% 36%', title: 'Three Journeys', dek: 'Guided tastings, step by step, to shape your palate.' },
 ];
 
 const ComingSoonPanel: React.FC<Omit<SoonPanelSpec, 'key'>> = ({ slot, placeholder, position, title, dek }) => (
