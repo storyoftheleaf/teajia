@@ -1,27 +1,36 @@
 # Launch Validation
 
-> **This is the only canonical checklist for Adrian/manual work, operator validation, editorial work, deployed-environment checks, and external decisions.** Implementation tracks and reference docs may explain procedures, but they must not maintain duplicate completion status.
+> **This is the evidence record for human, operator, editorial and deployed-environment checks.** Direction sets the order and the conditions for exercising the checks below.
 
 **Created:** 2026-07-13  
 **Launch status:** Incomplete
 
-## Technical closure precondition
+## Flagship journeys
 
-Before the technical program can honestly be called closed, the reading-memory/saved-story system must be **wired into a real durable user flow or removed completely**, with focused route/state coverage. This is implementation work owned by Track 1, not a manual validation checkbox.
+Record dated results here as people complete the journeys in [Direction](CONSOLIDATED_DIRECTION.md). Keep evidence references private where appropriate.
+
+| Journey | Real-world evidence to record |
+|---|---|
+| One flagship sale | Physical lot and count, reconciled payment and movement, dispatch, buyer-confirmed delivery and access to their own receipt. |
+| One hosted table | Consenting guest followed the invitation, returned to the same tea, kept or withdrew their contribution, and confirmed the intended audience. |
+| One published edition | Rights and byline approved, exact edition published, reader followed a tea and returned, replacement and withdrawal checked. |
 
 ## A. Launch-required validation
 
-These checks are required before claiming a real-world launch. Fixtures, local mocks, and code inspection cannot complete them.
+Select the checks that support the release or operating claim being made. The second-shop checks belong to that rollout. Fixtures, local mocks, and code inspection cannot complete them.
 
+- [ ] **See a real send's record.** After the next real invoice or collection link goes out, open it in Orders › Sent (`/admin/sent`): the person's opening, the teas they looked at, and any save, tasting, order or payment show under their name, and the sender's own previews count only as "yours". Tia's TJB-00007 and Daniel's samples show their earlier open counts. Code and tests: `worker/src/sendRecords.ts`, `worker/tests/every-send-is-recorded.test.ts`.
 - [ ] **Deploy and verify the production boundary.** Publish the implementation branch through the normal `teajiafinal` path. On the deployed site, verify same-origin browser API access, CSP behavior, service-worker registration/update behavior, and absence of retired stock-media or prohibited hardcoded-origin requests.
-- [ ] **Receive a real Resend OTP.** Request a sign-in code in the deployed environment, receive it in a real inbox, complete verification, and confirm failures/retries remain explicit without exposing the code in logs. Check the guest/event verification path through the same delivery abstraction.
+- [ ] **Receive a real Resend OTP.** Request a sign-in code in the deployed environment, receive it in a real inbox, complete verification, and confirm failures/retries remain explicit without exposing the code in logs. Check the guest/event verification path through the same delivery abstraction. Include an address with no account, starting from Save on an invoice: the code makes the account and lands back on the invoice with the tea saved and the invoice in the buyer's Orders.
 - [ ] **Decide the production invoice repair.** Run the read-only repair preview against production business data, review every proposed invoice/line change, and record Adrian's explicit decision to apply or decline. If approved, apply through the confirmation-protected endpoint and verify the reported changes and resulting totals. Never mutate first and inspect afterward.
+- [ ] **Fix a real invoice mistake from the phone.** Built and tested in PR 666 (`worker/tests/invoice-editor.test.ts`). Still to see once live: a seller opens Sales on a phone, taps the pencil on a real invoice, corrects a name, a line or the discount, and the invoice's own pay link shows the change while the timeline says what it was before. Then, from Your Table's Invoices list, they open an invoice a buyer has paid and record the payment.
 - [ ] **Run the Australia/Jesse operator flow.** Jesse claims the real owner access, confirms the active Australia account, completes the account/contact profile, loads and checks opening stock, verifies staff access, and reviews the storefront on desktop and mobile.
 - [ ] **Make the public-empty storefront decision.** Before enabling or sharing the Australia storefront, Adrian and Jesse explicitly choose whether an empty or minimally stocked storefront stays private, receives a deliberate quiet state, or is ready to be public. Record the decision; do not let `public_enabled` drift by accident.
 - [ ] **Rehearse the two-account wholesale lifecycle.** Using two controlled accounts, create and submit a wholesale order, reply or confirm it, ship it, receive it, and verify supplier stock decrement, buyer stock creation or increment, bilateral invoices, account isolation, and the visible timeline at every transition.
 - [ ] **Complete one real inquiry → order → fulfillment loop.** A real customer starts through WhatsApp or email; Jesse confirms quantities, prices, and delivery/pickup; the order is recorded and fulfilled; stock movement and customer-visible detail are checked; customer and operator feedback is captured.
 - [ ] **Test from actual mainland China.** On a mainland network, test public pages, Read, Shop/contact fallback, sign-in OTP, Curate capture/sync, uploads, and service-worker behavior. Include real voice capture/transcription through the configured Groq path; a non-mainland VPN simulation does not close this item. Afterward, read recent `incident_ledger` rows to correlate any transport, timeout, server, or chunk-recovery failures with the observed flow.
 - [ ] **Approve Barry's real material.** Adrian supplies or approves Barry's contributor profile, article attribution, pull quotes, and personal voice. Exercise the real contributor → article → public profile path without inventing or silently rewriting Barry's words.
+- [ ] **Join with the email box on the deployed site.** A real newcomer joins once by email and password and once by Google or an invoice's emailed code. From outside Europe the box opens ticked, from a European connection it opens empty. Each answer shows in Account settings, Email, and changing it there sticks. A guest who sat with a host sees that host listed.
 - [ ] **Perform the manual editorial-boundary and smoke walkthrough.** On the deployed build, walk commerce, authentication, account switching, Read, Curate, events, Journal/Favorites/Cellar, contributor publishing, public bylines, and contact fallback. Confirm drafts do not leak, legacy author fallback remains readable, account boundaries hold in visible behavior, mobile bottom navigation does not cover actions, and only confirmed, known-stock orders can proceed to automatic checkout while uncertain orders retain review.
 
 ## Curate inventory data review
@@ -68,7 +77,14 @@ These do not block launch unless Adrian explicitly promotes one into section A.
 
 When an item closes, append a short indented evidence note beneath it containing the date, environment/person, and observable result. Link a deployment, screenshot, log, or business record when appropriate, but never paste secrets, OTP values, private customer details, or personal contributor material into this file.
 
-If a check fails, leave it unchecked and record the failure in the owning active track. Do not create another launch checklist.
+If a check fails, leave it unchecked and link the observed failure to the affected journey in Direction. Do not create another launch checklist.
+
+## Link previews on the live site: 2026-11-28
+
+PR 665 live on www.teajia.com, read with a WhatsApp user agent: the home shell carries "Teajia · A home for tea", Home's two lines and `share/teajia.png` (200, image/png); `/people/<slug>/pay` and `/sit/<code>` carry their own generic previews with `X-Robots-Tag: noindex, nofollow`; `/i/<code>` still redirects to the pay page. A collection fell back to the homepage because its public read took about 3 s against a 2.5 s limit; the follow-up raises the limit for collections and sessions.
+
+- [ ] Paste teajia.com, a collection link and a session link into WhatsApp after the cache clears and confirm each card. _(band: you-required)_
+- [ ] On or after 2026-01-09, read Search Console's queries and click rate for the homepage title and description set on 2026-11-28, and change one phrase at a time. [Homepage search text](HOMEPAGE_SEARCH_TEXT.md)
 
 ## US checkout and PayPal acceptance: 2026-11-19
 
@@ -76,4 +92,4 @@ Adrian authorized US-only shipping and live PayPal activation after an actual US
 
 Local tests cover US address collection, immediate tea payment for confirmed stock, review holds, separate shipping balances, duplicate receipts, signed webhook confirmation without a browser return, and refusal to dispatch before shipping is confirmed and paid. Customer screenshots marked TEST-PREVIEW use mocked production payment responses. Sandbox acceptance is real provider evidence; mocked live checkout is not evidence of a real-money capture. Production publication is tracked by the immutable release runner, not this checklist.
 
-The outbound per-kilo rate remains an owner input. Until then, shipping is manually quoted in Orders and charged later through the existing customer link. Saving a shipping quote does not send a new message automatically. Refunds must be performed in PayPal and recorded in Teajia.
+The outbound per-kilo rate remains an owner input. Until then, shipping is manually quoted in Orders and charged later through the existing customer link. Current notification eligibility and recovery are documented in [Shipping payment notifications](SHIPPING_PAYMENT_NOTIFICATIONS.md). Refunds must be performed in PayPal and recorded in Teajia.

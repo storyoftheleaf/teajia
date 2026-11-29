@@ -239,8 +239,7 @@ test('typing a supplier spelling in one tea does not silently create or assign a
   await page.goto('/admin/stock');
   const row = page.locator('tr[data-product-id="test-product-1"]');
   await row.getByRole('button', { name: 'Open Green Test Tea 01 editor', exact: true }).click();
-  // The supplier lives on the room's Details tab (Rooms, 2026-11-25).
-  await page.getByRole('tab', { name: 'Details', exact: true }).click();
+  // The panel is one page in parts now; the supplier sits in its first part, The tea.
   const picker = page.getByRole('textbox', { name: 'Supplier for this tea', exact: true });
   await expect(picker).toHaveValue('Master Bo');
   await picker.fill('Mastre Bo');
@@ -248,8 +247,7 @@ test('typing a supplier spelling in one tea does not silently create or assign a
   await expect(picker).toHaveValue('Master Bo');
   expect(assignments).toBe(0);
   expect(creations).toBe(0);
-  await page.getByRole('button', { name: 'Correct name everywhere', exact: true }).click();
-  await expect(page.getByTestId('supplier-sheet').getByLabel('New name')).toHaveValue('Master Bo');
+  // Correcting a supplier's spelling everywhere is on the supplier group's own actions, tested above.
 });
 
 test('Stock shortcuts, smaller view menu and missing suppliers remain connected', async ({ page }) => {
@@ -303,9 +301,9 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    // A phone keeps the 8 October single line (44px); its filters sit in View options.
+    // A phone keeps one line of controls (48px, the shared list controls); its filters sit in View options.
     // Polled: the layout swaps on the resize event, a moment after the viewport changes.
-    await expect.poll(async () => (await page.getByTestId('inventory-purpose-row').boundingBox())?.height).toBe(width < 768 ? 44 : 48);
+    await expect.poll(async () => (await page.getByTestId('inventory-purpose-row').boundingBox())?.height).toBe(48);
     if (width < 768) await page.getByRole('button', { name: 'View options', exact: true }).click();
     await expect(page.getByRole('combobox', { name: 'Tea type', exact: true })).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Supplier', exact: true })).toBeVisible();

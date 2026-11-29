@@ -6,9 +6,10 @@ import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import type { Product } from '../types';
 import { useRates } from '../hooks/useAdminData';
 import { inventoryMetrics, type NamedValue } from '../lib/inventoryMetrics';
-import { dashboardStockSignals, teaQuestions, type TeaQuestion } from '../lib/dashboardSignals';
+import { dashboardStockSignals } from '../lib/dashboardSignals';
 import { fmtRecordDollars } from '../../utils/formatNumber';
 import { api, getTokenClaims, type AttentionItem } from '../../lib/api';
+import type { WaitingSummaryRow } from '../../../shared/needsYou/kinds';
 import { useAppStore } from '../../lib/store';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 
@@ -38,24 +39,23 @@ function StockGroup({ title, products, note }: { title: string; products: Produc
   </div>;
 }
 
-const QUESTION: Record<TeaQuestion['kind'], { action: string; note: string }> = {
-  cost: { action: 'Add the cost', note: 'No price until the cost is in' },
-  weight: { action: 'Add the bag weight', note: 'No price until the grams that cost bought are in' },
-};
-
-function questionRow({ kind, product }: TeaQuestion) {
-  return <Link key={`${kind}-${product.id}`} to={`/admin/stock?panel=${encodeURIComponent(product.id)}`} className={rowClass}>
-    <span className="min-w-0"><span className={`${T.label} mb-1 block text-tea-gold`}>{QUESTION[kind].action}</span><span className={`${T.bodyLight} block break-words`}>{product.givenName || product.productName}{product.year ? <span className="num"> {product.year}</span> : null}</span><span className={`${T.accountMeta} block text-tea-text-dim`}>{QUESTION[kind].note}{product.status === 'Draft' ? ' · draft' : ''}</span></span><ArrowUpRight size={18} className="shrink-0" aria-hidden="true" />
-  </Link>;
+/** "A, B and others", or "A and B". */
+function someNames(names: string[], more: boolean) {
+  if (names.length === 0) return '';
+  if (more) return `${names.join(', ')} and others`;
+  return names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 }
 
-/** Teas the shop cannot price until Adrian answers one thing. Same rows as the orders above. */
-function TeaQuestions({ questions }: { questions: TeaQuestion[] }) {
-  if (questions.length === 0) return null;
-  return <div className="mt-8">
-    <h3 className={`${T.h3} flex items-baseline justify-between gap-3`}>Teas waiting on an answer<span className={`${T.mono} text-tea-text-dim`}>{questions.length}</span></h3>
-    {questions.slice(0, 6).map(questionRow)}
-    {questions.length > 6 && <details className="mt-3"><summary className={`min-h-tap cursor-pointer py-3 ${T.link}`}>Show {questions.length - 6} more</summary>{questions.slice(6).map(questionRow)}</details>}
+/** Curate's Waiting, one line a group, each opening Waiting at that group.
+ *  The same list as Waiting, read by the same rule; no per-tea rows here. */
+function TeaWaiting({ rows, failed, retry }: { rows: WaitingSummaryRow[]; failed: boolean; retry: () => void }) {
+  if (failed) return <div className="mt-8 flex flex-wrap items-center gap-3 text-tea-text-sec"><p className={T.bodyLight}>Curate’s Waiting couldn’t be read.</p><button onClick={retry} className={`tap-target underline underline-offset-4 ${T.link}`}>Try again</button></div>;
+  if (rows.length === 0) return null;
+  return <div className="mt-8" data-testid="dashboard-tea-waiting">
+    <h3 className={T.h3}>In Curate</h3>
+    {rows.map(row => <Link key={row.id} to={`/admin/compass?tab=library&show=waiting&group=${encodeURIComponent(row.id)}`} className={rowClass} data-testid="dashboard-tea-waiting-row">
+      <span className="min-w-0"><span className={`${T.label} mb-1 block text-tea-gold`}>{row.title}</span>{row.names.length > 0 && <span className={`${T.bodyLight} block break-words`}>{someNames(row.names, row.more)}</span>}</span><ArrowUpRight size={18} className="shrink-0" aria-hidden="true" />
+    </Link>)}
   </div>;
 }
 
@@ -73,7 +73,6 @@ export const DashboardView = ({ products = [], isLoading }: { products?: Product
   const customers = useQuery({ queryKey: ['dashboard-rfm', ...scope], queryFn: async () => await api.analytics.rfm() as RFMData, staleTime: 60_000, retry: false });
   const metrics = useMemo(() => inventoryMetrics(products, rates), [products, rates]);
   const stock = useMemo(() => dashboardStockSignals(products), [products]);
-  const questions = useMemo(() => teaQuestions(products), [products]);
   const weeks = revenue.data?.weekly_revenue ?? [];
   const salesTotal = weeks.reduce((total, w) => total + w.revenue, 0);
   const orderCount = weeks.reduce((total, w) => total + w.order_count, 0);
@@ -94,7 +93,7 @@ export const DashboardView = ({ products = [], isLoading }: { products?: Product
         {attention.isSuccess && attention.data.items.map(item => <Link key={`${item.kind}-${item.id}`} to={item.href} className={rowClass}>
           <span className="min-w-0"><span className={`${T.label} mb-1 block text-tea-gold`}>{ACTION[item.kind]}</span><span className={`${T.bodyLight} block break-words`}>{item.label}</span>{item.meta && <span className={`${T.accountMeta} block text-tea-text-dim`}>{item.meta}</span>}</span><ArrowUpRight size={18} className="shrink-0" aria-hidden="true" />
         </Link>)}
-        {!isLoading && <TeaQuestions questions={questions} />}
+        {attention.isSuccess && <TeaWaiting rows={attention.data.teas ?? []} failed={!!attention.data.teas_failed} retry={() => void attention.refetch()} />}
       </section>
 
       <section aria-labelledby="dashboard-stock"><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h2 id="dashboard-stock" className={T.h2}>On the shelf</h2><Link to="/admin/stock" className={`tap-target ${T.link} underline underline-offset-4`}>Open stock</Link></div>

@@ -6,6 +6,7 @@ import type { CustomerOrderDetail, TrackedOrder } from './orderTrackingTypes';
 import { createArticleApi } from './articlesApi';
 import { createHostingApi, createPlatformHostingApi, createTablesApi, type HostReach } from './hostingApi';
 import { createFavouritesApi } from './favouritesApi';
+import { createStockMovementsApi, createStockPlacesApi } from './stockPlacesApi';
 import { createCirclesApi } from './circlesApi';
 import { createHostTokensApi } from './hostTokensApi';
 import { fewHostsOpen } from './fewHosts';
@@ -341,32 +342,8 @@ export interface OrderJourney {
   at: string | null;
 }
 
-/**
- * One thing waiting on the tea master, from `GET /api/attention`.
- *
- * Four kinds in one list ordered by how long each has waited, so the surface
- * answers "who has waited longest" rather than "what exists". `href` is always
- * an app path, navigated with the router, never an absolute URL.
- */
-export interface AttentionItem {
-  kind: 'request' | 'unpriced' | 'claim' | 'unsent' | 'refund';
-  id: string;
-  /** Plain and human, and it names the person or the order. */
-  label: string;
-  /** How long it has waited. Lowercase, written to follow a comma. */
-  meta: string | null;
-  /** The sort key, ISO. A request waits from when it arrived, a claim from when
-   *  it was reported, an unsent order from when it was fully paid. */
-  waiting_since: string;
-  href: string;
-  /** What a person says back: the request reference or the order number. */
-  reference?: string | null;
-}
-
-export interface AttentionResponse {
-  items: AttentionItem[];
-  counts: { requests: number; unpriced: number; claims: number; unsent: number; refunds?: number };
-}
+export type { AttentionItem, AttentionResponse } from './attentionTypes';
+import type { AttentionResponse } from './attentionTypes';
 
 /**
  * One row of `invoice_payments`, the record of a single payment against an order.
@@ -1809,14 +1786,10 @@ export const api = {
       personally_tasted: boolean;
     }> }> => authedFetch(`${API_URL}/api/inventory/summaries`),
   },
-  stockMovements: {
-    create: (productId: string, body: {
-      movement_type: 'receipt' | 'sale' | 'sample_use' | 'gift' | 'waste' | 'return' | 'recount' | 'transfer';
-      unit: 'g' | 'unit'; expected_balance: number; idempotency_key: string;
-      quantity?: number; balance?: number; destination_product_id?: string;
-      note?: string; batch_id?: string; source_invoice_id?: string; source_invoice_number?: string; source_compass_entry_id?: string;
-    }, options: Pick<ApiRequestInit, 'callerRefreshesCommerce'> = {}) => authedFetch(`${API_URL}/api/products/${productId}/movements`, { method: 'POST', body: JSON.stringify(body), retryTimeouts: true, ...options }),
-  },
+  stockMovements: createStockMovementsApi({ apiUrl: API_URL, authedFetch }),
+
+  stockPlaces: createStockPlacesApi({ apiUrl: API_URL, authedFetch }),
+
   // Working Feature Guide, admin-only internal build tracker.
   featureStatus: {
     /** Map of feature_id → { stage, works, tested, visual, notes, updated_at }. */
@@ -1840,11 +1813,11 @@ export const api = {
       });
       return handleResponse(res);
     },
-    signup: async (email: string, password: string, name: string, username?: string | null): Promise<PendingSignup> => {
+    signup: async (email: string, password: string, name: string, username?: string | null, emailUpdates?: boolean): Promise<PendingSignup> => {
       const res = await fetchWithTimeout(`${API_URL}/api/auth/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, name, username: username || undefined }),
+        body: JSON.stringify({ email, password, name, username: username || undefined, email_updates: emailUpdates }),
       });
       const result = await handleResponse(res) as { verification_required?: boolean; signup_token?: string };
       if (!result.verification_required || !result.signup_token) {
@@ -2102,7 +2075,7 @@ export const api = {
         body: JSON.stringify(data),
       });
     },
-    updateItems: async (id: string, data: { lineItems?: { product_id?: string | null; custom_name?: string | null; quantity: number; price_at_sale: number }[]; shipping_cost_usd?: number; customer_name?: string; notes?: string }) => {
+    updateItems: async (id: string, data: { lineItems?: { product_id?: string | null; custom_name?: string | null; quantity: number; price_at_sale: number }[]; shipping_cost_usd?: number; customer_name?: string; notes?: string; discount_percent?: number }) => {
       return authedFetch(`${API_URL}/api/invoices/${id}/items`, {
         method: 'PUT',
         body: JSON.stringify(data),
@@ -3267,6 +3240,9 @@ export const api = {
       authedFetch(`${API_URL}/api/curate/working-material`, { method: 'POST', body: JSON.stringify(body), retryTimeouts: false, timeoutMs: 120_000 }),
     todoDone: async (id: string) =>
       authedFetch(`${API_URL}/api/curate/todos/${id}/done`, { method: 'POST' }),
+    /** Undo a tick: the to-do is open again. */
+    todoUndo: async (id: string) =>
+      authedFetch(`${API_URL}/api/curate/todos/${id}/undo`, { method: 'POST' }),
     /** Share a capture card to known accounts and/or generate an invite link for external tasters */
     share: async (params: {
       entryId: string;
@@ -4252,8 +4228,8 @@ export const api = {
       const res = await fetchWithTimeout(`${API_URL}/api/public/c/${slug}`, {});
       return handleResponse(res);
     },
-    trackPublicView: async (slug: string): Promise<void> => {
-      await fetchWithTimeout(`${API_URL}/api/public/c/${slug}/view`, { method: 'POST' });
+    trackPublicView: async (slug: string): Promise<void> => { // signed in, it says who opened it (sendRecords.ts)
+      await (getToken() ? authedFetch(`${API_URL}/api/public/c/${slug}/view`, { method: 'POST', body: '{}', background: true }) : fetchWithTimeout(`${API_URL}/api/public/c/${slug}/view`, { method: 'POST' }));
     },
     /** Public, no auth. Recipient confirms their picks; creates a Draft invoice for the curator to review. */
     confirmPicks: async (

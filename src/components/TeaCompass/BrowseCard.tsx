@@ -1,13 +1,13 @@
 import { CapturePhotoThumbnail } from '../curate/CapturePhotoImage';
 import { Button } from '../shared/Button';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { LoaderCircle, MoreHorizontal, Camera, Mic } from 'lucide-react';
+import { LoaderCircle, Camera, Mic } from 'lucide-react';
 import { requestRecordOnOpen } from '../curate/recordOnOpen';
 import { useToast } from '../../admin/components/Toast';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
-import { syncCompassEntries } from '../../lib/teaCompassSync';
+import { saveCompassEntry } from '../curate/saveCompassEntry';
 import { TEA_TYPES } from '../../wisdom';
 import { BottomSheet } from '../shared/BottomSheet';
 import { TeaCup } from '../TeaCupIcon';
@@ -22,7 +22,7 @@ import { TastingSession } from '../tasting/TastingSession';
 import { saveCurateTasting } from '../../lib/curateTastingSave';
 import type { TastingData } from '../../types';
 import type { TeaCompassEntry } from './types';
-import { entryHasBeenTasted } from './types';
+import { entryHasBeenTasted, entryIsRejected, restoreRejectedPatch } from './types';
 import { DEFAULT_LIBRARY_PRICE, type LibraryPricePreference } from './libraryPriceDisplay';
 import type { RateRow } from '../../lib/currency';
 import { type LibraryPurchaseState } from '../../lib/libraryPurchaseState';
@@ -75,11 +75,11 @@ export function getDateGroup(dateStr: string): string {
 
 export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, readOnly = false, tastingRecorded, onOpenTasting, onEdit, onSelect, onOpenDetail, isSelected, onAcquire, pricePreference = DEFAULT_LIBRARY_PRICE, rates, purchaseState, purchaseStatusUnknown, sampleBatch, onOpenSampleBatch, shortCode }) => {
   const { showToast } = useToast();
-  const updateEntry = useTeaCompassStore((state) => state.updateEntry);
   const [typeOpen, setTypeOpen] = useState(false);
   const [typeBusy, setTypeBusy] = useState(false);
   const [typeError, setTypeError] = useState('');
   const [photosOpen, setPhotosOpen] = useState(false);
+  const pickPhotos = useRef<(() => void) | null>(null);
   // 'flow': a tea with a photo opens the photo viewer (with Add) instead of the sheet.
   const [viewerOpen, setViewerOpen] = useState(false);
   const [tastingOpen, setTastingOpen] = useState(false);
@@ -96,19 +96,10 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   const knownWeight = entry.pricePerUnitGrams != null && entry.pricePerUnitGrams > 0;
   const savePatch = async (patch: Partial<TeaCompassEntry>) => {
     if (readOnly) throw new Error('This preview is read-only.');
-    const before = useTeaCompassStore.getState();
-    const account = before.accountScopeId;
-    const revision = before.accountScopeRevision;
-    if (!account) throw new Error('Sign in to save changes.');
-    updateEntry(entry.id, patch);
-    await syncCompassEntries(account);
-    const current = useTeaCompassStore.getState();
-    if (current.accountScopeId !== account || current.accountScopeRevision !== revision || !current.getEntry(entry.id)?.synced) {
-      throw new Error('Change kept on this device; not yet synced. Retry.');
-    }
+    await saveCompassEntry(entry.id, patch);
   };
   const saveField = (field: LibraryInlineField) => async (value: string) => savePatch(libraryInlinePatch(useTeaCompassStore.getState().getEntry(entry.id) || entry, field, value));
-  const rejected = entry.decision === 'passed_on' || entry.status === 'pass';
+  const rejected = entryIsRejected(entry);
   const chosen = libraryChosen(entry, purchaseState);
   const acquired = libraryChosen({ ...entry, decision: 'considering' }, purchaseState);
   const rating = entry.tasting?.quality ?? entry.tasting?.rating;
@@ -147,7 +138,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         className={isSelected ? 'library-tea-card-selected' : undefined}
         teaType={entry.type}
         title={<LibraryInlineValue multiline className={`${TYPOGRAPHY_CLASSES.h3} library-card-name text-tea-text`} value={identity.name} display={title} label={`Edit tea name: ${title}`} readOnly={readOnly} onSave={saveField('name')} />}
-        trailing={<>{shortCode && <span className="library-card-code text-ui-10 text-tea-text-sec tabular-nums" data-testid="library-card-code" title="Short code: say or type it to find this tea">{shortCode}</span>}{!readOnly && <Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Talk about ${title}`} title="Record a note about this tea" onClick={() => { requestRecordOnOpen(entry.id); openDetail(); }}><Mic size={16} /></Button>}<Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Edit details for ${title}`} title={description || 'Edit tea details'} onClick={openDetail}><MoreHorizontal size={18} /></Button></>}
+        trailing={<>{shortCode && <span className="library-card-code text-ui-10 text-tea-text-sec tabular-nums" data-testid="library-card-code" title="Short code: say or type it to find this tea">{shortCode}</span>}{!readOnly && <Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Talk about ${title}`} title="Record a note about this tea" onClick={() => { requestRecordOnOpen(entry.id); openDetail(); }}><Mic size={16} /></Button>}</>}
         meta={<>
           <LibraryGivenName entry={entry} readOnly={readOnly} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />
           {entry.category !== 'teaware' && (readOnly ? <span className="library-card-type">{entry.type || 'Type not set'}</span> : <Button variant="plain" type="button" className="tap-target library-card-type" aria-label={`Choose tea type for ${title}`} aria-haspopup="dialog" onClick={() => { setTypeError(''); setTypeOpen(true); }}>{entry.type || 'Choose type'}</Button>)}
@@ -156,7 +147,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         </>}
         metricsLeading={
           <div className="library-quick-actions">
-            <button type="button" className="tap-target" aria-label={`Photos for ${title}`} title={showPhotoThumb && !readOnly ? 'View photos or add another' : 'Take photo or open photo library'} onClick={() => (showPhotoThumb && !readOnly ? setViewerOpen(true) : setPhotosOpen(true))}>
+            <button type="button" className="tap-target" aria-label={`Photos for ${title}`} title={showPhotoThumb && !readOnly ? 'View photos or add another' : 'Take photo or open photo library'} onClick={() => (readOnly ? setPhotosOpen(true) : showPhotoThumb ? setViewerOpen(true) : pickPhotos.current?.())}>
               {/* The tea's own photo stands where the camera is (not with
                   `?form=classic`): same footprint, the count inside it past one. */}
               {showPhotoThumb ? (
@@ -174,7 +165,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         metricsLabel={`Prices in ${amounts.currency}`}
         metrics={<>
           <TeaCardMetric label={entry.category === 'teaware' ? 'Price / piece' : 'Per gram'}>
-            <strong className="text-ui-16 text-tea-text" aria-label={entry.category === 'tea' && !knownWeight ? 'Per gram unknown, add weight' : undefined}>{entry.category === 'tea' && !knownWeight ? '0.0' : amounts.perGram}</strong>
+            <strong className="text-ui-16 text-tea-text" aria-label={entry.category === 'tea' && !knownWeight ? 'Per gram unknown, add weight' : undefined}>{entry.category === 'tea' && !knownWeight ? '—' : amounts.perGram}</strong>
           </TeaCardMetric>
           <TeaCardMetric label={pricePreference.currency === 'source' ? `Quote · ${amounts.currency}` : 'Quote'}>
             <LibraryInlineValue className="text-ui-16 font-semibold text-tea-text" value={entry.priceAmount == null ? '' : String(entry.priceAmount)} display={amounts.quote} label={`Edit quote in ${amounts.sourceCurrency} for ${title}`} hint={`Original ${amounts.sourceCurrency}`} numeric readOnly={readOnly} onSave={saveField('priceAmount')} />
@@ -192,8 +183,8 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
             {actionBusy && <LoaderCircle size={14} className="shrink-0 animate-spin text-tea-gold" aria-hidden="true" />}
             {actionBusy ? 'Saving…' : chosen ? 'Chosen' : 'Choose'}
           </button>}
-          {!readOnly && <button type="button" disabled={actionBusy} className="tap-target library-tea-reject text-ui-12 text-tea-text-sec" onClick={() => rejected ? void runAction({ decision: 'considering', ...(entry.status === 'pass' ? { status: 'noted' as const } : {}) }, 'Restored') : setRejectOpen(true)}>{rejected ? 'Restore' : 'Reject'}</button>}
-          <button type="button" className="tap-target library-add-information text-ui-12 text-tea-text-sec" onClick={openDetail}>Add information</button>
+          {!readOnly && <button type="button" disabled={actionBusy} className="tap-target library-tea-reject text-ui-12 text-tea-text-sec" onClick={() => rejected ? void runAction(restoreRejectedPatch(entry), 'Restored') : setRejectOpen(true)}>{rejected ? 'Restore' : 'Reject'}</button>}
+          <button type="button" className="tap-target library-add-information text-ui-12 text-tea-text-sec" aria-label={`Add information for ${title}`} title={description || undefined} onClick={openDetail}>Add information</button>
         </>}
       >
         {sampleBatch && entry.sampleSetId && onOpenSampleBatch && <Button variant="plain" type="button" className="tap-target library-sample-batch text-ui-11 text-tea-text-sec" title="Open batch in Samples" onClick={() => onOpenSampleBatch(entry.sampleSetId!)}>
@@ -218,12 +209,15 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: [...current.photos, url] }).catch(error => showToast(String(error.message), 'error')); }}
         onPhotoReplaced={readOnly ? undefined : (oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: current.photos.map(url => url === oldUrl ? newUrl : url) }).catch(error => showToast(String(error.message), 'error')); }}
         onExtracted={data => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}) }).catch(error => showToast(String(error.message), 'error')); }} />}
-      <BottomSheet open={photosOpen} onOpenChange={setPhotosOpen} title="Tea photos" description={title}>
-        {readOnly ? <p className="text-ui-12 text-tea-text-sec">Open the tea details to view source material.</p> : <PhotoCapture entryId={entry.id} allowShopReview={!!stockProductId} photos={validPhotos}
+      {/* The photo button opens the phone's own photo screen at once (library,
+          camera or scan, several at a time); Adrian, 2026-11-29. */}
+      {!readOnly && <PhotoCapture entryId={entry.id} variant="picker" pickerRef={pickPhotos} allowShopReview={!!stockProductId} photos={validPhotos}
           onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: [...current.photos, url] }).catch(error => showToast(String(error.message), 'error')); }}
           onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: current.photos.map(url => url === oldUrl ? newUrl : url) }).catch(error => showToast(String(error.message), 'error')); }}
           onExtracted={data => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}) }).catch(error => showToast(String(error.message), 'error')); }} />}
-      </BottomSheet>
+      {readOnly && <BottomSheet open={photosOpen} onOpenChange={setPhotosOpen} title="Tea photos" description={title}>
+        <p className="text-ui-12 text-tea-text-sec">Open the tea details to view source material.</p>
+      </BottomSheet>}
       {!readOnly && <BottomSheet open={rejectOpen} onOpenChange={setRejectOpen} title="Reject tea" description="Keep this tea in Rejected, where you can find and restore it.">
         <label className="block text-ui-13 text-tea-text">Reason (optional)
           <textarea className="w-full rounded border border-tea-border bg-tea-surface text-tea-text p-3" rows={3} value={rejectReason} onChange={event => setRejectReason(event.target.value)} />

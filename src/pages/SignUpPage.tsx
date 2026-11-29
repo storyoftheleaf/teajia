@@ -5,7 +5,11 @@ import { authPagePath, authReturnTo } from '../lib/authNavigation';
 import { Icons } from '../components/Icons';
 import { API_URL, clearPendingSignup, restorePendingSignup, type PendingSignup } from '../lib/api';
 import { useHeldTitle } from '../hooks/useHeldTitle';
-import { keepTeaserFor, teaCountWords } from '../lib/keepTeaser';
+import { keepTeaserFor } from '../lib/keepTeaser';
+import { KeepTeaserHead } from '../components/auth/KeepTeaserHead';
+import { SIGNUP_EMAIL_CONSENT_LABEL } from '../lib/emailConsent';
+import { holdSignupEmailConsent, useSignupEmailConsent } from '../lib/emailConsentApi';
+import { EmailConsentBox } from '../components/shared/EmailConsentBox';
 
 const inputClass = "w-full bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors placeholder-tea-text-dim";
 const labelClass = "block label-caps text-tea-text-sec mb-1.5";
@@ -30,6 +34,7 @@ export default function SignUpPage() {
   const [isEditingSignup, setIsEditingSignup] = useState(false);
   const [verificationExpired, setVerificationExpired] = useState(() => Boolean(pendingSignup && pendingSignup.expiresAt <= Date.now()));
   const [verificationFailures, setVerificationFailures] = useState(0);
+  const { checked: emailUpdates, choose: chooseEmailUpdates } = useSignupEmailConsent();
 
   useEffect(() => {
     if (!pendingSignup) return;
@@ -59,7 +64,7 @@ export default function SignUpPage() {
     if (password.length < 6) { setError('Password must be at least 6 characters.'); return; }
     setLoading(true);
     try {
-      const pending = await auth.signup(email, password, name, null);
+      const pending = await auth.signup(email, password, name, null, emailUpdates);
       setPendingSignup(pending);
       setVerificationCode('');
       setIsEditingSignup(false);
@@ -168,18 +173,7 @@ export default function SignUpPage() {
   return (
     <div className="max-w-md mx-auto px-4 pt-12 pb-nav-gap-lg">
       {keeping ? (
-        <div className="mb-8" data-testid="signup-keeping">
-          <p className="label-caps text-tea-gold mb-2">From {keeping.from}</p>
-          <h1 className="h2">Keep your <span className="italic text-tea-readgold">{teaCountWords(keeping.teas.length)}</span></h1>
-          <ul className="mt-4 border-t border-tea-border">
-            {keeping.teas.map(tea => (
-              <li key={`${tea.name}|${tea.amount}`} className="flex items-center gap-3 border-b border-tea-border py-2">
-                <span className="min-w-0 flex-1 font-body text-ui-15 text-tea-text">{tea.name}</span>
-                {tea.amount && <span className="shrink-0 font-body text-ui-13 tabular-nums text-tea-text-sec">{tea.amount}</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <KeepTeaserHead keeping={keeping} />
       ) : (
       <div className="text-center mb-8">
         <p className="label-caps text-tea-gold mb-2">Teajia</p>
@@ -203,10 +197,15 @@ export default function SignUpPage() {
       </div>
       )}
 
+      <div className="mb-4" data-testid="signup-email-consent">
+        <EmailConsentBox id="signup-email-updates" checked={emailUpdates} onChange={chooseEmailUpdates} label={SIGNUP_EMAIL_CONSENT_LABEL} />
+      </div>
+
       {API_URL && (
         <div className="mb-6">
           <a
             href={`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', destination))}`}
+            onClick={() => holdSignupEmailConsent(emailUpdates)}
             className="w-full flex items-center justify-center gap-3 py-3 bg-tea-surface rounded-md border border-tea-border text-tea-text text-ui-14 hover:bg-tea-elevated transition-colors"
           >
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">

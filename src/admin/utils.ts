@@ -1,7 +1,7 @@
 import { Currency, ExchangeRate, Product, StoredCurrency } from './types';
 import type { InventoryItem } from '../types';
 import { fetchWithTimeout } from '../lib/api';
-import { SHOP_MARKUP_MULTIPLIER } from '../lib/markup';
+import { roundPriceUp, SHOP_MARKUP_MULTIPLIER } from '../lib/markup';
 import { isUnrecordedCurrency, isoCurrencyCode, rateToUsd } from '../lib/currency';
 
 /*
@@ -172,7 +172,8 @@ export const calculatePricing = (
   // productPricing.ts prices the shelf the same way.
   const goodsPerUnitUSD = quantity > 0 ? (costAmount / quantity) / rateToUSD : 0;
   const freightPerUnitUSD = trueCostUSD - goodsPerUnitUSD;
-  const suggestedRetailUSD = goodsPerUnitUSD * SHOP_MARKUP_MULTIPLIER + freightPerUnitUSD;
+  // Rounded up to the cent like the shelf (productPricing.ts), never down (Adrian, 2026-11-29).
+  const suggestedRetailUSD = roundPriceUp(goodsPerUnitUSD * SHOP_MARKUP_MULTIPLIER + freightPerUnitUSD);
 
   return {
     totalShipping,

@@ -48,6 +48,7 @@ import { pageActionsToolModule } from './mcpTools/pageActions';
 import { writingToolModule } from './mcpTools/writing';
 import { costCurrencyTools } from './mcpTools/costCurrency';
 import { curateIntakeTools, curateManagerAccess } from './mcpTools/curateIntake';
+import { readTeaNeeds, type TeaNeeds } from './needsYouRead';
 import { readCurateHoldings, MAX_CURATE_HOLDINGS_PAGE } from './curateHoldings';
 import { withD1ReadBudget, resolveD1Budget, settleD1Budget, classifyD1Failure } from './d1Budget';
 import { budgetRefusal } from './d1BudgetResponse';
@@ -57,6 +58,7 @@ import { curateArrivalTools } from './mcpTools/curateArrivals';
 import { orderTrackingTools } from './mcpTools/orderTracking';
 import { invoiceLineTools } from './mcpTools/invoiceLines';
 import { invoiceKeepTools } from './mcpTools/invoiceKeep';
+import { sendRecordTools } from './mcpTools/sendRecords';
 import { invoiceDiscountTools } from './mcpTools/invoiceDiscountTool';
 import { priceLinkTools } from './mcpTools/priceLinks';
 import { paymentDetailsTools } from './mcpTools/paymentDetails';
@@ -68,6 +70,8 @@ import { curatePromotionTools } from './mcpTools/curatePromotion';
 import { curateDrivePhotosModule } from './mcpTools/curateDrivePhotos';
 import { supplierRenameTools } from './mcpTools/supplierRename';
 import { stockCountTools } from './mcpTools/stockCount';
+import { stockPlaceTools } from './mcpTools/stockPlaces';
+import { describeSplit, isRefusal, namePlace, placeShiftStatements, previewPlaceShift, readStockSplit, type PlaceRef } from './stockPlaces';
 import { supplierPhotoTools } from './mcpTools/supplierPhoto';
 import { curateDisplayNameTools } from './mcpTools/curateDisplayNames';
 import { teaPageContentTools } from './mcpTools/teaPageContent';
@@ -79,6 +83,7 @@ import { personalTools } from './mcpTools/personal';
 import { shopRecordTools } from './mcpTools/shopRecords';
 import type { CurateReceiptService, HostSeatService, InventoryReceiptService, Launch3Services, PersonalService, StockMovementService, ToolEnv, WholesaleService } from './mcpTools/registry';
 import { freightRateTools } from './mcpTools/freightRates';
+import { invoiceRequestTools } from './mcpTools/invoiceRequest';
 import { freightFor, shippingPerGramUsd } from './shippingRate';
 import { accountFreightDefaults } from './productPricing';
 import { isShopOwner, tastingWithoutScores } from './publicScores';
@@ -707,8 +712,8 @@ async function authenticateMcp(request: Request, env: Env): Promise<McpAuth | Re
 // again; the cost of that is one re-confirm, not a wrong write.
 
 type PendingMutation =
-  | { kind: 'add_stock'; accountId: string; userEmail: string; productId: string; grams: number; note: string | null }
-  | { kind: 'remove_stock'; accountId: string; userEmail: string; productId: string; grams: number; reason: string; note: string | null }
+  | { kind: 'add_stock'; accountId: string; userEmail: string; productId: string; grams: number; note: string | null; place?: PlaceRef | null }
+  | { kind: 'remove_stock'; accountId: string; userEmail: string; productId: string; grams: number; reason: string; note: string | null; place?: PlaceRef | null }
   | { kind: 'record_sale'; accountId: string; userEmail: string; actorUserId: string; actorRole: string; lines: { productId: string; grams: number; pricePerGramUsd: number }[]; customerId: string | null; customerName: string; customerWhatsapp: string | null; notes: string | null }
   | { kind: 'create_customer'; accountId: string; userEmail: string; name: string; whatsapp: string | null; email: string | null; phone: string | null; notes: string | null; tags: string[] }
   | { kind: 'update_customer'; accountId: string; userEmail: string; customerId: string; fields: Record<string, string | null> }
@@ -1407,7 +1412,16 @@ async function toolGetTea(env: Env, auth: McpAuth, args: any) {
     cost_amount: product.cost_amount ?? null,
     cost_currency: product.cost_currency ?? null,
     recent_ledger: ledger.results,
+    ...await stockPlacesFor(env, accountId, product),
   };
+}
+
+/** Where the stock is kept, for a tea whose shop has places (worker/src/stockPlaces.ts). */
+async function stockPlacesFor(env: Env, accountId: string, product: any) {
+  const unit: 'g' | 'unit' = product.type === 'Teaware' ? 'unit' : 'g';
+  const total = Number((unit === 'g' ? product.stock_grams : product.quantity_units) ?? 0);
+  const split = await readStockSplit(env.DB, accountId, String(product.id), total);
+  return split.places.length ? { stock_places: describeSplit(split, unit) } : {};
 }
 
 // ── tool: list_low_stock ──
@@ -1813,9 +1827,12 @@ async function toolAddStock(env: Env, auth: McpAuth, args: any) {
 
     const current = Number(product.stock_grams || 0);
     const next = current + grams;
+    const place = await namePlace(env.DB, auth.accountId, args?.place);
+    const placed = place ? await previewPlaceShift(env.DB, auth.accountId, productId, current, place, grams, 'g') : null;
+    if (placed && isRefusal(placed)) return { error: placed.error, message: placed.message };
     const token = await issueConfirmationToken(env, {
       kind: 'add_stock', accountId: auth.accountId, userEmail: auth.userEmail,
-      productId, grams, note,
+      productId, grams, note, place,
     }, auth.tokenId);
     return {
       preview: {
@@ -1825,6 +1842,7 @@ async function toolAddStock(env: Env, auth: McpAuth, args: any) {
         balance_before: current,
         balance_after: next,
         note,
+        ...(placed ?? {}),
       },
       confirmation_token: token,
       expires_in_seconds: PENDING_TTL_MS / 1000,
@@ -1846,6 +1864,10 @@ async function commitAddStock(env: Env, m: Extract<PendingMutation, { kind: 'add
 
   const balanceAfter = Number(product.stock_grams || 0) + m.grams;
   const batchId = await resolveUnsortedBatchId(env, m.accountId);
+  const placed = m.place
+    ? await placeShiftStatements(env.DB, { accountId: m.accountId, email: m.userEmail, note: m.note }, m.productId, 'stock_grams', Number(product.stock_grams || 0), m.place, m.grams, 'g')
+    : null;
+  if (placed && isRefusal(placed)) return { error: placed.error, message: `${placed.message} Nothing was changed.` };
 
   await env.DB.batch([
     env.DB.prepare('UPDATE products SET stock_grams = stock_grams + ? WHERE id = ? AND account_id = ?')
@@ -1865,6 +1887,7 @@ async function commitAddStock(env: Env, m: Extract<PendingMutation, { kind: 'add
       `+${m.grams}g via MCP — ${product.given_name || product.product_name}`,
       m.userEmail, 'product', m.productId, m.accountId,
     ),
+    ...(placed ? placed.statements : []),
   ]);
 
   return {
@@ -1873,6 +1896,7 @@ async function commitAddStock(env: Env, m: Extract<PendingMutation, { kind: 'add
     product: { id: product.id, name: product.given_name || product.product_name },
     delta_grams: m.grams,
     balance_after: balanceAfter,
+    ...(placed ? { stock_places: describeSplit(placed.split, 'g') } : {}),
   };
 }
 
@@ -1905,9 +1929,13 @@ async function toolRemoveStock(env: Env, auth: McpAuth, args: any) {
       };
     }
     const next = current - grams;
+    const place = await namePlace(env.DB, auth.accountId, args?.place);
+    if (place && !place.id) return { error: 'unknown_place', message: `The shop has no place called ${place.name}. See list_stock_places.` };
+    const placed = place ? await previewPlaceShift(env.DB, auth.accountId, productId, current, place, -grams, 'g') : null;
+    if (placed && isRefusal(placed)) return { error: placed.error, message: placed.message, available_at_place: placed.available ?? 0 };
     const token = await issueConfirmationToken(env, {
       kind: 'remove_stock', accountId: auth.accountId, userEmail: auth.userEmail,
-      productId, grams, reason, note,
+      productId, grams, reason, note, place,
     }, auth.tokenId);
     return {
       preview: {
@@ -1919,6 +1947,7 @@ async function toolRemoveStock(env: Env, auth: McpAuth, args: any) {
         reason,
         note,
         warning: next === 0 ? 'This deduction will set stock to zero (product will be marked Sold Out).' : null,
+        ...(placed ?? {}),
       },
       confirmation_token: token,
       expires_in_seconds: PENDING_TTL_MS / 1000,
@@ -1942,6 +1971,12 @@ async function commitRemoveStock(env: Env, m: Extract<PendingMutation, { kind: '
   if (m.grams > current) {
     return { error: 'insufficient_stock', requested_grams: m.grams, available_grams: current };
   }
+
+  // Checked before the decrement, so a place that is short refuses with nothing written.
+  const placed = m.place
+    ? await placeShiftStatements(env.DB, { accountId: m.accountId, email: m.userEmail, note: m.note }, m.productId, 'stock_grams', current, m.place, -m.grams, 'g')
+    : null;
+  if (placed && isRefusal(placed)) return { error: placed.error, message: `${placed.message} Nothing was changed.`, available_at_place: placed.available ?? 0 };
 
   // Atomic, conditional decrement. The earlier SELECT is advisory only — two
   // concurrent removes could both pass it and oversell. The `stock_grams >= ?`
@@ -1984,6 +2019,7 @@ async function commitRemoveStock(env: Env, m: Extract<PendingMutation, { kind: '
     `-${m.grams}g via MCP (${m.reason}) — ${product.given_name || product.product_name}`,
     m.userEmail, 'product', m.productId, m.accountId,
   ));
+  if (placed) stmts.push(...placed.statements);
 
   await env.DB.batch(stmts);
 
@@ -1995,6 +2031,7 @@ async function commitRemoveStock(env: Env, m: Extract<PendingMutation, { kind: '
     balance_after: balanceAfter,
     reason: m.reason,
     sold_out: balanceAfter === 0,
+    ...(placed ? { stock_places: describeSplit(placed.split, 'g') } : {}),
   };
 }
 
@@ -4904,25 +4941,54 @@ async function gatherAttention(env: Env, accountId: string): Promise<AttentionRe
 // The headline. It answers "what needs me right now" in words, oldest first,
 // across all four kinds. Everything else in this round exists to act on one of
 // the lines it reads out.
-async function toolWhatsWaiting(env: Env, accountId: string, args: any) {
+/** The Curate half in words, one clause a group, in the list's own order
+ *  (Adrian, 2026-11-28: orders and payments first, then teas by group). */
+function teaNeedsWords(needs: TeaNeeds): string[] {
+  const teas = (n: number) => `${countWord(n)} tea${n === 1 ? '' : 's'}`;
+  return [
+    needs.finds ? `${countWord(needs.finds)} find${needs.finds === 1 ? '' : 's'} from your agent to pick from` : null,
+    needs.todos ? `${countWord(needs.todos)} to-do${needs.todos === 1 ? '' : 's'}` : null,
+    ...needs.groups.map(group => `${group.title.toLowerCase()}: ${teas(group.items.length)}${group.items.length <= 3 ? `, ${spokenList(group.items.map(item => item.name))}` : ''}`),
+    needs.suppliers.length ? `${countWord(needs.suppliers.length)} supplier${needs.suppliers.length === 1 ? '' : 's'} with no way to reach them` : null,
+  ].filter((line): line is string => !!line);
+}
+
+async function toolWhatsWaiting(env: Env, auth: McpAuth, args: any) {
+  const accountId = auth.accountId;
   const limit = Math.min(Math.max(Number(args?.limit) || 8, 1), 40);
   const kindArg = args?.kind ? String(args.kind).trim().toLowerCase() : '';
   const wanted: AttentionKind | null =
     kindArg === 'request' || kindArg === 'unpriced' || kindArg === 'claim' || kindArg === 'unsent'
       ? kindArg
       : null;
+  // The tea half is Curate's, so it is read only for someone who manages
+  // Curate with a token that may read the shop's teas.
+  const teasWanted = !wanted && (kindArg === '' || kindArg === 'teas')
+    && hasMcpScope(auth, 'inventory:read') && await curateManagerAccess(env, auth);
+  const teaNeeds = teasWanted ? await readTeaNeeds(env, accountId) : null;
+  const teaLines = teaNeeds ? teaNeedsWords(teaNeeds) : [];
+  if (kindArg === 'teas' && !teasWanted) {
+    return { spoken: 'Curate\'s teas are read out only for someone who manages Curate, with a key that may read the shop\'s teas.', items: [], counts: null, total: 0, shown: 0 };
+  }
+  if (kindArg === 'teas') {
+    return {
+      spoken: teaLines.length ? [`In Curate:`, ...teaLines.map((line, index) => `${index + 1}. ${startSentence(line)}.`)].join('\n') : 'Nothing in Curate is waiting on you.',
+      items: [], counts: null, total: 0, shown: 0, teas: teaNeeds,
+    };
+  }
 
   const { items: all, counts } = await gatherAttention(env, accountId);
   const filtered = wanted ? all.filter(item => item.kind === wanted) : all;
   const shown = filtered.slice(0, limit);
   const total = filtered.length;
 
+  const curateTail = teaLines.length ? ['In Curate:', ...teaLines.map((line, index) => `${index + 1}. ${startSentence(line)}.`)] : [];
   if (total === 0) {
     return {
       spoken: wanted
         ? `Nothing of that kind is waiting on you.`
-        : `Nothing is waiting on you right now. No unanswered order requests, no unpriced orders, no reported payments and nothing paid waiting to be sent.`,
-      items: [], counts, total: 0, shown: 0,
+        : [`No orders or payments are waiting on you: no unanswered order requests, no unpriced orders, no reported payments and nothing paid waiting to be sent.`, ...curateTail].join('\n'),
+      items: [], counts, total: 0, shown: 0, ...(teaNeeds ? { teas: teaNeeds } : {}),
     };
   }
 
@@ -4939,6 +5005,7 @@ async function toolWhatsWaiting(env: Env, accountId: string, args: any) {
     'Oldest first.',
     ...shown.map((item, index) => `${index + 1}. ${item.label}. ${item.meta ?? ''}`.trim()),
     total > shown.length ? startSentence(`${countWord(total - shown.length)} more after that.`) : '',
+    ...curateTail,
   ].filter(Boolean);
 
   return {
@@ -4947,6 +5014,7 @@ async function toolWhatsWaiting(env: Env, accountId: string, args: any) {
     counts,
     total,
     shown: shown.length,
+    ...(teaNeeds ? { teas: teaNeeds } : {}),
   };
 }
 
@@ -6523,6 +6591,7 @@ const TOOL_DEFS: ToolDefinition[] = [
         id: { type: 'string', description: 'Product id from search_tea/get_tea.' },
         grams: { type: 'number', description: 'Positive grams to add.' },
         note: { type: 'string', description: 'Optional human-readable note (e.g. "from Yunnan trip Mar 2026").' },
+        place: { type: 'string', description: 'Optional: where it is stored, e.g. "Art studio" (list_stock_places). A new name becomes a new place on confirm. Leave out and it counts as not placed yet.' },
         confirm: { type: 'string', description: 'Confirmation token from the preview response. Omit on first call.' },
       },
       required: ['id', 'grams'],
@@ -6539,6 +6608,7 @@ const TOOL_DEFS: ToolDefinition[] = [
         grams: { type: 'number' },
         reason: { type: 'string', enum: ['MANUAL_ADJUST', 'WASTE', 'SAMPLE', 'PERSONAL'], default: 'MANUAL_ADJUST' },
         note: { type: 'string' },
+        place: { type: 'string', description: 'Optional: the storage place it came out of (list_stock_places). Leave out and it comes off stock not placed yet first, then the first place in the shop\'s order.' },
         confirm: { type: 'string' },
       },
       required: ['id', 'grams'],
@@ -7120,12 +7190,12 @@ const TOOL_DEFS: ToolDefinition[] = [
   {
     name: 'whats_waiting',
     scope: 'sales:read',
-    description: 'What needs you right now, oldest first, in words: order requests nobody has answered, orders still unpriced, payments customers have reported and nobody has checked, and orders paid but not yet sent. Start here when asked "what needs me", "what is waiting" or "what should I do first".',
+    description: 'What needs you right now, in words. First the orders and payments, oldest first: order requests nobody has answered, orders still unpriced, payments customers have reported and nobody has checked, and orders paid but not yet sent. Then, for someone who manages Curate, the teas by group, as the Library\'s Waiting lists them: arrivals to approve, agent finds, to-dos, samples to taste, teas to decide, chosen teas not in Stock, Stock teas missing an amount, a cost or a write-up, and suppliers with no way to reach them. Two differences from the Library: a tea whose order is still being drafted on the phone reads as chosen and not in Stock, and the Tea Wisdom entry group is left out. Start here when asked "what needs me", "what is waiting" or "what should I do first".',
     inputSchema: {
       type: 'object',
       properties: {
         limit: { type: 'number', description: 'How many waiting items to read out (default 8, max 40). The counts always cover everything.', default: 8 },
-        kind: { type: 'string', description: 'Narrow to one kind: request, unpriced, claim or unsent. Omit for all four.' },
+        kind: { type: 'string', description: 'Narrow to one kind: request, unpriced, claim or unsent, or teas for the Curate half alone. Omit for everything.' },
       },
     },
   },
@@ -7326,6 +7396,7 @@ const TOOL_MODULES: ToolModule[] = [
   orderTrackingTools,
   invoiceLineTools,
   invoiceKeepTools,
+  sendRecordTools,
   invoiceDiscountTools,
   priceLinkTools,
   paymentDetailsTools,
@@ -7339,6 +7410,7 @@ const TOOL_MODULES: ToolModule[] = [
   curateDrivePhotosModule,
   supplierRenameTools,
   stockCountTools,
+  stockPlaceTools,
   supplierPhotoTools,
   curateDisplayNameTools,
   teaPageContentTools,
@@ -7349,6 +7421,7 @@ const TOOL_MODULES: ToolModule[] = [
   personalTools,
   shopRecordTools,
   freightRateTools,
+  invoiceRequestTools,
 ];
 
 const { defs: MODULE_TOOL_DEFS, handlers: MODULE_TOOL_HANDLERS } = combineToolModules(TOOL_MODULES);
@@ -7485,6 +7558,37 @@ async function logMcpToolCall(env: Env, auth: McpAuth, toolName: string, args: a
   ).run();
 }
 
+/**
+ * Other tools for a tool that chains them (make_invoice), as the same caller.
+ * Every call goes back through dispatchTool, so scope, owner tier, the
+ * feature switches and the audit line apply to each step exactly as they would
+ * to the agent calling it directly. A chain never calls itself.
+ */
+function chainedToolCalls(env: Env, auth: McpAuth, caller: string): NonNullable<ToolEnv['toolCalls']> {
+  return {
+    call: async (name, args) => {
+      if (name === caller) return { error: 'tool_cannot_call_itself' };
+      try {
+        const result: any = await dispatchTool(env, auth, name, args);
+        const content = result?.structuredContent;
+        return content && typeof content === 'object' && !('value' in content && Object.keys(content).length === 1) ? content : { value: content };
+      } catch (error) {
+        return { error: (error as Error)?.message || 'tool_failed', tool: name };
+      }
+    },
+    can: (name) => {
+      const tool = toolDefFor(name);
+      if (!tool || auth.hostSelf) return false;
+      if (tool.available && !tool.available(env, auth)) return false;
+      if ('unavailable' in tool && tool.unavailable?.(env, auth)) return false;
+      const scope = tool.scope;
+      if (scope === 'signed-in') return auth.scopes.length > 0;
+      if (!hasMcpScope(auth, scope)) return false;
+      return !OWNER_TIER_SCOPES.has(scope) || OWNER_TIERS.has(auth.creatorTier);
+    },
+  };
+}
+
 async function dispatchTool(env: Env, auth: McpAuth, name: string, args: any) {
   const tool = toolDefFor(name);
   // A closed tool answers exactly as an unknown one, before scope or role is
@@ -7573,7 +7677,7 @@ async function dispatchTool(env: Env, auth: McpAuth, name: string, args: any) {
     case 'intake_finalize': result = mcpContent(await toolIntakeFinalize(env, auth, args)); break;
     // Round three: the order process. These answer out loud, so their text
     // part is the sentence rather than the JSON.
-    case 'whats_waiting': result = mcpSpokenContent(await toolWhatsWaiting(env, auth.accountId, args)); break;
+    case 'whats_waiting': result = mcpSpokenContent(await toolWhatsWaiting(env, auth, args)); break;
     case 'list_order_requests': result = mcpSpokenContent(await toolListOrderRequests(env, auth.accountId, args)); break;
     case 'convert_order_request': result = mcpSpokenContent(await toolConvertOrderRequest(env, auth, args)); break;
     case 'list_payment_claims': result = mcpSpokenContent(await toolListPaymentClaims(env, auth.accountId, args)); break;
@@ -7585,7 +7689,7 @@ async function dispatchTool(env: Env, auth: McpAuth, name: string, args: any) {
          definition and a module's definition is in the same list. */
       const handler = MODULE_TOOL_HANDLERS[name];
       if (!handler) throw new Error(`Unknown tool: ${name}`);
-      result = mcpContent(await handler(env, auth, args));
+      result = mcpContent(await handler({ ...env, toolCalls: chainedToolCalls(env, auth, name) }, auth, args));
       break;
     }
   }
@@ -7598,7 +7702,7 @@ const SERVER_INFO = {
   version: '0.9.0',
   icons: MCP_SERVER_ICONS,
   websiteUrl: MCP_SERVER_WEBSITE,
-  description: 'Teajia inventory, orders, customers and Curate. Ask whats_waiting for pending orders and payments. Use search_tea for products and separate Curate sample holdings; curate_find and curate_get_tea read sourcing records. Curate tools cover structured intake, vendor quotes, attachments and uploads, samples and arrivals. curate_correct edits, clears, deletes, archives or merges records; curate_history and curate_undo preserve attribution; select mutation_id to undo a chosen safe change. curate_drive_photo previews trash or restore of a synced Drive backup. Curate management requires shop ownership or explicit curate_manage permission. Writes use preview and confirmation; curate_promote_tea creates a private zero-stock inventory Draft from a Curate tea; stock and sale tools take product ids only. Available tools depend on token scopes: fetch tools/list after connecting or reconnecting.',
+  description: 'Teajia inventory, orders, customers and Curate. Ask whats_waiting for pending orders and payments. Use search_tea for products and separate Curate sample holdings; curate_find and curate_get_tea read sourcing records. Curate tools cover structured intake, vendor quotes, attachments and uploads, samples and arrivals. curate_correct edits, clears, deletes, archives or merges records; curate_history and curate_undo preserve attribution; select mutation_id to undo a chosen safe change. curate_drive_photo previews trash or restore of a synced Drive backup. Curate management requires shop ownership or explicit curate_manage permission. make_invoice turns one plain request into a priced invoice and its pay link. Writes use preview and confirmation; curate_promote_tea creates a private zero-stock inventory Draft from a Curate tea; stock and sale tools take product ids only. Available tools depend on token scopes: fetch tools/list after connecting or reconnecting.',
 };
 
 /* What a host's own assistant is told on connecting (Launch 5, M6). Only the
@@ -7666,7 +7770,7 @@ async function mcpFetchInner(request: Request, env: Env): Promise<Response> {
           protocolVersion: requested || PROTOCOL_VERSION,
           capabilities: { tools: { listChanged: false } },
           serverInfo: SERVER_INFO,
-          instructions: 'Read the current tools/list after connecting or reconnecting. Use curate_find/curate_get_tea for sourcing records, and search_tea for separate product matches and curate_holdings. Call get_tea with source: curate and a curate_tea_id for sample holdings. Curate ids are never product stock/sale ids. Use curate_promote_tea to preview and confirm a private zero-stock Draft product, then use the returned product id for inventory tools. Use curate_correct to edit, clear, delete, archive or merge; curate_history/curate_undo to inspect or undo, with mutation_id for a selected change. Photo unlinking retains its Drive copy by default; curate_correct remove_photo with trash_drive:true also previews backup cleanup, and curate_drive_photo separately previews trash or restore. Quotes support structured discount conditions including unknown thresholds; curate_save_vendor edits preferred_currency separately from quoted price_currency. list_low_stock include_samples requires an explicit sample_threshold_grams. Curate management requires active shop ownership or explicit curate_manage permission; tool visibility also depends on token scopes. Confirm writes only after the user accepts their exact preview.',
+          instructions: 'Read the current tools/list after connecting or reconnecting. Use curate_find/curate_get_tea for sourcing records, and search_tea for separate product matches and curate_holdings. Call get_tea with source: curate and a curate_tea_id for sample holdings. Curate ids are never product stock/sale ids. Use curate_promote_tea to preview and confirm a private zero-stock Draft product, then use the returned product id for inventory tools. Use curate_correct to edit, clear, delete, archive or merge; curate_history/curate_undo to inspect or undo, with mutation_id for a selected change. Photo unlinking retains its Drive copy by default; curate_correct remove_photo with trash_drive:true also previews backup cleanup, and curate_drive_photo separately previews trash or restore. Quotes support structured discount conditions including unknown thresholds; curate_save_vendor edits preferred_currency separately from quoted price_currency. list_low_stock include_samples requires an explicit sample_threshold_grams. Curate management requires active shop ownership or explicit curate_manage permission; tool visibility also depends on token scopes. To make an invoice from a plain request (who took what, at what price, from stock or not), call make_invoice with the customer and the lines as said: it finds, prices and plans everything, asks when unsure, and returns the pay link. Confirm writes only after the user accepts their exact preview.',
         });
       }
 

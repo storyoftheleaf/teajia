@@ -18,18 +18,21 @@ import EditablePhoto from './read/EditablePhoto';
 import StoryEditorBar from './read/StoryEditorBar';
 import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
-import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
+import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
+import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
 
 /**
  * The home page. Cover C from the 2026-09-20 round, built beside the old page
  * at /v2, swapped in on 2026-09-22, and the page it replaced deleted the same
  * day.
  *
- * Three movements, one spacing unit between them, no horizontal rules:
+ * The cover and its contents (Adrian chose this direction, 2026-11-29):
  *
- *   The opener: the statement on the left, the photograph of the table on
- *   the right, the height of the first screen. The one real photograph the
- *   site owns, used once, first and large.
+ *   The opener: the statement, three lines at every width, beside the
+ *   photograph of the table on desktop and above it on a phone.
+ *
+ *   The contents: the four doors, one row a door, each with its few words
+ *   and a small picture (HomeFourDoors).
  *
  *   The table: three plates of equal width, the piece to read, the tea on
  *   the table, the consult. Each is a photograph with its words under it.
@@ -54,26 +57,25 @@ import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HomeFourDoors, TeaHous
 const PIECE = {
   slug: 'porcelain-and-tea',
   to: '/read/porcelain-and-tea',
-  meta: 'The Lead',
   dek: 'When we repair objects, we are also repairing ourselves.',
 };
 
 /** The gold-mended bowl from Porcelain and Tea, chosen by Adrian 2026-09-28
  *  over the restorer's portrait. The file itself is cropped with the bowl
  *  dead centre, so it stays centred at every plate shape. */
-const PIECE_PORTRAIT: PhotoVal = { url: '/home/porcelain-bowl.webp', crop: { scale: 1, x: 0.5, y: 0.5 } };
+const PIECE_PORTRAIT: PhotoVal = { url: HOME_PHOTO.bowl, crop: { scale: 1, x: 0.5, y: 0.5 } };
 
 /** The opener: the teapots laid out on the old wood, shot from above, cropped
  *  in to the pots and cups, with a light sepia and faded blacks baked into the
  *  file. No grain: Adrian chose it without (2026-09-28), since every grain
  *  tried read as a low-quality photo on screen. A site file under
  *  public/home, so it ships with the build and never waits on the API. */
-const TABLE_PHOTO = '/home/teapots-sepia.webp';
+const TABLE_PHOTO = HOME_PHOTO.pots;
 
 /** The consult plate: Adrian pouring at the table, from his own library,
  *  cropped below the face to the hands, the pour and the cups. His call
  *  (2026-09-28): the plate is about the practice, not about him. */
-const CONSULT_PHOTO = '/home/pour-hands.webp';
+const CONSULT_PHOTO = HOME_PHOTO.pour;
 
 /** Stand-ins until the real photographs exist, served from this site rather
  *  than hot-linked: the china-dependency scan refuses stock hosts under src/
@@ -175,15 +177,15 @@ const HomeV2Page: React.FC = () => {
     <StoryEditProvider slug={HOME_SLUG}>
     <div className="-mx-4 md:-mx-6 lg:-mr-10 lg:ml-[calc(-2.5rem-var(--teajia-sidebar-w))] lg:-mb-8 bg-tea-bg text-tea-text">
       <Helmet>
-        <title>Teajia. Fine Tea &amp; Teaware</title>
-        <meta name="description" content="Teajia is a home for tea. A place to source, study, and share with those who gather around the leaf." />
-        <meta property="og:title" content="Teajia. Fine Tea &amp; Teaware" />
-        <meta property="og:description" content="Teajia is a home for tea. A place to source, study, and share with those who gather around the leaf." />
+        <title>{SITE_TITLE}</title>
+        <meta name="description" content={SITE_DESCRIPTION} />
+        <meta property="og:title" content={SITE_TITLE} />
+        <meta property="og:description" content={SITE_DESCRIPTION} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Teajia. Fine Tea &amp; Teaware" />
+        <meta name="twitter:title" content={SITE_TITLE} />
         <link rel="preload" as="image" href={TABLE_PHOTO} />
-        <meta name="twitter:description" content="Teajia is a home for tea. A place to source, study, and share with those who gather around the leaf." />
+        <meta name="twitter:description" content={SITE_DESCRIPTION} />
       </Helmet>
 
       {/* The opener: the statement beside the photograph of the table, the
@@ -193,14 +195,18 @@ const HomeV2Page: React.FC = () => {
           published the table photograph stands in. */}
       <section aria-label="Teajia" className="grid grid-cols-1 lg:grid-cols-[var(--teajia-sidebar-w)_minmax(0,1.45fr)_minmax(0,1fr)] lg:min-h-[88vh]">
         <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 ${launchFour ? 'pt-10' : 'pt-14'} sm:pt-20 lg:pt-0 ${launchFour ? 'pb-7' : 'pb-10'} lg:pb-0 flex flex-col justify-center`}>
+          {/* Placeholder words until Adrian names the line above the sentence (asked 2026-11-29). */}
+          {launchFour && <p className={`${META} mb-3 uppercase tracking-[0.14em] text-tea-gold`}>A home for tea</p>}
+          {/* Three lines at every width (Adrian, 2026-11-29: never so big it runs to six). */}
           <h1
-            className={`font-display font-light text-tea-text max-w-[26ch] ${launchFour ? 'text-[clamp(26px,7.7vw,36px)] lg:text-[clamp(38px,3.9vw,66px)]' : 'text-[clamp(38px,3.9vw,66px)]'} leading-[1.06] tracking-[0.005em]`}
+            className={`font-display font-light text-tea-text ${launchFour ? 'max-w-[22ch] text-[clamp(26px,6.9vw,34px)] lg:text-[clamp(38px,3.5vw,54px)]' : 'max-w-[26ch] text-[clamp(38px,3.9vw,66px)]'} leading-[1.1] tracking-[0.005em]`}
             style={{ textWrap: 'balance' }}
           >
-            Tea deepens with what<br className="hidden xl:inline" /> you bring to the table<br className="hidden xl:inline" /> and what you leave behind.
+            Tea deepens with what you bring to the table and what you leave behind.
           </h1>
+          {!launchFour && <p className={`${BODY} mt-5 max-w-[52ch] text-tea-text-sec`}>{SITE_DESCRIPTION}</p>}
           {/* No tap-target here: it sets a 44px floor per line, which read as a blank line between each. The 26px line box clears the 24px AA target size on its own. */}
-          {launchFour ? <HomeFourDoors /> : (
+          {!launchFour && (
           <nav aria-label="Homepage destinations" className="mt-8 flex flex-col items-start gap-0">
             {HOME_LINES_TODAY.map(item => (
               <Link
@@ -220,7 +226,7 @@ const HomeV2Page: React.FC = () => {
             <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">New here? Start here</Link>
           </p>
         </div>
-        <div className={`relative lg:col-start-3 min-h-[320px] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>
+        <div className={`relative lg:col-start-3 min-h-[88vw] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>
           <EditablePhoto
             slot="table"
             alt="At the table"
@@ -231,40 +237,50 @@ const HomeV2Page: React.FC = () => {
         </div>
       </section>
 
-      {launchFour && <ComeToATable edge={EDGE} />}
-      <HostTablePlate />
-      {launchFour && <FromTheTeaTable edge={EDGE} />}
-      {launchFour && <TeaHousesStrip edge={EDGE} />}
+      {/* The contents: the four doors, each a row with its picture. */}
+      {launchFour && <HomeFourDoors className={`${EDGE} px-6 sm:px-10 lg:pr-16 mt-2 lg:mt-12`} />}
 
-      {/* The table: three plates of equal width. */}
+      {/* The table: three plates of equal width, in the order the line under
+          the headline names them: the magazine, the shelf, tea house design. */}
       <section
         aria-label="On the table"
-        className={`mt-8 sm:mt-10 lg:mt-12 ${EDGE} grid grid-cols-1 md:grid-cols-3 gap-y-8 md:gap-y-0 md:gap-x-[2px] ${PHOTO}`}
+        className={`mt-8 sm:mt-10 lg:mt-16 ${EDGE} grid grid-cols-1 md:grid-cols-3 gap-y-8 md:gap-y-0 md:gap-x-[2px] ${PHOTO}`}
       >
         <Plate
+          label="From the magazine"
           to={PIECE.to}
           title={<>Porcelain <span className="italic text-tea-gold">and Tea</span></>}
           body={PIECE.dek}
-          meta={PIECE.meta}
           src={portrait.url}
           crop={portrait.crop}
         />
         <Plate
+          label="On the shelf"
           to={tea ? `/shop/product/${tea.slug ?? tea.id}` : '/shop'}
-          title={tea ? (tea.givenName || tea.productName) : 'On the shelf'}
+          title={tea ? (tea.givenName || tea.productName) : 'Fine tea, old and new'}
           body={tea ? teaLine(tea) : 'Twenty teas, chosen one lot at a time.'}
-          meta={teaQuote ? <>{teaQuote.grams} g · <span className="text-tea-gold">{shopPrice.total(teaQuote.totalUsd)}</span></> : 'On the shelf'}
-          src={tea?.imageUrl || TEMPLATE.tea}
+          meta={teaQuote ? <>{teaQuote.grams} g · <span className="text-tea-gold">{shopPrice.total(teaQuote.totalUsd)}</span></> : null}
+          src={tea ? tea.imageUrl || undefined : TEMPLATE.tea}
         />
         <Plate
+          label="Tea house design"
           to={launchFour ? consultPlatePath() : '/advise'}
           title="Twenty years in tea culture."
           body="Taiwan, China, Japan, Bali, and beyond. Tea for your practice, your collection, your space."
-          meta="The consult"
+          links={[
+            { to: launchFour ? consultPlatePath() : '/advise', label: 'Work with us' },
+            { to: '/spaces', label: 'Ideas for your own space' },
+          ]}
           src={CONSULT_PHOTO}
           crop={{ scale: 1, x: 0.62, y: 0.45 }}
         />
       </section>
+
+      {/* Below the table: the houses Adrian has worked on, then the tables. */}
+      {launchFour && <TeaHousesStrip edge={EDGE} />}
+      {launchFour && <ComeToATable edge={EDGE} />}
+      <HostTablePlate />
+      {launchFour && <FromTheTeaTable edge={EDGE} />}
 
       {excerpts.length > 0 && (
         <section id="featured-tasting-excerpts" aria-labelledby="featured-tasting-heading" className={`${EDGE} mt-[var(--space-8)] px-[var(--space-6)]`}>
@@ -312,7 +328,7 @@ const HomeV2Page: React.FC = () => {
               ))}
             </div>
             <p className={`${TYPOGRAPHY_CLASSES.subtitle} mt-12 sm:mt-16 tracking-[0.04em] text-tea-text-sec`}>
-              Honor the past. Live in the present. Build for the future.
+              Honor the past. Live in the present. Create for the future.
             </p>
           </div>
           {!signedIn && <div className="mt-16 sm:mt-20 w-full max-w-[360px]">
@@ -333,7 +349,7 @@ const HomeV2Page: React.FC = () => {
             <Link to="/people" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">people</Link>
             <Link to="/spaces" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">spaces</Link>
             <Link to="/about" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">about</Link>
-            <a href="https://instagram.com/teajia.journal" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">instagram</a>
+            <a href={INSTAGRAM_URL} className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">instagram</a>
             <a href="mailto:hello@teajia.com" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">contact</a>
           </nav>
         </div>
@@ -357,6 +373,7 @@ function HostTablePlate() {
       >
         <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold`}>Host a table</h2>
         <p className={`${BODY} mt-1 italic text-tea-text-sec`}>Free to host, and your record is yours.</p>
+        <p className={`${BODY} italic text-tea-text-sec`}>Keep your tasting journal and tea chest here too.</p>
       </Link>
     </div>
   );
@@ -403,11 +420,16 @@ const teaLine = (tea: PublicProduct): string => {
 };
 
 interface PlateProps {
+  /** The small word above the title that says which part of the site this is. */
+  label: string;
   to: string;
   title: React.ReactNode;
   body: React.ReactNode;
-  meta: React.ReactNode;
-  src: string;
+  meta?: React.ReactNode;
+  /** Two or more ways on, side by side, in place of the whole plate being one link. */
+  links?: { to: string; label: string }[];
+  /** Left out when the thing has no photograph of its own: the plate is its words, never a stand-in beside a price. */
+  src?: string;
   /** The focal point and zoom saved with a story photograph, when it is one. */
   crop?: { scale: number; x: number; y: number };
 }
@@ -417,32 +439,60 @@ interface PlateProps {
  * from its neighbour, never a card. Nothing here animates on entry: the
  * page's one authored entrance is the characters in the house.
  */
-const Plate: React.FC<PlateProps> = ({ to, title, body, meta, src, crop }) => {
+const Plate: React.FC<PlateProps> = ({ label, to, title, body, meta, links, src, crop }) => {
   const [hover, setHover] = useState(false);
   const focal = crop ? `${crop.x * 100}% ${crop.y * 100}%` : undefined;
+  const photo = src ? (
+    <div className="relative shrink-0 aspect-[4/3] overflow-hidden bg-tea-surface">
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.02] motion-reduce:transform-none"
+        style={crop ? { objectPosition: focal, transform: `scale(${crop.scale})`, transformOrigin: focal } : undefined}
+      />
+    </div>
+  ) : null;
+  const words = (
+    <>
+      <p className={`${META} mb-2 uppercase tracking-[0.14em] text-tea-gold`}>{label}</p>
+      <h2 className={`${TITLE} transition-colors duration-300 ${hover ? 'text-tea-gold' : 'text-tea-text'}`} style={{ textWrap: 'balance' }}>
+        {title}
+      </h2>
+      <p className={`${BODY} mt-3 max-w-[44ch] text-tea-text-sec`}>{body}</p>
+    </>
+  );
+  const shell = `group flex flex-col ${src ? '' : 'md:justify-end'} text-tea-text-sec`;
+  const column = `${src ? 'flex-1' : 'md:flex-none'} min-w-0 flex flex-col px-6 py-6 sm:px-10 sm:py-8 md:pl-0 md:pr-8 md:py-8`;
+  if (links?.length) {
+    return (
+      <div className={shell}>
+        <Link to={to} tabIndex={-1} aria-hidden="true" className="contents">{photo}</Link>
+        <div className={column}>
+          {words}
+          <nav aria-label={label} className={`${BODY} mt-auto pt-4 flex flex-wrap gap-x-6 gap-y-1`}>
+            {links.map(link => (
+              <Link key={link.to} to={link.to} className="tap-target !justify-start text-tea-gold hover:text-tea-text transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </div>
+    );
+  }
   return (
     <Link
       to={to}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      className="group flex flex-row md:flex-col min-h-[220px] md:min-h-0 text-tea-text-sec focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/40"
+      className={`${shell} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/40`}
     >
-      <div className="relative shrink-0 basis-[45%] min-h-[220px] md:basis-auto md:min-h-0 md:aspect-[4/3] overflow-hidden bg-tea-surface">
-        <img
-          src={src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.02] motion-reduce:transform-none"
-          style={crop ? { objectPosition: focal, transform: `scale(${crop.scale})`, transformOrigin: focal } : undefined}
-        />
-      </div>
-      <div className="flex-1 flex flex-col pl-5 py-6 sm:pl-6 sm:py-8 md:pl-0 md:pr-8 md:py-8">
-        <h2 className={`${TITLE} transition-colors duration-300 ${hover ? 'text-tea-gold' : 'text-tea-text'}`} style={{ textWrap: 'balance' }}>
-          {title}
-        </h2>
-        <p className={`${BODY} mt-3 max-w-[44ch] text-tea-text-sec`}>{body}</p>
-        <p className={`${META} mt-auto pt-4 text-tea-text-sec`}>{meta}</p>
+      {photo}
+      <div className={column}>
+        {words}
+        {meta && <p className={`${META} mt-auto pt-4 text-tea-text-sec`}>{meta}</p>}
       </div>
     </Link>
   );

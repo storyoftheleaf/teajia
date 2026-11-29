@@ -1,4 +1,5 @@
 
+import { invoicesTable } from './invoicesWaiting';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Sun, Moon, Loader2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -37,6 +38,7 @@ import { Button } from '../shared/Button';
 import { useStepParam } from '../../hooks/useStepParam';
 import { hasTeaCredit, useMyTeaCredit } from '../../hooks/useMyTeaCredit';
 import { historyIndex } from '../../admin/components/adminHistory';
+import { usePrivateQueryScope } from '../../admin/hooks/usePrivateQueryScope';
 
 interface AccountPanelProps {
   onClose: () => void;
@@ -430,16 +432,23 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
   // One read, two answers: what is still pending, and whether this shop has ever
   // taken an order at all. The second is a setup question and the first is a
   // daily one, but asking twice would be two calls for one list.
+  const invoiceScope = usePrivateQueryScope();
+  const canReadInvoices = invoiceScope.ready && canSell;
   const invoiceCountsQuery = useQuery({
-    queryKey: ['panel-invoice-counts'],
-    enabled: isStaff,
+    queryKey: ['panel-invoice-counts', ...invoiceScope.key],
+    enabled: canReadInvoices,
     staleTime: 1000 * 60 * 2,
     queryFn: async () => {
       const invoices = await api.invoices.list(200) as any[];
-      return { total: invoices.length, pending: invoices.filter(i => i.status === 'Pending').length };
+      return {
+        total: invoices.length,
+        pending: invoices.filter(i => i.status === 'Pending').length,
+        table: invoicesTable(invoices),
+      };
     },
   });
-  const pendingCount = invoiceCountsQuery.data?.pending ?? 0;
+  const invoiceCounts = canReadInvoices ? invoiceCountsQuery.data : undefined;
+  const pendingCount = invoiceCounts?.pending ?? 0;
 
   // What needs Adrian: the four kinds of waiting work, gathered server-side
   // and already ordered oldest first. Only ever fetched for a reader who can
@@ -525,9 +534,9 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
       hasContact: Boolean(shopAccount.whatsapp_number || shopAccount.contact_email),
       sellableProductCount: shopStockQuery.data ?? 0,
       isPublicEnabled: Boolean(shopAccount.public_enabled),
-      orderCount: invoiceCountsQuery.data?.total ?? 0,
+      orderCount: invoiceCounts?.total ?? 0,
     };
-  }, [canOperateCurrentTable, shopAccountQuery.data, shopStockQuery.data, invoiceCountsQuery.data]);
+  }, [canOperateCurrentTable, shopAccountQuery.data, shopStockQuery.data, invoiceCounts]);
 
   const teaMasterReadiness = useMemo<TeaMasterReadiness | null>(() => {
     // Nothing is claimed before it is measured: a half-answered read looks the
@@ -1005,6 +1014,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                 canReadAtlas={canReadAtlas}
                 membershipsCount={memberships.length}
                 pendingInvoiceCount={pendingCount}
+                invoicesTable={invoiceCounts?.table ?? null}
                 todayEventCount={todayEventCount}
                 inboundUnreadCount={inboundUnreadCount}
                 journalLastAt={tastingJournal[0]?.createdAt ?? null}

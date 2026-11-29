@@ -41,7 +41,7 @@ import { TeawareCatalog } from './components/TeawareCatalog';
 // Code-split (Wave 1): the three heaviest admin surfaces load on demand so the
 // admin shell isn't gated on a single ~1.8 MB download. Their route elements
 // are wrapped in Suspense via PageTransition below. Dashboard going lazy also
-// evicts recharts from the shell chunk. Follow-up lives in docs/tracks/08-platform-hardening.md.
+// evicts recharts from the shell chunk. Further splitting depends on measured bundle cost.
 const InventoryView = lazy(() => import('./components/InventoryView').then((m) => ({ default: m.InventoryView })));
 import { CartPanel } from '../components/shared/CartPanel';
 import { ToastProvider, useToast } from './components/Toast';
@@ -96,6 +96,7 @@ import { MagazineView } from './views/MagazineView';
 import { ContributorsView } from './views/ContributorsView';
 import { CollectionsView } from './views/CollectionsView';
 import { CollectionEditView } from './views/CollectionEditView';
+import SentView from './views/SentView';
 import { InboundCollectionView } from './views/InboundCollectionView';
 import { CatalogBrowse } from './views/CatalogBrowse';
 import { NetworkLanding } from './views/NetworkLanding';
@@ -596,6 +597,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               <Route path="samples" element={<Navigate to={carryQuery("/admin/compass?sampleOrder=manage", location.search)} replace />} />
 
               {/* Operations: staff, admin, owner */}
+              <Route path="sent" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><PageTransition><SentView /></PageTransition></ProtectedRoute>} />
               <Route path="activity" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><PageTransition><ActivityView products={products} canManageInventory={canManageInventory} /></PageTransition></ProtectedRoute>} />
               <Route path="activity-logs" element={<Navigate to={carryQuery("/admin/activity?tab=log", location.search)} replace />} />
               <Route path="people" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><PageTransition><PeopleView userRole={userRole || 'user'} /></PageTransition></ProtectedRoute>} />

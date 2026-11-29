@@ -78,15 +78,18 @@ test('signup verification defaults to Your Table when opened directly', async ({
   await expect(page).toHaveURL('/account');
 });
 
-for (const destination of ['/admin/orders?status=paid#invoice', '/admin/oauth-consent/request-42?scope=stock']) {
+// /admin/orders is an old address that forwards to Activity, so the test
+// starts on Activity itself: polling once caught the old address in passing.
+// The admin shell is a cold chunk, so its sign-in hand-off gets 15s.
+for (const destination of ['/admin/activity?tab=orders&status=paid#invoice', '/admin/oauth-consent/request-42?scope=stock']) {
   test(`admin entry preserves its destination through shared sign-in: ${destination}`, async ({ page }) => {
     const entry = destination.includes('oauth-consent') ? `/admin?next=${encodeURIComponent(destination)}` : destination;
     await page.goto(entry);
-    await expect(page).toHaveURL(`/signin?returnTo=${encodeURIComponent(destination)}`);
+    await expect(page).toHaveURL(`/signin?returnTo=${encodeURIComponent(destination)}`, { timeout: 15_000 });
     await page.getByLabel('Email or Username').fill('reader@example.com');
     await page.getByRole('textbox', { name: 'Password', exact: true }).fill('password123');
     await page.getByRole('button', { name: /^Sign in$/i }).click();
-    await expect(page).toHaveURL(destination);
+    await expect(page).toHaveURL(destination, { timeout: 15_000 });
   });
 }
 
@@ -99,14 +102,15 @@ test('Google cancellation stays on the shared sign-in form with the destination 
   await expect(page.getByText('Gather', { exact: true })).toHaveCount(0);
 });
 
-test('account sign-in preserves its original page and reopens Your Table after the shared flow', async ({ page }) => {
+test('account sign-in from Your Table goes through the shared flow and comes back to Your Table', async ({ page }) => {
   await page.goto('/read?view=books#tea');
+  // Your Table is its own page now (/account), so signing in from it returns there.
   await primaryNav(page).getByRole('button', { name: 'Your Table', exact: true }).click();
   await page.getByRole('button', { name: /^Sign in$/i }).click();
-  await expect(page).toHaveURL(`/signin?returnTo=${encodeURIComponent('/read?view=books&account=1#tea')}`);
+  await expect(page).toHaveURL(`/signin?returnTo=${encodeURIComponent('/account')}`);
   await page.getByLabel('Email or Username').fill('reader@example.com');
   await page.getByRole('textbox', { name: 'Password', exact: true }).fill('password123');
   await page.getByRole('button', { name: /^Sign in$/i }).click();
-  await expect(page.getByText('Routing Reader', { exact: true }).and(page.locator('div'))).toBeVisible();
-  await expect(page).toHaveURL('/read?view=books#tea');
+  await expect(page).toHaveURL('/account');
+  await expect(page.getByText('Routing Reader', { exact: true }).filter({ visible: true }).first()).toBeVisible();
 });

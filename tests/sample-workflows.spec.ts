@@ -215,8 +215,8 @@ test.describe('Sample list and Sample batches interface', () => {
 
   test('does not create an untitled batch until a name is confirmed', async ({ page }) => {
     await installCompassHarness(page);
-    await openCompass(page);
-    await page.getByRole('button', { name: 'Sample list (0)' }).first().click();
+    // An empty sample list shows no pill in the controls; its address still opens it.
+    await page.goto('/admin/compass?sampleOrder=open', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: 'Sample list' })).toBeVisible();
     await page.getByRole('button', { name: 'View Sample batches' }).click();
     await expect(page.getByRole('heading', { name: 'Sample batches' })).toBeVisible();

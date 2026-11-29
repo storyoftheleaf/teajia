@@ -10,7 +10,7 @@ test('opens the real Library card and full tasting in the local reference', asyn
   await expect(card.getByText('Oil-Paper Tea Brick')).toBeVisible();
   await expect(card.getByRole('group', { name: 'Prices in CNY' })).toBeVisible();
 
-  await card.getByRole('button', { name: 'Edit details for Oil-Paper Tea Brick' }).click();
+  await card.getByRole('button', { name: 'Add information for Oil-Paper Tea Brick' }).click();
   const details = page.getByRole('dialog', { name: 'Tea details' });
   await expect(details.getByTestId('library-entry-detail')).toBeVisible();
   await expect(details.getByRole('button', { name: 'Tea name' })).toBeDisabled();

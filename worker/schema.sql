@@ -4288,8 +4288,18 @@ CREATE TABLE IF NOT EXISTS curate_vendor_short_codes (
 CREATE INDEX IF NOT EXISTS idx_compass_vendor_tea_number
   ON tea_compass_entries(account_id, vendor_tea_number);
 
--- From now on: a new tea with a vendor takes the next number for that
--- vendor, and its vendor gets a V code if it has none.
+-- Migration 0164: a new vendor takes the lowest free V number.
+CREATE VIEW IF NOT EXISTS curate_used_vendor_numbers AS
+SELECT account_id, CAST(substr(code, 2) AS INTEGER) AS n
+  FROM curate_vendor_short_codes
+ WHERE UPPER(code) GLOB 'V[1-9]*' AND substr(code, 2) NOT GLOB '*[^0-9]*'
+UNION
+SELECT account_id, CAST(substr(TRIM(vendor_code), 2) AS INTEGER) AS n
+  FROM curate_vendor_profiles
+ WHERE UPPER(TRIM(vendor_code)) GLOB 'V[1-9]*' AND substr(TRIM(vendor_code), 2) NOT GLOB '*[^0-9]*';
+
+-- A new tea with a vendor takes the next number for that vendor, and its
+-- vendor gets the lowest free V code if it has none.
 CREATE TRIGGER short_code_tea_insert AFTER INSERT ON tea_compass_entries
 WHEN NEW.vendor_tea_number IS NULL AND NEW.account_id IS NOT NULL
  AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) IS NOT NULL
@@ -4302,14 +4312,12 @@ BEGIN
      WHERE account_id = NEW.account_id
        AND scope = 'tea:' || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
    WHERE id = NEW.id;
-  INSERT INTO curate_code_counters (account_id, scope, last_number)
-  SELECT NEW.account_id, 'vendor', 1
-   WHERE NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c
-                      WHERE c.vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
-  ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
   SELECT COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), NEW.account_id,
-         'V' || (SELECT last_number FROM curate_code_counters WHERE account_id = NEW.account_id AND scope = 'vendor')
+         'V' || COALESCE(
+           (SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers WHERE account_id = NEW.account_id AND n = 1)),
+           (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
+               AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1)))
    WHERE NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c
                       WHERE c.vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')));
 END;
@@ -4331,29 +4339,28 @@ BEGIN
      WHERE account_id = NEW.account_id
        AND scope = 'tea:' || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
    WHERE id = NEW.id;
-  INSERT INTO curate_code_counters (account_id, scope, last_number)
-  SELECT NEW.account_id, 'vendor', 1
-   WHERE NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c
-                      WHERE c.vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
-  ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
   SELECT COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), NEW.account_id,
-         'V' || (SELECT last_number FROM curate_code_counters WHERE account_id = NEW.account_id AND scope = 'vendor')
+         'V' || COALESCE(
+           (SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers WHERE account_id = NEW.account_id AND n = 1)),
+           (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
+               AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1)))
    WHERE NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c
                       WHERE c.vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')));
 END;
 
--- A new vendor contact, or a contact newly tagged vendor, gets its V code.
+-- A new vendor contact, or a contact newly tagged vendor, gets the lowest free V code.
 CREATE TRIGGER short_code_vendor_insert AFTER INSERT ON customers
 WHEN NEW.account_id IS NOT NULL AND (NEW.type = 'supplier'
   OR EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid(NEW.tags) THEN NEW.tags ELSE '[]' END) WHERE value = 'vendor'))
  AND NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c WHERE c.vendor_id = NEW.id)
 BEGIN
-  INSERT INTO curate_code_counters (account_id, scope, last_number) VALUES (NEW.account_id, 'vendor', 1)
-  ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
   VALUES (NEW.id, NEW.account_id,
-          'V' || (SELECT last_number FROM curate_code_counters WHERE account_id = NEW.account_id AND scope = 'vendor'));
+          'V' || COALESCE(
+            (SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers WHERE account_id = NEW.account_id AND n = 1)),
+            (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
+                AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1))));
 END;
 
 CREATE TRIGGER short_code_vendor_tagged AFTER UPDATE OF tags, type ON customers
@@ -4361,11 +4368,12 @@ WHEN NEW.account_id IS NOT NULL AND (NEW.type = 'supplier'
   OR EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid(NEW.tags) THEN NEW.tags ELSE '[]' END) WHERE value = 'vendor'))
  AND NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c WHERE c.vendor_id = NEW.id)
 BEGIN
-  INSERT INTO curate_code_counters (account_id, scope, last_number) VALUES (NEW.account_id, 'vendor', 1)
-  ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
   VALUES (NEW.id, NEW.account_id,
-          'V' || (SELECT last_number FROM curate_code_counters WHERE account_id = NEW.account_id AND scope = 'vendor'));
+          'V' || COALESCE(
+            (SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers WHERE account_id = NEW.account_id AND n = 1)),
+            (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
+                AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1))));
 END;
 -- 0149_host_credit_fills_and_request_keys.sql
 CREATE TABLE IF NOT EXISTS host_credit_fills (
@@ -4529,3 +4537,81 @@ WHERE NOT EXISTS (SELECT 1 FROM pay_invoice_keeps k WHERE k.account_id = a.accou
     WHERE r.account_id = a.account_id AND r.invoice_id = a.invoice_id AND r.action = 'pay_invoice.released'
       AND json_extract(r.details, '$.keep_id') = a.id
   );
+
+-- Email about tea: the person's answers and when they gave them (migration 0161).
+ALTER TABLE users ADD COLUMN email_updates_consent INTEGER CHECK (email_updates_consent IN (0, 1));
+ALTER TABLE users ADD COLUMN email_updates_consent_at TEXT;
+CREATE TABLE IF NOT EXISTS user_email_hosts (
+  user_id      TEXT NOT NULL,
+  host_user_id TEXT NOT NULL,
+  allowed      INTEGER NOT NULL CHECK (allowed IN (0, 1)),
+  decided_at   TEXT NOT NULL,
+  PRIMARY KEY (user_id, host_user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_user_email_hosts_host ON user_email_hosts (host_user_id, allowed);
+CREATE TABLE IF NOT EXISTS email_consent_log (
+  id              TEXT PRIMARY KEY,
+  user_id         TEXT NOT NULL,
+  host_user_id    TEXT,
+  consent         INTEGER NOT NULL CHECK (consent IN (0, 1)),
+  source          TEXT NOT NULL CHECK (source IN ('signup', 'signup-google', 'signup-code', 'account')),
+  wording_version TEXT NOT NULL,
+  created_at      TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_email_consent_log_user ON email_consent_log (user_id, created_at);
+-- 0162_link_signals.sql
+CREATE TABLE IF NOT EXISTS link_signals (
+  id             TEXT PRIMARY KEY,
+  account_id     TEXT NOT NULL,
+  link_kind      TEXT NOT NULL CHECK (link_kind IN ('invoice', 'collection')),
+  invoice_id     TEXT,
+  publication_id TEXT,
+  signal         TEXT NOT NULL CHECK (signal IN ('opened', 'tea_opened')),
+  product_id     TEXT,
+  viewer_user_id TEXT,
+  visitor_key    TEXT NOT NULL,
+  by_sender      INTEGER NOT NULL DEFAULT 0 CHECK (by_sender IN (0, 1)),
+  created_at     TEXT NOT NULL DEFAULT (datetime('now')),
+  CHECK ((link_kind = 'invoice' AND invoice_id IS NOT NULL) OR (link_kind = 'collection' AND publication_id IS NOT NULL))
+);
+CREATE INDEX IF NOT EXISTS idx_link_signals_invoice ON link_signals(invoice_id, created_at) WHERE invoice_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_link_signals_publication ON link_signals(publication_id, created_at) WHERE publication_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_link_signals_account ON link_signals(account_id, created_at);
+
+-- 0163_stock_places.sql
+CREATE TABLE IF NOT EXISTS stock_places (
+  id          TEXT PRIMARY KEY,
+  account_id  TEXT NOT NULL,
+  name        TEXT NOT NULL,
+  position    INTEGER NOT NULL DEFAULT 0,
+  archived_at TEXT,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_stock_places_account ON stock_places(account_id, position);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_stock_places_account_name
+  ON stock_places(account_id, lower(name)) WHERE archived_at IS NULL;
+
+CREATE TABLE IF NOT EXISTS product_stock_places (
+  account_id TEXT NOT NULL,
+  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  place_id   TEXT NOT NULL REFERENCES stock_places(id) ON DELETE CASCADE,
+  amount     REAL NOT NULL CHECK (amount >= 0),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (product_id, place_id)
+);
+CREATE INDEX IF NOT EXISTS idx_product_stock_places_account ON product_stock_places(account_id, product_id);
+
+CREATE TABLE IF NOT EXISTS stock_place_moves (
+  id            TEXT PRIMARY KEY,
+  account_id    TEXT NOT NULL,
+  product_id    TEXT NOT NULL,
+  from_place_id TEXT,
+  to_place_id   TEXT,
+  amount        REAL NOT NULL,
+  ledger_id     TEXT,
+  note          TEXT,
+  user_email    TEXT,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_stock_place_moves_product ON stock_place_moves(account_id, product_id, created_at);

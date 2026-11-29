@@ -28,6 +28,8 @@ export interface HostedTableInput {
   name?: string | null;
   /** The area people are told, one short line, never the address. */
   area?: string | null;
+  /** Which of the host's tea spaces the table is in (tea spaces, step 2). */
+  place_id?: string | null;
 }
 /** The host's record: their own tables, the names guests gave, teas poured, their private lines. */
 export interface HostRecordFile {
@@ -52,6 +54,8 @@ export interface HostedTableSummary {
   lifecycle_status: string;
   /** The area the public page shows, when the host gave one. In the list, so a new table can start from it. */
   area_hint?: string | null;
+  /** The saved place the table sits at (a tea space, when it is one), in the list answer. */
+  space_id?: string | null;
   guests: { confirmed: number; requested: number; waitlist: number };
   link: string;
 }
@@ -138,7 +142,11 @@ export interface HostedWayPlace { id: string; name: string; address: string | nu
 export interface HostedTableWayAnswer { way: HostedTableWay; places: HostedWayPlace[] }
 export type HostedTableWayInput = Pick<HostedTableWay, 'address' | 'map_link' | 'venue_guide'>;
 /** One of the host's saved places, by name, and whether it is their table (Launch 4, K4). */
-export interface YourTablePlace { id: string; name: string; area_hint: string | null; is_table: boolean; shown?: boolean }
+export interface YourTablePlace {
+  id: string; name: string; area_hint: string | null; is_table: boolean; shown?: boolean;
+  /** A tea space's photograph, signed for the host alone. */
+  photo_url?: string | null;
+}
 export interface YourTableAnswer { places: YourTablePlace[] }
 /** The host's private line about one guest (slice H9). Never shown to the guest. */
 export interface HostGuestNote { attendee_id: string; note: string; updated_at: string }
@@ -165,6 +173,14 @@ export function createHostingApi({ apiUrl, authedFetch }: HostingApiDependencies
     // Tea spaces, step 3: on or off the tea spaces page, by its area only.
     showTeaSpace: (placeId: string, shown: boolean): Promise<YourTableAnswer> =>
       authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/shown`, { method: 'PUT', body: JSON.stringify({ shown }) }),
+    /** A tea space's photograph, already framed in the shared photo editor. Kept private. */
+    uploadTeaSpacePhoto: (placeId: string, file: File | Blob): Promise<YourTableAnswer> => {
+      const form = new FormData();
+      form.append('file', file);
+      return authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/photo`, { method: 'POST', body: form });
+    },
+    removeTeaSpacePhoto: (placeId: string): Promise<YourTableAnswer> =>
+      authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/photo`, { method: 'DELETE' }),
   };
 }
 

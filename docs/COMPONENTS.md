@@ -43,6 +43,14 @@ cropper or a photo picker that skips the editor.
 Photos the shop's analysis reads whole (package scans, imports, receipts,
 evidence) skip the editor; the guard above lists each one with its reason.
 
+## What a pasted link shows
+
+| Need | Use | Lives in |
+|---|---|---|
+| The site's title, line, preview picture and Instagram address | `SITE_TITLE`, `SITE_DESCRIPTION`, `SITE_PREVIEW_IMAGE_PATH`, `INSTAGRAM_URL` (index.html carries the same words; a test holds them together) | `src/lib/siteMeta.ts` |
+| A page's own preview for chat apps and search (Read, articles, products, collections, sessions, invoices, sits, /mcp) | one more branch in the edge function, and its path in `public/_routes.json` | `functions/_middleware.ts` |
+| A preview picture | one more entry in `CARDS`, then `npm run share:site` | `scripts/share-site-cards.mjs` |
+
 ## A tea, as the shop shows it
 
 | Need | Use | Lives in |
@@ -58,7 +66,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | Teaware's card | `TeawareAlcoveCard`, `TeawareGlyph` | `src/components/shop/` |
 | A tea's writing (types, places, producers) | the Wisdom Base, never text written on the page | `docs/TEA_WISDOM_BASE.md` |
 | A tea on a list or order | `TeaCard`, `TeaCardTitle`, `TeaCardMetric`, `TeaCardControlRow` | `src/components/tea/TeaCard.tsx` |
-| Tea identity at the top of a detail panel | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
+| Tea identity at the top of a detail panel (`plain`: no card frame, name in the tea name face, one metadata line; `facts` a second line under the supplier) | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
 
 A page that needs a tea's description opens the shop's own page through
 `LinkTeaPage` (or the card through `AlcoveModal`) and adds only its extra
@@ -72,14 +80,24 @@ there, so the shop page keeps being the one place the tea is drawn.
 | A price in the viewer's currency | `useShopPrice()` | `src/components/shop/shopPrice.ts` |
 | Currency names and aliases (CNY is `Yuan`, TWD is `NT`) | `canonicalCurrency`, `knownCurrency`, `rateToUsd` | `src/lib/currency.ts` |
 | Freight, markup, cost guard (server) | `shippingRate.ts`, `markup.ts`, `costCurrency.ts` | `worker/src/`; read `docs/claude/money.md` |
+| Price rounding (both builds) | `roundPriceUp` in `src/lib/markup.ts` | every worked-out retail price, rounded up to the cent; `worker/src/productPricing.ts` and `src/admin/utils.ts` read it |
 | An admin number field | `enteredNumber()`, `enteredCostCell()` | `src/admin/productUpdatePayload.ts` |
+| Changing a tea's stock in Manage (receive, use, gift, waste, recount, transfer), at a storage place or not | `StockMovementPanel` (one door, through `POST /api/products/:id/movements`) | `src/admin/components/inventory/StockMovementPanel.tsx` |
+| Where a tea's stock is kept: the one total split privately by the shop's own places | `StockPlacesSection` (in the stock panel); the arithmetic `shared/stockSplit.ts`; server rules and every write `worker/src/stockPlaces.ts` | `src/admin/components/inventory/StockPlacesSection.tsx` |
+| Suppliers matching what is typed in Stock's search, under the field (laptop field and phone line) | `SourceSuggestions` | `src/admin/components/inventory/stock/SourceSuggestions.tsx` |
+| Stock's phone list: groups in a two-line rail that folds away (kept on the device), supplier line, tea rows | `PhoneStockList` | `src/admin/components/inventory/phone/PhoneStockList.tsx` |
 | Choosing grams or packs and adding to the cart | `TeaQuantityPicker`, `TeaWeighControl` | `src/components/shop/` |
 | The cart's contents and actions | the cart in the store | `src/lib/store.ts` |
+| An invoice's pay link to hand to someone (short, `teajia.com/i/<number>-<12 of the token>`) | `short_url` on the invoice's `payment`; built by `invoiceShortPath()` | `shared/invoiceShortLink.ts` |
 | The cart panel (shop, owner order, buying basket, in process) | `CartPanel` with `mode` | `src/components/shared/CartPanel.tsx` (`PublicCart`, `AdminCart`, `BuyingBasket`, `InProcess` sit behind it) |
 | One cart line | `CartItemRow` | `src/components/shared/CartItem.tsx` |
 | The cart pill and the "added" moment | `CartIndicator`, `CartToast`, `CartFlyAnimation` | `src/components/shared/` |
 | Send saved teas as a collection | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
 | Collection cart prices (server) | `collectionCart.ts` | `worker/src/collectionCart.ts` |
+| What happened to a sent invoice or collection link (opened, teas looked at, saved, tasted, ordered, paid) | `SendRecordPanel` (Manage), the list of all of them `SentView` (`/admin/sent`), `sendsApi`; record a moment with `recordLinkSignal` | `src/admin/components/SendRecordPanel.tsx`, `src/lib/sendsApi.ts`, `worker/src/sendRecords.ts` |
+| A small coloured mark saying what happened to a thing: done, waiting on someone, worth a look, nothing yet | `.tone-mark` with `.tone-ok`, `.tone-warn`, `.tone-gold`, `.tone-quiet` (inks `--tea-ok`, `--tea-warn-ink`, measured) | `src/styles/card-utilities.css`, `src/styles/tokens.css` |
+| A seller's waiting invoices in Your Table: the sum owed, a report confirmed on its row, an invoice opened in place | `InvoicesSection` (it composes `OrderPayLink`, `SendRecordPanel` and `OrderPaymentsPanel`; never a second payments form) | `src/components/AccountPanel/InvoicesSection.tsx`, `InvoiceInPlace.tsx`, `invoicesWaiting.ts` |
+| Fixing an invoice: name, date, notes, lines, prices, discount, shipping (any account that sells; opens from Sales as `?edit=<id>`) | `EditOrderModal` | `src/admin/components/EditOrderModal.tsx`; server `PUT /api/invoices/:id/details` and `/items`, edit words in `worker/src/invoiceEdit.ts` |
 
 There is one cart. A collection's or invoice's Add goes into it.
 
@@ -104,6 +122,9 @@ The interactive reference for cards, panels and tasting is `/preview/tea-ui/`
 | Coming back to the tasting after joining | `tastingReturnPath` | same file |
 | Continue with Google | `${API_URL}/api/auth/google?return=<path>` | `SignInPage.tsx`, `SignUpPage.tsx` |
 | Who is signed in | `useAuth()` | `src/hooks/useAuth.ts` |
+| The teas an invoice sent someone to keep, at the head of sign-in and sign-up | `KeepTeaserHead` with `keepTeaserFor(destination)` | `src/components/auth/KeepTeaserHead.tsx`, `src/lib/keepTeaser.ts` |
+| An invoice's teas as one row a tea (two packs added up) | `invoiceKeepTeas(lines)` | `src/components/profile/PayInvoiceGuide.tsx` |
+| Asking whether Teajia or a host may email someone about tea (a box, its words, the saved answer) | `EmailConsentBox`, words in `src/lib/emailConsent.ts`, `emailConsentApi`; senders ask `mayEmailAboutTea` | `src/components/shared/EmailConsentBox.tsx`, `src/lib/emailConsentApi.ts`, `worker/src/emailConsent.ts` |
 
 Never write `/signin?returnTo=...` by hand.
 
@@ -126,7 +147,10 @@ Never write `/signin?returnTo=...` by hand.
 | Heading and body text | `TYPOGRAPHY_CLASSES` | `src/designTokens.ts` |
 | A button | `Button` with `variant` | `src/components/shared/Button.tsx` |
 | A centred dialog | `Modal` | `src/components/shared/Modal.tsx` |
-| A sheet from the bottom, its options | `BottomSheet`, `SheetOption` | `src/components/shared/BottomSheet.tsx` |
+| A sheet from the bottom, its options | `BottomSheet`, `SheetOption`, `SheetRow` (label left, value and › right) | `src/components/shared/BottomSheet.tsx` |
+| A phone list's one row of controls: tabs or chips, then search (opens in place), view (gold when changed) and + as icons | `ListControls` | `src/components/shared/ListControls.tsx` |
+| A supplier as one wide line over their teas: code inside the face, name on one line, folds the group | `SupplierLine` (face is `VendorFace` with `label`) | `src/components/shared/SupplierLine.tsx` |
+| A supplier's card (page, V code, face) found for a tea group by its link or, for shelf teas that carry only the name, by a name that belongs to one card | `useSupplierCards` | `src/admin/components/inventory/useSupplierCards.ts` |
 | Are you sure | `ConfirmDialog` | `src/components/shared/ConfirmDialog.tsx` |
 | A menu that opens from a button | `AnchoredMenu` | `src/components/shared/AnchoredMenu.tsx` |
 | Nothing here yet | `EmptyState` | `src/components/shared/EmptyState.tsx` |
@@ -140,6 +164,23 @@ Never write `/signin?returnTo=...` by hand.
 | Notes with voice | `NoteThread`, `useVoiceRecorder` | `src/components/shared/NoteThread.tsx`, `src/hooks/useVoiceRecorder.ts` |
 | Rendered Markdown | `MarkdownView` | `src/components/shared/MarkdownView.tsx` |
 | Supplier facts in a sheet | `SupplierSheet` | `src/components/shared/SupplierSheet.tsx` |
+
+## What needs you
+
+| Need | Use | Lives in |
+|---|---|---|
+| What waits on the owner across the Library, each tea once under its next step (one rule for the site and the worker) | `needsYou()`, `teaPath()`, group titles and order in `kinds.ts` | `shared/needsYou/` |
+| The Library's Waiting groups from the phone's teas, Stock and arrivals | `libraryWaiting()` | `src/components/curate/libraryWaiting.ts` |
+| One tea's path as a line of steps (`lead`: one quiet row, the next step opening the path, `children` beside the gold action) | `TeaPathLine` | `src/components/curate/TeaPathLine.tsx` |
+| The same path line on the Stock panel, for a Stock tea with a Library card | `StockPathLine` | `src/components/curate/StockPathLine.tsx` |
+| One tea's path worked out one way for the Library page and the Stock panel (same inputs to `teaPath()`) | `useTeaPath()` | `src/components/curate/useTeaPath.ts` |
+| What came, line by line, each approved or rejected on its own; the one arrival sheet for every door (`?arrival=tea:<id>` or `order:<id>`) | `ArrivalReview`, `useArrivalStep()` | `src/components/curate/ArrivalReview.tsx` |
+| The Library's Waiting tab: the groups in order, one line a tea, a tapped tea kept in place until Waiting is left | `LibraryWaiting` | `src/components/curate/LibraryWaiting.tsx` |
+| One tea in Waiting: photo, name, supplier, code, the step's one fact and its one action; after a tap it says the next step in place | `WaitingRow`, `waitingFact()` | `src/components/curate/WaitingRow.tsx` |
+| Save a change to one Library tea and wait for the shop to have it | `saveCompassEntry()` | `src/components/curate/saveCompassEntry.ts` |
+| What agents left (finds, to-dos), shares from other shops, imports to finish and suppliers with no way to reach them, as Waiting groups; `&group=<id>` scrolls Waiting to a group | `WaitingFinds`, `WaitingShares`, `WaitingImports`, `WaitingTodos`, `WaitingSuppliers`, `WaitingAgentFailed`, `WaitingScrollToGroup`; reads `useAgentLists()`; the supplier rule `suppliersToReach()` in `shared/needsYou/` | `src/components/curate/WaitingFromOthers.tsx` |
+| Where Curate photos are copied: connect, reconnect, open the folder, copy now (shown in Settings; Waiting shows only a broken link) | `DriveLine`, `DRIVE_KEY`; Waiting's row `WaitingDrive` with `useDriveBroken()` | `src/components/curate/DriveLine.tsx`, `src/components/curate/WaitingFromOthers.tsx` |
+| A Stock tea with no Library card, as a Waiting row (Open in Stock) | `StockOnlyWaitingRow`; the rule is `stockOnlyTea()` in `shared/needsYou/needsYou.ts` | `src/components/curate/StockOnlyWaitingRow.tsx` |
 
 ## Server side
 
@@ -156,3 +197,7 @@ Never write `/signin?returnTo=...` by hand.
   `/admin/compass`) and `src/components/CurateV2/` (at `/admin/compass/v2`),
   both frozen to fixes by `src/admin/guards/curateFoldersFrozen.test.ts`. New
   Curate work goes in `src/components/curate/`. Don't copy from either folder.
+  The ordering, pricing and sample parts that Curate, Stock and the buying
+  basket borrowed from `CurateV2/` (`placeOrder`, `shopOrders`,
+  `curatePricing`, `orderBuy`, `saidFiling`, the sample `CaptureCard`) now
+  live in `src/components/curate/`.

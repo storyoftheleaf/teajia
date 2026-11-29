@@ -12,6 +12,8 @@ import { ATLAS_ROOT } from '../../atlas/atlasPaths';
 import { favouritesPath } from '../../lib/favouritesOpen';
 import { HOST_TABLE_PATH, hostedTablesOpen, useMayHost } from '../../hooks/useMayHost';
 import { Button } from '../shared/Button';
+import { InvoicesSection } from './InvoicesSection';
+import type { InvoicesTable } from './invoicesWaiting';
 
 interface LaunchpadTile {
   id: string;
@@ -60,6 +62,8 @@ interface LaunchpadViewProps {
 
   // Signals
   pendingInvoiceCount: number;
+  /** What a seller is waiting on and what lately arrived; null for anyone who does not sell. */
+  invoicesTable?: InvoicesTable | null;
   todayEventCount: number;
   inboundUnreadCount: number;
   journalLastAt: string | null;
@@ -309,6 +313,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
   canReadAtlas = false,
   membershipsCount,
   pendingInvoiceCount,
+  invoicesTable = null,
   todayEventCount,
   inboundUnreadCount,
   journalLastAt,
@@ -646,6 +651,10 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
           </div>
         </section>
       )}
+
+      {/* ── Invoices: what is still to come, a payment confirmed or recorded
+          where it sits, and Sales one tap away for the whole order. ─────── */}
+      {invoicesTable && <InvoicesSection table={invoicesTable} inPlace={grouped} onLeave={onClose} />}
 
       {/* ── Tile grid ─────────────────────────────────────────────────────── */}
       {hostedTablesOpen() && <HostTableTile onClose={onClose} />}

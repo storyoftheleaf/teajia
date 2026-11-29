@@ -6,14 +6,17 @@ test('a product link offers retry when its inventory request fails', async ({ pa
   let attempts = 0;
   let healthy = false;
   await page.route('**/api/**', route => route.fulfill(json([])));
-  await page.route('**/api/s/rayi-selection/products', route => {
+  const product = {
+    id: 'rayi-product', product_name: 'Mountain Oolong', given_name: 'Mountain Oolong',
+    type: 'Oolong', status: 'Active', is_public: 1, shown_in_shop: 1,
+    stock_grams: 100, retail_price_per_gram_usd: 0.4, tasting_notes: [], additional_images: [],
+  };
+  // The link reads the store's list and its own record (fetchStoreProduct); both fail until healthy.
+  await page.route(/\/api\/s\/rayi-selection\/products(\/rayi-product)?$/, route => {
     attempts += 1;
+    const one = route.request().url().endsWith('/rayi-product');
     return healthy
-      ? route.fulfill(json([{
-        id: 'rayi-product', product_name: 'Mountain Oolong', given_name: 'Mountain Oolong',
-        type: 'Oolong', status: 'Active', is_public: 1, shown_in_shop: 1,
-        stock_grams: 100, retail_price_per_gram_usd: 0.4, tasting_notes: [], additional_images: [],
-      }]))
+      ? route.fulfill(json(one ? product : [product]))
       : route.fulfill(json({ error: 'temporarily unavailable' }, 503));
   });
 

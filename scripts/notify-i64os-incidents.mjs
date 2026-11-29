@@ -16,7 +16,7 @@ export function buildIncidentNotification({
   }
   const changed = Number.isInteger(changedCount) && changedCount >= 0 ? changedCount : 0;
   const safeDeployment = String(deployment).replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 80) || 'unknown';
-  const safePath = String(repositoryPath).replace(/[^a-zA-Z0-9._/-]/g, '').slice(0, 160) || 'ops/incidents/OPEN.md';
+  const safePath = String(repositoryPath).replace(/[^a-zA-Z0-9._/:-]/g, '').slice(0, 160) || 'ops/incidents/OPEN.md';
   return [
     '# Teajia incidents ready',
     '',
@@ -53,6 +53,7 @@ async function main() {
   const args = process.argv.slice(2);
   const changedIndex = args.indexOf('--changed-count');
   const deploymentIndex = args.indexOf('--deployment');
+  const queueIndex = args.indexOf('--queue-path');
   const raw = await readStdin();
   const input = JSON.parse(raw);
   const incidents = Array.isArray(input) ? input : input?.incidents;
@@ -62,6 +63,7 @@ async function main() {
     changedCount: Number(changedIndex >= 0 ? args[changedIndex + 1] : 0),
     incidents,
     deployment: deploymentIndex >= 0 ? args[deploymentIndex + 1] : process.env.GITHUB_SHA,
+    ...(queueIndex >= 0 ? { repositoryPath: args[queueIndex + 1] } : {}),
   });
   const result = await notifyI64OS({
     message,

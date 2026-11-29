@@ -3,11 +3,15 @@ import { installCompassHarness, openCompass } from './helpers/compassHarness';
 
 test('bottom bar keeps the menu, the words, the logo and the account equidistant', async ({ page }, info) => {
   await installCompassHarness(page);
+  // One load, then each width by resizing: the bar is laid out by CSS, and six
+  // cold loads of Curate took close to the whole 30s under a parallel run.
+  await page.setViewportSize({ width: 320, height: 844 });
+  await openCompass(page);
+  const bar = page.getByTestId('bottom-tab-bar');
   for (const width of [320, 390, 430, 600, 768, 1023]) {
     await page.setViewportSize({ width, height: 844 });
-    await openCompass(page);
-    const bar = page.getByTestId('bottom-tab-bar');
     await expect(bar).toBeVisible();
+    await expect.poll(() => page.evaluate(() => innerWidth)).toBe(width);
     const metrics = await bar.evaluate(nav => {
       const rect=(element:Element)=>{const r=element.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right};};
       const center=nav.querySelector('.bottom-nav-center')!;

@@ -1,13 +1,15 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../../../components/shared/Button';
-import { Check, ChevronDown, ChevronRight } from 'lucide-react';
+import { SupplierLine } from '../../../../components/shared/SupplierLine';
+import { ChevronDown, ChevronRight, PanelLeft } from 'lucide-react';
 import type { Product } from '../../../types';
 import type { IncomingInventorySummary } from '../domain';
 import { fmtNum } from '../../../../utils/formatNumber';
 import { PhoneTeaSheet } from './PhoneTeaSheet';
-import { getThemeColor, getThemeTextColor } from '../../../themeUtils';
+import { shortYear } from '../../../../lib/teaNameYear';
+import { getThemeTextColor } from '../../../themeUtils';
 import {
-  PHONE_GROUP_LABELS, groupStock, isLow, isTeaware, isUnchecked, onHand, sellingPricePerGram,
+  PHONE_GROUP_LABELS, groupStock, isLow, isTeaware, onHand, sellingPricePerGram,
   type PhoneGroupBy,
 } from './groupStock';
 
@@ -19,6 +21,15 @@ import {
 
 const GROUP_KEY = 'teajia.stockPhone.groupBy';
 const OPEN_KEY = 'teajia.stockPhone.openGroups';
+const RAIL_KEY = 'teajia.stockPhone.railClosed';
+
+// The groups' rail folds away (Adrian, 2026-11-29): on a group he is happy
+// looking at, one tap hides the rail and the table takes the width; the same
+// button, still at the top left, brings it back. A preference on this phone,
+// not a place, so it is kept on the device rather than in the address.
+function readRailClosed(): boolean {
+  try { return localStorage.getItem(RAIL_KEY) === '1'; } catch { return false; }
+}
 
 export function readPhoneGroupBy(): PhoneGroupBy {
   try {
@@ -84,6 +95,10 @@ export interface PhoneStockListProps {
   tools?: (product: Product) => React.ReactNode;
   /** The supplier menu for a group, in place of the plain details arrow. */
   groupActions?: (label: string, products: Product[]) => React.ReactNode;
+  /** The supplier's card for a group (Adrian, 2026-11-29: every tea shop shows its
+   *  vendor number): its page, its V code and its face, found by the group's
+   *  linked card or, for teas that only carry the name, by that name. */
+  supplierCard?: (name: string, vendorId: string | undefined) => { id: string; code?: string; photo?: string } | null;
 }
 
 export type PhoneSortKey = 'productName' | 'year' | 'stockGrams' | 'pricePerGramUSD' | 'costPerGramUSD';
@@ -95,7 +110,7 @@ function money(n: number): string {
 export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   products, emptyText = 'Nothing matches this view.', groupBy, priceMode, searchActive, selectedIds, incomingByProductId,
   onToggleSelect, onOpenEditor, onUpdate, onMovementRecorded, onOpenSource,
-  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions,
+  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions, supplierCard,
 }) => {
   const [open, setOpen] = useState<Set<string>>(readOpen);
   const [focusedId, setFocusedId] = useState<string | null>(null);
@@ -111,9 +126,15 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   // screen twice. It opens on the first group; "All" is every tea in one run with
   // no group lines. A search, the Samples view and a single group need no strip.
   const [room, setRoom] = useState<string | null | undefined>(undefined);
-  const strip = !samples && groupBy !== 'none' && !searchActive && groups.length > 1;
-  const activeRoom = !strip || room === null ? null : room !== undefined && groups.some(group => group.key === room) ? room : groups[0].key;
-  const everyTea = strip && activeRoom === null;
+  const [railClosed, setRailClosed] = useState(readRailClosed);
+  const toggleRail = () => setRailClosed(closed => {
+    try { localStorage.setItem(RAIL_KEY, closed ? '0' : '1'); } catch { /* storage blocked */ }
+    return !closed;
+  });
+  const rooms = !samples && groupBy !== 'none' && !searchActive && groups.length > 1;
+  const strip = rooms && !railClosed;
+  const activeRoom = !rooms || room === null ? null : room !== undefined && groups.some(group => group.key === room) ? room : groups[0].key;
+  const everyTea = rooms && activeRoom === null;
   const shownGroups = activeRoom ? groups.filter(group => group.key === activeRoom)
     : everyTea ? [{ ...groups[0], key: 'all', label: 'All', products: groups.flatMap(group => group.products), count: products.length }]
     : groups;
@@ -164,7 +185,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   // The three number columns are fenced by hairlines: a grid you can read down,
   // drawn in the quiet border tone so it separates without adding noise.
   // In Samples the columns are the sample row's (SampleDecide.tsx SAMPLE_COLS): the quote replaces year and stock.
-  const COLS = samples ? 'grid grid-cols-[minmax(0,1fr)_64px_44px] gap-x-2.5 items-stretch' : 'grid grid-cols-[minmax(0,1fr)_34px_40px_36px] gap-x-2.5 items-stretch';
+  const COLS = samples ? 'grid grid-cols-[minmax(0,1fr)_64px_44px] gap-x-2.5 items-stretch' : 'grid grid-cols-[minmax(0,1fr)_34px_40px_36px] gap-x-2 items-stretch';
   const NUM = 'flex items-center justify-end';
   const heads: Array<[PhoneSortKey, string, string]> = samples ? [
     ['productName', 'Tea', 'text-left'],
@@ -177,17 +198,27 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
     [priceKey, ware ? '$ ea' : '$/g', 'text-right'],
   ];
 
+  // The fold button stays at the top left in both states: heading the rail
+  // when it is open, first in the column headings when it is folded away.
+  const railWord = groupBy === 'vendor' ? 'suppliers' : groupBy === 'type' ? 'kinds' : 'stages';
+  const railToggle = rooms ? <button type="button" onClick={toggleRail} aria-expanded={!railClosed}
+    aria-label={railClosed ? `Show ${railWord}` : `Hide ${railWord}`} title={railClosed ? `Show ${railWord}` : `Hide ${railWord}`}
+    data-testid="stock-phone-rail-toggle" className="stock-phone-rail-toggle"><PanelLeft size={18} aria-hidden="true" /></button> : null;
+
   return (
     <div ref={rootRef} data-testid="stock-phone" className={`stock-phone-tone ${samples ? '' : 'stock-phone-quiet'} ${strip ? 'stock-phone-rooms' : ''} ${focused && !selecting ? 'pb-[300px]' : selecting ? 'pb-[170px]' : ''}`}>
       {strip && <nav aria-label="Groups" data-testid="stock-phone-strip" className="stock-phone-strip hide-scrollbar-always">
-        <Button variant="plain" type="button" aria-pressed={everyTea} onClick={() => { setRoom(null); setFocusedId(null); }}><span>All</span><span>{products.length}</span></Button>
+        {railToggle}
+        <Button variant="plain" type="button" aria-pressed={everyTea} aria-label={`All, ${products.length} teas`} onClick={() => { setRoom(null); setFocusedId(null); }}><span>All</span><span><span>{products.length}</span></span></Button>
         {groups.map(group => <Button key={group.key} variant="plain" type="button" aria-pressed={activeRoom === group.key}
+          aria-label={`${group.label}, ${group.count} ${group.count === 1 ? 'tea' : 'teas'}${group.low > 0 ? `, ${group.low} low` : ''}`}
           onClick={() => { setRoom(group.key); setFocusedId(null); }}>
-          <span>{group.label}</span><span>{group.count}{group.low > 0 && <> · <em title={`${group.low} low`}>{group.low}</em></>}</span>
+          <span>{group.label}</span><span><span>{group.count}</span>{group.low > 0 && <em>{group.low}</em>}</span>
         </Button>)}
       </nav>}
       <div className="stock-phone-room">
-      <div role="row" className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${selectMode ? 'pl-9' : 'pl-4'} pr-3 border-b border-tea-border`}>
+      <div role="row" className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${railClosed && rooms ? 'pl-0' : 'pl-4'} pr-3 border-b border-tea-border`}>
+        {railClosed && railToggle}
         <div className={`${COLS} flex-1 relative`}>
           {heads.map(([key, label, align]) => {
             const on = sortKey === key;
@@ -221,38 +252,54 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
         const isOpen = expandAll || everyTea || activeRoom === group.key || open.has(group.key);
         return (
           <section key={group.key} aria-label={group.label}>
-            {groupBy !== 'none' && !everyTea && (
-              <div className="flex items-stretch bg-tea-surface border-b border-tea-border">
+            {groupBy !== 'none' && !everyTea && (() => {
+              // What needs him, labelled, on the name's line (Adrian, 2026-11-29).
+              const needs = (group.low > 0 || group.unchecked > 0) ? <span className="tabular-nums">
+                {group.low > 0 && <span className="text-tea-error">{group.low} low</span>}
+                {group.low > 0 && group.unchecked > 0 && ' · '}
+                {group.unchecked > 0 && <span>{group.unchecked} never counted</span>}
+              </span> : null;
+              const facts = <>{group.count} {group.count === 1 ? (isTeaware(group.products[0]) ? 'piece' : 'tea') : (isTeaware(group.products[0]) ? 'pieces' : 'teas')} · {isTeaware(group.products[0]) ? `${group.onHand} pc` : `${group.onHand.toLocaleString('en-US')} g`} · {money(group.retailValueUsd)}</>;
+              const supplierAction = groupBy === 'vendor' && groupActions ? groupActions(group.label, group.products) : groupBy === 'vendor' && group.products[0]?.vendor ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenSource(group.products[0])}
+                  aria-label={`Supplier details for ${group.label}`}
+                  className="tap-target w-11 flex items-center justify-center text-tea-gold"
+                ><ChevronRight size={16} aria-hidden="true" /></button>
+              ) : null;
+              // A supplier is the shared supplier line Curate uses, with the
+              // group's facts in a quiet line under it.
+              if (groupBy === 'vendor') {
+                const card = supplierCard?.(group.label, group.products.find(product => product.vendorId)?.vendorId) ?? null;
+                const vendorId = card?.id ?? group.products.find(product => product.vendorId)?.vendorId;
+                return <div className="stock-phone-supplier bg-tea-surface border-b border-tea-border mb-1.5">
+                  <SupplierLine name={group.label} code={card?.code} photo={card?.photo} href={vendorId ? `/admin/vendors/${encodeURIComponent(vendorId)}` : null}
+                    expanded={isOpen} onToggle={activeRoom ? undefined : () => toggleGroup(group.key)} actions={supplierAction} />
+                  {/* The name keeps the whole first line; grams and value, then what
+                      needs him, share the second. The rail already says how many teas. */}
+                  <p className="stock-phone-supplier-facts text-ui-11 text-tea-text-sec tabular-nums">
+                    <span>{strip ? <>{isTeaware(group.products[0]) ? `${group.onHand} pc` : `${group.onHand.toLocaleString('en-US')} g`} · {money(group.retailValueUsd)}</> : facts}</span>
+                    {needs}
+                  </p>
+                </div>;
+              }
+              return <div className="flex items-stretch bg-tea-surface border-b border-tea-border mb-1.5">
                 <button
                   type="button"
                   onClick={() => toggleGroup(group.key)}
                   aria-expanded={isOpen}
-                  className="flex-1 min-w-0 flex items-end justify-between gap-3 pl-5 pr-2 pt-3 pb-2 text-left"
+                  className="flex-1 min-w-0 pl-4 pr-3 pt-2 pb-2.5 text-left"
                 >
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-1.5">
-                      <span className="truncate font-display text-ui-20 font-semibold leading-none text-tea-text">{group.label}</span>
-                      {isOpen ? <ChevronDown size={13} className="shrink-0 text-tea-text-dim" aria-hidden="true" /> : <ChevronRight size={13} className="shrink-0 text-tea-text-dim" aria-hidden="true" />}
-                    </span>
-                    <span className="block mt-1.5 text-ui-12 text-tea-text-sec tabular-nums">
-                      {group.count} {group.count === 1 ? (isTeaware(group.products[0]) ? 'piece' : 'tea') : (isTeaware(group.products[0]) ? 'pieces' : 'teas')} · {isTeaware(group.products[0]) ? `${group.onHand} pc` : `${group.onHand.toLocaleString('en-US')} g`} · {money(group.retailValueUsd)}
-                    </span>
+                  <span className="flex items-baseline gap-2 min-w-0">
+                    <span className="min-w-0 truncate font-display text-ui-20 font-semibold leading-tight text-tea-text">{group.label}</span>
+                    {!activeRoom && (isOpen ? <ChevronDown size={13} className="shrink-0 self-center text-tea-text-dim" aria-hidden="true" /> : <ChevronRight size={13} className="shrink-0 self-center text-tea-text-dim" aria-hidden="true" />)}
+                    {needs && <span className="ml-auto shrink-0 whitespace-nowrap text-ui-11 text-tea-text-sec">{needs}</span>}
                   </span>
-                  <span className="shrink-0 text-right text-ui-12 leading-snug">
-                    {group.low > 0 && <span className="block text-tea-error" title={`${group.low} low`}>{group.low}</span>}
-                    {group.unchecked > 0 && <span className="block text-tea-text-sec">{group.unchecked} never counted</span>}
-                  </span>
+                  <span className="block mt-0.5 text-ui-11 text-tea-text-sec tabular-nums">{facts}</span>
                 </button>
-                {groupBy === 'vendor' && groupActions ? groupActions(group.label, group.products) : groupBy === 'vendor' && group.products[0]?.vendor && (
-                  <button
-                    type="button"
-                    onClick={() => onOpenSource(group.products[0])}
-                    aria-label={`Supplier details for ${group.label}`}
-                    className="tap-target w-10 flex items-end justify-center pb-3 text-tea-gold"
-                  ><ChevronRight size={16} aria-hidden="true" /></button>
-                )}
-              </div>
-            )}
+              </div>;
+            })()}
             {isOpen && group.products.map(p => {
               const isSel = selectedIds.has(p.id);
               const isFocused = focusedId === p.id;
@@ -263,24 +310,9 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
               const qtyTone = qty <= 0 ? 'text-tea-text-dim' : isLow(p) ? 'text-tea-error' : 'text-tea-text';
               return (
                 <div key={p.id} className={`relative flex items-center ${isSel || isFocused ? 'bg-tea-surface' : ''} after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-tea-border`}>
-                  {/* In select mode, one dot, three jobs: its colour is the kind, filled means
-                      counted, hollow means it needs a recount, and tapping it ticks the tea. */}
-                  {selectMode && <button
-                    type="button"
-                    onClick={() => onToggleSelect(p.id)}
-                    aria-pressed={isSel}
-                    aria-label={`${isSel ? 'Untick' : 'Tick'} ${p.productName}${isUnchecked(p) ? ', needs a recount' : ''}`}
-                    className="relative w-3.5 ml-3 shrink-0 flex items-center justify-center self-stretch before:absolute before:-inset-x-3 before:inset-y-0"
-                  >
-                    {isSel
-                      ? <span className="w-4 h-4 rounded-full cta-solid flex items-center justify-center"><Check size={9} strokeWidth={3.5} aria-hidden="true" /></span>
-                      : <span
-                          className="w-3.5 h-3.5 rounded-full border-2"
-                          style={isTeaware(p)
-                            ? undefined
-                            : { borderColor: getThemeColor(p.type), background: isUnchecked(p) ? 'transparent' : getThemeColor(p.type) }}
-                        />}{/* color-data: the tea kind's own colour, from themeUtils */}
-                  </button>}
+                  {/* No tick circle (Adrian, 2026-11-28): in select mode a tap ticks the
+                      row, a ticked row is lit with its name in gold, and the name keeps
+                      the room. The supplier line still counts the teas never counted. */}
                   <button
                     type="button"
                     onPointerDown={() => startHold(p.id)}
@@ -292,28 +324,29 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                       if (heldId.current === p.id) { heldId.current = null; return; }
                       if (selectMode) onToggleSelect(p.id); else setFocusedId(isFocused ? null : p.id);
                     }}
-                    aria-expanded={isFocused}
-                    className={`${COLS} flex-1 min-w-0 ${selectMode ? 'pl-2.5' : 'pl-4'} pr-3 text-left min-h-[46px] select-none [-webkit-touch-callout:none]`}
+                    aria-expanded={selectMode ? undefined : isFocused}
+                    aria-pressed={selectMode ? isSel : undefined}
+                    className={`${COLS} flex-1 min-w-0 pl-4 pr-3 text-left min-h-[46px] select-none [-webkit-touch-callout:none]`}
                   >
                     <span className="min-w-0 py-1.5 pr-2">
                       <span className={`block truncate font-display text-ui-17 font-semibold leading-tight ${isFocused || isSel ? 'text-tea-gold' : 'text-tea-text'}`}>{p.productName}</span>
                       <span className="flex items-center gap-1.5 text-ui-11 leading-tight text-tea-text-sec min-w-0">
                         {(() => {
-                          // The second line is the kind in its own colour, then the name
-                          // Adrian gives the tea when it has one.
+                          // The second line is the name Adrian gives the tea, then its kind
+                          // in the kind's own colour (Adrian, 2026-11-28). No given name, just the kind.
                           const given = (p.givenName || '').trim();
                           const own = given && given.toLowerCase() !== 'unnamed' && given !== p.productName ? given : '';
                           if (groupBy === 'type') return <span className="truncate">{own || p.vendor || p.type}</span>;
                           if (isTeaware(p)) return <span className="truncate">{own || p.teawareCategory || 'Teaware'}</span>;
                           return <>
+                            {own && <span className="truncate">{own} ·</span>}
                             <span className="shrink-0" style={{ color: getThemeTextColor(p.type) }}>{p.type}</span>
-                            {own && <span className="truncate">· {own}</span>}
                           </>;
                         })()}
                         {comingQty > 0 && <span className="shrink-0 text-tea-gold-lt">· +{fmtNum(comingQty)}</span>}
                       </span>
                     </span>
-                    <span className={`${NUM} font-mono text-ui-13 tracking-tight text-tea-text tabular-nums`}>{p.year || '—'}</span>
+                    <span className={`${NUM} font-mono text-ui-13 tracking-tight text-tea-text tabular-nums`}>{shortYear(p.year) || '—'}</span>
                     <span className={`${NUM} font-mono text-ui-13 tracking-tight tabular-nums ${qtyTone}`}>{isTeaware(p) ? (p.quantityUnits == null ? '—' : qty) : qty.toLocaleString('en-US')}</span>
                     <span className={`${NUM} font-mono text-ui-13 tracking-tight text-tea-text tabular-nums`}>{price != null ? fmtNum(price) : '—'}</span>
                   </button>

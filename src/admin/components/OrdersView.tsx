@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { OrderRefund } from './OrderRefund';
@@ -13,6 +13,7 @@ import { useToast } from './Toast';
 import { ConfirmModal } from './ConfirmModal';
 import { SplitOrderModal } from './SplitOrderModal';
 import { EditOrderModal } from './EditOrderModal';
+import { useStepParam } from '../../hooks/useStepParam';
 import { QuickInvoiceModal } from './QuickInvoiceModal';
 import { Button } from '../../components/shared/Button';
 import { OrderAttribution } from './OrderAttribution';
@@ -21,6 +22,7 @@ import { OrderClaimsFlag, OrderPaymentsPanel } from './OrderPayments';
 import { useAppStore } from '../../lib/store';
 import { SettlementLedger } from './SettlementLedger';
 import { OrderShipping } from './OrderShipping';
+import { SendRecordPanel } from './SendRecordPanel';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 
 const ROW_HEIGHT = 36;
@@ -178,7 +180,12 @@ export const OrdersView = () => {
 
   // Split & Edit modal state
   const [splitInvoice, setSplitInvoice] = useState<DbOrder | null>(null);
-  const [editInvoice, setEditInvoice] = useState<DbOrder | null>(null);
+  // The invoice being edited is a step in the address, so Back closes it.
+  const [editId, setEditId] = useStepParam('edit');
+  // The open invoice is a step in the address too, so Your Table (and Back)
+  // can open and close it: /admin/activity?invoice=<id>.
+  const [invoiceParam, setInvoiceParam] = useStepParam('invoice');
+  const openingInvoice = useRef<string | null>(null);
 
   // Quick Invoice + link-later state
   const [showQuickInvoice, setShowQuickInvoice] = useState(false);
@@ -242,6 +249,16 @@ export const OrdersView = () => {
     }
   });
   const orders = tokenScoped ? ordersQuery.data || [] : [];
+  const editInvoice = editId
+    ? orders.find(order => order.id === editId) ?? (viewingInvoice?.id === editId ? viewingInvoice : null)
+    : null;
+  const setEditInvoice = (order: DbOrder | null) => setEditId(order ? order.id : null);
+  const closeInvoice = () => {
+    setViewingInvoice(null);
+    setInvoiceTimeline([]);
+    openingInvoice.current = null;
+    if (invoiceParam) setInvoiceParam(null);
+  };
   const isLoading = !tokenScoped || ordersQuery.isPending;
   const refetch = ordersQuery.refetch;
 
@@ -264,6 +281,8 @@ export const OrdersView = () => {
     try {
       const items = await api.invoices.getItems(invoice.id);
       if (!requestIsCurrent()) return;
+      // Closed (or Back pressed) while the lines were loading: stay closed.
+      if (openingInvoice.current !== invoice.id) return;
       setViewingInvoice({ ...invoice, items });
       // Fetch timeline
       try {
@@ -282,6 +301,24 @@ export const OrdersView = () => {
   // three numbers live on the invoice rather than on the payments list. Pull the
   // list again and fold the fresh row into the open modal, keeping the line
   // items already loaded into it.
+  // Open the invoice the address names; leaving the step (Back) closes it.
+  useEffect(() => {
+    if (!invoiceParam) {
+      openingInvoice.current = null;
+      if (viewingInvoice) { setViewingInvoice(null); setInvoiceTimeline([]); }
+      return;
+    }
+    if (viewingInvoice?.id === invoiceParam || openingInvoice.current === invoiceParam) return;
+    const order = orders.find(candidate => candidate.id === invoiceParam);
+    if (!order) {
+      // Your Table lists up to 200 invoices; the page shows 50. Read more once.
+      if (!ordersQuery.isFetching && pageSize < 200) setPageSize(200);
+      return;
+    }
+    openingInvoice.current = invoiceParam;
+    void handleView(order);
+  }, [invoiceParam, orders]);
+
   const refreshViewedInvoice = async (requireFresh = false) => {
     const result = await refetch();
     if (result.isError && requireFresh) throw new Error('Could not refresh order balance');
@@ -489,6 +526,14 @@ export const OrdersView = () => {
             </span>
           )}
 
+          <Button
+            variant="plain"
+            type="button"
+            onClick={() => navigate('/admin/sent')}
+            className="tap-target shrink-0 px-2 text-ui-10 uppercase tracking-[0.15em] text-tea-text-sec hover:text-tea-text active:scale-[0.98]"
+          >
+            Sent
+          </Button>
           <button
             type="button"
             onClick={() => setShowSettlements(true)}
@@ -587,7 +632,7 @@ export const OrdersView = () => {
                         <span className="text-xs text-tea-text-sec">{new Date(order.created_at).toLocaleDateString()}</span>
                       </td>
                       <td className="px-4 align-middle overflow-hidden border-l border-tea-border">
-                        <span className="num text-xs text-tea-text group-hover:text-tea-gold cursor-pointer transition-colors" onClick={() => handleView(order)}>{order.invoice_number}</span>
+                        <span className="num text-xs text-tea-text group-hover:text-tea-gold cursor-pointer transition-colors" onClick={() => setInvoiceParam(order.id)}>{order.invoice_number}</span>
                       </td>
                       <td className="px-4 align-middle overflow-hidden border-l border-tea-border">
                         <button
@@ -663,13 +708,13 @@ export const OrdersView = () => {
                             </>
                           )}
                           {canShipNoChargeOrder(order) && <Button variant="secondary" size="sm" onClick={() => { void openNoChargeShipConfirm(order); }} icon={<PackageCheck size={12} />} title="Fulfill no-charge order">FULFILL</Button>}
-                          {(order.status === 'Draft' || isPending) && <Button variant="ghost" size="sm" onClick={() => setEditInvoice(order)} icon={<Pencil size={14} />} title="Edit Order" />}
+                          {!isVoid && <Button variant="ghost" size="sm" onClick={() => setEditInvoice(order)} icon={<Pencil size={14} />} title="Edit invoice" />}
                           {isPending && order.payment_status === 'unpaid' && !order.inventory_deducted && <Button variant="ghost" size="sm" onClick={() => setSplitInvoice(order)} icon={<Scissors size={14} />} title="Split Order" />}
                           <OrderPayCopyButton payment={order.payment} invoiceNumber={order.invoice_number} />
                           <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => handleView(order)}
+                            onClick={() => setInvoiceParam(order.id)}
                             icon={<Eye size={14} />}
                             title="View Details"
                           />
@@ -741,7 +786,7 @@ export const OrdersView = () => {
                           <span>{new Date(order.created_at).toLocaleDateString()}</span>
                           <span className="text-tea-text-dim">·</span>
                           <button
-                            onClick={() => handleView(order)}
+                            onClick={() => setInvoiceParam(order.id)}
                             className="num hover:text-tea-text transition-colors"
                           >{order.invoice_number}</button>
                           {order.source_event_title && (
@@ -813,11 +858,11 @@ export const OrdersView = () => {
                         variant="ghost"
                         size="sm"
                         className="tap-target"
-                        onClick={() => handleView(order)}
+                        onClick={() => setInvoiceParam(order.id)}
                         icon={<Eye size={16} />}
                       />
                       <MobileActions
-                        canEdit={order.status === 'Draft' || isPending}
+                        canEdit={!isVoid}
                         canSplit={isPending && order.payment_status === 'unpaid' && !order.inventory_deducted}
                         isVoid={isVoid}
                         canCancel={order.status !== 'Filled'}
@@ -850,7 +895,7 @@ export const OrdersView = () => {
       {viewingInvoice && (
         <div className="fixed inset-0 z-modal flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
             <div role="dialog" aria-modal="true" aria-label="Order details" className="bg-tea-bg border border-tea-border rounded-xl w-full max-w-3xl p-4 md:p-6 pb-nav-gap shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
-                <button onClick={() => { setViewingInvoice(null); setInvoiceTimeline([]); }} className="absolute top-4 right-4 tap-target text-tea-text-sec hover:text-tea-text transition-colors" aria-label="Close">
+                <button onClick={closeInvoice} className="absolute top-4 right-4 tap-target text-tea-text-sec hover:text-tea-text transition-colors" aria-label="Close">
                     <X size={24} />
                 </button>
 
@@ -882,6 +927,8 @@ export const OrdersView = () => {
                   layout="block"
                   className="mb-6"
                 />}
+
+                {viewingInvoice.status !== 'Void' && <SendRecordPanel kind="invoice" id={viewingInvoice.id} className="mb-6" />}
 
                 {notificationLabel(viewingInvoice) && <p role="status" className="mb-6 rounded-md border border-tea-border bg-tea-surface p-3 text-ui-13 text-tea-text-sec">{notificationLabel(viewingInvoice)}</p>}
 
@@ -1069,10 +1116,14 @@ export const OrdersView = () => {
                      </div>
                 )}
 
+                {viewingInvoice.status !== 'Draft' && viewingInvoice.status !== 'Void' && (
+                  <button type="button" onClick={() => setEditInvoice(viewingInvoice)} className="mt-8 w-full min-h-tap border border-tea-border rounded-xl text-tea-text-sec hover:text-tea-text flex items-center justify-center gap-2"><Pencil size={16} /> Edit invoice</button>
+                )}
+
                 {canShip(viewingInvoice) && (
                      <div className="mt-8 pt-6 border-t border-tea-border">
                         <button
-                            onClick={() => { setViewingInvoice(null); openShipConfirm(viewingInvoice); }}
+                            onClick={() => { closeInvoice(); openShipConfirm(viewingInvoice); }}
                             className="btn-primary btn-primary-lg w-full flex"
                         >
                             <PackageCheck size={18} /> Mark Shipped
@@ -1102,7 +1153,7 @@ export const OrdersView = () => {
                           customerName: viewingInvoice.customer_name,
                           items,
                           total: `$${total} USD`,
-                          payUrl: viewingInvoice.payment?.pay_url ?? undefined,
+                          payUrl: viewingInvoice.payment?.short_url ?? viewingInvoice.payment?.pay_url ?? undefined,
                         });
                       }}
                       className="w-full py-3 border border-tea-border rounded-xl text-xs uppercase tracking-[0.2em] text-tea-text-sec hover:text-tea-text hover:bg-tea-surface flex items-center justify-center gap-2 transition-all"

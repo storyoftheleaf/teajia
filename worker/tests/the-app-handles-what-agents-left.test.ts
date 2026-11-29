@@ -84,6 +84,12 @@ describe("the app's agent lists", () => {
     expect((await call(db, '/api/curate/todos/t-9/done', OWNER, { method: 'POST' })).status).toBe(404);
     const after = await (await call(db, '/api/curate/todos', OWNER)).json() as any;
     expect(after.todos.map((t: any) => t.text)).toEqual(['Weigh the Bulang cake']);
+    // A tick can be undone, once; an open to-do has nothing to undo.
+    expect((await call(db, '/api/curate/todos/t-1/undo', OWNER, { method: 'POST' })).status).toBe(200);
+    expect((await call(db, '/api/curate/todos/t-1/undo', OWNER, { method: 'POST' })).status).toBe(404);
+    expect((await call(db, '/api/curate/todos/t-1/undo', OTHER, { method: 'POST' })).status).not.toBe(200);
+    const reopened = await (await call(db, '/api/curate/todos', OWNER)).json() as any;
+    expect(reopened.todos.map((t: any) => t.text)).toEqual(['Ask Wang for the 2018', 'Weigh the Bulang cake']);
   });
 
   it('lists the orders on their way', async () => {
