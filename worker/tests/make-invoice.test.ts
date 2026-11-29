@@ -67,15 +67,15 @@ describe('make_invoice', () => {
     expect(preview.confirmation_token, JSON.stringify(preview)).toBeTruthy();
     const p = preview.preview;
     expect(p.customer).toEqual({ new_customer: 'Max', whatsapp: null, email: null });
-    // 400 Yuan/kg leaf x3 plus 85 Yuan/kg freight, at 6.675: 1.285 Yuan/g = $0.1925, the shelf keeps cents per gram.
-    expect(p.lines[0]).toMatchObject({ item: 'Shuixian Dancong', unit_price_usd: 0.19, line_total_usd: 19, stock: '0 → 4900' });
+    // 400 Yuan/kg leaf x3 plus 85 Yuan/kg freight, at 6.675: 1.285 Yuan/g = $0.1925, rounded up to $0.20 a gram.
+    expect(p.lines[0]).toMatchObject({ item: 'Shuixian Dancong', unit_price_usd: 0.2, line_total_usd: 20, stock: '0 → 4900' });
     expect(p.lines[0].price_from).toMatch(/Curate quote/);
     expect(p.lines[0].first).toMatch(/accept the arrival of 5000 g/);
-    // 1200 Yuan / 2000 g: 0.6 x3 + 0.085 = 1.885 Yuan/g = $0.28.
-    expect(p.lines[1]).toMatchObject({ item: 'Y562', unit_price_usd: 0.28, line_total_usd: 28, stock: 'left alone at 1560', price_from: 'shelf price' });
+    // 1200 Yuan / 2000 g: 0.6 x3 + 0.085 = 1.885 Yuan/g = $0.2824, rounded up to $0.29.
+    expect(p.lines[1]).toMatchObject({ item: 'Y562', unit_price_usd: 0.29, line_total_usd: 29, stock: 'left alone at 1560', price_from: 'shelf price' });
     expect(p.lines[2]).toMatchObject({ item: 'White Porcelain Cup', line_total_usd: 72, record: 'no stock record' });
     expect(p.lines[3]).toMatchObject({ item: 'Heart Sutra Teapot', line_total_usd: 200 });
-    expect(p.total_usd).toBe(319);
+    expect(p.total_usd).toBe(321);
     expect(p.pay_link_offers).toEqual(['Wise tag']);
     expect(p.steps).toEqual(['create_customer', 'curate_approve_arrival', 'set_archive_status', 'draft_invoice']);
     expect(db.sqlite.prepare('SELECT count(*) n FROM invoices').get()).toMatchObject({ n: 0 });
@@ -88,7 +88,7 @@ describe('make_invoice', () => {
     const preview = await rpc('make_invoice', request);
     const done = await rpc('make_invoice', { ...request, confirm: preview.confirmation_token });
     expect(done.committed, JSON.stringify(done)).toBe(true);
-    expect(done.total_usd).toBe(319);
+    expect(done.total_usd).toBe(321);
     expect(done.pay_url, JSON.stringify(done)).toMatch(/^https:\/\/shop\.test\//);
     const invoice: any = db.sqlite.prepare('SELECT * FROM invoices WHERE id = ?').get(done.invoice_id);
     expect(invoice).toMatchObject({ customer_name: 'Max', status: 'Draft', payment_status: 'unpaid', inventory_deducted: 0 });
@@ -97,8 +97,8 @@ describe('make_invoice', () => {
     const items = db.sqlite.prepare('SELECT product_id, custom_name, quantity, price_at_sale, quantity_unit FROM invoice_line_items WHERE invoice_id = ? ORDER BY price_at_sale').all(done.invoice_id);
     const shuixian: any = db.sqlite.prepare("SELECT * FROM products WHERE source_compass_entry_id = 'shuixian'").get();
     expect(items).toEqual([
-      { product_id: shuixian.id, custom_name: null, quantity: 100, price_at_sale: 0.19, quantity_unit: 'g' },
-      { product_id: 'y562', custom_name: null, quantity: 100, price_at_sale: 0.28, quantity_unit: 'g' },
+      { product_id: shuixian.id, custom_name: null, quantity: 100, price_at_sale: 0.2, quantity_unit: 'g' },
+      { product_id: 'y562', custom_name: null, quantity: 100, price_at_sale: 0.29, quantity_unit: 'g' },
       { product_id: null, custom_name: 'White Porcelain Cup', quantity: 6, price_at_sale: 12, quantity_unit: 'unit' },
       { product_id: null, custom_name: 'Heart Sutra Teapot', quantity: 1, price_at_sale: 200, quantity_unit: 'unit' },
     ]);
@@ -173,6 +173,6 @@ describe('make_invoice', () => {
     expect(done.committed, JSON.stringify(done)).toBe(true);
     expect(db.sqlite.prepare("SELECT stock_grams, status, is_public FROM products WHERE source_compass_entry_id = 'shuixian'").get())
       .toMatchObject({ stock_grams: 0, status: 'Active', is_public: 0 });
-    expect(done.total_usd).toBe(9.5);
+    expect(done.total_usd).toBe(10);
   });
 });
