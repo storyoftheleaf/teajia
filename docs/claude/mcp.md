@@ -48,7 +48,7 @@ A held write scope implicitly grants its read scope, so pre-`sales:read` tokens 
 Adrian, 2026-11-29: the invoice he made for Max by hand (TJB-00008) should be one sentence to any agent connected to the shop (Grok, Duet, Hermes, Claude). `make_invoice` takes the customer and the lines as the seller said them (`tea` as a name or code, `grams` or `pieces`, an optional `unit_price_usd`, `from_stock: false` for something that left from outside counted stock, `name` for a piece in no record at all) and:
 
 1. finds each tea in the shop (`search_tea`), else in Curate (`curate_find`), else asks;
-2. prices it by the shop rule unless a price is given: the shelf price (`shelfPricesFor`), else the Curate quote fed through the same `addPricingFields` (leaf x3, freight at cost, today's rate, cents per gram);
+2. prices it by the shop rule unless a price is given: the shelf price (`shelfPricesFor`), else the Curate quote fed through the same `addPricingFields` (leaf x3, freight at cost, today's rate, rounded up to the cent);
 3. finds the customer by exact name (`find_customer`), asks when only near matches exist, else plans `create_customer`;
 4. when stock is short and an arrival is pending, plans `curate_approve_arrival`; a Curate tea with no product and nothing coming plans `curate_promote_tea`; a product that is not Active plans `set_archive_status` (it stays private);
 5. shows all of it in one preview with the steps, the stock before and after, and which pay methods the seller's link offers.
