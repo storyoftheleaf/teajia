@@ -5,6 +5,143 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "northern-vietnam-highlands:where-it-is",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "where-it-is",
+    "label": "Where the northern highlands are",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
+    },
+    "terms": [
+      {
+        "original": "山雪茶",
+        "pinyin": "shānxuě chá",
+        "gloss": "Shan Tuyet (snow mountain) tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Which northern Vietnam provinces and districts the old-tree tea comes from and the rough height of the gardens; not a statement about any one garden",
+    "text": "The northern Vietnam highlands are the mountain provinces along and near the border with China, where old Shan Tuyet tea trees grow. Ha Giang and Lao Cai are the two most often named for this tea, and Yen Bai and Son La are usually listed with them. Within Ha Giang the trade names Hoang Su Phi and Vi Xuyen, within Lao Cai the Bac Ha area, and Suoi Giang is the best known grove on the Yen Bai side. Gardens sit high, mostly above about 1,000 metres, and the range is cool and misty.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Which northern Vietnam provinces and districts the old-tree tea comes from and the rough height of the gardens; not a statement about any one garden",
+        "text": "The northern Vietnam highlands are the mountain provinces along and near the border with China, where old Shan Tuyet tea trees grow. Ha Giang and Lao Cai are the two most often named for this tea, and Yen Bai and Son La are usually listed with them. Within Ha Giang the trade names Hoang Su Phi and Vi Xuyen, within Lao Cai the Bac Ha area, and Suoi Giang is the best known grove on the Yen Bai side. Gardens sit high, mostly above about 1,000 metres, and the range is cool and misty.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:ageing",
+    "pageId": "oolong",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage good oolong is roasted again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage good oolong is roasted again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:brewing",
+    "pageId": "oolong",
+    "sectionKey": "brewing",
+    "label": "Brewing oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is most often brewed gongfu style, in a small gaiwan or clay pot with plenty of leaf and short steeps, and it stands many rounds. A common start is about 4 to 6 grams to 100 ml, with a first steep of roughly 5 to 15 seconds and 5 to 10 seconds more each round. Light, green-style oolong takes water a little off the boil, about 90 to 95°C; heavily oxidised, roasted and aged oolong takes water at a full boil. Many people pour a quick first rinse to wake tightly rolled leaf. In a larger pot, use less leaf and steep for a few minutes.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:common-impressions",
+    "pageId": "oolong",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "oolong:definition",
     "pageId": "oolong",
     "sectionKey": "definition",
@@ -837,124 +974,5 @@ export const PART: readonly DraftClaim[] = [
       }
     ],
     "pageVisibility": "public"
-  },
-  {
-    "claimId": "qimen:where-it-is",
-    "pageId": "qimen",
-    "sectionKey": "where-it-is",
-    "label": "Where Qimen is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门",
-        "pinyin": "Qímén",
-        "gloss": "Qimen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Qimen County is, in Anhui near Huangshan and the Jiangxi border",
-    "text": "Qimen is a county in the south of Anhui Province, in the hills near the Huangshan mountains and close to the border with Jiangxi. It belongs to Huangshan City. Tea is grown in other parts of the same hill country, but the name Qimen on a tea record points to the county itself.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where Qimen County is, in Anhui near Huangshan and the Jiangxi border",
-        "text": "Qimen is a county in the south of Anhui Province, in the hills near the Huangshan mountains and close to the border with Jiangxi. It belongs to Huangshan City. Tea is grown in other parts of the same hill country, but the name Qimen on a tea record points to the county itself.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "red-seal:definition",
-    "pageId": "red-seal",
-    "sectionKey": "definition",
-    "label": "What Red Seal means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "red-seal"
-    },
-    "terms": [
-      {
-        "original": "紅印",
-        "pinyin": "hóngyìn",
-        "gloss": "red seal, red mark"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "Red Seal is a name from the early state era of raw pu’er, tied to the cakes the state tea company sold in the 1950s under its Zhong Cha mark. It is better read as a famous old label than as a grade of leaf. Cakes from that period are now rare, and the name carries a great deal of weight with collectors.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Red Seal is a name from the early state era of raw pu’er, tied to the cakes the state tea company sold in the 1950s under its Zhong Cha mark. It is better read as a famous old label than as a grade of leaf. Cakes from that period are now rare, and the name carries a great deal of weight with collectors.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "red-seal:name-today",
-    "pageId": "red-seal",
-    "sectionKey": "name-today",
-    "label": "Most Red Seal today is not the original",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "red-seal"
-    },
-    "terms": [
-      {
-        "original": "紅印",
-        "pinyin": "hóngyìn",
-        "gloss": "red seal, red mark"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "The name outlived the cakes it first described. Zhong Cha wrappers and layouts were reused for decades, and the company licensed its brand to other makers in the late 1990s and early 2000s, a period when counterfeit and poor Zhong Cha tea was widely reported. Cakes called Red Seal or Red Mark are still made and sold today, including new pressings from modern factories. These are tea sold under the old name. They are not the 1950s cakes, and the name alone does not tell you their age, leaf or maker.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "The name outlived the cakes it first described. Zhong Cha wrappers and layouts were reused for decades, and the company licensed its brand to other makers in the late 1990s and early 2000s, a period when counterfeit and poor Zhong Cha tea was widely reported. Cakes called Red Seal or Red Mark are still made and sold today, including new pressings from modern factories. These are tea sold under the old name. They are not the 1950s cakes, and the name alone does not tell you their age, leaf or maker.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "red-seal:original-era",
-    "pageId": "red-seal",
-    "sectionKey": "original-era",
-    "label": "Where the name comes from",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "red-seal"
-    },
-    "terms": [
-      {
-        "original": "紅印",
-        "pinyin": "hóngyìn",
-        "gloss": "red seal, red mark"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "The original Red Seal cakes belong to what the trade often calls the masterpiece era, the 1950s and 1960s, when pu’er was made in state factories and sold by the China National Tea Corporation. The company’s Zhong Cha trademark was registered in 1951, and its wrappers carried the ring of red characters that gives the mark its look. Red Seal sits beside Blue Seal and Yellow Seal as one of the colour-named cakes of that time. Which factory made which cake, and the exact years, are argued over even among specialists, so this page does not name them.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "The original Red Seal cakes belong to what the trade often calls the masterpiece era, the 1950s and 1960s, when pu’er was made in state factories and sold by the China National Tea Corporation. The company’s Zhong Cha trademark was registered in 1951, and its wrappers carried the ring of red characters that gives the mark its look. Red Seal sits beside Blue Seal and Yellow Seal as one of the colour-named cakes of that time. Which factory made which cake, and the exact years, are argued over even among specialists, so this page does not name them.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
   }
 ];

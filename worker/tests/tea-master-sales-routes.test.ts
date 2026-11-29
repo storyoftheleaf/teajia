@@ -154,6 +154,17 @@ describe('Tea Master sales grants and eligibility', () => {
     ]);
   });
 
+  it('gives each eligible tea its code and vendor, so an invoice can add it as V1T2', async () => {
+    const db = database(); seed(db); await createGrant(db);
+    db.sqlite.prepare(`INSERT INTO tea_compass_entries (id,account_id,user_id,name,vendor_id,vendor_name,vendor_tea_number)
+      VALUES ('entry-a','account-a','owner','Iron Arhat','vendor-a','Rock Garden',2)`).run();
+    db.sqlite.prepare(`INSERT INTO curate_vendor_short_codes (account_id,vendor_id,code) VALUES ('account-a','vendor-a','V1')`).run();
+    db.sqlite.prepare(`UPDATE products SET source_compass_entry_id='entry-a' WHERE id='person-tea'`).run();
+    const rows = await (await call(db, '/api/sales/eligible-products', { userId: 'seller' })).json() as any[];
+    expect(rows.find(row => row.product_id === 'person-tea')).toMatchObject({ short_code: 'V1T2', vendor_name: 'Rock Garden' });
+    expect(rows.find(row => row.product_id === 'location-tea')).toMatchObject({ short_code: null, vendor_name: null });
+  });
+
   it('returns only operational labels for products the actor may sell', async () => {
     const db = database(); seed(db); await createGrant(db);
     db.sqlite.prepare(`INSERT INTO products

@@ -20,6 +20,7 @@ import { isNamedPourer, tablePourRoutes } from './tablePour';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
 import { boughtLineChestState, boughtLineQuantityUnit, keepBoughtLine, type BoughtOrder } from './chestKeep';
 import { firstTableOpen } from '../../src/lib/firstTable';
+import { teaShortCode } from '../../src/lib/shortCodes';
 import { createHostArticleHandlers, isHostArticleId } from './hostArticleOffers';
 import { favouritesRoutes } from './favourites';
 import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentStatements } from './emailConsent';
@@ -131,7 +132,7 @@ import { CURATOR_FALLBACK_MARKUP } from './markup'; import { mentionNeedles } fr
 import { costNeedsCurrency, createMissingCost, currencyStated, stampCostCurrencySource, canonicalizeCostCurrency, COST_CURRENCY_REQUIRED, COST_REQUIRED_ON_CREATE } from './costCurrency';
 import { nameProductColumns } from './productDefaults';
 import { validateCurateContextPair } from './curateContextValidation';
-import { addTodo, markTodoDone, markTodoOpen, openTodos, pickSuggestions, waitingSuggestions } from './mcpTools/curateIntake';
+import { addTodo, markTodoDone, markTodoOpen, openTodos, pickSuggestions, TEA_VENDOR_CODE, waitingSuggestions } from './mcpTools/curateIntake';
 import { decryptSecret, encryptSecret } from './secretSeal';
 import { fileSaid } from './curateSaidFiling';
 import { driveConsentUrl, driveSeal, driveStatus, forgetDrive, saveDriveConsent, savePhotosToDrive, savePhotosToDriveQuietly } from './curateDrive';
@@ -4518,8 +4519,11 @@ const handleGetEligibleSalesProducts: Handler = async (request, env) => {
         p.owner_user_id AS owner_id,u.name AS owner_name,CASE WHEN p.type='Teaware' THEN COALESCE(p.quantity_units,0) ELSE p.stock_grams END AS physical_quantity,CASE WHEN p.type='Teaware' THEN 'unit' ELSE 'g' END AS quantity_unit,
         COALESCE((SELECT SUM(h.held_grams) FROM stock_holds h WHERE h.account_id=p.account_id AND h.product_id=p.id
           AND (h.expires_at IS NULL OR julianday(h.expires_at) > julianday('now'))),0) AS held_quantity,
-        sg.id AS grant_id,sg.price_floor
+        sg.id AS grant_id,sg.price_floor,
+        tea_compass_entries.vendor_tea_number,tea_compass_entries.category AS tea_category,
+        tea_compass_entries.vendor_name,${TEA_VENDOR_CODE} AS vendor_code
        FROM products p LEFT JOIN users u ON u.id=p.owner_user_id
+       LEFT JOIN tea_compass_entries ON tea_compass_entries.id=p.source_compass_entry_id AND tea_compass_entries.account_id=p.account_id
        LEFT JOIN sales_grants sg ON sg.id=(
          SELECT winner.id FROM sales_grants winner
          WHERE winner.account_id=p.account_id AND winner.product_id=p.id AND winner.seller_user_id=?
@@ -4545,6 +4549,9 @@ const handleGetEligibleSalesProducts: Handler = async (request, env) => {
         quantity_unit:row.quantity_unit,physical_quantity: physical, held_quantity: held, available_quantity: physical - held,
         price_floor: row.price_floor == null ? null : Number(row.price_floor),
         grant_id: row.grant_id ?? null, permission_reason: permission.reason,
+        // "V1T2", so the invoice can add a tea by its code (Adrian, 2026-11-29).
+        short_code: teaShortCode(row.vendor_code, row.vendor_tea_number == null ? null : Number(row.vendor_tea_number), row.tea_category),
+        vendor_name: row.vendor_name ?? null,
       }];
     });
     return json(eligible);

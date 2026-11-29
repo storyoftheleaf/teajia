@@ -26,6 +26,32 @@ export function approvalRefusals(file, claims) {
   return refusals;
 }
 
+/**
+ * Brewing on an entry is kit text, never written by the composer: the
+ * pressed-tea section (when the entry uses one) and then the kit's brewing,
+ * as composeInputs joins them. When a kit's brewing is corrected, this puts
+ * the approved text and its revision back on the entry, so the entry stays
+ * live without a new model run. Returns the updated file, or null when the
+ * entry's brewing already matches.
+ */
+export function refreshedKitBrewing(file, claims) {
+  const byId = new Map(claims.map(claim => [claim.claimId, claim]));
+  const uses = file.claimUses ?? [];
+  const brewingUse = uses.find(use => use.claimId.endsWith(':brewing'));
+  if (!brewingUse || !file.entry?.brewing) return null;
+  const pressedUse = uses.find(use => use.claimId.endsWith(':brewing-pressed'));
+  const kit = [pressedUse, brewingUse].filter(Boolean).map(use => byId.get(use.claimId));
+  if (kit.some(claim => !claim)) return null;
+  const text = kit.map(claim => claim.text).join(' ');
+  const revs = new Map(kit.map(claim => [claim.claimId, claim.rev]));
+  if (text === file.entry.brewing.text && kit.every(claim => uses.find(use => use.claimId === claim.claimId).rev === claim.rev)) return null;
+  return {
+    ...file,
+    entry: { ...file.entry, brewing: { ...file.entry.brewing, text } },
+    claimUses: uses.map(use => (revs.has(use.claimId) ? { ...use, rev: revs.get(use.claimId) } : use)),
+  };
+}
+
 /** Entries marked approved whose claims still hold. Anything else stays off the shop. */
 export async function approvedEntries(directory, claims) {
   const entries = {};

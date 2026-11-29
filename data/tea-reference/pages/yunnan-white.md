@@ -35,7 +35,7 @@ Yunnan white is pressed and kept like Fujian white, and some keep it for years, 
 
 ## Brewing Yunnan white {#brewing}
 
-Yunnan white is brewed gently, as a white tea is, in a gaiwan or small pot, and it gives many infusions; the leaf holds up well.
+Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens.
 
 ## What people often notice {#common-impressions}
 

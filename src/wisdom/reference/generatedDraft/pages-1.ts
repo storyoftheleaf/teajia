@@ -650,11 +650,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
-        "key": "brewing-simmer",
-        "label": "Simmering older dark tea",
-        "sourceIds": []
-      },
-      {
         "key": "brewing-pressed",
         "label": "Breaking a pressed dark tea",
         "sourceIds": []

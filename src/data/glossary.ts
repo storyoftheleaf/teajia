@@ -95,14 +95,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     exampleUsage: 'Green tea brewed grandpa style is perfect for the office.',
   },
   {
-    id: 'western-brewing',
-    term: 'Western Brewing',
-    category: 'ceremony',
-    definition: 'A brewing style using larger vessels, lower leaf-to-water ratios, and longer steeping times. Common in European and American tea traditions.',
-    relatedTerms: ['gongfu'],
-    exampleUsage: 'Western brewing works well for robust black teas.',
-  },
-  {
     id: 'cold-brew',
     term: 'Cold Brew',
     category: 'ceremony',

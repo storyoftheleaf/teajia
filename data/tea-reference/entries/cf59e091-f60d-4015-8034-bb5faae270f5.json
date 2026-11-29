@@ -29,7 +29,7 @@
     ],
     "brewing": {
       "layer": "brewing",
-      "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket's bamboo leaf is often brewed with it. Aged tea can also be simmered in a larger pot, about 1 gram to 200 to 300 ml, for a few minutes or longer."
+      "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket’s bamboo leaf is often brewed with it. An aged Liu An takes a full boil and a pot that holds the heat, because old, dense leaf opens slowly. If a cup runs heavy, pour sooner."
     },
     "notice": {
       "layer": "notice",
@@ -68,7 +68,7 @@
     },
     {
       "claimId": "liu-an:brewing",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "liu-an:notice-aged",

@@ -27,7 +27,7 @@ The figure most often given for calling a tea GABA tea is at least 150 mg of GAB
 
 ## Brewing GABA oolong {#brewing}
 
-In a cup or pot, steep it for about two to five minutes. It is forgiving of small changes in water temperature and steeping time. It can also be cold-brewed, steeped for some hours in the fridge.
+Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer.
 
 ## What people often notice {#common-impressions}
 
