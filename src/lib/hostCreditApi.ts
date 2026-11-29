@@ -2,7 +2,7 @@
 // (worker/src/hostCreditLedger.ts). Every figure here was worked out by the
 // worker from stored rows; the site only shows it. With HOST_CREDIT_OPEN off
 // the worker answers 404 and these are never called.
-import { API_URL, authedFetch } from './api';
+import { API_URL, authedFetch, type ApiRequestInit } from './api';
 
 export type CreditLineStatus = 'pending' | 'earned' | 'reversed' | 'void';
 
@@ -133,7 +133,7 @@ export interface ShopTeaCredit {
 }
 
 /** The held request the worker wrote when the host asked to use credit. */
-export interface TeaCreditUse { id: string; amount: number; currency: string }
+export interface TeaCreditUse { id: string; amount: number; currency: string; status: OwnSpendRequest['status'] }
 
 export const hostCreditApi = {
   mine: (storeSlug?: string): Promise<MyTeaCredit> =>
@@ -143,9 +143,9 @@ export const hostCreditApi = {
    * Asks to use credit on an order. Pass one requestKey per press and reuse it
    * on a retry: the worker answers a repeat with the original request.
    */
-  useOnOrder: (invoiceId: string, requestKey?: string): Promise<{ success: true; request: TeaCreditUse }> =>
+  useOnOrder: (invoiceId: string, requestKey?: string, expectedAuth?: ApiRequestInit['expectedAuth']): Promise<{ success: true; request: TeaCreditUse }> =>
     authedFetch(`${API_URL}/api/me/tea-credit/orders/${encodeURIComponent(invoiceId)}/use`, {
-      method: 'POST', ...(requestKey ? { headers: { 'Idempotency-Key': requestKey } } : {}),
+      method: 'POST', expectedAuth, ...(requestKey ? { headers: { 'Idempotency-Key': requestKey } } : {}),
     }),
   shop: (): Promise<ShopTeaCredit> => authedFetch(`${API_URL}/api/host-credit`),
   approveSpend: (id: string, confirmOverCeiling = false): Promise<{ ok: true; status: 'approved' }> =>
