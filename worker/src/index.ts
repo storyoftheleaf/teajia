@@ -17969,12 +17969,13 @@ const handleGetHosting: Handler = async (request, env) => {
     hostStanding(env.DB, ctx.userId),
     personalInventoryAccount(env.DB, ctx.userId),
   ]);
-  // doors: what this person may give a table, or null when they may not host yet.
-  // stopped is told to the person themself only, and only when true.
-  return json({
-    approved: standing.approved, account_id: account?.id ?? null,
-    doors: hostDoorsFor(standing, fewHostsAnyoneHosts(env)),
+  // Former hosts keep access to their own record after losing their doors.
+  const doors = hostDoorsFor(standing, fewHostsAnyoneHosts(env));
+  const recordOnly = !doors && await hostsAnyTable(env.DB, ctx.userId);
+  return hostTableJson({
+    approved: standing.approved, account_id: account?.id ?? null, doors,
     ...(standing.stopped ? { stopped: true } : {}),
+    ...(recordOnly ? { record_only: true } : {}),
   });
 };
 

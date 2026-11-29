@@ -6,8 +6,10 @@ import {
   type MemberSit, type MemberSitScope, type SitTea,
 } from '../../lib/memberPrivateSits';
 import { Button } from '../shared/Button';
-import { HOST_TABLE_PATH, hostedTablesOpen, useMayHost } from '../../hooks/useMayHost';
+import { HOST_TABLE_PATH, hostedTablesOpen, useHostingStatus, useMayHost } from '../../hooks/useMayHost';
 import { api, type HostedTableSummary } from '../../lib/api';
+import { fewHostsOpen } from '../../lib/fewHosts';
+import { HostRecordDownload } from '../host/HostRecordDownload';
 
 // Launch 3, slice J3 (todo/plans/guests-and-tea-masters-launch-3-run.md, hard
 // question 1). While anyone may host (both switches open), the door that made
@@ -101,6 +103,7 @@ function SitsArchive({ scope }: { scope: MemberSitScope }) {
     gcTime: 0,
   });
   const tablesOpen = hostedTablesOpen();
+  const { hosting } = useHostingStatus(fewHostsOpen());
   // The person's own hosted tables. Someone who has never hosted answers 404
   // here, which is read as none, never as a failure.
   const tables = useQuery({
@@ -116,6 +119,7 @@ function SitsArchive({ scope }: { scope: MemberSitScope }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="member-sits-title" className="h2">{tablesOpen ? 'Sits and tables' : 'Private sits'}</h2>
         {tablesOpen ? <HostTableDoor /> : <StartSit scope={scope} />}
+        {hosting?.record_only && <HostRecordDownload />}
       </div>
       {archive.isError && (
         <Button type="button" variant="quiet" size="sm" disabled={archive.isFetching} onClick={() => void archive.refetch()}>

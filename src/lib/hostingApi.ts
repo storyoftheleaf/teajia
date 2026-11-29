@@ -13,7 +13,14 @@ export type HostedTableDoor = 'request' | 'link' | 'open';
  * doors: what this person may give a table, or null when they may not host yet.
  * stopped (Launch 3): present and true only when Teajia paused their hosting; told to them alone.
  */
-export interface HostingStatus { approved: boolean; account_id: string | null; doors: HostedTableDoor[] | null; stopped?: boolean }
+export interface HostingStatus {
+  approved: boolean;
+  account_id: string | null;
+  doors: HostedTableDoor[] | null;
+  stopped?: boolean;
+  /** The current member owns a record even though they have no hosting doors. */
+  record_only?: true;
+}
 export interface HostedTableInput {
   /** YYYY-MM-DD */
   date: string;

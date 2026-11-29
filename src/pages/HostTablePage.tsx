@@ -13,6 +13,7 @@ import { YourTablePlaceSection } from '../components/host/YourTablePlace';
 import { HostCirclesSection } from '../components/host/HostCircles';
 import { circlesOpen } from '../lib/circles';
 import { HostAssistantSection } from '../components/host/HostAssistant';
+import { HostRecordDownload } from '../components/host/HostRecordDownload';
 import { hostTokensOpen } from '../lib/hostTokens';
 import { TABLE_AREA_HINT } from '../components/host/hostTableParts';
 import { tableFormDefaults } from '../lib/tableDefaults';
@@ -75,7 +76,6 @@ function HostingAccess() {
         {yourTablePlaceOpen() && <YourTablePlaceSection />}
         {circlesOpen() && <HostCirclesSection />}
         {hostTokensOpen() && <HostAssistantSection />}
-        <YourRecord />
       </>
     );
   }
@@ -83,41 +83,13 @@ function HostingAccess() {
   return (
     <main className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav">
       {content}
+      {view.state === 'ready' && isSessionReady && (Boolean(view.data.doors?.length) || view.data.record_only) && (
+        <section className="mt-8 space-y-2 border-t border-tea-border pt-4" data-testid="host-record">
+          <p className={textClass}>Free to host, and your record is yours.</p>
+          <HostRecordDownload key={user?.email} />
+        </section>
+      )}
     </main>
-  );
-}
-
-/**
- * The host's record, theirs to take away (slice H11). Adrian's words,
- * 2026-11-26, said once on the host's own page. One JSON file, never a zip.
- */
-function YourRecord() {
-  const download = useMutation({
-    mutationFn: api.hosting.record,
-    retry: false,
-    onSuccess: record => {
-      const blob = new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' });
-      const href = URL.createObjectURL(blob);
-      const anchor = document.createElement('a');
-      anchor.href = href;
-      anchor.download = `teajia-record-${record.made_at.slice(0, 10)}.json`;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      window.setTimeout(() => URL.revokeObjectURL(href), 1000);
-    },
-  });
-  return (
-    <section className="mt-8 space-y-2 border-t border-tea-border pt-4" data-testid="host-record">
-      <p className={textClass}>Free to host, and your record is yours.</p>
-      <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="secondary" className="tap-target" disabled={download.isPending}
-          onClick={() => download.mutate()}>
-          {download.isPending ? 'Preparing your record…' : 'Download my record'}
-        </Button>
-      </div>
-      {download.isError && <p className={textClass} role="alert">Could not prepare your record. Try again in a moment.</p>}
-    </section>
   );
 }
 

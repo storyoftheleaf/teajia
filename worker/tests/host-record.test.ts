@@ -148,6 +148,26 @@ describe('GET /api/me/record', () => {
     expect(response.status).toBe(200);
     expect(((await response.json()) as any).tables).toHaveLength(1);
   });
+  it('advertises the export to hosts without doors, but never to someone with no hosting record', async () => {
+    for (const action of [
+      { actor: ana, route: 'host-approval', body: { approved: false } },
+      { actor: bo, route: 'hosting-stopped', body: { stopped: true } },
+    ]) {
+      const change = await call(`/api/platform/users/${action.actor.userId}/${action.route}`, {
+        actor: adrian, method: 'PUT', body: action.body,
+      });
+      expect(change.status).toBe(200);
+      const hosting = await call('/api/me/hosting', { actor: action.actor });
+      expect(hosting.headers.get('Cache-Control')).toBe('private, no-store');
+      expect(await hosting.json()).toMatchObject({ doors: null, record_only: true });
+      expect((await call('/api/me/record', { actor: action.actor })).status).toBe(200);
+    }
+
+    const hosting = await call('/api/me/hosting', { actor: cy });
+    expect(await hosting.json()).not.toHaveProperty('record_only');
+    expect((await call('/api/me/record', { actor: cy })).status).toBe(404);
+  });
+
 });
 
 describe('approving a host in Settings', () => {
