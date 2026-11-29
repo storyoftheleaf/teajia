@@ -8,6 +8,17 @@
     <string>Take photos while testing Teajia's supplier capture.</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>Record voice notes while testing Teajia's supplier capture.</string>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
     <key>TeajiaPreviewHost</key>
     <string>$(TEAJIA_PREVIEW_HOST)</string>
     <key>TeajiaPreviewPort</key>
