@@ -8,9 +8,7 @@ import { SkeletonLoader } from './shared/SkeletonLoader';
 import { sanitizeHTML } from '../utils/sanitize';
 import { useTheme } from '../context/ThemeContext';
 import { usePhotoEditor } from './shared/usePhotoEditor';
-import { VideoEmbed, videoPlayerRegistry } from './shared/VideoEmbed';
-
-export { videoPlayerRegistry };
+import { VideoEmbed } from './shared/VideoEmbed';
 
 export interface PageData {
   variant: LayoutVariant;
