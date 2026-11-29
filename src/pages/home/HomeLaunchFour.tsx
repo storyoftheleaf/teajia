@@ -53,9 +53,9 @@ const DOOR_PICTURE: Record<string, { src: string; position: string; zoom?: numbe
  * words and a small picture. One column on a phone, two from lg. The number
  * is drawn by a counter, so a door's text stays its word and its words.
  */
-export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = '' }) => (
+export const HomeFourDoors: React.FC<{ className?: string; doors?: ReturnType<typeof homeDoorsLaunchFour> }> = ({ className = '', doors }) => (
   <nav aria-label="Homepage destinations" data-testid="home-four-doors" className={`grid grid-cols-1 lg:grid-cols-2 lg:gap-x-14 [counter-reset:door] ${className}`}>
-    {homeDoorsLaunchFour().map(door => {
+    {(doors ?? homeDoorsLaunchFour()).map(door => {
       const picture = DOOR_PICTURE[door.accent];
       return (
         <Link

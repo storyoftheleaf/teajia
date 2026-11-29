@@ -1,0 +1,51 @@
+# UX upgrade: home page and the four doors
+
+## Where we are
+
+Preview built on branch `claude/project-thread-fyriry` (draft PR "UX preview: home and doors (do not merge)"), at `/ux-preview/home` on that branch's Pages preview. Waiting on Adrian's pick. The look of whatever he picks goes to the thread "Redesign the home page" for Fable, which owns the home look and the Create page content.
+
+## The area
+
+- **For:** the first page a person sees; it says what Teajia is and sends each person to the one place they came for.
+- **Who:** a buyer back from a WhatsApp invoice, a guest after a table, Adrian on his phone, another seller with a space.
+- **Main jobs:** buy a tea again; find a table to come to; understand Teajia and Adrian; reach tea house design; find one tea.
+- **Today:** the four doors are Discover `/read`, Source `/shop`, Deepen `tableDoor()` and Create `housesDoor()` (`src/components/navSections.ts`, `src/pages/home/homeDoors.ts`).
+
+## What the testers found (2026-11-29, live site at 390 px)
+
+**Buyer from WhatsApp**
+- Buy again fails: they don't know the tea's name, the shop has no visible search box, "Bought" marks need an account and a tapped Save. A buyer who just paid has nothing on file.
+- Who Adrian is: about 4,100 px of scrolling to "about"; the headline and doors never name him. /about says "139 teas" while the shop shows 38.
+- Their invoice: /account signed out never mentions orders; the site could match the invoice email instead of asking for Save.
+- Menu open does not change the address; Back leaves the site.
+- Agent: `list_my_orders` shows only saved invoices; no buyer-side reorder tool.
+
+**Guest after a table**
+- Deepen lands on an empty Tea Table, "Come to a table" on "No upcoming sessions", no way on but a six-digit code.
+- `/events` Upcoming/Past tabs are `useState` (EventsPage.tsx:185), not in the address.
+- Recaps reachable only from a host's link or Your Table.
+- /start says "Six ways in" and lists seven; none is "I came to a table". Its "Hosts & Professionals" goes to /admin sign-in. Its tiles are buttons, not links.
+- Three lists of places: /tea-houses/visit, /spaces, /find-a-table. /spaces' WhatsApp button has no number.
+- Agent: no public tool to see sessions, reserve a seat or find a space to visit.
+
+**Adrian and another seller**
+- Every Create link (door, "Tea house design" plate, "Work with us") lands on /tea-houses: three "(placeholder)" boxes, no way to the design offer (/advise). Home's footer has no Advise link.
+- Only the opener photo edits in place; the featured tea is fixed in Curate/the shop.
+- Manage from home: a hidden long press, or two taps through the account panel.
+- /host is a 404; the real address is /account/host.
+- A seller's store has no door from home and appears in only one of the two space lists.
+- Agent: no tool hands out a public page link; `add_my_tea_space` adds a space but nothing puts it on Create.
+
+**From the journey pass (coordinator, 2026-11-29):** a guest's table page shows the recap only once the table is closed; one sit has three after-pages that open teas differently; saving from a collection and from an invoice go to two different sign-ups. These belong to the Tea table and invoice areas.
+
+## The three upgrades
+
+1. **Every door opens onto something real** (quick win, the site decides). A door whose page is empty or still placeholders leads to the next real page in its own section and moves back by itself once that page has something: Deepen goes Tea Table, else sessions, else Lessons; Create goes Tea Houses once a house is written, else the design page (/advise). "Work with us" follows Create. Why: every tester's Create tap landed on placeholders; Deepen landed on empty. Agent sentence: none needed, it follows the data. Changes where doors lead, so it needs Adrian's yes (nav rule); the bar words follow the same functions.
+2. **Find any tea, story or place by typing, from home** (simpler). A field under the doors opens the site's own search (`GlobalSearch`), open state in the address so Back closes it. Why: a buyer and a guest both had to scroll 38 rows to find the tea they drank. Agent sentence: "find the oolong I had" is `search_tea` today.
+3. **Come back to your own teas** (bold). Someone signed in whose email is on an invoice sees, at the top of home, last time's teas with weights and prices, "Same again" (one tap fills the order, the next opens WhatsApp), and their next seat. Matched by email, no Save needed. Why: buy again failed for the buyer, and the only reorder path today is a WhatsApp message the site never sees. Agent sentence: "send me the same as last time" needs a new buyer tool (reorder from my last invoice) and the worker needs invoices matched by email.
+
+Adrian's pick: (waiting)
+
+## The preview
+
+Route `/ux-preview/home?v=now|1|2|3`, files in `src/pages/preview/uxHome/` (fake teas, every `/api/` call stubbed, writes refused). Link and PR: see the thread.
