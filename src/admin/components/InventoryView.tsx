@@ -24,11 +24,10 @@ import { useSearchParams, useNavigate, useLocation, Link, Navigate } from 'react
 import {
   Loader2, FileSpreadsheet, Plus, Download,
   AlertTriangle, Archive, ArrowUpDown, ArrowUp, ArrowDown, Layers, MoreHorizontal, Check, X as XIcon, Star, Sparkles, RefreshCw, ChevronDown, ChevronRight, Search, Leaf, Image as ImageIcon, History, SlidersHorizontal,
-  Pencil, BookOpen, ChevronsUp, ChevronsDown, Trash2, ChevronLeft,
+  Pencil, BookOpen, ChevronsUp, ChevronsDown, Trash2,
 } from 'lucide-react';
-import { useAdminBack } from '../hooks/useAdminBack';
+import { AdminHistoryArrows } from './AdminHistoryBar';
 import { SourceSuggestions } from './inventory/stock/SourceSuggestions';
-import { historyIndex } from './adminHistory';
 import { motion, AnimatePresence } from 'framer-motion';
 import Papa from 'papaparse';
 import { api } from '../../lib/api';
@@ -222,7 +221,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // cultivar" arrives here as sixty rows instead of sixty chips in a panel.
   const wisdomFilter = searchParams.get(INVENTORY_WISDOM_PARAM) || '';
   const navigate = useNavigate();
-  const goBack = useAdminBack();
   const compassEntries = useTeaCompassStore((s) => s.entries);
   const startNewCapture = useTeaCompassStore((s) => s.startNewCapture);
   const updateCompassEntry = useTeaCompassStore((s) => s.updateEntry);
@@ -2223,8 +2221,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               data-inventory-header-row
               className={`static flex ${phoneList ? 'h-11' : 'h-[52px]'} w-full max-w-full items-center gap-1 md:gap-4 px-3 md:px-4 whitespace-nowrap overflow-visible`}
             >
-              {/* Back sits on this row (2026-11-29), so adminHistory.ts keeps the shell's Back row off Stock. */}
-              {historyIndex() > 0 && <button type="button" onClick={goBack} aria-label="Back" title="Back" data-testid="stock-back" className="tap-target -ml-2 shrink-0 justify-center text-tea-text-sec hover:text-tea-text"><ChevronLeft size={phoneList ? 22 : 18} aria-hidden="true" /></button>}
+              {/* Back and Forward sit on this row (2026-11-29), so adminHistory.ts keeps the shell's row off Stock. */}
+              <AdminHistoryArrows size={phoneList ? 22 : 18} />
               <div className="flex items-end gap-2 md:gap-4 shrink-0">
                 <button type="button" aria-pressed={inventoryCategory === 'tea'} onClick={() => onCategoryChange?.('tea')} className={corpusBtn(inventoryCategory === 'tea')}>Tea</button>
                 <button type="button" aria-pressed={inventoryCategory === 'teaware'} onClick={() => onCategoryChange?.('teaware')} className={corpusBtn(inventoryCategory === 'teaware')}>Wares</button>
