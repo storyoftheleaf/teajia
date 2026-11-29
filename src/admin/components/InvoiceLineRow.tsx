@@ -88,7 +88,7 @@ export const InvoiceLineRow: React.FC<Props> = ({ linked, quantity, price, stock
           <TeaWeighControl
             item={item}
             preferredGrams={quantity}
-            formatPrice={fmtShopPrice}
+            formatPrice={usd => price === null ? '—' : fmtShopPrice(usd)}
             options={options}
             onStep={option => onQuantity(option.grams)}
             onChooseAmount={isWare ? undefined : () => setChoosing(true)}
