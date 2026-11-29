@@ -95,6 +95,10 @@ export interface PhoneStockListProps {
   tools?: (product: Product) => React.ReactNode;
   /** The supplier menu for a group, in place of the plain details arrow. */
   groupActions?: (label: string, products: Product[]) => React.ReactNode;
+  /** The supplier's card for a group (Adrian, 2026-11-29: every tea shop shows its
+   *  vendor number): its page, its V code and its face, found by the group's
+   *  linked card or, for teas that only carry the name, by that name. */
+  supplierCard?: (name: string, vendorId: string | undefined) => { id: string; code?: string; photo?: string } | null;
 }
 
 export type PhoneSortKey = 'productName' | 'year' | 'stockGrams' | 'pricePerGramUSD' | 'costPerGramUSD';
@@ -106,7 +110,7 @@ function money(n: number): string {
 export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   products, emptyText = 'Nothing matches this view.', groupBy, priceMode, searchActive, selectedIds, incomingByProductId,
   onToggleSelect, onOpenEditor, onUpdate, onMovementRecorded, onOpenSource,
-  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions,
+  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions, supplierCard,
 }) => {
   const [open, setOpen] = useState<Set<string>>(readOpen);
   const [focusedId, setFocusedId] = useState<string | null>(null);
@@ -267,9 +271,10 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
               // A supplier is the shared supplier line Curate uses, with the
               // group's facts in a quiet line under it.
               if (groupBy === 'vendor') {
-                const vendorId = group.products.find(product => product.vendorId)?.vendorId;
+                const card = supplierCard?.(group.label, group.products.find(product => product.vendorId)?.vendorId) ?? null;
+                const vendorId = card?.id ?? group.products.find(product => product.vendorId)?.vendorId;
                 return <div className="stock-phone-supplier bg-tea-surface border-b border-tea-border mb-1.5">
-                  <SupplierLine name={group.label} href={vendorId ? `/admin/vendors/${encodeURIComponent(vendorId)}` : null}
+                  <SupplierLine name={group.label} code={card?.code} photo={card?.photo} href={vendorId ? `/admin/vendors/${encodeURIComponent(vendorId)}` : null}
                     expanded={isOpen} onToggle={activeRoom ? undefined : () => toggleGroup(group.key)} actions={supplierAction} />
                   {/* The name keeps the whole first line; grams and value, then what
                       needs him, share the second. The rail already says how many teas. */}
