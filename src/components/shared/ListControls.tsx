@@ -6,8 +6,8 @@ import { Plus, Search, SlidersHorizontal, X } from 'lucide-react';
  * before the first tea was too many). The list's tabs or chips on the left;
  * on the right up to three icons: search, which opens the field in place of
  * the tabs; view, which opens the list's one view sheet and turns gold when
- * the view is not the default; and +, which adds. Used by the Curate Library
- * and Stock's phone list.
+ * the view is not the default; and +, which adds. Used by the Curate Library.
+ * Without `onView` (a list with nothing in it yet) only the + shows.
  */
 export const ListControls: React.FC<{
   /** Before everything, such as a small Back arrow. */
@@ -16,7 +16,7 @@ export const ListControls: React.FC<{
   children: React.ReactNode;
   /** `extra` renders under the field while it is open (a suggestion list). */
   search?: { value: string; onChange: (value: string) => void; label: string; extra?: React.ReactNode };
-  onView: () => void;
+  onView?: () => void;
   viewChanged?: boolean;
   /** The view button's name. */
   viewLabel?: string;
@@ -58,10 +58,12 @@ export const ListControls: React.FC<{
             <Search size={18} aria-hidden="true" />
           </button>
         )}
-        <button type="button" onClick={onView} className={`tap-target list-controls-icon ${viewChanged ? 'text-tea-gold' : ''}`}
-          aria-label={viewChanged ? `${viewLabel}, changed` : viewLabel} title={viewLabel}>
-          <SlidersHorizontal size={18} aria-hidden="true" />
-        </button>
+        {onView && (
+          <button type="button" onClick={onView} className={`tap-target list-controls-icon ${viewChanged ? 'text-tea-gold' : ''}`}
+            aria-label={viewChanged ? `${viewLabel}, changed` : viewLabel} title={viewLabel}>
+            <SlidersHorizontal size={18} aria-hidden="true" />
+          </button>
+        )}
         {onAdd && (
           <button type="button" className="tap-target list-controls-icon text-tea-gold" aria-label={addLabel} onClick={(event) => onAdd(event.currentTarget)}>
             <Plus size={20} aria-hidden="true" />

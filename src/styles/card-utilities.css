@@ -7962,8 +7962,7 @@ body.cart-panel-open .commerce-dock {
 .library-waiting { max-width: calc(var(--space-12) * 15); }
 
 /* One row of list controls (ListControls) and one wide supplier line
-   (SupplierLine), shared by the Curate Library and Stock's phone list
-   (Adrian, 2026-11-29). */
+   (SupplierLine), used by the Curate Library (Adrian, 2026-11-29). */
 .list-controls { display: flex; align-items: center; gap: 2px; min-height: var(--space-12); border-bottom: 1px solid var(--tea-border); }
 .list-controls-tabs { flex: 1; min-width: 0; display: flex; align-items: center; }
 .list-controls-icons { display: flex; align-items: center; flex: none; }
