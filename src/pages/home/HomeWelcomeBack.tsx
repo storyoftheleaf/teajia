@@ -21,20 +21,6 @@ export function lastOrderTeas(teas: BoughtTea[]): BoughtTea[] {
   return teas.filter(tea => tea.invoice_numbers[0] === invoice);
 }
 
-/**
- * The welcome to the site (UX upgrade 3, 2026-11-29). Adrian the same day:
- * "only two lines", then "more of a slight box, obviously, separate", "high on
- * the desktop... a welcoming back to the site. It shouldn't be on top of the
- * tea table info", and signed out "already member login, something minimal and
- * clean and easy". So it is one slight box of its own, apart from the headline:
- * on the phone above the opener's words, on the desktop at the top of the
- * opener's column while the headline keeps its place. Someone signed in who
- * has bought before reads their name and, under it, the teas on their last
- * invoice, each a link to its page; the action puts each tea still on the
- * shelf into the order at last time's weight. Two lines at every width: the
- * names keep to one line. Signed out, the box is one line, the way in. Signed
- * in with nothing bought yet, there is no box. No counts, no nudge.
- */
 /** Placeholder, Adrian to name. */
 export const ORDER_AGAIN_LABEL = 'Order these again';
 /** Placeholder, Adrian to name. */
@@ -52,6 +38,20 @@ export function useReturningBuyer(): boolean {
   return Boolean(authUser) && lastOrderTeas(teas.filter(tea => tea.unit === 'g')).length > 0;
 }
 
+/**
+ * The welcome to the site (UX upgrade 3, 2026-11-29). Adrian the same day:
+ * "only two lines", then "more of a slight box, obviously, separate", "high on
+ * the desktop... a welcoming back to the site. It shouldn't be on top of the
+ * tea table info", and signed out "already member login, something minimal and
+ * clean and easy". So it is one slight box of its own, apart from the headline:
+ * on the phone above the opener's words, on the desktop at the top of the
+ * opener's column while the headline keeps its place. Someone signed in who
+ * has bought before reads their name and, under it, the teas on their last
+ * invoice, each a link to its page; the action puts each tea still on the
+ * shelf into the order at last time's weight. Two lines at every width: the
+ * names keep to one line. Signed out, the box is one line, the way in. Signed
+ * in with nothing bought yet, there is no box. No counts, no nudge.
+ */
 export const HomeWelcomeBack: React.FC<{ onAddToOrder?: AddToOrder }> = ({ onAddToOrder }) => {
   const authUser = useAppStore(s => s.authUser);
   const { teas } = useMyBoughtTeas();
