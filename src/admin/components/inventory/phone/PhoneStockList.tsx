@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../../../components/shared/Button';
 import { SupplierLine } from '../../../../components/shared/SupplierLine';
+import { inSavedOrder, useDragReorder } from '../../../../components/shared/useDragReorder';
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Product } from '../../../types';
 import type { IncomingInventorySummary } from '../domain';
@@ -27,6 +28,20 @@ const RAIL_KEY = 'teajia.stockPhone.railClosed';
 // looking at, one tap hides the rail and the table takes the width; the same
 // button, still at the top left, brings it back. A preference on this phone,
 // not a place, so it is kept on the device rather than in the address.
+// The rail's order is his to set (Adrian, 2026-11-29): hold a supplier and drag
+// it up or down. Kept on this phone for each way of grouping; groups he has not
+// moved keep their place, biggest first, after the ones he has.
+const ORDER_KEY = 'teajia.stockPhone.order.';
+function readOrder(by: PhoneGroupBy): string[] | null {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ORDER_KEY + by) ?? 'null');
+    return Array.isArray(saved) && saved.every(key => typeof key === 'string') ? saved : null;
+  } catch { return null; }
+}
+function writeOrder(by: PhoneGroupBy, keys: string[]): void {
+  try { localStorage.setItem(ORDER_KEY + by, JSON.stringify(keys)); } catch { /* storage blocked */ }
+}
+
 function readRailClosed(): boolean {
   try { return localStorage.getItem(RAIL_KEY) === '1'; } catch { return false; }
 }
@@ -117,7 +132,10 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
 
   useEffect(() => { try { sessionStorage.setItem(OPEN_KEY, JSON.stringify([...open])); } catch { /* storage blocked */ } }, [open]);
 
-  const groups = useMemo(() => groupStock(products, groupBy, incomingByProductId), [products, groupBy, incomingByProductId]);
+  const [order, setOrder] = useState(() => ({ by: groupBy, keys: readOrder(groupBy) }));
+  const savedOrder = useMemo(() => (order.by === groupBy ? order.keys : readOrder(groupBy)), [order, groupBy]);
+  const groups = useMemo(() => inSavedOrder(groupStock(products, groupBy, incomingByProductId), group => group.key, savedOrder), [products, groupBy, incomingByProductId, savedOrder]);
+  const reorder = useDragReorder(groups.map(group => group.key), keys => { writeOrder(groupBy, keys); setOrder({ by: groupBy, keys }); });
   // A search, or a short list, shows every match without a second tap.
   const expandAll = groupBy === 'none' || searchActive || products.length <= 25;
   const focused = focusedId ? products.find(p => p.id === focusedId) ?? null : null;
@@ -214,7 +232,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
       {strip && <nav aria-label="Groups" data-testid="stock-phone-strip" className="stock-phone-strip hide-scrollbar-always">
         {railToggle}
         <Button variant="plain" type="button" aria-pressed={everyTea} aria-label={`All, ${products.length} teas`} onClick={() => { setRoom(null); setFocusedId(null); }}><span>All</span><span>{products.length} {products.length === 1 ? 'tea' : 'teas'}</span></Button>
-        {groups.map(group => <Button key={group.key} variant="plain" type="button" aria-pressed={activeRoom === group.key}
+        {groups.map(group => <Button key={group.key} variant="plain" type="button" aria-pressed={activeRoom === group.key} {...reorder.itemProps(group.key)}
           aria-label={`${group.label}, ${group.count} ${group.count === 1 ? 'tea' : 'teas'}${group.low > 0 ? `, ${group.low} low` : ''}`}
           onClick={() => { setRoom(group.key); setFocusedId(null); }}>
           <span>{group.label}</span><span>{group.count} {group.count === 1 ? 'tea' : 'teas'}{group.low > 0 && <> · <em>{group.low} low</em></>}</span>
@@ -260,7 +278,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
               const needs = (group.low > 0 || group.unchecked > 0) ? <span className="tabular-nums">
                 {group.low > 0 && <span className="text-tea-error">{group.low} low</span>}
                 {group.low > 0 && group.unchecked > 0 && ' · '}
-                {group.unchecked > 0 && <span>{group.unchecked} never counted</span>}
+                {group.unchecked > 0 && <span>{group.unchecked} uncounted</span>}
               </span> : null;
               const facts = <>{group.count} {group.count === 1 ? (isTeaware(group.products[0]) ? 'piece' : 'tea') : (isTeaware(group.products[0]) ? 'pieces' : 'teas')} · {isTeaware(group.products[0]) ? `${group.onHand} pc` : `${group.onHand.toLocaleString('en-US')} g`} · {money(group.retailValueUsd)}</>;
               const supplierAction = groupBy === 'vendor' && groupActions ? groupActions(group.label, group.products) : groupBy === 'vendor' && group.products[0]?.vendor ? (
