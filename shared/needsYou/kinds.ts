@@ -13,6 +13,12 @@ export const GROUP_TITLES: Record<WaitingGroupId, string> = {
   entry: 'Public, no Tea Wisdom entry yet',
 };
 
+/** One or two words for each group, for Waiting's jump row. */
+export const GROUP_SHORT: Record<WaitingGroupId | OtherGroupId, string> = {
+  arrival: 'Arrivals', taste: 'Taste', decide: 'Decide', stock: 'To Stock', amount: 'Count', cost: 'Cost', writeup: 'Write up', entry: 'Wisdom',
+  found: 'Found', shared: 'Shared', imports: 'Imports', todo: 'To do', reach: 'Suppliers', drive: 'Drive',
+};
+
 export const GROUP_ORDER: readonly WaitingGroupId[] = ['arrival', 'taste', 'decide', 'stock', 'amount', 'cost', 'writeup', 'entry'];
 
 /** The groups that are not one tea's next step: what someone left, and

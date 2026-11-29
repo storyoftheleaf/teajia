@@ -4,7 +4,7 @@
 // page answers every API call itself (installStub.ts), and the Library's
 // cards live in this file's in-memory "server", which a reload starts again.
 import { registerPreviewAnswer, previewKeepsStorage } from './installStub';
-import { seedEntries, supplierRows } from './fixtures';
+import { seedEntries, supplierRows, WAITING_ARRIVALS, WAITING_FINDS, WAITING_IMPORTS, WAITING_SHARES, WAITING_TODOS } from './fixtures';
 import { hydrateCompassEntries, toCamelCase } from '../../../lib/teaCompassSync';
 import { useTeaCompassStore } from '../../../lib/teaCompassStore';
 import { useAppStore } from '../../../lib/store';
@@ -52,16 +52,21 @@ registerPreviewAnswer((method, url, body) => {
   const one = /^\/api\/compass\/entries\/([^/]+)$/.exec(path);
   if (one && method === 'DELETE') { rows.delete(decodeURIComponent(one[1])); return { ok: true }; }
   if (one && (method === 'PUT' || method === 'PATCH')) { save([{ id: decodeURIComponent(one[1]), ...body }]); return { entry: rows.get(decodeURIComponent(one[1])), ok: true }; }
-  if (path === '/api/compass/incoming') return { shares: [] };
+  if (path === '/api/compass/incoming') return { shares: WAITING_SHARES };
   if (path === '/api/notes' && method === 'GET') return { notes: [] };
   // Orders, receipts and imports start empty; what the page drafts stays on the page.
   if (method === 'GET' && (path === '/api/purchase-orders' || path === '/api/inventory/receipts')) return [];
-  if (method === 'GET' && path === '/api/curate/receipt-proposals') return { pending: [] };
-  if (method === 'GET' && path === '/api/curate/suggestions') return { waiting: [] };
-  if (method === 'GET' && path === '/api/curate/todos') return { todos: [] };
-  if (method === 'GET' && path === '/api/curate/drive') return { connected: true };
+  if (method === 'GET' && path === '/api/curate/receipt-proposals') {
+    // Asked for one tea (the capture card, the tea panel): only that tea's arrival.
+    const entryId = url.searchParams.get('compass_entry_id');
+    return { pending: entryId ? WAITING_ARRIVALS.filter(arrival => arrival.compass_entry_id === entryId) : WAITING_ARRIVALS };
+  }
+  if (method === 'GET' && path === '/api/curate/suggestions') return { waiting: WAITING_FINDS };
+  if (method === 'GET' && path === '/api/curate/todos') return { todos: WAITING_TODOS };
+  if (method !== 'GET' && path.startsWith('/api/curate/todos')) return { ok: true };
+  if (method === 'GET' && path === '/api/curate/drive') return { connected: true, needs_reconnect: true };
   if (method === 'GET' && path === '/api/purchase-orders/tracking') return { rows: [] };
-  if (method === 'GET' && path === '/api/curate/imports') return { imports: [] };
+  if (method === 'GET' && path === '/api/curate/imports') return { imports: WAITING_IMPORTS };
   if (method === 'GET' && path === `/api/accounts/${PREVIEW_ACCOUNT}`) return { account: { id: PREVIEW_ACCOUNT, name: 'Preview tea shop', default_shipping_rate_per_kg: 85, default_currency: 'Yuan' } };
   if (method === 'GET' && path === '/api/curate/attachments') return [];
   const supplier = /^\/api\/customers\/([^/]+)$/.exec(path);

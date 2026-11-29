@@ -44,6 +44,12 @@ export function docksAnswers(redesign: CurateRedesign | null): boolean {
   return redesign?.direction === 'C';
 }
 
+/** Direction B draws Waiting as a to-do board: a jump row of its groups, and
+ *  a long group folded after its first few rows. */
+export function waitingIsBoard(redesign: CurateRedesign | null): boolean {
+  return redesign?.direction === 'B';
+}
+
 /** The recommended answer to every question. */
 export const NEW_CURATE: CurateRedesign = {
   pair: true, pairLook: 1, rejectAtOnce: true, sortIntoWaiting: true, onePagePanel: true,

@@ -40,6 +40,10 @@ interface TeaSeed {
   shop: number; house: number; low: number; costYuanPerG: number; priceUsd: number;
   /** Left out: the tea still waits on its write-up. */
   written?: false;
+  /** In Stock, never counted: Waiting asks how much there is. */
+  uncounted?: true;
+  /** In Stock with no cost: Waiting asks what it cost. */
+  uncosted?: true;
 }
 
 function product(seed: TeaSeed, supplier: PreviewSupplier): Product {
@@ -53,10 +57,10 @@ function product(seed: TeaSeed, supplier: PreviewSupplier): Product {
     originRegion: '',
     pricePerGramUSD: seed.priceUsd,
     costPerGramUSD: Math.round((seed.costYuanPerG / YUAN_PER_USD) * 100) / 100,
-    costAmount: seed.costYuanPerG * 1000,
+    costAmount: seed.uncosted ? null : seed.costYuanPerG * 1000,
     stockGrams: seed.shop + seed.house,
     lowStockThreshold: seed.low,
-    stockVerifiedAt: '2026-11-02T09:00:00Z',
+    stockVerifiedAt: seed.uncounted ? undefined : '2026-11-02T09:00:00Z',
     description: seed.written === false ? '' : 'Written up.',
     tastingNotes: [],
     imageUrl: '',
@@ -110,6 +114,17 @@ export function seedTeas(): PreviewTea[] {
   })));
 }
 
+/** Stock teas only the Library reads (not on the Stock screens' shelf), so
+ *  Waiting's two Stock questions each have a tea: one never counted, one with no cost. */
+const WAITING_SEEDS: Record<string, TeaSeed[]> = {
+  V40: [{ code: 'V40T5', name: 'Tian Jian', type: 'Dark', year: 2015, shop: 0, house: 0, low: 300, costYuanPerG: 0.8, priceUsd: 0.4, uncounted: true }],
+  V37: [{ code: 'V37T6', name: 'Jingmai Gushu', type: 'Sheng', year: 2020, shop: 714, house: 0, low: 357, costYuanPerG: 1.2, priceUsd: 0.6, uncosted: true }],
+};
+
+export function waitingOnlyProducts(): Product[] {
+  return SUPPLIERS.flatMap(supplier => (WAITING_SEEDS[supplier.code] ?? []).map(seed => product(seed, supplier)));
+}
+
 // ─── The Library ────────────────────────────────────────────────────────────
 
 const day = (n: number) => new Date(Date.UTC(2026, 10, n, 9)).toISOString();
@@ -154,6 +169,10 @@ const CARDS: CardSeed[] = [
   { code: 'V1T6', name: 'Bai Hao Yin Zhen', type: 'White', supplier: 'V1', created: 16, price: [2600, 1000], sample: 'tasted', grams: 20, tasting: { quality: 5, flavor: ['Hay'], notes: [] }, decision: 'considering' },
   { code: 'V1T7', name: 'Shou Mei Cake', type: 'White', supplier: 'V1', created: 22, price: [380, 357], sample: 'received', grams: 20 },
   { code: 'V37T4', name: 'Bulang Gushu', type: 'Sheng', supplier: 'V37', created: 12, price: [1800, 357], decision: 'considering' },
+  // One of each of Waiting's other steps: an arrival to approve, a Stock tea never counted, one with no cost.
+  { code: 'V40T4', name: 'Liu An Lao Cha', type: 'Dark', supplier: 'V40', created: 14, price: [1100, 500], tasting: tasted(8), decision: 'selected' },
+  { code: 'V40T5', name: 'Tian Jian', type: 'Dark', supplier: 'V40', created: 6, price: [800, 1000], tasting: tasted(7), decision: 'selected', inStock: true },
+  { code: 'V37T6', name: 'Jingmai Gushu', type: 'Sheng', supplier: 'V37', created: 6, price: [430, 357], tasting: tasted(8), decision: 'selected', inStock: true },
   { code: 'V37T5', name: 'Lincang Wild', type: 'Sheng', supplier: 'V37', created: 10, price: [700, 357], decision: 'passed_on', tasting: { quality: 4, notes: [] } },
 ];
 
@@ -212,3 +231,40 @@ export function productRow(p: Product, cardId?: string) {
     inventory_purpose: 'working', source_compass_entry_id: cardId ?? null, tasting_notes: '[]',
   };
 }
+
+// ─── What others left in Waiting ────────────────────────────────────────────
+
+/** An arrival an agent recorded, waiting for a yes. */
+export const WAITING_ARRIVALS = [{
+  id: 'arrival-v40t4', compass_entry_id: 'card-v40t4', product_id: null, product_name: null, purpose: 'working', quantity: 500, unit: 'g',
+  acquisition_kind: 'purchase', created_at: day(26), tea_name: 'Liu An Lao Cha', vendor_name: 'Lao Liu An', status: 'pending', idempotency_key: 'preview-arrival', ledger_id: null,
+}];
+
+/** One find from an agent. */
+export const WAITING_FINDS = [{
+  batch_id: 'find-wuyi', found_by: 'Your agent', url: null, vendor: 'Wuyi Star', contact: null, note: null, found_at: day(25),
+  teas: [
+    { id: 'find-1', name: 'Shui Xian', category: 'tea', type: 'Oolong', year: 2024, price: { amount: 900, currency: 'Yuan', per_grams: 1000 }, note: null },
+    { id: 'find-2', name: 'Qi Lan', category: 'tea', type: 'Oolong', year: 2024, price: { amount: 1100, currency: 'Yuan', per_grams: 1000 }, note: null },
+  ],
+}];
+
+/** A card another taster shared. */
+export const WAITING_SHARES = [{
+  id: 'share-tgy', tea_key: 'tie-guan-yin', shared_metadata: { name: 'Tie Guan Yin', type: 'Oolong', year: 2025 }, source_user_name: 'Mei Lin',
+}];
+
+export const WAITING_TODOS = [
+  { id: 'todo-1', text: 'Ask about the 2018 cakes', compass_entry_id: null, vendor_id: 'vendor-v1', from_agent: null, created_at: day(23), tea_name: null, vendor_name: 'Huang Wei' },
+  { id: 'todo-2', text: 'Photograph the new Dancong bags', compass_entry_id: null, vendor_id: null, from_agent: null, created_at: day(24), tea_name: null, vendor_name: null },
+];
+
+/** A price list brought in and not yet confirmed. */
+export const WAITING_IMPORTS = [{
+  batch: { id: 'import-jpt', title: 'Jingpintang price list', review_state: 'reviewing', journey_id: null, visit_id: null, analysis_state: 'complete' },
+  sources: [], groups: [],
+  items: ['Song Zhong Dancong', 'Tong Tian Xiang Dancong'].map((name, position) => ({
+    id: `import-item-${position}`, batch_id: 'import-jpt', source_id: null, position, category: 'tea', name, raw_text: name,
+    parsed_data: { name }, confidence: 0.6, uncertainty: {}, review_state: 'pending', compass_entry_id: null, reserved_compass_entry_id: `card-import-${position}`,
+  })),
+}];

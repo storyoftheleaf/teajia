@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import { Children, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, hasToken, type CurateSuggestionGroup, type CurateTodo } from '../../lib/api';
@@ -9,7 +9,8 @@ import { Button } from '../shared/Button';
 import { LoadFailed } from '../shared/LoadFailed';
 import { AGENT_KEYS, AgentFindsSheet, errorText } from './AgentInbox';
 import { listName } from './curateV2Model';
-import { OTHER_GROUP_TITLES, type OtherGroupId } from '../../../shared/needsYou/kinds';
+import { GROUP_SHORT, OTHER_GROUP_TITLES, type OtherGroupId, type WaitingGroupId } from '../../../shared/needsYou/kinds';
+import { useCurateRedesign, waitingIsBoard } from './curateRedesign';
 import type { SupplierReach } from '../../../shared/needsYou/suppliersToReach';
 
 // The parts of Waiting that are not a tea's next step: what an agent found,
@@ -39,13 +40,49 @@ export function WaitingScrollToGroup() {
   const scrolled = useRef<string | null>(null);
   useEffect(() => {
     if (!group || scrolled.current === group) return;
-    const target = Array.from(document.querySelectorAll<HTMLElement>('[data-waiting-group]'))
-      .find(element => element.dataset.waitingGroup === group && element.getClientRects().length > 0);
-    if (!target) return;
-    scrolled.current = group;
-    target.scrollIntoView({ block: 'start' });
+    if (scrollToWaitingGroup(group)) scrolled.current = group;
   });
   return null;
+}
+
+/** Brings one group to the top. The Library is drawn twice, so it scrolls the copy on screen. */
+function scrollToWaitingGroup(group: string): boolean {
+  const target = Array.from(document.querySelectorAll<HTMLElement>('[data-waiting-group]'))
+    .find(element => element.dataset.waitingGroup === group && element.getClientRects().length > 0);
+  target?.scrollIntoView({ block: 'start' });
+  return !!target;
+}
+
+/** The board's jump row: each group that has something, by a word or two; a
+ *  tap brings that group to the top. No numbers (nothing is counted at you). */
+export function WaitingJump({ groups }: { groups: ReadonlyArray<WaitingGroupId | OtherGroupId | { id: string; word: string }> }) {
+  if (groups.length < 3) return null;
+  return (
+    <nav aria-label="Jump to a group" className="library-waiting-jump flex flex-wrap gap-x-3 px-1" data-testid="library-waiting-jump">
+      {groups.map(group => {
+        const id = typeof group === 'string' ? group : group.id;
+        return <Button key={id} variant="plain" type="button" className="tap-target text-ui-12 text-tea-text-sec" onClick={() => scrollToWaitingGroup(id)}>{typeof group === 'string' ? GROUP_SHORT[group] : group.word}</Button>;
+      })}
+    </nav>
+  );
+}
+
+const FOLD_AFTER = 4;
+
+/** A group's rows. On the board a long group shows its first four and one
+ *  "Show all" line; anywhere else, and once opened, every row. */
+export function WaitingRows({ children }: { children: ReactNode }) {
+  const board = waitingIsBoard(useCurateRedesign());
+  const [all, setAll] = useState(false); // history: in-page
+  const rows = Children.toArray(children);
+  // Never a fold that hides one row: the line would take the room the row does.
+  if (!board || all || rows.length <= FOLD_AFTER + 1) return <>{children}</>;
+  return (
+    <>
+      {rows.slice(0, FOLD_AFTER)}
+      <Button variant="plain" type="button" className="library-waiting-more tap-target w-full text-left text-ui-13 text-tea-text-sec" onClick={() => setAll(true)}>Show all</Button>
+    </>
+  );
 }
 
 /** What an agent left could not be read. Said once, above the tea groups,
@@ -66,12 +103,12 @@ export function WaitingFinds({ groups }: { groups: readonly CurateSuggestionGrou
   if (groups.length === 0) return null;
   return (
     <WaitingSection id="found" sectionRef={sectionRef}>
-      {groups.map(group => (
+      <WaitingRows>{groups.map(group => (
         <TeaCard key={group.batch_id} testId="library-waiting-find-row"
           title={<TeaCardTitle>{group.found_by || 'Your agent'}</TeaCardTitle>}
           meta={<TeaCardMeta primary={[group.vendor, group.teas.map(tea => listName(tea.name)).slice(0, 3).join(', ')].filter(Boolean).join(' · ')} />}
           actions={<Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => setFindId(group.batch_id)}>Pick</Button>} />
-      ))}
+      ))}</WaitingRows>
       <AgentFindsSheet group={onScreen ? open : null} onClose={() => setFindId(null)} />
     </WaitingSection>
   );
@@ -119,7 +156,7 @@ export function WaitingTodos({ todos, onOpenTea }: { todos: readonly CurateTodo[
   if (rows.length === 0) return <div className="px-1">{addLine}{failure ? <p className="text-ui-12 text-tea-error">{errorText(failure)}</p> : null}</div>;
   return (
     <WaitingSection id="todo">
-      {rows.map(todo => {
+      <WaitingRows>{rows.map(todo => {
         const isDone = ticked.has(todo.id);
         const subject = listName(todo.tea_name ?? '') || todo.vendor_name || '';
         const title = subject || todo.text;
@@ -135,7 +172,7 @@ export function WaitingTodos({ todos, onOpenTea }: { todos: readonly CurateTodo[
               ? <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => undo.mutate(todo)} disabled={undo.isPending}>Undo</Button>
               : <Button variant="secondary" size="sm" type="button" className="tap-target" aria-label={`Done: ${todo.text}`} onClick={() => done.mutate(todo)}>Done</Button>} />
         );
-      })}
+      })}</WaitingRows>
       {addLine}
       {failure ? <p className="text-ui-12 text-tea-error">{errorText(failure)}</p> : null}
     </WaitingSection>
@@ -147,12 +184,12 @@ export function WaitingSuppliers({ suppliers }: { suppliers: readonly SupplierRe
   if (suppliers.length === 0) return null;
   return (
     <WaitingSection id="reach">
-      {suppliers.map(supplier => (
+      <WaitingRows>{suppliers.map(supplier => (
         <TeaCard key={supplier.id} testId="library-waiting-supplier-row"
           title={<TeaCardTitle>{supplier.name}</TeaCardTitle>}
           meta={<TeaCardMeta primary="No WeChat, WhatsApp or phone yet" />}
           actions={<Link to={`/admin/vendors/${encodeURIComponent(supplier.id)}`} className="tap-target min-h-tap inline-flex items-center text-ui-12 text-tea-text">Add a way to reach them</Link>} />
-      ))}
+      ))}</WaitingRows>
     </WaitingSection>
   );
 }
@@ -190,7 +227,7 @@ export function WaitingShares({ shares, acting, onTake, onDecline }: {
   if (shares.length === 0) return null;
   return (
     <WaitingSection id="shared">
-      {shares.map(share => (
+      <WaitingRows>{shares.map(share => (
         <TeaCard key={share.id} testId="library-waiting-share-row"
           title={<TeaCardTitle>{share.name}</TeaCardTitle>}
           meta={<TeaCardMeta primary={[`From ${share.from}`, share.detail].filter(Boolean).join(' · ')} />}
@@ -198,7 +235,7 @@ export function WaitingShares({ shares, acting, onTake, onDecline }: {
             <Button variant="quiet" size="sm" type="button" className="tap-target" disabled={acting === share.id} onClick={() => onDecline(share.id)}>Not now</Button>
             <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={acting === share.id} onClick={() => onTake(share.id)}>Take it</Button>
           </span>} />
-      ))}
+      ))}</WaitingRows>
     </WaitingSection>
   );
 }
@@ -210,12 +247,12 @@ export function WaitingImports({ imports, onContinue }: { imports: readonly Wait
   if (imports.length === 0) return null;
   return (
     <WaitingSection id="imports">
-      {imports.map(item => (
+      <WaitingRows>{imports.map(item => (
         <TeaCard key={item.id} testId="library-waiting-import-row"
           title={<TeaCardTitle>{item.title}</TeaCardTitle>}
           meta={<TeaCardMeta primary={item.toConfirm === 1 ? 'One tea to confirm' : `${item.toConfirm} teas to confirm`} />}
           actions={<Button variant="secondary" size="sm" type="button" className="tap-target" onClick={event => onContinue(item.id, event.currentTarget)}>Continue</Button>} />
-      ))}
+      ))}</WaitingRows>
     </WaitingSection>
   );
 }
