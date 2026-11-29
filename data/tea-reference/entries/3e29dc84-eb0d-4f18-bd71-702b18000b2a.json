@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:52:09.043Z",
+  "composedAt": "2026-11-29T13:16:02.975Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": null,
     "origin": "Wuyi Mountains, Fujian, China",
     "stockGrams": 10,
-    "pricePerGramUsd": 1.12,
+    "pricePerGramUsd": 1.1,
     "tags": [
       "roasted cinnamon",
       "dark honey",
@@ -25,11 +25,15 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "A [rougui](yancha:rougui) from the [Wuyi Mountains](wuyi-mountains:where-it-is), the range along the border of northern Fujian and Jiangxi. Rougui is a cultivar of these mountains that dates from the Qing dynasty. This leaf was finished with a heavy [charcoal roast](yancha:making), given in several rounds with weeks or months of rest between them. The roast dries the tea so it keeps, and a [full roast](yancha:roast-levels) keeps the longest. The heavier the roast, the longer a fresh tea is rested before it is drunk."
+        "text": "This tea is named Amitabha after a mantra that was played to it. It was finished the traditional Wuyi way, over charcoal, and given a heavy roast. In Wuyi, a [charcoal roast](yancha:making) is usually done in several rounds, with weeks or months of rest between them, and it dries the leaf so the tea keeps. The [heavier the roast](yancha:roast-levels), the longer a tea keeps and the longer it needs to rest before the fire settles."
       },
       {
         "layer": "place",
-        "text": "[Rock tea](yancha:definition) grows among the cliffs, in crevices and on ledges, in thin soil weathered from the rock, with heavy rain and fog through the year. The trade sorts this ground into [true rock, half rock and river bank](wuyi-mountains:zones), by how rocky it is and how near it lies to the scenic core. This tea carries the mountain's name without naming a zone, so the label alone does not say how close to the core the leaf grew."
+        "text": "The [Wuyi Mountains](wuyi-mountains:where-it-is) run along the border between northern Fujian and Jiangxi, and much of the range is protected forest. People value tea from here because of [the ground it grows in](wuyi-mountains:nature). The country is steep, wet and misty, and the bushes grow in thin, stony soil in ravines, on ledges and between rocks, where water drains away fast and the plants grow slowly. The label names the mountains but not a zone, so it doesn't say whether this leaf grew in the [true rock](wuyi-mountains:zones) core or farther out."
+      },
+      {
+        "layer": "type",
+        "text": "[Rougui](yancha:rougui) means cassia. It is a Wuyi cultivar from the Qing dynasty, and today it is one of the most widely planted teas in the area. As a [rock tea](yancha:definition), its leaf is twisted into long, thin strips instead of being rolled into balls, and the long charcoal roast is the last thing that happens to it."
       }
     ],
     "brewing": {
@@ -49,14 +53,6 @@
   },
   "claimUses": [
     {
-      "claimId": "yancha:rougui",
-      "rev": 1
-    },
-    {
-      "claimId": "wuyi-mountains:where-it-is",
-      "rev": 1
-    },
-    {
       "claimId": "yancha:making",
       "rev": 1
     },
@@ -65,11 +61,23 @@
       "rev": 1
     },
     {
-      "claimId": "yancha:definition",
+      "claimId": "wuyi-mountains:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "wuyi-mountains:nature",
       "rev": 1
     },
     {
       "claimId": "wuyi-mountains:zones",
+      "rev": 1
+    },
+    {
+      "claimId": "yancha:rougui",
+      "rev": 1
+    },
+    {
+      "claimId": "yancha:definition",
       "rev": 1
     },
     {
@@ -83,5 +91,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:54.535Z"
+  "approvedAt": "2026-11-29T13:17:57.389Z"
 }

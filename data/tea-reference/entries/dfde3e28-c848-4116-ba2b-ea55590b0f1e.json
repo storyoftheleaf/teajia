@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:51:49.423Z",
+  "composedAt": "2026-11-29T13:15:26.614Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -9,10 +9,10 @@
     "chineseName": "莲花肉桂",
     "type": "Oolong",
     "form": "Loose",
-    "year": null,
+    "year": 2009,
     "origin": "Wuyi Mountains, Fujian, China",
-    "stockGrams": 300,
-    "pricePerGramUsd": 0.58,
+    "stockGrams": 50,
+    "pricePerGramUsd": 0.56,
     "tags": [
       "cinnamon bark",
       "charcoal",
@@ -25,16 +25,16 @@
     "productId": "dfde3e28-c848-4116-ba2b-ea55590b0f1e",
     "paragraphs": [
       {
-        "layer": "type",
-        "text": "Rougui, cassia in Chinese, is a [Wuyi cultivar](yancha:rougui) that dates from the Qing dynasty and is now one of the most widely planted teas in the range. It is made as [rock tea](yancha:definition), with the leaf twisted into long, thin strips rather than rolled into balls."
+        "layer": "lot",
+        "text": "Lotus is the name the maker gave this [Rougui](yancha:rougui). Rougui means cassia. It is a Wuyi cultivar from the Qing dynasty, and it is now one of the most widely planted teas in those mountains. This leaf is from 2009 and was made as [Wuyi rock tea](yancha:definition), which is twisted into long thin strips rather than rolled into balls. Rock tea is traditionally finished over charcoal in several rounds, with weeks or months of rest between them. That [charcoal roast](yancha:making) dries the leaf so it keeps, and it takes away the raw, grassy edge of fresh tea."
       },
       {
         "layer": "place",
-        "text": "The leaf comes from the [Wuyi Mountains](wuyi-mountains:where-it-is), on the border of northern Fujian and Jiangxi. The mountains hold in warm air from the sea, so rain is heavy and fog is common, and the bushes grow in [thin, stony soil](wuyi-mountains:nature) on ledges and between rocks, where the ground drains fast. The label names no zone, so it does not say how close to the [true rock core](wuyi-mountains:zones) this tea grew."
+        "text": "The bushes grow in the [Wuyi Mountains](wuyi-mountains:where-it-is) along Fujian's northern border, which is steep country with heavy rain and fog for much of the year. Much of it is grown in thin, stony soil on ledges and between rocks, where water drains away fast and the plants grow slowly. The label names the range but not a zone. So it does not tell you whether the leaf grew in the [true rock](wuyi-mountains:zones) core or farther out, and the trade watches that distance closely."
       },
       {
-        "layer": "lot",
-        "text": "This lot was given a heavy [charcoal roast](yancha:making) in stages over several sessions. That is how the craft works: rounds over charcoal with rests of weeks or months between them, rather than one pass, so the tea dries and keeps."
+        "layer": "age",
+        "text": "Made in 2009, this is rock tea that has been kept, and keeping it well comes down to staying dry. Damp makes stored leaf [go green again](yancha:ageing), which is the main fault of old rock tea. A tea that has gone green can be roasted again at low heat, but it loses some quality each time. The heavier the roast, the longer the tea is said to stay good."
       }
     ],
     "brewing": {
@@ -43,11 +43,10 @@
     },
     "notice": {
       "layer": "notice",
-      "styleName": "Wuyi rock tea",
-      "text": "Roast and stone fruit, a mineral, rocky texture and a long, sweet, mouth-watering finish. Light roast is bright and floral, medium roast fruity and rounded, full roast charcoal, wood and roasted nuts. Da Hong Pao is often floral, Rougui spicy with cinnamon, young Shui Xian sweet and smooth, and old-bush Shui Xian woody and mossy."
+      "styleName": "aged Wuyi rock tea",
+      "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded."
     },
     "missing": [
-      "The year it was made: unlocks the age paragraph",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -62,11 +61,11 @@
       "rev": 1
     },
     {
-      "claimId": "wuyi-mountains:where-it-is",
+      "claimId": "yancha:making",
       "rev": 1
     },
     {
-      "claimId": "wuyi-mountains:nature",
+      "claimId": "wuyi-mountains:where-it-is",
       "rev": 1
     },
     {
@@ -74,7 +73,7 @@
       "rev": 1
     },
     {
-      "claimId": "yancha:making",
+      "claimId": "yancha:ageing",
       "rev": 1
     },
     {
@@ -82,11 +81,11 @@
       "rev": 2
     },
     {
-      "claimId": "yancha:common-impressions",
+      "claimId": "yancha:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:56.345Z"
+  "approvedAt": "2026-11-29T13:17:57.742Z"
 }

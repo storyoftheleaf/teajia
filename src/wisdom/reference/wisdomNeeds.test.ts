@@ -102,6 +102,11 @@ describe('words in the name the Wisdom Base does not explain', () => {
     expect(unexplainedNameWords({ product_name: 'Wulongshan Sticky Rice Pu-erh', origin_region: 'Yunnan' }, pages)).toEqual(['Wulongshan', 'Sticky', 'Rice']);
   });
 
+  it('counts a name the maker gave one lot as explained, on that lot only', () => {
+    expect(unexplainedNameWords({ id: '3e29dc84-eb0d-4f18-bd71-702b18000b2a', product_name: 'Amitabha Rougui', origin_region: 'Wuyi Mountains, Fujian' }, pages)).toEqual([]);
+    expect(unexplainedNameWords({ id: 'another-tea', product_name: 'Amitabha Rougui', origin_region: 'Wuyi Mountains, Fujian' }, pages)).toEqual(['Amitabha']);
+  });
+
   it('counts types, forms, places, cultivars, marks and pages as explained, joined or spaced', () => {
     expect(unexplainedNameWords({ product_name: 'Menghai Pre-Qingming Tender-Bud Palace Tea', origin_region: 'Menghai' }, pages)).toEqual([]);
     expect(unexplainedNameWords({ product_name: 'Wuliangshan Shou', origin_region: 'Yunnan' }, pages)).toEqual([]);
