@@ -1,7 +1,7 @@
 // UX preview only: while /ux-preview/invoices is open, every request to the
 // API is answered here from fake data, writes are kept in memory, and anything
 // not stubbed is refused. Nothing reaches the live shop, and nothing is sent.
-import { PREVIEW_CUSTOMERS, previewPayAccess, previewPaymentMethods, previewSendRecord, previewSends, PREVIEW_SELLER, PREVIEW_TOKEN } from './fixtures';
+import { PREVIEW_CUSTOMERS, previewEligibleProducts, previewPayAccess, previewPaymentMethods, previewSendRecord, previewSends, PREVIEW_SELLER, PREVIEW_TOKEN } from './fixtures';
 import type { SendSummary } from '../../../admin/types';
 
 export const PREVIEW_PATH = /^\/ux-preview\/invoices(?:\/|$)/;
@@ -66,7 +66,7 @@ function answer(method: string, path: string, body: string | null): Response | n
   if (method === 'GET' && p.startsWith('/api/invoices/create-requests/')) return json({ error: 'not found' }, 404);
   if (method === 'GET' && p === '/api/invoices') return json([]);
   if (method === 'GET' && p === '/api/customers') return json(PREVIEW_CUSTOMERS);
-  if (method === 'GET' && p === '/api/sales/eligible-products') return json([]);
+  if (method === 'GET' && p === '/api/sales/eligible-products') return json(previewEligibleProducts());
   if (method === 'GET' && p === '/api/rates') return json([{ currency: 'USD', rate_to_usd: 1, last_updated: new Date().toISOString() }]);
   if (method === 'GET' && p === `/api/public/people/${PREVIEW_SELLER.slug}/pay-access`) return json(previewPayAccess());
   if (method === 'GET' && p === `/api/public/people/${PREVIEW_SELLER.slug}/payment-methods`) return json(previewPaymentMethods());

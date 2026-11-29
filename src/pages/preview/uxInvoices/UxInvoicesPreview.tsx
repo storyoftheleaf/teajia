@@ -8,7 +8,8 @@ import { QuickInvoiceModal } from '../../../admin/components/QuickInvoiceModal';
 import SentView from '../../../admin/views/SentView';
 import ProfilePaymentPage from '../../ProfilePaymentPage';
 import { Button } from '../../../components/shared/Button';
-import { PREVIEW_SELLER, PREVIEW_TOKEN } from './fixtures';
+import { getTokenClaims } from '../../../lib/api';
+import { PREVIEW_SELLER, PREVIEW_TOKEN, previewProducts } from './fixtures';
 
 /**
  * UX preview: invoices and Everything sent (preview branch, never merged).
@@ -30,26 +31,42 @@ const SCREENS: Array<{ id: Screen; label: string }> = [
   { id: 'pay', label: 'Buyer’s pay link' },
 ];
 
+const PREVIEW_PRODUCTS = previewProducts();
+
+// A signed-in seller, faked for this tab only (the stub answers every call).
+// A real sign-in on this browser is left alone and its account is used.
+function fakePreviewSeller() {
+  const claims = getTokenClaims();
+  if (claims?.active_account_id) {
+    useAppStore.setState({ activeAccountId: claims.active_account_id });
+    return;
+  }
+  const part = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, '');
+  try { sessionStorage.setItem('teajia_token', `${part({ alg: 'none' })}.${part({ sub: 'user-preview', active_account_id: 'acct-preview' })}.preview`); } catch { /* the form still shows */ }
+  useAppStore.setState({ activeAccountId: 'acct-preview' });
+}
+fakePreviewSeller();
+
 const MakeInvoice: React.FC = () => {
   const { showToast } = useToast();
   const [open, setOpen] = React.useState(true);
   const [made, setMade] = React.useState(0);
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 space-y-4">
-      <p className="text-ui-14 text-tea-text-sec">Sam took 50 g of the Red Robe and a small clay teapot. The form is filled in for you.</p>
+      <p className="text-ui-14 text-tea-text-sec">Sam took 50 g of the Red Robe and a small clay teapot. Try adding another tea: type V1T2, V1, V3T1 100 or a name such as silver.</p>
       {made > 0 && <p className="text-ui-13 text-tea-text-sec">Invoices made in this preview: {made}</p>}
       <Button onClick={() => setOpen(true)}>Make an invoice</Button>
       <QuickInvoiceModal
         isOpen={open}
         onClose={() => setOpen(false)}
         onSuccess={() => setMade(n => n + 1)}
-        products={[]}
+        products={PREVIEW_PRODUCTS}
         showToast={(msg, type) => showToast(msg, (type as 'success' | 'error' | undefined) ?? 'success')}
         prefill={{
           customerName: 'Sam Ortega',
           items: [
-            { name: 'Red Robe 2024', quantity: 50, unit: 'g', price: 0.8 },
-            { name: 'Small clay teapot', quantity: 1, unit: 'pcs', price: 24 },
+            { name: 'Red Robe 2024', productId: 'p-v1t1', quantity: 50, unit: 'g', price: 0.8 },
+            { name: 'Small clay teapot', productId: 'p-pot', quantity: 1, unit: 'pcs', price: 24 },
           ],
         }}
       />
@@ -68,11 +85,6 @@ export default function UxInvoicesPreview() {
   const [screenParam, setScreen] = useStepParam('screen', 'make');
   const version = VERSIONS.find(row => row.id === v) ?? VERSIONS[0];
   const screen: Screen = version.screen ?? (SCREENS.some(row => row.id === screenParam) ? screenParam as Screen : 'make');
-
-  React.useEffect(() => {
-    // A signed-in seller, faked in client state only (the stub answers every call).
-    if (!useAppStore.getState().activeAccountId) useAppStore.setState({ activeAccountId: 'acct-preview' });
-  }, []);
 
   return (
     <ToastProvider>

@@ -109,6 +109,9 @@ export interface EligibleSalesProduct {
   price_floor: number | null;
   grant_id: string | null;
   permission_reason: 'account_owner' | 'location_stock' | 'own_stock' | 'active_grant';
+  /** The tea's code, e.g. "V1T2", when it came from a Curate tea with a numbered vendor. */
+  short_code?: string | null;
+  vendor_name?: string | null;
 }
 export interface SalesSettlement {
   id: string;

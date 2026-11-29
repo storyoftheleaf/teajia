@@ -48,3 +48,14 @@ Adrian's pick: 2 and 3; 1 redone with Fable and back in the preview.
 ## The preview
 
 Link: `https://claude-project-thread-rp6dkq.teajiafinal.pages.dev/ux-preview/invoices` (Now / 1 / 2 / 3). Every API call is answered by `src/pages/preview/uxInvoices/stubApi.ts`; checked at 390 and 1280 with no request to the live API.
+
+## Upgrade 1, round 3: adding teas by code (2026-11-29)
+
+Adrian on round 2: "It looks like the right framework, it doesn't look like the right interface. Also adding the items is very hard... it should have the number somewhere for me, like V1T2. Maybe I can even add it based on that number."
+
+Fable's design, in the preview as version 1 (`InvoiceAddField.tsx` plus the gated lines block in `QuickInvoiceModal.tsx`):
+- One field at the end of the lines, "Add a tea: V1T2 or a name". V1T2 plus Enter adds that tea at 50 g (or all that is left); "V3T1 100" adds 100 g; "V1" lists that vendor's teas and stays open; words search names; anything else is "Add ... by hand".
+- Each line leads with its code, then the name; 25 / 50 / 100 g chips beside the weight; pieces get minus and plus; price and line total on the next row. No ordinals, no gold dot, no explanation line.
+- The "What Sam gets" message moved below Notes; on a phone the footer steps aside while the field is in use.
+- To build for real: `/api/sales/eligible-products` returns `short_code` and `vendor_name` (join `products.source_compass_entry_id` to the tea's number and its vendor's code, the same SQL as `curate_find`).
+- Placeholder words for Adrian: "Add a tea: V1T2 or a name", "Add a line by hand", "What is it?", "on this invoice", "none left". Open: chips 25/50/100, default 50 g, whether "V1" offers "Add all".

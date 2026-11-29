@@ -13,6 +13,8 @@ import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { useUxUpgrade } from '../../lib/uxPreviewVariant';
 import { payLinkWhatsAppHref } from './OrderPayLink';
 import { Button } from '../../components/shared/Button';
+import { parseShortCode } from '../../lib/shortCodes';
+import { InvoiceAddField } from './InvoiceAddField';
 
 interface QuickLineItem {
   localId: string;
@@ -50,6 +52,11 @@ export interface EligibleQuickInvoiceSuggestion {
   price: number | null;
   product: Product;
   eligibility: EligibleSalesProduct;
+  /** "V1T2", or null for a tea with no code (found by name). */
+  code: string | null;
+  vendorCode: string | null;
+  teaNumber: number | null;
+  vendorName: string | null;
 }
 
 export function buildEligibleQuickInvoiceSuggestions(
@@ -63,6 +70,7 @@ export function buildEligibleQuickInvoiceSuggestions(
     const physicalUnit = product.type === 'Teaware' ? 'unit' : 'g';
     if ((eligibility.quantity_unit ?? 'g') !== physicalUnit || !Number.isFinite(eligibility.available_quantity) || eligibility.available_quantity < 0) return [];
     const price = product.fixedRetailPriceUSD ?? product.pricePerGramUSD;
+    const code = eligibility.short_code ? parseShortCode(eligibility.short_code) : null;
     return [{
       productId: product.id,
       name: product.givenName || product.productName || eligibility.product_name,
@@ -70,6 +78,10 @@ export function buildEligibleQuickInvoiceSuggestions(
       price: price === null || !Number.isFinite(price) ? null : Math.max(price, eligibility.price_floor ?? 0),
       product,
       eligibility,
+      code: code?.tea != null ? `${code.vendor}T${code.tea}` : null,
+      vendorCode: code?.vendor ?? null,
+      teaNumber: code?.tea ?? null,
+      vendorName: eligibility.vendor_name ?? null,
     }];
   });
 }
@@ -232,6 +244,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const sendStep = useUxUpgrade(1);
   const [readyToSend, setReadyToSend] = useState<{ number: string; to: string; url: string | null; whatsapp: string | null; totalUsd: number | null; error: string | null } | null>(null);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [addFieldFocused, setAddFieldFocused] = useState(false);
   const [typedWhatsapp, setTypedWhatsapp] = useState('');
   const [loadingRepeat, setLoadingRepeat] = useState(false);
   const [eligibleProducts, setEligibleProducts] = useState<EligibleSalesProduct[]>([]);
@@ -312,13 +325,13 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
           };
         }));
       } else {
-        setLineItems([newItem()]);
+        setLineItems(sendStep ? [] : [newItem()]);
       }
       setCurrency(prefill.currency ?? 'USD');
       setShipping(prefill.shipping ?? 0);
       setNotes(prefill.notes ?? '');
     } else {
-      setLineItems([newItem()]);
+      setLineItems(sendStep ? [] : [newItem()]);
       setCustomerQuery('');
       setCurrency('USD');
       setShipping(0);
@@ -427,7 +440,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   };
 
   const removeItem = (localId: string) => {
-    if (lineItems.length <= 1) {
+    if (lineItems.length <= 1 && !sendStep) {
       showToast('Invoice must have at least one item', 'error');
       return;
     }
@@ -439,6 +452,24 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     latestAddedItemId.current = item.localId;
     setLineItems(prev => [...prev, item]);
   };
+
+  // Preview upgrade 1: the add field puts a whole line on at once.
+  const addFromField = (suggestion: EligibleQuickInvoiceSuggestion, quantity?: number) => {
+    const left = suggestion.eligibility.available_quantity;
+    const grams = quantity ?? (suggestion.unit === 'pcs' ? 1 : Math.min(50, left));
+    setSalesValidationError(null);
+    setLineItems(prev => [...prev, {
+      localId: crypto.randomUUID(), name: suggestion.name, productId: suggestion.productId,
+      unit: suggestion.unit, price: suggestion.price, quantity: grams,
+    }]);
+  };
+  const addByHand = (name: string) => {
+    const item: QuickLineItem = { ...newItem(), name, unit: 'pcs', price: null };
+    latestAddedItemId.current = item.localId;
+    setLineItems(prev => [...prev, item]);
+  };
+  const suggestionById = useMemo(() => new Map(eligibleSuggestions.map(s => [s.productId, s])), [eligibleSuggestions]);
+  const onInvoiceIds = useMemo(() => new Set(lineItems.flatMap(i => i.productId ? [i.productId] : [])), [lineItems]);
 
   const pickProduct = (item: QuickLineItem, suggestion: EligibleQuickInvoiceSuggestion) => {
     updateItem(item.localId, {
@@ -515,6 +546,10 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     if (creationUnconfirmed && !retry) return;
     if (!retry && !customerQuery.trim()) {
       showToast('Add a customer name', 'error');
+      return;
+    }
+    if (!retry && lineItems.length === 0) {
+      showToast('Add a tea first', 'error');
       return;
     }
     if (!retry && lineItems.some(i => !i.name.trim())) {
@@ -745,17 +780,6 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
             <p className="text-xs text-tea-text-sec mt-1 tracking-wide">Teajia · Draft</p>
           </div>
 
-          {sendStep && (
-            <div className="mb-4 rounded-xl border border-tea-border bg-tea-surface px-4 py-3" data-testid="invoice-live-message">
-              <p className="label-caps text-tea-text-sec">{firstNameFor ? `What ${firstNameFor} gets` : 'Who is it for?'}</p>
-              {firstNameFor && (
-                <p className="mt-1 text-ui-14 text-tea-text">
-                  {invoiceMessage('')}<span className="text-tea-gold">teajia.com/i/…</span>
-                </p>
-              )}
-            </div>
-          )}
-
           {/* Gold hairline */}
           <div className="h-px bg-tea-gold/20" />
         </div>
@@ -896,7 +920,102 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
               </div>
             </div>
 
-            {/* Line Items, numbered like a tea menu */}
+            {sendStep ? (
+              <div data-testid="invoice-lines">
+                <p className="label-caps text-tea-text-sec mb-2">Items</p>
+                {lineItems.map(item => {
+                  const linked = item.productId ? suggestionById.get(item.productId) : undefined;
+                  const left = linked?.eligibility.available_quantity ?? Infinity;
+                  const total = item.price === null ? null : item.quantity * item.price;
+                  return (
+                    <div key={item.localId} className="py-3 border-t border-tea-border first:border-t-0" data-testid="invoice-line">
+                      <div className="flex items-baseline gap-2">
+                        {linked?.code && <span className="shrink-0 font-mono text-ui-12 tabular-nums text-tea-text-sec">{linked.code}</span>}
+                        {item.productId
+                          ? <span className="min-w-0 flex-1 truncate font-serif text-ui-15 text-tea-text">{item.name}</span>
+                          : <input
+                              ref={el => { nameInputRefs.current[item.localId] = el; }}
+                              value={item.name}
+                              onChange={e => updateItem(item.localId, { name: e.target.value })}
+                              placeholder="What is it?"
+                              aria-label="Line name"
+                              className="min-w-0 flex-1 bg-transparent border-0 border-b border-tea-border pb-1 font-serif text-ui-16 sm:text-ui-15 text-tea-text outline-none focus:border-tea-gold placeholder:text-tea-text-dim"
+                            />}
+                        <Button variant="icon" size="sm" aria-label={`Remove ${item.name || 'line'}`} onClick={() => removeItem(item.localId)}><X size={14} /></Button>
+                      </div>
+                      {item.productId && (
+                        <p className="mt-0.5 text-ui-12 text-tea-text-sec">
+                          {scopedEligibilityStatus === 'loading' ? 'Checking stock'
+                            : scopedEligibilityStatus === 'error' ? 'Stock unavailable until teas load again'
+                            : eligibleById.has(item.productId) ? quickInvoiceStockLabel(eligibleById.get(item.productId)!)
+                            : 'Not available from stock. Remove this line or add it by hand.'}
+                        </p>
+                      )}
+                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {item.unit === 'g' && item.productId && [25, 50, 100].map(g => (
+                            <Button key={g} variant="chip" size="sm" aria-pressed={item.quantity === g} disabled={g > left}
+                              className={item.quantity === g ? 'border-tea-gold text-tea-text' : ''}
+                              onClick={() => updateItem(item.localId, { quantity: g })}>{g}</Button>
+                          ))}
+                          {item.unit === 'pcs' && item.productId && (
+                            <Button variant="icon" size="sm" aria-label="One fewer" disabled={item.quantity <= 1}
+                              onClick={() => updateItem(item.localId, { quantity: Math.max(1, item.quantity - 1) })}>−</Button>
+                          )}
+                          <input
+                            type="number" min={0} step={item.unit === 'pcs' ? 1 : 'any'} inputMode="decimal"
+                            aria-label={item.unit === 'pcs' ? 'How many pieces' : 'How many grams'}
+                            value={item.quantity}
+                            onChange={e => updateItem(item.localId, { quantity: Number(e.target.value) || 0 })}
+                            className="w-20 min-h-tap rounded-xl border border-tea-border bg-tea-surface px-2 text-center num text-ui-16 sm:text-ui-14 text-tea-text outline-none focus:border-tea-gold"
+                          />
+                          {item.unit === 'pcs' && item.productId && (
+                            <Button variant="icon" size="sm" aria-label="One more" disabled={item.quantity + 1 > left}
+                              onClick={() => updateItem(item.localId, { quantity: item.quantity + 1 })}>+</Button>
+                          )}
+                          {item.productId
+                            ? <span className="text-ui-12 text-tea-text-sec">{item.unit === 'pcs' ? (item.quantity === 1 ? 'piece' : 'pieces') : 'g'}</span>
+                            : <select value={item.unit} aria-label="Line unit"
+                                onChange={e => updateItem(item.localId, { unit: e.target.value as 'g' | 'pcs' })}
+                                className="min-h-tap rounded-xl border border-tea-border bg-tea-surface px-2 text-ui-14 text-tea-text outline-none focus:border-tea-gold">
+                                <option value="g">g</option>
+                                <option value="pcs">pieces</option>
+                              </select>}
+                        </div>
+                        <div className="flex flex-1 basis-full sm:basis-auto items-center gap-2">
+                          <span className="text-ui-13 text-tea-text-dim select-none">×</span>
+                          <div className="relative w-24">
+                            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-ui-13 text-tea-text-dim pointer-events-none">$</span>
+                            <input
+                              type="number" min={0} step={0.01} inputMode="decimal"
+                              aria-label={item.unit === 'pcs' ? 'Price per piece (USD)' : 'Price per gram (USD)'}
+                              value={item.price ?? ''}
+                              onChange={e => updateItem(item.localId, { price: enteredNumber(e.target.value) })}
+                              placeholder="0.00"
+                              className="w-full min-h-tap rounded-xl border border-tea-border bg-tea-surface pl-5 pr-2 num text-ui-16 sm:text-ui-14 text-tea-text outline-none focus:border-tea-gold"
+                            />
+                          </div>
+                          <span className="text-ui-12 text-tea-text-sec">{item.unit === 'pcs' ? 'each' : '/g'}</span>
+                          <span className="ml-auto num text-ui-15 text-tea-text">{formatCurrency(total, 'USD', rates)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+                <div className={lineItems.length ? 'mt-3' : ''}>
+                  <InvoiceAddField
+                    suggestions={eligibleSuggestions}
+                    status={scopedEligibilityStatus}
+                    onRetry={() => void loadEligibleProducts(activeAccountId)}
+                    onInvoice={onInvoiceIds}
+                    onPick={addFromField}
+                    onAddByHand={addByHand}
+                    onFocusChange={setAddFieldFocused}
+                  />
+                </div>
+                {salesValidationError && <p role="alert" className="mt-3 text-ui-12 text-tea-text-sec">{salesValidationError}</p>}
+              </div>
+            ) : (
             <div>
               <div className="flex items-center justify-between mb-4">
                 <label className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec">Items</label>
@@ -1090,6 +1209,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
               </div>
               {salesValidationError && <p role="alert" className="mt-3 text-ui-11 text-tea-text-sec">{salesValidationError}</p>}
             </div>
+            )}
 
             {/* Notes, minimal underline style */}
             <div>
@@ -1103,12 +1223,24 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
               />
             </div>
 
+            {sendStep && (
+              <div className="rounded-xl border border-tea-border bg-tea-surface px-4 py-3" data-testid="invoice-live-message">
+                <p className="label-caps text-tea-text-sec">{firstNameFor ? `What ${firstNameFor} gets` : 'Who is it for?'}</p>
+                {firstNameFor && (
+                  <p className="mt-1 text-ui-14 text-tea-text">
+                    {invoiceMessage('')}<span className="text-tea-gold">teajia.com/i/…</span>
+                  </p>
+                )}
+              </div>
+            )}
+
             <div className="h-1" />
           </div>
         </div>
 
         {/* Footer: sticky, with large total display */}
-        <div className="px-6 pt-4 pb-nav-gap border-t border-tea-border shrink-0">
+        {/* While a tea is being added on a phone, the footer steps aside so the list has room. */}
+        <div className={`px-6 pt-4 pb-nav-gap border-t border-tea-border shrink-0 ${sendStep && addFieldFocused ? 'max-sm:hidden' : ''}`}>
 
           {/* Shipping */}
           <div className="flex items-center justify-between mb-3">

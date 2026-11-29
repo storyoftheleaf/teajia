@@ -1,6 +1,7 @@
 // Fake shop for the invoices and Sent UX preview. No real person, invoice or
 // tea: every name here is made up.
-import type { SendSummary } from '../../../admin/types';
+import type { Product, SendSummary } from '../../../admin/types';
+import type { EligibleSalesProduct } from '../../../lib/api';
 
 const hoursAgo = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString().replace('T', ' ').slice(0, 19);
 
@@ -87,4 +88,39 @@ export function previewPaymentMethods() {
     ],
     context: { local: null },
   };
+}
+
+// A small fake shelf, so adding a tea by code or name can be tried. Codes
+// follow the shop's form: vendor V1's second tea is V1T2.
+type PreviewTea = { id: string; code: string | null; name: string; type: 'Oolong' | 'Puerh' | 'Green' | 'White' | 'Black' | 'Teaware'; grams: number; price: number };
+const PREVIEW_VENDORS: Record<string, string> = { V1: 'Wuyi Rock Garden', V3: 'Bulang Hill Co-op', V7: 'Fuding Spring' };
+const PREVIEW_TEAS: PreviewTea[] = [
+  { id: 'p-v1t1', code: 'V1T1', name: 'Red Robe 2024', type: 'Oolong', grams: 420, price: 0.8 },
+  { id: 'p-v1t2', code: 'V1T2', name: 'Iron Arhat', type: 'Oolong', grams: 180, price: 0.95 },
+  { id: 'p-v1t3', code: 'V1T3', name: 'Water Sprite', type: 'Oolong', grams: 0, price: 0.7 },
+  { id: 'p-v3t1', code: 'V3T1', name: 'Bulang Old Tree 2016', type: 'Puerh', grams: 1250, price: 0.65 },
+  { id: 'p-v3t4', code: 'V3T4', name: 'Menghai Shou 2012', type: 'Puerh', grams: 600, price: 0.4 },
+  { id: 'p-v7t2', code: 'V7T2', name: 'Silver Needle', type: 'White', grams: 90, price: 1.2 },
+  { id: 'p-v7t5', code: 'V7T5', name: 'Dragon Well Spring', type: 'Green', grams: 300, price: 0.9 },
+  { id: 'p-old', code: null, name: 'Dian Hong Gold Buds', type: 'Black', grams: 250, price: 0.5 },
+  { id: 'p-pot', code: null, name: 'Small clay teapot', type: 'Teaware', grams: 3, price: 24 },
+];
+
+export function previewProducts(): Product[] {
+  return PREVIEW_TEAS.map(t => ({
+    id: t.id, type: t.type, givenName: t.name, productName: t.name, originCountry: 'China', originRegion: '',
+    pricePerGramUSD: t.type === 'Teaware' ? null : t.price, fixedRetailPriceUSD: t.type === 'Teaware' ? t.price : undefined,
+    costPerGramUSD: null, costAmount: null, stockGrams: t.type === 'Teaware' ? 0 : t.grams, quantityUnits: t.type === 'Teaware' ? t.grams : undefined,
+    lowStockThreshold: 0, description: '', tastingNotes: [], imageUrl: '', status: 'Active' as const, costCurrency: 'USD',
+    quantityPurchased: 0, isPersonal: false, canReorder: true, isPublic: true, shownInShop: true,
+  }) as Product);
+}
+
+export function previewEligibleProducts(): EligibleSalesProduct[] {
+  return PREVIEW_TEAS.map(t => ({
+    product_id: t.id, product_name: t.name, owner_id: null, owner_name: null,
+    quantity_unit: t.type === 'Teaware' ? 'unit' : 'g', physical_quantity: t.grams, held_quantity: 0, available_quantity: t.grams,
+    price_floor: null, grant_id: null, permission_reason: 'account_owner', short_code: t.code,
+    vendor_name: t.code ? PREVIEW_VENDORS[t.code.split('T')[0]] : null,
+  }) as EligibleSalesProduct);
 }
