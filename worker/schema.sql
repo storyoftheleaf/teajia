@@ -4375,6 +4375,27 @@ BEGIN
             (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
                 AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1))));
 END;
+-- Migration 0166: a merged or deleted vendor gives its V number back.
+CREATE TRIGGER IF NOT EXISTS short_code_vendor_merged AFTER UPDATE OF merged_into_id, deleted_at ON customers
+WHEN NEW.merged_into_id IS NOT NULL OR NEW.deleted_at IS NOT NULL
+BEGIN
+  DELETE FROM curate_vendor_short_codes WHERE vendor_id = NEW.id;
+END;
+
+CREATE TRIGGER IF NOT EXISTS short_code_vendor_unmerged AFTER UPDATE OF merged_into_id, deleted_at ON customers
+WHEN NEW.merged_into_id IS NULL AND NEW.deleted_at IS NULL
+ AND (OLD.merged_into_id IS NOT NULL OR OLD.deleted_at IS NOT NULL)
+ AND NEW.account_id IS NOT NULL AND (NEW.type = 'supplier'
+  OR EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid(NEW.tags) THEN NEW.tags ELSE '[]' END) WHERE value = 'vendor'))
+ AND NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c WHERE c.vendor_id = NEW.id)
+BEGIN
+  INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
+  VALUES (NEW.id, NEW.account_id,
+          'V' || COALESCE(
+            (SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers WHERE account_id = NEW.account_id AND n = 1)),
+            (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
+                AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1))));
+END;
 -- 0149_host_credit_fills_and_request_keys.sql
 CREATE TABLE IF NOT EXISTS host_credit_fills (
   invoice_id  TEXT PRIMARY KEY,
