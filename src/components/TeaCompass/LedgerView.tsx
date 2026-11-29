@@ -41,7 +41,6 @@ import { purchaseArrivalAction, purchaseArrivalTiming } from '../../lib/purchase
 import { orderMoney } from './curatePricing';
 import { TeaCard, TeaCardMeta, TeaCardMetric, TeaCardTitle } from '../tea/TeaCard';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
-import { matchOrderReceiptLine } from './receiptLineMatcher';
 
 // ─── Currency helpers ────────────────────────────────────────────────────────
 
@@ -85,16 +84,22 @@ const LineItemRow: React.FC<{
   const [receiveError, setReceiveError] = useState('');
   const receivingRef = useRef(false);
   const tx = useLedgerStore(s => s.transactions.find(transaction => transaction.id === txId));
-  const pendingReceipt = readOnly ? purchases.receiptProposals.find(receipt => receipt.status === 'pending'
-    && receipt.compass_entry_id === item.compassEntryId
-    && (receipt.idempotency_key === `order:${tx?.purchaseOrderId}:${item.compassEntryId}`
-      || receipt.idempotency_key === `ledger:${txId}:${item.compassEntryId}`)) : undefined;
-  const linkedReceipt = readOnly && tx?.purchaseOrderReceiptId
-    ? purchases.receipts.find(receipt => receipt.id === tx.purchaseOrderReceiptId && receipt.state !== 'cancelled')
+  const receiptId = readOnly ? tx?.purchaseOrderReceiptId : undefined;
+  const linkedReceipt = receiptId
+    ? purchases.receipts.find(receipt => receipt.id === receiptId && receipt.state !== 'cancelled')
     : undefined;
-  const incomingLine = matchOrderReceiptLine(item, linkedReceipt);
-  const receiptLineUnavailable = readOnly && Boolean(tx?.purchaseOrderReceiptId
-    && (item.purchaseReceiptLineId || item.productId) && !incomingLine);
+  const { purchaseReceiptLineId, productId } = item;
+  // A saved line identifies the purchase even on older orders without a product ID.
+  const incomingLine = purchaseReceiptLineId
+    ? linkedReceipt?.lines.find(line => line.id === purchaseReceiptLineId)
+    : productId ? linkedReceipt?.lines.find(line => line.product_id === productId) : undefined;
+  const receiptLineUnavailable = Boolean(receiptId && (purchaseReceiptLineId || productId) && !incomingLine);
+  const pendingReceipt = readOnly && !receiptLineUnavailable
+    ? purchases.receiptProposals.find(receipt => receipt.status === 'pending'
+      && receipt.compass_entry_id === item.compassEntryId
+      && (receipt.idempotency_key === `order:${tx?.purchaseOrderId}:${item.compassEntryId}`
+        || receipt.idempotency_key === `ledger:${txId}:${item.compassEntryId}`))
+    : undefined;
   const incomingQuantity = incomingLine ? Math.max(0, incomingLine.expected_quantity - incomingLine.received_quantity - incomingLine.cancelled_quantity) : 0;
   const quantityToReceive = pendingReceipt?.quantity ?? incomingQuantity;
   const unitToReceive = pendingReceipt?.unit ?? incomingLine?.unit;
@@ -160,7 +165,7 @@ const LineItemRow: React.FC<{
       {openTea && <Button variant="plain" type="button" className="tap-target" aria-label={`Open ${name} in Library`} onClick={openTea}><BookOpen size={16} aria-hidden="true" /></Button>}
       {stockHref && <Link className="tap-target" aria-label={`Open ${name} in Stock`} to={stockHref}><Package size={16} aria-hidden="true" /></Link>}
     </div>;
-    const purchaseQty = receiptLineUnavailable ? null : incomingLine?.expected_quantity ?? (isUnitBased ? item.quantityUnits : item.quantityGrams);
+    const purchaseQty = incomingLine?.expected_quantity ?? (isUnitBased ? item.quantityUnits : item.quantityGrams);
     const unitLabel = incomingLine?.unit === 'g' || (!incomingLine && !isUnitBased) ? 'g' : 'pcs';
     const arrivalTiming = readOnly && quantityToReceive > 0 ? purchaseArrivalTiming(logistics?.shipments ?? [], {
       orderId: tx?.purchaseOrderId,
