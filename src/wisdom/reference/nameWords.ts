@@ -8,8 +8,10 @@
 //
 // Read-only and pure. A word counts as explained when it is part of something
 // the base already names: a type or form, a place, a mark or grade, a producer,
-// a named tea, a cultivar, a way of making, or a Wisdom page's own label.
+// a named tea, a cultivar, a way of making, a Wisdom page's own label, or a
+// name the maker gave this one lot (lotNames.ts).
 import { normalizedWords } from './catalogue';
+import { lotNameWords } from './lotNames';
 import type { WisdomPageRef } from './teaMatching';
 import { CULTIVARS } from '../cultivars';
 import { MARKS, PRODUCERS, STYLES, aliasesOf } from '../producers';
@@ -75,7 +77,7 @@ let cache: { pages: readonly WisdomPageRef[]; phrases: string[]; compact: Set<st
  * as written in the name ("Pre-Qingming", "Tender-Bud"), each once.
  */
 export function unexplainedNameWords(
-  product: { product_name?: string | null; origin_region?: string | null; origin_country?: string | null },
+  product: { id?: string | null; product_name?: string | null; origin_region?: string | null; origin_country?: string | null },
   pages: readonly WisdomPageRef[],
 ): string[] {
   const name = product.product_name?.trim();
@@ -92,7 +94,8 @@ export function unexplainedNameWords(
   for (const phrase of phrases) {
     if (rest.includes(` ${phrase} `)) rest = rest.split(` ${phrase} `).join('  ');
   }
-  const leftover = new Set(rest.split(' ').filter(word => word && !/^\d/.test(word)
+  const ownNames = lotNameWords(product.id);
+  const leftover = new Set(rest.split(' ').filter(word => word && !/^\d/.test(word) && !ownNames.has(word)
     && !PLAIN_WORDS.has(word) && !cache!.compact.has(word) && !normalizeTeaType(word) && !normalizeTeaForm(word)));
   if (!leftover.size) return [];
 
