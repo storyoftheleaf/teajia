@@ -197,6 +197,22 @@ export default function McpPage() {
           </div>
         </section>
 
+        {/* One request */}
+        <section aria-labelledby="one-request" className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+          <div>
+            <p className="label-caps mb-3">One sentence</p>
+            <h2 id="one-request" className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Ask for the whole invoice</h2>
+            <p className="mt-4 text-ui-15 leading-[1.7] text-tea-text-sec">
+              Say what someone took, the way you would say it. Your assistant finds each tea, even one still on its way,
+              prices it by your shop&rsquo;s rule, adds the customer, and gives you the pay link once you say yes.
+            </p>
+          </div>
+          <blockquote className="rounded-xl border border-tea-border bg-tea-surface p-5 text-ui-15 leading-[1.7] text-tea-text md:p-6">
+            &ldquo;Max took 100 g of the Shuixian Dancong that&rsquo;s coming in, a 100 g box of the 1993 Y562 that was
+            outside counted stock, six cups at $12 and a Heart Sutra teapot for $200. Make the invoice.&rdquo;
+          </blockquote>
+        </section>
+
         {/* What it can do */}
         <section aria-labelledby="tools">
           <p className="label-caps mb-3">What it can do</p>

@@ -129,6 +129,13 @@ export interface ToolEnv {
   personal?: PersonalService;
   /** An invoice's pay link, from resolveInvoicePayment in index.ts. Null when there is none to give. */
   invoicePayLinks?: { payUrl: (accountId: string, invoiceId: string) => Promise<string | null> };
+  /**
+   * Other tools, called as the same caller through the same dispatcher an
+   * agent's call goes through: scope, owner checks and the audit line all
+   * apply. For a tool that chains existing tools (make_invoice) rather than
+   * writing a second copy of them. `can` says whether this key may run a tool.
+   */
+  toolCalls?: { call: (name: string, args: Record<string, unknown>) => Promise<Record<string, any>>; can: (name: string) => boolean };
 }
 
 /** The scopes a module may ask for. Mirrors MCP_SCOPES in mcp.ts. */
