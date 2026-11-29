@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { TeaCup } from '../TeaCupIcon';
 import { TeaPanelSummary } from '../tea/TeaPanelSummary';
 import { useCustomers, useProducts } from '../../admin/hooks/useAdminData';
@@ -100,6 +101,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const stockProductId = entry ? sharedStockRecordId(entry, stockProducts.data || []) : undefined;
   const stockProduct = stockProducts.data?.find(product => product.id === stockProductId);
   const teaPathResult = useTeaPath(entry, stockProduct, !previewEntry);
+  const queryClient = useQueryClient();
   if (!entry || !teaPathResult) return null;
   const { path, purchase } = teaPathResult;
   const workingStock = stockProduct && (stockProduct.inventoryPurpose != null
@@ -175,7 +177,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     useNotesStore.getState().updateNote(id, text);
     void syncNotes().catch(() => {});
   };
-  const openMaterial = () => { setActiveSection('notes'); requestAnimationFrame(() => materialRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
+  const openMaterial = () => { setActiveSection('tea'); requestAnimationFrame(() => materialRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
   const identity = libraryIdentity(entry);
   const rejected = entryIsRejected(entry);
   const shortCode = teaShortCode(supplierCodes.get(entry.linkedCustomerId || entry.vendorId || '') ?? null, entry.vendorTeaNumber);
@@ -187,10 +189,11 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     const current = useTeaCompassStore.getState();
     if (current.accountScopeId !== accountScopeId || current.accountScopeRevision !== accountScopeRevision || !current.getEntry(entry.id)?.synced) throw new Error('Saved on this device; sync is pending. Retry.');
   };
+  const saveGivenName = (value: string) => savePatch({ givenName: value.trim() || null, shopName: null });
   const saveField = (field: LibraryInlineField) => (value: string) => savePatch(libraryInlinePatch(entry, field, value));
   const chosenName = (entry.givenName ?? entry.shopName)?.trim();
   const hasChosenName = !!chosenName && chosenName !== entry.name.trim();
-  const editChosenName = <LibraryGivenName entry={entry} emptyLabel="Add name" className={hasChosenName ? 'text-ui-17 font-medium text-tea-text' : 'text-tea-gold-lt'} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />;
+  const editChosenName = <LibraryGivenName entry={entry} emptyLabel="Add name" className={hasChosenName ? 'text-ui-17 font-medium text-tea-text' : 'text-tea-gold-lt'} onSave={saveGivenName} />;
   const editSourceName = <LibraryInlineValue multiline value={identity.name} display={identity.name || 'Name this tea'} label="Tea name" onSave={saveField('name')} />;
   return <div className="tea-record-panel flex h-full min-w-0 flex-col" data-testid="library-entry-detail">
     {!embedded && <header className="shrink-0 flex min-h-tap items-center gap-2 border-b border-tea-border px-2" data-testid="tea-record-header">
@@ -199,15 +202,17 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       <span role="status" className="shrink-0 text-ui-11 text-tea-text-sec">{syncError ? 'Saved locally' : entry.synced ? 'Saved' : 'Saving…'}</span>
     </header>}
     <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-nav-gap" data-testid="tea-record-scroll">
-      <div className="pt-3">
+      <div className="pt-1">
         <TeaPanelSummary plain
           title={hasChosenName ? editChosenName : editSourceName}
-          subtitle={hasChosenName ? editSourceName : editChosenName}
+          subtitle={hasChosenName ? editSourceName : undefined}
           metadata={<>
             {/* The supplier's name opens their shared record (no pencil). */}
             {linkedSupplier.name || entry.vendorName
               ? <LibrarySupplierActions asName supplierId={linkedSupplier.id ?? entry.vendorId} supplierName={linkedSupplier.name || entry.vendorName || 'Supplier'} onRenamed={() => { if (accountScopeId) void hydrateCompassEntries(accountScopeId); }} />
               : <span>Supplier not recorded</span>}
+          </>}
+          facts={<>
             {entry.type && <span>{entry.type}</span>}
             <LibraryInlineValue value={identity.year} display={identity.year || 'Add year'} label="Year" onSave={saveField('year')} />
             {shortCode && <span className="tabular-nums" data-testid="library-card-code">{shortCode}</span>}
@@ -256,17 +261,9 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       </section>
       <TeaRecordAssistant entry={entry} compact />
       </>}
-      <RecordGroup title="About this tea" active={activeSection === 'tea'}>
-        <TeaRecordFields key={`${entry.id}:identity`} entry={entry} section="attributes" flat onChange={patch => updateEntry(entry.id, patch)} />
-        {entry.category === 'tea' && <button type="button" className={actionClass} onClick={() => setMoreFieldsOpen(true)}>More fields</button>}
-      </RecordGroup>
-      <RecordGroup title="Story & description" active={activeSection === 'notes'}>
-        <TeaRecordFields key={`${entry.id}:description`} entry={entry} section="description" onChange={patch => updateEntry(entry.id, patch)} />
-      </RecordGroup>
-      {activeSection === 'notes' && <section ref={materialRef} aria-label="Source material" className="py-2">
-        <h3 className="text-ui-14 font-medium mb-2">Source material · {validPhotos.length} photos</h3>
-        <div className="space-y-4 pb-4 pt-1">
-          <section aria-label="Tea photos"><PhotoCapture entryId={entry.id} allowShopReview={!!stockProductId && !previewEntry} photos={validPhotos}
+      {activeSection === 'tea' && <section ref={materialRef} aria-label="Tea photos" className="pt-3">
+        <h3 className="mb-1 text-ui-12 text-tea-text-sec">Photos{validPhotos.length ? ` · ${validPhotos.length}` : ''}</h3>
+        <PhotoCapture entryId={entry.id} allowShopReview={!!stockProductId && !previewEntry} photos={validPhotos}
             onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: [...current.photos, url] }); }}
             onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: current.photos.map(url => url === oldUrl ? newUrl : url) }); }}
             onRemovePhoto={index => updateEntry(entry.id, { photos: validPhotos.filter((_, i) => i !== index) })}
@@ -275,7 +272,18 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
               ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}),
               ...(data.extraNotes ? { notes: [current.notes, data.extraNotes].filter(Boolean).join('\n\n') } : {}),
             }); }} />
-          </section>
+      </section>}
+      <RecordGroup title="About this tea" active={activeSection === 'tea'}>
+        <TeaRecordFields key={`${entry.id}:identity`} entry={entry} section="attributes" flat onChange={patch => updateEntry(entry.id, patch)}
+          givenName={{ value: hasChosenName ? chosenName ?? '' : '', onCommit: value => { void saveGivenName(value).then(() => queryClient.invalidateQueries({ queryKey: ['products'] })).catch(() => undefined); } }} />
+        {entry.category === 'tea' && <button type="button" className={actionClass} onClick={() => setMoreFieldsOpen(true)}>More fields</button>}
+      </RecordGroup>
+      <RecordGroup title="Story & description" active={activeSection === 'notes'}>
+        <TeaRecordFields key={`${entry.id}:description`} entry={entry} section="description" onChange={patch => updateEntry(entry.id, patch)} />
+      </RecordGroup>
+      {activeSection === 'notes' && <section aria-label="Source material" className="py-2">
+        <h3 className="text-ui-14 font-medium mb-2">Source material</h3>
+        <div className="space-y-4 pb-4 pt-1">
           <TeaRecordFields key={`${entry.id}:notes`} entry={entry} section="notes" onChange={patch => updateEntry(entry.id, patch)} />
           {notes.map(note => <label key={note.id} className="block space-y-1"><span className="text-ui-12 text-tea-text-sec">{note.sourceType === 'voice' ? 'Voice note' : note.sourceType === 'tasting' ? 'Tasting note' : note.sourceType === 'vendor' ? 'Supplier note' : 'Note'} · {note.authorName} · {new Date(note.createdAt).toLocaleDateString()}</span><textarea aria-label={`${note.sourceType === 'voice' ? 'Voice note' : 'Note'} from ${note.authorName}`} rows={3} className="input-field w-full text-ui-16 px-3 py-2" defaultValue={note.text} onBlur={event => { if (event.target.value !== note.text) editNote(note.id, event.target.value); }} /></label>)}
           <TeaRecordFields key={`${entry.id}:provenance`} entry={entry} section="provenance" flat onChange={patch => updateEntry(entry.id, patch)} />

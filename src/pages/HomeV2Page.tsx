@@ -89,8 +89,10 @@ const TEMPLATE = {
 /** The home page's own slug in the story-content store, for the frames it carries. */
 const HOME_SLUG = 'home';
 
-/** The left edge every line of text on the page starts from, on desktop. */
-const EDGE = 'lg:pl-[calc(var(--teajia-sidebar-w)+4rem)]';
+/** The left edge every line of text on the page starts from, on desktop, and
+ *  the same four rems kept clear on the right, so the column sits evenly
+ *  between the rail and the window's edge (Adrian, 2026-11-29). */
+const EDGE = 'lg:pl-[calc(var(--teajia-sidebar-w)+4rem)] lg:pr-16';
 
 /** The three sizes. */
 const DISPLAY = 'font-display font-normal text-[clamp(26px,2.5vw,36px)] leading-[1.1] tracking-[0.01em]';
@@ -238,7 +240,7 @@ const HomeV2Page: React.FC = () => {
       </section>
 
       {/* The contents: the four doors, each a row with its picture. */}
-      {launchFour && <HomeFourDoors className={`${EDGE} px-6 sm:px-10 lg:pr-16 mt-2 lg:mt-12`} />}
+      {launchFour && <HomeFourDoors className={`${EDGE} px-6 sm:px-10 mt-2 lg:mt-12`} />}
 
       {/* The table: three plates of equal width, in the order the line under
           the headline names them: the magazine, the shelf, tea house design. */}
@@ -306,8 +308,9 @@ const HomeV2Page: React.FC = () => {
 
       {/* The house keeps each character beside its complete meaning on mobile.
           On wider screens the three meanings return to one editorial row. */}
-      <section aria-label="The house" className={`${MOVEMENT} ${EDGE}`}>
-        <div className="bg-tea-elevated px-6 sm:px-10 lg:px-16 pt-16 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 lg:pb-20 flex flex-col items-center text-center">
+      <section aria-label="The house" className={MOVEMENT}>
+        {/* The band runs from one edge of the window to the other, behind the rail; its words keep the page's column. */}
+        <div className={`bg-tea-elevated px-6 sm:px-10 ${EDGE} pt-16 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 lg:pb-20 flex flex-col items-center text-center`}>
           <LogoText size="panel" color="var(--tea-text)" className="h-[clamp(67px,8.4vw,123px)] w-auto" />
           <p className={`${BODY} mt-6 max-w-[46ch] text-tea-text-sec`}>
             Teajia is a home for tea. A place to source, study, and share with those who gather around the leaf.

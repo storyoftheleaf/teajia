@@ -43,7 +43,7 @@ Run `npm run dev:test` and open `/preview/tea-ui/` on the local server. The refe
 | Use | Import | Examples in the app |
 |---|---|---|
 | Tea on a list or order | [`TeaCard`, `TeaCardTitle`, `TeaCardMetric`](../src/components/tea/TeaCard.tsx) | [Library](../src/components/TeaCompass/BrowseCard.tsx), [Purchase Tracking](../src/admin/components/inventory/PurchaseTrackingView.tsx) |
-| Tea identity at the top of a detail panel (`plain` drops the card frame; Tea details sheet) | [`TeaPanelSummary`](../src/components/tea/TeaPanelSummary.tsx) | [Stock](../src/admin/components/ProductEditPanel.tsx), [Library](../src/components/TeaCompass/CompassEntryDetailPanel.tsx) |
+| Tea identity at the top of a detail panel (`plain` drops the card frame, `facts` adds a second line under the supplier; Tea details sheet) | [`TeaPanelSummary`](../src/components/tea/TeaPanelSummary.tsx) | [Stock](../src/admin/components/ProductEditPanel.tsx), [Library](../src/components/TeaCompass/CompassEntryDetailPanel.tsx) |
 | Main selection beside a compact quantity | [`TeaCardControlRow`](../src/components/tea/TeaCard.tsx) with `tea-card-control` on both controls | Supplier order |
 | A tasting or a more detailed continuation | [`TastingSession`](../src/components/tasting/TastingSession.tsx) and the [shared impression fields](../src/components/tasting/YourImpression.tsx) | Curate, the personal journal, and tea sessions |
 

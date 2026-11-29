@@ -8,6 +8,7 @@ vi.mock('./LibraryGivenName', () => ({ LibraryGivenName: () => null }));
 vi.mock('../../lib/teaCompassSync', () => ({ syncCompassEntries: vi.fn() }));
 vi.mock('../shared/BottomSheet', () => ({ BottomSheet: () => null }));
 vi.mock('../tasting/TastingSession', () => ({ TastingSession: () => null }));
+vi.mock('./PhotoCapture', () => ({ PhotoCapture: () => null }));
 import { BrowseCard } from './BrowseCard';
 import { createEmptyEntry } from './types';
 

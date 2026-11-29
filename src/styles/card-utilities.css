@@ -128,6 +128,38 @@
   }
 }
 
+/* ==============================   The one loading emblem (EmblemLoader)
+   Every wait shows it at the same place, the centre of the screen beside
+   the desktop rail, so one wait handing over to the next never moves or
+   restarts it. Its breath runs on one clock: EmblemLoader sets a negative
+   animation-delay so a new loader joins mid-breath.
+   ============================================ */
+
+.emblem-loader-anchor {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .emblem-loader-anchor {
+    left: calc(50% + var(--teajia-sidebar-w, 0px) / 2);
+  }
+}
+
+@keyframes emblem-breathe {
+  0%, 100% { opacity: 0.3; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.emblem-breathe { animation: emblem-breathe 1.9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem-breathe { animation: none; opacity: 0.7; }
+}
+
 /* Theme variables and the button classes moved to tokens.css (the master style file). */
 
 
@@ -8002,6 +8034,8 @@ body.cart-panel-open .commerce-dock {
 .tea-summary-plain .library-inline-value > button { min-height: var(--tap-min); }
 .tea-path-go { padding: 0; }
 .tea-summary-meta .tap-target { min-width: 0; }
+/* Header lines sit at text spacing; each tap area still reaches 44px, overlapping its neighbours' empty space. */
+.tea-summary-plain .tap-target { margin-block: calc((var(--control-h-sm) - var(--tap-min)) / 2); }
 /* Tea details: next step, Choose and Reject, and one compact action in one row. */
 .tea-path-lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); }
 .tea-path-toggle { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); min-width: 0; text-align: left; }
