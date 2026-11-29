@@ -13,7 +13,7 @@ export function ownerClayReading(pot: Pot, decision: Decision, entries: Entry[])
     return {
       label: 'Clay',
       paragraphs: [yixing, 'You identified this pot’s clay as ' + name + '.', confirmed.summary].filter(Boolean),
-      links: [{ name, href: guidePath(pot, confirmed.id, true), appearance: 'button' }, review],
+      links: [review],
     };
   }
   const lead = pot.clayLead;
