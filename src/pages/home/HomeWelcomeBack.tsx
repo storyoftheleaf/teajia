@@ -55,12 +55,13 @@ export const HomeWelcomeBack: React.FC<{
     setAdded(true);
   };
   const firstName = authUser.name?.trim().split(/\s+/)[0];
+  const greeting = firstName ? `Welcome back, ${firstName}` : 'Welcome back';
   const again = 'shrink-0 font-display text-ui-18 italic leading-none text-tea-gold';
 
   return (
     <section aria-label="Welcome back" data-testid="home-welcome-back" className={`w-fit max-w-full ${className}`}>
       <p className="flex items-center gap-3">
-        <span className={`min-w-0 truncate ${kickerClassName}`}>{firstName ? `Welcome back, ${firstName}` : 'Welcome back'}</span>
+        <span title={greeting} className={`min-w-0 truncate ${kickerClassName}`}>{greeting}</span>
         <span aria-hidden="true" className="h-0 min-w-6 flex-1 border-t border-tea-border" />
         {onShelf.length > 0 && onAddToOrder && (added
           ? <span role="status" className={again}>In your order</span>
@@ -70,7 +71,7 @@ export const HomeWelcomeBack: React.FC<{
         {last.map((tea, i) => (
           <React.Fragment key={tea.product_id}>
             {i > 0 && <span aria-hidden="true" className="text-tea-gold">{' · '}</span>}
-            <Link to={buildPublicProductHref({ id: tea.product_id }, DEFAULT_PUBLIC_STORE_SLUG)} className="transition-colors duration-300 hover:text-tea-gold">{tea.tea.name}</Link>
+            <Link to={buildPublicProductHref({ id: tea.product_id }, DEFAULT_PUBLIC_STORE_SLUG)} title={tea.tea.name} className="transition-colors duration-300 hover:text-tea-gold">{tea.tea.name}</Link>
           </React.Fragment>
         ))}
       </p>
