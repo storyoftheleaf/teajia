@@ -72,14 +72,18 @@ export function RecordVoice({ entryId, compact = false }: { entryId: string; com
 }
 
 type RecordFieldSection = 'all' | 'identity' | 'description' | 'notes' | 'quote' | 'provenance' | 'attributes';
-export function TeaRecordFields({ entry, onChange, section = 'all', flat = false }: { entry: TeaCompassEntry; onChange: (patch: Partial<TeaCompassEntry>) => void; section?: RecordFieldSection; flat?: boolean }) {
+/** `givenName`: on Tea details the attributes start with the shop's own name
+ *  for the tea in place of the Chinese name (Adrian, 2026-11-29). */
+export function TeaRecordFields({ entry, onChange, section = 'all', flat = false, givenName }: { entry: TeaCompassEntry; onChange: (patch: Partial<TeaCompassEntry>) => void; section?: RecordFieldSection; flat?: boolean; givenName?: { value: string; onCommit: (text: string) => void } }) {
   const Group = flat ? 'section' : 'details';
   const Heading = flat ? 'h3' : 'summary';
   const show = (value: RecordFieldSection) => section === 'all' || section === value;
   return <section aria-label="Edit tea record" className="space-y-4 min-w-0">
     {(show('identity') || section === 'attributes') && <><div className={section === 'attributes' ? 'grid grid-cols-2 gap-3' : 'grid grid-cols-1 sm:grid-cols-2 gap-3'}>
       {section !== 'attributes' && <TextField label="Tea name" value={entry.name} onCommit={name => onChange({ name })} />}
-      <TextField label="Chinese name" value={entry.chineseName} onCommit={chineseName => onChange({ chineseName })} />
+      {section === 'attributes' && givenName
+        ? <TextField label="Given name" value={givenName.value} onCommit={givenName.onCommit} />
+        : <TextField label="Chinese name" value={entry.chineseName} onCommit={chineseName => onChange({ chineseName })} />}
       {section !== 'attributes' && <TextField label="Source" value={entry.vendorName} onCommit={vendorName => onChange({ vendorName, vendorId: undefined, linkedCustomerId: undefined, vendorDetails: undefined })} />}
       <TextField label="Origin" value={entry.originRegion} onCommit={originRegion => onChange({ originRegion })} />
     </div>
