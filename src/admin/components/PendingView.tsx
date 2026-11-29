@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { seatsTakenWord } from '../../lib/seatsWord';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { Loader2, ArrowRight, Minus, Plus } from 'lucide-react';
@@ -69,7 +70,7 @@ const journey = (attendee: PendingAttendee): React.ReactNode => ((attendee.sessi
   </>
 ) : null);
 
-interface EventGroup { eventId: string; title: string; date: string; attendees: PendingAttendee[] }
+interface EventGroup { eventId: string; title: string; date: string; seats?: number; seatsTaken?: number; attendees: PendingAttendee[] }
 
 /** Approve in one tap, with every guest asked for. Opening the row still gives the slots, Waitlist and Deny. */
 const ApproveWord: React.FC<{ attendee: PendingAttendee; onRefresh: () => void }> = ({ attendee, onRefresh }) => {
@@ -194,7 +195,7 @@ const RsvpSheet: React.FC<{ attendee: PendingAttendee; group: EventGroup; onRefr
       {/* The rest of the table, so one evening is decided on one sheet. On a phone the same rows sit right below. */}
       {group.attendees.length > 1 && (
         <SheetSection label="Pending Event RSVPs" count={group.attendees.length} trailing={isToday(group.date) ? <Waits>{TODAY_MARK}</Waits> : undefined} className="hidden lg:block">
-          <p className={`${NOTE} pb-1 text-ui-13`}>{group.title}<Dot />{formatEventDate(group.date)}</p>
+          <p className={`${NOTE} pb-1 text-ui-13`}>{group.title}<Dot />{formatEventDate(group.date)}{group.seats != null && group.seatsTaken != null && <><Dot />{seatsTakenWord(group.seatsTaken, group.seats)}</>}</p>
           <ul>
             {group.attendees.map(other => (other.id === attendee.id
               ? <SheetLine key={other.id} name={other.fullName} amount={requestedGuests > 0 ? guestsWord(requestedGuests) : undefined} figure={<Settled>{ON_THIS_SHEET}</Settled>} />
@@ -226,7 +227,7 @@ export const PendingView: React.FC<{ inquiries?: InquirySlot }> = ({ inquiries }
     const groups = new Map<string, EventGroup>();
     for (const a of pendingAttendees) {
       if (!groups.has(a.eventId)) {
-        groups.set(a.eventId, { eventId: a.eventId, title: a.eventTitle, date: a.eventDate, attendees: [] });
+        groups.set(a.eventId, { eventId: a.eventId, title: a.eventTitle, date: a.eventDate, seats: a.eventSeats, seatsTaken: a.eventSeatsTaken, attendees: [] });
       }
       groups.get(a.eventId)!.attendees.push(a);
     }
@@ -311,7 +312,7 @@ export const PendingView: React.FC<{ inquiries?: InquirySlot }> = ({ inquiries }
             <li className={`${NOTE} border-b border-tea-border px-3 py-3 text-ui-13`}>No pending RSVPs.</li>
           ) : eventGroups.map((group) => (
             <React.Fragment key={group.eventId}>
-              <SubHead title={group.title} note={formatEventDate(group.date)} mark={isToday(group.date) ? <Waits>{TODAY_MARK}</Waits> : undefined}>
+              <SubHead title={group.title} note={group.seats != null && group.seatsTaken != null ? `${formatEventDate(group.date)} · ${seatsTakenWord(group.seatsTaken, group.seats)}` : formatEventDate(group.date)} mark={isToday(group.date) ? <Waits>{TODAY_MARK}</Waits> : undefined}>
                 <ActionWord className="!min-h-0 shrink-0" onClick={() => navigate(`/admin/events/${group.eventId}?tab=requests`)}>Open event</ActionWord>
               </SubHead>
               {group.attendees.map((attendee) => {

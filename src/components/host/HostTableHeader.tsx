@@ -1,6 +1,7 @@
 // The top of the host's page for one table (Launch 2, H4): the day and time,
 // the door in words, seats taken of seats, the link to send, and two quiet
 // controls for the door and the seats while the table is still ahead.
+import { seatsTakenWord } from '../../lib/seatsWord';
 import { useState, type FormEvent } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../shared/Button';
@@ -37,7 +38,7 @@ export function HostTableHeader({ tableId, detail }: HostTablePartProps) {
       <p className={hostText}>{when}</p>
       <p className={hostText} data-host-door={table.door ?? 'request'}>{doorWords(table.door)}</p>
       <p className={hostText} data-host-seats>
-        {table.seats_taken} of {table.seats} {table.seats === 1 ? 'seat' : 'seats'} taken
+        {seatsTakenWord(table.seats_taken, table.seats)}
       </p>
       <input className={fieldClass} type="text" aria-label="Table link" value={table.link} readOnly
         onFocus={event => event.target.select()} />

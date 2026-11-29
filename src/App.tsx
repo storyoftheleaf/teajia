@@ -1,7 +1,7 @@
 import { PrivateSubjectPhotos } from './components/events/PrivateKeptSetupPhotos';
 
 import React, { useState, useMemo, useEffect, useRef, useCallback, Suspense } from 'react';
-import { lazyPreload, lazyWithRetry, preloadWhenIdle } from './lib/lazyWithRetry';
+import { lazyPreload, lazyWithRetry, preloadWhenIdle } from './lib/lazyWithRetry'; import { installIntentPreload, registerRoutePreloads } from './lib/routePreload';
 import { teaTableOpen } from './lib/teaTable'; import { favouritesOpen } from './lib/favouritesOpen';
 import { Routes, Route, Navigate, useLocation, useNavigate, useParams, type Location } from 'react-router-dom';
 import { FollowRenamedPerson } from './pages/renamedPeople';
@@ -221,7 +221,7 @@ import { InventoryProvider, useInventory } from './context/InventoryContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ImagePreloaderProvider } from './context/ImagePreloaderContext';
 // Your table and Advise load on demand, out of every visitor's first download.
-const AccountPanel = lazyWithRetry(() => import('./components/AccountPanel').then(m => ({ default: m.AccountPanel })));
+const AccountPanel = lazyPreload(() => import('./components/AccountPanel').then(m => ({ default: m.AccountPanel })));
 import type { PanelView } from './components/AccountPanel/types';
 import { useYourTablePage, YOUR_TABLE_PATHS } from './components/AccountPanel/useYourTablePage';
 import { GlobalSearch } from './components/shared/GlobalSearch';
@@ -230,7 +230,7 @@ import { LeftSidebar } from './components/LeftSidebar';
 import { BottomTabBar } from './components/BottomTabBar';
 import { SiteMenu } from './components/SiteMenu';
 import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
-const AdvisePage = lazyWithRetry(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })));
+const AdvisePage = lazyPreload(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })));
 import AboutPage from './AboutPage';
 import PrivacyPage from './pages/PrivacyPage';
 import PhotographsPage from './pages/PhotographsPage';
@@ -310,10 +310,10 @@ const AppContent = () => {
   } = useAppStore();
   const { isAdmin, isAuthenticated, isSessionReady, completeSignIn } = useAuth();
   const syncEnabled = isAuthenticated && isSessionReady;
-  // Fetch the main sections' code (and Manage's) while idle, so a tap opens at once.
+  // Load ahead only what is in view or reached for (routePreload.ts): the bar's sections and Your table while idle, anything else on touch or hover.
   const hasManage = useAppStore(state => state.memberships.length > 0 || !!state.platformRole) && isAuthenticated;
-  useEffect(() => preloadWhenIdle([Shop, ReadIndex, WisdomHomePage, LessonsHub, SpacesPage, TeaTablePage,
-    ...(hasManage ? [AdminApp] : [])]), [hasManage]);
+  useEffect(() => { const off = registerRoutePreloads([['/shop', Shop], ['/read', ReadIndex], ['/read/lessons', LessonsHub], ['/wisdom', WisdomHomePage], ['/spaces', SpacesPage], ['/tea-table', TeaTablePage], ['/advise', AdvisePage], ['/admin', AdminApp]]); const stop = installIntentPreload(); return () => { off(); stop(); }; }, []);
+  useEffect(() => preloadWhenIdle([Shop, ReadIndex, WisdomHomePage, SpacesPage, TeaTablePage, ...(isAuthenticated ? [AccountPanel] : []), ...(hasManage ? [AdminApp] : [])]), [isAuthenticated, hasManage]);
   useFavoritesSync(syncEnabled);
   useOfflineSync(syncEnabled);
   useTastingJournalSync(syncEnabled);
