@@ -66,7 +66,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | Teaware's card | `TeawareAlcoveCard`, `TeawareGlyph` | `src/components/shop/` |
 | A tea's writing (types, places, producers) | the Wisdom Base, never text written on the page | `docs/TEA_WISDOM_BASE.md` |
 | A tea on a list or order | `TeaCard`, `TeaCardTitle`, `TeaCardMetric`, `TeaCardControlRow` | `src/components/tea/TeaCard.tsx` |
-| Tea identity at the top of a detail panel (`plain`: no card frame, name in the tea name face, one metadata line) | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
+| Tea identity at the top of a detail panel (`plain`: no card frame, name in the tea name face, one metadata line; `facts` a second line under the supplier) | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
 
 A page that needs a tea's description opens the shop's own page through
 `LinkTeaPage` (or the card through `AlcoveModal`) and adds only its extra

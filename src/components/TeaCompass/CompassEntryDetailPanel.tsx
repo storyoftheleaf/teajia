@@ -189,10 +189,11 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     const current = useTeaCompassStore.getState();
     if (current.accountScopeId !== accountScopeId || current.accountScopeRevision !== accountScopeRevision || !current.getEntry(entry.id)?.synced) throw new Error('Saved on this device; sync is pending. Retry.');
   };
+  const saveGivenName = (value: string) => savePatch({ givenName: value.trim() || null, shopName: null });
   const saveField = (field: LibraryInlineField) => (value: string) => savePatch(libraryInlinePatch(entry, field, value));
   const chosenName = (entry.givenName ?? entry.shopName)?.trim();
   const hasChosenName = !!chosenName && chosenName !== entry.name.trim();
-  const editChosenName = <LibraryGivenName entry={entry} emptyLabel="Add name" className={hasChosenName ? 'text-ui-17 font-medium text-tea-text' : 'text-tea-gold-lt'} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />;
+  const editChosenName = <LibraryGivenName entry={entry} emptyLabel="Add name" className={hasChosenName ? 'text-ui-17 font-medium text-tea-text' : 'text-tea-gold-lt'} onSave={saveGivenName} />;
   const editSourceName = <LibraryInlineValue multiline value={identity.name} display={identity.name || 'Name this tea'} label="Tea name" onSave={saveField('name')} />;
   return <div className="tea-record-panel flex h-full min-w-0 flex-col" data-testid="library-entry-detail">
     {!embedded && <header className="shrink-0 flex min-h-tap items-center gap-2 border-b border-tea-border px-2" data-testid="tea-record-header">
@@ -262,7 +263,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       </>}
       <RecordGroup title="About this tea" active={activeSection === 'tea'}>
         <TeaRecordFields key={`${entry.id}:identity`} entry={entry} section="attributes" flat onChange={patch => updateEntry(entry.id, patch)}
-          givenName={{ value: hasChosenName ? chosenName ?? '' : '', onCommit: value => { updateEntry(entry.id, { givenName: value.trim() || null, shopName: null }); void queryClient.invalidateQueries({ queryKey: ['products'] }); } }} />
+          givenName={{ value: hasChosenName ? chosenName ?? '' : '', onCommit: value => { void saveGivenName(value).then(() => queryClient.invalidateQueries({ queryKey: ['products'] })).catch(() => undefined); } }} />
         {entry.category === 'tea' && <button type="button" className={actionClass} onClick={() => setMoreFieldsOpen(true)}>More fields</button>}
       </RecordGroup>
       <RecordGroup title="Story & description" active={activeSection === 'notes'}>
