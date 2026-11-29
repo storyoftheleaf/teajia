@@ -113,7 +113,7 @@ function useWelcome(onAddToOrder?: AddToOrder) {
     now = { kind: 'last', teas: last.map(boughtAsNow) };
   }
 
-  const linkWords = 'font-display italic text-tea-gold transition-colors duration-300 hover:text-tea-gold-lt';
+  const linkWords = 'font-display text-tea-gold transition-colors duration-300 hover:text-tea-gold-lt';
   /** The one thing to do next. */
   const action = (size: string): React.ReactNode => {
     if (!now) return null;
@@ -122,7 +122,7 @@ function useWelcome(onAddToOrder?: AddToOrder) {
     if (now.kind === 'order') return <Link to="/account/orders" className={cls}>See your order</Link>;
     if (onShelf.length === 0 || !onAddToOrder) return null;
     return added
-      ? <span role="status" className={`shrink-0 whitespace-nowrap font-display italic text-tea-gold ${size}`}>In your order</span>
+      ? <span role="status" className={`shrink-0 whitespace-nowrap font-display text-tea-gold ${size}`}>In your order</span>
       : <button type="button" onClick={orderAgain} className={cls}>{ORDER_AGAIN_LABEL}</button>;
   };
 
@@ -132,8 +132,8 @@ function useWelcome(onAddToOrder?: AddToOrder) {
 /**
  * Your teas, in the contents (Adrian, 2026-11-29: "Be critical, how would a
  * good website do this?" He chose to take the welcome off the cover). The cover
- * stays the brand's alone; a returning buyer finds their teas one scroll down,
- * a row of the contents under the doors, in the doors' columns and hairline:
+ * stays the brand's alone; a returning buyer finds their teas right under the cover, full width, in
+ * the doors' columns and hairline:
  * two lines, "Your teas" with what is happening now, then the teas' names and
  * the one action, and the first tea's picture at the right where a door's
  * picture stands, large enough to read (Adrian, 2026-11-29: "2 lines with a
@@ -153,8 +153,8 @@ export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: str
         <div className="min-w-0">
           <p className="flex min-w-0 items-baseline justify-between gap-x-4">
             <span className="min-w-0 truncate">
-              <span className="type-subtitle text-tea-text">Your teas</span>
-              <span className="ml-3 hidden font-display text-ui-16 italic text-tea-text-dim sm:inline">{stateWords(now)}</span>
+              <span className="font-display text-ui-20 text-tea-text">Your teas</span>
+              <span className="ml-3 hidden font-display text-ui-16 text-tea-text-dim sm:inline">{stateWords(now)}</span>
             </span>
             {action('text-ui-16')}
           </p>
@@ -163,13 +163,13 @@ export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: str
               <React.Fragment key={tea.key}>
                 {i > 0 && <span aria-hidden="true" className="font-display text-ui-16 text-tea-text-dim">{' · '}</span>}
                 {tea.href
-                  ? <Link to={tea.href} title={tea.name} className="font-display text-ui-16 italic text-tea-text-sec transition-colors duration-300 hover:text-tea-gold">{tea.name}</Link>
-                  : <span className="font-display text-ui-16 italic text-tea-text-sec">{tea.name}</span>}
+                  ? <Link to={tea.href} title={tea.name} className="font-display text-ui-16 text-tea-text-sec transition-colors duration-300 hover:text-tea-gold">{tea.name}</Link>
+                  : <span className="font-display text-ui-16 text-tea-text-sec">{tea.name}</span>}
               </React.Fragment>
             ))}
           </p>
         </div>
-        <span aria-hidden="true" className="flex aspect-square w-full items-center justify-center overflow-hidden bg-tea-surface font-display text-ui-20 italic text-tea-gold">
+        <span aria-hidden="true" className="flex aspect-square w-full items-center justify-center overflow-hidden bg-tea-surface font-display text-ui-20 text-tea-gold">
           {first?.image ? <img src={first.image} alt="" loading="lazy" className="h-full w-full object-cover saturate-[.85]" /> : (first?.name.charAt(0) ?? '')}
         </span>
       </div>
