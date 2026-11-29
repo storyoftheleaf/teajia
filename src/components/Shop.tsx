@@ -333,8 +333,10 @@ export const Shop: React.FC<ShopProps> = ({
     </div>
   );
 
+  // No fade in: after the loader, a page rising from nothing read as the
+  // section loading again (Adrian, 2026-11-29).
   return (
-    <div className="flex flex-col flex-1 bg-tea-bg animate-[fadeIn_0.5s_ease-out]">
+    <div className="flex flex-col flex-1 bg-tea-bg">
       <Helmet>
         <title>Shop · Teajia</title>
         <meta name="description" content="Browse curated fine teas and teaware. Oolongs, pu-erh, greens, whites, and handmade vessels, sourced directly from farmers and artisans." />

@@ -82,7 +82,7 @@ describe('what the provider said reaches the draft, and the key does not', () =>
     expect(failure.code).toBe('analysis_provider_400');
     expect(failure.message).toBe('analysis_provider_400: invalid_request_error: no');
     /* The browser decides a draft is retryable by the prefix, so the stored
-       message has to keep it. src/components/CurateV2/import/importErrorMessage.ts */
+       message has to keep it. src/components/TeaCompass/import/importErrorMessage.ts */
     expect(failure.message.startsWith('analysis_')).toBe(true);
     expect(analysisProviderFailure(new Error('analysis_no_usable_evidence'))).toMatchObject({ code: 'analysis_no_usable_evidence', detail: '' });
   });

@@ -959,7 +959,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       setContainerHeight(el.clientHeight);
 
       // Dev-only guard: the scroll container relies on a chain of ancestor heights
-      // (h-full / flex-1 / min-h-0) up through PageTransition, the routes wrapper,
+      // (h-full / flex-1 / min-h-0) up through AdminPage, the routes wrapper,
       // <main>, AdminContent root, and App.tsx's outer h-screen container. If any
       // of those lose their height contract (a wrapper inserted without h-full,
       // a flex parent missing min-h-0, etc.) this element collapses to 0 and the
@@ -2852,7 +2852,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
             onOpenSource={stableOpenSupplier}
             supplierCard={supplierCard}
             groupActions={(label, items) => <SupplierActionsMenu phone label={label} items={items} onRename={renameSupplier} onAssign={setUnknownSupplierProducts} onDetails={stableOpenSupplier} />}
-            tools={product => <PhoneTeaTools product={product} onSavePricing={changes => handleFormPricingUpdate(product.id, changes)} onSaveChange={async (field, value) => { await handleProductUpdate(product.id, field, value, { throwOnError: true }); }} onTaste={() => setPersonalTastingProduct(product)} onJournal={() => navigate(`/account/journal?tea=${encodeURIComponent(product.id)}`)} onHistory={() => stableStockHistory(product.id, product.productName)} onDelete={() => { setDeleteTarget({ id: product.id, name: product.givenName || product.productName }); setDeleteInput(''); }} onEdit={() => stableOpenPanel(product)} onCount={trigger => stableStockMovement(product, trigger)} costRateToUsd={costRateToUsd} shopFreightPerKgUsd={teaFallbackFreightUsd(product, shopFreight.perKgUsd)} />}
+            tools={product => <PhoneTeaTools product={product} onSavePricing={changes => handleFormPricingUpdate(product.id, changes)} onSaveChange={async (field, value) => { await handleProductUpdate(product.id, field, value, { throwOnError: true }); }} onTaste={() => setPersonalTastingProduct(product)} onJournal={() => navigate(`/account/journal?tea=${encodeURIComponent(product.id)}`)} onHistory={() => stableStockHistory(product.id, product.productName)} onDelete={() => { setDeleteTarget({ id: product.id, name: product.givenName || product.productName }); setDeleteInput(''); }} onEdit={() => stableOpenPanel(product)} onCount={trigger => stableStockRecount(product, trigger)} costRateToUsd={costRateToUsd} shopFreightPerKgUsd={teaFallbackFreightUsd(product, shopFreight.perKgUsd)} />}
             sortKey={(inventorySortConfig[0]?.key as PhoneSortKey | undefined) ?? null}
             sortDir={inventorySortConfig[0]?.direction ?? 'asc'}
             onSort={(col) => {

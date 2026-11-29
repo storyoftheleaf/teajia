@@ -127,7 +127,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
   const clearFilters = () => setActiveCategory('All');
 
   return (
-    <div className="w-full pb-32 animate-[fadeIn_0.5s_ease-out]">
+    <div className="w-full pb-32">
 
       {/* The swipe-between-teas card used to open here. Tapping a tea is a real
           navigation to the product page now, one address with one rendering, so

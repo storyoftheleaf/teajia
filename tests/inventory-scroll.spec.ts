@@ -3,7 +3,7 @@
  *
  * The scroll container at `[data-testid="inventory-scroll"]` is `flex-1
  * overflow-auto` and depends on a long chain of ancestor heights (`h-full`,
- * `flex-1 min-h-0`) from App.tsx down through AdminApp, PageTransition, and
+ * `flex-1 min-h-0`) from App.tsx down through AdminApp, AdminPage, and
  * InventoryView's own root. Inserting any wrapper in that chain without
  * preserving the contract collapses the container to 0 and the whole page
  * silently stops scrolling.

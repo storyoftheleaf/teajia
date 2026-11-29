@@ -128,6 +128,38 @@
   }
 }
 
+/* ==============================   The one loading emblem (EmblemLoader)
+   Every wait shows it at the same place, the centre of the screen beside
+   the desktop rail, so one wait handing over to the next never moves or
+   restarts it. Its breath runs on one clock: EmblemLoader sets a negative
+   animation-delay so a new loader joins mid-breath.
+   ============================================ */
+
+.emblem-loader-anchor {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .emblem-loader-anchor {
+    left: calc(50% + var(--teajia-sidebar-w, 0px) / 2);
+  }
+}
+
+@keyframes emblem-breathe {
+  0%, 100% { opacity: 0.3; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.emblem-breathe { animation: emblem-breathe 1.9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem-breathe { animation: none; opacity: 0.7; }
+}
+
 /* Theme variables and the button classes moved to tokens.css (the master style file). */
 
 
@@ -1013,24 +1045,6 @@ input[type="number"]::-webkit-outer-spin-button {
   background: rgb(var(--tea-text-rgb) / 0.10);
   color: var(--tea-text);
 }
-
-/* State marks: a small rounded mark that says, in colour, what happened to a
-   thing. ok (done: opened, paid, ordered), warn (waiting on someone), gold
-   (something to look at), quiet (nothing yet). Inks are measured in tokens.css. */
-.tone-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  border-radius: var(--radius-3xl);
-  padding: var(--space-1) var(--chip-pad-x);
-  font-size: var(--fs-ui-12);
-}
-.tone-ok { background: rgb(var(--tea-ok-rgb) / 0.15); color: var(--tea-ok); }
-.tone-warn { background: rgb(var(--tea-warn-rgb) / 0.15); color: var(--tea-warn-ink); }
-.tone-gold { background: rgb(var(--tea-gold-rgb) / 0.14); color: var(--tea-text); box-shadow: inset 0 0 0 1px rgb(var(--tea-gold-rgb) / 0.35); }
-.tone-quiet { background: rgb(var(--tea-text-sec-rgb) / 0.10); color: var(--tea-text-sec); }
-.light .tone-ok { background-color: rgb(var(--tea-ok-rgb) / 0.10); }
-.light .tone-warn { background-color: rgb(var(--tea-warn-rgb) / 0.10); }
 
 /* --- Tag/Chip (selected item display) --- */
 /* Use on: tasting notes, current profile tags, filter tags */
@@ -4848,7 +4862,7 @@ body.cart-panel-open .commerce-dock {
 }
 
 /* ── Curate v2 ─────────────────────────────────────────────────────────────
-   The second Curate (src/components/CurateV2, /admin/compass/v2), dressed as
+   Styles first made for the second Curate (deleted 2026-11-28), now used by the live Curate, dressed as
    the shop and Stock are: names in Cormorant, every figure and every small
    capital label in Lora (the site's `num` face), rows with room to breathe,
    and thin frames rather than filled pills or round blobs. Figures are lining
@@ -4875,7 +4889,6 @@ body.cart-panel-open .commerce-dock {
 .curate-v2 { font-family: 'Lora', 'Noto Serif SC', var(--curate-cjk), Georgia, serif; }
 .curate-v2 .font-mono { font-family: 'Lora', 'Noto Serif SC', var(--curate-cjk), Georgia, serif; }
 .curate-v2 .font-display { font-family: 'Cormorant Garamond', 'Noto Serif SC', var(--curate-cjk), Georgia, serif; }
-.curate-v2 .curate-v2-hanzi { font-family: 'Noto Serif SC', var(--curate-cjk), serif; }
 /* A typed field shows it has focus by its gold underline, not by a ringed box. */
 .curate-v2 input:focus,
 .curate-v2 textarea:focus,
@@ -4947,25 +4960,6 @@ body.cart-panel-open .commerce-dock {
 .curate-v2-frame:hover { color: var(--tea-text); border-color: rgb(var(--tea-gold-rgb) / 0.5); }
 .curate-v2-frame[aria-pressed='true'],
 .curate-v2-frame.is-on { color: var(--curate-gold-text, var(--tea-gold)); border-color: var(--tea-gold); }
-.curate-v2-tabs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-.curate-v2-tab {
-  min-height: 46px;
-  white-space: nowrap;
-  font-family: var(--font-mono);
-  font-size: var(--fs-ui-11);
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--tea-text-dim);
-  box-shadow: inset 0 -1px 0 transparent;
-}
-.curate-v2-tab[aria-selected='true'] {
-  color: var(--curate-gold-text, var(--tea-gold));
-  box-shadow: inset 0 -1px 0 var(--tea-gold);
-}
 
 /* ── Curate v2: the full "Edit all fields" card ────────────────────────────
    The card is TeaFace with every field editable: a Lora capital label down the
