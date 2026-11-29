@@ -81,6 +81,7 @@ interface AlcoveCardProps {
    * under About. The shop never passes either.
    */
   linkFooter?: React.ReactNode;
+  privatePreview?: { countKnown: boolean };
 }
 
 /** Returns stock status info for display */
@@ -111,12 +112,12 @@ function hexToRgbString(hex: string): string | undefined {
 export function ProductDetailContent(props: AlcoveCardProps) {
   if (props.item.category === 'ware') {
     return <TeawareProductContent key={props.item.id} item={props.item} publicHref={props.publicHref}
-      availabilityContact={props.availabilityContact} onAddToCart={props.onAddToCart} />;
+      availabilityContact={props.availabilityContact} onAddToCart={props.onAddToCart} privatePreview={props.privatePreview} />;
   }
   return <AlcoveCard {...props} layout="page" />;
 }
 
-export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClose, isAdmin, onEdit, formatPrice, onTermClick, onTaste, onEditProductTasting, publicHref, availabilityContact, onOpenOrder, layout = 'card', linkFooter }) => {
+export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClose, isAdmin, onEdit, formatPrice, onTermClick, onTaste, onEditProductTasting, publicHref, availabilityContact, onOpenOrder, layout = 'card', linkFooter, privatePreview }) => {
   const navigate = useNavigate();
   const { search } = useLocation();
   const { favoriteTeas, toggleFavoriteTea, activeAccountId } = useAppStore();
@@ -197,11 +198,12 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const showFade = useScrollFade(scrollRef as React.RefObject<HTMLElement>);
 
   // Fetch events that featured this product
-  const { data: productEvents } = useProductEvents(item.id);
-  const { data: impressions = [] } = useProductImpressions(item.id);
+  const { data: productEvents } = useProductEvents(privatePreview ? undefined : item.id);
+  const { data: impressions = [] } = useProductImpressions(privatePreview ? undefined : item.id);
   const { data: xrefArticleResponse } = useQuery({
     queryKey: ['public-xref', 'product-articles', item.id],
     queryFn: () => api.publicXref.productArticles(item.id),
+    enabled: !privatePreview,
     staleTime: 5 * 60 * 1000,
   });
 
@@ -640,15 +642,18 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
             ? <AlcoveComposedEntry entry={composed} claims={entryClaims} journal={pageJournal} />
             : <AlcoveWisdomPassages listing={wisdomPassages} />}
         </>}
-        order={linkFooter !== undefined ? linkFooter ?? undefined : wisdomPilot?.externalReference || item.ordersPaused ? undefined : commerceFooter('docked')}
+        order={privatePreview && !privatePreview.countKnown ? undefined
+          : linkFooter !== undefined ? linkFooter ?? undefined
+          : wisdomPilot?.externalReference || item.ordersPaused ? undefined : commerceFooter('docked')}
+        privatePreview={Boolean(privatePreview)}
         teaOrder
         tasting={characterBand}
         journal={composed ? undefined : <div className="mx-5">{pageJournal}</div>}
         reading={reading}
         related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}
-        soldOut={isSoldOut && !item.ordersPaused}
-        modals={modals}
+        soldOut={isSoldOut && !item.ordersPaused && (!privatePreview || privatePreview.countKnown)}
+        modals={privatePreview ? undefined : modals}
       />
     );
   }

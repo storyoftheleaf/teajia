@@ -9,6 +9,16 @@ export function normalizeAdminProductTastingSource(value: unknown): Product['tas
     : undefined;
 }
 
+
+function mapTeawareDetails(value: unknown): Product['teawareDetails'] {
+  if (typeof value === 'string') {
+    try { value = JSON.parse(value); }
+    catch { return undefined; }
+  }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+  return value as Product['teawareDetails'];
+}
+
 export function mapAdminProduct(p: any): Product {
   const countedBalance = p.type === 'Teaware' ? p.quantity_units : p.stock_grams;
   return ({
@@ -93,6 +103,7 @@ export function mapAdminProduct(p: any): Product {
         material: p.material || undefined,
         capacityMl: p.capacity_ml == null ? undefined : Number(p.capacity_ml),
         teawareCategory: p.teaware_category || undefined,
+        teawareDetails: p.type === 'Teaware' ? mapTeawareDetails(p.teaware_details) : undefined,
         quantityUnits: p.quantity_units == null ? undefined : Number(p.quantity_units),
   }) as Product;
 }
