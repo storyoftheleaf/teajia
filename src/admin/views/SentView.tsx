@@ -12,6 +12,7 @@ import { parseLedgerTime, relativeTime } from '../../lib/incidentWords';
 import { useStepParam } from '../../hooks/useStepParam';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { SendRecordPanel } from '../components/SendRecordPanel';
+import { SendNextMove } from '../components/SendNextMove';
 import { useToast } from '../components/Toast';
 import { Button } from '../../components/shared/Button';
 import { ConfirmDialog } from '../../components/shared/ConfirmDialog';
@@ -85,6 +86,22 @@ export function copiesOf(sends: SendSummary[]): Set<string> {
     else seen.add(key);
   }
   return copies;
+}
+
+const stillOwed = (send: SendSummary) => send.live && send.kind === 'invoice' && send.payment_status !== 'paid';
+
+/**
+ * The list as shown: removed ones only when asked, only what is still owed
+ * when asked, and a buyer who says they paid at the top (they are waiting on
+ * you). Otherwise newest first, as the worker sends it.
+ */
+export function sentList(all: SendSummary[], { showRemoved, owedOnly }: { showRemoved: boolean; owedOnly: boolean }): SendSummary[] {
+  const reported = (send: SendSummary) => Number(send.payment_reported && stillOwed(send));
+  return (showRemoved ? all : all.filter(send => send.live))
+    .filter(send => !owedOnly || stillOwed(send))
+    .map((send, index) => ({ send, index }))
+    .sort((a, b) => reported(b.send) - reported(a.send) || a.index - b.index)
+    .map(row => row.send);
 }
 
 /** Whether this send can be taken away from here without touching money already moved. */
@@ -231,6 +248,8 @@ const SendCard: React.FC<{
         <ChevronDown size={18} aria-hidden className={`mt-3 flex-shrink-0 text-tea-text-dim transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </Button>
 
+      <SendNextMove send={send} />
+
       {send.live && (
         <div className="flex flex-wrap items-center gap-1 border-t border-tea-border px-3 py-2">
           <Button variant="quiet" size="sm" type="button" onClick={copyLink} icon={copied ? <Check size={15} /> : <Copy size={15} />}>
@@ -258,6 +277,7 @@ const SentView: React.FC = () => {
   const [shown, setShown] = useStepParam('shown');
   const [open, setOpen] = useStepParam('send');
   const [removing, setRemoving] = useStepParam('remove');
+  const [owedOnly, setOwedOnly] = useStepParam('owed');
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { data, isLoading, isError } = useQuery({
@@ -267,7 +287,7 @@ const SentView: React.FC = () => {
   });
   const all = Array.isArray(data?.sends) ? data.sends : [];
   const showRemoved = shown === 'all';
-  const sends = showRemoved ? all : all.filter(send => send.live);
+  const sends = sentList(all, { showRemoved, owedOnly: owedOnly === '1' });
   const hiddenCount = all.length - all.filter(send => send.live).length;
   const copies = React.useMemo(() => copiesOf(all), [all]);
 
@@ -340,6 +360,17 @@ const SentView: React.FC = () => {
             className="min-h-tap w-full rounded-xl border border-tea-border bg-tea-surface pl-9 pr-3 text-ui-13 text-tea-text focus:border-tea-gold focus:outline-none"
           />
         </label>
+        {unpaid.length > 0 && (
+          <Button
+            variant="chip"
+            type="button"
+            aria-pressed={owedOnly === '1'}
+            data-testid="sent-still-owed"
+            onClick={() => setOwedOnly(owedOnly === '1' ? null : '1', { refine: true })} // history: refine
+          >
+            Still owed ({unpaid.length})
+          </Button>
+        )}
         {hiddenCount > 0 && (
           <Button
             variant="chip"
