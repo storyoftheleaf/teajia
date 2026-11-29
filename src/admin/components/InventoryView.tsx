@@ -23,10 +23,11 @@ import { BottomSheet } from '../../components/shared/BottomSheet';
 import { useSearchParams, useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
 import {
   Loader2, FileSpreadsheet, Plus, Download,
-  AlertTriangle, Archive, ArrowUpDown, ArrowUp, ArrowDown, Layers, MoreHorizontal, Check, X as XIcon, Star, Sparkles, RefreshCw, ChevronDown, ChevronRight, MapPin, Search, Leaf, Image as ImageIcon, History, SlidersHorizontal,
+  AlertTriangle, Archive, ArrowUpDown, ArrowUp, ArrowDown, Layers, MoreHorizontal, Check, X as XIcon, Star, Sparkles, RefreshCw, ChevronDown, ChevronRight, Search, Leaf, Image as ImageIcon, History, SlidersHorizontal,
   Pencil, BookOpen, ChevronsUp, ChevronsDown, Trash2, ChevronLeft,
 } from 'lucide-react';
 import { useAdminBack } from '../hooks/useAdminBack';
+import { SourceSuggestions } from './inventory/stock/SourceSuggestions';
 import { historyIndex } from './adminHistory';
 import { motion, AnimatePresence } from 'framer-motion';
 import Papa from 'papaparse';
@@ -2222,8 +2223,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               data-inventory-header-row
               className={`static flex ${phoneList ? 'h-11' : 'h-[52px]'} w-full max-w-full items-center gap-1 md:gap-4 px-3 md:px-4 whitespace-nowrap overflow-visible`}
             >
-              {/* Back sits on this row (Adrian, 2026-11-29: a lighter top), so
-                  Stock is listed in adminHistory.ts and the shell's Back row stays off. */}
+              {/* Back sits on this row (2026-11-29), so adminHistory.ts keeps the shell's Back row off Stock. */}
               {historyIndex() > 0 && <button type="button" onClick={goBack} aria-label="Back" title="Back" data-testid="stock-back" className="tap-target -ml-2 shrink-0 justify-center text-tea-text-sec hover:text-tea-text"><ChevronLeft size={phoneList ? 22 : 18} aria-hidden="true" /></button>}
               <div className="flex items-end gap-2 md:gap-4 shrink-0">
                 <button type="button" aria-pressed={inventoryCategory === 'tea'} onClick={() => onCategoryChange?.('tea')} className={corpusBtn(inventoryCategory === 'tea')}>Tea</button>
@@ -2245,13 +2245,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                     className="min-w-0 flex-1 bg-transparent font-mono text-ui-16 md:text-ui-12 not-italic text-tea-text outline-none placeholder:text-tea-text-dim"
                   />
                   <button type="button" onClick={() => { setMobileSearchExpanded(false); requestAnimationFrame(() => mobileSearchTriggerRef.current?.focus()); }} aria-label="Close inventory search" className="tap-target text-tea-text-sec hover:text-tea-text"><XIcon size={15} /></button>
-                  {matchingVendorSuggestions.length > 0 && (
-                    <div className="absolute left-0 right-0 top-full z-popover mt-2 rounded-md border border-tea-border bg-tea-elevated py-1 shadow-xl" aria-label="Source suggestions">
-                      {matchingVendorSuggestions.map(vendor => (
-                        <button key={vendor.name} type="button" onClick={() => { onSearchQueryChange?.(''); setMobileSearchExpanded(false); setFilter('vendor', vendor.name); }} className="flex w-full items-center gap-2 px-3 py-2 text-left text-ui-12 text-tea-text-sec hover:bg-tea-accent-sub" aria-label={`${vendor.name}, ${vendor.count} teas`}><MapPin size={12} aria-hidden="true" /><span>{vendor.name}</span><span className="ml-auto font-mono text-tea-text-dim">{vendor.count}</span></button>
-                      ))}
-                    </div>
-                  )}
+                  <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setMobileSearchExpanded(false); setFilter('vendor', name); }} />
                 </div>
               ) : (
                 <>
@@ -2367,7 +2361,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                     <button type="button" onClick={onAddClick} aria-label="Add new tea" className="tap-target !hidden md:!inline-flex items-center gap-1 text-tea-gold hover:text-tea-gold-lt"><Plus size={18} /><span className="font-mono text-ui-11 uppercase tracking-[0.08em]">Add</span></button>
 
                     {!phoneList && <button type="button" onClick={() => setShowAdjust(true)} aria-label="View options" title="Arrange Stock" aria-haspopup="dialog" aria-expanded={showAdjust} className="tap-target text-tea-text-sec hover:text-tea-text"><SlidersHorizontal size={18} aria-hidden="true" /></button>}
-                    {/* The phone list folds by its own rail, so folding every group is a laptop tool. */}
                     {!phoneList && !cardLayout && groupedProducts && groupedProducts.length > 0 && <button type="button" className="tap-target text-tea-text-sec hover:text-tea-text" aria-label={groupedProducts.every(group => collapsedGroups.has(group.key)) ? 'Expand all' : 'Collapse all'} title={groupedProducts.every(group => collapsedGroups.has(group.key)) ? 'Expand all' : 'Collapse all'} onClick={() => setSearchParams(params => withInventoryFold(params, groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key)])), { replace: true })}>{groupedProducts.every(group => collapsedGroups.has(group.key)) ? <ChevronsDown size={18} aria-hidden="true" /> : <ChevronsUp size={18} aria-hidden="true" />}</button>}
                     {/* overflow */}
                     <button type="button" onClick={() => setShowOptions(!showOptions)} aria-label="Open inventory actions" aria-expanded={showOptions} className="tap-target text-tea-text-sec hover:text-tea-text"><MoreHorizontal size={18} /></button>
@@ -2398,15 +2391,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 onOptions={() => setShowAdjust(true)}
               /><div className="heading-study-options-host">{adjustMenu}</div></>;
               return (<>
-                {phoneList ? <StockBrowseBar {...stockBrowse} phone={{
-                  onView: () => setShowAdjust(true),
-                  search: { value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search stock' : 'Search teaware',
-                    extra: matchingVendorSuggestions.length > 0 ? <div className="absolute left-0 right-0 top-full z-popover mt-2 rounded-md border border-tea-border bg-tea-elevated py-1 shadow-xl" aria-label="Source suggestions">
-                      {matchingVendorSuggestions.map(vendor => (
-                        <button key={vendor.name} type="button" onClick={() => { onSearchQueryChange?.(''); setFilter('vendor', vendor.name); }} className="flex w-full items-center gap-2 px-3 py-2 text-left text-ui-12 text-tea-text-sec hover:bg-tea-accent-sub" aria-label={`${vendor.name}, ${vendor.count} teas`}><MapPin size={12} aria-hidden="true" /><span>{vendor.name}</span><span className="ml-auto font-mono text-tea-text-dim">{vendor.count}</span></button>
-                      ))}
-                    </div> : null },
-                }}><PhoneGroupSwitch value={phoneGroupBy} onChange={setPhoneGroupBy} />{adjustSheet}</StockBrowseBar> : <StockBrowseBar {...stockBrowse}>
+                {phoneList ? <StockBrowseBar {...stockBrowse} phone={{ onView: () => setShowAdjust(true), search: { value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search stock' : 'Search teaware',
+                  extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> } }}><PhoneGroupSwitch value={phoneGroupBy} onChange={setPhoneGroupBy} />{adjustSheet}</StockBrowseBar> : <StockBrowseBar {...stockBrowse}>
                   {!phoneList && <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />}
                   <div className="heading-study-options-host">{adjustMenu}</div>
                 </StockBrowseBar>}
