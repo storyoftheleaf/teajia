@@ -1,3 +1,7 @@
+## 2026-11-29: Stock's supplier list from iPad width, and the phone rail in his order
+
+Adrian: "if I want Hangjia to be lower and Lydia to be higher, I can move them around." From 768 px wide (an iPad) the supplier list stands beside the Stock table instead of only from 1280 px; below 1280 px the table drops Source and Leaf, and below 1024 px Origin too. On the phone, holding a supplier on the left rail for a moment lifts it, and dragging sets its place; the order is kept on that phone for each way of grouping, and groups not yet moved follow, biggest first. A tap still opens the group and a quick swipe still scrolls. "Never counted" now reads "uncounted". The hold-and-drag is the shared `useDragReorder`.
+
 ## 2026-11-29: Objects are numbered apart from teas
 
 Adrian: "they should get object instead of tea ... if it's not for T, it doesn't belong in the T section." Objects (teaware) in Curate are numbered apart from teas: a vendor's teas read V13T1, V13T2, its objects V13O1, V13O2, each with its own counter. A piece moved between tea and teaware takes the next number on its new side. Objects already numbered as teas took object numbers, oldest first (migration `0167_objects_numbered_apart.sql`). "V13O2" finds an object on the site and for the agent.

@@ -9,7 +9,7 @@ import { QuickPhotoSheet } from './QuickPhotoSheet';
 import { stockNextStepLabel, useStockNextStep } from './StockCardSections';
 
 // The rooms' pieces, passed on so InventoryView has one line to import them from.
-export { ROOMS_MIN_WIDTH, useStockRooms } from './StockRooms';
+export { ROOMS_MIN_WIDTH, colsBesideRail, useStockRooms } from './StockRooms';
 export { RoomShelfTools } from './RoomTabs';
 
 // Stock as a list you change where you read it (Adrian, 2026-11-25): grouped by
@@ -38,7 +38,7 @@ export function StockGroupFlags({ items }: { items: readonly Product[] }) {
   if (!low && !uncounted) return null;
   return <span className="stock-group-flags" data-testid="stock-group-flags">
     {low > 0 && <span className="text-tea-gold" title={`${low} low`}>{low}</span>}
-    {uncounted > 0 && <span>{uncounted} never counted</span>}
+    {uncounted > 0 && <span>{uncounted} uncounted</span>}
   </span>;
 }
 
