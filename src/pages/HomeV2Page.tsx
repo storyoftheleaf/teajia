@@ -19,9 +19,8 @@ import StoryEditorBar from './read/StoryEditorBar';
 import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
 import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
-import { useHomeVersion, doorsThatLeadSomewhere, PREVIEW_FACTS } from './preview/uxHome/variant';
-import { FindATea } from './preview/uxHome/FindATea';
-import { WelcomeBack } from './preview/uxHome/WelcomeBack';
+import { HomeFind } from './home/HomeFind';
+import { HomeWelcomeBack, type AddToOrder } from './home/HomeWelcomeBack';
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
 
 /**
@@ -129,7 +128,7 @@ const pickTea = (products: PublicProduct[]): PublicProduct | null => {
   return teas[0];
 };
 
-const HomeV2Page: React.FC = () => {
+const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
   // The shop's own hook, so the rows arrive normalised. A raw fetch under the
   // same key showed the tea only when another page had filled the cache first.
   const { data: products } = usePublicProducts();
@@ -143,9 +142,6 @@ const HomeV2Page: React.FC = () => {
   // Launch 4's Home (HOME_BAR_OPEN): new opening lines, "Come to a table",
   // and the two strips. Closed, the page is exactly as it was.
   const launchFour = homeBarOpen();
-  // UX preview only (never merged): which upgrade is showing.
-  const version = useHomeVersion();
-  const consultTo = version === '1' ? '/advise' : launchFour ? consultPlatePath() : '/advise';
   // A signed-in person is already connected: no sign-up, sign-in or email ask (W4-1).
   const signedIn = useSignedIn();
   const tea = useMemo(() => pickTea(Array.isArray(products) ? products : []), [products]);
@@ -199,7 +195,7 @@ const HomeV2Page: React.FC = () => {
           in as owner, the editor bar turns editing on, a photograph drops,
           pastes or is chosen into it, and Publish makes it live. Until one is
           published the table photograph stands in. */}
-      {version === '3' && <WelcomeBack className={`${EDGE} px-6 sm:px-10 lg:pr-16 pt-6 pb-2 lg:pt-10`} />}
+      <HomeWelcomeBack onAddToOrder={onAddToCart} className={`${EDGE} px-6 sm:px-10 lg:pr-16 pt-6 pb-2 lg:pt-10`} />
       <section aria-label="Teajia" className="grid grid-cols-1 lg:grid-cols-[var(--teajia-sidebar-w)_minmax(0,1.45fr)_minmax(0,1fr)] lg:min-h-[88vh]">
         <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 ${launchFour ? 'pt-10' : 'pt-14'} sm:pt-20 lg:pt-0 ${launchFour ? 'pb-7' : 'pb-10'} lg:pb-0 flex flex-col justify-center`}>
           {/* Placeholder words until Adrian names the line above the sentence (asked 2026-11-29). */}
@@ -245,8 +241,8 @@ const HomeV2Page: React.FC = () => {
       </section>
 
       {/* The contents: the four doors, each a row with its picture. */}
-      {launchFour && <HomeFourDoors doors={version === '1' ? doorsThatLeadSomewhere(PREVIEW_FACTS) : undefined} className={`${EDGE} px-6 sm:px-10 lg:pr-16 mt-2 lg:mt-12`} />}
-      {version === '2' && <FindATea className={`${EDGE} px-6 sm:px-10 lg:pr-16 mt-2`} />}
+      {launchFour && <HomeFourDoors className={`${EDGE} px-6 sm:px-10 lg:pr-16 mt-2 lg:mt-12`} />}
+      {launchFour && <HomeFind className={`${EDGE} px-6 sm:px-10 lg:pr-16 mt-2`} />}
 
       {/* The table: three plates of equal width, in the order the line under
           the headline names them: the magazine, the shelf, tea house design. */}
@@ -272,11 +268,11 @@ const HomeV2Page: React.FC = () => {
         />
         <Plate
           label="Tea house design"
-          to={consultTo}
+          to={launchFour ? consultPlatePath() : '/advise'}
           title="Twenty years in tea culture."
           body="Taiwan, China, Japan, Bali, and beyond. Tea for your practice, your collection, your space."
           links={[
-            { to: consultTo, label: 'Work with us' },
+            { to: launchFour ? consultPlatePath() : '/advise', label: 'Work with us' },
             { to: '/spaces', label: 'Ideas for your own space' },
           ]}
           src={CONSULT_PHOTO}

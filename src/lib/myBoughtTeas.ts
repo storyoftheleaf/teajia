@@ -15,6 +15,8 @@ export interface BoughtTea {
   account_id: string;
   quantity: number;
   unit: 'g' | 'piece';
+  /** How much was on the newest invoice that carried it. */
+  last_quantity: number;
   last_bought_at: string | null;
   invoice_numbers: string[];
   tea: Omit<PayLinkTeaLine, 'quantity' | 'unit' | 'line_total_usd'>;
