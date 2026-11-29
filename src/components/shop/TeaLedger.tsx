@@ -28,7 +28,8 @@ interface TeaLedgerProps {
   formatPrice: (price: number) => string;
   favoriteIds: ReadonlySet<string>;
   showShopRecommendations?: boolean;
-  onToggleFavorite: (itemId: string, event: MouseEvent) => void;
+  onToggleFavorite?: (itemId: string, event: MouseEvent) => void;
+  preview?: boolean;
   onOpenProduct: (item: InventoryItem) => void;
   onChooseAmount?: (item: InventoryItem) => void;
   onAddToCart?: (item: InventoryItem, grams: number, totalUsd: number) => void;
@@ -105,6 +106,7 @@ export function TeaLedger({
   favoriteIds,
   showShopRecommendations,
   onToggleFavorite,
+  preview,
   onOpenProduct,
   onChooseAmount,
   onAddToCart,
@@ -154,7 +156,7 @@ export function TeaLedger({
                   item={item}
                   showType={showType}
                   saved={isFavorite}
-                  onToggleSave={event => onToggleFavorite(item.id, event)}
+                  onToggleSave={onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
                   onOpen={() => onOpenProduct(item)}
                   tastingCount={tastingCount}
                   bought={boughtFor?.(item)}
@@ -164,7 +166,7 @@ export function TeaLedger({
                       onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} options={linkOptions} onTaste={onTaste} />
                   ) : (
                     <span className="text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">
-                      {item.ordersPaused ? 'Ordering paused' : soldOut ? 'Sold out' : 'Unavailable'}
+                      {preview ? 'Unpublished' : item.ordersPaused ? 'Ordering paused' : soldOut ? 'Sold out' : 'Unavailable'}
                     </span>
                   )}
                 />

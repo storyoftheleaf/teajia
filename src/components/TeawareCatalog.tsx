@@ -26,6 +26,7 @@ export interface TeawareCatalogProps {
   adminProductMap?: Map<string, Product>;
   onAdminEdit?: (itemId: string) => void;
   modalLocation?: Location;
+  openPreview?: (item: InventoryItem) => void;
 }
 
 const CATEGORIES_META = [
@@ -73,18 +74,29 @@ function teawareOrigin(item: InventoryItem): string | null {
   return [near, mid].filter(Boolean).join(', ') || null;
 }
 
-export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, externalInventory = [], hideHeader = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation }) => {
+export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, externalInventory = [], hideHeader = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation, openPreview }) => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [viewMode, setViewMode] = useState<'GRID' | 'LIST'>('LIST');
 
   // Alcove modal driven by the URL (/shop/product/:id + background state).
   const { openProduct } = useProductModalRoute(externalInventory, modalLocation);
+  const openItem = openPreview ?? openProduct;
 
   // The grid and the card it opens must quote one currency. `TeawareAlcoveCard`
   // has read `useShopPrice` since round seven; this catalogue still called the
   // raw dollar formatter, so a reader in Rupiah saw dollars in the grid and
   // Rupiah in the card they tapped. Same defect already fixed on the tea grid.
   const shopPrice = useShopPrice();
+  const gridPrice = (item: InventoryItem) => {
+    const price = Number(item.price_50g);
+    if (openPreview && !(price > 0)) return 'Price unset';
+    return (
+      <>
+        <span className="num">{shopPrice.total(parseFloat(item.price_50g ?? '0'))}</span>
+        <span className="text-tea-text-sec text-ui-10 ml-1">each</span>
+      </>
+    );
+  };
 
   // Persisted favorites via Zustand store (same as tea section)
   const { favoriteTeas, toggleFavoriteTea } = useAppStore();
@@ -235,7 +247,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
                           key={item.id}
                           item={item}
                           title={item.name}
-                          onCardClick={(item, e) => { e.stopPropagation(); openProduct(item); }}
+                          onCardClick={(item, e) => { e.stopPropagation(); openItem(item); }}
                           imageComponent={
                             <CardImage
                               src={item.image}
@@ -253,8 +265,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
                           }
                           priceDisplay={
                             <span className="card-grid-price">
-                              <span className="num">{shopPrice.total(parseFloat(item.price_50g ?? '0'))}</span>
-                              <span className="text-tea-text-sec text-ui-10 ml-1">each</span>
+                              {gridPrice(item)}
                             </span>
                           }
                         />
@@ -270,7 +281,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
                     key={item.id}
                     item={item}
                     title={item.name}
-                    onCardClick={(item, e) => { e.stopPropagation(); openProduct(item); }}
+                    onCardClick={(item, e) => { e.stopPropagation(); openItem(item); }}
                     imageComponent={
                       <CardImage
                         src={item.image}
@@ -288,8 +299,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
                     }
                     priceDisplay={
                       <span className="card-grid-price">
-                        <span className="num">{shopPrice.total(parseFloat(item.price_50g ?? '0'))}</span>
-                        <span className="text-tea-text-sec text-ui-10 ml-1">each</span>
+                        {gridPrice(item)}
                       </span>
                     }
                   />
@@ -330,8 +340,8 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
                         label={teawareMeta(item)}
                         mark={!item.year && vessel ? <TeawareGlyph vessel={vessel} className="h-[30px] w-[36px] text-tea-text-sec" /> : undefined}
                         saved={isFavorite}
-                        onToggleSave={() => toggleFavoriteTea(item.id)}
-                        onOpen={() => openProduct(item)}
+                        onToggleSave={openPreview ? undefined : () => toggleFavoriteTea(item.id)}
+                        onOpen={() => openItem(item)}
                         trailing={
                           <div className="flex items-center gap-2">
                             {isAdmin && adminProductMap?.has(item.id) && (() => {
@@ -353,7 +363,11 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
                                 <Icons.Edit className="w-3.5 h-3.5" />
                               </button>
                             )}
-                            <TeawareCartControl item={item} formatPrice={shopPrice.total} onAddToCart={onAddToCart} />
+                            {openPreview ? (
+                              <span className="num text-ui-12 font-medium tabular-nums text-tea-text">
+                                {Number(item.price_50g) > 0 ? shopPrice.total(Number(item.price_50g)) : 'Price unset'}
+                              </span>
+                            ) : <TeawareCartControl item={item} formatPrice={shopPrice.total} onAddToCart={onAddToCart} />}
                           </div>
                         }
                       />

@@ -52,6 +52,7 @@ interface TeaInventoryProps {
   adminProductMap?: Map<string, Product>;
   onAdminEdit?: (itemId: string) => void;
   modalLocation?: Location;
+  openPreview?: (item: InventoryItem) => void;
 }
 
 // Preferred display order for tea types, any types not listed here appear at the end.
@@ -130,7 +131,7 @@ function resolvedIncludes(item: TeaItem, categoryId: TastingCategoryId, termId: 
   return Boolean(common?.[categoryId]?.includes(termId));
 }
 
-export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCart, onCartClick, onAccountClick, cartItemCount = 0, hideHeader = false, showViewTabs = true, showShopRecommendations = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation }) => {
+export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCart, onCartClick, onAccountClick, cartItemCount = 0, hideHeader = false, showViewTabs = true, showShopRecommendations = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation, openPreview }) => {
   /**
    * The grid price, in the currency the reader chose.
    *
@@ -177,7 +178,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   // she bought").
   const { teas: boughtTeas, byId: boughtById } = useMyBoughtTeas();
   const [boughtParams, setBoughtParams] = useSearchParams();
-  const boughtOnly = boughtParams.get('bought') === '1' && boughtTeas.length > 0;
+  const boughtOnly = !openPreview && boughtParams.get('bought') === '1' && boughtTeas.length > 0;
   const setBoughtOnly = (on: boolean) => {
     const next = new URLSearchParams(boughtParams);
     if (on) next.set('bought', '1'); else next.delete('bought');
@@ -190,7 +191,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const baseAvailable = useMemo(() => selectVisibleTeas(inventory), [inventory]);
   const baseCurated = useMemo(() => selectCuratedTeas(inventory), [inventory]);
   const basePast = useMemo(() => selectPastTeas(inventory), [inventory]);
-  const filterSource = boughtOnly
+  const filterSource = openPreview ? inventory : boughtOnly
     ? boughtShelf
     : showPast
     ? basePast
@@ -267,6 +268,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
 
   // User Interaction State, persisted via Zustand store
   const { favoriteTeas, toggleFavoriteTea, compareItems, recentlyViewed, shopPriceWeight, setShopPriceWeight, shopSort, setShopSort, shopSavedOnly, setShopSavedOnly } = useAppStore();
+  const savedOnly = !openPreview && shopSavedOnly;
   const userFavorites = useMemo(() => new Set(favoriteTeas), [favoriteTeas]);
   const [showCompare, setShowCompare] = useState(false);
 
@@ -406,11 +408,11 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
         activeFlavorTags.some(f => (item.flavorTags ?? []).includes(f));
 
       // 5. Saved-only shop toggle
-      const matchSaved = !shopSavedOnly || userFavorites.has(item.id);
+      const matchSaved = !savedOnly || userFavorites.has(item.id);
 
       return matchSearch && matchType && matchFeeling && matchRegion && matchSpecial && matchTasting && matchMoodTags && matchFlavorTags && matchSaved;
     });
-  }, [filterSource, searchText, activeType, activeFeeling, activeRegion, specialFilter, userFavorites, tastingFilter, shopSavedOnly, activeMoodTags, activeFlavorTags]);
+  }, [filterSource, searchText, activeType, activeFeeling, activeRegion, specialFilter, userFavorites, tastingFilter, savedOnly, activeMoodTags, activeFlavorTags]);
 
   // Grouping & Sorting Logic
   const groupedInventory = useMemo(() => {
@@ -644,7 +646,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                    decoration rather than a control, and the tile on each tea
                    says Save, not like. Same filter as before: on, it shows
                    only the teas you saved; the word turns bronze while on. */}
-               <button
+               {!openPreview && <button
                  type="button"
                  onClick={() => setShopSavedOnly(!shopSavedOnly)}
                  aria-pressed={shopSavedOnly}
@@ -654,8 +656,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                  }`}
                >
                  Saved
-               </button>
-               {boughtTeas.length > 0 && (
+               </button>}
+               {!openPreview && boughtTeas.length > 0 && (
                  <button
                    type="button"
                    onClick={() => setBoughtOnly(!boughtOnly)}
@@ -1038,7 +1040,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              </div>
            ) : (
              <>
-             {shopSavedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
+             {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
              <TeaLedger
                groups={groupedInventory}
                activeType={activeType}
@@ -1048,9 +1050,10 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                formatPrice={shopPrice.symbolTotal}
                favoriteIds={userFavorites}
                showShopRecommendations={showShopRecommendations}
-               onToggleFavorite={handleFavoriteToggle}
-               onOpenProduct={openProduct}
-               boughtFor={item => { const tea = boughtById.get(item.id); return tea ? boughtAmount(tea) : null; }}
+               onToggleFavorite={openPreview ? undefined : handleFavoriteToggle}
+               onOpenProduct={openPreview ?? openProduct}
+               preview={Boolean(openPreview)}
+               boughtFor={openPreview ? undefined : item => { const tea = boughtById.get(item.id); return tea ? boughtAmount(tea) : null; }}
                onChooseAmount={onAddToCart ? item => setAmountItemId(item.id) : undefined}
                onAddToCart={onAddToCart ? handleAddWithFeedback : undefined}
              />
@@ -1068,7 +1071,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
 
 
       {/* Floating Compare Button */}
-      {compareItems.length > 0 && (
+      {!openPreview && compareItems.length > 0 && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-sticky animate-[fadeIn_0.3s_ease-out]">
           <button
             onClick={() => setShowCompare(true)}
@@ -1093,7 +1096,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
       )}
 
       {/* Compare Overlay */}
-      {showCompare && (
+      {!openPreview && showCompare && (
         <CompareView
           items={inventory.filter((item) => compareItems.includes(item.id))}
           onClose={() => setShowCompare(false)}
