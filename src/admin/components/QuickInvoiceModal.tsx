@@ -12,6 +12,7 @@ import { enteredNumber } from '../productUpdatePayload';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { useUxUpgrade } from '../../lib/uxPreviewVariant';
 import { payLinkWhatsAppHref } from './OrderPayLink';
+import { Button } from '../../components/shared/Button';
 
 interface QuickLineItem {
   localId: string;
@@ -677,11 +678,11 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
           <p role="alert" className="mt-3 text-ui-14 text-tea-text-sec">{readyToSend.error} The invoice is saved in Orders.</p>
         )}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <button type="button" onClick={() => { setReadyToSend(null); onClose(); }} className="min-h-tap px-1 text-ui-14 text-tea-text-sec hover:text-tea-text">Done</button>
+          <Button variant="quiet" type="button" onClick={() => { setReadyToSend(null); onClose(); }}>Done</Button>
           {readyToSend.url && (
-            <button type="button" className="min-h-tap px-1 text-ui-14 text-tea-text-sec hover:text-tea-text" onClick={() => {
+            <Button variant="quiet" type="button" onClick={() => {
               void navigator.clipboard?.writeText(readyToSend.url ?? '').then(() => setLinkCopied(true)).catch(() => undefined);
-            }}>{linkCopied ? 'Link copied' : 'Copy link'}</button>
+            }}>{linkCopied ? 'Link copied' : 'Copy link'}</Button>
           )}
         </div>
       </div>
@@ -1123,21 +1124,13 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
           )}
           {sendStep && !creationUnconfirmed ? (
             <div className="flex items-center gap-4 mt-3">
-              <button
-                onClick={() => handleSave(false)}
-                disabled={saving || recoveringCreate}
-                className="text-xs text-tea-text-sec hover:text-tea-text transition-colors disabled:opacity-40 shrink-0"
-              >
+              <Button variant="quiet" size="sm" onClick={() => handleSave(false)} disabled={saving || recoveringCreate} className="shrink-0">
                 Save for later
-              </button>
-              <button
-                onClick={() => handleSave(false, true)}
-                disabled={saving || recoveringCreate}
-                data-testid="invoice-save-and-send"
-                className="btn-primary btn-primary-lg flex-1 active:scale-[0.98] flex"
-              >
-                {saving ? <Loader2 size={14} className="animate-spin" /> : <><Send size={14} /> Save and send</>}
-              </button>
+              </Button>
+              <Button size="lg" onClick={() => handleSave(false, true)} disabled={recoveringCreate} loading={saving}
+                data-testid="invoice-save-and-send" className="flex-1" icon={<Send size={14} />}>
+                Save and send
+              </Button>
             </div>
           ) : (
           <div className="flex items-center gap-4 mt-3">
