@@ -36,14 +36,11 @@ what kind of leaf it is, how it drinks. It answers:
   where the leaf grew."). No trade jargon left unexplained ("a separate claim",
   "the picking ladder", "a market name") and no stacked definitions in a row.
   Facts stay exactly as sourced; only the telling changes.
-<<<<<<< HEAD
 - **No openers or announcements (Adrian, 2026-11-29).** Never start with a
   line about the description itself ("Every word in this tea's name tells you
   something about the leaf"). Start with the first real fact. Every sentence
   gives the reader information, and the breakdown of the name's words is the
   education: explain each one plainly, why it matters, and move on.
-=======
->>>>>>> origin/main
 
 ## Structure
 
