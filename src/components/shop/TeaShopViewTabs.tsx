@@ -40,5 +40,5 @@ export function TeaShopViewRegion({ active, count, showPast, children }: TeaShop
 
 /** The shop's three views, drawn by the shared row of spaced capitals. */
 export function TeaShopViewTabs({ active, onChange }: TeaShopViewTabsProps) {
-  return CapsTabs({ tabs: TEA_SHOP_VIEWS, active, onChange, ariaLabel: 'Tea shop views' });
+  return <CapsTabs tabs={TEA_SHOP_VIEWS} active={active} onChange={onChange} ariaLabel="Tea shop views" />;
 }
