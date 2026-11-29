@@ -1,7 +1,7 @@
 import { PrivateSubjectPhotos } from './components/events/PrivateKeptSetupPhotos';
 
 import React, { useState, useMemo, useEffect, useRef, useCallback, Suspense } from 'react';
-import { lazyWithRetry } from './lib/lazyWithRetry';
+import { lazyPreload, lazyWithRetry, preloadWhenIdle } from './lib/lazyWithRetry';
 import { teaTableOpen } from './lib/teaTable'; import { favouritesOpen } from './lib/favouritesOpen';
 import { Routes, Route, Navigate, useLocation, useNavigate, useParams, type Location } from 'react-router-dom';
 import { FollowRenamedPerson } from './pages/renamedPeople';
@@ -10,12 +10,12 @@ import { TEA_REFERENCE_ROUTE_PATHS } from './wisdom/reference/previewMode';
 import { useArticleAccess } from './pages/read/publishGate';
 
 const LibraryPreviewAuthorize = lazyWithRetry(() => import('./pages/LibraryPreviewAuthorize'));
-const AdminApp = lazyWithRetry(() => import('./admin/AdminApp'));
+const AdminApp = lazyPreload(() => import('./admin/AdminApp'));
 const MediaViewer = lazyWithRetry(() => import('./components/MediaViewer').then(m => ({ default: m.MediaViewer })));
 const Reader = lazyWithRetry(() => import('./components/Reader').then(m => ({ default: m.Reader })));
 // Legacy MagazinePageReader removed; articles render through the unified
 // 4:5 reader at /article/:slug. See docs/ARCHITECTURE.md.
-const Shop = lazyWithRetry(() => import('./components/Shop').then(m => ({ default: m.Shop })));
+const Shop = lazyPreload(() => import('./components/Shop').then(m => ({ default: m.Shop })));
 // The real product page for cold loads of /shop/product/:id. Grid taps open
 // the same URL as a modal over the shop instead (background-location routing).
 const ProductPage = lazyWithRetry(() => import('./pages/ProductPage'));
@@ -76,7 +76,7 @@ const SitLinkPage = lazyWithRetry(() => import('./pages/SitLinkPage'));
 const MemberSitPage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitPage })));
 const MemberSitInvitePage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitInvitePage })));
 const EventRecapPage = lazyWithRetry(() => import('./pages/EventRecapPage'));
-const TeaTablePage = lazyWithRetry(() => import('./pages/TeaTablePage'));
+const TeaTablePage = lazyPreload(() => import('./pages/TeaTablePage'));
 const GuestManagement = lazyWithRetry(() => import('./components/events/GuestManagement'));
 const ResetPasswordPage = lazyWithRetry(() => import('./pages/ResetPasswordPage'));
 const OrderStatusPage = lazyWithRetry(() => import('./pages/OrderStatusPage'));
@@ -129,13 +129,13 @@ const TableCardPage = lazyWithRetry(() => import('./pages/TableCardPage'));
 const ShelfPage = lazyWithRetry(() => import('./pages/ShelfPage'));
 const EventsPage = lazyWithRetry(() => import('./pages/EventsPage'));
 const ForYourSpacePage = lazyWithRetry(() => import('./pages/ForYourSpacePage'));
-const SpacesPage = lazyWithRetry(() => import('./pages/SpacesPage'));
+const SpacesPage = lazyPreload(() => import('./pages/SpacesPage'));
 const StartHerePage = lazyWithRetry(() => import('./pages/StartHerePage'));
 const DiscoverPage = lazyWithRetry(() => import('./pages/DiscoverPage'));
 const ArticlePage = lazyWithRetry(() => import('./pages/ArticlePage'));
 const ImmersiveArticlePage = lazyWithRetry(() => import('./pages/ImmersiveArticlePage'));
 // Immersive long-reads (espresso + gold scrolling articles) for the Read section.
-const ReadIndex = lazyWithRetry(() => import('./pages/read/ReadIndex'));
+const ReadIndex = lazyPreload(() => import('./pages/read/ReadIndex'));
 const LeafToLiquor = lazyWithRetry(() => import('./pages/read/LeafToLiquor'));
 const RockRemembers = lazyWithRetry(() => import('./pages/read/RockRemembers'));
 const EarthWaterFire = lazyWithRetry(() => import('./pages/read/EarthWaterFire'));
@@ -163,11 +163,11 @@ const StoreLaunchPlaybookPage = lazyWithRetry(() => import('./pages/StoreLaunchP
 const McpPage = lazyWithRetry(() => import('./pages/McpPage'));
 // The public tea reference: a page per holding, read out of src/wisdom.
 const WisdomHomePage = import.meta.env.MODE === 'tea-reference-preview'
-  ? lazyWithRetry(() => import('./pages/wisdom/PreviewWisdomHomePage'))
-  : lazyWithRetry(() => import('./pages/wisdom/WisdomHomePage'));
+  ? lazyPreload(() => import('./pages/wisdom/PreviewWisdomHomePage'))
+  : lazyPreload(() => import('./pages/wisdom/WisdomHomePage'));
 const GlossaryPage = lazyWithRetry(() => import('./pages/wisdom/GlossaryPage'));
 const CraftMoved = lazyWithRetry(() => import('./pages/CraftMoved'));
-const LessonsHub = lazyWithRetry(() => import('./pages/lessons/LessonsHub'));
+const LessonsHub = lazyPreload(() => import('./pages/lessons/LessonsHub'));
 const CultivarIndexPage = lazyWithRetry(() => import('./pages/wisdom/CultivarIndexPage'));
 const CultivarPage = lazyWithRetry(() => import('./pages/wisdom/CultivarPage'));
 const ProducerIndexPage = lazyWithRetry(() => import('./pages/wisdom/ProducerIndexPage'));
@@ -220,7 +220,8 @@ import { StoryProvider, useStories } from './context/StoryContext';
 import { InventoryProvider, useInventory } from './context/InventoryContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ImagePreloaderProvider } from './context/ImagePreloaderContext';
-import { AccountPanel } from './components/AccountPanel';
+// Your table and Advise load on demand, out of every visitor's first download.
+const AccountPanel = lazyWithRetry(() => import('./components/AccountPanel').then(m => ({ default: m.AccountPanel })));
 import type { PanelView } from './components/AccountPanel/types';
 import { useYourTablePage, YOUR_TABLE_PATHS } from './components/AccountPanel/useYourTablePage';
 import { GlobalSearch } from './components/shared/GlobalSearch';
@@ -229,7 +230,7 @@ import { LeftSidebar } from './components/LeftSidebar';
 import { BottomTabBar } from './components/BottomTabBar';
 import { SiteMenu } from './components/SiteMenu';
 import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
-import { AdvisePage } from './components/AdvisePage';
+const AdvisePage = lazyWithRetry(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })));
 import AboutPage from './AboutPage';
 import PrivacyPage from './pages/PrivacyPage';
 import PhotographsPage from './pages/PhotographsPage';
@@ -309,6 +310,10 @@ const AppContent = () => {
   } = useAppStore();
   const { isAdmin, isAuthenticated, isSessionReady, completeSignIn } = useAuth();
   const syncEnabled = isAuthenticated && isSessionReady;
+  // Fetch the main sections' code (and Manage's) while idle, so a tap opens at once.
+  const hasManage = useAppStore(state => state.memberships.length > 0 || !!state.platformRole) && isAuthenticated;
+  useEffect(() => preloadWhenIdle([Shop, ReadIndex, WisdomHomePage, LessonsHub, SpacesPage, TeaTablePage,
+    ...(hasManage ? [AdminApp] : [])]), [hasManage]);
   useFavoritesSync(syncEnabled);
   useOfflineSync(syncEnabled);
   useTastingJournalSync(syncEnabled);
@@ -1148,7 +1153,7 @@ const AppContent = () => {
                 } />
                 <Route path="/advise" element={
                   <ErrorBoundary>
-                    <AdvisePage onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} cartItemCount={cart.length} />
+                    <Suspense fallback={<EmblemLoader />}><AdvisePage onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} cartItemCount={cart.length} /></Suspense>
                   </ErrorBoundary>
                 } />
                 {/* Legacy route, old links to /consult keep working. */}
@@ -1259,7 +1264,7 @@ const AppContent = () => {
                 {/* /compass is admin-only at /admin/compass, public route removed.
                     Members use /account/journal for tasting; Compass is sourcing + ledger only. */}
                 {tablePage.open
-                  ? YOUR_TABLE_PATHS.map(path => <Route key={path} path={path} element={<ErrorBoundary><AccountPanel asPage onClose={tablePage.leave} /></ErrorBoundary>} />)
+                  ? YOUR_TABLE_PATHS.map(path => <Route key={path} path={path} element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><AccountPanel asPage onClose={tablePage.leave} /></Suspense></ErrorBoundary>} />)
                   : <Route path="/account" element={<AccountRouteBridge onOpen={() => handleOpenAccount()} />} />}
                 <Route path="/account/journal" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><JournalPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/collection" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><CollectionPage /></Suspense></ErrorBoundary>} />
@@ -1428,7 +1433,7 @@ const AppContent = () => {
 
       {/* --- YOUR TABLE MODAL --- */}
       {showAccountModal && !tablePage.open && (
-        <AccountPanel onClose={handleCloseAccount} initialView={accountInitialView} />
+        <Suspense fallback={null}><AccountPanel onClose={handleCloseAccount} initialView={accountInitialView} /></Suspense>
       )}
 
       {/* --- CONTACT MODAL --- */}

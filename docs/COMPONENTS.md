@@ -60,7 +60,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | The same card over the current page | `AlcoveModal` | `src/components/shop/AlcoveModal.tsx` |
 | **The shop's own tea page with an add-on on top** (the pattern for any other page that shows a tea) | `LinkTeaPage` with `top`, `footer`, `yoursLine`; it renders `ProductPage` itself | `src/components/shop/LinkTeaPage.tsx`, used by `PublicCollectionPage` and `PayInvoiceTeas` |
 | The shop's card with a page's own footer instead of the shop's Add | `AlcoveCard` / `AlcoveModal` with `linkFooter` | `src/components/shop/AlcoveCard.tsx` |
-| A tea on a private link (collection, invoice): photo, meta line, Wisdom writing | `useLinkTeaWriting`, `LinkTeaPhoto`, `LinkTeaEntry`, `linkTeaInventoryItem`, `useOpenLinkTea` | `src/components/shop/linkTea.tsx`, `useOpenLinkTea.ts` |
+| A tea on a private link (collection, invoice): photo, meta line, Wisdom writing | `useLinkTeaWriting`, `LinkTeaPhoto`, `LinkTeaEntry`, `linkTeaInventoryItem`, `useOpenLinkTea` | `src/components/shop/linkTea.tsx` (the plain item in `linkTeaItem.ts`, so pages that need only it skip the Wisdom writing), `useOpenLinkTea.ts` |
 | A Curate or Stock record shown as the shop's card | `productToInventoryItem` then `AlcoveCard` | `src/admin/utils.ts`, `src/admin/components/TeaDetailsModal.tsx` |
 | The facts box | `TeaFactsBox` | `src/components/shop/TeaFactsBox.tsx` |
 | The type illustration when a tea has no photo | `TeaPlaceholder` | `src/components/shop/TeaPlaceholder.tsx` |
@@ -161,6 +161,7 @@ Never write `/signin?returnTo=...` by hand.
 | Nothing here yet | `EmptyState` | `src/components/shared/EmptyState.tsx` |
 | Something didn't load | `LoadFailed` | `src/components/shared/LoadFailed.tsx` |
 | Loading | `EmblemLoader` (every page-level wait: one emblem at the centre of the screen on one breath, so waits in a row read as one), `LoadingSpinner`, `SkeletonLoader`, `SectionSkeleton` | `src/components/shared/` |
+| A page's code loaded on demand, fetched ahead of the tap | `lazyPreload` (a lazy page with `.preload()`), `preloadWhenIdle` (fetch a list of pages one by one while idle) | `src/lib/lazyWithRetry.ts` |
 | A short message | `useToast`, `ToastContainer` | `src/hooks/useToast.ts`, `src/components/shared/Toast.tsx` |
 | A tooltip | `Tooltip` | `src/components/shared/Tooltip.tsx` |
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |
