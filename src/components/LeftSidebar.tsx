@@ -1,7 +1,7 @@
-import { AccountMark } from './AccountMark';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { AccountMark } from './AccountMark';
 import { Icons } from './Icons';
 import { LogoEmblem } from './Logos';
 import { Section } from '../types';
