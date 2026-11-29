@@ -7848,20 +7848,26 @@ body.cart-panel-open .commerce-dock {
 /* Each group is one short line pair (Adrian, 2026-11-29: "two lines max"): the
    name up to two lines on the left, the tea count with the low count under it
    small on the right, so no entry grows past 44px. */
-.stock-phone-strip>button:not(.stock-phone-rail-toggle) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--space-1); width:100%; min-height:var(--tap-min); padding:calc(var(--space-1) * 1.25) var(--space-1) calc(var(--space-1) * 1.25) var(--space-2); border-radius:var(--radius-lg); text-align:left; }
-.stock-phone-strip>button[aria-pressed="true"] { background:var(--tea-surface); }
-.stock-phone-strip>button>span:first-child { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; color:var(--tea-text-sec); font-size:var(--fs-ui-12); line-height:1.22; }
+.stock-phone-strip>button:not(.stock-phone-rail-toggle) { display:block; width:100%; padding:calc(var(--space-1) * 1.5) var(--space-1) calc(var(--space-1) * 1.5) var(--space-2); border-bottom:1px solid var(--tea-border); text-align:left; }
+/* The group you are on: a thin gold line down its left, no fill (Adrian's 1, 2026-11-29). */
+.stock-phone-strip>button[aria-pressed="true"] { box-shadow:inset 2px 0 0 var(--tea-gold-lt); }
+.stock-phone-strip>button:not(.stock-phone-rail-toggle)>span:first-child { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--tea-text-sec); font-size:var(--fs-ui-12); line-height:1.25; }
 .stock-phone-strip>button[aria-pressed="true"]>span:first-child { color:var(--tea-text); }
-.stock-phone-strip>button>span:last-child { display:flex; flex-direction:column; align-items:flex-end; font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:var(--fs-ui-10); line-height:1.2; color:var(--tea-text-dim); }
+/* How many teas, very small and plain under the name. */
+.stock-phone-strip>button:not(.stock-phone-rail-toggle)>span:last-child { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-variant-numeric:tabular-nums; font-size:var(--fs-ui-10); line-height:1.25; color:var(--tea-text-dim); }
 .stock-phone-strip em { color:var(--tea-error); font-style:normal; }
-/* The fold button: sticky above All while the rail is open, first in the
-   column headings when it is folded, so it never moves on screen. */
-.stock-phone-rail-toggle { display:flex; align-items:center; justify-content:center; width:var(--tap-min); height:calc(var(--tap-min) - var(--space-1)); flex-shrink:0; color:var(--tea-gold-lt); }
-.stock-phone-strip>.stock-phone-rail-toggle { position:sticky; top:0; z-index:1; background:var(--tea-bg); }
-/* Stock's supplier header: the shared supplier line, then its facts under the name. */
-.stock-phone-supplier { padding:var(--space-1) 0 var(--space-2) var(--space-2); }
+/* Open: a quiet "Hide" heads the rail. */
+.stock-phone-rail-toggle { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:var(--space-1); width:100%; min-height:var(--tap-min); padding:0 var(--space-1); background:var(--tea-bg); color:var(--tea-text-sec); font-size:var(--fs-ui-12); }
+/* Folded: a flat strip the whole height of the list, with a small tab that
+   stands out from it at the top. The whole strip is the button. */
+.stock-phone-rail-strip { position:sticky; top:0; z-index:21; flex-shrink:0; align-self:flex-start; display:flex; flex-direction:column; align-items:center; gap:var(--space-2); width:var(--space-6); height:var(--stock-strip-h, 70dvh); padding-top:var(--space-3); background:var(--tea-elevated); border-right:1px solid var(--tea-border); color:var(--tea-gold-lt); }
+.stock-phone-rail-word { writing-mode:vertical-rl; transform:rotate(180deg); color:var(--tea-text-sec); font-size:var(--fs-ui-11); letter-spacing:.06em; }
+.stock-phone-folded .stock-phone-room { border-top-left-radius:0; }
+.stock-phone-folded .stock-phone-room [role="row"] { border-top-left-radius:0; }
+/* Stock's supplier header: the name with its V number beside it, then its facts under the name. */
+.stock-phone-supplier { padding:var(--space-1) 0 var(--space-2) var(--space-3); }
 .stock-phone-supplier .supplier-line { padding:0; }
-.stock-phone-supplier-facts { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 var(--space-2); margin-top:calc(var(--space-2) * -1); padding:0 var(--space-3) 0 calc(var(--tap-min) + var(--space-2)); }
+.stock-phone-supplier-facts { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 var(--space-2); margin-top:calc(var(--space-2) * -1); padding:0 var(--space-3) 0 0; }
 /* The last rules in the Stock top bar go too: the chosen tab and the chosen
    grouping are told by tone, not by a line under them. */
 .stock-view [class*="after:inset-x-0"]::after { content:none !important; }
@@ -8008,6 +8014,9 @@ body.cart-panel-open .commerce-dock {
 .supplier-line-name { flex: 1; min-width: 0; display: flex; align-items: center; min-height: var(--tap-min); text-align: left; color: var(--tea-text); }
 .supplier-line-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: 'Cormorant Garamond', Georgia, serif; font-size: var(--fs-ui-20); line-height: 1.15; }
 .supplier-line-meta { flex: none; color: var(--tea-text-sec); font-size: var(--fs-ui-12); white-space: nowrap; }
+.supplier-line-plain .supplier-line-name { flex:0 1 auto; }
+.supplier-line-code-link { display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.supplier-line-code { display:inline-flex; align-items:center; flex:none; padding:0 var(--space-2); border:1px solid var(--tea-border); border-radius:var(--radius-3xl); color:var(--tea-gold-lt); font-size:var(--fs-ui-11); line-height:1.6; }
 .tea-summary-title { font-size: var(--fs-ui-22); line-height: var(--lh-card-title); }
 .tea-summary-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-2); row-gap: 0; min-width: 0; }
 .tea-summary-meta > * + *::before { content: '·'; margin-right: var(--space-2); color: var(--tea-text-sec); }

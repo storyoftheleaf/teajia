@@ -67,7 +67,7 @@ export const SendNextMove: React.FC<{ send: SendSummary }> = ({ send }) => {
   };
 
   return (
-    <div className="border-t border-tea-border px-4 md:px-5 py-2" data-testid="send-next-move">
+    <div data-testid="send-next-move">
       {send.payment_reported && asking !== 'record' ? (
         asking === 'claim' && claim ? (
           <div className="flex flex-wrap items-center gap-2">

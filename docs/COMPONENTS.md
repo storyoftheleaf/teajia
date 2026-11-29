@@ -94,7 +94,9 @@ there, so the shop page keeps being the one place the tea is drawn.
 | The cart pill and the "added" moment | `CartIndicator`, `CartToast`, `CartFlyAnimation` | `src/components/shared/` |
 | Send saved teas as a collection | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
 | Collection cart prices (server) | `collectionCart.ts` | `worker/src/collectionCart.ts` |
-| What happened to a sent invoice or collection link (opened, teas looked at, saved, tasted, ordered, paid) | `SendRecordPanel` (Manage), the list of all of them `SentView` (`/admin/sent`) with each invoice's next move `SendNextMove`, `sendsApi`; record a moment with `recordLinkSignal` | `src/admin/components/SendRecordPanel.tsx`, `src/lib/sendsApi.ts`, `worker/src/sendRecords.ts` |
+| What happened to a sent invoice or collection link (opened, teas looked at, saved, tasted, ordered, paid) | `SendRecordPanel` (Manage; `plain` inside a sheet), `sendsApi`; record a moment with `recordLinkSignal` | `src/admin/components/SendRecordPanel.tsx`, `src/lib/sendsApi.ts`, `worker/src/sendRecords.ts` |
+| Everything sent (`/admin/sent`): the index and the sheet beside it | `SentView`; one index row `SentIndexRow` (the whole look of a row); one send written out with its actions and the `nextMove` slot `SendSheet`, filled by `SendNextMove` (confirm, remind, paid); the states in words `sendStates`; its small type `sendType` | `src/admin/views/SentView.tsx`, `src/admin/components/SentIndexRow.tsx`, `SendSheet.tsx`, `sendStates.ts`, `sendType.tsx` |
+| The shop's small framed tile on a row: a year, a kind or a word, over Save or over a `caption` on a tile that does not save | `TeaSaveTile` | `src/components/shop/TeaSaveTile.tsx` |
 | A seller's waiting invoices in Your Table: the sum owed, a report confirmed on its row, an invoice opened in place | `InvoicesSection` (it composes `OrderPayLink`, `SendRecordPanel` and `OrderPaymentsPanel`; never a second payments form) | `src/components/AccountPanel/InvoicesSection.tsx`, `InvoiceInPlace.tsx`, `invoicesWaiting.ts` |
 | Fixing an invoice: name, date, notes, lines, prices, discount, shipping (any account that sells; opens from Sales as `?edit=<id>`) | `EditOrderModal` | `src/admin/components/EditOrderModal.tsx`; server `PUT /api/invoices/:id/details` and `/items`, edit words in `worker/src/invoiceEdit.ts` |
 
@@ -137,6 +139,7 @@ Never write `/signin?returnTo=...` by hand.
 | Back in admin | `useAdminBack(fallback)`, `AdminHistoryBar` | `src/admin/hooks/useAdminBack.ts`, `src/admin/components/AdminHistoryBar.tsx` |
 | Page header | `PageHeader`, `PageHeaderActions`, `PageHeaderTabs` | `src/components/shared/` |
 | Tabs | `TabList`, `TabPanel` | `src/components/shared/Tabs.tsx` |
+| A row of choices in spaced capitals with a gold hairline under the chosen one (the shop's views, the kinds on Everything sent) | `CapsTabs` | `src/components/shared/CapsTabs.tsx` |
 
 ## Building blocks
 
@@ -148,7 +151,7 @@ Never write `/signin?returnTo=...` by hand.
 | A centred dialog | `Modal` | `src/components/shared/Modal.tsx` |
 | A sheet from the bottom, its options | `BottomSheet`, `SheetOption`, `SheetRow` (label left, value and › right) | `src/components/shared/BottomSheet.tsx` |
 | A phone list's one row of controls: tabs or chips, then search (opens in place), view (gold when changed) and + as icons | `ListControls` | `src/components/shared/ListControls.tsx` |
-| A supplier as one wide line over their teas: code inside the face, name on one line, folds the group | `SupplierLine` (face is `VendorFace` with `label`) | `src/components/shared/SupplierLine.tsx` |
+| A supplier as one wide line over their teas: code inside the face, name on one line, folds the group; `plain` drops the face and shows the code as a small tag beside the name (Stock) | `SupplierLine` (face is `VendorFace` with `label`) | `src/components/shared/SupplierLine.tsx` |
 | A supplier's card (page, V code, face) found for a tea group by its link or, for shelf teas that carry only the name, by a name that belongs to one card | `useSupplierCards` | `src/admin/components/inventory/useSupplierCards.ts` |
 | Are you sure | `ConfirmDialog` | `src/components/shared/ConfirmDialog.tsx` |
 | A menu that opens from a button | `AnchoredMenu` | `src/components/shared/AnchoredMenu.tsx` |
