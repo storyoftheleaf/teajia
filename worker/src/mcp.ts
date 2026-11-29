@@ -83,6 +83,7 @@ import { personalTools } from './mcpTools/personal';
 import { shopRecordTools } from './mcpTools/shopRecords';
 import type { CurateReceiptService, HostSeatService, InventoryReceiptService, Launch3Services, PersonalService, StockMovementService, ToolEnv, WholesaleService } from './mcpTools/registry';
 import { freightRateTools } from './mcpTools/freightRates';
+import { invoiceRequestTools } from './mcpTools/invoiceRequest';
 import { freightFor, shippingPerGramUsd } from './shippingRate';
 import { accountFreightDefaults } from './productPricing';
 import { isShopOwner, tastingWithoutScores } from './publicScores';
@@ -7420,6 +7421,7 @@ const TOOL_MODULES: ToolModule[] = [
   personalTools,
   shopRecordTools,
   freightRateTools,
+  invoiceRequestTools,
 ];
 
 const { defs: MODULE_TOOL_DEFS, handlers: MODULE_TOOL_HANDLERS } = combineToolModules(TOOL_MODULES);
@@ -7556,6 +7558,37 @@ async function logMcpToolCall(env: Env, auth: McpAuth, toolName: string, args: a
   ).run();
 }
 
+/**
+ * Other tools for a tool that chains them (make_invoice), as the same caller.
+ * Every call goes back through dispatchTool, so scope, owner tier, the
+ * feature switches and the audit line apply to each step exactly as they would
+ * to the agent calling it directly. A chain never calls itself.
+ */
+function chainedToolCalls(env: Env, auth: McpAuth, caller: string): NonNullable<ToolEnv['toolCalls']> {
+  return {
+    call: async (name, args) => {
+      if (name === caller) return { error: 'tool_cannot_call_itself' };
+      try {
+        const result: any = await dispatchTool(env, auth, name, args);
+        const content = result?.structuredContent;
+        return content && typeof content === 'object' && !('value' in content && Object.keys(content).length === 1) ? content : { value: content };
+      } catch (error) {
+        return { error: (error as Error)?.message || 'tool_failed', tool: name };
+      }
+    },
+    can: (name) => {
+      const tool = toolDefFor(name);
+      if (!tool || auth.hostSelf) return false;
+      if (tool.available && !tool.available(env, auth)) return false;
+      if ('unavailable' in tool && tool.unavailable?.(env, auth)) return false;
+      const scope = tool.scope;
+      if (scope === 'signed-in') return auth.scopes.length > 0;
+      if (!hasMcpScope(auth, scope)) return false;
+      return !OWNER_TIER_SCOPES.has(scope) || OWNER_TIERS.has(auth.creatorTier);
+    },
+  };
+}
+
 async function dispatchTool(env: Env, auth: McpAuth, name: string, args: any) {
   const tool = toolDefFor(name);
   // A closed tool answers exactly as an unknown one, before scope or role is
@@ -7656,7 +7689,7 @@ async function dispatchTool(env: Env, auth: McpAuth, name: string, args: any) {
          definition and a module's definition is in the same list. */
       const handler = MODULE_TOOL_HANDLERS[name];
       if (!handler) throw new Error(`Unknown tool: ${name}`);
-      result = mcpContent(await handler(env, auth, args));
+      result = mcpContent(await handler({ ...env, toolCalls: chainedToolCalls(env, auth, name) }, auth, args));
       break;
     }
   }
@@ -7669,7 +7702,7 @@ const SERVER_INFO = {
   version: '0.9.0',
   icons: MCP_SERVER_ICONS,
   websiteUrl: MCP_SERVER_WEBSITE,
-  description: 'Teajia inventory, orders, customers and Curate. Ask whats_waiting for pending orders and payments. Use search_tea for products and separate Curate sample holdings; curate_find and curate_get_tea read sourcing records. Curate tools cover structured intake, vendor quotes, attachments and uploads, samples and arrivals. curate_correct edits, clears, deletes, archives or merges records; curate_history and curate_undo preserve attribution; select mutation_id to undo a chosen safe change. curate_drive_photo previews trash or restore of a synced Drive backup. Curate management requires shop ownership or explicit curate_manage permission. Writes use preview and confirmation; curate_promote_tea creates a private zero-stock inventory Draft from a Curate tea; stock and sale tools take product ids only. Available tools depend on token scopes: fetch tools/list after connecting or reconnecting.',
+  description: 'Teajia inventory, orders, customers and Curate. Ask whats_waiting for pending orders and payments. Use search_tea for products and separate Curate sample holdings; curate_find and curate_get_tea read sourcing records. Curate tools cover structured intake, vendor quotes, attachments and uploads, samples and arrivals. curate_correct edits, clears, deletes, archives or merges records; curate_history and curate_undo preserve attribution; select mutation_id to undo a chosen safe change. curate_drive_photo previews trash or restore of a synced Drive backup. Curate management requires shop ownership or explicit curate_manage permission. make_invoice turns one plain request into a priced invoice and its pay link. Writes use preview and confirmation; curate_promote_tea creates a private zero-stock inventory Draft from a Curate tea; stock and sale tools take product ids only. Available tools depend on token scopes: fetch tools/list after connecting or reconnecting.',
 };
 
 /* What a host's own assistant is told on connecting (Launch 5, M6). Only the
@@ -7737,7 +7770,7 @@ async function mcpFetchInner(request: Request, env: Env): Promise<Response> {
           protocolVersion: requested || PROTOCOL_VERSION,
           capabilities: { tools: { listChanged: false } },
           serverInfo: SERVER_INFO,
-          instructions: 'Read the current tools/list after connecting or reconnecting. Use curate_find/curate_get_tea for sourcing records, and search_tea for separate product matches and curate_holdings. Call get_tea with source: curate and a curate_tea_id for sample holdings. Curate ids are never product stock/sale ids. Use curate_promote_tea to preview and confirm a private zero-stock Draft product, then use the returned product id for inventory tools. Use curate_correct to edit, clear, delete, archive or merge; curate_history/curate_undo to inspect or undo, with mutation_id for a selected change. Photo unlinking retains its Drive copy by default; curate_correct remove_photo with trash_drive:true also previews backup cleanup, and curate_drive_photo separately previews trash or restore. Quotes support structured discount conditions including unknown thresholds; curate_save_vendor edits preferred_currency separately from quoted price_currency. list_low_stock include_samples requires an explicit sample_threshold_grams. Curate management requires active shop ownership or explicit curate_manage permission; tool visibility also depends on token scopes. Confirm writes only after the user accepts their exact preview.',
+          instructions: 'Read the current tools/list after connecting or reconnecting. Use curate_find/curate_get_tea for sourcing records, and search_tea for separate product matches and curate_holdings. Call get_tea with source: curate and a curate_tea_id for sample holdings. Curate ids are never product stock/sale ids. Use curate_promote_tea to preview and confirm a private zero-stock Draft product, then use the returned product id for inventory tools. Use curate_correct to edit, clear, delete, archive or merge; curate_history/curate_undo to inspect or undo, with mutation_id for a selected change. Photo unlinking retains its Drive copy by default; curate_correct remove_photo with trash_drive:true also previews backup cleanup, and curate_drive_photo separately previews trash or restore. Quotes support structured discount conditions including unknown thresholds; curate_save_vendor edits preferred_currency separately from quoted price_currency. list_low_stock include_samples requires an explicit sample_threshold_grams. Curate management requires active shop ownership or explicit curate_manage permission; tool visibility also depends on token scopes. To make an invoice from a plain request (who took what, at what price, from stock or not), call make_invoice with the customer and the lines as said: it finds, prices and plans everything, asks when unsure, and returns the pay link. Confirm writes only after the user accepts their exact preview.',
         });
       }
 
