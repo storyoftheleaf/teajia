@@ -22,7 +22,8 @@ describe('one Waiting row', () => {
 
   it('names the supplier and code, and carries the one action', () => {
     const html = row({});
-    expect(html).toContain('Wang · V1T12 · Sample in hand');
+    // The line's parts are spans (a narrow row shortens the supplier first); it reads as one line.
+    expect(html.replace(/<[^>]+>/g, '')).toContain('Wang · V1T12 · Sample in hand');
     expect(html).toContain('>Taste<');
     expect(row({ shown: 'decide', now: 'decide' })).toMatch(/>Reject<.*>Want</);
     expect(row({ shown: 'cost', now: 'cost', context: { stockProductId: 'p 1', stockCost: null } })).toContain('href="/admin/stock?panel=p%201"');

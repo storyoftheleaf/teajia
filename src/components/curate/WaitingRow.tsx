@@ -122,9 +122,11 @@ export function WaitingRow({ entry, shown, now, context, handlers, fact, action:
     if (step === 'entry' && stockHref) action = <Link to={stockHref} className={linkClass}>See</Link>;
   }
 
-  const line2 = moved
+  // Each part is its own span, so a narrow row can shorten the supplier and keep the fact whole.
+  const line2: ReactNode = moved
     ? rejected ? 'Rejected' : now ? `Next: ${GROUP_TITLES[now]}` : 'Nothing more waits on this tea'
-    : [context.supplier, context.shortCode, fact ?? waitingFact(shown, entry, context)].filter(Boolean).join(' · ');
+    : [context.supplier, context.shortCode, fact ?? waitingFact(shown, entry, context)].filter(Boolean)
+      .map((part, index) => <span key={index}>{index > 0 ? ' · ' : ''}{part}</span>);
   const photo = (entry.photos ?? []).find(Boolean);
 
   const reasonSheet = redesign?.pair && <RejectReasonSheet open={reasonOpen} onOpenChange={setReasonOpen} submitLabel="Save reason"
@@ -143,7 +145,7 @@ export function WaitingRow({ entry, shown, now, context, handlers, fact, action:
         <CardImage src={photo} alt="" teaType={entry.type} className="library-waiting-photo shrink-0 rounded" onClick={() => handlers.onOpen(entry)} />
         <span className="min-w-0">
           <TeaCardTitle as="h3"><button type="button" className="tap-target text-left" onClick={() => handlers.onOpen(entry)}>{name}</button></TeaCardTitle>
-          <span className="block text-ui-12 text-tea-text-sec" role={failure ? 'alert' : undefined}>{failure ? failure.text : line2}</span>
+          <span className="library-waiting-line block text-ui-12 text-tea-text-sec" role={failure ? 'alert' : undefined}>{failure ? failure.text : line2}</span>
         </span>
       </span>}
       actions={failure

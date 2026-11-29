@@ -6,10 +6,12 @@ import type { SupplierReach } from '../../../shared/needsYou/suppliersToReach';
 import type { WaitingGroup } from './libraryWaiting';
 import { StockOnlyWaitingRow } from './StockOnlyWaitingRow';
 import { WaitingRow, type WaitingRowContext, type WaitingRowHandlers } from './WaitingRow';
-import { WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingImports, WaitingJump, WaitingRows, WaitingScrollToGroup, WaitingShares, WaitingSuppliers, WaitingTodos, type WaitingImport, type WaitingShare } from './WaitingFromOthers';
+import { WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingFoldProvider, WaitingGroupSection, WaitingImports, WaitingJump, WaitingRows, WaitingScrollToGroup, WaitingShares, WaitingSuppliers, WaitingTodos, type WaitingImport, type WaitingShare } from './WaitingFromOthers';
 import type { useAgentLists } from './AgentInbox';
 import { useArrivalStep } from './ArrivalReview';
-import { useCurateRedesign, waitingIsBoard } from './curateRedesign';
+import { useCurateRedesign, waitingDraft, waitingIsBoard } from './curateRedesign';
+import { useStepParam } from '../../hooks/useStepParam';
+import { Button } from '../shared/Button';
 
 /** The Library's Waiting tab: one list of groups, each row one line with one
  *  action (the Curate and Waiting plan, slice 9). */
@@ -34,6 +36,11 @@ export interface WaitingExtraGroup {
   /** The row's one action. */
   action: (entry: TeaCompassEntry) => ReactNode;
 }
+
+/** Draft 3: the two places Waiting is opened from. The words are placeholders; the names are Adrian's. */
+type WaitingPlace = 'table' | 'desk';
+const PLACES: ReadonlyArray<{ id: WaitingPlace; word: string }> = [{ id: 'table', word: 'At the table' }, { id: 'desk', word: 'At the desk' }];
+const TABLE_GROUPS: ReadonlySet<string> = new Set<WaitingGroupId>(['taste', 'decide']);
 
 export function LibraryWaiting({ groups, entries, matches, searching, agentLists, reach, driveBroken, waitingOthers, sortEntries, contextFor, handlers, onOpenTodoTea, intake, extraGroup }: {
   groups: readonly WaitingGroup[];
@@ -77,19 +84,14 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
     const stockOnly = searching ? [] : group.stockOnly;
     if (list.length + stockOnly.length === 0) return null;
     return (
-      <section key={group.id} aria-label={group.title} className="library-supplier-group" data-tone={index % 2} data-waiting-group={group.id} data-testid={`library-waiting-${group.id}`}>
-        <div className="library-supplier-header">
-          <span className="library-supplier-heading"><span className="library-supplier-name">{group.title}</span></span>
-        </div>
-        <div className="library-supplier-content library-waiting-rows">
-          <WaitingRows>
-            {list.map(entry => <div key={entry.id} onClickCapture={() => pin(entry)}>
-              <WaitingRow entry={entry} shown={group.id} now={now.get(entry.id) ?? null} context={contextFor(entry)} handlers={rowHandlers} />
-            </div>)}
-            {stockOnly.map((product: Product) => <StockOnlyWaitingRow key={product.id} product={product} />)}
-          </WaitingRows>
-        </div>
-      </section>
+      <WaitingGroupSection key={group.id} id={group.id} title={group.title} tone={index % 2} rowsClassName="library-waiting-rows">
+        <WaitingRows>
+          {list.map(entry => <div key={entry.id} onClickCapture={() => pin(entry)}>
+            <WaitingRow entry={entry} shown={group.id} now={now.get(entry.id) ?? null} context={contextFor(entry)} handlers={rowHandlers} />
+          </div>)}
+          {stockOnly.map((product: Product) => <StockOnlyWaitingRow key={product.id} product={product} />)}
+        </WaitingRows>
+      </WaitingGroupSection>
     );
   };
   // A group emptied by a tap stays drawn while its pinned rows are there.
@@ -100,17 +102,12 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   const extraList = extraGroup ? sortEntries(extraGroup.entries.filter(entry => matches.has(entry.id))) : [];
   const teaCount = ordered.reduce((sum, group) => sum + shownIn(group.id).length + (searching ? 0 : group.stockOnly.length), 0) + extraList.length;
   const extraSection = (index: number) => extraGroup && extraList.length > 0 && (
-    <section key={`extra-${extraGroup.id}`} aria-label={extraGroup.title} className="library-supplier-group" data-tone={index % 2} data-waiting-group={extraGroup.id} data-testid={`library-waiting-${extraGroup.id}`}>
-      <div className="library-supplier-header">
-        <span className="library-supplier-heading"><span className="library-supplier-name">{extraGroup.title}</span></span>
-      </div>
-      <div className="library-supplier-content library-waiting-rows">
-        <WaitingRows>
-          {extraList.map(entry => <WaitingRow key={entry.id} entry={entry} shown={extraGroup.after} now={extraGroup.after} context={contextFor(entry)}
-            handlers={rowHandlers} fact={extraGroup.fact(entry)} action={extraGroup.action(entry)} />)}
-        </WaitingRows>
-      </div>
-    </section>
+    <WaitingGroupSection key={`extra-${extraGroup.id}`} id={extraGroup.id} title={extraGroup.title} tone={index % 2} rowsClassName="library-waiting-rows">
+      <WaitingRows>
+        {extraList.map(entry => <WaitingRow key={entry.id} entry={entry} shown={extraGroup.after} now={extraGroup.after} context={contextFor(entry)}
+          handlers={rowHandlers} fact={extraGroup.fact(entry)} action={extraGroup.action(entry)} />)}
+      </WaitingRows>
+    </WaitingGroupSection>
   );
   const later = ordered.filter(group => group.id !== 'arrival');
   const extraAt = extraGroup ? (() => {
@@ -118,8 +115,10 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
     return at < 0 ? later.length : at;
   })() : -1;
   const others = !searching;
-  // The board's jump row: the groups that hold something, in the order they are drawn.
-  const board = waitingIsBoard(useCurateRedesign());
+  // The groups that hold something, in the order they are drawn.
+  const redesign = useCurateRedesign();
+  const board = waitingIsBoard(redesign);
+  const draft = waitingDraft(redesign);
   const drawn = (id: WaitingGroupId) => ordered.some(group => group.id === id && shownIn(id).length + (searching ? 0 : group.stockOnly.length) > 0);
   const other = (id: OtherGroupId, has: boolean) => others && has ? [id] : [];
   const pathWords = later.filter(group => drawn(group.id)).map(group => group.id as WaitingGroupId | { id: string; word: string });
@@ -127,30 +126,62 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
     const at = pathWords.findIndex(group => typeof group === 'string' && GROUP_ORDER.indexOf(group) > GROUP_ORDER.indexOf(extraGroup.after));
     pathWords.splice(at < 0 ? pathWords.length : at, 0, { id: extraGroup.id, word: extraGroup.title });
   }
-  const jump = board ? [
+  const order = [
     ...(drawn('arrival') ? ['arrival' as const] : []),
     ...other('found', agentLists.groups.length > 0), ...other('shared', !!intake?.shares.length), ...other('imports', !!intake?.imports.length),
     ...other('todo', !agentLists.todosLoading && agentLists.todos.length > 0),
     ...pathWords,
     ...other('reach', reach.length > 0), ...other('drive', driveBroken),
-  ] : [];
+  ];
+  const ids = order.map(group => typeof group === 'string' ? group : group.id);
+  // Draft 2, what is next: every group folded to its heading but the one
+  // opened (`&open=`, or the group a link named); with none, the first peeks.
+  const [openParam, setOpenParam] = useStepParam('open');
+  const [linked] = useStepParam('group');
+  const opened = openParam || linked;
+  const fold = draft === 2 ? {
+    open: opened && ids.includes(opened) ? opened : null,
+    first: opened ? null : ids[0] ?? null,
+    // history: refine (which group of the same list is unfolded)
+    onToggle: (id: string) => setOpenParam(opened === id ? 'none' : id, { refine: true }),
+  } : null;
+  // Draft 3, by where you are: the table holds the teas to taste and answer,
+  // the desk the rest. One word is lit; with one side empty there is no choice.
+  const [placeParam, setPlaceParam] = useStepParam('place');
+  const atTable = (id: string) => TABLE_GROUPS.has(id);
+  const places = draft === 3 && ids.some(atTable) && ids.some(id => !atTable(id));
+  const place: WaitingPlace | null = !places ? null : placeParam === 'desk' ? 'desk' : 'table';
+  const here = (id: string) => !place || atTable(id) === (place === 'table');
+  const desk = others && place !== 'table';
+  const body = (
+    <>
+      {ordered.filter(group => group.id === 'arrival' && here(group.id)).map(teaGroup)}
+      {desk && <WaitingFinds groups={agentLists.groups} />}
+      {desk && intake && <WaitingShares shares={intake.shares} acting={intake.actingShare} onTake={intake.onTakeShare} onDecline={intake.onDeclineShare} />}
+      {desk && intake && <WaitingImports imports={intake.imports} onContinue={intake.onContinueImport} />}
+      {desk && !agentLists.todosLoading && <WaitingTodos todos={agentLists.todos} onOpenTea={onOpenTodoTea} />}
+      {later.flatMap((group, index) => {
+        const tea = here(group.id) ? teaGroup(group, index + (extraAt >= 0 && index >= extraAt ? 2 : 1)) : null;
+        return index === extraAt && extraGroup && here(extraGroup.id) ? [extraSection(index + 1), tea] : [tea];
+      })}
+      {extraAt === later.length && extraGroup && here(extraGroup.id) && extraSection(later.length + 1)}
+      {desk && <WaitingSuppliers suppliers={reach} />}
+      {desk && <WaitingDrive broken={driveBroken} />}
+    </>
+  );
   return (
     <div className="library-supplier-groups library-waiting" data-testid="library-waiting">
       <WaitingScrollToGroup />
-      <WaitingJump groups={jump} />
+      <WaitingJump groups={board ? order : []} />
+      {place && <div role="group" aria-label="Where you are" className="library-waiting-places flex flex-wrap gap-x-3 px-1" data-testid="library-waiting-places">
+        {PLACES.map(item => <Button key={item.id} variant="plain" type="button" className="tap-target text-ui-14 text-tea-text-sec" aria-pressed={item.id === place}
+          // history: refine (which half of the same list is shown)
+          onClick={() => setPlaceParam(item.id === 'table' ? null : item.id, { refine: true })}>{item.word}</Button>)}
+      </div>}
       {teaCount === 0 && (searching || waitingOthers === 0) && !agentLists.failed && !agentLists.todosLoading
         && <p className="py-8 text-center text-ui-12 text-tea-text-sec">Nothing is waiting on you.</p>}
       {agentLists.failed && <WaitingAgentFailed onRetry={agentLists.retry} />}
-      {ordered.filter(group => group.id === 'arrival').map(teaGroup)}
-      {others && <WaitingFinds groups={agentLists.groups} />}
-      {others && intake && <WaitingShares shares={intake.shares} acting={intake.actingShare} onTake={intake.onTakeShare} onDecline={intake.onDeclineShare} />}
-      {others && intake && <WaitingImports imports={intake.imports} onContinue={intake.onContinueImport} />}
-      {others && !agentLists.todosLoading && <WaitingTodos todos={agentLists.todos} onOpenTea={onOpenTodoTea} />}
-      {later.flatMap((group, index) => index === extraAt ? [extraSection(index + 1), teaGroup(group, index + 2)] : [teaGroup(group, index + (extraAt >= 0 && index > extraAt ? 2 : 1))])}
-      {extraAt === later.length && extraSection(later.length + 1)}
-      {others && <WaitingSuppliers suppliers={reach} />}
-      {others && <WaitingDrive broken={driveBroken} />}
+      {fold ? <WaitingFoldProvider value={fold}>{body}</WaitingFoldProvider> : body}
     </div>
   );
 }
-

@@ -1,4 +1,5 @@
-import { Children, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import { Children, createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, hasToken, type CurateSuggestionGroup, type CurateTodo } from '../../lib/api';
@@ -10,7 +11,7 @@ import { LoadFailed } from '../shared/LoadFailed';
 import { AGENT_KEYS, AgentFindsSheet, errorText } from './AgentInbox';
 import { listName } from './curateV2Model';
 import { GROUP_SHORT, OTHER_GROUP_TITLES, type OtherGroupId, type WaitingGroupId } from '../../../shared/needsYou/kinds';
-import { useCurateRedesign, waitingIsBoard } from './curateRedesign';
+import { useCurateRedesign, waitingDraft, waitingIsBoard } from './curateRedesign';
 import type { SupplierReach } from '../../../shared/needsYou/suppliersToReach';
 
 // The parts of Waiting that are not a tea's next step: what an agent found,
@@ -18,17 +19,48 @@ import type { SupplierReach } from '../../../shared/needsYou/suppliersToReach';
 // yes to the plan's questions 1, 2 and 11). They were only in Curate
 // version 2; here they sit beside the tea groups, in the one list.
 
-function WaitingSection({ id, children, sectionRef }: { id: OtherGroupId; children: ReactNode; sectionRef?: Ref<HTMLElement> }) {
+/** Groups folded to their headings (the "what is next" draft): the one that
+ *  is open, the first one drawn, and what a tap on a heading does. */
+export interface WaitingFold { open: string | null; first: string | null; onToggle: (id: string) => void }
+const WaitingFoldContext = createContext<WaitingFold | null>(null);
+export const WaitingFoldProvider = WaitingFoldContext.Provider;
+/** True inside the first group while nothing is opened: it shows its first row only. */
+const WaitingPeekContext = createContext(false);
+
+/** One group of Waiting: its heading and its rows. Every group is drawn by
+ *  this, a tea's next step or not. Inside a fold the heading is a button. */
+export function WaitingGroupSection({ id, title, tone, rowsClassName, children, sectionRef }: {
+  id: string;
+  title: string;
+  /** Optional: the tea groups alternate two tints. */
+  tone?: number;
+  /** Optional: one more class on the rows' box. */
+  rowsClassName?: string;
+  children: ReactNode;
+  sectionRef?: Ref<HTMLElement>;
+}) {
+  const fold = useContext(WaitingFoldContext);
+  const peek = !!fold && fold.open === null && fold.first === id;
+  const open = !fold || fold.open === id;
+  const name = <span className="library-supplier-name">{title}</span>;
   return (
-    <section ref={sectionRef} aria-label={OTHER_GROUP_TITLES[id]} className="library-supplier-group" data-waiting-group={id} data-testid={`library-waiting-${id}`}>
+    <section ref={sectionRef} aria-label={title} className="library-supplier-group" data-tone={tone} data-waiting-group={id} data-open={fold ? open || peek : undefined} data-testid={`library-waiting-${id}`}>
       <div className="library-supplier-header">
-        <span className="library-supplier-heading">
-          <span className="library-supplier-name">{OTHER_GROUP_TITLES[id]}</span>
-        </span>
+        {fold
+          ? <button type="button" className="library-supplier-heading library-waiting-fold" aria-expanded={open} onClick={() => fold.onToggle(id)}>
+              {name}{open ? <ChevronDown size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />}
+            </button>
+          : <span className="library-supplier-heading">{name}</span>}
       </div>
-      <div className="library-supplier-content">{children}</div>
+      {(open || peek) && <div className={['library-supplier-content', rowsClassName].filter(Boolean).join(' ')}>
+        <WaitingPeekContext.Provider value={peek}>{children}</WaitingPeekContext.Provider>
+      </div>}
     </section>
   );
+}
+
+function WaitingSection({ id, children, sectionRef }: { id: OtherGroupId; children: ReactNode; sectionRef?: Ref<HTMLElement> }) {
+  return <WaitingGroupSection id={id} title={OTHER_GROUP_TITLES[id]} sectionRef={sectionRef}>{children}</WaitingGroupSection>;
 }
 
 /** `&group=<id>` in the address (Today and agents link there) brings that
@@ -69,14 +101,21 @@ export function WaitingJump({ groups }: { groups: ReadonlyArray<WaitingGroupId |
 
 const FOLD_AFTER = 4;
 
-/** A group's rows. On the board a long group shows its first four and one
- *  "Show all" line; anywhere else, and once opened, every row. */
+/** A group's rows. On the board and the checklist drafts a long group shows
+ *  its first four and one "Show all" line; anywhere else, and once opened,
+ *  every row. */
 export function WaitingRows({ children }: { children: ReactNode }) {
-  const board = waitingIsBoard(useCurateRedesign());
+  const redesign = useCurateRedesign();
+  const draft = waitingDraft(redesign);
+  const peek = useContext(WaitingPeekContext);
   const [all, setAll] = useState(false); // history: in-page
   const rows = Children.toArray(children);
-  // Never a fold that hides one row: the line would take the room the row does.
-  if (!board || all || rows.length <= FOLD_AFTER + 1) return <>{children}</>;
+  // What is next: the first row alone; its heading opens the rest.
+  if (peek) return <>{rows.slice(0, 1)}</>;
+  // A group opened from its heading shows every row. Never a fold that hides
+  // one row: the line would take the room the row does.
+  const folds = waitingIsBoard(redesign) || draft === 1 || draft === 3;
+  if (!folds || all || rows.length <= FOLD_AFTER + 1) return <>{children}</>;
   return (
     <>
       {rows.slice(0, FOLD_AFTER)}

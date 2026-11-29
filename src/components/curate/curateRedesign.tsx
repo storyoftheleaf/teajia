@@ -35,7 +35,16 @@ export interface CurateRedesign {
    * `html[data-curate-dir]`; C also docks the answer row (see `docksAnswers`).
    */
   direction?: CurateDirection;
+  /**
+   * Optional: which of the three calm drafts of Waiting look B is drawn in
+   * (the preview's `?wait=`). 1 is a quiet checklist, 2 opens on what is next
+   * with the rest folded to their headings, 3 splits it by where you are.
+   * Left out is the board.
+   */
+  waiting?: WaitingDraft;
 }
+
+export type WaitingDraft = 1 | 2 | 3;
 
 export type CurateDirection = 'A' | 'B' | 'C';
 
@@ -47,7 +56,12 @@ export function docksAnswers(redesign: CurateRedesign | null): boolean {
 /** Direction B draws Waiting as a to-do board: a jump row of its groups, and
  *  a long group folded after its first few rows. */
 export function waitingIsBoard(redesign: CurateRedesign | null): boolean {
-  return redesign?.direction === 'B';
+  return redesign?.direction === 'B' && !redesign.waiting;
+}
+
+/** The calm draft of Waiting being tried in look B, if any. */
+export function waitingDraft(redesign: CurateRedesign | null): WaitingDraft | null {
+  return redesign?.direction === 'B' ? redesign.waiting ?? null : null;
 }
 
 /** The recommended answer to every question. */
@@ -71,11 +85,13 @@ export function CurateRedesignProvider({ value, children }: { value: CurateRedes
   // The direction is named on the page itself, so sheets and the tasting, which
   // are drawn outside this part of the page, wear the same look.
   const direction = value.direction;
+  const waiting = waitingDraft(value);
   useEffect(() => {
     if (!direction) return;
     document.documentElement.dataset.curateDir = direction;
-    return () => { delete document.documentElement.dataset.curateDir; };
-  }, [direction]);
+    if (waiting) document.documentElement.dataset.curateWait = String(waiting);
+    return () => { delete document.documentElement.dataset.curateDir; delete document.documentElement.dataset.curateWait; };
+  }, [direction, waiting]);
   return <CurateRedesignContext.Provider value={value}>{children}</CurateRedesignContext.Provider>;
 }
 

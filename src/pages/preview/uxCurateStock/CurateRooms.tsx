@@ -20,6 +20,9 @@ export function CurateRooms({ version, direction }: { version: 'today' | 'new'; 
   // The three looks for the pair (pair-look-1/2/3): ?look=2 draws New with the second.
   const [look] = useStepParam('look', '1');
   const pairLook = (look === '2' ? 2 : look === '3' ? 3 : 1) as 1 | 2 | 3;
+  // Three calm drafts of Waiting in look B: ?wait=1, 2 or 3.
+  const [wait] = useStepParam('wait');
+  const waiting = wait === '1' ? 1 : wait === '2' ? 2 : wait === '3' ? 3 : undefined;
   const curate = (
     <div className="flex min-h-0 flex-1 flex-col font-sans" data-testid="curate-rooms" data-curate-version={version}>
       <TeaCompass
@@ -30,5 +33,5 @@ export function CurateRooms({ version, direction }: { version: 'today' | 'new'; 
       />
     </div>
   );
-  return version === 'new' ? <CurateRedesignProvider value={{ ...NEW_CURATE, pairLook, direction }}>{curate}</CurateRedesignProvider> : curate;
+  return version === 'new' ? <CurateRedesignProvider value={{ ...NEW_CURATE, pairLook, direction, waiting }}>{curate}</CurateRedesignProvider> : curate;
 }
