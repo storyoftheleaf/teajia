@@ -3,7 +3,7 @@ import { Button } from '../shared/Button';
 import { DecisionPair, type PairAnswer } from './DecisionControl';
 
 /** The one row the tasting gains after Save (the redesign's Tasting): "Do you
- *  want it?", the pair and a quiet "Not yet". One tap answers and leaves. When
+ *  want it?", the pair and a quiet "Still deciding". One tap answers and leaves. When
  *  "Want to purchase this" was ticked, Want is already lit and one tap confirms it. */
 export function TastingEndQuestion({ wantToPurchase, current, look, onAnswer, onNotYet }: {
   wantToPurchase: boolean;
@@ -26,7 +26,7 @@ export function TastingEndQuestion({ wantToPurchase, current, look, onAnswer, on
             setBusy(true);
             try { await onAnswer(answer); } finally { setBusy(false); }
           }} />
-        <Button variant="quiet" size="sm" type="button" className="tap-target" disabled={busy} onClick={onNotYet}>Not yet</Button>
+        <Button variant="quiet" size="sm" type="button" className="tap-target" disabled={busy} onClick={onNotYet}>Still deciding</Button>
       </div>
     </div>
   );

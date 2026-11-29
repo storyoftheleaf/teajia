@@ -1,3 +1,4 @@
+import { useCurateRedesign } from '../curate/curateRedesign';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
@@ -267,6 +268,9 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
   useScrollLock(true);
 
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const hasSavedReview = !!(guestTasting || onOrderTea || onCreatePO || onWriteDescription);
+  // New Curate (Adrian, 2026-11-29): "Saved" itself opens the saved tasting, no extra row.
+  const savedOpensReview = !!useCurateRedesign() && hasSavedReview;
   const [savedEntryId, setSavedEntryId] = useState<string | null>(null);
 
   // Live draft review (admin + teaKey only): Mode 3 async collaborative tasting
@@ -633,13 +637,14 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
         </button>}
         </div>
         <div className="tasting-save-control" role="group" aria-label="Save tasting controls" data-pending={isDirty && canSave && silentVoice.state === 'idle'}>
-        <button type="button" className="tasting-heading-save tap-target" aria-label={saveState === 'saving' ? 'Saving tasting' : saveState === 'saved' ? 'Tasting saved' : 'Save tasting'} disabled={saveState === 'saving' || saveState === 'saved' || silentVoice.state !== 'idle'} onClick={() => {
+        <button type="button" className="tasting-heading-save tap-target" aria-label={saveState === 'saving' ? 'Saving tasting' : saveState === 'saved' ? (savedOpensReview ? 'Tasting saved, open it' : 'Tasting saved') : 'Save tasting'} disabled={saveState === 'saving' || (saveState === 'saved' && !savedOpensReview) || silentVoice.state !== 'idle'} onClick={() => {
+          if (saveState === 'saved' && savedOpensReview) { setPhase('saved'); return; }
           if (canSave) { setShowSaveGuidance(false); void handleSaveThenShare(); }
           else { setPhase('tasting'); setShowNote(true); setShowSaveGuidance(true); }
         }}>{saveState === 'saving' ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : null}{saveState === 'saved' ? 'Saved' : saveState === 'saving' ? 'Saving' : saveState === 'error' ? 'Retry' : 'Save'}</button>
         </div>
         </div>
-        {saveState === 'saved' && (guestTasting || onOrderTea || onCreatePO || onWriteDescription) && <div className="tasting-heading-tools"><button type="button" className="tap-target" onClick={() => setPhase('saved')}>Review saved tasting</button></div>}
+        {saveState === 'saved' && hasSavedReview && !savedOpensReview && <div className="tasting-heading-tools"><button type="button" className="tap-target" onClick={() => setPhase('saved')}>Review saved tasting</button></div>}
         {detailsPanel && <div className="tasting-heading-tools">
           <button type="button" className="tap-target" onClick={() => setPhase(phase === 'details' ? 'tasting' : 'details')}>{phase === 'details' ? 'Tasting' : 'Tea details'}</button>
         </div>}
