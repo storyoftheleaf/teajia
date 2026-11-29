@@ -18,7 +18,7 @@ export const ListControls: React.FC<{
   search?: { value: string; onChange: (value: string) => void; label: string; extra?: React.ReactNode };
   onView: () => void;
   viewChanged?: boolean;
-  /** The view button's name when the list calls it something else (Stock: View options). */
+  /** The view button's name. */
   viewLabel?: string;
   onAdd?: (trigger: HTMLElement) => void;
   addLabel?: string;

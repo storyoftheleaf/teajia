@@ -675,8 +675,10 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   // laptop with nowhere to go.
   const visibleSearchInputRef = useMemo(() => ({
     get current() {
-      return [mobileSearchInputRef.current, desktopSearchInputRef.current]
-        .find(input => !!input && input.getClientRects().length > 0) ?? null;
+      // On a phone the Library search sits behind an icon, so focus returns
+      // to the + that opened Bring in.
+      return [mobileSearchInputRef.current, desktopSearchInputRef.current, libraryAddTriggerRef.current]
+        .find(input => !!input && input.isConnected && input.getClientRects().length > 0) ?? null;
     },
   }), []);
 

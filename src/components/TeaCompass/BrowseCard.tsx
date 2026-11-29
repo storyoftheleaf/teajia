@@ -164,7 +164,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         metricsLabel={`Prices in ${amounts.currency}`}
         metrics={<>
           <TeaCardMetric label={entry.category === 'teaware' ? 'Price / piece' : 'Per gram'}>
-            <strong className="text-ui-16 text-tea-text" aria-label={entry.category === 'tea' && !knownWeight ? 'Per gram unknown, add weight' : undefined}>{entry.category === 'tea' && !knownWeight ? '–' : amounts.perGram}</strong>
+            <strong className="text-ui-16 text-tea-text" aria-label={entry.category === 'tea' && !knownWeight ? 'Per gram unknown, add weight' : undefined}>{entry.category === 'tea' && !knownWeight ? '—' : amounts.perGram}</strong>
           </TeaCardMetric>
           <TeaCardMetric label={pricePreference.currency === 'source' ? `Quote · ${amounts.currency}` : 'Quote'}>
             <LibraryInlineValue className="text-ui-16 font-semibold text-tea-text" value={entry.priceAmount == null ? '' : String(entry.priceAmount)} display={amounts.quote} label={`Edit quote in ${amounts.sourceCurrency} for ${title}`} hint={`Original ${amounts.sourceCurrency}`} numeric readOnly={readOnly} onSave={saveField('priceAmount')} />

@@ -7973,36 +7973,37 @@ body.cart-panel-open .commerce-dock {
 /* One row of list controls (ListControls) and one wide supplier line
    (SupplierLine), shared by the Curate Library and Stock's phone list
    (Adrian, 2026-11-29). */
-.list-controls { display: flex; align-items: center; gap: 2px; min-height: 48px; border-bottom: 1px solid var(--tea-border); }
+.list-controls { display: flex; align-items: center; gap: 2px; min-height: var(--space-12); border-bottom: 1px solid var(--tea-border); }
 .list-controls-tabs { flex: 1; min-width: 0; display: flex; align-items: center; }
 .list-controls-icons { display: flex; align-items: center; flex: none; }
-.list-controls-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; min-height: var(--tap-min); color: var(--tea-text-sec); }
+.list-controls-icon { display: inline-flex; align-items: center; justify-content: center; width: var(--tap-min); min-height: var(--tap-min); color: var(--tea-text-sec); }
 .list-controls-icon:hover { color: var(--tea-text); }
 .list-controls-icon.text-tea-gold { color: var(--tea-gold); }
 .list-controls-icon:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: -2px; }
-.list-controls-search { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 40px; padding-left: 10px; border: 1px solid var(--tea-gold); border-radius: 8px; background: var(--tea-surface); }
+.list-controls-search { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding-left: var(--space-3); border: 1px solid var(--tea-gold); border-radius: var(--space-2); background: var(--tea-surface); }
 .list-controls-search-icon { flex: none; color: var(--tea-text-dim); }
 .list-controls-search-input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--tea-text); font-size: var(--fs-ui-16); }
 .list-controls-search-input::placeholder { color: var(--tea-text-dim); }
-.library-segments { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.library-segment { display: inline-flex; align-items: center; gap: 5px; min-height: var(--tap-min); padding: 0; border-bottom: 1.5px solid transparent; color: var(--tea-text-sec); font-size: var(--fs-ui-13); white-space: nowrap; }
+.library-segments { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
+.library-segment { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap-min); padding: 0; border-bottom: 2px solid transparent; color: var(--tea-text-sec); font-size: var(--fs-ui-13); white-space: nowrap; }
 .library-segment:hover { color: var(--tea-text); }
 .library-segment[aria-pressed='true'] { color: var(--tea-text); border-bottom-color: var(--tea-gold); }
-.library-segment .library-segment-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--tea-gold); flex: none; }
-.supplier-line { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 2px 4px 6px; }
+.library-segment .library-segment-dot { width: calc(var(--space-1) * 1.5); height: calc(var(--space-1) * 1.5); border-radius: 999px; background: var(--tea-gold); flex: none; }
+.supplier-line { display: flex; align-items: center; gap: var(--space-3); min-width: 0; padding: 0 var(--space-1) var(--space-2); }
 .supplier-line-face { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap-min); min-height: var(--tap-min); border-radius: 999px; flex: none; }
 .supplier-line-face:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
 .supplier-line-name { flex: 1; min-width: 0; display: flex; align-items: center; min-height: var(--tap-min); text-align: left; color: var(--tea-text); }
 .supplier-line-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: 'Cormorant Garamond', Georgia, serif; font-size: var(--fs-ui-20); line-height: 1.15; }
 .supplier-line-meta { flex: none; color: var(--tea-text-sec); font-size: var(--fs-ui-12); white-space: nowrap; }
-.tea-path-lead { display: flex; flex-direction: column; gap: 8px; margin-block: 8px; padding: 12px; border-radius: 10px; background: var(--tea-elevated); }
-.tea-path-steps > summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; list-style: none; }
+.tea-path-lead { display: flex; flex-direction: column; gap: var(--space-2); margin-block: var(--space-2); padding: var(--space-3); border-radius: var(--space-3); background: var(--tea-elevated); }
+.tea-path-steps > summary { display: inline-flex; align-items: center; min-height: var(--control-h); cursor: pointer; list-style: none; }
 .tea-path-steps > summary::-webkit-details-marker { display: none; }
-.tea-path-steps[open] > summary { margin-bottom: 4px; }
-.tea-record-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--tea-border); padding-block: 6px; text-align: center; }
+.tea-path-steps[open] > summary { margin-bottom: var(--space-1); }
+.tea-record-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--tea-border); padding-block: var(--space-1); text-align: center; }
 .tea-record-figures > * { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: var(--tap-min); min-width: 0; }
 .tea-record-figures strong { font-size: var(--fs-ui-15); font-weight: 500; color: var(--tea-text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .tea-record-figures span { font-size: var(--fs-ui-11); color: var(--tea-text-sec); }
-.tea-record-choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-block: 4px 8px; }
-.tea-record-choose > button { min-height: var(--tap-min); border: 1px solid var(--tea-border); border-radius: 8px; color: var(--tea-text-sec); font-size: var(--fs-ui-14); }
+.tea-record-choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); padding-block: var(--space-1) var(--space-2); }
+.tea-record-choose > button { min-height: var(--tap-min); border: 1px solid var(--tea-border); border-radius: var(--space-2); color: var(--tea-text-sec); font-size: var(--fs-ui-14); }
 .tea-record-choose > button[aria-pressed='true'] { border-color: var(--tea-gold); background: var(--tea-accent-sub); color: var(--tea-text); }
+.list-controls-search-input:focus, .list-controls-search-input:focus-visible { outline: none; box-shadow: none; }
