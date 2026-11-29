@@ -132,8 +132,8 @@ function useWelcome(onAddToOrder?: AddToOrder) {
 /**
  * Your teas, in the contents (Adrian, 2026-11-29: "Be critical, how would a
  * good website do this?" He chose to take the welcome off the cover). The cover
- * stays the brand's alone; a returning buyer finds their teas one scroll down,
- * a row of the contents under the doors, in the doors' columns and hairline:
+ * stays the brand's alone; a returning buyer finds their teas right under the cover, full width, in
+ * the doors' columns and hairline:
  * two lines, "Your teas" with what is happening now, then the teas' names and
  * the one action, and the first tea's picture at the right where a door's
  * picture stands, large enough to read (Adrian, 2026-11-29: "2 lines with a
