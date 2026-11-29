@@ -2,7 +2,13 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Icons } from './components/Icons';
+import { VideoEmbed } from './components/shared/VideoEmbed';
 
+/** Adrian's own films on YouTube. */
+const ADRIAN_FILMS = [
+  { id: 'HR_BSDiCcqU', title: 'What tea teaches us about being human', line: 'A stained tea table, a teapot from a Yixing master, and why imperfection is the point.' },
+  { id: 'kcvLGj0TDgM', title: 'My first tea memory', line: "Waking up at six to the smell of his father's morning puerh." },
+] as const;
 
 export default function AboutPage() {
   return (
@@ -83,6 +89,23 @@ export default function AboutPage() {
               Today the practice is based between Bali and the United States, with regular sourcing trips to Taiwan and mainland China. Whether designing a tea room for a hospitality client, curating a private collection, or leading a sourcing journey through origin regions, the approach is always the same: listen first, then create something that lasts.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* His two films */}
+      <section className="mb-16 md:mb-20 border-t border-tea-border pt-12 md:pt-16">
+        <p className="label-caps mb-3">In his own words</p>
+        <h2 className="h2 mb-8">Two films</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          {ADRIAN_FILMS.map((film) => (
+            <figure key={film.id}>
+              <VideoEmbed videoId={film.id} title={film.title} className="w-full rounded-xl border border-tea-border" />
+              <figcaption className="mt-3">
+                <p className="h3">{film.title}</p>
+                <p className="body-light mt-1">{film.line}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
