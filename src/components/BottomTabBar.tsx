@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { sectionToPath } from '../lib/routes';
 import { LogoText, LogoEmblem } from './Logos';
 import { AccountMark } from './AccountMark';
 import { Section } from '../types';
@@ -115,6 +116,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
         className="bottom-nav-word flex-none h-full flex items-center justify-center relative z-[1] transition-all duration-200 group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none"
         style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
         title={tab.label}
+        data-preload={tab.path}
         aria-current={isActive ? 'page' : undefined}
         aria-label={tab.label}
       >
@@ -208,6 +210,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
         className="bottom-nav-word flex-none h-full flex items-center justify-center relative z-[1] transition-all duration-200 group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none"
         style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
         title={section.label}
+        data-preload={section.path ?? sectionToPath(section.section)}
         aria-current={isActive ? 'page' : undefined}
         aria-label={section.label}
       >

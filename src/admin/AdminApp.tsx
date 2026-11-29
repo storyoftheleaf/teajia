@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import { lazyPreload, preloadWhenIdle } from '../lib/lazyWithRetry';
+import { registerRoutePreloads } from '../lib/routePreload';
 import { tableCardOpen } from '../lib/tableCard';
 import { Routes, Route, Navigate, useNavigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
@@ -159,15 +160,21 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   );
 };
 
-// The rooms most opened first (Curate, Stock, Orders, People, Sent, Tables),
-// then the rest, warmed in this order once Manage is open.
-const ADMIN_ROOMS_TO_WARM = [
-  TeaCompass, InventoryView, ActivityView, PeopleView, SentView, EventsManager, PourView,
-  CollectionsView, DashboardView, AccountSettingsView, AccessView, MagazineView, WisdomView,
-  EventDetail, CustomerProfilePage, VendorProfileView, PurchaseOrdersPage, IntakeWorkspace,
-  NetworkLanding, TastingEventsList, VenueManager, ContributorsView, CustomerNotesView,
-  CollectionEditView, DraftsView, MCPTokensView,
+// Each room's address and its code. A room's code loads when someone reaches
+// for its link (routePreload.ts); only the rooms on the Manage rail, which are
+// always in view, load ahead while the phone is idle.
+const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
+  ['/admin/compass', TeaCompass], ['/admin/stock', InventoryView], ['/admin/capture', DraftsView],
+  ['/admin/activity', ActivityView], ['/admin/people', PeopleView], ['/admin/people/', CustomerProfilePage],
+  ['/admin/sent', SentView], ['/admin/events', EventsManager], ['/admin/events/', EventDetail], ['/admin/pour', PourView],
+  ['/admin/tasting-events', TastingEventsList], ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
+  ['/admin/collections', CollectionsView], ['/admin/collections/', CollectionEditView], ['/admin/tasting-notes', CustomerNotesView],
+  ['/admin/wisdom', WisdomView], ['/admin/contributors', ContributorsView], ['/admin/account-settings', AccountSettingsView],
+  ['/admin/access', AccessView], ['/admin/audit', PeopleAuditView], ['/admin/dashboard', DashboardView],
+  ['/admin/purchase-orders', PurchaseOrdersPage], ['/admin/intake', IntakeWorkspace], ['/admin/network', NetworkLanding],
+  ['/admin/vendors', VendorProfileView], ['/admin/catalog', CatalogView], ['/admin/mcp-tokens', MCPTokensView],
 ];
+const ADMIN_RAIL_ROOMS = [TeaCompass, InventoryView, ActivityView, PeopleView, EventsManager, MagazineView, AccountSettingsView];
 
 // Suspense fallback for lazy route views. MUST carry `h-full`, it sits inside
 // the InventoryView height chain (CLAUDE.md), and a fallback without a definite
@@ -261,12 +268,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   }, [isMember, hasGatherBundle, privateScope.ready, scopeAccount, scopeUser, scopeRevision, queryClient]);
 
   // Every room's code is its own download, so Manage opens on the shell alone.
-  // Once the first room is up, fetch the others while the phone is idle, so
-  // the next tap opens at once instead of on the loading emblem.
-  useEffect(() => {
-    if (!isMember) return;
-    return preloadWhenIdle(ADMIN_ROOMS_TO_WARM);
-  }, [isMember]);
+  useEffect(() => registerRoutePreloads(ADMIN_ROOM_PAGES), []);
+  useEffect(() => (isMember ? preloadWhenIdle(ADMIN_RAIL_ROOMS) : undefined), [isMember]);
 
   // Listen for session expiry (401 responses clear the token in api.ts)
   useEffect(() => {
