@@ -19,7 +19,7 @@ export interface AdminRoute {
   redirects: string[];
 }
 
-const WRAPPERS = new Set(['Route', 'Navigate', 'ProtectedRoute', 'PageTransition', 'Suspense', 'Fragment', 'Routes']);
+const WRAPPERS = new Set(['Route', 'Navigate', 'ProtectedRoute', 'AdminPage', 'Suspense', 'Fragment', 'Routes']);
 
 function normalise(pathname: string): string {
   const parts: string[] = [];
