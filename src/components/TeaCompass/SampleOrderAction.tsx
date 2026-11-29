@@ -100,7 +100,7 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
           type="button"
           onClick={() => (oneSheet ? setSamplesParam('1') : onOpenChange(true))}
           aria-label={`Sample list (${count})`}
-          className="tap-target ml-1 inline-flex min-h-8 shrink-0 items-center gap-1 self-center whitespace-nowrap rounded-full bg-tea-accent-sub px-3 text-ui-12 text-tea-text transition-colors hover:text-tea-gold"
+          className="curate-samples-pill tap-target ml-1 inline-flex min-h-8 shrink-0 items-center gap-1 self-center whitespace-nowrap rounded-full bg-tea-accent-sub px-3 text-ui-12 text-tea-text transition-colors hover:text-tea-gold"
         >
           <span>Samples</span>
           <span className="tabular-nums">{count}</span>

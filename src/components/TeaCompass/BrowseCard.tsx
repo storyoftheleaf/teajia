@@ -133,6 +133,8 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   const tasted = tastingRecorded ?? entryHasBeenTasted(entry);
   const sampleStatus = entry.sampleState === 'requested' ? 'Sample requested'
     : entry.sampleState === 'received' ? 'Sample ready' : entry.isSample ? 'Sample' : null;
+  // New Curate: a sample that has arrived and is not yet tasted shows as a gold cup, not a line under the pair.
+  const sampleReadyCup = pairOn && entry.sampleState === 'received' && !tasted;
   const description = [entry.originRegion || entry.originCountry, entry.type || (entry.category === 'teaware' ? 'Teaware' : null)].filter(Boolean).join(' · ');
 
   return (
@@ -168,7 +170,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
                 </span>
               ) : <Camera size={17} />}
             </button>
-          {entry.category !== 'teaware' && <Button variant="plain" type="button" onClick={() => onOpenTasting ? onOpenTasting(entry.id) : readOnly ? openDetail() : setTastingOpen(true)} className={`tap-target library-tea-primary text-ui-12 ${tasted ? 'is-tasted' : ''}`} aria-label={`Taste ${title}`} title={readOnly && !onOpenTasting ? 'View tasting status (read-only)' : tasted ? 'Edit tasting' : 'Begin tasting'}><TeaCup size={19} strokeWidth={1.5} aria-hidden="true" /><span className="sr-only">Taste</span></Button>}
+          {entry.category !== 'teaware' && <Button variant="plain" type="button" onClick={() => onOpenTasting ? onOpenTasting(entry.id) : readOnly ? openDetail() : setTastingOpen(true)} className={`tap-target library-tea-primary text-ui-12 ${tasted ? 'is-tasted' : ''}${sampleReadyCup ? ' is-sample-ready' : ''}`} aria-label={sampleReadyCup ? `Taste ${title}, sample ready` : `Taste ${title}`} title={sampleReadyCup ? 'Sample ready' : readOnly && !onOpenTasting ? 'View tasting status (read-only)' : tasted ? 'Edit tasting' : 'Begin tasting'}><TeaCup size={19} strokeWidth={1.5} aria-hidden="true" /><span className="sr-only">Taste</span></Button>}
           </div>
         }
         metricsLabel={`Prices in ${amounts.currency}`}
@@ -184,8 +186,8 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
           </TeaCardMetric>
         </>}
         actions={pairOn ? <>
-          {/* The pair at the left, "Add information" at the right; Sample requested or ready stays in the quiet line. */}
-          <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry)} note={entry.sampleState === 'requested' || entry.sampleState === 'received' ? sampleStatus : null} disabled={actionBusy}
+          {/* The pair at the left, "Add information" at the right. Sample requested stays in the quiet line; a sample that is ready lights the cup in gold instead, so the card keeps its height (Adrian, 2026-11-29). */}
+          <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry)} note={entry.sampleState === 'requested' ? sampleStatus : null} disabled={actionBusy}
             label={`Want or reject ${title}`} testId="library-card-pair"
             onAddReason={() => setRejectOpen(true)}
             onChange={next => {

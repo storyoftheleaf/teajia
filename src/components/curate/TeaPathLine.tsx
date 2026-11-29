@@ -43,9 +43,9 @@ function TeaPathLead({ path, action, steps, children }: { path: TeaPath; action?
   const face = <span className="btn-primary btn-face" aria-hidden="true">{action?.label}</span>;
   const button = action?.to ? <Link to={action.to} className="tea-path-go tap-target" aria-label={action.label}>{face}</Link>
     : action?.run && action.label ? <button type="button" onClick={action.run} className="tea-path-go tap-target" aria-label={action.label}>{face}</button> : null;
-  return <section aria-label="Where this tea is" className="tea-path-lead" data-testid="tea-path">
+  return <section aria-label="Where this tea is" className="tea-path-lead" data-testid="tea-path" data-next={next?.id}>
     <button type="button" className="tea-path-toggle tap-target" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(value => !value)}>
-      <span className="text-ui-13 text-tea-text">{next ? `Next: ${next.todoLabel}` : path.passed ? 'Rejected' : 'All the way through'}</span>
+      <span className="tea-path-now text-ui-13 text-tea-text">{next ? <><span className="tea-path-next-word">Next:</span> {next.todoLabel}</> : path.passed ? 'Rejected' : 'All the way through'}</span>
       <ChevronDown size={14} aria-hidden="true" className={`text-tea-text-sec transition-transform ${open ? 'rotate-180' : ''}`} />
     </button>
     {(children || button) && <div className="tea-path-actions">{children}{button}</div>}

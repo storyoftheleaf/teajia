@@ -43,6 +43,23 @@ html[data-curate-dir] [data-testid='curate-desktop-canvas']:has([data-arrangemen
 /* The slider's marks: the lit weight in gold, the rest plain. */
 html[data-curate-dir] .gram-slider-mark { font-variant-numeric: tabular-nums lining-nums; }
 
+/* The screen tabs and Tea, Teaware, Import: the place you are in is the word in
+   gold, as the site's own bar marks it. No line under it (Adrian, 2026-11-29). */
+html[data-curate-dir] [role='tab'] > .curate-compact-chrome { border-bottom-color: transparent; background: transparent; }
+html[data-curate-dir] [role='tab'][aria-selected='true'] > .curate-compact-chrome { color: var(--tea-gold); font-weight: 600; }
+/* Samples: a slim hairline chip, not a round pill. The tap stays full height. */
+html[data-curate-dir] .curate-samples-pill {
+  position: relative; min-height: var(--tap-min); margin-inline: var(--space-2) var(--space-2); padding-inline: var(--space-2); gap: var(--space-2);
+  border-radius: 0; background: transparent; color: var(--tea-text-sec); font-size: var(--fs-ui-12);
+}
+html[data-curate-dir] .curate-samples-pill::before {
+  content: ''; position: absolute; inset: var(--space-2) 0; pointer-events: none;
+  border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-sm);
+}
+html[data-curate-dir] .curate-samples-pill > span:last-child { color: var(--tea-gold-lt); font-variant-numeric: lining-nums tabular-nums; }
+/* A sample that has arrived and is not yet tasted: the cup in gold. */
+.library-tea-card .library-quick-actions .library-tea-primary.is-sample-ready { color: var(--tea-gold); }
+
 /* ═══ A. Today, polished ═══════════════════════════════════════════════════ */
 
 /* Source. The note, the pair and the three actions are one block of rows
@@ -96,7 +113,6 @@ html[data-curate-dir='B'] .decision-pair-word,
 html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome,
 html[data-curate-dir='B'] .library-tea-card .library-add-information,
 html[data-curate-dir='B'] .library-waiting-row .tea-card-action-row :is(button:not(.decision-pair-word), a),
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > button,
 html[data-curate-dir='B'] .tasting-end-question button:not(.decision-pair-word),
 html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details > :first-child button,
 html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-where :is(.library-supplier-name, .pill-quiet > span, div:last-child button, div:last-child button span) {
@@ -107,7 +123,7 @@ html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-where :is(.libr
 html[data-curate-dir='B'] .decision-pair[data-look] { border: 0; border-radius: 0; box-shadow: none; gap: 0; overflow: visible; }
 html[data-curate-dir='B'] .decision-pair-word { min-height: var(--space-12); border: 0; border-radius: 0; padding-inline: var(--space-2); }
 html[data-curate-dir='B'] .decision-pair[data-look] > .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'] .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-weight: 600; box-shadow: inset 0 -2px var(--tea-gold); }
+html[data-curate-dir='B'] .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-weight: 600; }
 
 /* Source: the boxes go; rows run to the edges of the screen. */
 html[data-curate-dir='B'] [data-form-layout='flow'] .library-supplier-group { margin-inline: calc(var(--cd-gutter) * -1); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
@@ -160,7 +176,7 @@ html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action
 html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button { min-height: var(--space-12); }
 html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button + button { border-inline-start: var(--border-w) solid var(--tea-border); }
 html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome { height: var(--space-12); min-height: var(--space-12); max-height: var(--space-12); border: 0; border-radius: 0; background: transparent; }
-html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button[aria-expanded='true'] .curate-compact-chrome { color: var(--tea-gold-lt); box-shadow: inset 0 -2px var(--tea-gold); }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button[aria-expanded='true'] .curate-compact-chrome { color: var(--tea-gold-lt); background: var(--tea-accent-sub); }
 /* Tea details, Share, Save: the same three columns. */
 html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; padding: var(--space-3) var(--cd-gutter);
@@ -241,7 +257,7 @@ html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > * { min-heigh
 html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(3n + 2),
 html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(3n + 3) { border-inline-start: var(--border-w) solid var(--tea-border); }
 html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(n + 4) { border-top: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button { font-size: var(--cd-caps-size); letter-spacing: var(--cd-caps-space); text-transform: uppercase; flex: 1; justify-content: center; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button { flex: 1; justify-content: center; }
 
 /* Tasting: the question in gold capitals, then three equal words. */
 html[data-curate-dir='B'] .tasting-end-question { padding-inline: 0; }
@@ -367,6 +383,71 @@ html[data-curate-dir='C'] .tasting-end-question .decision-pair-word { min-height
 html[data-curate-dir='C'] .tasting-end-question button:not(.decision-pair-word) { grid-column: 1; grid-row: 2; width: 100%; min-height: var(--space-12); justify-content: center; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--tea-bg); font-weight: 400; font-size: var(--fs-ui-14); }
 
 /* Short code stacked at the card's right edge, mic just inside it (Adrian, 2026-11-29). */
-.library-tea-card .library-card-code-stacked { display: inline-flex; flex-direction: column; align-items: flex-end; align-self: center; line-height: 1.15; margin-inline: 0 calc(var(--space-1) * -1.5); }
+.library-tea-card .library-card-code-stacked { display: inline-flex; flex-direction: column; align-items: flex-end; align-self: center; line-height: var(--lh-tight); margin-inline: 0 calc(var(--space-1) * -1.5); }
 .library-tea-card .library-card-code-stacked + * { margin-inline-start: 0; }
 .library-tea-card .library-card-title-row:has(.library-card-code-stacked) .library-more-action { margin-inline-start: auto; flex-basis: var(--tap-min); }
+
+/* B: the stacked code ends a hair inside the row's right edge, never past it. */
+html[data-curate-dir='B'] .library-tea-card .library-card-code-stacked { margin-inline-end: 0; }
+
+/* ═══ B. Landing places ════════════════════════════════════════════════════
+   The rows stay flat and the hairlines stay; each group of a tea rests on its
+   own quiet ground so the eye has somewhere to land (Adrian, 2026-11-29). */
+html[data-curate-dir='B'] {
+  --cd-ground-1: var(--tea-surface);
+  --cd-ground-2: color-mix(in srgb, var(--tea-surface) 50%, var(--tea-bg));
+  --cd-ground-type: color-mix(in srgb, var(--library-accent, var(--tea-gold)) 9%, var(--tea-surface));
+}
+/* Source: the name and where it is from; what it costs; the answer; what to do next. */
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-name { background: var(--cd-ground-1); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band { background: var(--cd-ground-type); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase { background: var(--cd-ground-2); }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons .decision-pair-wrap { background: var(--cd-ground-1); }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] { background: var(--cd-ground-2); }
+/* Library and Waiting: the supplier, the figures, the answer. */
+html[data-curate-dir='B'] .library-workspace .supplier-line,
+html[data-curate-dir='B'] .library-waiting .library-supplier-header { background: var(--cd-ground-1); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-workbar { background: var(--cd-ground-2); }
+html[data-curate-dir='B'] .library-tea-card[data-testid^='library-entry-'] .library-tea-actions,
+html[data-curate-dir='B'] .library-waiting .library-tea-card > .tea-card-action-row { background: var(--cd-ground-1); }
+/* Tea panel: the answer, the figures, the six actions. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-pair-row { background: var(--cd-ground-1); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures { background: var(--cd-ground-type); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions { background: var(--cd-ground-2); }
+/* Tasting: the question and its three words. */
+html[data-curate-dir='B'] .tasting-end-question > div > span { background: var(--cd-ground-2); }
+html[data-curate-dir='B'] .tasting-end-question > div > div { background: var(--cd-ground-1); }
+
+/* ═══ B. Tea panel, with the feel of A's cards ═════════════════════════════
+   Sizes step down from the name to the small labels, and each family does one
+   job: the display serif for the name, figures and headings, the italic serif
+   for the quiet facts, the sans for words you tap (Adrian, 2026-11-29). */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-title { font-family: var(--font-display); font-size: var(--fs-ui-30); line-height: var(--lh-tight); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-meta { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+/* "Next: Want it?" says what the pair right under it already asks, so it is not drawn. */
+html[data-curate-dir]:not([data-curate-dir='C']) .tea-panel-one-page .tea-path-lead[data-next='decide'] { display: none; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-plain { padding-bottom: var(--space-3); }
+/* Any other next step: a small gold word, then the step in the display serif. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-path-lead { margin: 0 calc(var(--space-4) * -1); padding-inline: var(--space-4); border-top: var(--border-w) solid var(--tea-border); background: var(--cd-ground-2); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-path-now { font-family: var(--font-display); font-size: var(--fs-ui-18); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-path-next-word { margin-inline-end: var(--space-2); font-family: var(--font-sans); font-size: var(--fs-ui-10); font-weight: 500; letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-gold-lt); }
+/* The figures: the number large in the display serif, its label small above. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures strong { font-size: var(--fs-ui-22); font-weight: 500; white-space: nowrap; overflow-wrap: normal; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures small { font-family: var(--font-sans); font-size: var(--fs-ui-10); white-space: nowrap; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures > * { padding-inline: var(--space-4) var(--space-1); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures span { font-size: var(--fs-ui-9); }
+/* The six actions read as A's do: plain words in the sans, not capitals. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > button { font-family: var(--font-sans); font-size: var(--fs-ui-13); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--tea-text-sec); }
+/* Tea, Notes, Orders, Files: headings in the display serif; where you are is the word in gold. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button { font-family: var(--font-display); font-size: var(--fs-ui-18); letter-spacing: 0; text-transform: none; border-bottom-color: transparent; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button[aria-selected='true'] { color: var(--tea-gold); font-weight: 600; border-bottom-color: transparent; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section > h3 { font-family: var(--font-display); font-size: var(--fs-ui-24); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tea-text); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); }
+/* Scan and Photo are one pair: the same height, the same hairline frame, on the heading's own line. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section > h3 { display: flex; align-items: center; min-height: var(--tap-min); margin-bottom: 0; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section > h3 + div:has([data-testid='curate-photo-slot']) { margin-top: calc(var(--tap-min) * -1); margin-bottom: var(--space-3); padding-inline-start: 40%; }
+html[data-curate-dir] .tea-panel-one-page .tea-panel-section [aria-label='Scan label'] { padding: 0; margin: 0; }
+html[data-curate-dir] .tea-panel-one-page .tea-panel-section [aria-label='Scan label'] > .curate-compact-chrome { box-sizing: border-box; height: var(--tap-min); min-height: var(--tap-min); max-height: var(--tap-min); padding-inline: var(--space-3); border-radius: var(--radius-control); font-size: var(--fs-ui-13); }
+html[data-curate-dir] .tea-panel-one-page .tea-panel-section [data-testid='curate-photo-slot'] { box-sizing: border-box; border-radius: var(--radius-control); background: transparent; }
+html[data-curate-dir] .tea-panel-one-page .tea-panel-section [data-testid='curate-photo-slot'] > button { block-size: 100%; font-size: var(--fs-ui-13); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button > span[aria-hidden='true'] { display: none; }
