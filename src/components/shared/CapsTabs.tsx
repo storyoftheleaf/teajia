@@ -1,0 +1,55 @@
+import { HIT_AREA } from './typeRoles';
+
+// The second tier of the shop's tabs, set in the SAME face and tracking as the
+// Tea / Teaware / Sets / Liked row above it, one size down and without the
+// gold. It used the sans label role, so two stacked rows of tabs read as two
+// different systems.
+const SUB_TAB = 'text-ui-11 uppercase tracking-[0.18em]';
+
+interface CapsTabsProps<Id extends string> {
+  tabs: ReadonlyArray<{ id: Id; label: string }>;
+  active: Id;
+  onChange: (id: Id) => void;
+  ariaLabel: string;
+}
+
+/**
+ * A row of choices in spaced capitals with a gold hairline under the chosen
+ * one: the shop's All teas / My selection / Find a tea, and the kinds on
+ * Everything sent. It wraps, never scrolls.
+ */
+export function CapsTabs<Id extends string>({ tabs, active, onChange, ariaLabel }: CapsTabsProps<Id>) {
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className="flex flex-wrap items-end gap-x-4 sm:gap-x-6"
+    >
+      {tabs.map(tab => {
+        const isActive = tab.id === active;
+
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            aria-pressed={isActive}
+            onClick={() => onChange(tab.id)}
+            className={`${HIT_AREA} ${SUB_TAB} relative py-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 ${
+              isActive
+                ? 'text-tea-text'
+                : 'text-tea-text-sec hover:text-tea-text'
+            }`}
+          >
+            {tab.label}
+            {isActive && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-[-1px] h-px bg-tea-gold"
+              />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
