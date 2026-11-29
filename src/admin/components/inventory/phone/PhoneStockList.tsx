@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../../../components/shared/Button';
+import { SupplierLine } from '../../../../components/shared/SupplierLine';
 import { ChevronDown, ChevronRight, PanelLeft } from 'lucide-react';
 import type { Product } from '../../../types';
 import type { IncomingInventorySummary } from '../domain';
@@ -247,39 +248,53 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
         const isOpen = expandAll || everyTea || activeRoom === group.key || open.has(group.key);
         return (
           <section key={group.key} aria-label={group.label}>
-            {groupBy !== 'none' && !everyTea && (
-              <div className="flex items-stretch bg-tea-surface border-b border-tea-border mb-1.5">
+            {groupBy !== 'none' && !everyTea && (() => {
+              // What needs him, labelled, on the name's line (Adrian, 2026-11-29).
+              const needs = (group.low > 0 || group.unchecked > 0) ? <span className="tabular-nums">
+                {group.low > 0 && <span className="text-tea-error">{group.low} low</span>}
+                {group.low > 0 && group.unchecked > 0 && ' · '}
+                {group.unchecked > 0 && <span>{group.unchecked} never counted</span>}
+              </span> : null;
+              const facts = <>{group.count} {group.count === 1 ? (isTeaware(group.products[0]) ? 'piece' : 'tea') : (isTeaware(group.products[0]) ? 'pieces' : 'teas')} · {isTeaware(group.products[0]) ? `${group.onHand} pc` : `${group.onHand.toLocaleString('en-US')} g`} · {money(group.retailValueUsd)}</>;
+              const supplierAction = groupBy === 'vendor' && groupActions ? groupActions(group.label, group.products) : groupBy === 'vendor' && group.products[0]?.vendor ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenSource(group.products[0])}
+                  aria-label={`Supplier details for ${group.label}`}
+                  className="tap-target w-11 flex items-center justify-center text-tea-gold"
+                ><ChevronRight size={16} aria-hidden="true" /></button>
+              ) : null;
+              // A supplier is the shared supplier line Curate uses, with the
+              // group's facts in a quiet line under it.
+              if (groupBy === 'vendor') {
+                const vendorId = group.products.find(product => product.vendorId)?.vendorId;
+                return <div className="stock-phone-supplier bg-tea-surface border-b border-tea-border mb-1.5">
+                  <SupplierLine name={group.label} href={vendorId ? `/admin/vendors/${encodeURIComponent(vendorId)}` : null}
+                    expanded={isOpen} onToggle={activeRoom ? undefined : () => toggleGroup(group.key)} actions={supplierAction} />
+                  {/* The name keeps the whole first line; grams and value, then what
+                      needs him, share the second. The rail already says how many teas. */}
+                  <p className="stock-phone-supplier-facts text-ui-11 text-tea-text-sec tabular-nums">
+                    <span>{strip ? <>{isTeaware(group.products[0]) ? `${group.onHand} pc` : `${group.onHand.toLocaleString('en-US')} g`} · {money(group.retailValueUsd)}</> : facts}</span>
+                    {needs}
+                  </p>
+                </div>;
+              }
+              return <div className="flex items-stretch bg-tea-surface border-b border-tea-border mb-1.5">
                 <button
                   type="button"
                   onClick={() => toggleGroup(group.key)}
                   aria-expanded={isOpen}
-                  className="flex-1 min-w-0 pl-4 pr-1 pt-2 pb-2.5 text-left"
+                  className="flex-1 min-w-0 pl-4 pr-3 pt-2 pb-2.5 text-left"
                 >
-                  {/* One tidy pair of lines (Adrian, 2026-11-29): the name, then what
-                      needs him on the same line, labelled; the facts beneath. */}
                   <span className="flex items-baseline gap-2 min-w-0">
                     <span className="min-w-0 truncate font-display text-ui-20 font-semibold leading-tight text-tea-text">{group.label}</span>
                     {!activeRoom && (isOpen ? <ChevronDown size={13} className="shrink-0 self-center text-tea-text-dim" aria-hidden="true" /> : <ChevronRight size={13} className="shrink-0 self-center text-tea-text-dim" aria-hidden="true" />)}
-                    {(group.low > 0 || group.unchecked > 0) && <span className="ml-auto shrink-0 whitespace-nowrap text-ui-11 text-tea-text-sec tabular-nums">
-                      {group.low > 0 && <span className="text-tea-error">{group.low} low</span>}
-                      {group.low > 0 && group.unchecked > 0 && ' · '}
-                      {group.unchecked > 0 && <span>{group.unchecked} never counted</span>}
-                    </span>}
+                    {needs && <span className="ml-auto shrink-0 whitespace-nowrap text-ui-11 text-tea-text-sec">{needs}</span>}
                   </span>
-                  <span className="block mt-0.5 text-ui-11 text-tea-text-sec tabular-nums">
-                    {group.count} {group.count === 1 ? (isTeaware(group.products[0]) ? 'piece' : 'tea') : (isTeaware(group.products[0]) ? 'pieces' : 'teas')} · {isTeaware(group.products[0]) ? `${group.onHand} pc` : `${group.onHand.toLocaleString('en-US')} g`} · {money(group.retailValueUsd)}
-                  </span>
+                  <span className="block mt-0.5 text-ui-11 text-tea-text-sec tabular-nums">{facts}</span>
                 </button>
-                {groupBy === 'vendor' && groupActions ? groupActions(group.label, group.products) : groupBy === 'vendor' && group.products[0]?.vendor && (
-                  <button
-                    type="button"
-                    onClick={() => onOpenSource(group.products[0])}
-                    aria-label={`Supplier details for ${group.label}`}
-                    className="tap-target w-11 flex items-center justify-center text-tea-gold"
-                  ><ChevronRight size={16} aria-hidden="true" /></button>
-                )}
-              </div>
-            )}
+              </div>;
+            })()}
             {isOpen && group.products.map(p => {
               const isSel = selectedIds.has(p.id);
               const isFocused = focusedId === p.id;

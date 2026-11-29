@@ -2189,9 +2189,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       if (everything) selectStockView(everything);
       setSearchParams(params => withParam(withParam(withParam(params, 'teaType', null), 'vendor', null), 'tasting', null), { replace: true }); // history: refine
     } };
-  const adjustMenu = <>
-    <button type="button" onClick={() => setShowAdjust(true)} aria-haspopup="dialog" aria-expanded={showAdjust} className="tap-target inline-flex shrink-0 items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text" aria-label="View options"><SlidersHorizontal size={phoneList ? 20 : 15} aria-hidden="true" />{!phoneList && 'View options'}</button>
-    <StockViewOptions open={showAdjust} onOpenChange={setShowAdjust}
+  const adjustSheet = <StockViewOptions open={showAdjust} onOpenChange={setShowAdjust}
       groupValue={phoneList ? phoneGroupBy : inventoryGroupBy || 'vendor'}
       groupOptions={phoneList ? Object.entries(PHONE_GROUP_LABELS).map(([value, label]) => ({ value, label })) : GROUPBY_OPTIONS}
       onGroupChange={value => phoneList ? setPhoneGroupBy(value as PhoneGroupBy) : setInventoryGroupBy(value || 'vendor')}
@@ -2204,7 +2202,10 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       onColumnChange={toggleInventoryColumn}
       filters={phoneList ? <StockBrowseBar {...stockBrowse} sheet onCards={filterType === 'Samples' ? undefined : () => { chooseStockLayout('cards'); setShowAdjust(false); }} /> : undefined}
       previewCurrency={{ value: currency, options: rates.map(rate => rate.currency).concat(rates.some(rate => rate.currency === currency) ? [] : [currency]), onChange: value => setCurrency(value as typeof currency) }}
-    />
+    />;
+  const adjustMenu = <>
+    <button type="button" onClick={() => setShowAdjust(true)} aria-haspopup="dialog" aria-expanded={showAdjust} className="tap-target inline-flex shrink-0 items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text" aria-label="View options"><SlidersHorizontal size={phoneList ? 20 : 15} aria-hidden="true" />{!phoneList && 'View options'}</button>
+    {adjustSheet}
   </>;
 
   const corpusBtn = (active: boolean) => `tap-target relative font-display text-ui-20 font-medium leading-none px-0.5 ${active ? 'text-tea-gold after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`;
@@ -2228,7 +2229,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 <button type="button" aria-pressed={inventoryCategory === 'tea'} onClick={() => onCategoryChange?.('tea')} className={corpusBtn(inventoryCategory === 'tea')}>Tea</button>
                 <button type="button" aria-pressed={inventoryCategory === 'teaware'} onClick={() => onCategoryChange?.('teaware')} className={corpusBtn(inventoryCategory === 'teaware')}>Wares</button>
               </div>
-              {mobileSearchExpanded ? (
+              {mobileSearchExpanded && !phoneList ? (
                 <div className="relative flex flex-1 min-w-0 items-center gap-2">
                   <Search size={15} className="shrink-0 text-tea-text-sec" aria-hidden="true" />
                   {/* iOS zooms the page in when a focused field is under 16px
@@ -2352,7 +2353,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
 
                     {/* find, mobile icon (desktop uses the field above; md:!hidden beats .tap-target) */}
-                    <button ref={isMobile ? mobileSearchTriggerRef : undefined} type="button" onClick={() => setMobileSearchExpanded(true)} aria-label="Search inventory" className="tap-target md:!hidden text-tea-text hover:text-tea-text"><Search size={phoneList ? 22 : 18} /></button>
+                    {/* On the phone list, search sits with the view choices on the line below. */}
+                    {!phoneList && <button ref={isMobile ? mobileSearchTriggerRef : undefined} type="button" onClick={() => setMobileSearchExpanded(true)} aria-label="Search inventory" className="tap-target md:!hidden text-tea-text hover:text-tea-text"><Search size={phoneList ? 22 : 18} /></button>}
 
                     {/* Glossary, Vendor and Edit left this row for the More menu
                         (2026-09-29, todo/plans/archive/manage-regroup.md): the row holds
@@ -2396,7 +2398,15 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 onOptions={() => setShowAdjust(true)}
               /><div className="heading-study-options-host">{adjustMenu}</div></>;
               return (<>
-                {phoneList ? <StockBrowseBar {...stockBrowse} phone={{ count: processedProducts.length }}><PhoneGroupSwitch value={phoneGroupBy} onChange={setPhoneGroupBy} />{adjustMenu}</StockBrowseBar> : <StockBrowseBar {...stockBrowse}>
+                {phoneList ? <StockBrowseBar {...stockBrowse} phone={{
+                  onView: () => setShowAdjust(true),
+                  search: { value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search stock' : 'Search teaware',
+                    extra: matchingVendorSuggestions.length > 0 ? <div className="absolute left-0 right-0 top-full z-popover mt-2 rounded-md border border-tea-border bg-tea-elevated py-1 shadow-xl" aria-label="Source suggestions">
+                      {matchingVendorSuggestions.map(vendor => (
+                        <button key={vendor.name} type="button" onClick={() => { onSearchQueryChange?.(''); setFilter('vendor', vendor.name); }} className="flex w-full items-center gap-2 px-3 py-2 text-left text-ui-12 text-tea-text-sec hover:bg-tea-accent-sub" aria-label={`${vendor.name}, ${vendor.count} teas`}><MapPin size={12} aria-hidden="true" /><span>{vendor.name}</span><span className="ml-auto font-mono text-tea-text-dim">{vendor.count}</span></button>
+                      ))}
+                    </div> : null },
+                }}><PhoneGroupSwitch value={phoneGroupBy} onChange={setPhoneGroupBy} />{adjustSheet}</StockBrowseBar> : <StockBrowseBar {...stockBrowse}>
                   {!phoneList && <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />}
                   <div className="heading-study-options-host">{adjustMenu}</div>
                 </StockBrowseBar>}
