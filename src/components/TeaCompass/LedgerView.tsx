@@ -84,15 +84,22 @@ const LineItemRow: React.FC<{
   const [receiveError, setReceiveError] = useState('');
   const receivingRef = useRef(false);
   const tx = useLedgerStore(s => s.transactions.find(transaction => transaction.id === txId));
-  const pendingReceipt = readOnly ? purchases.receiptProposals.find(receipt => receipt.status === 'pending'
-    && receipt.compass_entry_id === item.compassEntryId
-    && (receipt.idempotency_key === `order:${tx?.purchaseOrderId}:${item.compassEntryId}`
-      || receipt.idempotency_key === `ledger:${txId}:${item.compassEntryId}`)) : undefined;
-  const linkedReceipt = readOnly && tx?.purchaseOrderReceiptId
-    ? purchases.receipts.find(receipt => receipt.id === tx.purchaseOrderReceiptId && receipt.state !== 'cancelled')
+  const receiptId = readOnly ? tx?.purchaseOrderReceiptId : undefined;
+  const linkedReceipt = receiptId
+    ? purchases.receipts.find(receipt => receipt.id === receiptId && receipt.state !== 'cancelled')
     : undefined;
-  const incomingLine = item.productId ? linkedReceipt?.lines.find(line => item.purchaseReceiptLineId
-    ? line.id === item.purchaseReceiptLineId : line.product_id === item.productId) : undefined;
+  const { purchaseReceiptLineId, productId } = item;
+  // A saved line identifies the purchase even on older orders without a product ID.
+  const incomingLine = purchaseReceiptLineId
+    ? linkedReceipt?.lines.find(line => line.id === purchaseReceiptLineId)
+    : productId ? linkedReceipt?.lines.find(line => line.product_id === productId) : undefined;
+  const receiptLineUnavailable = Boolean(receiptId && (purchaseReceiptLineId || productId) && !incomingLine);
+  const pendingReceipt = readOnly && !receiptLineUnavailable
+    ? purchases.receiptProposals.find(receipt => receipt.status === 'pending'
+      && receipt.compass_entry_id === item.compassEntryId
+      && (receipt.idempotency_key === `order:${tx?.purchaseOrderId}:${item.compassEntryId}`
+        || receipt.idempotency_key === `ledger:${txId}:${item.compassEntryId}`))
+    : undefined;
   const incomingQuantity = incomingLine ? Math.max(0, incomingLine.expected_quantity - incomingLine.received_quantity - incomingLine.cancelled_quantity) : 0;
   const quantityToReceive = pendingReceipt?.quantity ?? incomingQuantity;
   const unitToReceive = pendingReceipt?.unit ?? incomingLine?.unit;
@@ -167,6 +174,7 @@ const LineItemRow: React.FC<{
       receiptEta: linkedReceipt?.eta,
     }) : undefined;
     const progress = !readOnly ? 'Draft'
+      : receiptLineUnavailable ? 'Receipt unavailable'
       : quantityToReceive > 0 ? (incomingLine?.received_quantity ? 'Part received' : 'Awaiting arrival')
       : incomingLine?.received_quantity ? 'Received' : 'Ordered';
     return (
@@ -209,7 +217,7 @@ const LineItemRow: React.FC<{
         </>}
         actions={<>
           <div className="min-w-0 flex-1 py-1.5 text-ui-11 text-tea-text-sec">
-            {readOnly && !incomingLine && receiptText && <p>{receiptText}</p>}
+            {readOnly && !incomingLine && !receiptLineUnavailable && receiptText && <p>{receiptText}</p>}
             {arrivalTiming && <p className="mt-0.5 text-tea-text-dim">{arrivalTiming}</p>}
             {quantityToReceive > 0 && checkingRoute && <p role="status">Checking receipt route…</p>}
             {quantityToReceive > 0 && routeUnavailable && canReceive && <p>Open the supplier order to check its receipt route.</p>}
