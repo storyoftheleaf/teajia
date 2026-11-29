@@ -33,11 +33,18 @@ export const HOME_LINES_TODAY = [
 
 export { homeDoorsLaunchFour } from './homeDoors';
 
+/** The site's own home photographs, named once: the plates in HomeV2Page and the door pictures below both use them. */
+export const HOME_PHOTO = {
+  bowl: '/home/porcelain-bowl.webp',
+  pots: '/home/teapots-sepia.webp',
+  pour: '/home/pour-hands.webp',
+} as const;
+
 /** The small picture beside each door, by its word. Create has no photograph yet, so it carries the house's character. */
 const DOOR_PICTURE: Record<string, { src: string; position: string; zoom?: number } | undefined> = {
-  Discover: { src: '/home/porcelain-bowl.webp', position: '50% 50%' },
-  Source: { src: '/home/teapots-sepia.webp', position: '70% 62%', zoom: 2.2 },
-  Deepen: { src: '/home/pour-hands.webp', position: '55% 60%' },
+  Discover: { src: HOME_PHOTO.bowl, position: '50% 50%' },
+  Source: { src: HOME_PHOTO.pots, position: '70% 62%', zoom: 2.2 },
+  Deepen: { src: HOME_PHOTO.pour, position: '55% 60%' },
 };
 
 /**

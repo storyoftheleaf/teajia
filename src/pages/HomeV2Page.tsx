@@ -18,7 +18,7 @@ import EditablePhoto from './read/EditablePhoto';
 import StoryEditorBar from './read/StoryEditorBar';
 import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
-import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
+import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
 
 /**
@@ -63,19 +63,19 @@ const PIECE = {
 /** The gold-mended bowl from Porcelain and Tea, chosen by Adrian 2026-09-28
  *  over the restorer's portrait. The file itself is cropped with the bowl
  *  dead centre, so it stays centred at every plate shape. */
-const PIECE_PORTRAIT: PhotoVal = { url: '/home/porcelain-bowl.webp', crop: { scale: 1, x: 0.5, y: 0.5 } };
+const PIECE_PORTRAIT: PhotoVal = { url: HOME_PHOTO.bowl, crop: { scale: 1, x: 0.5, y: 0.5 } };
 
 /** The opener: the teapots laid out on the old wood, shot from above, cropped
  *  in to the pots and cups, with a light sepia and faded blacks baked into the
  *  file. No grain: Adrian chose it without (2026-09-28), since every grain
  *  tried read as a low-quality photo on screen. A site file under
  *  public/home, so it ships with the build and never waits on the API. */
-const TABLE_PHOTO = '/home/teapots-sepia.webp';
+const TABLE_PHOTO = HOME_PHOTO.pots;
 
 /** The consult plate: Adrian pouring at the table, from his own library,
  *  cropped below the face to the hands, the pour and the cups. His call
  *  (2026-09-28): the plate is about the practice, not about him. */
-const CONSULT_PHOTO = '/home/pour-hands.webp';
+const CONSULT_PHOTO = HOME_PHOTO.pour;
 
 /** Stand-ins until the real photographs exist, served from this site rather
  *  than hot-linked: the china-dependency scan refuses stock hosts under src/
