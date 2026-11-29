@@ -232,7 +232,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
         data-testid="bottom-tab-bar"
         data-bar-words={barOpen ? 'launch-4' : undefined}
         onContextMenu={(e) => e.preventDefault()}
-        className={`bottom-nav-bar ${returningFromTasting ? 'tasting-site-reopen' : ''} fixed z-nav flex rounded-full transition-transform duration-200 select-none overflow-hidden left-1.5 right-1.5 min-[375px]:left-2.5 min-[375px]:right-2.5 animate-[slideUp_0.4s_ease-out] lg:hidden ${
+        className={`bottom-nav-bar ${returningFromTasting ? 'tasting-site-reopen' : ''} fixed z-nav flex rounded-full transition-transform duration-200 select-none overflow-hidden animate-[slideUp_0.4s_ease-out] lg:hidden ${
           isOnAdmin ? 'lg:hidden' : ''
         } ${shouldHide ? 'translate-y-[calc(100%+24px)]' : 'translate-y-0'}`}
         style={{

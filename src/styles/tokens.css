@@ -160,6 +160,7 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-12: 48px;
+  --space-bottom-dock-inset: calc((var(--space-1) + var(--space-2)) / 2);
 
   --capture-photo-height: calc(var(--space-8) * 2);
   --capture-photo-remove-size: calc(var(--space-4) + var(--space-1));
@@ -966,8 +967,12 @@ body {
 .bottom-nav-bar .bottom-nav-word, .bottom-nav-bar .bottom-nav-menu, .bottom-nav-bar .bottom-nav-account, .bottom-nav-bar .bottom-nav-center { min-inline-size: 0; }
 .bottom-nav-word::after { content: ''; position: absolute; inset-block: 0; inset-inline: calc(var(--space-2) * -1.25); }
 .bottom-nav-spacer { display: block; flex: 1 1 0; min-inline-size: 0; }
-@media (max-width: 359px) {
-  .bottom-nav-bar { inset-inline: var(--space-1); }
+/* A phone's navigation, order dock and confirmation band share one edge. */
+@media (min-width: 375px) {
+  :root { --space-bottom-dock-inset: calc((var(--space-2) + var(--space-3)) / 2); }
+}
+@media (width < 1024px) {
+  .bottom-nav-bar, .commerce-dock, .cart-toast { inset-inline: var(--space-bottom-dock-inset); }
 }
 /* The Launch 4 words (HOME_BAR_OPEN) are longer: one size smaller under 340px
    wide, Adrian's call of 2026-11-26. The shape of the bar stays the same. */
