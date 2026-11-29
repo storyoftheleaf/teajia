@@ -1014,6 +1014,24 @@ input[type="number"]::-webkit-outer-spin-button {
   color: var(--tea-text);
 }
 
+/* State marks: a small rounded mark that says, in colour, what happened to a
+   thing. ok (done: opened, paid, ordered), warn (waiting on someone), gold
+   (something to look at), quiet (nothing yet). Inks are measured in tokens.css. */
+.tone-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-3xl);
+  padding: var(--space-1) var(--chip-pad-x);
+  font-size: var(--fs-ui-12);
+}
+.tone-ok { background: rgb(var(--tea-ok-rgb) / 0.15); color: var(--tea-ok); }
+.tone-warn { background: rgb(var(--tea-warn-rgb) / 0.15); color: var(--tea-warn-ink); }
+.tone-gold { background: rgb(var(--tea-gold-rgb) / 0.14); color: var(--tea-text); box-shadow: inset 0 0 0 1px rgb(var(--tea-gold-rgb) / 0.35); }
+.tone-quiet { background: rgb(var(--tea-text-sec-rgb) / 0.10); color: var(--tea-text-sec); }
+.light .tone-ok { background-color: rgb(var(--tea-ok-rgb) / 0.10); }
+.light .tone-warn { background-color: rgb(var(--tea-warn-rgb) / 0.10); }
+
 /* --- Tag/Chip (selected item display) --- */
 /* Use on: tasting notes, current profile tags, filter tags */
 .tag {
@@ -3571,8 +3589,9 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .commerce-dock {
   position: fixed;
-  left: 1rem;
-  right: 1rem;
+  /* The navigation's own insets: 10px from 375px up, 6px below. */
+  left: 0.625rem;
+  right: 0.625rem;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 12px + 52px);
   /* The same material as the navigation it sits on, to the value: same
      translucent ground, same blur, same keyline. It used to be an opaque slab
@@ -3603,11 +3622,11 @@ input[type="number"]::-webkit-outer-spin-button {
   box-shadow: none;
   padding: 0;
 }
-/* The navigation it docks onto pulls its insets in to 12px below 375px so the
+/* The navigation it docks onto pulls its insets in to 6px below 375px so the
    words keep their air on the smallest phones; the dock follows, or the two
    halves of the assembly stop lining up. */
 @media (max-width: 374px) {
-  .commerce-dock { left: 0.75rem; right: 0.75rem; }
+  .commerce-dock { left: 0.375rem; right: 0.375rem; }
 }
 
 /* The strip itself: 58px, its own darker wash over the assembly's ground. */

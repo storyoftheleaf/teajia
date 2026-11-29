@@ -1,3 +1,7 @@
+## 2026-11-29: Everything sent reads at a glance and can be acted on
+
+Adrian: "I would like this to feel like a super high-end design... there should be a way to delete similar or not needed directly from here. Also a way to copy the links to forward them... The one color thing does not actually work for understandability." Orders › Sent (`/admin/sent`, `SentView.tsx`) is now one card per send with an icon for its kind, the amount, and coloured marks for what happened (opened, paid, waiting on payment, payment reported, teas looked at, orders), with totals at the top (sent, opened, paid, owed). Each card copies its link, sends it on WhatsApp (to the customer's number on an invoice), opens it, edits it, and removes it: a collection link is taken down, an unpaid invoice is voided and leaves the list; one with money on it cannot be removed here. A send that matches a newer one (same kind, title, person and teas) is marked as a copy. Removed ones are hidden unless asked for. The marks are a new shared part, `.tone-mark` (`--tea-ok`, `--tea-warn-ink`, measured in `tokens.css`), also used in the record under each card.
+
 ## 2026-11-28: Curate version 2 is gone, and its old links land in Curate
 
 Everything version 2 did that the live Curate lacked now lives in Waiting, Settings and the tea's own page, so the second Curate at `/admin/compass/v2` is deleted (Adrian, 2026-11-28, yes to all). An old link still works: Today opens Waiting, Table opens Source, Teas and Vendors open the Library, Orders opens Buying, and a tea named in the link stays named.
