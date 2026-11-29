@@ -27,7 +27,7 @@ export interface DoorFacts {
  * own section instead, and moves back by itself once the page has something.
  */
 export function doorsThatLeadSomewhere(facts: DoorFacts) {
-  const deepen = facts.teaTablePieces > 0 ? '/tea-table' : facts.upcomingSessions > 0 ? '/events' : '/read/lessons';
+  const deepen = facts.teaTablePieces > 0 ? '/tea-table' : '/events';
   const create = facts.housesWritten > 0 ? '/tea-houses' : '/advise';
   return [
     { accent: 'Discover', words: 'teachings, conversations and tea wisdom', to: '/read' },

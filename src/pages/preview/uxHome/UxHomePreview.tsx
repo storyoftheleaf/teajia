@@ -12,9 +12,9 @@ installHomePreviewStub();
 
 const VERSIONS: { id: HomeVersion; label: string; says: string }[] = [
   { id: 'now', label: 'Now', says: 'The home page as it is live today.' },
-  { id: '1', label: '1', says: 'Every door opens onto something real. Deepen opens Lessons and Create opens the design page while the tables and houses are empty. Tap them.' },
+  { id: '1', label: '1', says: 'Every door opens onto something real. Create opens the design page while no house is written up. Deepen opens the tables. Tap them.' },
   { id: '2', label: '2', says: 'Find any tea, story or place by typing, right under the doors.' },
-  { id: '3', label: '3', says: 'Coming back as Lina, who paid an invoice in November: her teas and her seat at the top, and Same again.' },
+  { id: '3', label: '3', says: 'Coming back as Lina, who paid an invoice in November: one quiet line with her last teas and Same again.' },
 ];
 
 const UxHomePreview: React.FC = () => {

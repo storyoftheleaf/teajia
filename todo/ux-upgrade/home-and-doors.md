@@ -40,11 +40,11 @@ Preview built on branch `claude/project-thread-fyriry` (draft PR "UX preview: ho
 
 ## The three upgrades
 
-1. **Every door opens onto something real** (quick win, the site decides). A door whose page is empty or still placeholders leads to the next real page in its own section and moves back by itself once that page has something: Deepen goes Tea Table, else sessions, else Lessons; Create goes Tea Houses once a house is written, else the design page (/advise). "Work with us" follows Create. Why: every tester's Create tap landed on placeholders; Deepen landed on empty. Agent sentence: none needed, it follows the data. Changes where doors lead, so it needs Adrian's yes (nav rule); the bar words follow the same functions.
+1. **Every door opens onto something real** (quick win, the site decides). A door whose page is empty or still placeholders leads to the next real page in its own section and moves back by itself once that page has something: Deepen goes Tea Table, else sessions (never into Read, so it stays distinct from Discover); Create goes Tea Houses once a house is written, else the design page (/advise). "Work with us" follows Create. Why: every tester's Create tap landed on placeholders; Deepen landed on empty. Agent sentence: none needed, it follows the data. Changes where doors lead, so it needs Adrian's yes (nav rule); the bar words follow the same functions.
 2. **Find any tea, story or place by typing, from home** (simpler). A field under the doors opens the site's own search (`GlobalSearch`), open state in the address so Back closes it. Why: a buyer and a guest both had to scroll 38 rows to find the tea they drank. Agent sentence: "find the oolong I had" is `search_tea` today.
 3. **Come back to your own teas** (bold). Someone signed in whose email is on an invoice sees, at the top of home, last time's teas with weights and prices, "Same again" (one tap fills the order, the next opens WhatsApp), and their next seat. Matched by email, no Save needed. Why: buy again failed for the buyer, and the only reorder path today is a WhatsApp message the site never sees. Agent sentence: "send me the same as last time" needs a new buyer tool (reorder from my last invoice) and the worker needs invoices matched by email.
 
-Adrian's pick: (waiting)
+Adrian's pick (2026-11-29): yes to 3, "super minimal" (one line: name, last teas, Same again; seat line only when there is one). 1 and 2 undecided. He was unsure how Discover and Deepen differ: proposed Discover = reading (stories, lessons, Wisdom), Deepen = the people side (tables, sessions, Host a table, shared tastings), never pointing into Read.
 
 ## The preview
 

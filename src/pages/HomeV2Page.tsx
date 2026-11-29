@@ -199,7 +199,7 @@ const HomeV2Page: React.FC = () => {
           in as owner, the editor bar turns editing on, a photograph drops,
           pastes or is chosen into it, and Publish makes it live. Until one is
           published the table photograph stands in. */}
-      {version === '3' && <WelcomeBack className={`${EDGE} px-6 sm:px-10 lg:pr-16 pt-8 pb-8 lg:pt-12 border-b border-tea-border`} />}
+      {version === '3' && <WelcomeBack className={`${EDGE} px-6 sm:px-10 lg:pr-16 pt-6 pb-2 lg:pt-10`} />}
       <section aria-label="Teajia" className="grid grid-cols-1 lg:grid-cols-[var(--teajia-sidebar-w)_minmax(0,1.45fr)_minmax(0,1fr)] lg:min-h-[88vh]">
         <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 ${launchFour ? 'pt-10' : 'pt-14'} sm:pt-20 lg:pt-0 ${launchFour ? 'pb-7' : 'pb-10'} lg:pb-0 flex flex-col justify-center`}>
           {/* Placeholder words until Adrian names the line above the sentence (asked 2026-11-29). */}
