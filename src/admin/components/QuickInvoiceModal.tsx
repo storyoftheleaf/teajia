@@ -232,6 +232,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const sendStep = useUxUpgrade(1);
   const [readyToSend, setReadyToSend] = useState<{ number: string; to: string; url: string | null; whatsapp: string | null; totalUsd: number | null; error: string | null } | null>(null);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [typedWhatsapp, setTypedWhatsapp] = useState('');
   const [loadingRepeat, setLoadingRepeat] = useState(false);
   const [eligibleProducts, setEligibleProducts] = useState<EligibleSalesProduct[]>([]);
   const [eligibilityStatus, setEligibilityStatus] = useState<QuickInvoiceEligibilityStatus>('loading');
@@ -445,7 +446,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       productId: suggestion.productId,
       unit: suggestion.unit,
       price: suggestion.price,
-      quantity: suggestion.unit === 'pcs' ? 1 : 10,
+      quantity: suggestion.unit === 'pcs' ? 1 : sendStep ? 50 : 10,
     });
     setActiveItemId(null);
     setProductQuery('');
@@ -508,7 +509,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
 
   const buildPayload = () => buildInvoiceCreatePayload({ customerQuery, customerId, currency, shipping, notes, lineItems });
 
-  const handleSave = async (withPdf = false, thenSend = false) => {
+  const handleSave = async (withPdf = false, thenSend = false, sendTab: Window | null = null) => {
     if (saving || recoveringCreate || savedInvoiceRef.current) return;
     const retry = creationUnconfirmed && pendingPayloadRef.current && pendingCreateKey;
     if (creationUnconfirmed && !retry) return;
@@ -577,15 +578,23 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     setSavedInvoice(saved);
     onSuccess();
     if (thenSend) {
-      // The pay link is the invoice: mint it now, so the next tap sends it.
+      // The pay link is the invoice: mint it and open the chat with the
+      // message exactly as the form showed it.
       const to = payload.invoice.customer_name;
       try {
         const share = await api.invoices.mintPayLink(created.id ?? '');
-        setReadyToSend({ number: created.invoice_number, to, url: share.url, whatsapp: share.customer_whatsapp, totalUsd: share.outstanding_usd, error: null });
+        const href = `https://wa.me/${(share.customer_whatsapp || typedWhatsapp || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(invoiceMessage(share.url))}`;
+        if (window.location.pathname.startsWith('/ux-preview')) {
+          sendTab?.close();
+          showToast(`Saved ${created.invoice_number}. WhatsApp would open now to ${to}, with the message as shown.`, 'success');
+        } else if (sendTab) sendTab.location.href = href; else window.location.href = href;
+        setSaving(false);
+        onClose();
       } catch (err) {
+        sendTab?.close();
         setReadyToSend({ number: created.invoice_number, to, url: null, whatsapp: null, totalUsd: null, error: err instanceof Error ? err.message : 'The pay link could not be made.' });
+        setSaving(false);
       }
-      setSaving(false);
       return;
     }
     showToast(`Invoice ${created.invoice_number} created.`, 'success');
@@ -652,6 +661,15 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   };
 
   const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const firstNameFor = customerQuery.trim().split(/\s+/)[0] || '';
+  const linesSaid = lineItems.filter(item => item.name.trim()).map(item => (item.unit === 'pcs'
+    ? `${item.quantity > 1 ? `${item.quantity} × ` : ''}${item.name.trim()}`
+    : `${item.quantity} g ${item.name.trim()}`)).join(', ');
+  const totalSaid = total === null ? null : formatCurrency(total, currency, rates);
+  function invoiceMessage(url: string) {
+    return `${firstNameFor ? `${firstNameFor}, here` : 'Here'} is your tea${linesSaid ? `: ${linesSaid}` : ''}.${totalSaid ? ` ${totalSaid}.` : ''} Pay here: ${url}`;
+  }
+  const hasWhatsapp = Boolean(customerInfo?.whatsapp);
 
   if (readyToSend) return (
     <div className="fixed inset-0 z-modal flex items-end sm:items-center justify-center bg-tea-bg/80 p-4">
@@ -727,6 +745,17 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
             <p className="text-xs text-tea-text-sec mt-1 tracking-wide">Teajia · Draft</p>
           </div>
 
+          {sendStep && (
+            <div className="mb-4 rounded-xl border border-tea-border bg-tea-surface px-4 py-3" data-testid="invoice-live-message">
+              <p className="label-caps text-tea-text-sec">{firstNameFor ? `What ${firstNameFor} gets` : 'Who is it for?'}</p>
+              {firstNameFor && (
+                <p className="mt-1 text-ui-14 text-tea-text">
+                  {invoiceMessage('')}<span className="text-tea-gold">teajia.com/i/…</span>
+                </p>
+              )}
+            </div>
+          )}
+
           {/* Gold hairline */}
           <div className="h-px bg-tea-gold/20" />
         </div>
@@ -754,6 +783,17 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
                   className="w-full bg-tea-surface border border-tea-border rounded-xl pl-9 pr-3 py-2.5 text-sm text-tea-text outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus:border-tea-gold/50 transition-colors placeholder:text-tea-text-dim"
                 />
               </div>
+
+              {sendStep && customerQuery.trim() && !hasWhatsapp && (
+                <input
+                  type="tel"
+                  value={typedWhatsapp}
+                  onChange={e => setTypedWhatsapp(e.target.value)}
+                  placeholder="WhatsApp number (optional)"
+                  aria-label="WhatsApp number"
+                  className="mt-2 w-full bg-tea-surface border border-tea-border rounded-xl px-3 py-2.5 text-sm text-tea-text outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 placeholder:text-tea-text-dim"
+                />
+              )}
 
               {/* Linked customer confirmation */}
               {customerInfo && (
@@ -1123,13 +1163,21 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
             </div>
           )}
           {sendStep && !creationUnconfirmed ? (
-            <div className="flex items-center gap-4 mt-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3">
               <Button variant="quiet" size="sm" onClick={() => handleSave(false)} disabled={saving || recoveringCreate} className="shrink-0">
-                Save for later
+                Save draft
               </Button>
-              <Button size="lg" onClick={() => handleSave(false, true)} disabled={recoveringCreate} loading={saving}
-                data-testid="invoice-save-and-send" className="flex-1" icon={<Send size={14} />}>
-                Save and send
+              <Button variant="quiet" size="sm" onClick={() => handleSave(true)} disabled={saving || recoveringCreate} className="shrink-0" icon={<FileDown size={14} />}>
+                PDF
+              </Button>
+              <Button size="lg" disabled={recoveringCreate || !firstNameFor} loading={saving}
+                onClick={() => {
+                  // Open the tab inside the tap, so a pop-up blocker allows it.
+                  const tab = window.location.pathname.startsWith('/ux-preview') ? null : window.open('', '_blank');
+                  void handleSave(false, true, tab);
+                }}
+                data-testid="invoice-save-and-send" className="order-first w-full" icon={<MessageCircle size={14} />}>
+                {firstNameFor ? `Send to ${firstNameFor} on WhatsApp${totalSaid ? ` · ${totalSaid}` : ''}` : 'Send on WhatsApp'}
               </Button>
             </div>
           ) : (

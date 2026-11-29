@@ -19,7 +19,7 @@ type Screen = 'make' | 'sent' | 'pay';
 
 const VERSIONS: Array<{ id: string; label: string; screen: Screen | null; line: string }> = [
   { id: '', label: 'Now', screen: null, line: 'The three screens as they work today.' },
-  { id: '1', label: '1', screen: 'make', line: 'Make an invoice, and the pay link is ready to send on WhatsApp in the same move.' },
+  { id: '1', label: '1', screen: 'make', line: 'The same invoice form, with the message Sam gets shown at the top and one button that sends it.' },
   { id: '2', label: '2', screen: 'sent', line: 'Everything sent tells you the next move on each invoice, and does it there.' },
   { id: '3', label: '3', screen: 'pay', line: 'The buyer says "I’ve paid" on the pay link in one tap, no account.' },
 ];
