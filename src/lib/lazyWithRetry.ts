@@ -1,4 +1,5 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
+import { connectionAllowsPreload } from './routePreload';
 
 // Retry a failed chunk load in place. A transient fetch failure is common on a
 // jumpy/firewalled connection, especially for the large admin bundle.
@@ -73,13 +74,13 @@ type IdleWindow = Window & {
 
 /**
  * Fetch these pages' code one after another while the browser is idle, so the
- * next section opens at once. Returns a cancel. Skipped when the visitor has
- * asked to save data.
+ * next section opens at once. Returns a cancel. Keep the list to what is in
+ * view (the bar's sections, Manage's rooms); everything else loads on intent
+ * (routePreload.ts). Skipped on data saver and 2G.
  */
 export function preloadWhenIdle(pages: ReadonlyArray<{ preload: () => Promise<unknown> }>, startDelayMs = 1200): () => void {
   if (typeof window === 'undefined') return () => {};
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (connection?.saveData) return () => {};
+  if (!connectionAllowsPreload()) return () => {};
   const w = window as IdleWindow;
   let cancelled = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
