@@ -83,6 +83,8 @@ there, so the shop page keeps being the one place the tea is drawn.
 | An admin number field | `enteredNumber()`, `enteredCostCell()` | `src/admin/productUpdatePayload.ts` |
 | Changing a tea's stock in Manage (receive, use, gift, waste, recount, transfer), at a storage place or not | `StockMovementPanel` (one door, through `POST /api/products/:id/movements`) | `src/admin/components/inventory/StockMovementPanel.tsx` |
 | Where a tea's stock is kept: the one total split privately by the shop's own places | `StockPlacesSection` (in the stock panel); the arithmetic `shared/stockSplit.ts`; server rules and every write `worker/src/stockPlaces.ts` | `src/admin/components/inventory/StockPlacesSection.tsx` |
+| Suppliers matching what is typed in Stock's search, under the field (laptop field and phone line) | `SourceSuggestions` | `src/admin/components/inventory/stock/SourceSuggestions.tsx` |
+| Stock's phone list: groups in a two-line rail that folds away (kept on the device), supplier line, tea rows | `PhoneStockList` | `src/admin/components/inventory/phone/PhoneStockList.tsx` |
 | Choosing grams or packs and adding to the cart | `TeaQuantityPicker`, `TeaWeighControl` | `src/components/shop/` |
 | The cart's contents and actions | the cart in the store | `src/lib/store.ts` |
 | An invoice's pay link to hand to someone (short, `teajia.com/i/<number>-<12 of the token>`) | `short_url` on the invoice's `payment`; built by `invoiceShortPath()` | `shared/invoiceShortLink.ts` |
@@ -92,6 +94,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | Send saved teas as a collection | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
 | Collection cart prices (server) | `collectionCart.ts` | `worker/src/collectionCart.ts` |
 | What happened to a sent invoice or collection link (opened, teas looked at, saved, tasted, ordered, paid) | `SendRecordPanel` (Manage), the list of all of them `SentView` (`/admin/sent`), `sendsApi`; record a moment with `recordLinkSignal` | `src/admin/components/SendRecordPanel.tsx`, `src/lib/sendsApi.ts`, `worker/src/sendRecords.ts` |
+| A small coloured mark saying what happened to a thing: done, waiting on someone, worth a look, nothing yet | `.tone-mark` with `.tone-ok`, `.tone-warn`, `.tone-gold`, `.tone-quiet` (inks `--tea-ok`, `--tea-warn-ink`, measured) | `src/styles/card-utilities.css`, `src/styles/tokens.css` |
 | A seller's waiting invoices in Your Table: the sum owed, a report confirmed on its row, an invoice opened in place | `InvoicesSection` (it composes `OrderPayLink`, `SendRecordPanel` and `OrderPaymentsPanel`; never a second payments form) | `src/components/AccountPanel/InvoicesSection.tsx`, `InvoiceInPlace.tsx`, `invoicesWaiting.ts` |
 | Fixing an invoice: name, date, notes, lines, prices, discount, shipping (any account that sells; opens from Sales as `?edit=<id>`) | `EditOrderModal` | `src/admin/components/EditOrderModal.tsx`; server `PUT /api/invoices/:id/details` and `/items`, edit words in `worker/src/invoiceEdit.ts` |
 

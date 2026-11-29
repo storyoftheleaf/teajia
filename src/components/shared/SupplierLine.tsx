@@ -6,7 +6,7 @@ import { VendorFace } from '../vendors/VendorFace';
  * One supplier as a single wide line above their teas: the face (their code,
  * such as V40, inside the gold circle, or their photo) opening the supplier's
  * page, then the name on one line, which folds the group. No count.
- * Used by the Curate Library (Adrian, 2026-11-29).
+ * Used by the Curate Library and Stock's phone list (Adrian, 2026-11-29).
  */
 export const SupplierLine: React.FC<{
   name: string;

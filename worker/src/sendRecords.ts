@@ -467,10 +467,18 @@ export interface SendSummary {
   teas_opened: number;
   counted_before: number;
   orders: number;
+  /** The link to forward: a collection's own; an invoice's is minted on copy (POST /api/invoices/:id/pay-link). */
+  link: string | null;
+  /** The collection a link was sent from, to edit it or take the link down. */
+  collection_id: string | null;
+  /** The invoice's own status (Draft, Pending, Filled, Void); null for a link. */
+  status: string | null;
+  /** A payment the person reported that the shop has not confirmed yet. */
+  payment_reported: boolean;
 }
 
 /** Every send, newest first: invoices and the collection links sent to people. */
-export async function listSends(env: Db, accountId: string, opts: { kind?: 'invoice' | 'collection'; limit?: number; customer?: string | null } = {}): Promise<SendSummary[]> {
+export async function listSends(env: Db & { APP_URL?: string }, accountId: string, opts: { kind?: 'invoice' | 'collection'; limit?: number; customer?: string | null } = {}): Promise<SendSummary[]> {
   const limit = Math.min(Math.max(Math.floor(opts.limit ?? 30), 1), 200);
   const customer = opts.customer?.trim() ? `%${opts.customer.trim().toLowerCase()}%` : null;
   const out: SendSummary[] = [];
@@ -481,6 +489,7 @@ export async function listSends(env: Db, accountId: string, opts: { kind?: 'invo
               (SELECT COALESCE(SUM(li.quantity * li.price_at_sale), 0) FROM invoice_line_items li WHERE li.invoice_id = i.id)
                 + COALESCE(i.shipping_cost_usd, 0) AS total_usd,
               (SELECT open_count FROM payment_share_links l WHERE l.invoice_id = i.id) AS counted_before,
+              EXISTS (SELECT 1 FROM invoice_payments p WHERE p.invoice_id = i.id AND p.status = 'claimed') AS payment_reported,
               (SELECT COUNT(*) FROM link_signals s WHERE s.invoice_id = i.id AND s.signal = 'opened' AND s.by_sender = 0) AS opened_times,
               (SELECT MIN(created_at) FROM link_signals s WHERE s.invoice_id = i.id AND s.by_sender = 0) AS first_opened_at,
               (SELECT MAX(created_at) FROM link_signals s WHERE s.invoice_id = i.id AND s.by_sender = 0) AS last_opened_at,
@@ -495,11 +504,12 @@ export async function listSends(env: Db, accountId: string, opts: { kind?: 'invo
       total_usd: money(num(r.total_usd) ?? 0), payment_status: r.payment_status ?? null,
       opened_times: Number(r.opened_times) || 0, first_opened_at: r.first_opened_at ?? null, last_opened_at: r.last_opened_at ?? null,
       teas_opened: Number(r.teas_opened) || 0, counted_before: Number(r.counted_before) || 0, orders: 1,
+      link: null, collection_id: null, status: r.status ?? null, payment_reported: Boolean(Number(r.payment_reported)),
     });
   }
   if (opts.kind !== 'invoice') {
     const { results } = await env.DB.prepare(
-      `SELECT cp.id, cp.slug, cp.recipients_json, cp.published_at, cp.unpublished_at, cp.view_count, c.title, c.status,
+      `SELECT cp.id, cp.slug, cp.collection_id, cp.recipients_json, cp.published_at, cp.unpublished_at, cp.view_count, c.title, c.status,
               (SELECT COUNT(*) FROM collection_items ci WHERE ci.collection_id = c.id) AS teas,
               (SELECT COUNT(*) FROM link_signals s WHERE s.publication_id = cp.id AND s.signal = 'opened' AND s.by_sender = 0) AS opened_times,
               (SELECT MIN(created_at) FROM link_signals s WHERE s.publication_id = cp.id AND s.by_sender = 0) AS first_opened_at,
@@ -523,6 +533,7 @@ export async function listSends(env: Db, accountId: string, opts: { kind?: 'invo
         total_usd: null, payment_status: null,
         opened_times: Number(r.opened_times) || 0, first_opened_at: r.first_opened_at ?? null, last_opened_at: r.last_opened_at ?? null,
         teas_opened: Number(r.teas_opened) || 0, counted_before: Number(r.view_count) || 0, orders: Number(r.orders) || 0,
+        link: `${siteUrl(env.APP_URL)}/c/${r.slug}`, collection_id: String(r.collection_id), status: null, payment_reported: false,
       });
     }
   }

@@ -6,7 +6,8 @@ import { Plus, Search, SlidersHorizontal, X } from 'lucide-react';
  * before the first tea was too many). The list's tabs or chips on the left;
  * on the right up to three icons: search, which opens the field in place of
  * the tabs; view, which opens the list's one view sheet and turns gold when
- * the view is not the default; and +, which adds. Used by the Curate Library.
+ * the view is not the default; and +, which adds. Used by the Curate Library
+ * and Stock's phone list.
  * Without `onView` (a list with nothing in it yet) only the + shows.
  */
 export const ListControls: React.FC<{
