@@ -10,6 +10,8 @@ import { useRates } from '../hooks/useAdminData';
 import { formatCurrency } from '../utils';
 import { enteredNumber } from '../productUpdatePayload';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
+import { useUxUpgrade } from '../../lib/uxPreviewVariant';
+import { payLinkWhatsAppHref } from './OrderPayLink';
 
 interface QuickLineItem {
   localId: string;
@@ -225,6 +227,10 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const pendingPdfRef = useRef<{ items: QuickLineItem[]; currency: Currency; shipping: number; notes: string } | null>(null);
   const savedInvoiceRef = useRef<SavedInvoice | null>(null);
   const [shareError, setShareError] = useState<string | null>(null);
+  // UX preview upgrade 1: saving goes straight to the pay link, ready to send.
+  const sendStep = useUxUpgrade(1);
+  const [readyToSend, setReadyToSend] = useState<{ number: string; to: string; url: string | null; whatsapp: string | null; totalUsd: number | null; error: string | null } | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [loadingRepeat, setLoadingRepeat] = useState(false);
   const [eligibleProducts, setEligibleProducts] = useState<EligibleSalesProduct[]>([]);
   const [eligibilityStatus, setEligibilityStatus] = useState<QuickInvoiceEligibilityStatus>('loading');
@@ -501,7 +507,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
 
   const buildPayload = () => buildInvoiceCreatePayload({ customerQuery, customerId, currency, shipping, notes, lineItems });
 
-  const handleSave = async (withPdf = false) => {
+  const handleSave = async (withPdf = false, thenSend = false) => {
     if (saving || recoveringCreate || savedInvoiceRef.current) return;
     const retry = creationUnconfirmed && pendingPayloadRef.current && pendingCreateKey;
     if (creationUnconfirmed && !retry) return;
@@ -530,7 +536,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     setPendingCreateKey(key);
     writePendingInvoiceKey(activeAccountId, key);
     setSaving(true);
-    let created: { invoice_number: string };
+    let created: { id?: string; invoice_number: string };
     try {
       created = await api.invoices.create(payload.invoice, payload.lineItems, key);
     } catch (err: any) {
@@ -569,6 +575,18 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     savedInvoiceRef.current = saved;
     setSavedInvoice(saved);
     onSuccess();
+    if (thenSend) {
+      // The pay link is the invoice: mint it now, so the next tap sends it.
+      const to = payload.invoice.customer_name;
+      try {
+        const share = await api.invoices.mintPayLink(created.id ?? '');
+        setReadyToSend({ number: created.invoice_number, to, url: share.url, whatsapp: share.customer_whatsapp, totalUsd: share.outstanding_usd, error: null });
+      } catch (err) {
+        setReadyToSend({ number: created.invoice_number, to, url: null, whatsapp: null, totalUsd: null, error: err instanceof Error ? err.message : 'The pay link could not be made.' });
+      }
+      setSaving(false);
+      return;
+    }
     showToast(`Invoice ${created.invoice_number} created.`, 'success');
     if (!withPdf) {
       setSaving(false);
@@ -633,6 +651,42 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   };
 
   const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+  if (readyToSend) return (
+    <div className="fixed inset-0 z-modal flex items-end sm:items-center justify-center bg-tea-bg/80 p-4">
+      <div role="dialog" aria-modal="true" aria-label="Ready to send" data-testid="invoice-ready-to-send" className="w-full max-w-md rounded-xl border border-tea-border bg-tea-surface p-6 pb-nav-gap shadow-2xl">
+        <p className="label-caps text-tea-gold">Invoice {readyToSend.number} saved</p>
+        <h2 className={`${TYPOGRAPHY_CLASSES.h3} mt-1 text-tea-text`}>
+          Send it to {readyToSend.to}{readyToSend.totalUsd != null ? ` · $${readyToSend.totalUsd.toFixed(2)}` : ''}
+        </h2>
+        {readyToSend.url ? (
+          <>
+            <p className="mt-2 text-ui-14 text-tea-text-sec">The pay link shows the teas, the total and how to pay.</p>
+            <a
+              href={payLinkWhatsAppHref(readyToSend.url, readyToSend.number, readyToSend.whatsapp)}
+              target="_blank"
+              rel="noreferrer"
+              data-testid="invoice-send-whatsapp"
+              className="btn-primary btn-primary-lg mt-5 flex w-full items-center justify-center gap-2"
+            >
+              <MessageCircle size={16} aria-hidden /> Send on WhatsApp
+            </a>
+            {!readyToSend.whatsapp && <p className="mt-2 text-ui-12 text-tea-text-sec">No WhatsApp number on file, so you pick the chat.</p>}
+          </>
+        ) : (
+          <p role="alert" className="mt-3 text-ui-14 text-tea-text-sec">{readyToSend.error} The invoice is saved in Orders.</p>
+        )}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onClick={() => { setReadyToSend(null); onClose(); }} className="min-h-tap px-1 text-ui-14 text-tea-text-sec hover:text-tea-text">Done</button>
+          {readyToSend.url && (
+            <button type="button" className="min-h-tap px-1 text-ui-14 text-tea-text-sec hover:text-tea-text" onClick={() => {
+              void navigator.clipboard?.writeText(readyToSend.url ?? '').then(() => setLinkCopied(true)).catch(() => undefined);
+            }}>{linkCopied ? 'Link copied' : 'Copy link'}</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 
   if (savedInvoice) return (
     <div className="fixed inset-0 z-modal flex items-end sm:items-center justify-center bg-tea-bg/80 p-4">
@@ -1067,6 +1121,25 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
               </>}
             </div>
           )}
+          {sendStep && !creationUnconfirmed ? (
+            <div className="flex items-center gap-4 mt-3">
+              <button
+                onClick={() => handleSave(false)}
+                disabled={saving || recoveringCreate}
+                className="text-xs text-tea-text-sec hover:text-tea-text transition-colors disabled:opacity-40 shrink-0"
+              >
+                Save for later
+              </button>
+              <button
+                onClick={() => handleSave(false, true)}
+                disabled={saving || recoveringCreate}
+                data-testid="invoice-save-and-send"
+                className="btn-primary btn-primary-lg flex-1 active:scale-[0.98] flex"
+              >
+                {saving ? <Loader2 size={14} className="animate-spin" /> : <><Send size={14} /> Save and send</>}
+              </button>
+            </div>
+          ) : (
           <div className="flex items-center gap-4 mt-3">
             <button
               onClick={() => handleSave(false)}
@@ -1090,6 +1163,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
               )}
             </button>
           </div>
+          )}
         </div>
 
       </div>

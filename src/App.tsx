@@ -108,6 +108,8 @@ const SampleHistoryPage = lazyWithRetry(() => import('./pages/SampleHistoryPage'
 const WisdomPilotPreview = import.meta.env.DEV
   ? lazyWithRetry(() => import('./pages/preview/wisdomPilot/WisdomPilotPreview'))
   : null;
+// UX preview (preview branch only, never merged): src/pages/preview/uxInvoices.
+const UxInvoicesPreview = lazyWithRetry(() => import('./pages/preview/uxInvoices/UxInvoicesPreview'));
 // Repository docs can contain historical external URLs and are a development
 // tool, so do not ship their raw contents in the public production bundle.
 const DeveloperDocsPage = import.meta.env.DEV
@@ -1294,6 +1296,7 @@ const AppContent = () => {
                   <Route path="/design/system" element={<ErrorBoundary><Suspense fallback={null}><DesignSystemShowcase /></Suspense></ErrorBoundary>} />
                   {WisdomPilotPreview && <Route path="/preview/wisdom-pilot/*" element={<ErrorBoundary><Suspense fallback={null}><WisdomPilotPreview /></Suspense></ErrorBoundary>} />}
                 </>)}
+                  <Route path="/ux-preview/invoices/*" element={<ErrorBoundary><Suspense fallback={null}><UxInvoicesPreview /></Suspense></ErrorBoundary>} />
                 <Route path="/events" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><EventsPage /></Suspense></ErrorBoundary>} />
                 {teaTableOpen() && <Route path="/tea-table" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><TeaTablePage /></Suspense></ErrorBoundary>} />}
                 <Route path="/tea-feed" element={<Navigate to={teaTableOpen() ? '/tea-table' : '/'} replace />} />

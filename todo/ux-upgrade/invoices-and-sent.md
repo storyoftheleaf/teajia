@@ -1,0 +1,50 @@
+# UX upgrade: invoices and Everything sent
+
+## Where we are
+
+Preview built (2026-11-29) on branch `claude/project-thread-rp6dkq`, route `/ux-preview/invoices`. Next: Adrian tries it and picks; then Fable designs the look of the picks and each ships as its own PR.
+
+## The area
+
+- **For:** getting a sale from "they took this" to "the money arrived", and seeing what happened to everything sent.
+- **Who:** Adrian on his phone between jobs; a buyer opening a pay link from WhatsApp; another seller on their own account.
+- **Main jobs:** make an invoice and send its pay link; confirm a buyer's "I've paid"; see who opened and who still owes; fix a mistake before sending; buy again later.
+- **Moments that matter:** the send right after making it; the buyer saying they paid; knowing who still owes.
+
+## What the testers found
+
+**Adrian on his phone**
+- Make and send takes about 12 taps: every invoice saves as a Draft, the pay link is hidden until "Accept & Make Order", and "Save + Share" shares a PDF, not the pay link (`QuickInvoiceModal.tsx`, `OrdersView.tsx`).
+- The half-filled invoice form is not in the address: Back leaves Sales and loses it.
+- Confirming "I've paid" is about 8 taps from Sales; Your Table already does it in 2.
+- Everything sent can't confirm or record a payment, has no "still owed" view, and "Waiting on $X" counts part payments in full. Sent is only a small word in Sales, not in the Manage menu.
+- `?edit=` only finds invoices among the 50 loaded.
+- Agent: `make_invoice` works in one sentence but returns a Draft; no tool edits a line's price; `list_sends` has no still-owed filter; no reminder tool.
+
+**Buyer from WhatsApp**
+- Reading what is owed: 0 taps, good.
+- No "I've sent payment" on the pay link at all; a signed-out buyer can only go back to WhatsApp.
+- Keeping the invoice takes about 7 steps through "Log in" (not sign-up); a second keeper is silently not kept (`PayInvoiceGuide.tsx` swallows the 409).
+- Buying again: no "order again"; checkout asks for the address again; Add to cart from the pay link goes to whichever shop is browsed.
+- Page tier 'family' still breaks the pay page; the rail lights "tea table" on the pay page.
+
+**Another seller**
+- A pay link needs a published profile, which waits on Adrian's approval: a new seller can't get paid until then, and the message that says so has no link.
+- The PDF says "TEAJIA / Fine Tea & Wares" and teajia.com for every seller; the invoice form is USD everywhere and never reads the account currency.
+- `Number(x) || 0` on shipping and quantity in `QuickInvoiceModal.tsx` (money rule).
+- Your Table Invoices has no "new invoice".
+- Agent: no tool creates or publishes a profile; `make_invoice` is USD only.
+
+Journey pass (todo/ux-upgrade/journeys.md, PR 708) found the same: Save + Share shares a PDF, no "I've sent payment", a refused invoice save is silent, no "new invoice" on Your Table, Sent hard to find, a voided /i/ code opens the generic not-found page.
+
+## The three upgrades
+
+1. **Make it and send it in one go** (quick win). Need: send the pay link the moment the invoice is made. Interaction: the form's main button becomes "Save and send"; saving mints the pay link and opens a "Send it to Sam · $64" sheet with one Send on WhatsApp (to their number when known) and Copy link. "Save for later" keeps today's draft. 12 taps to 2 after the form. Agent: "Make Sam an invoice for 50 g of the Red Robe and a teapot and give me the WhatsApp link" (`make_invoice`, add a ready `whatsapp_url` to its result).
+2. **The next move on every sent invoice** (simpler). Need: settle or chase an invoice from Everything sent without opening it. Interaction: each unpaid invoice card carries one row: "Sam says $64 is sent" with Confirm received, then "Has $64 arrived? Yes, received" (Your Table's two taps); otherwise Remind (WhatsApp with a gentle reminder text) and Paid (record the whole amount after one question). Reported payments rise to the top; a Still owed chip filters. Agent: "Who still owes me, and confirm Sam's payment" (`list_sends` needs an owed filter; `confirm_payment` exists).
+3. **"I've paid" on the pay link** (bold). Need: the buyer tells the seller they paid, right where they paid, with no account. Interaction: under the payment details, "Sent it? Let Mei know in one tap" and one button "I've paid $64.00"; it becomes "Thank you. Mei will check it has arrived and write to you." The seller sees "Payment reported, check it". Needs a public claim route keyed by the pay link token. Agent: the seller's side is `list_payment_claims` then `confirm_payment`.
+
+Adrian's pick: (waiting)
+
+## The preview
+
+Link: `https://claude-project-thread-rp6dkq.teajiafinal.pages.dev/ux-preview/invoices` (Now / 1 / 2 / 3). Every API call is answered by `src/pages/preview/uxInvoices/stubApi.ts`; checked at 390 and 1280 with no request to the live API.

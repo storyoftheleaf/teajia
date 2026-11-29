@@ -1,0 +1,90 @@
+// Fake shop for the invoices and Sent UX preview. No real person, invoice or
+// tea: every name here is made up.
+import type { SendSummary } from '../../../admin/types';
+
+const hoursAgo = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString().replace('T', ' ').slice(0, 19);
+
+export const PREVIEW_SELLER = { slug: 'mei-preview', name: 'Mei Lin', shop: 'Mei’s Tea Room' };
+export const PREVIEW_TOKEN = '0123456789abcdef0123456789abcdef';
+
+export function previewSends(): SendSummary[] {
+  return [
+    {
+      kind: 'invoice', id: 'inv-1', title: 'TJB-00041', to: 'Sam Ortega', sent_at: hoursAgo(5), live: true, teas: 2,
+      total_usd: 64, payment_status: 'unpaid', opened_times: 2, first_opened_at: hoursAgo(4), last_opened_at: hoursAgo(1),
+      teas_opened: 1, counted_before: 0, orders: 0, link: null, collection_id: null, status: 'Pending', payment_reported: true,
+    },
+    {
+      kind: 'invoice', id: 'inv-2', title: 'TJB-00040', to: 'Priya Nair', sent_at: hoursAgo(30), live: true, teas: 3,
+      total_usd: 118.5, payment_status: 'unpaid', opened_times: 0, first_opened_at: null, last_opened_at: null,
+      teas_opened: 0, counted_before: 0, orders: 0, link: null, collection_id: null, status: 'Pending', payment_reported: false,
+    },
+    {
+      kind: 'collection', id: 'col-1', title: 'Spring greens', to: 'Jonas Berg', sent_at: hoursAgo(50), live: true, teas: 5,
+      total_usd: null, payment_status: null, opened_times: 3, first_opened_at: hoursAgo(48), last_opened_at: hoursAgo(20),
+      teas_opened: 4, counted_before: 0, orders: 1, link: 'https://teajia.com/c/spring-greens', collection_id: 'c1', status: null, payment_reported: false,
+    },
+    {
+      kind: 'invoice', id: 'inv-3', title: 'TJB-00039', to: 'Lena Park', sent_at: hoursAgo(80), live: true, teas: 1,
+      total_usd: 42, payment_status: 'unpaid', opened_times: 1, first_opened_at: hoursAgo(70), last_opened_at: hoursAgo(70),
+      teas_opened: 1, counted_before: 0, orders: 0, link: null, collection_id: null, status: 'Pending', payment_reported: false,
+    },
+    {
+      kind: 'invoice', id: 'inv-4', title: 'TJB-00038', to: 'Tom Reyes', sent_at: hoursAgo(120), live: true, teas: 2,
+      total_usd: 77, payment_status: 'paid', opened_times: 4, first_opened_at: hoursAgo(119), last_opened_at: hoursAgo(100),
+      teas_opened: 2, counted_before: 0, orders: 0, link: null, collection_id: null, status: 'Filled', payment_reported: false,
+    },
+  ];
+}
+
+export function previewSendRecord(kind: 'invoice' | 'collection', id: string) {
+  const send = previewSends().find(row => row.id === id);
+  return {
+    kind, id, title: send?.title ?? id, to: send?.to ?? null, sent_at: send?.sent_at ?? null, link: send?.link ?? null, live: true,
+    teas: [
+      { product_id: 'p1', name: 'Red Robe 2024', amount: '50g', price_usd: 40, times_opened: 2, saved_by: [], tasted_by: [], ordered: false },
+      { product_id: null, name: 'Small clay teapot', amount: '×1', price_usd: 24, times_opened: 0, saved_by: [], tasted_by: [], ordered: false },
+    ],
+    opens: { times: send?.opened_times ?? 0, visitors: 1, first_at: send?.first_opened_at ?? null, last_at: send?.last_opened_at ?? null, signed_in: [], by_you: 0, counted_before: null },
+    kept_by: [],
+    money: kind === 'invoice' ? {
+      subtotal_usd: send?.total_usd ?? 0, discount_percent: null, discount_usd: 0, shipping_usd: 0, total_usd: send?.total_usd ?? 0,
+      paid_usd: send?.payment_status === 'paid' ? send.total_usd ?? 0 : 0, claimed_usd: send?.payment_reported ? send.total_usd ?? 0 : 0,
+      payment_status: send?.payment_status ?? null, payments: [],
+    } : null,
+    orders: [],
+    status: send?.status ?? null,
+  };
+}
+
+export const PREVIEW_CUSTOMERS = [
+  { id: 'cust-1', name: 'Sam Ortega', whatsapp: '+15550101', type: 'customer' },
+  { id: 'cust-2', name: 'Priya Nair', whatsapp: '+15550102', type: 'customer' },
+];
+
+export function previewPayAccess() {
+  return {
+    access: 'open', via: 'link',
+    contributor: { id: 'contrib-1', display_name: PREVIEW_SELLER.name, business_name: PREVIEW_SELLER.shop, portrait_url: null },
+    viewer: { signed_in: false, is_owner: false, request_status: null },
+    invoice: {
+      invoice_number: 'TJB-00041', customer_name: 'Sam Ortega', date: hoursAgo(5), outstanding_usd: 64, kept: false, yours_to_send: false,
+      lines: [
+        { product_id: 'p1', name: 'Red Robe 2024', type: 'Oolong', chinese_name: '大红袍', year: 2024, origin_region: 'Wuyi', origin_country: 'China', form: 'Loose', image_url: null, quantity: 50, unit: 'g', line_total_usd: 40, description: 'Roasted rock oolong, warm and mineral.' },
+        { product_id: null, name: 'Small clay teapot', type: null, chinese_name: null, year: null, origin_region: null, origin_country: null, form: null, image_url: null, quantity: 1, unit: 'piece', line_total_usd: 24 },
+      ],
+      collection: null, discount: null, discount_editable: false,
+    },
+  };
+}
+
+export function previewPaymentMethods() {
+  return {
+    contributor: { slug: PREVIEW_SELLER.slug, display_name: PREVIEW_SELLER.name, portrait_url: null, associations: [] },
+    account: null, resolution: 'default', hasAnyMethod: true,
+    methods: [
+      { id: 'pm-1', account_id: null, method_type: 'bank_transfer', label: 'Wise', recipient_name: 'Mei Lin', account_identifier: '@meilin-tea', instructions: 'Send to the Wise tag, any currency.', external_url: null, qr_image_url: null, position: 0, is_published: true },
+    ],
+    context: { local: null },
+  };
+}

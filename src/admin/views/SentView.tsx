@@ -12,6 +12,8 @@ import { parseLedgerTime, relativeTime } from '../../lib/incidentWords';
 import { useStepParam } from '../../hooks/useStepParam';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { SendRecordPanel } from '../components/SendRecordPanel';
+import { SendNextMove } from '../components/SendNextMove';
+import { useUxUpgrade } from '../../lib/uxPreviewVariant';
 import { useToast } from '../components/Toast';
 import { Button } from '../../components/shared/Button';
 import { ConfirmDialog } from '../../components/shared/ConfirmDialog';
@@ -127,6 +129,7 @@ const SendCard: React.FC<{
   onRemove: () => void;
 }> = ({ send, isOpen, isCopy, onToggle, onRemove }) => {
   const navigate = useNavigate();
+  const nextMove = useUxUpgrade(2);
   const { showToast } = useToast();
   const [copied, setCopied] = React.useState(false);
   React.useEffect(() => {
@@ -231,6 +234,8 @@ const SendCard: React.FC<{
         <ChevronDown size={18} aria-hidden className={`mt-3 flex-shrink-0 text-tea-text-dim transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </Button>
 
+      {nextMove && <SendNextMove send={send} />}
+
       {send.live && (
         <div className="flex flex-wrap items-center gap-1 border-t border-tea-border px-3 py-2">
           <Button variant="quiet" size="sm" type="button" onClick={copyLink} icon={copied ? <Check size={15} /> : <Copy size={15} />}>
@@ -258,6 +263,8 @@ const SentView: React.FC = () => {
   const [shown, setShown] = useStepParam('shown');
   const [open, setOpen] = useStepParam('send');
   const [removing, setRemoving] = useStepParam('remove');
+  const owedFilter = useUxUpgrade(2);
+  const [owedOnly, setOwedOnly] = useStepParam('owed');
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { data, isLoading, isError } = useQuery({
@@ -267,7 +274,11 @@ const SentView: React.FC = () => {
   });
   const all = Array.isArray(data?.sends) ? data.sends : [];
   const showRemoved = shown === 'all';
-  const sends = showRemoved ? all : all.filter(send => send.live);
+  const stillOwed = (send: SendSummary) => send.live && send.kind === 'invoice' && send.payment_status !== 'paid';
+  const sends = (showRemoved ? all : all.filter(send => send.live))
+    .filter(send => !(owedFilter && owedOnly === '1') || stillOwed(send))
+    // Upgrade 2: a buyer who says they paid comes first.
+    .sort((a, b) => (owedFilter ? Number(b.payment_reported && stillOwed(b)) - Number(a.payment_reported && stillOwed(a)) : 0));
   const hiddenCount = all.length - all.filter(send => send.live).length;
   const copies = React.useMemo(() => copiesOf(all), [all]);
 
@@ -340,6 +351,17 @@ const SentView: React.FC = () => {
             className="min-h-tap w-full rounded-xl border border-tea-border bg-tea-surface pl-9 pr-3 text-ui-13 text-tea-text focus:border-tea-gold focus:outline-none"
           />
         </label>
+        {owedFilter && (
+          <Button
+            variant="chip"
+            type="button"
+            aria-pressed={owedOnly === '1'}
+            data-testid="sent-still-owed"
+            onClick={() => setOwedOnly(owedOnly === '1' ? null : '1', { refine: true })} // history: refine
+          >
+            Still owed ({unpaid.length})
+          </Button>
+        )}
         {hiddenCount > 0 && (
           <Button
             variant="chip"

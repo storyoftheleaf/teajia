@@ -1,3 +1,4 @@
+import './pages/preview/uxInvoices/installStub';
 import { shouldRetryQuery } from './lib/serviceAvailability';
 import React from 'react';
 import ReactDOM from 'react-dom/client';

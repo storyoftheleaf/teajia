@@ -18,6 +18,8 @@ import { GOLD_LINE_STYLE, GOLD_TEXT_ROW, GOLD_TEXT_STYLE } from '../components/p
 import { accountSlugFromPayUrl, recipientSlugFromPayUrl } from '../components/shared/paymentClaimDomain';
 import { recallPayOrderToken } from '../components/shared/payOrderHandoff';
 import { useAuth } from '../hooks/useAuth';
+import { useUxUpgrade } from '../lib/uxPreviewVariant';
+import { PayInvoicePaid } from '../components/profile/PayInvoicePaid';
 import { api } from '../lib/api';
 
 // /people/:slug/pay. Pay is private, and approval is permanent.
@@ -47,6 +49,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   const shareToken = search.get(SHARE_TOKEN_PARAM);
   const askOnArrival = search.get('ask') === '1';
   const context = parsePaymentContext(search);
+  const paidButton = useUxUpgrade(3);
 
   // Keyed on the viewer too: signing in changes the answer, and the page has
   // to notice without a reload.
@@ -299,6 +302,10 @@ export default function ProfilePaymentPage({ onAddToCart }: {
           <section aria-label="Pay" className="mt-4 max-w-2xl">
             {accountLinks}
             <div className={associationRows.length > 0 ? 'mt-4' : ''}>{chooser}</div>
+            {paidButton && shareToken && !access.invoice?.yours_to_send && !access.invoice?.settled && (
+              <PayInvoicePaid slug={slug} token={shareToken} seller={firstName(access.contributor.display_name) || access.contributor.display_name}
+                amountLabel={access.invoice?.outstanding_usd ? `$${access.invoice.outstanding_usd.toFixed(2)}` : null} />
+            )}
           </section>
         </div>
       </main>
