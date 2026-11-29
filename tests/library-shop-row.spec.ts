@@ -40,7 +40,7 @@ test.describe('Library compact row and shared tea record', () => {
     // display currency (libraryCardAmounts), with the quoted weight beside them.
     await expect(perGram(entry)).toHaveText('2');
     await expect(entry.getByRole('button', { name: /^Edit quote in / })).toHaveText('20.00');
-    for (const name of ['Taste Cloud Peak', 'Edit details for Cloud Peak', 'Choose', 'Reject']) {
+    for (const name of ['Taste Cloud Peak', 'Add information for Cloud Peak', 'Choose', 'Reject']) {
       await expect(entry.getByRole('button', { name, exact: true })).toBeVisible();
     }
     await expect(entry.getByRole('button', { name: /^(Save|Unsave|Want|Edit entry|Delete entry)/ })).toHaveCount(0);
@@ -50,7 +50,7 @@ test.describe('Library compact row and shared tea record', () => {
   });
 
   test('More directly opens the editable record and saves description separately from notes', async ({ page }) => {
-    await page.getByRole('button', { name: 'Edit details for Cloud Peak', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).filter({ visible: true }).click();
     const record = page.getByTestId('library-entry-detail').filter({ visible: true });
     // The name is edited in place at the head of the record, above the tabs.
     await expect(page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Tea name', exact: true })).toHaveText('Cloud Peak');
@@ -78,7 +78,7 @@ test.describe('Library compact row and shared tea record', () => {
   });
 
   test('keeps Sample list action in the shared record', async ({ page }) => {
-    await page.getByRole('button', { name: 'Edit details for Cloud Peak', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).filter({ visible: true }).click();
     const record = page.getByTestId('library-entry-detail').filter({ visible: true });
     await openRecordSection(page, 'Files & history');
     await record.getByRole('button', { name: 'Add to Sample list', exact: true }).click();
@@ -97,7 +97,7 @@ test.describe('Library compact row and shared tea record', () => {
     const close = page.getByRole('button', { name: 'Close', exact: true }).filter({ visible: true });
     await expect(close).toBeVisible();
     await close.click();
-    await page.getByRole('button', { name: 'Edit details for Cloud Peak', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).filter({ visible: true }).click();
     // The name is edited in place at the head of the record, above the tabs.
     await expect(page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Tea name', exact: true })).toHaveText('Cloud Peak');
     await openRecordSection(page, 'About this tea');
@@ -124,7 +124,7 @@ test.describe('Library compact row and shared tea record', () => {
 
   test('requires confirmation before deleting from the record', async ({ page }) => {
     const entry = page.getByTestId(`library-entry-${entryId}`).filter({ visible: true });
-    await entry.getByRole('button', { name: 'Edit details for Cloud Peak', exact: true }).click();
+    await entry.getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).click();
     const record = page.getByTestId('library-entry-detail').filter({ visible: true });
     await openRecordSection(page, 'Files & history');
     await record.getByRole('button', { name: 'Delete entry', exact: true }).click();

@@ -403,6 +403,12 @@ export interface SendSummary {
   teas_opened: number;
   counted_before: number;
   orders: number;
+  /** A collection link's own address; an invoice's is minted when copied. */
+  link: string | null;
+  collection_id: string | null;
+  /** The invoice's status (Draft, Pending, Filled, Void); null for a link. */
+  status: string | null;
+  payment_reported: boolean;
 }
 
 /** One send in full: who, when, what, and what the person did with it. */

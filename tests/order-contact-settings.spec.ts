@@ -60,7 +60,9 @@ test('opens order contacts directly and saves an email inbox with WhatsApp still
   await page.getByRole('button', { name: 'Save contacts and settings', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: /^Saved\.$/ }).first()).toBeVisible();
   expect(saves).toHaveLength(1);
-  expect(saves[0]).toMatchObject({ whatsapp_number: '', contact_email: 'order-replies@example.invalid', public_enabled: false, default_shipping_rate_per_kg: null });
+  expect(saves[0]).toMatchObject({ whatsapp_number: '', contact_email: 'order-replies@example.invalid', public_enabled: false });
+  // The shop's freight rate is kept in its own panel now (ShopFreightDefault); saving contacts leaves it alone.
+  expect(saves[0]).not.toHaveProperty('default_shipping_rate_per_kg');
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(heading).toBeInViewport({ ratio: 1 });
   await expect(page.getByLabel('Business WhatsApp (optional)', { exact: true })).toHaveValue('');

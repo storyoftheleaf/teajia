@@ -152,4 +152,12 @@ export const SheetOption: React.FC<SheetOptionProps> = ({
   </button>
 );
 
+/** A plain line inside a sheet that opens something else: label left, value and a chevron right. */
+export const SheetRow: React.FC<{ label: string; value?: string; onSelect: () => void; ariaLabel?: string }> = ({ label, value, onSelect, ariaLabel }) => (
+  <button type="button" onClick={onSelect} aria-label={ariaLabel} className="tap-target flex min-h-tap w-full items-center justify-between gap-3 border-b border-tea-border py-2 text-left text-ui-14 text-tea-text">
+    <span>{label}</span>
+    <span className="flex items-center gap-1 text-ui-13 text-tea-text-sec">{value}<ChevronRight size={14} aria-hidden="true" /></span>
+  </button>
+);
+
 export default BottomSheet;

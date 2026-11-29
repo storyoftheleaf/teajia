@@ -1,5 +1,6 @@
 import { canonicalCurrency, isUnrecordedCurrency } from '../../src/lib/currency';
 import { SHOP_MARKUP_MULTIPLIER } from './markup';
+import { roundPriceUp } from '../../src/lib/markup';
 import { readPackingSizes } from './packingSizes';
 import { shippingPerGramUsd, resolveShopFreightDefault, freightFor, serviceRatesFromRows, shipmentFreightFromRows, type FreightDefaults, type ServiceRow, type ShipmentLineRow } from './shippingRate';
 
@@ -138,7 +139,8 @@ export function addPricingFields(product: any, rates: Map<string, number>, freig
     stock_grams: Math.round(product.stock_grams || 0),
     stock_grams_exact: product.stock_grams ?? 0,
     cost_per_gram_usd: Math.round(costPerUnitUSD * 100) / 100,
-    retail_price_per_gram_usd: product.fixed_retail_price_usd ?? Math.round(retailPricePerUnitUSD * 100) / 100,
+    // Rounded up to the cent, never down (Adrian, 2026-11-29).
+    retail_price_per_gram_usd: product.fixed_retail_price_usd ?? roundPriceUp(retailPricePerUnitUSD),
   };
 }
 

@@ -18,7 +18,9 @@ import EditablePhoto from './read/EditablePhoto';
 import StoryEditorBar from './read/StoryEditorBar';
 import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
-import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
+import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
+import { HomeFind } from './home/HomeFind';
+import { HomeWelcomeBack, useReturningBuyer, type AddToOrder } from './home/HomeWelcomeBack';
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
 
 /**
@@ -26,11 +28,13 @@ import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
  * at /v2, swapped in on 2026-09-22, and the page it replaced deleted the same
  * day.
  *
- * Three movements, one spacing unit between them, no horizontal rules:
+ * The cover and its contents (Adrian chose this direction, 2026-11-29):
  *
- *   The opener: the statement on the left, the photograph of the table on
- *   the right, the height of the first screen. The one real photograph the
- *   site owns, used once, first and large.
+ *   The opener: the statement, three lines at every width, beside the
+ *   photograph of the table on desktop and above it on a phone.
+ *
+ *   The contents: the four doors, one row a door, each with its few words
+ *   and a small picture (HomeFourDoors).
  *
  *   The table: three plates of equal width, the piece to read, the tea on
  *   the table, the consult. Each is a photograph with its words under it.
@@ -61,19 +65,19 @@ const PIECE = {
 /** The gold-mended bowl from Porcelain and Tea, chosen by Adrian 2026-09-28
  *  over the restorer's portrait. The file itself is cropped with the bowl
  *  dead centre, so it stays centred at every plate shape. */
-const PIECE_PORTRAIT: PhotoVal = { url: '/home/porcelain-bowl.webp', crop: { scale: 1, x: 0.5, y: 0.5 } };
+const PIECE_PORTRAIT: PhotoVal = { url: HOME_PHOTO.bowl, crop: { scale: 1, x: 0.5, y: 0.5 } };
 
 /** The opener: the teapots laid out on the old wood, shot from above, cropped
  *  in to the pots and cups, with a light sepia and faded blacks baked into the
  *  file. No grain: Adrian chose it without (2026-09-28), since every grain
  *  tried read as a low-quality photo on screen. A site file under
  *  public/home, so it ships with the build and never waits on the API. */
-const TABLE_PHOTO = '/home/teapots-sepia.webp';
+const TABLE_PHOTO = HOME_PHOTO.pots;
 
 /** The consult plate: Adrian pouring at the table, from his own library,
  *  cropped below the face to the hands, the pour and the cups. His call
  *  (2026-09-28): the plate is about the practice, not about him. */
-const CONSULT_PHOTO = '/home/pour-hands.webp';
+const CONSULT_PHOTO = HOME_PHOTO.pour;
 
 /** Stand-ins until the real photographs exist, served from this site rather
  *  than hot-linked: the china-dependency scan refuses stock hosts under src/
@@ -87,8 +91,10 @@ const TEMPLATE = {
 /** The home page's own slug in the story-content store, for the frames it carries. */
 const HOME_SLUG = 'home';
 
-/** The left edge every line of text on the page starts from, on desktop. */
-const EDGE = 'lg:pl-[calc(var(--teajia-sidebar-w)+4rem)]';
+/** The left edge every line of text on the page starts from, on desktop, and
+ *  the same four rems kept clear on the right, so the column sits evenly
+ *  between the rail and the window's edge (Adrian, 2026-11-29). */
+const EDGE = 'lg:pl-[calc(var(--teajia-sidebar-w)+4rem)] lg:pr-16';
 
 /** The three sizes. */
 const DISPLAY = 'font-display font-normal text-[clamp(26px,2.5vw,36px)] leading-[1.1] tracking-[0.01em]';
@@ -96,6 +102,8 @@ const DISPLAY = 'font-display font-normal text-[clamp(26px,2.5vw,36px)] leading-
 const TITLE = 'font-display font-normal text-[clamp(28px,2.9vw,42px)] leading-[1.06] tracking-[0.005em]';
 const BODY = 'font-body text-ui-16 leading-[1.65]';
 const META = 'font-sans text-ui-12 leading-[1.5] tracking-[0.02em]';
+/** The opener's line above the headline. */
+const KICKER = `${META} uppercase tracking-[0.14em] text-tea-gold`;
 
 /** One treatment on every photograph, so stand-ins and the night shot read as one set. Applies to the frame, so an owner's own upload gets it too. */
 const PHOTO = '[&_img]:saturate-[.85]';
@@ -124,7 +132,7 @@ const pickTea = (products: PublicProduct[]): PublicProduct | null => {
   return teas[0];
 };
 
-const HomeV2Page: React.FC = () => {
+const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
   // The shop's own hook, so the rows arrive normalised. A raw fetch under the
   // same key showed the tea only when another page had filled the cache first.
   const { data: products } = usePublicProducts();
@@ -138,6 +146,8 @@ const HomeV2Page: React.FC = () => {
   // Launch 4's Home (HOME_BAR_OPEN): new opening lines, "Come to a table",
   // and the two strips. Closed, the page is exactly as it was.
   const launchFour = homeBarOpen();
+  // Someone greeted by name is not new here, so Start here steps aside for them.
+  const returning = useReturningBuyer();
   // A signed-in person is already connected: no sign-up, sign-in or email ask (W4-1).
   const signedIn = useSignedIn();
   const tea = useMemo(() => pickTea(Array.isArray(products) ? products : []), [products]);
@@ -192,16 +202,21 @@ const HomeV2Page: React.FC = () => {
           pastes or is chosen into it, and Publish makes it live. Until one is
           published the table photograph stands in. */}
       <section aria-label="Teajia" className="grid grid-cols-1 lg:grid-cols-[var(--teajia-sidebar-w)_minmax(0,1.45fr)_minmax(0,1fr)] lg:min-h-[88vh]">
-        <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 ${launchFour ? 'pt-10' : 'pt-14'} sm:pt-20 lg:pt-0 ${launchFour ? 'pb-7' : 'pb-10'} lg:pb-0 flex flex-col justify-center`}>
+        <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 ${launchFour ? 'pt-10' : 'pt-14'} sm:pt-20 lg:pt-0 ${launchFour ? 'pb-7' : 'pb-10'} lg:pb-0 relative flex flex-col justify-center`}>
+          {/* The welcome is its own slight box: above these words on the phone, high in this column on the desktop. */}
+          <HomeWelcomeBack onAddToOrder={onAddToCart} />
+          {/* Placeholder words until Adrian names the line above the sentence (asked 2026-11-29). */}
+          {launchFour && <p className={`${KICKER} mb-3`}>A home for tea</p>}
+          {/* Three lines at every width (Adrian, 2026-11-29: never so big it runs to six). */}
           <h1
-            className={`font-display font-light text-tea-text max-w-[26ch] ${launchFour ? 'text-[clamp(26px,7.7vw,36px)] lg:text-[clamp(38px,3.9vw,66px)]' : 'text-[clamp(38px,3.9vw,66px)]'} leading-[1.06] tracking-[0.005em]`}
+            className={`font-display font-light text-tea-text ${launchFour ? 'max-w-[22ch] text-[clamp(26px,6.9vw,34px)] lg:text-[clamp(38px,3.5vw,54px)]' : 'max-w-[26ch] text-[clamp(38px,3.9vw,66px)]'} leading-[1.1] tracking-[0.005em]`}
             style={{ textWrap: 'balance' }}
           >
-            Tea deepens with what<br className="hidden xl:inline" /> you bring to the table<br className="hidden xl:inline" /> and what you leave behind.
+            Tea deepens with what you bring to the table and what you leave behind.
           </h1>
-          <p className={`${BODY} mt-5 max-w-[52ch] text-tea-text-sec`}>{SITE_DESCRIPTION}</p>
+          {!launchFour && <p className={`${BODY} mt-5 max-w-[52ch] text-tea-text-sec`}>{SITE_DESCRIPTION}</p>}
           {/* No tap-target here: it sets a 44px floor per line, which read as a blank line between each. The 26px line box clears the 24px AA target size on its own. */}
-          {launchFour ? <HomeFourDoors /> : (
+          {!launchFour && (
           <nav aria-label="Homepage destinations" className="mt-8 flex flex-col items-start gap-0">
             {HOME_LINES_TODAY.map(item => (
               <Link
@@ -217,11 +232,13 @@ const HomeV2Page: React.FC = () => {
           )}
           {/* The opener's way in: the Start Here page, six paths into the
               practice. Discover your tea lives in Craft now, not here. */}
+          {!returning && (
           <p className={`${BODY} italic mt-5 text-tea-text-sec`}>
             <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">New here? Start here</Link>
           </p>
+          )}
         </div>
-        <div className={`relative lg:col-start-3 min-h-[320px] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>
+        <div className={`relative lg:col-start-3 min-h-[88vw] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>
           <EditablePhoto
             slot="table"
             alt="At the table"
@@ -232,11 +249,15 @@ const HomeV2Page: React.FC = () => {
         </div>
       </section>
 
+      {/* The contents: the four doors, each a row with its picture. */}
+      {launchFour && <HomeFourDoors className={`${EDGE} px-6 sm:px-10 mt-2 lg:mt-12`} />}
+      {launchFour && <HomeFind className={`${EDGE} px-6 sm:px-10 mt-2`} />}
+
       {/* The table: three plates of equal width, in the order the line under
           the headline names them: the magazine, the shelf, tea house design. */}
       <section
         aria-label="On the table"
-        className={`mt-8 sm:mt-10 lg:mt-12 ${EDGE} grid grid-cols-1 md:grid-cols-3 gap-y-8 md:gap-y-0 md:gap-x-[2px] ${PHOTO}`}
+        className={`mt-8 sm:mt-10 lg:mt-16 ${EDGE} grid grid-cols-1 md:grid-cols-3 gap-y-8 md:gap-y-0 md:gap-x-[2px] ${PHOTO}`}
       >
         <Plate
           label="From the magazine"
@@ -252,7 +273,7 @@ const HomeV2Page: React.FC = () => {
           title={tea ? (tea.givenName || tea.productName) : 'Fine tea, old and new'}
           body={tea ? teaLine(tea) : 'Twenty teas, chosen one lot at a time.'}
           meta={teaQuote ? <>{teaQuote.grams} g · <span className="text-tea-gold">{shopPrice.total(teaQuote.totalUsd)}</span></> : null}
-          src={tea?.imageUrl || TEMPLATE.tea}
+          src={tea ? tea.imageUrl || undefined : TEMPLATE.tea}
         />
         <Plate
           label="Tea house design"
@@ -298,8 +319,9 @@ const HomeV2Page: React.FC = () => {
 
       {/* The house keeps each character beside its complete meaning on mobile.
           On wider screens the three meanings return to one editorial row. */}
-      <section aria-label="The house" className={`${MOVEMENT} ${EDGE}`}>
-        <div className="bg-tea-elevated px-6 sm:px-10 lg:px-16 pt-16 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 lg:pb-20 flex flex-col items-center text-center">
+      <section aria-label="The house" className={MOVEMENT}>
+        {/* The band runs from one edge of the window to the other, behind the rail; its words keep the page's column. */}
+        <div className={`bg-tea-elevated px-6 sm:px-10 ${EDGE} pt-16 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 lg:pb-20 flex flex-col items-center text-center`}>
           <LogoText size="panel" color="var(--tea-text)" className="h-[clamp(67px,8.4vw,123px)] w-auto" />
           <p className={`${BODY} mt-6 max-w-[46ch] text-tea-text-sec`}>
             Teajia is a home for tea. A place to source, study, and share with those who gather around the leaf.
@@ -420,7 +442,8 @@ interface PlateProps {
   meta?: React.ReactNode;
   /** Two or more ways on, side by side, in place of the whole plate being one link. */
   links?: { to: string; label: string }[];
-  src: string;
+  /** Left out when the thing has no photograph of its own: the plate is its words, never a stand-in beside a price. */
+  src?: string;
   /** The focal point and zoom saved with a story photograph, when it is one. */
   crop?: { scale: number; x: number; y: number };
 }
@@ -433,8 +456,8 @@ interface PlateProps {
 const Plate: React.FC<PlateProps> = ({ label, to, title, body, meta, links, src, crop }) => {
   const [hover, setHover] = useState(false);
   const focal = crop ? `${crop.x * 100}% ${crop.y * 100}%` : undefined;
-  const photo = (
-    <div className="relative shrink-0 basis-[45%] min-h-[220px] md:basis-auto md:min-h-0 md:aspect-[4/3] overflow-hidden bg-tea-surface">
+  const photo = src ? (
+    <div className="relative shrink-0 aspect-[4/3] overflow-hidden bg-tea-surface">
       <img
         src={src}
         alt=""
@@ -444,7 +467,7 @@ const Plate: React.FC<PlateProps> = ({ label, to, title, body, meta, links, src,
         style={crop ? { objectPosition: focal, transform: `scale(${crop.scale})`, transformOrigin: focal } : undefined}
       />
     </div>
-  );
+  ) : null;
   const words = (
     <>
       <p className={`${META} mb-2 uppercase tracking-[0.14em] text-tea-gold`}>{label}</p>
@@ -454,8 +477,8 @@ const Plate: React.FC<PlateProps> = ({ label, to, title, body, meta, links, src,
       <p className={`${BODY} mt-3 max-w-[44ch] text-tea-text-sec`}>{body}</p>
     </>
   );
-  const shell = 'group flex flex-row md:flex-col min-h-[220px] md:min-h-0 text-tea-text-sec';
-  const column = 'flex-1 flex flex-col pl-5 py-6 sm:pl-6 sm:py-8 md:pl-0 md:pr-8 md:py-8';
+  const shell = `group flex flex-col ${src ? '' : 'md:justify-end'} text-tea-text-sec`;
+  const column = `${src ? 'flex-1' : 'md:flex-none'} min-w-0 flex flex-col px-6 py-6 sm:px-10 sm:py-8 md:pl-0 md:pr-8 md:py-8`;
   if (links?.length) {
     return (
       <div className={shell}>

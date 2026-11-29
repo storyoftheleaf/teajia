@@ -1,6 +1,7 @@
 # Teajia Design System
 
 > **The values live in [`src/styles/tokens.css`](../src/styles/tokens.css)**, the master style file. This document describes it; if the two disagree, the file wins. Buttons are one of seven classes there: `btn-primary`, `btn-secondary`, `btn-quiet`, `btn-icon`, `btn-tab`, `btn-chip`, `btn-field` (map: [docs/design/master-style-2026-11-19/BUTTON-MAP.md](design/master-style-2026-11-19/BUTTON-MAP.md)).
+> Size modifiers: `btn-sm`, `btn-lg`, and `btn-face` (the visible face inside a `tap-target` button or link that supplies the 44px touch area, so the face keeps its own height).
 
 A portable, self-contained spec for the Teajia visual language. Paste this whole document into a design tool (Claude Design, Figma, v0, etc.) to generate or evaluate a canonical page. Different page types compose these rules differently — the **rules are universal, the layouts vary**.
 
@@ -42,7 +43,7 @@ Run `npm run dev:test` and open `/preview/tea-ui/` on the local server. The refe
 | Use | Import | Examples in the app |
 |---|---|---|
 | Tea on a list or order | [`TeaCard`, `TeaCardTitle`, `TeaCardMetric`](../src/components/tea/TeaCard.tsx) | [Library](../src/components/TeaCompass/BrowseCard.tsx), [Purchase Tracking](../src/admin/components/inventory/PurchaseTrackingView.tsx) |
-| Tea identity at the top of a detail panel | [`TeaPanelSummary`](../src/components/tea/TeaPanelSummary.tsx) | [Stock](../src/admin/components/ProductEditPanel.tsx), [Library](../src/components/TeaCompass/CompassEntryDetailPanel.tsx) |
+| Tea identity at the top of a detail panel (`plain` drops the card frame, `facts` adds a second line under the supplier; Tea details sheet) | [`TeaPanelSummary`](../src/components/tea/TeaPanelSummary.tsx) | [Stock](../src/admin/components/ProductEditPanel.tsx), [Library](../src/components/TeaCompass/CompassEntryDetailPanel.tsx) |
 | Main selection beside a compact quantity | [`TeaCardControlRow`](../src/components/tea/TeaCard.tsx) with `tea-card-control` on both controls | Supplier order |
 | A tasting or a more detailed continuation | [`TastingSession`](../src/components/tasting/TastingSession.tsx) and the [shared impression fields](../src/components/tasting/YourImpression.tsx) | Curate, the personal journal, and tea sessions |
 

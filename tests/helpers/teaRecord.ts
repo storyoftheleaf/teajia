@@ -10,6 +10,7 @@ import { expect, type Page } from '@playwright/test';
  */
 const TAB_FOR_SECTION: Record<string, 'Tea' | 'Notes' | 'Orders' | 'Files'> = {
   'About this tea': 'Tea',
+  'Tea photos': 'Tea',
   'Story & description': 'Notes',
   'Source material': 'Notes',
   Purchasing: 'Orders',

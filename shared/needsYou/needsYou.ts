@@ -1,6 +1,6 @@
 import { GROUP_ORDER, GROUP_TITLES, type WaitingGroupId } from './kinds';
 import { entryHasBeenTasted, entryIsSample } from './teaFacts';
-import { isOnSite, teaPath, type TeaPathInput, type TeaPathStepId } from './teaPath';
+import { isOnSite, teaPath, type StockFacts, type TeaPathInput, type TeaPathStepId } from './teaPath';
 
 /** One tea, with what is already known about it, and whatever the caller
  *  wants back in the group (a Library card, a row id). */
@@ -12,6 +12,19 @@ export interface NeedsYouGroup<T> {
   id: WaitingGroupId;
   title: string;
   items: T[];
+}
+
+/** A Stock tea that has no Library card (bulk intake and `create_tea` make
+ *  them). It is already bought and in hand, so only its Stock gaps can wait
+ *  on Adrian: how much, what it cost, the write-up, the Tea Wisdom entry. */
+export function stockOnlyTea<T>(item: T, stock: StockFacts, wisdomEntry?: boolean): NeedsYouTea<T> {
+  return {
+    item,
+    entry: { category: stock.type === 'Teaware' ? 'teaware' : 'tea', status: 'in_stock' },
+    stock,
+    purchaseStatus: 'received',
+    wisdomEntry,
+  };
 }
 
 /** What is waiting on Adrian, each tea once, under its next step.

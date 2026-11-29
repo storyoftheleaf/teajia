@@ -260,7 +260,11 @@ test.describe('refined public shop', () => {
     // Add commits once, and the order then carries exactly what the bar showed.
     const shownTotal = ((await selectionTotal.textContent()) ?? '').match(/\$[\d,]+/)?.[0] ?? '';
     await page.locator('.alcove-dock-add').click();
-    await expect(page.locator('.alcove-dock-cta .alcove-dock-cta-total')).toContainText(shownTotal);
+    // The bar keeps no order button (Adrian, 2026-11-27): the page's top bar carries View order.
+    await expect(page.getByRole('button', { name: /^Added Moonlight White, 50 g\. Open order with 1 item/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open order with 1 item', exact: true })).toBeVisible();
+    await expect(page.locator('.alcove-dock-cta')).toHaveCount(0);
+    expect(shownTotal).toMatch(/^\$\d/);
     if ((await page.viewportSize())!.width < 1024) {
       const [barBox, navBox] = await Promise.all([
         page.locator('.alcove-dock-strip').boundingBox(),

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 import { curateIntakeTools } from '../src/mcpTools/curateIntake';
@@ -66,6 +67,69 @@ describe('short codes', () => {
     expect((await find('V2T1')).teas.map((t: R) => t.id)).toEqual(['c']);
     // Ordinary searches are untouched.
     expect((await find('Tea a')).teas.map((t: R) => t.id)).toEqual(['a']);
+    db.close();
+  });
+
+  it('gives a new vendor the lowest free number, never one still held or typed by hand', () => {
+    // Adrian (2026-11-29): "make sure there's no holes earlier in the list".
+    const { db, run, get } = setup();
+    const code = (id: string) => get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', id)?.code;
+    for (const id of ['a', 'b', 'c', 'd']) run(`INSERT INTO customers(id,name,account_id,tags) VALUES (?,?,?,'["vendor"]')`, id, id, ACCOUNT);
+    expect(['a', 'b', 'c', 'd'].map(code)).toEqual(['V1', 'V2', 'V3', 'V4']);
+    // V2 freed: the next vendor fills it.
+    run(`DELETE FROM curate_vendor_short_codes WHERE vendor_id = 'b'`);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('e','e',?,'["vendor"]')`, ACCOUNT);
+    expect(code('e')).toBe('V2');
+    // An archived vendor keeps its number, so nobody else gets it.
+    run(`UPDATE customers SET archived_at = datetime('now') WHERE id = 'c'`);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('f','f',?,'["vendor"]')`, ACCOUNT);
+    expect(code('f')).toBe('V5');
+    // A V code typed on a vendor page is held too, and letter codes do not count.
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('g','g',?,'[]')`, ACCOUNT);
+    run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('g',?,' v6 ')`, ACCOUNT);
+    run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('d',?,'LKY')`, ACCOUNT);
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('t','adrian',?,'Tea','h')`, ACCOUNT);
+    expect(code('h')).toBe('V7');
+    // Another account counts on its own.
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('x','x','acc-other','["vendor"]')`);
+    expect(code('x')).toBe('V1');
+    db.close();
+  });
+
+  it('0165 gives Huang Wei V1 and HangJia V27, once, in that shop only', () => {
+    // Adrian (2026-11-29) chose "Huang Wei keeps V1, HangJia V27".
+    const { db, run, get } = setup();
+    const shop = 'acc_teajia_bali', huang = '0e3a7a3e-7218-4231-b05e-8c31f01bc7b9', hang = '1556fb16-9e08-4345-aa5c-3f614b9841f2';
+    run(`INSERT INTO curate_vendor_short_codes(vendor_id,account_id,code) VALUES (?,?,'V1'),(?,?,'V27'),('other',?,'V5')`, hang, shop, huang, shop, shop);
+    run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES (?,?,'V1')`, huang, shop);
+    const sql = readFileSync(new URL('../migrations/0165_huang_wei_keeps_v1.sql', import.meta.url), 'utf8');
+    const state = () => ({
+      huang: get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', huang).code,
+      hang: get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', hang).code,
+      typed: get('SELECT vendor_code FROM curate_vendor_profiles WHERE vendor_id = ?', huang).vendor_code,
+      other: get(`SELECT code FROM curate_vendor_short_codes WHERE vendor_id = 'other'`).code,
+    });
+    db.sqlite.exec(sql);
+    expect(state()).toEqual({ huang: 'V1', hang: 'V27', typed: null, other: 'V5' });
+    db.sqlite.exec(sql);
+    expect(state()).toEqual({ huang: 'V1', hang: 'V27', typed: null, other: 'V5' });
+    db.close();
+  });
+
+  it('a merged vendor gives its number back, and an undone merge takes the lowest free one', () => {
+    // Adrian (2026-11-29): "make sure that we are not skipping around numbers".
+    const { db, run, get } = setup();
+    const code = (id: string) => get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', id)?.code;
+    for (const id of ['a', 'b', 'c']) run(`INSERT INTO customers(id,name,account_id,tags) VALUES (?,?,?,'["vendor"]')`, id, id, ACCOUNT);
+    run(`UPDATE customers SET merged_into_id = 'a', archived_at = datetime('now') WHERE id = 'b'`);
+    expect(code('b')).toBeUndefined();
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('d','d',?,'["vendor"]')`, ACCOUNT);
+    expect(code('d')).toBe('V2');
+    // Archived alone keeps its number.
+    run(`UPDATE customers SET archived_at = datetime('now') WHERE id = 'c'`);
+    expect(code('c')).toBe('V3');
+    run(`UPDATE customers SET merged_into_id = NULL, archived_at = NULL WHERE id = 'b'`);
+    expect(code('b')).toBe('V4');
     db.close();
   });
 });
