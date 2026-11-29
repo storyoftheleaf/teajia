@@ -56,12 +56,12 @@ export function splitNameYear(
 }
 
 /**
- * A year as a narrow column shows it (Adrian, 2026-11-28): a year in the 2000s
- * drops its century ("2026" reads "26", "2005" reads "05"), and every other year
- * stays whole ("1997", "1926"), so an old tea never reads as a new one. A decade
- * ("1980s", "2000s") and anything that is not a plain year are left as stored.
+ * A year as a narrow column shows it: the last two digits, whatever the century
+ * (Adrian, 2026-11-29: "2026" reads "26", "1990" reads "90", "1963" reads "63"),
+ * and a decade keeps its "s" ("1980s" reads "80s"). Anything that is not a plain
+ * year or decade is left as stored.
  */
 export function shortYear(year: string | number | null | undefined): string {
   const stored = year == null ? '' : String(year).trim();
-  return /^20\d{2}$/.test(stored) ? stored.slice(2) : stored;
+  return /^(1[89]|20)\d{2}s?$/.test(stored) ? stored.slice(2) : stored;
 }
