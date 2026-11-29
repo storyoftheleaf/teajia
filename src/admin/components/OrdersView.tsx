@@ -614,7 +614,7 @@ export const OrdersView = () => {
                             ))}
                           </span>
                         )}
-                        <Button variant="plain" aria-label="Stop linking" onClick={() => setLinkState(null)} className="absolute -top-1 -right-1 text-tea-text-sec hover:text-tea-text">
+                        <Button variant="plain" aria-label="Stop linking" onClick={() => setLinkState(null)} className="tap-target absolute -top-1 -right-1 text-tea-text-sec hover:text-tea-text">
                           <X size={10} />
                         </Button>
                       </span>
