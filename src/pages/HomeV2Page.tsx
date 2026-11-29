@@ -20,7 +20,7 @@ import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
 import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
 import { HomeFind } from './home/HomeFind';
-import { HomeWelcomeBack, useReturningBuyer, type AddToOrder } from './home/HomeWelcomeBack';
+import { HomeYourTeas, useReturningBuyer, type AddToOrder } from './home/HomeWelcomeBack';
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
 
 /**
@@ -196,9 +196,6 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
         <meta name="twitter:description" content={SITE_DESCRIPTION} />
       </Helmet>
 
-      {/* The welcome: one slim strip against the very top edge. */}
-      <HomeWelcomeBack edge={EDGE} onAddToOrder={onAddToCart} />
-
       {/* The opener: the statement beside the photograph of the table, the
           height of the first screen. The frame is the Read pages' own: signed
           in as owner, the editor bar turns editing on, a photograph drops,
@@ -253,6 +250,7 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
       {/* The contents: the four doors, each a row with its picture. */}
       {launchFour && <HomeFourDoors className={`${EDGE} px-6 sm:px-10 mt-2 lg:mt-12`} />}
       {launchFour && <HomeFind className={`${EDGE} px-6 sm:px-10 mt-2`} />}
+      {launchFour && <HomeYourTeas className={`${EDGE} px-6 sm:px-10`} onAddToOrder={onAddToCart} />}
 
       {/* The table: three plates of equal width, in the order the line under
           the headline names them: the magazine, the shelf, tea house design. */}
