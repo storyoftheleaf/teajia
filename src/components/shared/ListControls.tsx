@@ -18,11 +18,13 @@ export const ListControls: React.FC<{
   search?: { value: string; onChange: (value: string) => void; label: string; extra?: React.ReactNode };
   onView: () => void;
   viewChanged?: boolean;
+  /** The view button's name when the list calls it something else (Stock: View options). */
+  viewLabel?: string;
   onAdd?: (trigger: HTMLElement) => void;
   addLabel?: string;
   className?: string;
   testId?: string;
-}> = ({ leading, children, search, onView, viewChanged = false, onAdd, addLabel = 'Add', className = '', testId }) => {
+}> = ({ leading, children, search, onView, viewChanged = false, viewLabel = 'View and sort', onAdd, addLabel = 'Add', className = '', testId }) => {
   const [open, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const shown = !!search && (open || !!search.value);
@@ -57,7 +59,7 @@ export const ListControls: React.FC<{
           </button>
         )}
         <button type="button" onClick={onView} className={`tap-target list-controls-icon ${viewChanged ? 'text-tea-gold' : ''}`}
-          aria-label={viewChanged ? 'View and sort, changed' : 'View and sort'} title="View and sort">
+          aria-label={viewChanged ? `${viewLabel}, changed` : viewLabel} title={viewLabel}>
           <SlidersHorizontal size={18} aria-hidden="true" />
         </button>
         {onAdd && (
