@@ -1,3 +1,7 @@
+## 2026-11-29: Objects are numbered apart from teas
+
+Adrian: "they should get object instead of tea ... if it's not for T, it doesn't belong in the T section." Objects (teaware) in Curate are numbered apart from teas: a vendor's teas read V13T1, V13T2, its objects V13O1, V13O2, each with its own counter. A piece moved between tea and teaware takes the next number on its new side. Objects already numbered as teas took object numbers, oldest first (migration `0167_objects_numbered_apart.sql`). "V13O2" finds an object on the site and for the agent.
+
 ## 2026-11-29: A merged vendor gives its number back
 
 Adrian: "make sure that we are not skipping around numbers." Two duplicate cards were merged (V24 Lao Tong Zhi into V36 Lao Tongzhi Puer; V35 Jingpintang into V17 Lao Zhang, whose four teas are now V17T11 to V17T14). A merged or deleted vendor now gives its V number back so the next new vendor fills the hole (migration `0166_merged_vendor_frees_number.sql`); an archived one keeps it, and an undone merge takes the lowest free number.
