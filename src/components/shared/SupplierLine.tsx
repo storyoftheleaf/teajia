@@ -24,7 +24,24 @@ export const SupplierLine: React.FC<{
   /** Anything after the name, such as an edit button for a supplier with no page. */
   actions?: React.ReactNode;
   className?: string;
-}> = ({ name, code, photo, href, controls, expanded = true, onToggle, meta, actions, className = '' }) => {
+  /** No face (Stock, Adrian 2026-11-29): the name, then the code beside it as
+   *  a small tag, which opens the supplier's page when there is one. */
+  plain?: boolean;
+}> = ({ name, code, photo, href, controls, expanded = true, onToggle, meta, actions, className = '', plain = false }) => {
+  if (plain) {
+    const tag = code ? (href ? <Link to={href} className="tap-target supplier-line-code-link" aria-label={`Open ${name}'s page, ${code}`} title={`Open ${name}'s page`}><span className="supplier-line-code">{code}</span></Link> : <span className="supplier-line-code">{code}</span>) : null;
+    return (
+      <div className={`supplier-line supplier-line-plain ${className}`}>
+        <button type="button" className="supplier-line-name" aria-expanded={expanded} aria-controls={controls} onClick={onToggle}>
+          <span className="supplier-line-text">{name}</span>
+        </button>
+        {tag}
+        <span className="flex-1" />
+        {meta != null && meta !== false && <span className="supplier-line-meta">{meta}</span>}
+        {actions}
+      </div>
+    );
+  }
   const face = <VendorFace name={name} photo={photo} size={40} label={code ?? undefined} />;
   return (
     <div className={`supplier-line ${className}`}>
