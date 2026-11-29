@@ -29136,6 +29136,10 @@ const handlePayLinkPaymentClaim: Handler = async (request, env, params) => {
   const viewer = await optionalAuthenticatedUser(request, env);
   const { link } = await resolvePayAccess(env, contributor, viewer, token);
   if (!link?.invoice_id) return json({ error: 'Not found' }, 404);
+  // The shop that sent it records money it sees arrive from Sales, not here.
+  if (viewer && await sendsInvoice(env, link.account_id, link.invoice_id, viewer.userId, contributor.user_id)) {
+    return json({ error: 'This is your own invoice', code: 'own_invoice' }, 403);
+  }
   const invoice = await loadLedgerInvoice(env, link.invoice_id, link.account_id);
   if (!invoice) return json({ error: 'Not found' }, 404);
   const ledger = await loadInvoiceLedgerTotals(env, [invoice.id]);

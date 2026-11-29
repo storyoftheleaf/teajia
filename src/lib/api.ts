@@ -5178,7 +5178,7 @@ export const api = {
     },
     // "I've paid" on an invoice's pay link: a report the shop then confirms.
     // Needs no account; the link's own token is the permission.
-    reportPaidFromLink: async (slug: string, token: string): Promise<{ claim_id?: string; already?: boolean }> => {
+    reportPaidFromLink: async (slug: string, token: string): Promise<Partial<PaymentClaimResult> & { already?: boolean }> => {
       const res = await fetchWithTimeout(`${API_URL}/api/public/people/${encodeURIComponent(slug)}/pay-access/paid`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

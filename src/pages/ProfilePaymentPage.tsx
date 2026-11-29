@@ -19,6 +19,7 @@ import { accountSlugFromPayUrl, recipientSlugFromPayUrl } from '../components/sh
 import { recallPayOrderToken } from '../components/shared/payOrderHandoff';
 import { useAuth } from '../hooks/useAuth';
 import { PayInvoicePaid } from '../components/profile/PayInvoicePaid';
+import { formatUsd } from '../components/shared/paymentClaimDomain';
 import { api } from '../lib/api';
 
 // /people/:slug/pay. Pay is private, and approval is permanent.
@@ -302,7 +303,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             <div className={associationRows.length > 0 ? 'mt-4' : ''}>{chooser}</div>
             {shareToken && !access.invoice?.yours_to_send && !access.invoice?.settled && visibleCount > 0 && (
               <PayInvoicePaid slug={slug} token={shareToken} seller={firstName(access.contributor.display_name) || access.contributor.display_name}
-                amountLabel={access.invoice?.outstanding_usd ? `$${access.invoice.outstanding_usd.toFixed(2)}` : null} />
+                amountLabel={access.invoice?.outstanding_usd ? formatUsd(access.invoice.outstanding_usd) : null} />
             )}
           </section>
         </div>
