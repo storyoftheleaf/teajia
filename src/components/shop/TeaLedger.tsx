@@ -199,10 +199,14 @@ interface TeaLedgerRowProps {
   mark?: ReactNode;
   /** "You bought 150g": a third line on a tea the person has bought. */
   bought?: string | null;
+  /** The tile's word in place of Save (an invoice line's "Remove"). */
+  tileAction?: string;
+  /** A last line under the identity, for a caller's own words (an invoice line's price). */
+  below?: ReactNode;
 }
 
 /** The shop's tea row, shared verbatim with Library; actions belong to the caller. */
-export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought }: TeaLedgerRowProps) {
+export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, tileAction, below }: TeaLedgerRowProps) {
   const { theme } = useTheme();
   const rowTones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
@@ -243,6 +247,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           onToggle={onToggleSave}
           mark={mark}
           type={item.type}
+          actionLabel={tileAction}
         />
 
         <div className="tea-ledger-identity min-w-0 flex-1">
@@ -288,6 +293,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           {bought && (
             <p className="truncate font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-bought">{bought}</p>
           )}
+          {below}
         </div>
 
         {/* Not every tea carries a description, and without one
