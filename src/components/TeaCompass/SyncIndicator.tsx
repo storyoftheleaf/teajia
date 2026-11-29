@@ -6,7 +6,8 @@ import { ensureCompassEncounterSaved } from '../../lib/teaCompassSync';
 
 /** Capture status and explicit retries belong to this tea. Background failures
  * for other records must never label a saved recording or empty capture as lost. */
-export const SyncIndicator: React.FC<{ entryId?: string }> = ({ entryId }) => {
+/** `beforeSave`, optional: runs first, so the form can keep what is still typed (the redesign's Source). */
+export const SyncIndicator: React.FC<{ entryId?: string; beforeSave?: () => void }> = ({ entryId, beforeSave }) => {
   const activeEntryId = useTeaCompassStore(s => s.activeEntryId);
   const id = entryId ?? activeEntryId;
   const entry = useTeaCompassStore(s => s.entries.find(e => e.id === id) ?? s.pendingEntries.find(e => e.id === id));
@@ -20,6 +21,7 @@ export const SyncIndicator: React.FC<{ entryId?: string }> = ({ entryId }) => {
 
   const handleSave = useCallback(async () => {
     if (!id || busy.current) return;
+    beforeSave?.();
     busy.current = true;
     setAttempt({ id, busy: true, error: '', saved: false });
     try {
@@ -30,7 +32,7 @@ export const SyncIndicator: React.FC<{ entryId?: string }> = ({ entryId }) => {
     } finally {
       busy.current = false;
     }
-  }, [id]);
+  }, [id, beforeSave]);
 
   if (current?.busy) return <span className="inline-flex items-center gap-1.5 text-ui-11 text-tea-text-sec" role="status"><Loader2 size={12} className="animate-spin" />Saving…</span>;
   if (!isPending) return current?.saved

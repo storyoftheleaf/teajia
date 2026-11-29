@@ -1,0 +1,33 @@
+// Curate with all three rooms, Source / Library / Orders: the shop's own
+// TeaCompass, the very screen /admin/compass draws, on the preview's made-up
+// shop. "Today" is it as it is. "New" is the same screen with the redesign's
+// answers switched on (src/components/curate/curateRedesign.tsx); every change
+// sits in the real parts behind that switch, so nothing here is a copy.
+import { TeaCompass, type CompassMode } from '../../../components/TeaCompass';
+import { CurateRedesignProvider, NEW_CURATE } from '../../../components/curate/curateRedesign';
+import { useStepParam } from '../../../hooks/useStepParam';
+import { useAdminBack } from '../../../admin/hooks/useAdminBack';
+import { startPreviewSession } from './previewSession';
+
+startPreviewSession();
+
+const modeFrom = (tab: string): CompassMode => tab === 'library' ? 'library' : tab === 'buying' || tab === 'orders' ? 'buying' : 'sourcing';
+
+export function CurateRooms({ version }: { version: 'today' | 'new' }) {
+  const [tab, setTab] = useStepParam('tab', 'sourcing');
+  const back = useAdminBack('/ux-preview/curate-stock');
+  // The three looks for the pair (pair-look-1/2/3): ?look=2 draws New with the second.
+  const [look] = useStepParam('look', '1');
+  const pairLook = (look === '2' ? 2 : look === '3' ? 3 : 1) as 1 | 2 | 3;
+  const curate = (
+    <div className="flex min-h-0 flex-1 flex-col font-sans" data-testid="curate-rooms" data-curate-version={version}>
+      <TeaCompass
+        initialMode={modeFrom(tab)}
+        // Each room is a step: Back moves between them, as /admin/compass does.
+        onModeChange={mode => setTab(mode === 'sourcing' ? null : mode)}
+        onBack={back}
+      />
+    </div>
+  );
+  return version === 'new' ? <CurateRedesignProvider value={{ ...NEW_CURATE, pairLook }}>{curate}</CurateRedesignProvider> : curate;
+}

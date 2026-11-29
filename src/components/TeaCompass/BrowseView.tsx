@@ -1,5 +1,5 @@
 import { CapturePhotoImage } from '../curate/CapturePhotoImage';
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Search, X, Trash2 } from 'lucide-react';
 import { ListControls } from '../shared/ListControls';
 import { SupplierLine } from '../shared/SupplierLine';
@@ -39,7 +39,12 @@ import type { CurateJourney, CurateVisit } from './types';
 import { useAppStore } from '../../lib/store';
 import { buildEntryPossessionMap } from './libraryPossession';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useAdminBack } from '../../admin/hooks/useAdminBack';
+import { useCurateRedesign } from '../curate/curateRedesign';
+import { pairAnswerOf, pairPatch } from '../curate/DecisionControl';
+import { TastingEndQuestion } from '../curate/TastingEndQuestion';
+import { saveCompassEntry } from '../curate/saveCompassEntry';
 import { useStepParam } from '../../hooks/useStepParam';
 import { LoadFailed } from '../shared/LoadFailed';
 import { vendorFacePhoto } from '../vendors/vendorFaces';
@@ -169,10 +174,37 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
   const showRejected = showStep === 'rejected';
   const browseFilter: BrowseFilter = (['all', 'to_taste', 'selected', 'waiting'] as string[]).includes(showStep) ? showStep as BrowseFilter : 'all';
   const [ownTastingId, setOwnTastingId] = useState<string | null>(null);
-  const activeTastingId = tastingStep ? tastingStep.id : ownTastingId;
+  // The redesign: the tasting is a step in the address (?taste=), so Back
+  // leaves it, and asks to save first when there are changes.
+  const redesign = useCurateRedesign();
+  const location = useLocation();
+  const addressTaste = !!redesign && !tastingStep;
+  const [tasteParam, setTasteParam] = useStepParam('taste');
+  const [heldTaste, setHeldTaste] = useState<string | null>(null);
+  const [tasteCloseAsk, setTasteCloseAsk] = useState(0);
+  const lastTasteParam = React.useRef(tasteParam);
+  useEffect(() => {
+    if (addressTaste && lastTasteParam.current && !tasteParam) { setHeldTaste(lastTasteParam.current); setTasteCloseAsk(n => n + 1); }
+    lastTasteParam.current = tasteParam;
+  }, [addressTaste, tasteParam]);
+  const leaveTasteStep = useAdminBack(`${location.pathname}${(() => { const q = new URLSearchParams(location.search); q.delete('taste'); const t = q.toString(); return t ? `?${t}` : ''; })()}`);
+  // Curate draws the Library twice (phone and desk layouts, one hidden by CSS),
+  // and both read the address: only the one on screen opens the tasting.
+  const workspaceRef = React.useRef<HTMLDivElement>(null);
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    if (!addressTaste) return;
+    const check = () => setOnScreen(workspaceRef.current ? workspaceRef.current.getClientRects().length > 0 : true);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, [addressTaste]);
+  const activeTastingId = tastingStep ? tastingStep.id : addressTaste ? (onScreen ? tasteParam || heldTaste : null) : ownTastingId;
   const setActiveTastingId = useCallback((id: string | null) => {
-    if (tastingStep) tastingStep.onChange(id, id ? 'open' : 'close'); else setOwnTastingId(id);
-  }, [tastingStep]);
+    if (tastingStep) tastingStep.onChange(id, id ? 'open' : 'close');
+    else if (addressTaste) { if (id) { setHeldTaste(null); setTasteParam(id); } else if (tasteParam) leaveTasteStep(); else setHeldTaste(null); }
+    else setOwnTastingId(id);
+  }, [tastingStep, addressTaste, tasteParam, setTasteParam, leaveTasteStep]);
   const [collapsedSuppliers, setCollapsedSuppliers] = useState<Set<string>>(() => new Set());
   const [localPreference, setLocalPreference] = useState(readLibraryPricePreference);
   const pricePreference = displayPreference ?? localPreference;
@@ -456,7 +488,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
       const message = showRejected ? 'No rejected teas match this view.' : browseFilter === 'selected' ? 'Nothing chosen yet.'
         : browseFilter === 'to_taste' ? 'No teas waiting to be tasted.'
         : browseFilter === 'waiting' ? 'Nothing is waiting on you.'
-        : showTransferred ? 'No transferred records match this view.' : 'No active encounters match this view.';
+        : showTransferred ? 'No transferred records match this view.' : redesign ? 'No teas match this view.' : 'No active encounters match this view.';
       return <p className="py-8 text-center text-ui-12 text-tea-text-sec">{message}</p>;
     }
     if (!showRejected && browseFilter === 'waiting') {
@@ -546,7 +578,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
     if (searchResults !== null) result = result.filter((e) => searchResults.has(e.id));
     const f = libraryFilters;
     result = result.filter((e) => {
-      if (!showRejected && f.decision && (f.decision === 'none' ? e.decision != null : e.decision !== f.decision)) return false;
+      if (!showRejected && f.decision && (f.decision === 'none' ? (redesign?.pair ? e.decision === 'selected' || e.decision === 'passed_on' : e.decision != null) : e.decision !== f.decision)) return false;
       if (f.verdict && (e.verdict ?? e.sampleVerdict) !== f.verdict) return false;
       if (f.possession) {
         if (possessionLoading || possessionError) return false;
@@ -608,7 +640,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
   // The teas in view, in the order shown, kept from when the tasting opened so
   // a tea that leaves To taste on save keeps its place in "Tea 2 of 5".
   const tastingRun = React.useRef<string[] | null>(null);
-  if (!sequenceInView || !activeTastingId) tastingRun.current = null;
+  if (!(sequenceInView || redesign) || !activeTastingId) tastingRun.current = null;
   else if (!tastingRun.current?.includes(activeTastingId)) {
     const shown = !showRejected && browseFilter === 'waiting'
       ? (waitingGroups.find(group => group.entries.some(entry => entry.id === activeTastingId))?.entries ?? []).filter(entry => filteredForView.some(item => item.id === entry.id))
@@ -619,7 +651,8 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
   const tastingSequence = run && activeTastingId && run.length > 1 ? {
     index: run.indexOf(activeTastingId),
     count: run.length,
-    onSelect: (index: number) => { const id = run[index]; if (id) { if (tastingStep) tastingStep.onChange(id, 'move'); else setOwnTastingId(id); } },
+    // history: refine (the same tasting step, now on another tea)
+    onSelect: (index: number) => { const id = run[index]; if (id) { if (tastingStep) tastingStep.onChange(id, 'move'); else if (addressTaste) setTasteParam(id, { refine: true }); else setOwnTastingId(id); } },
   } : undefined;
 
   // ─── Empty state ──────────────────────────────────────────────────────────
@@ -671,7 +704,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
   // ─── Render ───────────────────────────────────────────────────────────────
 
   return (
-    <div className="library-workspace space-y-2 animate-[fadeIn_0.3s_ease-out]">
+    <div ref={workspaceRef} className="library-workspace space-y-2 animate-[fadeIn_0.3s_ease-out]">
       {import.meta.env.DEV && import.meta.env.VITE_LIBRARY_LOCAL_PREVIEW === '1' && <p role="status" className="text-ui-12 text-tea-gold">Local test copy · Changes stay here</p>}
       {/* Search, hidden when parent provides externalSearchQuery */}
       {externalSearchQuery === undefined && (
@@ -864,8 +897,8 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
             <LibraryCurrencyPicker row preference={pricePreference} onChange={onDisplayPreferenceChange ?? setLocalPreference} />
             <SheetRow label="More filters" value={activeLibraryFilterCount(libraryFilters) ? `${activeLibraryFilterCount(libraryFilters)} on` : undefined}
               onSelect={() => { setSortSheetOpen(false); setFilterSheetOpen(true); }} />
-            {reviewEntries.length >= 2 && <SheetRow label={`Review ${reviewEntries.length} tasted teas`} onSelect={() => { setSortSheetOpen(false); setReviewOpen(true); }} />}
-            <SheetRow label="Sample batches" onSelect={() => { setSortSheetOpen(false); navigate('/admin/compass?tab=library&sampleOrder=manage'); }} />
+            {reviewEntries.length >= 2 && !redesign?.sortIntoWaiting && <SheetRow label={`Review ${reviewEntries.length} tasted teas`} onSelect={() => { setSortSheetOpen(false); setReviewOpen(true); }} />}
+            {!redesign?.oneDoor && <SheetRow label="Sample batches" onSelect={() => { setSortSheetOpen(false); navigate('/admin/compass?tab=library&sampleOrder=manage'); }} />}
           </div>
         </div>
       </BottomSheet>
@@ -889,6 +922,16 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
         onClose={() => setActiveTastingId(null)}
         sequence={tastingSequence}
         onAfterSave={(data, verdict, _wouldBuy, record) => saveCurateTasting(activeTasting.id, data, verdict, { record })}
+        closeRequest={addressTaste ? tasteCloseAsk : undefined}
+        endQuestion={redesign?.pair ? ({ wantToPurchase }) => {
+          // One tap answers, then back to where he came from or on to the next tea.
+          const leave = () => {
+            const next = tastingSequence && tastingSequence.index < tastingSequence.count - 1 ? tastingSequence.index + 1 : -1;
+            if (next >= 0) tastingSequence!.onSelect(next); else setActiveTastingId(null);
+          };
+          return <TastingEndQuestion look={redesign.pairLook} wantToPurchase={wantToPurchase} current={pairAnswerOf(activeTasting)} onNotYet={leave}
+            onAnswer={async answer => { await saveCompassEntry(activeTasting.id, pairPatch(useTeaCompassStore.getState().getEntry(activeTasting.id) ?? activeTasting, answer)); leave(); }} />;
+        } : undefined}
       />}
       {/* Batch tasting review, full-screen triage of untriaged tastings */}
       {reviewOpen && (

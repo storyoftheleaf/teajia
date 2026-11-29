@@ -186,6 +186,20 @@ Never write `/signin?returnTo=...` by hand.
 | Where Curate photos are copied: connect, reconnect, open the folder, copy now (shown in Settings; Waiting shows only a broken link) | `DriveLine`, `DRIVE_KEY`; Waiting's row `WaitingDrive` with `useDriveBroken()` | `src/components/curate/DriveLine.tsx`, `src/components/curate/WaitingFromOthers.tsx` |
 | A Stock tea with no Library card, as a Waiting row (Open in Stock) | `StockOnlyWaitingRow`; the rule is `stockOnlyTea()` in `shared/needsYou/needsYou.ts` | `src/components/curate/StockOnlyWaitingRow.tsx` |
 
+### The Curate redesign (behind one switch)
+
+Off, with no provider, is today's Curate exactly. The UX preview's "New" turns it on. One flag per question in `todo/ux-upgrade/curate-redesign.md`.
+
+| Need | Use | Lives in |
+|---|---|---|
+| The redesign's answers, one flag per question; `null` is today's Curate. The slider's weights are the ones the ruler sheet offered for the form | `CurateRedesignProvider`, `useCurateRedesign()`, `NEW_CURATE`, `quoteWeightsFor()` | `src/components/curate/curateRedesign.tsx` |
+| One Reject and Want pair on a tea: one tap; the line under it says Rejected or Wanted, with Undo and "Add a reason"; looks 1 to 3. `pairAnswerOf()` and `pairPatch()` turn it to and from the card's decision | `DecisionPair`, `PAIR_WORDS`, `pairAnswerOf()`, `pairPatch()`, `rejectReasonNotes()` | `src/components/curate/DecisionControl.tsx` |
+| The "Reject tea" sheet with its optional reason, used by the card, the capture card, Waiting and the tea panel | `RejectReasonSheet` | `src/components/curate/RejectReasonSheet.tsx` |
+| A sample's two ways in: "Ask for one" (onto the Sample list, with its gram chips) or "It is here" (received, weighing optional) | `SampleChoice` | `src/components/curate/SampleChoice.tsx` |
+| The tasting's one added row after Save: "Do you want it?" (Want to purchase lights Want). Passed to `TastingSession` as `endQuestion` | `TastingEndQuestion` | `src/components/curate/TastingEndQuestion.tsx` |
+
+New optional props on shared parts, all off by default: `GramSlider` `tapMarks` (evenly spaced marks you tap), `PricingRow` `weights` (the marks; the ruler and its sheet go), `TastingSession` `endQuestion` and `closeRequest`, `NoteThread` `keepDraftRef` (Save keeps what is typed), `PhotoCapture` `iconButton`, `SyncIndicator` and `CaptureContextChips` `beforeSave`, `CaptureFlowLayout` `panel` and `save`, and `SampleSetCreator` `onOpenBatch` and `onBackToList` (the Samples sheet keeps the open batch in the address, `?samples=1&batch=<id>`).
+
 ## Server side
 
 | Need | Use | Lives in |

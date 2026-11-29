@@ -26,6 +26,9 @@ import { entryHasBeenTasted, entryIsRejected, restoreRejectedPatch } from './typ
 import { DEFAULT_LIBRARY_PRICE, type LibraryPricePreference } from './libraryPriceDisplay';
 import type { RateRow } from '../../lib/currency';
 import { type LibraryPurchaseState } from '../../lib/libraryPurchaseState';
+import { useCurateRedesign } from '../curate/curateRedesign';
+import { DecisionPair, pairAnswerOf, pairPatch, rejectReasonNotes } from '../curate/DecisionControl';
+import { RejectReasonSheet } from '../curate/RejectReasonSheet';
 
 export interface BrowseCardProps {
   entry: TeaCompassEntry;
@@ -75,6 +78,8 @@ export function getDateGroup(dateStr: string): string {
 
 export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, readOnly = false, tastingRecorded, onOpenTasting, onEdit, onSelect, onOpenDetail, isSelected, onAcquire, pricePreference = DEFAULT_LIBRARY_PRICE, rates, purchaseState, purchaseStatusUnknown, sampleBatch, onOpenSampleBatch, shortCode }) => {
   const { showToast } = useToast();
+  const redesign = useCurateRedesign();
+  const pairOn = !!redesign?.pair && !readOnly;
   const [typeOpen, setTypeOpen] = useState(false);
   const [typeBusy, setTypeBusy] = useState(false);
   const [typeError, setTypeError] = useState('');
@@ -84,7 +89,6 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   const [viewerOpen, setViewerOpen] = useState(false);
   const [tastingOpen, setTastingOpen] = useState(false);
   const [rejectOpen, setRejectOpen] = useState(false);
-  const [rejectReason, setRejectReason] = useState('');
   const [actionError, setActionError] = useState('');
   const [actionBusy, setActionBusy] = useState(false);
   const validPhotos = (entry.photos || []).filter(Boolean);
@@ -174,7 +178,19 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
             {entry.category === 'teaware' ? '1 piece' : <LibraryQuoteWeight title={title} weight={entry.pricePerUnitGrams} packWeight={entry.packSizeGrams} form={entry.form} readOnly={readOnly} onSave={(value, form) => savePatch({ ...libraryInlinePatch(entry, 'pricePerUnitGrams', value), ...(form ? { form } : {}) })} />}
           </TeaCardMetric>
         </>}
-        actions={<>
+        actions={pairOn ? <>
+          {/* The pair at the left, "Add information" at the right; Sample requested or ready stays in the quiet line. */}
+          <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry)} note={entry.sampleState === 'requested' || entry.sampleState === 'received' ? sampleStatus : null} disabled={actionBusy}
+            label={`Want or reject ${title}`} testId="library-card-pair"
+            onAddReason={() => setRejectOpen(true)}
+            onChange={next => {
+              // Already ordered: the order's own details say what to change, as Choose did.
+              if (acquired && next !== 'want') { openOrder(); return; }
+              if (next === 'reject' && !redesign!.rejectAtOnce) { setRejectOpen(true); return; }
+              return savePatch(pairPatch(useTeaCompassStore.getState().getEntry(entry.id) || entry, next));
+            }} />
+          <button type="button" className="tap-target library-add-information text-ui-12 text-tea-text-sec" aria-label={`Add information for ${title}`} title={description || undefined} onClick={openDetail}>Add information</button>
+        </> : <>
           {readOnly || rejected ? <span className="library-ribbon-sample text-ui-11 text-tea-text-sec" title={sampleStatus || undefined}>
             {rejected ? 'Rejected' : chosen ? 'Chosen' : sampleStatus || 'Considering'}
           </span> : <button type="button" className={`tap-target library-choose library-ribbon-sample inline-flex items-center gap-1.5 text-ui-12 transition-colors ${chosen ? 'text-tea-text font-semibold' : 'text-tea-text-sec'}`} disabled={actionBusy} aria-pressed={chosen} aria-busy={actionBusy}
@@ -218,16 +234,14 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
       {readOnly && <BottomSheet open={photosOpen} onOpenChange={setPhotosOpen} title="Tea photos" description={title}>
         <p className="text-ui-12 text-tea-text-sec">Open the tea details to view source material.</p>
       </BottomSheet>}
-      {!readOnly && <BottomSheet open={rejectOpen} onOpenChange={setRejectOpen} title="Reject tea" description="Keep this tea in Rejected, where you can find and restore it.">
-        <label className="block text-ui-13 text-tea-text">Reason (optional)
-          <textarea className="w-full rounded border border-tea-border bg-tea-surface text-tea-text p-3" rows={3} value={rejectReason} onChange={event => setRejectReason(event.target.value)} />
-        </label>
-        {actionError && <p role="alert" className="text-ui-12 text-tea-text-sec">{actionError}</p>}
-        <button type="button" className="tap-target library-tea-primary text-ui-13" disabled={actionBusy} onClick={() => {
+      {!readOnly && <RejectReasonSheet open={rejectOpen} onOpenChange={setRejectOpen} busy={actionBusy} error={actionError}
+        submitLabel={pairOn ? 'Save reason' : 'Reject'}
+        onSubmit={reason => {
           const notes = useTeaCompassStore.getState().getEntry(entry.id)?.notes || '';
-          void runAction({ decision: 'passed_on', ...(rejectReason.trim() ? { notes: `${notes}${notes ? '\n\n' : ''}Rejected (${new Date().toISOString().slice(0, 10)}): ${rejectReason.trim()}` } : {}) }, 'Moved to Rejected', true);
-        }}>{actionBusy ? 'Saving…' : 'Reject'}</button>
-      </BottomSheet>}
+          // With the pair the tea is already rejected: the sheet only keeps the reason.
+          if (pairOn) { if (reason.trim()) void runAction({ notes: rejectReasonNotes(notes, reason) }, 'Reason kept in the notes'); else setRejectOpen(false); return; }
+          void runAction({ decision: 'passed_on', ...(reason.trim() ? { notes: rejectReasonNotes(notes, reason) } : {}) }, 'Moved to Rejected', true);
+        }} />}
       {/* ── Tasting session ── */}
       <AnimatePresence>
         {tastingOpen && !readOnly && (

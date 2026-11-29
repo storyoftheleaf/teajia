@@ -8,6 +8,10 @@ import { sharedStockRecordHref } from '../../lib/sharedTeaRecord';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 import { plainFailure } from './plainFailure';
 import { saveCompassEntry } from './saveCompassEntry';
+import { useCurateRedesign } from './curateRedesign';
+import { DecisionPair, rejectReasonNotes } from './DecisionControl';
+import { RejectReasonSheet } from './RejectReasonSheet';
+import { useTeaCompassStore } from '../../lib/teaCompassStore';
 
 /** What a Waiting row knows besides the tea itself. */
 export interface WaitingRowContext {
@@ -64,6 +68,9 @@ export function WaitingRow({ entry, shown, now, context, handlers, fact, action:
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<{ text: string; retry: () => void } | null>(null);
   const [undo, setUndo] = useState<Partial<TeaCompassEntry> | null>(null);
+  const redesign = useCurateRedesign();
+  const [reasonOpen, setReasonOpen] = useState(false);
+  const [lastWasReject, setLastWasReject] = useState(false);
   const name = entry.givenName?.trim() || entry.name?.trim() || 'Unnamed tea';
   const moved = now !== shown;
   const rejected = entry.decision === 'passed_on' || entry.status === 'pass';
@@ -71,7 +78,7 @@ export function WaitingRow({ entry, shown, now, context, handlers, fact, action:
   const save = (patch: Partial<TeaCompassEntry>, restore: Partial<TeaCompassEntry> | null, what: string) => {
     const run = async () => {
       setBusy(true); setFailure(null);
-      try { await saveCompassEntry(entry.id, patch); setUndo(restore); }
+      try { await saveCompassEntry(entry.id, patch); setUndo(restore); setLastWasReject(patch.decision === 'passed_on'); }
       catch (error) { setFailure({ text: plainFailure(error, what), retry: () => void run() }); }
       finally { setBusy(false); }
     };
@@ -83,8 +90,22 @@ export function WaitingRow({ entry, shown, now, context, handlers, fact, action:
   let action: ReactNode = null;
   if (givenAction !== undefined && !undo) action = givenAction;
   else if (undo) {
-    action = <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={busy}
-      onClick={() => save(undo, null, 'Undo')}>Undo</Button>;
+    action = <span className="flex flex-wrap items-center justify-end gap-2">
+      {redesign?.pair && lastWasReject && <Button variant="quiet" size="sm" type="button" className="tap-target" onClick={() => setReasonOpen(true)}>Add a reason</Button>}
+      <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={busy}
+        onClick={() => save(undo, null, 'Undo')}>Undo</Button>
+    </span>;
+  } else if (!rejected && now && redesign?.pair && (step === 'taste' || step === 'decide')) {
+    // The redesign: Reject and Want on a sample not yet tasted too, in the shared pair.
+    const pair = <DecisionPair look={redesign.pairLook} value={null} quiet={false} disabled={busy} label={`Want or reject ${name}`} testId="waiting-row-pair"
+      onChange={next => {
+        if (next === 'reject') save({ decision: 'passed_on' }, { decision: entry.decision ?? 'considering', status: entry.status }, 'Reject');
+        if (next === 'want') save({ decision: 'selected' }, { decision: entry.decision ?? 'considering' }, 'Want');
+      }} />;
+    action = <span className="flex flex-wrap items-center justify-end gap-2">
+      {step === 'taste' && <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => handlers.onTaste(entry.id)}>Taste</Button>}
+      {pair}
+    </span>;
   } else if (!rejected && now) {
     if (step === 'arrival' && handlers.onReview) action = <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => handlers.onReview!(entry.id)}>Review</Button>;
     if (step === 'taste') action = <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => handlers.onTaste(entry.id)}>Taste</Button>;
@@ -106,7 +127,17 @@ export function WaitingRow({ entry, shown, now, context, handlers, fact, action:
     : [context.supplier, context.shortCode, fact ?? waitingFact(shown, entry, context)].filter(Boolean).join(' · ');
   const photo = (entry.photos ?? []).find(Boolean);
 
+  const reasonSheet = redesign?.pair && <RejectReasonSheet open={reasonOpen} onOpenChange={setReasonOpen} submitLabel="Save reason"
+    onSubmit={reason => {
+      setReasonOpen(false);
+      if (!reason.trim()) return;
+      const notes = useTeaCompassStore.getState().getEntry(entry.id)?.notes ?? entry.notes;
+      void saveCompassEntry(entry.id, { notes: rejectReasonNotes(notes, reason) }).catch(error => setFailure({ text: plainFailure(error, 'Add a reason'), retry: () => setReasonOpen(true) }));
+    }} />;
+
   return (
+    <>
+    {reasonSheet}
     <TeaCard teaType={entry.type} testId="library-waiting-row" className="library-waiting-row"
       title={<span className="flex min-w-0 flex-1 items-center gap-3">
         <CardImage src={photo} alt="" teaType={entry.type} className="library-waiting-photo shrink-0 rounded" onClick={() => handlers.onOpen(entry)} />
@@ -118,5 +149,6 @@ export function WaitingRow({ entry, shown, now, context, handlers, fact, action:
       actions={failure
         ? <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={failure.retry}>Try again</Button>
         : action} />
+    </>
   );
 }

@@ -44,6 +44,7 @@ import { LibraryImportsSection, nextLibraryImportFocusId, type LibraryImportFocu
 import { SampleOrderAction } from './SampleOrderAction';
 import { CaptureActionFooter } from './CaptureActionFooter';
 import { useModeInAddress } from '../../hooks/useModeInAddress';
+import { useCurateRedesign } from '../curate/curateRedesign';
 
 export type CompassMode = 'sourcing' | 'library' | 'buying';
 
@@ -101,6 +102,7 @@ const CompassRightEmptyState: React.FC<{
 
 export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, initialEntryId, initialDevelopmentProduct, initialCaptureOption, initialBringIn, initialSampleOrder, initialSampleSetId, onSampleOrderRouteClose, onModeChange }) => {
   useReconcileReceivedSampleDrafts();
+  const redesign = useCurateRedesign();
   const [libraryDisplayPreference, setLibraryDisplayPreference] = useState(readLibraryPricePreference);
   const activeEntryId = useTeaCompassStore((s) => s.activeEntryId);
   const setActiveEntry = useTeaCompassStore((s) => s.setActiveEntry);
@@ -851,7 +853,8 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
 
         </div>
 
-        {mode === 'buying' && (
+        {/* The redesign's question 8: the Source tab beside it is the one door. */}
+        {mode === 'buying' && !redesign?.oneDoor && (
           <div className="flex min-h-tap items-center justify-end border-b border-tea-border px-2 sm:hidden">
             <button
               type="button"

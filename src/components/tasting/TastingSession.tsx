@@ -131,6 +131,17 @@ interface TastingSessionProps {
    * it passes its scope here. With none, the session is exactly as before.
    */
   className?: string;
+  /**
+   * Optional: one row under the top bar once the tasting is saved, where
+   * "Saved" shows (Curate's "Do you want it?"). Nothing shows during the
+   * tasting. `wantToPurchase` is the impression's "Want to purchase this".
+   */
+  endQuestion?: (context: { wantToPurchase: boolean }) => React.ReactNode;
+  /**
+   * Optional: each new number asks the session to close, as its X does, so
+   * a browser Back that left the tasting still asks to save changes.
+   */
+  closeRequest?: number;
 }
 
 const TeaLeafRating: React.FC<{ rating: number }> = ({ rating }) => (
@@ -188,7 +199,7 @@ function tastingFingerprint(value: unknown): string {
 
 export const TastingSession: React.FC<TastingSessionProps> = ({
   item, onClose, onSave, onAfterSave, adminMode = false, initialData, showVerdict = false, onOrderTea, onCreatePO, onWriteDescription, writeDraftReview = false,
-  detailsPanel, startOnDetails = false, startOnWheel = false, sequence, className, privatePhotographs, previewOnly = false,
+  detailsPanel, startOnDetails = false, startOnWheel = false, sequence, className, privatePhotographs, previewOnly = false, endQuestion, closeRequest,
 }) => {
   const { updateTasting, upsertTastingByProductId, activeAccountId, activeUserId, activeAccount, tastingJournal, favoriteTeas, toggleFavoriteTea } = useAppStore();
   const { addNote } = useNotesStore();
@@ -393,6 +404,12 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
   }, [isDirty, saveState]);
 
   const handleCloseRequest = useCallback(() => requestExit(onClose), [requestExit, onClose]);
+  const lastCloseRequest = useRef(closeRequest);
+  useEffect(() => {
+    if (closeRequest === lastCloseRequest.current) return;
+    lastCloseRequest.current = closeRequest;
+    handleCloseRequest();
+  }, [closeRequest, handleCloseRequest]);
   const cancelExit = useCallback(() => {
     pendingExit.current = null;
     setClosePrompt(false);
@@ -627,6 +644,7 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
           <button type="button" className="tap-target" onClick={() => setPhase(phase === 'details' ? 'tasting' : 'details')}>{phase === 'details' ? 'Tasting' : 'Tea details'}</button>
         </div>}
       </div>
+      {endQuestion && saveState === 'saved' && <div className="tasting-end-question mx-auto w-full max-w-xl px-4" data-testid="tasting-end-question">{endQuestion({ wantToPurchase: !!wouldBuy })}</div>}
       {sequence && sequence.count > 1 && (
         <div className="mx-auto w-full max-w-xl px-4">
           <TastingSequenceNav

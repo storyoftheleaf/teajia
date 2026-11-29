@@ -22,7 +22,9 @@ import { useTypedParam } from './useTypedParam';
 
 // Put the made-up cards in the shop's own Curate store once, as the page
 // loads, and only when the store is on the preview's in-memory storage.
-if (previewKeepsStorage()) useTeaCompassStore.setState({ entries: seedEntries(), hydrationStatus: 'ready', browseLayout: 'list', browseSort: 'recent', libraryFilters: {} });
+// Today and New sign a made-up shop in and read its cards (previewSession.ts).
+const roomsVersion = typeof window !== 'undefined' && /^(today|new)$/.test(new URLSearchParams(window.location.search).get('v') ?? '');
+if (previewKeepsStorage() && !roomsVersion) useTeaCompassStore.setState({ entries: seedEntries(), hydrationStatus: 'ready', browseLayout: 'list', browseSort: 'recent', libraryFilters: {} });
 
 const RUNNING_LOW = { title: 'Running low', isLow };
 

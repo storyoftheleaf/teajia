@@ -8042,3 +8042,38 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .tea-record-choose > button:hover { background: var(--tea-accent-sub); color: var(--tea-text); }
 .tea-record-choose > button[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-text); box-shadow: inset 0 -2px var(--tea-gold); }
 .list-controls-search-input:focus, .list-controls-search-input:focus-visible { outline: none; box-shadow: none; }
+
+/* The Reject and Want pair (curate/DecisionControl.tsx, DecisionPair). Three
+   looks for Adrian's pick; every one keeps Reject left and Want right, one tap,
+   and the quiet line under it. */
+.decision-pair-wrap { display: inline-flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.decision-pair-wrap.w-full { display: flex; }
+.decision-pair { display: inline-flex; min-width: 0; align-items: stretch; }
+.decision-pair-full { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+.decision-pair-word { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: var(--tap-min); min-width: 0; padding-inline: var(--space-3); color: var(--tea-text-sec); font-size: var(--fs-ui-13); white-space: nowrap; transition: color 120ms ease-out, background-color 120ms ease-out; }
+.decision-pair-word:hover { color: var(--tea-text); }
+.decision-pair-word:disabled { opacity: 0.6; }
+/* Look 1: one thin frame, a hairline between, the lit word lifted with the gold underline of today's "Chosen". */
+.decision-pair[data-look='1'] { border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-control); overflow: hidden; }
+.decision-pair[data-look='1'] > .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-keyline); }
+.decision-pair[data-look='1'] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-elevated); color: var(--tea-text); box-shadow: inset 0 -2px var(--tea-gold); }
+/* Look 2: two outlined buttons apart, the lit one filled. */
+.decision-pair[data-look='2'] { gap: var(--space-2); }
+.decision-pair[data-look='2'] > .decision-pair-word { border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
+.decision-pair[data-look='2'] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); border-color: var(--tea-gold); color: var(--tea-gold); }
+/* Look 3: two words on the card, no frame, the lit one gold with a check. */
+.decision-pair[data-look='3'] { gap: var(--space-1); }
+.decision-pair[data-look='3'] > .decision-pair-word[aria-pressed='true'] { color: var(--tea-gold); font-weight: 600; }
+.decision-pair-line { margin: 0; line-height: 1.4; }
+.decision-pair-link { color: var(--tea-text); text-decoration: underline; text-underline-offset: 3px; }
+/* The slider's marks as words you tap (the redesign's question 6). */
+.gram-slider-num.gram-slider-mark { pointer-events: auto; top: -15px; min-width: 0; min-height: var(--tap-min); justify-content: center; padding-inline: 6px; line-height: 1; }
+/* The pair on a Library card takes the two cells Choose and Reject had. */
+.library-tea-card .library-tea-actions > .decision-pair-wrap { grid-column: span 2; padding-inline: 3px; }
+/* The redesign's Source: camera, note box and mic on one row. */
+[data-form-layout='flow'] .curate-panel-note-row { display: flex; flex-direction: row; align-items: center; gap: var(--space-2); }
+/* The redesign's one-page tea panel: the jump row stays at the top while scrolling. */
+.tea-panel-jump { position: sticky; top: 0; z-index: 2; background: var(--tea-bg); margin-inline: calc(var(--space-2) * -1); padding-inline: var(--space-2); }
+.tea-panel-section { padding-block: var(--space-4); border-bottom: var(--border-w) solid var(--tea-border); scroll-margin-top: var(--tap-min); }
+.tea-panel-section:last-child { border-bottom: 0; }
+.tea-panel-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }

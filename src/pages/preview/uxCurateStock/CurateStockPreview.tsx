@@ -1,4 +1,7 @@
-// UX preview of Curate and Stock: /ux-preview/curate-stock?v=now|1|2|3.
+// UX preview of Curate and Stock: /ux-preview/curate-stock?v=now|1|2|3|today|new.
+// "Today" and "New" are Curate with all three rooms (CurateRooms.tsx): today's
+// screen, and the same screen with the redesign's answers on
+// (todo/ux-upgrade/curate-redesign.md).
 // Each version is the shop's own screen on made-up data, with only Fable's
 // addition on top (todo/ux-upgrade/curate-and-stock-fable.md). Every API call
 // is answered in the page (installStub.ts) and nothing is sent. Lives on the
@@ -9,6 +12,7 @@ import { Button } from '../../../components/shared/Button';
 import { useStepParam } from '../../../hooks/useStepParam';
 import { CurateScreen } from './CurateScreen';
 import { StockScreen } from './StockScreen';
+import { CurateRooms } from './CurateRooms';
 
 installPreviewStub();
 
@@ -18,11 +22,13 @@ const VERSIONS = [
   { id: '1', label: '1', line: 'Count with a sum or a place' },
   { id: '2', label: '2', line: 'Count mode on the phone' },
   { id: '3', label: '3', line: 'Stay with one supplier' },
+  { id: 'today', label: 'Today', line: 'Curate today: Source, Library, Orders' },
+  { id: 'new', label: 'New', line: 'New Curate: one panel, Reject and Want on every tea' },
 ] as const;
 
 const SCREENS = [{ id: 'curate', label: 'Curate' }, { id: 'stock', label: 'Stock' }] as const;
 
-const switchClass = (on: boolean) => `tap-target min-w-[3rem] px-3 text-ui-14 ${on ? 'text-tea-gold font-semibold' : 'text-tea-text-sec hover:text-tea-text'}`;
+const switchClass = (on: boolean) => `tap-target min-w-[2.75rem] px-2 text-ui-14 ${on ? 'text-tea-gold font-semibold' : 'text-tea-text-sec hover:text-tea-text'}`;
 
 export default function CurateStockPreview() {
   // Reached from another page of the site: start the page again so the
@@ -41,7 +47,7 @@ function Preview() {
   return (
     <div className="mx-auto flex h-dvh w-full min-w-0 max-w-xl flex-col overflow-hidden bg-tea-bg text-tea-text" data-testid="ux-preview" data-version={current.id}>
       <div className="sticky top-0 z-sticky shrink-0 border-b border-tea-border bg-tea-bg px-3">
-        <div role="group" aria-label="Version" className="flex items-center justify-center gap-1">
+        <div role="group" aria-label="Version" className="flex flex-wrap items-center justify-center gap-1">
           {VERSIONS.map(x => (
             <Button
               key={x.id}
@@ -70,6 +76,7 @@ function Preview() {
       {current.id === '1' && <StockScreen version="1" />}
       {current.id === '2' && <StockScreen version="2" />}
       {current.id === '3' && <CurateScreen version="3" />}
+      {(current.id === 'today' || current.id === 'new') && <CurateRooms key={current.id} version={current.id} />}
     </div>
   );
 
