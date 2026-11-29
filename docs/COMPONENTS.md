@@ -66,7 +66,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | Teaware's card | `TeawareAlcoveCard`, `TeawareGlyph` | `src/components/shop/` |
 | A tea's writing (types, places, producers) | the Wisdom Base, never text written on the page | `docs/TEA_WISDOM_BASE.md` |
 | A tea on a list or order | `TeaCard`, `TeaCardTitle`, `TeaCardMetric`, `TeaCardControlRow` | `src/components/tea/TeaCard.tsx` |
-| Tea identity at the top of a detail panel | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
+| Tea identity at the top of a detail panel (`plain`: no card frame, name in the tea name face, one metadata line) | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
 
 A page that needs a tea's description opens the shop's own page through
 `LinkTeaPage` (or the card through `AlcoveModal`) and adds only its extra
@@ -169,7 +169,7 @@ Never write `/signin?returnTo=...` by hand.
 |---|---|---|
 | What waits on the owner across the Library, each tea once under its next step (one rule for the site and the worker) | `needsYou()`, `teaPath()`, group titles and order in `kinds.ts` | `shared/needsYou/` |
 | The Library's Waiting groups from the phone's teas, Stock and arrivals | `libraryWaiting()` | `src/components/curate/libraryWaiting.ts` |
-| One tea's path as a line of steps | `TeaPathLine` | `src/components/curate/TeaPathLine.tsx` |
+| One tea's path as a line of steps (`lead`: one quiet row, the next step opening the path, `children` beside the gold action) | `TeaPathLine` | `src/components/curate/TeaPathLine.tsx` |
 | The same path line on the Stock panel, for a Stock tea with a Library card | `StockPathLine` | `src/components/curate/StockPathLine.tsx` |
 | One tea's path worked out one way for the Library page and the Stock panel (same inputs to `teaPath()`) | `useTeaPath()` | `src/components/curate/useTeaPath.ts` |
 | What came, line by line, each approved or rejected on its own; the one arrival sheet for every door (`?arrival=tea:<id>` or `order:<id>`) | `ArrivalReview`, `useArrivalStep()` | `src/components/curate/ArrivalReview.tsx` |

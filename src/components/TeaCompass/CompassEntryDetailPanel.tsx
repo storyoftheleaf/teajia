@@ -1,6 +1,5 @@
 import { TeaCup } from '../TeaCupIcon';
 import { TeaPanelSummary } from '../tea/TeaPanelSummary';
-import { getThemeColor } from '../../admin/themeUtils';
 import { useCustomers, useProducts } from '../../admin/hooks/useAdminData';
 import { teaShortCode } from '../../lib/shortCodes';
 import { sharedStockRecordId, sharedStockRecordHref } from '../../lib/sharedTeaRecord';
@@ -138,7 +137,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const pathActions: TeaPathActions = {
     arrival: { label: 'Review arrival', run: () => arrival.open({ kind: 'tea', entryId: entry.id }) },
     taste: { label: 'Taste', run: () => setTastingOpen(true) },
-    decide: { label: '', hint: 'Choose or Reject, below' },
+    decide: { label: '' },
     stock: { label: '', hint: 'Add to Stock, below' },
     amount: stockProductId ? { label: '', hint: 'Fill it in below' } : undefined,
     cost: stockProductId ? { label: '', hint: 'Fill it in below' } : undefined,
@@ -191,50 +190,49 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const saveField = (field: LibraryInlineField) => (value: string) => savePatch(libraryInlinePatch(entry, field, value));
   const chosenName = (entry.givenName ?? entry.shopName)?.trim();
   const hasChosenName = !!chosenName && chosenName !== entry.name.trim();
-  const editChosenName = <LibraryGivenName entry={entry} emptyLabel="Add name" className={hasChosenName ? 'text-ui-17 font-medium text-tea-text' : undefined} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />;
+  const editChosenName = <LibraryGivenName entry={entry} emptyLabel="Add name" className={hasChosenName ? 'text-ui-17 font-medium text-tea-text' : 'text-tea-gold-lt'} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />;
   const editSourceName = <LibraryInlineValue multiline value={identity.name} display={identity.name || 'Name this tea'} label="Tea name" onSave={saveField('name')} />;
   return <div className="tea-record-panel flex h-full min-w-0 flex-col" data-testid="library-entry-detail">
-    {!embedded && <header className="shrink-0 flex min-h-14 items-center gap-2 border-b border-tea-border px-3 py-1" data-testid="tea-record-header">
+    {!embedded && <header className="shrink-0 flex min-h-tap items-center gap-2 border-b border-tea-border px-2" data-testid="tea-record-header">
       <button type="button" onClick={onClose} aria-label="Close detail panel" className="tap-target min-h-tap min-w-tap flex items-center justify-center text-tea-text-sec"><X size={18} /></button>
       <h2 className={`${T.h3} min-w-0 flex-1 truncate text-tea-text`}>Tea record</h2>
-      <span role="status" className="shrink-0 text-ui-11 text-tea-text-dim">{syncError ? 'Saved locally' : entry.synced ? 'Saved' : 'Saving…'}</span>
+      <span role="status" className="shrink-0 text-ui-11 text-tea-text-sec">{syncError ? 'Saved locally' : entry.synced ? 'Saved' : 'Saving…'}</span>
     </header>}
-    <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-nav-gap" data-testid="tea-record-scroll">
-      <div className="py-3">
-        <TeaPanelSummary
-          accent={getThemeColor(entry.type || '')}
+    <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-nav-gap" data-testid="tea-record-scroll">
+      <div className="pt-3">
+        <TeaPanelSummary plain
           title={hasChosenName ? editChosenName : editSourceName}
-          subtitle={hasChosenName ? editSourceName : undefined}
+          subtitle={hasChosenName ? editSourceName : editChosenName}
           metadata={<>
             {/* The supplier's name opens their shared record (no pencil). */}
             {linkedSupplier.name || entry.vendorName
               ? <LibrarySupplierActions asName supplierId={linkedSupplier.id ?? entry.vendorId} supplierName={linkedSupplier.name || entry.vendorName || 'Supplier'} onRenamed={() => { if (accountScopeId) void hydrateCompassEntries(accountScopeId); }} />
               : <span>Supplier not recorded</span>}
-            {entry.type && <span>· {entry.type}</span>}
-            <LibraryInlineValue value={identity.year} display={identity.year ? `· ${identity.year}` : 'Add year'} label="Year" onSave={saveField('year')} />
-            {shortCode && <span className="text-tea-text-dim tabular-nums" data-testid="library-card-code">· {shortCode}</span>}
-            {!hasChosenName && editChosenName}
+            {entry.type && <span>{entry.type}</span>}
+            <LibraryInlineValue value={identity.year} display={identity.year || 'Add year'} label="Year" onSave={saveField('year')} />
+            {shortCode && <span className="tabular-nums" data-testid="library-card-code">{shortCode}</span>}
           </>}
         />
       </div>
       {/* The next step is the record's one primary button; the whole path
           folds beneath it (Adrian, 2026-11-29). */}
-      {!previewEntry && !purchases.isLoading && <TeaPathLine lead path={path} actions={pathActions} />}
-      {/* The same two words as the Library card. Neither pressed is considering. */}
-      <div className="tea-record-choose" role="group" aria-label="Decision">
+      {/* One row: the next step, Choose and Reject (the Library card's words;
+          neither pressed is considering), then the one compact gold action. */}
+      {(() => { const decision = <div className="tea-record-choose" role="group" aria-label="Decision">
         <button type="button" aria-pressed={entry.decision === 'selected'} onClick={() => updateEntry(entry.id, { decision: entry.decision === 'selected' ? 'considering' : 'selected' })}>{entry.decision === 'selected' ? 'Chosen' : 'Choose'}</button>
         <button type="button" aria-pressed={rejected} onClick={() => updateEntry(entry.id, rejected ? restoreRejectedPatch(entry) : { decision: 'passed_on' })}>{rejected ? 'Restore' : 'Reject'}</button>
-      </div>
+      </div>;
+        return !previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions}>{decision}</TeaPathLine> : <div className="tea-path-lead">{decision}</div>; })()}
       <div className="tea-record-figures" aria-label="Supplier quote figures">
         <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.priceAmount != null ? `Supplier quote ${amounts.currency} ${amounts.quote}, edit` : 'Add supplier quote'}>
-          <strong className={entry.priceAmount != null ? undefined : 'text-tea-gold-lt'}>{entry.priceAmount != null ? `${amounts.currency} ${amounts.quote}` : 'Add'}</strong><span>{entry.category === 'teaware' ? 'Quote / piece' : 'Quote'}</span>
+          <strong className={entry.priceAmount != null ? undefined : 'text-tea-gold-lt'}>{entry.priceAmount != null ? <><small>{amounts.currency}</small>{amounts.quote}</> : 'Add'}</strong><span>{entry.category === 'teaware' ? 'Quote / piece' : 'Quote'}</span>
         </button>
         {entry.category === 'tea' && <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.pricePerUnitGrams != null ? `Quoted weight ${entry.pricePerUnitGrams} g, edit` : 'Add quoted weight'}>
           <strong className={entry.pricePerUnitGrams != null ? undefined : 'text-tea-gold-lt'}>{entry.pricePerUnitGrams != null ? `${entry.pricePerUnitGrams.toLocaleString()} g` : 'Add'}</strong><span>Weight</span>
         </button>}
-        {entry.category === 'tea' && <div><strong>{amounts.perGram}</strong><span>{amounts.perGram !== '—' ? `${amounts.currency}/g` : 'Per gram'}</span></div>}
+        {entry.category === 'tea' && <div><strong>{amounts.perGram}</strong><span>Per gram</span></div>}
         {entry.category !== 'teaware' && <button type="button" className="tap-target" onClick={() => setTastingOpen(true)} aria-label={entry.tasting ? 'Tasting recorded, open it' : 'Taste'}>
-          <strong>{entry.tasting ? <TeaCup size={18} strokeWidth={1.5} aria-hidden="true" /> : '—'}</strong><span>{entry.tasting ? 'Tasted' : 'Tasting'}</span>
+          <strong><TeaCup size={18} strokeWidth={1.5} aria-hidden="true" className={entry.tasting ? undefined : 'text-tea-text-sec'} /></strong><span>{entry.tasting ? 'Tasted' : 'Tasting'}</span>
         </button>}
       </div>
       {askLeafUsed && !tastingOpen && stockProduct && workingStock && Number(stockProduct.stockGrams ?? 0) > 0 && <LeafUsedAfterTasting stock={stockProduct} entryId={entry.id} onDone={() => setAskLeafUsed(false)} />}
@@ -260,7 +258,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       </>}
       <RecordGroup title="About this tea" active={activeSection === 'tea'}>
         <TeaRecordFields key={`${entry.id}:identity`} entry={entry} section="attributes" flat onChange={patch => updateEntry(entry.id, patch)} />
-        {entry.category === 'tea' && <button type="button" className={actionClass} onClick={() => setMoreFieldsOpen(true)}>Tea details</button>}
+        {entry.category === 'tea' && <button type="button" className={actionClass} onClick={() => setMoreFieldsOpen(true)}>More fields</button>}
       </RecordGroup>
       <RecordGroup title="Story & description" active={activeSection === 'notes'}>
         <TeaRecordFields key={`${entry.id}:description`} entry={entry} section="description" onChange={patch => updateEntry(entry.id, patch)} />
