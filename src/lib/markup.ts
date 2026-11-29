@@ -23,5 +23,6 @@ export const SHOP_MARKUP_MULTIPLIER = 3;
  * 0.28000000000000003 after the arithmetic) from being pushed up a cent.
  */
 export function roundPriceUp(usd: number): number {
-  return Math.ceil(usd * 100 - 1e-6) / 100;
+  // + 0 turns the -0 that ceil gives for a zero or a hair under it into 0.
+  return Math.ceil(usd * 100 - 1e-6) / 100 + 0;
 }
