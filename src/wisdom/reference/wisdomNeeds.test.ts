@@ -5,6 +5,7 @@ import { GENERATED_DRAFT_CLAIMS, GENERATED_DRAFT_PAGES } from './generatedDraftC
 import type { PublicClaim } from './claims';
 import { wisdomNeeds, type WisdomNeed, type WisdomNeedsSources } from './wisdomNeeds';
 import { gradeIdFor } from './teaMatching';
+import { unexplainedNameWords } from './nameWords';
 import { appliesTo } from './listingPassages';
 import { listingFacts } from './listingFacts';
 import { TEA_PROCESSES } from '../vocabulary';
@@ -91,5 +92,31 @@ describe('gradeIdFor', () => {
     expect(gradeIdFor(['Banzhang Gongting', '班章宫廷手扎龙珠'], GENERATED_DRAFT_PAGES)).toBe('gong-ting');
     expect(gradeIdFor(['Golden Bull Hengfengyuan Shou Cha'], GENERATED_TEA_REFERENCE_PAGES)).toBeUndefined();
     expect(gradeIdFor(['Ripe Puerh Brick'], GENERATED_DRAFT_PAGES)).toBeUndefined();
+  });
+});
+
+describe('words in the name the Wisdom Base does not explain', () => {
+  const pages = GENERATED_DRAFT_PAGES;
+  it('reports a word nothing names, as the name writes it', () => {
+    expect(unexplainedNameWords({ product_name: 'Yiwu Guogai', origin_region: 'Yiwu, Yunnan' }, pages)).toEqual(['Guogai']);
+    expect(unexplainedNameWords({ product_name: 'Wulongshan Sticky Rice Pu-erh', origin_region: 'Yunnan' }, pages)).toEqual(['Wulongshan', 'Sticky', 'Rice']);
+  });
+
+  it('counts a name the maker gave one lot as explained, on that lot only', () => {
+    expect(unexplainedNameWords({ id: '3e29dc84-eb0d-4f18-bd71-702b18000b2a', product_name: 'Amitabha Rougui', origin_region: 'Wuyi Mountains, Fujian' }, pages)).toEqual([]);
+    expect(unexplainedNameWords({ id: 'another-tea', product_name: 'Amitabha Rougui', origin_region: 'Wuyi Mountains, Fujian' }, pages)).toEqual(['Amitabha']);
+  });
+
+  it('counts types, forms, places, cultivars, marks and pages as explained, joined or spaced', () => {
+    expect(unexplainedNameWords({ product_name: 'Menghai Pre-Qingming Tender-Bud Palace Tea', origin_region: 'Menghai' }, pages)).toEqual([]);
+    expect(unexplainedNameWords({ product_name: 'Wuliangshan Shou', origin_region: 'Yunnan' }, pages)).toEqual([]);
+    expect(unexplainedNameWords({ product_name: 'Meizhan Yancha' }, pages)).toEqual([]);
+    expect(unexplainedNameWords({ product_name: 'Lapsang Souchong' }, pages)).toEqual([]);
+    expect(unexplainedNameWords({ product_name: '1990s Pu\'er Tea Brick' }, pages)).toEqual([]);
+  });
+
+  it('puts each one on the needs list, so it is researched like a missing page', () => {
+    const needs = wisdomNeeds({ product_name: 'Yiwu Guogai', type: 'Shou Puer', origin_region: 'Yiwu, Yunnan', origin_country: 'China' }, withDrafts);
+    expect(find(needs, 'name', 'Guogai')).toMatchObject({ state: 'missing', covered: false });
   });
 });

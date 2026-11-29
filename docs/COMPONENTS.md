@@ -32,6 +32,7 @@ cropper or a photo picker that skips the editor.
 | Need | Use | Lives in |
 |---|---|---|
 | Anyone adds a photo: crop, drag, zoom, straighten | `usePhotoEditor()`: `editPhoto(file)` / `editPhotos(files)` and render `{photoEditor}` | `src/components/shared/usePhotoEditor.tsx` |
+| Hold a line and drag it up or down to set the order | `useDragReorder(keys, onReorder)`: spread `itemProps(key)` on each line; `inSavedOrder` and `moveKey` apply and move a saved order | `src/components/shared/useDragReorder.ts` |
 | The editor itself (only reach for it when the hook can't do it, such as reframing a photo already saved) | `SquareCropModal` | `src/components/shared/SquareCropModal.tsx` |
 | Open on the face | automatic for fixed shapes; the `centreFace` option | `src/components/shared/usePhotoEditor.tsx`, finder in `src/lib/faceFrame.ts` |
 | A photo shown at its own shape (events, posts, teaware, shop photos) | `editPhoto(file, { freeShape: true })` | same hook |
@@ -163,7 +164,7 @@ Never write `/signin?returnTo=...` by hand.
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |
 | Every other icon | `Icons` or `lucide-react` | `src/components/Icons.tsx` |
 | Search across the site (the desktop rail, Cmd+K, and Home's find row `HomeFind`, which opens App's one instance with `?find=1` through `useFindStep`) | `GlobalSearch` | `src/components/shared/GlobalSearch.tsx` |
-| The account glyph on the rail and the phone bar (the person's initial in a thin circle when signed in, the person glyph otherwise) | `AccountMark` | `src/components/AccountMark.tsx` |
+| The account glyph on the rail and the phone bar (the person's head and shoulders) | `AccountMark` | `src/components/AccountMark.tsx` |
 | Notes with voice | `NoteThread`, `useVoiceRecorder` | `src/components/shared/NoteThread.tsx`, `src/hooks/useVoiceRecorder.ts` |
 | Rendered Markdown | `MarkdownView` | `src/components/shared/MarkdownView.tsx` |
 | Supplier facts in a sheet | `SupplierSheet` | `src/components/shared/SupplierSheet.tsx` |

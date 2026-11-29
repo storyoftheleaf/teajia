@@ -5,6 +5,109 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "white",
+    "slug": "white",
+    "kind": "tea_family",
+    "label": "White tea (bai cha)",
+    "visibility": "public",
+    "nativeName": "白茶",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What white tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How white tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "grades",
+        "label": "The kinds of white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "fuding-and-zhenghe",
+        "label": "Fuding and Zhenghe",
+        "sourceIds": []
+      },
+      {
+        "key": "pressing",
+        "label": "Pressed white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How white tea began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged white tea",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "wuliang-mountain",
+    "slug": "wuliang-mountain",
+    "kind": "tea_area",
+    "label": "Wuliang Mountain",
+    "visibility": "public",
+    "nativeName": "无量山",
+    "parentId": "yunnan",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where",
+        "label": "Where Wuliang Mountain is",
+        "sourceIds": []
+      },
+      {
+        "key": "land-and-climate",
+        "label": "A wet, forested mountain",
+        "sourceIds": []
+      },
+      {
+        "key": "trees",
+        "label": "Old trees, wild and planted",
+        "sourceIds": []
+      },
+      {
+        "key": "name",
+        "label": "What the name means",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Wuliang on a label",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "wuyi-mountains",
     "slug": "wuyi-mountains",
     "kind": "major_region",
@@ -267,6 +370,32 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "tibet-trade",
         "label": "Ya'an and the road to Tibet",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "ya-bao",
+    "slug": "ya-bao",
+    "kind": "leaf_grade",
+    "label": "Ya Bao",
+    "visibility": "public",
+    "nativeName": "芽苞",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ya Bao means",
+        "sourceIds": []
+      },
+      {
+        "key": "how-made-and-sold",
+        "label": "Where it comes from and how it is made",
+        "sourceIds": []
+      },
+      {
+        "key": "what-it-tells",
+        "label": "What it does and does not tell you",
         "sourceIds": []
       }
     ]

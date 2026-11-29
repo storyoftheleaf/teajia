@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T04:08:22.749Z",
+  "composedAt": "2026-11-29T12:55:02.731Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -20,15 +20,15 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "This is loose [ripe pu’er](shou:definition) of the [Gong Ting](gong-ting:definition) grade, sorted out of a batch for its small leaf and high share of buds. In the market the grade sits one step above special grade. [Dry leaf of this grade](gong-ting:appearance) is tight and straight, with golden down on the buds and no stray stems, and so little of any batch qualifies that the grade is always scarce."
+        "text": "[Pre-Qingming](pre-qingming:definition), ming qian in Chinese, means picked before Qingming, the spring festival around 4 or 5 April. The word comes from the green tea country of the Yangtze valley, where it marks the first picking of the year. Yunnan warms earlier, so the date doesn't mean quite the same there, and on a ripe tea it is the seller's word for when the leaf was picked."
+      },
+      {
+        "layer": "grade",
+        "text": "[Tender bud](tender-bud:definition), nen ya, is the young tip of the shoot, picked while it is still soft and closed or just opening. The fewer leaves that come with each bud, the more tender the pick and the higher it is usually graded. Palace is the trade's [Gong Ting](gong-ting:definition), the top grade of loose ripe pu'er. It is sorted from a batch for its small leaf and high share of buds, which you can see as golden tips in the dry leaf. So little of a batch makes the grade that it usually costs more than other ripe grades."
       },
       {
         "layer": "place",
-        "text": "The leaf comes from Menghai County. On a label, [Menghai](menghai-county:county-and-factory) can mean the county or the Menghai Tea Factory, which blends leaf from several of the county's mountains. Here the name says where the leaf grew."
-      },
-      {
-        "layer": "type",
-        "text": "It was made by [wet piling](shou:wet-piling): the leaf was wetted and heaped so that heat, moisture and microbes could work on it, covered to hold in the heat the microbes make, and turned to spread it and let air in. That is why it is ready to drink now rather than after years of ageing."
+        "text": "The leaf grew in Menghai County, which buyers know for its [old tea gardens](menghai-county:why-people-value-it) growing in and beside living forest, in a warm, wet climate. It was made into [ripe pu'er](shou:definition): leaf is wetted and heaped in a [fermenting pile](shou:wet-piling) so microbes can work on it, then dried. The pile does in a month or two what raw pu'er needs years of ageing to do, so this tea is ready to drink now."
       }
     ],
     "brewing": {
@@ -48,7 +48,11 @@
   },
   "claimUses": [
     {
-      "claimId": "shou:definition",
+      "claimId": "pre-qingming:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "tender-bud:definition",
       "rev": 1
     },
     {
@@ -56,11 +60,11 @@
       "rev": 1
     },
     {
-      "claimId": "gong-ting:appearance",
-      "rev": 1
+      "claimId": "menghai-county:why-people-value-it",
+      "rev": 2
     },
     {
-      "claimId": "menghai-county:county-and-factory",
+      "claimId": "shou:definition",
       "rev": 1
     },
     {
@@ -78,5 +82,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:51.432Z"
+  "approvedAt": "2026-11-29T13:00:54.665Z"
 }

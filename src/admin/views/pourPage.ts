@@ -11,7 +11,7 @@ export type PourTea = {
   shelf?: 'shop' | 'chest';
 };
 export type PouredTea = {
-  id: string; product_id: string | null; name: string; grams: number | null; short: boolean; can_take_back: boolean;
+  id: string; pour_id?: string | null; product_id: string | null; name: string; grams: number | null; short: boolean; can_take_back: boolean;
   image_url: string | null; stock_grams: number | null;
 };
 export type PourSit = {
