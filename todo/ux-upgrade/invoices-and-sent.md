@@ -2,7 +2,7 @@
 
 ## Where we are
 
-Preview built (2026-11-29) on branch `claude/project-thread-rp6dkq`, route `/ux-preview/invoices`. Next: Adrian tries it and picks; then Fable designs the look of the picks and each ships as its own PR.
+Adrian picked 2 and 3 (2026-11-29). They are PR 714 (next move on Sent) and PR 716 ("I've paid" on the pay link), both one-way doors waiting for his owner-approved label. He found 1 not intuitive; Fable redid it on top of the same form (live message at the top, one "Send to Sam on WhatsApp · $64" button, 50 g default, WhatsApp number box), now version 1 of the preview, waiting for his try. Still to build with 1 if he picks it: the form in the address, last sold weight from the worker, shop or customer currency first, one message wording in `shared/` for page and agent, `make_invoice` returning `whatsapp_url` and `short_url`.
 
 ## The area
 
@@ -43,7 +43,7 @@ Journey pass (todo/ux-upgrade/journeys.md, PR 708) found the same: Save + Share 
 2. **The next move on every sent invoice** (simpler). Need: settle or chase an invoice from Everything sent without opening it. Interaction: each unpaid invoice card carries one row: "Sam says $64 is sent" with Confirm received, then "Has $64 arrived? Yes, received" (Your Table's two taps); otherwise Remind (WhatsApp with a gentle reminder text) and Paid (record the whole amount after one question). Reported payments rise to the top; a Still owed chip filters. Agent: "Who still owes me, and confirm Sam's payment" (`list_sends` needs an owed filter; `confirm_payment` exists).
 3. **"I've paid" on the pay link** (bold). Need: the buyer tells the seller they paid, right where they paid, with no account. Interaction: under the payment details, "Sent it? Let Mei know in one tap" and one button "I've paid $64.00"; it becomes "Thank you. Mei will check it has arrived and write to you." The seller sees "Payment reported, check it". Needs a public claim route keyed by the pay link token. Agent: the seller's side is `list_payment_claims` then `confirm_payment`.
 
-Adrian's pick: (waiting)
+Adrian's pick: 2 and 3; 1 redone with Fable and back in the preview.
 
 ## The preview
 
