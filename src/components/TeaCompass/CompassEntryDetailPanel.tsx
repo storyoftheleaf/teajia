@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { TeaCup } from '../TeaCupIcon';
 import { TeaPanelSummary } from '../tea/TeaPanelSummary';
 import { useCustomers, useProducts } from '../../admin/hooks/useAdminData';
@@ -100,6 +101,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const stockProductId = entry ? sharedStockRecordId(entry, stockProducts.data || []) : undefined;
   const stockProduct = stockProducts.data?.find(product => product.id === stockProductId);
   const teaPathResult = useTeaPath(entry, stockProduct, !previewEntry);
+  const queryClient = useQueryClient();
   if (!entry || !teaPathResult) return null;
   const { path, purchase } = teaPathResult;
   const workingStock = stockProduct && (stockProduct.inventoryPurpose != null
@@ -187,10 +189,11 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     const current = useTeaCompassStore.getState();
     if (current.accountScopeId !== accountScopeId || current.accountScopeRevision !== accountScopeRevision || !current.getEntry(entry.id)?.synced) throw new Error('Saved on this device; sync is pending. Retry.');
   };
+  const saveGivenName = (value: string) => savePatch({ givenName: value.trim() || null, shopName: null });
   const saveField = (field: LibraryInlineField) => (value: string) => savePatch(libraryInlinePatch(entry, field, value));
   const chosenName = (entry.givenName ?? entry.shopName)?.trim();
   const hasChosenName = !!chosenName && chosenName !== entry.name.trim();
-  const editChosenName = <LibraryGivenName entry={entry} emptyLabel="Add name" className={hasChosenName ? 'text-ui-17 font-medium text-tea-text' : 'text-tea-gold-lt'} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />;
+  const editChosenName = <LibraryGivenName entry={entry} emptyLabel="Add name" className={hasChosenName ? 'text-ui-17 font-medium text-tea-text' : 'text-tea-gold-lt'} onSave={saveGivenName} />;
   const editSourceName = <LibraryInlineValue multiline value={identity.name} display={identity.name || 'Name this tea'} label="Tea name" onSave={saveField('name')} />;
   return <div className="tea-record-panel flex h-full min-w-0 flex-col" data-testid="library-entry-detail">
     {!embedded && <header className="shrink-0 flex min-h-tap items-center gap-2 border-b border-tea-border px-2" data-testid="tea-record-header">
@@ -199,15 +202,17 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       <span role="status" className="shrink-0 text-ui-11 text-tea-text-sec">{syncError ? 'Saved locally' : entry.synced ? 'Saved' : 'Saving…'}</span>
     </header>}
     <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-nav-gap" data-testid="tea-record-scroll">
-      <div className="pt-3">
+      <div className="pt-1">
         <TeaPanelSummary plain
           title={hasChosenName ? editChosenName : editSourceName}
-          subtitle={hasChosenName ? editSourceName : editChosenName}
+          subtitle={hasChosenName ? editSourceName : undefined}
           metadata={<>
             {/* The supplier's name opens their shared record (no pencil). */}
             {linkedSupplier.name || entry.vendorName
               ? <LibrarySupplierActions asName supplierId={linkedSupplier.id ?? entry.vendorId} supplierName={linkedSupplier.name || entry.vendorName || 'Supplier'} onRenamed={() => { if (accountScopeId) void hydrateCompassEntries(accountScopeId); }} />
               : <span>Supplier not recorded</span>}
+          </>}
+          facts={<>
             {entry.type && <span>{entry.type}</span>}
             <LibraryInlineValue value={identity.year} display={identity.year || 'Add year'} label="Year" onSave={saveField('year')} />
             {shortCode && <span className="tabular-nums" data-testid="library-card-code">{shortCode}</span>}
@@ -257,7 +262,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       <TeaRecordAssistant entry={entry} compact />
       </>}
       <RecordGroup title="About this tea" active={activeSection === 'tea'}>
-        <TeaRecordFields key={`${entry.id}:identity`} entry={entry} section="attributes" flat onChange={patch => updateEntry(entry.id, patch)} />
+        <TeaRecordFields key={`${entry.id}:identity`} entry={entry} section="attributes" flat onChange={patch => updateEntry(entry.id, patch)}
+          givenName={{ value: hasChosenName ? chosenName ?? '' : '', onCommit: value => { void saveGivenName(value).then(() => queryClient.invalidateQueries({ queryKey: ['products'] })).catch(() => undefined); } }} />
         {entry.category === 'tea' && <button type="button" className={actionClass} onClick={() => setMoreFieldsOpen(true)}>More fields</button>}
       </RecordGroup>
       <RecordGroup title="Story & description" active={activeSection === 'notes'}>
