@@ -201,10 +201,10 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           in as owner, the editor bar turns editing on, a photograph drops,
           pastes or is chosen into it, and Publish makes it live. Until one is
           published the table photograph stands in. */}
+      {/* The welcome: one slim strip against the very top edge. */}
+      <HomeWelcomeBack edge={EDGE} onAddToOrder={onAddToCart} />
       <section aria-label="Teajia" className="grid grid-cols-1 lg:grid-cols-[var(--teajia-sidebar-w)_minmax(0,1.45fr)_minmax(0,1fr)] lg:min-h-[88vh]">
         <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 ${launchFour ? 'pt-10' : 'pt-14'} sm:pt-20 lg:pt-0 ${launchFour ? 'pb-7' : 'pb-10'} lg:pb-0 relative flex flex-col justify-center`}>
-          {/* The welcome is its own slight box: above these words on the phone, high in this column on the desktop. */}
-          <HomeWelcomeBack onAddToOrder={onAddToCart} />
           {/* Placeholder words until Adrian names the line above the sentence (asked 2026-11-29). */}
           {launchFour && <p className={`${KICKER} mb-3`}>A home for tea</p>}
           {/* Three lines at every width (Adrian, 2026-11-29: never so big it runs to six). */}
