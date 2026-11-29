@@ -42,7 +42,17 @@ export interface CurateRedesign {
    * checklist, what is next, by where you are) and 0 is the first board.
    */
   waiting?: WaitingDraft;
+  /**
+   * Optional: which refined draft of look B's tea card is drawn (the preview's
+   * `?card=`), in the Library, Waiting and Source. 1 is today's tinted card made
+   * sleeker, 2 a ledger with the type as a thin stripe, 3 two columns with the
+   * figures at the right. Left out is B as it was. Styles only
+   * (`html[data-curate-card]` in curate-directions.css).
+   */
+  card?: CardDraft;
 }
+
+export type CardDraft = 1 | 2 | 3;
 
 export type WaitingDraft = 0 | 1 | 2 | 3 | 4;
 
@@ -94,12 +104,15 @@ export function CurateRedesignProvider({ value, children }: { value: CurateRedes
   // are drawn outside this part of the page, wear the same look.
   const direction = value.direction;
   const waiting = waitingDraft(value);
+  const card = direction === 'B' ? value.card : undefined;
   useEffect(() => {
     if (!direction) return;
-    document.documentElement.dataset.curateDir = direction;
-    if (waiting) document.documentElement.dataset.curateWait = String(waiting);
-    return () => { delete document.documentElement.dataset.curateDir; delete document.documentElement.dataset.curateWait; };
-  }, [direction, waiting]);
+    const page = document.documentElement.dataset;
+    page.curateDir = direction;
+    if (waiting) page.curateWait = String(waiting);
+    if (card) page.curateCard = String(card);
+    return () => { delete page.curateDir; delete page.curateWait; delete page.curateCard; };
+  }, [direction, waiting, card]);
   return <CurateRedesignContext.Provider value={value}>{children}</CurateRedesignContext.Provider>;
 }
 

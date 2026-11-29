@@ -33,6 +33,13 @@ const DIRECTIONS = [
   { id: 'C', label: 'C', line: 'C. Every answer under the thumb' },
 ] as const;
 
+// Three refined drafts of look B's tea card (Library, Waiting, Source).
+const CARDS = [
+  { id: '1', label: '1', line: 'B, card 1. Today\'s tinted card, sleeker' },
+  { id: '2', label: '2', line: 'B, card 2. A ledger, the type as a stripe' },
+  { id: '3', label: '3', line: 'B, card 3. Two columns, figures at the right' },
+] as const;
+
 const SCREENS = [{ id: 'curate', label: 'Curate' }, { id: 'stock', label: 'Stock' }] as const;
 
 const switchClass = (on: boolean) => `tap-target min-w-[2.75rem] px-2 text-ui-14 ${on ? 'text-tea-gold font-semibold' : 'text-tea-text-sec hover:text-tea-text'}`;
@@ -54,6 +61,8 @@ function Preview() {
   const rooms = current.id === 'today' || current.id === 'new';
   const [dir, setDir] = useStepParam('dir');
   const direction = current.id === 'new' ? DIRECTIONS.find(x => x.id === dir.toUpperCase()) : undefined;
+  const [cardParam, setCard] = useStepParam('card');
+  const card = direction?.id === 'B' ? CARDS.find(x => x.id === cardParam) : undefined;
   return (
     // Today and New are the whole of Curate, so on a wide screen they get Curate's own width.
     <div className={`mx-auto flex h-dvh w-full min-w-0 flex-col overflow-hidden bg-tea-bg text-tea-text ${rooms ? 'max-w-xl lg:max-w-6xl' : 'max-w-xl'}`} data-testid="ux-preview" data-version={current.id}>
@@ -71,7 +80,7 @@ function Preview() {
             >{x.label}</Button>
           ))}
         </div>
-        <p className="m-0 pb-1 text-center text-ui-12 text-tea-text-sec" data-testid="version-line">{direction?.line ?? current.line}</p>
+        <p className="m-0 pb-1 text-center text-ui-12 text-tea-text-sec" data-testid="version-line">{card?.line ?? direction?.line ?? current.line}</p>
         {current.id === 'new' && (
           <div role="group" aria-label="Look" className="flex items-center justify-center gap-1 pb-1">
             {DIRECTIONS.map(x => (
@@ -80,6 +89,16 @@ function Preview() {
                 onClick={() => setDir(x.id === direction?.id ? null : x.id, { refine: true })}
                 className={switchClass(x.id === direction?.id)}>{x.label}</Button>
             ))}
+            {direction?.id === 'B' && (
+              <span role="group" aria-label="Card" className="flex items-center gap-1 border-l border-tea-border pl-1">
+                {CARDS.map(x => (
+                  <Button key={x.id} variant="plain" type="button" aria-pressed={x.id === card?.id}
+                    // history: refine (a draft of the same card; tapping the lit one goes back to B as it was)
+                    onClick={() => setCard(x.id === card?.id ? null : x.id, { refine: true })}
+                    className={switchClass(x.id === card?.id)}>{x.label}</Button>
+                ))}
+              </span>
+            )}
           </div>
         )}
         {current.id === 'now' && (

@@ -564,3 +564,297 @@ html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-waitin
 /* Photo, cup and mic: one row of tools, each a full tap wide (Adrian, 2026-11-29). */
 html[data-curate-dir='B'] .library-workspace .library-tea-card .library-quick-actions > button { flex: none; width: var(--tap-min); }
 html[data-curate-dir='B'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-workbar { padding-inline: var(--space-1); }
+
+/* ═══ B. Three refined drafts of the tea card (?card=1|2|3) ════════════════
+   Adrian, 2026-11-29: closer, but lines still bleed together, some things are
+   too big, the type tints were lost and the buttons are way too big. Each
+   draft starts from B's separate cards and gives every line one job in its own
+   voice: the name in the display serif, the kept name in the italic serif,
+   labels in the small sans, figures in the display serif, tools as plain
+   icons, answers as small quiet buttons. The tea type's colour is back on
+   every card. Nothing here is taller than a thumb needs: the painted button
+   is about 30 high inside its full tap height.
+
+   1  Today's tinted card, made sleeker: the band under the name wears the type.
+   2  A ledger: even lines, the type as a thin stripe down the card's edge.
+   3  Two columns: the tea at the left, its figures on the type's ground at the right. */
+
+/* ─── Shared by the three: the type's colour, the voices, the small taps ─── */
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] {
+  --cc-pad: var(--space-3);
+  --cc-row: calc(var(--space-8) + var(--space-1)); /* one slim line of a card */
+  --cc-chrome: calc(var(--space-8) - 2px); /* the painted height of a small button */
+  --cc-tint: oklch(from var(--library-metal-hue) var(--library-metal-l) calc(c * .35) h);
+  --cc-tint-hi: oklch(from var(--library-metal-hue) calc(var(--library-metal-l) + .03) calc(c * .35) h);
+  --cc-tint-lo: oklch(from var(--library-metal-hue) calc(var(--library-metal-l) - .02) calc(c * .35) h);
+  --cc-edge: color-mix(in srgb, var(--library-accent, var(--tea-gold)) 26%, var(--tea-border));
+  --cc-foot: var(--tea-bg);
+  padding: 0; border-color: var(--cc-edge); background: var(--cd-ground-2);
+}
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-card-grid { gap: var(--space-2); }
+/* The name: the display serif, one slim line, the code small beside it. */
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-title-row { min-height: 0; margin: 0; padding-inline: var(--cc-pad) var(--space-2); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-name { font-size: var(--fs-ui-20); line-height: var(--lh-tight); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-name > button { position: relative; min-height: var(--cc-row); padding-block: 0; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-name > button::after { content: ''; position: absolute; inset: calc(var(--space-1) * -1) 0; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-code { font-size: var(--fs-ui-9); letter-spacing: 0.08em; color: var(--tea-text-sec); }
+/* The identity line: the kept name in the italic serif, then type, score and year as small labels. */
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow { height: auto; min-height: calc(var(--space-6) + var(--space-1)); margin: 0; padding-inline: var(--cc-pad); gap: var(--space-2); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow :is(.library-given-name > button, .library-card-year > button, .library-card-type) { position: relative; height: calc(var(--space-6) + var(--space-1)); min-height: 0; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow :is(.library-given-name > button, .library-card-year > button, .library-card-type)::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-given-name > button { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-ui-13); color: var(--tea-text-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; text-align: left; line-height: calc(var(--space-6) + var(--space-1)); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] :is(.library-card-type, .library-card-year > button, .library-card-subrow > span:not([class*='library-'])) { font-family: var(--font-sans); font-size: var(--fs-ui-10); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-type { padding: 0; border: 0; color: var(--library-accent, var(--tea-gold-lt)); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow > .library-card-year { flex: none; }
+/* The figures: the number in the display serif, its label small in the sans. */
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-workbar { background: transparent; padding-inline: var(--space-1) var(--cc-pad); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric { min-height: var(--tap-min); padding: 0; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric > span:first-child { font-family: var(--font-sans); font-size: var(--fs-ui-9); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric :is(strong, .library-inline-value) { font-family: var(--font-display); font-size: var(--fs-ui-18); font-weight: 500; line-height: var(--lh-tight); min-height: 0; font-variant-numeric: lining-nums tabular-nums; }
+/* The tools: photo, cup and mic, plain and a little closer together. */
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions > button { width: calc(var(--space-8) + var(--space-2)); flex: none; position: relative; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions > button::after { content: ''; position: absolute; inset: 0 calc(var(--space-1) / -2); }
+/* The answers: sentence case in the small sans; the tap keeps its full height around a slim painted button. */
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] :is(.decision-pair-word, .library-add-information) { font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); min-height: var(--tap-min); margin: 0; padding: 0 var(--cc-pad); border-top: 0; background: var(--cc-foot); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .decision-pair-wrap { display: contents; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair { display: inline-flex; width: auto; min-height: 0; height: var(--cc-chrome); gap: 0; overflow: visible; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); box-shadow: none; background: var(--cd-ground-2); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word { position: relative; height: 100%; min-height: 0; min-width: calc(var(--space-12) + var(--space-2)); padding-inline: var(--space-3); border: 0; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word[data-answer='want'] { color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-weight: 600; box-shadow: none; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card.library-guide-lead-pair .decision-pair-word[data-answer='want'][aria-pressed='false'] { color: var(--tea-gold-lt); }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-line { order: 9; flex: 1 0 100%; padding: 0; border: 0; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information { flex: none; min-height: var(--tap-min); margin: 0 0 0 auto; padding: 0; border: 0; border-radius: 0; color: var(--tea-text-sec); }
+/* Waiting's guide line: a slim strip on the card's darkest ground, the one action the only gold on the card. */
+html[data-curate-dir='B'][data-curate-card] .library-waiting .library-guided-card .tea-card-guide { min-height: var(--space-8); padding-inline: var(--cc-pad); background: var(--cc-foot); }
+html[data-curate-dir='B'][data-curate-card] .library-waiting .library-guided-card .tea-card-guide-fact { font-family: var(--font-sans); font-size: var(--fs-ui-11); color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card] .library-waiting .library-guided-card .tea-card-guide-act { position: relative; min-height: var(--space-8); font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; color: var(--tea-gold-lt); }
+html[data-curate-dir='B'][data-curate-card] .library-waiting .library-guided-card .tea-card-guide-act::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) calc(var(--space-2) * -1); }
+html[data-curate-dir='B'][data-curate-wait='4'][data-curate-card] .library-waiting .library-guided-card .library-card-title-row { margin-top: 0; }
+html[data-curate-dir='B'][data-curate-wait='4'][data-curate-card] .library-waiting .library-waiting-cards { gap: var(--space-2); }
+html[data-curate-dir='B'][data-curate-wait='4'][data-curate-card] .library-waiting .library-supplier-header { padding-top: var(--space-6); }
+
+/* A tasted cup is its colour, not a tile. */
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions .library-tea-primary { background: transparent; }
+
+/* ─── 1. Today's tinted card, sleeker ─────────────────────────────────────
+   The band under the name wears the tea type, as today's card does; the
+   figures sit beside the tools; the answers rest on the card's foot. */
+html[data-curate-dir='B'][data-curate-card='1'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow {
+  background: linear-gradient(180deg, var(--cc-tint-hi), var(--cc-tint) 30%, var(--cc-tint-lo));
+  border-top: var(--border-w) solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 42%, var(--tea-bg));
+  border-bottom: var(--border-w) solid var(--tea-border);
+}
+html[data-curate-dir='B'][data-curate-card='1'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-given-name > button { color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card='1'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric { align-items: center; text-align: center; }
+
+/* ─── 2. A ledger ─────────────────────────────────────────────────────────
+   Four even lines. The type is a thin stripe down the card's edge and the
+   colour of its own word; the figures line is the one ruled band, each number
+   with its label beside it; tools and answers share the last line. */
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] { border-color: var(--tea-border); border-inline-start: 3px solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 72%, var(--tea-bg)); }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-code-stacked { flex-direction: row; gap: var(--space-1); margin-inline-end: var(--space-1); }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow { padding-bottom: var(--space-1); }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-workbar { display: contents; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] { display: flex; flex-direction: column; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-prices { order: 1; display: flex; justify-content: space-between; gap: var(--space-2); padding: 0 var(--cc-pad); background: color-mix(in srgb, var(--cc-tint) 38%, var(--cd-ground-2)); }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: var(--space-1); min-height: 0; height: var(--space-8); width: auto; flex: none; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric > span:first-child { font-size: var(--fs-ui-10); font-weight: 400; letter-spacing: 0; text-transform: lowercase; line-height: var(--space-8); min-height: 0; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric :is(strong, .library-inline-value) { font-size: var(--fs-ui-17); line-height: var(--space-8); width: auto; display: block; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button { position: relative; width: auto; height: var(--space-8); min-height: 0; min-width: 0; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) calc(var(--space-2) * -1); }
+/* The last line: tools at the left, the three answers as plain words at the right. */
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions { order: 2; position: relative; z-index: 1; align-self: flex-start; margin-bottom: calc(var(--tap-min) * -1); padding-inline-start: var(--space-1); }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions > button { width: var(--space-8); }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions { order: 3; flex-wrap: wrap; justify-content: flex-end; gap: 0; padding-inline: calc(var(--space-8) * 3 + var(--space-2)) var(--space-1); background: transparent; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair { height: var(--tap-min); border: 0; background: transparent; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word { min-width: var(--tap-min); padding-inline: var(--space-2); }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word::after { inset: 0; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word + .decision-pair-word { border-inline-start: 0; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word[aria-pressed='true'] { background: transparent; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information { margin: 0; padding-inline: var(--space-2); }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-line { padding-inline: 0 var(--space-2); text-align: right; justify-content: flex-end; }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information { position: relative; margin-inline-start: var(--space-2); padding-inline-start: var(--space-3); }
+html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information::before { content: ''; position: absolute; inset: var(--space-4) auto var(--space-4) 0; width: var(--border-w); background: var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='2'] .library-waiting .library-guided-card .tea-card-guide { background: transparent; border-bottom: var(--border-w) solid var(--tea-border); }
+
+/* ─── 3. Two columns ──────────────────────────────────────────────────────
+   The tea at the left: name, kept name and year, tools, answers. At the right
+   the type's own ground, headed by the type's word, its three figures one
+   under another. */
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] {
+  --cc-fig: calc(var(--space-12) * 2 + var(--space-6));
+  --cc-line: calc(var(--space-6) + var(--space-1));
+  display: grid; grid-template-columns: auto minmax(0, 1fr) var(--cc-fig); grid-auto-rows: min-content; align-items: center;
+}
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] :is(.library-tea-identity, .library-card-title-row, .library-card-subrow, .library-workbar, .library-tea-actions, .library-tea-actions > .decision-pair-wrap) { display: contents; }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] > .tea-card-guide { grid-column: 1 / -1; grid-row: 1; }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-name { grid-column: 1 / span 2; grid-row: 2; padding-inline: var(--cc-pad) var(--space-2); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-given-name { grid-column: 1 / span 2; grid-row: 3; min-width: 0; padding-inline: var(--cc-pad) calc(var(--space-12) + var(--space-8)); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-year { grid-column: 2; grid-row: 3; justify-self: end; position: relative; z-index: 1; padding-inline-end: var(--cc-pad); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions { grid-column: 1 / span 2; grid-row: 4; padding-inline-start: var(--space-1); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-code { grid-column: 2; grid-row: 4; justify-self: end; flex-direction: row; gap: var(--space-1); margin: 0; padding-inline-end: var(--cc-pad); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair { grid-column: 1; grid-row: 5; margin: 0 0 var(--space-2) var(--cc-pad); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word { min-width: calc(var(--space-12) + var(--space-1)); padding-inline: var(--space-2); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information { grid-column: 2; grid-row: 5; justify-self: end; position: relative; min-height: var(--cc-chrome); margin: 0 var(--cc-pad) var(--space-2) 0; }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-line { grid-column: 1 / -1; grid-row: 6; padding: 0 var(--cc-pad) var(--space-1); background: var(--cc-foot); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] > :is(.library-sample-batch, p:not(.tea-card-guide)) { grid-column: 1 / -1; }
+/* The right column: the type's word on top, then per gram, quote and weight. */
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow button.library-card-type { grid-column: 3; grid-row: 2; align-self: stretch; justify-content: flex-start; height: auto; padding-inline: var(--space-3) var(--space-2); background: var(--cc-tint-hi); border-inline-start: var(--border-w) solid var(--cc-edge); color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow > span:not([class*='library-']) { grid-column: 3; grid-row: 2; justify-self: end; align-self: center; line-height: 1; position: relative; z-index: 1; padding-inline-end: var(--cc-pad); pointer-events: none; }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-prices { grid-column: 3; grid-row: 3 / span 3; align-self: stretch; display: flex; flex-direction: column; justify-content: space-evenly; padding: 0 var(--cc-pad) var(--space-1) var(--space-3); background: linear-gradient(180deg, var(--cc-tint-hi), var(--cc-tint) 30%, var(--cc-tint-lo)); border-inline-start: var(--border-w) solid var(--cc-edge); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric { flex-direction: row; align-items: baseline; justify-content: space-between; gap: var(--space-1); min-height: 0; height: var(--cc-line); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric > span:first-child { order: 0; font-size: var(--fs-ui-10); font-weight: 400; letter-spacing: 0; text-transform: lowercase; white-space: nowrap; min-height: 0; line-height: var(--cc-line); }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric :is(strong, .library-inline-value) { order: 1; flex: none; width: auto; display: block; font-size: var(--fs-ui-17); line-height: var(--cc-line); white-space: nowrap; }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button { position: relative; width: auto; min-width: 0; height: var(--cc-line); min-height: 0; white-space: nowrap; }
+html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) calc(var(--space-3) * -1) calc(var(--space-2) * -1) calc(var(--space-12) * -1.5); }
+
+/* ─── Source, shared by the three ─────────────────────────────────────────
+   The same voices as the card: the name and every figure in the display
+   serif, the note in the italic serif, every word you tap in the small sans,
+   sentence case. A button is a slim outline inside its full tap height. */
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-card {
+  --cc-pad: var(--space-3);
+  --cc-chrome: calc(var(--space-8) - 2px);
+  --cc-tint: oklch(from var(--library-metal-hue) var(--library-metal-l) calc(c * .35) h);
+  --cc-tint-hi: oklch(from var(--library-metal-hue) calc(var(--library-metal-l) + .03) calc(c * .35) h);
+  --cc-tint-lo: oklch(from var(--library-metal-hue) calc(var(--library-metal-l) - .02) calc(c * .35) h);
+  --cc-edge: color-mix(in srgb, var(--library-accent, var(--tea-gold)) 26%, var(--tea-border));
+}
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .decision-pair-word,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :first-child button,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child > button,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-where :is(.library-supplier-name, .pill-quiet > span, div:last-child button, div:last-child button span) { font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0; text-transform: none; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-where { min-height: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-where .library-supplier-name { color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-name { padding-block: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-name input { font-size: var(--fs-ui-24); min-height: var(--tap-min); padding-block: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band input,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-purchase input,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band .curate-flow-value { font-size: var(--fs-ui-18); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band input::placeholder,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-purchase input::placeholder,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band .curate-flow-value.text-tea-text-dim,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .capture-form-trigger > span,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .capture-currency-trigger { font-size: var(--fs-ui-13); font-weight: 400; letter-spacing: 0; text-transform: none; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-card .curate-flow-band,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) { min-height: var(--tap-min); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band > *,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * { min-height: var(--tap-min); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band > * + *,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * + * { border-inline-start: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-panel-note-row .tasting-voice-field { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-panel-note-row .tasting-voice-field textarea { font-size: var(--fs-ui-15); }
+/* Reject and Want: one slim frame. Taste, Sample and Order: three slim outlines. */
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { border-bottom: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons .decision-pair-wrap { background: transparent; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair { height: var(--cc-chrome); min-height: 0; margin-block: calc((var(--tap-min) - var(--cc-chrome)) / 2); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word { position: relative; height: 100%; min-height: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word[data-answer='want'] { color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair > .decision-pair-word[aria-pressed='true'] { color: var(--tea-gold-lt); box-shadow: none; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .decision-pair-line { padding-inline: 0; border-top: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-testid='capture-action-footer'] { gap: var(--space-2); background: transparent; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button { min-height: var(--tap-min); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button + button { border-inline-start: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome { height: var(--cc-chrome); min-height: var(--cc-chrome); max-height: var(--cc-chrome); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: transparent; color: var(--tea-text-sec); }
+/* What Sample and Order open: the same slim outlines. */
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .curate-flow-buy-body { padding-inline: var(--space-3); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary { min-height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary::before,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary::after { content: none; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary > span { display: flex; align-items: center; justify-content: center; width: 100%; height: var(--cc-chrome); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary[aria-pressed='true'] > span { background: var(--tea-accent-sub); color: var(--tea-gold-lt); }
+/* Save: the one gold button, slim. */
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details { padding-block: var(--space-1); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child { align-items: flex-end; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child > button { position: relative; width: auto; min-width: calc(var(--space-12) * 2); min-height: 0; height: calc(var(--space-8) + 2px); padding-inline: var(--space-6); font-size: var(--fs-ui-13); font-weight: 600; border-radius: var(--radius-control); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child > button::after { content: ''; position: absolute; inset: calc(var(--space-1) * -1.25) 0; }
+
+/* ─── Source 1. Today's panel, sleeker ────────────────────────────────────
+   One framed panel, as today's Source is: where it is from on the panel's
+   darkest ground, the name, the band wearing the tea type, the price fields
+   set in, the note, then the answers on the panel's foot. */
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] .library-supplier-group { margin-inline: 0; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); }
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] .curate-flow-where { padding-inline: var(--space-3) 0; background: var(--tea-bg); border-radius: var(--radius-control) var(--radius-control) 0 0; }
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] .curate-flow-name { padding-inline: var(--space-3) var(--space-1); background: transparent; border-bottom: 0; }
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band { background: linear-gradient(180deg, var(--cc-tint-hi), var(--cc-tint) 30%, var(--cc-tint-lo)); border-top: var(--border-w) solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 42%, var(--tea-bg)); }
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] .curate-flow-band > *,
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * { padding-inline: var(--space-3) var(--space-2); }
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] .curate-flow-purchase { background: var(--tea-bg); }
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] .capture-mobile-weight-tools { padding-inline: var(--space-3); background: var(--cd-ground-2); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding-inline: 0 var(--space-1); }
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { padding-inline: var(--space-3); background: var(--tea-bg); }
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons + .curate-flow-buttons { margin-top: calc(var(--space-2) * -1); border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='1'] [data-form-layout='flow'] .curate-flow-details { padding-inline: var(--space-3); }
+
+/* ─── Source 2. A ledger ──────────────────────────────────────────────────
+   Flat lines edge to edge, the type as a thin stripe down the form's edge.
+   The answers are one line of plain words: Reject and Want, then Taste,
+   Sample and Order. */
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-card { border-inline-start: 3px solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 72%, var(--tea-bg)); }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-name { background: transparent; }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band { background: color-mix(in srgb, var(--cc-tint) 38%, var(--cd-ground-2)); }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-purchase { background: transparent; }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-arrangement='panel'] { display: flex; flex-wrap: wrap; align-items: center; border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-arrangement='panel'] > * { flex: 1 0 100%; min-width: 0; }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { flex: 0 1 auto; padding-inline: var(--space-2) 0; }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons + .curate-flow-buttons { flex: 1 1 auto; padding-inline: 0 var(--space-2); }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons:has(.decision-pair-line) { flex-basis: 100%; }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-wrap { align-items: flex-start; }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair { height: var(--tap-min); margin-block: 0; border: 0; grid-template-columns: auto auto; width: auto; }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word { min-width: var(--tap-min); padding-inline: var(--space-2); font-size: var(--fs-ui-13); }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair > .decision-pair-word + .decision-pair-word { border-inline-start: 0; }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair > .decision-pair-word[aria-pressed='true'] { background: transparent; }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-testid='capture-action-footer'] { display: flex; justify-content: flex-end; gap: 0; }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-testid='capture-action-footer']::before { content: ''; align-self: center; width: var(--border-w); height: var(--space-3); margin-inline: auto var(--space-1); background: var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button { width: auto; flex: none; }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome { width: auto; padding-inline: var(--space-2); border: 0; font-size: var(--fs-ui-13); }
+html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button[aria-expanded='true'] .curate-compact-chrome { background: transparent; }
+
+/* ─── Source 3. Two columns ───────────────────────────────────────────────
+   As the card: the tea at the left (name, origin and year, the note), and at
+   the right, on the type's own ground, the type's word, then price, grams and
+   form one under another. The slider and the answers run the full width. */
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .library-supplier-group { margin-inline: 0; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-where { padding-inline: var(--space-3) 0; background: var(--tea-bg); border-radius: var(--radius-control) var(--radius-control) 0 0; }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-testid='curate-primary-workflow'] { --cs-fig: calc(var(--space-12) * 3 - var(--space-2)); display: grid; grid-template-columns: minmax(0, 1fr) var(--cs-fig); grid-auto-rows: min-content; align-items: stretch; }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-testid='curate-primary-workflow'] > *,
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-card:not(.curate-flow-record) > *,
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-purchase > div > *,
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-purchase .capture-quote > * { grid-column: 1 / -1; }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .library-tea-card.curate-flow-card:not(.curate-flow-record),
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band,
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-card .curate-flow-purchase,
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-purchase > div,
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-purchase .capture-quote,
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) { display: contents; }
+/* The left column. */
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-card > .curate-flow-name { grid-column: 1; grid-row: 1; padding-inline: var(--space-3) var(--space-1); background: transparent; border-bottom: 0; }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > :first-child { grid-column: 1; grid-row: 2; padding-inline: var(--space-3) calc(var(--space-12) + var(--space-8)); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > :last-child { grid-column: 1; grid-row: 2; justify-self: end; position: relative; z-index: 1; width: calc(var(--space-12) + var(--space-6)); padding-inline: 0 var(--space-3); }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > :last-child input { text-align: right; }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { grid-column: 1; grid-row: 3 / span 2; align-items: flex-start; padding: var(--space-1) 0; border-top: var(--border-w) solid var(--tea-border); border-bottom: 0; }
+/* The right column, on the type's ground. */
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > button.curate-flow-cell,
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * { grid-column: 2; padding-inline: var(--space-3) var(--space-2); background: var(--cc-tint); border-inline-start: var(--border-w) solid var(--cc-edge); }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > button.curate-flow-cell { grid-row: 1; background: var(--cc-tint-hi); }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > button.curate-flow-cell .curate-flow-value:not(.text-tea-text-dim) { font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > :nth-child(1) { grid-row: 2; }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > :nth-child(2) { grid-row: 3; }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > :nth-child(3) { grid-row: 4; background: var(--cc-tint-lo); }
+/* Full width: the slider, then the answers on one line. */
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-mobile-weight-tools { padding-inline: var(--space-3); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { padding-inline: var(--space-3); background: var(--tea-bg); }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-wrap { align-items: flex-start; }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair { display: inline-grid; width: auto; grid-template-columns: auto auto; }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word { min-width: calc(var(--space-12) + var(--space-1)); padding-inline: var(--space-2); }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons + .curate-flow-buttons { justify-self: end; margin-top: calc(var(--tap-min) * -1); background: transparent; }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-testid='capture-action-footer'] { display: flex; gap: var(--space-1); }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button { width: auto; flex: none; }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome { width: auto; min-width: calc(var(--space-12) + var(--space-2)); padding-inline: var(--space-2); }
+html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-details { padding-inline: var(--space-3); border-top: var(--border-w) solid var(--tea-border); }
