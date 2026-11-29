@@ -115,4 +115,21 @@ describe('short codes', () => {
     expect(state()).toEqual({ huang: 'V1', hang: 'V27', typed: null, other: 'V5' });
     db.close();
   });
+
+  it('a merged vendor gives its number back, and an undone merge takes the lowest free one', () => {
+    // Adrian (2026-11-29): "make sure that we are not skipping around numbers".
+    const { db, run, get } = setup();
+    const code = (id: string) => get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', id)?.code;
+    for (const id of ['a', 'b', 'c']) run(`INSERT INTO customers(id,name,account_id,tags) VALUES (?,?,?,'["vendor"]')`, id, id, ACCOUNT);
+    run(`UPDATE customers SET merged_into_id = 'a', archived_at = datetime('now') WHERE id = 'b'`);
+    expect(code('b')).toBeUndefined();
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('d','d',?,'["vendor"]')`, ACCOUNT);
+    expect(code('d')).toBe('V2');
+    // Archived alone keeps its number.
+    run(`UPDATE customers SET archived_at = datetime('now') WHERE id = 'c'`);
+    expect(code('c')).toBe('V3');
+    run(`UPDATE customers SET merged_into_id = NULL, archived_at = NULL WHERE id = 'b'`);
+    expect(code('b')).toBe('V4');
+    db.close();
+  });
 });
