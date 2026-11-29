@@ -113,7 +113,7 @@ export function TeaLedger({
   onTaste,
 }: TeaLedgerProps) {
   return (
-    <div className="flex flex-col animate-[fadeIn_0.5s_ease-out]">
+    <div className="flex flex-col">
       {groups.map(group => {
         return (
           <Fragment key={group.type}>
