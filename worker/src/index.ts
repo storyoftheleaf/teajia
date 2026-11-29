@@ -14791,7 +14791,8 @@ const handleGetPendingAttendees: Handler = async (request, env) => {
             ea.created_at, ea.guest_requests, ea.notes, ea.access_tier,
             ea.customer_id, ea.contact_method, ea.magic_token, ea.photo_consent,
             ea.plus_one, ea.plus_one_name, ea.tea_preference,
-            e.id as event_id, e.title as event_title, e.event_date
+            e.id as event_id, e.title as event_title, e.event_date,
+            e.total_capacity as event_total_capacity, ${seatsTakenSql('e')} as event_seats_taken
      FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id
      WHERE e.account_id = ? AND ea.status = 'requested'
