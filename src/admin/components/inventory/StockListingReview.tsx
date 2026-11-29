@@ -13,6 +13,7 @@ import { fmtNum } from '../../../utils/formatNumber';
 import { productToInventoryItem } from '../../utils';
 import type { Product } from '../../types';
 import { ShopIntroductionReview } from './ShopIntroductionReview';
+import { TeaLine } from './stock/TeaPage';
 import { StockPublication, stockPublicationState } from './StockPublication';
 import { StockPersonalOffer } from './StockPersonalOffer';
 import { useTeaChestStockAccount } from '../../../components/AccountPanel/TeaChestStockLinks';
@@ -52,12 +53,12 @@ function StandardStockListingReview({ product, entryId, applyWording, openReques
     }
   }, [openRequested, onOpenHandled]);
   const status = stockPublicationState(product, publication.canPublish);
-  return <section aria-label="Shop publication" className="mx-3 mb-3">
-    <TeaCard teaType={product.type}
-      title={<TeaCardTitle>Shop listing</TeaCardTitle>}
-      meta={<TeaCardMeta primary={status} />}
-      actions={<Button type="button" size="sm" onClick={() => setOpen(true)}>Review listing</Button>}
-    />
+  // One of the tea page's own rows, like On the shelf and Change, never a card of its own.
+  return <section aria-label="Shop publication">
+    <TeaLine label="Shop listing">
+      <span className="text-admin-text">{status}</span>
+      <Button type="button" variant="quiet" size="sm" onClick={() => setOpen(true)}>Review listing</Button>
+    </TeaLine>
     <Modal isOpen={open} onClose={() => setOpen(false)} title="Review listing" className="!max-w-4xl">
       {returnTo && <div className="px-3 py-2">
         <Link className="btn-quiet btn-sm" to={returnTo}><ArrowLeft size={16} aria-hidden="true" />Back to tea decision</Link>
