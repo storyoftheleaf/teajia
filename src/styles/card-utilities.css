@@ -8047,7 +8047,5 @@ body.cart-panel-open .commerce-dock {
 .list-controls-search-input:focus, .list-controls-search-input:focus-visible { outline: none; box-shadow: none; }
 
 /* Hold a supplier on the phone rail and drag it (Adrian, 2026-11-29). */
-.stock-phone-strip>[data-reorder-key] { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
-.stock-phone-strip>[data-dragging="true"] { background:var(--tea-elevated); box-shadow:inset 2px 0 0 var(--tea-gold); opacity:.85; }
-.stock-phone-strip>[data-drop="before"] { box-shadow:inset 0 2px 0 var(--tea-gold); }
-.stock-phone-strip>[data-drop="after"] { box-shadow:inset 0 -2px 0 var(--tea-gold); }
+.stock-phone-strip>[data-reorder-key] { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; transition:transform var(--dur-micro) var(--ease-default); }
+.stock-phone-strip>[data-dragging="true"] { transition:none; background:var(--tea-elevated); box-shadow:inset 2px 0 0 var(--tea-gold), var(--shadow-lg); }
