@@ -27,7 +27,7 @@ Every type kit, and every style kit, has the same sections, each saying why and 
 2. How it is made, with the reason for each step.
 3. How the practice came to be, in eras where the trade knows them.
 4. Age bands, only for teas that age (dark, sheng, shou, some oolong and white): young, settling, aged, with the band edges right for that type.
-5. Brewing, with the reasons, plus one line per form (pressed, loose, rolled).
+5. Brewing, gongfu only, with the reasons, plus one line per form (pressed, loose, rolled); see [rule 4](../../docs/WISDOM_PAGE_STYLE.md#4-brewing-is-gongfu-and-it-is-good-advice-adrian-2026-11-29).
 6. What people often notice in the style, young and aged where that differs.
 
 A style kit adds only what differs from its type.
