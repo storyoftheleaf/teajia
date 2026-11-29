@@ -95,7 +95,6 @@ there, so the shop page keeps being the one place the tea is drawn.
 | Send saved teas as a collection | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
 | Collection cart prices (server) | `collectionCart.ts` | `worker/src/collectionCart.ts` |
 | What happened to a sent invoice or collection link (opened, teas looked at, saved, tasted, ordered, paid) | `SendRecordPanel` (Manage), the list of all of them `SentView` (`/admin/sent`), `sendsApi`; record a moment with `recordLinkSignal` | `src/admin/components/SendRecordPanel.tsx`, `src/lib/sendsApi.ts`, `worker/src/sendRecords.ts` |
-| A small coloured mark saying what happened to a thing: done, waiting on someone, worth a look, nothing yet | `.tone-mark` with `.tone-ok`, `.tone-warn`, `.tone-gold`, `.tone-quiet` (inks `--tea-ok`, `--tea-warn-ink`, measured) | `src/styles/card-utilities.css`, `src/styles/tokens.css` |
 | A seller's waiting invoices in Your Table: the sum owed, a report confirmed on its row, an invoice opened in place | `InvoicesSection` (it composes `OrderPayLink`, `SendRecordPanel` and `OrderPaymentsPanel`; never a second payments form) | `src/components/AccountPanel/InvoicesSection.tsx`, `InvoiceInPlace.tsx`, `invoicesWaiting.ts` |
 | Fixing an invoice: name, date, notes, lines, prices, discount, shipping (any account that sells; opens from Sales as `?edit=<id>`) | `EditOrderModal` | `src/admin/components/EditOrderModal.tsx`; server `PUT /api/invoices/:id/details` and `/items`, edit words in `worker/src/invoiceEdit.ts` |
 
@@ -193,11 +192,8 @@ Never write `/signin?returnTo=...` by hand.
 
 ## Known second copies, being replaced
 
-- **Curate** has two old folders, `src/components/TeaCompass/` (live at
-  `/admin/compass`) and `src/components/CurateV2/` (at `/admin/compass/v2`),
-  both frozen to fixes by `src/admin/guards/curateFoldersFrozen.test.ts`. New
-  Curate work goes in `src/components/curate/`. Don't copy from either folder.
-  The ordering, pricing and sample parts that Curate, Stock and the buying
-  basket borrowed from `CurateV2/` (`placeOrder`, `shopOrders`,
-  `curatePricing`, `orderBuy`, `saidFiling`, the sample `CaptureCard`) now
-  live in `src/components/curate/`.
+- **Curate** has one old folder, `src/components/TeaCompass/` (live at
+  `/admin/compass`), frozen to fixes by `src/admin/guards/curateFoldersFrozen.test.ts`.
+  New Curate work goes in `src/components/curate/`. Don't copy from it.
+  Curate version 2 was deleted on 2026-11-28; its old addresses land on the
+  live Curate (`curateV2Target()` in `src/admin/curateV2Address.ts`).

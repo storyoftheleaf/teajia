@@ -20,7 +20,7 @@ import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
 import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
 import { HomeFind } from './home/HomeFind';
-import { HomeWelcomeBack, type AddToOrder } from './home/HomeWelcomeBack';
+import { HomeWelcomeBack, useReturningBuyer, type AddToOrder } from './home/HomeWelcomeBack';
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
 
 /**
@@ -102,6 +102,8 @@ const DISPLAY = 'font-display font-normal text-[clamp(26px,2.5vw,36px)] leading-
 const TITLE = 'font-display font-normal text-[clamp(28px,2.9vw,42px)] leading-[1.06] tracking-[0.005em]';
 const BODY = 'font-body text-ui-16 leading-[1.65]';
 const META = 'font-sans text-ui-12 leading-[1.5] tracking-[0.02em]';
+/** The opener's line above the headline. */
+const KICKER = `${META} uppercase tracking-[0.14em] text-tea-gold`;
 
 /** One treatment on every photograph, so stand-ins and the night shot read as one set. Applies to the frame, so an owner's own upload gets it too. */
 const PHOTO = '[&_img]:saturate-[.85]';
@@ -144,6 +146,8 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
   // Launch 4's Home (HOME_BAR_OPEN): new opening lines, "Come to a table",
   // and the two strips. Closed, the page is exactly as it was.
   const launchFour = homeBarOpen();
+  // Someone greeted by name is not new here, so Start here steps aside for them.
+  const returning = useReturningBuyer();
   // A signed-in person is already connected: no sign-up, sign-in or email ask (W4-1).
   const signedIn = useSignedIn();
   const tea = useMemo(() => pickTea(Array.isArray(products) ? products : []), [products]);
@@ -197,11 +201,12 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           in as owner, the editor bar turns editing on, a photograph drops,
           pastes or is chosen into it, and Publish makes it live. Until one is
           published the table photograph stands in. */}
-      <HomeWelcomeBack onAddToOrder={onAddToCart} className={`${EDGE} px-6 sm:px-10 pt-6 pb-2 lg:pt-10`} />
       <section aria-label="Teajia" className="grid grid-cols-1 lg:grid-cols-[var(--teajia-sidebar-w)_minmax(0,1.45fr)_minmax(0,1fr)] lg:min-h-[88vh]">
-        <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 ${launchFour ? 'pt-10' : 'pt-14'} sm:pt-20 lg:pt-0 ${launchFour ? 'pb-7' : 'pb-10'} lg:pb-0 flex flex-col justify-center`}>
+        <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 ${launchFour ? 'pt-10' : 'pt-14'} sm:pt-20 lg:pt-0 ${launchFour ? 'pb-7' : 'pb-10'} lg:pb-0 relative flex flex-col justify-center`}>
+          {/* The welcome is its own slight box: above these words on the phone, high in this column on the desktop. */}
+          <HomeWelcomeBack onAddToOrder={onAddToCart} />
           {/* Placeholder words until Adrian names the line above the sentence (asked 2026-11-29). */}
-          {launchFour && <p className={`${META} mb-3 uppercase tracking-[0.14em] text-tea-gold`}>A home for tea</p>}
+          {launchFour && <p className={`${KICKER} mb-3`}>A home for tea</p>}
           {/* Three lines at every width (Adrian, 2026-11-29: never so big it runs to six). */}
           <h1
             className={`font-display font-light text-tea-text ${launchFour ? 'max-w-[22ch] text-[clamp(26px,6.9vw,34px)] lg:text-[clamp(38px,3.5vw,54px)]' : 'max-w-[26ch] text-[clamp(38px,3.9vw,66px)]'} leading-[1.1] tracking-[0.005em]`}
@@ -227,9 +232,11 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           )}
           {/* The opener's way in: the Start Here page, six paths into the
               practice. Discover your tea lives in Craft now, not here. */}
+          {!returning && (
           <p className={`${BODY} italic mt-5 text-tea-text-sec`}>
             <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">New here? Start here</Link>
           </p>
+          )}
         </div>
         <div className={`relative lg:col-start-3 min-h-[88vw] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>
           <EditablePhoto

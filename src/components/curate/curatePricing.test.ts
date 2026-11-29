@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { curateShelfPreview, orderLanded, orderMoney, purchaseSpendInUsd } from './curatePricing';
+import { curateShelfPreview, orderMoney, purchaseSpendInUsd } from './curatePricing';
 import { calculatePricing } from '../../admin/utils';
 import { roundPriceUp } from '../../lib/markup';
 import type { LedgerTransaction } from '../../lib/ledgerStore';
@@ -99,31 +99,6 @@ describe('Curate holds no pricing of its own', () => {
   });
 });
 
-describe('orderLanded', () => {
-  const rates = [{ currency: 'Yuan', rateToUSD: 7, lastUpdated: '' }] as any;
-  const item = (over: Record<string, unknown>) => ({ id: 'x', name: 'Tea', pricePerUnit: 1, priceIsPerGram: false, currency: 'Yuan', addedAt: '', ...over }) as any;
-
-  it('adds freight on the tea weight at the shop rate, and lands it in dollars', () => {
-    const out = orderLanded({
-      currency: 'Yuan' as any,
-      items: [
-        item({ form: 'Cake', quantityUnits: 2, pricePerUnit: 1200 }),
-        item({ priceIsPerGram: true, quantityGrams: 500, pricePerUnit: 0.48 }),
-        item({ type: 'Teaware', quantityUnits: 1, pricePerUnit: 800 }),
-      ],
-    }, rates, 85 / 7)!;
-    expect(out.subtotal).toBeCloseTo(2400 + 240 + 800);
-    expect(out.weightKg).toBeCloseTo(1.214);
-    expect(out.freightPerKg).toBeCloseTo(85);
-    expect(out.freight).toBeCloseTo(103.19, 1);
-    expect(out.landedUsd).toBeCloseTo((3440 + 103.19) / 7, 1);
-  });
-
-  it('declines when the currency has no rate', () => {
-    expect(orderLanded({ currency: 'HKD' as any, items: [] }, rates, 12)).toBeNull();
-  });
-});
-
 describe('an order counted in the money its lines are in', () => {
   it('one money: one figure, in that money', () => {
     const money = orderMoney(tx('a', 'Yuan', [{ price: 450, units: 1 }, { price: 300, units: 2 }]));
@@ -136,7 +111,6 @@ describe('an order counted in the money its lines are in', () => {
     const money = orderMoney(mixed);
     expect(money.mixed).toBe(true);
     expect(money.parts).toEqual([{ currency: 'Yuan', amount: 450 }, { currency: 'NT', amount: 1800 }]);
-    expect(orderLanded(mixed, rates, shopFreightPerKgUsd)).toBeNull();
   });
 
   it('a line with no price yet is in no total and is counted, not read as nothing', () => {
