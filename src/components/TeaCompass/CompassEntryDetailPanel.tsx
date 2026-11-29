@@ -41,6 +41,7 @@ import { TastingSession } from '../tasting/TastingSession';
 import { curateTastingUpdate } from '../../lib/curateTastingSave';
 import type { TastingData } from '../../types';
 import type { TeaCompassEntry } from './types';
+import { entryIsRejected, restoreRejectedPatch } from './types';
 
 interface CompassEntryDetailPanelProps {
   entryId: string;
@@ -177,7 +178,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   };
   const openMaterial = () => { setActiveSection('notes'); requestAnimationFrame(() => materialRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
   const identity = libraryIdentity(entry);
-  const rejected = entry.decision === 'passed_on' || entry.status === 'pass';
+  const rejected = entryIsRejected(entry);
   const shortCode = teaShortCode(supplierCodes.get(entry.linkedCustomerId || entry.vendorId || '') ?? null, entry.vendorTeaNumber);
   const amounts = libraryCardAmounts(entry, 'source');
   const savePatch = async (patch: Partial<typeof entry>) => {
@@ -222,7 +223,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       {/* The same two words as the Library card. Neither pressed is considering. */}
       <div className="tea-record-choose" role="group" aria-label="Decision">
         <button type="button" aria-pressed={entry.decision === 'selected'} onClick={() => updateEntry(entry.id, { decision: entry.decision === 'selected' ? 'considering' : 'selected' })}>{entry.decision === 'selected' ? 'Chosen' : 'Choose'}</button>
-        <button type="button" aria-pressed={rejected} onClick={() => updateEntry(entry.id, rejected ? { decision: 'considering', ...(entry.status === 'pass' ? { status: 'noted' as const } : {}) } : { decision: 'passed_on' })}>{rejected ? 'Restore' : 'Reject'}</button>
+        <button type="button" aria-pressed={rejected} onClick={() => updateEntry(entry.id, rejected ? restoreRejectedPatch(entry) : { decision: 'passed_on' })}>{rejected ? 'Restore' : 'Reject'}</button>
       </div>
       <div className="tea-record-figures" aria-label="Supplier quote figures">
         <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.priceAmount != null ? `Supplier quote ${amounts.currency} ${amounts.quote}, edit` : 'Add supplier quote'}>

@@ -22,7 +22,7 @@ import { TastingSession } from '../tasting/TastingSession';
 import { saveCurateTasting } from '../../lib/curateTastingSave';
 import type { TastingData } from '../../types';
 import type { TeaCompassEntry } from './types';
-import { entryHasBeenTasted } from './types';
+import { entryHasBeenTasted, entryIsRejected, restoreRejectedPatch } from './types';
 import { DEFAULT_LIBRARY_PRICE, type LibraryPricePreference } from './libraryPriceDisplay';
 import type { RateRow } from '../../lib/currency';
 import { type LibraryPurchaseState } from '../../lib/libraryPurchaseState';
@@ -98,7 +98,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
     await saveCompassEntry(entry.id, patch);
   };
   const saveField = (field: LibraryInlineField) => async (value: string) => savePatch(libraryInlinePatch(useTeaCompassStore.getState().getEntry(entry.id) || entry, field, value));
-  const rejected = entry.decision === 'passed_on' || entry.status === 'pass';
+  const rejected = entryIsRejected(entry);
   const chosen = libraryChosen(entry, purchaseState);
   const acquired = libraryChosen({ ...entry, decision: 'considering' }, purchaseState);
   const rating = entry.tasting?.quality ?? entry.tasting?.rating;
@@ -182,7 +182,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
             {actionBusy && <LoaderCircle size={14} className="shrink-0 animate-spin text-tea-gold" aria-hidden="true" />}
             {actionBusy ? 'Saving…' : chosen ? 'Chosen' : 'Choose'}
           </button>}
-          {!readOnly && <button type="button" disabled={actionBusy} className="tap-target library-tea-reject text-ui-12 text-tea-text-sec" onClick={() => rejected ? void runAction({ decision: 'considering', ...(entry.status === 'pass' ? { status: 'noted' as const } : {}) }, 'Restored') : setRejectOpen(true)}>{rejected ? 'Restore' : 'Reject'}</button>}
+          {!readOnly && <button type="button" disabled={actionBusy} className="tap-target library-tea-reject text-ui-12 text-tea-text-sec" onClick={() => rejected ? void runAction(restoreRejectedPatch(entry), 'Restored') : setRejectOpen(true)}>{rejected ? 'Restore' : 'Reject'}</button>}
           <button type="button" className="tap-target library-add-information text-ui-12 text-tea-text-sec" aria-label={`Add information for ${title}`} title={description || undefined} onClick={openDetail}>Add information</button>
         </>}
       >
