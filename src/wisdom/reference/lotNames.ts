@@ -16,7 +16,7 @@ interface LotName {
 const LOT_NAMES = new Map<string, readonly LotName[]>([
   ['3e29dc84-eb0d-4f18-bd71-702b18000b2a', [{
     word: 'Amitabha',
-    note: 'The maker named this tea Amitabha after a mantra that was played to the tea.',
+    note: 'This tea is named Amitabha after a mantra that was played to it.',
     source: 'Adrian, 2026-11-29',
   }]],
   ['dfde3e28-c848-4116-ba2b-ea55590b0f1e', [{
