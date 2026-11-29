@@ -318,7 +318,7 @@ const SecondaryCover: React.FC<{ to: string; kicker: string; title: React.ReactN
 type SoonPanelSpec = { key: string; slot: string; placeholder: string; title: string; dek: string; /** focal point of the photo, as CSS object-position */ position?: string };
 
 const SOON_PANELS: SoonPanelSpec[] = [
-  { key: 'brew-by-type', slot: 'soon-brew', placeholder: '/photos/lessons/soon-brew.webp', title: 'Brewing by Tea Type', dek: "Green, white, oolong, black, pu'er, yellow." },
+  { key: 'brew-by-type', slot: 'soon-brew', placeholder: '/photos/lessons/soon-brew.webp', position: '50% 60%', title: 'Brewing by Tea Type', dek: "Green, white, oolong, black, pu'er, yellow." },
   { key: 'journeys', slot: 'soon-journeys', placeholder: '/photos/lessons/soon-journeys.webp', position: '50% 36%', title: 'Three Journeys', dek: 'Guided tastings, step by step, to shape your palate.' },
 ];
 

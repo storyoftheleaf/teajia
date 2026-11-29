@@ -296,11 +296,12 @@ const AdviseLeadCover: React.FC<{ onOpen: () => void }> = ({ onOpen }) => (
   </button>
 );
 
-// ── Secondary cover, reused for the Design / Sourcing / Projects slots.
 /** Adrian's own photographs, shipped as site files, under each Advise frame until he drops another in (2026-11-29). */
-const ADVISE_PHOTOS = new Set(['cover-conversation', 'cover-design', 'cover-sourcing', 'soon-projects', 'soon-journeys']);
-const advisePhoto = (slot: string) => (ADVISE_PHOTOS.has(slot) ? { url: `/photos/advise/${slot}.webp` } : undefined);
+const ADVISE_PHOTOS: Record<string, number> = { 'cover-conversation': 0.5, 'cover-design': 0.5, 'cover-sourcing': 0.6, 'soon-projects': 0.55, 'soon-journeys': 0.5 };
+const advisePhoto = (slot: string) => (slot in ADVISE_PHOTOS ? { url: `/photos/advise/${slot}.webp`, x: 0.5, y: ADVISE_PHOTOS[slot] } : undefined);
 
+
+// ── Secondary cover, reused for the Design / Sourcing / Projects slots.
 // Renders a Link when `to` is given (Projects, once live), a button opening
 // the form otherwise. ───────────────────────────────────────────────────────
 const AdviseSecondaryCover: React.FC<{

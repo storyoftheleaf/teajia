@@ -44,7 +44,7 @@ export default function AboutPage() {
           <img src="/photos/about/pair-sourcing.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_62%]" />
         </div>
         <div className="aspect-[4/3] bg-tea-elevated rounded-xl overflow-hidden border border-tea-border">
-          <img src="/photos/about/pair-session.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+          <img src="/photos/about/pair-session.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_55%]" />
         </div>
       </div>
 
