@@ -113,16 +113,15 @@ function useWelcome(onAddToOrder?: AddToOrder) {
     now = { kind: 'last', teas: last.map(boughtAsNow) };
   }
 
-  const linkWords = 'font-display text-tea-gold transition-colors duration-300 hover:text-tea-gold-lt';
   /** The one thing to do next. */
   const action = (size: string): React.ReactNode => {
     if (!now) return null;
-    const cls = `tap-target shrink-0 whitespace-nowrap ${linkWords} ${size}`;
+    const cls = `btn-secondary btn-sm shrink-0 ${size}`;
     if (now.kind === 'cart') return <button type="button" onClick={() => openOrder(true)} className={cls}>Open your order</button>;
     if (now.kind === 'order') return <Link to="/account/orders" className={cls}>See your order</Link>;
     if (onShelf.length === 0 || !onAddToOrder) return null;
     return added
-      ? <span role="status" className={`shrink-0 whitespace-nowrap font-display text-tea-gold ${size}`}>In your order</span>
+      ? <span role="status" className={`shrink-0 whitespace-nowrap text-tea-gold ${size}`}>In your order</span>
       : <button type="button" onClick={orderAgain} className={cls}>{ORDER_AGAIN_LABEL}</button>;
   };
 
@@ -132,8 +131,8 @@ function useWelcome(onAddToOrder?: AddToOrder) {
 /**
  * Your teas, in the contents (Adrian, 2026-11-29: "Be critical, how would a
  * good website do this?" He chose to take the welcome off the cover). The cover
- * stays the brand's alone; a returning buyer finds their teas right under the cover, full width, in
- * the doors' columns and hairline:
+ * stays the brand's alone; a returning buyer finds their teas right under the cover, full width,
+ * from the very edge (no numeral column), with the doors' hairline:
  * two lines, "Your teas" with what is happening now, then the teas' names and
  * the one action, and the first tea's picture at the right where a door's
  * picture stands, large enough to read (Adrian, 2026-11-29: "2 lines with a
@@ -148,23 +147,22 @@ export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: str
 
   return (
     <section aria-label="Your teas" data-testid="home-your-teas" className={className}>
-      <div className="grid grid-cols-[1.75rem_minmax(0,1fr)_3.75rem] items-center gap-x-3 border-b border-tea-border py-5 lg:grid-cols-[2.25rem_minmax(0,1fr)_4.5rem] lg:py-7">
-        <span aria-hidden="true" />
+      <div className="grid grid-cols-[minmax(0,1fr)_3.75rem] items-center gap-x-4 border-b border-tea-border py-5 lg:grid-cols-[minmax(0,1fr)_4.5rem] lg:py-7">
         <div className="min-w-0">
           <p className="flex min-w-0 items-baseline justify-between gap-x-4">
             <span className="min-w-0 truncate">
               <span className="font-display text-ui-20 text-tea-text">Your teas</span>
               <span className="ml-3 hidden font-display text-ui-16 text-tea-text-dim sm:inline">{stateWords(now)}</span>
             </span>
-            {action('text-ui-16')}
+            {action('')}
           </p>
-          <p className="mt-1 truncate">
+          <p className="mt-2 font-display text-ui-16 leading-snug text-tea-text-sec">
             {now.teas.map((tea, i) => (
               <React.Fragment key={tea.key}>
-                {i > 0 && <span aria-hidden="true" className="font-display text-ui-16 text-tea-text-dim">{' · '}</span>}
+                {i > 0 && ', '}
                 {tea.href
-                  ? <Link to={tea.href} title={tea.name} className="font-display text-ui-16 text-tea-text-sec transition-colors duration-300 hover:text-tea-gold">{tea.name}</Link>
-                  : <span className="font-display text-ui-16 text-tea-text-sec">{tea.name}</span>}
+                  ? <Link to={tea.href} className="underline decoration-tea-border underline-offset-4 transition-colors duration-300 hover:text-tea-gold hover:decoration-tea-gold">{tea.name}</Link>
+                  : <span>{tea.name}</span>}
               </React.Fragment>
             ))}
           </p>
