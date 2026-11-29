@@ -29,6 +29,13 @@ export function lastOrderTeas(teas: BoughtTea[]): BoughtTea[] {
  * at last time's weight. Two lines at every width: the names keep to one line.
  * Anyone else gets `children`, the kicker as it was. No counts, no nudge.
  */
+/** Whether this person is greeted as a returning buyer: signed in, with a last invoice to show. */
+export function useReturningBuyer(): boolean {
+  const authUser = useAppStore(s => s.authUser);
+  const { teas } = useMyBoughtTeas();
+  return Boolean(authUser) && lastOrderTeas(teas.filter(tea => tea.unit === 'g')).length > 0;
+}
+
 export const HomeWelcomeBack: React.FC<{
   className?: string;
   /** The opener's kicker type, so the greeting is set exactly as the line it stands in for. */
