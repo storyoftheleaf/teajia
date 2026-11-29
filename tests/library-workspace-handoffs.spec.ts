@@ -89,6 +89,7 @@ test.describe('Library workspace handoffs', () => {
     await openRecordSection(page, 'Source material');
     await expect(record(page).getByRole('textbox', { name: 'Note from You', exact: true })).toHaveValue('The farmer picked this before the spring rain.');
     await expect(record(page).getByRole('textbox', { name: 'Notes', exact: true })).toHaveValue(sourceEntry.notes);
+    await openRecordSection(page, 'Tea photos');
     await expect(record(page).getByRole('region', { name: 'Tea photos' }).getByAltText('Photo 1').first()).toBeVisible();
     await openRecordSection(page, 'Story & description');
     await record(page).getByRole('textbox', { name: 'Description', exact: true }).fill('Edited description with a clear origin and harvest.');
@@ -159,6 +160,7 @@ test.describe('Library workspace handoffs', () => {
     await openRecordSection(page, 'Source material');
     await expect(record(page).getByRole('textbox', { name: 'Notes', exact: true })).toHaveValue(sourceEntry.notes);
     await expect(record(page).getByRole('button', { name: /View in Stock/ })).toBeVisible();
+    await openRecordSection(page, 'Tea photos');
     await expect(record(page).getByRole('region', { name: 'Tea photos' }).getByAltText('Photo 1').first()).toBeVisible();
     await noOverflow(page);
   });

@@ -610,7 +610,7 @@ test.describe('Curate Library decisions and retrieval', () => {
       useTeaCompassStore.setState((state: any) => ({ entries: state.entries.map((entry: any) => entry.id === 'selected' ? { ...entry, photos: ['data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"/%3E', 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"/%3E'] } : entry) }));
     });
     await page.getByTestId('library-entry-selected').filter({ visible: true }).getByRole('button', { name: 'Add information for River Stone', exact: true }).click();
-    await openRecordSection(page, 'Source material');
+    await openRecordSection(page, 'Tea photos');
     const trigger = page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Frame photo 1', exact: true }).first();
     await trigger.click();
     await page.getByRole('button', { name: 'View original', exact: true }).click();

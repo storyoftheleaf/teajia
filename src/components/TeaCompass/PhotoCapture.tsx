@@ -42,7 +42,7 @@ interface PhotoCaptureProps {
   /** 'hero' renders the full-width square camera tile that leads the capture
    *  card: tap anywhere to open the camera before a photo exists; after a
    *  photo, it fills the tile with scan/add actions overlaid bottom-right. */
-  variant?: 'strip' | 'hero' | 'viewer';
+  variant?: 'strip' | 'hero' | 'viewer' | 'picker';
   /** 'viewer' only (the Library card's photo): the photo viewer opens on mount
    *  and this is called when it closes. Nothing else is drawn. */
   onViewerClose?: () => void;
@@ -54,6 +54,10 @@ interface PhotoCaptureProps {
    *  shared. A target that is still `null` (mounting) draws nothing yet. */
   scanTarget?: HTMLElement | null;
   stripTarget?: HTMLElement | null;
+  /** 'picker' only: the parent's own button calls this from its tap, so the
+   *  phone's photo screen (library, camera or scan, several at once) opens at
+   *  once. Only a line saying the photos are saving is drawn. */
+  pickerRef?: React.MutableRefObject<(() => void) | null>;
 }
 
 interface PendingPreview {
@@ -127,6 +131,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   scanTarget,
   stripTarget,
   onViewerClose,
+  pickerRef,
 }) => {
   const canScan = useAppStore(selectIsOwnerTier);
   const split = scanTarget !== undefined;
@@ -428,10 +433,14 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
     closeScanner();
   };
 
+  // Several photos may be picked at once; only the first is read as a label.
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>, scanLabel = !split) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(e.target.files ?? []);
     e.target.value = '';
+    await Promise.all(files.map((file, index) => addPickedFile(file, scanLabel && index === 0)));
+  };
+
+  const addPickedFile = async (file: File, scanLabel: boolean) => {
 
     const localUrl = URL.createObjectURL(file);
     setPendingPreviews((prev) => [...prev, { localUrl, uploading: true, failed: false }]);
@@ -1155,12 +1164,20 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
     </>
   );
 
+  if (pickerRef) pickerRef.current = () => fileInputRef.current?.click();
+  const saving = pendingPreviews.filter(photo => photo.uploading).length;
+  const failed = pendingPreviews.filter(photo => photo.failed).length;
+  const pickerStatus = saving || failed ? <span role="status" className="text-ui-12 text-tea-text-sec">
+    {saving ? `Saving ${saving === 1 ? 'photo' : `${saving} photos`}…` : <>{failed === 1 ? 'A photo' : `${failed} photos`} did not save. <button type="button" className="tap-target text-tea-gold" onClick={() => setPendingPreviews(prev => prev.filter(photo => !photo.failed))}>Dismiss</button></>}
+  </span> : null;
+
   return (
     <>
       <input
         ref={fileInputRef}
         type="file"
         accept="image/*"
+        multiple
         onChange={handleFileChange}
         className="hidden"
       />
@@ -1176,7 +1193,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
         </BottomSheet>
       </>}
 
-      {viewerOnly ? null : variant === 'hero' ? heroArea : stripRow}
+      {variant === 'picker' ? pickerStatus : viewerOnly ? null : variant === 'hero' ? heroArea : stripRow}
 
       {/* Action menu: a bottom sheet so it never clips at the viewport edge
           and gives big thumb-friendly rows. Renders once outside the
