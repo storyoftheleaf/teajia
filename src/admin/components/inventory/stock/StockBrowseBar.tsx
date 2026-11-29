@@ -70,7 +70,7 @@ export function StockBrowseBar(props: Props) {
     // The view name reads as one word with a small arrow; the native menu sits
     // over it, so the tap opens the phone's own picker. The count left this
     // line (2026-11-29): the rail beside the list says how many.
-    return <><ListControls testId="inventory-purpose-row" className="stock-list-controls" leading={props.phone.leading} search={props.phone.search}
+    return <><ListControls testId="inventory-purpose-row" leading={props.phone.leading} search={props.phone.search}
       onView={props.phone.onView} viewChanged={active.length > 0} viewLabel="View options">
       <label className="tap-target relative inline-flex min-w-0 shrink-0 items-center gap-1 pr-1 font-display text-ui-17 font-medium leading-none text-tea-text">
         <span className="truncate">{name}</span>
