@@ -50,7 +50,7 @@ export const FindATable: React.FC = () => {
   };
 
   return (
-    <div className="w-full animate-[fadeIn_0.5s_ease-out]">
+    <div className="w-full">
       <Helmet>
         <title>Find a Teajia table</title>
         <meta

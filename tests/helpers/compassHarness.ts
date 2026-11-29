@@ -511,10 +511,3 @@ export async function openCompass(page: Page, form?: 'classic') {
   await page.goto(form ? `/admin/compass?form=${form}` : '/admin/compass', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 15_000 });
 }
-
-/** Opens Curate v2 (the rebuilt Curate) on a tab the route can name: today, table, teas or orders. */
-export async function openCurateV2(page: Page, tab: 'today' | 'table' | 'teas' | 'orders' = 'today') {
-  await page.goto(`/admin/compass/v2${tab === 'today' ? '' : `?tab=${tab}`}`, { waitUntil: 'domcontentloaded' });
-  const label = { today: 'Today', table: 'Table', teas: 'Teas', orders: 'Orders' }[tab];
-  await expect(page.getByRole('tab', { name: label, exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 15_000 });
-}

@@ -1,7 +1,6 @@
 /**
- * The logic behind Curate v2's new surfaces, kept out of the components so it
- * can be asked directly: what is waiting on Today, how a price reads the way the
- * vendor quoted it, and the fast tasting.
+ * Curate's tea logic, kept out of the components so it can be asked directly:
+ * how a price reads the way the vendor quoted it, and the fast tasting.
  *
  * The fast tasting writes ONLY into the full tasting's own fields and ids
  * (src/data/teajia-tasting-taxonomy.json, and TastingData's `cleanliness` and
@@ -9,23 +8,10 @@
  * never disagree. Nothing here invents a term.
  */
 import type { TastingData } from '../../types';
-import { currencyInText, isUnrecordedCurrency, rateToUsd } from '../../lib/currency';
-import type { Currency, ExchangeRate } from '../../admin/types';
+import type { Currency } from '../../admin/types';
 import type { TeaCompassEntry } from './types';
 
-// ── Today ────────────────────────────────────────────────────────────────
-
-export type TodayAction = 'taste' | 'decide' | 'add-cost' | 'shelf';
-
-export interface TodayItem {
-  entryId: string;
-  name: string;
-  /** Who it is from, or what it is, in one or two words. */
-  who: string;
-  action: TodayAction;
-}
-
-const ACTION_ORDER: Record<TodayAction, number> = { taste: 0, decide: 1, 'add-cost': 2, shelf: 3 };
+// ── Tasting ──────────────────────────────────────────────────────────────
 
 export function hasTasting(t: TastingData | undefined): boolean {
   if (!t) return false;
@@ -37,39 +23,6 @@ export function hasTasting(t: TastingData | undefined): boolean {
     || (t.feeling?.length ?? 0) > 0;
 }
 
-/**
- * What needs Adrian, one item per tea, the most pressing reason only.
- * A tea he passed on never asks for anything.
- */
-export function todayItems(entries: readonly TeaCompassEntry[]): TodayItem[] {
-  const items: TodayItem[] = [];
-  for (const e of entries) {
-    if (e.decision === 'passed_on' || e.status === 'pass' || e.status === 'depleted') continue;
-    const name = e.name?.trim() || 'Untitled tea';
-    const vendor = e.vendorName?.trim() || '';
-    let action: TodayAction | null = null;
-    let who = vendor;
-    if (e.sampleState === 'received') { action = 'taste'; who = 'sample'; }
-    else if (e.status === 'in_stock' && !e.draftProductId) { action = 'shelf'; who = 'arrived'; }
-    else if (hasTasting(e.tasting) && (e.decision == null || e.decision === 'considering') && e.status !== 'buying' && e.status !== 'incoming') action = 'decide';
-    else if (e.category === 'tea' && e.priceAmount == null && e.status !== 'in_stock' && e.status !== 'incoming') action = 'add-cost';
-    if (action) items.push({ entryId: e.id, name, who, action });
-  }
-  return items.sort((a, b) => ACTION_ORDER[a.action] - ACTION_ORDER[b.action]);
-}
-
-export interface TodaySections {
-  /** Tasted and waiting for a choice, plus samples that arrived and want tasting. */
-  decide: TodayItem[];
-  /** Saved without a price. */
-  cost: TodayItem[];
-  /** Arrived, not yet on the shop shelf. */
-  shelve: TodayItem[];
-  /** Ordered or being ordered, with how long it has been. */
-  onTheWay: Array<{ entryId: string; name: string; vendor: string; days: number | null; ordering: boolean }>;
-}
-
-/** Whole days since an ISO time, or null when it is missing or in the future. */
 /**
  * A vendor's stock code at the front of a tea's name ("LKY-PE8 Top Aged
  * Yunnan Pu Erh", "XWT-LB1 Organic Liu Bao") is bookkeeping, not the tea's
@@ -89,38 +42,6 @@ export function listName(name: string | null | undefined): string {
   return splitStockCode(name).name;
 }
 
-export function daysSince(iso: string | undefined | null, now: number = Date.now()): number | null {
-  if (!iso) return null;
-  const d = Math.floor((now - new Date(iso).getTime()) / 86_400_000);
-  return Number.isFinite(d) && d >= 0 ? d : null;
-}
-
-/** Today's tea sections, each a different kind of thing; an empty one is simply empty. */
-export function todaySections(entries: readonly TeaCompassEntry[], now: number = Date.now()): TodaySections {
-  const items = todayItems(entries);
-  return {
-    decide: items.filter((i) => i.action === 'taste' || i.action === 'decide'),
-    cost: items.filter((i) => i.action === 'add-cost'),
-    shelve: items.filter((i) => i.action === 'shelf'),
-    onTheWay: entries
-      .filter((e) => (e.status === 'incoming' || e.status === 'buying') && e.decision !== 'passed_on')
-      .map((e) => ({
-        entryId: e.id,
-        name: e.name?.trim() || 'Untitled tea',
-        vendor: e.vendorName?.trim() || '',
-        days: daysSince(e.updatedAt, now),
-        ordering: e.status === 'buying',
-      })),
-  };
-}
-
-export const TODAY_ACTION_LABEL: Record<TodayAction, string> = {
-  taste: 'Taste',
-  decide: 'Decide',
-  'add-cost': 'Add cost',
-  shelf: 'Shelf',
-};
-
 // ── Price, the way the vendor said it ────────────────────────────────────
 
 const PIECE_FORMS = ['Cake', 'Brick', 'Tuo'];
@@ -134,25 +55,6 @@ export function pieceWeightGrams(entry: Pick<TeaCompassEntry, 'form' | 'pricePer
   if (entry.packSizeGrams && entry.packSizeGrams > 0) return entry.packSizeGrams;
   if (entry.pricePerUnitGrams && entry.pricePerUnitGrams > 0) return entry.pricePerUnitGrams;
   return null;
-}
-
-/**
- * What one gram of a tea cost, in dollars, for ranking teas against each other.
- * Infinity when it cannot be worked out (no price, no weight, teaware, or a
- * currency the shop has no rate for), so such a tea sorts last. Never a rate of
- * 1: a yuan price read as dollars would rank as seven times what it cost, and
- * a plain `price / grams` ranked NT$ and yuan teas by their bare numbers.
- */
-export function costPerGramUsd(
-  entry: Pick<TeaCompassEntry, 'category' | 'priceAmount' | 'priceCurrency' | 'form' | 'pricePerUnitGrams' | 'packSizeGrams'>,
-  rates: readonly ExchangeRate[] | null | undefined,
-): number {
-  if (entry.category === 'teaware' || entry.priceAmount == null) return Number.POSITIVE_INFINITY;
-  const grams = pieceWeightGrams(entry) ?? (entry.pricePerUnitGrams && entry.pricePerUnitGrams > 0 ? entry.pricePerUnitGrams : null);
-  if (!grams) return Number.POSITIVE_INFINITY;
-  const rate = isUnrecordedCurrency(entry.priceCurrency) ? 1 : rateToUsd(rates, entry.priceCurrency);
-  if (!rate || !(rate > 0)) return Number.POSITIVE_INFINITY;
-  return entry.priceAmount / grams / rate;
 }
 
 /**
@@ -187,26 +89,6 @@ export function currencyForNewPrice(
   if (entry.priceAmount != null || entry.touchedFields?.includes('priceCurrency')) return undefined;
   return shownCurrency(entry, tableCurrency);
 }
-
-/** The unit a price was quoted in: "cake", "jin", "liang", "g", or "100 g". */
-export function quotedUnit(entry: Pick<TeaCompassEntry, 'form' | 'pricePerUnitGrams' | 'category'>): string {
-  if (entry.category === 'teaware') return 'each';
-  if (entry.form && PIECE_FORMS.includes(entry.form)) return entry.form.toLowerCase();
-  const g = entry.pricePerUnitGrams;
-  if (g === 500) return 'jin';
-  if (g === 50) return 'liang';
-  if (g === 1) return 'g';
-  if (g != null && g > 0) return `${g} g`;
-  return '';
-}
-
-/** How a vendor might quote a loose tea, as grams per quoted unit. */
-export const QUOTE_UNITS: ReadonlyArray<{ id: string; label: string; grams: number }> = [
-  { id: 'jin', label: 'per jin · 500 g', grams: 500 },
-  { id: 'liang', label: 'per liang · 50 g', grams: 50 },
-  { id: '100g', label: 'per 100 g', grams: 100 },
-  { id: 'g', label: 'per gram', grams: 1 },
-];
 
 // ── Fast tasting ─────────────────────────────────────────────────────────
 
@@ -327,41 +209,6 @@ export interface LinePrice {
   grams?: number;
   /** The line with the price taken out. */
   rest: string;
-}
-
-const UNIT_WORDS: Array<[RegExp, LinePrice['unit']]> = [
-  [/^(?:jin|斤)$/i, 'jin'],
-  [/^(?:liang|两)$/i, 'liang'],
-  [/^(?:100\s?g|100\s?grams?)$/i, '100g'],
-  [/^(?:g|gram|grams|克)$/i, 'g'],
-  [/^(?:cake|cakes|bing|饼)$/i, 'cake'],
-  [/^(?:brick|bricks|砖)$/i, 'brick'],
-  [/^(?:tuo|沱)$/i, 'tuo'],
-];
-
-/**
- * Reads "¥450/cake", "380 a jin", "NT$1800 per 150g" out of a typed or spoken
- * line. A number counts as a price only when it carries a currency mark or a
- * unit, so a year ("2018") or a count in a name is never read as one.
- */
-export function readLinePrice(line: string): LinePrice | null {
-  const re = /(nt\$|hk\$|cn¥|¥|￥|\$|rmb|cny|usd|ntd|nt|hkd)?\s?(\d[\d,]*(?:\.\d+)?)\s?(元|块|yuan|rmb)?\s*(?:\/|per|a|each|for|一)?\s*(\d+\s?g(?:rams?)?|jin|斤|liang|两|grams?|g|克|cakes?|bing|饼|bricks?|砖|tuo|沱)?(?![\w])/gi;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(line))) {
-    const [whole, pre, num, post, unitWord] = m;
-    if (!pre && !post && !unitWord) continue;
-    const amount = Number(num.replace(/,/g, ''));
-    if (!Number.isFinite(amount) || amount <= 0) continue;
-    const mark = (pre || post || '').trim();
-    const currency = mark ? currencyInText(mark) ?? undefined : undefined;
-    const gramsMatch = unitWord ? /^(\d+)\s?g/i.exec(unitWord.trim()) : null;
-    const grams = gramsMatch ? Number(gramsMatch[1]) : undefined;
-    const unit = gramsMatch ? undefined : unitWord ? UNIT_WORDS.find(([r]) => r.test(unitWord.trim()))?.[1] : undefined;
-    if (!currency && !unit && !grams) continue;
-    const rest = (line.slice(0, m.index) + ' ' + line.slice(m.index + whole.length)).replace(/\s{2,}/g, ' ').trim();
-    return { amount, currency, unit, grams, rest };
-  }
-  return null;
 }
 
 /** The entry fields a line price writes, in the shapes Curate already uses. */

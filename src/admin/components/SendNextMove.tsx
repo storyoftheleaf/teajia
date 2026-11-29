@@ -67,23 +67,23 @@ export const SendNextMove: React.FC<{ send: SendSummary }> = ({ send }) => {
   };
 
   return (
-    <div className="border-t border-tea-border px-5 py-3" data-testid="send-next-move">
+    <div className="border-t border-tea-border px-4 md:px-5 py-2" data-testid="send-next-move">
       {send.payment_reported && asking !== 'record' ? (
         asking === 'claim' && claim ? (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-auto text-ui-14 text-tea-text">Has {formatUsd(claim.amount_usd)} arrived?</span>
+            <span className="mr-auto text-ui-13 text-tea-text">Has {formatUsd(claim.amount_usd)} arrived?</span>
             <Button variant="quiet" size="sm" onClick={() => setAsking(null)}>Not yet</Button>
             <Button size="sm" loading={busy} onClick={() => run(() => api.invoicePayments.confirm(claim.id))} icon={<Check size={15} />}>Yes, received</Button>
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-auto text-ui-14 text-tea-text">{send.to || 'They'} say{send.to ? 's' : ''} {claim ? formatUsd(claim.amount_usd) : 'the money'} is sent</span>
-            <Button size="sm" disabled={!claim} onClick={() => setAsking('claim')}>Confirm received</Button>
+            <span className="mr-auto text-ui-13 text-tea-text">{send.to || 'They'} say{send.to ? 's' : ''} {claim ? formatUsd(claim.amount_usd) : 'the money'} is sent</span>
+            <Button variant="secondary" size="sm" disabled={!claim} onClick={() => setAsking('claim')}>Confirm received</Button>
           </div>
         )
       ) : asking === 'record' ? (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-auto text-ui-14 text-tea-text">
+          <span className="mr-auto text-ui-13 text-tea-text">
             {owed === null ? (record.isError ? 'The amount owed could not be read.' : 'Checking what is owed…') : `Record ${formatUsd(owed)} received?`}
           </span>
           <Button variant="quiet" size="sm" onClick={() => setAsking(null)}>Cancel</Button>
@@ -93,10 +93,10 @@ export const SendNextMove: React.FC<{ send: SendSummary }> = ({ send }) => {
       ) : (
         <div className="flex flex-wrap items-center gap-2">
           <span className="mr-auto text-ui-13 text-tea-text-sec">{send.opened_times > 0 ? 'Opened, not paid yet' : 'Not opened yet'}</span>
-          <Button variant="secondary" size="sm" onClick={remind} icon={<Bell size={15} />}>Remind</Button>
+          <Button variant="quiet" size="sm" onClick={remind} icon={<Bell size={15} />}>Remind</Button>
           {/* Part paid: the rest is recorded on the order, where the amount is typed. */}
           {send.payment_status !== 'partial' && (
-            <Button variant="secondary" size="sm" onClick={() => setAsking('record')} icon={<Check size={15} />}>Paid</Button>
+            <Button variant="quiet" size="sm" onClick={() => setAsking('record')} icon={<Check size={15} />}>Paid</Button>
           )}
         </div>
       )}

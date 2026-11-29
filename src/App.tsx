@@ -1127,7 +1127,7 @@ const AppContent = () => {
                 <Route path="/shop" element={
                   <ErrorBoundary>
                     <Suspense fallback={<EmblemLoader />}>
-                      <div className="w-full animate-[fadeIn_0.5s_ease-out]">
+                      <div className="w-full">
                         <Shop teaInventory={teaInventory} teawareInventory={teawareInventory} onAddToCart={handleAddToCart} cartItemCount={cart.length} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} isLoading={inventoryLoading} isError={inventoryError} error={inventoryErrorObj} onRetry={refetchInventory} modalLocation={location} />
                       </div>
                     </Suspense>

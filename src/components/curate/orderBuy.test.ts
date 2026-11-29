@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
-import { addTeaToDraftOrder, NO_VENDOR_YET, releaseTeaFromOrder, removeTeaFromDraftOrders } from './orderBuy';
+import { addTeaToDraftOrder, NO_VENDOR_YET, releaseTeaFromOrder } from './orderBuy';
 import { ledgerItemAmount, orderMoney } from './curatePricing';
 import { orderLinePrice } from './curateV2Model';
 import type { TeaCompassEntry } from './types';
@@ -137,23 +137,6 @@ describe('Buy puts a tea on its vendor\'s draft order', () => {
     const entry = useTeaCompassStore.getState().entries.find((e) => e.id === 'a')!;
     expect(entry.status).toBe('noted');
     expect(entry.decision).toBeNull();
-  });
-
-  it('Pass after Buy takes the tea off the draft, and an order left empty goes with it; a confirmed order is left alone', () => {
-    const a = put({ id: 'a', vendorName: 'Wang', vendorId: 'v1' });
-    const b = put({ id: 'b', vendorName: 'Wang', vendorId: 'v1', priceAmount: 300 });
-    const tx = addTeaToDraftOrder(a)!;
-    addTeaToDraftOrder(b);
-    removeTeaFromDraftOrders(a);
-    expect(useLedgerStore.getState().transactions.find((t) => t.id === tx)!.items.map((i) => i.compassEntryId)).toEqual(['b']);
-    removeTeaFromDraftOrders(b);
-    expect(useLedgerStore.getState().transactions).toHaveLength(0);
-
-    const c = put({ id: 'c', vendorName: 'Li', vendorId: 'v2' });
-    const sent = addTeaToDraftOrder(c)!;
-    useLedgerStore.getState().confirmTransaction(sent);
-    removeTeaFromDraftOrders(c);
-    expect(useLedgerStore.getState().transactions.find((t) => t.id === sent)!.items).toHaveLength(1);
   });
 
   it('a cake entered as 200 g is carried on the order at 200 g, as its own screen prices it', () => {
