@@ -1,8 +1,8 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { TeaCup } from '../TeaCupIcon';
-import { TeaCardMetric, TeaCardMetrics } from '../tea/TeaCard';
 import { TeaPanelSummary } from '../tea/TeaPanelSummary';
-import { getThemeColor } from '../../admin/themeUtils';
-import { useProducts } from '../../admin/hooks/useAdminData';
+import { useCustomers, useProducts } from '../../admin/hooks/useAdminData';
+import { teaShortCode } from '../../lib/shortCodes';
 import { sharedStockRecordId, sharedStockRecordHref } from '../../lib/sharedTeaRecord';
 import { CurateRecordTools } from '../curate/CurateRecordTools';
 import { syncCompassEntries, hydrateCompassEntries } from '../../lib/teaCompassSync';
@@ -18,15 +18,14 @@ import { TeaRecordFields, RecordVoice } from './TeaRecordFields';
 import { TeaRecordAssistant } from './TeaRecordAssistant';
 import { PhotoCapture } from './PhotoCapture';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { CollectionPill } from '../../admin/components/collections/CollectionPill';
-import { Pencil, Share2, Star, Trash2, X } from 'lucide-react';
+import { Share2, Star, Trash2, X } from 'lucide-react';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { useNotesStore } from '../../lib/notesStore';
 import { syncNotes } from '../../lib/notesSync';
 import { AddToSampleButton } from '../samples/AddToSampleButton';
-import { DecisionControl } from './DecisionControl';
 import { CreateInventoryRecordAction } from './CreateInventoryRecordAction';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { useLibraryPurchases, purchaseStateLabel } from '../../lib/libraryPurchaseState';
@@ -42,6 +41,7 @@ import { TastingSession } from '../tasting/TastingSession';
 import { curateTastingUpdate } from '../../lib/curateTastingSave';
 import type { TastingData } from '../../types';
 import type { TeaCompassEntry } from './types';
+import { entryIsRejected, restoreRejectedPatch } from './types';
 
 interface CompassEntryDetailPanelProps {
   entryId: string;
@@ -79,6 +79,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const allNotes = useNotesStore(s => s.notes);
   const purchases = useLibraryPurchases();
   const stockProducts = useProducts({ enabled: !previewEntry });
+  const { data: suppliers = [] } = useCustomers();
+  const supplierCodes = new Map(suppliers.filter(supplier => supplier.vendorCode).map(supplier => [supplier.id, supplier.vendorCode!]));
   const arrival = useArrivalStep();
   const [tastingOpen, setTastingOpen] = useState(false);
   const [askLeafUsed, setAskLeafUsed] = useState(false);
@@ -99,6 +101,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const stockProductId = entry ? sharedStockRecordId(entry, stockProducts.data || []) : undefined;
   const stockProduct = stockProducts.data?.find(product => product.id === stockProductId);
   const teaPathResult = useTeaPath(entry, stockProduct, !previewEntry);
+  const queryClient = useQueryClient();
   if (!entry || !teaPathResult) return null;
   const { path, purchase } = teaPathResult;
   const workingStock = stockProduct && (stockProduct.inventoryPurpose != null
@@ -136,7 +139,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const pathActions: TeaPathActions = {
     arrival: { label: 'Review arrival', run: () => arrival.open({ kind: 'tea', entryId: entry.id }) },
     taste: { label: 'Taste', run: () => setTastingOpen(true) },
-    decide: { label: '', hint: 'Want or Reject, above' },
+    decide: { label: '' },
     stock: { label: '', hint: 'Add to Stock, below' },
     amount: stockProductId ? { label: '', hint: 'Fill it in below' } : undefined,
     cost: stockProductId ? { label: '', hint: 'Fill it in below' } : undefined,
@@ -174,8 +177,10 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     useNotesStore.getState().updateNote(id, text);
     void syncNotes().catch(() => {});
   };
-  const openMaterial = () => { setActiveSection('notes'); requestAnimationFrame(() => materialRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
+  const openMaterial = () => { setActiveSection('tea'); requestAnimationFrame(() => materialRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
   const identity = libraryIdentity(entry);
+  const rejected = entryIsRejected(entry);
+  const shortCode = teaShortCode(supplierCodes.get(entry.linkedCustomerId || entry.vendorId || '') ?? null, entry.vendorTeaNumber, entry.category);
   const amounts = libraryCardAmounts(entry, 'source');
   const savePatch = async (patch: Partial<typeof entry>) => {
     if (!accountScopeId) throw new Error('Sign in to save changes.');
@@ -184,52 +189,60 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     const current = useTeaCompassStore.getState();
     if (current.accountScopeId !== accountScopeId || current.accountScopeRevision !== accountScopeRevision || !current.getEntry(entry.id)?.synced) throw new Error('Saved on this device; sync is pending. Retry.');
   };
+  const saveGivenName = (value: string) => savePatch({ givenName: value.trim() || null, shopName: null });
   const saveField = (field: LibraryInlineField) => (value: string) => savePatch(libraryInlinePatch(entry, field, value));
   const chosenName = (entry.givenName ?? entry.shopName)?.trim();
   const hasChosenName = !!chosenName && chosenName !== entry.name.trim();
-  const editChosenName = <LibraryGivenName entry={entry} emptyLabel="Add name" className={hasChosenName ? 'text-ui-17 font-medium text-tea-text' : undefined} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />;
+  const editChosenName = <LibraryGivenName entry={entry} emptyLabel="Add name" className={hasChosenName ? 'text-ui-17 font-medium text-tea-text' : 'text-tea-gold-lt'} onSave={saveGivenName} />;
   const editSourceName = <LibraryInlineValue multiline value={identity.name} display={identity.name || 'Name this tea'} label="Tea name" onSave={saveField('name')} />;
   return <div className="tea-record-panel flex h-full min-w-0 flex-col" data-testid="library-entry-detail">
-    {!embedded && <header className="shrink-0 flex min-h-14 items-center gap-2 border-b border-tea-border px-3 py-1" data-testid="tea-record-header">
+    {!embedded && <header className="shrink-0 flex min-h-tap items-center gap-2 border-b border-tea-border px-2" data-testid="tea-record-header">
       <button type="button" onClick={onClose} aria-label="Close detail panel" className="tap-target min-h-tap min-w-tap flex items-center justify-center text-tea-text-sec"><X size={18} /></button>
       <h2 className={`${T.h3} min-w-0 flex-1 truncate text-tea-text`}>Tea record</h2>
-      <span role="status" className="shrink-0 text-ui-11 text-tea-text-dim">{syncError ? 'Saved locally' : entry.synced ? 'Saved' : 'Saving…'}</span>
+      <span role="status" className="shrink-0 text-ui-11 text-tea-text-sec">{syncError ? 'Saved locally' : entry.synced ? 'Saved' : 'Saving…'}</span>
     </header>}
-    <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-nav-gap" data-testid="tea-record-scroll">
-      <div className="py-3">
-        <TeaPanelSummary
-          accent={getThemeColor(entry.type || '')}
+    <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-nav-gap" data-testid="tea-record-scroll">
+      <div className="pt-1">
+        <TeaPanelSummary plain
           title={hasChosenName ? editChosenName : editSourceName}
           subtitle={hasChosenName ? editSourceName : undefined}
           metadata={<>
-            <span className="break-words">{linkedSupplier.name || entry.vendorName || 'Supplier not recorded'}</span>
-            {entry.type && <span>· {entry.type}</span>}
-            <LibraryInlineValue value={identity.year} display={identity.year ? `· ${identity.year}` : 'Add year'} label="Year" onSave={saveField('year')} />
-            {!hasChosenName && editChosenName}
+            {/* The supplier's name opens their shared record (no pencil). */}
+            {linkedSupplier.name || entry.vendorName
+              ? <LibrarySupplierActions asName supplierId={linkedSupplier.id ?? entry.vendorId} supplierName={linkedSupplier.name || entry.vendorName || 'Supplier'} onRenamed={() => { if (accountScopeId) void hydrateCompassEntries(accountScopeId); }} />
+              : <span>Supplier not recorded</span>}
           </>}
-          trailing={<LibrarySupplierActions supplierId={linkedSupplier.id ?? entry.vendorId} supplierName={linkedSupplier.name || entry.vendorName || 'Supplier'} onRenamed={() => { if (accountScopeId) void hydrateCompassEntries(accountScopeId); }} />}
+          facts={<>
+            {entry.type && <span>{entry.type}</span>}
+            <LibraryInlineValue value={identity.year} display={identity.year || 'Add year'} label="Year" onSave={saveField('year')} />
+            {shortCode && <span className="tabular-nums" data-testid="library-card-code">{shortCode}</span>}
+          </>}
         />
       </div>
-      <div className="tea-panel-metrics flex flex-wrap items-center gap-x-2">
-        <div className="min-w-0 flex-1">
-          <TeaCardMetrics label="Supplier quote figures">
-            <TeaCardMetric label="Supplier quote">{entry.priceAmount != null ? `${amounts.currency} ${amounts.quote}${entry.category === 'teaware' ? ' / piece' : ''}` : 'Not recorded'}</TeaCardMetric>
-            {entry.category === 'tea' && entry.pricePerUnitGrams != null && <TeaCardMetric label="Quoted weight">{`${entry.pricePerUnitGrams.toLocaleString()} g`}</TeaCardMetric>}
-            {entry.category === 'tea' && amounts.perGram !== '—' && <TeaCardMetric label={`${amounts.currency}/g`}>{amounts.perGram}</TeaCardMetric>}
-          </TeaCardMetrics>
-        </div>
-        <button type="button" onClick={() => setQuoteOpen(true)} aria-label="Edit supplier quote" title="Edit supplier quote" className={`${actionClass} flex min-w-tap items-center justify-center`}><Pencil size={14} aria-hidden /></button>
+      {/* The next step is the record's one primary button; the whole path
+          folds beneath it (Adrian, 2026-11-29). */}
+      {/* One row: the next step, Choose and Reject (the Library card's words;
+          neither pressed is considering), then the one compact gold action. */}
+      {(() => { const decision = <div className="tea-record-choose" role="group" aria-label="Decision">
+        <button type="button" aria-pressed={entry.decision === 'selected'} onClick={() => updateEntry(entry.id, { decision: entry.decision === 'selected' ? 'considering' : 'selected' })}>{entry.decision === 'selected' ? 'Chosen' : 'Choose'}</button>
+        <button type="button" aria-pressed={rejected} onClick={() => updateEntry(entry.id, rejected ? restoreRejectedPatch(entry) : { decision: 'passed_on' })}>{rejected ? 'Restore' : 'Reject'}</button>
+      </div>;
+        return !previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions}>{decision}</TeaPathLine> : <div className="tea-path-lead">{decision}</div>; })()}
+      <div className="tea-record-figures" aria-label="Supplier quote figures">
+        <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.priceAmount != null ? `Supplier quote ${amounts.currency} ${amounts.quote}, edit` : 'Add supplier quote'}>
+          <strong className={entry.priceAmount != null ? undefined : 'text-tea-gold-lt'}>{entry.priceAmount != null ? <><small>{amounts.currency}</small>{amounts.quote}</> : 'Add'}</strong><span>{entry.category === 'teaware' ? 'Quote / piece' : 'Quote'}</span>
+        </button>
+        {entry.category === 'tea' && <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.pricePerUnitGrams != null ? `Quoted weight ${entry.pricePerUnitGrams} g, edit` : 'Add quoted weight'}>
+          <strong className={entry.pricePerUnitGrams != null ? undefined : 'text-tea-gold-lt'}>{entry.pricePerUnitGrams != null ? `${entry.pricePerUnitGrams.toLocaleString()} g` : 'Add'}</strong><span>Weight</span>
+        </button>}
+        {entry.category === 'tea' && <div><strong>{amounts.perGram}</strong><span>Per gram</span></div>}
+        {entry.category !== 'teaware' && <button type="button" className="tap-target" onClick={() => setTastingOpen(true)} aria-label={entry.tasting ? 'Tasting recorded, open it' : 'Taste'}>
+          <strong><TeaCup size={18} strokeWidth={1.5} aria-hidden="true" className={entry.tasting ? undefined : 'text-tea-text-sec'} /></strong><span>{entry.tasting ? 'Tasted' : 'Tasting'}</span>
+        </button>}
       </div>
-      <div className="tea-record-decision"><DecisionControl value={entry.decision} onChange={decision => updateEntry(entry.id, { decision })} compact /></div>
-      <div className="flex items-center justify-between gap-2 py-1">
-        <span className="text-ui-12 text-tea-text-dim">{entry.tasting ? 'Tasting recorded' : 'No tasting yet'}</span>
-        <button type="button" onClick={() => setTastingOpen(true)} className="tea-record-taste tap-target inline-flex min-h-tap items-center gap-1.5 rounded-md px-3 text-ui-13 font-medium" aria-label="Taste"><TeaCup size={19} strokeWidth={1.5} aria-hidden="true" />Taste</button>
-      </div>
-      {!previewEntry && !purchases.isLoading && <TeaPathLine path={path} actions={pathActions} />}
       {askLeafUsed && !tastingOpen && stockProduct && workingStock && Number(stockProduct.stockGrams ?? 0) > 0 && <LeafUsedAfterTasting stock={stockProduct} entryId={entry.id} onDone={() => setAskLeafUsed(false)} />}
       {!previewEntry && stockProduct && (['amount', 'cost'] as const).some(id => path.steps.find(step => step.id === id)?.done === false) && <StockFromQuote key={stockProduct.id} entry={entry} stock={stockProduct}
         needsAmount={path.steps.find(step => step.id === 'amount')?.done === false} needsCost={path.steps.find(step => step.id === 'cost')?.done === false} />}
-      {purchaseSummary}
       <div role="tablist" aria-label="Tea workspace" className="tea-record-tabs">
         {([['tea', 'Tea'], ['notes', 'Notes'], ['orders', 'Orders'], ['files', 'Files']] as const).map(([key, label]) => <button key={key} role="tab" type="button" aria-selected={activeSection === key} aria-controls={`record-panel-${entry.id}`} className="tap-target min-h-tap text-ui-13" onClick={() => setActiveSection(key)}>{label}</button>)}
       </div>
@@ -248,18 +261,9 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       </section>
       <TeaRecordAssistant entry={entry} compact />
       </>}
-      <RecordGroup title="About this tea" active={activeSection === 'tea'}>
-        <TeaRecordFields key={`${entry.id}:identity`} entry={entry} section="attributes" flat onChange={patch => updateEntry(entry.id, patch)} />
-        {entry.category === 'tea' && <button type="button" className={actionClass} onClick={() => setMoreFieldsOpen(true)}>Tea details</button>}
-      </RecordGroup>
-      <RecordGroup title="Story & description" active={activeSection === 'notes'}>
-        <p className="text-ui-12 text-tea-text-sec">Your working description stays separate from source notes.</p>
-        <TeaRecordFields key={`${entry.id}:description`} entry={entry} section="description" onChange={patch => updateEntry(entry.id, patch)} />
-      </RecordGroup>
-      {activeSection === 'notes' && <section ref={materialRef} aria-label="Source material" className="py-2">
-        <h3 className="text-ui-14 font-medium mb-2">Source material · {validPhotos.length} photos</h3>
-        <div className="space-y-4 pb-4 pt-1">
-          <section aria-label="Tea photos"><PhotoCapture entryId={entry.id} allowShopReview={!!stockProductId && !previewEntry} photos={validPhotos}
+      {activeSection === 'tea' && <section ref={materialRef} aria-label="Tea photos" className="pt-3">
+        <h3 className="mb-1 text-ui-12 text-tea-text-sec">Photos{validPhotos.length ? ` · ${validPhotos.length}` : ''}</h3>
+        <PhotoCapture entryId={entry.id} allowShopReview={!!stockProductId && !previewEntry} photos={validPhotos}
             onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: [...current.photos, url] }); }}
             onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: current.photos.map(url => url === oldUrl ? newUrl : url) }); }}
             onRemovePhoto={index => updateEntry(entry.id, { photos: validPhotos.filter((_, i) => i !== index) })}
@@ -268,13 +272,25 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
               ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}),
               ...(data.extraNotes ? { notes: [current.notes, data.extraNotes].filter(Boolean).join('\n\n') } : {}),
             }); }} />
-          </section>
+      </section>}
+      <RecordGroup title="About this tea" active={activeSection === 'tea'}>
+        <TeaRecordFields key={`${entry.id}:identity`} entry={entry} section="attributes" flat onChange={patch => updateEntry(entry.id, patch)}
+          givenName={{ value: hasChosenName ? chosenName ?? '' : '', onCommit: value => { void saveGivenName(value).then(() => queryClient.invalidateQueries({ queryKey: ['products'] })).catch(() => undefined); } }} />
+        {entry.category === 'tea' && <button type="button" className={actionClass} onClick={() => setMoreFieldsOpen(true)}>More fields</button>}
+      </RecordGroup>
+      <RecordGroup title="Story & description" active={activeSection === 'notes'}>
+        <TeaRecordFields key={`${entry.id}:description`} entry={entry} section="description" onChange={patch => updateEntry(entry.id, patch)} />
+      </RecordGroup>
+      {activeSection === 'notes' && <section aria-label="Source material" className="py-2">
+        <h3 className="text-ui-14 font-medium mb-2">Source material</h3>
+        <div className="space-y-4 pb-4 pt-1">
           <TeaRecordFields key={`${entry.id}:notes`} entry={entry} section="notes" onChange={patch => updateEntry(entry.id, patch)} />
           {notes.map(note => <label key={note.id} className="block space-y-1"><span className="text-ui-12 text-tea-text-sec">{note.sourceType === 'voice' ? 'Voice note' : note.sourceType === 'tasting' ? 'Tasting note' : note.sourceType === 'vendor' ? 'Supplier note' : 'Note'} · {note.authorName} · {new Date(note.createdAt).toLocaleDateString()}</span><textarea aria-label={`${note.sourceType === 'voice' ? 'Voice note' : 'Note'} from ${note.authorName}`} rows={3} className="input-field w-full text-ui-16 px-3 py-2" defaultValue={note.text} onBlur={event => { if (event.target.value !== note.text) editNote(note.id, event.target.value); }} /></label>)}
           <TeaRecordFields key={`${entry.id}:provenance`} entry={entry} section="provenance" flat onChange={patch => updateEntry(entry.id, patch)} />
         </div>
       </section>}
       <RecordGroup title="Purchasing" active={activeSection === 'orders'}>
+        {purchaseSummary}
         <section aria-label="Purchase facts" className="space-y-2 text-ui-12 text-tea-text-sec">
           {purchases.isError && <p>Purchase history could not refresh. Try again shortly.</p>}
           {purchase.quantities.map(q => <div key={q.unit} className="library-order-metrics">{([['Ordered', q.ordered], ['Received', q.received], ['Incoming', q.due]] as const).map(([label, value]) => <div key={label}><span className="text-ui-12 text-tea-text-dim">{label}</span><strong className="text-ui-16 text-tea-text">{value == null ? 'Unknown' : `${value.toLocaleString()} ${q.unit}`}</strong></div>)}</div>)}
@@ -347,10 +363,9 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             from here, so sending a priced link never means a trip round through
             Stock (Adrian, 2026-11-27: "a lot of parts but they're not fluidly
             all connected"). Each is a link or the shared pill, so back works. */}
-        <Link to={`/admin/products/${encodeURIComponent(stockProductId)}/story`} className="tap-target min-h-tap inline-flex items-center rounded-md px-3 text-ui-12 text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text">Write it up</Link>
         {canCollect && <CollectionPill productId={stockProductId} />}
       </section>}
-      {nextAction?.run !== openStock && <section aria-label="Inventory handoff" className="border-t border-tea-border py-2 flex flex-wrap items-center justify-between gap-2">
+      {<section aria-label="Inventory handoff" className="border-t border-tea-border py-2 flex flex-wrap items-center justify-between gap-2">
         <span className="text-ui-12 text-tea-text-sec">{entry.draftProductId ? 'Stock & listing' : 'Add it to Stock, private until you list it'}</span>
         <>{stockProductId ? <button type="button" className="tap-target min-h-tap text-ui-12 text-tea-text" onClick={openStock}>View in Stock</button> : <CreateInventoryRecordAction entryId={entry.id} compact productId={entry.draftProductId} onOpenInventory={onOpenInventory ?? (productId => navigate(sharedStockRecordHref(productId)))} />}</>
       </section>}

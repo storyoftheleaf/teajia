@@ -1,6 +1,8 @@
 import { CapturePhotoImage } from '../curate/CapturePhotoImage';
 import React, { useCallback, useMemo, useState } from 'react';
-import { Search, X, Trash2, ListChecks, SlidersHorizontal, ArrowDownWideNarrow, ChevronDown } from 'lucide-react';
+import { Search, X, Trash2 } from 'lucide-react';
+import { ListControls } from '../shared/ListControls';
+import { SupplierLine } from '../shared/SupplierLine';
 import { SessionReview } from './SessionReview';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Fuse from 'fuse.js';
@@ -17,7 +19,7 @@ import { rateToUsd } from '../../lib/currency';
 import { useLibraryPurchases } from '../../lib/libraryPurchaseState';
 import { readLibraryPricePreference, libraryEntryTransferred, type LibraryPricePreference } from './libraryPriceDisplay';
 import { CompassIcon } from './CompassIcon';
-import { BottomSheet, SheetOption } from '../shared/BottomSheet';
+import { BottomSheet, SheetRow } from '../shared/BottomSheet';
 import { isUntriaged, entryDisplayTitle, entryIsSample, entryHasBeenTasted, entryNeedsTasting } from './types';
 import type { TeaCompassEntry, BrowseFilter, BrowseSort } from './types';
 import { LibraryFilterSheet } from './LibraryFilterSheet';
@@ -35,10 +37,9 @@ import type { CurateJourney, CurateVisit } from './types';
 import { useAppStore } from '../../lib/store';
 import { buildEntryPossessionMap } from './libraryPossession';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useStepParam } from '../../hooks/useStepParam';
 import { LoadFailed } from '../shared/LoadFailed';
-import { VendorFace } from '../vendors/VendorFace';
 import { vendorFacePhoto } from '../vendors/vendorFaces';
 import { useSampleStore } from '../../samples/sampleStore';
 
@@ -80,7 +81,15 @@ interface BrowseViewProps {
    * cramming into a narrow rail beside an empty detail panel.
    */
   gridMode?: boolean;
+  /** Phone: the search field lives in the controls row behind an icon. */
+  onSearchChange?: (query: string) => void;
+  /** Phone: the + that opens Bring in, at the end of the controls row. */
+  onBringIn?: (trigger: HTMLElement) => void;
+  /** Where a price-currency choice made in the View sheet goes, when the parent owns it. */
+  onDisplayPreferenceChange?: (next: LibraryPricePreference) => void;
 }
+
+const sheetChip = (on: boolean) => `tap-target inline-flex min-h-tap items-center rounded-full border px-4 text-ui-13 ${on ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border text-tea-text-sec hover:text-tea-text'}`;
 
 // ─── Photo tile, the bag-shot view of an entry ──────────────────────────────
 // Image-led card for the Photos layout: capture photo (the bag), title or
@@ -140,7 +149,7 @@ const PhotoTile: React.FC<{
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCapture, externalSearchQuery, onSelectEntry, selectedEntryId, gridMode, onAcquireEntry, onOpenDetail, displayPreference, waitingIntake }) => {
+export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCapture, externalSearchQuery, onSelectEntry, selectedEntryId, gridMode, onAcquireEntry, onOpenDetail, displayPreference, waitingIntake, onSearchChange, onBringIn, onDisplayPreferenceChange }) => {
   const { data: rates = [] } = useRates();
   const purchases = useLibraryPurchases();
   const { data: suppliers = [] } = useCustomers();
@@ -313,8 +322,8 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
     // "V1T12" finds that one tea, "V1" all of that vendor's teas.
     const code = parseShortCode(searchQuery);
     if (code) {
-      const coded = entries.filter(entry => matchesShortCode(code, entryVendorCode(entry), entry.vendorTeaNumber)
-        || matchesShortCode(code, supplierShortCodes.get(entry.linkedCustomerId || entry.vendorId || ''), entry.vendorTeaNumber));
+      const coded = entries.filter(entry => matchesShortCode(code, entryVendorCode(entry), entry.vendorTeaNumber, entry.category)
+        || matchesShortCode(code, supplierShortCodes.get(entry.linkedCustomerId || entry.vendorId || ''), entry.vendorTeaNumber, entry.category));
       if (coded.length) return new Set(coded.map(entry => entry.id));
     }
     const query = searchQuery.trim().toLowerCase();
@@ -338,6 +347,8 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
 
   // Tasted teas still waiting for a verdict, the batch-review working set.
   const untriaged = useMemo(() => visibleScopeEntries.filter(isUntriaged), [visibleScopeEntries]);
+  // The View icon turns gold when the list is not the plain default.
+  const viewChanged = browseSort !== 'recent' || showRejected || showTransferred || activeLibraryFilterCount(libraryFilters) > 0;
 
   // Entries with no deliberate field fragment, safe to bulk-delete.
   const emptyEntries = useMemo(() =>
@@ -395,7 +406,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
                 purchaseState={purchases.stateFor({ entryId: entry.id, productId: entry.draftProductId, chosen: entry.decision === 'selected' })}
                 isSelected={selectedEntryId === entry.id}
                 onAcquire={onAcquireEntry}
-                shortCode={teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber)}
+                shortCode={teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber, entry.category)}
               />
             </motion.div>
           );
@@ -432,7 +443,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
         waitingOthers={waitingOthers} intake={waitingIntake} sortEntries={sortEntries} onOpenTodoTea={onOpenDetail ?? onSelectEntry ?? onEditEntry}
         contextFor={entry => {
           const stockProductId = sharedStockRecordId(entry, inventoryProducts);
-          return { supplier: entry.vendorName, shortCode: teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber),
+          return { supplier: entry.vendorName, shortCode: teaShortCode(entryVendorCode(entry), entry.vendorTeaNumber, entry.category),
             stockProductId, stockCost: stockProductId ? waitingProducts.find(product => product.id === stockProductId)?.costAmount ?? null : undefined };
         }}
         handlers={{ onOpen: entry => (onOpenDetail ?? onSelectEntry ?? onEditEntry)(entry.id), onTaste: setActiveTastingId }} />;
@@ -446,24 +457,22 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
           const contentId = `supplier-${encodeURIComponent(group.key || 'unknown')}`;
           return (
             <section key={group.key} aria-label={group.label} className="library-supplier-group" data-tone={index % 2}>
-              <div className="library-supplier-header">
-              {supplierId(group) ? (
-                <Link to={`/admin/vendors/${encodeURIComponent(supplierId(group)!)}`} className="tap-target library-supplier-face shrink-0 rounded-full"
-                  aria-label={`Open ${group.label}'s page`} title={`Open ${group.label}'s page`} data-testid="library-supplier-face">
-                  <VendorFace name={group.label} photo={supplierPhotos.get(supplierId(group)!)} size={36} />
-                </Link>
-              ) : null}
-              <button type="button" className="library-supplier-heading" aria-expanded={!collapsed} aria-controls={contentId}
-                onClick={() => setCollapsedSuppliers(current => {
+              <SupplierLine
+                className="library-supplier-header"
+                name={group.label}
+                code={supplierId(group) ? supplierCodes.get(supplierId(group)!) : null}
+                photo={supplierId(group) ? supplierPhotos.get(supplierId(group)!) : undefined}
+                href={supplierId(group) ? `/admin/vendors/${encodeURIComponent(supplierId(group)!)}` : null}
+                controls={contentId}
+                expanded={!collapsed}
+                onToggle={() => setCollapsedSuppliers(current => {
                   const next = new Set(current);
                   if (next.has(group.key)) next.delete(group.key); else next.add(group.key);
                   return next;
-                })}>
-                <span className="library-supplier-name">{group.label}</span>
-                <span className="library-supplier-count">{supplierId(group) && supplierCodes.get(supplierId(group)!) ? <span className="text-ui-10" data-testid="library-supplier-code">{supplierCodes.get(supplierId(group)!)} · </span> : null}{group.entries.length} {group.entries.length === 1 ? 'tea' : 'teas'}</span>
-              </button>
-              {group.key && <LibrarySupplierActions supplierId={supplierId(group)} supplierName={group.label} />}
-              </div>
+                })}
+                // A supplier with a page is edited there; one without keeps the pencil.
+                actions={group.key && !supplierId(group) ? <LibrarySupplierActions supplierId={null} supplierName={group.label} /> : null}
+              />
               <div id={contentId} className="library-supplier-content" hidden={collapsed}>
                 {renderEntries(group.entries, { tasteQueueActive: !showRejected && browseFilter === 'to_taste' })}
               </div>
@@ -563,28 +572,32 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
 
   // ─── Empty state ──────────────────────────────────────────────────────────
 
+  // With nothing to list yet the phone still keeps its + (Bring in and the
+  // unfinished imports live behind it).
+  const addOnly = onBringIn ? <ListControls className="justify-end" onAdd={onBringIn} addLabel="Add to Library">{null}</ListControls> : null;
+
   if (entries.length === 0 && hydrationStatus === 'loading') {
-    return (
+    return (<>{addOnly}
       <div role="status" aria-label="Loading Library" className="space-y-2 py-3">
         {[0, 1, 2].map((item) => <div key={item} className="h-24 animate-pulse rounded-md border border-tea-border bg-tea-surface" />)}
-      </div>
+      </div></>
     );
   }
 
   if (entries.length === 0 && hydrationStatus === 'error') {
-    return (
+    return (<>{addOnly}
       <div role="alert" className="flex flex-col items-center justify-center py-16 text-center">
         <h3 className="text-ui-16 font-serif text-tea-text">Library could not refresh</h3>
         <p className="mt-2 max-w-[32rem] text-ui-12 text-tea-text-sec">Your local Library is empty. Check the connection and try again before assuming there are no saved encounters.</p>
         <button type="button" onClick={() => void hydrateCompassEntries(activeAccountId ?? undefined)} className="tap-target mt-4 min-h-tap text-ui-12 text-tea-gold hover:text-tea-gold-lt" aria-label="Retry Library sync">Retry</button>
-      </div>
+      </div></>
     );
   }
 
   // A shop with no Library cards yet still sees what waits on it (a share,
   // an import, a Stock tea), so the empty page shows only when nothing does.
   if (entries.length === 0 && waitingOthers === 0 && waitingStockOnly === 0) {
-    return (
+    return (<>{addOnly}
       <div className="flex flex-col items-center justify-center py-20 animate-[fadeIn_0.4s_ease-out]">
         <div className="w-20 h-20 rounded-full bg-tea-gold/8 flex items-center justify-center mb-5 shadow-[0_0_30px_var(--tea-accent-sub)]">
           <CompassIcon className="w-9 h-9 text-tea-gold/30" />
@@ -599,7 +612,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
         >
           Begin
         </button>
-      </div>
+      </div></>
     );
   }
 
@@ -633,14 +646,21 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
         </div>
       )}
 
-      {/* Controls, two groups, separated by a hairline:
-            1. status filters (which subset of the library)
-            2. view controls (how to view it: sort + photo grid)
-          "New" was removed here, it duplicated the header "+ NEW" and the
-          empty-pane "+ New Entry". Text-only labels per the chrome rule. */}
-      <div data-testid="library-controls" className="library-controls">
+      {/* One row of controls (Adrian, 2026-11-29: four rows before a tea was
+          too many). The four tabs on the left; on the phone, search, view and
+          Bring in as three icons on the right. Search opens in place of the
+          tabs. Rejected, Transferred, sort, layout, price currency and the
+          long filter list all live in the one View sheet. */}
+      <ListControls
+        testId="library-controls"
+        className="library-controls"
+        search={onSearchChange ? { value: externalSearchQuery ?? '', onChange: onSearchChange, label: 'Search Library' } : undefined}
+        onView={() => setSortSheetOpen(true)}
+        viewChanged={viewChanged}
+        onAdd={onBringIn}
+        addLabel="Add to Library"
+      >
         <div className="library-segments">
-        {/* Group 1: status filters */}
         {filterOptions.map((opt) => (
           <button
             key={opt.value}
@@ -648,11 +668,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
             onClick={() => setShowStep(opt.value === 'all' ? null : opt.value)}
             aria-pressed={!showRejected && browseFilter === opt.value}
             aria-label={`${opt.label} ${opt.count}`}
-            className={`tap-target inline-flex min-h-tap items-center gap-2 rounded-md border px-3 py-2 text-ui-12 transition-colors ${
-              !showRejected && browseFilter === opt.value
-                ? 'border-tea-gold/30 bg-tea-accent-sub text-tea-text'
-                : 'border-tea-border bg-tea-bg text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text'
-            }`}
+            className="tap-target library-segment"
           >
             {/* No numbers on the tabs (Adrian, 2026-11-27: "just a little
                 dot"). Waiting shows a dot when something waits; the count
@@ -662,45 +678,21 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
             {opt.value === 'waiting' && opt.count > 0 && <span aria-hidden="true" data-testid="library-waiting-dot" className="library-segment-dot" />}
           </button>
         ))}
-
-        <button type="button" onClick={() => setShowStep(showRejected ? null : 'rejected')} aria-pressed={showRejected} aria-label={`Rejected ${rejectedEntries.length}`}
-          className={`tap-target inline-flex min-h-tap items-center gap-2 rounded-md border px-3 py-2 text-ui-12 ${showRejected ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border bg-tea-bg text-tea-text-sec'}`}>
-          <span>Rejected</span><span className="sr-only"> {rejectedEntries.length}</span>
-        </button>
-
         </div>
-        <div className="library-tools">
-        <button
-          type="button"
-          onClick={() => setFilterSheetOpen(true)}
-          className={`tap-target inline-flex min-h-tap items-center rounded-md border px-3 text-ui-12 transition-colors ${activeLibraryFilterCount(libraryFilters) ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border bg-tea-bg text-tea-text-sec hover:bg-tea-accent-sub'}`}
-          aria-label={activeLibraryFilterCount(libraryFilters) ? `${activeLibraryFilterCount(libraryFilters)} filters` : 'Filters'}
-        >
-          <SlidersHorizontal size={14} aria-hidden="true" />
-          {activeLibraryFilterCount(libraryFilters) ? `${activeLibraryFilterCount(libraryFilters)} filter${activeLibraryFilterCount(libraryFilters) === 1 ? '' : 's'}` : 'Filters'}
-        </button>
-
-        {/* Group 2: view controls */}
-        {/* Sort, opens a sheet of the four orderings. Active when not the
-            default recency sort, so the user can see they've reordered. */}
-        <button
-          type="button"
-          onClick={() => setSortSheetOpen(true)}
-          className={`tap-target inline-flex min-h-tap items-center gap-2 rounded-md border px-3 py-2 text-ui-12 transition-colors ${
-            browseSort !== 'recent'
-              ? 'border-tea-gold/30 bg-tea-accent-sub text-tea-text'
-              : 'border-tea-border bg-tea-bg text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text'
-          }`}
-          title="Sort within each supplier"
-        >
-          <ArrowDownWideNarrow size={14} aria-hidden="true" /><span>{browseSort === 'recent' ? 'Recent' : SORT_LABELS[browseSort]}</span><ChevronDown size={12} aria-hidden="true" />
-        </button>
-        {untriaged.length >= 2 && <button type="button" className="tap-target library-review-action text-ui-12 text-tea-text-sec" onClick={() => setReviewOpen(true)} aria-label={`Review ${untriaged.length} tasted teas`}>Review {untriaged.length}</button>}
-        {!displayPreference && <LibraryCurrencyPicker preference={pricePreference} onChange={setLocalPreference} />}
+      </ListControls>
+      {(showRejected || showTransferred) && (
+        <div className="flex min-h-tap flex-wrap items-center gap-x-3 border-y border-tea-border py-1.5">
+          <span className="text-ui-12 text-tea-text-dim">Showing</span>
+          {showRejected && <button type="button" className="tap-target inline-flex min-h-tap items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text"
+            onClick={() => setShowStep(null)} aria-label="Stop showing rejected teas">
+            <span>Rejected</span><X size={12} aria-hidden="true" />
+          </button>}
+          {showTransferred && <button type="button" className="tap-target inline-flex min-h-tap items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text"
+            onClick={() => setShowTransferred(false)} aria-label="Stop showing transferred teas">
+            <span>Transferred</span><X size={12} aria-hidden="true" />
+          </button>}
         </div>
-      </div>
-      {showRejected && <p className="text-ui-12 text-tea-text-sec">Rejected teas stay here with their notes. Search to find one, then restore it.</p>}
-      {showTransferred && <p className="text-ui-12 text-tea-text-sec">Transferred to Inventory. Open a record to revisit its sourcing and tastings.</p>}
+      )}
 
 
       <ActiveFilterSummary
@@ -790,26 +782,39 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
         )
       ) : null}
 
-      {/* Sort options sheet */}
+      {/* The one View sheet: sort, what shows, price currency, the long
+          filter list and sample batches. */}
       <BottomSheet
         open={sortSheetOpen}
         onOpenChange={setSortSheetOpen}
-        title="View & sort"
-        description="Order the library"
+        title="View"
       >
-        <div className="flex flex-wrap gap-3 px-1">
-          <button type="button" className="tap-target text-ui-12 text-tea-text-sec" aria-pressed={showTransferred} onClick={() => { setShowTransferred(value => !value); setSortSheetOpen(false); }}>{showTransferred ? 'Back to all Library' : `Transferred · ${entries.filter(entry => libraryEntryTransferred(entry, entryPossession)).length}`}</button>
-          <button type="button" className="tap-target text-ui-12 text-tea-text-sec" aria-pressed={browseLayout === 'photos'} onClick={() => { setBrowseLayout(browseLayout === 'photos' ? 'list' : 'photos'); setSortSheetOpen(false); }}>{browseLayout === 'photos' ? 'List' : 'Photos'}</button>
-        </div>
-        <div className="flex flex-col gap-0.5 px-1">
-          {(Object.keys(SORT_LABELS) as BrowseSort[]).map((value) => (
-            <SheetOption
-              key={value}
-              label={SORT_LABELS[value]}
-              selected={browseSort === value}
-              onSelect={() => { setBrowseSort(value); setSortSheetOpen(false); }}
-            />
-          ))}
+        <div className="flex flex-col gap-4 px-1 pb-4">
+          <div>
+            <h3 className="mb-2 text-ui-12 text-tea-text-dim">Sort</h3>
+            <div className="flex flex-wrap gap-2">
+              {(Object.keys(SORT_LABELS) as BrowseSort[]).map((value) => (
+                <button key={value} type="button" aria-pressed={browseSort === value} className={sheetChip(browseSort === value)}
+                  onClick={() => { setBrowseSort(value); setSortSheetOpen(false); }}>{SORT_LABELS[value]}</button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className="mb-2 text-ui-12 text-tea-text-dim">Show</h3>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" aria-pressed={browseLayout === 'photos'} className={sheetChip(browseLayout === 'photos')} onClick={() => { setBrowseLayout('photos'); setSortSheetOpen(false); }}>Photos</button>
+              <button type="button" aria-pressed={browseLayout !== 'photos'} className={sheetChip(browseLayout !== 'photos')} onClick={() => { setBrowseLayout('list'); setSortSheetOpen(false); }}>List</button>
+              <button type="button" aria-pressed={showRejected} aria-label={`Rejected ${rejectedEntries.length}`} className={sheetChip(showRejected)} onClick={() => { setShowStep(showRejected ? null : 'rejected'); setSortSheetOpen(false); }}>Rejected</button>
+              <button type="button" aria-pressed={showTransferred} className={sheetChip(showTransferred)} onClick={() => { setShowTransferred(value => !value); setSortSheetOpen(false); }}>Transferred</button>
+            </div>
+          </div>
+          <div className="flex flex-col border-t border-tea-border">
+            <LibraryCurrencyPicker row preference={pricePreference} onChange={onDisplayPreferenceChange ?? setLocalPreference} />
+            <SheetRow label="More filters" value={activeLibraryFilterCount(libraryFilters) ? `${activeLibraryFilterCount(libraryFilters)} on` : undefined}
+              onSelect={() => { setSortSheetOpen(false); setFilterSheetOpen(true); }} />
+            {untriaged.length >= 2 && <SheetRow label={`Review ${untriaged.length} tasted teas`} onSelect={() => { setSortSheetOpen(false); setReviewOpen(true); }} />}
+            <SheetRow label="Sample batches" onSelect={() => { setSortSheetOpen(false); navigate('/admin/compass?tab=library&sampleOrder=manage'); }} />
+          </div>
         </div>
       </BottomSheet>
 

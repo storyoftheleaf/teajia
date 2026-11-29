@@ -1,35 +1,50 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
 import { LogoEmblem } from '../Logos/LogoEmblem';
 
+/** One breath, in milliseconds. PullToRefreshIndicator breathes at the same pace. */
+export const EMBLEM_BREATH_MS = 1900;
+
 /**
- * EmblemLoader, the app's loading indicator: the brand emblem, centered,
- * slowly breathing (fading + gently scaling) in and out. Replaces the old
- * mix of shimmer skeletons and circular spinners so every wait reads the same
- * and feels calm rather than busy.
+ * EmblemLoader, the app's loading indicator: the brand emblem, slowly
+ * breathing (fading + gently scaling) in and out.
  *
- * It is purely presentational and has no internal timers or state, so it can
- * never "get stuck" on its own, whatever mounts it decides when it unmounts.
- * The previous stuck-loader glitch lived in the lazy-import recovery logic
- * (see lazyWithReload in App.tsx), not in the indicator itself.
+ * Opening a section often passes through more than one wait in a row: the
+ * app shell's code, then the section's code, then the section's own data.
+ * Each wait mounts its own loader, and each used to sit in its own box and
+ * start its breath from the dim end. On a phone that read as the page
+ * starting to load, blinking, and loading again (Adrian, 2026-11-29). So
+ * every EmblemLoader is the same one:
+ *
+ * - it sits at the centre of the screen (beside the desktop rail, which sets
+ *   --teajia-sidebar-w), whatever box it was mounted in, so the next wait's
+ *   loader appears exactly where the last one was;
+ * - its breath follows one clock for the whole page, so a loader that takes
+ *   over from another carries on mid-breath instead of starting again.
+ *
+ * The outer box still takes room in the page, so a page that is waiting
+ * keeps its height. It is purely presentational and has no timers or state
+ * of its own beyond reading the clock once, so it can never "get stuck"
+ * itself; whatever mounts it decides when it unmounts.
  */
 export const EmblemLoader: React.FC<{ size?: number; className?: string }> = ({
   size = 92,
   className = '',
-}) => (
-  <div
-    className={`flex items-center justify-center w-full h-full min-h-[45vh] ${className}`}
-    role="status"
-    aria-label="Loading"
-  >
-    <motion.div
-      initial={{ opacity: 0.3, scale: 0.94 }}
-      animate={{ opacity: [0.3, 1, 0.3], scale: [0.94, 1, 0.94] }}
-      transition={{ duration: 1.9, ease: 'easeInOut', repeat: Infinity }}
+}) => {
+  // Where in the shared breath this loader joins, read once when it mounts.
+  const [delay] = useState(() => `-${Math.round(performance.now() % EMBLEM_BREATH_MS)}ms`);
+  return (
+    <div
+      className={`flex items-center justify-center w-full h-full min-h-[45vh] ${className}`}
+      role="status"
+      aria-label="Loading"
     >
-      <LogoEmblem size={size} className="text-tea-gold" />
-    </motion.div>
-  </div>
-);
+      <div className="emblem-loader-anchor">
+        <div className="emblem-breathe" style={{ animationDelay: delay }}>
+          <LogoEmblem size={size} className="text-tea-gold" />
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default EmblemLoader;

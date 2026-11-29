@@ -6100,7 +6100,7 @@ const handleGetAttention: Handler = async (request, env) => {
 
 // ── Invoices ──
 const handleGetInvoices: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
 
@@ -6300,7 +6300,7 @@ const handleFindCreatedInvoice: Handler = async (request, env, params) => {
 };
 
 const handleGetInvoiceItems: Handler = async (request, env, params) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
 

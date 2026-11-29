@@ -301,9 +301,9 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    // A phone keeps the 8 October single line (44px); its filters sit in View options.
+    // A phone keeps one line of controls (48px, the shared list controls); its filters sit in View options.
     // Polled: the layout swaps on the resize event, a moment after the viewport changes.
-    await expect.poll(async () => (await page.getByTestId('inventory-purpose-row').boundingBox())?.height).toBe(width < 768 ? 44 : 48);
+    await expect.poll(async () => (await page.getByTestId('inventory-purpose-row').boundingBox())?.height).toBe(48);
     if (width < 768) await page.getByRole('button', { name: 'View options', exact: true }).click();
     await expect(page.getByRole('combobox', { name: 'Tea type', exact: true })).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Supplier', exact: true })).toBeVisible();

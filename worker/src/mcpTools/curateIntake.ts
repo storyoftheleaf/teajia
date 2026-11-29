@@ -457,7 +457,7 @@ function teaSummary(e: Record<string, any>) {
   const missing = teaMissing(e);
   return {
     id: e.id,
-    code: teaShortCode(e.vendor_code, e.vendor_tea_number),
+    code: teaShortCode(e.vendor_code, e.vendor_tea_number, e.category),
     name: e.name,
     vendor: e.vendor_name ?? null,
     vendor_id: e.vendor_id ?? null,
@@ -757,7 +757,7 @@ const toolFind: ToolHandler = async (env, auth, args) => {
   const code = q ? parseShortCode(q) : null;
   const like = q && !code ? `%${q.toLowerCase()}%` : null;
   const teaFilter = code
-    ? `AND ${TEA_VENDOR_CODES_MATCH}${code.tea != null ? ' AND vendor_tea_number = ?' : ''}`
+    ? `AND ${TEA_VENDOR_CODES_MATCH}${code.tea != null ? ` AND vendor_tea_number = ? AND COALESCE(category, 'tea') ${code.kind === 'O' ? "= 'teaware'" : "<> 'teaware'"}` : ''}`
     : like ? 'AND (LOWER(COALESCE(name, \'\')) LIKE ? OR LOWER(COALESCE(chinese_name, \'\')) LIKE ? OR LOWER(COALESCE(vendor_name, \'\')) LIKE ?)' : '';
   const teaBinds = code ? [code.vendor, ...(code.tea != null ? [code.tea] : [])] : like ? [like, like, like] : [];
   const teas = await env.DB.prepare(

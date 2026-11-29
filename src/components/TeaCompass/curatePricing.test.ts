@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { curateShelfPreview, ledgerItemAmount, ledgerLinePrice, orderMoney, purchaseOrderTotalUsd, purchaseSpendInUsd } from './curatePricing';
 import { calculatePricing } from '../../admin/utils';
+import { roundPriceUp } from '../../lib/markup';
 import type { LedgerTransaction } from '../../lib/ledgerStore';
 import type { ExchangeRate } from '../../admin/types';
 
@@ -29,8 +30,8 @@ describe('curateShelfPreview', () => {
     const admin = calculatePricing(380, 85, 100, 'Yuan', rates);
     expect(preview).not.toBeNull();
     expect(preview!.retailPerGramUsd).toBeCloseTo(admin.suggestedRetailUSD, 10);
-    // (3.8 + 0.085) yuan a gram, in dollars, times three.
-    expect(preview!.retailPerGramUsd).toBeCloseTo((3.8 / 7) * 3 + 0.085 / 7, 10);
+    // 3.8 yuan a gram times three, plus 0.085 of freight, in dollars, rounded up to the cent.
+    expect(preview!.retailPerGramUsd).toBeCloseTo(roundPriceUp((3.8 / 7) * 3 + 0.085 / 7), 10);
     expect(preview!.freightPerKgSource).toBeCloseTo(85, 10);
   });
 

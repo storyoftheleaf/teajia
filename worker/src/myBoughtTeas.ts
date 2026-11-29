@@ -17,6 +17,8 @@ export interface BoughtTea {
   /** Grams for a tea, pieces for teaware, added up over every invoice. */
   quantity: number;
   unit: 'g' | 'piece';
+  /** How much was on the newest invoice that carried it, for "Same again" on Home. */
+  last_quantity: number;
   last_bought_at: string | null;
   invoice_numbers: string[];
   /** The tea as its last invoice line shows it, for a tea the shop does not list. */
@@ -49,6 +51,8 @@ export async function listMyBoughtTeas(
     const known = byTea.get(id);
     if (known) {
       known.quantity += quantity;
+      // Rows run newest first: more lines of the same tea on the newest invoice add up.
+      if (row.invoice_number && row.invoice_number === known.invoice_numbers[0]) known.last_quantity += quantity;
       if (row.invoice_number && !known.invoice_numbers.includes(row.invoice_number)) known.invoice_numbers.push(row.invoice_number);
       continue;
     }
@@ -57,6 +61,7 @@ export async function listMyBoughtTeas(
       product_id: id,
       account_id: String(row.account_id),
       quantity,
+      last_quantity: quantity,
       unit: row.type === 'Teaware' ? 'piece' : 'g',
       last_bought_at: row.bought_at ?? null,
       invoice_numbers: row.invoice_number ? [row.invoice_number] : [],
