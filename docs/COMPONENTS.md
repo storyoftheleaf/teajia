@@ -83,6 +83,8 @@ there, so the shop page keeps being the one place the tea is drawn.
 | An admin number field | `enteredNumber()`, `enteredCostCell()` | `src/admin/productUpdatePayload.ts` |
 | Changing a tea's stock in Manage (receive, use, gift, waste, recount, transfer), at a storage place or not | `StockMovementPanel` (one door, through `POST /api/products/:id/movements`) | `src/admin/components/inventory/StockMovementPanel.tsx` |
 | Where a tea's stock is kept: the one total split privately by the shop's own places | `StockPlacesSection` (in the stock panel); the arithmetic `shared/stockSplit.ts`; server rules and every write `worker/src/stockPlaces.ts` | `src/admin/components/inventory/StockPlacesSection.tsx` |
+| Suppliers matching what is typed in Stock's search, under the field (laptop field and phone line) | `SourceSuggestions` | `src/admin/components/inventory/stock/SourceSuggestions.tsx` |
+| Stock's phone list: groups in a two-line rail that folds away (kept on the device), supplier line, tea rows | `PhoneStockList` | `src/admin/components/inventory/phone/PhoneStockList.tsx` |
 | Choosing grams or packs and adding to the cart | `TeaQuantityPicker`, `TeaWeighControl` | `src/components/shop/` |
 | The cart's contents and actions | the cart in the store | `src/lib/store.ts` |
 | An invoice's pay link to hand to someone (short, `teajia.com/i/<number>-<12 of the token>`) | `short_url` on the invoice's `payment`; built by `invoiceShortPath()` | `shared/invoiceShortLink.ts` |
@@ -145,6 +147,8 @@ Never write `/signin?returnTo=...` by hand.
 | A button | `Button` with `variant` | `src/components/shared/Button.tsx` |
 | A centred dialog | `Modal` | `src/components/shared/Modal.tsx` |
 | A sheet from the bottom, its options | `BottomSheet`, `SheetOption` | `src/components/shared/BottomSheet.tsx` |
+| A phone list's one row of controls: tabs or chips, then search (opens in place), view (gold when changed) and + as icons | `ListControls` | `src/components/shared/ListControls.tsx` |
+| A supplier as one wide line over their teas: code inside the face, name on one line, folds the group | `SupplierLine` (face is `VendorFace` with `label`) | `src/components/shared/SupplierLine.tsx` |
 | Are you sure | `ConfirmDialog` | `src/components/shared/ConfirmDialog.tsx` |
 | A menu that opens from a button | `AnchoredMenu` | `src/components/shared/AnchoredMenu.tsx` |
 | Nothing here yet | `EmptyState` | `src/components/shared/EmptyState.tsx` |

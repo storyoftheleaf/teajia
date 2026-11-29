@@ -47,7 +47,7 @@ test.describe('Curate acquisition repair', () => {
       return { account: useLedgerStore.getState().accountScopeId, lines: tx.items.length, pricePerGram: tx.items[0].pricePerUnit, grams: tx.items[0].quantityGrams, proposalId: tx.items[0].receiptProposal.id };
     })).toEqual({ account: 'acct-bali', lines: 1, pricePerGram: 1, grams: 250, proposalId: expect.stringMatching(/^proposal-/) });
     await (await revealCurateTab(page, 'Library')).click();
-    await page.getByRole('button', { name: 'Edit details for Receipt retry tea', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Add information for Receipt retry tea', exact: true }).filter({ visible: true }).click();
     await expect(page.getByRole('button', { name: 'Want', exact: true })).toHaveCount(0);
     await page.getByRole('dialog', { name: 'Tea details', exact: true }).getByRole('button', { name: 'Close', exact: true }).click();
     await (await revealCurateTab(page, 'Source')).click();
