@@ -1,5 +1,7 @@
 import { HOME_PHOTO } from '../home/HomeLaunchFour';
 import { HOST_TABLE_PATH } from '../../hooks/useMayHost';
+import { teaTableOpen } from '../../lib/teaTable';
+import { teaHousesOpen } from '../../lib/teaHouses';
 
 /** One thing a way in leads to: a real page on the site, with its picture. */
 export interface StartThing {
@@ -7,6 +9,8 @@ export interface StartThing {
   line: string;
   to: string;
   photo: string;
+  /** Read when the space opens: a page that is switched off is not offered. */
+  open?: () => boolean;
 }
 
 /** One way in on the Start Here page: its card, and the space it opens into. */
@@ -87,7 +91,7 @@ export const START_WAYS: StartWay[] = [
       { title: 'On the shelf', line: 'fine tea and teaware, old and new', to: '/shop', photo: HOME_PHOTO.pots },
       { title: 'Your tasting journal', line: 'write what you found, and keep it yours', to: '/account/journal', photo: STAND_IN.studio },
       { title: 'Your tea chest', line: 'every tea you hold, and what is left', to: '/account/cellar', photo: STAND_IN.shelves },
-      { title: 'The tea table', line: 'what happened at the tables', to: '/tea-table', photo: HOME_PHOTO.pour },
+      { title: 'The tea table', line: 'what happened at the tables', to: '/tea-table', photo: HOME_PHOTO.pour, open: teaTableOpen },
     ],
   },
   {
@@ -102,7 +106,7 @@ export const START_WAYS: StartWay[] = [
     things: [
       { title: 'Tea house design and curation', line: 'design, tea selection, training, operations', to: '/advise', photo: HOME_PHOTO.pour },
       { title: 'Tea for your business', line: 'hotels, studios, and teams', to: '/for-your-space', photo: STAND_IN.table },
-      { title: 'Visit a tea space', line: 'come and sit', to: '/tea-houses/visit', photo: HOME_PHOTO.pots },
+      { title: 'Visit a tea space', line: 'come and sit', to: '/tea-houses/visit', photo: HOME_PHOTO.pots, open: teaHousesOpen },
     ],
   },
   {

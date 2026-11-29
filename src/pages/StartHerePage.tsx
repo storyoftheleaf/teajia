@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useStepParam } from '../hooks/useStepParam';
 import { motion, useReducedMotion } from 'framer-motion';
 import { LogoEmblem } from '../components/Logos/LogoEmblem';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
@@ -90,7 +91,7 @@ const Space: React.FC<{ way: StartWay; still: boolean }> = ({ way, still }) => {
       </section>
 
       <nav aria-label={way.title} className="mx-auto max-w-[1180px] px-6 pb-10 pt-6 sm:px-10">
-        {way.things.map((thing, step) => (
+        {way.things.filter(thing => thing.open?.() ?? true).map((thing, step) => (
           <motion.div key={thing.title} {...rise(5 + step)}>
             <Link to={thing.to} className={`group grid grid-cols-[1.75rem_minmax(0,1fr)_6rem] items-center gap-x-3 border-b border-tea-border py-5 lg:grid-cols-[2.5rem_minmax(0,1fr)_9.5rem] lg:py-6 ${FOCUS}`}>
               <span aria-hidden="true" className="font-display text-ui-18 italic text-tea-gold">{ROMAN_LOWER[step]}</span>
@@ -117,9 +118,9 @@ const Space: React.FC<{ way: StartWay; still: boolean }> = ({ way, still }) => {
 };
 
 export const StartHerePage: React.FC = () => {
-  const [params] = useSearchParams();
+  const [wayId] = useStepParam('way');
   const still = useReducedMotion() ?? false;
-  const way = START_WAYS.find(candidate => candidate.id === params.get('way')) ?? null;
+  const way = START_WAYS.find(candidate => candidate.id === wayId) ?? null;
 
   // A newly opened space starts at its cover, and the gathering at its top.
   React.useLayoutEffect(() => { window.scrollTo(0, 0); }, [way]);
