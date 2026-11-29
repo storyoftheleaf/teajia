@@ -43,7 +43,7 @@ function EditSitRecaps({ slug, scope }: { slug: string; scope: Scope }) {
     },
   });
 
-  if (!selectable.data?.recaps.length) return null;
+  if (!selectable.data?.recaps?.length) return null;
   // An event can give the same person several credits. A placement uses one
   // role at a time, and the saved role takes precedence in the owner view.
   const unique = new Map<string, ProfileSitRef & { shown: 0 | 1 }>();

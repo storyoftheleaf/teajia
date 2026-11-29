@@ -7,7 +7,7 @@ import { api, hasToken, type CurateSuggestionGroup } from '../../lib/api';
 import { TODAY_ACTION_LABEL, daysSince, todaySections, type TodayAction, type TodayItem, listName } from '../curate/curateV2Model';
 import { getTeaColor } from '../../designTokens';
 import { AGENT_KEYS, AgentFindsSheet, errorText, useAgentLists } from '../curate/AgentInbox';
-import { DriveLine } from './DriveLine';
+import { DriveLine } from '../curate/DriveLine';
 import { useCommitAndPromote } from './useCommitAndPromote';
 import { CurateRecordTools } from '../curate/CurateRecordTools';
 

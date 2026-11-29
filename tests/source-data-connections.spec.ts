@@ -17,9 +17,9 @@ test('tea details read shared supplier, exact shipment and store facts after rel
     await openCompass(page);
     // Select a saved fixture through the app's existing library/editor controls.
     await page.getByRole('tab',{name:'Library',exact:true}).filter({visible:true}).click();
-    await page.getByRole('button',{name:`Edit details for ${entry.name}`,exact:true}).click();
+    await page.getByRole('button',{name:`Add information for ${entry.name}`,exact:true}).click();
     await page.getByRole('tab',{name:'Tea',exact:true}).filter({visible:true}).click();
-    await page.getByRole('button',{name:'Tea details',exact:true}).click();
+    await page.getByRole('button',{name:'More fields',exact:true}).click();
     const details=page.getByRole('dialog',{name:'Tea details',exact:true}).last();
     const sourcing=details.locator('[aria-label="Connected sourcing"]');
     await expect(sourcing).toContainText(company);
@@ -39,7 +39,7 @@ test('tea details read shared supplier, exact shipment and store facts after rel
   }
   company='Updated shared shop';freight=55;
   await page.reload();
-  await page.getByRole('button',{name:'Tea details',exact:true}).click();
+  await page.getByRole('button',{name:'More fields',exact:true}).click();
   const refreshed=page.getByRole('dialog',{name:'Tea details',exact:true}).last();
   await expect(refreshed).toContainText('Updated shared shop');
   await expect(refreshed).toContainText('55 CNY / kg');

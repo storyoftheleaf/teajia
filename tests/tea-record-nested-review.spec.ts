@@ -21,7 +21,7 @@ for (const [screen, width, height] of [['desktop', 1360, 900], ['phone', 390, 84
     });
     await page.route('**/api/curate/ar-create/status', route => route.fulfill({ json: { connected: true, paired: true, canSearch: true } }));
     await page.goto('/admin/compass?tab=library', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: `Edit details for ${teaName}`, exact: true }).click();
+    await page.getByRole('button', { name: `Add information for ${teaName}`, exact: true }).click();
     const details = page.getByRole('dialog', { name: 'Tea details', exact: true });
     await details.getByRole('tab', { name: 'Notes', exact: true }).click();
     const initialWrites = writes.length;

@@ -68,4 +68,30 @@ describe('short codes', () => {
     expect((await find('Tea a')).teas.map((t: R) => t.id)).toEqual(['a']);
     db.close();
   });
+
+  it('gives a new vendor the lowest free number, never one still held or typed by hand', () => {
+    // Adrian (2026-11-29): "make sure there's no holes earlier in the list".
+    const { db, run, get } = setup();
+    const code = (id: string) => get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', id)?.code;
+    for (const id of ['a', 'b', 'c', 'd']) run(`INSERT INTO customers(id,name,account_id,tags) VALUES (?,?,?,'["vendor"]')`, id, id, ACCOUNT);
+    expect(['a', 'b', 'c', 'd'].map(code)).toEqual(['V1', 'V2', 'V3', 'V4']);
+    // V2 freed: the next vendor fills it.
+    run(`DELETE FROM curate_vendor_short_codes WHERE vendor_id = 'b'`);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('e','e',?,'["vendor"]')`, ACCOUNT);
+    expect(code('e')).toBe('V2');
+    // An archived vendor keeps its number, so nobody else gets it.
+    run(`UPDATE customers SET archived_at = datetime('now') WHERE id = 'c'`);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('f','f',?,'["vendor"]')`, ACCOUNT);
+    expect(code('f')).toBe('V5');
+    // A V code typed on a vendor page is held too, and letter codes do not count.
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('g','g',?,'[]')`, ACCOUNT);
+    run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('g',?,' v6 ')`, ACCOUNT);
+    run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('d',?,'LKY')`, ACCOUNT);
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('t','adrian',?,'Tea','h')`, ACCOUNT);
+    expect(code('h')).toBe('V7');
+    // Another account counts on its own.
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('x','x','acc-other','["vendor"]')`);
+    expect(code('x')).toBe('V1');
+    db.close();
+  });
 });

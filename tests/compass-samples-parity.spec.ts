@@ -1,3 +1,4 @@
+import { openViewAndSort } from './helpers/libraryView';
 import { test, expect } from './fixtures';
 import { compassRequestCount, expectNoUnhandledCompassApi, installCompassHarness, openCompass } from './helpers/compassHarness';
 
@@ -5,24 +6,21 @@ const CART_ITEM = { id: 'compass-tea-1', name: '1998 Dong Ding', chineseName: 'å
 
 test.describe('Sample workflows remain reachable outside the capture method row', () => {
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
-  test('opens the contextual empty Sample list from Source and restores focus', async ({ page }) => {
+  test('an empty Sample list has no header button and still opens from its address', async ({ page }) => {
     await installCompassHarness(page);
     await openCompass(page);
-    const trigger = page.getByRole('button', { name: 'Sample list (0)' }).first();
-    await trigger.click();
+    // The pill shows only while the list has teas in it (Adrian, 2026-11-29).
+    await expect(page.getByRole('button', { name: /^Sample list \(/ })).toHaveCount(0);
+    await page.goto('/admin/compass?sampleOrder=open', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Sample list', exact: true })).toBeVisible();
     await expect(page.getByText('Your Sample list is empty', { exact: true }).filter({ visible: true })).toBeVisible();
     await page.getByRole('button', { name: 'Capture tea' }).click();
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
     await expect(page.getByPlaceholder('Tea name').filter({ visible: true })).toBeFocused();
-    await trigger.click();
+    await page.goto('/admin/compass?sampleOrder=open', { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: 'Browse Library' }).click();
     await expect(page.getByRole('tab', { name: 'Library', exact: true })).toHaveAttribute('aria-selected', 'true');
-    await page.getByRole('tab', { name: 'Source', exact: true }).click();
-    await trigger.click();
-    await page.getByRole('button', { name: 'Close Samples workspace' }).click();
-    await expect(trigger).toBeFocused();
   });
 
   test('/admin/samples and linked set query open visible sample management UI', async ({ page }) => {
@@ -157,9 +155,10 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     expect(setName).toMatchObject({ decision: 'selected', verdict: 'love', status: 'noted' });
     // The batch is opened from Curate's own Sample list, the card no longer links it:
     // Sample list, then its batches, then this batch.
-    await page.getByRole('button', { name: /^Sample list \(/ }).first().click();
+    // The list is empty now, so its batches open from the Library's View sheet.
+    const view = await openViewAndSort(page);
+    await view.getByRole('button', { name: 'Sample batches', exact: true }).click();
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
-    await page.getByRole('button', { name: 'View Sample batches' }).click();
     await page.getByRole('dialog', { name: 'Samples workspace' }).getByRole('button', { name: /^Sample list â€” / }).click();
     await expect(page.getByRole('button', { name: 'Batch details' })).toBeVisible();
     const status = page.locator('button[title="Click to change status"]').filter({ visible: true });

@@ -405,8 +405,9 @@ test.describe('Deciding on a sample, phone', () => {
       }
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(orders) });
     });
-    await page.route('**/api/curate/receipt-proposals', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ pending: [{ id: 'rp-1', compass_entry_id: 'tea-a', product_id: null, product_name: '1958 Aged Raw', purpose: 'working', quantity: 357, unit: 'g', acquisition_kind: 'purchase', created_at: '', tea_name: '1958 Aged Raw', vendor_name: 'Boyuan Tea Shop' }] }) }));
-    await page.route('**/api/curate/receipt-proposals/*/accept', async route => { accepted.push(route.request().url()); await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ proposal: { id: 'rp-1' }, product_id: 'p1', ledger_id: 'l1', alreadyAccepted: false }) }); });
+    let proposalStatus = 'pending';
+    await page.route('**/api/curate/receipt-proposals*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ pending: [{ id: 'rp-1', compass_entry_id: 'tea-a', product_id: null, product_name: '1958 Aged Raw', purpose: 'working', quantity: 357, unit: 'g', acquisition_kind: 'purchase', created_at: '', tea_name: '1958 Aged Raw', vendor_name: 'Boyuan Tea Shop', status: proposalStatus, idempotency_key: 'k', ledger_id: null }].filter(r => new URL(route.request().url()).searchParams.has('include_closed') || r.status === 'pending') }) }));
+    await page.route('**/api/curate/receipt-proposals/*/accept', async route => { accepted.push(route.request().url()); proposalStatus = 'accepted'; await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ proposal: { id: 'rp-1' }, product_id: 'p1', ledger_id: 'l1', alreadyAccepted: false }) }); });
 
     await page.reload();
     await openSamples(page);
@@ -430,9 +431,17 @@ test.describe('Deciding on a sample, phone', () => {
     await expect(row.locator('[aria-current="step"]')).toHaveText('Shipped');
     await shot(page, 'in-process-shipped');
 
+    // Receive shows what came before anything is approved.
     await row.getByRole('button', { name: 'Receive ›' }).click();
-    await expect(page.getByText('Boyuan Tea Shop: one tea is in Stock with what it cost.')).toBeVisible();
-    expect(accepted).toHaveLength(1);
+    await expect(page).toHaveURL(/arrival=order/);
+    const sheet = page.getByTestId('arrival-review');
+    await expect(sheet.getByTestId('arrival-line')).toContainText('1958 Aged Raw');
+    await expect(sheet.getByTestId('arrival-line')).toContainText('Boyuan Tea Shop · 357 g');
+    expect(accepted).toHaveLength(0);
+    await sheet.getByRole('button', { name: 'Approve' }).click();
+    await expect.poll(() => accepted.length).toBe(1);
+    await expect(sheet.getByTestId('arrival-line')).toContainText('In Stock');
+    await expect(page.getByText('Boyuan Tea Shop: received, each tea on it approved or rejected.')).toBeVisible();
     expect(puts.map(p => p.status ?? p.tracking_number)).toEqual(['sent', 'SF 1234 5678 90', 'shipped', 'received']);
   });
 });

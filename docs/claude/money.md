@@ -56,6 +56,8 @@ Two of those were in the same 70-line file, in opposite directions, and `fixed_r
 - Enforced by [worker/tests/entered-number.test.ts](../../worker/tests/entered-number.test.ts): a bare `Number(value)` in a case, a truthiness-gated conversion, or two cases writing one column by different rules all fail the suite.
 
 ## A default is READ at use time, never COPIED into rows
+**A worked-out price is rounded UP to the cent, never down (Adrian, 2026-11-29: "Always round the grams up, not down").** The per-gram (or per-piece) price the shop works out from cost, markup and freight goes through `roundPriceUp` in [src/lib/markup.ts](../../src/lib/markup.ts), the one home both builds read: `addPricingFields` prices the shelf with it, `calculatePricing` in `src/admin/utils.ts` previews with it, and so every invoice, collection, Curate preview and `make_invoice` line takes the same figure. A tea that works out at $0.1925 a gram sells at $0.20, not $0.19. A typed fixed retail price is used as typed.
+
 **The markup is `SHOP_MARKUP_MULTIPLIER` in [worker/src/markup.ts](../../worker/src/markup.ts), and it is three.** The leaf's cost times three, plus freight at cost. Adrian's number.
 
 It had four homes before that file existed: `costPerUnitUSD * 3.0` in the worker's pricing, `trueCostUSD * 3` in the admin's preview of that same price, a `markup_multiplier` column defaulting to **2.5** on every product, and a `?? 2.5` in the create path. The shelf ran at three while a column on each of those rows said two and a half. This is the freight bug exactly, on a different number, and it was still live while freight was being fixed.

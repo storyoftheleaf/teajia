@@ -54,6 +54,7 @@ test('a measured free sample stays private and only confirmation changes Invento
   await confirmation.getByRole('button', { name: 'Record 10 g', exact: true }).click();
   expect(accepted).toBe(true);
   await expect(page.getByRole('link', { name: 'Open tea in Library' })).toHaveAttribute('href', '/admin/compass?tab=library&entry=sample-entry');
+  await expect(page.getByRole('link', { name: 'Waiting, under Samples to taste' })).toHaveAttribute('href', '/admin/compass?tab=library&show=waiting&group=taste');
 });
 
 test('Library possession filters use linked Inventory purpose, never legacy status', async ({ page }) => {
@@ -69,7 +70,8 @@ test('Library possession filters use linked Inventory purpose, never legacy stat
     useTeaCompassStore.setState({ entries: ['working', 'sample', 'personal', 'none'].map((id) => ({ ...createEmptyEntry('tea'), id, name: id, status: id === 'none' ? 'in_stock' : 'noted', synced: true })), pendingEntries: [] });
   });
   await page.getByRole('tab', { name: 'Library' }).click();
-  await page.getByRole('button', { name: /Filter/ }).click();
+  await page.getByRole('button', { name: /^View and sort/ }).click();
+  await page.getByRole('button', { name: /More filters/ }).click();
   await page.getByLabel('Possession').selectOption('none');
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(page.locator('span:visible').filter({ hasText: /^none$/ })).toBeVisible();

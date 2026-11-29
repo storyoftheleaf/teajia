@@ -11,6 +11,18 @@ export type MyEmailConsent = {
 
 const mine = () => `${API_URL}/api/me/email-consent`;
 
+/** An answer missing a part reads as nothing chosen yet, never a crash on the account page. */
+function readConsent(body: Partial<MyEmailConsent> | null): MyEmailConsent {
+  const teajia = body?.teajia;
+  return {
+    teajia: {
+      consent: teajia?.consent === true,
+      decided_at: typeof teajia?.decided_at === 'string' ? teajia.decided_at : null,
+    },
+    hosts: Array.isArray(body?.hosts) ? body.hosts : [],
+  };
+}
+
 export const emailConsentApi = {
   /** Whether the sign-up box opens ticked for this visitor; empty when the answer does not come. */
   signupDefault: async (): Promise<boolean> => {
@@ -23,12 +35,13 @@ export const emailConsentApi = {
       return false;
     }
   },
-  get: (): Promise<MyEmailConsent> => authedFetch(mine()),
-  setTeajia: (consent: boolean): Promise<MyEmailConsent> => authedFetch(mine(), { method: 'PUT', body: JSON.stringify({ consent }) }),
-  finishSignup: (consent: boolean, by: 'google' | 'code' = 'google'): Promise<MyEmailConsent> =>
-    authedFetch(`${mine()}/signup`, { method: 'POST', body: JSON.stringify({ consent, by }) }),
-  setHost: (hostUserId: string, allowed: boolean): Promise<MyEmailConsent> =>
-    authedFetch(`${mine()}/hosts/${encodeURIComponent(hostUserId)}`, { method: 'PUT', body: JSON.stringify({ allowed }) }),
+  get: async (): Promise<MyEmailConsent> => readConsent(await authedFetch(mine())),
+  setTeajia: async (consent: boolean): Promise<MyEmailConsent> =>
+    readConsent(await authedFetch(mine(), { method: 'PUT', body: JSON.stringify({ consent }) })),
+  finishSignup: async (consent: boolean, by: 'google' | 'code' = 'google'): Promise<MyEmailConsent> =>
+    readConsent(await authedFetch(`${mine()}/signup`, { method: 'POST', body: JSON.stringify({ consent, by }) })),
+  setHost: async (hostUserId: string, allowed: boolean): Promise<MyEmailConsent> =>
+    readConsent(await authedFetch(`${mine()}/hosts/${encodeURIComponent(hostUserId)}`, { method: 'PUT', body: JSON.stringify({ allowed }) })),
 };
 
 // ── Carried across Google ───────────────────────────────────────────────────

@@ -57,6 +57,7 @@ test('Source controls fit, currency keeps the quote, and any quoted weight can b
     await page.screenshot({ animations: 'disabled', path: info.outputPath(`source-${width}.png`), fullPage: true });
     await visible(page.getByRole('tab', { name: 'Orders', exact: true })).click();
     await page.screenshot({ animations: 'disabled', path: info.outputPath(`orders-${width}.png`), fullPage: true });
-    await expect(visible(page.getByRole('button', { name: /^Sample list/ }))).toBeInViewport();
+    // The sample list shows as a pill only when it holds teas; this one is empty.
+    await expect(page.getByRole('button', { name: /^Sample list/ }).filter({ visible: true })).toHaveCount(0);
   }
 });

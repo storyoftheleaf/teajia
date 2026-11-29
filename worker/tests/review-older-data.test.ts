@@ -16,6 +16,10 @@ it('preserves every original row and cell at every migration boundary and leaves
   let originalChangeCount: number;
   const { db } = oldShop((sqlite, version) => {
     versions.push(version);
+    if (version === '0167') {
+      const oldPour = sqlite.prepare("SELECT pour_action_id FROM event_tea_menu WHERE id = 'old-pour'").get();
+      expect(oldPour).toEqual({ pour_action_id: null });
+    }
     const changes = Number(sqlite.prepare('SELECT total_changes() AS n').get()!.n);
     if (version === '0127') originalChangeCount = changes;
     else expect(changes, version + ' performed a row write').toBe(originalChangeCount);
@@ -36,7 +40,7 @@ it('preserves every original row and cell at every migration boundary and leaves
   // (practice lines), 0151 is taken on another branch, 0153 (vendor face
   // originals) is schema only, and 0155 (short codes) writes no rows against this old shop.
   expect(versions).toEqual(['0127', '0128', '0129', '0130', '0131', '0132', '0133', '0134',
-    '0135', '0136', '0138', '0139', '0140', '0141', '0143', '0144', '0145', '0146', '0147', '0148', '0149', '0150', '0152', '0153', '0155', '0156', '0157', '0158', '0159', '0160', '0161', '0162', '0163']);
+    '0135', '0136', '0138', '0139', '0140', '0141', '0143', '0144', '0145', '0146', '0147', '0148', '0149', '0150', '0152', '0153', '0155', '0156', '0157', '0158', '0159', '0160', '0161', '0162', '0163', '0164', '0167']);
 });
 
 describe.each([false, true])('older Tea Chest, switches open = %s', open => {

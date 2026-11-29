@@ -26,7 +26,8 @@ import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './t
 type Row = Record<string, any>;
 const OWNER_TIERS = new Set(['platform_owner', 'account_owner']);
 
-interface DraftLine { productId: string; grams: number; pricePerGramUsd: number }
+/** A stocked line (product, quantity, unit price), or a piece with no stock record (customName, pieces, price per piece). */
+interface DraftLine { productId: string | null; customName?: string; grams: number; pricePerGramUsd: number }
 type DraftInvoiceTicket = {
   kind: 'invoices:draft';
   accountId: string;
@@ -59,6 +60,15 @@ export function readDraftLines(raw: unknown): DraftLine[] | { error: string; ind
   for (let index = 0; index < raw.length; index++) {
     const line = raw[index] as Row;
     const productId = str(line?.product_id, 100);
+    const customName = productId ? null : str(line?.name, 200);
+    if (customName) {
+      const pieces = line?.pieces;
+      const each = line?.price_per_piece_usd;
+      if (typeof pieces !== 'number' || !Number.isInteger(pieces) || pieces <= 0) return { error: 'pieces_must_be_whole', index };
+      if (typeof each !== 'number' || !Number.isFinite(each) || each < 0) return { error: 'price_per_piece_usd_required', index };
+      lines.push({ productId: null, customName, grams: pieces, pricePerGramUsd: each });
+      continue;
+    }
     const grams = line?.grams;
     const price = line?.price_per_gram_usd;
     if (!productId) return { error: 'product_id_required', index };
@@ -77,7 +87,7 @@ async function authorize(env: ToolEnv, auth: ToolAuth, lines: DraftLine[]) {
   try {
     return await authorizeInvoiceLines(env, {
       accountId: auth.accountId, actorUserId: auth.userId, actorRole: actorRole(auth),
-      lines: lines.map(line => ({ product_id: line.productId, quantity: line.grams, price_at_sale: line.pricePerGramUsd, quantity_unit: 'g' })),
+      lines: lines.map(line => ({ product_id: line.productId, custom_name: line.customName ?? null, quantity: line.grams, price_at_sale: line.pricePerGramUsd, ...(line.customName ? { quantity_unit: 'unit' as const } : {}) })),
     });
   } catch (error) {
     if (error instanceof SalesInvariantError) return { error: error.code, ...(error.details ?? {}) };
@@ -105,12 +115,13 @@ const draftInvoice: ToolHandler = async (env, auth, args) => {
     if (!Array.isArray(authorized)) return authorized;
     const names = new Map<string, string>();
     for (const line of parsed) {
+      if (!line.productId) continue;
       const p = await env.DB.prepare('SELECT given_name, product_name FROM products WHERE id = ? AND account_id = ?')
         .bind(line.productId, auth.accountId).first<Row>();
       names.set(line.productId, String(p?.given_name || p?.product_name || line.productId));
     }
     const previewLines = parsed.map(line => ({
-      product: { id: line.productId, name: names.get(line.productId) },
+      product: line.productId ? { id: line.productId, name: names.get(line.productId) } : { id: null, name: line.customName, stock_record: false },
       grams: line.grams, price_per_gram_usd: line.pricePerGramUsd,
       line_total_usd: money(line.grams * line.pricePerGramUsd),
     }));
@@ -155,9 +166,9 @@ const draftInvoice: ToolHandler = async (env, auth, args) => {
       ...authorized.map(line => env.DB.prepare(
         `INSERT INTO invoice_line_items
            (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale, stock_owner_user_id, sales_grant_id, owner_share_type, owner_share_value, quantity_unit)
-         VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, 'g')`,
-      ).bind(crypto.randomUUID(), auth.accountId, invoiceId, line.product_id, line.quantity, line.price_at_sale,
-        line.stock_owner_user_id, line.sales_grant_id, line.owner_share_type, line.owner_share_value)),
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).bind(crypto.randomUUID(), auth.accountId, invoiceId, line.product_id, line.custom_name ?? null, line.quantity, line.price_at_sale,
+        line.stock_owner_user_id, line.sales_grant_id, line.owner_share_type, line.owner_share_value, line.quantity_unit ?? 'g')),
       env.DB.prepare(
         `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
          VALUES (?, 'INVOICE_CREATED', ?, ?, 'invoice', ?, ?)`,
@@ -254,7 +265,7 @@ export const priceLinkTools: ToolModule = {
   defs: [
     {
       name: 'draft_invoice', scope: 'sales:write',
-      description: 'Write an unfulfilled (Draft) invoice for a customer and return its pay link, WITHOUT touching stock. Use when the tea already left the shelf or will be sent later; use record_sale only when the sale should count stock down now. Each line is product_id, grams and price_per_gram_usd (0 for a free line; a price is always required). Two steps: read the preview, confirm only after the owner agrees.',
+      description: 'Write an unfulfilled (Draft) invoice for a customer and return its pay link, WITHOUT touching stock. Use when the tea already left the shelf or will be sent later; use record_sale only when the sale should count stock down now. Each line is product_id, grams and price_per_gram_usd (0 for a free line; a price is always required), or name, pieces and price_per_piece_usd for a piece with no stock record. For a whole request in plain words (find the teas, price them, add the customer), use make_invoice. Two steps: read the preview, confirm only after the owner agrees.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -267,8 +278,12 @@ export const priceLinkTools: ToolModule = {
             type: 'array',
             items: {
               type: 'object',
-              properties: { product_id: { type: 'string' }, grams: { type: 'number' }, price_per_gram_usd: { type: 'number' } },
-              required: ['product_id', 'grams', 'price_per_gram_usd'], additionalProperties: false,
+              properties: {
+                product_id: { type: 'string' }, grams: { type: 'number', description: 'Grams for tea, whole pieces for teaware.' }, price_per_gram_usd: { type: 'number', description: 'Per gram for tea, per piece for teaware.' },
+                name: { type: 'string', description: 'Instead of product_id: a piece with no stock record (a teapot sold once), with pieces and price_per_piece_usd.' },
+                pieces: { type: 'integer' }, price_per_piece_usd: { type: 'number' },
+              },
+              additionalProperties: false,
             },
           },
           agent: { type: 'string' },
