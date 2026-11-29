@@ -881,8 +881,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     if (filterType === 'Samples') {
       return visibleCols.map((c) => c.key === 'stockGrams' ? { ...c, label: 'Quote' } : c.key === 'pricePerGramUSD' ? { ...c, label: 'Cost/g' } : c);
     }
-    return rooms.rail ? colsBesideRail(visibleCols, winWidth) : visibleCols;
-  }, [isMobile, splitView, splitViewCols, visibleCols, unifiedLayout, inventoryCategory, filterType, rooms.rail !== null, winWidth]);
+    return rooms.rail ? colsBesideRail(visibleCols, winWidth, (inventoryGroupBy || 'vendor') === 'vendor') : visibleCols;
+  }, [isMobile, splitView, splitViewCols, visibleCols, unifiedLayout, inventoryCategory, filterType, rooms.rail !== null, winWidth, inventoryGroupBy]);
   const renderSplitCols = useMemo(() => filterType === 'Samples'
     ? splitViewCols.map(col => col.key === 'stockGrams' ? { ...col, label: 'Quote' }
       : col.key === 'pricePerGramUSD' ? { ...col, label: 'Cost/g' } : col)

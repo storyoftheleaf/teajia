@@ -32,10 +32,10 @@ const FLAG_TEST: Record<Flag, (product: Product) => boolean> = { low: isLow, unc
 /** From iPad width up, the supplier list stands beside the table (Adrian, 2026-11-29). */
 export const ROOMS_MIN_WIDTH = 768;
 /** An iPad-wide window keeps the supplier list beside the table, so the table
- *  lets go of what the list already says (Source) or can wait (Leaf, then Origin). */
-export function colsBesideRail<T extends { key: string }>(cols: readonly T[], width: number): T[] {
+ *  lets go of what the list already says (Source, when grouped by supplier) or can wait (Leaf, then Origin). */
+export function colsBesideRail<T extends { key: string }>(cols: readonly T[], width: number, bySupplier: boolean): T[] {
   if (width >= 1280) return [...cols];
-  const drop = new Set(width < 1024 ? ['vendor', 'form', 'originRegion'] : ['vendor', 'form']);
+  const drop = new Set([...(bySupplier ? ['vendor'] : []), 'form', ...(width < 1024 ? ['originRegion'] : [])]);
   return cols.filter(col => !drop.has(col.key));
 }
 /** The open tea's room listens for this to show one of its tabs. */
