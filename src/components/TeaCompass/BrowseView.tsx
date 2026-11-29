@@ -1,6 +1,6 @@
 import { CapturePhotoImage } from '../curate/CapturePhotoImage';
 import React, { useCallback, useMemo, useState } from 'react';
-import { Search, X, Trash2, ChevronRight, Plus } from 'lucide-react';
+import { Search, X, Trash2 } from 'lucide-react';
 import { ListControls } from '../shared/ListControls';
 import { SupplierLine } from '../shared/SupplierLine';
 import { SessionReview } from './SessionReview';
@@ -19,7 +19,7 @@ import { rateToUsd } from '../../lib/currency';
 import { useLibraryPurchases } from '../../lib/libraryPurchaseState';
 import { readLibraryPricePreference, libraryEntryTransferred, type LibraryPricePreference } from './libraryPriceDisplay';
 import { CompassIcon } from './CompassIcon';
-import { BottomSheet } from '../shared/BottomSheet';
+import { BottomSheet, SheetRow } from '../shared/BottomSheet';
 import { isUntriaged, entryDisplayTitle, entryIsSample, entryHasBeenTasted, entryNeedsTasting } from './types';
 import type { TeaCompassEntry, BrowseFilter, BrowseSort } from './types';
 import { LibraryFilterSheet } from './LibraryFilterSheet';
@@ -90,13 +90,6 @@ interface BrowseViewProps {
 }
 
 const sheetChip = (on: boolean) => `tap-target inline-flex min-h-tap items-center rounded-full border px-4 text-ui-13 ${on ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border text-tea-text-sec hover:text-tea-text'}`;
-
-const SheetRow: React.FC<{ label: string; value?: string; onSelect: () => void }> = ({ label, value, onSelect }) => (
-  <button type="button" onClick={onSelect} className="tap-target flex min-h-tap w-full items-center justify-between gap-3 border-b border-tea-border py-2 text-left text-ui-14 text-tea-text">
-    <span>{label}</span>
-    <span className="flex items-center gap-1 text-ui-13 text-tea-text-sec">{value}<ChevronRight size={14} aria-hidden="true" /></span>
-  </button>
-);
 
 // ─── Photo tile, the bag-shot view of an entry ──────────────────────────────
 // Image-led card for the Photos layout: capture photo (the bag), title or
@@ -581,9 +574,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
 
   // With nothing to list yet the phone still keeps its + (Bring in and the
   // unfinished imports live behind it).
-  const addOnly = onBringIn ? <div className="list-controls justify-end">
-    <button type="button" className="tap-target list-controls-icon text-tea-gold" aria-label="Add to Library" onClick={(event) => onBringIn(event.currentTarget)}><Plus size={20} aria-hidden="true" /></button>
-  </div> : null;
+  const addOnly = onBringIn ? <ListControls className="justify-end" onAdd={onBringIn} addLabel="Add to Library">{null}</ListControls> : null;
 
   if (entries.length === 0 && hydrationStatus === 'loading') {
     return (<>{addOnly}
