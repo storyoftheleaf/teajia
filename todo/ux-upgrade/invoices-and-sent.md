@@ -59,3 +59,8 @@ Fable's design, in the preview as version 1 (`InvoiceAddField.tsx` plus the gate
 - The "What Sam gets" message moved below Notes; on a phone the footer steps aside while the field is in use.
 - To build for real: `/api/sales/eligible-products` returns `short_code` and `vendor_name` (join `products.source_compass_entry_id` to the tea's number and its vendor's code, the same SQL as `curate_find`).
 - Placeholder words for Adrian: "Add a tea: V1T2 or a name", "Add a line by hand", "What is it?", "on this invoice", "none left". Open: chips 25/50/100, default 50 g, whether "V1" offers "Add all".
+
+## Round 4: invoice lines as the shop row (Adrian picked option A, 2026-11-29)
+
+Built in the preview as version 1. Each linked line is `TeaLedgerRow` (the shop's row) through `InvoiceLineRow.tsx`, with the shop's `TeaWeighControl` price box and `TeaQuantityPicker` list. Shared parts extended, not copied: `TeaSaveTile.actionLabel` ("Remove"), `TeaLedgerRow.tileAction` and `below`, `TeaWeighControl.onStep` (and the price box opens the list when there is no cart), `buildTeaAmountCells.seller` (5g sample, half a piece, two pieces, all that is left) and `quote` (the line's own flat price), `TeaQuantityPicker.onChooseGrams`, `totalUsd`, `sentence`. The add field is an empty shop row (dashed Add tile, Cormorant input) and its results are shop rows with the code under the year. Pictures of the three options: /mnt/project-files/invoice-options/.
+Still open for Adrian: whether invoices follow the shop's price curve ($2 on weighed amounts); cakes need their piece weight set to offer "The cake"; placeholder words "a sample", "broken from the open cake", "all that is left", "Choose an amount for this line.", "Remove".

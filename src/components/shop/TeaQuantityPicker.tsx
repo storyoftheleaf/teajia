@@ -11,12 +11,20 @@ import { useShopPrice } from './shopPrice';
 
 interface TeaQuantityPickerProps {
   item: InventoryItem;
-  onAddToCart: (item: InventoryItem, grams: number, total: number) => void;
+  onAddToCart?: (item: InventoryItem, grams: number, total: number) => void;
   onClose: () => void;
+  /**
+   * A seller choosing an amount for a line (an invoice) rather than a buyer
+   * adding to the cart: the grams go here, the list carries the seller's own
+   * rungs, and totals come from `totalUsd` (the line's own price).
+   */
+  onChooseGrams?: (grams: number) => void;
+  totalUsd?: (grams: number) => number;
+  sentence?: string;
 }
 
 /** The product page's price list, opened before a catalogue choice is added. */
-export function TeaQuantityPicker({ item, onAddToCart, onClose }: TeaQuantityPickerProps) {
+export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, totalUsd, sentence }: TeaQuantityPickerProps) {
   const [customMode, setCustomMode] = useState(false);
   const [customInput, setCustomInput] = useState('');
   const [, setDraftGrams] = useState(0);
@@ -34,21 +42,26 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose }: TeaQuantityPic
   }).join(' and ');
 
   const choose = (grams: number) => {
+    if (onChooseGrams) {
+      if (grams > 0) onChooseGrams(grams);
+      onClose();
+      return;
+    }
     const quote = teaPurchaseQuote(item, grams);
     if (!quote) return;
-    onAddToCart(item, quote.grams, quote.totalUsd);
+    onAddToCart?.(item, quote.grams, quote.totalUsd);
     onClose();
   };
   const formatPrice = (rate: number, grams: number) => shopPrice.total(
-    quoteGrams(rate, grams, { wholePieceGrams: wholePiece?.grams }).totalUsd,
+    totalUsd ? totalUsd(grams) : quoteGrams(rate, grams, { wholePieceGrams: wholePiece?.grams }).totalUsd,
   );
 
   return (
     <>
       <Modal isOpen={!customMode} onClose={onClose} title={item.name} initialFocus="container" className="commerce-price-surface paper-surface dark">
         <div className="px-4 pb-nav-gap">
-          <p className={`${T.body} py-3 text-tea-text-sec`}>Choose an amount to add to your cart.</p>
-          {available ? (
+          <p className={`${T.body} py-3 text-tea-text-sec`}>{sentence ?? 'Choose an amount to add to your cart.'}</p>
+          {available || onChooseGrams ? (
             <TeaAmountList
               item={item}
               pricePerGram={pricePerGram}
@@ -61,6 +74,8 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose }: TeaQuantityPic
               onChoose={choose}
               onCustom={() => setCustomMode(true)}
               variant="picker"
+              seller={Boolean(onChooseGrams)}
+              quote={totalUsd ? grams => ({ totalUsd: totalUsd(grams), perGramUsd: grams > 0 ? totalUsd(grams) / grams : 0 }) : undefined}
             />
           ) : <p className={`${T.body} text-tea-text-sec`}>This tea is currently unavailable.</p>}
         </div>
@@ -73,14 +88,15 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose }: TeaQuantityPic
         setCustomInput={setCustomInput}
         setGrams={setDraftGrams}
         onConfirm={choose}
-        confirmLabel="Add to cart"
+        confirmLabel={onChooseGrams ? 'Use this amount' : 'Add to cart'}
         pricePerGram={pricePerGram}
         formatTotal={grams => {
+          if (totalUsd) return shopPrice.total(totalUsd(grams));
           const quote = teaPurchaseQuote(item, grams);
           return quote ? shopPrice.total(quote.totalUsd) : '';
         }}
         wholePiece={wholePiece}
-        unitGrams={sellUnit?.grams}
+        unitGrams={onChooseGrams ? undefined : sellUnit?.grams}
       />
     </>
   );

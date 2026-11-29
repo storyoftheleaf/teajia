@@ -58,6 +58,8 @@ interface TeaWeighControlProps {
   options?: WeighOption[];
   /** A teacup under the price that opens the tasting from the list (Adrian, 2026-11-27). */
   onTaste?: (item: InventoryItem) => void;
+  /** Told the amount each step lands on, for a caller that keeps the amount itself (an invoice line). */
+  onStep?: (option: WeighOption) => void;
 }
 
 /**
@@ -65,7 +67,7 @@ interface TeaWeighControlProps {
  * the cart; minus and plus step through the amounts and the price follows.
  * Weigh itself opens the full amount list, for a size the steps do not reach.
  */
-export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart, onChooseAmount, href, count, options: given, onTaste }: TeaWeighControlProps) {
+export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart, onChooseAmount, href, count, options: given, onTaste, onStep }: TeaWeighControlProps) {
   const options = useMemo(() => given ?? weighOptions(item), [given, item]);
   const [index, setIndex] = useState(() => startingIndex(options, preferredGrams));
   const [added, setAdded] = useState(false);
@@ -81,7 +83,9 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
   const atMax = index >= options.length - 1;
   const step = (delta: number) => (event: React.MouseEvent) => {
     event.stopPropagation();
-    setIndex(value => Math.max(0, Math.min(options.length - 1, value + delta)));
+    const next = Math.max(0, Math.min(options.length - 1, index + delta));
+    setIndex(next);
+    if (onStep && options[next]) onStep(options[next]);
   };
   const stopKeys = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
@@ -110,12 +114,14 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
         </Link>
       ) : <button
         type="button"
-        disabled={!onAddToCart}
+        disabled={!onAddToCart && !onChooseAmount}
         aria-label={onAddToCart ? `Add ${current.grams}g of ${item.name} to cart` : `${item.name}, ${current.label ?? `${current.grams}g`} for ${priceText}`}
+        aria-haspopup={!onAddToCart && onChooseAmount ? 'dialog' : undefined}
         title={onAddToCart ? 'Add to cart' : undefined}
         onClick={event => {
           event.stopPropagation();
-          if (!onAddToCart) return;
+          // Without a cart the price box opens the full list, as Weigh does.
+          if (!onAddToCart) { onChooseAmount?.(item); return; }
           onAddToCart(item, current.grams, current.totalUsd);
           setAdded(true);
           clearTimeout(addedTimer.current);

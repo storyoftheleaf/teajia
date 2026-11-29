@@ -92,14 +92,14 @@ export function previewPaymentMethods() {
 
 // A small fake shelf, so adding a tea by code or name can be tried. Codes
 // follow the shop's form: vendor V1's second tea is V1T2.
-type PreviewTea = { id: string; code: string | null; name: string; type: 'Oolong' | 'Puerh' | 'Green' | 'White' | 'Black' | 'Teaware'; grams: number; price: number };
+type PreviewTea = { id: string; code: string | null; name: string; type: string; grams: number; price: number; year?: number; form?: string; piece?: number };
 const PREVIEW_VENDORS: Record<string, string> = { V1: 'Wuyi Rock Garden', V3: 'Bulang Hill Co-op', V7: 'Fuding Spring' };
 const PREVIEW_TEAS: PreviewTea[] = [
-  { id: 'p-v1t1', code: 'V1T1', name: 'Red Robe 2024', type: 'Oolong', grams: 420, price: 0.8 },
+  { id: 'p-v1t1', code: 'V1T1', name: 'Red Robe', type: 'Oolong', grams: 420, price: 0.8, year: 2024 },
   { id: 'p-v1t2', code: 'V1T2', name: 'Iron Arhat', type: 'Oolong', grams: 180, price: 0.95 },
   { id: 'p-v1t3', code: 'V1T3', name: 'Water Sprite', type: 'Oolong', grams: 0, price: 0.7 },
-  { id: 'p-v3t1', code: 'V3T1', name: 'Bulang Old Tree 2016', type: 'Puerh', grams: 1250, price: 0.65 },
-  { id: 'p-v3t4', code: 'V3T4', name: 'Menghai Shou 2012', type: 'Puerh', grams: 600, price: 0.4 },
+  { id: 'p-v3t1', code: 'V3T1', name: 'Bulang Old Tree', type: 'Sheng', grams: 2280, price: 0.3, year: 2016, form: 'Cake', piece: 357 },
+  { id: 'p-v3t4', code: 'V3T4', name: 'Menghai Shou Brick', type: 'Shou', grams: 750, price: 0.4, year: 2012, form: 'Brick', piece: 250 },
   { id: 'p-v7t2', code: 'V7T2', name: 'Silver Needle', type: 'White', grams: 90, price: 1.2 },
   { id: 'p-v7t5', code: 'V7T5', name: 'Dragon Well Spring', type: 'Green', grams: 300, price: 0.9 },
   { id: 'p-old', code: null, name: 'Dian Hong Gold Buds', type: 'Black', grams: 250, price: 0.5 },
@@ -108,7 +108,7 @@ const PREVIEW_TEAS: PreviewTea[] = [
 
 export function previewProducts(): Product[] {
   return PREVIEW_TEAS.map(t => ({
-    id: t.id, type: t.type, givenName: t.name, productName: t.name, originCountry: 'China', originRegion: '',
+    id: t.id, type: t.type, givenName: t.name, year: t.year, form: t.form, pieceWeightG: t.piece, productName: t.name, originCountry: 'China', originRegion: '',
     pricePerGramUSD: t.type === 'Teaware' ? null : t.price, fixedRetailPriceUSD: t.type === 'Teaware' ? t.price : undefined,
     costPerGramUSD: null, costAmount: null, stockGrams: t.type === 'Teaware' ? 0 : t.grams, quantityUnits: t.type === 'Teaware' ? t.grams : undefined,
     lowStockThreshold: 0, description: '', tastingNotes: [], imageUrl: '', status: 'Active' as const, costCurrency: 'USD',

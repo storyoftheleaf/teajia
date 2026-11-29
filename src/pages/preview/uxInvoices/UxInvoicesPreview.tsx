@@ -53,7 +53,7 @@ const MakeInvoice: React.FC = () => {
   const [made, setMade] = React.useState(0);
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 space-y-4">
-      <p className="text-ui-14 text-tea-text-sec">Sam took 50 g of the Red Robe and a small clay teapot. Try adding another tea: type V1T2, V1, V3T1 100 or a name such as silver.</p>
+      <p className="text-ui-14 text-tea-text-sec">Sam took a whole Bulang cake, 50 g of the Red Robe and a small clay teapot. Try adding another tea: type V1T2, V1, V3T1 100 or a name such as silver.</p>
       {made > 0 && <p className="text-ui-13 text-tea-text-sec">Invoices made in this preview: {made}</p>}
       <Button onClick={() => setOpen(true)}>Make an invoice</Button>
       <QuickInvoiceModal
@@ -65,7 +65,8 @@ const MakeInvoice: React.FC = () => {
         prefill={{
           customerName: 'Sam Ortega',
           items: [
-            { name: 'Red Robe 2024', productId: 'p-v1t1', quantity: 50, unit: 'g', price: 0.8 },
+            { name: 'Bulang Old Tree', productId: 'p-v3t1', quantity: 357, unit: 'g', price: 0.3 },
+            { name: 'Red Robe', productId: 'p-v1t1', quantity: 50, unit: 'g', price: 0.8 },
             { name: 'Small clay teapot', productId: 'p-pot', quantity: 1, unit: 'pcs', price: 24 },
           ],
         }}

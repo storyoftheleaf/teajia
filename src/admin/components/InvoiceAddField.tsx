@@ -3,6 +3,9 @@ import Fuse from 'fuse.js';
 import { Loader2, Plus } from 'lucide-react';
 import { Button } from '../../components/shared/Button';
 import { parseShortCode } from '../../lib/shortCodes';
+import { TeaSaveTile } from '../../components/shop/TeaSaveTile';
+import { getTeaLedgerTones } from '../../designTokens';
+import { useTheme } from '../../context/ThemeContext';
 import type { EligibleQuickInvoiceSuggestion, QuickInvoiceEligibilityStatus } from './QuickInvoiceModal';
 
 // One field at the end of an invoice's lines: type a tea's code ("V1T2"), a
@@ -27,7 +30,15 @@ type Row =
   | { kind: 'tea'; suggestion: EligibleQuickInvoiceSuggestion; quantity?: number }
   | { kind: 'byHand'; name: string };
 
-const codeOf = (s: EligibleQuickInvoiceSuggestion) => s.code;
+/** The shop's tile for a tea in the list: its year or kind, with its code underneath. */
+const ResultTile: React.FC<{ suggestion: EligibleQuickInvoiceSuggestion }> = ({ suggestion }) => {
+  const { theme } = useTheme();
+  const tones = getTeaLedgerTones(suggestion.product.type, theme);
+  return (
+    <TeaSaveTile name={suggestion.name} saved={false} background={tones.markBg} savedColor={tones.savedBg}
+      year={suggestion.product.year} type={suggestion.product.type} caption={suggestion.code ?? undefined} />
+  );
+};
 const left = (s: EligibleQuickInvoiceSuggestion) => s.eligibility.available_quantity;
 const codeOrder = (a: EligibleQuickInvoiceSuggestion, b: EligibleQuickInvoiceSuggestion) =>
   (a.code ?? '￿').localeCompare(b.code ?? '￿', undefined, { numeric: true }) || a.name.localeCompare(b.name);
@@ -54,7 +65,7 @@ export function invoiceAddMatches(text: string, suggestions: EligibleQuickInvoic
 }
 
 const priceLabel = (s: EligibleQuickInvoiceSuggestion) =>
-  s.price === null ? '—' : s.unit === 'pcs' ? `$${Number(s.price.toFixed(2))} each` : `$${s.price.toFixed(2)}/g`;
+  s.price === null ? '—' : s.unit === 'pcs' ? `$${Number(s.price.toFixed(2))} each` : `$${s.price.toFixed(2)} a gram`;
 
 export const InvoiceAddField: React.FC<Props> = ({ suggestions, status, onRetry, onInvoice, onPick, onAddByHand, onFocusChange }) => {
   const [text, setText] = useState('');
@@ -95,10 +106,12 @@ export const InvoiceAddField: React.FC<Props> = ({ suggestions, status, onRetry,
 
   return (
     <div data-testid="invoice-add-field">
-      <div className="flex items-center gap-2 min-h-tap rounded-xl border border-tea-border bg-tea-surface pl-3 pr-1 focus-within:border-tea-gold scroll-mt-3">
-        {status === 'loading'
-          ? <Loader2 size={16} className="shrink-0 animate-spin text-tea-text-sec" aria-hidden />
-          : <Plus size={16} className="shrink-0 text-tea-text-sec" aria-hidden />}
+      {/* The shop's row, empty: a dashed tile where the next tea's tile will be, and its name written in. */}
+      <div className="flex items-center gap-2.5 py-3 scroll-mt-3">
+        <span aria-hidden className="tea-save-tile border border-dashed border-tea-border bg-transparent text-tea-text-sec">
+          <span className="tea-save-tile-year">{status === 'loading' ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}</span>
+          <span className="tea-save-tile-action label-caps">Add</span>
+        </span>
         <input
           ref={inputRef}
           value={text}
@@ -116,12 +129,12 @@ export const InvoiceAddField: React.FC<Props> = ({ suggestions, status, onRetry,
           autoCapitalize="off"
           autoCorrect="off"
           enterKeyHint="enter"
-          className="flex-1 min-w-0 min-h-tap border-0 bg-transparent outline-none focus:ring-0 text-ui-16 sm:text-ui-14 text-tea-text placeholder:text-tea-text-dim"
+          className="flex-1 min-w-0 min-h-tap border-0 border-b border-tea-border bg-transparent px-0 outline-none focus:border-tea-gold focus:ring-0 focus:!shadow-none focus:!outline-none font-display text-ui-18 text-tea-text placeholder:text-tea-text-dim"
         />
       </div>
 
       {open && (
-        <div className="mt-1 rounded-xl border border-tea-border bg-tea-elevated overflow-hidden" role="listbox" aria-label="Teas">
+        <div className="rounded-md border border-tea-border bg-tea-elevated overflow-hidden" role="listbox" aria-label="Teas">
           {status === 'loading' && <p className="px-3 py-2 text-ui-12 text-tea-text-sec">Loading teas</p>}
           {status === 'error' && (
             <div className="flex items-center justify-between gap-2 px-3 py-1">
@@ -158,13 +171,13 @@ export const InvoiceAddField: React.FC<Props> = ({ suggestions, status, onRetry,
               return (
                 <Button key={s.productId} variant="plain" role="option" aria-selected={active} aria-disabled={none}
                   onMouseDown={e => e.preventDefault()} onClick={() => choose(row)}
-                  className={`flex w-full min-h-tap items-center gap-3 px-3 py-2 text-left ${none ? 'cursor-default text-tea-text-dim' : 'hover:bg-tea-accent-sub'} ${active && !none ? 'bg-tea-accent-sub' : ''}`}>
-                  <span className={`w-14 shrink-0 font-mono text-ui-12 tabular-nums ${none ? '' : 'text-tea-text-sec'}`}>{codeOf(s) ?? ''}</span>
+                  className={`flex w-full min-h-tap items-center gap-2.5 border-b border-tea-border px-3 py-2.5 text-left last:border-b-0 ${none ? 'cursor-default opacity-50' : 'hover:bg-tea-text/5'} ${active && !none ? 'bg-tea-accent-sub' : ''}`}>
+                  <ResultTile suggestion={s} />
                   <span className="min-w-0 flex-1">
-                    <span className={`block truncate font-serif text-ui-14 ${none ? '' : 'text-tea-text'}`}>{s.name}</span>
-                    <span className={`block text-ui-12 ${none ? '' : 'text-tea-text-sec'}`}>{stock}{row.quantity ? ` · adds ${row.quantity} g` : ''}</span>
+                    <span className="block truncate font-display text-ui-18 font-medium leading-tight text-tea-text">{s.name}</span>
+                    <span className="block truncate font-body text-ui-13 italic text-tea-text-sec">{stock}{row.quantity ? `, adds ${row.quantity} g` : ''}</span>
                   </span>
-                  <span className={`shrink-0 num text-ui-13 ${none ? '' : 'text-tea-text-sec'}`}>{priceLabel(s)}</span>
+                  <span className="shrink-0 rounded-md border border-tea-border px-2 py-1.5 num text-ui-12 tabular-nums text-tea-text">{priceLabel(s)}</span>
                 </Button>
               );
             })}

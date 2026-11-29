@@ -15,6 +15,7 @@ import { payLinkWhatsAppHref } from './OrderPayLink';
 import { Button } from '../../components/shared/Button';
 import { parseShortCode } from '../../lib/shortCodes';
 import { InvoiceAddField } from './InvoiceAddField';
+import { InvoiceLineRow } from './InvoiceLineRow';
 
 interface QuickLineItem {
   localId: string;
@@ -922,15 +923,31 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
 
             {sendStep ? (
               <div data-testid="invoice-lines">
-                <p className="label-caps text-tea-text-sec mb-2">Items</p>
+                <div className="mb-1 flex items-baseline justify-between border-b border-tea-border pb-2">
+                  <p className="font-display text-ui-24 font-medium text-tea-text">Items</p>
+                  <span className="num text-ui-12 tabular-nums text-tea-text-dim">{String(lineItems.length).padStart(2, '0')}</span>
+                </div>
                 {lineItems.map(item => {
                   const linked = item.productId ? suggestionById.get(item.productId) : undefined;
                   const left = linked?.eligibility.available_quantity ?? Infinity;
                   const total = item.price === null ? null : item.quantity * item.price;
+                  if (linked) return (
+                    <InvoiceLineRow
+                      key={item.localId}
+                      linked={linked}
+                      quantity={item.quantity}
+                      price={item.price}
+                      stockLine={scopedEligibilityStatus === 'ready' && !eligibleById.has(item.productId!)
+                        ? 'Not available from stock'
+                        : `${Number(left.toFixed(2))}${item.unit === 'pcs' ? ' left' : ' g left'}`}
+                      onQuantity={quantity => updateItem(item.localId, { quantity })}
+                      onPrice={price => updateItem(item.localId, { price })}
+                      onRemove={() => removeItem(item.localId)}
+                    />
+                  );
                   return (
                     <div key={item.localId} className="py-3 border-t border-tea-border first:border-t-0" data-testid="invoice-line">
                       <div className="flex items-baseline gap-2">
-                        {linked?.code && <span className="shrink-0 font-mono text-ui-12 tabular-nums text-tea-text-sec">{linked.code}</span>}
                         {item.productId
                           ? <span className="min-w-0 flex-1 truncate font-serif text-ui-15 text-tea-text">{item.name}</span>
                           : <input
