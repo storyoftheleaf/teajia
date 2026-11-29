@@ -3,12 +3,10 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, type OrderJourney } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
-import { useSignedIn } from '../../hooks/useMayHost';
 import { useMyBoughtTeas, type BoughtTea } from '../../lib/myBoughtTeas';
 import { useInventory } from '../../context/InventoryContext';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../../lib/publicProductNavigation';
-import { authPagePath } from '../../lib/authNavigation';
 import type { InventoryItem } from '../../types';
 
 export type AddToOrder = (item: InventoryItem, grams: number, totalUsd: number) => void;
@@ -25,8 +23,6 @@ export function lastOrderTeas(teas: BoughtTea[]): BoughtTea[] {
 
 /** Placeholder, Adrian to name. */
 export const ORDER_AGAIN_LABEL = 'Order these again';
-/** Placeholder, Adrian to name. */
-export const SIGN_IN_LABEL = 'Sign in';
 
 /** Whether this person is greeted as a returning buyer: signed in, with a last invoice to show. */
 export function useReturningBuyer(): boolean {
@@ -63,8 +59,6 @@ const STATE_WORDS: Record<'cart' | 'last' | LiveStage, string> = {
 };
 
 const stateWords = (now: Now) => STATE_WORDS[now.kind === 'order' ? now.stage : now.kind];
-
-const firstNameOf = (name?: string | null) => name?.trim().split(/\s+/)[0] || '';
 
 const boughtAsNow = (tea: BoughtTea): NowTea => ({
   key: tea.product_id,
@@ -132,63 +126,44 @@ function useWelcome(onAddToOrder?: AddToOrder) {
       : <button type="button" onClick={orderAgain} className={cls}>{ORDER_AGAIN_LABEL}</button>;
   };
 
-  return { authUser, firstName: firstNameOf(authUser?.name), now, action };
+  return { authUser, now, action };
 }
 
-const KICKER = 'font-sans text-ui-12 uppercase leading-normal tracking-[0.14em] text-tea-gold';
-
 /**
- * The welcome to the site: your teas, set out (Adrian chose this of three on
- * 2026-11-29, "looks really good but it should be way slimmer"). One delicate
- * strip against the very top edge with a hairline under it: the greeting in
- * small capitals, the state in italics, then each tea as a thumbnail the
- * height of a line with its name, and the one action at the right. It reads
- * the live state (useWelcome): teas waiting in the order, an order moving
- * through the shop, or the teas last taken home, which can be ordered again.
- * One row on the desktop, two short lines on a phone; the teas are cut short,
- * never wrapped. Signed out, the strip is one quiet way in for members.
- * Signed in with nothing to show, there is no strip. No counts, no nudge.
+ * Your teas, in the contents (Adrian, 2026-11-29: "Be critical, how would a
+ * good website do this?" He chose to take the welcome off the cover). The cover
+ * stays the brand's alone; a returning buyer finds their teas one scroll down,
+ * a row of the contents under the doors, in the Find row's columns and
+ * hairline: the first tea's picture where a numeral stands, "Your teas" with
+ * what is happening now and the teas' names, and the one action at the right.
+ * Their name sits at the account icon instead of a greeting. Signed out, or
+ * with nothing to show, there is no row: the account icon is the way in.
  */
-export const HomeWelcomeBack: React.FC<{ onAddToOrder?: AddToOrder; edge?: string }> = ({ onAddToOrder, edge = '' }) => {
-  const { authUser, firstName, now, action } = useWelcome(onAddToOrder);
-  // A token on this device means signed in, even before the account has loaded: no sign-in line flashes for them.
-  const hasToken = useSignedIn();
-  const strip = `${edge} border-b border-tea-border px-6 sm:px-10`;
-
-  if (!authUser) {
-    if (hasToken) return null;
-    return (
-      <p data-testid="home-sign-in" className={`${strip} flex items-center justify-between gap-x-4`}>
-        <span className={KICKER}>Members</span>
-        <Link to={authPagePath('signin', '/')} className="tap-target -my-1 min-w-0 font-display text-ui-16 text-tea-text-sec transition-colors duration-300 hover:text-tea-text">
-          <span className="truncate">Your teas are kept here.</span><span className="ml-2 shrink-0 italic text-tea-gold">{SIGN_IN_LABEL}</span>
-        </Link>
-      </p>
-    );
-  }
-  if (!now) return null;
+export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: string }> = ({ onAddToOrder, className = '' }) => {
+  const { authUser, now, action } = useWelcome(onAddToOrder);
+  if (!authUser || !now) return null;
+  const first = now.teas[0];
 
   return (
-    <section aria-label="Welcome back" data-testid="home-welcome-back" className={`${strip} flex flex-wrap items-center gap-x-5 pb-2 lg:flex-nowrap lg:pb-0`}>
-      <p className={`${KICKER} min-w-0 flex-1 truncate lg:flex-none`}>{firstName ? `Welcome back, ${firstName}` : 'Welcome back'}</p>
-      <p className="order-last w-full min-w-0 truncate font-display text-ui-16 text-tea-text lg:order-none lg:w-auto lg:flex-1">
-        <span className="italic">{stateWords(now)}</span>
-        {now.teas.map(tea => {
-          const inner = (
-            <>
-              <span className="mr-2 inline-flex h-5 w-5 items-center justify-center overflow-hidden bg-tea-surface align-middle text-ui-12 italic text-tea-gold">
-                {tea.image ? <img src={tea.image} alt="" loading="lazy" className="h-full w-full object-cover" /> : tea.name.charAt(0)}
-              </span>
-              <span className="align-middle transition-colors duration-300 group-hover:text-tea-gold">{tea.name}</span>
-              {tea.grams !== null && <span className="ml-2 hidden align-middle font-sans text-ui-12 tracking-wide text-tea-text-sec lg:inline">{tea.grams} g</span>}
-            </>
-          );
-          return tea.href
-            ? <Link key={tea.key} to={tea.href} title={tea.name} className="group ml-3 lg:ml-6">{inner}</Link>
-            : <span key={tea.key} className="group ml-3 lg:ml-6">{inner}</span>;
-        })}
-      </p>
-      {action('-my-1 text-ui-16')}
+    <section aria-label="Your teas" data-testid="home-your-teas" className={className}>
+      <div className="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-tea-border py-5 lg:grid-cols-[2.25rem_minmax(0,1fr)_auto] lg:py-7">
+        <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center overflow-hidden bg-tea-surface font-display text-ui-12 italic text-tea-gold">
+          {first?.image ? <img src={first.image} alt="" loading="lazy" className="h-full w-full object-cover" /> : (first?.name.charAt(0) ?? '')}
+        </span>
+        <p className="min-w-0 truncate">
+          <span className="type-subtitle text-tea-text-sec">Your teas</span>
+          <span className="ml-3 hidden font-display text-ui-16 italic text-tea-text-dim lg:inline">{stateWords(now)}</span>
+          {now.teas.map((tea, i) => (
+            <React.Fragment key={tea.key}>
+              <span aria-hidden="true" className="font-display text-ui-16 text-tea-text-dim">{i === 0 ? '  ' : ' · '}</span>
+              {tea.href
+                ? <Link to={tea.href} title={tea.name} className="font-display text-ui-16 italic text-tea-text-sec transition-colors duration-300 hover:text-tea-gold">{tea.name}</Link>
+                : <span className="font-display text-ui-16 italic text-tea-text-sec">{tea.name}</span>}
+            </React.Fragment>
+          ))}
+        </p>
+        {action('text-ui-16')}
+      </div>
     </section>
   );
 };
