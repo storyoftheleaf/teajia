@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BottomSheet } from '../../../../components/shared/BottomSheet';
+import { BottomSheet, SheetRow } from '../../../../components/shared/BottomSheet';
 import { TYPOGRAPHY_CLASSES as T } from '../../../../designTokens';
 
 type Props = {
@@ -20,11 +20,14 @@ type Props = {
   /** The phone keeps type, supplier and tasting here, off its one header line. */
   filters?: ReactNode;
   previewCurrency: { value: string; options: readonly string[]; onChange: (value: string) => void };
+  /** Optional: one row that starts Count mode over the teas in view (the phone). */
+  onCount?: () => void;
 };
 
 export function StockViewOptions(props: Props) {
   return <BottomSheet open={props.open} onOpenChange={props.onOpenChange} title="View options" description="Arrange the list. Your tea details stay the same.">
     <div className="stock-view-options">
+      {props.onCount && <div className="border-t border-tea-border"><SheetRow label="Count" value="the teas in view" onSelect={props.onCount} /></div>}
       {props.filters}
       <div className="grid grid-cols-2 gap-3">
         <label className="min-w-0"><span className={T.label}>Group by</span><select aria-label="Group by" className="stock-view-select" value={props.groupValue} onChange={event => props.onGroupChange(event.target.value)}>{props.groupOptions.map(option => <option key={option.value} value={option.value}>{option.value === 'vendor' ? 'Supplier' : option.label}</option>)}</select></label>

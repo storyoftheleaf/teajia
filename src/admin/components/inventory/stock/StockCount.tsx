@@ -24,9 +24,20 @@ export function teasOnScreen(): string[] {
     .map(line => line.getAttribute('data-product-id') || '').filter(Boolean);
 }
 
-export function StockCountBar({ ids, from, find, onCounted, onClose }: {
+export function StockCountBar({ ids, from, find, onCounted, onClose, phone = false, rows = '.stock-rooms tr', readAmount, onAt }: {
   ids: readonly string[]; from: number; find: (id: string) => Product | undefined;
   onCounted: (id: string, after: number, unit: Unit) => void; onClose: () => void;
+  /** Optional: held above the phone's bottom bar, across the screen. */
+  phone?: boolean;
+  /** Optional: what a tea's line is on this screen (the laptop's table rows by default). */
+  rows?: string;
+  /** Optional: reads more than a number (a sum, a place word) and says the result; `saved` follows the recount. */
+  readAmount?: {
+    read: (typed: string, tea: Product) => { total: number; says: string } | { error: string };
+    saved?: (tea: Product, typed: string) => void;
+  };
+  /** Optional: the tea being counted, each time it changes (null at the end), for the address. */
+  onAt?: (id: string | null) => void;
 }) {
   const queryClient = useQueryClient();
   const accountId = useAppStore(state => state.activeAccountId);
@@ -50,7 +61,8 @@ export function StockCountBar({ ids, from, find, onCounted, onClose }: {
 
   useEffect(() => {
     setValue(''); setError('');
-    const line = id ? document.querySelector<HTMLElement>(`.stock-rooms tr[data-product-id="${CSS.escape(id)}"]`) : null;
+    onAt?.(id ?? null);
+    const line = id ? document.querySelector<HTMLElement>(`${rows}[data-product-id="${CSS.escape(id)}"]`) : null;
     line?.setAttribute('data-counting', '');
     line?.scrollIntoView({ block: 'center' }); // centred, so the bar below never covers the tea being counted
     (id ? input.current : done.current)?.focus();
@@ -68,7 +80,9 @@ export function StockCountBar({ ids, from, find, onCounted, onClose }: {
     if (!tea || saving) return;
     const text = value.trim();
     if (!text) { move(1); return; }
-    const next = Number(text);
+    const reading = readAmount?.read(text, tea);
+    if (reading && 'error' in reading) { setError(reading.error); return; }
+    const next = reading ? reading.total : Number(text);
     if (!Number.isFinite(next) || next < 0) { setError('Type the amount as a number, zero or more.'); return; }
     if (unit === 'unit' && !Number.isInteger(next)) { setError('Pieces are counted in whole numbers.'); return; }
     const key = keys.current.get(tea.id) ?? crypto.randomUUID();
@@ -80,6 +94,7 @@ export function StockCountBar({ ids, from, find, onCounted, onClose }: {
       }, { callerRefreshesCommerce: true });
       keys.current.delete(tea.id); latest.current.delete(tea.id);
       onCounted(tea.id, Number(result.after_balance), unit);
+      readAmount?.saved?.(tea, text);
       setSaved(count => count + 1);
       move(1);
     } catch (caught) {
@@ -101,20 +116,22 @@ export function StockCountBar({ ids, from, find, onCounted, onClose }: {
   };
 
   return <div role="group" aria-label="Count mode" data-testid="stock-count-bar" onKeyDown={onKey}
-    className="stock-count-bar fixed bottom-6 left-1/2 z-modal flex max-w-full -translate-x-1/2 flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-tea-elevated px-5 py-3 shadow-lg">
+    className={`stock-count-bar fixed ${phone ? 'bottom-nav mb-2 w-[calc(100%-2rem)] px-4' : 'bottom-6 px-5'} left-1/2 z-modal flex max-w-full -translate-x-1/2 flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-tea-elevated py-3 shadow-lg`}>
     {id ? <>
       <span className="flex min-w-0 flex-col">
         <span className="truncate font-display text-ui-17 leading-tight text-tea-text" data-testid="stock-count-name">{tea?.productName || 'This tea has left the list'}</span>
         <span className="text-ui-12 text-tea-text-sec">On the books: <span className="font-mono tabular-nums lining-nums">{say(books, unit)}</span></span>
       </span>
       <label className="flex items-center gap-2 text-ui-13 text-tea-text-sec">
-        <input ref={input} type="text" inputMode="decimal" autoComplete="off" value={value} disabled={saving || !tea}
+        <input ref={input} type="text" inputMode={readAmount ? 'text' : 'decimal'} autoComplete="off" value={value} disabled={saving || !tea}
           onChange={event => setValue(event.target.value)} aria-label={`Counted amount for ${tea?.productName || 'this tea'}`}
           placeholder="count" className="w-24 rounded-md bg-tea-surface px-3 py-2 text-right font-mono text-ui-15 tabular-nums lining-nums text-tea-text outline-none focus:ring-1 focus:ring-tea-gold" />
         {unit === 'unit' ? 'units' : 'g'}
       </label>
       <span className="font-mono text-ui-12 tabular-nums lining-nums text-tea-text-sec">{at + 1} of {ids.length}</span>
-      <span className="text-ui-12 text-tea-text-sec">Enter saves, blank skips</span>
+      {readAmount && value.trim() && !error ? (() => { const reading = tea ? readAmount.read(value, tea) : null;
+        return reading ? <span data-testid="stock-count-says" className={`basis-full text-ui-12 ${'error' in reading ? 'text-tea-error' : 'text-tea-text-dim'}`}>{'error' in reading ? reading.error : reading.says}</span> : null; })()
+        : <span className="text-ui-12 text-tea-text-sec">Enter saves, blank skips</span>}
     </> : <span className="text-ui-15 text-tea-text" data-testid="stock-count-summary">
       {saved === 0 ? 'Nothing counted.' : `Counted ${saved} of ${ids.length}.`}
     </span>}

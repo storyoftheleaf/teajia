@@ -7864,9 +7864,8 @@ body.cart-panel-open .commerce-dock {
    column headings when it is folded, so it never moves on screen. */
 .stock-phone-rail-toggle { display:flex; align-items:center; justify-content:center; width:var(--tap-min); height:calc(var(--tap-min) - var(--space-1)); flex-shrink:0; color:var(--tea-gold-lt); }
 .stock-phone-strip>.stock-phone-rail-toggle { position:sticky; top:0; z-index:1; background:var(--tea-bg); }
-/* A control of the list's caller in the Stock column (the count typed on the
-   row): it sits over the row's own button, right-aligned to the column. */
-.stock-phone-own-cell { position:absolute; top:0; bottom:0; right:calc(var(--space-3) + 36px + var(--space-2)); display:flex; align-items:center; justify-content:flex-end; }
+/* Count mode on the phone: the tea being counted is raised a tone, as on the laptop. */
+div[data-product-id][data-counting] { background:var(--tea-elevated); }
 /* Stock's supplier header: the shared supplier line, then its facts under the name. */
 .stock-phone-supplier { padding:var(--space-1) 0 var(--space-2) var(--space-2); }
 .stock-phone-supplier .supplier-line { padding:0; }

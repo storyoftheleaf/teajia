@@ -1,9 +1,13 @@
 // Fake shop for the Curate and Stock UX preview (/ux-preview/curate-stock).
-// Nothing here is a real tea, count, cost or supplier record.
+// Nothing here is a real tea, count, cost or supplier record. The Library
+// cards and the Stock teas are the same teas, joined the way the shop joins
+// them (a card's draftProductId is its Stock record).
 import type { Product, ProductType } from '../../../admin/types';
+import type { TeaCompassEntry } from '../../../components/TeaCompass/types';
+import { toCamelCase } from '../../../lib/teaCompassSync';
+import type { TastingData } from '../../../types';
 
 export const YUAN_PER_USD = 7.2;
-export const ACCOUNT_CURRENCY = 'Yuan';
 
 export interface PreviewSupplier { code: string; name: string; id: string }
 
@@ -14,30 +18,31 @@ export const SUPPLIERS: PreviewSupplier[] = [
   { code: 'V40', name: 'Lao Liu An', id: 'vendor-v40' },
 ];
 
-export const supplierByCode = (code: string) => SUPPLIERS.find(s => s.code.toLowerCase() === code.toLowerCase()) ?? null;
 export const supplierByName = (name: string) => SUPPLIERS.find(s => s.name.toLowerCase() === name.toLowerCase()) ?? null;
 
-export interface LastOrder { grams: number; yuan: number; date: string }
+/** The shop's own stock places (placeholders). The first is where a bare count goes. */
+export const PLACES = [
+  { id: 'place-shop', name: 'The shop', words: ['shop', 'store'] },
+  { id: 'place-house', name: "Adrian's house", words: ['house', 'home'] },
+] as const;
 
-/** One tea on the shelf: the real Product the Stock list draws, plus what the preview needs. */
+/** One tea on the shelf: the real Product the Stock list draws, plus where it is kept. */
 export interface PreviewTea {
   code: string;
   supplier: string;
-  nickname?: string;
   shop: number;
   house: number;
-  last?: LastOrder;
   product: Product;
 }
 
 interface TeaSeed {
   code: string; name: string; type: ProductType; year?: number; nickname?: string;
   shop: number; house: number; low: number; costYuanPerG: number; priceUsd: number;
-  last?: LastOrder; counted?: string;
+  /** Left out: the tea still waits on its write-up. */
+  written?: false;
 }
 
 function product(seed: TeaSeed, supplier: PreviewSupplier): Product {
-  const grams = seed.shop + seed.house;
   return {
     id: `tea-${seed.code.toLowerCase()}`,
     type: seed.type,
@@ -49,10 +54,10 @@ function product(seed: TeaSeed, supplier: PreviewSupplier): Product {
     pricePerGramUSD: seed.priceUsd,
     costPerGramUSD: Math.round((seed.costYuanPerG / YUAN_PER_USD) * 100) / 100,
     costAmount: seed.costYuanPerG * 1000,
-    stockGrams: grams,
+    stockGrams: seed.shop + seed.house,
     lowStockThreshold: seed.low,
-    stockVerifiedAt: seed.counted ?? '2026-11-02T09:00:00Z',
-    description: '',
+    stockVerifiedAt: '2026-11-02T09:00:00Z',
+    description: seed.written === false ? '' : 'Written up.',
     tastingNotes: [],
     imageUrl: '',
     vendor: supplier.name,
@@ -64,7 +69,8 @@ function product(seed: TeaSeed, supplier: PreviewSupplier): Product {
     isPersonal: false,
     canReorder: true,
     isPublic: true,
-    shownInShop: true,
+    // Off the shop's shelf in the preview, so no tea asks for its Tea Wisdom entry (that list is real data).
+    shownInShop: seed.code === 'V1T1',
     stockKnownAt: '2026-11-02T09:00:00Z',
   };
 }
@@ -72,25 +78,25 @@ function product(seed: TeaSeed, supplier: PreviewSupplier): Product {
 const SEEDS: Record<string, TeaSeed[]> = {
   V1: [
     { code: 'V1T1', name: 'Jin Jun Mei', type: 'Red', year: 2025, shop: 600, house: 220, low: 300, costYuanPerG: 1.8, priceUsd: 0.85 },
-    { code: 'V1T2', name: 'Lapsang Souchong', type: 'Red', year: 2025, shop: 310, house: 0, low: 400, costYuanPerG: 0.9, priceUsd: 0.45, last: { grams: 1000, yuan: 900, date: '14 Aug' } },
+    { code: 'V1T2', name: 'Lapsang Souchong', type: 'Red', year: 2025, shop: 310, house: 0, low: 400, costYuanPerG: 0.9, priceUsd: 0.45 },
     { code: 'V1T3', name: 'Huang Wei Red', type: 'Red', year: 2024, shop: 1460, house: 0, low: 500, costYuanPerG: 0.7, priceUsd: 0.35 },
     { code: 'V1T4', name: 'Bai Mu Dan', type: 'White', year: 2019, shop: 1800, house: 400, low: 500, costYuanPerG: 0.6, priceUsd: 0.32 },
   ],
   V17: [
     { code: 'V17T1', name: 'Mi Lan Xiang Dancong', nickname: 'honey orchid', type: 'Oolong', year: 2025, shop: 500, house: 140, low: 300, costYuanPerG: 1.2, priceUsd: 0.6 },
-    { code: 'V17T2', name: 'Ba Xian Dancong', type: 'Oolong', year: 2025, shop: 180, house: 0, low: 250, costYuanPerG: 1.0, priceUsd: 0.5, last: { grams: 500, yuan: 500, date: '3 Sep' } },
-    { code: 'V17T3', name: 'Rou Gui', type: 'Oolong', year: 2024, shop: 950, house: 0, low: 300, costYuanPerG: 1.5, priceUsd: 0.7 },
-    { code: 'V17T4', name: 'Da Hong Pao', nickname: 'big red robe', type: 'Oolong', year: 2024, shop: 120, house: 0, low: 250, costYuanPerG: 1.6, priceUsd: 0.75, last: { grams: 500, yuan: 800, date: '3 Sep' } },
+    { code: 'V17T2', name: 'Ba Xian Dancong', type: 'Oolong', year: 2025, shop: 180, house: 0, low: 250, costYuanPerG: 1.0, priceUsd: 0.5 },
+    { code: 'V17T3', name: 'Rou Gui', type: 'Oolong', year: 2024, shop: 950, house: 0, low: 300, costYuanPerG: 1.5, priceUsd: 0.7, written: false },
+    { code: 'V17T4', name: 'Da Hong Pao', nickname: 'big red robe', type: 'Oolong', year: 2024, shop: 120, house: 0, low: 250, costYuanPerG: 1.6, priceUsd: 0.75 },
   ],
   V37: [
     { code: 'V37T1', name: 'Menghai Sheng', type: 'Sheng', year: 2016, shop: 1428, house: 357, low: 357, costYuanPerG: 0.8, priceUsd: 0.4 },
     { code: 'V37T2', name: 'Menghai Shou', type: 'Shou', year: 2012, shop: 1071, house: 0, low: 357, costYuanPerG: 0.5, priceUsd: 0.25 },
-    { code: 'V37T3', name: 'Yiwu Spring', type: 'Sheng', year: 2021, shop: 260, house: 0, low: 357, costYuanPerG: 1.4, priceUsd: 0.65, last: { grams: 714, yuan: 1000, date: '21 Jun' } },
+    { code: 'V37T3', name: 'Yiwu Spring', type: 'Sheng', year: 2021, shop: 260, house: 0, low: 357, costYuanPerG: 1.4, priceUsd: 0.65 },
   ],
   V40: [
     { code: 'V40T1', name: 'Lu An Basket', type: 'Dark', year: 2008, shop: 1200, house: 300, low: 500, costYuanPerG: 1.1, priceUsd: 0.55 },
     { code: 'V40T2', name: 'Liu Bao', type: 'Dark', year: 2010, shop: 900, house: 0, low: 300, costYuanPerG: 0.9, priceUsd: 0.42 },
-    { code: 'V40T3', name: 'Liu An Gua Pian', type: 'Green', year: 2025, shop: 75, house: 0, low: 200, costYuanPerG: 1.3, priceUsd: 0.6, last: { grams: 250, yuan: 325, date: '2 May' } },
+    { code: 'V40T3', name: 'Liu An Gua Pian', type: 'Green', year: 2025, shop: 75, house: 0, low: 200, costYuanPerG: 1.3, priceUsd: 0.6 },
   ],
 };
 
@@ -98,60 +104,111 @@ export function seedTeas(): PreviewTea[] {
   return SUPPLIERS.flatMap(supplier => (SEEDS[supplier.code] ?? []).map(seed => ({
     code: seed.code,
     supplier: supplier.code,
-    nickname: seed.nickname,
     shop: seed.shop,
     house: seed.house,
-    last: seed.last,
     product: product(seed, supplier),
   })));
 }
 
-export interface PreviewSample {
-  id: string;
-  code: string;
-  supplier: string;
-  name: string;
-  type: ProductType;
-  grams: number;
-  /** What the supplier quoted for a kilo, in yuan. */
-  quoteYuanPerKg: number;
-  score: number | null;
-  note: string;
-  decision: 'chosen' | 'rejected' | null;
+// ─── The Library ────────────────────────────────────────────────────────────
+
+const day = (n: number) => new Date(Date.UTC(2026, 10, n, 9)).toISOString();
+
+const tasted = (quality: number, words: Partial<TastingData> = {}): TastingData => ({
+  quality,
+  impression: quality >= 8 ? 'love' : quality >= 6 ? 'like' : 'neutral',
+  body: ['Silky', 'Medium'],
+  flavorFamilies: ['Floral', 'Fruity'],
+  flavor: ['Orchid', 'Honey', 'Apricot'],
+  feeling: ['Calm'],
+  storageCharacter: 2,
+  'liquor-color': ['Amber'],
+  notes: [{ id: 'note-1', text: 'Long honey finish, the orchid comes back on the third steep.', section: 'general', capturedAt: day(20) }],
+  ...words,
+});
+
+interface CardSeed {
+  code: string; name: string; type: ProductType; supplier: string; created: number;
+  price?: [number, number]; sample?: 'requested' | 'received' | 'tasted'; grams?: number;
+  tasting?: TastingData; decision?: 'considering' | 'selected' | 'passed_on'; inStock?: boolean; given?: string;
 }
 
-export function seedSamples(): PreviewSample[] {
-  const names: Array<[string, number]> = [
-    ['Huang Zhi Xiang Dancong', 900], ['Zhi Lan Xiang Dancong', 1100], ['Yu Lan Xiang Dancong', 850],
-    ['Xing Ren Xiang Dancong', 1200], ['Ye Lai Xiang Dancong', 950],
-  ];
-  return names.map(([name, quote], i) => ({
-    id: `sample-v17t${i + 5}`,
-    code: `V17T${i + 5}`,
-    supplier: 'V17',
-    name,
-    type: 'Oolong',
-    grams: 25,
-    quoteYuanPerKg: quote,
-    score: null,
-    note: '',
-    decision: null,
+const CARDS: CardSeed[] = [
+  // In Stock already, chosen long ago.
+  { code: 'V1T1', name: 'Jin Jun Mei', type: 'Red', supplier: 'V1', created: 2, price: [1800, 1000], tasting: tasted(8), decision: 'selected', inStock: true },
+  { code: 'V1T2', name: 'Lapsang Souchong', type: 'Red', supplier: 'V1', created: 2, price: [900, 1000], tasting: tasted(7), decision: 'selected', inStock: true },
+  { code: 'V17T1', name: 'Mi Lan Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 3, price: [1200, 1000], tasting: tasted(9), decision: 'selected', inStock: true, given: 'honey orchid' },
+  { code: 'V17T2', name: 'Ba Xian Dancong', type: 'Oolong', supplier: 'V17', created: 3, price: [1000, 1000], tasting: tasted(7), decision: 'selected', inStock: true },
+  { code: 'V17T3', name: 'Rou Gui', type: 'Oolong', supplier: 'V17', created: 4, price: [1500, 1000], tasting: tasted(8), decision: 'selected', inStock: true },
+  { code: 'V17T4', name: 'Da Hong Pao', type: 'Oolong', supplier: 'V17', created: 4, price: [1600, 1000], tasting: tasted(8), decision: 'selected', inStock: true, given: 'big red robe' },
+  // V17's new samples, in hand, to taste.
+  { code: 'V17T5', name: 'Huang Zhi Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [900, 1000], sample: 'received', grams: 25 },
+  { code: 'V17T6', name: 'Zhi Lan Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [1100, 1000], sample: 'received', grams: 25 },
+  { code: 'V17T7', name: 'Yu Lan Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [850, 1000], sample: 'received', grams: 25 },
+  { code: 'V17T8', name: 'Xing Ren Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [1200, 1000], sample: 'received', grams: 25 },
+  { code: 'V17T9', name: 'Ye Lai Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [950, 1000], sample: 'received', grams: 25 },
+  // Tasted, no verdict, no decision yet.
+  { code: 'V17T10', name: 'Ya Shi Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 18, price: [1300, 1000], sample: 'tasted', grams: 25, tasting: { quality: 7, flavor: ['Gardenia'], notes: [] }, decision: 'considering' },
+  { code: 'V17T11', name: 'Gui Hua Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 18, price: [1000, 1000], sample: 'tasted', grams: 25, tasting: { quality: 6, flavor: ['Osmanthus'], notes: [] }, decision: 'considering' },
+  { code: 'V1T5', name: 'Zheng Shan Xiao Zhong', type: 'Red', supplier: 'V1', created: 16, price: [1400, 1000], sample: 'tasted', grams: 20, tasting: { quality: 8, flavor: ['Pine smoke'], notes: [] }, decision: 'considering' },
+  { code: 'V1T6', name: 'Bai Hao Yin Zhen', type: 'White', supplier: 'V1', created: 16, price: [2600, 1000], sample: 'tasted', grams: 20, tasting: { quality: 5, flavor: ['Hay'], notes: [] }, decision: 'considering' },
+  { code: 'V1T7', name: 'Shou Mei Cake', type: 'White', supplier: 'V1', created: 22, price: [380, 357], sample: 'received', grams: 20 },
+  { code: 'V37T4', name: 'Bulang Gushu', type: 'Sheng', supplier: 'V37', created: 12, price: [1800, 357], decision: 'considering' },
+  { code: 'V37T5', name: 'Lincang Wild', type: 'Sheng', supplier: 'V37', created: 10, price: [700, 357], decision: 'passed_on', tasting: { quality: 4, notes: [] } },
+];
+
+export function seedEntries(): TeaCompassEntry[] {
+  return CARDS.map(card => {
+    const supplier = SUPPLIERS.find(s => s.code === card.supplier)!;
+    const number = Number(card.code.slice(supplier.code.length + 1));
+    return toCamelCase({
+      id: `card-${card.code.toLowerCase()}`,
+      name: card.name,
+      givenName: card.given ?? null,
+      type: card.type,
+      category: 'tea',
+      status: card.inStock ? 'in_stock' : card.decision === 'passed_on' ? 'pass' : 'noted',
+      vendorId: supplier.id,
+      linkedCustomerId: supplier.id,
+      vendorName: supplier.name,
+      vendorTeaNumber: number,
+      priceAmount: card.price?.[0],
+      priceCurrency: 'Yuan',
+      pricePerUnitGrams: card.price?.[1],
+      sampleState: card.sample ?? null,
+      sampleGrams: card.grams,
+      tasting: card.tasting,
+      tastingHistory: card.tasting ? [{ id: `taste-${card.code}`, data: card.tasting, date: day(card.created + 1) }] : [],
+      decision: card.decision ?? null,
+      verdict: card.inStock ? card.tasting?.impression ?? null : null,
+      draftProductId: card.inStock ? `tea-${card.code.toLowerCase()}` : undefined,
+      photos: [],
+      notes: '',
+      createdAt: day(card.created),
+      updatedAt: day(card.created),
+    });
+  });
+}
+
+/** The suppliers as the customers endpoint gives them. */
+export function supplierRows() {
+  return SUPPLIERS.map(s => ({
+    id: s.id, name: s.name, type: 'supplier', vendor_code: s.code, preferred_currency: 'Yuan',
+    whatsapp: s.code === 'V37' ? undefined : '+86 000 0000',
+    tags: '["vendor"]', contacts: '[]', created_at: day(1), updated_at: day(1),
   }));
 }
 
-export interface ParcelLine { teaCode: string; name: string; grams: number; short: number }
-export interface PreviewParcel { id: string; supplier: string; sent: string; lines: ParcelLine[]; arrived: boolean }
-
-export function seedParcels(): PreviewParcel[] {
-  return [{
-    id: 'parcel-v17-1',
-    supplier: 'V17',
-    sent: '21 Nov',
-    arrived: false,
-    lines: [
-      { teaCode: 'V17T3', name: 'Rou Gui', grams: 500, short: 0 },
-      { teaCode: 'V17T1', name: 'Mi Lan Xiang Dancong', grams: 250, short: 0 },
-      { teaCode: 'V17T2', name: 'Ba Xian Dancong', grams: 250, short: 0 },
-    ],
-  }];
+/** A Product as the products endpoint gives it, for the Library's own read of Stock. */
+export function productRow(p: Product, cardId?: string) {
+  return {
+    id: p.id, product_name: p.productName, given_name: p.givenName, type: p.type, year: p.year,
+    origin_country: p.originCountry, origin_region: p.originRegion, vendor: p.vendor, vendor_id: p.vendorId,
+    price_per_gram_usd: p.pricePerGramUSD, cost_per_gram_usd: p.costPerGramUSD, cost_amount: p.costAmount,
+    cost_currency: p.costCurrency, cost_currency_source: p.costCurrencySource, quantity_purchased: p.quantityPurchased,
+    stock_grams: p.stockGrams, low_stock_threshold: p.lowStockThreshold, stock_known_at: p.stockKnownAt,
+    stock_verified_at: p.stockVerifiedAt, description: p.description, image_url: p.imageUrl, status: p.status,
+    is_public: p.isPublic ? 1 : 0, shown_in_shop: p.shownInShop ? 1 : 0, can_reorder: 1, is_personal: 0,
+    inventory_purpose: 'working', source_compass_entry_id: cardId ?? null, tasting_notes: '[]',
+  };
 }

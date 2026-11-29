@@ -1,6 +1,6 @@
 # UX upgrade, second pass: Curate and Stock as additions
 
-**Where we are (2026-11-29):** the first preview missed. Adrian: "What I have current for curate is significantly better still. This is much more confusing. Everything in my tasting and samples I put in there for a purpose and a reason." This page lists what he built and why, what the preview dropped, and three upgrades re-drawn as additions on his own screens. Next: rebuild the preview on the real screens, then he tries and picks. First pass: [curate-and-stock.md](curate-and-stock.md).
+**Where we are (2026-11-29):** the first preview missed. Adrian: "What I have current for curate is significantly better still. This is much more confusing. Everything in my tasting and samples I put in there for a purpose and a reason." This page lists what he built and why, what the preview dropped, and three upgrades re-drawn as additions on his own screens. The preview is rebuilt on the real screens (/ux-preview/curate-stock); next he tries it and picks. First pass: [curate-and-stock.md](curate-and-stock.md).
 
 ## Why the preview missed
 

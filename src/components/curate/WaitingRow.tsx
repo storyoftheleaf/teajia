@@ -48,7 +48,7 @@ const linkClass = 'tap-target min-h-tap inline-flex items-center text-ui-13 text
  *  the step needs, and the one action. After a tap the row stays where it
  *  is and says the tea's new next step (`now`), so one tea can be carried
  *  from sample to Stock without hunting for it. */
-export function WaitingRow({ entry, shown, now, context, handlers }: {
+export function WaitingRow({ entry, shown, now, context, handlers, fact, action: givenAction }: {
   entry: TeaCompassEntry;
   /** The group the row sits in. */
   shown: WaitingGroupId;
@@ -56,6 +56,10 @@ export function WaitingRow({ entry, shown, now, context, handlers }: {
   now: WaitingGroupId | null;
   context: WaitingRowContext;
   handlers: WaitingRowHandlers;
+  /** Optional: the one fact, for a group that is not one of the path's steps. */
+  fact?: string;
+  /** Optional: the one action, for such a group. */
+  action?: ReactNode;
 }) {
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<{ text: string; retry: () => void } | null>(null);
@@ -77,7 +81,8 @@ export function WaitingRow({ entry, shown, now, context, handlers }: {
   const step = now ?? shown;
   const stockHref = context.stockProductId ? sharedStockRecordHref(context.stockProductId) : undefined;
   let action: ReactNode = null;
-  if (undo) {
+  if (givenAction !== undefined && !undo) action = givenAction;
+  else if (undo) {
     action = <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={busy}
       onClick={() => save(undo, null, 'Undo')}>Undo</Button>;
   } else if (!rejected && now) {
@@ -98,7 +103,7 @@ export function WaitingRow({ entry, shown, now, context, handlers }: {
 
   const line2 = moved
     ? rejected ? 'Rejected' : now ? `Next: ${GROUP_TITLES[now]}` : 'Nothing more waits on this tea'
-    : [context.supplier, context.shortCode, waitingFact(shown, entry, context)].filter(Boolean).join(' · ');
+    : [context.supplier, context.shortCode, fact ?? waitingFact(shown, entry, context)].filter(Boolean).join(' · ');
   const photo = (entry.photos ?? []).find(Boolean);
 
   return (

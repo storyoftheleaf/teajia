@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, type ReactNode } from 'react';
 import type { Product } from '../../admin/types';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 import { GROUP_ORDER, GROUP_TITLES, type WaitingGroupId } from '../../../shared/needsYou/kinds';
@@ -22,7 +22,19 @@ export interface WaitingIntake {
   onContinueImport: (id: string, trigger: HTMLButtonElement) => void;
 }
 
-export function LibraryWaiting({ groups, entries, matches, searching, agentLists, reach, driveBroken, waitingOthers, sortEntries, contextFor, handlers, onOpenTodoTea, intake }: {
+/** One more group of teas, drawn with the same rows, placed after one of the path's groups. */
+export interface WaitingExtraGroup {
+  id: string;
+  title: string;
+  after: WaitingGroupId;
+  entries: readonly TeaCompassEntry[];
+  /** The row's one fact. */
+  fact: (entry: TeaCompassEntry) => string;
+  /** The row's one action. */
+  action: (entry: TeaCompassEntry) => ReactNode;
+}
+
+export function LibraryWaiting({ groups, entries, matches, searching, agentLists, reach, driveBroken, waitingOthers, sortEntries, contextFor, handlers, onOpenTodoTea, intake, extraGroup }: {
   groups: readonly WaitingGroup[];
   /** Every Library card, so a row that has moved on can still be drawn. */
   entries: readonly TeaCompassEntry[];
@@ -39,6 +51,8 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   handlers: WaitingRowHandlers;
   onOpenTodoTea: (id: string) => void;
   intake?: WaitingIntake;
+  /** Optional: one more group (the preview's Running low). */
+  extraGroup?: WaitingExtraGroup;
 }) {
   // A tea stays in the group it was in when it was tapped until Waiting is
   // left, so it does not jump away under the thumb.
@@ -80,7 +94,24 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   const ordered = GROUP_ORDER.map(id => groups.find(group => group.id === id)
     ?? (pinnedGroups.has(id) ? { id, title: GROUP_TITLES[id], entries: [], stockOnly: [] } : null))
     .filter((group): group is WaitingGroup => !!group);
-  const teaCount = ordered.reduce((sum, group) => sum + shownIn(group.id).length + (searching ? 0 : group.stockOnly.length), 0);
+  const extraList = extraGroup ? sortEntries(extraGroup.entries.filter(entry => matches.has(entry.id))) : [];
+  const teaCount = ordered.reduce((sum, group) => sum + shownIn(group.id).length + (searching ? 0 : group.stockOnly.length), 0) + extraList.length;
+  const extraSection = (index: number) => extraGroup && extraList.length > 0 && (
+    <section key={`extra-${extraGroup.id}`} aria-label={extraGroup.title} className="library-supplier-group" data-tone={index % 2} data-waiting-group={extraGroup.id} data-testid={`library-waiting-${extraGroup.id}`}>
+      <div className="library-supplier-header">
+        <span className="library-supplier-heading"><span className="library-supplier-name">{extraGroup.title}</span></span>
+      </div>
+      <div className="library-supplier-content library-waiting-rows">
+        {extraList.map(entry => <WaitingRow key={entry.id} entry={entry} shown={extraGroup.after} now={extraGroup.after} context={contextFor(entry)}
+          handlers={rowHandlers} fact={extraGroup.fact(entry)} action={extraGroup.action(entry)} />)}
+      </div>
+    </section>
+  );
+  const later = ordered.filter(group => group.id !== 'arrival');
+  const extraAt = extraGroup ? (() => {
+    const at = later.findIndex(group => GROUP_ORDER.indexOf(group.id) > GROUP_ORDER.indexOf(extraGroup.after));
+    return at < 0 ? later.length : at;
+  })() : -1;
   const others = !searching;
   return (
     <div className="library-supplier-groups library-waiting" data-testid="library-waiting">
@@ -93,7 +124,8 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
       {others && intake && <WaitingShares shares={intake.shares} acting={intake.actingShare} onTake={intake.onTakeShare} onDecline={intake.onDeclineShare} />}
       {others && intake && <WaitingImports imports={intake.imports} onContinue={intake.onContinueImport} />}
       {others && !agentLists.todosLoading && <WaitingTodos todos={agentLists.todos} onOpenTea={onOpenTodoTea} />}
-      {ordered.filter(group => group.id !== 'arrival').map((group, index) => teaGroup(group, index + 1))}
+      {later.flatMap((group, index) => index === extraAt ? [extraSection(index + 1), teaGroup(group, index + 2)] : [teaGroup(group, index + (extraAt >= 0 && index > extraAt ? 2 : 1))])}
+      {extraAt === later.length && extraSection(later.length + 1)}
       {others && <WaitingSuppliers suppliers={reach} />}
       {others && <WaitingDrive broken={driveBroken} />}
     </div>
