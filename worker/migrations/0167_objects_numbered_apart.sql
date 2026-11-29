@@ -53,13 +53,18 @@ BEGIN
                AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1)))
    WHERE NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c
                       WHERE c.vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')));
-END;-- A piece moved between tea and teaware takes the next number on its new
+END;
+
+-- A piece moved between tea and teaware takes the next number on its new
 -- side (Adrian, 2026-11-29: objects count apart from teas), unless the same
--- write set the number itself (an undo).
+-- write set the number itself (an undo), and not in the same write that moved
+-- its vendor (that trigger already numbered it on the right side).
 CREATE TRIGGER IF NOT EXISTS short_code_tea_category_change AFTER UPDATE OF category ON tea_compass_entries
 WHEN NEW.account_id IS NOT NULL
  AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) IS NOT NULL
  AND (COALESCE(NEW.category, 'tea') = 'teaware') IS NOT (COALESCE(OLD.category, 'tea') = 'teaware')
+ AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, ''))
+     IS COALESCE(NULLIF(OLD.linked_customer_id, ''), NULLIF(OLD.vendor_id, ''))
  AND NEW.vendor_tea_number IS OLD.vendor_tea_number
 BEGIN
   INSERT INTO curate_code_counters (account_id, scope, last_number)
