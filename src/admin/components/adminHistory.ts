@@ -11,6 +11,7 @@ export function historyIndex(): number {
  */
 const OWN_BACK: RegExp[] = [
   /^\/admin\/(compass|compass-playbook|compass-current)(\/|$)/, // Curate's header back
+  /^\/admin\/stock(\/|$)/, // Stock's Back sits on its Tea and Wares row
   /^\/admin\/vendors\/[^/]+/,
   /^\/admin\/people\/[^/]+/,
   /^\/admin\/products\/[^/]+/,
