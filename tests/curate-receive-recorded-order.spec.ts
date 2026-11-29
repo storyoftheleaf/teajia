@@ -41,7 +41,7 @@ for (const scenario of cases) {
       await route.fulfill({ json: { received_quantity: 250, remaining_quantity: 0 } });
     });
     await page.goto('/admin/compass?tab=buying', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByText('No transactions yet', { exact: true })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('heading', { name: 'No transactions yet', exact: true })).toBeVisible({ timeout: 20_000 });
     await page.evaluate(async ({ item, otherItem, recordedAt }) => {
       // @ts-expect-error Vite fixture import.
       const { useLedgerStore } = await import('/src/lib/ledgerStore.ts');
