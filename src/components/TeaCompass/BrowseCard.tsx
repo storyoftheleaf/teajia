@@ -142,7 +142,12 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         className={isSelected ? 'library-tea-card-selected' : undefined}
         teaType={entry.type}
         title={<LibraryInlineValue multiline className={`${TYPOGRAPHY_CLASSES.h3} library-card-name text-tea-text`} value={identity.name} display={title} label={`Edit tea name: ${title}`} readOnly={readOnly} onSave={saveField('name')} />}
-        trailing={<>{shortCode && <span className="library-card-code text-ui-10 text-tea-text-sec tabular-nums" data-testid="library-card-code" title="Short code: say or type it to find this tea">{shortCode}</span>}{!readOnly && <Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Talk about ${title}`} title="Record a note about this tea" onClick={() => { requestRecordOnOpen(entry.id); openDetail(); }}><Mic size={16} /></Button>}</>}
+        trailing={(() => {
+          const code = shortCode && <span className={`library-card-code text-ui-10 text-tea-text-sec tabular-nums${redesign ? ' library-card-code-stacked' : ''}`} data-testid="library-card-code" title="Short code: say or type it to find this tea" aria-label={shortCode}>{redesign ? (shortCode.match(/^(V\d+)(T\d+)$/)?.slice(1) ?? [shortCode]).map(part => <span key={part} aria-hidden="true">{part}</span>) : shortCode}</span>;
+          const mic = !readOnly && <Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Talk about ${title}`} title="Record a note about this tea" onClick={() => { requestRecordOnOpen(entry.id); openDetail(); }}><Mic size={16} /></Button>;
+          // New Curate (Adrian, 2026-11-29): mic beside the edge, code stacked V1 over T7 at the far right.
+          return redesign ? <>{mic}{code}</> : <>{code}{mic}</>;
+        })()}
         meta={<>
           <LibraryGivenName entry={entry} readOnly={readOnly} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />
           {entry.category !== 'teaware' && (readOnly ? <span className="library-card-type">{entry.type || 'Type not set'}</span> : <Button variant="plain" type="button" className="tap-target library-card-type" aria-label={`Choose tea type for ${title}`} aria-haspopup="dialog" onClick={() => { setTypeError(''); setTypeOpen(true); }}>{entry.type || 'Choose type'}</Button>)}

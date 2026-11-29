@@ -365,3 +365,8 @@ html[data-curate-dir='C'] .tasting-end-question .decision-pair-wrap { grid-colum
 html[data-curate-dir='C'] .tasting-end-question .decision-pair { display: grid; grid-template-columns: 1fr 1fr; width: 100%; min-height: var(--space-12); background: var(--tea-bg); }
 html[data-curate-dir='C'] .tasting-end-question .decision-pair-word { min-height: var(--space-12); font-size: var(--fs-ui-14); }
 html[data-curate-dir='C'] .tasting-end-question button:not(.decision-pair-word) { grid-column: 1; grid-row: 2; width: 100%; min-height: var(--space-12); justify-content: center; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--tea-bg); font-weight: 400; font-size: var(--fs-ui-14); }
+
+/* Short code stacked at the card's right edge, mic just inside it (Adrian, 2026-11-29). */
+.library-tea-card .library-card-code-stacked { display: inline-flex; flex-direction: column; align-items: flex-end; align-self: center; line-height: 1.15; margin-inline: 0 calc(var(--space-1) * -1.5); }
+.library-tea-card .library-card-code-stacked + * { margin-inline-start: 0; }
+.library-tea-card .library-card-title-row:has(.library-card-code-stacked) .library-more-action { margin-inline-start: auto; flex-basis: var(--tap-min); }
