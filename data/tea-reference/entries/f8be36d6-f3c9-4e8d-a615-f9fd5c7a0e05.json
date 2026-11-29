@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-29T11:42:53.300Z",
+  "composedAt": "2026-11-29T12:55:02.731Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -20,15 +20,15 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "Palace is the trade's [Gong Ting](gong-ting:definition), the top grade of loose ripe pu’er. It is sorted out for its small leaf and high share of buds, and it sits one step above special grade. The [tender bud](tender-bud:definition) in the name says the same of the picking: young shoot tips taken while still soft, at the top of the picking ladder. On ripe pu’er these [bud words](tender-bud:on-pu-er) are market names rather than picking standards, and they show in the golden down on the dry leaf. [Before Qingming](pre-qingming:on-puer), ming qian in Chinese, places the picking ahead of the spring festival around 4 or 5 April. The word is borrowed from Yangtze green tea. In Yunnan, old trees on high ground often bud from late March or later, so leaf picked that early is scarce, and the date [rests on the seller’s word](pre-qingming:grade-and-quality)."
+        "text": "Every word in this tea's name tells you something about the leaf. [Pre-Qingming](pre-qingming:definition), ming qian in Chinese, means it was picked before Qingming, the spring festival that falls around 4 or 5 April. It's a word borrowed from the green tea country of the Yangtze valley. Yunnan warms earlier in the year, so there the date does not mark the same point in spring, and on a ripe tea it is the seller's word for when the leaf was picked."
+      },
+      {
+        "layer": "grade",
+        "text": "[Tender bud](tender-bud:definition), nen ya, is the young tip of the shoot, picked while it is still soft and closed or only just opening. The fewer leaves that come with each bud, the more tender the pick, and the higher it is usually graded. Palace is the trade's [Gong Ting](gong-ting:definition), the top grade of loose ripe pu'er. Makers sort it out of a batch for its small leaf and its high share of buds, and you can see those buds as golden tips in the dry leaf. So little of a batch qualifies that it usually costs more than the other ripe grades."
       },
       {
         "layer": "place",
-        "text": "The leaf grew in [Menghai](menghai-county:why-people-value-it). Buyers know the name above all for its old gardens, which grow in and beside living forest, many of the trees centuries old, in a warm, wet climate. Menghai on a label can also mean [Menghai Tea Factory](menghai-county:county-and-factory), which is a separate claim from the county. Here it names where the leaf grew."
-      },
-      {
-        "layer": "type",
-        "text": "It is [ripe pu’er](shou:definition), the pu’er made by [wet piling](shou:wet-piling): the leaf is heaped damp so that heat, moisture and microbes can work on it, and turned to let air in. The pile was developed to give in weeks what drinkers once waited years for in aged raw pu’er, so a ripe tea is ready to drink soon after it is made."
+        "text": "The leaf grew in Menghai County. When buyers see Menghai on a tea, they think of its [old tea gardens](menghai-county:why-people-value-it), growing in and beside living forest in a warm, wet climate. This leaf was made into [ripe pu'er](shou:definition). Ripe pu'er is made in a [fermenting pile](shou:wet-piling): the leaf is wetted and heaped so microbes can work on it, then dried. That pile does in a month or two what raw pu'er takes years of ageing to do, so you can drink this tea now rather than wait."
       }
     ],
     "brewing": {
@@ -48,7 +48,7 @@
   },
   "claimUses": [
     {
-      "claimId": "gong-ting:definition",
+      "claimId": "pre-qingming:definition",
       "rev": 1
     },
     {
@@ -56,24 +56,12 @@
       "rev": 1
     },
     {
-      "claimId": "tender-bud:on-pu-er",
-      "rev": 1
-    },
-    {
-      "claimId": "pre-qingming:on-puer",
-      "rev": 1
-    },
-    {
-      "claimId": "pre-qingming:grade-and-quality",
+      "claimId": "gong-ting:definition",
       "rev": 1
     },
     {
       "claimId": "menghai-county:why-people-value-it",
       "rev": 2
-    },
-    {
-      "claimId": "menghai-county:county-and-factory",
-      "rev": 1
     },
     {
       "claimId": "shou:definition",
@@ -82,10 +70,6 @@
     {
       "claimId": "shou:wet-piling",
       "rev": 2
-    },
-    {
-      "claimId": "shou:piling-1973",
-      "rev": 1
     },
     {
       "claimId": "shou:brewing",
@@ -98,5 +82,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-29T11:44:56.287Z"
+  "approvedAt": "2026-11-29T12:56:21.760Z"
 }
