@@ -531,7 +531,7 @@ export const PART: readonly DraftClaim[] = [
     "claimId": "dark:brewing-simmer",
     "pageId": "dark",
     "sectionKey": "brewing-simmer",
-    "label": "Simmering older dark tea",
+    "label": "",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": false,
@@ -564,8 +564,7 @@ export const PART: readonly DraftClaim[] = [
     "withdrawn": {
       "at": "2026-11-29",
       "reason": "Adrian, 2026-11-29: no large-pot or simmering advice anywhere; gongfu only"
-    },
-    "pageVisibility": "public"
+    }
   },
   {
     "claimId": "dark:common-impressions",
