@@ -224,6 +224,7 @@ import { AccountPanel } from './components/AccountPanel';
 import type { PanelView } from './components/AccountPanel/types';
 import { useYourTablePage, YOUR_TABLE_PATHS } from './components/AccountPanel/useYourTablePage';
 import { GlobalSearch } from './components/shared/GlobalSearch';
+import { useFindStep } from './hooks/useFindStep';
 import { LeftSidebar } from './components/LeftSidebar';
 import { BottomTabBar } from './components/BottomTabBar';
 import { SiteMenu } from './components/SiteMenu';
@@ -486,6 +487,7 @@ const AppContent = () => {
   const [showAccountModal, setShowAccountModal] = useState(false);
   const [accountInitialView, setAccountInitialView] = useState<PanelView | undefined>(undefined);
   const [showGlobalSearch, setShowGlobalSearch] = useState(false);
+  const { findOpen, closeFind } = useFindStep();
   // The phone's site panel, opened from the left end of the bottom bar.
   const [showSiteMenu, setShowSiteMenu] = useState(false);
 
@@ -1422,7 +1424,7 @@ const AppContent = () => {
       )}
 
       {/* --- GLOBAL SEARCH --- */}
-      <GlobalSearch isOpen={showGlobalSearch} onClose={() => setShowGlobalSearch(false)} />
+      <GlobalSearch isOpen={showGlobalSearch || findOpen} onClose={() => { setShowGlobalSearch(false); closeFind(); }} />
 
       {/* --- YOUR TABLE MODAL --- */}
       {showAccountModal && !tablePage.open && (

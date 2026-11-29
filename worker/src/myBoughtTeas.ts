@@ -51,6 +51,8 @@ export async function listMyBoughtTeas(
     const known = byTea.get(id);
     if (known) {
       known.quantity += quantity;
+      // Rows run newest first: more lines of the same tea on the newest invoice add up.
+      if (row.invoice_number && row.invoice_number === known.invoice_numbers[0]) known.last_quantity += quantity;
       if (row.invoice_number && !known.invoice_numbers.includes(row.invoice_number)) known.invoice_numbers.push(row.invoice_number);
       continue;
     }
