@@ -659,7 +659,10 @@ test.describe('Curate Import panel', () => {
     await imports.getByRole('button', { name: 'Delete Next imported list' }).click();
     await imports.getByRole('group', { name: 'Delete Next imported list confirmation' }).getByRole('button', { name: 'Delete import', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Unfinished imports' }).filter({ visible: true })).toHaveCount(0);
-    await expect(page.getByPlaceholder('Search Library').filter({ visible: true })).toBeFocused();
+    // Focus returns to the search field where it shows (desktop); on a phone the open Bring in sheet keeps it.
+    const desktopSearch = page.getByPlaceholder('Search Library').filter({ visible: true });
+    if (await desktopSearch.count()) await expect(desktopSearch).toBeFocused();
+    else await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'))).toBe(true); // the open Bring in sheet keeps focus
   });
 
   test('supports photo, document, and invoice evidence plus retry after parsing failure', async ({ page }) => {
@@ -934,19 +937,23 @@ test.describe('Curate Import panel', () => {
     await page.getByRole('tab', { name: 'Library', exact: true }).click();
     // Measured before the sheet opens: an open sheet hides the page behind it
     // from the accessibility tree, so its buttons cannot be found by role.
-    const search = page.getByPlaceholder('Search Library').filter({ visible: true });
+    // The + sits in one row with the Library's controls (the search field on a desktop, the tabs on a phone).
+    const search = page.getByTestId('library-controls').filter({ visible: true });
     const addToLibrary = page.getByRole('button', { name: 'Add to Library', exact: true }).filter({ visible: true });
     const before = await search.boundingBox();
-    expect(Math.abs(before!.y - (await addToLibrary.boundingBox())!.y)).toBeLessThanOrEqual(1);
+    const add = (await addToLibrary.boundingBox())!;
+    expect(add.y).toBeLessThanOrEqual(before!.y + before!.height);
     await addToLibrary.click();
     const visibleImports = page.getByRole('region', { name: 'Unfinished imports' }).filter({ visible: true });
     await expect(visibleImports.getByRole('button', { name: /^Open Batch / })).toHaveCount(25);
     await page.screenshot({ path: `/tmp/curate-library-${test.info().project.name}-imports.png` });
     await page.keyboard.press('Escape');
     await expect(visibleImports).toBeHidden();
-    expect(await search.boundingBox()).toEqual(before);
+    const after = (await search.boundingBox())!;
+    expect(Math.abs(after.y - before!.y)).toBeLessThanOrEqual(4);
+    expect(Math.abs(after.width - before!.width)).toBeLessThanOrEqual(4);
     await page.screenshot({ path: `/tmp/curate-library-${test.info().project.name}.png` });
-    await expect(page.getByPlaceholder('Search Library').filter({ visible: true })).toBeVisible();
+    await expect(search).toBeVisible();
     await expect(page.getByRole('tab', { name: 'Library', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });

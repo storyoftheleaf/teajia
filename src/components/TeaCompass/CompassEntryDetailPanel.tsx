@@ -231,9 +231,9 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         {entry.category === 'tea' && <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.pricePerUnitGrams != null ? `Quoted weight ${entry.pricePerUnitGrams} g, edit` : 'Add quoted weight'}>
           <strong className={entry.pricePerUnitGrams != null ? undefined : 'text-tea-gold-lt'}>{entry.pricePerUnitGrams != null ? `${entry.pricePerUnitGrams.toLocaleString()} g` : 'Add'}</strong><span>Weight</span>
         </button>}
-        {entry.category === 'tea' && <div><strong>{amounts.perGram !== '—' ? amounts.perGram : '–'}</strong><span>{amounts.perGram !== '—' ? `${amounts.currency}/g` : 'Per gram'}</span></div>}
+        {entry.category === 'tea' && <div><strong>{amounts.perGram}</strong><span>{amounts.perGram !== '—' ? `${amounts.currency}/g` : 'Per gram'}</span></div>}
         {entry.category !== 'teaware' && <button type="button" className="tap-target" onClick={() => setTastingOpen(true)} aria-label={entry.tasting ? 'Tasting recorded, open it' : 'Taste'}>
-          <strong>{entry.tasting ? <TeaCup size={18} strokeWidth={1.5} aria-hidden="true" /> : '–'}</strong><span>{entry.tasting ? 'Tasted' : 'Tasting'}</span>
+          <strong>{entry.tasting ? <TeaCup size={18} strokeWidth={1.5} aria-hidden="true" /> : '—'}</strong><span>{entry.tasting ? 'Tasted' : 'Tasting'}</span>
         </button>}
       </div>
       {askLeafUsed && !tastingOpen && stockProduct && workingStock && Number(stockProduct.stockGrams ?? 0) > 0 && <LeafUsedAfterTasting stock={stockProduct} entryId={entry.id} onDone={() => setAskLeafUsed(false)} />}
@@ -358,7 +358,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             all connected"). Each is a link or the shared pill, so back works. */}
         {canCollect && <CollectionPill productId={stockProductId} />}
       </section>}
-      {nextAction?.run !== openStock && <section aria-label="Inventory handoff" className="border-t border-tea-border py-2 flex flex-wrap items-center justify-between gap-2">
+      {<section aria-label="Inventory handoff" className="border-t border-tea-border py-2 flex flex-wrap items-center justify-between gap-2">
         <span className="text-ui-12 text-tea-text-sec">{entry.draftProductId ? 'Stock & listing' : 'Add it to Stock, private until you list it'}</span>
         <>{stockProductId ? <button type="button" className="tap-target min-h-tap text-ui-12 text-tea-text" onClick={openStock}>View in Stock</button> : <CreateInventoryRecordAction entryId={entry.id} compact productId={entry.draftProductId} onOpenInventory={onOpenInventory ?? (productId => navigate(sharedStockRecordHref(productId)))} />}</>
       </section>}

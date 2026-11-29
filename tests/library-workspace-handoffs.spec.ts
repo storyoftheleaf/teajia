@@ -1,7 +1,7 @@
 import { test, expect, type Page } from './fixtures';
 import { compassCreatedProducts, expectNoUnhandledCompassApi, installCompassHarness, openCompass } from './helpers/compassHarness';
 import { closeRecord, openRecordSection } from './helpers/teaRecord';
-import { showTransferred } from './helpers/libraryView';
+import { openViewAndSort, showTransferred } from './helpers/libraryView';
 
 const entryId = 'workspace-source-record';
 const photo = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="120" height="120"%3E%3Crect width="120" height="120" fill="%23728b63"/%3E%3C/svg%3E';
@@ -128,6 +128,9 @@ test.describe('Library workspace handoffs', () => {
     // The display currency is one choice in Price display; cards always compare per gram.
     const perGram = row(page).locator('span:text-is("Per gram") + strong');
     await expect(perGram).toHaveText('0.1');
+    // On a phone the price currency sits in the View sheet; the desktop keeps its $ button.
+    const priceButton = page.getByRole('button', { name: 'Price display settings' }).filter({ visible: true });
+    if (!(await priceButton.count())) await openViewAndSort(page);
     await page.getByRole('button', { name: 'Price display settings' }).filter({ visible: true }).click();
     await page.getByRole('dialog', { name: 'Price display' }).getByRole('button', { name: /^CNY/ }).click();
     await page.keyboard.press('Escape');

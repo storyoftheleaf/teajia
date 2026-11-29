@@ -1,6 +1,6 @@
 import { CapturePhotoImage } from '../curate/CapturePhotoImage';
 import React, { useCallback, useMemo, useState } from 'react';
-import { Search, X, Trash2, ChevronRight } from 'lucide-react';
+import { Search, X, Trash2, ChevronRight, Plus } from 'lucide-react';
 import { ListControls } from '../shared/ListControls';
 import { SupplierLine } from '../shared/SupplierLine';
 import { SessionReview } from './SessionReview';
@@ -579,28 +579,34 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
 
   // ─── Empty state ──────────────────────────────────────────────────────────
 
+  // With nothing to list yet the phone still keeps its + (Bring in and the
+  // unfinished imports live behind it).
+  const addOnly = onBringIn ? <div className="list-controls justify-end">
+    <button type="button" className="tap-target list-controls-icon text-tea-gold" aria-label="Add to Library" onClick={(event) => onBringIn(event.currentTarget)}><Plus size={20} aria-hidden="true" /></button>
+  </div> : null;
+
   if (entries.length === 0 && hydrationStatus === 'loading') {
-    return (
+    return (<>{addOnly}
       <div role="status" aria-label="Loading Library" className="space-y-2 py-3">
         {[0, 1, 2].map((item) => <div key={item} className="h-24 animate-pulse rounded-md border border-tea-border bg-tea-surface" />)}
-      </div>
+      </div></>
     );
   }
 
   if (entries.length === 0 && hydrationStatus === 'error') {
-    return (
+    return (<>{addOnly}
       <div role="alert" className="flex flex-col items-center justify-center py-16 text-center">
         <h3 className="text-ui-16 font-serif text-tea-text">Library could not refresh</h3>
         <p className="mt-2 max-w-[32rem] text-ui-12 text-tea-text-sec">Your local Library is empty. Check the connection and try again before assuming there are no saved encounters.</p>
         <button type="button" onClick={() => void hydrateCompassEntries(activeAccountId ?? undefined)} className="tap-target mt-4 min-h-tap text-ui-12 text-tea-gold hover:text-tea-gold-lt" aria-label="Retry Library sync">Retry</button>
-      </div>
+      </div></>
     );
   }
 
   // A shop with no Library cards yet still sees what waits on it (a share,
   // an import, a Stock tea), so the empty page shows only when nothing does.
   if (entries.length === 0 && waitingOthers === 0 && waitingStockOnly === 0) {
-    return (
+    return (<>{addOnly}
       <div className="flex flex-col items-center justify-center py-20 animate-[fadeIn_0.4s_ease-out]">
         <div className="w-20 h-20 rounded-full bg-tea-gold/8 flex items-center justify-center mb-5 shadow-[0_0_30px_var(--tea-accent-sub)]">
           <CompassIcon className="w-9 h-9 text-tea-gold/30" />
@@ -615,7 +621,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
         >
           Begin
         </button>
-      </div>
+      </div></>
     );
   }
 
@@ -686,11 +692,14 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
       {(showRejected || showTransferred) && (
         <div className="flex min-h-tap flex-wrap items-center gap-x-3 border-y border-tea-border py-1.5">
           <span className="text-ui-12 text-tea-text-dim">Showing</span>
-          <button type="button" className="tap-target inline-flex min-h-tap items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text"
-            onClick={() => { if (showRejected) setShowStep(null); else setShowTransferred(false); }}
-            aria-label={showRejected ? 'Stop showing rejected teas' : 'Stop showing transferred teas'}>
-            <span>{showRejected ? 'Rejected' : 'Transferred'}</span><X size={12} aria-hidden="true" />
-          </button>
+          {showRejected && <button type="button" className="tap-target inline-flex min-h-tap items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text"
+            onClick={() => setShowStep(null)} aria-label="Stop showing rejected teas">
+            <span>Rejected</span><X size={12} aria-hidden="true" />
+          </button>}
+          {showTransferred && <button type="button" className="tap-target inline-flex min-h-tap items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text"
+            onClick={() => setShowTransferred(false)} aria-label="Stop showing transferred teas">
+            <span>Transferred</span><X size={12} aria-hidden="true" />
+          </button>}
         </div>
       )}
 

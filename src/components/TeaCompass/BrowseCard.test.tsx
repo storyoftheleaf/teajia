@@ -77,7 +77,7 @@ describe('Library phone row', () => {
   it('does not label a whole quote as a price per gram when weight is absent', () => {
     const markup = render({ entry: { ...entry, pricePerUnitGrams: null } });
     expect(markup).toContain('>Add<');
-    expect(markup).toContain('>–<');
+    expect(markup).toContain('>—<');
     expect(markup).toContain('Per gram unknown');
     expect(markup).toContain('>10.00<');
     expect(markup).not.toContain('>0.1<');
@@ -85,7 +85,7 @@ describe('Library phone row', () => {
   it('asks before using an existing pack weight as the quote basis', () => {
     const markup = render({ entry: { ...entry, pricePerUnitGrams: null, packSizeGrams: 357 } });
     expect(markup).toContain('Confirm quoted grams for Silver Needle');
-    expect(markup).toContain('>–<');
+    expect(markup).toContain('>—<');
     expect(markup).not.toContain('>357<');
   });
   it('offers a positive choice and makes it selected for ordered tea', () => {

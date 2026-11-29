@@ -29,7 +29,7 @@ async function sheetClosed(sheet: ReturnType<Page['getByRole']>) {
 /** Switch between List and Photos. */
 export async function toggleLibraryPhotos(page: Page) {
   const sheet = await openViewAndSort(page);
-  await sheet.getByRole('button', { name: /^(Photos|List)$/ }).click();
+  await sheet.getByRole('button', { name: /^(Photos|List)$/, pressed: false }).click();
   await sheetClosed(sheet);
 }
 
@@ -58,4 +58,30 @@ export async function showRejected(page: Page, rejected: boolean) {
   await sheetClosed(sheet);
   if (rejected) await expect(chip).toBeVisible();
   else await expect(chip).toHaveCount(0);
+}
+
+/** The long filter sheet, reached from the View sheet's "More filters" row. */
+export async function openLibraryFilters(page: Page) {
+  const sheet = await openViewAndSort(page);
+  await sheet.getByRole('button', { name: /^More filters/ }).click();
+  await expect(page.getByLabel('Decision', { exact: true })).toBeVisible();
+}
+
+/** Batch review of tasted teas, reached from the View sheet. */
+export async function openTastingReview(page: Page) {
+  const sheet = await openViewAndSort(page);
+  await sheet.getByRole('button', { name: /^Review \d+ tasted teas$/ }).click();
+}
+
+/**
+ * The Library search field. On a phone it sits behind the search icon in the
+ * controls row and opens in place of the tabs; the desktop shows it always.
+ */
+export async function librarySearch(page: Page) {
+  const field = page.getByPlaceholder('Search Library').filter({ visible: true });
+  if (await field.count() === 0) {
+    await page.getByTestId('library-controls').filter({ visible: true }).getByRole('button', { name: 'Search Library', exact: true }).click();
+  }
+  await expect(field).toBeVisible();
+  return field;
 }
