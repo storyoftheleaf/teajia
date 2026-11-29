@@ -144,6 +144,8 @@ Never write `/signin?returnTo=...` by hand.
 | A button | `Button` with `variant` | `src/components/shared/Button.tsx` |
 | A centred dialog | `Modal` | `src/components/shared/Modal.tsx` |
 | A sheet from the bottom, its options | `BottomSheet`, `SheetOption` | `src/components/shared/BottomSheet.tsx` |
+| A phone list's one row of controls: tabs or chips, then search (opens in place), view (gold when changed) and + as icons | `ListControls` | `src/components/shared/ListControls.tsx` |
+| A supplier as one wide line over their teas: code inside the face, name on one line, folds the group | `SupplierLine` (face is `VendorFace` with `label`) | `src/components/shared/SupplierLine.tsx` |
 | Are you sure | `ConfirmDialog` | `src/components/shared/ConfirmDialog.tsx` |
 | A menu that opens from a button | `AnchoredMenu` | `src/components/shared/AnchoredMenu.tsx` |
 | Nothing here yet | `EmptyState` | `src/components/shared/EmptyState.tsx` |

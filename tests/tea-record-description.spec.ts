@@ -23,7 +23,7 @@ async function openRecord(page: Page) {
   await installCompassHarness(page, { compassEntries: [source] });
   await openCompass(page);
   await page.getByRole('tab', { name: 'Library', exact: true }).click();
-  await page.getByTestId(`library-entry-${entryId}`).filter({ visible: true }).getByRole('button', { name: `Edit details for ${source.name}`, exact: true }).click();
+  await page.getByTestId(`library-entry-${entryId}`).filter({ visible: true }).getByRole('button', { name: `Add information for ${source.name}`, exact: true }).click();
   await expect(page.getByTestId('library-entry-detail').filter({ visible: true })).toBeVisible();
   await openRecordSection(page, 'Source material'); // Build this tea lives on the Notes tab
   await page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Build this tea', exact: true }).click();

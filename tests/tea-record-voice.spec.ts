@@ -91,7 +91,7 @@ test('phone shared tea recording stores one voice note per recording without rew
   await page.getByRole('tab', { name: 'Library', exact: true }).click();
   const row = page.getByTestId(`library-entry-${entryId}`).filter({ visible: true });
   await expect(row).toBeVisible();
-  await row.getByRole('button', { name: `Edit details for ${source.name}`, exact: true }).click();
+  await row.getByRole('button', { name: `Add information for ${source.name}`, exact: true }).click();
   const record = page.getByTestId('library-entry-detail').filter({ visible: true });
   await expect(record).toBeVisible();
   // Recording a note is on the record's Notes tab.

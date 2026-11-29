@@ -35,7 +35,7 @@ test.describe('Curate context retrieval', () => {
     });
 
     await page.getByRole('tab', { name: 'Library', exact: true }).click();
-    await page.getByRole('button', { name: 'Edit details for Committed context tea', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Add information for Committed context tea', exact: true }).filter({ visible: true }).click();
     await expect(page.getByTestId('library-entry-detail').filter({ visible: true })).toBeVisible();
     await closeRecord(page);
     await page.evaluate(async id => {
@@ -231,7 +231,7 @@ test.describe('Curate Library decisions and retrieval', () => {
       promotions += 1;
       return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ id: 'inventory-river', alreadyPromoted: false }) });
     });
-    await page.getByRole('button', { name: 'Edit details for River Stone', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Add information for River Stone', exact: true }).filter({ visible: true }).click();
     const createAction = page.getByRole('button', { name: 'Add to Stock' });
     // The control is a .pill now rather than a .tap-target. Both carry the
     // 44px floor, so assert the floor itself: which class delivers it is an
@@ -257,7 +257,7 @@ test.describe('Curate Library decisions and retrieval', () => {
       if (fail) return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Offline' }) });
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'inventory-river', alreadyPromoted: true }) });
     });
-    await page.getByRole('button', { name: 'Edit details for River Stone', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Add information for River Stone', exact: true }).filter({ visible: true }).click();
     await page.getByRole('button', { name: 'Add to Stock' }).click();
     await expect(page.getByText('Queued until the connection returns', { exact: true })).toBeVisible();
     expect(await page.evaluate(async () => {
@@ -284,7 +284,7 @@ test.describe('Curate Library decisions and retrieval', () => {
     await page.route('**/api/compass/entries/selected/promote', route =>
       route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'Compass entry not found' }) }),
     );
-    await page.getByRole('button', { name: 'Edit details for River Stone', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Add information for River Stone', exact: true }).filter({ visible: true }).click();
     await page.getByRole('button', { name: 'Add to Stock' }).click();
     await expect(page.getByText('Could not add to Stock: Compass entry not found', { exact: true })).toBeVisible();
     expect(await page.evaluate(async () => {
@@ -300,7 +300,7 @@ test.describe('Curate Library decisions and retrieval', () => {
       const [product] = await response.json();
       return { is_public: product.is_public, shown_in_shop: product.shown_in_shop };
     });
-    await page.getByRole('button', { name: 'Edit details for Cloud Peak', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).filter({ visible: true }).click();
     await openRecordSection(page, 'Purchasing');
     await page.getByRole('radio', { name: 'Considering' }).click();
     expect(await page.evaluate(async () => {
@@ -509,7 +509,7 @@ test.describe('Curate Library decisions and retrieval', () => {
       await route.fulfill({ json: { id: 'library-proposal', account_id: 'acct-bali', compass_entry_id: 'selected', status: 'pending', created_at: '', updated_at: '', proposed_by_user_id: 'test', ...proposed } });
     });
     // The next action is available on the tea record before opening any tab.
-    await page.getByRole('button', { name: 'Edit details for River Stone', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Add information for River Stone', exact: true }).filter({ visible: true }).click();
     await page.getByRole('group', { name: 'Next step for this tea' }).getByRole('button', { name: 'Order shop stock', exact: true }).click();
     await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true');
     const purpose = page.getByLabel('Inventory purpose').filter({ visible: true });
@@ -578,7 +578,7 @@ test.describe('Curate Library decisions and retrieval', () => {
   test('desktop detail keeps Share and the complete action set reachable', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name.includes('Mobile'), 'Desktop split-pane contract');
     const selectedRail = page.getByTestId('library-entry-selected').filter({ visible: true });
-    await selectedRail.getByRole('button', { name: 'Edit details for River Stone', exact: true }).click();
+    await selectedRail.getByRole('button', { name: 'Add information for River Stone', exact: true }).click();
     const detail = page.getByTestId('library-entry-detail').filter({ visible: true });
     // Taste and the next action are above the tabs; the other actions are in Files.
     await expect(detail.getByRole('button', { name: 'Taste', exact: true })).toBeVisible();
@@ -600,7 +600,7 @@ test.describe('Curate Library decisions and retrieval', () => {
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
       useTeaCompassStore.setState((state: any) => ({ entries: state.entries.map((entry: any) => entry.id === 'selected' ? { ...entry, photos: ['data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"/%3E', 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"/%3E'] } : entry) }));
     });
-    await page.getByTestId('library-entry-selected').filter({ visible: true }).getByRole('button', { name: 'Edit details for River Stone', exact: true }).click();
+    await page.getByTestId('library-entry-selected').filter({ visible: true }).getByRole('button', { name: 'Add information for River Stone', exact: true }).click();
     await openRecordSection(page, 'Source material');
     const trigger = page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Frame photo 1', exact: true }).first();
     await trigger.click();
