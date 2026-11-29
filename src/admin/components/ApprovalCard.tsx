@@ -11,7 +11,7 @@ interface ApprovalCardProps {
   onRefresh: () => void;
 }
 
-function timeAgo(dateStr: string): string {
+export function timeAgo(dateStr: string): string {
   try {
     const diff = Date.now() - new Date(dateStr).getTime();
     const mins = Math.floor(diff / 60000);
@@ -25,8 +25,13 @@ function timeAgo(dateStr: string): string {
   }
 }
 
-export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh }) => {
-  const navigate = useNavigate();
+/**
+ * Answering one RSVP: approve (with how many of the guests asked for), move to
+ * the waitlist, or deny with an optional note. The card on an event and the
+ * sheet and row on Sales > Waiting all answer through this, so they make the
+ * same calls.
+ */
+export function useRsvpDecision(attendee: EventAttendee, onRefresh: () => void) {
   const { showToast } = useToast();
   const [loading, setLoading] = useState<'approve' | 'deny' | 'waitlist' | null>(null);
   const [denyExpanded, setDenyExpanded] = useState(false);
@@ -86,6 +91,21 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
       setLoading(null);
     }
   };
+
+  return {
+    loading, denyExpanded, setDenyExpanded, denyMessage, setDenyMessage, whatsappNotifyUrl,
+    requestedGuests, maxGuests, approvedGuestCount, setApprovedGuestCount, isGolden, isReturning,
+    handleApprove, handleWaitlist, handleDeny,
+  };
+}
+
+export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh }) => {
+  const navigate = useNavigate();
+  const {
+    loading, denyExpanded, setDenyExpanded, denyMessage, setDenyMessage, whatsappNotifyUrl,
+    requestedGuests, maxGuests, approvedGuestCount, setApprovedGuestCount, isGolden, isReturning,
+    handleApprove, handleWaitlist, handleDeny,
+  } = useRsvpDecision(attendee, onRefresh);
 
   return (
     <motion.div

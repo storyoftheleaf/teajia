@@ -1,3 +1,16 @@
+## 2026-11-29: Sales is a book and a sheet, like Everything sent
+
+Adrian, shown the Sales design and its ten improvements: yes, build it. Sales (`/admin/activity`: Waiting, Orders, Wholesale, Ledger) is now set in the hand of Everything sent: a framed index of rows with the shop's tile, and the chosen thing written out as a sheet beside it on a wide screen and under its row on a phone. Every function is where it was or one tap nearer; nothing calls a new endpoint.
+
+- Waiting: words to jump by (Tea credit, Pending orders, RSVPs, Inquiries) with counts; Approve on an RSVP's row in one tap; the RSVP's sheet with guest slots, Approve, Waitlist and Deny with its note, and the event's other waiting RSVPs; what is settled in Tea credit (Absorbed by the shop, Hosts) folded under its heading.
+- Orders: one list in place of a table and a second set of phone cards; orders with a reported payment lead under "Awaiting confirmation"; the invoice opens as a sheet with the next move in a band at the top (Accept & Make Order, Mark Shipped, Fulfill no-charge order) and a reported payment's Confirm and Reject above the items; tea names and the customer lead to Stock and People. Ship, edit, split, void, delete and the pay link moved from icons on the row into the sheet.
+- Wholesale and Ledger: the same rows; the Ledger says "Removed 40 g" and "Added 2,000 g" over before and after, tea names lead to Stock, Reactivate is a word on the row. Which of Archive, Log and Stock Ledger is showing is now a step in the address (`sub`), and the log's kind and search, Wholesale's two filters and the inquiry filter are refinements kept in the address.
+- One line for a failure everywhere in Sales: the sentence and "Try again" (`Trouble`).
+
+Shared parts: `IndexRow.tsx` and `Sheet.tsx` in `src/admin/components/`; `SentIndexRow` and `SendSheet` are now callers of them, and `CapsTabs` takes a `count`.
+
+Placeholders, for Adrian to name: the tile words (`TILE_ORDER`, `TILE_RSVP`, `TILE_INQUIRY`, `TILE_CREDIT`, `TILE_HOST`, `TILE_NO_DATE`, marked in the code), "Tonight" on an RSVP for an event today (`TODAY_MARK`), and "On this sheet" in the list of an event's other RSVPs (`ON_THIS_SHEET`).
+
 ## 2026-11-29: Stock's supplier list from iPad width, and the phone rail in his order
 
 Adrian: "if I want Hangjia to be lower and Lydia to be higher, I can move them around." From 768 px wide (an iPad) the supplier list stands beside the Stock table instead of only from 1280 px; below 1280 px the table drops Source and Leaf, and below 1024 px Origin too. On the phone, holding a supplier on the left rail for a moment lifts it, and dragging sets its place; the order is kept on that phone for each way of grouping, and groups not yet moved follow, biggest first. A tap still opens the group and a quick swipe still scrolls. "Never counted" now reads "uncounted". The hold-and-drag is the shared `useDragReorder`.
