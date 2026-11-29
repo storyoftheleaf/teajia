@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query';
 import { sendsApi } from '../../lib/sendsApi';
 import { parseLedgerTime, relativeTime } from '../../lib/incidentWords';
 import { Eye, Heart, ShoppingBag } from 'lucide-react';
-import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { TeaCup } from '../../components/TeaCupIcon';
 import type { SendRecord } from '../types';
 
@@ -63,9 +62,9 @@ export function openedWords(record: Pick<SendRecord, 'opens'>): string {
 export const SendRecordBody: React.FC<{ record: SendRecord; className?: string }> = ({ record, className = '' }) => {
   const money = record.money;
   return (
-    <section aria-label="What happened to it" data-testid="send-record" className={`rounded-xl border border-tea-border bg-tea-bg p-4 md:p-5 space-y-4 ${className}`}>
+    <section aria-label="What happened to it" data-testid="send-record" className={`rounded-md border border-tea-border bg-tea-bg p-4 md:p-5 space-y-4 ${className}`}>
       <div className="space-y-1">
-        <p className={`${T.label} text-tea-text-sec`}>What happened to it</p>
+        <p className="label-caps">What happened to it</p>
         <p className="text-ui-13 text-tea-text">{openedWords(record)}</p>
         {record.kept_by.length > 0 && (
           <p className="text-ui-13 text-tea-text-sec">
@@ -77,13 +76,13 @@ export const SendRecordBody: React.FC<{ record: SendRecord; className?: string }
       {record.teas.length > 0 && (
         <ul className="divide-y divide-tea-border">
           {record.teas.map((tea, index) => {
-            const marks: Array<{ icon: React.ReactNode; label: string; variant: 'ok' | 'gold' }> = [];
-            if (tea.times_opened) marks.push({ icon: <Eye size={12} aria-hidden />, label: `looked at ${tea.times_opened === 1 ? 'once' : `${tea.times_opened}×`}`, variant: 'gold' });
-            if (tea.saved_by.length) marks.push({ icon: <Heart size={12} aria-hidden />, label: `saved by ${names(tea.saved_by)}`, variant: 'gold' });
-            if (tea.tasted_by.length) marks.push({ icon: <TeaCup size={12} aria-hidden />, label: `tasted by ${names([...new Set(tea.tasted_by.map(t => t.name))])}`, variant: 'ok' });
-            if (record.kind === 'collection' && tea.ordered) marks.push({ icon: <ShoppingBag size={12} aria-hidden />, label: 'ordered', variant: 'ok' });
+            const marks: Array<{ icon: React.ReactNode; label: string }> = [];
+            if (tea.times_opened) marks.push({ icon: <Eye size={12} aria-hidden />, label: `looked at ${tea.times_opened === 1 ? 'once' : `${tea.times_opened}×`}` });
+            if (tea.saved_by.length) marks.push({ icon: <Heart size={12} aria-hidden />, label: `saved by ${names(tea.saved_by)}` });
+            if (tea.tasted_by.length) marks.push({ icon: <TeaCup size={12} aria-hidden />, label: `tasted by ${names([...new Set(tea.tasted_by.map(t => t.name))])}` });
+            if (record.kind === 'collection' && tea.ordered) marks.push({ icon: <ShoppingBag size={12} aria-hidden />, label: 'ordered' });
             return (
-              <li key={`${tea.product_id ?? 'line'}-${index}`} className="py-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2">
+              <li key={`${tea.product_id ?? 'line'}-${index}`} className="py-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <span className="text-ui-14 text-tea-text min-w-0">
                   {tea.name}
                   {tea.amount && <span className="text-tea-text-sec"> · {tea.amount}</span>}
@@ -92,9 +91,9 @@ export const SendRecordBody: React.FC<{ record: SendRecord; className?: string }
                   {tea.price_usd == null ? 'Shop price' : tea.price_usd === 0 ? 'Free' : usd(tea.price_usd)}
                 </span>
                 {marks.length > 0 && (
-                  <span className="basis-full flex flex-wrap gap-1.5">
+                  <span className="basis-full flex flex-wrap gap-x-4 gap-y-1 text-ui-12 text-tea-text-sec">
                     {marks.map(mark => (
-                      <span key={mark.label} className={`tone-mark tone-${mark.variant}`}>
+                      <span key={mark.label} className="inline-flex items-center gap-1.5">
                         {mark.icon}{mark.label}
                       </span>
                     ))}
@@ -130,7 +129,7 @@ export const SendRecordBody: React.FC<{ record: SendRecord; className?: string }
 
       {record.orders.length > 0 && (
         <div className="space-y-1">
-          <p className={`${T.label} text-tea-text-sec`}>Ordered from it</p>
+          <p className="label-caps">Ordered from it</p>
           {record.orders.map(order => (
             <p key={order.id} className="text-ui-13 text-tea-text num">
               {order.invoice_number ?? 'Order'} · {usd(order.total_usd)} · {order.payment_status === 'paid' ? 'paid' : 'not paid yet'}
