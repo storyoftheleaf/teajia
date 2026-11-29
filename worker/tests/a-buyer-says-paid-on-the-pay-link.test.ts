@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import worker from '../src/index';
-import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
+import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
 // "I've paid" on an invoice's pay link (Adrian, 2026-11-29): the buyer says the
 // money is sent with no account. Only this invoice's own link may, it writes a
@@ -27,10 +27,16 @@ function seed(status = 'Pending') {
   return db;
 }
 
-async function post(db: SqliteD1, body: unknown, ip = '203.0.113.7') {
+async function post(db: SqliteD1, body: unknown, ip = '203.0.113.7', userId: string | null = null) {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip };
+  if (userId) {
+    headers.Authorization = `Bearer ${await signedToken('paid-test', {
+      sub: userId, email: `${userId}@test.dev`, name: userId, active_account_id: null, platform_role: null,
+    })}`;
+  }
   return worker.fetch(new Request(`https://worker.test${PAID}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
+    headers,
     body: JSON.stringify(body),
   }), { DB: db as any, JWT_SECRET: 'paid-test', APP_URL: 'https://www.teajia.com' } as any);
 }
@@ -61,6 +67,12 @@ describe("I've paid on the pay link", () => {
     const db = seed();
     expect((await post(db, { token: 'd'.repeat(32) }, '203.0.113.9')).status).toBe(404);
     expect((await post(db, {}, '203.0.113.9')).status).toBe(404);
+    expect(payments(db)).toHaveLength(0);
+  });
+
+  it('refuses the shop that sent it', async () => {
+    const db = seed();
+    expect((await post(db, { token: TOKEN }, '203.0.113.11', 'kenji-user')).status).toBe(403);
     expect(payments(db)).toHaveLength(0);
   });
 
