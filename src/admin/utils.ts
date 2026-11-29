@@ -220,6 +220,7 @@ export const productToInventoryItem = (product: Product): InventoryItem => {
     experience: product.experience,
     additionalImages: product.additionalImages,
     material: product.material,
+    teawareDetails: product.teawareDetails,
     capacityMl: product.capacityMl,
     isFeatured: product.isFeatured,
     quantityUnits: product.quantityUnits,

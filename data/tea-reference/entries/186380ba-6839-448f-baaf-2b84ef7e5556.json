@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "approved",
   "composedAt": "2026-11-29T12:13:46.407Z",
   "writer": "claude opus",
   "checker": "claude opus",
@@ -20,25 +20,25 @@
     "paragraphs": [
       {
         "layer": "named",
-        "text": "The name reads as place, trees and style: [Mahei](mahei-gushu-red:tea-name) is a village in Yiwu, gushu means old tree, and hong cha means red tea. The area sits in the north of Mengla County in Xishuangbanna, east of the Lancang River, and is one of the old [Six Famous Tea Mountains](greater-yiwu:where-it-is). Its town has long gathered and processed the leaf of the villages around it, and Mahei is one of the villages where old trees still grow. A section of the old [Tea Horse Road](mahei:village-road-and-harvest) runs through it. Yiwu on its own is a market name, so naming the village as well makes this a [label you can check](greater-yiwu:on-a-label)."
+        "text": "[Mahei](mahei-gushu-red:tea-name) is a village in Yiwu, in the north of Mengla County in Xishuangbanna, east of the Lancang River. The area is one of the old [Six Famous Tea Mountains](greater-yiwu:where-it-is), and its main town has long gathered and processed leaf from the hamlets around it. Old trees still grow in Mahei, and a stretch of the old [Tea Horse Road](mahei:village-road-and-harvest) runs through it. A label with only the area's name can cover many places, so naming Mahei too gives you a [label you can check](greater-yiwu:on-a-label)."
       },
       {
         "layer": "grade",
-        "text": "[Gushu](gushu:definition) says the leaf came from old tea trees, not plantation bushes, which are the low clipped rows set on terraces for yield from about the 1970s. The line most often drawn is a hundred years, though [where it falls](gushu:age-and-plantation) is not settled. Old trees give little leaf, so there is [far less of it](gushu:why-valued) than plantation tea. On a red tea the word makes this [old-tree Dian Hong](gushu:on-ripe-and-red), Yunnan red made from old-tree leaf. [Dian Hong](dian-hong:history) dates from the late 1930s, so only the trees are old. As a [red tea](red:definition), the kind English calls black, the leaf is fully oxidised: once its cells are broken, its own enzymes turn it from green to reddish brown."
+        "text": "[Gushu](gushu:definition) means old tree: the leaf came from old tea trees rather than plantation bushes, the low clipped rows planted on terraces for yield from about the 1970s. The line is most often drawn at a hundred years, though [where it falls](gushu:age-and-plantation) isn't settled. An old tree gives little leaf each year, which is [why there is so little of it](gushu:why-valued). On this tea, the word tells you about the trees, not about [how the leaf was made](gushu:on-ripe-and-red)."
       },
       {
-        "layer": "age",
-        "text": "This is the 2025 picking. Red tea from Yunnan [changes in storage](dian-hong:ageing), but the trade prefers it within its first one to three years and keeps it for freshness, not for age."
+        "layer": "type",
+        "text": "It was made as red tea, which English calls black tea: the leaf is [fully oxidised](red:definition), so once its cells are broken, its own enzymes turn it from green to reddish brown. This is the 2025 picking."
       }
     ],
     "brewing": {
       "layer": "brewing",
-      "text": "Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat."
+      "text": "Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with water around 90 to 95°C. Delicate bud teas like the cooler end; robust, larger leaf can go toward the boil. It needs no rinse, or only a quick one. Pour from a little height and pour out quickly: the first few steeps want only 5 to 10 seconds, then add 5 to 10 seconds each round, for eight to ten infusions. Left too long it turns bitter and drying, because time pulls more tannin from the leaf, so if a cup is harsh, pour faster before you lower the heat."
     },
     "notice": {
       "layer": "notice",
-      "styleName": "Dian Hong",
-      "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness."
+      "styleName": "red tea",
+      "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
     },
     "missing": [
       "A voice note from you on this lot",
@@ -76,25 +76,22 @@
     },
     {
       "claimId": "gushu:on-ripe-and-red",
-      "rev": 2
+      "rev": 3
     },
     {
       "claimId": "red:definition",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:brewing",
+      "claimId": "red:brewing",
       "rev": 2
     },
     {
-      "claimId": "dian-hong:common-impressions",
+      "claimId": "red:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-11-29T14:37:20.612Z"
 }

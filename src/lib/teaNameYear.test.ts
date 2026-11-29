@@ -51,14 +51,15 @@ describe('normalizeProduct', () => {
 });
 
 describe('shortYear', () => {
-  it('drops the century from a 2000s year and keeps every other year whole', () => {
+  it('shows the last two digits of any year, and of a decade with its s', () => {
     expect(shortYear('2026')).toBe('26');
     expect(shortYear(2005)).toBe('05');
     expect(shortYear('2000')).toBe('00');
-    expect(shortYear('1997')).toBe('1997');
-    expect(shortYear('1926')).toBe('1926');
-    expect(shortYear('1980s')).toBe('1980s');
-    expect(shortYear('2000s')).toBe('2000s');
+    expect(shortYear('1997')).toBe('97');
+    expect(shortYear(1963)).toBe('63');
+    expect(shortYear('1980s')).toBe('80s');
+    expect(shortYear('2000s')).toBe('00s');
+    expect(shortYear('spring 2019')).toBe('spring 2019');
     expect(shortYear(null)).toBe('');
     expect(shortYear(' 2018 ')).toBe('18');
   });

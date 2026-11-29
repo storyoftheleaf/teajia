@@ -31,6 +31,7 @@ interface ProductPageContextValue {
   cartItemCount: number;
   /** A tea opened over a private link goes back to the link, not to the shop. */
   onBack?: () => void;
+  backLabel?: string;
   /** The line that belongs to the person the page was opened for, under the page's own bar. */
   underNav?: ReactNode;
 }
@@ -44,6 +45,7 @@ interface ProductDetailLayoutProps {
   gallery: Omit<ComponentProps<typeof AlcoveGallery>, 'layout' | 'onExpandImage'>;
   actions?: ComponentProps<typeof ProductDetailActions>;
   ownerPreviewNavigation?: ReactNode;
+  privatePreview?: boolean;
   galleryCaption?: string;
   facts: Fact[];
   factsTitle: string;
@@ -61,11 +63,11 @@ interface ProductDetailLayoutProps {
 }
 
 export function ProductDetailLayout({
-  identity, gallery, actions, facts, factsTitle, history, order, tasting, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption,
+  identity, gallery, actions, facts, factsTitle, history, order, tasting, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
 }: ProductDetailLayoutProps) {
-  const { shopHref, shopName, crumbType, selectedBy, onCartClick, cartItemCount, onBack, underNav } = useContext(ProductDetailPageContext);
+  const { shopHref, shopName, crumbType, selectedBy, onCartClick, cartItemCount, onBack, backLabel, underNav } = useContext(ProductDetailPageContext);
   const { item } = identity;
-  const hasProductActions = Boolean(actions) && !ownerPreviewNavigation;
+  const hasProductActions = Boolean(actions) && !ownerPreviewNavigation && !privatePreview;
   const photos = useTeaFamily(hasProductActions ? item.id : undefined);
   const [expandedImage, setExpandedImage] = useState<string | null>(null);
   const { isAuthenticated, user } = useAuth();
@@ -109,7 +111,7 @@ export function ProductDetailLayout({
     <>
       {ownerPreviewNavigation ?? <div className="tea-product-nav mb-1 flex w-full items-center justify-between gap-4 border-b border-tea-border px-5 max-[383px]:gap-2 max-[383px]:px-3 lg:px-10">
         {onBack ? (
-          <button type="button" onClick={onBack} className="btn-quiet btn-sm">
+          <button type="button" aria-label={backLabel} onClick={onBack} className="btn-quiet btn-sm">
             <Icons.Back className="h-3.5 w-3.5" />
             <span>Back</span>
           </button>
@@ -127,7 +129,7 @@ export function ProductDetailLayout({
             </>
           )}
         </Link>}
-        {actions && <div className="tea-product-nav-end flex min-w-0 items-center gap-3 max-[383px]:gap-1">
+        {actions && !privatePreview && <div className="tea-product-nav-end flex min-w-0 items-center gap-3 max-[383px]:gap-1">
           {hasProductActions && <ProductAccount onEdit={actions?.onEdit} />}
           <ProductOrderAccess onCartClick={onCartClick} cartItemCount={cartItemCount} />
         </div>}
@@ -162,7 +164,7 @@ export function ProductDetailLayout({
             {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
             {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
             {tasting}
-            {order && <div data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock commerce-price-surface paper-surface dark z-nav">{order}</div>}
+            {order && <div inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock commerce-price-surface paper-surface dark z-nav">{order}</div>}
             {history}
             {journal}
             {reading && <AlcoveAboutSection reading={reading} variant="page" />}

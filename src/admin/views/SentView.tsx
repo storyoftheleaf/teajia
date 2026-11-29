@@ -5,10 +5,12 @@ import { api } from '../../lib/api';
 import { sendsApi } from '../../lib/sendsApi';
 import { useStepParam } from '../../hooks/useStepParam';
 import { SendSheet } from '../components/SendSheet';
+import { SendNextMove } from '../components/SendNextMove';
 import { SentIndexRow } from '../components/SentIndexRow';
 import { canRemove, copiesOf, keyOf, sendStates } from '../components/sendStates';
 import { CAPS, NOTE, usd } from '../components/sendType';
 import { useToast } from '../components/Toast';
+import type { SendSummary } from '../types';
 import { Button } from '../../components/shared/Button';
 import { CapsTabs } from '../../components/shared/CapsTabs';
 import { ConfirmDialog } from '../../components/shared/ConfirmDialog';
@@ -39,12 +41,29 @@ const KINDS = [
   { id: 'collection', label: 'Collection links' },
 ] as const;
 
+export const stillOwed = (send: SendSummary) => send.live && send.kind === 'invoice' && send.payment_status !== 'paid';
+
+/**
+ * The list as shown: removed ones only when asked, only what is still owed
+ * when asked, and a buyer who says they paid at the top (they are waiting on
+ * you). Otherwise newest first, as the worker sends it.
+ */
+export function sentList(all: SendSummary[], { showRemoved, owedOnly }: { showRemoved: boolean; owedOnly: boolean }): SendSummary[] {
+  const reported = (send: SendSummary) => Number(send.payment_reported && stillOwed(send));
+  return (showRemoved ? all : all.filter(send => send.live))
+    .filter(send => !owedOnly || stillOwed(send))
+    .map((send, index) => ({ send, index }))
+    .sort((a, b) => reported(b.send) - reported(a.send) || a.index - b.index)
+    .map(row => row.send);
+}
+
 const SentView: React.FC = () => {
   const [kind, setKind] = useStepParam('kind');
   const [q, setQ] = useStepParam('q');
   const [shown, setShown] = useStepParam('shown');
   const [open, setOpen] = useStepParam('send');
   const [removing, setRemoving] = useStepParam('remove');
+  const [owedOnly, setOwedOnly] = useStepParam('owed');
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { data, isLoading, isError } = useQuery({
@@ -54,13 +73,13 @@ const SentView: React.FC = () => {
   });
   const all = Array.isArray(data?.sends) ? data.sends : [];
   const showRemoved = shown === 'all';
-  const sends = showRemoved ? all : all.filter(send => send.live);
+  const sends = sentList(all, { showRemoved, owedOnly: owedOnly === '1' });
   const hiddenCount = all.length - all.filter(send => send.live).length;
   const copies = React.useMemo(() => copiesOf(all), [all]);
 
   const live = all.filter(send => send.live);
   const openedCount = live.filter(send => send.opened_times > 0).length;
-  const unpaid = live.filter(send => send.kind === 'invoice' && send.payment_status !== 'paid');
+  const unpaid = live.filter(stillOwed);
   const owed = unpaid.reduce((sum, send) => sum + (send.total_usd ?? 0), 0);
   const paidCount = live.filter(send => send.kind === 'invoice' && send.payment_status === 'paid').length;
   const totals = [
@@ -130,6 +149,17 @@ const SentView: React.FC = () => {
             className="w-full min-w-0 flex-1 appearance-none !border-0 bg-transparent font-body text-ui-14 text-tea-text outline-none placeholder:text-tea-text-sec focus:!shadow-none focus:!outline-none"
           />
         </label>
+        {(unpaid.length > 0 || owedOnly === '1') && (
+          <Button
+            variant="plain"
+            type="button"
+            aria-pressed={owedOnly === '1'}
+            onClick={() => setOwedOnly(owedOnly === '1' ? null : '1', { refine: true })} // history: refine
+            className={`flex min-h-tap shrink-0 items-center ${CAPS} transition-colors hover:text-tea-text ${owedOnly === '1' ? 'text-tea-text' : 'text-tea-text-sec'}`}
+          >
+            Still owed ({unpaid.length})
+          </Button>
+        )}
         {hiddenCount > 0 && (
           <Button
             variant="plain"
@@ -163,7 +193,7 @@ const SentView: React.FC = () => {
                   onToggle={() => setOpen(isOpen ? null : key)}
                 >
                   {isOpen && (
-                    <SendSheet send={send} isCopy={copies.has(key)} onRemove={() => setRemoving(key)} className="mx-3 mb-4 mt-1 lg:hidden" />
+                    <SendSheet send={send} isCopy={copies.has(key)} onRemove={() => setRemoving(key)} nextMove={stillOwed(send) ? <SendNextMove send={send} /> : undefined} className="mx-3 mb-4 mt-1 lg:hidden" />
                   )}
                 </SentIndexRow>
               );
@@ -176,6 +206,7 @@ const SentView: React.FC = () => {
                 send={beside}
                 isCopy={copies.has(keyOf(beside))}
                 onRemove={() => setRemoving(keyOf(beside))}
+                nextMove={stillOwed(beside) ? <SendNextMove send={beside} /> : undefined}
                 className="sticky top-6 mt-6"
               />
             </div>

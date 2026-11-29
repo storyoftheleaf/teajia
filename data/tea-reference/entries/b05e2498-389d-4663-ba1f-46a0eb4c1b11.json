@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "approved",
   "composedAt": "2026-11-29T12:16:00.382Z",
   "writer": "claude opus",
   "checker": "claude opus",
@@ -26,25 +26,21 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "A red tea from Lincang, finished over charcoal (炭焙). Its maker, Shangming Private Reserve (尚茗私房茶), sells it as single tree ancient wild red and puts the tree at over six hundred years."
+        "text": "This red tea comes from Lincang, and its maker finished it over charcoal. The maker, Shangming Private Reserve (尚茗私房茶), sells it as leaf from a single ancient tree and puts the tree at over six hundred years."
       },
       {
         "layer": "grade",
-        "text": "[Gushu](gushu:definition), old tree, names where the leaf grew, not how it was made. It separates leaf from full grown trees from the low, clipped [plantation bushes](gushu:age-and-plantation) planted in rows for yield. No record proves a tree's age. Villagers tell it or the trunk suggests it, so the figure on a label is [the seller's word](gushu:selling-word). Old trees give little leaf, and that scarcity is much of [why the trade values it](gushu:why-valued). Leaf from a single tree, kept apart from any other, is scarcer still."
-      },
-      {
-        "layer": "type",
-        "text": "Lincang is the home of [Dian Hong](dian-hong:definition), the red tea Yunnan makes from its large leaf trees. Made from old trees, it becomes [old tree red](gushu:on-ripe-and-red). Only the trees are old: [the style itself](dian-hong:history) dates from the late 1930s. The trade has [no agreed standard](dian-hong:old-tree-and-sun-dried) for old tree red and still argues over whether it counts as Dian Hong at all."
+        "text": "[Gushu](gushu:definition) means old tree. It tells you the leaf came from full-grown trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) planted in rows for yield, and it says nothing about [how the red tea was made](gushu:on-ripe-and-red). No record can prove a tree's age: villagers tell it or the trunk suggests it, so the figure on a label is [the seller's word](gushu:selling-word). Old trees give little leaf, which is much of [why the trade values it](gushu:why-valued), and leaf kept from a single tree is scarcer still."
       }
     ],
     "brewing": {
       "layer": "brewing",
-      "text": "Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat."
+      "text": "Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with water around 90 to 95°C. Delicate bud teas like the cooler end; robust, larger leaf can go toward the boil. It needs no rinse, or only a quick one. Pour from a little height and pour out quickly: the first few steeps want only 5 to 10 seconds, then add 5 to 10 seconds each round, for eight to ten infusions. Left too long it turns bitter and drying, because time pulls more tannin from the leaf, so if a cup is harsh, pour faster before you lower the heat."
     },
     "notice": {
       "layer": "notice",
-      "styleName": "Dian Hong",
-      "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness."
+      "styleName": "red tea",
+      "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
@@ -71,26 +67,19 @@
       "rev": 1
     },
     {
-      "claimId": "dian-hong:definition",
-      "rev": 1
-    },
-    {
       "claimId": "gushu:on-ripe-and-red",
+      "rev": 3
+    },
+    {
+      "claimId": "red:brewing",
       "rev": 2
     },
     {
-      "claimId": "dian-hong:old-tree-and-sun-dried",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:brewing",
-      "rev": 2
-    },
-    {
-      "claimId": "dian-hong:common-impressions",
+      "claimId": "red:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-11-29T14:37:20.965Z"
 }

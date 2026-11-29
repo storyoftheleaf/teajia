@@ -1,4 +1,5 @@
 import type { FreightSourceKind } from '../lib/freightSource';
+import type { TeawareDetails } from '../types';
 import type { TeaType, TeaForm as WisdomTeaForm } from '../wisdom';
 
 // Non-tea categories (Teaware, Misc) plus the "type not yet set" sentinel are
@@ -142,6 +143,7 @@ export interface Product {
   capacityMl?: number; // Vessel capacity in ml
   teawareCategory?: 'pot' | 'cup' | 'tray' | 'storage' | 'accessory' | 'decorative';
   quantityUnits?: number; // Unit count (used instead of stockGrams for teaware)
+  teawareDetails?: TeawareDetails;
   moodTags?: string[];       // structured feeling/state term ids from taxonomy
   flavorTags?: string[];     // structured flavor term ids from taxonomy
   tasting?: TastingData;

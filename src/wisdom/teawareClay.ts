@@ -51,6 +51,8 @@ const yixingReferences: ClayReference[] = [
     text: 'Dicaoqing is a named Yixing zisha material. A published study compared its fired microstructure with porcelain and other pottery using samples of known composition.',
     source: { name: 'Ceramics International study of Dicaoqing', href: 'https://doi.org/10.1016/j.ceramint.2020.12.178' } },
 ];
+export const TEAWARE_CLAY_CHOICES = [...yixingReferences, ...regionalReferences].map(reference => reference.labels[0]);
+
 const normalized = (value: string) => value.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ');
 function match(references: ClayReference[], label: string) {
   return references.find(ref => ref.labels.some(alias => normalized(alias) === label));

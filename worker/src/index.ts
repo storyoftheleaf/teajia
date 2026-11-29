@@ -61,7 +61,7 @@ import { serveOwnerSitPhotoPermission, servePublicRecapPhoto, serveRecapPhotoRev
 import { listKeptSetups } from './privateKeptSetups';
 import { eraseKeptSetup, queueKeptPhotoCleanupForUser, retryKeptPhotoCleanup, serveKeptSetupPhotos } from './privateKeptSetupPhotos';
 import { serveGuestBookReview } from './sessionGuestBook';
-import { attachPublicTeawareDetails } from './teawareDetails';
+import { attachPublicTeawareDetails, TEAWARE_TEXT_LIMIT } from './teawareDetails';
 import { refreshShippingWhatsAppApproval } from './shippingWhatsAppApproval';
 import { readOrderUpdateEmail } from './orderUpdateEmail';
 import { isPersonalOffer, profileIsPersonalOfferSql } from './personalOfferNetwork';
@@ -3540,7 +3540,7 @@ const handleBulkCreateProducts: Handler = async (request, env) => {
   return json({ inserted: results.filter(row => row.status === 'inserted').length, replayed: results.filter(row => row.status === 'replayed').length, movements: newLines.filter(line => line.movementInput).length + replayBalances.length, skipped: results.filter(row => row.status === 'skipped').length, skippedNames: skipped, results });
 };
 
-const PRODUCT_CATALOG_UPDATE_COLUMNS = new Set([
+const PRODUCT_CATALOG_COLUMNS = [
   'product_name', 'given_name', 'chinese_name', 'type', 'form', 'origin', 'origin_country',
   'origin_region', 'year', 'harvest', 'altitude', 'cultivar', 'processing', 'format',
   'material', 'capacity_ml', 'teaware_category', 'description', 'notes', 'tags', 'moods',
@@ -3548,7 +3548,9 @@ const PRODUCT_CATALOG_UPDATE_COLUMNS = new Set([
   'terroir', 'mood', 'experience', 'image_url', 'additional_images', 'bag_photo_url',
   'piece_weight_g', 'sold_in_whole_units',
   'tea_key', 'source_compass_entry_id',
-]);
+];
+
+const PRODUCT_CATALOG_UPDATE_COLUMNS = new Set([...PRODUCT_CATALOG_COLUMNS, 'teaware_details']);
 
 const PRODUCT_STOCK_UPDATE_COLUMNS = new Set([
   'quantity_units', 'stock', 'stock_unit', 'stock_grams', 'low_stock_threshold', 'recheck_stock',
@@ -3575,7 +3577,7 @@ const PRODUCT_PUBLICATION_UPDATE_COLUMNS = new Set([
 const PRODUCT_VISIBILITY_UPDATE_COLUMNS = new Set(['shown_in_shop']);
 
 const PRODUCT_CREATE_COLUMNS = new Set([
-  ...PRODUCT_CATALOG_UPDATE_COLUMNS,
+  ...PRODUCT_CATALOG_COLUMNS,
   ...PRODUCT_STOCK_UPDATE_COLUMNS,
   ...PRODUCT_COMMERCIAL_UPDATE_COLUMNS,
   ...PRODUCT_PUBLICATION_UPDATE_COLUMNS,
@@ -3828,6 +3830,26 @@ async function applyProductUpdate(
   ).bind(accountId, params.id).first();
   if (ownedProduct.personal_offer_source_id || publishingPersonalHolding) {
     return restError(409, 'Manage this public offer from its private Stock holding.', 'personal_offer_managed');
+  }
+
+  if (allowedColumns === PRODUCT_CATALOG_UPDATE_COLUMNS && Object.hasOwn(body, 'teaware_details')) {
+    const patch = body.teaware_details;
+    const clay = patch?.clay_type;
+    if (Object.keys(body).length !== 1 || !patch || typeof patch !== 'object' || Array.isArray(patch)
+      || Object.keys(patch).length !== 1 || !Object.hasOwn(patch, 'clay_type')
+      || (clay !== null && (typeof clay !== 'string' || !clay.trim() || clay.trim().length > TEAWARE_TEXT_LIMIT))) {
+      return restError(400, 'Save just one clay choice, or clear it.', 'validation_failed');
+    }
+    const result = await env.DB.prepare(`UPDATE products
+      SET teaware_details = json_patch(CASE WHEN json_valid(teaware_details) THEN teaware_details ELSE '{}' END, ?)
+      WHERE id = ? AND account_id = ? AND type = 'Teaware' AND status <> 'Archived'
+        AND (status = 'Draft' OR is_public = 0 OR shown_in_shop = 0)`)
+      .bind(JSON.stringify({ clay_type: clay === null ? null : clay.trim() }), params.id, accountId).run();
+    if (!result.meta.changes) {
+      return restError(409, 'Clay can be changed here only for unpublished teaware.', 'unpublished_teaware_required');
+    }
+    await auditPlatformActingWrite(env, ctx, auditAction, 'product', params.id, { fields: ['teaware_details'] });
+    return json({ success: true });
   }
 
   const publication = allowedColumns === PRODUCT_PUBLICATION_UPDATE_COLUMNS || allowedColumns === PRODUCT_VISIBILITY_UPDATE_COLUMNS
