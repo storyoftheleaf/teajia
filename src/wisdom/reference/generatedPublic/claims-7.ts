@@ -142,7 +142,11 @@ export const PART: readonly PublicClaim[] = [
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
-    "appliesWhen": {},
+    "appliesWhen": {
+      "origin_includes": [
+        "menghai"
+      ]
+    },
     "terms": [
       {
         "original": "勐海",

@@ -41,19 +41,20 @@ Check each of these against the tea's record before composing its entry. Anythin
 |---|---|---|---|
 | Type (Sheng Puer, Oolong, Red...) | a style kit with making, ageing, brewing, notice | `tea_type` / `tea_family` page | `style` |
 | Origin, each comma part (Banzhang, Yunnan) | a place page for the most specific part | region row + `tea_area` / `major_region` page | `place` |
-| Grade or mark words in the name (Gong Ting / Palace Grade, Golden Bull, Jia Ji) | a grade or mark page | mark row + `leaf_grade` page | `grade` |
+| Grade, mark or picking words in the name (Gong Ting / Palace Grade, Golden Bull, Jia Ji, Pre-Qingming, Tender bud) | a grade or mark page | mark row + `leaf_grade` page (no parent for a word used across types) | `grade` |
 | Process words in the name or notes (GABA, tea heads, wet piling, bamboo tube) | a process section in the style kit, or its own page | `tea_type` page or `reference_topic` | `process` |
 | Factory or brand (Xinghai, Hengfengyuan, Menghai) | a producer write-up | producer row + page | `producer` |
 | A known named tea (Y562, San He) | its history | named-tea row + `named_tea` page | `named` |
+| Any other word in the English name that sets the tea apart (Gushu, Sticky Rice, Guogai) | research what it means, then a row and page of the right kind above | decided by what the research finds | `name` |
 
 A tea with an empty record can still get an entry once its type, place and grade pages exist: the entry then says only what those pages and the record's name, year and place support.
 
-**Running the check.** One function answers the table for a tea: `wisdomNeeds(product, sources)` in `src/wisdom/reference/wisdomNeeds.ts`. Each need says its kind (style, place, grade, process, producer, named), its label, whether a published page covers it, and its state: written, drafted (a page waiting for approval), record (a thin index row only) or missing. It uses the composer's own matching (`src/wisdom/reference/teaMatching.ts`: the kit pages, a grade word in the name, the process words), so what it calls covered is what composing will find.
+**Running the check.** One function answers the table for a tea: `wisdomNeeds(product, sources)` in `src/wisdom/reference/wisdomNeeds.ts`. Each need says its kind (style, place, grade, process, producer, named, name), its label, whether a published page covers it, and its state: written, drafted (a page waiting for approval), record (a thin index row only) or missing. It uses the composer's own matching (`src/wisdom/reference/teaMatching.ts`: the kit pages, a grade word in the name, the process words), so what it calls covered is what composing will find.
 
 - On the Mac, before composing: `node scripts/tea-wisdom-compose/needs.mjs --products <public-products.json> [--ids a,b] [--type Shou]` prints each tea's covered and missing needs, drafts included, then the most-needed missing pages across all of them. Read-only.
 - In Curate: the open tea's "Wisdom Base" fold (under More story) shows the same list against published pages only.
 
-Where the words live: grade and mark words are the mark rows (`name`, `chineseName`, `altNames`, so "Palace Grade" is Gong Ting) and the `leaf_grade` pages; process words are `TEA_PROCESSES` in `src/wisdom/vocabulary.ts`, the one list, and every claim that matches on `process_in_name` must point at a page listed there (a test holds this). A grade word in the name that has a grade page now fills the composer's grade layer; the shop listing still never reads a grade from a name.
+Where the words live: grade and mark words are the mark rows (`name`, `chineseName`, `altNames`, so "Palace Grade" is Gong Ting) and the `leaf_grade` pages; process words are `TEA_PROCESSES` in `src/wisdom/vocabulary.ts`, the one list, and every claim that matches on `process_in_name` must point at a page listed there (a test holds this). Every grade or picking word in the name that has a grade page fills the composer's grade layer (Adrian, 2026-11-29: every word that sets a tea apart is explained); the shop listing still never reads a grade from a name. A word in the name that none of these explain (`unexplainedNameWords` in `src/wisdom/reference/nameWords.ts`) is reported as a `name` need, so it is researched rather than skipped.
 
 ## Shape
 

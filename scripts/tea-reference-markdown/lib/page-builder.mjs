@@ -297,8 +297,9 @@ export async function loadSourcePages({ pagesDirectory, translationsPath }) {
     if (page.kind === 'major_region' && parent && parent.kind !== 'major_region') {
       throw new Error(`major_region ${page.id} may only have a major_region parent`);
     }
-    if (page.kind === 'leaf_grade' && parent?.kind !== 'tea_type') {
-      throw new Error(`leaf_grade ${page.id} must have a tea_type parent`);
+    // A grade of one type sits under it (Gong Ting under Shou); a picking word used across every type (Pre-Qingming) is a root.
+    if (page.kind === 'leaf_grade' && parent && parent.kind !== 'tea_type') {
+      throw new Error(`leaf_grade ${page.id} must have a tea_type parent or none`);
     }
     if (page.kind === 'tea_area' && (!parent || !['major_region', 'tea_area'].includes(parent.kind))) {
       throw new Error(`tea_area ${page.id} must have a major_region or tea_area parent`);

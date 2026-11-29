@@ -5,6 +5,7 @@ import { GENERATED_DRAFT_CLAIMS, GENERATED_DRAFT_PAGES } from './generatedDraftC
 import type { PublicClaim } from './claims';
 import { wisdomNeeds, type WisdomNeed, type WisdomNeedsSources } from './wisdomNeeds';
 import { gradeIdFor } from './teaMatching';
+import { unexplainedNameWords } from './nameWords';
 import { appliesTo } from './listingPassages';
 import { listingFacts } from './listingFacts';
 import { TEA_PROCESSES } from '../vocabulary';
@@ -91,5 +92,26 @@ describe('gradeIdFor', () => {
     expect(gradeIdFor(['Banzhang Gongting', '班章宫廷手扎龙珠'], GENERATED_DRAFT_PAGES)).toBe('gong-ting');
     expect(gradeIdFor(['Golden Bull Hengfengyuan Shou Cha'], GENERATED_TEA_REFERENCE_PAGES)).toBeUndefined();
     expect(gradeIdFor(['Ripe Puerh Brick'], GENERATED_DRAFT_PAGES)).toBeUndefined();
+  });
+});
+
+describe('words in the name the Wisdom Base does not explain', () => {
+  const pages = GENERATED_DRAFT_PAGES;
+  it('reports a word nothing names, as the name writes it', () => {
+    expect(unexplainedNameWords({ product_name: 'Yiwu Gushu', origin_region: 'Yiwu, Yunnan' }, pages)).toEqual(['Gushu']);
+    expect(unexplainedNameWords({ product_name: 'Wulongshan Sticky Rice Pu-erh', origin_region: 'Yunnan' }, pages)).toEqual(['Wulongshan', 'Sticky', 'Rice']);
+  });
+
+  it('counts types, forms, places, cultivars, marks and pages as explained, joined or spaced', () => {
+    expect(unexplainedNameWords({ product_name: 'Menghai Pre-Qingming Tender-Bud Palace Tea', origin_region: 'Menghai' }, pages)).toEqual([]);
+    expect(unexplainedNameWords({ product_name: 'Wuliangshan Shou', origin_region: 'Yunnan' }, pages)).toEqual([]);
+    expect(unexplainedNameWords({ product_name: 'Meizhan Yancha' }, pages)).toEqual([]);
+    expect(unexplainedNameWords({ product_name: 'Lapsang Souchong' }, pages)).toEqual([]);
+    expect(unexplainedNameWords({ product_name: '1990s Pu\'er Tea Brick' }, pages)).toEqual([]);
+  });
+
+  it('puts each one on the needs list, so it is researched like a missing page', () => {
+    const needs = wisdomNeeds({ product_name: 'Yiwu Gushu', type: 'Shou Puer', origin_region: 'Yiwu, Yunnan', origin_country: 'China' }, withDrafts);
+    expect(find(needs, 'name', 'Gushu')).toMatchObject({ state: 'missing', covered: false });
   });
 });

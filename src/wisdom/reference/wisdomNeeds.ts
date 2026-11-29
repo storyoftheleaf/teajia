@@ -11,13 +11,15 @@ import type { PublicClaim } from './claims';
 import { listingFacts } from './listingFacts';
 import { normalizedWords, placeAliases } from './catalogue';
 import { namedTeaIdForLot } from './namedTeaLots';
+import { unexplainedNameWords } from './nameWords';
 import { gradeIdsIn, kitPagesFor, processesIn, teaNames, type WisdomPageRef } from './teaMatching';
 import { findMarkById, findProducerById, matchMarks, matchProducers } from '../producers';
 import { findNamedTeaById, matchNamedTea } from '../namedTeas';
 import { findRegion } from '../regions';
 import { NON_TEA_TYPES, TEA_PROCESSES } from '../vocabulary';
 
-export type WisdomNeedKind = 'style' | 'place' | 'grade' | 'process' | 'producer' | 'named';
+/** `name`: a word in the tea's name that nothing in the base explains yet (Pre-Qingming, Tender-Bud). */
+export type WisdomNeedKind = 'style' | 'place' | 'grade' | 'process' | 'producer' | 'named' | 'name';
 
 /** written: a published page. drafted: a page waiting for approval. record: a thin index row only. missing: nothing. */
 export type WisdomNeedState = 'written' | 'drafted' | 'record' | 'missing';
@@ -60,7 +62,7 @@ const PLACE_KINDS = new Set<WisdomPageRef['kind']>(['tea_area', 'major_region'])
 /** Pages that are a process in their own right (GABA, tea heads), not a section of a style kit. */
 const PROCESS_PAGE_IDS = new Set(TEA_PROCESSES.filter(process => !process.sectionKey).map(process => process.pageId));
 const UNKNOWN_ORIGIN = new Set(['unknown', 'n a', 'na', 'none', 'tbc', 'tbd']);
-const KIND_ORDER: readonly WisdomNeedKind[] =['style', 'place', 'grade', 'process', 'producer', 'named'];
+const KIND_ORDER: readonly WisdomNeedKind[] = ['style', 'place', 'grade', 'process', 'producer', 'named', 'name'];
 
 const hasPage = (layer: WisdomLayer | undefined, id: string) => Boolean(layer?.pages.some(page => page.id === id));
 const hasSection = (layer: WisdomLayer | undefined, pageId: string, sectionKey?: string) => hasPage(layer, pageId)
@@ -154,6 +156,11 @@ export function wisdomNeeds(product: WisdomNeedsProduct, sources: WisdomNeedsSou
   const namedId = (product.id ? namedTeaIdForLot(product.id) : undefined) ?? matchNamedTea(...names)?.id;
   if (namedId) {
     needs.push(need('named', findNamedTeaById(namedId)?.name ?? pageLabel(namedId) ?? namedId, stateOf(sources, namedId, Boolean(findNamedTeaById(namedId))), namedId));
+  }
+
+  // Every other word in the name that sets the tea apart gets researched too, so none is skipped.
+  for (const word of unexplainedNameWords(product, allPages)) {
+    needs.push(need('name', word, 'missing', undefined, 'In the name, not explained in the Wisdom Base: research what it means'));
   }
 
   return needs.sort((left, right) => KIND_ORDER.indexOf(left.kind) - KIND_ORDER.indexOf(right.kind));
