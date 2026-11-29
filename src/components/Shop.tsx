@@ -23,16 +23,19 @@ import { useShopPrice } from './shop/shopPrice';
 import { quoteForDisplay } from '../lib/teaPricing';
 import { useAdminOverlay } from '../hooks/useAdminOverlay';
 import { useScrollRestoration } from '../hooks/useScrollRestoration';
-import { useRates } from '../admin/hooks/useAdminData';
+import { useProducts, useRates } from '../admin/hooks/useAdminData';
 import { ToastProvider } from '../admin/components/Toast';
-import { useAppStore } from '../lib/store';
+import { selectIsOwnerTier, useAppStore } from '../lib/store';
 import { fetchNetworkStores } from '../lib/storefrontApi';
+import { resolveInventoryStoreSlug } from '../lib/publicProductNavigation';
+import { Button } from './shared/Button';
 
 import type { StarterSet } from '../types';
 import type { Product } from '../admin/types';
 import { api } from '../lib/api';
 import { buildProductUpdatePayload } from '../admin/productUpdatePayload';
 
+const UnpublishedShop = lazy(() => import('./shop/UnpublishedShop'));
 const AddProductModal = lazy(() => import('../admin/components/AddProductModal').then(m => ({ default: m.AddProductModal })));
 const ProductEditPanel = lazy(() => import('../admin/components/ProductEditPanel').then(m => ({ default: m.ProductEditPanel })));
 
@@ -219,6 +222,27 @@ export const Shop: React.FC<ShopProps> = ({
 
   // Admin overlay state
   const { isAdmin, productMap, refetchProducts } = useAdminOverlay();
+  const sessionReady = useAppStore(state => state.isSessionReady && Boolean(state.authUser));
+  const ownerTier = useAppStore(selectIsOwnerTier);
+  const accountSlug = useAppStore(state => state.memberships.find(member => member.account_id === state.activeAccountId)?.slug
+    ?? state.activeAccount?.slug);
+  const canReview = sessionReady && (isAdmin || ownerTier) && accountSlug === resolveInventoryStoreSlug(searchParams, shopStoreSlug);
+  const showUnpublished = canReview && searchParams.get('visibility') === 'unpublished';
+  const unpublishedStock = useProducts({ enabled: showUnpublished });
+  const selectedDraft = showUnpublished ? searchParams.get('draft') : null;
+  const setReviewMode = (unpublished: boolean) => {
+    const next = new URLSearchParams(searchParams);
+    if (unpublished) next.set('visibility', 'unpublished');
+    else next.delete('visibility');
+    next.delete('draft');
+    setSearchParams(next, { replace: true });
+  };
+  const openDraft = (draftId: string | null) => {
+    const next = new URLSearchParams(searchParams);
+    if (draftId) next.set('draft', draftId);
+    else next.delete('draft');
+    setSearchParams(next, { replace: !draftId });
+  };
   const { data: rates = [] } = useRates();
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -416,14 +440,20 @@ export const Shop: React.FC<ShopProps> = ({
           </div>
         }
       >
-        <PageHeaderTabs
+        {!showUnpublished && <PageHeaderTabs
           tabs={TABS}
           activeTab={activeTab}
           onChange={(tabId) => setActiveTab(tabId as ShopTab)}
           fit
           hairlines={false}
           gutter="mx-3 md:mx-4"
-        />
+        />}
+        {canReview && (
+          <div role="group" aria-label="Shop visibility" className="mx-3 flex flex-wrap gap-1 px-4 py-2 md:mx-4 md:px-6 lg:px-10">
+            <Button type="button" variant="chip" size="sm" aria-pressed={!showUnpublished} onClick={() => setReviewMode(false)}>Published</Button>
+            <Button type="button" variant="chip" size="sm" aria-pressed={showUnpublished} onClick={() => setReviewMode(true)}>Unpublished</Button>
+          </div>
+        )}
       </PageHeader>
 
       {/* Content */}
@@ -436,7 +466,14 @@ export const Shop: React.FC<ShopProps> = ({
           mobile: bottom-[calc(56px+env(safe-area-inset-bottom,0px)+12px)]
           desktop: bottom-4 right-4
       */}
-      <div className="flex-1 max-w-[1400px] mx-auto w-full">
+      {showUnpublished ? (
+        <Suspense fallback={<SectionSkeleton variant="shop" />}>
+          <UnpublishedShop products={unpublishedStock.data}
+            pending={unpublishedStock.isPending} failed={unpublishedStock.isError}
+            onRetry={() => { void unpublishedStock.refetch(); }}
+            draftId={selectedDraft} openDraft={openDraft} />
+        </Suspense>
+      ) : <div className="flex-1 max-w-[1400px] mx-auto w-full">
         {isLoading && !isError && (
           (activeTab === 'tea' && teaInventory.length === 0) ||
           (activeTab === 'teaware' && teawareInventory.length === 0)
@@ -521,7 +558,7 @@ export const Shop: React.FC<ShopProps> = ({
             photography the tiles were placeholder glyphs in a row of empty
             boxes, which is the last thing a visitor saw on the shop floor.
             Worth restoring when the products carry images. */}
-      </div>
+      </div>}
 
       {/* Cart access is now handled by the global CartIndicator in App.tsx */}
 
