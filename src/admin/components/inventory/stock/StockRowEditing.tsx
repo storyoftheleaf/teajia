@@ -9,7 +9,7 @@ import { QuickPhotoSheet } from './QuickPhotoSheet';
 import { stockNextStepLabel, useStockNextStep } from './StockCardSections';
 
 // The rooms' pieces, passed on so InventoryView has one line to import them from.
-export { ROOMS_MIN_WIDTH, colsBesideRail, useStockRooms } from './StockRooms';
+export { ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, useStockRooms } from './StockRooms';
 export { RoomShelfTools } from './RoomTabs';
 
 // Stock as a list you change where you read it (Adrian, 2026-11-25): grouped by

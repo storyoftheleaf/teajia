@@ -209,9 +209,11 @@ test.describe('Inventory page — scroll regression guard', () => {
     // Row one: the category, search, the shop, and the actions. Incoming lives in
     // the actions menu and opens Purchases; prices, grouping, sorting and the
     // shop preview currency live in View options.
-    for (const name of ['Tea', 'Wares', 'Bali']) {
+    for (const name of ['Tea', 'Wares']) {
       await expect(primary.getByText(name, { exact: true })).toBeVisible();
     }
+    // Since the Stock and Tea chest switch (PR 760) the row says Stock and names the shop on hover.
+    await expect(primary.locator('[title="Teajia Bali"]').first()).toBeVisible();
     await expect(primary.getByRole('button', { name: 'View options' })).toBeVisible();
     // Row two: the four independent browsing choices.
     const operationRow = purpose;
@@ -289,10 +291,12 @@ test.describe('Inventory page — scroll regression guard', () => {
 
     const expectedColumns = testInfo.project.name === 'Mobile Chrome'
       ? ['Product', 'Year', 'Stock', 'Retail', 'Type', 'Source', 'Origin', 'Leaf']
-      : ['Product', 'Stock', 'Retail', 'Type', 'Source', 'Origin', 'Leaf', 'Year'];
+      : ['Product', 'Stock', 'Retail', 'Type', 'Source', 'Origin', 'Leaf'];
     for (const label of expectedColumns) {
       await expect(columns.getByText(label, { exact: true })).toBeVisible();
     }
+    // The year reads under each tea's name, so the laptop table has no Year column.
+    if (testInfo.project.name !== 'Mobile Chrome') await expect(columns.getByText('Year', { exact: true })).toHaveCount(0);
 
     const initialRowHeight = await primary.evaluate(el => el.getBoundingClientRect().height);
     await primary.getByRole('button', { name: /search/i }).click();

@@ -7897,11 +7897,10 @@ body.cart-panel-open .commerce-dock {
   .stock-rooms thead th :is(button,span,div) { font-family:var(--font-sans); font-size:var(--fs-ui-10); font-weight:400; letter-spacing:.08em; text-transform:uppercase; color:var(--tea-text-dim); }
   .stock-rooms thead th:not([aria-sort="none"]),
   .stock-rooms thead th:not([aria-sort="none"]) :is(button,span,div) { color:var(--tea-gold-lt); }
-  .stock-rooms td>div:has(>button[aria-label^="Open "]) { flex-direction:row; align-items:baseline; gap:var(--space-2); min-width:0; }
-  .stock-rooms td>div:has(>button[aria-label^="Open "])>button { flex-shrink:0; max-width:75%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--fs-ui-17); }
-  .stock-rooms td>div:has(>button[aria-label^="Open "]) { justify-content:flex-start; width:100%; }
-  .stock-rooms td>div:has(>button[aria-label^="Open "])>span:last-child { flex:1 1 0; }
-  .stock-rooms td>div:has(>button[aria-label^="Open "])>span { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--fs-ui-12); letter-spacing:0 !important; }
+  /* The year and house name sit under the tea's name, one small line (Adrian, 2026-11-30). */
+  .stock-rooms td>div:has(>button[aria-label^="Open "]) { flex-direction:column; align-items:flex-start; gap:0; min-width:0; justify-content:center; width:100%; }
+  .stock-rooms td>div:has(>button[aria-label^="Open "])>button { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--fs-ui-17); line-height:1.2; }
+  .stock-rooms td>div:has(>button[aria-label^="Open "])>span { max-width:100%; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--fs-ui-11); line-height:1.2; letter-spacing:0 !important; }
   /* What a tea still needs is one small gold dot on its line, as drawn; the
      words stay for a screen reader and are spelled out in the tea's own room. */
   .stock-rooms td>div:has(>button[aria-label^="Open "]) [data-testid="row-need"] { display:inline-flex; align-items:center; font-size:0; }

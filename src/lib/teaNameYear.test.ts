@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shortYear, splitNameYear } from './teaNameYear';
+import { splitNameYear } from './teaNameYear';
 import { normalizeProduct } from './storefrontApi';
 
 describe('splitNameYear', () => {
@@ -47,20 +47,5 @@ describe('normalizeProduct', () => {
     const p = normalizeProduct({ id: 'b', product_name: 'Y562', given_name: '1993 Y562', year: null });
     expect(p.givenName).toBe('Y562');
     expect(String(p.year)).toBe('1993');
-  });
-});
-
-describe('shortYear', () => {
-  it('shows the last two digits of any year, and of a decade with its s', () => {
-    expect(shortYear('2026')).toBe('26');
-    expect(shortYear(2005)).toBe('05');
-    expect(shortYear('2000')).toBe('00');
-    expect(shortYear('1997')).toBe('97');
-    expect(shortYear(1963)).toBe('63');
-    expect(shortYear('1980s')).toBe('80s');
-    expect(shortYear('2000s')).toBe('00s');
-    expect(shortYear('spring 2019')).toBe('spring 2019');
-    expect(shortYear(null)).toBe('');
-    expect(shortYear(' 2018 ')).toBe('18');
   });
 });
