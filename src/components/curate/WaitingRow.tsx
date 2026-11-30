@@ -12,6 +12,7 @@ import { useCurateRedesign } from './curateRedesign';
 import { DecisionPair, rejectReasonNotes } from './DecisionControl';
 import { RejectReasonSheet } from './RejectReasonSheet';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
+import { orderAmountWords, type NextOrderFacts } from './nextOrder';
 
 /** What a Waiting row knows besides the tea itself. */
 export interface WaitingRowContext {
@@ -20,6 +21,9 @@ export interface WaitingRowContext {
   stockProductId?: string;
   /** The Stock tea's cost, for the cost group's one fact. */
   stockCost?: number | null;
+  /** Optional: where a chosen tea stands with its supplier's next order. With it, the
+   *  sentence asks how much is wanted instead of offering Stock. */
+  order?: NextOrderFacts;
 }
 
 export interface WaitingRowHandlers {
@@ -27,6 +31,8 @@ export interface WaitingRowHandlers {
   onTaste: (entryId: string) => void;
   /** Opens the arrival sheet for this tea. */
   onReview?: (entryId: string) => void;
+  /** Opens the sheet that changes how much of this tea is on the next order. */
+  onAmount?: (entryId: string) => void;
 }
 
 /** The one fact the step needs, on line 2 (the plan's table). */
@@ -105,7 +111,14 @@ function waitingSentence(entry: TeaCompassEntry, now: WaitingGroupId | null, con
       const score = entry.tasting?.quality ?? entry.tasting?.rating;
       return line(`You tasted it${on ? ` on ${on}` : ''}${score != null ? ` and gave it ${score}` : ''}. Want it or reject it?`, { lead: 'pair' });
     }
-    case 'stock': return line('You want it.', { word: 'Add it to Stock', tail: 'when it arrives.', onAct: () => handlers.onOpen(entry) });
+    case 'stock': {
+      const order = context.order;
+      if (!order) return line('You want it.', { word: 'Add it to Stock', tail: 'when it arrives.', onAct: () => handlers.onOpen(entry) });
+      const from = order.supplier ?? context.supplier;
+      if (order.stage === 'wanted') return line('You want it. How many grams for your next order?');
+      if (order.stage === 'next') return line(`${orderAmountWords(order) || 'It is'} on your next ${from ? `${from} ` : ''}order.`, { word: 'Change it.', onAct: handlers.onAmount && (() => handlers.onAmount!(entry.id)) });
+      return line(`Ordered${order.orderedOn ? ` on ${order.orderedOn}` : ''}${from ? ` from ${from}` : ''}.`, { word: 'Review it', tail: 'when it arrives.', onAct: handlers.onReview && (() => handlers.onReview!(entry.id)) });
+    }
     case 'amount': return line('In Stock with no count yet.', { word: 'Count it.', href: stockHref });
     case 'cost': return context.stockCost == null
       ? line('In Stock with no cost yet.', { word: 'Add the cost.', href: stockHref })

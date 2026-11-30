@@ -899,3 +899,16 @@ html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .libra
 html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide-sentence { font-family: var(--font-sans); font-size: var(--fs-ui-12); }
 html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide-sentence :is(.tea-card-guide-fact, .tea-card-guide-act) { font-size: inherit; }
 html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide-sentence .tea-card-guide-act { min-height: 0; vertical-align: baseline; }
+/* A chosen tea (Adrian, 2026-11-30: "how much of it I want"): the form's
+   weights sit under the question as one slim strip, each a full tap, and the
+   card's answer row holds the one gold action. */
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .tea-card-guide-below { padding: 0 var(--cc-pad) var(--space-2); background: var(--cc-foot); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights { display: flex; height: var(--cc-chrome); margin-block: var(--space-1) var(--space-2); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights > button { position: relative; flex: 1 1 0; min-width: 0; font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights > button::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights > button + button { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights > button[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-weight: 600; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights > button:last-child { color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting :is(.next-order-add, .next-order-word) { flex: none; min-height: var(--tap-min); font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; white-space: nowrap; color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-add { font-weight: 600; color: var(--tea-gold-lt); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-add:disabled { color: var(--tea-text-sec); }

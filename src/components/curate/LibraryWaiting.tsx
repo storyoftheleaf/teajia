@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import type { Product } from '../../admin/types';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 import { GROUP_ORDER, GROUP_TITLES, type OtherGroupId, type WaitingGroupId } from '../../../shared/needsYou/kinds';
@@ -13,6 +13,8 @@ import { useArrivalStep } from './ArrivalReview';
 import { plainFigures, useCurateRedesign, waitingDraft, waitingIsBoard, waitingIsCards } from './curateRedesign';
 import { useStepParam } from '../../hooks/useStepParam';
 import { Button } from '../shared/Button';
+import { ORDER_STAGES, type NextOrderFacts, type NextOrderStage } from './nextOrder';
+import { OrderAmountSheet, TakeOffOrder, WantedAdd, WantedWeights } from './NextOrderRow';
 
 /** The Library's Waiting tab: one list of groups, each row one line with one
  *  action (the Curate and Waiting plan, slice 9). */
@@ -48,7 +50,15 @@ type WaitingPlace = 'table' | 'desk';
 const PLACES: ReadonlyArray<{ id: WaitingPlace; word: string }> = [{ id: 'table', word: 'At the table' }, { id: 'desk', word: 'At the desk' }];
 const TABLE_GROUPS: ReadonlySet<string> = new Set<WaitingGroupId>(['taste', 'decide']);
 
-export function LibraryWaiting({ groups, entries, matches, searching, agentLists, reach, driveBroken, waitingOthers, sortEntries, contextFor, handlers, onOpenTodoTea, intake, extraGroup, renderCard, supplierFace }: {
+/** A chosen tea is asked how much is wanted for its supplier's next order,
+ *  instead of being offered to Stock (Adrian, 2026-11-30). */
+export interface WaitingNextOrder {
+  factsFor: (entry: TeaCompassEntry) => NextOrderFacts;
+  /** Chosen teas already ordered and not here yet, which wait on the supplier. */
+  onTheWay: readonly TeaCompassEntry[];
+}
+
+export function LibraryWaiting({ groups, entries, matches, searching, agentLists, reach, driveBroken, waitingOthers, sortEntries, contextFor, handlers, onOpenTodoTea, intake, extraGroup, renderCard, supplierFace, nextOrder }: {
   groups: readonly WaitingGroup[];
   /** Every Library card, so a row that has moved on can still be drawn. */
   entries: readonly TeaCompassEntry[];
@@ -72,6 +82,8 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   renderCard?: (entry: TeaCompassEntry, guide: TeaCardGuideStep) => ReactNode;
   /** Optional: a supplier's face, for the rows that are not teas. */
   supplierFace?: WaitingFaces['supplier'];
+  /** Optional: chosen teas go by way of the supplier's next order (card 4). */
+  nextOrder?: WaitingNextOrder;
 }) {
   const redesign = useCurateRedesign();
   const cards = waitingIsCards(redesign) && renderCard ? renderCard : null;
@@ -79,7 +91,13 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   // left, so it does not jump away under the thumb.
   const pins = useRef(new Map<string, WaitingGroupId>());
   const arrival = useArrivalStep();
-  const rowHandlers: WaitingRowHandlers = { ...handlers, onReview: entryId => arrival.open({ kind: 'tea', entryId }) };
+  // The amount sheet is a step: Back closes it.
+  const [amountFor, setAmountFor] = useStepParam('amount');
+  // The weight tapped on each wanted tea, until it goes on the order.
+  const [picked, setPicked] = useState<Record<string, number | undefined>>({}); // history: in-page
+  // What a tea held when it was taken off its order, so its card can put it back.
+  const [tookOff, setTookOff] = useState<Record<string, number | undefined>>({}); // history: in-page
+  const rowHandlers: WaitingRowHandlers = { ...handlers, onReview: entryId => arrival.open({ kind: 'tea', entryId }), onAmount: setAmountFor };
   const now = new Map<string, WaitingGroupId>();
   for (const group of groups) for (const entry of group.entries) now.set(entry.id, group.id);
   const pin = (entry: TeaCompassEntry) => { const group = now.get(entry.id); if (group && !pins.current.has(entry.id)) pins.current.set(entry.id, group); };
@@ -93,7 +111,33 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
     return list.filter(entry => entry && matches.has(entry.id));
   };
 
+  const orders = cards ? nextOrder : undefined;
+  // The card's guide line; a chosen tea also carries its answer row (how much, or the order it is on).
+  const guideFor = (entry: TeaCompassEntry, shown: WaitingGroupId, step: WaitingGroupId | null): TeaCardGuideStep => {
+    const facts = orders && step === 'stock' ? orders.factsFor(entry) : undefined;
+    const guide = waitingGuide({ entry, shown, now: step, context: { ...contextFor(entry), order: facts }, handlers: rowHandlers, sentence: plainFigures(redesign) });
+    if (facts?.stage === 'wanted') return { ...guide,
+      below: <WantedWeights entry={entry} grams={picked[entry.id]} onPick={grams => setPicked(now => ({ ...now, [entry.id]: grams }))} onOther={() => setAmountFor(entry.id)} />,
+      answer: <WantedAdd entry={entry} grams={picked[entry.id]} undoGrams={tookOff[entry.id]} /> };
+    if (facts?.stage === 'next') return { ...guide, answer: <TakeOffOrder entry={entry} facts={facts} onTakenOff={grams => { setTookOff(now => ({ ...now, [entry.id]: grams })); setPicked(now => ({ ...now, [entry.id]: undefined })); }} /> };
+    return guide;
+  };
+  const onTheWay = orders ? orders.onTheWay.filter(entry => matches.has(entry.id)) : [];
+  // Chosen teas under three headings: no amount yet, on the draft order, ordered.
+  const orderGroups = (index: number) => {
+    const lists: Record<NextOrderStage, TeaCompassEntry[]> = { wanted: [], next: [], way: [...onTheWay] };
+    for (const entry of shownIn('stock')) if (!lists.way.includes(entry)) lists[orders!.factsFor(entry).stage].push(entry);
+    return ORDER_STAGES.map(({ stage, id, title }, at) => lists[stage].length > 0 && (
+      <WaitingGroupSection key={id} id={id} title={title} tone={(index + at) % 2} rowsClassName={rowsClass}>
+        <WaitingRows first={CARDS_FIRST}>
+          {sortEntries(lists[stage]).map(entry => <div key={entry.id}>{cards!(entry, guideFor(entry, 'stock', 'stock'))}</div>)}
+        </WaitingRows>
+      </WaitingGroupSection>
+    ));
+  };
+
   const teaGroup = (group: WaitingGroup, index: number) => {
+    if (orders && group.id === 'stock') return orderGroups(index);
     const list = sortEntries(shownIn(group.id));
     // Stock teas with no Library card have nothing for a search to match.
     const stockOnly = searching ? [] : group.stockOnly;
@@ -103,7 +147,7 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
         <WaitingRows first={cards ? CARDS_FIRST : undefined}>
           {list.map(entry => <div key={entry.id} onClickCapture={() => pin(entry)}>
             {cards
-              ? cards(entry, waitingGuide({ entry, shown: group.id, now: now.get(entry.id) ?? null, context: contextFor(entry), handlers: rowHandlers, sentence: plainFigures(redesign) }))
+              ? cards(entry, guideFor(entry, group.id, now.get(entry.id) ?? null))
               : <WaitingRow entry={entry} shown={group.id} now={now.get(entry.id) ?? null} context={contextFor(entry)} handlers={rowHandlers} />}
           </div>)}
           {stockOnly.map((product: Product) => <StockOnlyWaitingRow key={product.id} product={product} />)}
@@ -114,10 +158,10 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   // A group emptied by a tap stays drawn while its pinned rows are there.
   const pinnedGroups = new Set(pins.current.values());
   const ordered = GROUP_ORDER.map(id => groups.find(group => group.id === id)
-    ?? (pinnedGroups.has(id) ? { id, title: GROUP_TITLES[id], entries: [], stockOnly: [] } : null))
+    ?? (pinnedGroups.has(id) || (id === 'stock' && onTheWay.length > 0) ? { id, title: GROUP_TITLES[id], entries: [], stockOnly: [] } : null))
     .filter((group): group is WaitingGroup => !!group);
   const extraList = extraGroup ? sortEntries(extraGroup.entries.filter(entry => matches.has(entry.id))) : [];
-  const teaCount = ordered.reduce((sum, group) => sum + shownIn(group.id).length + (searching ? 0 : group.stockOnly.length), 0) + extraList.length;
+  const teaCount = ordered.reduce((sum, group) => sum + shownIn(group.id).length + (searching ? 0 : group.stockOnly.length), 0) + extraList.length + onTheWay.length;
   const extraSection = (index: number) => extraGroup && extraList.length > 0 && (
     <WaitingGroupSection key={`extra-${extraGroup.id}`} id={extraGroup.id} title={extraGroup.title} tone={index % 2} rowsClassName={rowsClass}>
       <WaitingRows first={cards ? CARDS_FIRST : undefined}>
@@ -202,6 +246,7 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
         && <p className="py-8 text-center text-ui-12 text-tea-text-sec">Nothing is waiting on you.</p>}
       {agentLists.failed && <WaitingAgentFailed onRetry={agentLists.retry} />}
       {fold ? <WaitingFoldProvider value={fold}>{body}</WaitingFoldProvider> : body}
+      {orders && <OrderAmountSheet entry={byId.get(amountFor) ?? null} facts={byId.has(amountFor) ? orders.factsFor(byId.get(amountFor)!) : null} onClose={() => setAmountFor(null)} />}
     </div>
   );
 }

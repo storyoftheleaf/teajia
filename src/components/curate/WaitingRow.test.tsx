@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
-import { WaitingRow, waitingFact } from './WaitingRow';
+import { WaitingRow, waitingFact, waitingGuide } from './WaitingRow';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 
 const entry = (extra: Partial<TeaCompassEntry> = {}) => ({ id: 'tea', name: 'Old Bush Shui Xian', type: 'Oolong', status: 'noted', photos: [], priceCurrency: 'Yuan', ...extra }) as TeaCompassEntry;
@@ -33,5 +33,16 @@ describe('one Waiting row', () => {
   it('once a tea has moved on, the row says what is next in the same place', () => {
     expect(row({ shown: 'taste', now: 'decide' })).toContain('Next: Tasted, want it?');
     expect(row({ shown: 'writeup', now: null })).toContain('Nothing more waits on this tea');
+  });
+
+  it('a chosen tea is asked how much is wanted, never offered to Stock, once the next order is known', () => {
+    const say = (order?: Parameters<typeof waitingGuide>[0]['context']['order']) => {
+      const step = waitingGuide({ entry: entry(), shown: 'stock', now: 'stock', context: { supplier: 'Huang Wei', order }, handlers, sentence: true });
+      return [step.fact, step.word, step.tail].filter(Boolean).join(' ');
+    };
+    expect(say()).toBe('You want it. Add it to Stock when it arrives.');
+    expect(say({ stage: 'wanted' })).toBe('You want it. How many grams for your next order?');
+    expect(say({ stage: 'next', grams: 200, supplier: 'Huang Wei' })).toBe('200 g on your next Huang Wei order. Change it.');
+    expect(say({ stage: 'way', supplier: 'Huang Wei', orderedOn: '28 Nov' })).toBe('Ordered on 28 Nov from Huang Wei. Review it when it arrives.');
   });
 });

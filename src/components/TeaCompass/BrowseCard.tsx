@@ -192,8 +192,9 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
           </TeaCardMetric>
         </>}
         actions={pairOn ? <>
+          {guide?.answer}
           {/* The pair at the left, "Add information" at the right. Sample requested stays in the quiet line; a sample that is ready lights the cup in gold instead, so the card keeps its height (Adrian, 2026-11-29). */}
-          <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry)} note={entry.sampleState === 'requested' ? sampleStatus : null} disabled={actionBusy}
+          {!guide?.answer && <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry)} note={entry.sampleState === 'requested' ? sampleStatus : null} disabled={actionBusy}
             label={`Want or reject ${title}`} testId="library-card-pair"
             onAddReason={() => setRejectOpen(true)}
             onChange={next => {
@@ -201,7 +202,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
               if (acquired && next !== 'want') { openOrder(); return; }
               if (next === 'reject' && !redesign!.rejectAtOnce) { setRejectOpen(true); return; }
               return savePatch(pairPatch(useTeaCompassStore.getState().getEntry(entry.id) || entry, next));
-            }} />
+            }} />}
           <button type="button" className="tap-target library-add-information text-ui-12 text-tea-text-sec" aria-label={`Add information for ${title}`} title={description || undefined} onClick={openDetail}>Add information</button>
         </> : <>
           {readOnly || rejected ? <span className="library-ribbon-sample text-ui-11 text-tea-text-sec" title={sampleStatus || undefined}>

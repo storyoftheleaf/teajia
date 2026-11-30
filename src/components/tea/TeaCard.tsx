@@ -74,14 +74,21 @@ export interface TeaCardGuideStep {
    *  words, `tail` finishes it, and it may run to a second line. */
   sentence?: boolean;
   tail?: string;
+  /** Optional: the step is answered on the card itself, with this where the card's own answer pair is. */
+  answer?: ReactNode;
+  /** Optional: choices that belong to the sentence, drawn right under it. */
+  below?: ReactNode;
 }
 
 /** One quiet line on top of a tea card: what it is waiting for, and its one action as a gold word. */
-export function TeaCardGuide({ fact, word, onAct, href, sentence, tail }: TeaCardGuideStep) {
+export function TeaCardGuide({ fact, word, onAct, href, sentence, tail, below }: TeaCardGuideStep) {
   const act = !word ? null
     : href ? <Link to={href} className="tea-card-guide-act tap-target">{word}</Link>
     : onAct ? <Button variant="plain" type="button" className="tea-card-guide-act tap-target" onClick={onAct}>{word}</Button> : null;
-  if (sentence) return <p className="tea-card-guide tea-card-guide-sentence" data-testid="tea-card-guide"><span className="tea-card-guide-fact">{fact}</span>{act && ' '}{act}{tail && <span className="tea-card-guide-fact"> {tail}</span>}</p>;
+  if (sentence) return <>
+    <p className="tea-card-guide tea-card-guide-sentence" data-testid="tea-card-guide"><span className="tea-card-guide-fact">{fact}</span>{act && ' '}{act}{tail && <span className="tea-card-guide-fact"> {tail}</span>}</p>
+    {below && <div className="tea-card-guide-below">{below}</div>}
+  </>;
   return <p className="tea-card-guide" data-testid="tea-card-guide"><span className="tea-card-guide-fact">{fact}</span>{act}</p>;
 }
 

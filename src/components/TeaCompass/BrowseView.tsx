@@ -28,6 +28,8 @@ import { useAgentLists } from '../curate/AgentInbox';
 import { useDriveBroken } from '../curate/WaitingFromOthers';
 import { LibraryWaiting, type WaitingIntake } from '../curate/LibraryWaiting';
 import type { TeaCardGuideStep } from '../tea/TeaCard';
+import { nextOrderFacts } from '../curate/nextOrder';
+import { useLedgerStore } from '../../lib/ledgerStore';
 import { suppliersToReach } from '../../../shared/needsYou/suppliersToReach';
 import { matchesShortCode, parseShortCode, teaShortCode } from '../../lib/shortCodes';
 import { useWisdomEntryIds } from '../curate/useWisdomEntryIds';
@@ -42,7 +44,7 @@ import { buildEntryPossessionMap } from './libraryPossession';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAdminBack } from '../../admin/hooks/useAdminBack';
-import { useCurateRedesign } from '../curate/curateRedesign';
+import { plainFigures, useCurateRedesign } from '../curate/curateRedesign';
 import { pairAnswerOf, pairPatch } from '../curate/DecisionControl';
 import { TastingEndQuestion } from '../curate/TastingEndQuestion';
 import { saveCompassEntry } from '../curate/saveCompassEntry';
@@ -314,6 +316,18 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
     });
   }, [runningLow, possessionLoading, possessionError, visibleScopeEntries, inventoryProducts, waitingProducts]);
   const waitingIds = useMemo(() => new Set([...waitingGroups.flatMap(group => group.entries.map(entry => entry.id)), ...lowEntries.map(entry => entry.id)]), [waitingGroups, lowEntries]);
+  // Card 4: a chosen tea goes by way of its supplier's next order (Adrian,
+  // 2026-11-30), so Waiting also shows the ones ordered and not here yet.
+  const ledgerTransactions = useLedgerStore(s => s.transactions);
+  const nextOrder = useMemo(() => {
+    if (!plainFigures(redesign) || possessionLoading || possessionError) return undefined;
+    const statusOf = (entry: TeaCompassEntry) => purchases.stateFor({ entryId: entry.id, productId: entry.draftProductId, chosen: entry.decision === 'selected' }).status;
+    return {
+      factsFor: (entry: TeaCompassEntry) => nextOrderFacts(entry, statusOf(entry), ledgerTransactions),
+      onTheWay: visibleScopeEntries.filter(entry => !waitingIds.has(entry.id) && entry.status !== 'in_stock' && !sharedStockRecordId(entry, inventoryProducts)
+        && ['ordered', 'partially_received'].includes(statusOf(entry))),
+    };
+  }, [redesign, possessionLoading, possessionError, purchases, ledgerTransactions, visibleScopeEntries, waitingIds, inventoryProducts]);
   const waitingStockOnly = useMemo(() => waitingGroups.reduce((sum, group) => sum + group.stockOnly.length, 0), [waitingGroups]);
   // What agents left (finds, to-dos) and suppliers with no way to reach
   // them, in the same Waiting (the Curate and Waiting plan, slice 4).
@@ -520,6 +534,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
           act: entry => onAcquireEntry ? { word: 'Reorder', run: () => onAcquireEntry(entry.id) } : null,
         } : undefined}
         renderCard={(entry, guide) => libraryCard(entry, false, guide)}
+        nextOrder={nextOrder}
         supplierFace={id => ({ photo: supplierPhotos.get(id), code: supplierCodes.get(id) })} />;
     }
     const groups = librarySupplierGroups(sortEntries(result));
@@ -638,11 +653,11 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
       case 'selected':
         return baseEntries.filter(isChosen);
       case 'waiting':
-        return baseEntries.filter(entry => waitingIds.has(entry.id));
+        return baseEntries.filter(entry => waitingIds.has(entry.id) || !!nextOrder?.onTheWay.some(item => item.id === entry.id));
       default:
         return baseEntries;
     }
-  }, [baseEntries, browseFilter, showRejected, isChosen, waitingIds]);
+  }, [baseEntries, browseFilter, showRejected, isChosen, waitingIds, nextOrder]);
 
   // What "Review tasted teas" sorts: the whole Library, or the teas the search and filters show.
   const reviewEntries = useMemo(() => reviewInView ? baseEntries.filter(isUntriaged) : untriaged, [reviewInView, baseEntries, untriaged]);

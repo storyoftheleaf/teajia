@@ -175,6 +175,9 @@ const CARDS: CardSeed[] = [
   { code: 'V40T4', photo: '/home/standin-tea.webp', name: 'Liu An Lao Cha', type: 'Dark', supplier: 'V40', created: 14, price: [1100, 500], tasting: tasted(8), decision: 'selected' },
   { code: 'V40T5', photo: '/read/porcelain-and-tea/jar-in-hand.jpg', name: 'Tian Jian', type: 'Dark', supplier: 'V40', created: 6, price: [800, 1000], tasting: tasted(7), decision: 'selected', inStock: true },
   { code: 'V37T6', photo: '/read/porcelain-and-tea/gold-seam-bowl.jpg', name: 'Jingmai Gushu', type: 'Sheng', supplier: 'V37', created: 6, price: [430, 357], tasting: tasted(8), decision: 'selected', inStock: true },
+  // Chosen, not in Stock: one with no amount yet, one already ordered (previewSession seeds its order).
+  { code: 'V1T8', photo: '/read/porcelain-and-tea/cup-on-wood.jpg', name: 'Bai Mu Dan', type: 'White', supplier: 'V1', created: 20, price: [1200, 1000], tasting: tasted(8), decision: 'selected' },
+  { code: 'V1T9', photo: '/read/porcelain-and-tea/pouring.jpg', name: 'Qimen Hao Ya', type: 'Red', supplier: 'V1', created: 19, price: [1500, 1000], tasting: tasted(8), decision: 'selected' },
   { code: 'V37T5', name: 'Lincang Wild', type: 'Sheng', supplier: 'V37', created: 10, price: [700, 357], decision: 'passed_on', tasting: { quality: 4, notes: [] } },
 ];
 

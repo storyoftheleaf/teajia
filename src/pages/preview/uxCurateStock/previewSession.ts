@@ -125,6 +125,11 @@ export function startPreviewSession(): void {
     const order = ledger.createTransaction('purchase', 'Jingpintang', 'Yuan', 'vendor-v17');
     ledger.addLineItem(order, { name: 'Gui Hua Xiang Dancong', type: 'Oolong', quantityGrams: 500, pricePerUnit: 1, priceIsPerGram: true, currency: 'Yuan', compassEntryId: 'card-v17t11' });
     ledger.addLineItem(order, { name: 'Ya Shi Xiang Dancong', type: 'Oolong', quantityGrams: 250, pricePerUnit: 1.3, priceIsPerGram: true, currency: 'Yuan', compassEntryId: 'card-v17t10' });
+    // One order already placed, so a chosen tea shows as ordered and on its way.
+    const placed = ledger.createTransaction('purchase', 'Huang Wei', 'Yuan', 'vendor-v1');
+    ledger.addLineItem(placed, { name: 'Qimen Hao Ya', type: 'Red', quantityGrams: 500, pricePerUnit: 1.5, priceIsPerGram: true, currency: 'Yuan', compassEntryId: 'card-v1t9' });
+    ledger.confirmTransaction(placed);
+    useLedgerStore.setState(state => ({ transactions: state.transactions.map(tx => tx.id === placed ? { ...tx, updatedAt: day(28) } : tx), activeTransactionId: order }));
   }
   useSampleStore.getState().switchAccount(PREVIEW_ACCOUNT);
   if (useSampleStore.getState().sampleSets.length === 0) {
