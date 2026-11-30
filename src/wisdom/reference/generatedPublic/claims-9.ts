@@ -727,6 +727,102 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "suan-gan-cha:common-impressions",
+    "pageId": "suan-gan-cha",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "suan-gan-cha"
+    },
+    "terms": [
+      {
+        "original": "酸柑茶",
+        "pinyin": "suān gān chá",
+        "gloss": "sour citrus tea"
+      }
+    ],
+    "rev": 2,
+    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: common-impressions",
+    "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "suan-gan-cha:definition",
+    "pageId": "suan-gan-cha",
+    "sectionKey": "definition",
+    "label": "What Suan Gan Cha is",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "suan-gan-cha"
+    },
+    "terms": [
+      {
+        "original": "酸柑茶",
+        "pinyin": "suān gān chá",
+        "gloss": "sour citrus tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
+    "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own: tea leaf is one of its ingredients, but it is not a dark tea, a pu’er or any of the six families, and it is made in a way none of them is.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "suan-gan-cha:how-made",
+    "pageId": "suan-gan-cha",
+    "sectionKey": "how-made",
+    "label": "How it is made",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "suan-gan-cha"
+    },
+    "terms": [
+      {
+        "original": "酸柑茶",
+        "pinyin": "suān gān chá",
+        "gloss": "sour citrus tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: how-made",
+    "text": "It starts with the tiger head citrus, a big, thick-skinned fruit far too sour to eat. The top is cut open and the flesh scooped out, then mixed back with tea leaf and herbs, most often perilla and liquorice, and packed into the empty skin. The fruit is then steamed, pressed, roasted and dried in the sun over and over, for about half a year, until it is as hard as a stone. It is made in the Hakka hill country of Hsinchu and Miaoli, and sellers call it Taiwan’s own pressed tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "suan-gan-cha:what-it-tells",
+    "pageId": "suan-gan-cha",
+    "sectionKey": "what-it-tells",
+    "label": "What the name does and does not tell you",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "suan-gan-cha"
+    },
+    "terms": [
+      {
+        "original": "酸柑茶",
+        "pinyin": "suān gān chá",
+        "gloss": "sour citrus tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
+    "text": "Sour citrus tea tells you the tea was made inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "taiwan-oolong:ageing",
     "pageId": "taiwan-oolong",
     "sectionKey": "ageing",
@@ -854,89 +950,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
     "text": "Taiwan oolong is the oolong of Taiwan, whose tea plants and craft came from Fujian. Most of it is lightly to moderately oxidised and rolled into balls, and Qingxin oolong is the main cultivar, with Jinxuan the other common one. The island makes several distinct styles: high mountain tea, Dong Ding from Lugu in Nantou, Baozhong from the north, and Oriental Beauty from Hsinchu and Miaoli.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:dong-ding",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "dong-ding",
-    "label": "Dong Ding",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "dong",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凍頂",
-        "pinyin": "dòngdǐng",
-        "gloss": "Dong Ding"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Dong Ding oolong comes from Lugu Township in Nantou County, and its name is also used for the style made elsewhere. The leaf is withered in the sun and indoors with tossing, fixed, rolled into balls in cloth, dried, and then roasted. Traditional Dong Ding is roasted over charcoal, longan wood among the fuels; electric roasters are used too. It grows near or below the high mountain line, so it is not counted as high mountain tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:high-mountain",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "high-mountain",
-    "label": "High mountain tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "high",
-        "mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "High mountain tea, gao shan cha, is tea from gardens at about 1,000 metres and higher. It is a label for where the tea grew, not a cultivar or a recipe. The best-known areas are Alishan in Chiayi, Lishan in Taichung, Shanlinxi and Yushan, and Dayuling. At altitude the leaf grows slowly and comes out thick and fleshy, and the trade explains its sweetness and low bitterness by that slow growth. The usual high mountain tea is lightly oxidised, rolled into balls and left unroasted or only lightly roasted.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:history",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "history",
-    "label": "How Taiwan oolong grew",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oolong came to Taiwan with settlers from Fujian and was grown for sale in the nineteenth century. In the 1860s the Scottish merchant John Dodd, working with the Taipei merchant Li Chunsheng, sold it abroad as Formosa Oolong, and tea became one of the island’s leading exports, which it stayed under Japanese rule. In the late twentieth century the market turned inward: more Taiwan tea was drunk at home than sold abroad, and high mountain oolong became one of the island’s most prized teas.",
     "sourceIds": [],
     "reviewState": "approved"
   }

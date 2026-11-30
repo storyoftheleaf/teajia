@@ -29,9 +29,9 @@ describe('composeInputs for any kit', () => {
     expect(type).toContain('dark:definition');
     expect(type).not.toContain('dark:making');
     expect(ids(inputs.layers.age)).toEqual(['liu-bao:age-aged']);
-    expect(inputs.fixed.brewing?.text).toBe(claims.find(claim => claim.claimId === 'liu-bao:brewing')!.text);
+    expect(inputs.fixed).not.toHaveProperty('brewing');
     expect(inputs.fixed.notice?.styleName).toBe('aged Liu Bao');
-    expect(inputs.fixed.claimIds).toEqual(['liu-bao:brewing', 'liu-bao:notice-aged']);
+    expect(inputs.fixed.claimIds).toEqual(['liu-bao:notice-aged']);
   });
 
   it('gives an aged raw pu’er the general ageing section and the aged style line', () => {
@@ -113,7 +113,7 @@ describe('composeInputs for any kit', () => {
     expect(ids(inputs.layers.age)).toEqual(['lapsang:ageing']);
     expect(inputs.fixed.notice?.styleName).toBe('aged Lapsang Souchong');
     const zhengshan = composeInputs({ ...lapsang, id: 'zs', product_name: 'Zhengshan Xiaozhong', year: null }, claims, { thisYear: 2026, pages });
-    expect(zhengshan.fixed.claimIds).toContain('lapsang:brewing');
+    expect(zhengshan.fixed.claimIds).toContain('lapsang:common-impressions');
   });
 
   it('gives a Wuyi red tea that is not named Lapsang no Lapsang at all: a place never names a style', () => {
@@ -121,8 +121,7 @@ describe('composeInputs for any kit', () => {
     const inputs = composeInputs(zhuangyuan, claims, { thisYear: 2026, pages });
     const type = ids(inputs.layers.type);
     expect(type.filter(id => id.startsWith('lapsang:'))).toEqual([]);
-    expect(inputs.fixed.claimIds).toEqual(expect.arrayContaining(['red:brewing', 'red:common-impressions']));
-    expect(inputs.fixed.claimIds).not.toContain('lapsang:brewing');
+    expect(inputs.fixed.claimIds).toEqual(['red:common-impressions']);
     expect(inputs.fixed.notice?.text).not.toMatch(/smoke/i);
   });
 
@@ -138,7 +137,7 @@ describe('composeInputs for any kit', () => {
     const mlx = composeInputs({ ...ysx, id: 'mlx', product_name: 'Mi Lan Xiang Dancong' }, claims, { thisYear: 2026, pages });
     expect(ids(mlx.layers.type)).toContain('dancong:mi-lan-xiang');
     expect(ids(mlx.layers.type)).not.toContain('dancong:ya-shi-xiang');
-    expect(mlx.fixed.claimIds).toEqual(expect.arrayContaining(['dancong:brewing', 'dancong:common-impressions']));
+    expect(mlx.fixed.claimIds).toEqual(['dancong:common-impressions']);
   });
 
   it('gives a Fujian white cake the Fujian kit, and a Yunnan white the Yunnan one', () => {
@@ -161,7 +160,7 @@ describe('composeInputs for any kit', () => {
     expect(type[0]).toBe('gaba:definition');
     expect(type).toContain('gaba:making');
     expect(type).toContain('oolong:definition');
-    expect(inputs.fixed.claimIds).toContain('gaba:brewing');
+    expect(inputs.fixed.notice).toBeDefined();
     const plain = ids(composeInputs({ ...gaba, id: 'hm', product_name: 'High Mountain' }, claims, { thisYear: 2026, pages }).layers.type);
     expect(plain).not.toContain('gaba:definition');
   });
@@ -189,7 +188,7 @@ describe('composeInputs for any kit', () => {
     expect(type).not.toContain('anhua-dark:definition');
     expect(ids(inputs.layers.age)).toEqual(['sichuan-dark:ageing']);
     expect(inputs.fixed.notice?.styleName).toBe('aged Sichuan border tea');
-    expect(inputs.fixed.claimIds).toEqual(['dark:brewing-pressed', 'sichuan-dark:brewing', 'sichuan-dark:notice-aged']);
+    expect(inputs.fixed.claimIds).toEqual(['sichuan-dark:notice-aged']);
     const other = composeInputs({ ...kang, id: 'ah', product_name: 'Bai Liang', origin_region: 'Anhua, Hunan' }, claims, { thisYear: 2026, pages });
     expect(ids(other.layers.type)).not.toContain('sichuan-dark:definition');
     const bao = composeInputs({ ...kang, id: 'lb', product_name: 'Liu Bao', origin_region: 'Guangxi' }, claims, { thisYear: 2026, pages });
@@ -202,7 +201,7 @@ describe('composeInputs for any kit', () => {
     expect(ids(anhui.layers.type)).toContain('green:definition');
     expect(ids(anhui.layers.type)).toContain('green:making');
     expect(ids(anhui.layers.place)).toContain('green:anhui');
-    expect(anhui.fixed.claimIds).toContain('green:brewing');
+    expect(anhui.fixed.claimIds).toContain('green:common-impressions');
     expect(anhui.fixed.notice?.styleName).toBe('green tea');
     const taiwan = composeInputs({ ...green, id: 'tg', product_name: 'Taiwan Aged Green', year: 1950, origin_region: null, origin_country: 'Taiwan' }, claims, { thisYear: 2026, pages });
     expect(ids(taiwan.layers.place ?? [])).not.toContain('green:anhui');
@@ -228,7 +227,6 @@ describe('composeInputs for any kit', () => {
     expect(ids(inputs.layers.type)).not.toContain('liu-bao:definition');
     expect(ids(inputs.layers.type)).not.toContain('anhua-dark:definition');
     expect(ids(inputs.layers.type)[0]).toBe('dark:definition');
-    expect(inputs.fixed.brewing?.text).toMatch(new RegExp(claims.find(claim => claim.claimId === 'dark:brewing-pressed')!.text.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   });
 });
 
@@ -293,18 +291,16 @@ describe('composeInputs', () => {
     expect(ids(inputs.layers.type).every(id => !/age-|brewing|notice|common-impressions/.test(id))).toBe(true);
     expect(inputs.layers.age).toBeUndefined();
     expect(inputs.fixed.notice).toBeUndefined();
-    expect(inputs.fixed.brewing?.text).toMatch(/^Break a cake, brick or tuo/);
     expect(inputs.missing[0]).toMatch(/year/);
   });
 
-  it('gives a thin 1990 brick the aged band and brewing, and reads no place from Yunnan alone', () => {
+  it('gives a thin 1990 brick the aged band, and reads no place from Yunnan alone', () => {
     const inputs = composeInputs(brick, claims, { thisYear: 2026, pages });
     expect(inputs.record.ageYears).toBe(36);
     expect(ids(inputs.layers.age)).toEqual(['shou:age-aged']);
-    expect(inputs.fixed.claimIds).toEqual(['shou:brewing-pressed', 'shou:brewing', 'shou:notice-aged']);
+    expect(inputs.fixed.claimIds).toEqual(['shou:notice-aged']);
     expect(inputs.fixed.notice?.styleName).toBe('aged ripe pu’er');
     const loose = composeInputs({ ...brick, form: 'Loose Leaf', year: 2022 }, claims, { thisYear: 2026, pages });
-    expect(loose.fixed.brewing?.text).not.toMatch(/pick/);
     expect(loose.fixed.notice?.styleName).toBe('ripe pu’er');
     expect(inputs.layers.place).toBeUndefined();
     expect(inputs.record.notes).toEqual([brick.terroir]);

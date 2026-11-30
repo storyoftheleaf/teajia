@@ -37,10 +37,6 @@
         "text": "As a [green tea](green:definition), the leaf was heated soon after picking so that it never oxidised. In Japan that heat has usually come from [steam](green:styles) rather than a pan."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use about 3 to 5 grams to 100 ml in a gaiwan or a small glass, with water well below the boil, about 80 to 85°C, because hotter water scalds the tender leaf and draws out bitterness. A rinse is optional; if you give one, keep it to a few seconds. Start with 10 to 15 seconds and add a few seconds each round. It gives fewer infusions than oolong, usually four or five. The youngest bud teas like the cooler end; larger, older leaf can take a little more heat and time. If a cup turns bitter, cool the water or pour sooner."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "green tea",
@@ -64,10 +60,6 @@
     {
       "claimId": "green:styles",
       "rev": 1
-    },
-    {
-      "claimId": "green:brewing",
-      "rev": 2
     },
     {
       "claimId": "green:common-impressions",

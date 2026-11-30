@@ -41,7 +41,7 @@ Check each of these against the tea's record before composing its entry. Anythin
 |---|---|---|---|
 | Type (Sheng Puer, Oolong, Red...) | a style kit with making, ageing, brewing, notice | `tea_type` / `tea_family` page | `style` |
 | Origin, each comma part (Banzhang, Yunnan) | a place page for the most specific part | region row + `tea_area` / `major_region` page | `place` |
-| Grade, mark or picking words in the name (Gong Ting / Palace Grade, Golden Bull, Jia Ji, Pre-Qingming, Tender bud) | a grade or mark page | mark row + `leaf_grade` page (no parent for a word used across types) | `grade` |
+| Grade, mark or picking words in the name (Gong Ting / Palace Grade, Golden Bull, Jia Ji, Pre-Qingming, Tender bud) | a grade or mark page that says, from the research, where a tea it names sits (`class:` a family or type id, `any`, or `own` for a tea of its own such as Ya Bao) | mark row + `leaf_grade` page (no parent for a word used across types) | `grade` |
 | Process words in the name or notes (GABA, tea heads, wet piling, bamboo tube) | a process section in the style kit, or its own page | `tea_type` page or `reference_topic` | `process` |
 | Factory or brand (Xinghai, Hengfengyuan, Menghai) | a producer write-up | producer row + page | `producer` |
 | A known named tea (Y562, San He) | its history | named-tea row + `named_tea` page | `named` |

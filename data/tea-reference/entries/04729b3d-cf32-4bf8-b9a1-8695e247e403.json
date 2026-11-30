@@ -32,10 +32,6 @@
         "text": "A roast this heavy marks the kind of rock tea that is put away for years, because the heavier the roast, the longer the tea is said to stay good. Over thirty-six years the roast has settled fully into the leaf. Kept sealed, dry and cool, it is spared [going green again](yancha:ageing), the damp fault of stored rock tea."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Rock tea wants plenty of leaf and water at a full boil, 95 to 100°C; a light roast can take 90 to 95°C. Use about 5 to 8 grams to 100 ml, filling a third of the gaiwan or more; a white porcelain gaiwan shows the tea honestly, and a clay pot holds the heat. Rinse once, pouring it off within a few seconds. Keep the first three steeps under about 20 seconds, then add 10 seconds or so each round. Good rock tea gives seven infusions or more. If the leaf is broken or the cup bitter, use less leaf and pour sooner. An aged rock tea takes the same full boil, in a clay pot that holds the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Wuyi rock tea",
@@ -66,10 +62,6 @@
     {
       "claimId": "yancha:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "yancha:brewing",
-      "rev": 2
     },
     {
       "claimId": "yancha:notice-aged",

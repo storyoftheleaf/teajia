@@ -33,10 +33,6 @@
         "text": "The leaf is [Tieguanyin](tieguanyin:definition) from Anxi County in southern Fujian, where the tea began and where its name is protected. It was roasted in the traditional way. That is the older of the [Anxi styles](tieguanyin:styles), the one the light green kind displaced from the 1990s. Like other [oolong](oolong:definition), it is partly oxidised. It was [wrapped in cloth and rolled](tieguanyin:making) over several rounds, each round tightening the leaf into a small ball."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use about 7 grams in a 110 to 120 ml gaiwan. Tieguanyin takes water at or near the boil, 95 to 100°C, because the tight balls need the heat to open. Rinse quickly and pour it off to wake the leaf. Start with 10 to 20 seconds and add 5 to 10 seconds each round. A good Tieguanyin still has aroma in its seventh. Drain the gaiwan completely each time, or the leaf keeps stewing and the next cup turns bitter. An aged Tieguanyin takes a full boil, in a clay pot that holds the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Tieguanyin",
@@ -69,10 +65,6 @@
     {
       "claimId": "tieguanyin:making",
       "rev": 1
-    },
-    {
-      "claimId": "tieguanyin:brewing",
-      "rev": 2
     },
     {
       "claimId": "tieguanyin:common-impressions",

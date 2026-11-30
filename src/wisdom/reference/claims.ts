@@ -112,6 +112,10 @@ export interface ListingFacts {
   /** normalizedWords(name).split(' '). Used only to corroborate a recorded place. */
   nameTokens: readonly string[];
   form?: string;
+  /** A name-word page that makes this tea its own kind (Ya Bao): no family kit applies. teaPlacement.ts. */
+  ownClass?: string;
+  /** A name-word page that places the tea under a family its record type is not in: no kit until researched. */
+  classConflict?: string;
 }
 
 export interface ListingPassage {
@@ -163,6 +167,8 @@ export interface DraftReferencePage {
   visibility: 'public' | 'draft';
   nativeName?: string;
   parentId?: string;
+  /** Where a tea this word names sits: a family or type id, `any`, or `own` (under no family). Name-word pages only. */
+  classOf?: string;
   sourceIds: readonly string[];
   sections: readonly { key: string; label: string; sourceIds: readonly string[]; unresolvedSourceIds?: readonly string[] }[];
 }

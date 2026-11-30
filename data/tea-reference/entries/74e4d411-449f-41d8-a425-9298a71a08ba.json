@@ -31,10 +31,6 @@
         "text": "Picked in 2024, the tea is two years old. Rock tea with a medium or full roast is the kind [kept for years](yancha:ageing), and the heavier the roast, the longer it is said to stay good, provided it is kept sealed, dry and cool."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Rock tea wants plenty of leaf and water at a full boil, 95 to 100°C; a light roast can take 90 to 95°C. Use about 5 to 8 grams to 100 ml, filling a third of the gaiwan or more; a white porcelain gaiwan shows the tea honestly, and a clay pot holds the heat. Rinse once, pouring it off within a few seconds. Keep the first three steeps under about 20 seconds, then add 10 seconds or so each round. Good rock tea gives seven infusions or more. If the leaf is broken or the cup bitter, use less leaf and pour sooner. An aged rock tea takes the same full boil, in a clay pot that holds the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Wuyi rock tea",
@@ -69,10 +65,6 @@
     {
       "claimId": "yancha:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "yancha:brewing",
-      "rev": 2
     },
     {
       "claimId": "yancha:common-impressions",

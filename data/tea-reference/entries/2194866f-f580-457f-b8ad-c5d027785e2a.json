@@ -32,10 +32,6 @@
         "text": "The leaf went through [wet piling](shou:wet-piling) before it was pressed: wetted and heaped so that heat, moisture and microbes could work on it, covered to hold in the heat the microbes make, and turned about once a week to let air in. The pile was developed to do in weeks what years of storage once did for raw pu’er, the tea Hong Kong and Guangdong drinkers had grown used to. Yunnan’s factories [took up the method](shou:piling-1973) in 1973, and the years this cake has spent since its making add a second, slower change on top of the pile."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Break a cake, brick or tuo with a pick along its layers, in flakes and small chunks rather than crumbs; dust and broken leaf make the cup muddy and harsh. Ripe pu’er takes water at a full boil: the fermented, tightly packed leaf needs the heat to open, and it is far more forgiving than raw. Use about 6 to 7 grams to 100 ml, in a small clay pot if you have one, because clay holds the heat. Rinse once or twice for 5 to 10 seconds, until the wet leaf smells clean; the rinse wakes the leaf and carries off dust and any pile smell. Keep the first steeps quick, 5 to 10 seconds, or the cup turns thick and murky, then about 20 seconds in the middle and up to a minute at the end. Drain the pot fully each time. A good ripe tea gives ten infusions or more, and an aged one wants the full boil kept up all session, since steady heat brings out its aged aroma."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "ripe pu’er",
@@ -60,14 +56,6 @@
     {
       "claimId": "shou:piling-1973",
       "rev": 1
-    },
-    {
-      "claimId": "shou:brewing-pressed",
-      "rev": 2
-    },
-    {
-      "claimId": "shou:brewing",
-      "rev": 2
     },
     {
       "claimId": "shou:common-impressions",

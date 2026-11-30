@@ -32,10 +32,6 @@
         "text": "At fifty years it sits far past both the ten years some count as [aged raw pu’er](sheng:ageing) and the twenty or more that many wait for. Over that span a well-kept raw cake moves in the cup from pale gold toward amber and then red. Because the change happens [slowly in storage](sheng:aging), affecting leaf and liquor alike, the places this cake was kept belong to its history."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse. Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Sheng Pu’er",
@@ -59,14 +55,6 @@
     {
       "claimId": "sheng:aging",
       "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing-pressed",
-      "rev": 2
-    },
-    {
-      "claimId": "sheng:brewing",
-      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",

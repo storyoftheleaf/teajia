@@ -112,6 +112,19 @@ function placeNeed(product: WisdomNeedsProduct, sources: WisdomNeedsSources): Wi
 }
 
 function styleNeed(product: WisdomNeedsProduct, facts: ReturnType<typeof listingFacts>, sources: WisdomNeedsSources): WisdomNeed {
+  // A tea of its own (Ya Bao) has no family kit: its own page is its style (teaPlacement.ts).
+  const allPages = [...sources.published.pages, ...(sources.drafts?.pages ?? [])];
+  if (facts.ownClass) {
+    const own = allPages.find(page => page.id === facts.ownClass);
+    const notice = [sources.published, sources.drafts].some(layer => layer?.claims.some(claim => claim.pageId === facts.ownClass && claim.sectionKey === 'common-impressions'));
+    return need('style', own?.label ?? facts.ownClass, notice ? 'written' : 'missing', facts.ownClass,
+      notice ? 'A tea of its own: its page speaks for it, no family kit' : 'A tea of its own: its page needs a "What people often notice" section');
+  }
+  if (facts.classConflict) {
+    const page = allPages.find(candidate => candidate.id === facts.classConflict);
+    return need('style', product.type?.trim() || 'Type', 'missing', facts.classConflict,
+      `The name says ${page?.label ?? facts.classConflict}, which does not sit under ${product.type ?? 'its recorded type'}: research which is right`);
+  }
   if (!facts.type) {
     const written = product.type?.trim();
     const hint = written && /pu.?er/i.test(written) ? ': say Sheng or Shou' : ': choose one of its types';
@@ -134,7 +147,7 @@ export function wisdomNeeds(product: WisdomNeedsProduct, sources: WisdomNeedsSou
   if ((NON_TEA_TYPES as readonly string[]).includes(product.type?.trim() ?? '')) return [];
   const names = teaNames(product);
   const origin = [product.origin_region, product.origin_country].filter(Boolean).join(', ');
-  const facts = listingFacts({ id: product.id, type: product.type, form: product.form, originRegion: origin, name: product.product_name });
+  const facts = listingFacts({ id: product.id, type: product.type, form: product.form, originRegion: origin, name: product.product_name, chineseName: product.chinese_name });
   const allPages = [...sources.published.pages, ...(sources.drafts?.pages ?? [])];
   const pageLabel = (id: string) => allPages.find(page => page.id === id)?.label;
   const needs: WisdomNeed[] = [styleNeed(product, facts, sources), placeNeed(product, sources)];

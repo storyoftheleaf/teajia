@@ -4,6 +4,7 @@ import type { ListingFacts } from './claims';
 import { namedTeaIdForLot } from './namedTeaLots';
 import { normalizedWords } from './catalogue';
 import { normalizeTeaForm, normalizeTeaType } from '../vocabulary';
+import { teaPlacement } from './teaPlacement';
 
 /**
  * The only product fields a listing may match on. No product row carries a
@@ -19,6 +20,8 @@ export interface ListingFactsSource {
   originRegion?: string | null;
   /** The product's own name. Corroborates a recorded place, never supplies one. */
   name?: string | null;
+  /** Its Chinese name: read with the name only to place the tea (teaPlacement.ts). */
+  chineseName?: string | null;
   /** Explicit leaf_grade page id. Fixtures and the composer only. */
   grade?: string | null;
 }
@@ -28,9 +31,11 @@ function words(value: string | null | undefined): string[] {
 }
 
 export function listingFacts(product: ListingFactsSource): ListingFacts {
-  const type = normalizeTeaType(product.type) ?? undefined;
   const form = normalizeTeaForm(product.form) ?? undefined;
   const namedTeaId = product.id ? namedTeaIdForLot(product.id) : undefined;
+  // The record's type counts only when the name agrees: Ya Bao on the White shelf is not a white tea.
+  const placement = teaPlacement([product.name, product.chineseName], normalizeTeaType(product.type) ?? undefined, { namedTeaId });
+  const type = placement.type;
   const grade = product.grade?.trim() || undefined;
   const originParts = (product.originRegion ?? '')
     .split(',')
@@ -39,6 +44,8 @@ export function listingFacts(product: ListingFactsSource): ListingFacts {
   return {
     ...(namedTeaId ? { namedTeaId } : {}),
     ...(type ? { type } : {}),
+    ...(placement.ownClass ? { ownClass: placement.ownClass.id } : {}),
+    ...(placement.conflict ? { classConflict: placement.conflict.id } : {}),
     ...(grade ? { grade } : {}),
     originParts,
     nameTokens: words(product.name),
@@ -53,6 +60,7 @@ export function listingFactsFromPublicProduct(product: {
   form?: string | null;
   originRegion?: string | null;
   productName?: string | null;
+  chineseName?: string | null;
 }): ListingFacts {
   return listingFacts({
     id: product.id,
@@ -60,6 +68,7 @@ export function listingFactsFromPublicProduct(product: {
     form: product.form,
     originRegion: product.originRegion,
     name: product.productName,
+    chineseName: product.chineseName,
   });
 }
 
@@ -75,6 +84,7 @@ export function listingFactsFromInventoryItem(item: {
   origin?: string | null;
   variant?: string | null;
   name?: string | null;
+  chineseName?: string | null;
 }): ListingFacts {
   return listingFacts({
     id: item.id,
@@ -82,5 +92,6 @@ export function listingFactsFromInventoryItem(item: {
     form: item.form,
     originRegion: item.origin,
     name: item.variant || item.name,
+    chineseName: item.chineseName,
   });
 }

@@ -27,10 +27,6 @@
         "text": "It belongs to [high mountain tea](taiwan-oolong:high-mountain), gao shan cha, a name for where a tea grew rather than a cultivar or a recipe: gardens at about 1,000 metres and higher. This one is rolled, the usual form of the style, which is most often lightly oxidised and left unroasted or only lightly roasted. It is a [partly oxidised](oolong:definition) tea, and the plants and the craft of making it reached [Taiwan](taiwan-oolong:definition) with settlers from Fujian."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use about 6 grams to 100 ml in a gaiwan or small pot. High mountain oolong and roasted Dong Ding both take water at or near a full boil, 95 to 100°C, because the tight balls need the heat to open. Rinse by filling and pouring off at once. Give the first steep a little longer, about 25 to 45 seconds, so the balls can open, then add 5 to 15 seconds each round, for six to ten infusions. Oriental Beauty is the exception and takes cooler water, around 90°C. Aged oolong takes very hot water, in a pot that holds its heat, clay above all."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Taiwan oolong",
@@ -66,10 +62,6 @@
     {
       "claimId": "taiwan-oolong:definition",
       "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:brewing",
-      "rev": 2
     },
     {
       "claimId": "taiwan-oolong:common-impressions",

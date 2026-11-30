@@ -27,10 +27,6 @@
         "text": "[Oriental Beauty](taiwan-oolong:oriental-beauty) depends on a [small green leafhopper](hsinchu:summer-leafhopper) that feeds on the young shoots in summer. Its bite starts the leaf's change while it is still on the bush, so growers keep insecticide off these gardens. The bud and the next two leaves are picked by hand. The leaf is then [oxidised](oolong:definition) much further than other Taiwan oolong, close to red tea, before it is dried. In Hsinchu it also has an older folk name, [pengfeng cha](hsinchu:oriental-beauty-names), braggart's tea."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use about 6 grams to 100 ml in a gaiwan or small pot. High mountain oolong and roasted Dong Ding both take water at or near a full boil, 95 to 100°C, because the tight balls need the heat to open. Rinse by filling and pouring off at once. Give the first steep a little longer, about 25 to 45 seconds, so the balls can open, then add 5 to 15 seconds each round, for six to ten infusions. Oriental Beauty is the exception and takes cooler water, around 90°C. Aged oolong takes very hot water, in a pot that holds its heat, clay above all."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Taiwan oolong",
@@ -70,10 +66,6 @@
     {
       "claimId": "hsinchu:oriental-beauty-names",
       "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:brewing",
-      "rev": 2
     },
     {
       "claimId": "taiwan-oolong:common-impressions",

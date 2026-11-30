@@ -21,6 +21,8 @@ Approve only when all of these hold:
 2. It follows every rule in his page rules below, and the house voice.
 3. For an edit of live text: the new text is at least as good and as true as the live text.
 4. Type, grade, place and maker are kept apart: nothing about one is said as if it were true of another.
+5. Nothing is stated that the tea's record or a cited source does not give. A tea is never put in a type, style or family (white tea, Dian Hong, rock tea) unless its record or its own name-word page puts it there; a place never names a style, and a family's taste or brewing is never told of a tea that does not belong to it (Adrian, 2026-11-30: Ya Bao is its own tea, not a white tea).
+6. A name-word page (grade, picking word, named tea) says where a tea it names truly sits, from the research: under which family or type, across all types, or as a tea of its own. Hold it for rework if the research does not settle that.
 
 When it fails, choose which of two kinds of hold it is:
 - "rework": the fix is work an agent can do without Adrian: a fact needs research or a research note is missing, a rule is broken, the text is internal notes rather than writing for a reader, an unsupported sentence must be cut. It goes straight back to a research or writing agent with your reason; Adrian never sees it.

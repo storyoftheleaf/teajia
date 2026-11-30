@@ -300,6 +300,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "中茶吉幸Y562",
     "parentId": "shou",
+    "classOf": "shou",
     "sourceIds": [
       "china-tea-catalogue-y562",
       "puer-magazine-export-cartons",
@@ -381,11 +382,12 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Ya Bao",
     "visibility": "public",
     "nativeName": "芽苞",
+    "classOf": "own",
     "sourceIds": [],
     "sections": [
       {
         "key": "definition",
-        "label": "What Ya Bao means",
+        "label": "What Ya Bao is",
         "sourceIds": []
       },
       {
@@ -394,8 +396,23 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "which-plant",
+        "label": "Which plant it comes from",
+        "sourceIds": []
+      },
+      {
+        "key": "caffeine",
+        "label": "Caffeine",
+        "sourceIds": []
+      },
+      {
         "key": "what-it-tells",
-        "label": "What it does and does not tell you",
+        "label": "What the name does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
         "sourceIds": []
       }
     ]
@@ -490,6 +507,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "draft",
     "nativeName": "黄标",
     "parentId": "shou",
+    "classOf": "shou",
     "sourceIds": [],
     "sections": [
       {
@@ -507,6 +525,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "draft",
     "nativeName": "一级",
     "parentId": "anhua-dark",
+    "classOf": "anhua-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -650,11 +669,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
-        "key": "yabao",
-        "label": "Yabao",
-        "sourceIds": []
-      },
-      {
         "key": "history",
         "label": "How Yunnan white began",
         "sourceIds": []
@@ -684,6 +698,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "draft",
     "nativeName": "珍品",
     "parentId": "tieguanyin",
+    "classOf": "tieguanyin",
     "sourceIds": [],
     "sections": [
       {
@@ -753,6 +768,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "中茶牌",
     "parentId": "shou",
+    "classOf": "any",
     "sourceIds": [],
     "sections": [
       {

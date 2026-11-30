@@ -27,10 +27,6 @@
         "text": "As an [oolong](oolong:definition), it is partly oxidised, which puts it between green tea and red tea. The maker [tosses the leaf in rounds](oolong:making) with rests in between. Each round bruises the edges of the leaf, and during the rests the change spreads slowly inward. High heat then stops it at the level the maker wants, and the leaf is rolled and dried. North Fujian, where Wuyi lies, is home to the [strip-rolled family](oolong:families) of oolong, which is usually taken further in oxidation and roast than the other three families."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "oolong",
@@ -66,10 +62,6 @@
     {
       "claimId": "oolong:families",
       "rev": 1
-    },
-    {
-      "claimId": "oolong:brewing",
-      "rev": 2
     },
     {
       "claimId": "oolong:common-impressions",

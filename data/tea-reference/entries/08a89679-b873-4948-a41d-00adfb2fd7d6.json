@@ -27,10 +27,6 @@
         "text": "[Tieguanyin](tieguanyin:definition) is the name of a cultivar and of the [oolong](oolong:definition) made from it, a partly oxidised tea. Once the leaf is shaken, fixed and rolled, it goes through [cloth wrap rolling](tieguanyin:making): it is wrapped, pressed and dried a little, over and over, and each round draws it tighter into the balls it keeps here. This one was then made into a [scented tea](tieguanyin:osmanthus): fresh osmanthus flowers were layered through the finished tea, and the tea was dried once more."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use about 7 grams in a 110 to 120 ml gaiwan. Tieguanyin takes water at or near the boil, 95 to 100°C, because the tight balls need the heat to open. Rinse quickly and pour it off to wake the leaf. Start with 10 to 20 seconds and add 5 to 10 seconds each round. A good Tieguanyin still has aroma in its seventh. Drain the gaiwan completely each time, or the leaf keeps stewing and the next cup turns bitter. An aged Tieguanyin takes a full boil, in a clay pot that holds the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Tieguanyin",
@@ -70,10 +66,6 @@
     {
       "claimId": "tieguanyin:osmanthus",
       "rev": 1
-    },
-    {
-      "claimId": "tieguanyin:brewing",
-      "rev": 2
     },
     {
       "claimId": "tieguanyin:common-impressions",

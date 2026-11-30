@@ -1,0 +1,16 @@
+{
+  "id": "suan-gan-cha",
+  "name": "Suan Gan Cha",
+  "chineseName": "酸柑茶",
+  "altNames": [
+    "Sour Citrus Tea",
+    "Suan Gan Tea",
+    "Sour Orange Tea",
+    "酸柑仔茶"
+  ],
+  "appliesToTypes": [],
+  "description": "Hakka sour citrus tea from Taiwan: a tiger head citrus filled with its own flesh, tea leaf and herbs, steamed, pressed, roasted and sun dried for about half a year.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

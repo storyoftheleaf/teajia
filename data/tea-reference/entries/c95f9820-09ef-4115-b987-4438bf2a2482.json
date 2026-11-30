@@ -32,10 +32,6 @@
         "text": "This leaf was made in the standard way for [Wuyi rock tea](yancha:definition). It was withered and rested, then twisted into long thin strips rather than rolled into balls, and finished with a [charcoal roast](yancha:making). The roast is done in several rounds, with rests of weeks or months between them, not in one pass. It dries the tea so that it keeps, and each stage has to be managed with care."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Rock tea wants plenty of leaf and water at a full boil, 95 to 100°C; a light roast can take 90 to 95°C. Use about 5 to 8 grams to 100 ml, filling a third of the gaiwan or more; a white porcelain gaiwan shows the tea honestly, and a clay pot holds the heat. Rinse once, pouring it off within a few seconds. Keep the first three steeps under about 20 seconds, then add 10 seconds or so each round. Good rock tea gives seven infusions or more. If the leaf is broken or the cup bitter, use less leaf and pour sooner. An aged rock tea takes the same full boil, in a clay pot that holds the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Wuyi rock tea",
@@ -67,10 +63,6 @@
     {
       "claimId": "yancha:making",
       "rev": 1
-    },
-    {
-      "claimId": "yancha:brewing",
-      "rev": 2
     },
     {
       "claimId": "yancha:common-impressions",

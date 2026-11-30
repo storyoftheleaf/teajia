@@ -5,9 +5,13 @@
  * model and writes the drafts.
  *
  * The layer stack, most specific first: lot, maker, grade, place, age, type,
- * then brewing and what people often notice. A layer the tea lacks is left out,
+ * then what people often notice. A layer the tea lacks is left out,
  * never guessed. The name supplies one thing only: the grade and picking words
  * that have a grade page (Palace Grade is Gong Ting, Pre-Qingming), matched by teaMatching.ts.
+ * Where the tea sits is decided by teaPlacement.ts: a family kit speaks only for a tea
+ * its name agrees belongs there. A tea of its own (Ya Bao) takes no family's words; its
+ * own page supplies what people notice. Brewing is never written into an entry
+ * (Adrian, 2026-11-30): it stays on the Wisdom type pages.
  */
 import type { PublicClaim } from '../reference/claims';
 import { appliesTo } from '../reference/listingPassages';
@@ -52,11 +56,10 @@ export interface ComposeInputs {
   /** `named`: the sourced history of this exact tea, when its lot is a confirmed named tea. It leads. */
   layers: Partial<Record<'named' | 'grade' | 'place' | 'age' | 'type', PublicClaim[]>>;
   /**
-   * Brewing and the style line come straight from the kit, worded once in
-   * Wisdom and fitted only to the tea's form and age. The writer never
-   * rewords them.
+   * The style line comes straight from the kit (or a tea's own page), worded once in
+   * Wisdom and fitted only to the tea's age. The writer never rewords it.
    */
-  fixed: { brewing?: ComposedParagraph; notice?: ComposedParagraph & { styleName: string }; claimIds: string[] };
+  fixed: { notice?: ComposedParagraph & { styleName: string }; claimIds: string[] };
   allowNotice: boolean;
   missing: string[];
 }
@@ -64,6 +67,8 @@ export interface ComposeInputs {
 /** Kit sections that are not story: they fill the age, brewing and notice slots. */
 const AGE_KEYS = ['age-young', 'age-settling', 'age-aged'] as const;
 const SLOT_KEYS = new Set<string>([...AGE_KEYS, 'ageing', 'brewing', 'brewing-pressed', 'brewing-simmer', 'common-impressions', 'notice-aged']);
+/** A tea's own page's sections that are not story: brewing never goes in an entry, the notice has its own slot. */
+const OWN_PAGE_SLOTS = new Set<string>(['brewing', 'common-impressions']);
 
 const PLACE_LEADS = new Set(['Taiwan', 'Yunnan', 'Fujian', 'Wuyi', 'Anxi', 'Phoenix', 'Guangdong', 'Anhua', 'Sichuan']);
 const TYPE_WORDS = new Set(['Oolong', 'Green', 'White', 'Yellow', 'Red', 'Dark', 'Herbal']);
@@ -109,7 +114,7 @@ export function composeInputs(
   // Palace Grade is Gong Ting, and Pre-Qingming and Tender-Bud each have their own page.
   const gradeIds = gradeIdsFor(teaNames(product), options.pages);
   const gradeId = gradeIds[0];
-  const facts = listingFacts({ id: product.id, type: product.type, form: product.form, originRegion: origin, name: product.product_name, grade: gradeId });
+  const facts = listingFacts({ id: product.id, type: product.type, form: product.form, originRegion: origin, name: product.product_name, chineseName: product.chinese_name, grade: gradeId });
   const live = claims.filter(usable);
   const kinds = new Map(options.pages.map(page => [page.id, page]));
   const kitPages = kitPagesFor(facts, live, options.pages);
@@ -136,7 +141,8 @@ export function composeInputs(
   const place = live.filter(claim => claim.axis === 'place' && appliesTo(claim.appliesWhen, facts));
   if (place.length) layers.place = place;
   else missing.push('A Wisdom entry for its place, or a more specific origin');
-  const grade = gradeIds.flatMap(id => live.filter(claim => claim.axis === 'grade' && appliesTo(claim.appliesWhen, { ...facts, grade: id })));
+  const grade = gradeIds.flatMap(id => live.filter(claim => claim.axis === 'grade' && appliesTo(claim.appliesWhen, { ...facts, grade: id })))
+    .filter(claim => !(claim.pageId === facts.ownClass && OWN_PAGE_SLOTS.has(claim.sectionKey)));
   if (grade.length) layers.grade = grade;
   if (ageYears !== undefined && mainKit) {
     const band = onType(ageBand(ageYears)) ?? onType('ageing');
@@ -148,24 +154,23 @@ export function composeInputs(
     claim.pageId === page.id && !SLOT_KEYS.has(claim.sectionKey) && claim.axis !== 'sensory_observation'
     && (index === 0 || claim.sectionKey === 'definition')
   )).sort((left, right) => Number(right.sectionKey === 'definition') - Number(left.sectionKey === 'definition')));
+  const ownPage = facts.ownClass ? kinds.get(facts.ownClass) : undefined;
+  const conflictPage = facts.classConflict ? kinds.get(facts.classConflict) : undefined;
   if (type.length) layers.type = type;
-  else missing.push(`A Wisdom kit for ${product.type ?? 'this type'}`);
+  else if (conflictPage) missing.push(`The name says ${conflictPage.label}, which is not ${product.type ?? 'its recorded type'}: research which is right before writing`);
+  else if (!facts.ownClass) missing.push(`A Wisdom kit for ${product.type ?? 'this type'}`);
   const allowNotice = !(options.noNotice ?? []).includes(product.id);
   const fixed: ComposeInputs['fixed'] = { claimIds: [] };
-  const brewing = onType('brewing');
-  const pressed = facts.form !== undefined && !['Loose', 'Bag', 'Rolled'].includes(facts.form);
-  const breaking = pressed ? onType('brewing-pressed') : undefined;
-  if (brewing) {
-    fixed.brewing = { layer: 'brewing', text: [breaking?.text, brewing.text].filter(Boolean).join(' ') };
-    fixed.claimIds.push(...[breaking, brewing].filter((claim): claim is PublicClaim => Boolean(claim)).map(claim => claim.claimId));
-  }
   // A kit with one general ageing section instead of bands (raw pu'er) still has an aged style line for an aged tea.
   const ageKey = layers.age?.[0]?.sectionKey;
   const aged = ageKey === 'age-aged' || (ageKey === 'ageing' && ageYears !== undefined && ageBand(ageYears) === 'age-aged');
   const agedNotice = aged ? onType('notice-aged') : undefined;
-  const noticeClaim = agedNotice ?? onType('common-impressions');
+  // A tea of its own speaks only through its own page: what people notice in Ya Bao, never in white tea.
+  const ownNotice = ownPage ? live.find(claim => claim.pageId === ownPage.id && claim.sectionKey === 'common-impressions') : undefined;
+  if (ownPage && !ownNotice) missing.push(`What people notice in ${ownPage.label}, on its own Wisdom page`);
+  const noticeClaim = ownPage ? ownNotice : agedNotice ?? onType('common-impressions');
   if (allowNotice && noticeClaim) {
-    const name = styleName(kinds.get(noticeClaim.pageId)?.label ?? mainKit?.label ?? '');
+    const name = ownPage && noticeClaim === ownNotice ? ownPage.label : styleName(kinds.get(noticeClaim.pageId)?.label ?? mainKit?.label ?? '');
     fixed.notice = { layer: 'notice', styleName: agedNotice ? `aged ${name}` : name, text: noticeClaim.text };
     fixed.claimIds.push(noticeClaim.claimId);
   }
@@ -211,19 +216,19 @@ export function entryProblems(entry: ComposedEntry, inputs: ComposeInputs): Entr
   const allowed = new Set(Object.values(inputs.layers).flat().map(claim => claim!.claimId));
   const sourceText = [
     ...Object.values(inputs.layers).flat().map(claim => claim!.text),
-    inputs.fixed.brewing?.text ?? '', inputs.fixed.notice?.text ?? '',
+    inputs.fixed.notice?.text ?? '',
     ...inputs.record.notes,
     inputs.record.name, inputs.record.year ?? '', inputs.record.origin ?? '', String(inputs.record.ageYears ?? ''),
   ].join(' ');
   const numbers = new Set(sourceText.match(/\d+/g) ?? []);
   const parts = [
     ...entry.paragraphs.map((paragraph, index) => ({ where: `paragraph ${index + 1}`, text: paragraph.text, story: true })),
-    ...(entry.brewing ? [{ where: 'brewing', text: entry.brewing.text, story: false }] : []),
     ...(entry.notice ? [{ where: 'notice', text: entry.notice.text, story: false }] : []),
   ];
   if (entry.paragraphs.length < 1 || entry.paragraphs.length > 3) problems.push({ where: 'entry', problem: `${entry.paragraphs.length} story paragraphs; write one to three` });
   if (entry.notice && !inputs.allowNotice) problems.push({ where: 'notice', problem: 'this listing carries no taste copy' });
   if (entry.notice && !inputs.fixed.notice) problems.push({ where: 'notice', problem: 'no notice claim was supplied' });
+  if ('brewing' in entry) problems.push({ where: 'brewing', problem: 'entries carry no brewing; it stays on the Wisdom type pages' });
   if (entry.notice && /\b(it|its|this (brick|cake|tea|lot|tuo|leaf))\b/i.test(entry.notice.text)) {
     problems.push({ where: 'notice', problem: 'the notice speaks of this lot ("it", "this"); describe the style instead' });
   }

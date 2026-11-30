@@ -30,6 +30,12 @@ A style's brewing section teaches a small gaiwan or clay pot and many short infu
 
 *Adrian's note:* "Larger pot brewing advice is not welcome... If you're going to give advice, make sure you give good advice."
 
+### 5. Every tea sits where the research puts it, never where its shelf does (Adrian, 2026-11-30)
+
+The hierarchy is family (white, red, pu’er…), then type or style within it (Yunnan white, Sheng), then the tea itself (Ya Bao, Gong Ting, Y562). A tea takes a family's words, its story, what people notice in it, only when it truly belongs to that family. The record's type is a shop shelf someone chose, and a place never names a style. So every page for a word in a tea's name (a grade, a picking word, a named tea) says in its front matter where a tea it names sits, from the research: `class: <family or type id>` when it belongs there, `class: any` for a word used across types (Gushu, Pre-Qingming), `class: own` for a tea of its own under no family (Ya Bao). The build refuses such a page without it. A tea of its own gets its own "What people often notice" section, researched like any other, and no family's. When the name puts a tea in one family and the record in another, nothing is written until the research says which is right. The code is `src/wisdom/reference/teaPlacement.ts`.
+
+*Adrian's note:* "Yabao is not silver needle... That is absolutely not a white tea, in fact, sometimes it may not even be caffeinated or from camellia sinensis. So every tea you have to understand and study and research before we write this."
+
 ## Before and after
 
 The rules above, applied to Menghai County's "Where ripe pu'er began" section.

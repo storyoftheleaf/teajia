@@ -32,10 +32,6 @@
         "text": "It comes from the style’s third decade, twenty-four years after the [wet-pile method](shou:wet-piling) reached production in 1973. At twenty-nine years the cake counts as [aged ripe pu’er](shou:age-aged), where storage shapes it as much as the years do."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Break a cake, brick or tuo with a pick along its layers, in flakes and small chunks rather than crumbs; dust and broken leaf make the cup muddy and harsh. Ripe pu’er takes water at a full boil: the fermented, tightly packed leaf needs the heat to open, and it is far more forgiving than raw. Use about 6 to 7 grams to 100 ml, in a small clay pot if you have one, because clay holds the heat. Rinse once or twice for 5 to 10 seconds, until the wet leaf smells clean; the rinse wakes the leaf and carries off dust and any pile smell. Keep the first steeps quick, 5 to 10 seconds, or the cup turns thick and murky, then about 20 seconds in the middle and up to a minute at the end. Drain the pot fully each time. A good ripe tea gives ten infusions or more, and an aged one wants the full boil kept up all session, since steady heat brings out its aged aroma."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged ripe pu’er",
@@ -59,14 +55,6 @@
     {
       "claimId": "shou:age-aged",
       "rev": 1
-    },
-    {
-      "claimId": "shou:brewing-pressed",
-      "rev": 2
-    },
-    {
-      "claimId": "shou:brewing",
-      "rev": 2
     },
     {
       "claimId": "shou:notice-aged",

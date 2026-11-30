@@ -31,10 +31,6 @@
         "text": "The shop records Guangzhou as one of the places this tea was stored. At thirty-one years it is well past the ten after which the trade counts a Liu Bao as [aged](liu-bao:age-aged), and how it was kept matters as much as how long."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Liu Bao",
@@ -69,10 +65,6 @@
     {
       "claimId": "liu-bao:age-aged",
       "rev": 1
-    },
-    {
-      "claimId": "liu-bao:brewing",
-      "rev": 2
     },
     {
       "claimId": "liu-bao:notice-aged",

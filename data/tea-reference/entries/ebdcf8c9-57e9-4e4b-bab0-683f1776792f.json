@@ -27,10 +27,6 @@
         "text": "Hong cha is Chinese for [red tea](red:definition), the tea English calls black. The Chinese name follows the colour of the brewed cup, while the English one follows the dark dry leaf. It is the fully oxidised tea. The leaf is [withered and rolled](red:making) so its juices and enzymes meet, then left in warm, damp air until it turns from green to reddish brown, and drying with hot air ends the change. The Chinese trade calls that step fermentation."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with water around 90 to 95°C. Delicate bud teas like the cooler end; robust, larger leaf can go toward the boil. It needs no rinse, or only a quick one. Pour from a little height and pour out quickly: the first few steeps want only 5 to 10 seconds, then add 5 to 10 seconds each round, for eight to ten infusions. Left too long it turns bitter and drying, because time pulls more tannin from the leaf, so if a cup is harsh, pour faster before you lower the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "red tea",
@@ -54,10 +50,6 @@
     {
       "claimId": "red:making",
       "rev": 1
-    },
-    {
-      "claimId": "red:brewing",
-      "rev": 2
     },
     {
       "claimId": "red:common-impressions",

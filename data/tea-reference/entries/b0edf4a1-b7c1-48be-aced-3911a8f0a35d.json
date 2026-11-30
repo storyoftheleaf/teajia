@@ -1,73 +1,65 @@
 {
-  "status": "approved",
-  "composedAt": "2026-11-27T04:15:43.159Z",
-  "writer": "claude opus",
-  "checker": "claude opus",
-  "record": {
-    "id": "b0edf4a1-b7c1-48be-aced-3911a8f0a35d",
-    "name": "Aged Sour Citrus Tea",
-    "chineseName": "老酸柑仔茶",
-    "type": "Dark",
-    "form": "Other",
-    "year": 1983,
-    "origin": "Taiwan",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
-  },
-  "entry": {
-    "productId": "b0edf4a1-b7c1-48be-aced-3911a8f0a35d",
-    "paragraphs": [
-      {
-        "layer": "place",
-        "text": "A [dark tea](dark:definition) made in 1983 from leaf grown in [Taiwan](taiwan:on-a-label). The label names only the island, not a mountain or a township, so where on it the leaf grew is not recorded. The island's tea first came across the strait from Fujian, and its trade is built on [oolong](taiwan:known-for)."
-      },
-      {
-        "layer": "age",
-        "text": "Dark tea is leaf that, once heated and rolled, is left to change in warmth and moisture, and it is [made to be kept](dark:ageing). The trade values it more as the years pass, and storage sets the pace: kept cool and dry, the change is slow; kept warmer and more humid, it is faster. At forty-three years, this tea has had more than four decades of that change."
-      }
-    ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions."
-    },
-    "notice": {
-      "layer": "notice",
-      "styleName": "dark tea",
-      "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker."
-    },
-    "missing": [
-      "A voice note from you on this lot",
-      "Photos"
-    ]
-  },
-  "claimUses": [
-    {
-      "claimId": "dark:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan:on-a-label",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan:known-for",
-      "rev": 1
-    },
-    {
-      "claimId": "dark:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "dark:brewing",
-      "rev": 2
-    },
-    {
-      "claimId": "dark:common-impressions",
-      "rev": 1
-    }
+ "status": "approved",
+ "composedAt": "2026-11-30T01:24:12.299Z",
+ "writer": "claude opus (thread: tea hierarchy)",
+ "checker": "entryProblems + Adrian's request 2026-11-30",
+ "record": {
+  "id": "b0edf4a1-b7c1-48be-aced-3911a8f0a35d",
+  "name": "Aged Sour Citrus Tea",
+  "chineseName": "老酸柑仔茶",
+  "type": "Dark",
+  "form": "Other",
+  "year": 1983,
+  "origin": "Taiwan",
+  "stockGrams": null,
+  "pricePerGramUsd": null,
+  "tags": []
+ },
+ "entry": {
+  "productId": "b0edf4a1-b7c1-48be-aced-3911a8f0a35d",
+  "paragraphs": [
+   {
+    "layer": "grade",
+    "text": "This is [suan gan cha](suan-gan-cha:definition), the Hakka sour citrus tea of Taiwan, and it was made in 1983. It is a tea of its own rather than a dark tea: it is made inside a whole tiger head citrus, a citrus far too sour to eat. The flesh is [scooped out, mixed with tea leaf and herbs](suan-gan-cha:how-made) and packed back into the skin, and the whole citrus is then steamed, pressed, roasted and dried in the sun again and again for about half a year, until it is as hard as a stone."
+   },
+   {
+    "layer": "place",
+    "text": "It comes from [Taiwan](taiwan:on-a-label), and the label names only the island, so where it was made is not recorded. Sour citrus tea belongs to the Hakka hill country of Hsinchu and Miaoli. The name does not say [which tea went into it](suan-gan-cha:what-it-tells), since makers use different teas."
+   }
   ],
-  "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:11.898Z"
+  "notice": {
+   "layer": "notice",
+   "styleName": "Suan Gan Cha",
+   "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together."
+  },
+  "missing": [
+   "A voice note from you on this lot",
+   "Photos"
+  ]
+ },
+ "claimUses": [
+  {
+   "claimId": "suan-gan-cha:definition",
+   "rev": 1
+  },
+  {
+   "claimId": "suan-gan-cha:how-made",
+   "rev": 1
+  },
+  {
+   "claimId": "taiwan:on-a-label",
+   "rev": 1
+  },
+  {
+   "claimId": "suan-gan-cha:what-it-tells",
+   "rev": 1
+  },
+  {
+   "claimId": "suan-gan-cha:common-impressions",
+   "rev": 2
+  }
+ ],
+ "problems": [],
+ "unsupported": [],
+ "approvedAt": "2026-11-30T01:24:12.300Z"
 }

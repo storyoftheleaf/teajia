@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Gong Jin
 native_name: 贡金
 parent: shou
+class: shou
 visibility: draft
 ---
 

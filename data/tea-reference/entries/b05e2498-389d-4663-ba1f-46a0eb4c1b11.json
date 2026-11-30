@@ -33,10 +33,6 @@
         "text": "[Gushu](gushu:definition) means old tree. It tells you the leaf came from full-grown trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) planted in rows for yield, and it says nothing about [how the red tea was made](gushu:on-ripe-and-red). No record can prove a tree's age: villagers tell it or the trunk suggests it, so the figure on a label is [the seller's word](gushu:selling-word). Old trees give little leaf, which is much of [why the trade values it](gushu:why-valued), and leaf kept from a single tree is scarcer still."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with water around 90 to 95°C. Delicate bud teas like the cooler end; robust, larger leaf can go toward the boil. It needs no rinse, or only a quick one. Pour from a little height and pour out quickly: the first few steeps want only 5 to 10 seconds, then add 5 to 10 seconds each round, for eight to ten infusions. Left too long it turns bitter and drying, because time pulls more tannin from the leaf, so if a cup is harsh, pour faster before you lower the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "red tea",
@@ -69,10 +65,6 @@
     {
       "claimId": "gushu:on-ripe-and-red",
       "rev": 3
-    },
-    {
-      "claimId": "red:brewing",
-      "rev": 2
     },
     {
       "claimId": "red:common-impressions",

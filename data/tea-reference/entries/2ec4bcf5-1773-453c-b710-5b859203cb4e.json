@@ -30,10 +30,6 @@
         "text": "Liu Bao is the [dark tea](dark:definition) of Cangwu County, near Wuzhou, named for the town of Liubao where it began. As with every post-fermented tea, the leaf is piled after it is made, so warmth, moisture and microbes slowly turn it darker before it is packed and left to age. It was made for a market far from home: Chinese miners and labourers in the [tin mines of Malaya](liu-bao:nanyang-trade) drank it, and it travelled by boat down the river to Wuzhou, on to Guangzhou, and out by sea."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Liu Bao",
@@ -60,10 +56,6 @@
     },
     {
       "claimId": "liu-bao:nanyang-trade",
-      "rev": 2
-    },
-    {
-      "claimId": "liu-bao:brewing",
       "rev": 2
     },
     {

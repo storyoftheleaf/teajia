@@ -27,10 +27,6 @@
         "text": "It has been kept for forty-three years. Only oolong that was well made and well roasted is set aside to age, because a light, green oolong fades if it is kept too long, and damp is the danger for oolong that was not dried and roasted enough. Through years of [storage](oolong:ageing), good oolong is roasted again at low heat from time to time to drive off the moisture it has taken in, and as the decades pass its liquor deepens towards red-brown."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged oolong",
@@ -54,10 +50,6 @@
     {
       "claimId": "oolong:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "oolong:brewing",
-      "rev": 2
     },
     {
       "claimId": "oolong:notice-aged",

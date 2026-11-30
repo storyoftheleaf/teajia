@@ -32,14 +32,10 @@
         "text": "It follows the white tea way: the leaf is [withered and then dried](yunnan-white:making), never heated to stop its change and never rolled. In Yunnan the wither is done indoors or in shade, out of the midday sun, and the leaf dries by air, without the final low bake that Fujian white tea usually gets. As a style it is [recent in the market](yunnan-white:history). Its trade has grown only in recent years, though local practice may be older."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Yunnan white",
-      "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note. Yabao is sweet and silky, often with pine or herbal notes."
+      "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
@@ -66,12 +62,8 @@
       "rev": 1
     },
     {
-      "claimId": "yunnan-white:brewing",
-      "rev": 2
-    },
-    {
       "claimId": "yunnan-white:common-impressions",
-      "rev": 1
+      "rev": 2
     }
   ],
   "problems": [],

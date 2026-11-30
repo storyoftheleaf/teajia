@@ -32,10 +32,6 @@
         "text": "Before pressing, the sun-dried leaf went through [wet piling](shou:wet-piling). It was wetted and heaped so that heat, moisture and microbes could work on it. The microbes make the heat themselves, so the pile is covered to hold it in. It is turned about once a week to spread the heat and let in air, and kept below about 65°C, because above that the leaf starts to char. After one to two months the leaf is dried."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Break a cake, brick or tuo with a pick along its layers, in flakes and small chunks rather than crumbs; dust and broken leaf make the cup muddy and harsh. Ripe pu’er takes water at a full boil: the fermented, tightly packed leaf needs the heat to open, and it is far more forgiving than raw. Use about 6 to 7 grams to 100 ml, in a small clay pot if you have one, because clay holds the heat. Rinse once or twice for 5 to 10 seconds, until the wet leaf smells clean; the rinse wakes the leaf and carries off dust and any pile smell. Keep the first steeps quick, 5 to 10 seconds, or the cup turns thick and murky, then about 20 seconds in the middle and up to a minute at the end. Drain the pot fully each time. A good ripe tea gives ten infusions or more, and an aged one wants the full boil kept up all session, since steady heat brings out its aged aroma."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "ripe pu’er",
@@ -55,14 +51,6 @@
     },
     {
       "claimId": "shou:wet-piling",
-      "rev": 2
-    },
-    {
-      "claimId": "shou:brewing-pressed",
-      "rev": 2
-    },
-    {
-      "claimId": "shou:brewing",
       "rev": 2
     },
     {

@@ -86,6 +86,7 @@ these — not the raw sections and not the internal notes.
 ## NON-NEGOTIABLE: no fabrication (false advertising) — apply to every tea (2026-08-29)
 
 - **NEVER write a processing, pressing, cake-form, harvest-year, or production detail that is not verified.** A tea page is customer-facing: an invented "stone-pressed", "357g cake", or vintage is FALSE ADVERTISING. If a fact isn't confirmed, OMIT it entirely — never guess.
+- **Never state what the record or a source does not give, and never put a tea in a type, style or family its record and its own Wisdom pages do not put it in** (Adrian, 2026-11-30: Ya Bao was written up as white tea and given Silver Needle's taste). A family's taste or brewing is never told of a tea that does not belong to it. See rule 5 in [WISDOM_PAGE_STYLE.md](WISDOM_PAGE_STYLE.md).
 - Use ONLY the verified facts for that tea. When in doubt about processing/pressing, state only what is known (e.g. "wo dui fermented" if verified; do NOT add "stone-pressed").
 - **NO em-dashes (—) anywhere, ever, on any writing.** Do not use them. Avoid hyphens where an alternative reads cleaner.
 - **Minimize word repetition.** Repeating a place name (e.g. "Yiwu") 3+ times across sections is sloppy. Use it once per section, then "the area", "this micro-origin", "the region".

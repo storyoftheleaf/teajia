@@ -12,6 +12,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "draft",
     "nativeName": "\"\"",
     "parentId": "shou",
+    "classOf": "shou",
     "sourceIds": [],
     "sections": [
       {
@@ -335,6 +336,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "draft",
     "nativeName": "蓝印绿标",
     "parentId": "sheng",
+    "classOf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -913,6 +915,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "draft",
     "nativeName": "金牛",
     "parentId": "shou",
+    "classOf": "shou",
     "sourceIds": [],
     "sections": [
       {
@@ -935,6 +938,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "draft",
     "nativeName": "贡金",
     "parentId": "shou",
+    "classOf": "shou",
     "sourceIds": [],
     "sections": [
       {
