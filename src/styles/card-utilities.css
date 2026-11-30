@@ -3603,10 +3603,10 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .commerce-dock {
   position: fixed;
-  /* The navigation's own insets: 10px from 375px up, 6px below. */
-  left: 0.625rem;
-  right: 0.625rem;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px + 52px);
+  /* Edge to edge, resting on the anchored navigation's 52px row. */
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 52px);
   /* The same material as the navigation it sits on, to the value: same
      translucent ground, same blur, same keyline. It used to be an opaque slab
      in a different brown, which is why the two read as two objects stacked
@@ -3636,12 +3636,7 @@ input[type="number"]::-webkit-outer-spin-button {
   box-shadow: none;
   padding: 0;
 }
-/* The navigation it docks onto pulls its insets in to 6px below 375px so the
-   words keep their air on the smallest phones; the dock follows, or the two
-   halves of the assembly stop lining up. */
-@media (max-width: 374px) {
-  .commerce-dock { left: 0.375rem; right: 0.375rem; }
-}
+
 
 /* The strip itself: 58px, its own darker wash over the assembly's ground. */
 .alcove-dock-strip {
@@ -3950,10 +3945,19 @@ body:has(.commerce-dock) .cart-toast {
    and the bar and the nav stay components that know nothing of each other. */
 /* The navigation's own shadow. It lived in an inline style, which no rule can
    override, so the docked case below could never take effect. */
+/* Anchored to the floor of the phone (Adrian, 2026-11-30). The base is
+   square because the iPhone's own rounded screen corners round it; the top
+   corners are rounded to answer them, so the bar reads as a sheet of the
+   screen rather than a pill floating over the page. The shadow falls upward
+   now, because there is no page beneath it to cast onto. */
 .bottom-nav-bar {
+  /* The words keep their 52px row; the safe area below it is the bar's own
+     ground, so nothing of the page shows beneath it. */
+  height: calc(52px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-radius: 24px 24px 0 0;
   box-shadow:
-    0 10px 32px rgb(0 0 0 / 0.45),
-    0 2px 8px rgb(0 0 0 / 0.25),
+    0 -8px 24px rgb(0 0 0 / 0.35),
     inset 0 1px 0 rgb(var(--tea-gold-rgb) / 0.06);
 }
 
@@ -3964,12 +3968,7 @@ body:has(.commerce-dock) .cart-toast {
    spread pulls the shadow box in before it blurs and the downward offset
    carries the rest below the bar, so nothing reaches over the top edge. */
 body:has(.commerce-dock) .bottom-nav-bar {
-  box-shadow: 0 14px 26px -10px rgb(0 0 0 / 0.5);
-}
-
-/* The supplier sheet supplies its own surface behind the floating navigation. */
-body:has([data-supplier-order-sheet]) [data-bottom-nav-fade] {
-  visibility: hidden;
+  box-shadow: none;
 }
 
 body:has([data-supplier-order-sheet]) .bottom-nav-bar {
@@ -3977,17 +3976,10 @@ body:has([data-supplier-order-sheet]) .bottom-nav-bar {
 }
 
 body:has(.commerce-dock) [data-testid='bottom-tab-bar'] {
-  /* The bottom stays exactly the pill it always was. 9999px only reads as a
-     pill because all four corners compete for the same 52px and the browser
-     scales them together; ask for it on two corners alone and the bottom
-     radius grows to the full height, bowing the corners out and cropping
-     what sits in them. 26px is what the pill resolves to, stated. */
-  border-radius: 0 0 26px 26px;
-}
-@media (min-width: 1024px) {
-  body:has(.commerce-dock) [data-testid='bottom-tab-bar'] {
-    border-radius: 9999px;
-  }
+  /* The order bar above takes the assembly's rounded top, so the navigation
+     closes square underneath it, with no keyline between the two halves. */
+  border-radius: 0;
+  border-top: 0;
 }
 
 /* bottom: offset, positions fixed elements clear above the bar */
@@ -5692,7 +5684,7 @@ body.cart-panel-open .commerce-dock {
 .tasting-capsule button:focus-visible { outline:2px solid var(--tea-gold);outline-offset:2px; }
 .tasting-mobile-note>button { min-width:var(--tap-min);min-height:var(--tap-min);padding:0 6px!important;letter-spacing:0!important;color:var(--tea-text-sec)!important; }
 @media(min-width:375px){.tasting-capsule{margin-inline:var(--space-4);}}
-@keyframes tasting-capsule-open { from{transform:scale(1.077);clip-path:inset(0 calc(50% - 26px) round 26px)}to{transform:scale(1);clip-path:inset(0 0 round 26px)} }
+@keyframes tasting-capsule-open { from{transform:scale(1.077);clip-path:inset(0 calc(50% - 26px) calc(100% - 52px) round 26px)}to{transform:scale(1);clip-path:inset(0 0 0 0 round 24px 24px 0 0)} }
 @keyframes tasting-capsule-words { from{opacity:0}to{opacity:1} }
 /* Storage character: a sculpted rail with a native accessible range. */
 .tasting-storage-rail { position: relative; display: flex; align-items: center; height: 54px; padding: 0 12px; border: 1px solid var(--tea-border); border-radius: 28px; background: linear-gradient(100deg, var(--tea-surface), var(--tea-elevated), var(--tea-surface)); }
