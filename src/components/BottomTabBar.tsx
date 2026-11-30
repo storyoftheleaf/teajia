@@ -236,12 +236,12 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
         data-testid="bottom-tab-bar"
         data-bar-words={barOpen ? 'launch-4' : undefined}
         onContextMenu={(e) => e.preventDefault()}
-        className={`bottom-nav-bar ${returningFromTasting ? 'tasting-site-reopen' : ''} fixed z-nav flex transition-transform duration-200 select-none overflow-hidden inset-x-0 bottom-0 animate-[slideUp_0.4s_ease-out] lg:hidden ${
+        className={`bottom-nav-bar ${returningFromTasting ? 'tasting-site-reopen' : ''} fixed z-nav flex rounded-full transition-transform duration-200 select-none overflow-hidden left-1.5 right-1.5 min-[375px]:left-2.5 min-[375px]:right-2.5 animate-[slideUp_0.4s_ease-out] lg:hidden ${
           isOnAdmin ? 'lg:hidden' : ''
-        } ${shouldHide ? 'translate-y-full' : 'translate-y-0'}`}
+        } ${shouldHide ? 'translate-y-[calc(100%+24px)]' : 'translate-y-0'}`}
         style={{
-          /* Height and the home-indicator floor live with .bottom-nav-bar in
-             card-utilities.css. */
+          bottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)',
+          height: '52px',
           background: 'rgb(var(--tea-bg-rgb) / 0.92)',
           backdropFilter: 'blur(20px) saturate(180%)',
           WebkitBackdropFilter: 'blur(20px) saturate(180%)',
@@ -252,14 +252,13 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
              invalid: `border-style` stayed `none` and the capsule never
              actually drew the edge described here. */
           border: '1px solid var(--tea-keyline)',
-          borderBottom: 0,
           WebkitTapHighlightColor: 'transparent',
           WebkitTouchCallout: 'none',
           WebkitUserSelect: 'none',
           userSelect: 'none',
         }}
       >
-        <div className="flex w-full px-2 h-full">
+        <div className="flex w-full px-0 h-full">
 
           {/* Far left: the site's door. The bar has seven slots and the site
               has more than seven places, so this end opens the site panel
