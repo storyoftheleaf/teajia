@@ -6283,7 +6283,7 @@ body.cart-panel-open .commerce-dock {
 .tea-page-later::before, .tea-page-later::after { content:""; flex:1; height:var(--border-w); background:var(--tea-text-dim); opacity:.5; }
 .tea-page-tools { display:flex; flex-wrap:wrap; gap:var(--space-2); padding:var(--space-3) var(--space-4); }
 .tea-page-end { padding:var(--space-4) var(--space-4) var(--space-12); text-align:center; font-size:var(--fs-ui-12); color:var(--tea-text-dim); }
-.stock-room-entry { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:var(--space-2); width:100%; padding:calc(var(--space-1) * 1.5) var(--space-3); border-radius:var(--radius-md); text-align:left; }
+.stock-room-entry { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; align-content:center; column-gap:var(--space-2); width:100%; min-height:var(--tap-min); padding:calc(var(--space-1) * 1.5) var(--space-3); border-radius:var(--radius-md); text-align:left; }
 /* Desktop: one slim row of inline "Label value" filters sized to their
    content, instead of four 225px columns with stacked labels (UI audit #5). */
 @media(min-width:768px) {
@@ -7843,9 +7843,9 @@ body.cart-panel-open .commerce-dock {
 /* Each group is one short line pair (Adrian, 2026-11-29: "two lines max"): the
    name up to two lines on the left, the tea count with the low count under it
    small on the right, so no entry grows past 44px. */
-.stock-phone-strip>button:not(.stock-phone-rail-toggle) { display:block; width:100%; padding:calc(var(--space-1) * 1.5) var(--space-1) calc(var(--space-1) * 1.5) var(--space-2); border-bottom:1px solid var(--tea-border); text-align:left; }
+.stock-phone-strip>button:not(.stock-phone-rail-toggle) { display:flex; flex-direction:column; justify-content:center; width:100%; min-height:var(--tap-min); padding:calc(var(--space-1) * 1.5) var(--space-1) calc(var(--space-1) * 1.5) var(--space-2); border-bottom:var(--border-w) solid var(--tea-border); text-align:left; }
 /* The group you are on: a thin gold line down its left, no fill (Adrian's 1, 2026-11-29). */
-.stock-phone-strip>button[aria-pressed="true"] { box-shadow:inset 2px 0 0 var(--tea-gold-lt); }
+.stock-phone-strip>button[aria-pressed="true"] { box-shadow:inset calc(var(--border-w) * 2) 0 0 var(--tea-gold-lt); }
 .stock-phone-strip>button:not(.stock-phone-rail-toggle)>span:first-child { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--tea-text-sec); font-size:var(--fs-ui-12); line-height:1.25; }
 .stock-phone-strip>button[aria-pressed="true"]>span:first-child { color:var(--tea-text); }
 /* How many teas, very small and plain under the name. */
@@ -7855,7 +7855,7 @@ body.cart-panel-open .commerce-dock {
 .stock-phone-rail-toggle { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:var(--space-1); width:100%; min-height:var(--tap-min); padding:0 var(--space-1); background:var(--tea-bg); color:var(--tea-text-sec); font-size:var(--fs-ui-12); }
 /* Folded: a flat strip the whole height of the list, with a small tab that
    stands out from it at the top. The whole strip is the button. */
-.stock-phone-rail-strip { position:sticky; top:0; z-index:21; flex-shrink:0; align-self:flex-start; display:flex; flex-direction:column; align-items:center; gap:var(--space-2); width:var(--space-6); height:var(--stock-strip-h, 70dvh); padding-top:var(--space-3); background:var(--tea-elevated); border-right:1px solid var(--tea-border); color:var(--tea-gold-lt); }
+.stock-phone-rail-strip { position:sticky; top:0; z-index:21; flex-shrink:0; align-self:flex-start; display:flex; flex-direction:column; align-items:center; gap:var(--space-2); width:var(--space-6); height:var(--stock-strip-h, 70dvh); padding-top:var(--space-3); background:var(--tea-elevated); border-right:var(--border-w) solid var(--tea-border); color:var(--tea-gold-lt); }
 .stock-phone-rail-word { writing-mode:vertical-rl; transform:rotate(180deg); color:var(--tea-text-sec); font-size:var(--fs-ui-11); letter-spacing:.06em; }
 .stock-phone-folded .stock-phone-room { border-top-left-radius:0; }
 .stock-phone-folded .stock-phone-room [role="row"] { border-top-left-radius:0; }
@@ -7912,7 +7912,7 @@ body.cart-panel-open .commerce-dock {
   .stock-room-flag[aria-pressed="true"] { padding:0 var(--space-1); background:var(--tea-elevated); color:var(--tea-text); }
   /* Count mode: the tea being counted is raised a tone, and the way in sits under the switch. */
   .stock-rooms tr[data-counting]>td { background:var(--tea-elevated) !important; }
-  .stock-room-count { display:block; width:100%; padding:var(--space-2) var(--space-3); border-radius:var(--radius-md); text-align:left; }
+  .stock-room-count { display:flex; align-items:center; width:100%; min-height:var(--tap-min); padding:var(--space-2) var(--space-3); border-radius:var(--radius-md); text-align:left; }
   .stock-room-count:hover { background:var(--tea-surface); }
   /* Right-click a group's name or a tea's line: a short menu, where the pointer is. */
   .stock-room-menu { position:fixed; left:var(--menu-x); top:var(--menu-y); display:grid; min-width:11rem; padding:var(--space-1); border-radius:var(--radius-lg); background:var(--tea-elevated); box-shadow:var(--shadow-lg); }
@@ -8012,7 +8012,7 @@ body.cart-panel-open .commerce-dock {
 .supplier-line-meta { flex: none; color: var(--tea-text-sec); font-size: var(--fs-ui-12); white-space: nowrap; }
 .supplier-line-plain .supplier-line-name { flex:0 1 auto; }
 .supplier-line-code-link { display:inline-flex; align-items:center; justify-content:center; flex:none; }
-.supplier-line-code { display:inline-flex; align-items:center; flex:none; padding:0 var(--space-2); border:1px solid var(--tea-border); border-radius:var(--radius-3xl); color:var(--tea-gold-lt); font-size:var(--fs-ui-11); line-height:1.6; }
+.supplier-line-code { display:inline-flex; align-items:center; flex:none; padding:0 var(--space-2); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-3xl); color:var(--tea-gold-lt); font-size:var(--fs-ui-11); line-height:1.6; font-variant-numeric:tabular-nums; }
 .tea-summary-title { font-size: var(--fs-ui-22); line-height: var(--lh-card-title); }
 .tea-summary-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-2); row-gap: 0; min-width: 0; }
 .tea-summary-meta > * + *::before { content: '·'; margin-right: var(--space-2); color: var(--tea-text-sec); }
@@ -8042,4 +8042,4 @@ body.cart-panel-open .commerce-dock {
 
 /* Hold a supplier on the phone rail and drag it (Adrian, 2026-11-29). */
 .stock-phone-strip>[data-reorder-key] { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; transition:transform var(--dur-micro) var(--ease-default); }
-.stock-phone-strip>[data-dragging="true"] { transition:none; background:var(--tea-elevated); box-shadow:inset 2px 0 0 var(--tea-gold), var(--shadow-lg); }
+.stock-phone-strip>[data-dragging="true"] { transition:none; background:var(--tea-elevated); box-shadow:inset calc(var(--border-w) * 2) 0 0 var(--tea-gold), var(--shadow-lg); }
