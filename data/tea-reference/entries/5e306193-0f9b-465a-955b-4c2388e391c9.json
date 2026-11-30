@@ -1,6 +1,6 @@
 {
-  "status": "draft",
-  "composedAt": "2026-11-29T14:39:14.598Z",
+  "status": "approved",
+  "composedAt": "2026-11-30T01:17:45.558Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -26,11 +26,15 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "The 古树 in this tea's Chinese name is [gushu](gushu:definition), which means old tree. It tells you the leaf was picked from old tea trees rather than from [plantation bushes](gushu:age-and-plantation), the low, clipped rows planted on terraces from about the 1970s for yield and easy picking. The line most often drawn is a hundred years, and some drinkers hold out for three hundred, so nobody has settled exactly where old begins. A tree's age is usually told by the villagers or guessed from its trunk, which makes the word [the seller's description](gushu:selling-word) rather than a proven fact. It still matters, because old trees give very little leaf, and [that scarcity](gushu:why-valued) is a large part of why the trade values it."
+        "text": "This is [gushu](gushu:definition), old-tree leaf from Yunnan. That means it was picked from tea trees left to grow to their full height, not from the [plantation bushes](gushu:age-and-plantation) that are clipped low and planted in rows for easy picking. The Chinese name goes further and calls the trees a thousand years old. Nobody can easily prove how old a tree is: the villagers usually tell you, or someone judges it from the trunk. So that figure is the [seller’s description](gushu:selling-word). Old trees give very little leaf, so there is far less of this tea than of plantation tea, and that scarcity is a large part of [why the trade values it](gushu:why-valued)."
       },
       {
         "layer": "type",
-        "text": "This leaf grew in Yunnan and was made into [red tea](red:definition), which is what English calls black tea. The Chinese name comes from the colour of the brewed cup, while the English one comes from the dark dry leaf. Red tea is fully oxidised: once the leaf's cells are broken, its own enzymes keep working until it turns from green to reddish brown, and the Chinese trade calls that step fermentation."
+        "text": "The name also calls the tea [wild](red:wild), and sellers use that word loosely. Truly wild tea comes from trees that grew up on their own in the forest and were never planted, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years. The label on its own does not tell you which of the two you have."
+      },
+      {
+        "layer": "type",
+        "text": "[Shai Hong](shai-hong:definition) means sun-dried red. The leaf is withered, rolled and oxidised like any [red tea](red:definition), which is what English calls black tea. The difference is the last step. Dian Hong is [baked dry at high heat](shai-hong:making), but this leaf was spread out and dried in the sun. It never goes through that high heat, and that is what sets it apart from oven-dried Yunnan red."
       }
     ],
     "brewing": {
@@ -67,7 +71,19 @@
       "rev": 1
     },
     {
+      "claimId": "red:wild",
+      "rev": 1
+    },
+    {
+      "claimId": "shai-hong:definition",
+      "rev": 1
+    },
+    {
       "claimId": "red:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shai-hong:making",
       "rev": 1
     },
     {
@@ -80,5 +96,6 @@
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-11-30T01:23:28.684Z"
 }

@@ -2220,6 +2220,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "wild",
+          "label": "What wild means on a tea",
+          "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+          "sourceIds": []
+        },
+        {
           "key": "ageing",
           "label": "Keeping red tea",
           "text": "Red tea has no tradition of ageing. It is a tea to drink fresh: sealed, it keeps its quality for about a year and a half to three years, and after that it turns flatter.",
@@ -2291,6 +2297,35 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "cns-wuzhou-aging-warehouse"
           ]
+        }
+      ]
+    },
+    {
+      "id": "shai-hong",
+      "slug": "shai-hong",
+      "kind": "tea_type",
+      "label": "Shai Hong (sun-dried red)",
+      "nativeName": "晒红",
+      "parentId": "red",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Shai Hong is",
+          "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
+          "sourceIds": []
+        },
+        {
+          "key": "making",
+          "label": "How Shai Hong is made",
+          "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
+          "sourceIds": []
+        },
+        {
+          "key": "ageing",
+          "label": "Keeping Shai Hong",
+          "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
+          "sourceIds": []
         }
       ]
     },
@@ -3218,6 +3253,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "shui-xian",
           "label": "Shui Xian",
           "text": "Shui Xian is the most widely grown and drunk Wuyi cultivar and usually the least expensive of the main teas. It came to Wuyi in the Qing dynasty from elsewhere in northern Fujian, and Wuyi Shui Xian is traditionally roasted a shade darker than most rock tea. Lao cong, old-bush Shui Xian, comes from older bushes, costs more and is said to carry a woody, mossy character of its own, and Shui Xian, old bush above all, is the Wuyi tea most often said to age well.",
+          "sourceIds": []
+        },
+        {
+          "key": "zhuangyuan-hong",
+          "label": "Zhuangyuan Hong",
+          "text": "Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.",
           "sourceIds": []
         },
         {
