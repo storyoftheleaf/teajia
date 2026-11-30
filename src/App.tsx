@@ -1495,22 +1495,6 @@ const AppContent = () => {
       </div>
 
 
-      {/* Soft fade behind the floating bottom tab bar, masks page content
-          peeking through the pill's side margins and bottom gap so the bar
-          reads cleanly without distracting text behind it. */}
-      {!isFocusedShareRoute && !isCartOpen && (
-        <div
-          aria-hidden="true"
-          data-bottom-nav-fade
-          className="lg:hidden fixed inset-x-0 bottom-0 pointer-events-none"
-          style={{
-            height: 'calc(env(safe-area-inset-bottom, 0px) + 96px)',
-            background: 'linear-gradient(to top, var(--tea-bg) 0%, var(--tea-bg) 55%, transparent 100%)',
-            /* z-panel-modal */ zIndex: 70,
-          }}
-        />
-      )}
-
       {/* Bottom Tab Bar for Mobile, kept visible on the Read section too, so the
           reader can always navigate. The Read long-reads stay full-bleed (the
           px-0 layout still keys off isImmersiveRead); their bottom-right accent
