@@ -49,13 +49,16 @@ export function waitingFact(group: WaitingGroupId, entry: TeaCompassEntry, conte
 /** The guide line a tea's Library card wears in Waiting: the step it waits
  *  for as one fact, and the step's one action. Tasted teas are answered with
  *  the card's own Reject and Want pair, so the guide lights it and adds no word. */
-export function waitingGuide({ entry, shown, now, context, handlers }: {
+export function waitingGuide({ entry, shown, now, context, handlers, sentence }: {
   entry: TeaCompassEntry;
   shown: WaitingGroupId;
   now: WaitingGroupId | null;
   context: WaitingRowContext;
   handlers: WaitingRowHandlers;
+  /** Optional: say it as one plain sentence of what happened and what to do (card 4). */
+  sentence?: boolean;
 }): TeaCardGuideStep {
+  if (sentence) return waitingSentence(entry, now, context, handlers);
   // Under its own heading the line says who it is from and the one fact the
   // heading does not; once a tap has moved the tea on, it names the new step.
   const moved = now !== shown;
@@ -73,6 +76,43 @@ export function waitingGuide({ entry, shown, now, context, handlers }: {
     case 'writeup': return { fact: who(), word: 'Write it up', href: context.stockProductId ? `/admin/products/${encodeURIComponent(context.stockProductId)}/story` : undefined };
     case 'entry': return { fact: who(), word: 'See Tea Wisdom', href: stockHref };
     default: return { fact: who() };
+  }
+}
+
+/** The day a tea was last tasted, as "28 Nov"; empty when no tasting carries a date. */
+function tastedOn(entry: TeaCompassEntry): string {
+  const date = entry.tastingHistory?.at(-1)?.date;
+  const when = date ? new Date(date) : null;
+  return when && !Number.isNaN(when.getTime()) ? when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+}
+
+/** The guide line as one plain sentence (Adrian, 2026-11-30: "It says tasted
+ *  ... it scored 8"): what happened to the tea, then what to do, the action
+ *  as the gold words. A tasted tea is answered with the card's own pair. */
+function waitingSentence(entry: TeaCompassEntry, now: WaitingGroupId | null, context: WaitingRowContext, handlers: WaitingRowHandlers): TeaCardGuideStep {
+  const line = (fact: string, rest: Omit<TeaCardGuideStep, 'fact' | 'sentence'> = {}): TeaCardGuideStep => ({ fact, sentence: true, ...rest });
+  if (entry.decision === 'passed_on' || entry.status === 'pass') return line('You rejected it.');
+  if (!now) return line('Nothing more waits on this tea.');
+  const stockHref = context.stockProductId ? sharedStockRecordHref(context.stockProductId) : undefined;
+  switch (now) {
+    case 'arrival': return line('An arrival is waiting for your yes.', { word: 'Review it.', onAct: handlers.onReview && (() => handlers.onReview!(entry.id)) });
+    case 'taste': {
+      const sample = entry.sampleGrams ? `The ${entry.sampleGrams} g sample` : 'The sample';
+      return line(`${sample}${context.supplier ? ` from ${context.supplier}` : ''} is here.`, { word: 'Taste it.', onAct: () => handlers.onTaste(entry.id), lead: 'cup' });
+    }
+    case 'decide': {
+      const on = tastedOn(entry);
+      const score = entry.tasting?.quality ?? entry.tasting?.rating;
+      return line(`You tasted it${on ? ` on ${on}` : ''}${score != null ? ` and gave it ${score}` : ''}. Want it or reject it?`, { lead: 'pair' });
+    }
+    case 'stock': return line('You want it.', { word: 'Add it to Stock', tail: 'when it arrives.', onAct: () => handlers.onOpen(entry) });
+    case 'amount': return line('In Stock with no count yet.', { word: 'Count it.', href: stockHref });
+    case 'cost': return context.stockCost == null
+      ? line('In Stock with no cost yet.', { word: 'Add the cost.', href: stockHref })
+      : line('In Stock with no bag weight yet.', { word: 'Add it.', href: stockHref });
+    case 'writeup': return line('In Stock with no description.', { word: 'Write it up.', href: context.stockProductId ? `/admin/products/${encodeURIComponent(context.stockProductId)}/story` : undefined });
+    case 'entry': return line('On the site with no Tea Wisdom entry.', { word: 'See it.', href: stockHref });
+    default: return line('');
   }
 }
 

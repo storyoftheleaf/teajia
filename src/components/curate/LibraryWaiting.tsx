@@ -10,7 +10,7 @@ import type { TeaCardGuideStep } from '../tea/TeaCard';
 import { WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingFoldProvider, WaitingGroupSection, WaitingImports, WaitingJump, WaitingRows, WaitingScrollToGroup, WaitingShares, WaitingSuppliers, WaitingTodos, type WaitingFaces, type WaitingImport, type WaitingShare } from './WaitingFromOthers';
 import type { useAgentLists } from './AgentInbox';
 import { useArrivalStep } from './ArrivalReview';
-import { useCurateRedesign, waitingDraft, waitingIsBoard, waitingIsCards } from './curateRedesign';
+import { plainFigures, useCurateRedesign, waitingDraft, waitingIsBoard, waitingIsCards } from './curateRedesign';
 import { useStepParam } from '../../hooks/useStepParam';
 import { Button } from '../shared/Button';
 
@@ -103,7 +103,7 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
         <WaitingRows first={cards ? CARDS_FIRST : undefined}>
           {list.map(entry => <div key={entry.id} onClickCapture={() => pin(entry)}>
             {cards
-              ? cards(entry, waitingGuide({ entry, shown: group.id, now: now.get(entry.id) ?? null, context: contextFor(entry), handlers: rowHandlers }))
+              ? cards(entry, waitingGuide({ entry, shown: group.id, now: now.get(entry.id) ?? null, context: contextFor(entry), handlers: rowHandlers, sentence: plainFigures(redesign) }))
               : <WaitingRow entry={entry} shown={group.id} now={now.get(entry.id) ?? null} context={contextFor(entry)} handlers={rowHandlers} />}
           </div>)}
           {stockOnly.map((product: Product) => <StockOnlyWaitingRow key={product.id} product={product} />)}

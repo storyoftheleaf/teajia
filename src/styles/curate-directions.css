@@ -888,3 +888,14 @@ html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-
 html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide { min-height: calc(var(--space-8) + var(--space-1)); }
 html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-card-grid,
 html[data-curate-dir='B'][data-curate-wait='4'][data-curate-card='4'] .library-waiting .library-waiting-cards { gap: var(--space-3); }
+/* The page and the card are close in tone (Adrian, 2026-11-30: "the back and
+   the front are the same contrast"), so card 4 stands off the page on a soft
+   dark glow: no offset, no light edge. */
+html[data-curate-dir='B'][data-curate-card='4'] { --cc-glow: 0 0 var(--space-1) rgb(var(--tea-shadow-rgb) / 0.45), 0 0 var(--space-6) rgb(var(--tea-shadow-rgb) / 0.6); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'],
+html[data-curate-dir='B'][data-curate-wait='4'][data-curate-card='4'] .library-waiting .library-tea-card:not(.library-guided-card),
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .library-supplier-group { box-shadow: var(--cc-glow); }
+/* Waiting's guide line is one sentence in the card's own small sans. */
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide-sentence { font-family: var(--font-sans); font-size: var(--fs-ui-12); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide-sentence :is(.tea-card-guide-fact, .tea-card-guide-act) { font-size: inherit; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide-sentence .tea-card-guide-act { min-height: 0; vertical-align: baseline; }
