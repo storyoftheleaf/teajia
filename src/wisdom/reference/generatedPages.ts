@@ -2604,13 +2604,13 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "leaf_grade",
       "label": "Suan Gan Cha",
       "nativeName": "酸柑茶",
-      "classOf": "own",
+      "classOf": "puer",
       "sourceIds": [],
       "sections": [
         {
           "key": "definition",
           "label": "What Suan Gan Cha is",
-          "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own: tea leaf is one of its ingredients, but it is not a dark tea, a pu’er or any of the six families, and it is made in a way none of them is.",
+          "text": "Suan gan cha, sour citrus tea, is pu’er made inside a whole citrus fruit, a Hakka way of keeping tea from Taiwan. The pu’er is packed into the emptied fruit with its flesh and herbs, and the two are cured together until they are one hard piece.",
           "sourceIds": []
         },
         {
@@ -2622,7 +2622,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "what-it-tells",
           "label": "What the name does and does not tell you",
-          "text": "Sour citrus tea tells you the tea was made inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+          "text": "Sour citrus tea tells you the pu’er was cured inside a tiger head citrus with its flesh. It does not tell you which pu’er went in, which herbs, or who made it.",
           "sourceIds": []
         },
         {
