@@ -7680,7 +7680,8 @@
           "rougui",
           "meizhan",
           "pao",
-          "xian"
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7722,7 +7723,8 @@
           "rougui",
           "meizhan",
           "pao",
-          "xian"
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7767,7 +7769,8 @@
           "rougui",
           "meizhan",
           "pao",
-          "xian"
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7847,7 +7850,8 @@
           "rougui",
           "meizhan",
           "pao",
-          "xian"
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7889,7 +7893,8 @@
           "rougui",
           "meizhan",
           "pao",
-          "xian"
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7941,7 +7946,8 @@
           "rougui",
           "meizhan",
           "pao",
-          "xian"
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7977,7 +7983,8 @@
           "rougui",
           "meizhan",
           "pao",
-          "xian"
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -8056,7 +8063,8 @@
           "rougui",
           "meizhan",
           "pao",
-          "xian"
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -8092,7 +8100,8 @@
           "rougui",
           "meizhan",
           "pao",
-          "xian"
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -8144,7 +8153,8 @@
           "rougui",
           "meizhan",
           "pao",
-          "xian"
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -16470,6 +16480,186 @@
           "text": "Ya bao tells you the tea is made of buds from wild or old Yunnan trees. It does not settle which tree they came from, exactly how old the trees are, which village grew them, or how the buds were dried.",
           "approved_at": "2026-11-29",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: buds only (5 of 6 sources) and from wild or old Yunnan trees (5 of 6), and the limits it lists (which plant, tree age, village, drying method) are the points the note records as disputed or not settled; it keeps grade apart from place and maker and follows the page rules and house voice.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shai-hong:definition",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "shai"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "晒红",
+          "pinyin": "shài hóng",
+          "gloss": "sun-dried red"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Red tea from Yunnan sold as Shai Hong",
+          "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
+          "approved_at": "2026-11-30",
+          "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shai-hong:making",
+      "basis": "trade_knowledge",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "shai"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Red tea from Yunnan sold as Shai Hong",
+          "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
+          "approved_at": "2026-11-30",
+          "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shai-hong:ageing",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "shai"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Red tea from Yunnan sold as Shai Hong",
+          "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
+          "approved_at": "2026-11-30",
+          "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "red:wild",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Red",
+        "process_in_name": [
+          "wild"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "野生",
+          "pinyin": "yěshēng",
+          "gloss": "wild"
+        },
+        {
+          "original": "荒野",
+          "pinyin": "huāngyě",
+          "gloss": "wild-grown; a planted garden left untended"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Red tea with wild in its name",
+          "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+          "approved_at": "2026-11-30",
+          "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yancha:zhuangyuan-hong",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "zhuangyuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "状元红",
+          "pinyin": "zhuàngyuán hóng",
+          "gloss": "Zhuangyuan red; a bush name, not a red tea"
+        },
+        {
+          "original": "名丛",
+          "pinyin": "míng cóng",
+          "gloss": "named bush"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Wuyi oolong named Zhuangyuan Hong",
+          "text": "Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.",
+          "approved_at": "2026-11-30",
+          "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
           "evidence_ids": []
         }
       ],

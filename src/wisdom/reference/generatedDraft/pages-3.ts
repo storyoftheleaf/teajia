@@ -310,6 +310,11 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "wild",
+        "label": "What wild means on a tea",
+        "sourceIds": []
+      },
+      {
         "key": "ageing",
         "label": "Keeping red tea",
         "sourceIds": []
@@ -406,6 +411,33 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "cns-wuzhou-aging-warehouse"
         ]
+      }
+    ]
+  },
+  {
+    "id": "shai-hong",
+    "slug": "shai-hong",
+    "kind": "tea_type",
+    "label": "Shai Hong (sun-dried red)",
+    "visibility": "public",
+    "nativeName": "晒红",
+    "parentId": "red",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Shai Hong is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Shai Hong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping Shai Hong",
+        "sourceIds": []
       }
     ]
   },

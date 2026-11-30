@@ -225,6 +225,7 @@ describe('sellable Tea Reference catalogue', () => {
       'qimen',
       'red',
       'san-he-liu-bao',
+      'shai-hong',
       'sheng',
       'shou',
       'sichuan-dark',
