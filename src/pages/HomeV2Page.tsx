@@ -229,7 +229,7 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
               practice, shown to everyone (Adrian, 2026-11-30: "one of the most
               important things"). */}
           <p className={`${BODY} italic mt-5 text-tea-text-sec`}>
-            <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">New to tea? Get started</Link>
+            <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">New to Teajia? Get Started</Link>
           </p>
         </div>
         <div className={`relative lg:col-start-3 min-h-[88vw] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>

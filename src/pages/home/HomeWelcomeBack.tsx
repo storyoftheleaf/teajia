@@ -65,7 +65,7 @@ const boughtAsNow = (tea: BoughtTea): NowTea => ({
 /** The plain way to act: gold serif words with an arrow, a full-height tap, no box. */
 const PLAIN_ACTION = 'group inline-flex whitespace-nowrap min-h-tap items-center gap-2 font-display text-tea-gold transition-colors duration-300 hover:text-tea-gold-lt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg';
 /** The cover's own kicker: small spaced gold capitals. */
-const KICKER = 'font-sans text-ui-12 leading-[1.5] uppercase tracking-[0.14em] text-tea-gold';
+const KICKER = 'font-sans text-ui-10 leading-[1.5] uppercase tracking-[0.14em] text-tea-gold';
 const NAME_LINK = 'transition-colors duration-300 hover:text-tea-gold focus-visible:outline-none focus-visible:text-tea-gold';
 
 /** Everything the welcome reads, gathered once. */
@@ -142,9 +142,9 @@ export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: str
   if (!authUser || !now) return null;
   return (
     <section aria-label="Your teas" data-testid="home-your-teas" className={className}>
-      <div className="flex flex-col items-center border-b border-tea-border pb-4 pt-6 text-center lg:pb-7 lg:pt-10">
+      <div className="flex flex-col items-center border-b border-tea-border pb-3 pt-5 text-center lg:pb-5 lg:pt-7">
         <p className={KICKER}>{stateWords(now)}</p>
-        <p className="mt-2 max-w-[36ch] font-display text-ui-20 font-light leading-[1.25] text-tea-text lg:max-w-[52ch] lg:text-ui-26" style={{ textWrap: 'balance' }}>
+        <p className="mt-1.5 max-w-[36ch] font-display text-ui-15 font-light leading-[1.25] text-tea-text lg:max-w-[52ch] lg:text-ui-20" style={{ textWrap: 'balance' }}>
           {now.teas.map((tea, i) => (
             <React.Fragment key={tea.key}>
               {i > 0 && (i === now.teas.length - 1 ? <span className="text-tea-text-sec"> and </span> : ', ')}
@@ -152,7 +152,7 @@ export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: str
             </React.Fragment>
           ))}
         </p>
-        <p className="mt-1 lg:mt-2">{action('text-ui-17')}</p>
+        <p className="mt-1 lg:mt-2">{action('text-ui-13')}</p>
       </div>
     </section>
   );
