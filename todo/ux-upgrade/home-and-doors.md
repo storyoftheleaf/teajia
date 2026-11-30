@@ -77,3 +77,7 @@ Adrian asked for a whiteboard per link on home: its purpose, ideal contents, how
 - [About, Instagram, contact](https://claude.ai/artifact/EScYG2D3CptcJvgtkQHpBL): Works. The tea count is wrong.
 
 Keep a board true when its link or page changes, in the same piece of work.
+
+### The mural and Adrian's list (2026-11-30)
+
+[The home page, as one wall](https://claude.ai/artifact/9HC7U8LC5D8kMW9MDshenv) shows every link as a tile, and "Your list" walks Adrian through the 25 things only he can give (choices, words, photographs, tables, approvals), saving each answer. Its machine copy is [home-links.json](home-links.json): every missing item with its id and who makes it (Claude builds, Claude drafts, Adrian), and every to-do with the items it covers. Project rule (Adrian, 2026-11-30): any work that changes a home link updates that file in the same change, then the link's board, the mural and its to-do; read Adrian's answers in the mural (`ArtifactData` list of `todo`) before building.
