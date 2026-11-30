@@ -5906,6 +5906,25 @@ export interface AttentionItem {
   href: string;
   /** What a person says back: the request reference or the order number. */
   reference: string | null;
+  /** Who it is about, as a plain name. */
+  person?: string;
+  /** The order it is about; for a claim `id` is the payment, so this is the order. */
+  invoice_id?: string | null;
+  invoice_number?: string | null;
+  /** Claim: the sum reported. Unsent: the sum received. Refund: still to refund. Request: the cart total. */
+  amount_usd?: number | null;
+  /** Refund only: what has gone back already. */
+  refunded_usd?: number;
+  /** Claim only: how they say they paid. */
+  method?: string | null;
+  /** The number to write back to on WhatsApp, as stored. */
+  whatsapp?: string | null;
+  /** The teas asked for or on the order, by name. */
+  teas?: string[];
+  /** Unpriced only: a line has no price (else it is a converted request still a draft). */
+  no_price?: boolean;
+  /** Unsent only: the order's stock has been taken, so it can be marked sent. */
+  stock_taken?: boolean;
 }
 
 /** Per kind. A list longer than this is not a list, it is a backlog. */
@@ -5949,6 +5968,45 @@ function attentionOrderRef(row: Record<string, any>): string {
   return String(row.invoice_number || '').trim() || 'an order';
 }
 
+/** The facts a Today row acts on and shows, beside its words. */
+function attentionFacts(row: Record<string, any>, extra: Partial<AttentionItem>): Partial<AttentionItem> {
+  return {
+    person: attentionPerson(row.customer_name),
+    invoice_number: (row.invoice_number as string | null) || null,
+    whatsapp: (row.customer_whatsapp as string | null) || null,
+    ...extra,
+  };
+}
+
+/** The tea names a cart request asked for, as the request stored them. */
+function inquiryTeaNames(itemsJson: unknown): string[] {
+  try {
+    const parsed = JSON.parse(String(itemsJson || '[]'));
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map(item => String(item?.name ?? '').trim()).filter(Boolean);
+  } catch { return []; }
+}
+
+/** The teas on each order in the list, read once for all of them. */
+async function attachInvoiceTeas(env: Env, accountId: string, items: AttentionItem[]): Promise<void> {
+  const ids = Array.from(new Set(items.map(item => item.invoice_id).filter((id): id is string => !!id)));
+  if (ids.length === 0) return;
+  const rows = await env.DB.prepare(
+    `SELECT l.invoice_id, COALESCE(NULLIF(p.given_name, ''), p.product_name, l.custom_name) AS name
+       FROM invoice_line_items l LEFT JOIN products p ON p.id = l.product_id
+      WHERE l.account_id = ? AND l.invoice_id IN (${ids.map(() => '?').join(', ')})`
+  ).bind(accountId, ...ids).all();
+  const byInvoice = new Map<string, string[]>();
+  for (const row of (rows.results ?? []) as Array<Record<string, any>>) {
+    const name = String(row.name ?? '').trim();
+    if (!name) continue;
+    const names = byInvoice.get(String(row.invoice_id)) ?? [];
+    names.push(name);
+    byInvoice.set(String(row.invoice_id), names);
+  }
+  for (const item of items) if (item.invoice_id) item.teas = byInvoice.get(item.invoice_id) ?? [];
+}
+
 /** The one link ActivityView already builds for an order, line 250 of that file. */
 function attentionOrderHref(invoiceNumber: string | null): string {
   const ref = String(invoiceNumber || '').trim();
@@ -5975,7 +6033,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A request nobody has answered. `replied` and `closed` have been answered;
     // a converted one has become an order and belongs to the unpriced kind.
     env.DB.prepare(
-      `SELECT id, name, ref_number, created_at, COUNT(*) OVER () AS total_count
+      `SELECT id, name, phone, items, total_usd, ref_number, created_at, COUNT(*) OVER () AS total_count
          FROM inquiries
         WHERE account_id = ?
           AND converted_invoice_id IS NULL
@@ -5989,7 +6047,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A plain draft the operator is mid-composing does not nag, and a shipped
     // order is water under the bridge.
     env.DB.prepare(
-      `SELECT i.id, i.invoice_number, i.customer_name, i.status, i.created_at,
+      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, i.status, i.created_at,
               EXISTS (SELECT 1 FROM invoice_line_items l
                        WHERE l.invoice_id = i.id AND COALESCE(l.price_at_sale, 0) <= 0) AS zero_line,
               COUNT(*) OVER () AS total_count
@@ -6013,7 +6071,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // report is not a payment: this row has moved nothing.
     env.DB.prepare(
       `SELECT p.id, p.amount_usd, p.claimed_at, p.method_label,
-              i.invoice_number, i.customer_name,
+              i.id AS invoice_id, i.invoice_number, i.customer_name, i.customer_whatsapp,
               COUNT(*) OVER () AS total_count
          FROM invoice_payments p
          JOIN invoices i ON i.id = p.invoice_id
@@ -6027,7 +6085,8 @@ const handleGetAttention: Handler = async (request, env) => {
     // as paid and the order still shows up as waiting to be sent. It waits from
     // the moment the money landed, not from when it was ordered.
     env.DB.prepare(
-      `SELECT i.id, i.invoice_number, i.customer_name, i.created_at,
+      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, i.created_at, i.inventory_deducted,
+              COALESCE(p.paid_usd, 0) AS paid_usd,
               COALESCE(p.last_paid_at, i.payment_date, i.created_at) AS paid_at,
               COUNT(*) OVER () AS total_count
          FROM invoices i
@@ -6059,9 +6118,9 @@ const handleGetAttention: Handler = async (request, env) => {
 
   const items: AttentionItem[] = [];
   const counts = { requests: 0, unpriced: 0, claims: 0, unsent: 0, refunds:0 };
-  const refunds=await env.DB.prepare(`SELECT id,invoice_number,customer_name,cancelled_at,created_at,COUNT(*) OVER() AS total_count FROM invoices WHERE account_id=? AND deleted_at IS NULL AND refund_required=1 ORDER BY COALESCE(cancelled_at,created_at) ASC LIMIT ?`).bind(accountId,ATTENTION_KIND_LIMIT).all();
+  const refunds=await env.DB.prepare(`SELECT id,invoice_number,customer_name,customer_whatsapp,cancelled_at,created_at,COUNT(*) OVER() AS total_count FROM invoices WHERE account_id=? AND deleted_at IS NULL AND refund_required=1 ORDER BY COALESCE(cancelled_at,created_at) ASC LIMIT ?`).bind(accountId,ATTENTION_KIND_LIMIT).all();
   counts.refunds=Number((refunds.results[0] as any)?.total_count||0);
-  for(const row of refunds.results as any[]){const since=toIsoTime(row.cancelled_at||row.created_at)??new Date().toISOString();items.push({kind:'refund',id:row.id,label:`Refund needed for ${attentionPerson(row.customer_name)} on ${attentionOrderRef(row)}`,meta:waitingPhrase(since),waiting_since:since,href:attentionOrderHref(row.invoice_number),reference:row.invoice_number});}
+  for(const row of refunds.results as any[]){const since=toIsoTime(row.cancelled_at||row.created_at)??new Date().toISOString();const totals=await invoiceRefundTotals(env,accountId,row.id);items.push({kind:'refund',id:row.id,label:`Refund needed for ${attentionPerson(row.customer_name)} on ${attentionOrderRef(row)}`,meta:waitingPhrase(since),waiting_since:since,href:attentionOrderHref(row.invoice_number),reference:row.invoice_number,...attentionFacts(row,{invoice_id:row.id,amount_usd:totals.refund_due_usd,refunded_usd:totals.refunded_usd})});}
   /** The window function's count survives the LIMIT; the row count would not. */
   const trueCount = (rows: Array<Record<string, any>>) =>
     rows.length === 0 ? 0 : Number(rows[0].total_count || rows.length);
@@ -6078,6 +6137,10 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: '/admin/activity?tab=inquiries',
       reference: (row.ref_number as string | null) || null,
+      person: attentionPerson(row.name),
+      whatsapp: (row.phone as string | null) || null,
+      amount_usd: row.total_usd == null ? null : Number(row.total_usd),
+      teas: inquiryTeaNames(row.items),
     });
   }
 
@@ -6096,6 +6159,7 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: attentionOrderHref(row.invoice_number as string | null),
       reference: (row.invoice_number as string | null) || null,
+      ...attentionFacts(row, { invoice_id: String(row.id), no_price: Number(row.zero_line || 0) > 0 }),
     });
   }
 
@@ -6112,6 +6176,7 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: attentionOrderHref(row.invoice_number as string | null),
       reference: (row.invoice_number as string | null) || null,
+      ...attentionFacts(row, { invoice_id: String(row.invoice_id), amount_usd: Number(row.amount_usd || 0), method: (row.method_label as string | null) || null }),
     });
   }
 
@@ -6128,12 +6193,14 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: attentionOrderHref(row.invoice_number as string | null),
       reference: (row.invoice_number as string | null) || null,
+      ...attentionFacts(row, { invoice_id: String(row.id), amount_usd: Number(row.paid_usd || 0), stock_taken: Number(row.inventory_deducted || 0) > 0 }),
     });
   }
 
   // Across the kinds, not within them. Whoever has waited longest is first,
   // whatever kind of waiting it is.
   items.sort((left, right) => left.waiting_since.localeCompare(right.waiting_since));
+  await attachInvoiceTeas(env, accountId, items);
   // The tea half is Curate's Waiting, read by the same rule, one line a group.
   // Only for someone who manages Curate; a failed read says so and leaves the
   // orders standing.
