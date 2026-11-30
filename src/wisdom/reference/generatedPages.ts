@@ -918,6 +918,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Gong Ting",
       "nativeName": "宫廷",
       "parentId": "shou",
+      "classOf": "shou",
       "sourceIds": [],
       "sections": [
         {
@@ -1169,6 +1170,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "leaf_grade",
       "label": "Gushu",
       "nativeName": "古树",
+      "classOf": "any",
       "sourceIds": [],
       "sections": [
         {
@@ -1681,6 +1683,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "named_tea",
       "label": "Mahei Gushu Red",
       "nativeName": "麻黑古树红茶",
+      "classOf": "red",
       "sourceIds": [
         "teajia-mahei-red"
       ],
@@ -1701,6 +1704,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "named_tea",
       "label": "Malaysian Returned Liu Bao",
       "nativeName": "马来回流六堡茶",
+      "classOf": "liu-bao",
       "sourceIds": [
         "cns-malaysia-liubao-trade",
         "guangxi-archives-liubao",
@@ -1857,6 +1861,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Nanqiao Ruigong Brick",
       "nativeName": "南峤瑞贡金砖",
       "parentId": "shou",
+      "classOf": "shou",
       "sourceIds": [
         "ctma-nanqiao-company",
         "dahonghua-ruigong-brick"
@@ -2082,6 +2087,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "leaf_grade",
       "label": "Pre-Qingming",
       "nativeName": "明前",
+      "classOf": "any",
       "sourceIds": [],
       "sections": [
         {
@@ -2251,6 +2257,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "named_tea",
       "label": "San He Liu Bao",
       "nativeName": "三鹤六堡茶",
+      "classOf": "liu-bao",
       "sourceIds": [
         "china-coop-san-he-baskets",
         "cns-wuzhou-aging-warehouse",
@@ -2592,6 +2599,41 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "suan-gan-cha",
+      "slug": "suan-gan-cha",
+      "kind": "leaf_grade",
+      "label": "Suan Gan Cha",
+      "nativeName": "酸柑茶",
+      "classOf": "own",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Suan Gan Cha is",
+          "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own: tea leaf is one of its ingredients, but it is not a dark tea, a pu’er or any of the six families, and it is made in a way none of them is.",
+          "sourceIds": []
+        },
+        {
+          "key": "how-made",
+          "label": "How it is made",
+          "text": "It starts with the tiger head citrus, a big, thick-skinned fruit far too sour to eat. The top is cut open and the flesh scooped out, then mixed back with tea leaf and herbs, most often perilla and liquorice, and packed into the empty skin. The fruit is then steamed, pressed, roasted and dried in the sun over and over, for about half a year, until it is as hard as a stone. It is made in the Hakka hill country of Hsinchu and Miaoli, and sellers call it Taiwan’s own pressed tea.",
+          "sourceIds": []
+        },
+        {
+          "key": "what-it-tells",
+          "label": "What the name does and does not tell you",
+          "text": "Sour citrus tea tells you the tea was made inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+          "sourceIds": []
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "taiwan",
       "slug": "taiwan",
       "kind": "major_region",
@@ -2749,6 +2791,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "leaf_grade",
       "label": "Tender bud",
       "nativeName": "嫩芽",
+      "classOf": "any",
       "sourceIds": [],
       "sections": [
         {
@@ -2790,6 +2833,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Three Cranes",
       "nativeName": "三鹤",
       "parentId": "liu-bao",
+      "classOf": "liu-bao",
       "sourceIds": [],
       "sections": [
         {
@@ -3088,6 +3132,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Y562",
       "nativeName": "中茶吉幸Y562",
       "parentId": "shou",
+      "classOf": "shou",
       "sourceIds": [
         "china-tea-catalogue-y562",
         "puer-magazine-export-cartons",
@@ -3176,24 +3221,43 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "leaf_grade",
       "label": "Ya Bao",
       "nativeName": "芽苞",
+      "classOf": "own",
       "sourceIds": [],
       "sections": [
         {
           "key": "definition",
-          "label": "What Ya Bao means",
-          "text": "Ya bao means a bud, sometimes translated bud pod or bud sheath: the plump, unopened bud of a Yunnan tea tree, picked before any leaf has come out. The tea sold under the name is made of buds alone. It is a picking word for the part of the plant, not a place or a style.",
+          "label": "What Ya Bao is",
+          "text": "Ya bao means bud pod: the fat, tightly closed winter bud of a wild tree in Yunnan, picked before it opens. It is a tea of its own. Sellers often file it under white tea or pu’er because of how simply it is dried, but it is a different part of the plant, and sometimes a different plant altogether.",
           "sourceIds": []
         },
         {
           "key": "how-made-and-sold",
           "label": "Where it comes from and how it is made",
-          "text": "Ya bao comes from wild or very old trees in Yunnan, which is why there is little of it, and it is picked once a year, in winter or early spring. It is usually made in the white tea style. It is sold as loose buds and pressed into cakes, and it is filed under white tea by some and under pu’er by others.",
+          "text": "The buds come from wild trees that grow scattered through the forests of south-west Yunnan, not from rows in a garden. They form in late winter, and they are picked in the first weeks of the year, usually January or February, once a year only. After picking they are simply dried in the sun, with nothing else done to them. Ya bao is sold as loose buds and pressed into cakes.",
+          "sourceIds": []
+        },
+        {
+          "key": "which-plant",
+          "label": "Which plant it comes from",
+          "text": "A ya bao bud is not the slender bud of the ordinary tea plant. It is a sheaf of buds nested inside each other, like a bamboo shoot or a hop cone, that would have grown into a shoot of four or five leaves. Which plant it comes from varies, and sellers do not agree. Some name Camellia crassicolumna, a wild relative of the tea plant; others name Camellia taliensis, the wild Dali tea; others a wild variety of the Yunnan large-leaf tea plant. So a ya bao may not be Camellia sinensis at all.",
+          "sourceIds": []
+        },
+        {
+          "key": "caffeine",
+          "label": "Caffeine",
+          "text": "How much caffeine a ya bao has depends on its plant. Buds of Camellia crassicolumna are reported to have none, and some sellers describe their ya bao as having extremely little. Camellia taliensis does contain caffeine. A seller's word for the plant is the best guide you will get.",
           "sourceIds": []
         },
         {
           "key": "what-it-tells",
-          "label": "What it does and does not tell you",
-          "text": "Ya bao tells you the tea is made of buds from wild or old Yunnan trees. It does not settle which tree they came from, exactly how old the trees are, which village grew them, or how the buds were dried.",
+          "label": "What the name does and does not tell you",
+          "text": "Ya bao tells you the tea is winter buds from wild Yunnan trees, sun dried. It does not tell you which plant they came from, which village or mountain, how old the trees are, or how the buds were kept since.",
+          "sourceIds": []
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "A pale liquor with a sweet scent. Pine needles and resin come first for most people, then fruit such as apricot, peach or berries. The cup is gentle, seldom bitter, and the buds hold up to a great many infusions.",
           "sourceIds": []
         }
       ]
@@ -3404,12 +3468,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
-          "key": "yabao",
-          "label": "Yabao",
-          "text": "Yabao is made from the buds of wild-growing or old trees in south-west Yunnan, picked in late winter or early spring before they open and sun-dried with little else done to them. It is mostly sold as white tea. Which plant the buds come from is not settled: some are said to be from a wild tea species, not the cultivated tea plant.",
-          "sourceIds": []
-        },
-        {
           "key": "history",
           "label": "How Yunnan white began",
           "text": "Yunnan white is a recent tea in the market. The name Moonlight White and the trade in Yunnan white tea have grown popular only in recent years, though local practice may be older.",
@@ -3430,7 +3488,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "common-impressions",
           "label": "What people often notice",
-          "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note. Yabao is sweet and silky, often with pine or herbal notes.",
+          "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note.",
           "sourceIds": []
         }
       ]
@@ -3483,6 +3541,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Zhong Cha Pai",
       "nativeName": "中茶牌",
       "parentId": "shou",
+      "classOf": "any",
       "sourceIds": [],
       "sections": [
         {

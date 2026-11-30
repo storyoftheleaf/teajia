@@ -27,10 +27,6 @@
         "text": "The origin is given only as [Taiwan](taiwan:on-a-label). That places the leaf on the island, whose tea plants and craft came from Fujian, but says nothing of the mountain, the height or the cultivar it grew from."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use about 6 grams to 100 ml in a gaiwan or small pot. High mountain oolong and roasted Dong Ding both take water at or near a full boil, 95 to 100°C, because the tight balls need the heat to open. Rinse by filling and pouring off at once. Give the first steep a little longer, about 25 to 45 seconds, so the balls can open, then add 5 to 15 seconds each round, for six to ten infusions. Oriental Beauty is the exception and takes cooler water, around 90°C. Aged oolong takes very hot water, in a pot that holds its heat, clay above all."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Taiwan oolong",
@@ -53,10 +49,6 @@
     {
       "claimId": "taiwan:on-a-label",
       "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:brewing",
-      "rev": 2
     },
     {
       "claimId": "taiwan-oolong:notice-aged",

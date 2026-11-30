@@ -31,10 +31,6 @@
         "text": "Made in 2015, it has now been kept for eleven years. There is no settled view of how long Yunnan white should be kept. Some keep it for years, others prefer to drink it within a few, and nobody agrees on how it compares with [aged Fujian white](yunnan-white:ageing)."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged white tea",
@@ -61,10 +57,6 @@
     {
       "claimId": "yunnan-white:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "yunnan-white:brewing",
-      "rev": 2
     },
     {
       "claimId": "white:notice-aged",

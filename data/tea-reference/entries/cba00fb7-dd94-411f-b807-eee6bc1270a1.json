@@ -27,10 +27,6 @@
         "text": "At thirty-six years it falls in the third kind the trade sorts Tieguanyin into, [chenxiang, or old Tie](tieguanyin:styles): tea kept for years, not drunk fresh. The [light style](tieguanyin:ageing) goes stale quickly, so the heavier roasted kind is the one usually put away, and it is rested until the fire of the roast has settled."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use about 7 grams in a 110 to 120 ml gaiwan. Tieguanyin takes water at or near the boil, 95 to 100°C, because the tight balls need the heat to open. Rinse quickly and pour it off to wake the leaf. Start with 10 to 20 seconds and add 5 to 10 seconds each round. A good Tieguanyin still has aroma in its seventh. Drain the gaiwan completely each time, or the leaf keeps stewing and the next cup turns bitter. An aged Tieguanyin takes a full boil, in a clay pot that holds the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Tieguanyin",
@@ -69,10 +65,6 @@
     {
       "claimId": "tieguanyin:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "tieguanyin:brewing",
-      "rev": 2
     },
     {
       "claimId": "tieguanyin:notice-aged",

@@ -360,6 +360,159 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "suan-gan-cha:common-impressions",
+    "pageId": "suan-gan-cha",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "suan-gan-cha"
+    },
+    "terms": [
+      {
+        "original": "酸柑茶",
+        "pinyin": "suān gān chá",
+        "gloss": "sour citrus tea"
+      }
+    ],
+    "rev": 2,
+    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: common-impressions",
+    "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: common-impressions",
+        "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together. To drink it, a piece is broken off the hard fruit and brewed with hot water.",
+        "approvedAt": "2026-11-30",
+        "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: common-impressions",
+        "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together.",
+        "approvedAt": "2026-11-30",
+        "reason": "Brewing line taken out: tea pages carry no brewing (Adrian, 2026-11-30)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "suan-gan-cha:definition",
+    "pageId": "suan-gan-cha",
+    "sectionKey": "definition",
+    "label": "What Suan Gan Cha is",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "suan-gan-cha"
+    },
+    "terms": [
+      {
+        "original": "酸柑茶",
+        "pinyin": "suān gān chá",
+        "gloss": "sour citrus tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
+    "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own: tea leaf is one of its ingredients, but it is not a dark tea, a pu’er or any of the six families, and it is made in a way none of them is.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
+        "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own: tea leaf is one of its ingredients, but it is not a dark tea, a pu’er or any of the six families, and it is made in a way none of them is.",
+        "approvedAt": "2026-11-30",
+        "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "suan-gan-cha:how-made",
+    "pageId": "suan-gan-cha",
+    "sectionKey": "how-made",
+    "label": "How it is made",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "suan-gan-cha"
+    },
+    "terms": [
+      {
+        "original": "酸柑茶",
+        "pinyin": "suān gān chá",
+        "gloss": "sour citrus tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: how-made",
+    "text": "It starts with the tiger head citrus, a big, thick-skinned fruit far too sour to eat. The top is cut open and the flesh scooped out, then mixed back with tea leaf and herbs, most often perilla and liquorice, and packed into the empty skin. The fruit is then steamed, pressed, roasted and dried in the sun over and over, for about half a year, until it is as hard as a stone. It is made in the Hakka hill country of Hsinchu and Miaoli, and sellers call it Taiwan’s own pressed tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: how-made",
+        "text": "It starts with the tiger head citrus, a big, thick-skinned fruit far too sour to eat. The top is cut open and the flesh scooped out, then mixed back with tea leaf and herbs, most often perilla and liquorice, and packed into the empty skin. The fruit is then steamed, pressed, roasted and dried in the sun over and over, for about half a year, until it is as hard as a stone. It is made in the Hakka hill country of Hsinchu and Miaoli, and sellers call it Taiwan’s own pressed tea.",
+        "approvedAt": "2026-11-30",
+        "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "suan-gan-cha:what-it-tells",
+    "pageId": "suan-gan-cha",
+    "sectionKey": "what-it-tells",
+    "label": "What the name does and does not tell you",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "suan-gan-cha"
+    },
+    "terms": [
+      {
+        "original": "酸柑茶",
+        "pinyin": "suān gān chá",
+        "gloss": "sour citrus tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
+    "text": "Sour citrus tea tells you the tea was made inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
+        "text": "Sour citrus tea tells you the tea was made inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+        "approvedAt": "2026-11-30",
+        "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "taiwan-oolong:ageing",
     "pageId": "taiwan-oolong",
     "sectionKey": "ageing",
@@ -794,161 +947,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "Oriental Beauty is made from buds and leaves bitten by a small green leafhopper. The bite starts the leaf’s change on the bush and is the root of the tea’s character, which is why its growers avoid insecticide on those fields. It is picked in early summer, is far more oxidised than other Taiwan oolong, close to red tea, and comes mainly from Hsinchu County, around Beipu and Emei, and from Miaoli. Its older name is Pengfeng tea, bragging tea.",
         "approvedAt": "2026-11-24",
         "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwan:areas",
-    "pageId": "taiwan",
-    "sectionKey": "areas",
-    "label": "How the tea areas sit on the island",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南投",
-        "pinyin": "Nántóu",
-        "gloss": "Nantou"
-      },
-      {
-        "original": "嘉義",
-        "pinyin": "Jiāyì",
-        "gloss": "Chiayi"
-      },
-      {
-        "original": "坪林",
-        "pinyin": "Pínglín",
-        "gloss": "Pinglin"
-      }
-    ],
-    "rev": 1,
-    "scope": "Which counties and districts hold which tea areas, as the trade groups them; no area is described in depth",
-    "text": "The tea areas fall into a few groups. In the north, around Taipei and New Taipei, are Pinglin, home of Baozhong, and Muzha, home of Tieguanyin. Further along the north and northwest, Hsinchu and Miaoli are where Oriental Beauty is made. In the centre, Nantou is the largest tea county, with Lugu (Dong Ding), Shanlinxi and the red tea around Yuchi, and it is joined by the Taichung mountains of Lishan and Dayuling. In the southwest, Chiayi holds the Alishan area. The east coast, in Hualien and Taitung, is smaller and makes a wider mix of teas. The high mountain tea areas are mostly in Nantou, Chiayi and Taichung, and the older, lower areas are mostly in the north.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Which counties and districts hold which tea areas, as the trade groups them; no area is described in depth",
-        "text": "The tea areas fall into a few groups. In the north, around Taipei and New Taipei, are Pinglin, home of Baozhong, and Muzha, home of Tieguanyin. Further along the north and northwest, Hsinchu and Miaoli are where Oriental Beauty is made. In the centre, Nantou is the largest tea county, with Lugu (Dong Ding), Shanlinxi and the red tea around Yuchi, and it is joined by the Taichung mountains of Lishan and Dayuling. In the southwest, Chiayi holds the Alishan area. The east coast, in Hualien and Taitung, is smaller and makes a wider mix of teas. The high mountain tea areas are mostly in Nantou, Chiayi and Taichung, and the older, lower areas are mostly in the north.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwan:history",
-    "pageId": "taiwan",
-    "sectionKey": "history",
-    "label": "How tea came to Taiwan",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "A short account of how tea reached and grew on Taiwan; no founding dates asserted",
-    "text": "Tea came with settlers from Fujian, who brought plants and the craft of making oolong, and it grew into a trade for sale abroad in the nineteenth century, when oolong was sold overseas as Formosa Oolong. Under Japanese rule the island also turned to black tea, and in the late twentieth century more attention went to quality and to tea drunk at home, which is when high mountain oolong became so prized.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A short account of how tea reached and grew on Taiwan; no founding dates asserted",
-        "text": "Tea came with settlers from Fujian, who brought plants and the craft of making oolong, and it grew into a trade for sale abroad in the nineteenth century, when oolong was sold overseas as Formosa Oolong. Under Japanese rule the island also turned to black tea, and in the late twentieth century more attention went to quality and to tea drunk at home, which is when high mountain oolong became so prized.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwan:known-for",
-    "pageId": "taiwan",
-    "sectionKey": "known-for",
-    "label": "What Taiwan is known for in tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "烏龍茶",
-        "pinyin": "wūlóng chá",
-        "gloss": "oolong tea"
-      },
-      {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Taiwan's tea trade is known for across the island; not any one tea or style",
-    "text": "Taiwan is known above all for oolong. Its trade is built on rolled, bead-shaped oolong, much of it lightly oxidised, and on the high mountain teas grown above about 1,000 metres, where cool air, fog and short hours of direct sun slow the leaf and the tea tastes sweet and low in bitterness. Taiwan is also known for how many distinct styles it makes on one small island: roasted Dong Ding, the long-strip Baozhong, the heavily oxidised Oriental Beauty, and traditional Tieguanyin from Muzha. Black tea, green tea and newer oolong styles are made as well, but oolong is what the name Taiwan stands for.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What Taiwan's tea trade is known for across the island; not any one tea or style",
-        "text": "Taiwan is known above all for oolong. Its trade is built on rolled, bead-shaped oolong, much of it lightly oxidised, and on the high mountain teas grown above about 1,000 metres, where cool air, fog and short hours of direct sun slow the leaf and the tea tastes sweet and low in bitterness. Taiwan is also known for how many distinct styles it makes on one small island: roasted Dong Ding, the long-strip Baozhong, the heavily oxidised Oriental Beauty, and traditional Tieguanyin from Muzha. Black tea, green tea and newer oolong styles are made as well, but oolong is what the name Taiwan stands for.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwan:on-a-label",
-    "pageId": "taiwan",
-    "sectionKey": "on-a-label",
-    "label": "Taiwan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What a bare origin of Taiwan does and does not tell a buyer",
-    "text": "Taiwan on its own is a country, not a mountain, a county or a style. It tells you the tea was grown on the island and nothing more about where, at what height, from which cultivar or in which style. Two teas that both say Taiwan can be a roasted lowland oolong and a light high mountain oolong. Where a seller names a mountain or township, that is the fuller claim, and a bare Taiwan is the weaker one. The kind of tea, such as oolong, red tea or green tea, is a separate fact again.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What a bare origin of Taiwan does and does not tell a buyer",
-        "text": "Taiwan on its own is a country, not a mountain, a county or a style. It tells you the tea was grown on the island and nothing more about where, at what height, from which cultivar or in which style. Two teas that both say Taiwan can be a roasted lowland oolong and a light high mountain oolong. Where a seller names a mountain or township, that is the fuller claim, and a bare Taiwan is the weaker one. The kind of tea, such as oolong, red tea or green tea, is a separate fact again.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],

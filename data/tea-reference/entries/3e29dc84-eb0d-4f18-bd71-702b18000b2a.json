@@ -36,10 +36,6 @@
         "text": "[Rougui](yancha:rougui) means cassia. It is a Wuyi cultivar from the Qing dynasty, and today it is one of the most widely planted teas in the area. As a [rock tea](yancha:definition), its leaf is twisted into long, thin strips instead of being rolled into balls, and the long charcoal roast is the last thing that happens to it."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Rock tea wants plenty of leaf and water at a full boil, 95 to 100°C; a light roast can take 90 to 95°C. Use about 5 to 8 grams to 100 ml, filling a third of the gaiwan or more; a white porcelain gaiwan shows the tea honestly, and a clay pot holds the heat. Rinse once, pouring it off within a few seconds. Keep the first three steeps under about 20 seconds, then add 10 seconds or so each round. Good rock tea gives seven infusions or more. If the leaf is broken or the cup bitter, use less leaf and pour sooner. An aged rock tea takes the same full boil, in a clay pot that holds the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Wuyi rock tea",
@@ -79,10 +75,6 @@
     {
       "claimId": "yancha:definition",
       "rev": 1
-    },
-    {
-      "claimId": "yancha:brewing",
-      "rev": 2
     },
     {
       "claimId": "yancha:common-impressions",

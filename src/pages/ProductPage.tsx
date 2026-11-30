@@ -26,6 +26,7 @@ import { useProducts } from '../admin/hooks/useAdminData';
 import { api } from '../lib/api';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { ProductDetailPageContext } from '../components/shop/ProductDetailLayout';
+import { ownKindLabel } from '../components/shop/productDetailFields';
 import { YoursStrip, type YoursStripNav } from '../components/shop/YoursStrip';
 import { boughtTeaItem, boughtTopLine, useMyBoughtTeas } from '../lib/myBoughtTeas';
 
@@ -323,7 +324,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   // saved as "Black" land on one crumb rather than two. Teaware has no crumb:
   // the teaware tab does not read a type from the address, and a crumb that
   // lands nowhere is worse than no crumb.
-  const crumbType = item.category === 'ware' ? null : normalizeTeaType(item.type) ?? item.type;
+  // A tea of its own kind (Ya Bao) is not crumbed under the shelf it sits on.
+  const crumbType = item.category === 'ware' || ownKindLabel(item) ? null : normalizeTeaType(item.type) ?? item.type;
   const typeHref = crumbType ? `${shopHref}${shopHref.includes('?') ? '&' : '?'}type=${encodeURIComponent(crumbType)}` : null;
 
   /**

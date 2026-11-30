@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Gushu
 native_name: 古树
 parent: none
+class: any
 visibility: public
 ---
 

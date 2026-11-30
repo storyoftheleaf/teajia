@@ -32,10 +32,6 @@
         "text": "Every oolong is made in the same order, and each step has a reason. The leaf is withered until it is soft enough to handle without breaking, then [tossed in rounds](oolong:making) with rests between them: the knocking bruises its edges, which begin to oxidise, and the rests let the change spread slowly inward. High heat stops it at the point the maker chooses, and the leaf is rolled and dried."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "oolong",
@@ -56,10 +52,6 @@
     {
       "claimId": "oolong:making",
       "rev": 1
-    },
-    {
-      "claimId": "oolong:brewing",
-      "rev": 2
     },
     {
       "claimId": "oolong:common-impressions",

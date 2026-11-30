@@ -31,10 +31,6 @@
         "text": "Before the ageing began, the leaf went through the [wet pile](shou:wet-piling). Leaf dried in the sun is wetted and heaped so that heat, moisture and microbes can work on it. The microbes make their own heat, so the heap is covered to hold it in and turned about once a week to spread it and let in air, and it is kept below about 65°C so the leaf does not char. Yunnan’s state factories brought the method into production in 1973, to reach in weeks what raw pu’er reached only after years of waiting."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ripe pu’er takes water at a full boil: the fermented, tightly packed leaf needs the heat to open, and it is far more forgiving than raw. Use about 6 to 7 grams to 100 ml, in a small clay pot if you have one, because clay holds the heat. Rinse once or twice for 5 to 10 seconds, until the wet leaf smells clean; the rinse wakes the leaf and carries off dust and any pile smell. Keep the first steeps quick, 5 to 10 seconds, or the cup turns thick and murky, then about 20 seconds in the middle and up to a minute at the end. Drain the pot fully each time. A good ripe tea gives ten infusions or more, and an aged one wants the full boil kept up all session, since steady heat brings out its aged aroma."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "ripe pu’er",
@@ -54,10 +50,6 @@
     },
     {
       "claimId": "shou:wet-piling",
-      "rev": 2
-    },
-    {
-      "claimId": "shou:brewing",
       "rev": 2
     },
     {

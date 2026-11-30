@@ -27,10 +27,6 @@
         "text": "This leaf dates from 1990. Making had stopped in the 1930s and 1940s, when war cut the [southern trade](liu-an:southern-trade) to Guangdong, Hong Kong and Macau. It came back after tea people from Hong Kong sent an aged basket to Anhui in 1983 and asked for it to be made again, and commercial making returned in the early 1990s, so this tea comes from the first years of that return. At thirty-six years it has had the long keeping the style is [made for](liu-an:ageing)."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket’s bamboo leaf is often brewed with it. An aged Liu An takes a full boil and a pot that holds the heat, because old, dense leaf opens slowly. If a cup runs heavy, pour sooner."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Liu An",
@@ -65,10 +61,6 @@
     {
       "claimId": "liu-an:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "liu-an:brewing",
-      "rev": 2
     },
     {
       "claimId": "liu-an:notice-aged",

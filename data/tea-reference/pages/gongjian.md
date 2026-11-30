@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Gongjian
 native_name: 贡尖
 parent: anhua-dark
+class: anhua-dark
 visibility: draft
 ---
 

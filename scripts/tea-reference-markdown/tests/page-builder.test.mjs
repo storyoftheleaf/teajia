@@ -402,3 +402,10 @@ test('keeps translation provenance complete and private for every cited Chinese 
     }
   }
 });
+
+test('a page for a word in a tea name must say where the tea sits (Adrian, 2026-11-30)', () => {
+  const grade = classLine => `---\nid: word\nslug: word\nkind: leaf_grade\nlabel: Word\nparent: none\n${classLine}visibility: public\n---\n\n## What it means {#definition}\n\nA word.\n`;
+  assert.throws(() => parsePageMarkdown(grade(''), 'word.md'), /must say where the tea sits/);
+  assert.equal(parsePageMarkdown(grade('class: own\n'), 'word.md').classOf, 'own');
+  assert.throws(() => parsePageMarkdown(grade('class: Not An Id\n'), 'word.md'), /invalid class/);
+});

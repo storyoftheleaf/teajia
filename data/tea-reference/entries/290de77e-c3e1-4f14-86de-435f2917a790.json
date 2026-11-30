@@ -27,10 +27,6 @@
         "text": "To make Dancong, the leaf is withered in the sun, shaken and rested in rounds, then [fixed fast at high heat, rolled into strips and roasted](dancong:making), traditionally over charcoal. A newly roasted Dancong is usually [rested for some months](dancong:ageing) before it is drunk. This leaf was made in 1950, so it has had seventy-six years."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Dancong is brewed the Chaozhou way, with plenty of leaf, very hot water and fast pours. Use about 5 to 7 grams to 100 ml in a gaiwan or small clay pot, with water at or near the boil, 95 to 100°C, which lifts its aroma. Rinse quick and light, a few seconds. Then pour almost as soon as the vessel is full, about 5 to 10 seconds for the first few steeps, and lengthen slowly as the leaf opens; a good Dancong gives eight to fifteen. Long steeps and too much leaf are what turn it bitter, so if a cup bites, pour faster or use a little less leaf."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged oolong",
@@ -65,10 +61,6 @@
     {
       "claimId": "dancong:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "dancong:brewing",
-      "rev": 2
     },
     {
       "claimId": "oolong:notice-aged",

@@ -31,10 +31,6 @@
         "text": "At forty-one years, this basket has rested far longer than the usual three. The style is said to [improve with years in its basket](liu-an:ageing), as long as it is kept dry and in wrapping that breathes. Basket tea was mostly known through the [southern trade](liu-an:southern-trade) in Guangdong, Hong Kong and Macau, where people kept it at home and in medicine shops."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket’s bamboo leaf is often brewed with it. An aged Liu An takes a full boil and a pot that holds the heat, because old, dense leaf opens slowly. If a cup runs heavy, pour sooner."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Liu An",
@@ -81,10 +77,6 @@
     {
       "claimId": "liu-an:southern-trade",
       "rev": 1
-    },
-    {
-      "claimId": "liu-an:brewing",
-      "rev": 2
     },
     {
       "claimId": "liu-an:notice-aged",

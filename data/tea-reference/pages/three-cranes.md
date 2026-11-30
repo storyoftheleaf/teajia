@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Three Cranes
 native_name: 三鹤
 parent: liu-bao
+class: liu-bao
 visibility: public
 ---
 

@@ -185,6 +185,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Pre-Qingming",
     "visibility": "public",
     "nativeName": "明前",
+    "classOf": "any",
     "sourceIds": [],
     "sections": [
       {
@@ -339,6 +340,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "draft",
     "nativeName": "紅印",
     "parentId": "sheng",
+    "classOf": "sheng",
     "sourceIds": [],
     "sections": [
       {
@@ -370,6 +372,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "San He Liu Bao",
     "visibility": "public",
     "nativeName": "三鹤六堡茶",
+    "classOf": "liu-bao",
     "sourceIds": [
       "china-coop-san-he-baskets",
       "cns-wuzhou-aging-warehouse",
@@ -671,6 +674,38 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "suan-gan-cha",
+    "slug": "suan-gan-cha",
+    "kind": "leaf_grade",
+    "label": "Suan Gan Cha",
+    "visibility": "public",
+    "nativeName": "酸柑茶",
+    "classOf": "own",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Suan Gan Cha is",
+        "sourceIds": []
+      },
+      {
+        "key": "how-made",
+        "label": "How it is made",
+        "sourceIds": []
+      },
+      {
+        "key": "what-it-tells",
+        "label": "What the name does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "taiwan",
     "slug": "taiwan",
     "kind": "major_region",
@@ -812,6 +847,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Tender bud",
     "visibility": "public",
     "nativeName": "嫩芽",
+    "classOf": "any",
     "sourceIds": [],
     "sections": [
       {
@@ -849,6 +885,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "三鹤",
     "parentId": "liu-bao",
+    "classOf": "liu-bao",
     "sourceIds": [],
     "sections": [
       {
@@ -926,37 +963,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice-aged",
         "label": "What people often notice in aged Tieguanyin",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tongqinghao",
-    "slug": "tongqinghao",
-    "kind": "reference_topic",
-    "label": "Tongqinghao",
-    "visibility": "draft",
-    "nativeName": "同慶號",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "who",
-        "label": "Who Tongqinghao is",
-        "sourceIds": []
-      },
-      {
-        "key": "old-and-new",
-        "label": "The old house and the name today",
-        "sourceIds": []
-      },
-      {
-        "key": "antique-cakes",
-        "label": "Antique cakes and the price of the name",
-        "sourceIds": []
-      },
-      {
-        "key": "who-holds-the-name",
-        "label": "Who holds the name",
         "sourceIds": []
       }
     ]

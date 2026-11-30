@@ -27,10 +27,6 @@
         "text": "This [oolong](oolong:definition), a partly oxidised tea that sits between green and red, was made in 1970. Taiwan has a long habit of keeping oolong for years as [lao cha](taiwan-oolong:ageing), old tea. Keepers roast it again at low heat from time to time to drive out the moisture it takes in. No standard says when an oolong becomes old, and those who give a figure put it between ten and thirty years. At fifty-six years, this tea is well beyond either figure."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use about 6 grams to 100 ml in a gaiwan or small pot. High mountain oolong and roasted Dong Ding both take water at or near a full boil, 95 to 100°C, because the tight balls need the heat to open. Rinse by filling and pouring off at once. Give the first steep a little longer, about 25 to 45 seconds, so the balls can open, then add 5 to 15 seconds each round, for six to ten infusions. Oriental Beauty is the exception and takes cooler water, around 90°C. Aged oolong takes very hot water, in a pot that holds its heat, clay above all."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Taiwan oolong",
@@ -65,10 +61,6 @@
     {
       "claimId": "taiwan-oolong:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:brewing",
-      "rev": 2
     },
     {
       "claimId": "taiwan-oolong:notice-aged",

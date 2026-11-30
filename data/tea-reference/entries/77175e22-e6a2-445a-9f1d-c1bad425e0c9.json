@@ -27,10 +27,6 @@
         "text": "The [method began in Japan](gaba:history) and is dated to 1987. Taiwan's tea research station later changed it and adapted it to oolong, and the island is now a main source of GABA tea sold abroad. The label names only [Taiwan](taiwan:on-a-label). That tells you the leaf was grown on the island and nothing more about its mountain, height or cultivar."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "gABA oolong",
@@ -62,10 +58,6 @@
     {
       "claimId": "taiwan:on-a-label",
       "rev": 1
-    },
-    {
-      "claimId": "gaba:brewing",
-      "rev": 2
     },
     {
       "claimId": "gaba:common-impressions",

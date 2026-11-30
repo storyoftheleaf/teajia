@@ -37,10 +37,6 @@
         "text": "[Shai Hong](shai-hong:definition) means sun-dried red. The leaf is withered, rolled and oxidised like any [red tea](red:definition), which is what English calls black tea. The difference is the last step. Dian Hong is [baked dry at high heat](shai-hong:making), but this leaf was spread out and dried in the sun. It never goes through that high heat, and that is what sets it apart from oven-dried Yunnan red."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with water around 90 to 95°C. Delicate bud teas like the cooler end; robust, larger leaf can go toward the boil. It needs no rinse, or only a quick one. Pour from a little height and pour out quickly: the first few steeps want only 5 to 10 seconds, then add 5 to 10 seconds each round, for eight to ten infusions. Left too long it turns bitter and drying, because time pulls more tannin from the leaf, so if a cup is harsh, pour faster before you lower the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "red tea",
@@ -85,10 +81,6 @@
     {
       "claimId": "shai-hong:making",
       "rev": 1
-    },
-    {
-      "claimId": "red:brewing",
-      "rev": 2
     },
     {
       "claimId": "red:common-impressions",

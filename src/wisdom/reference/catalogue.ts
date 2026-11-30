@@ -34,6 +34,7 @@ function matchesStylePage(product: PublicProduct, pageId: string): boolean {
     type: product.type,
     originRegion: [product.originRegion, product.originCountry].filter(Boolean).join(','),
     name: product.productName,
+    chineseName: product.chineseName,
   });
   return GENERATED_CLAIMS.some(claim => claim.pageId === pageId && Boolean(claim.appliesWhen.type) && appliesTo(claim.appliesWhen, facts));
 }

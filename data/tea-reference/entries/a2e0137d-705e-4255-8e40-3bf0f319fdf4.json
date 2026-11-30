@@ -31,10 +31,6 @@
         "text": "At eighteen years the cake is well past the seven of the trade's saying, [tea in the first year, medicine at three, a treasure at seven](fujian-white:ageing). That is a saying, not a tested claim, and no agreed number of years makes a white tea aged. The years change the liquor too, which deepens and reddens as the tea ages."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Weigh about 5 grams to 100 ml, about a third of a gaiwan, because the leaf is light and bulky. Fuding and Zhenghe Silver Needle take water around 85 to 90°C and a first steep of 20 to 30 seconds; White Peony a little hotter, up to about 95°C; Shou Mei and Gong Mei take water just off a full boil. Then add about 5 seconds each round, for five to eight infusions. An aged white or a cake takes boiling water and a rinse or two, which wakes the leaf and clears any storage smell; keep the first pours short and lengthen them as the pressed leaf opens."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Fujian white",
@@ -69,10 +65,6 @@
     {
       "claimId": "fujian-white:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "fujian-white:brewing",
-      "rev": 2
     },
     {
       "claimId": "fujian-white:notice-aged",

@@ -19,6 +19,8 @@ const PAGE_KINDS = new Set([
   'leaf_grade',
   'reference_topic',
 ]);
+/** Pages for a word in a tea's name: each must say where a tea it names sits in the hierarchy. */
+const CLASSED_KINDS = new Set(['leaf_grade', 'named_tea']);
 const GEOGRAPHIC_KINDS = new Set(['major_region', 'tea_area']);
 const NON_PLACE_SOURCE_SHAPES = new Set(['route', 'list', 'grouping']);
 const FRONT_MATTER_KEYS = new Set([
@@ -28,6 +30,7 @@ const FRONT_MATTER_KEYS = new Set([
   'label',
   'native_name',
   'parent',
+  'class',
   'source_ids',
   'visibility',
 ]);
@@ -119,6 +122,9 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
     ? frontMatter.native_name.trim()
     : undefined;
   const sourceIds = frontMatter.source_ids;
+  // Where a tea named by this word truly sits: a family or type id, `any` (a word used across types)
+  // or `own` (a tea of its own, under no family). Researched, never assumed (Adrian, 2026-11-30).
+  const classOf = typeof frontMatter.class === 'string' ? frontMatter.class.trim() : undefined;
 
   if (!ID_PATTERN.test(id)) fail(fileName, `invalid page id ${id}`);
   if (!ID_PATTERN.test(slug)) fail(fileName, `invalid page slug ${slug}`);
@@ -132,6 +138,9 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
   if ((sourceIds ?? []).some(sourceId => !SOURCE_ID_PATTERN.test(sourceId))) fail(fileName, 'source_ids contains an invalid source id');
   if (new Set(sourceIds ?? []).size !== (sourceIds ?? []).length) fail(fileName, 'source_ids contains a duplicate');
   if (parent !== 'none' && !ID_PATTERN.test(parent)) fail(fileName, `invalid parent ${parent}`);
+  if (CLASSED_KINDS.has(kind) && !classOf) fail(fileName, `${kind} pages must say where the tea sits: class: <family or type id> | any | own`);
+  if (classOf !== undefined && !CLASSED_KINDS.has(kind)) fail(fileName, `class is only for ${[...CLASSED_KINDS].join(' and ')} pages`);
+  if (classOf !== undefined && classOf !== 'any' && classOf !== 'own' && !ID_PATTERN.test(classOf)) fail(fileName, `invalid class ${classOf}`);
 
   const bodyLines = match[2].trim().split('\n');
   const sections = [];
@@ -173,6 +182,7 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
     visibility,
     ...(nativeName ? { nativeName } : {}),
     parentId: parent === 'none' ? undefined : parent,
+    ...(classOf ? { classOf } : {}),
     sourceIds: declaredSourceIds,
     sections,
   };
@@ -300,6 +310,10 @@ export async function loadSourcePages({ pagesDirectory, translationsPath }) {
     // A grade of one type sits under it (Gong Ting under Shou); a picking word used across every type (Pre-Qingming) is a root.
     if (page.kind === 'leaf_grade' && parent && parent.kind !== 'tea_type') {
       throw new Error(`leaf_grade ${page.id} must have a tea_type parent or none`);
+    }
+    if (page.classOf && !['any', 'own'].includes(page.classOf)) {
+      const home = pagesById.get(page.classOf);
+      if (!home || !['tea_family', 'tea_type'].includes(home.kind)) throw new Error(`${page.id} class ${page.classOf} must be a tea_family or tea_type page, any or own`);
     }
     if (page.kind === 'tea_area' && (!parent || !['major_region', 'tea_area'].includes(parent.kind))) {
       throw new Error(`tea_area ${page.id} must have a major_region or tea_area parent`);

@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Tender bud
 native_name: 嫩芽
 parent: none
+class: any
 visibility: public
 ---
 

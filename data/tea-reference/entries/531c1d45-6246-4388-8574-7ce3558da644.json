@@ -31,10 +31,6 @@
         "text": "Made in 2023, it is three years old. Anhua tea is [kept for years](anhua-dark:ageing) and said to improve, though no agreed count of years marks it as aged. It wants a clean, dry, aired place, away from mould and other smells."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Anhua tea takes water at a full boil, ideally in a thick clay pot that keeps the heat in. Use about 5 to 6 grams to 100 ml, eased off the brick just before you brew. Rinse once or twice, quickly. Start with 10 to 30 seconds; a tight or old brick can take the longer end at first, and once the leaf loosens after the second steep, pour faster. Then add about 10 seconds each round. A good Fu brick or Qian Liang gives ten infusions or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Anhua dark tea",
@@ -65,10 +61,6 @@
     {
       "claimId": "anhua-dark:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "anhua-dark:brewing",
-      "rev": 2
     },
     {
       "claimId": "anhua-dark:common-impressions",

@@ -139,7 +139,7 @@ function EntryProse({ text, className = '' }: { text: string; className?: string
 
 /**
  * The tea's written entry from the Wisdom Base, as the shop's tea page reads
- * it: the story, what people often notice in the style, then brewing. Falls
+ * it: the story, then what people often notice in the style. No brewing (Adrian, 2026-11-30). Falls
  * back to the approved passages that match the tea when it has no entry yet.
  */
 export const LinkTeaEntry: React.FC<{ writing: LinkTeaWriting; className?: string }> = ({ writing, className = '' }) => {
@@ -156,12 +156,6 @@ export const LinkTeaEntry: React.FC<{ writing: LinkTeaWriting; className?: strin
             <div>
               <p className="label-caps text-tea-text-dim mb-2">What people often notice in {entry.notice.styleName}</p>
               <EntryProse text={entry.notice.text} className="text-tea-text-sec" />
-            </div>
-          )}
-          {entry.brewing && (
-            <div>
-              <p className="label-caps text-tea-text-dim mb-2">Brewing</p>
-              <EntryProse text={entry.brewing.text} className="text-tea-text" />
             </div>
           )}
         </>

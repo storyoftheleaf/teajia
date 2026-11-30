@@ -229,6 +229,7 @@ describe('sellable Tea Reference catalogue', () => {
       'sheng',
       'shou',
       'sichuan-dark',
+      'suan-gan-cha',
       'taiwan',
       'taiwan-oolong',
       'tea-heads',

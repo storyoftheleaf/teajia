@@ -33,10 +33,6 @@
         "text": "At forty-six years old, this is the kind of older brick the trade values more than a young one. Its liquor turns redder as the years pass, and how fast a [brick's ageing](sichuan-dark:ageing) goes depends on how it is stored."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "From a brick, cake or basket, ease the leaf off with a pick along a natural crack between the layers, and lift it in flakes rather than snapping it. Crumbs release everything at once and cloud the cup. Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water, plenty of leaf, about 5 to 7 grams to 100 ml, and a clay pot that holds the heat, because the coarse leaf gives up its flavour slowly. Steep in short pours, starting around 15 to 30 seconds and a little longer each time; late steeps can run well over a minute. It gives many infusions; if a cup runs heavy, pour sooner or use less leaf."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Sichuan border tea",
@@ -60,14 +56,6 @@
     {
       "claimId": "sichuan-dark:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "dark:brewing-pressed",
-      "rev": 2
-    },
-    {
-      "claimId": "sichuan-dark:brewing",
-      "rev": 2
     },
     {
       "claimId": "sichuan-dark:notice-aged",

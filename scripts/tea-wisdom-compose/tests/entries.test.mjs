@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { approvalRefusals, approvedEntries, refreshedKitBrewing, renderGeneratedEntries } from '../lib/entries.mjs';
+import { approvalRefusals, approvedEntries, renderGeneratedEntries } from '../lib/entries.mjs';
 
 const claims = [{ claimId: 'shou:definition', rev: 2 }, { claimId: 'shou:brewing', rev: 1 }];
 const file = (status, uses) => ({ status, record: { id: 'tea-1', name: 'Tea' }, entry: { productId: 'tea-1', paragraphs: [{ layer: 'type', text: 'A [ripe](shou:definition) tea.' }], missing: ['Photos'] }, claimUses: uses });
@@ -27,15 +27,3 @@ test('only approved entries whose claims still hold reach the shop, without the 
   assert.equal(renderGeneratedEntries({}).includes('= {};'), true);
 });
 
-test('a corrected kit brewing is put back on the entry, pressed section first, at its new revision', () => {
-  const kit = [{ claimId: 'shou:brewing', rev: 2, text: 'New brewing.' }, { claimId: 'shou:brewing-pressed', rev: 3, text: 'Break it gently.' }, { claimId: 'shou:definition', rev: 2, text: 'x' }];
-  const old = { ...file('approved', [{ claimId: 'shou:definition', rev: 2 }, { claimId: 'shou:brewing-pressed', rev: 1 }, { claimId: 'shou:brewing', rev: 1 }]) };
-  old.entry = { ...old.entry, brewing: { layer: 'brewing', text: 'Old pressed. Old brewing.' } };
-  const next = refreshedKitBrewing(old, kit);
-  assert.equal(next.entry.brewing.text, 'Break it gently. New brewing.');
-  assert.deepEqual(next.claimUses, [{ claimId: 'shou:definition', rev: 2 }, { claimId: 'shou:brewing-pressed', rev: 3 }, { claimId: 'shou:brewing', rev: 2 }]);
-  assert.equal(next.status, 'approved');
-  assert.deepEqual(approvalRefusals(next, kit), []);
-  assert.equal(refreshedKitBrewing(next, kit), null);
-  assert.equal(refreshedKitBrewing(file('approved', [{ claimId: 'shou:definition', rev: 2 }]), kit), null);
-});

@@ -27,10 +27,6 @@
         "text": "[Rock tea](yancha:definition) is the name for oolong, the [partly oxidised](oolong:definition) kind of tea, made in the [Wuyi Mountains](wuyi-mountains:where-it-is) of northern Fujian. Only tea from that area may carry the name. The bushes grow among the rock, in crevices, on ledges and on terraces in cliff country, in soil weathered from the stone and under heavy fog and rain. The leaf is twisted into long thin strips and finished over [charcoal](yancha:making) in several rounds, with weeks or months of rest between them. That slow roast dries the tea so it keeps, and makers match its strength to the leaf in front of them."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Rock tea wants plenty of leaf and water at a full boil, 95 to 100°C; a light roast can take 90 to 95°C. Use about 5 to 8 grams to 100 ml, filling a third of the gaiwan or more; a white porcelain gaiwan shows the tea honestly, and a clay pot holds the heat. Rinse once, pouring it off within a few seconds. Keep the first three steeps under about 20 seconds, then add 10 seconds or so each round. Good rock tea gives seven infusions or more. If the leaf is broken or the cup bitter, use less leaf and pour sooner. An aged rock tea takes the same full boil, in a clay pot that holds the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Wuyi rock tea",
@@ -66,10 +62,6 @@
     {
       "claimId": "yancha:making",
       "rev": 1
-    },
-    {
-      "claimId": "yancha:brewing",
-      "rev": 2
     },
     {
       "claimId": "yancha:common-impressions",

@@ -5,6 +5,7 @@ kind: named_tea
 label: Nanqiao Ruigong Brick
 native_name: 南峤瑞贡金砖
 parent: shou
+class: shou
 visibility: public
 source_ids:
   - dahonghua-ruigong-brick

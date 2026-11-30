@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Yi Ji
 native_name: 一级
 parent: anhua-dark
+class: anhua-dark
 visibility: draft
 ---
 

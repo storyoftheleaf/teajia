@@ -37,10 +37,6 @@
         "text": "At a hundred and six years, this tea stands outside any named tradition. Lapsang has no recognised [tradition of long ageing](lapsang:ageing), and no category of red tea aged for decades is described."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Lapsang Souchong",
@@ -79,10 +75,6 @@
     {
       "claimId": "lapsang:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "lapsang:brewing",
-      "rev": 2
     },
     {
       "claimId": "lapsang:notice-aged",

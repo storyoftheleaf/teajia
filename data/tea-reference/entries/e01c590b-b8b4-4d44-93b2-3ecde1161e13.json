@@ -27,10 +27,6 @@
         "text": "Dark tea is made to be kept, and the trade [values it more with age](dark:ageing). This one is thirty-six years old. How far it has changed depends on how it was stored. The trade does not agree on one way: some keep dark tea cool and dry for a slow, clean change, others warmer and more humid for a faster one."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "dark tea",
@@ -54,10 +50,6 @@
     {
       "claimId": "dark:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "dark:brewing",
-      "rev": 2
     },
     {
       "claimId": "dark:common-impressions",

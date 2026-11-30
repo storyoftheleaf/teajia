@@ -33,10 +33,6 @@
         "text": "At ninety-two years it stands outside any described practice. Lapsang has [no recognised tradition of long ageing](lapsang:ageing), and the trade names no category of decades-old red tea. What it does record is the first few years in good storage, when the pine smoke softens. This leaf has gone far beyond that, and it is a record of how the village made tea long before the trade of today."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Lapsang Souchong",
@@ -67,10 +63,6 @@
     {
       "claimId": "lapsang:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "lapsang:brewing",
-      "rev": 2
     },
     {
       "claimId": "lapsang:notice-aged",

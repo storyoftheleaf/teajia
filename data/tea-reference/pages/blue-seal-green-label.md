@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Blue Seal Green Label
 native_name: 蓝印绿标
 parent: sheng
+class: sheng
 visibility: draft
 ---
 

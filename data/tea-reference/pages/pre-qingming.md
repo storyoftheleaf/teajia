@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Pre-Qingming
 native_name: 明前
 parent: none
+class: any
 visibility: public
 ---
 

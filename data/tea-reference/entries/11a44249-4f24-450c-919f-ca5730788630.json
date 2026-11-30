@@ -1,79 +1,66 @@
 {
-  "status": "approved",
-  "composedAt": "2026-11-29T12:12:25.769Z",
-  "writer": "claude opus",
-  "checker": "claude opus",
-  "record": {
-    "id": "11a44249-4f24-450c-919f-ca5730788630",
-    "name": "Ya Bao Cake",
-    "chineseName": "芽苞",
-    "type": "White",
-    "form": "Cake",
-    "year": null,
-    "origin": null,
-    "stockGrams": 1580,
-    "pricePerGramUsd": 0.61,
-    "tags": []
-  },
-  "entry": {
-    "productId": "11a44249-4f24-450c-919f-ca5730788630",
-    "paragraphs": [
-      {
-        "layer": "grade",
-        "text": "Ya bao (芽苞), the [bud pod](ya-bao:definition), is a picking word: the plump, unopened bud of a Yunnan tea tree, taken before any leaf has come out. This cake is made of those buds alone. Ya bao as a kind [comes from wild or very old trees](ya-bao:how-made-and-sold), which is why there is little of it, and is picked once a year, in winter or early spring. The name tells you what was picked. It does not say which village grew the buds or how old the trees are."
-      },
-      {
-        "layer": "type",
-        "text": "The buds are made as [white tea](white:definition), the style with the fewest steps. They are [withered](white:making) slowly and dried at low heat, never heated to stop their change, never rolled or bruised, so each bud keeps its shape and its white down. Pressed white tea is recent: cakes appeared in the 2000s, mostly made from larger leaf, and the leaf is [pressed](white:pressing) because a cake is easier to keep. Kept that way, the tea goes on changing with the years."
-      }
-    ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "The more delicate the leaf, the cooler the water. Weigh about 5 grams for 100 ml, roughly a third of a gaiwan, because white tea is light and bulky and a spoon will mislead you. Silver Needle takes water around 85 to 90°C and a first steep of 20 to 30 seconds, since the downy buds give up their flavour slowly. White Peony takes water a little hotter, up to about 95°C, and Shou Mei water at or just off the boil. Add 5 to 10 seconds each round, for five to eight infusions. Aged white tea and cakes take boiling water and a quick rinse, which wakes the leaf; keep the first pours short and lengthen them as the pressed leaf opens."
-    },
-    "notice": {
-      "layer": "notice",
-      "styleName": "white tea",
-      "text": "In young white tea: a sweet, light cup, often floral, with hay and a honeyed finish. Silver Needle is the softest, with hay and gentle flowers; White Peony is fuller; Gong Mei and Shou Mei are stronger and rounder, with dried fruit and herbs."
-    },
-    "missing": [
-      "A Wisdom entry for its place, or a more specific origin",
-      "The year it was made: unlocks the age paragraph",
-      "A voice note from you on this lot",
-      "Photos"
-    ]
-  },
-  "claimUses": [
-    {
-      "claimId": "ya-bao:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "ya-bao:how-made-and-sold",
-      "rev": 1
-    },
-    {
-      "claimId": "white:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "white:making",
-      "rev": 1
-    },
-    {
-      "claimId": "white:pressing",
-      "rev": 1
-    },
-    {
-      "claimId": "white:brewing",
-      "rev": 2
-    },
-    {
-      "claimId": "white:common-impressions",
-      "rev": 1
-    }
+ "status": "approved",
+ "composedAt": "2026-11-30T01:15:20.145Z",
+ "writer": "claude opus (thread: tea hierarchy)",
+ "checker": "entryProblems + Adrian's request 2026-11-30",
+ "record": {
+  "id": "11a44249-4f24-450c-919f-ca5730788630",
+  "name": "Ya Bao Cake",
+  "chineseName": "芽苞",
+  "type": "White",
+  "form": "Cake",
+  "year": null,
+  "origin": null,
+  "stockGrams": 1580,
+  "pricePerGramUsd": 0.61,
+  "tags": []
+ },
+ "entry": {
+  "productId": "11a44249-4f24-450c-919f-ca5730788630",
+  "paragraphs": [
+   {
+    "layer": "grade",
+    "text": "Ya bao (芽苞) means [bud pod](ya-bao:definition): the fat, tightly closed winter bud of a wild Yunnan tree, picked before it opens. It is a tea of its own, not a white tea and not a pu’er, even though sellers often file it with one or the other because it is dried so simply. Buds like these are [picked in the first weeks of the year](ya-bao:how-made-and-sold) from trees that grow scattered through the forest rather than in garden rows, and they are dried in the sun with nothing else done to them. This cake is those buds, pressed."
+   },
+   {
+    "layer": "grade",
+    "text": "Look closely at one and you will see why it is different. Each bud is [a sheaf of buds nested inside each other](ya-bao:which-plant), like a small bamboo shoot, that would have grown into a shoot of several leaves. Which plant it comes from varies, and some ya bao is not from the ordinary tea plant at all, so [how much caffeine it has](ya-bao:caffeine) varies with the plant too. The name does not say which village these buds came from or how old the trees are."
+   }
   ],
-  "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-29T12:25:04.825Z"
+  "notice": {
+   "layer": "notice",
+   "styleName": "Ya Bao",
+   "text": "A pale liquor with a sweet scent. Pine needles and resin come first for most people, then fruit such as apricot, peach or berries. The cup is gentle, seldom bitter, and the buds hold up to a great many infusions."
+  },
+  "missing": [
+   "A Wisdom entry for its place, or a more specific origin",
+   "A voice note from you on this lot",
+   "Photos"
+  ]
+ },
+ "claimUses": [
+  {
+   "claimId": "ya-bao:definition",
+   "rev": 2
+  },
+  {
+   "claimId": "ya-bao:how-made-and-sold",
+   "rev": 2
+  },
+  {
+   "claimId": "ya-bao:which-plant",
+   "rev": 1
+  },
+  {
+   "claimId": "ya-bao:caffeine",
+   "rev": 1
+  },
+  {
+   "claimId": "ya-bao:common-impressions",
+   "rev": 1
+  }
+ ],
+ "problems": [],
+ "unsupported": [],
+ "approvedAt": "2026-11-30T01:15:20.146Z"
 }

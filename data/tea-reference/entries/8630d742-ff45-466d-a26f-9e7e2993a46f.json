@@ -31,10 +31,6 @@
         "text": "This lot is from 2023, so it is three years old. Red tea has [no tradition of ageing](red:ageing): sealed, it keeps for about a year and a half to three years, and this tea now sits at the far end of that span."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with water around 90 to 95°C. Delicate bud teas like the cooler end; robust, larger leaf can go toward the boil. It needs no rinse, or only a quick one. Pour from a little height and pour out quickly: the first few steeps want only 5 to 10 seconds, then add 5 to 10 seconds each round, for eight to ten infusions. Left too long it turns bitter and drying, because time pulls more tannin from the leaf, so if a cup is harsh, pour faster before you lower the heat."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "red tea",
@@ -69,10 +65,6 @@
     {
       "claimId": "red:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "red:brewing",
-      "rev": 2
     },
     {
       "claimId": "red:common-impressions",

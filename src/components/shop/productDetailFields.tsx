@@ -8,16 +8,30 @@ import type { ListingPassage } from '../../wisdom/reference/claims';
 import { findProductOriginReference } from '../../wisdom/reference/catalogue';
 import type { TeaReferenceCatalogue } from '../../wisdom/reference/types';
 import { regionElevationPresentation } from '../../wisdom/regions';
+import { namePagesFor, teaPlacement } from '../../wisdom/reference/teaPlacement';
+import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/generatedPages';
 import { normalizeTeaForm, normalizeTeaType, TEA_TYPES } from '../../wisdom/vocabulary';
 import type { Fact } from '../wisdom/FactGrid';
 
+/**
+ * A tea of its own kind (Ya Bao) is named as that kind, never by the shelf it sits on
+ * ("White"): teaPlacement.ts. Undefined for every other tea.
+ */
+export function ownKindLabel(item: Pick<InventoryItem, 'category' | 'name' | 'variant' | 'chineseName' | 'type'>): string | undefined {
+  if (item.category !== 'tea') return undefined;
+  return teaPlacement([item.variant || item.name, item.chineseName], normalizeTeaType(item.type) ?? undefined).ownClass?.label;
+}
+
 export function productIdentity(item: InventoryItem) {
+  const ownKind = ownKindLabel(item);
   return {
     item,
     productName: item.variant || item.name,
     givenName: item.variant !== item.name ? item.name : '',
     teaType: item.type,
-    typeLabel: item.category === 'ware' ? item.type : undefined,
+    typeLabel: item.category === 'ware' ? item.type : ownKind,
+    /** True when the shelf type is not what the tea is, so nothing says "Other white" of it. */
+    ownKind: Boolean(ownKind),
     chineseCharacters: (item.chineseName ?? '').replace(/[0-9A-Za-z\s]/g, ''),
     typeColor: getTeaColor(item.type),
   };
@@ -59,13 +73,23 @@ export function teaFacts(item: InventoryItem, catalogue: TeaReferenceCatalogue |
   const named = wisdom?.namedTeaId && catalogue?.pages.find(page => page.kind === 'named_tea' && page.id === wisdom.namedTeaId);
   const regionName = region?.province || region?.name;
   const reference = findProductOriginReference(catalogue, item.id, item.origin);
+  // Where the tea sits, from its name (teaPlacement.ts): Ya Bao is its own kind, whatever shelf it is on.
+  const names = [item.variant || item.name, item.chineseName];
+  const placement = teaPlacement(names, recordedType ?? undefined);
+  const own = placement.ownClass;
+  // Every word in the name with a Wisdom page (a grade, a picking word, a named tea) gets its row and link.
+  const nameWords = namePagesFor(names, GENERATED_TEA_REFERENCE_PAGES)
+    .filter(page => page.kind === 'leaf_grade' && page.id !== own?.id && page.id !== wisdom?.grade);
+  const wordRoute = (page: { id: string }) => `/wisdom/grade/${encodeURIComponent(page.id)}`;
   return [
     { label: 'Vintage', value: known(item.year) },
-    ...(family ? [{ label: 'Tea family', value: family.name, to: '/wisdom/family/' + encodeURIComponent(family.id) }] : []),
-    ...(typeLink ? [{ label: 'Type', value: item.type, to: typeLink }] : []),
+    ...(own ? [{ label: 'Kind', value: own.label, to: wordRoute(own) }]
+      : family && !placement.conflict ? [{ label: 'Tea family', value: family.name, to: '/wisdom/family/' + encodeURIComponent(family.id) }] : []),
+    ...(!own ? [{ label: 'Type', value: known(item.type), to: typeLink }] : []),
     ...(gradeLink && wisdom?.grade ? [{
       label: 'Grade', value: wisdom.grade.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '), to: gradeLink,
     }] : []),
+    ...nameWords.map(page => ({ label: 'In the name', value: page.label, to: wordRoute(page) })),
     reference ? {
       label: 'Region', value: reference.name, to: `/wisdom/region/${reference.id}`,
       state: { fromProduct: { id: item.id, slug: item.slug, name: item.variant || item.name, store, originId: reference.id } },
@@ -73,8 +97,18 @@ export function teaFacts(item: InventoryItem, catalogue: TeaReferenceCatalogue |
     { label: 'Location', value: known(item.origin), to: linkFor('location') },
     { label: 'Leaf cultivar', value: known(item.cultivar ?? '') },
     { label: 'Format', value: known(item.form) },
+    { label: 'Piece', value: pieceLabel(item) },
     ...(named ? [{ label: 'Named tea', value: named.label, to: '/wisdom/named/' + encodeURIComponent(named.id) }] : []),
   ];
+}
+
+/** "150 g cake": the weight of one piece, when the tea is pressed or packed in pieces. */
+function pieceLabel(item: InventoryItem): string {
+  const grams = item.pieceWeightG;
+  if (typeof grams !== 'number' || !Number.isFinite(grams) || grams <= 0) return '';
+  const form = normalizeTeaForm(item.form);
+  const noun = form && form !== 'Loose' && form !== 'Rolled' ? form.toLowerCase() : 'piece';
+  return `${grams} g ${noun}`;
 }
 
 function known(value: string | undefined) {
@@ -117,7 +151,6 @@ export interface ProductReading {
   introduction?: string;
   clay?: ReadingSection;
   sections: ReadingSection[];
-  brewing?: string[];
 }
 
 function passage(label: string, ...text: (string | undefined)[]): ReadingSection {
@@ -143,8 +176,10 @@ function teaIntroduction(item: InventoryItem) {
   const names = { Loose: 'Loose leaf', Rolled: 'Rolled leaf', Cake: 'A tea cake', Brick: 'A tea brick',
     Tuo: 'A tuo', Ball: 'A tea ball', Bag: 'Bagged tea' };
   const origin = known(item.origin);
-  if (form) return names[form] + (origin ? ` from ${origin}.` : '.');
-  return origin ? `This tea comes from ${origin}.` : '';
+  // Without a place the line only repeats the Format row ("A tea cake."), so it is left out.
+  if (!origin) return '';
+  if (form) return `${names[form]} from ${origin}.`;
+  return `This tea comes from ${origin}.`;
 }
 
 export function teaReading(item: InventoryItem, surface: 'card' | 'page'): ProductReading {
@@ -167,7 +202,6 @@ export function teaReading(item: InventoryItem, surface: 'card' | 'page'): Produ
       passage('Mood', item.mood),
       passage('Experience', item.experience),
     ],
-    brewing: item.tasting?.brewing,
   };
 }
 
