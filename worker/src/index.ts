@@ -5925,6 +5925,8 @@ export interface AttentionItem {
   no_price?: boolean;
   /** Unsent only: the order's stock has been taken, so it can be marked sent. */
   stock_taken?: boolean;
+  /** Request only: what they wrote with it. */
+  message?: string | null;
 }
 
 /** Per kind. A list longer than this is not a list, it is a backlog. */
@@ -6033,7 +6035,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A request nobody has answered. `replied` and `closed` have been answered;
     // a converted one has become an order and belongs to the unpriced kind.
     env.DB.prepare(
-      `SELECT id, name, phone, items, total_usd, ref_number, created_at, COUNT(*) OVER () AS total_count
+      `SELECT id, name, phone, items, total_usd, message, ref_number, created_at, COUNT(*) OVER () AS total_count
          FROM inquiries
         WHERE account_id = ?
           AND converted_invoice_id IS NULL
@@ -6141,6 +6143,7 @@ const handleGetAttention: Handler = async (request, env) => {
       whatsapp: (row.phone as string | null) || null,
       amount_usd: row.total_usd == null ? null : Number(row.total_usd),
       teas: inquiryTeaNames(row.items),
+      message: String(row.message ?? '').trim() || null,
     });
   }
 

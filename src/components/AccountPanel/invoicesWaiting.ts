@@ -57,21 +57,26 @@ type InvoiceRow = {
 
 const alive = (row: InvoiceRow) => row.status !== 'Void' && !row.deleted_at && !!row.payment;
 
+/** One invoice row as the parts that open it in place read it (Your Table, Today). */
+export function waitingInvoiceOf(row: InvoiceRow & { payment: InvoicePayment }): WaitingInvoice {
+  return {
+    id: row.id,
+    invoice_number: row.invoice_number || '',
+    customer_name: (row.customer_name || '').trim(),
+    customer_whatsapp: row.customer_whatsapp?.trim() || null,
+    outstanding_usd: row.payment.outstanding_usd,
+    claimed: row.payment.claims_pending > 0,
+    part_paid: row.payment.paid_usd > 0,
+    draft: row.status === 'Draft',
+    created_at: row.created_at || '',
+    payment: row.payment,
+  };
+}
+
 export function invoicesWaiting(invoices: InvoiceRow[]): WaitingInvoice[] {
   return invoices
     .filter(row => alive(row) && row.payment!.outstanding_usd > 0)
-    .map(row => ({
-      id: row.id,
-      invoice_number: row.invoice_number || '',
-      customer_name: (row.customer_name || '').trim(),
-      customer_whatsapp: row.customer_whatsapp?.trim() || null,
-      outstanding_usd: row.payment!.outstanding_usd,
-      claimed: row.payment!.claims_pending > 0,
-      part_paid: row.payment!.paid_usd > 0,
-      draft: row.status === 'Draft',
-      created_at: row.created_at || '',
-      payment: row.payment!,
-    }))
+    .map(row => waitingInvoiceOf(row as InvoiceRow & { payment: InvoicePayment }))
     // A buyer who says they paid comes first, then the oldest.
     .sort((a, b) => Number(b.claimed) - Number(a.claimed) || a.created_at.localeCompare(b.created_at));
 }

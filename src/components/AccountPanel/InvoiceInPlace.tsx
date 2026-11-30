@@ -17,7 +17,9 @@ const InvoiceInPlace: React.FC<{
   onChanged: () => void;
   onClose: () => void;
   onGo: (path: string) => void;
-}> = ({ invoice, onChanged, onClose, onGo }) => (
+  /** Where the edit form opens over the page itself (Today); else it goes to Sales. */
+  onEdit?: () => void;
+}> = ({ invoice, onChanged, onClose, onGo, onEdit }) => (
   <ToastProvider>
     <div className="space-y-3 pb-5 pt-1" data-testid="table-invoice-open">
       {!invoice.draft && (
@@ -41,7 +43,7 @@ const InvoiceInPlace: React.FC<{
         <Button variant="quiet" onClick={onClose}>Close</Button>
         <span className="flex flex-wrap items-center gap-2">
           <Button variant="quiet" onClick={() => onGo(waitingInvoicePath(invoice.id))}>Whole order</Button>
-          <Button variant="secondary" onClick={() => onGo(editInvoicePath(invoice.id))}>Edit invoice</Button>
+          <Button variant="secondary" onClick={() => (onEdit ? onEdit() : onGo(editInvoicePath(invoice.id)))}>Edit invoice</Button>
         </span>
       </div>
     </div>
