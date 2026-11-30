@@ -14,7 +14,7 @@ export function SupplierActionsMenu({ label, items, onRename, onAssign, onDetail
 }) {
   const supplier = items.find(product => product.vendor?.trim());
   const Icon = phone ? ChevronRight : ChevronDown;
-  return <AnchoredMenu align="right" width={180} trigger={props => <button {...props} type="button" className={phone ? 'tap-target w-10 flex items-end justify-center pb-3 text-tea-gold' : 'tap-target'} aria-label={`Supplier actions for ${label}`}><Icon size={16} aria-hidden="true" /></button>}>
+  return <AnchoredMenu align="right" width={180} trigger={props => <button {...props} type="button" className={phone ? 'tap-target w-10 flex items-center justify-center text-tea-gold' : 'tap-target'} aria-label={`Supplier actions for ${label}`}><Icon size={16} aria-hidden="true" /></button>}>
     {close => <>
       {onDetails && supplier && <button type="button" role="menuitem" className="stock-supplier-edit-option" onClick={() => { close(); onDetails(supplier); }}>Supplier details</button>}
       <button type="button" role="menuitem" className="stock-supplier-edit-option" onClick={() => { close(); if (supplier) onRename(supplier); else onAssign([...items]); }}><Pencil size={15} aria-hidden="true" />{supplier ? 'Edit supplier name' : 'Assign suppliers'}</button>

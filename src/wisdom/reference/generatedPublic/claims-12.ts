@@ -3,6 +3,168 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "ya-an:known-for",
+    "pageId": "ya-an",
+    "sectionKey": "known-for",
+    "label": "The two teas Ya'an is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yaan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雅安藏茶",
+        "pinyin": "Yǎ'ān Zàngchá",
+        "gloss": "Ya'an Tibetan tea, the modern name for Sichuan border tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two kinds of tea Ya'an is known for",
+    "text": "Ya'an is known for two quite different kinds of tea. One is the green tea of Mengding Shan, made from young spring leaf and sold as a fine tea. The other is dark tea for Tibet, made from mature leaf and pressed into bricks. The city's tea trade today carries both names, Mengding Shan tea and Ya'an Tibetan tea. They share a place but not a market, a leaf grade or a way of drinking.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-an:mengding-shan",
+    "pageId": "ya-an",
+    "sectionKey": "mengding-shan",
+    "label": "Mengding Shan",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yaan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蒙顶山",
+        "pinyin": "Méngdǐng Shān",
+        "gloss": "Mengding Mountain"
+      },
+      {
+        "original": "蒙顶甘露",
+        "pinyin": "Méngdǐng Gānlù",
+        "gloss": "Mengding sweet dew, a green tea"
+      },
+      {
+        "original": "蒙顶黄芽",
+        "pinyin": "Méngdǐng Huángyá",
+        "gloss": "Mengding yellow bud, a yellow tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Mengding Shan and its teas",
+    "text": "Mengding Shan is the mountain behind most of the fine tea of Ya'an. It rises to about 1,450 metres, and the tea gardens climb its slopes. Its best known teas are green: Mengding Ganlu, a small curled leaf, and Mengding Mao Feng and Shihua. It also makes a famous yellow tea, Mengding Huangya. The mountain's name is protected as a geographical indication, so Mengding Shan on a label should mean tea from this area. Tea tradition ties it to Wu Lizhen, said to have planted the first tea bushes here more than two thousand years ago. That is a story the trade tells with pride, and it is not proven history.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-an:tibet-trade",
+    "pageId": "ya-an",
+    "sectionKey": "tibet-trade",
+    "label": "Ya'an and the road to Tibet",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yaan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "茶马古道",
+        "pinyin": "Chá Mǎ Gǔdào",
+        "gloss": "Tea Horse Road"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ya'an's role in the Tibet tea trade",
+    "text": "For about a thousand years Ya'an was where tea for Tibet began its journey. Porters carried the bricks on foot from Ya'an to Kangding, and from there the tea went on to Lhasa and other Tibetan towns. In return Tibet sent horses. This is the reason Ya'an is a dark tea place as well as a green tea place. The making of that tea, the bricks and how they are drunk are on the page for Sichuan border tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-an:where-it-is",
+    "pageId": "ya-an",
+    "sectionKey": "where-it-is",
+    "label": "Where Ya'an is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yaan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雅安",
+        "pinyin": "Yǎ'ān",
+        "gloss": "Ya'an, a city in western Sichuan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ya'an location and its place on the road to Tibet",
+    "text": "Ya'an is a prefecture-level city in western Sichuan, on the western edge of the Sichuan Basin where the land climbs towards the Tibetan plateau. Mountains close it in, and four rivers run through it. It sits on the old road from the basin to Kangding and Tibet, which is why its tea went west. Mengding Shan, the best known tea mountain in Sichuan, is in Mingshan, in the east of the city's area.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-bao:caffeine",
+    "pageId": "ya-bao",
+    "sectionKey": "caffeine",
+    "label": "Caffeine",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "ya-bao"
+    },
+    "terms": [
+      {
+        "original": "芽苞",
+        "pinyin": "yá bāo",
+        "gloss": "bud pod"
+      }
+    ],
+    "rev": 1,
+    "scope": "Caffeine in ya bao depends on the plant: none reported in C. crassicolumna, present in C. taliensis",
+    "text": "How much caffeine a ya bao has depends on its plant. Buds of Camellia crassicolumna are reported to have none, and some sellers describe their ya bao as having extremely little. Camellia taliensis does contain caffeine. A seller's word for the plant is the best guide you will get.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-bao:common-impressions",
+    "pageId": "ya-bao",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "ya-bao"
+    },
+    "terms": [
+      {
+        "original": "芽苞",
+        "pinyin": "yá bāo",
+        "gloss": "bud pod"
+      }
+    ],
+    "rev": 1,
+    "scope": "What people often notice in Ya Bao itself (never white tea's notes): pale liquor, sweet, pine and resin, fruit, gentle, many infusions",
+    "text": "A pale liquor with a sweet scent. Pine needles and resin come first for most people, then fruit such as apricot, peach or berries. The cup is gentle, seldom bitter, and the buds hold up to a great many infusions.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ya-bao:definition",
     "pageId": "ya-bao",
     "sectionKey": "definition",
@@ -117,7 +279,8 @@ export const PART: readonly PublicClaim[] = [
         "rougui",
         "meizhan",
         "pao",
-        "xian"
+        "xian",
+        "zhuangyuan"
       ]
     },
     "terms": [
@@ -152,7 +315,8 @@ export const PART: readonly PublicClaim[] = [
         "rougui",
         "meizhan",
         "pao",
-        "xian"
+        "xian",
+        "zhuangyuan"
       ]
     },
     "terms": [],
@@ -181,7 +345,8 @@ export const PART: readonly PublicClaim[] = [
         "rougui",
         "meizhan",
         "pao",
-        "xian"
+        "xian",
+        "zhuangyuan"
       ]
     },
     "terms": [],
@@ -247,7 +412,8 @@ export const PART: readonly PublicClaim[] = [
         "rougui",
         "meizhan",
         "pao",
-        "xian"
+        "xian",
+        "zhuangyuan"
       ]
     },
     "terms": [
@@ -282,7 +448,8 @@ export const PART: readonly PublicClaim[] = [
         "rougui",
         "meizhan",
         "pao",
-        "xian"
+        "xian",
+        "zhuangyuan"
       ]
     },
     "terms": [
@@ -327,7 +494,8 @@ export const PART: readonly PublicClaim[] = [
         "rougui",
         "meizhan",
         "pao",
-        "xian"
+        "xian",
+        "zhuangyuan"
       ]
     },
     "terms": [],
@@ -356,7 +524,8 @@ export const PART: readonly PublicClaim[] = [
         "rougui",
         "meizhan",
         "pao",
-        "xian"
+        "xian",
+        "zhuangyuan"
       ]
     },
     "terms": [
@@ -421,7 +590,8 @@ export const PART: readonly PublicClaim[] = [
         "rougui",
         "meizhan",
         "pao",
-        "xian"
+        "xian",
+        "zhuangyuan"
       ]
     },
     "terms": [],
@@ -450,7 +620,8 @@ export const PART: readonly PublicClaim[] = [
         "rougui",
         "meizhan",
         "pao",
-        "xian"
+        "xian",
+        "zhuangyuan"
       ]
     },
     "terms": [
@@ -495,7 +666,8 @@ export const PART: readonly PublicClaim[] = [
         "rougui",
         "meizhan",
         "pao",
-        "xian"
+        "xian",
+        "zhuangyuan"
       ]
     },
     "terms": [
@@ -579,6 +751,41 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
     "text": "Shui Xian is the most widely grown and drunk Wuyi cultivar and usually the least expensive of the main teas. It came to Wuyi in the Qing dynasty from elsewhere in northern Fujian, and Wuyi Shui Xian is traditionally roasted a shade darker than most rock tea. Lao cong, old-bush Shui Xian, comes from older bushes, costs more and is said to carry a woody, mossy character of its own, and Shui Xian, old bush above all, is the Wuyi tea most often said to age well.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yancha:zhuangyuan-hong",
+    "pageId": "yancha",
+    "sectionKey": "zhuangyuan-hong",
+    "label": "Zhuangyuan Hong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "zhuangyuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "状元红",
+        "pinyin": "zhuàngyuán hóng",
+        "gloss": "Zhuangyuan red; a bush name, not a red tea"
+      },
+      {
+        "original": "名丛",
+        "pinyin": "míng cóng",
+        "gloss": "named bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wuyi oolong named Zhuangyuan Hong",
+    "text": "Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.",
     "sourceIds": [],
     "reviewState": "approved"
   },
@@ -745,200 +952,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 2,
     "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
     "text": "Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan-white:common-impressions",
-    "pageId": "yunnan-white",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan-white:definition",
-    "pageId": "yunnan-white",
-    "sectionKey": "definition",
-    "label": "What Yunnan white is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white is white tea made from Yunnan’s large-leaf tea plants, rather than from the small and medium-leaf bush cultivars of Fujian. It is mostly picked in spring, as buds or a bud with one to three leaves, and its buds are typically large and silver-haired. Unlike Fuding white tea it is mostly not sold by grade.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan-white:history",
-    "pageId": "yunnan-white",
-    "sectionKey": "history",
-    "label": "How Yunnan white began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white is a recent tea in the market. The name Moonlight White and the trade in Yunnan white tea have grown popular only in recent years, though local practice may be older.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan-white:making",
-    "pageId": "yunnan-white",
-    "sectionKey": "making",
-    "label": "How Yunnan white is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white follows the white tea way: the leaf is withered and then dried, never heated to stop its change and never rolled. The withering is done indoors or in shade rather than in hot midday sun, and the leaf is then dried by air, without the final low bake that Fujian white tea usually gets. A longer or darker wither gives a darker, redder cup. It is sold loose and pressed, in the cake, coin and brick shapes of pu’er.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan-white:moonlight-white",
-    "pageId": "yunnan-white",
-    "sectionKey": "moonlight-white",
-    "label": "Moonlight White",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_includes": [
-        "moonlight"
-      ]
-    },
-    "terms": [
-      {
-        "original": "月光白",
-        "pinyin": "yuè guāng bái",
-        "gloss": "Moonlight White"
-      }
-    ],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too. Two explanations are given for the name: the look of the leaf, dark on top and silver beneath, like the moon in a dark sky, and a story that it was picked or withered by moonlight.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan:geographic-frame",
-    "pageId": "yunnan",
-    "sectionKey": "geographic-frame",
-    "label": "The geographic frame",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Pu’er is unusually place-bound for a broad tea family. Yunnan is the central geographic frame, while comparable processing outside the province does not by itself make a tea Yunnan Pu’er.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan:reading-labels",
-    "pageId": "yunnan",
-    "sectionKey": "reading-labels",
-    "label": "Read labels with care",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Regional schemes are editorial aids rather than a single settled ladder. Boundaries, spellings, and the prominence given to one place over another vary, and famous names also function as commercial language. A place label is useful context, not proof of a tea’s exact origin.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan:regional-map",
-    "pageId": "yunnan",
-    "sectionKey": "regional-map",
-    "label": "A map of regions",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Reference maps commonly begin with Xishuangbanna, Pu’er Prefecture, and Lincang, then move toward counties, mountain areas, villages, and local names. Xishuangbanna is often divided into eastern and western tea areas, while other production extends through Yunnan beyond those best-known centers.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhenghe:history",
-    "pageId": "zhenghe",
-    "sectionKey": "history",
-    "label": "How Zhenghe's tea story is told",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
-    "text": "Zhenghe is an old tea county, and its name is part of the story. The usual telling says the emperor of the Song period renamed it after his reign title because he liked its tea. The tale is widely repeated, but it is copied from one page to the next and not checked against a record, so it is a story and not a fact on this page. What is better supported is the later one: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
     "sourceIds": [],
     "reviewState": "approved"
   }

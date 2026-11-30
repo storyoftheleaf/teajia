@@ -5,6 +5,37 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tongqinghao",
+    "slug": "tongqinghao",
+    "kind": "reference_topic",
+    "label": "Tongqinghao",
+    "visibility": "draft",
+    "nativeName": "同慶號",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "who",
+        "label": "Who Tongqinghao is",
+        "sourceIds": []
+      },
+      {
+        "key": "old-and-new",
+        "label": "The old house and the name today",
+        "sourceIds": []
+      },
+      {
+        "key": "antique-cakes",
+        "label": "Antique cakes and the price of the name",
+        "sourceIds": []
+      },
+      {
+        "key": "who-holds-the-name",
+        "label": "Who holds the name",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "white",
     "slug": "white",
     "kind": "tea_family",
@@ -465,6 +496,11 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "shui-xian",
         "label": "Shui Xian",
+        "sourceIds": []
+      },
+      {
+        "key": "zhuangyuan-hong",
+        "label": "Zhuangyuan Hong",
         "sourceIds": []
       },
       {

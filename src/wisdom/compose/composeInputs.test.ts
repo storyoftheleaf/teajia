@@ -34,6 +34,16 @@ describe('composeInputs for any kit', () => {
     expect(inputs.fixed.claimIds).toEqual(['liu-bao:notice-aged']);
   });
 
+  it('brings the family section a name word points to, and leaves it off teas without the word', () => {
+    const shai = { id: 'shai', product_name: 'Ancient Wild Shai Hong', type: 'Red', form: 'Loose', year: null, origin_region: 'Yunnan', origin_country: 'China' };
+    const type = ids(composeInputs(shai, claims, { thisYear: 2026, pages }).layers.type);
+    expect(type[0]).toBe('shai-hong:definition');
+    expect(type).toContain('red:wild');
+    expect(type).not.toContain('red:making');
+    const plain = { ...shai, id: 'plain', product_name: 'Shai Hong' };
+    expect(ids(composeInputs(plain, claims, { thisYear: 2026, pages }).layers.type)).not.toContain('red:wild');
+  });
+
   it('gives an aged raw pu’er the general ageing section and the aged style line', () => {
     const raw = { id: 'raw', product_name: 'Yiwu Raw Puerh', type: 'Sheng Puer', form: 'Cake', year: 2004, origin_region: 'Yiwu, Yunnan', origin_country: 'China' };
     const inputs = composeInputs(raw, claims, { thisYear: 2026, pages });

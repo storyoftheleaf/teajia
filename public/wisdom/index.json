@@ -6,7 +6,7 @@
   "homepage": "https://teajia.com",
   "contact": "hello@teajia.com",
   "counts": {
-    "cultivars": 79,
+    "cultivars": 80,
     "regions": 185,
     "teaVarieties": 316,
     "producers": 10,
@@ -28,7 +28,7 @@
       "name": "cultivars",
       "label": "Tea plant cultivars",
       "about": "Plants, with breeding lineage where it is recorded, and prose drafted from research.",
-      "count": 79,
+      "count": 80,
       "csv": "https://teajia.com/wisdom/tea-wisdom-cultivars.csv",
       "record": "https://teajia.com/wisdom/cultivar/{id}.json",
       "index": "https://teajia.com/wisdom/cultivars",
@@ -112,6 +112,7 @@
         "zairai",
         "zhenghe-da-bai",
         "zhi-lan-xiang",
+        "zhuangyuan-hong",
         "zi-juan"
       ]
     },

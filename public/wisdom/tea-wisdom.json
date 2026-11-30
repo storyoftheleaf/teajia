@@ -7,7 +7,7 @@
     "homepage": "https://teajia.com",
     "contact": "hello@teajia.com",
     "counts": {
-      "cultivars": 79,
+      "cultivars": 80,
       "regions": 185,
       "teaVarieties": 316,
       "producers": 10,
@@ -4287,6 +4287,27 @@
         "flavor": "Elegant, sweet, and intensely floral with a clean mineral backbone and a very long, fragrant aftertaste.",
         "mouthfeel_liquor": "Silky, smooth, and vibrant with a characteristic cooling sensation in the throat. The liquor is a very clear, pale gold."
       },
+      "authorshipRung": "drafted"
+    },
+    {
+      "id": "zhuangyuan-hong",
+      "name": "Zhuangyuan Hong",
+      "chineseName": "状元红",
+      "altNames": [],
+      "originCountry": "China",
+      "originRegion": "Wuyi Mountains (Fujian)",
+      "developedYear": null,
+      "parentage": null,
+      "description": "'Zhuangyuan red'. A Wuyi named bush (mingcong), so its tea is a rock oolong; the hong belongs to the bush's name and does not make it a red tea. It takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown. A shrub with medium-sized leaves that sprouts late, picked in early May, rare, and usually given a medium roast.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null,
       "authorshipRung": "drafted"
     },
     {

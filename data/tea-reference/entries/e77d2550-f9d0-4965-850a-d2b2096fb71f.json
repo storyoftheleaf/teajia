@@ -1,6 +1,6 @@
 {
-  "status": "draft",
-  "composedAt": "2026-11-29T14:41:51.375Z",
+  "status": "approved",
+  "composedAt": "2026-11-30T01:20:56.289Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -19,18 +19,18 @@
     "productId": "e77d2550-f9d0-4965-850a-d2b2096fb71f",
     "paragraphs": [
       {
-        "layer": "place",
-        "text": "Zhuangyuan Hong (状元红) is an oolong from the [Wuyi Mountains](wuyi-mountains:where-it-is), the protected range along the border of northern Fujian and Jiangxi. The hills there are [steep, wet and misty](wuyi-mountains:nature), and the bushes grow in thin, stony soil in the ravines and between the rocks. Water drains away fast in that ground, so the plants grow slowly. Our record names the range but no zone within it. The trade sorts Wuyi tea by how close it grew to the [true rock core](wuyi-mountains:zones), so this label alone doesn't tell you which part of the mountain the leaf came from."
+        "layer": "named",
+        "text": "Zhuangyuan Hong is one of the [named bushes](yancha:zhuangyuan-hong) of the Wuyi Mountains, which makes it a rock oolong. The hong in its name belongs to the bush and does not mean this is a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown. A zhuangyuan was the scholar who placed first in the old imperial examinations. The plant is a shrub with medium-sized leaves, and it sprouts late, so its spring leaf is picked in early May. Few growers keep it, and makers usually give it a [medium roast](yancha:roast-levels), the middle of the three roast levels Wuyi tea is labelled by."
       },
       {
         "layer": "type",
-        "text": "As an [oolong](oolong:definition), it is partly oxidised, which puts it between green tea and red tea. The maker [tosses the leaf in rounds](oolong:making) with rests in between. Each round bruises the edges of the leaf, and during the rests the change spreads slowly inward. High heat then stops it at the level the maker wants, and the leaf is rolled and dried. North Fujian, where Wuyi lies, is home to the [strip-rolled family](oolong:families) of oolong, which is usually taken further in oxidation and roast than the other three families."
+        "text": "[Rock tea](yancha:definition) is the name for oolong, the [partly oxidised](oolong:definition) kind of tea, made in the [Wuyi Mountains](wuyi-mountains:where-it-is) of northern Fujian. Only tea from that area may carry the name. The bushes grow among the rock, in crevices, on ledges and on terraces in cliff country, in soil weathered from the stone and under heavy fog and rain. The leaf is twisted into long thin strips and finished over [charcoal](yancha:making) in several rounds, with weeks or months of rest between them. That slow roast dries the tea so it keeps, and makers match its strength to the leaf in front of them."
       }
     ],
     "notice": {
       "layer": "notice",
-      "styleName": "oolong",
-      "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character."
+      "styleName": "Wuyi rock tea",
+      "text": "Roast and stone fruit, a mineral, rocky texture and a long, sweet, mouth-watering finish. Light roast is bright and floral, medium roast fruity and rounded, full roast charcoal, wood and roasted nuts. Da Hong Pao is often floral, Rougui spicy with cinnamon, young Shui Xian sweet and smooth, and old-bush Shui Xian woody and mossy."
     },
     "missing": [
       "The year it was made: unlocks the age paragraph",
@@ -40,15 +40,15 @@
   },
   "claimUses": [
     {
-      "claimId": "wuyi-mountains:where-it-is",
+      "claimId": "yancha:zhuangyuan-hong",
       "rev": 1
     },
     {
-      "claimId": "wuyi-mountains:nature",
+      "claimId": "yancha:roast-levels",
       "rev": 1
     },
     {
-      "claimId": "wuyi-mountains:zones",
+      "claimId": "yancha:definition",
       "rev": 1
     },
     {
@@ -56,18 +56,19 @@
       "rev": 1
     },
     {
-      "claimId": "oolong:making",
+      "claimId": "wuyi-mountains:where-it-is",
       "rev": 1
     },
     {
-      "claimId": "oolong:families",
+      "claimId": "yancha:making",
       "rev": 1
     },
     {
-      "claimId": "oolong:common-impressions",
+      "claimId": "yancha:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-11-30T01:23:29.063Z"
 }
