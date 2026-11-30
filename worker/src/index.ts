@@ -26132,6 +26132,53 @@ const handleGetMyBoughtTeas: Handler = async (request, env) => {
  * agent's list_my_orders both read through here, so an assistant sees exactly
  * the orders the page shows and no other.
  */
+/**
+ * The buy_again tool's read (home board, yourteas-1): one past order of the
+ * caller's own, the latest unless named, as lines with each tea's shop page
+ * and a WhatsApp message to the shop, ready for the buyer to send. Nothing is
+ * sent here: every order stays a personal conversation the buyer starts.
+ */
+async function myOrderAgain(env: Env, userId: string, legacyAccountId: string, orderId: string | null) {
+  const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
+  const invoice = await env.DB.prepare(
+    `SELECT i.id, i.account_id, i.invoice_number, i.created_at, a.slug AS shop_slug, a.name AS shop_name, a.whatsapp_number
+       FROM invoices i JOIN accounts a ON a.id = i.account_id
+      WHERE i.deleted_at IS NULL AND ${ownership.predicate} ${orderId ? 'AND (i.id = ? OR i.invoice_number = ?)' : ''}
+      ORDER BY i.created_at DESC LIMIT 1`
+  ).bind(...ownership.bindings, ...(orderId ? [orderId, orderId] : [])).first<Record<string, any>>();
+  if (!invoice) return null;
+  const lines = await env.DB.prepare(
+    `SELECT ili.product_id, ili.custom_name, ili.quantity, ili.quantity_unit, p.product_name, p.type, p.piece_weight_g, p.is_public
+       FROM invoice_line_items ili
+       LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
+      WHERE ili.invoice_id = ? AND ili.account_id = ? ORDER BY ili.id`
+  ).bind(invoice.id, invoice.account_id).all<Record<string, any>>();
+  const site = (env.APP_URL || 'https://teajia.com').replace(/\/$/, '');
+  const items = (lines.results ?? []).map(line => {
+    const unit = boughtLineQuantityUnit(line);
+    const name = String(line.custom_name || line.product_name || 'Tea');
+    return {
+      name,
+      quantity: Number(line.quantity),
+      unit,
+      shop_page: line.product_id && Number(line.is_public) === 1
+        ? `${site}/shop/product/${encodeURIComponent(String(line.product_id))}?store=${encodeURIComponent(String(invoice.shop_slug))}`
+        : null,
+    };
+  });
+  const message = [`Hi ${invoice.shop_name || 'Teajia'}, I'd like the same as my order ${invoice.invoice_number}:`,
+    ...items.map(item => `- ${item.name}, ${item.quantity}${item.unit === 'unit' ? ' pieces' : ' g'}`)].join('\n');
+  const digits = String(invoice.whatsapp_number || '').replace(/\D/g, '').replace(/^0+/, '');
+  return {
+    order: invoice.invoice_number as string,
+    ordered_on: invoice.created_at as string,
+    shop: invoice.shop_name as string,
+    items,
+    message,
+    whatsapp_link: digits.length >= 7 ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null,
+  };
+}
+
 async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
   const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
 
@@ -35450,6 +35497,7 @@ const requestHandler = {
         wholesale: { transition: (scope, orderId, body) => transitionWholesaleOrder(env, scope, orderId, body) },
         personal: {
           orders: (userId, accountId) => listMyOrders(env, userId, accountId),
+          orderAgain: (userId, accountId, orderId) => myOrderAgain(env, userId, accountId, orderId),
           teaChest: (userId) => listMyTeaChest(env, userId),
           journal: (userId, email, accountId) => listMyJournal(env, email, userId, accountId),
         },
@@ -35509,7 +35557,7 @@ const requestHandler = {
       const mcpPublicIp = request.headers.get('CF-Connecting-IP') || 'unknown';
       const mcpPublicLimited = await enforceDurableLimit(env.PUBLIC_MCP_LIMITER, 'PUBLIC_MCP_LIMITER', `public-mcp:${mcpPublicIp}`, 10);
       if (mcpPublicLimited) return cors(mcpPublicLimited, corsOrigin);
-      return cors(await publicMcpFetch(request, env), corsOrigin);
+      return cors(await publicMcpFetch(request, { ...env, publicSessions: () => upcomingListedSessions(env, ['listed']) }), corsOrigin);
     }
 
     // OAuth 2.1 endpoints for MCP clients (Claude desktop/mobile, ChatGPT).

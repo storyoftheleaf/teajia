@@ -249,6 +249,7 @@ describe('the public is told the area only', () => {
       { jsonrpc: '2.0', id: 1, method: 'tools/list' },
       { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'browse_catalog', arguments: {} } },
       { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'search_tea', arguments: { query: 'Ubud' } } },
+      { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'list_sessions', arguments: {} } },
     ]) {
       const read = await text('/mcp/public', { method: 'POST', body });
       expect(read.status).toBe(200);

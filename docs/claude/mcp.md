@@ -97,7 +97,7 @@ Closed by PR 595, one module each in `worker/src/mcpTools/`:
 3. Low stock to reorder: `list_low_stock` now gives each tea's `reorder` (Library tea, supplier and last quote).
 4. Undo outside Curate: `agentChanges.ts`. Confirmed writes on stock, prices, words, threshold and archive keep the tea's columns before and after on the `MCP_TOOL_CALL` line. `list_agent_changes` reads them; `undo_agent_change` puts stock back as a pinned recount and answers `next_call` for the rest. Invoices are still undone with `void_invoice`.
 5. Tea Wisdom: `wisdomRecords.ts`, `search_wisdom` and `get_wisdom_entry` (also on `/mcp/public`), read from the published `/wisdom/` dataset, and `wisdom_records_for_tea`, which says which of a tea's place, cultivar and producer have a record. It does not read drafts; `needs.mjs` stays the full list.
-6. A person's own things: `personal.ts`, `list_my_orders`, `list_my_tea_chest`, `list_my_journal`, read only, through the same functions as Your Table. A token with no scope at all still reaches nothing.
+6. A person's own things: `personal.ts`, `list_my_orders`, `list_my_tea_chest`, `list_my_journal`, read only, through the same functions as Your Table, and `buy_again`, which prepares a past order (each tea's shop page and a WhatsApp message) for the buyer to send; it sends nothing. A token with no scope at all still reaches nothing.
 7. Venues, contributors and teaware: `shopRecords.ts`, `list_venues`, `save_venue`, `list_teaware`, `list_contributors`.
 
 Still open:

@@ -97,6 +97,8 @@ export interface WholesaleService {
 /** A person's own things, read through the same functions as Your Table. */
 export interface PersonalService {
   orders: (userId: string, accountId: string) => Promise<unknown[]>;
+  /** One past order as lines ready to order again; null when the caller has no such order. */
+  orderAgain?: (userId: string, accountId: string, orderId: string | null) => Promise<unknown | null>;
   teaChest: (userId: string) => Promise<unknown[]>;
   journal: (userId: string, email: string | null | undefined, accountId: string | null) => Promise<unknown[]>;
 }

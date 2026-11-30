@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { buildPublicProductHref } from '../lib/publicProductNavigation';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { firstTableOpen } from '../lib/firstTable';
@@ -125,6 +126,10 @@ export default function OrderDetailPage() {
                     <p className="text-ui-12 text-tea-text-sec mt-1">
                       {item.quantity}{item.quantity_unit === 'unit' ? ' pieces' : 'g'} × {formatOrderAmount(item.unit_price_usd, order.currency, rates)}
                     </p>
+                    {/* Buy again opens the tea's own shop page (home board, shop-4). */}
+                    {item.product_id && (
+                      <Link to={buildPublicProductHref({ id: item.product_id })} className="tap-target text-ui-12 text-tea-text-sec underline mr-3">Buy again</Link>
+                    )}
                     {firstTableOpen() && (item.chest_item_id ? (
                       <Link to="/account/cellar" className="tap-target text-ui-12 text-tea-text-sec underline">In your Tea Chest</Link>
                     ) : item.can_keep ? (

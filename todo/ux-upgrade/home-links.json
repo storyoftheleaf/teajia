@@ -64,13 +64,13 @@
       },
       {
        "t": "Discover your tea: the result's \"Teas to try\" opens the whole shop, not those teas",
-       "who": "me",
+       "who": "done",
        "id": "start-4",
        "today": "The tea quiz ends with \"Teas to try\", which opens the whole shop.",
-       "after": "It opens only the teas the quiz named.",
+       "after": "It opens only the teas the quiz named. (done)",
        "head": "The tea quiz shows the teas it named",
        "detail": "The \"Discover your tea\" quiz ends by naming a few teas, but its \"Teas to try\" button opens the whole shop, so the visitor has to hunt for them. I would make that button open a shop view with only those teas on it.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "New to tea: Lessons has four of five pieces \"coming soon\"; Come to a table is empty",
@@ -121,13 +121,13 @@
       },
       {
        "t": "A buyer tool to reorder from the last invoice",
-       "who": "me",
+       "who": "done",
        "id": "yourteas-1",
        "today": "An AI assistant cannot reorder for a buyer.",
-       "after": "A buyer can say \"send me the same as last time\" to an assistant, and it prepares the order.",
+       "after": "A buyer can say \"send me the same as last time\" to an assistant, and it prepares the order. (done)",
        "head": "Reordering through an AI assistant",
        "detail": "More people will ask an assistant like ChatGPT or Claude to do things for them. I would add a tool so a buyer can say \"send me the same as last time\" and the assistant prepares that order from their last invoice, for them to confirm.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "The next seat line (no read gives a person's next seat)",
@@ -258,23 +258,23 @@
       },
       {
        "t": "A search box on the shop (Find is only on home)",
-       "who": "me",
+       "who": "done",
        "id": "shop-3",
        "today": "The shop has no search. You scroll through 38 teas.",
-       "after": "A search box at the top of the shop finds a tea as you type.",
+       "after": "A search box at the top of the shop finds a tea as you type. (done)",
        "head": "A search box on the shop",
        "detail": "Today a buyer looking for a tea scrolls through all 38. I would put the site's own search box at the top of the shop, so typing \"liu bao\" shows the Liu Baos at once.",
-       "whoText": "I can build this on my own."
+       "whoText": "Already there: the magnifier above the shop's teas searches as you type."
       },
       {
        "t": "Buy again for a buyer with no saved invoice",
-       "who": "me",
+       "who": "done",
        "id": "shop-4",
        "today": "\"Buy again\" only works if the buyer saved their invoice.",
-       "after": "A buyer who is signed in sees their past orders and can buy them again.",
+       "after": "A buyer who is signed in sees their past orders and can buy them again. (done)",
        "head": "Buy again, for buyers who never saved",
        "detail": "\"Buy again\" works only for buyers who saved their invoice. I would let any signed-in buyer see their past orders on their account page and buy them again with one tap.",
-       "whoText": "I can build this on my own. It reaches more buyers if you also say yes to matching invoices by email."
+       "whoText": "Done."
       },
       {
        "t": "/about says \"139 teas\" while the shop shows 38",
@@ -452,13 +452,13 @@
       },
       {
        "t": "Not offered on the shop page itself",
-       "who": "me",
+       "who": "done",
        "id": "find-1",
        "today": "Searching for teas, stories and places only exists on the home page.",
-       "after": "The same search also sits on the shop page.",
+       "after": "The same search also sits on the shop page. (done)",
        "head": "Search on the shop page too",
        "detail": "The search that finds teas, stories and places lives only on home. I would put the same search on the shop page.",
-       "whoText": "I can build this on my own."
+       "whoText": "Already there: the magnifier above the shop's teas searches as you type."
       }
      ],
      "assets": [],
@@ -679,13 +679,13 @@
       },
       {
        "t": "No agent tool to see sessions or reserve a seat",
-       "who": "me",
+       "who": "done",
        "id": "events-2",
        "today": "An AI assistant cannot see sessions or ask for a seat.",
-       "after": "An assistant can list the sessions coming up and ask for a seat for someone.",
+       "after": "An assistant can list the sessions coming up and ask for a seat for someone. (done)",
        "head": "Sessions through an AI assistant",
        "detail": "An assistant can't see your sessions or ask for a seat. I would add the tools so someone can ask their assistant \"what tables are coming up?\" and ask for a seat, which you still approve.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "Past sessions do not lead to their recaps from here",
