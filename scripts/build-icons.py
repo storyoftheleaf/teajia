@@ -4,7 +4,7 @@
 The emblem lives in public/logos/emblem.svg (the same drawing as
 src/components/Logos/LogoEmblem.tsx). This script places it, in the shop
 gold, on the dark tea-ground tile and writes the browser, phone, app and
-connector icons into public/:
+connector icons into public/ and the native iOS asset catalog:
 
   favicon.svg            the browser tab (thickened lines so it reads at 16 px)
   favicon.ico            16, 32 and 48 px, for browsers and favicon lookups
@@ -15,11 +15,15 @@ connector icons into public/:
   icon-512.png           web app manifest, MCP serverInfo, schema.org logo
   icon-maskable-512.png  web app manifest, emblem inside the maskable safe zone
 
+  AppIcon.png            native iOS app icon, 1024 px and opaque
+
 Run from the repo root:  python3 scripts/build-icons.py
+Use --ios-only to regenerate just the native app icon.
 Needs cairosvg and Pillow (pip install cairosvg pillow).
 """
 from __future__ import annotations
 
+import argparse
 import io
 import re
 import sys
@@ -34,6 +38,7 @@ except ImportError:  # pragma: no cover
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / 'public'
 EMBLEM = PUBLIC / 'logos' / 'emblem.svg'
+IOS_APP_ICON = ROOT / 'ios/TeajiaPreview/Assets.xcassets/AppIcon.appiconset/AppIcon.png'
 
 TILE = '#22201c'      # --tea-bg (dark)
 GOLD = '#a8874d'      # --tea-gold
@@ -109,7 +114,22 @@ def favicon(size: int) -> Image.Image:
     return png(tile_svg(size, fill=SMALL_FILL[size], line_px=SMALL_LINES[size], **SMALL), size)
 
 
+def write_ios_icon() -> None:
+    size = 1024
+    # iOS masks the square itself. Give the emblem the same prominence as
+    # the Apple touch icon and keep the thin lines readable at Home Screen size.
+    artwork = tile_svg(size, fill=0.78, radius=0, gold=GOLD_LT, line_px=2.0)
+    png(artwork, size).convert('RGB').save(IOS_APP_ICON, optimize=True)
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--ios-only', action='store_true', help='regenerate only the native iOS icon')
+    args = parser.parse_args()
+    write_ios_icon()
+    if args.ios_only:
+        return
+
     # Browser tab: drawn at 32 so its line weight suits the 16 to 32 px a tab uses.
     (PUBLIC / 'favicon.svg').write_text(
         tile_svg(32, fill=SMALL_FILL[32], line_px=SMALL_LINES[32], **SMALL) + '\n', encoding='utf-8'
@@ -138,7 +158,7 @@ def main() -> None:
         PUBLIC / 'icon-maskable-512.png', optimize=True
     )
     print('Wrote favicon.svg, favicon.ico, favicon-16x16.png, favicon-32x32.png, '
-          'apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png')
+          'apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png, and AppIcon.png')
 
 
 if __name__ == '__main__':
