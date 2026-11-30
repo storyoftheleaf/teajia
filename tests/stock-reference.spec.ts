@@ -70,14 +70,14 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await page.setViewportSize({ width: 768, height: 900 });
   await expect(row.locator('.stock-record')).toHaveCount(0);
   await expect(page.getByTestId('inventory-column-row')).toBeVisible();
-  await expect(row.locator('[data-stock-column=productName] [data-stock-inline-year]')).toHaveCount(0);
-  await expect(row.locator('[data-stock-column=year]')).toContainText('2004');
+  // The year reads under the tea's name with its house name (Adrian, 2026-11-30), not in a column.
+  await expect(row.locator('[data-stock-column=productName] [data-stock-inline-year]')).toContainText('2004');
+  await expect(row.locator('[data-stock-column=year]')).toHaveCount(0);
   await expect(row.locator('[data-stock-column=stockGrams]')).toHaveCSS('text-align', 'right');
   await expect(row.getByRole('button', { name: 'House name for Cloud Oolong', exact: true })).toHaveText('Unnamed');
-  const yearWidth = (await row.locator('[data-stock-column=year]').boundingBox())!.width;
   const stockWidth = (await row.locator('[data-stock-column=stockGrams]').boundingBox())!.width;
-  expect((await row.locator('[data-stock-column=originRegion]').boundingBox())!.width).toBeGreaterThan(Math.max(yearWidth, stockWidth) * 2);
-  await expect(page.getByTestId('inventory-column-row').locator('th')).toHaveText(['Product', 'Type', 'Year', 'Origin', 'Stock', 'Ship $/kg', 'Retail', 'Source', 'Leaf']);
+  expect((await row.locator('[data-stock-column=originRegion]').boundingBox())!.width).toBeGreaterThan(stockWidth * 2);
+  await expect(page.getByTestId('inventory-column-row').locator('th', { hasText: /^Year$/ })).toHaveCount(0);
   expect((await page.getByTestId('inventory-column-row').locator('th').last().boundingBox())!.x + (await page.getByTestId('inventory-column-row').locator('th').last().boundingBox())!.width).toBeLessThanOrEqual(768);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(row.locator('.stock-record')).toBeVisible();

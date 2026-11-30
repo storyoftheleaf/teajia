@@ -289,10 +289,12 @@ test.describe('Inventory page — scroll regression guard', () => {
 
     const expectedColumns = testInfo.project.name === 'Mobile Chrome'
       ? ['Product', 'Year', 'Stock', 'Retail', 'Type', 'Source', 'Origin', 'Leaf']
-      : ['Product', 'Stock', 'Retail', 'Type', 'Source', 'Origin', 'Leaf', 'Year'];
+      : ['Product', 'Stock', 'Retail', 'Type', 'Source', 'Origin', 'Leaf'];
     for (const label of expectedColumns) {
       await expect(columns.getByText(label, { exact: true })).toBeVisible();
     }
+    // The year reads under each tea's name, so the laptop table has no Year column.
+    if (testInfo.project.name !== 'Mobile Chrome') await expect(columns.getByText('Year', { exact: true })).toHaveCount(0);
 
     const initialRowHeight = await primary.evaluate(el => el.getBoundingClientRect().height);
     await primary.getByRole('button', { name: /search/i }).click();
