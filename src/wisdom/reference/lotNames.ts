@@ -3,12 +3,15 @@
 // what the name means in Adrian's own words, the source for it. The needs check
 // (nameWords.ts) counts the word as explained, and the composer
 // (composeInputs.ts) reads the note as part of the tea's record.
+// A word with no note is one that neither research nor Adrian could explain:
+// the entry leaves it out rather than guess (Adrian, 2026-11-30: "If you don't
+// know them and you can't find them and I don't know them, then let me know").
 
 interface LotName {
   /** The word as the product name writes it. */
   word: string;
-  /** What it means, as a plain fact about this lot. */
-  note: string;
+  /** What it means, as a plain fact about this lot. None when nobody knows. */
+  note?: string;
   /** Who said so, and when. */
   source: string;
 }
@@ -24,14 +27,42 @@ const LOT_NAMES = new Map<string, readonly LotName[]>([
     note: 'Lotus is the name the maker gave this Rougui.',
     source: 'Adrian, 2026-11-29',
   }]],
+  ['7400ece7-a8ed-4328-b462-ac18178b9dfa', [{
+    word: 'Bamboo Leaf',
+    note: 'Bamboo Leaf in the name is how this tea is wrapped: in bamboo leaf.',
+    source: 'Adrian, 2026-11-30',
+  }]],
+  ['b2057039-6c27-4ebf-8385-930bb15cdb4f', [{
+    word: 'Millennial',
+    note: 'Millennial in the name follows the Chinese name, which puts the trees at a thousand years old; that is the seller\u2019s own description of the trees.',
+    source: 'The tea\u2019s Chinese name, 2026-11-30',
+  }]],
+  ['0382d7c6-d084-4940-af85-f336d6911131', [{ word: 'Qing Mao', source: 'Not found in research; Adrian does not know, 2026-11-30' }]],
+  ['e62c0616-4f3a-415c-8b82-03316a6cfb08', [{ word: 'Qing Mao', source: 'Not found in research; Adrian does not know, 2026-11-30' }]],
+  ['2086d7ce-1a33-4230-977d-1f3f9880f09e', [
+    { word: 'Chu', source: 'Not found in research; Adrian does not know, 2026-11-30' },
+    {
+      word: 'Thousand-Year',
+      note: 'Thousand-Year in the name follows the Chinese name; it is the seller\u2019s own description, not a measured age.',
+      source: 'The tea\u2019s Chinese name, 2026-11-30',
+    },
+  ]],
+  ['ebdcf8c9-57e9-4e4b-bab0-683f1776792f', [{ word: 'Sheng Cha Essence', source: 'Not found in research; Adrian does not know, 2026-11-30' }]],
 ]);
 
-/** The lot's own names, lower-cased, for the needs check. */
+const namesOf = (productId?: string | null) => (productId ? LOT_NAMES.get(productId) ?? [] : []);
+
+/** The lot's own names, lower-cased word by word, for the needs check. */
 export function lotNameWords(productId?: string | null): Set<string> {
-  return new Set((productId ? LOT_NAMES.get(productId) ?? [] : []).map(name => name.word.toLowerCase()));
+  return new Set(namesOf(productId).flatMap(name => name.word.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)));
 }
 
 /** What the lot's own names mean, as record notes for the composer. */
 export function lotNameNotes(productId?: string | null): string[] {
-  return (productId ? LOT_NAMES.get(productId) ?? [] : []).map(name => name.note);
+  return namesOf(productId).flatMap(name => (name.note ? [name.note] : []));
+}
+
+/** Words in the name nobody could explain, which the entry leaves out. */
+export function unknownNameWords(productId?: string | null): string[] {
+  return namesOf(productId).filter(name => !name.note).map(name => name.word);
 }

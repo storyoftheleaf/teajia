@@ -12,7 +12,7 @@ Sources cited: ${item.sources.length ? item.sources.map(source => source.title |
 The research note behind the page${note ? ':\n<research-note>\n' + note.slice(0, 20000) + '\n</research-note>' : ' is missing.'}`
     : `A composed Tea Wisdom entry for the tea "${item.groupLabel}" (${item.groupMeta}).
 ${item.paragraphs.map((text, index) => `Paragraph ${index + 1}: ${text}`).join('\n')}
-Links like [words](page:section) point to approved Wisdom sections; the checker has already confirmed every sentence rests on them or on the tea's record.`;
+Links like [words](page:section) point to approved Wisdom sections; the checker has already confirmed every sentence rests on them or on the tea's record.${item.nameNotes?.length ? `\nWhat words in the name mean, from the tea's record (Adrian's own word or the tea's Chinese name), which count as fact: ${item.nameNotes.join(' ')}` : ''}${item.leftOut?.length ? `\nWords in the name that neither research nor Adrian could explain, left out on purpose (Adrian, 2026-11-30): ${item.leftOut.join(', ')}. Do not hold the entry for leaving them out; hold it if it says anything about them.` : ''}`;
 
   return `You approve Tea Wisdom writing for Teajia, a specialist tea shop, in place of its owner Adrian. He has said he should not have to approve every item himself. He writes his standards down; you apply them. What you approve goes on the public site after his push. What needs work goes back to an agent; only what truly needs him comes to him, with your reason.
 

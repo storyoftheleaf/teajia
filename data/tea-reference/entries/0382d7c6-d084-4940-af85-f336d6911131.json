@@ -1,6 +1,6 @@
 {
-  "status": "draft",
-  "composedAt": "2026-11-29T14:40:26.503Z",
+  "status": "approved",
+  "composedAt": "2026-11-30T05:09:33.822Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Loose",
     "year": 2018,
     "origin": "Yunnan, China",
+    "leftOutNameWords": [
+      "Qing Mao"
+    ],
     "stockGrams": 150,
     "pricePerGramUsd": null,
     "tags": [
@@ -25,11 +28,11 @@
     "paragraphs": [
       {
         "layer": "age",
-        "text": "This red tea comes from Yunnan and was made in 2018, so it is eight years old now. That matters, because [red tea has no tradition of ageing](red:ageing). It is a tea you drink fresh. Sealed, it keeps its quality for about a year and a half to three years, and after that it turns flatter. At eight years, this leaf is well past that span."
+        "text": "This loose red tea was made in 2018 from leaf grown in Yunnan, so it has eight years behind it. That makes it unusual for its kind, because red tea has no [tradition of ageing](red:ageing) and the trade treats it as a tea to drink fresh."
       },
       {
         "layer": "type",
-        "text": "[Red tea](red:definition) is what English calls black tea. The Chinese name comes from the colour of the brewed cup, which is red, and the English name comes from the dry leaf, which is dark. It is the fully oxidised tea. The fresh leaf is [withered, rolled and left to oxidise](red:making) in warm, damp air until it turns from green to reddish brown. Then it is dried with hot air, which stops the change and keeps the tea stable."
+        "text": "Red tea is what English calls [black tea](red:definition). The Chinese name follows the colour of the brewed cup, and the English one follows the dark dry leaf. It is the fully oxidised tea: the leaf is [withered](red:making) until it goes soft, rolled so its juices and enzymes meet, and then left in warm, damp air until it turns from green to reddish brown. Hot air dries it at the end, which stops the change and keeps the tea stable."
       }
     ],
     "notice": {
@@ -62,5 +65,6 @@
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-11-30T05:22:30.769Z"
 }

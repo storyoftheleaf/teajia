@@ -1,6 +1,6 @@
 {
-  "status": "needs_review",
-  "composedAt": "2026-11-29T14:38:12.856Z",
+  "status": "draft",
+  "composedAt": "2026-11-30T05:21:01.671Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Loose Leaf",
     "year": 1990,
     "origin": "Guangxi, Cangwu (liubao), China",
+    "nameNotes": [
+      "Bamboo Leaf in the name is how this tea is wrapped: in bamboo leaf."
+    ],
     "stockGrams": 100,
     "pricePerGramUsd": 1.64,
     "tags": [
@@ -23,11 +26,15 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "This loose [dark tea](dark:definition) was made in 1990 and came to us through the Guangzhou tea trade. Its leaf grew in Cangwu County, a county under the city of [Wuzhou](guangxi:wuzhou-and-cangwu) in eastern [Guangxi](guangxi:where-it-is). Liubao town, which gave Liu Bao tea its name, lies inside Cangwu, so a label that says Cangwu or Liubao points you to the tea's original home rather than just its province. The area is warm and wet, close to the Tropic of Cancer, and the trade links that [steady damp warmth](guangxi:land-and-climate) to the slow way these teas age, because the microbes that shape a dark tea favour it. In the Qing dynasty Guangxi's Liu Bao was made for a market far from home: it was [carried to the tin mines of Southeast Asia](dark:history)."
+        "text": "This is loose [dark tea](dark:definition) from 1990, and the bamboo leaf in its name tells you how it was wrapped. Dark tea is what the trade calls post-fermented, because after the leaf is made it is left to change slowly in warmth and moisture. A bamboo-leaf wrap helps that slow change carry on over the years."
+      },
+      {
+        "layer": "place",
+        "text": "The leaf comes from Cangwu County, which sits under the city of Wuzhou in eastern Guangxi. Liubao town, which gave [Liu Bao](guangxi:known-for-liu-bao) its name, lies in Cangwu. So when a label says Cangwu or Liubao, it points to the [original home of the tea](guangxi:wuzhou-and-cangwu) and not just the wider Wuzhou area. The region lies near the Tropic of Cancer and is warm and wet all year. People in the trade link that [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages in cool storehouses, because the microbes that shape a dark tea do well in it."
       },
       {
         "layer": "age",
-        "text": "Dark tea is made to be kept. After the leaf is heated and rolled, it is [piled](dark:making) so that warmth, moisture and microbes can darken it, then dried so it stays stable enough to store. At thirty-six years this tea has had a long time to keep changing, and the trade [values dark tea more as it ages](dark:ageing). How far it has gone depends on where it was stored as much as on the years."
+        "text": "Dark tea is [made to be kept](dark:ageing), and the trade values it more as the years go by. This lot has had thirty-six years to change. Storage sets how fast that happens, and the trade does not agree on one way to do it: some keep dark tea cool and dry for a slow change, and others keep it warmer and more humid for a faster, deeper one."
       }
     ],
     "notice": {
@@ -46,23 +53,15 @@
       "rev": 1
     },
     {
+      "claimId": "guangxi:known-for-liu-bao",
+      "rev": 1
+    },
+    {
       "claimId": "guangxi:wuzhou-and-cangwu",
       "rev": 1
     },
     {
-      "claimId": "guangxi:where-it-is",
-      "rev": 1
-    },
-    {
       "claimId": "guangxi:land-and-climate",
-      "rev": 1
-    },
-    {
-      "claimId": "dark:history",
-      "rev": 1
-    },
-    {
-      "claimId": "dark:making",
       "rev": 1
     },
     {

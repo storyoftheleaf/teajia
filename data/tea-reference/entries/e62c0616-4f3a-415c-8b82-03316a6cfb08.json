@@ -1,6 +1,6 @@
 {
-  "status": "draft",
-  "composedAt": "2026-11-29T14:40:03.917Z",
+  "status": "approved",
+  "composedAt": "2026-11-30T05:09:05.433Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Loose",
     "year": 2016,
     "origin": "Yunnan, China",
+    "leftOutNameWords": [
+      "Qing Mao"
+    ],
     "stockGrams": 150,
     "pricePerGramUsd": null,
     "tags": [
@@ -24,12 +27,12 @@
     "productId": "e62c0616-4f3a-415c-8b82-03316a6cfb08",
     "paragraphs": [
       {
-        "layer": "type",
-        "text": "This is a [red tea](red:definition) from Yunnan, made in 2016. Red tea is what English calls black tea: the Chinese name follows the red colour of the brewed cup, and the English one follows the dark dry leaf. It is the fully oxidised tea, which means that once the leaf has been bruised, its own enzymes keep working on it until it turns from green to reddish brown. To get it there, the maker [withers](red:making) the fresh leaf until it goes soft, rolls it so its juices and enzymes meet, leaves it in warm, damp air while the change happens, and then dries it with hot air, which stops the change and makes the tea stable."
+        "layer": "age",
+        "text": "This loose [red tea](red:definition) comes from Yunnan and was made in 2016, so it is ten years old. That is unusual for the style, because red tea has [no tradition of ageing](red:ageing). The trade treats it as a tea you drink fresh."
       },
       {
-        "layer": "age",
-        "text": "That was ten years ago, and you should know what that means for a red tea. Red tea has [no tradition of ageing](red:ageing), and the trade treats it as a tea to drink fresh. Sealed, it keeps its quality for about a year and a half to three years, and after that it turns flatter. At ten years old, this leaf is well past that window, so its years are not something we count in its favour."
+        "layer": "type",
+        "text": "Red tea is what English calls black tea. The Chinese name comes from the red colour of the brewed cup, and the English name comes from the dark dry leaf. It is the fully oxidised tea. The leaf is [withered](red:making) until it goes soft, then rolled and bruised so its juices and enzymes meet. It is left in warm, damp air until it turns from green to reddish brown. Hot air dries it at the end, which stops the change and keeps the tea stable."
       }
     ],
     "notice": {
@@ -49,11 +52,11 @@
       "rev": 1
     },
     {
-      "claimId": "red:making",
+      "claimId": "red:ageing",
       "rev": 1
     },
     {
-      "claimId": "red:ageing",
+      "claimId": "red:making",
       "rev": 1
     },
     {
@@ -62,5 +65,6 @@
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-11-30T05:22:31.036Z"
 }

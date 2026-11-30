@@ -52,6 +52,8 @@ export async function reviewItems(root, { scopes = {}, pages: onlyPages = null, 
       groupMeta: [file.record.type, file.record.form, file.record.year, file.record.origin].filter(Boolean).join(' · '),
       label: file.record.chineseName ?? '',
       paragraphs: (file.entry?.paragraphs ?? []).map(part => part.text),
+      leftOut: file.record.leftOutNameWords ?? [],
+      nameNotes: file.record.nameNotes ?? [],
       notice: file.entry?.notice ?? null,
       flags: [...(file.problems ?? []).map(problem => `${problem.where}: ${problem.problem}`), ...(file.unsupported ?? []).map(flag => `Not supported: "${flag.words}"${flag.why ? ` (${flag.why})` : ''}`)],
     }));

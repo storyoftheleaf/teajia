@@ -86,7 +86,7 @@ HOW AN ENTRY IS BUILT
 - The origin field is where the leaf comes from. Never say where a tea was pressed, stored or sold unless the record notes say so.
 - Check any span of years you write: count it exactly from the dates given (1993 is twenty years after 1973, so it falls in the style's third decade). If unsure, leave the comparison out.
 - Mark each term you take from a claim as [shown words](claim-id), using only the claim ids supplied, once per claim at most. Mark the words a reader would want to learn more about.
-- From the record notes, keep only statements about this lot's own history, storage or making. Ignore tree age, altitude and anything about taste in them.
+- From the record notes, keep only statements about this lot's own history, storage or making. Never say how the tea reached the shop or whom it came from ("came to us through the Guangzhou trade"): that is a supplier note, not writing for a reader. Ignore tree age, altitude and anything about taste in them.
 - Every number you write must come from the inputs. Write ages in words where it reads better. No dashes of any kind, no superlatives, no exclamation marks.
 - Write in your own words; do not copy claim sentences whole.
 - Sound conversational but direct, like the shop owner explaining the tea to a friend at the table, never like an encyclopedia or a catalogue. Tell the reader what each word in the name means and why it matters to them. Every sentence is a whole sentence with a subject and a verb: no fragments, no clipped label phrases. Explain any trade term you use in plain words, or leave it out (Adrian, 2026-11-29).
@@ -95,6 +95,8 @@ HOW AN ENTRY IS BUILT
 - The product name is a name, not evidence. Never say what a name refers to (a village, a mountain, a maker, a grade) unless the record's origin or a claim says so.
 - Link only words a reader would want to learn about: the tea type, a process, a place, a grade, a term of art. Never link ordinary words such as "a pick" or "boiling water".
 - Every word in the name that sets the tea apart and that a layer explains (its grade and picking words, its place) is explained, with why it matters: for the place, use the section on why people value it when one is supplied (Adrian, 2026-11-29).
+- leftOutNameWords in the record are words in the name that neither research nor Adrian could explain. Say nothing about them: do not translate, explain or mention them (Adrian, 2026-11-30).
+- The age layer describes how the type usually keeps. Never say or suggest that this lot has gone flat, faded or is past its best; the record does not say how it has aged.
 - Let the story flow: one to two paragraphs usually, joined by sense rather than by layer label. Write ages and counts in words ("thirty-six years").
 
 APPROVED ENTRIES, FOR THE VOICE ONLY (they are ripe pu’er; do not reuse their facts or their process for another kind of tea)
@@ -175,7 +177,7 @@ async function composeOne(product) {
     status: ready ? 'draft' : 'needs_review',
     composedAt: new Date().toISOString(),
     writer: 'claude opus', checker: 'claude opus',
-    record: { id: product.id, name: product.product_name, chineseName: product.chinese_name ?? null, type: product.type ?? null, form: product.form ?? null, year: product.year ?? null, origin: inputs.record.origin ?? null, stockGrams: product.stock_grams ?? null, pricePerGramUsd: product.retail_price_per_gram_usd ?? null, tags: product.tasting_notes ?? [] },
+    record: { id: product.id, name: product.product_name, chineseName: product.chinese_name ?? null, type: product.type ?? null, form: product.form ?? null, year: product.year ?? null, origin: inputs.record.origin ?? null, ...(inputs.record.leftOutNameWords ? { leftOutNameWords: inputs.record.leftOutNameWords } : {}), ...(inputs.record.nameNotes ? { nameNotes: inputs.record.nameNotes } : {}), stockGrams: product.stock_grams ?? null, pricePerGramUsd: product.retail_price_per_gram_usd ?? null, tags: product.tasting_notes ?? [] },
     entry,
     claimUses,
     problems,

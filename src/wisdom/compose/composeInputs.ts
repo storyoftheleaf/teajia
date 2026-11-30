@@ -18,7 +18,7 @@ import { appliesTo } from '../reference/listingPassages';
 import { listingFacts } from '../reference/listingFacts';
 import { gradeIdsFor, kitPagesFor, teaNames, type WisdomPageRef } from '../reference/teaMatching';
 import { reviewedLotProse } from '../reference/namedTeaLots';
-import { lotNameNotes } from '../reference/lotNames';
+import { lotNameNotes, unknownNameWords } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
 
 /** The public product fields the writer may see. Mirrors /api/products/public. */
@@ -49,6 +49,10 @@ export interface ComposeInputs {
     year?: string;
     ageYears?: number;
     origin?: string;
+    /** Words in the name nobody could explain: the entry says nothing about them. */
+    leftOutNameWords?: string[];
+    /** What the lot's own name words mean, from Adrian or the tea's own label (also in notes). */
+    nameNotes?: string[];
     /** The record's own prose. May hold unverified detail; the writer keeps only lot history. */
     notes: string[];
   };
@@ -187,6 +191,8 @@ export function composeInputs(
       ...(year ? { year: year.label } : {}),
       ...(ageYears !== undefined ? { ageYears } : {}),
       ...(origin ? { origin } : {}),
+      ...(unknownNameWords(product.id).length ? { leftOutNameWords: unknownNameWords(product.id) } : {}),
+      ...(lotNameNotes(product.id).length ? { nameNotes: lotNameNotes(product.id) } : {}),
       // Reviewed lot prose only: on a named tea, prose the review superseded is replaced or dropped, never fed in.
       notes: [
         reviewedLotProse(product.id, 'lore', product.lore),
