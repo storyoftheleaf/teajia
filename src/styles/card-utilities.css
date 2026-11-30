@@ -5819,7 +5819,6 @@ body.cart-panel-open .commerce-dock {
 @media(max-width:767px){
 .stock-view [data-testid=inventory-primary-row]{gap:3px;padding-inline:9px}
 .stock-view [data-testid=inventory-primary-row]>div.ml-auto{gap:1px}
-.stock-view [data-testid=inventory-primary-row]>div.ml-auto>span:first-child{display:none}
 .stock-view [data-testid=inventory-purpose-row]{gap:5px;padding-inline:9px;border-bottom:1px solid var(--tea-border)}
 .stock-view [data-testid=inventory-purpose-lenses]{gap:2px;flex:1;justify-content:space-between;min-width:0}
 .stock-view [data-testid=inventory-purpose-lenses]>button{font-size: var(--fs-ui-15);min-width:0;padding:0 2px}

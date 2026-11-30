@@ -103,6 +103,7 @@ import { IncomingReceiptsPanel } from './inventory/IncomingReceiptsPanel';
 import { StockMovementPanel } from './inventory/StockMovementPanel';
 import { InventorySourcePanel } from './inventory/InventorySourcePanel';
 import { SupplierSheet } from '../../components/shared/SupplierSheet';
+import { TeaChestStockSwitch } from '../../components/AccountPanel/TeaChestStockLinks';
 import { TastingSession } from '../../components/tasting/TastingSession';
 import { adaptInventorySummaryRows, inventoryMatchesFacetFilter, buildPersonalJournalHref, getPersonalTastingAction, inventorySummaryStatusMessage, isInventoryDraftReady, inventoryPublicationProblem, isInventorySelectionPublishable } from './inventory/domain';
 import type { IncomingInventorySummary, InventorySummaryRow, InventorySummaryStatus, InventoryWritingSummary, PersonalTastingSummary } from './inventory/domain';
@@ -2253,8 +2254,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                   <button ref={isMobile ? undefined : mobileSearchTriggerRef} type="button" onClick={() => setMobileSearchExpanded(true)} aria-label="Search inventory" className="tap-target !hidden md:!flex flex-1 min-w-0 items-center gap-2 border-b border-tea-border py-1.5 text-tea-text-dim hover:text-tea-text-sec"><Search size={15} className="shrink-0" /><span className="font-mono text-ui-12">Search…</span></button>
 
                   <div className="ml-auto flex items-center gap-1 md:gap-3">
-                    {/* scope, quiet mono metadata */}
-                    <span className="font-mono text-ui-11 text-tea-text-dim" title={activeAccountName}>{activeAccountName.replace(/^Teajia\s+/i, '') || 'Bali'}</span>
+                    <TeaChestStockSwitch shopName={activeAccountName} />
                     <span className="hidden text-tea-border md:inline" aria-hidden="true">·</span>
                     {/* One chip per filter, each naming its kind and clearing
                         only itself. A wisdom chip is also the way back to the
