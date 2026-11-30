@@ -7,7 +7,6 @@ import type { Product } from '../../../types';
 import type { IncomingInventorySummary } from '../domain';
 import { fmtNum } from '../../../../utils/formatNumber';
 import { PhoneTeaSheet } from './PhoneTeaSheet';
-import { shortYear } from '../../../../lib/teaNameYear';
 import { getThemeTextColor } from '../../../themeUtils';
 import {
   PHONE_GROUP_LABELS, groupStock, isLow, isTeaware, onHand, sellingPricePerGram,
@@ -203,7 +202,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   // The three number columns are fenced by hairlines: a grid you can read down,
   // drawn in the quiet border tone so it separates without adding noise.
   // In Samples the columns are the sample row's (SampleDecide.tsx SAMPLE_COLS): the quote replaces year and stock.
-  const COLS = samples ? 'grid grid-cols-[minmax(0,1fr)_64px_44px] gap-x-2.5 items-stretch' : 'grid grid-cols-[minmax(0,1fr)_34px_40px_36px] gap-x-2 items-stretch';
+  const COLS = samples ? 'grid grid-cols-[minmax(0,1fr)_64px_44px] gap-x-2.5 items-stretch' : 'grid grid-cols-[minmax(0,1fr)_40px_36px] gap-x-2 items-stretch';
   const NUM = 'flex items-center justify-end';
   const heads: Array<[PhoneSortKey, string, string]> = samples ? [
     ['productName', 'Tea', 'text-left'],
@@ -211,7 +210,6 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
     ['costPerGramUSD', '$/g', 'text-right'],
   ] : [
     ['productName', ware ? 'Piece' : 'Tea', 'text-left'],
-    ['year', 'Year', 'text-right'],
     ['stockGrams', ware ? 'Pc' : 'Stock', 'text-right'],
     [priceKey, ware ? '$ ea' : '$/g', 'text-right'],
   ];
@@ -352,9 +350,12 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                     <span className="min-w-0 py-1.5 pr-2">
                       <span className={`block truncate font-display text-ui-17 font-semibold leading-tight ${isFocused || isSel ? 'text-tea-gold' : 'text-tea-text'}`}>{p.productName}</span>
                       <span className="flex items-center gap-1.5 text-ui-11 leading-tight text-tea-text-sec min-w-0">
+                        {String(p.year ?? '').trim() && <span className="shrink-0 font-mono tabular-nums text-tea-text">{String(p.year).trim()} ·</span>}
                         {(() => {
                           // The second line is the name Adrian gives the tea, then its kind
                           // in the kind's own colour (Adrian, 2026-11-28). No given name, just the kind.
+                          // The year leads it (Adrian, 2026-11-30: the dates are one of the most
+                          // important parts), so the list needs no Year column and the name has the width.
                           const given = (p.givenName || '').trim();
                           const own = given && given.toLowerCase() !== 'unnamed' && given !== p.productName ? given : '';
                           if (groupBy === 'type') return <span className="truncate">{own || p.vendor || p.type}</span>;
@@ -367,7 +368,6 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                         {comingQty > 0 && <span className="shrink-0 text-tea-gold-lt">· +{fmtNum(comingQty)}</span>}
                       </span>
                     </span>
-                    <span className={`${NUM} font-mono text-ui-13 tracking-tight text-tea-text tabular-nums`}>{shortYear(p.year) || '—'}</span>
                     <span className={`${NUM} font-mono text-ui-13 tracking-tight tabular-nums ${qtyTone}`}>{isTeaware(p) ? (p.quantityUnits == null ? '—' : qty) : qty.toLocaleString('en-US')}</span>
                     <span className={`${NUM} font-mono text-ui-13 tracking-tight text-tea-text tabular-nums`}>{price != null ? fmtNum(price) : '—'}</span>
                   </button>

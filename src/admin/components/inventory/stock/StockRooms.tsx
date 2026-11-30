@@ -38,6 +38,12 @@ export function colsBesideRail<T extends { key: string }>(cols: readonly T[], wi
   const drop = new Set([...(bySupplier ? ['vendor'] : []), 'form', ...(width < 1024 ? ['originRegion'] : [])]);
   return cols.filter(col => !drop.has(col.key));
 }
+/** The year reads under the tea's name with its house name (Adrian, 2026-11-30),
+ *  so the table drops its Year column and the names get the width. Editing keeps
+ *  the column, where the year is typed. */
+export function yearUnderName<T extends { key: string }>(cols: readonly T[], editing: boolean): T[] {
+  return editing ? [...cols] : cols.filter(col => col.key !== 'year');
+}
 /** The open tea's room listens for this to show one of its tabs. */
 export const ROOM_TAB_EVENT = 'stock-room-tab';
 
