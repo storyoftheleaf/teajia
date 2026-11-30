@@ -69,8 +69,8 @@ function rememberShop(id: string) {
 }
 
 /**
- * The Stock header's place word: the shop and the person's own Tea Chest, one
- * tap apart. A person who holds only a Tea Chest sees its name, no switch.
+ * The Stock header's toggle, Stock and Tea chest: the same screen for the
+ * shop's stock and the person's own Tea Chest, one tap apart. A person who holds only a Tea Chest sees its name, no switch.
  */
 export function TeaChestStockSwitch({ shopName }: { shopName: string }) {
   const { memberships, activeAccountId } = useAppStore();
@@ -87,15 +87,15 @@ export function TeaChestStockSwitch({ shopName }: { shopName: string }) {
       ? openTeaChest(chest.data?.account, '/admin/stock')
       : openAccount(returnShop!.account_id, '/admin/stock'),
   });
-  const shopLabel = (inChest ? returnShop?.account_name : shopName)?.replace(/^Teajia\s+/i, '') || 'Shop';
   if (chest.isPending || !returnShop) {
-    return <span className="font-mono text-ui-11 text-tea-text-dim" title={shopName}>{inChest ? 'Tea chest' : shopLabel}</span>;
+    return <span className="font-mono text-ui-11 text-tea-text-dim" title={shopName}>{inChest ? 'Tea chest' : 'Stock'}</span>;
   }
   const word = (active: boolean) => `tap-target font-mono text-ui-11 ${active ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`;
   return (
     <div role="group" aria-label="Which stock" className="flex items-center gap-1" data-testid="tea-chest-switch">
       <button type="button" aria-pressed={!inChest} disabled={move.isPending} className={word(!inChest)}
-        onClick={() => { if (inChest) move.mutate('shop'); }}>{shopLabel}</button>
+        title={inChest ? returnShop.account_name : shopName}
+        onClick={() => { if (inChest) move.mutate('shop'); }}>Stock</button>
       <span className="text-tea-text-dim" aria-hidden="true">·</span>
       <button type="button" aria-pressed={inChest} disabled={move.isPending} className={word(inChest)}
         onClick={() => { if (!inChest) move.mutate('chest'); }}>Tea chest</button>
