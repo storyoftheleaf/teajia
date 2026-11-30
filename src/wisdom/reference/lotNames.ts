@@ -29,7 +29,7 @@ const LOT_NAMES = new Map<string, readonly LotName[]>([
   }]],
   ['7400ece7-a8ed-4328-b462-ac18178b9dfa', [{
     word: 'Bamboo Leaf',
-    note: 'Bamboo Leaf in the name is how this tea is wrapped: in bamboo leaf.',
+    note: 'This tea is a Liu Bao, and Bamboo Leaf in the name is how it is wrapped: in bamboo leaf.',
     source: 'Adrian, 2026-11-30',
   }]],
   ['b2057039-6c27-4ebf-8385-930bb15cdb4f', [{
