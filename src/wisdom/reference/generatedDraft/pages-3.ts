@@ -680,7 +680,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Suan Gan Cha",
     "visibility": "public",
     "nativeName": "酸柑茶",
-    "classOf": "puer",
+    "classOf": "own",
     "sourceIds": [],
     "sections": [
       {
