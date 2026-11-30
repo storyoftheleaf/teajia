@@ -42,6 +42,11 @@ export function OrderLegMark({ leg }: { leg: OrderLegFacts }) {
   );
 }
 
+/** A landed tea's one action, where the Want and Reject pair was. */
+export function ReviewLanded({ onReview }: { onReview: () => void }) {
+  return <Button variant="plain" type="button" className="next-order-add" onClick={onReview}>Review</Button>;
+}
+
 /** The amount, typed or tapped, for a tea that is wanted or already on the draft order. */
 export function OrderAmountSheet({ entry, facts, onClose }: { entry: TeaCompassEntry | null; facts: NextOrderFacts | null; onClose: () => void }) {
   const [draft, setDraft] = useState('');

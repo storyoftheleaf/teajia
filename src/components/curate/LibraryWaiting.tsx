@@ -14,7 +14,7 @@ import { plainFigures, useCurateRedesign, waitingDraft, waitingIsBoard, waitingI
 import { useStepParam } from '../../hooks/useStepParam';
 import { Button } from '../shared/Button';
 import { ORDER_STAGES, type NextOrderFacts, type NextOrderStage } from './nextOrder';
-import { OrderAmountSheet, OrderLegMark, TakeOffOrder, WantedAdd, WantedWeights } from './NextOrderRow';
+import { OrderAmountSheet, OrderLegMark, ReviewLanded, TakeOffOrder, WantedAdd, WantedWeights } from './NextOrderRow';
 
 /** The Library's Waiting tab: one list of groups, each row one line with one
  *  action (the Curate and Waiting plan, slice 9). */
@@ -120,7 +120,9 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
       below: <WantedWeights entry={entry} grams={picked[entry.id]} onPick={grams => setPicked(now => ({ ...now, [entry.id]: grams }))} onOther={() => setAmountFor(entry.id)} />,
       answer: <WantedAdd entry={entry} grams={picked[entry.id]} undoGrams={tookOff[entry.id]} /> };
     if (facts?.stage === 'next') return { ...guide, answer: <TakeOffOrder entry={entry} facts={facts} onTakenOff={grams => { setTookOff(now => ({ ...now, [entry.id]: grams })); setPicked(now => ({ ...now, [entry.id]: undefined })); }} /> };
-    if (facts?.leg) return { ...guide, below: <OrderLegMark leg={facts.leg} /> };
+    // Ordered: wanting or rejecting is behind it, so the pair goes. A landed tea is reviewed from where the pair was.
+    if (facts?.stage === 'way') return { ...guide, below: facts.leg && <OrderLegMark leg={facts.leg} />,
+      answer: facts.leg?.leg === 'landed' ? <ReviewLanded onReview={() => rowHandlers.onReview!(entry.id)} /> : <span className="order-leg-rest" aria-hidden="true" /> };
     return guide;
   };
   const onTheWay = orders ? orders.onTheWay.filter(entry => matches.has(entry.id)) : [];
