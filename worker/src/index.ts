@@ -35498,6 +35498,7 @@ const requestHandler = {
         personal: {
           orders: (userId, accountId) => listMyOrders(env, userId, accountId),
           orderAgain: (userId, accountId, orderId) => myOrderAgain(env, userId, accountId, orderId),
+          sessions: () => upcomingListedSessions(env, ['listed']),
           teaChest: (userId) => listMyTeaChest(env, userId),
           journal: (userId, email, accountId) => listMyJournal(env, email, userId, accountId),
         },
@@ -35557,7 +35558,7 @@ const requestHandler = {
       const mcpPublicIp = request.headers.get('CF-Connecting-IP') || 'unknown';
       const mcpPublicLimited = await enforceDurableLimit(env.PUBLIC_MCP_LIMITER, 'PUBLIC_MCP_LIMITER', `public-mcp:${mcpPublicIp}`, 10);
       if (mcpPublicLimited) return cors(mcpPublicLimited, corsOrigin);
-      return cors(await publicMcpFetch(request, { ...env, publicSessions: () => upcomingListedSessions(env, ['listed']) }), corsOrigin);
+      return cors(await publicMcpFetch(request, env), corsOrigin);
     }
 
     // OAuth 2.1 endpoints for MCP clients (Claude desktop/mobile, ChatGPT).

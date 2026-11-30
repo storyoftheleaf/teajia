@@ -99,6 +99,8 @@ export interface PersonalService {
   orders: (userId: string, accountId: string) => Promise<unknown[]>;
   /** One past order as lines ready to order again; null when the caller has no such order. */
   orderAgain?: (userId: string, accountId: string, orderId: string | null) => Promise<unknown | null>;
+  /** The sessions coming up that /events lists, the same rows. */
+  sessions?: () => Promise<Record<string, unknown>[]>;
   teaChest: (userId: string) => Promise<unknown[]>;
   journal: (userId: string, email: string | null | undefined, accountId: string | null) => Promise<unknown[]>;
 }

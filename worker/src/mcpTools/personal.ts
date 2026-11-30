@@ -32,6 +32,12 @@ const defs: ToolDefinition[] = [
     },
   },
   {
+    name: 'list_sessions',
+    scope: 'signed-in',
+    description: 'Tea sessions coming up that anyone may ask to join, as /events lists them: title, when, the area, seats left, and the page where you ask for your own seat. This tool asks for nothing itself.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+  },
+  {
     name: 'list_my_tea_chest',
     scope: 'signed-in',
     description: 'The teas in your own Tea Chest, with how much you hold, where each came from and what you noted. Private to you.',
@@ -63,6 +69,19 @@ export const personalTools: ToolModule = {
       const order = typeof args?.order === 'string' && args.order.trim() ? args.order.trim() : null;
       const again = await env.personal.orderAgain(auth.userId, auth.accountId, order);
       return again ?? { error: 'no_order', message: order ? 'No order of yours has that id or number.' : 'You have no orders yet.' };
+    },
+    list_sessions: async (env) => {
+      if (!env.personal?.sessions) return NOT_AVAILABLE;
+      const site = (env.APP_URL || 'https://teajia.com').replace(/\/$/, '');
+      const sessions = (await env.personal.sessions()).map(row => ({
+        title: row.title,
+        starts: row.event_date,
+        timezone: row.timezone ?? null,
+        area: row.area_hint ?? row.location_name ?? null,
+        seats_left: row.seats_remaining ?? null,
+        page: `${site}/event/${encodeURIComponent(String(row.slug))}`,
+      }));
+      return { sessions, count: sessions.length };
     },
     list_my_tea_chest: async (env, auth) => {
       if (!env.personal) return NOT_AVAILABLE;

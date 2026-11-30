@@ -181,6 +181,7 @@ describe("a person's own things", () => {
     expect(chest.items.map((i: any) => i.id)).toEqual(['mine']);
     expect(await call(db, 'list_my_orders')).toMatchObject({ count: 0 });
     expect(await call(db, 'buy_again')).toMatchObject({ error: 'no_order' });
+    expect(await call(db, 'list_sessions')).toMatchObject({ count: 0 });
   });
 });
 

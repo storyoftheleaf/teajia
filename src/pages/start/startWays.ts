@@ -2,6 +2,7 @@ import { HOME_PHOTO } from '../home/HomeLaunchFour';
 import { HOST_TABLE_PATH } from '../../hooks/useMayHost';
 import { teaTableOpen } from '../../lib/teaTable';
 import { teaHousesOpen } from '../../lib/teaHouses';
+import { hostArticlesOpen } from '../../lib/hostArticles';
 
 /** One thing a way in leads to: a real page on the site, with its picture. */
 export interface StartThing {
@@ -37,7 +38,10 @@ export interface StartWay {
 const cover = (way: string) => `/start/${way}-cover.webp`;
 const row = (way: string, n: number) => `/start/${way}-row-${n}.webp`;
 
-/** The seven ways in, in Adrian's order and under his names. */
+/** Offer an article, where the shared offer form lives. */
+export const OFFER_A_PIECE_PATH = '/account/profile?articleOffer=write';
+
+/** The ways in, in Adrian's order and under his names; the eighth's words are a placeholder. */
 export const START_WAYS: StartWay[] = [
   {
     id: 'discover',
@@ -142,9 +146,27 @@ export const START_WAYS: StartWay[] = [
       { title: 'Porcelain and Tea', line: 'when we repair objects, we are also repairing ourselves', to: '/read/porcelain-and-tea', photo: HOME_PHOTO.bowl },
       { title: 'Stories', line: 'ritual, atlas, tasting, leaf to liquor', to: '/read', photo: row('magazine', 1) },
       { title: 'Lessons', line: 'the practice, one step at a time', to: '/read/lessons', photo: row('magazine', 2) },
+      // Home board, start-2: the contribute the line promises.
+      { title: 'Offer a piece', line: 'send a story of your own for the magazine', to: OFFER_A_PIECE_PATH, photo: cover('magazine'), open: hostArticlesOpen },
+    ],
+  },
+  {
+    // Home board, start-3: the way back in for a guest after a sit. Placeholder words, Adrian to name.
+    id: 'came-to-a-table',
+    title: 'I came to a table',
+    line: 'Find the table you sat at',
+    lede: 'Your host gave you a short code at the table. It opens that table again: the teas poured, the photographs, the thank-you.',
+    action: 'Enter the code',
+    to: '/join',
+    photo: row('discover', 3),
+    position: '50% 50%',
+    things: [
+      { title: 'Enter the code', line: 'the six digits your host read out', to: '/join', photo: row('discover', 3) },
+      { title: 'The tea table', line: 'what happened at the tables', to: '/tea-table', photo: row('practice', 4), open: teaTableOpen },
+      { title: 'Come to another table', line: 'the sessions coming up', to: '/events', photo: row('new-to-tea', 4) },
     ],
   },
 ];
 
-/** Lower-case roman numerals for the seven ways and their rows. */
-export const ROMAN_LOWER = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii'] as const;
+/** Lower-case roman numerals for the ways and their rows. */
+export const ROMAN_LOWER = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'] as const;

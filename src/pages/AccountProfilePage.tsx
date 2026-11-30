@@ -2,7 +2,7 @@ import { authPagePath } from '../lib/authNavigation';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, CheckCircle, Circle } from '@phosphor-icons/react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ProfileEditor } from '../components/profile/ProfileEditor';
 import { MyHostArticleOffers } from '../components/article/MyHostArticleOffers';
 import { ProfileFavoritesEditor } from '../components/profile/ProfileFavoritesEditor';
@@ -25,6 +25,8 @@ export default function AccountProfilePage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [articleOfferStep, setArticleOfferStep] = useStepParam('articleOffer');
+  // Signing in comes back to the same step, such as Offer a piece.
+  const { search } = useLocation();
   const memberships = useAppStore(state => state.memberships);
   const activeAccountId = useAppStore(state => state.activeAccountId);
   const platformRole = useAppStore(state => state.platformRole);
@@ -45,7 +47,7 @@ export default function AccountProfilePage() {
     return (
       <main className="mx-auto w-full max-w-4xl px-4 py-12 pb-nav-gap md:px-6">
         <p className={`${TYPOGRAPHY_CLASSES.subtitle} text-tea-text-sec`}>Sign in to prepare your host profile.</p>
-        <button type="button" onClick={() => navigate(authPagePath('signin', '/account/profile'))} className="btn-primary tap-target mt-5">Sign in</button>
+        <button type="button" onClick={() => navigate(authPagePath('signin', `/account/profile${search}`))} className="btn-primary tap-target mt-5">Sign in</button>
       </main>
     );
   }

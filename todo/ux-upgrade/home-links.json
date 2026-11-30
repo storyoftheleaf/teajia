@@ -44,23 +44,23 @@
       },
       {
        "t": "The Magazine promises \"contribute\" but has no Offer a piece row",
-       "who": "me",
+       "who": "done",
        "id": "start-2",
        "today": "\"The Magazine\" way says \"contribute\", but there is no way to offer a story.",
-       "after": "A row \"Offer a piece\" opens a short form to send you a story idea.",
+       "after": "A row \"Offer a piece\" opens a short form to send you a story idea. (done)",
        "head": "A way to offer a story to the magazine",
        "detail": "The Magazine way on Start here promises \"read, learn, and contribute\", but there is no way to contribute. I would add a row, \"Offer a piece\", that opens a short form: their name, the story idea, and how to reach them. What they send arrives in Manage for you to read. The site already has the part that receives offered pieces; this connects it.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "No \"I came to a table\" way for a guest after a sit",
-       "who": "me",
+       "who": "done",
        "id": "start-3",
        "today": "A guest who just sat at a table has no way in that fits them.",
-       "after": "An eighth way, \"I came to a table\", opens their table's page from the code they were given.",
+       "after": "An eighth way, \"I came to a table\", opens their table's page from the code they were given. (done)",
        "head": "A way in for someone who just sat at a table",
        "detail": "A guest who sat at one of your tables and comes to the site afterwards finds seven ways in, and none of them is theirs. I would add an eighth, \"I came to a table\". It asks for the short code their host gave them and opens that table's page: the teas poured, the photos, the thank-you.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "Discover your tea: the result's \"Teas to try\" opens the whole shop, not those teas",
@@ -180,13 +180,13 @@
       },
       {
        "t": "No Offer a piece door for a contributor",
-       "who": "me",
+       "who": "done",
        "id": "read-2",
        "today": "Read has no way for someone to offer a story.",
-       "after": "\"Offer a piece\" at the end of Read opens the same short form.",
+       "after": "\"Offer a piece\" at the end of Read opens the same short form. (done)",
        "head": "Offer a piece, from Read",
        "detail": "The same \"Offer a piece\" form as on Start here, placed at the end of Read, where a reader who wants to write would look for it.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "Discover vs Deepen still unsettled (proposed: Discover = reading, Deepen = the people side)",

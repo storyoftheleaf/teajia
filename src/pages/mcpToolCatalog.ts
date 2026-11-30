@@ -186,11 +186,11 @@ export const HOST_TOOL_GROUP: ToolGroup = {
 export const PERSONAL_TOOL_GROUP: ToolGroup = {
   title: 'Anyone signed in',
   copy: 'Read your own orders, Tea Chest and journal, give back a seat, keep a favourite, put a recap on the Tea Table or take a tasting off it, report a problem.',
-  tools: ['list_my_orders', 'buy_again', 'list_my_tea_chest', 'list_my_journal', 'release_my_seat', 'set_my_favourite', 'set_my_recap_on_tea_table', 'take_my_tasting_off_tea_table', 'report', 'set_my_payment_details'],
+  tools: ['list_my_orders', 'buy_again', 'list_sessions', 'list_my_tea_chest', 'list_my_journal', 'release_my_seat', 'set_my_favourite', 'set_my_recap_on_tea_table', 'take_my_tasting_off_tea_table', 'report', 'set_my_payment_details'],
 };
 
 /** The read-only connector for shoppers, at MCP_PUBLIC_URL. */
-export const PUBLIC_TOOLS: readonly string[] = ['search_tea', 'get_tea', 'browse_catalog', 'prepare_order', 'list_sessions', 'search_wisdom', 'get_wisdom_entry'];
+export const PUBLIC_TOOLS: readonly string[] = ['search_tea', 'get_tea', 'browse_catalog', 'prepare_order', 'search_wisdom', 'get_wisdom_entry'];
 
 export function allCatalogTools(): string[] {
   return [...SHOP_TOOL_GROUPS, HOST_TOOL_GROUP, PERSONAL_TOOL_GROUP].flatMap((group) => group.tools);

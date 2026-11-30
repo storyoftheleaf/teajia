@@ -152,8 +152,6 @@ type Env = {
   stockMovements?: StockMovementService;
   wholesale?: WholesaleService;
   personal?: PersonalService;
-  /** The upcoming sessions /events lists, for the public list_sessions tool. */
-  publicSessions?: () => Promise<Record<string, unknown>[]>;
   invoicePayLinks?: ToolEnv['invoicePayLinks'];
   hostSeats?: HostSeatService;
   launch3?: Launch3Services;
@@ -8791,11 +8789,6 @@ const PUBLIC_TOOL_DEFS = [
       required: ['items'],
     },
   },
-  {
-    name: 'list_sessions',
-    description: 'Tea sessions coming up that anyone may ask to join: title, when, the area, seats left, and the page where a seat is asked for. A seat is asked for by the person themselves on that page.',
-    inputSchema: { type: 'object', properties: {} },
-  },
   ...WISDOM_PUBLIC_DEFS,
 ] as const;
 
@@ -8867,26 +8860,6 @@ async function publicPrepareOrderRateCheck(env: Env, ip: string): Promise<Public
 // so it no longer gets the blanket read-only/idempotent annotation the other
 // three public tools share — an MCP client that inspects annotations should
 // see this one truthfully.
-/**
- * The public sessions list (home board, events-2): the same rows /events
- * shows, through env.publicSessions (index.ts upcomingListedSessions), each
- * with the session page where the person asks for their own seat.
- */
-async function publicListSessions(env: Env) {
-  if (!env.publicSessions) return { error: 'not_available' };
-  const site = (env.APP_URL || 'https://teajia.com').replace(/\/$/, '');
-  const rows = await env.publicSessions();
-  const sessions = rows.map(row => ({
-    title: row.title,
-    starts: row.event_date,
-    timezone: row.timezone ?? null,
-    area: row.area_hint ?? row.location_name ?? null,
-    seats_left: row.seats_remaining ?? null,
-    page: `${site}/event/${encodeURIComponent(String(row.slug))}`,
-  }));
-  return { sessions, count: sessions.length };
-}
-
 /** Every tool /mcp/public offers. For the /mcp page's catalogue test. */
 export function publicMcpToolNames(): string[] {
   return PUBLIC_TOOL_DEFS.map(t => t.name);
@@ -8911,7 +8884,7 @@ async function publicMcpFetchInner(request: Request, env: Env): Promise<Response
       server: PUBLIC_SERVER_INFO,
       protocol: PROTOCOL_VERSION,
       shop: account ? { name: account.name, slug: account.slug } : null,
-      hint: 'POST a JSON-RPC 2.0 request. No auth required. Tools: search_tea, get_tea, browse_catalog, prepare_order, list_sessions, search_wisdom, get_wisdom_entry.',
+      hint: 'POST a JSON-RPC 2.0 request. No auth required. Tools: search_tea, get_tea, browse_catalog, prepare_order, search_wisdom, get_wisdom_entry.',
     });
   }
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
@@ -8945,7 +8918,6 @@ async function publicMcpFetchInner(request: Request, env: Env): Promise<Response
           case 'browse_catalog': payload = await publicBrowseCatalog(env, account.id, args); break;
           case 'search_wisdom': payload = await searchWisdom(env, args); break;
           case 'get_wisdom_entry': payload = await getWisdomEntry(env, args); break;
-          case 'list_sessions': payload = await publicListSessions(env); break;
           case 'prepare_order': {
             const rateResult = await publicPrepareOrderRateCheck(env, ip);
             if (rateResult === 'unavailable') {

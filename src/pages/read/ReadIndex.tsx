@@ -18,6 +18,8 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
+import { hostArticlesOpen } from '../../lib/hostArticles';
+import { OFFER_A_PIECE_PATH } from '../start/startWays';
 import {
   C, F, ImmersiveRoot, ProgressTrack,
   useReadingProgress, useImmersiveChrome, useReveals,
@@ -445,6 +447,13 @@ const ReadIndex: React.FC = () => {
               />
               )}
             </div>
+
+            {/* Home board, read-2: the contribute the magazine promises. */}
+            {hostArticlesOpen() && (
+              <Link to={OFFER_A_PIECE_PATH} className="tap-target" style={{ display: 'inline-block', fontFamily: F.display, fontStyle: 'italic', fontSize: 16, color: C.gold, margin: '22px 2px 0', textDecoration: 'none' }}>
+                Offer a piece
+              </Link>
+            )}
           </aside>
         </div>
 
