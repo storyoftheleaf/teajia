@@ -76,7 +76,8 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await expect(row.locator('[data-stock-column=stockGrams]')).toHaveCSS('text-align', 'right');
   await expect(row.getByRole('button', { name: 'House name for Cloud Oolong', exact: true })).toHaveText('Unnamed');
   const stockWidth = (await row.locator('[data-stock-column=stockGrams]').boundingBox())!.width;
-  expect((await row.locator('[data-stock-column=originRegion]').boundingBox())!.width).toBeGreaterThan(stockWidth * 2);
+  // Beside the supplier rail (768px up) Origin folds away below 1024, so the name takes the width.
+  expect((await row.locator('[data-stock-column=productName]').boundingBox())!.width).toBeGreaterThan(stockWidth * 2);
   await expect(page.getByTestId('inventory-column-row').locator('th', { hasText: /^Year$/ })).toHaveCount(0);
   expect((await page.getByTestId('inventory-column-row').locator('th').last().boundingBox())!.x + (await page.getByTestId('inventory-column-row').locator('th').last().boundingBox())!.width).toBeLessThanOrEqual(768);
   await page.setViewportSize({ width: 390, height: 844 });
