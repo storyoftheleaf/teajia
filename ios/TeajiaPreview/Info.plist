@@ -3,11 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDisplayName</key>
-    <string>Teajia Preview</string>
+    <string>Teajia</string>
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
     <key>NSCameraUsageDescription</key>
-    <string>Take photos while testing Teajia's supplier capture.</string>
+    <string>Take photos for your notes and records in Teajia.</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>Record voice notes while testing Teajia's supplier capture.</string>
+    <string>Record voice notes in Teajia.</string>
     <key>UISupportedInterfaceOrientations</key>
     <array>
         <string>UIInterfaceOrientationPortrait</string>

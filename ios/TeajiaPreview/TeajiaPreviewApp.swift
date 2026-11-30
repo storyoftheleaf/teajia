@@ -5,31 +5,26 @@ import WebKit
 struct TeajiaPreviewApp: App {
     var body: some Scene {
         WindowGroup {
-            if let url = previewURL {
-                PreviewScreen(url: url)
-            } else {
-                ContentUnavailableView(
-                    "Preview address missing",
-                    systemImage: "gear",
-                    description: Text("Set the preview host and port in the Xcode build settings.")
-                )
-            }
+            PreviewScreen(url: siteURL)
         }
     }
 
-    private var previewURL: URL? {
-        guard let host = Bundle.main.object(forInfoDictionaryKey: "TeajiaPreviewHost") as? String,
-              host.hasSuffix(".ts.net"),
-              let portText = Bundle.main.object(forInfoDictionaryKey: "TeajiaPreviewPort") as? String,
-              let port = Int(portText),
-              (1...65_535).contains(port) else { return nil }
-
-        var address = URLComponents()
-        address.scheme = "https"
-        address.host = host
-        address.port = port
-        address.path = "/"
-        return address.url
+    private var siteURL: URL {
+        #if DEBUG
+        if let host = Bundle.main.object(forInfoDictionaryKey: "TeajiaPreviewHost") as? String,
+           host.hasSuffix(".ts.net"),
+           let portText = Bundle.main.object(forInfoDictionaryKey: "TeajiaPreviewPort") as? String,
+           let port = Int(portText),
+           (1...65_535).contains(port) {
+            var preview = URLComponents()
+            preview.scheme = "https"
+            preview.host = host
+            preview.port = port
+            preview.path = "/"
+            if let url = preview.url { return url }
+        }
+        #endif
+        return URL(string: "https://www.teajia.com/")!
     }
 }
 
@@ -50,7 +45,7 @@ private struct PreviewScreen: View {
                 .disabled(!browser.canGoBack)
 
                 Spacer()
-                Text("Teajia Preview").font(.headline)
+                Text("Teajia").font(.headline)
                 Spacer()
 
                 Button("Reload", systemImage: "arrow.clockwise", action: browser.reload)
@@ -65,9 +60,9 @@ private struct PreviewScreen: View {
                 .overlay {
                     if browser.failed {
                         ContentUnavailableView {
-                            Label("Preview unavailable", systemImage: "wifi.exclamationmark")
+                            Label("Teajia unavailable", systemImage: "wifi.exclamationmark")
                         } description: {
-                            Text("Connect to Tailscale and check that the preview is running on your Mac.")
+                            Text("Check your internet connection and try again.")
                         } actions: {
                             Button("Try again", action: browser.reload)
                                 .buttonStyle(.borderedProminent)
@@ -114,14 +109,18 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
         ))
     }
 
-    private func isPreview(_ url: URL) -> Bool {
-        url.scheme == home.scheme && url.host == home.host && url.port == home.port
+    private func isTeajiaPage(_ url: URL) -> Bool {
+        guard url.scheme == home.scheme && url.port == home.port else { return false }
+        if home.host == "www.teajia.com" {
+            return url.host == "www.teajia.com" || url.host == "teajia.com"
+        }
+        return url.host == home.host
     }
 
     func webView(_ view: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
         guard let url = action.request.url else { return .cancel }
         if action.targetFrame?.isMainFrame == false { return .allow }
-        if isPreview(url) { return .allow }
+        if isTeajiaPage(url) { return .allow }
         if action.navigationType == .linkActivated,
            ["https", "http", "mailto", "tel", "whatsapp"].contains(url.scheme ?? "") {
             await UIApplication.shared.open(url)
@@ -135,7 +134,7 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
         for action: WKNavigationAction,
         windowFeatures: WKWindowFeatures
     ) -> WKWebView? {
-        if let url = action.request.url, isPreview(url) {
+        if let url = action.request.url, isTeajiaPage(url) {
             view.load(action.request)
         }
         return nil

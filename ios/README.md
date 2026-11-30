@@ -1,6 +1,6 @@
 # Teajia iPhone preview
 
-Use this for day-to-day phone testing of the React site. The preview runs from the checkout you are editing and uses local fixtures. It also runs in Safari as a Home Screen app. The iOS target is for private development and exercises the same preview URL inside WKWebView.
+Use this for day-to-day phone testing of the React site. The preview runs from the checkout you are editing and uses local fixtures. It also runs in Safari as a Home Screen app. TestFlight Release builds open the live Teajia website inside WKWebView. A Debug build can open the private development preview.
 
 ## Run the preview
 
@@ -23,14 +23,14 @@ The preview uses private Tailscale Serve. Keep it on Serve, since the developmen
 
 ## Run the native preview
 
-Create `ios/TeajiaPreview/LocalPreview.xcconfig` with your Tailscale DNS name and HTTPS port:
+For private Debug builds, create `ios/TeajiaPreview/LocalPreview.xcconfig` with your Tailscale DNS name and HTTPS port:
 
 ```
 TEAJIA_PREVIEW_HOST = your-mac.your-tailnet.ts.net
 TEAJIA_PREVIEW_PORT = 10005
 ```
 
-Open `ios/TeajiaPreview.xcodeproj`, select the `TeajiaPreview` scheme, and run on an iPhone simulator. A physical iPhone requires a development signing team and a profile for the app's bundle ID. Use the sandbox login in the preview. Use Safari for production sign-in and checkout.
+Open `ios/TeajiaPreview.xcodeproj`, select the `TeajiaPreview` scheme, and run on an iPhone simulator. A physical iPhone requires a development signing team and a profile for the app's bundle ID. Use the sandbox login in the private preview. TestFlight uses the live website and its real accounts. Website changes reach TestFlight once they are deployed to teajia.com. Changes to the native app still require a new build.
 
 ## App Store path
 
