@@ -66,6 +66,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | The facts box | `TeaFactsBox` | `src/components/shop/TeaFactsBox.tsx` |
 | The type illustration when a tea has no photo | `TeaPlaceholder` | `src/components/shop/TeaPlaceholder.tsx` |
 | Teaware's card | `TeawareAlcoveCard`, `TeawareGlyph` | `src/components/shop/` |
+| Where a tea sits (its own kind, or under a type) from its name, so every surface agrees | `teaPlacement`, `namePagesFor`, `ownKindLabel` | `src/wisdom/reference/teaPlacement.ts`, `src/components/shop/productDetailFields.tsx`; read by `listingFacts` |
 | A tea's writing (types, places, producers) | the Wisdom Base, never text written on the page | `docs/TEA_WISDOM_BASE.md` |
 | A tea on a list or order | `TeaCard`, `TeaCardTitle`, `TeaCardMetric`, `TeaCardControlRow` | `src/components/tea/TeaCard.tsx` |
 | Tea identity at the top of a detail panel (`plain`: no card frame, name in the tea name face, one metadata line; `facts` a second line under the supplier) | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
