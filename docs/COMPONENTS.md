@@ -145,6 +145,7 @@ Never write `/signin?returnTo=...` by hand.
 |---|---|---|
 | The words on the rail and the bottom bar | `navSections` (ask Adrian before changing) | `src/components/navSections.ts` |
 | Manage rooms | `manageNav` | `src/components/manageNav.ts` |
+| Moving between a shop's Stock and your own Tea Chest (the Stock header's Stock · Tea chest toggle; Open Stock and Open Sales on the Tea Chest page) | `TeaChestStockSwitch`, `TeaChestStockLinks`, `useTeaChestStockAccount` | `src/components/AccountPanel/TeaChestStockLinks.tsx` |
 | A tab, screen or open panel in the address | `useStepParam` | `src/hooks/useStepParam.ts` |
 | Back in admin | `useAdminBack(fallback)`, `AdminHistoryBar` | `src/admin/hooks/useAdminBack.ts`, `src/admin/components/AdminHistoryBar.tsx` |
 | Page header | `PageHeader`, `PageHeaderActions`, `PageHeaderTabs` | `src/components/shared/` |
