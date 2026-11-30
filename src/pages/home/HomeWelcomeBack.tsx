@@ -25,13 +25,6 @@ export function lastOrderTeas(teas: BoughtTea[]): BoughtTea[] {
 /** Placeholder, Adrian to name. */
 export const ORDER_AGAIN_LABEL = 'Order these again';
 
-/** Whether this person is greeted as a returning buyer: signed in, with a last invoice to show. */
-export function useReturningBuyer(): boolean {
-  const authUser = useAppStore(s => s.authUser);
-  const { teas } = useMyBoughtTeas();
-  return Boolean(authUser) && lastOrderTeas(teas.filter(tea => tea.unit === 'g')).length > 0;
-}
-
 /** One tea the welcome names: its words, its page, and its picture when it has one. */
 interface NowTea { key: string; name: string; href: string | null; image: string | null; grams: number | null }
 
@@ -149,9 +142,9 @@ export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: str
   if (!authUser || !now) return null;
   return (
     <section aria-label="Your teas" data-testid="home-your-teas" className={className}>
-      <div className="flex flex-col items-center border-b border-tea-border pb-8 pt-10 text-center lg:pb-14 lg:pt-16">
+      <div className="flex flex-col items-center border-b border-tea-border pb-4 pt-6 text-center lg:pb-7 lg:pt-10">
         <p className={KICKER}>{stateWords(now)}</p>
-        <p className="mt-3 max-w-[30ch] font-display text-ui-26 font-light leading-[1.2] text-tea-text lg:max-w-[44ch] lg:text-ui-34" style={{ textWrap: 'balance' }}>
+        <p className="mt-2 max-w-[36ch] font-display text-ui-20 font-light leading-[1.25] text-tea-text lg:max-w-[52ch] lg:text-ui-26" style={{ textWrap: 'balance' }}>
           {now.teas.map((tea, i) => (
             <React.Fragment key={tea.key}>
               {i > 0 && (i === now.teas.length - 1 ? <span className="text-tea-text-sec"> and </span> : ', ')}
@@ -159,7 +152,7 @@ export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: str
             </React.Fragment>
           ))}
         </p>
-        <p className="mt-3 lg:mt-5">{action('text-ui-20')}</p>
+        <p className="mt-1 lg:mt-2">{action('text-ui-17')}</p>
       </div>
     </section>
   );

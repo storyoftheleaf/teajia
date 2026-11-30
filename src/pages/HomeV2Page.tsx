@@ -20,7 +20,7 @@ import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
 import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
 import { HomeFind } from './home/HomeFind';
-import { HomeYourTeas, useReturningBuyer, type AddToOrder } from './home/HomeWelcomeBack';
+import { HomeYourTeas, type AddToOrder } from './home/HomeWelcomeBack';
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
 
 /**
@@ -146,8 +146,6 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
   // Launch 4's Home (HOME_BAR_OPEN): new opening lines, "Come to a table",
   // and the two strips. Closed, the page is exactly as it was.
   const launchFour = homeBarOpen();
-  // Someone greeted by name is not new here, so Start here steps aside for them.
-  const returning = useReturningBuyer();
   // A signed-in person is already connected: no sign-up, sign-in or email ask (W4-1).
   const signedIn = useSignedIn();
   const tea = useMemo(() => pickTea(Array.isArray(products) ? products : []), [products]);
@@ -229,12 +227,11 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           </nav>
           )}
           {/* The opener's way in: the Start Here page, six paths into the
-              practice. Discover your tea lives in Craft now, not here. */}
-          {!returning && (
+              practice, shown to everyone (Adrian, 2026-11-30: "one of the most
+              important things"). */}
           <p className={`${BODY} italic mt-5 text-tea-text-sec`}>
-            <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">Start here</Link>
+            <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">New to tea? Get started</Link>
           </p>
-          )}
         </div>
         <div className={`relative lg:col-start-3 min-h-[88vw] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>
           <EditablePhoto
