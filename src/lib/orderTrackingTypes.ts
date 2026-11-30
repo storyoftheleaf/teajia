@@ -46,6 +46,8 @@ export interface TrackedOrder {
 export interface CustomerOrderDetail {
   id: string;
   invoice_number: string;
+  /** The shop the order was placed with, so a tea opens in that shop. */
+  shop_slug?: string | null;
   status: string;
   created_at: string;
   payment_date: string | null;

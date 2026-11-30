@@ -149,6 +149,8 @@ export const Shop: React.FC<ShopProps> = ({
    */
   const threadOrigin = searchParams.get('origin');
   const threadType = searchParams.get('type');
+  // ?type= may name several types, comma-separated (the quiz's "Teas to try").
+  const threadTypes = threadType ? threadType.split(',').map(t => t.trim().toLowerCase()).filter(Boolean) : [];
   const threadFlavor = searchParams.get('flavor');
   const threadFeel = searchParams.get('feel');
   const thread = threadOrigin ?? threadType ?? threadFlavor ?? threadFeel;
@@ -156,7 +158,7 @@ export const Shop: React.FC<ShopProps> = ({
   const threadLabel = threadOrigin
     ? `From ${threadOrigin}`
     : threadType
-      ? `${threadType} tea`
+      ? `${threadType.split(',').map(t => t.trim()).filter(Boolean).join(' or ')} tea`
       : threadFlavor
         ? resolveTermLabel(threadFlavor)
         : threadFeel
@@ -263,12 +265,12 @@ export const Shop: React.FC<ShopProps> = ({
     if (!thread) return browseTea;
     return browseTea.filter(item => {
       if (threadOrigin && !(item.origin ?? '').toLowerCase().includes(threadOrigin.toLowerCase())) return false;
-      if (threadType && (item.type ?? '').toLowerCase() !== threadType.toLowerCase()) return false;
+      if (threadTypes.length && !threadTypes.includes((item.type ?? '').toLowerCase())) return false;
       if (threadFlavor && !(item.tasting?.flavor ?? []).includes(threadFlavor)) return false;
       if (threadFeel && !(item.tasting?.feeling ?? []).includes(threadFeel)) return false;
       return true;
     });
-  }, [browseTea, thread, threadOrigin, threadType, threadFlavor, threadFeel]);
+  }, [browseTea, thread, threadOrigin, threadType, threadFlavor, threadFeel]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const browseScroll = useRef<number | null>(null);
   useEffect(() => {

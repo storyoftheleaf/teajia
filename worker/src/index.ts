@@ -26132,6 +26132,54 @@ const handleGetMyBoughtTeas: Handler = async (request, env) => {
  * agent's list_my_orders both read through here, so an assistant sees exactly
  * the orders the page shows and no other.
  */
+/**
+ * The buy_again tool's read (home board, yourteas-1): one past order of the
+ * caller's own, the latest unless named, as lines with each tea's shop page
+ * and a WhatsApp message to the shop, ready for the buyer to send. Nothing is
+ * sent here: every order stays a personal conversation the buyer starts.
+ */
+async function myOrderAgain(env: Env, userId: string, legacyAccountId: string, orderId: string | null) {
+  const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
+  const invoice = await env.DB.prepare(
+    `SELECT i.id, i.account_id, i.invoice_number, i.created_at, a.slug AS shop_slug, a.name AS shop_name, a.whatsapp_number
+       FROM invoices i JOIN accounts a ON a.id = i.account_id
+      WHERE i.deleted_at IS NULL AND ${ownership.predicate} ${orderId ? 'AND (i.id = ? OR i.invoice_number = ?)' : "AND i.status != 'Void' AND i.cancelled_at IS NULL"}
+      ORDER BY i.created_at DESC LIMIT 1`
+  ).bind(...ownership.bindings, ...(orderId ? [orderId, orderId] : [])).first<Record<string, any>>();
+  if (!invoice) return null;
+  const lines = await env.DB.prepare(
+    `SELECT ili.product_id, ili.custom_name, ili.quantity, ili.quantity_unit, p.product_name, p.type, p.piece_weight_g, (CASE WHEN ${PUBLIC_PRODUCT_BASE_SQL} AND ${PUBLIC_PRODUCT_DETAIL_STATUS_SQL} THEN 1 ELSE 0 END) AS is_public
+       FROM invoice_line_items ili
+       LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
+      WHERE ili.invoice_id = ? AND ili.account_id = ? ORDER BY ili.id`
+  ).bind(invoice.id, invoice.account_id).all<Record<string, any>>();
+  const site = (env.APP_URL || 'https://teajia.com').replace(/\/$/, '');
+  const items = (lines.results ?? []).map(line => {
+    const unit = boughtLineQuantityUnit(line);
+    const name = String(line.custom_name || line.product_name || 'Tea');
+    return {
+      name,
+      quantity: Number(line.quantity),
+      unit,
+      shop_page: line.product_id && Number(line.is_public) === 1
+        ? `${site}${buildPublicProductHref({ id: line.product_id, account_slug: invoice.shop_slug })}`
+        : null,
+    };
+  });
+  const message = [`Hi ${invoice.shop_name || 'Teajia'}, I'd like the same as my order ${invoice.invoice_number}:`,
+    ...items.map(item => `- ${item.name}, ${item.quantity}${item.unit === 'unit' ? ' pieces' : ' g'}`)].join('\n');
+  // The shop's number only when it carries its country code, the rule the shop's own contact links follow.
+  const number = internationalWhatsAppNumber(invoice.whatsapp_number);
+  return {
+    order: invoice.invoice_number as string,
+    ordered_on: invoice.created_at as string,
+    shop: invoice.shop_name as string,
+    items,
+    message,
+    whatsapp_link: number ? `https://wa.me/${number.slice(1)}?text=${encodeURIComponent(message)}` : null,
+  };
+}
+
 async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
   const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
 
@@ -26239,8 +26287,8 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const shipping = Number(invoice.shipping_cost_usd || 0);
   const [account, payment] = await Promise.all([
     env.DB.prepare(
-      'SELECT whatsapp_number, contact_email FROM accounts WHERE id = ?'
-    ).bind(accountId).first() as Promise<{ whatsapp_number?: string | null; contact_email?: string | null } | null>,
+      'SELECT whatsapp_number, contact_email, slug FROM accounts WHERE id = ?'
+    ).bind(accountId).first() as Promise<{ whatsapp_number?: string | null; contact_email?: string | null; slug?: string | null } | null>,
     resolveInvoicePayment(env, {
       id: invoice.id as string,
       account_id: accountId,
@@ -26276,7 +26324,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   }
 
   return json({
-    id: invoice.id,account_id:accountId,
+    id: invoice.id,account_id:accountId,shop_slug:account?.slug ?? null,
     invoice_number: invoice.invoice_number,
     payment,
     journey: journeys.get(invoice.id as string) ?? null,
@@ -35450,6 +35498,8 @@ const requestHandler = {
         wholesale: { transition: (scope, orderId, body) => transitionWholesaleOrder(env, scope, orderId, body) },
         personal: {
           orders: (userId, accountId) => listMyOrders(env, userId, accountId),
+          orderAgain: (userId, accountId, orderId) => myOrderAgain(env, userId, accountId, orderId),
+          sessions: () => upcomingListedSessions(env, ['listed']),
           teaChest: (userId) => listMyTeaChest(env, userId),
           journal: (userId, email, accountId) => listMyJournal(env, email, userId, accountId),
         },

@@ -44,33 +44,33 @@
       },
       {
        "t": "The Magazine promises \"contribute\" but has no Offer a piece row",
-       "who": "me",
+       "who": "done",
        "id": "start-2",
        "today": "\"The Magazine\" way says \"contribute\", but there is no way to offer a story.",
-       "after": "A row \"Offer a piece\" opens a short form to send you a story idea.",
+       "after": "A row \"Offer a piece\" opens a short form to send you a story idea. (done)",
        "head": "A way to offer a story to the magazine",
        "detail": "The Magazine way on Start here promises \"read, learn, and contribute\", but there is no way to contribute. I would add a row, \"Offer a piece\", that opens a short form: their name, the story idea, and how to reach them. What they send arrives in Manage for you to read. The site already has the part that receives offered pieces; this connects it.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "No \"I came to a table\" way for a guest after a sit",
-       "who": "me",
+       "who": "done",
        "id": "start-3",
        "today": "A guest who just sat at a table has no way in that fits them.",
-       "after": "An eighth way, \"I came to a table\", opens their table's page from the code they were given.",
+       "after": "An eighth way, \"I came to a table\", opens their table's page from the code they were given. (done)",
        "head": "A way in for someone who just sat at a table",
        "detail": "A guest who sat at one of your tables and comes to the site afterwards finds seven ways in, and none of them is theirs. I would add an eighth, \"I came to a table\". It asks for the short code their host gave them and opens that table's page: the teas poured, the photos, the thank-you.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "Discover your tea: the result's \"Teas to try\" opens the whole shop, not those teas",
-       "who": "me",
+       "who": "done",
        "id": "start-4",
        "today": "The tea quiz ends with \"Teas to try\", which opens the whole shop.",
-       "after": "It opens only the teas the quiz named.",
+       "after": "It opens only the teas the quiz named. (done)",
        "head": "The tea quiz shows the teas it named",
        "detail": "The \"Discover your tea\" quiz ends by naming a few teas, but its \"Teas to try\" button opens the whole shop, so the visitor has to hunt for them. I would make that button open a shop view with only those teas on it.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "New to tea: Lessons has four of five pieces \"coming soon\"; Come to a table is empty",
@@ -121,13 +121,13 @@
       },
       {
        "t": "A buyer tool to reorder from the last invoice",
-       "who": "me",
+       "who": "done",
        "id": "yourteas-1",
        "today": "An AI assistant cannot reorder for a buyer.",
-       "after": "A buyer can say \"send me the same as last time\" to an assistant, and it prepares the order.",
+       "after": "A buyer can say \"send me the same as last time\" to an assistant, and it prepares the order. (done)",
        "head": "Reordering through an AI assistant",
        "detail": "More people will ask an assistant like ChatGPT or Claude to do things for them. I would add a tool so a buyer can say \"send me the same as last time\" and the assistant prepares that order from their last invoice, for them to confirm.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "The next seat line (no read gives a person's next seat)",
@@ -180,13 +180,13 @@
       },
       {
        "t": "No Offer a piece door for a contributor",
-       "who": "me",
+       "who": "done",
        "id": "read-2",
        "today": "Read has no way for someone to offer a story.",
-       "after": "\"Offer a piece\" at the end of Read opens the same short form.",
+       "after": "\"Offer a piece\" at the end of Read opens the same short form. (done)",
        "head": "Offer a piece, from Read",
        "detail": "The same \"Offer a piece\" form as on Start here, placed at the end of Read, where a reader who wants to write would look for it.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "Discover vs Deepen still unsettled (proposed: Discover = reading, Deepen = the people side)",
@@ -258,23 +258,23 @@
       },
       {
        "t": "A search box on the shop (Find is only on home)",
-       "who": "me",
+       "who": "done",
        "id": "shop-3",
        "today": "The shop has no search. You scroll through 38 teas.",
-       "after": "A search box at the top of the shop finds a tea as you type.",
+       "after": "A search box at the top of the shop finds a tea as you type. (done)",
        "head": "A search box on the shop",
        "detail": "Today a buyer looking for a tea scrolls through all 38. I would put the site's own search box at the top of the shop, so typing \"liu bao\" shows the Liu Baos at once.",
-       "whoText": "I can build this on my own."
+       "whoText": "Already there: the magnifier above the shop's teas searches as you type."
       },
       {
        "t": "Buy again for a buyer with no saved invoice",
-       "who": "me",
+       "who": "done",
        "id": "shop-4",
        "today": "\"Buy again\" only works if the buyer saved their invoice.",
-       "after": "A buyer who is signed in sees their past orders and can buy them again.",
+       "after": "A buyer who is signed in sees their past orders and can buy them again. (done)",
        "head": "Buy again, for buyers who never saved",
        "detail": "\"Buy again\" works only for buyers who saved their invoice. I would let any signed-in buyer see their past orders on their account page and buy them again with one tap.",
-       "whoText": "I can build this on my own. It reaches more buyers if you also say yes to matching invoices by email."
+       "whoText": "Done."
       },
       {
        "t": "/about says \"139 teas\" while the shop shows 38",
@@ -452,13 +452,13 @@
       },
       {
        "t": "Not offered on the shop page itself",
-       "who": "me",
+       "who": "done",
        "id": "find-1",
        "today": "Searching for teas, stories and places only exists on the home page.",
-       "after": "The same search also sits on the shop page.",
+       "after": "The same search also sits on the shop page. (done)",
        "head": "Search on the shop page too",
        "detail": "The search that finds teas, stories and places lives only on home. I would put the same search on the shop page.",
-       "whoText": "I can build this on my own."
+       "whoText": "Already there: the magnifier above the shop's teas searches as you type."
       }
      ],
      "assets": [],
@@ -679,13 +679,13 @@
       },
       {
        "t": "No agent tool to see sessions or reserve a seat",
-       "who": "me",
+       "who": "done",
        "id": "events-2",
        "today": "An AI assistant cannot see sessions or ask for a seat.",
-       "after": "An assistant can list the sessions coming up and ask for a seat for someone.",
+       "after": "An assistant can list the sessions coming up and ask for a seat for someone. (done)",
        "head": "Sessions through an AI assistant",
        "detail": "An assistant can't see your sessions or ask for a seat. I would add the tools so someone can ask their assistant \"what tables are coming up?\" and ask for a seat, which you still approve.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "Past sessions do not lead to their recaps from here",
