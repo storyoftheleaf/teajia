@@ -3962,11 +3962,6 @@ body:has(.commerce-dock) .bottom-nav-bar {
   box-shadow: 0 14px 26px -10px rgb(0 0 0 / 0.5);
 }
 
-/* The supplier sheet supplies its own surface behind the floating navigation. */
-body:has([data-supplier-order-sheet]) [data-bottom-nav-fade] {
-  visibility: hidden;
-}
-
 body:has([data-supplier-order-sheet]) .bottom-nav-bar {
   box-shadow: none;
 }
