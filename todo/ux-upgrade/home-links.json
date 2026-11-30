@@ -1,12 +1,12 @@
 {
- "about": "The machine copy of the home page mural. Every thread that changes a home link updates this file in the same change, then the link's board, the mural and its to-do. Adrian's answers live in the mural's store (collection todo, one document per to-do id; Claude's drafts in collection drafts); read them with ArtifactData list before building. Each missing item says what people see today and what they will see after.",
+ "about": "The machine copy of the home page mural. Every thread that changes a home link updates this file in the same change, then the link's board, the mural and its to-do. Adrian's answers live in the mural's store (collection todo, one document per to-do id; Claude's drafts in collection drafts); read them with ArtifactData list before building. Each missing item has a plain heading (head), a full description (detail), today and after, and a sentence on who does it (whoText).",
  "mural": "https://claude.ai/artifact/9HC7U8LC5D8kMW9MDshenv",
  "overview_board": "https://claude.ai/artifact/NrhRcA15R1gTsGPGiMTmTQ",
  "checked": "2026-11-29, live, phone, signed out",
  "who": {
-  "me": "Claude builds it",
-  "draft": "Claude drafts, Adrian approves",
-  "you": "Adrian gives or decides",
+  "me": "I can build this on my own",
+  "draft": "I write a first version, Adrian checks it",
+  "you": "Needs Adrian: a choice, his words, his photos or a table he pours",
   "done": "done"
  },
  "sections": [
@@ -27,49 +27,70 @@
        "who": "you",
        "id": "start-0",
        "today": "\"I want to open a space\" and \"Tea for my business\" lead to the same two pages.",
-       "after": "Either one way that leads there, or two ways that each lead to their own page."
+       "after": "Either one way that leads there, or two ways that each lead to their own page.",
+       "head": "Two ways in that go to the same place",
+       "detail": "On Start here, \"I want to open a space\" and \"Tea for my business\" look like two different paths, but both lead to the same two pages: the design offer and the page for hotels and studios. A visitor who taps one and then the other sees the same thing twice. Either they become one way in, or each gets its own page with its own words.",
+       "whoText": "This needs your choice, because it changes how Start here is laid out and which ways in exist."
       },
       {
        "t": "Hosts & Professionals: both rows send a signed-out visitor straight to sign-in with no word on hosting",
        "who": "me",
        "id": "start-1",
        "today": "On Start here, \"Hosts & Professionals\" sends anyone not signed in straight to a sign-in screen.",
-       "after": "They first see a short page on what hosting is, that it is free, and how to begin. Sign-in comes after."
+       "after": "They first see a short page on what hosting is, that it is free, and how to begin. Sign-in comes after.",
+       "head": "A welcome for hosts before the sign-in screen",
+       "detail": "Today a host or professional who taps their way in on Start here lands straight on a sign-in screen, with nothing telling them what hosting is. I would build a short page in front of it: what hosting a table means, that it is free, that their record stays theirs, and one button to begin. Signing in comes only when they choose to start.",
+       "whoText": "I can build the page on my own. The words on it come from what you have already said about hosting; you see them before it goes live."
       },
       {
        "t": "The Magazine promises \"contribute\" but has no Offer a piece row",
        "who": "me",
        "id": "start-2",
        "today": "\"The Magazine\" way says \"contribute\", but there is no way to offer a story.",
-       "after": "A row \"Offer a piece\" opens a short form to send you a story idea."
+       "after": "A row \"Offer a piece\" opens a short form to send you a story idea.",
+       "head": "A way to offer a story to the magazine",
+       "detail": "The Magazine way on Start here promises \"read, learn, and contribute\", but there is no way to contribute. I would add a row, \"Offer a piece\", that opens a short form: their name, the story idea, and how to reach them. What they send arrives in Manage for you to read. The site already has the part that receives offered pieces; this connects it.",
+       "whoText": "I can build this on my own."
       },
       {
        "t": "No \"I came to a table\" way for a guest after a sit",
        "who": "me",
        "id": "start-3",
        "today": "A guest who just sat at a table has no way in that fits them.",
-       "after": "An eighth way, \"I came to a table\", opens their table's page from the code they were given."
+       "after": "An eighth way, \"I came to a table\", opens their table's page from the code they were given.",
+       "head": "A way in for someone who just sat at a table",
+       "detail": "A guest who sat at one of your tables and comes to the site afterwards finds seven ways in, and none of them is theirs. I would add an eighth, \"I came to a table\". It asks for the short code their host gave them and opens that table's page: the teas poured, the photos, the thank-you.",
+       "whoText": "I can build this on my own."
       },
       {
        "t": "Discover your tea: the result's \"Teas to try\" opens the whole shop, not those teas",
        "who": "me",
        "id": "start-4",
        "today": "The tea quiz ends with \"Teas to try\", which opens the whole shop.",
-       "after": "It opens only the teas the quiz named."
+       "after": "It opens only the teas the quiz named.",
+       "head": "The tea quiz shows the teas it named",
+       "detail": "The \"Discover your tea\" quiz ends by naming a few teas, but its \"Teas to try\" button opens the whole shop, so the visitor has to hunt for them. I would make that button open a shop view with only those teas on it.",
+       "whoText": "I can build this on my own."
       },
       {
        "t": "New to tea: Lessons has four of five pieces \"coming soon\"; Come to a table is empty",
        "who": "you",
        "id": "start-5",
        "today": "\"New to tea\" leads to lessons that are mostly \"coming soon\" and a sessions page that is empty.",
-       "after": "Its lessons are written and a session is on the calendar."
+       "after": "Its lessons are written and a session is on the calendar.",
+       "head": "\"New to tea\" has little to lead to yet",
+       "detail": "The \"New to tea\" way leads to lessons that are mostly marked \"coming soon\", and to a sessions page that is empty. The way itself works; what is behind it is thin. This fills up as the lessons are written and as sessions go on the calendar (both are on your list).",
+       "whoText": "This waits on two things on your list: approving the lessons, and putting a session on the calendar."
       },
       {
        "t": "I have a practice: Tea chest needs sign-in; Tea table is empty",
        "who": "you",
        "id": "start-6",
        "today": "\"I have a practice\" leads to a Tea Table with nothing on it yet.",
-       "after": "The Tea Table shows tables that really happened."
+       "after": "The Tea Table shows tables that really happened.",
+       "head": "\"I have a practice\" leads to an empty Tea Table",
+       "detail": "The \"I have a practice\" way includes the Tea Table, which has nothing on it yet. It fills up once the first table is hosted and shared.",
+       "whoText": "This waits on the first hosted table, which only you can pour."
       }
      ],
      "assets": [
@@ -93,21 +114,30 @@
        "who": "you",
        "id": "yourteas-0",
        "today": "A buyer only sees \"Your teas\" if they saved their invoice.",
-       "after": "Any signed-in buyer whose email is on an invoice sees their teas."
+       "after": "Any signed-in buyer whose email is on an invoice sees their teas.",
+       "head": "Your teas for any buyer, matched by email",
+       "detail": "On home, a returning buyer sees their teas and \"Same again\", but only if they saved their invoice to their account. Most buyers never press Save. If the site matched invoices to a signed-in person by the email on the invoice, every buyer would see their teas without doing anything. It also means a person signed in with that email sees that invoice, which is why it is your call.",
+       "whoText": "This needs your yes, because it changes who can see an invoice."
       },
       {
        "t": "A buyer tool to reorder from the last invoice",
        "who": "me",
        "id": "yourteas-1",
        "today": "An AI assistant cannot reorder for a buyer.",
-       "after": "A buyer can say \"send me the same as last time\" to an assistant, and it prepares the order."
+       "after": "A buyer can say \"send me the same as last time\" to an assistant, and it prepares the order.",
+       "head": "Reordering through an AI assistant",
+       "detail": "More people will ask an assistant like ChatGPT or Claude to do things for them. I would add a tool so a buyer can say \"send me the same as last time\" and the assistant prepares that order from their last invoice, for them to confirm.",
+       "whoText": "I can build this on my own."
       },
       {
        "t": "The next seat line (no read gives a person's next seat)",
        "who": "me",
        "id": "yourteas-2",
        "today": "\"Your teas\" on home never shows a seat you have booked.",
-       "after": "If you have a seat coming up, one line says when and where."
+       "after": "If you have a seat coming up, one line says when and where.",
+       "head": "A reminder of your next seat",
+       "detail": "When someone has a seat booked at a table, \"Your teas\" on home does not say so. I would add one quiet line under their teas: the date and the place of their next seat. It shows only when there is one.",
+       "whoText": "I can build this on my own."
       }
      ],
      "assets": [],
@@ -133,35 +163,50 @@
        "who": "you",
        "id": "read-0",
        "today": "Read has one conversation piece.",
-       "after": "Read has a second piece."
+       "after": "Read has a second piece.",
+       "head": "A second magazine piece",
+       "detail": "Read has one conversation piece, Porcelain and Tea. A second piece makes it a magazine rather than a single article. One idea is already waiting: what you love about tea, built around your two films.",
+       "whoText": "This needs you: the subject, the person in it, and their words and photographs."
       },
       {
        "t": "Lessons not written: Six Foundations, Brewing by Tea Type, Three Journeys, Reading and Listening",
        "who": "draft",
        "id": "read-1",
        "today": "Four of the five lessons say \"coming soon\".",
-       "after": "All five lessons can be read."
+       "after": "All five lessons can be read.",
+       "head": "The four lessons still \"coming soon\"",
+       "detail": "Lessons shows five pieces and four of them say \"coming soon\": Six Foundations, Brewing by Tea Type, Three Journeys, and Reading and Listening. I would write a first version of each from the Wisdom Base and your own pieces, in your voice, gongfu only.",
+       "whoText": "I write the first versions; you read each and correct it before it goes live."
       },
       {
        "t": "No Offer a piece door for a contributor",
        "who": "me",
        "id": "read-2",
        "today": "Read has no way for someone to offer a story.",
-       "after": "\"Offer a piece\" at the end of Read opens the same short form."
+       "after": "\"Offer a piece\" at the end of Read opens the same short form.",
+       "head": "Offer a piece, from Read",
+       "detail": "The same \"Offer a piece\" form as on Start here, placed at the end of Read, where a reader who wants to write would look for it.",
+       "whoText": "I can build this on my own."
       },
       {
        "t": "Discover vs Deepen still unsettled (proposed: Discover = reading, Deepen = the people side)",
        "who": "you",
        "id": "read-3",
        "today": "Discover and Deepen sound alike, so people can't tell which to pick.",
-       "after": "Discover is reading on your own and Deepen is people and tables. Each says so."
+       "after": "Discover is reading on your own and Deepen is people and tables. Each says so.",
+       "head": "Telling Discover and Deepen apart",
+       "detail": "On home, Discover and Deepen sound alike, so a visitor can't tell which door is theirs. The proposal: Discover is reading on your own (stories, lessons, the Wisdom Base), and Deepen is the people side (tables, sessions, shared tastings). Each door's few words would say so.",
+       "whoText": "This needs your choice, because the doors are yours to name."
       },
       {
        "t": "Line \"New pieces are set in type as they are finished\" reads like fine print",
        "who": "me",
        "id": "read-4",
        "today": "Read carries the small line \"New pieces are set in type as they are finished\".",
-       "after": "The line is gone."
+       "after": "The line is gone.",
+       "head": "Removing a small-print line on Read",
+       "detail": "Read carries the line \"New pieces are set in type as they are finished\". It reads like fine print, which the site avoids. I would remove it.",
+       "whoText": "I can do this on my own."
       }
      ],
      "assets": [
@@ -186,42 +231,60 @@
        "who": "you",
        "id": "shop-0",
        "today": "Almost no tea in the shop has a photo.",
-       "after": "Every tea shows its leaf."
+       "after": "Every tea shows its leaf.",
+       "head": "A photograph for every tea",
+       "detail": "Almost no tea in the shop has a photograph, so the shop reads as a list of names. Each tea needs one picture of its leaf. Start with the five teas marked as your pick.",
+       "whoText": "This needs you: the photos are yours, from the catalogue on your Mac or taken new."
       },
       {
        "t": "Gongfu brewing advice on each tea page (research done, not on the page)",
        "who": "draft",
        "id": "shop-1",
        "today": "Tea pages have no brewing advice.",
-       "after": "Every tea page gives gongfu brewing: grams, water, time, how many steeps."
+       "after": "Every tea page gives gongfu brewing: grams, water, time, how many steeps.",
+       "head": "Gongfu brewing advice on every tea page",
+       "detail": "Tea pages say nothing about how to brew. I would write gongfu advice for each tea, researched for its type and age: grams, water temperature, first steep, how many steeps. Never large-pot advice.",
+       "whoText": "I write it; you read it and correct anything before it goes live."
       },
       {
        "t": "Adrian's tasting note on each tea page",
        "who": "you",
        "id": "shop-2",
        "today": "Tea pages have no tasting note from you.",
-       "after": "Every tea page has a line or two in your words."
+       "after": "Every tea page has a line or two in your words.",
+       "head": "Your tasting note on every tea page",
+       "detail": "Tea pages have no note from you. One or two sentences in your own words is what sets your shop apart from any other.",
+       "whoText": "This needs you: the notes have to be your words."
       },
       {
        "t": "A search box on the shop (Find is only on home)",
        "who": "me",
        "id": "shop-3",
        "today": "The shop has no search. You scroll through 38 teas.",
-       "after": "A search box at the top of the shop finds a tea as you type."
+       "after": "A search box at the top of the shop finds a tea as you type.",
+       "head": "A search box on the shop",
+       "detail": "Today a buyer looking for a tea scrolls through all 38. I would put the site's own search box at the top of the shop, so typing \"liu bao\" shows the Liu Baos at once.",
+       "whoText": "I can build this on my own."
       },
       {
        "t": "Buy again for a buyer with no saved invoice",
        "who": "me",
        "id": "shop-4",
        "today": "\"Buy again\" only works if the buyer saved their invoice.",
-       "after": "A buyer who is signed in sees their past orders and can buy them again."
+       "after": "A buyer who is signed in sees their past orders and can buy them again.",
+       "head": "Buy again, for buyers who never saved",
+       "detail": "\"Buy again\" works only for buyers who saved their invoice. I would let any signed-in buyer see their past orders on their account page and buy them again with one tap.",
+       "whoText": "I can build this on my own. It reaches more buyers if you also say yes to matching invoices by email."
       },
       {
        "t": "/about says \"139 teas\" while the shop shows 38",
        "who": "done",
        "id": "shop-5",
        "today": "About said \"139 teas\" while the shop shows 38.",
-       "after": "About no longer counts teas. (done)"
+       "after": "About no longer counts teas. (done)",
+       "head": "The tea count on About",
+       "detail": "About said \"139 teas\" while the shop shows 38.",
+       "whoText": "Done. About was rewritten in your words."
       }
      ],
      "assets": [
@@ -246,28 +309,40 @@
        "who": "you",
        "id": "deepen-0",
        "today": "Deepen opens onto an empty Tea Table.",
-       "after": "It shows the first real table, with its recap and photos."
+       "after": "It shows the first real table, with its recap and photos.",
+       "head": "The first piece on the Tea Table",
+       "detail": "Deepen opens onto the Tea Table, which says \"Nothing is on the table yet\". It fills from real life: a table you host, then its recap shared with a guest's yes. One shared table fills Deepen, the home strip and the past sessions all at once.",
+       "whoText": "This needs you: you pour the first table."
       },
       {
        "t": "The door promises \"journal your tastings\" but the page has no way to the Journal",
        "who": "me",
        "id": "deepen-1",
        "today": "The Tea Table says \"journal your tastings\" but has no way to the journal.",
-       "after": "A link opens the journal."
+       "after": "A link opens the journal.",
+       "head": "A link to the tasting journal",
+       "detail": "The Tea Table invites people to \"journal your tastings\" but offers no way to the journal. I would add the link.",
+       "whoText": "I can build this on my own."
       },
       {
        "t": "While empty, the door could fall through to sessions (upgrade 1, undecided; sessions are empty as well)",
        "who": "you",
        "id": "deepen-2",
        "today": "While the Tea Table is empty, Deepen still opens onto it.",
-       "after": "While empty, Deepen opens sessions instead, and comes back by itself once a table is shared."
+       "after": "While empty, Deepen opens sessions instead, and comes back by itself once a table is shared.",
+       "head": "Where Deepen leads while the table is empty",
+       "detail": "While the Tea Table is empty, Deepen could open the sessions page instead, and switch back by itself once a table is shared, so nobody lands on an empty page.",
+       "whoText": "This needs your choice, because where a door leads is yours to decide."
       },
       {
        "t": "Ask about a tea goes straight to sign-in",
        "who": "me",
        "id": "deepen-3",
        "today": "\"Ask about a tea\" on the Tea Table drops a visitor into sign-in.",
-       "after": "They first see one line on what asking does, then sign in."
+       "after": "They first see one line on what asking does, then sign in.",
+       "head": "\"Ask about a tea\" without a surprise sign-in",
+       "detail": "On the Tea Table, \"Ask about a tea\" drops a visitor straight into sign-in. I would show one line first saying what asking does (the host or the community answers you), then sign-in when they go on.",
+       "whoText": "I can build this on my own."
       }
      ],
      "assets": [
@@ -292,42 +367,60 @@
        "who": "you",
        "id": "create-0",
        "today": "Create opens three boxes that say \"(placeholder)\".",
-       "after": "Create shows the houses you have worked on, each with its own page."
+       "after": "Create shows the houses you have worked on, each with its own page.",
+       "head": "House pages for the tea houses you have worked on",
+       "detail": "Create opens three boxes that say \"(placeholder)\". They become real once each house has a page: its name, where, the year, what you did there, and its photographs. I write the pages from your lines and photos.",
+       "whoText": "This needs you: a line about each house and its photographs."
       },
       {
        "t": "A link from Create to the design offer (/advise)",
        "who": "me",
        "id": "create-1",
        "today": "Nothing under Create reaches the design offer page (/advise).",
-       "after": "Create shows \"Design a tea space with Adrian\", which opens /advise."
+       "after": "Create shows \"Design a tea space with Adrian\", which opens /advise.",
+       "head": "A way from Create to the design offer",
+       "detail": "Nothing under Create reaches your design offer page (/advise), where someone can start a tea space with you. I would add a clear link, \"Design a tea space with Adrian\".",
+       "whoText": "I can build this on my own."
       },
       {
        "t": "Fable's Create design built (Adrian is working on it in the home page thread)",
        "who": "you",
        "id": "create-2",
        "today": "Create has no finished design.",
-       "after": "Create is built to the design you picked."
+       "after": "Create is built to the design you picked.",
+       "head": "The Create design",
+       "detail": "Create is waiting on the design you are choosing with Fable in the home page thread. Once you pick, it gets built to that design.",
+       "whoText": "This needs your pick in that thread."
       },
       {
        "t": "Words for \"Make your own\"",
        "who": "you",
        "id": "create-3",
        "today": "\"Make your own\" has no words.",
-       "after": "A short page of your ideas for a corner of one's own home."
+       "after": "A short page of your ideas for a corner of one's own home.",
+       "head": "Words for \"Make your own\"",
+       "detail": "The idea of helping someone make a corner of their own home has no words yet. A few of your sentences become its page.",
+       "whoText": "This needs you: the ideas are yours. Talk them and I shape them."
       },
       {
        "t": "Three place lists (/tea-houses/visit, /spaces, /find-a-table) as one",
        "who": "draft",
        "id": "create-4",
        "today": "There are three separate lists of places to visit.",
-       "after": "There is one list of places."
+       "after": "There is one list of places.",
+       "head": "One list of places instead of three",
+       "detail": "Places to visit live in three separate lists: /tea-houses/visit, /spaces and /find-a-table. A visitor can't tell which is the real one. I would draft one list that replaces all three, for you to see before it goes live.",
+       "whoText": "I draft it once you say yes to having one list."
       },
       {
        "t": "Teajia Bali opens a copy of the shop instead of its own page",
        "who": "me",
        "id": "create-5",
        "today": "Teajia Bali opens a copy of the shop.",
-       "after": "Teajia Bali opens its own page: the place, its photos, how to visit."
+       "after": "Teajia Bali opens its own page: the place, its photos, how to visit.",
+       "head": "A real page for Teajia Bali",
+       "detail": "Teajia Bali opens a copy of the shop instead of a page about the place. I would give it its own page: the place, its photographs, and how to visit.",
+       "whoText": "I can build the page on my own. It looks its best once your house photos are in."
       }
      ],
      "assets": [
@@ -352,14 +445,20 @@
        "who": "me",
        "id": "find-0",
        "today": "Search results show a small label, \"Journal (saved on this device)\".",
-       "after": "The label simply reads \"Your journal\"."
+       "after": "The label simply reads \"Your journal\".",
+       "head": "A plainer label in search",
+       "detail": "Search results show a small label, \"Journal (saved on this device)\". I would make it read \"Your journal\".",
+       "whoText": "I can do this on my own."
       },
       {
        "t": "Not offered on the shop page itself",
        "who": "me",
        "id": "find-1",
        "today": "Searching for teas, stories and places only exists on the home page.",
-       "after": "The same search also sits on the shop page."
+       "after": "The same search also sits on the shop page.",
+       "head": "Search on the shop page too",
+       "detail": "The search that finds teas, stories and places lives only on home. I would put the same search on the shop page.",
+       "whoText": "I can build this on my own."
       }
      ],
      "assets": [],
@@ -385,14 +484,20 @@
        "who": "me",
        "id": "porcelain-0",
        "today": "The magazine plate on home always shows Porcelain and Tea, even when a newer piece is out.",
-       "after": "It shows the newest piece by itself."
+       "after": "It shows the newest piece by itself.",
+       "head": "The magazine plate shows the newest piece",
+       "detail": "The magazine plate on home always shows Porcelain and Tea, because it is fixed in the code. I would make it show the newest published piece by itself, so a new piece needs no code change.",
+       "whoText": "I can build this on my own."
       },
       {
        "t": "No teaware or tea from the story linked to the shop",
        "who": "me",
        "id": "porcelain-1",
        "today": "Porcelain and Tea names teaware and tea, but none of it links to the shop.",
-       "after": "Each piece of teaware or tea in the story links to its page in the shop."
+       "after": "Each piece of teaware or tea in the story links to its page in the shop.",
+       "head": "Linking the story to the shop",
+       "detail": "Porcelain and Tea names teaware and tea, but none of it links to the shop. I would link each piece the story mentions to its shop page.",
+       "whoText": "I can build this on my own."
       }
      ],
      "assets": [],
@@ -413,21 +518,30 @@
        "who": "you",
        "id": "featured-0",
        "today": "The tea on home's shelf, Bamboo Leaf Old Tea, has no photo.",
-       "after": "It shows its leaf and its liquor."
+       "after": "It shows its leaf and its liquor.",
+       "head": "A photo for the tea on home's shelf",
+       "detail": "Bamboo Leaf Old Tea, the tea on home's shelf, has no photograph. It needs two: the dry leaf in its basket, and the liquor in a cup.",
+       "whoText": "This needs you: the photos are yours."
       },
       {
        "t": "Gongfu brewing on its page",
        "who": "draft",
        "id": "featured-1",
        "today": "Its page has no brewing advice.",
-       "after": "Its page gives gongfu brewing."
+       "after": "Its page gives gongfu brewing.",
+       "head": "Brewing advice for the shelf tea",
+       "detail": "Its page has no brewing advice. I write gongfu advice for it, as for every tea.",
+       "whoText": "I write it; you read it before it goes live."
       },
       {
        "t": "Adrian's tasting note",
        "who": "you",
        "id": "featured-2",
        "today": "Its page has no note from you.",
-       "after": "Its page has your tasting note."
+       "after": "Its page has your tasting note.",
+       "head": "Your note for the shelf tea",
+       "detail": "Its page has no tasting note from you.",
+       "whoText": "This needs you: a sentence or two in your words."
       }
      ],
      "assets": [
@@ -450,21 +564,30 @@
        "who": "draft",
        "id": "spaces-0",
        "today": "\"Ideas for your own space\" opens a page with no ideas on it.",
-       "after": "It opens your ideas for making a tea space at home."
+       "after": "It opens your ideas for making a tea space at home.",
+       "head": "Ideas for making a tea space at home",
+       "detail": "\"Ideas for your own space\" on home opens a page with no ideas on it. It fills with your words for \"Make your own\".",
+       "whoText": "This needs your words (on your list as \"Ideas for making your own tea space\"). I draft the page from them."
       },
       {
        "t": "The WhatsApp button has no number",
        "who": "me",
        "id": "spaces-1",
        "today": "The WhatsApp button on Spaces opens WhatsApp with no number.",
-       "after": "It opens a chat with the shop's own WhatsApp number."
+       "after": "It opens a chat with the shop's own WhatsApp number.",
+       "head": "The WhatsApp button that opens with no number",
+       "detail": "On /spaces the WhatsApp button opens WhatsApp with no number in it, so nobody receives the message. I would point it at the shop's own WhatsApp number, the one checkout already uses.",
+       "whoText": "I can fix this on my own."
       },
       {
        "t": "A second list of places beside /tea-houses/visit and /find-a-table",
        "who": "draft",
        "id": "spaces-2",
        "today": "/spaces is a second list of places beside two others.",
-       "after": "It is folded into the one list of places."
+       "after": "It is folded into the one list of places.",
+       "head": "/spaces folded into the one list",
+       "detail": "/spaces is one of the three lists of places. It folds into the one list if you say yes to it.",
+       "whoText": "I draft it once you say yes."
       }
      ],
      "assets": [
@@ -493,21 +616,30 @@
        "who": "you",
        "id": "strips-0",
        "today": "The \"Tea houses Adrian has worked on\" strip stays hidden because no house is written.",
-       "after": "It shows up to three houses."
+       "after": "It shows up to three houses.",
+       "head": "The houses strip on home",
+       "detail": "Home has a hidden strip, \"Tea houses Adrian has worked on\". It appears by itself once houses are written.",
+       "whoText": "This waits on your house lines and photos."
       },
       {
        "t": "A first shared tasting or recap",
        "who": "you",
        "id": "strips-1",
        "today": "The \"What happened at the tables\" strip stays hidden.",
-       "after": "It shows the latest shared tables."
+       "after": "It shows the latest shared tables.",
+       "head": "The tables strip on home",
+       "detail": "Home has a hidden strip, \"What happened at the tables\". It appears by itself once a table is shared.",
+       "whoText": "This waits on the first hosted table."
       },
       {
        "t": "An approved tasting excerpt",
        "who": "you",
        "id": "strips-2",
        "today": "No tasting line appears on home.",
-       "after": "One approved line from a guest's tasting appears."
+       "after": "One approved line from a guest's tasting appears.",
+       "head": "A guest's tasting line on home",
+       "detail": "Home can show one line from a guest's tasting, once you approve it.",
+       "whoText": "This waits on your approval of a first line."
       }
      ],
      "assets": [
@@ -530,28 +662,40 @@
        "who": "you",
        "id": "events-0",
        "today": "Sessions says \"No upcoming sessions\".",
-       "after": "Sessions shows one you can ask a seat at."
+       "after": "Sessions shows one you can ask a seat at.",
+       "head": "A session people can ask a seat at",
+       "detail": "Sessions says \"No upcoming sessions\". One open session on the calendar fixes it, and the Start here ways that lead there come alive too.",
+       "whoText": "This needs you: the date, the place and the teas. I can set it up from your message for you to confirm."
       },
       {
        "t": "Upcoming and Past tabs are not in the address, so Back skips them",
        "who": "me",
        "id": "events-1",
        "today": "On Sessions, the Upcoming and Past tabs are lost when you press Back.",
-       "after": "Back returns you to the tab you were on."
+       "after": "Back returns you to the tab you were on.",
+       "head": "The Back button on Sessions",
+       "detail": "On Sessions, switching between Upcoming and Past is lost when you press Back. I would make Back return to the tab you were on, as the rest of the site does.",
+       "whoText": "I can fix this on my own."
       },
       {
        "t": "No agent tool to see sessions or reserve a seat",
        "who": "me",
        "id": "events-2",
        "today": "An AI assistant cannot see sessions or ask for a seat.",
-       "after": "An assistant can list the sessions coming up and ask for a seat for someone."
+       "after": "An assistant can list the sessions coming up and ask for a seat for someone.",
+       "head": "Sessions through an AI assistant",
+       "detail": "An assistant can't see your sessions or ask for a seat. I would add the tools so someone can ask their assistant \"what tables are coming up?\" and ask for a seat, which you still approve.",
+       "whoText": "I can build this on my own."
       },
       {
        "t": "Past sessions do not lead to their recaps from here",
        "who": "me",
        "id": "events-3",
        "today": "A past session on Sessions does not lead to its recap.",
-       "after": "Each past session opens its recap."
+       "after": "Each past session opens its recap.",
+       "head": "Past sessions open their recaps",
+       "detail": "A past session on Sessions doesn't lead to its recap. I would link each past session to its recap.",
+       "whoText": "I can build this on my own."
       }
      ],
      "assets": [
@@ -575,14 +719,20 @@
        "who": "draft",
        "id": "host-0",
        "today": "A visitor not signed in sees no page about hosting.",
-       "after": "They see what hosting is, that it is free, and how to start."
+       "after": "They see what hosting is, that it is free, and how to start.",
+       "head": "A page that explains hosting",
+       "detail": "Someone who isn't signed in sees nothing about hosting. I write the page: what hosting is, that it is free, that the record stays theirs, and how to start.",
+       "whoText": "I write it; you read it before it goes live."
       },
       {
        "t": "The short address /host (404 today)",
        "who": "me",
        "id": "host-1",
        "today": "teajia.com/host shows \"page not found\".",
-       "after": "teajia.com/host opens the hosting page."
+       "after": "teajia.com/host opens the hosting page.",
+       "head": "The short address /host",
+       "detail": "teajia.com/host shows \"page not found\". I would make it open the hosting page, so you can say \"teajia.com/host\" out loud.",
+       "whoText": "I can fix this on my own."
       }
      ],
      "assets": [
@@ -623,14 +773,20 @@
        "who": "you",
        "id": "people-0",
        "today": "People shows two people.",
-       "after": "People shows more hosts and makers."
+       "after": "People shows more hosts and makers.",
+       "head": "More people on the people page",
+       "detail": "People shows two people. Hosts and makers you know fill it: a name and one line each from you, then I ask them for a portrait and their words.",
+       "whoText": "This needs you: who they are."
       },
       {
        "t": "Portraits stored as product images",
        "who": "me",
        "id": "people-1",
        "today": "People's portraits are stored as if they were shop product photos.",
-       "after": "Portraits are stored as portraits, so they never show up among products."
+       "after": "Portraits are stored as portraits, so they never show up among products.",
+       "head": "Where portraits are kept",
+       "detail": "People's portraits are stored as if they were shop product photos. I would move them to where portraits belong, so they can never show up among products.",
+       "whoText": "I can fix this on my own."
       }
      ],
      "assets": [
@@ -653,14 +809,20 @@
        "who": "done",
        "id": "about-0",
        "today": "About opened with \"139 teas. One curator.\"",
-       "after": "About opens with \"Connected over tea, wherever you are.\" (done)"
+       "after": "About opens with \"Connected over tea, wherever you are.\" (done)",
+       "head": "About opens on the purpose",
+       "detail": "About opened with \"139 teas. One curator.\" It now opens with \"Connected over tea, wherever you are.\"",
+       "whoText": "Done."
       },
       {
        "t": "About is four screens deep on a phone: the home page never names Adrian",
        "who": "you",
        "id": "about-1",
        "today": "Home never says who keeps the space.",
-       "after": "One quiet line on home names you and opens About."
+       "after": "One quiet line on home names you and opens About.",
+       "head": "Naming you on home",
+       "detail": "Home never says who keeps the space. One quiet line could name you and open About.",
+       "whoText": "This needs your yes, because home is yours to change."
       }
      ],
      "assets": [],
