@@ -168,7 +168,11 @@ async function vendorMergeChanges(env:ToolEnv,auth:ToolAuth,source:Row,target:Ro
  if(sourceProfile) {
   guards.push(rowGuard('vendor_profile',sourceProfile,auth.accountId));
   const profile:Row=targetProfile?{...targetProfile}:{...sourceProfile,vendor_id:target.id,account_id:auth.accountId};
-  for(const field of ['price_currency','storage','story','ships_from','route','lead_time_days','vendor_code']) if(profile[field]==null||profile[field]==='')profile[field]=sourceProfile[field]??null;
+  for(const field of ['price_currency','storage','story','ships_from','route','lead_time_days']) if(profile[field]==null||profile[field]==='')profile[field]=sourceProfile[field]??null;
+  const sourceCode = String(sourceProfile.vendor_code ?? '').trim();
+  const targetCode = targetProfile?.vendor_code;
+  // The merged contact's V number is released. Keep other aliases and the survivor's own code.
+  profile.vendor_code = targetCode || (/^V[1-9][0-9]*$/i.test(sourceCode) ? null : sourceProfile.vendor_code ?? null);
   profile.contact_people=JSON.stringify(people.rows);
   profile.addresses=JSON.stringify(mergeList(storedList(targetProfile?.addresses),storedList(sourceProfile.addresses)).rows);
   profile.updated_by_agent=agent;profile.updated_at=now;

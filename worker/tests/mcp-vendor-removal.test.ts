@@ -49,8 +49,7 @@ describe('vendor removal preserves durable sourcing references', () => {
     for (const table of schema.matchAll(/CREATE TABLE(?: IF NOT EXISTS)? (\w+)\s*\(([\s\S]*?)\n\);/g)) {
       // Tags describe the contact itself and intentionally cascade on deletion.
       if (table[1] === 'customer_tags') continue;
-      // A vendor's V code only reserves its number so it is never handed out
-      // again (migration 0155); it must not stop a vendor being removed.
+      // The vendor's generated V number is released by the delete trigger.
       if (table[1] === 'curate_vendor_short_codes') continue;
       for (const column of table[2].matchAll(/^\s*(vendor_id|customer_id|contact_customer_id|linked_customer_id|resolved_vendor_customer_id) TEXT/gm)) {
         expect(predicates, `${table[1]}.${column[1]}`).toContain(`FROM ${table[1]} r`);
@@ -103,6 +102,7 @@ describe('vendor removal preserves durable sourcing references', () => {
     const preview = await call(db, { customer_id: 'vendor' });
     expect(await call(db, { customer_id: 'vendor', confirm: preview.confirmation_token })).toMatchObject({ committed: true, vendor_id: 'vendor' });
     expect(db.sqlite.prepare("SELECT id FROM customers WHERE id='vendor'").get()).toBeUndefined();
+    expect(db.sqlite.prepare("SELECT code FROM curate_vendor_short_codes WHERE vendor_id='vendor'").get()).toBeUndefined();
     expect(db.sqlite.prepare("SELECT COUNT(*) n FROM activity_logs WHERE action='VENDOR_CONTACT_REMOVE_MCP'").get()).toEqual({ n: 1 });
     db.close();
   });

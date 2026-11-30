@@ -36,4 +36,16 @@ describe('vendor merge preserves provenance and makes the canonical card operati
   expect(await confirmCurateMutation(env,auth,p.confirmation_token)).toMatchObject({error:'stale_preview'});
   expect(get(db,'customers','source').merged_into_id).toBeNull();expect(get(db,'tea_compass_entries','tea').vendor_id).toBe('source');expect(get(db,'curate_quotes','quote').vendor_id).toBe('source');
  });
+ it('returns a merged vendor’s numeric alias without erasing its saved profile or blocking undo', async () => {
+  const { db, env } = setup();
+  db.sqlite.exec("UPDATE curate_vendor_profiles SET vendor_code='v2' WHERE vendor_id='source'");
+  db.sqlite.exec("UPDATE curate_vendor_profiles SET vendor_code=NULL WHERE vendor_id='target'");
+  await merge(env);
+  expect(get(db, 'curate_vendor_profiles', 'target', 'vendor_id').vendor_code).toBeNull();
+  expect(get(db, 'curate_vendor_profiles', 'source', 'vendor_id').vendor_code).toBe('v2');
+  const undo = await previewCurateUndo(env, auth);
+  expect(await confirmCurateMutation(env, auth, undo.confirmation_token)).toMatchObject({ confirmed: true });
+  expect(get(db, 'customers', 'source').merged_into_id).toBeNull();
+ });
+
 });
