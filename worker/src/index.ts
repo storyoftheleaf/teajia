@@ -125,6 +125,8 @@ import { INWARD_BALI_LOT, INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '.
 import { checkNewProductPublication, checkProductPublication, openingStockKnownAt, publicationPatchFromColumns, writeProductPublication } from './productPublication';
 import { deductStockForPaidInvoice } from './orderLifecycle';
 import { internationalWhatsAppNumber } from '../../src/lib/whatsappContact';
+import { buildWhatsAppUrl } from '../../src/lib/whatsapp';
+import { buildPublicProductHref } from '../../src/lib/publicProductNavigation';
 import { buildCustomerOrderNotificationInsert, processPendingCustomerOrderNotifications } from './whatsappOrderNotifications';
 import { FX_FEED_CURRENCY_MAP, refreshedCurrencyName } from './exchangeRateFeed';
 import { fetchLiveRates, staleRateRows, staleRatesMessage, type RateRefreshResult, type RateRow } from './exchangeRateSources';
@@ -26143,12 +26145,12 @@ async function myOrderAgain(env: Env, userId: string, legacyAccountId: string, o
   const invoice = await env.DB.prepare(
     `SELECT i.id, i.account_id, i.invoice_number, i.created_at, a.slug AS shop_slug, a.name AS shop_name, a.whatsapp_number
        FROM invoices i JOIN accounts a ON a.id = i.account_id
-      WHERE i.deleted_at IS NULL AND ${ownership.predicate} ${orderId ? 'AND (i.id = ? OR i.invoice_number = ?)' : ''}
+      WHERE i.deleted_at IS NULL AND ${ownership.predicate} ${orderId ? 'AND (i.id = ? OR i.invoice_number = ?)' : "AND i.status != 'Void' AND i.cancelled_at IS NULL"}
       ORDER BY i.created_at DESC LIMIT 1`
   ).bind(...ownership.bindings, ...(orderId ? [orderId, orderId] : [])).first<Record<string, any>>();
   if (!invoice) return null;
   const lines = await env.DB.prepare(
-    `SELECT ili.product_id, ili.custom_name, ili.quantity, ili.quantity_unit, p.product_name, p.type, p.piece_weight_g, p.is_public
+    `SELECT ili.product_id, ili.custom_name, ili.quantity, ili.quantity_unit, p.product_name, p.type, p.piece_weight_g, (CASE WHEN ${PUBLIC_PRODUCT_BASE_SQL} AND ${PUBLIC_PRODUCT_DETAIL_STATUS_SQL} THEN 1 ELSE 0 END) AS is_public
        FROM invoice_line_items ili
        LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
       WHERE ili.invoice_id = ? AND ili.account_id = ? ORDER BY ili.id`
@@ -26162,20 +26164,20 @@ async function myOrderAgain(env: Env, userId: string, legacyAccountId: string, o
       quantity: Number(line.quantity),
       unit,
       shop_page: line.product_id && Number(line.is_public) === 1
-        ? `${site}/shop/product/${encodeURIComponent(String(line.product_id))}?store=${encodeURIComponent(String(invoice.shop_slug))}`
+        ? `${site}${buildPublicProductHref({ id: line.product_id, account_slug: invoice.shop_slug })}`
         : null,
     };
   });
   const message = [`Hi ${invoice.shop_name || 'Teajia'}, I'd like the same as my order ${invoice.invoice_number}:`,
     ...items.map(item => `- ${item.name}, ${item.quantity}${item.unit === 'unit' ? ' pieces' : ' g'}`)].join('\n');
-  const digits = String(invoice.whatsapp_number || '').replace(/\D/g, '').replace(/^0+/, '');
+  const hasNumber = String(invoice.whatsapp_number || '').replace(/\D/g, '').replace(/^0+/, '').length >= 7;
   return {
     order: invoice.invoice_number as string,
     ordered_on: invoice.created_at as string,
     shop: invoice.shop_name as string,
     items,
     message,
-    whatsapp_link: digits.length >= 7 ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null,
+    whatsapp_link: hasNumber ? buildWhatsAppUrl(String(invoice.whatsapp_number), message) : null,
   };
 }
 
@@ -26286,8 +26288,8 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const shipping = Number(invoice.shipping_cost_usd || 0);
   const [account, payment] = await Promise.all([
     env.DB.prepare(
-      'SELECT whatsapp_number, contact_email FROM accounts WHERE id = ?'
-    ).bind(accountId).first() as Promise<{ whatsapp_number?: string | null; contact_email?: string | null } | null>,
+      'SELECT whatsapp_number, contact_email, slug FROM accounts WHERE id = ?'
+    ).bind(accountId).first() as Promise<{ whatsapp_number?: string | null; contact_email?: string | null; slug?: string | null } | null>,
     resolveInvoicePayment(env, {
       id: invoice.id as string,
       account_id: accountId,
@@ -26323,7 +26325,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   }
 
   return json({
-    id: invoice.id,account_id:accountId,
+    id: invoice.id,account_id:accountId,shop_slug:account?.slug ?? null,
     invoice_number: invoice.invoice_number,
     payment,
     journey: journeys.get(invoice.id as string) ?? null,

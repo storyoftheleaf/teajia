@@ -128,7 +128,7 @@ export default function OrderDetailPage() {
                     </p>
                     {/* Buy again opens the tea's own shop page (home board, shop-4). */}
                     {item.product_id && (
-                      <Link to={buildPublicProductHref({ id: item.product_id })} className="tap-target text-ui-12 text-tea-text-sec underline mr-3">Buy again</Link>
+                      <Link to={buildPublicProductHref({ id: item.product_id }, order.shop_slug)} className="tap-target text-ui-12 text-tea-text-sec underline mr-3">Buy again</Link>
                     )}
                     {firstTableOpen() && (item.chest_item_id ? (
                       <Link to="/account/cellar" className="tap-target text-ui-12 text-tea-text-sec underline">In your Tea Chest</Link>
