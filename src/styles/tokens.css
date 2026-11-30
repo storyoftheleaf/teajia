@@ -966,9 +966,6 @@ body {
 .bottom-nav-bar .bottom-nav-word, .bottom-nav-bar .bottom-nav-menu, .bottom-nav-bar .bottom-nav-account, .bottom-nav-bar .bottom-nav-center { min-inline-size: 0; }
 .bottom-nav-word::after { content: ''; position: absolute; inset-block: 0; inset-inline: calc(var(--space-2) * -1.25); }
 .bottom-nav-spacer { display: block; flex: 1 1 0; min-inline-size: 0; }
-@media (max-width: 359px) {
-  .bottom-nav-bar { inset-inline: var(--space-1); }
-}
 /* The Launch 4 words (HOME_BAR_OPEN) are longer: one size smaller under 340px
    wide, Adrian's call of 2026-11-26. The shape of the bar stays the same. */
 @media (max-width: 339px) {
