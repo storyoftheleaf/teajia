@@ -3932,7 +3932,7 @@ body:has(.commerce-dock) .site-footer {
 }
 
 body:has(.commerce-dock) .cart-toast {
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 140px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 128px);
 }
 @media (min-width: 1024px) {
   body:has(.commerce-dock) .cart-toast {
@@ -5674,7 +5674,7 @@ body.cart-panel-open .commerce-dock {
 
 /* Tasting keeps the site's floating capsule proportions and an overlapping seal. */
 .tasting-capsule { position:relative;flex-shrink:0;height:52px;display:flex;align-items:center;isolation:isolate;z-index:2;padding-inline:var(--space-1);margin:var(--space-2) var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); }
-.tasting-capsule-surface { pointer-events:none;position:absolute;inset:0;z-index:-1;border-radius:9999px;border:1px solid var(--tea-keyline);background:rgb(var(--tea-bg-rgb) / .92);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);clip-path:inset(-40px round 26px); }
+.tasting-capsule-surface { pointer-events:none;position:absolute;inset:0;z-index:-1;border-radius:9999px;border:1px solid var(--tea-keyline);background:rgb(var(--tea-bg-rgb) / .92);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);clip-path:inset(-40px round 26px);height:auto;padding-bottom:0;box-shadow:0 10px 32px rgb(0 0 0 / .45),0 2px 8px rgb(0 0 0 / .25),inset 0 1px 0 rgb(var(--tea-gold-rgb) / .06); }
 .tasting-capsule-wing { flex:1;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(44px,1fr)); }
 .tasting-capsule-choice { height:48px;min-width:var(--tap-min);white-space:nowrap;font-family:var(--font-display);font-size:clamp(12.5px,4vw,15px);font-weight:400;text-transform:lowercase;color:var(--tea-text-sec);background:transparent;transition:color .45s,font-weight .45s,filter .45s; }
 .tasting-capsule-choice[aria-pressed=true] { color:var(--tea-gold);font-weight:600;filter:drop-shadow(0 0 8px rgb(var(--tea-gold-rgb) / .75)) drop-shadow(0 0 18px rgb(var(--tea-gold-rgb) / .32)); }
