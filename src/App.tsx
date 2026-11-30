@@ -1287,6 +1287,8 @@ const AppContent = () => {
                 <Route path="/account/samples" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SampleHistoryPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/docs" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><DeveloperDocsPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/fixes" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SiteFixesPage /></Suspense></ErrorBoundary>} />
+                {/* The short address (home board, host-1). */}
+                <Route path="/host" element={<Navigate to="/account/host" replace />} />
                 <Route path="/account/host" element={<ErrorBoundary><Suspense fallback={null}><HostTablePage /></Suspense></ErrorBoundary>} />
                 {/* A host connects ChatGPT or Claude by signing in (OAuth), outside Manage. */}
                 <Route path="/connect/:requestId" element={<ErrorBoundary><Suspense fallback={null}><ConnectAssistantPage /></Suspense></ErrorBoundary>} />
