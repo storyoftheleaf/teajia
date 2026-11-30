@@ -168,7 +168,7 @@ export const Storefront: React.FC<StorefrontProps> = ({
 
       {/* Tab nav, bottom-border underline (§6) */}
       <nav
-        className="sticky top-0 z-sticky bg-tea-bg/90 backdrop-blur-md border-b border-tea-border"
+        className="sticky top-[env(safe-area-inset-top)] z-sticky bg-tea-bg/90 backdrop-blur-md border-b border-tea-border"
         aria-label="Storefront sections"
       >
         <div className="max-w-5xl mx-auto flex items-center justify-center gap-6 px-4">

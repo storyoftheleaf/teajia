@@ -239,7 +239,7 @@ const GuestManagement: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className={`sticky top-0 z-10 px-4 py-3 text-center text-xs font-medium animate-[fadeIn_0.4s_ease-out] border-b border-tea-border ${
+      className={`sticky top-[env(safe-area-inset-top)] z-10 px-4 py-3 text-center text-xs font-medium animate-[fadeIn_0.4s_ease-out] border-b border-tea-border ${
         transitionBanner === 'confirmed'
           ? 'bg-tea-gold/10 text-tea-text'
           : 'bg-tea-elevated text-tea-text-sec'

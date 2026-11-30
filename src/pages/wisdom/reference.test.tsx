@@ -1114,7 +1114,7 @@ describe('growing regions', () => {
     expect(html).toMatch(/<select[^>]*aria-label="Jump to a group of places"/);
     // A heading that leaves with the first screenful is no heading at all, so
     // one thin running head carries the current group. See the block below.
-    expect(html).toMatch(/class="sticky top-0 z-10 -mb-8 h-8 bg-tea-bg/);
+    expect(html).toMatch(/class="sticky top-\[env\(safe-area-inset-top\)\] z-10 -mb-8 h-8 bg-tea-bg/);
   });
 
   it('names plants recorded from a place and omits an empty plant section', () => {
@@ -1436,7 +1436,7 @@ describe('guide words at the top of a long list', () => {
     // The page's own tone, so rows pass behind it rather than through it, and
     // one full-measure rule under it. A fill of its own would make it a table
     // header, which is the one thing this is not.
-    expect(html).toMatch(/class="sticky top-0 z-10 -mb-8 h-8 bg-tea-bg[^"]*border-b border-tea-border/);
+    expect(html).toMatch(/class="sticky top-\[env\(safe-area-inset-top\)\] z-10 -mb-8 h-8 bg-tea-bg[^"]*border-b border-tea-border/);
     // Exactly one, however many groups the view has.
     expect((html.match(/class="sticky /g) ?? []).length).toBe(1);
   });

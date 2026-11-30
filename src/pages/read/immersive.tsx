@@ -503,7 +503,8 @@ export const ImmersiveNav: React.FC<{
     aria-label="Article"
     style={{
       position: 'sticky',
-      top: 0,
+      // Below the clock on an iPhone, where the status strip sits (App.tsx).
+      top: 'env(safe-area-inset-top, 0px)',
       zIndex: 20,
       display: 'flex',
       alignItems: 'center',
