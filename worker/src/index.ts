@@ -125,8 +125,6 @@ import { INWARD_BALI_LOT, INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '.
 import { checkNewProductPublication, checkProductPublication, openingStockKnownAt, publicationPatchFromColumns, writeProductPublication } from './productPublication';
 import { deductStockForPaidInvoice } from './orderLifecycle';
 import { internationalWhatsAppNumber } from '../../src/lib/whatsappContact';
-import { buildWhatsAppUrl } from '../../src/lib/whatsapp';
-import { buildPublicProductHref } from '../../src/lib/publicProductNavigation';
 import { buildCustomerOrderNotificationInsert, processPendingCustomerOrderNotifications } from './whatsappOrderNotifications';
 import { FX_FEED_CURRENCY_MAP, refreshedCurrencyName } from './exchangeRateFeed';
 import { fetchLiveRates, staleRateRows, staleRatesMessage, type RateRefreshResult, type RateRow } from './exchangeRateSources';
@@ -26170,14 +26168,15 @@ async function myOrderAgain(env: Env, userId: string, legacyAccountId: string, o
   });
   const message = [`Hi ${invoice.shop_name || 'Teajia'}, I'd like the same as my order ${invoice.invoice_number}:`,
     ...items.map(item => `- ${item.name}, ${item.quantity}${item.unit === 'unit' ? ' pieces' : ' g'}`)].join('\n');
-  const hasNumber = String(invoice.whatsapp_number || '').replace(/\D/g, '').replace(/^0+/, '').length >= 7;
+  // The shop's number only when it carries its country code, the rule the shop's own contact links follow.
+  const number = internationalWhatsAppNumber(invoice.whatsapp_number);
   return {
     order: invoice.invoice_number as string,
     ordered_on: invoice.created_at as string,
     shop: invoice.shop_name as string,
     items,
     message,
-    whatsapp_link: hasNumber ? buildWhatsAppUrl(String(invoice.whatsapp_number), message) : null,
+    whatsapp_link: number ? `https://wa.me/${number.slice(1)}?text=${encodeURIComponent(message)}` : null,
   };
 }
 
