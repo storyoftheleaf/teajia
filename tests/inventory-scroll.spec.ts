@@ -209,9 +209,11 @@ test.describe('Inventory page — scroll regression guard', () => {
     // Row one: the category, search, the shop, and the actions. Incoming lives in
     // the actions menu and opens Purchases; prices, grouping, sorting and the
     // shop preview currency live in View options.
-    for (const name of ['Tea', 'Wares', 'Bali']) {
+    for (const name of ['Tea', 'Wares']) {
       await expect(primary.getByText(name, { exact: true })).toBeVisible();
     }
+    // Since the Stock and Tea chest switch (PR 760) the row says Stock and names the shop on hover.
+    await expect(primary.locator('[title="Teajia Bali"]').first()).toBeVisible();
     await expect(primary.getByRole('button', { name: 'View options' })).toBeVisible();
     // Row two: the four independent browsing choices.
     const operationRow = purpose;
