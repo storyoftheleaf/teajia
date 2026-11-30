@@ -4,7 +4,7 @@ import { Button } from '../shared/Button';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 import { quoteWeightsFor } from './curateRedesign';
 import { useOnScreen } from './ArrivalReview';
-import { addToNextOrder, takeOffNextOrder, typedGrams, type NextOrderFacts } from './nextOrder';
+import { addToNextOrder, takeOffNextOrder, typedGrams, type NextOrderFacts, type OrderLegFacts } from './nextOrder';
 
 const nameOf = (entry: TeaCompassEntry) => entry.givenName?.trim() || entry.name?.trim() || 'this tea';
 
@@ -31,6 +31,15 @@ export function WantedAdd({ entry, grams, undoGrams }: { entry: TeaCompassEntry;
 /** A tea on the draft order comes off it. It stays wanted, and `onTakenOff` hears what it held so the card can offer Undo. */
 export function TakeOffOrder({ entry, facts, onTakenOff }: { entry: TeaCompassEntry; facts: NextOrderFacts; onTakenOff: (grams: number | undefined) => void }) {
   return <Button variant="plain" type="button" className="next-order-word" onClick={() => { takeOffNextOrder(entry.id); onTakenOff(facts.grams); }}>Take it off</Button>;
+}
+
+/** An ordered tea's way here as a slim mark: supplier, boat, you, lit as far as the tea has come. The card's words say the same. */
+export function OrderLegMark({ leg }: { leg: OrderLegFacts }) {
+  return (
+    <span className="order-leg-mark" data-reach={leg.reach} data-testid="order-leg-mark" aria-hidden="true">
+      <i /><b /><i /><b /><i />
+    </span>
+  );
 }
 
 /** The amount, typed or tapped, for a tea that is wanted or already on the draft order. */

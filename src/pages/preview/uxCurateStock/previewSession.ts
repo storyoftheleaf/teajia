@@ -4,7 +4,7 @@
 // page answers every API call itself (installStub.ts), and the Library's
 // cards live in this file's in-memory "server", which a reload starts again.
 import { registerPreviewAnswer, previewKeepsStorage } from './installStub';
-import { seedEntries, supplierRows, WAITING_ARRIVALS, WAITING_FINDS, WAITING_IMPORTS, WAITING_SHARES, WAITING_TODOS } from './fixtures';
+import { ORDERED, orderedEntryId, previewLogistics, seedEntries, SUPPLIERS, supplierRows, WAITING_ARRIVALS, WAITING_FINDS, WAITING_IMPORTS, WAITING_SHARES, WAITING_TODOS } from './fixtures';
 import { hydrateCompassEntries, toCamelCase } from '../../../lib/teaCompassSync';
 import { useTeaCompassStore } from '../../../lib/teaCompassStore';
 import { useAppStore } from '../../../lib/store';
@@ -66,6 +66,8 @@ registerPreviewAnswer((method, url, body) => {
   if (method !== 'GET' && path.startsWith('/api/curate/todos')) return { ok: true };
   if (method === 'GET' && path === '/api/curate/drive') return { connected: true, needs_reconnect: true };
   if (method === 'GET' && path === '/api/purchase-orders/tracking') return { rows: [] };
+  // Where each ordered tea is: the shop's own two legs, from the fixtures.
+  if (method === 'GET' && path === '/api/logistics') return previewLogistics();
   if (method === 'GET' && path === '/api/curate/imports') return { imports: WAITING_IMPORTS };
   if (method === 'GET' && path === `/api/accounts/${PREVIEW_ACCOUNT}`) return { account: { id: PREVIEW_ACCOUNT, name: 'Preview tea shop', default_shipping_rate_per_kg: 85, default_currency: 'Yuan' } };
   if (method === 'GET' && path === '/api/curate/attachments') return [];
@@ -125,11 +127,23 @@ export function startPreviewSession(): void {
     const order = ledger.createTransaction('purchase', 'Jingpintang', 'Yuan', 'vendor-v17');
     ledger.addLineItem(order, { name: 'Gui Hua Xiang Dancong', type: 'Oolong', quantityGrams: 500, pricePerUnit: 1, priceIsPerGram: true, currency: 'Yuan', compassEntryId: 'card-v17t11' });
     ledger.addLineItem(order, { name: 'Ya Shi Xiang Dancong', type: 'Oolong', quantityGrams: 250, pricePerUnit: 1.3, priceIsPerGram: true, currency: 'Yuan', compassEntryId: 'card-v17t10' });
-    // One order already placed, so a chosen tea shows as ordered and on its way.
-    const placed = ledger.createTransaction('purchase', 'Huang Wei', 'Yuan', 'vendor-v1');
-    ledger.addLineItem(placed, { name: 'Qimen Hao Ya', type: 'Red', quantityGrams: 500, pricePerUnit: 1.5, priceIsPerGram: true, currency: 'Yuan', compassEntryId: 'card-v1t9' });
-    ledger.confirmTransaction(placed);
-    useLedgerStore.setState(state => ({ transactions: state.transactions.map(tx => tx.id === placed ? { ...tx, updatedAt: day(28) } : tx), activeTransactionId: order }));
+    useLedgerStore.setState({ activeTransactionId: order });
+  }
+  // Orders already placed, one tea on each leg of the way here. An order this
+  // device already holds is kept and only told which purchase order it is.
+  for (const seed of ORDERED) {
+    const entryId = orderedEntryId(seed);
+    const held = useLedgerStore.getState().transactions.find(tx => tx.direction === 'purchase' && tx.status === 'confirmed' && tx.items.some(item => item.compassEntryId === entryId));
+    const supplier = SUPPLIERS.find(s => s.code === seed.supplier)!;
+    const card = seedEntries().find(entry => entry.id === entryId)!;
+    const active = useLedgerStore.getState().activeTransactionId;
+    const placed = held?.id ?? ledger.createTransaction('purchase', supplier.name, 'Yuan', supplier.id);
+    if (!held) {
+      ledger.addLineItem(placed, { name: card.name, type: card.type, quantityGrams: seed.grams, pricePerUnit: seed.yuanPerGram, priceIsPerGram: true, currency: 'Yuan', compassEntryId: entryId });
+      ledger.confirmTransaction(placed);
+    }
+    useLedgerStore.setState(state => ({ activeTransactionId: active, transactions: state.transactions.map(tx => tx.id === placed
+      ? { ...tx, purchaseOrderId: seed.purchaseId, shipMode: seed.shipment?.mode ?? tx.shipMode, updatedAt: held ? tx.updatedAt : day(seed.placed) } : tx) }));
   }
   useSampleStore.getState().switchAccount(PREVIEW_ACCOUNT);
   if (useSampleStore.getState().sampleSets.length === 0) {

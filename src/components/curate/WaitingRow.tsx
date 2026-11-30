@@ -117,6 +117,11 @@ function waitingSentence(entry: TeaCompassEntry, now: WaitingGroupId | null, con
       const from = order.supplier ?? context.supplier;
       if (order.stage === 'wanted') return line('You want it. How many grams for your next order?');
       if (order.stage === 'next') return line(`${orderAmountWords(order) || 'It is'} on your next ${from ? `${from} ` : ''}order.`, { word: 'Change it.', onAct: handlers.onAmount && (() => handlers.onAmount!(entry.id)) });
+      // Where it is on its way here, once the shop has a route for the order.
+      if (order.leg) {
+        const review = handlers.onReview && (() => handlers.onReview!(entry.id));
+        return order.leg.leg === 'landed' && review ? line('Landed,', { word: 'ready to review.', onAct: review }) : line(`${order.leg.words}.`);
+      }
       return line(`Ordered${order.orderedOn ? ` on ${order.orderedOn}` : ''}${from ? ` from ${from}` : ''}.`, { word: 'Review it', tail: 'when it arrives.', onAct: handlers.onReview && (() => handlers.onReview!(entry.id)) });
     }
     case 'amount': return line('In Stock with no count yet.', { word: 'Count it.', href: stockHref });

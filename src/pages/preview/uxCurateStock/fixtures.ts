@@ -3,6 +3,7 @@
 // cards and the Stock teas are the same teas, joined the way the shop joins
 // them (a card's draftProductId is its Stock record).
 import type { Product, ProductType } from '../../../admin/types';
+import type { LogisticsOrder, LogisticsShipment, LogisticsTracking } from '../../../lib/logisticsTypes';
 import type { TeaCompassEntry } from '../../../components/TeaCompass/types';
 import { toCamelCase } from '../../../lib/teaCompassSync';
 import type { TastingData } from '../../../types';
@@ -178,6 +179,10 @@ const CARDS: CardSeed[] = [
   // Chosen, not in Stock: one with no amount yet, one already ordered (previewSession seeds its order).
   { code: 'V1T8', photo: '/read/porcelain-and-tea/cup-on-wood.jpg', name: 'Bai Mu Dan', type: 'White', supplier: 'V1', created: 20, price: [1200, 1000], tasting: tasted(8), decision: 'selected' },
   { code: 'V1T9', photo: '/read/porcelain-and-tea/pouring.jpg', name: 'Qimen Hao Ya', type: 'Red', supplier: 'V1', created: 19, price: [1500, 1000], tasting: tasted(8), decision: 'selected' },
+  // Ordered and on their way, one on each leg (ORDERED below holds their orders and the shop's logistics rows).
+  { code: 'V1T10', photo: '/read/porcelain-and-tea/teapot-on-gold-dish.jpg', name: 'Dian Hong Jin Ya', type: 'Red', supplier: 'V1', created: 21, price: [1100, 1000], tasting: tasted(8), decision: 'selected' },
+  { code: 'V37T7', photo: '/read/porcelain-and-tea/white-footed-bowl.jpg', name: 'Bingdao Huang Pian', type: 'Sheng', supplier: 'V37', created: 9, price: [520, 357], tasting: tasted(8), decision: 'selected' },
+  { code: 'V37T8', photo: '/read/porcelain-and-tea/jar-in-hand.jpg', name: 'Nannuo Shou', type: 'Shou', supplier: 'V37', created: 5, price: [380, 357], tasting: tasted(7), decision: 'selected' },
   { code: 'V37T5', name: 'Lincang Wild', type: 'Sheng', supplier: 'V37', created: 10, price: [700, 357], decision: 'passed_on', tasting: { quality: 4, notes: [] } },
 ];
 
@@ -212,6 +217,54 @@ export function seedEntries(): TeaCompassEntry[] {
       updatedAt: day(card.created),
     });
   });
+}
+
+/**
+ * Orders already placed, one tea on each leg of the way here. `order` and
+ * `shipment` are shaped like the shop's own rows (`purchase_logistics`,
+ * `logistics_shipments` and its lines), as `/api/logistics` gives them.
+ */
+interface OrderedSeed {
+  purchaseId: string; supplier: string; code: string; grams: number; yuanPerGram: number; placed: number;
+  order: Pick<LogisticsOrder, 'inbound_courier' | 'inbound_tracking_number' | 'logistics_arrived_at'>;
+  shipment?: Pick<LogisticsShipment, 'id' | 'state' | 'mode' | 'tracking_number' | 'eta' | 'dispatched_at'> & { received?: boolean };
+}
+const FORWARDER = { logistics_company_id: 'forwarder-preview', logistics_company_name: 'Guangzhou forwarder' };
+export const ORDERED: OrderedSeed[] = [
+  // Leg 1: the supplier has sent it to the forwarder.
+  { purchaseId: 'po-v1-b', supplier: 'V1', code: 'V1T10', grams: 500, yuanPerGram: 1.1, placed: 27,
+    order: { inbound_courier: 'SF', inbound_tracking_number: 'SF1482007364821', logistics_arrived_at: null } },
+  // The forwarder has it, on a sea shipment not yet sent.
+  { purchaseId: 'po-v37-b', supplier: 'V37', code: 'V37T7', grams: 714, yuanPerGram: 1.46, placed: 18,
+    order: { inbound_courier: 'ZTO', inbound_tracking_number: '78300521177', logistics_arrived_at: day(24) },
+    shipment: { id: 'ship-draft', state: 'draft', mode: 'sea', tracking_number: null, eta: null, dispatched_at: null } },
+  // Leg 2: at sea.
+  { purchaseId: 'po-v1-a', supplier: 'V1', code: 'V1T9', grams: 500, yuanPerGram: 1.5, placed: 12,
+    order: { inbound_courier: 'SF', inbound_tracking_number: 'SF1480911420377', logistics_arrived_at: day(16) },
+    shipment: { id: 'ship-sea', state: 'in_transit', mode: 'sea', tracking_number: 'GZ260118', eta: '2026-12-14', dispatched_at: day(20) } },
+  // Leg 3: here, to review into Stock.
+  { purchaseId: 'po-v37-a', supplier: 'V37', code: 'V37T8', grams: 1071, yuanPerGram: 1.06, placed: 3,
+    order: { inbound_courier: 'ZTO', inbound_tracking_number: '78300400912', logistics_arrived_at: day(6) },
+    shipment: { id: 'ship-landed', state: 'received', mode: 'sea', tracking_number: 'GZ260104', eta: '2026-11-28', dispatched_at: day(8), received: true } },
+];
+export const orderedEntryId = (seed: OrderedSeed) => `card-${seed.code.toLowerCase()}`;
+
+/** The shop's logistics list for those orders. */
+export function previewLogistics(): LogisticsTracking {
+  const supplierOf = (seed: OrderedSeed) => SUPPLIERS.find(s => s.code === seed.supplier)!;
+  return {
+    orders: ORDERED.map(seed => ({ purchase_id: seed.purchaseId, receipt_id: null, vendor_name: supplierOf(seed).name, ...FORWARDER, ...seed.order, lines: [] })),
+    shipments: ORDERED.filter(seed => seed.shipment).map(seed => {
+      const { received, ...shipment } = seed.shipment!;
+      return {
+        ...shipment, ...FORWARDER, outbound_courier: null, created_at: day(seed.placed + 4), freight: null, freight_total: null, freight_estimated: false, freight_issue: null,
+        lines: [{ id: `${shipment.id}-line`, shipment_id: shipment.id, purchase_id: seed.purchaseId, receipt_line_id: `${seed.purchaseId}-receipt`, product_id: '', product_name: CARDS.find(card => card.code === seed.code)!.name,
+          unit: 'g' as const, quantity: seed.grams, received_quantity: received ? seed.grams : 0, weight_kg: seed.grams / 1000, weight_estimated: false, volume_m3: null, volume_estimated: false,
+          image_url: null, source_url: null, original_cost_amount: seed.grams * seed.yuanPerGram, original_cost_currency: 'Yuan', allocated_freight: null }],
+      };
+    }),
+    services: [],
+  };
 }
 
 /** The suppliers as the customers endpoint gives them. */

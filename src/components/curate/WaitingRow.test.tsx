@@ -44,5 +44,8 @@ describe('one Waiting row', () => {
     expect(say({ stage: 'wanted' })).toBe('You want it. How many grams for your next order?');
     expect(say({ stage: 'next', grams: 200, supplier: 'Huang Wei' })).toBe('200 g on your next Huang Wei order. Change it.');
     expect(say({ stage: 'way', supplier: 'Huang Wei', orderedOn: '28 Nov' })).toBe('Ordered on 28 Nov from Huang Wei. Review it when it arrives.');
+    // With a route, it says where the tea is; only a landed tea is offered for review.
+    expect(say({ stage: 'way', supplier: 'Huang Wei', orderedOn: '28 Nov', leg: { leg: 'travelling', reach: 3, words: 'On the boat, due 14 Dec' } })).toBe('On the boat, due 14 Dec.');
+    expect(say({ stage: 'way', leg: { leg: 'landed', reach: 4, words: 'Landed, ready to review' } })).toMatch(/^Landed, ?ready to review\.$/);
   });
 });

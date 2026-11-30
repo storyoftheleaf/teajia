@@ -30,6 +30,7 @@ import { LibraryWaiting, type WaitingIntake } from '../curate/LibraryWaiting';
 import type { TeaCardGuideStep } from '../tea/TeaCard';
 import { nextOrderFacts } from '../curate/nextOrder';
 import { useLedgerStore } from '../../lib/ledgerStore';
+import { usePurchaseLogistics } from '../../admin/hooks/usePurchaseLogistics';
 import { suppliersToReach } from '../../../shared/needsYou/suppliersToReach';
 import { matchesShortCode, parseShortCode, teaShortCode } from '../../lib/shortCodes';
 import { useWisdomEntryIds } from '../curate/useWisdomEntryIds';
@@ -319,15 +320,17 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
   // Card 4: a chosen tea goes by way of its supplier's next order (Adrian,
   // 2026-11-30), so Waiting also shows the ones ordered and not here yet.
   const ledgerTransactions = useLedgerStore(s => s.transactions);
+  // The shop's own legs (supplier to forwarder, forwarder to here), so an ordered card says where the tea is.
+  const { data: logistics } = usePurchaseLogistics(plainFigures(redesign));
   const nextOrder = useMemo(() => {
     if (!plainFigures(redesign) || possessionLoading || possessionError) return undefined;
     const statusOf = (entry: TeaCompassEntry) => purchases.stateFor({ entryId: entry.id, productId: entry.draftProductId, chosen: entry.decision === 'selected' }).status;
     return {
-      factsFor: (entry: TeaCompassEntry) => nextOrderFacts(entry, statusOf(entry), ledgerTransactions),
+      factsFor: (entry: TeaCompassEntry) => nextOrderFacts(entry, statusOf(entry), ledgerTransactions, logistics),
       onTheWay: visibleScopeEntries.filter(entry => !waitingIds.has(entry.id) && entry.status !== 'in_stock' && !sharedStockRecordId(entry, inventoryProducts)
         && ['ordered', 'partially_received'].includes(statusOf(entry))),
     };
-  }, [redesign, possessionLoading, possessionError, purchases, ledgerTransactions, visibleScopeEntries, waitingIds, inventoryProducts]);
+  }, [redesign, possessionLoading, possessionError, purchases, ledgerTransactions, logistics, visibleScopeEntries, waitingIds, inventoryProducts]);
   const waitingStockOnly = useMemo(() => waitingGroups.reduce((sum, group) => sum + group.stockOnly.length, 0), [waitingGroups]);
   // What agents left (finds, to-dos) and suppliers with no way to reach
   // them, in the same Waiting (the Curate and Waiting plan, slice 4).
