@@ -537,10 +537,6 @@ const LessonsIndex: React.FC = () => {
                 })}
               </div>
             </div>
-
-            <p style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 16, lineHeight: 1.5, color: C.dim, margin: '22px 2px 0' }}>
-              New pieces are set in type as they are finished. The contents hold them all.
-            </p>
           </aside>
         </div>
 

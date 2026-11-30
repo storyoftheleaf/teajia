@@ -112,13 +112,16 @@ for (const [flag, flags] of [['Launch 2', { few: false }], ['Launch 3', { anyone
   });
 }
 
-test('signed-out Home visitors are sent to sign in with the host page as their return', async ({ page }) => {
+test('signed-out Home visitors first see what hosting is, then sign in with the host page as their return', async ({ page }) => {
   const hostingRequests = await mockSite(page, { signedIn: false });
   await page.goto('/');
   const plate = page.getByRole('link', { name });
   await expect(plate.getByText(line, { exact: true })).toBeVisible();
   await noSidewaysScroll(page);
   await plate.click();
+  await expect(page.getByTestId('hosting-welcome')).toBeVisible();
+  await noSidewaysScroll(page);
+  await page.getByRole('link', { name: 'Sign in to host' }).click();
   await expect(page).toHaveURL(url => url.pathname === '/signin' && url.searchParams.get('returnTo') === hostPath);
   expect(hostingRequests).toEqual([]);
 });

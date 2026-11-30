@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
-import { authPagePath } from '../lib/authNavigation';
 import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../lib/publicProductNavigation';
 import type { ProductImpression } from '../components/shop/ProductImpressions';
 import { useShopPrice } from '../components/shop/shopPrice';
@@ -380,7 +379,8 @@ function HostTablePlate() {
   return (
     <div className={`${EDGE} mt-8 px-6 sm:px-10`}>
       <Link
-        to={mayHost ? HOST_TABLE_PATH : authPagePath('signin', HOST_TABLE_PATH)}
+        // Signed out, the host page first says what hosting is, then offers sign-in.
+        to={HOST_TABLE_PATH}
         className="group block rounded-md border border-tea-border bg-tea-surface p-4 hover:border-tea-gold focus-visible:outline-tea-gold"
       >
         <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold`}>Host a table</h2>

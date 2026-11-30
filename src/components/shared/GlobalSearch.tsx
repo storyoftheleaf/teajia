@@ -278,7 +278,7 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
     if (products.length > 0) groups.push({ label: 'Products', items: products });
     if (dbArticles.length > 0) groups.push({ label: 'Articles', items: dbArticles });
     if (events.length > 0) groups.push({ label: 'Sessions', items: events });
-    if (stories.length > 0) groups.push({ label: 'Journal (saved on this device)', items: stories });
+    if (stories.length > 0) groups.push({ label: 'Your journal', items: stories });
     return groups;
   }, [results]);
 

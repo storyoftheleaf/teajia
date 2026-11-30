@@ -262,7 +262,7 @@ export default function TeaTablePage() {
     <main className="min-h-screen bg-tea-bg pb-nav-gap" data-testid="tea-table-page">
       <div className="mx-auto max-w-3xl px-4 pt-6 md:px-6">
         <h1 className={`${TYPOGRAPHY_CLASSES.h1} text-tea-text`}>The Tea Table</h1>
-        <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2 text-tea-text-sec`}>What people have put on the table: tastings in their own words, and sessions poured. Newest first.</p>
+        <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2 text-tea-text-sec`}>What people have put on the table: tastings in their own words, and sessions poured. Newest first. Your own tastings live in <Link to="/account/journal" className={quietLink}>your journal</Link>.</p>
 
         <div role="group" aria-label="The Tea Table and around it" className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-tea-border" data-testid="tea-table-views">
           <span aria-current="page" className="btn-tab">On the table</span>

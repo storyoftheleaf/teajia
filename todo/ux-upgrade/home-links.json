@@ -34,13 +34,13 @@
       },
       {
        "t": "Hosts & Professionals: both rows send a signed-out visitor straight to sign-in with no word on hosting",
-       "who": "me",
+       "who": "done",
        "id": "start-1",
        "today": "On Start here, \"Hosts & Professionals\" sends anyone not signed in straight to a sign-in screen.",
-       "after": "They first see a short page on what hosting is, that it is free, and how to begin. Sign-in comes after.",
+       "after": "They first see a short page on what hosting is, that it is free, and how to begin. Sign-in comes after. (done)",
        "head": "A welcome for hosts before the sign-in screen",
        "detail": "Today a host or professional who taps their way in on Start here lands straight on a sign-in screen, with nothing telling them what hosting is. I would build a short page in front of it: what hosting a table means, that it is free, that their record stays theirs, and one button to begin. Signing in comes only when they choose to start.",
-       "whoText": "I can build the page on my own. The words on it come from what you have already said about hosting; you see them before it goes live."
+       "whoText": "Done."
       },
       {
        "t": "The Magazine promises \"contribute\" but has no Offer a piece row",
@@ -200,13 +200,13 @@
       },
       {
        "t": "Line \"New pieces are set in type as they are finished\" reads like fine print",
-       "who": "me",
+       "who": "done",
        "id": "read-4",
        "today": "Read carries the small line \"New pieces are set in type as they are finished\".",
-       "after": "The line is gone.",
+       "after": "The line is gone. (done)",
        "head": "Removing a small-print line on Read",
        "detail": "Read carries the line \"New pieces are set in type as they are finished\". It reads like fine print, which the site avoids. I would remove it.",
-       "whoText": "I can do this on my own."
+       "whoText": "Done."
       }
      ],
      "assets": [
@@ -316,13 +316,13 @@
       },
       {
        "t": "The door promises \"journal your tastings\" but the page has no way to the Journal",
-       "who": "me",
+       "who": "done",
        "id": "deepen-1",
        "today": "The Tea Table says \"journal your tastings\" but has no way to the journal.",
-       "after": "A link opens the journal.",
+       "after": "A link opens the journal. (done)",
        "head": "A link to the tasting journal",
        "detail": "The Tea Table invites people to \"journal your tastings\" but offers no way to the journal. I would add the link.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "While empty, the door could fall through to sessions (upgrade 1, undecided; sessions are empty as well)",
@@ -336,13 +336,13 @@
       },
       {
        "t": "Ask about a tea goes straight to sign-in",
-       "who": "me",
+       "who": "done",
        "id": "deepen-3",
        "today": "\"Ask about a tea\" on the Tea Table drops a visitor into sign-in.",
-       "after": "They first see one line on what asking does, then sign in.",
+       "after": "They first see one line on what asking does, then sign in. (done)",
        "head": "\"Ask about a tea\" without a surprise sign-in",
        "detail": "On the Tea Table, \"Ask about a tea\" drops a visitor straight into sign-in. I would show one line first saying what asking does (the host or the community answers you), then sign-in when they go on.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       }
      ],
      "assets": [
@@ -374,13 +374,13 @@
       },
       {
        "t": "A link from Create to the design offer (/advise)",
-       "who": "me",
+       "who": "done",
        "id": "create-1",
        "today": "Nothing under Create reaches the design offer page (/advise).",
-       "after": "Create shows \"Design a tea space with Adrian\", which opens /advise.",
+       "after": "Create shows \"Design a tea space with Adrian\", which opens /advise. (done)",
        "head": "A way from Create to the design offer",
        "detail": "Nothing under Create reaches your design offer page (/advise), where someone can start a tea space with you. I would add a clear link, \"Design a tea space with Adrian\".",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "Fable's Create design built (Adrian is working on it in the home page thread)",
@@ -442,13 +442,13 @@
      "missing": [
       {
        "t": "The group label \"Journal (saved on this device)\" reads like fine print",
-       "who": "me",
+       "who": "done",
        "id": "find-0",
        "today": "Search results show a small label, \"Journal (saved on this device)\".",
-       "after": "The label simply reads \"Your journal\".",
+       "after": "The label simply reads \"Your journal\". (done)",
        "head": "A plainer label in search",
        "detail": "Search results show a small label, \"Journal (saved on this device)\". I would make it read \"Your journal\".",
-       "whoText": "I can do this on my own."
+       "whoText": "Done."
       },
       {
        "t": "Not offered on the shop page itself",
@@ -571,13 +571,13 @@
       },
       {
        "t": "The WhatsApp button has no number",
-       "who": "me",
+       "who": "done",
        "id": "spaces-1",
        "today": "The WhatsApp button on Spaces opens WhatsApp with no number.",
-       "after": "It opens a chat with the shop's own WhatsApp number.",
+       "after": "It opens a chat with the shop's own WhatsApp number. (done)",
        "head": "The WhatsApp button that opens with no number",
        "detail": "On /spaces the WhatsApp button opens WhatsApp with no number in it, so nobody receives the message. I would point it at the shop's own WhatsApp number, the one checkout already uses.",
-       "whoText": "I can fix this on my own."
+       "whoText": "Done."
       },
       {
        "t": "A second list of places beside /tea-houses/visit and /find-a-table",
@@ -669,13 +669,13 @@
       },
       {
        "t": "Upcoming and Past tabs are not in the address, so Back skips them",
-       "who": "me",
+       "who": "done",
        "id": "events-1",
        "today": "On Sessions, the Upcoming and Past tabs are lost when you press Back.",
-       "after": "Back returns you to the tab you were on.",
+       "after": "Back returns you to the tab you were on. (done)",
        "head": "The Back button on Sessions",
        "detail": "On Sessions, switching between Upcoming and Past is lost when you press Back. I would make Back return to the tab you were on, as the rest of the site does.",
-       "whoText": "I can fix this on my own."
+       "whoText": "Done."
       },
       {
        "t": "No agent tool to see sessions or reserve a seat",
@@ -689,13 +689,13 @@
       },
       {
        "t": "Past sessions do not lead to their recaps from here",
-       "who": "me",
+       "who": "done",
        "id": "events-3",
        "today": "A past session on Sessions does not lead to its recap.",
-       "after": "Each past session opens its recap.",
+       "after": "Each past session opens its recap. (done)",
        "head": "Past sessions open their recaps",
        "detail": "A past session on Sessions doesn't lead to its recap. I would link each past session to its recap.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       }
      ],
      "assets": [
@@ -726,13 +726,13 @@
       },
       {
        "t": "The short address /host (404 today)",
-       "who": "me",
+       "who": "done",
        "id": "host-1",
        "today": "teajia.com/host shows \"page not found\".",
-       "after": "teajia.com/host opens the hosting page.",
+       "after": "teajia.com/host opens the hosting page. (done)",
        "head": "The short address /host",
        "detail": "teajia.com/host shows \"page not found\". I would make it open the hosting page, so you can say \"teajia.com/host\" out loud.",
-       "whoText": "I can fix this on my own."
+       "whoText": "Done."
       }
      ],
      "assets": [
