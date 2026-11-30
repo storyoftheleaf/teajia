@@ -39,6 +39,8 @@ export interface AttentionItem {
   no_price?: boolean;
   /** Unsent only: the order's stock has been taken, so it can be marked sent. */
   stock_taken?: boolean;
+  /** Request only: what they wrote with it. */
+  message?: string | null;
 }
 
 export interface AttentionResponse {

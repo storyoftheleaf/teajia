@@ -1,5 +1,6 @@
 import React from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 import type { AttentionItem } from '../../../lib/attentionTypes';
 import type { Product } from '../../types';
 import { api } from '../../../lib/api';
@@ -8,10 +9,13 @@ import { Button } from '../../../components/shared/Button';
 import { IndexRow, Settled } from '../IndexRow';
 import { NOTE } from '../sendType';
 import { useToast } from '../Toast';
+import { waitingInvoiceOf } from '../../../components/AccountPanel/invoicesWaiting';
+import type { InvoicePayment } from '../../../lib/api';
 import { KIND_GROUND, KIND_WORD, actionLabel, askFor, doneWords, needsPrice, needsStock, noteFor, waited } from './todayWords';
 
 const EditOrderModal = React.lazy(() => import('../EditOrderModal').then(m => ({ default: m.EditOrderModal })));
 const OrderRefund = React.lazy(() => import('../OrderRefund').then(m => ({ default: m.OrderRefund })));
+const InvoiceInPlace = React.lazy(() => import('../../../components/AccountPanel/InvoiceInPlace'));
 const StockMovementPanel = React.lazy(() => import('../inventory/StockMovementPanel').then(m => ({ default: m.StockMovementPanel })));
 
 /** Every list a Today move changes, so Sales, Your Table and the counts agree. */
@@ -44,8 +48,10 @@ export interface StockRow { product: Product; word: string; note: string }
  * Today's list: whoever has waited longest first, every row carrying its one
  * move. A move that cannot be undone asks once under its row. A done row
  * stays where it is, dimmed, until Today is left, so nothing jumps under the
- * thumb. `open` is the page's one step (a price, a refund, a count), kept in
- * the address by the page.
+ * thumb. Tapping a row opens it under itself: an order as Your Table opens it
+ * (pay link, sends, payments, Edit), a request with what was asked. `open` is
+ * the page's one step (an open row, the edit form, a refund, a count), kept
+ * in the address by the page.
  */
 export const TodayList: React.FC<{
   items: AttentionItem[];
@@ -55,6 +61,7 @@ export const TodayList: React.FC<{
   setOpen: (value: string | null) => void;
 }> = ({ items, stock, products, open, setOpen }) => {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const { showToast } = useToast();
   const [asking, setAsking] = React.useState<string | null>(null); // history: not a step
   const [busy, setBusy] = React.useState<string | null>(null);
@@ -87,38 +94,30 @@ export const TodayList: React.FC<{
 
   const press = (item: AttentionItem) => {
     const id = key(item);
-    if (needsPrice(item)) { void openOrder(item); return; }
+    if (needsPrice(item)) { setOpen(`edit-${item.id}`); return; }
     if (item.kind === 'refund') { setOpen(open === `refund-${item.id}` ? null : `refund-${item.id}`); return; }
     if (askFor(item)) { setFailed(null); setAsking(asking === id ? null : id); return; }
     void run(item);
   };
 
-  /** The order's own edit form, over Today, read from the same list Sales reads. */
+  /** The open row's order, read from the same list Sales reads. */
   const readOrder = async (item: AttentionItem) => {
     const rows = await api.invoices.list(200);
     const row = rows.find(candidate => candidate.id === item.invoice_id);
-    if (!row) throw new Error('That order could not be found. Try again.');
+    if (!row) throw new Error('That order could not be found in the last 200. Open it in Sales.');
     setOrderRow(row);
   };
-  const openOrder = async (item: AttentionItem) => {
-    const id = key(item);
-    setFailed(null);
-    setBusy(id);
-    try {
-      await readOrder(item);
-      setOpen(`price-${item.id}`);
-    } catch (failure) {
-      setFailed({ id, message: errorWords(failure) });
-    } finally {
-      setBusy(null);
-    }
-  };
+  const toggle = (item: AttentionItem) => { setAsking(null); setOpen(open === `order-${item.id}` ? null : `order-${item.id}`); };
 
-  const priceItem = open.startsWith('price-') ? items.find(item => `price-${item.id}` === open) : undefined;
-  // Back or forward onto an open price: read the order again.
+  const openedItem = items.find(item => open === `order-${item.id}` || open === `edit-${item.id}`);
+  const editItem = open.startsWith('edit-') ? openedItem : undefined;
+  // Opening a row, or Back and forward onto one: read its order.
   React.useEffect(() => {
-    if (priceItem && orderRow?.id !== priceItem.invoice_id) readOrder(priceItem).catch(() => setOpen(null));
-  }, [priceItem?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!openedItem?.invoice_id || orderRow?.id === openedItem.invoice_id) return;
+    setOrderRow(null);
+    readOrder(openedItem).catch(failure => setFailed({ id: key(openedItem), message: errorWords(failure) }));
+  }, [openedItem?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const refreshOrder = () => { if (openedItem) void readOrder(openedItem).catch(() => undefined); settle(); };
   const countProduct = open.startsWith('count-') ? stock.find(row => `count-${row.product.id}` === open) : undefined;
 
   return (
@@ -130,10 +129,12 @@ export const TodayList: React.FC<{
           const settled = done.get(id);
           const question = asking === id ? askFor(item) : null;
           const refundOpen = open === `refund-${item.id}` && !settled;
+          const rowOpen = open === `order-${item.id}`;
+          const loaded = rowOpen && orderRow?.id === item.invoice_id && orderRow?.payment ? orderRow as Record<string, unknown> & { id: string; payment: InvoicePayment } : null;
           return (
             <IndexRow key={id} testId={`today-${id}`} word={KIND_WORD[item.kind]} caption={waited(item.waiting_since)} ground={KIND_GROUND[item.kind]}
               name={item.person ?? item.label} after={item.invoice_number ?? item.reference ?? undefined} afterIsFigure
-              note={settled ?? noteFor(item)} dim={!!settled} open={!!question || refundOpen}
+              note={settled ?? noteFor(item)} dim={!!settled} open={!!question || refundOpen || rowOpen} onToggle={() => toggle(item)}
               press={settled
                 ? item.kind === 'request' && item.whatsapp
                   ? <a href={buildWhatsAppUrl(item.whatsapp, `Hi ${item.person ?? ''}, `)} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-sm">Reply</a>
@@ -143,10 +144,34 @@ export const TodayList: React.FC<{
                 <UnderRow>
                   <span className={`${NOTE} mr-auto text-ui-14`}>{question.question}</span>
                   <Button variant="quiet" size="sm" onClick={() => setAsking(null)}>Not yet</Button>
+                  {item.kind === 'unpriced' && <Button variant="secondary" size="sm" onClick={() => { setAsking(null); setOpen(`edit-${item.id}`); }}>Edit</Button>}
                   <Button size="sm" loading={busy === id} data-testid={`today-yes-${id}`} onClick={() => void run(item)}>{question.yes}</Button>
                 </UnderRow>
               )}
               {failed?.id === id && <UnderRow><p role="alert" className="mr-auto text-ui-13 text-tea-text">{failed.message}</p></UnderRow>}
+              {rowOpen && item.kind === 'request' && (
+                <div className="space-y-3 bg-tea-surface px-3 pb-4 pt-1" data-testid={`today-open-${id}`}>
+                  {(item.teas ?? []).length > 0 && <ul className="space-y-1">{(item.teas ?? []).map(tea => <li key={tea} className="text-ui-14 text-tea-text">{tea}</li>)}</ul>}
+                  {item.message && <p className={`${NOTE} text-ui-14`}>{item.message}</p>}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Button variant="quiet" size="sm" onClick={() => setOpen(null)}>Close</Button>
+                    <span className="flex flex-wrap items-center gap-2">
+                      {!settled && <Button variant="quiet" size="sm" onClick={() => { void api.inquiries.updateStatus(item.id, 'closed').then(() => { markDone(id, 'Closed'); setOpen(null); settle(); }).catch(failure => setFailed({ id, message: errorWords(failure) })); }}>Close request</Button>}
+                      {item.whatsapp && <a href={buildWhatsAppUrl(item.whatsapp, `Hi ${item.person ?? ''}, `)} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-sm">Reply on WhatsApp</a>}
+                    </span>
+                  </div>
+                </div>
+              )}
+              {rowOpen && item.kind !== 'request' && (
+                <div className="bg-tea-surface px-3 pt-1" data-testid={`today-open-${id}`}>
+                  {loaded ? (
+                    <React.Suspense fallback={<p className={`${NOTE} pb-4 text-ui-12`}>Opening…</p>}>
+                      <InvoiceInPlace invoice={waitingInvoiceOf(loaded)} onChanged={refreshOrder} onClose={() => setOpen(null)}
+                        onGo={path => navigate(path)} onEdit={() => setOpen(`edit-${item.id}`)} />
+                    </React.Suspense>
+                  ) : failed?.id !== id && <p className={`${NOTE} pb-4 text-ui-12`}>Opening…</p>}
+                </div>
+              )}
               {refundOpen && (
                 <div className="bg-tea-surface px-3 pb-4 pt-1">
                   <React.Suspense fallback={null}>
@@ -169,10 +194,10 @@ export const TodayList: React.FC<{
         })}
       </ul>
 
-      {priceItem && orderRow && (
+      {editItem && orderRow?.id === editItem.invoice_id && (
         <React.Suspense fallback={null}>
-          <EditOrderModal isOpen invoice={orderRow} showToast={showToast} onClose={() => setOpen(null)}
-            onSuccess={() => { markDone(key(priceItem), doneWords(priceItem)); settle(); }} />
+          <EditOrderModal isOpen invoice={orderRow} showToast={showToast} onClose={() => setOpen(`order-${editItem.id}`)}
+            onSuccess={() => { if (needsPrice(editItem)) markDone(key(editItem), doneWords(editItem)); refreshOrder(); }} />
         </React.Suspense>
       )}
       {countProduct && (
