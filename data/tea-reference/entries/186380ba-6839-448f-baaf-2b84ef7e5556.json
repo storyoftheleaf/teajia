@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-24T10:09:34.851Z",
+  "composedAt": "2026-11-29T12:13:46.407Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2025,
     "origin": "Mahei, Yiwu, Xishuangbanna, Yunnan, China",
     "stockGrams": 1000,
-    "pricePerGramUsd": 0.25,
+    "pricePerGramUsd": 0.23,
     "tags": []
   },
   "entry": {
@@ -20,25 +20,21 @@
     "paragraphs": [
       {
         "layer": "named",
-        "text": "The name reads as a place, a description and a style. [Mahei](mahei-gushu-red:tea-name) is the village in Yiwu, gushu means old tree, as the label describes it, and hong cha means red tea. A section of the old [Tea Horse Road](mahei:village-road-and-harvest) passes through the village, and in April 2024 the farmer Ding Wanchun told local reporters his family needed more than twenty pickers a day for the spring harvest."
+        "text": "[Mahei](mahei-gushu-red:tea-name) is a village in Yiwu, in the north of Mengla County in Xishuangbanna, east of the Lancang River. The area is one of the old [Six Famous Tea Mountains](greater-yiwu:where-it-is), and its main town has long gathered and processed leaf from the hamlets around it. Old trees still grow in Mahei, and a stretch of the old [Tea Horse Road](mahei:village-road-and-harvest) runs through it. A label with only the area's name can cover many places, so naming Mahei too gives you a [label you can check](greater-yiwu:on-a-label)."
+      },
+      {
+        "layer": "grade",
+        "text": "[Gushu](gushu:definition) means old tree: the leaf came from old tea trees rather than plantation bushes, the low clipped rows planted on terraces for yield from about the 1970s. The line is most often drawn at a hundred years, though [where it falls](gushu:age-and-plantation) isn't settled. An old tree gives little leaf each year, which is [why there is so little of it](gushu:why-valued). On this tea, the word tells you about the trees, not about [how the leaf was made](gushu:on-ripe-and-red)."
       },
       {
         "layer": "type",
-        "text": "The leaf was made into [red tea](red:definition), the fully oxidised tea English calls black. It was [withered, then rolled](dian-hong:making) to break its cells so oxidation could begin, left until it turned from green to reddish brown, and then dried. It belongs to the newer branch sold as [old-tree red](dian-hong:old-tree-and-sun-dried), which has no agreed definition or standard."
-      },
-      {
-        "layer": "age",
-        "text": "This is a 2025 tea, one year old. Yunnan red tea is [kept for freshness](dian-hong:ageing) rather than for age, and the trade drinks it within its first one to three years."
+        "text": "It was made as red tea, which English calls black tea: the leaf is [fully oxidised](red:definition), so once its cells are broken, its own enzymes turn it from green to reddish brown. This is the 2025 picking."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Dian Hong takes hot water, roughly 90 to 100°C. A common start is about 5 grams to 100 ml, with short steeps that lengthen slowly as the leaf opens."
-    },
     "notice": {
       "layer": "notice",
-      "styleName": "Dian Hong",
-      "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness."
+      "styleName": "red tea",
+      "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
     },
     "missing": [
       "A voice note from you on this lot",
@@ -51,41 +47,43 @@
       "rev": 1
     },
     {
+      "claimId": "greater-yiwu:where-it-is",
+      "rev": 1
+    },
+    {
       "claimId": "mahei:village-road-and-harvest",
       "rev": 1
+    },
+    {
+      "claimId": "greater-yiwu:on-a-label",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:on-ripe-and-red",
+      "rev": 3
     },
     {
       "claimId": "red:definition",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:making",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:old-tree-and-sun-dried",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:brewing",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:common-impressions",
+      "claimId": "red:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": [
-    {
-      "sentence": "It was withered, then rolled to break its cells so oxidation could begin, left until it turned from green to reddish brown, and then dried.",
-      "words": "dried with heat",
-      "why": "Drying over heat comes only from the Dian Hong making claim. The general red tea claim does not say how the leaf is dried. The old-tree and sun-dried claim says the trade does not agree whether old-tree red counts as Dian Hong, and that some Yunnan red is dried in the sun instead. The record and notes do not say how this lot was dried, so drying with heat is a process step stated for this lot without support."
-    }
-  ],
-  "approvedAt": "2026-11-24T10:13:24.794Z"
+  "unsupported": [],
+  "approvedAt": "2026-11-29T14:37:20.612Z"
 }

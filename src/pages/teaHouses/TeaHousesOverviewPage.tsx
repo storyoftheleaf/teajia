@@ -33,6 +33,8 @@ export default function TeaHousesOverviewPage() {
       { to: '/tea-houses/work', label: 'Houses I have worked on' },
     ] : []),
     { to: '/tea-houses/visit', label: 'Find a tea house to visit' },
+    // The design offer, reachable from Create (home board, create-1).
+    { to: '/advise', label: 'Design a tea space with Adrian' },
   ];
   const title = BAR_WORDS.houses;
 

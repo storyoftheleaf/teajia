@@ -5,9 +5,10 @@ import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { Icons } from '../components/Icons';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
+import { fetchStore } from '../lib/storefrontApi';
+import { DEFAULT_STORE_SLUG } from '../lib/publicCartDomain';
 import { api } from '../lib/api';
 
-const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '';
 
 type SpaceStatus = 'active' | 'by-appointment' | 'coming-soon';
 
@@ -99,9 +100,18 @@ export const SpacesPage: React.FC = () => {
 
   const spaces = apiSpaces && apiSpaces.length > 0 ? apiSpaces : FALLBACK_SPACES;
 
+  // The same shop record the cart's checkout reads, so the number is the one
+  // every order already goes to.
+  const { data: shop } = useQuery({
+    queryKey: ['storefront', 'store', DEFAULT_STORE_SLUG],
+    queryFn: () => fetchStore(DEFAULT_STORE_SLUG),
+    staleTime: 5 * 60 * 1000,
+  });
+  const whatsappNumber = shop?.whatsapp_number || import.meta.env.VITE_WHATSAPP_NUMBER || '';
+
   const buildInquiryUrl = (spaceName: string) => {
     const message = `Hi Teajia, I'd like to learn more about ${spaceName} and how to book a session.`;
-    return buildWhatsAppUrl(WHATSAPP_NUMBER, message);
+    return buildWhatsAppUrl(whatsappNumber, message);
   };
 
   return (

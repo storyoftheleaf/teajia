@@ -33,10 +33,6 @@
         "text": "The leaf comes from Phoenix Mountain in Chaozhou, eastern Guangdong. [Dancong](dancong:name) means single bush: the leaf of one bush made on its own, though a named line today is mostly grown from cuttings or grafts of a chosen bush. This lot was given a medium [roast](dancong:making), and the roast is one of the main ways one Dancong differs from another."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Brew it gongfu style in a small gaiwan or clay pot, with about 3 to 8 grams for 100 to 120 ml and hot water, about 88 to 100°C; Chinese accounts mostly say 95 to 100°C. A quick rinse is common. Steeps start at a few seconds and grow a few seconds each round, and a good Dancong gives about eight to fifteen. Too long, too hot or too much leaf and it turns bitter and astringent."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Phoenix Dancong",
@@ -68,10 +64,6 @@
     },
     {
       "claimId": "dancong:making",
-      "rev": 1
-    },
-    {
-      "claimId": "dancong:brewing",
       "rev": 1
     },
     {

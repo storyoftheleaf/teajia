@@ -31,10 +31,6 @@
         "text": "At thirty-six years it is far past the ten after which the trade counts a Liu Bao as [aged](liu-bao:age-aged). How it was stored matters as much as how long it has waited, and the trade does not agree whether a tea like this keeps improving for decades or peaks sooner."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Liu Bao",
@@ -68,10 +64,6 @@
     },
     {
       "claimId": "liu-bao:age-aged",
-      "rev": 1
-    },
-    {
-      "claimId": "liu-bao:brewing",
       "rev": 1
     },
     {

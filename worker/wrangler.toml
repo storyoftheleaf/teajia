@@ -23,13 +23,11 @@ custom_domain = true
 # don't trigger the shadowing problem described below.
 #   OAUTH_REDIRECT_ORIGIN — host used to build the Google OAuth redirect_uri.
 #   This must remain byte-for-byte identical to an Authorized redirect URI on
-#   the Google Cloud OAuth client. Google currently has the workers.dev callback
-#   registered; the browser returns to www.teajia.com after the Worker exchanges
-#   the code. (Google sign-in itself is unavailable where Google is blocked, so
-#   using the custom API domain here provides no mainland-China benefit.)
+#   the Google Cloud OAuth client. The Pages API proxy forwards the callback
+#   from www.teajia.com to the Worker.
 [vars]
 SHARED_ALLOWANCE_REQUIRED = "true"
-OAUTH_REDIRECT_ORIGIN = "https://teajia-api.lightcodes.workers.dev"
+OAUTH_REDIRECT_ORIGIN = "https://www.teajia.com"
 WORDFORGE_ACCOUNT_ID = "acc_teajia_bali"
 # Immediate pickup requires explicit store activation and its published bank transfer method.
 # SHOP_PICKUP_ACCOUNT_ID stays unset until the receiving method is approved for checkout.

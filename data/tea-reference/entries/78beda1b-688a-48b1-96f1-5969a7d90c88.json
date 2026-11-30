@@ -31,10 +31,6 @@
         "text": "Made in 1979, it has now been kept for forty-seven years. Taiwan has its own tradition of keeping oolong, called [lao cha](taiwan-oolong:ageing), or old tea. The leaf chosen for keeping starts dry and well roasted. It is roasted again at low heat from time to time to drive out the moisture it takes in, and it is stored cool, dark and sealed. No standard says when an oolong becomes old. Those who give a figure put it between ten and thirty years, and this tea is well past the longest of them."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ball-rolled Taiwan oolong takes hot water, about 90 to 100°C, a fairly generous amount of leaf and short steeps; the balls open slowly and give many infusions. Roasted Dong Ding takes water from about 95°C to a full boil. Aged oolong takes very hot water, in a pot that holds its heat, clay above all. Oriental Beauty is the exception and takes cooler water, about 80 to 95°C."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Taiwan oolong",
@@ -68,10 +64,6 @@
     },
     {
       "claimId": "taiwan-oolong:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:brewing",
       "rev": 1
     },
     {

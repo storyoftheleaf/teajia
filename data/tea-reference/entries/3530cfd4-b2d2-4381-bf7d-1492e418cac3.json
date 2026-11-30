@@ -27,10 +27,6 @@
         "text": "What sets this tea apart is how the fresh leaf was treated. [GABA tea](gaba:definition) names a method, not a plant or a place. Before the usual making, the leaf is held for some hours [without oxygen](gaba:making), in a sealed chamber of nitrogen or a vacuum. In that state it turns its glutamic acid into GABA, an amino acid, and cannot break it down again, so the finished tea holds much more of it than ordinary leaf. After that it is withered, tossed, fixed, rolled and dried like any [oolong](oolong:definition). The method began in Japan, where the finding is dated to 1987, and [the island's tea research station](gaba:history) later adapted it to oolong, alternating spells without oxygen with spells in air. The island is now a main source of GABA tea sold abroad."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "In a cup or pot, steep it for about two to five minutes. It is forgiving of small changes in water temperature and steeping time. It can also be cold-brewed, steeped for some hours in the fridge."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "gABA oolong",
@@ -69,10 +65,6 @@
     },
     {
       "claimId": "gaba:history",
-      "rev": 1
-    },
-    {
-      "claimId": "gaba:brewing",
       "rev": 1
     },
     {

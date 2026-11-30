@@ -41,6 +41,10 @@ Rougui, cassia, is a Wuyi cultivar named for the cinnamon-bark smell of its fini
 
 Shui Xian is the most widely grown and drunk Wuyi cultivar and usually the least expensive of the main teas. It came to Wuyi in the Qing dynasty from elsewhere in northern Fujian, and Wuyi Shui Xian is traditionally roasted a shade darker than most rock tea. Lao cong, old-bush Shui Xian, comes from older bushes, costs more and is said to carry a woody, mossy character of its own, and Shui Xian, old bush above all, is the Wuyi tea most often said to age well.
 
+## Zhuangyuan Hong {#zhuangyuan-hong}
+
+Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.
+
 ## Meizhan {#meizhan}
 
 Meizhan is a Fujian cultivar that came from Anxi, and it is also made as Wuyi rock tea. It is less famous than Rougui and Shui Xian and is not one of the four famous bushes of Wuyi.
@@ -55,7 +59,7 @@ Well-made medium to full roast Wuyi tea is the kind kept for years; light roast 
 
 ## Brewing Wuyi rock tea {#brewing}
 
-Wuyi tea is usually brewed gongfu style with water at or near the boil, about 95 to 100°C, and about 5 to 8 grams of leaf in a 100 to 120 ml gaiwan, a third to a half full. A quick rinse, poured off at once, is common. Steeps start short, about 5 to 20 seconds, and grow a few seconds longer each round, and good rock tea gives seven steeps or more. In a larger pot, use about 2 to 5 grams for 250 to 350 ml and steep two to three minutes.
+Rock tea wants plenty of leaf and water at a full boil, 95 to 100°C; a light roast can take 90 to 95°C. Use about 5 to 8 grams to 100 ml, filling a third of the gaiwan or more; a white porcelain gaiwan shows the tea honestly, and a clay pot holds the heat. Rinse once, pouring it off within a few seconds. Keep the first three steeps under about 20 seconds, then add 10 seconds or so each round. Good rock tea gives seven infusions or more. If the leaf is broken or the cup bitter, use less leaf and pour sooner. An aged rock tea takes the same full boil, in a clay pot that holds the heat.
 
 ## What people often notice {#common-impressions}
 

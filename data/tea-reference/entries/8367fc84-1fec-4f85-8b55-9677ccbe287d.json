@@ -27,10 +27,6 @@
         "text": "The tea depends on a [small green leafhopper](hsinchu:summer-leafhopper) that feeds on the young shoots in summer. Its bite starts the leaf's change while it is still on the bush, so growers keep insecticide off these gardens. The bud and the next two leaves are picked by hand, and the leaf is [oxidised far more](taiwan-oolong:oriental-beauty) than other Taiwan oolong, close to red tea, before it is dried. Locally it keeps an older folk name, [pengfeng cha](hsinchu:oriental-beauty-names), braggart's tea."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ball-rolled Taiwan oolong takes hot water, about 90 to 100°C, a fairly generous amount of leaf and short steeps; the balls open slowly and give many infusions. Roasted Dong Ding takes water from about 95°C to a full boil. Aged oolong takes very hot water, in a pot that holds its heat, clay above all. Oriental Beauty is the exception and takes cooler water, about 80 to 95°C."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Taiwan oolong",
@@ -69,10 +65,6 @@
     },
     {
       "claimId": "hsinchu:oriental-beauty-names",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:brewing",
       "rev": 1
     },
     {

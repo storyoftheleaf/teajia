@@ -200,6 +200,7 @@ describe('sellable Tea Reference catalogue', () => {
       'green',
       'guangdong',
       'guangxi',
+      'gushu',
       'hsinchu',
       'jingmai',
       'kunlu-mountain',
@@ -219,16 +220,20 @@ describe('sellable Tea Reference catalogue', () => {
       'northern-vietnam-highlands',
       'oolong',
       'phoenix-mountain',
+      'pre-qingming',
       'puer',
       'qimen',
       'red',
       'san-he-liu-bao',
+      'shai-hong',
       'sheng',
       'shou',
       'sichuan-dark',
+      'suan-gan-cha',
       'taiwan',
       'taiwan-oolong',
       'tea-heads',
+      'tender-bud',
       'three-cranes',
       'tieguanyin',
       'white',
@@ -237,6 +242,7 @@ describe('sellable Tea Reference catalogue', () => {
       'wuzhou',
       'y562',
       'ya-an',
+      'ya-bao',
       'yancha',
       'yuchi',
       'yunnan',
@@ -752,5 +758,15 @@ describe('style and family pages beyond pu’er', () => {
     expect(result.types.find(type => type.id === 'liu-bao')?.productIds).toEqual(['liu-bao-1990']);
     expect(result.types.find(type => type.id === 'liu-bao')?.familyId).toBe('dark');
     expect(result.families.find(family => family.id === 'dark')?.productIds).toEqual(['fu-brick', 'liu-bao-1990']);
+  });
+
+  it('never lists a tea under a style its place alone suggests (Adrian, 2026-11-29)', () => {
+    const result = buildGeneratedTeaReferenceCatalogue([
+      tea('600 Year Gushu Red', 'Red', 'Lincang, Yunnan'),
+      tea('Dian Hong Golden Bud', 'Red', 'Fengqing, Yunnan'),
+      tea('Bamboo Leaf Old Tea', 'Dark', 'Guangxi'),
+    ]);
+    expect(result.types.find(type => type.id === 'dian-hong')?.productIds).toEqual(['Dian Hong Golden Bud']);
+    expect(result.types.find(type => type.id === 'liu-bao')?.productIds ?? []).toEqual([]);
   });
 });

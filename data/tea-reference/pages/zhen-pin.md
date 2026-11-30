@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Zhen Pin
 native_name: 珍品
 parent: tieguanyin
+class: tieguanyin
 visibility: draft
 ---
 

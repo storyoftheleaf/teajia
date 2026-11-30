@@ -40,11 +40,12 @@ export const HOME_PHOTO = {
   pour: '/home/pour-hands.webp',
 } as const;
 
-/** The small picture beside each door, by its word. Create has no photograph yet, so it carries the house's character. */
+/** The small picture beside each door, by its word: Adrian's own photographs, one a door (2026-11-29). */
 const DOOR_PICTURE: Record<string, { src: string; position: string; zoom?: number } | undefined> = {
-  Discover: { src: HOME_PHOTO.bowl, position: '50% 50%' },
-  Source: { src: HOME_PHOTO.pots, position: '70% 62%', zoom: 2.2 },
-  Deepen: { src: HOME_PHOTO.pour, position: '55% 60%' },
+  Discover: { src: '/photos/home/door-discover.webp', position: '50% 50%' },
+  Source: { src: '/photos/home/door-source.webp', position: '50% 50%' },
+  Deepen: { src: '/photos/home/door-deepen.webp', position: '50% 50%' },
+  Create: { src: '/photos/home/door-create.webp', position: '45% 55%' },
 };
 
 /**

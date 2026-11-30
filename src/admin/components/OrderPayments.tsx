@@ -115,33 +115,6 @@ export function describePaymentRow(row: Pick<InvoicePaymentRecord, 'status' | 'c
   return { source, state: 'Awaiting confirmation', countsAsPaid: false, awaiting: true };
 }
 
-/**
- * The quiet marker on an order in the list. Uses the same voice as the "unpaid"
- * and "stock pending" words already in that row, because it means the same
- * thing: this order wants Adrian.
- *
- * It renders its own leading separator dot, so it belongs between two of those
- * words rather than at the end of the line.
- */
-export const OrderClaimsFlag: React.FC<{
-  payment?: InvoicePayment | null;
-  className?: string;
-}> = ({ payment, className = '' }) => {
-  const count = Number(payment?.claims_pending) || 0;
-  if (count < 1) return null;
-  const full = count === 1
-    ? 'The customer reported one payment. It is not confirmed yet.'
-    : `The customer reported ${count} payments. They are not confirmed yet.`;
-  return (
-    <>
-      <span className="text-tea-text-dim mx-1">·</span>
-      <span className={`text-tea-gold/90 ${className}`} title={full}>
-        {count} reported
-      </span>
-    </>
-  );
-};
-
 interface RecordFormProps {
   invoiceId?: string;
   outstanding: number;

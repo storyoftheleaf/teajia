@@ -133,7 +133,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Anhua tea",
-          "text": "In a small pot or gaiwan, use water at the boil and start with a steep of about 15 to 30 seconds, a little longer each round. Pressed and aged Anhua tea is also commonly simmered in a pot.",
+          "text": "Anhua tea takes water at a full boil, ideally in a thick clay pot that keeps the heat in. Use about 5 to 6 grams to 100 ml, eased off the brick just before you brew. Rinse once or twice, quickly. Start with 10 to 30 seconds; a tight or old brick can take the longer end at first, and once the leaf loosens after the second steep, pour faster. Then add about 10 seconds each round. A good Fu brick or Qian Liang gives ten infusions or more.",
           "sourceIds": []
         },
         {
@@ -566,7 +566,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Dancong",
-          "text": "Brew it gongfu style in a small gaiwan or clay pot, with about 3 to 8 grams for 100 to 120 ml and hot water, about 88 to 100°C; Chinese accounts mostly say 95 to 100°C. A quick rinse is common. Steeps start at a few seconds and grow a few seconds each round, and a good Dancong gives about eight to fifteen. Too long, too hot or too much leaf and it turns bitter and astringent.",
+          "text": "Dancong is brewed the Chaozhou way, with plenty of leaf, very hot water and fast pours. Use about 5 to 7 grams to 100 ml in a gaiwan or small clay pot, with water at or near the boil, 95 to 100°C, which lifts its aroma. Rinse quick and light, a few seconds. Then pour almost as soon as the vessel is full, about 5 to 10 seconds for the first few steeps, and lengthen slowly as the leaf opens; a good Dancong gives eight to fifteen. Long steeps and too much leaf are what turn it bitter, so if a cup bites, pour faster or use a little less leaf.",
           "sourceIds": []
         },
         {
@@ -618,19 +618,13 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing dark tea",
-          "text": "Dark tea takes boiling water. Its leaf is mature and dense, so it gives up its flavour slowly and is hard to overbrew. Rinse it first with boiling water and pour that off within seconds: the rinse wakes the leaf and washes off dust and any stale smell from storage, and an old tea may take a second rinse. In a small pot use plenty of leaf, about 7 grams to 120 ml, then steep very briefly at first and a little longer each time; a good dark tea gives many cups.",
-          "sourceIds": []
-        },
-        {
-          "key": "brewing-simmer",
-          "label": "Simmering older dark tea",
-          "text": "Older or coarse dark tea is often simmered rather than steeped: the leaf goes into a pot of water, comes to a gentle boil and simmers for a few minutes. Thick leaf and long-aged tea release their flavour slowly, and the steady heat gives a fuller, smoother cup than short steeps do.",
+          "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions.",
           "sourceIds": []
         },
         {
           "key": "brewing-pressed",
           "label": "Breaking a pressed dark tea",
-          "text": "From a brick, cake or basket, ease the leaf off along the edge or from the top with a pick rather than snapping it. Whole pieces give up their flavour steadily; crumbs release it all at once and cloud the cup.",
+          "text": "From a brick, cake or basket, ease the leaf off with a pick along a natural crack between the layers, and lift it in flakes rather than snapping it. Crumbs release everything at once and cloud the cup.",
           "sourceIds": []
         },
         {
@@ -689,7 +683,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Dian Hong",
-          "text": "Dian Hong takes hot water, roughly 90 to 100°C. A common start is about 5 grams to 100 ml, with short steeps that lengthen slowly as the leaf opens.",
+          "text": "Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat.",
           "sourceIds": []
         },
         {
@@ -853,7 +847,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Fujian white",
-          "text": "Gongfu style, use about 1 gram of leaf to 15 to 25 ml of water, for example 5 grams in a 100 to 110 ml gaiwan; weigh it, since the leaf is light and bulky. Silver Needle and young, delicate tea take water below the boil, about 75 to 90°C; older, leafier or aged tea takes water at or near the boil. Start with a steep of 10 to 45 seconds and add a few seconds each round. An aged cake is often rinsed quickly first, and older pressed tea can be simmered on the stove, about 5 grams to 500 ml for 3 to 10 minutes; young, delicate tea is not.",
+          "text": "Weigh about 5 grams to 100 ml, about a third of a gaiwan, because the leaf is light and bulky. Fuding and Zhenghe Silver Needle take water around 85 to 90°C and a first steep of 20 to 30 seconds; White Peony a little hotter, up to about 95°C; Shou Mei and Gong Mei take water just off a full boil. Then add about 5 seconds each round, for five to eight infusions. An aged white or a cake takes boiling water and a rinse or two, which wakes the leaf and clears any storage smell; keep the first pours short and lengthen them as the pressed leaf opens.",
           "sourceIds": []
         },
         {
@@ -906,7 +900,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing GABA oolong",
-          "text": "In a cup or pot, steep it for about two to five minutes. It is forgiving of small changes in water temperature and steeping time. It can also be cold-brewed, steeped for some hours in the fridge.",
+          "text": "Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer.",
           "sourceIds": []
         },
         {
@@ -924,6 +918,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Gong Ting",
       "nativeName": "宫廷",
       "parentId": "shou",
+      "classOf": "shou",
       "sourceIds": [],
       "sections": [
         {
@@ -1060,7 +1055,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing green tea",
-          "text": "Green tea takes water well below the boil, about 80°C, a little cooler for the youngest leaf and a little warmer for older, larger leaf. Boiling water draws out bitterness and dries the cup. A common start is about 2 grams of leaf to 100 ml, in a glass or a small gaiwan, with short steeps of half a minute to two minutes, and the same leaf can be brewed a few times.",
+          "text": "Use about 3 to 5 grams to 100 ml in a gaiwan or a small glass, with water well below the boil, about 80 to 85°C, because hotter water scalds the tender leaf and draws out bitterness. A rinse is optional; if you give one, keep it to a few seconds. Start with 10 to 15 seconds and add a few seconds each round. It gives fewer infusions than oolong, usually four or five. The youngest bud teas like the cooler end; larger, older leaf can take a little more heat and time. If a cup turns bitter, cool the water or pour sooner.",
           "sourceIds": []
         },
         {
@@ -1165,6 +1160,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "on-a-label",
           "label": "Guangxi on a label",
           "text": "Guangxi on a label names a region, not a style. A Guangxi dark tea is most often Liu Bao, but a tea from Guangxi can also be jasmine, and a tea made like Liu Bao elsewhere is not from Guangxi. The finer names, Wuzhou, Cangwu and Liubao, tell you more than the province does.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "gushu",
+      "slug": "gushu",
+      "kind": "leaf_grade",
+      "label": "Gushu",
+      "nativeName": "古树",
+      "classOf": "any",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Gushu means",
+          "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
+          "sourceIds": []
+        },
+        {
+          "key": "age-and-plantation",
+          "label": "How old, and how it differs from plantation tea",
+          "text": "The line most often drawn is 100 years. Some drinkers and sellers hold gushu to a stricter 300 years. You will also meet da shu, big tree: some Chinese sources use it for the same thing as gushu, and one market scheme in English sets it apart as trees of about 50 to 100 years. Either way, both grow as full trees. Plantation tea, tai di cha, is the other end: low, clipped bushes set in rows on terraces from about the 1970s, planted for yield and easy picking. So the word separates old trees from plantation bushes, but where the age line falls is not settled.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-valued",
+          "label": "Why the trade values it",
+          "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-ripe-and-red",
+          "label": "On ripe pu’er and red tea",
+          "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha means red tea made from old-tree leaf instead of plantation leaf. The word names the trees, not a style of red tea, so it does not tell you how the red tea was made or which kind of red tea it is.",
+          "sourceIds": []
+        },
+        {
+          "key": "selling-word",
+          "label": "A word sellers use",
+          "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
           "sourceIds": []
         }
       ]
@@ -1334,7 +1370,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Lapsang",
-          "text": "In a cup or pot, use about 3 grams for 240 ml, with water at 90 to 100°C, and steep about two to five minutes, usually around three. Gongfu style, use about 5 grams in a 100 to 110 ml gaiwan or pot, with short steeps that grow a little longer each round. Too hot or too long and the smoke turns harsh and bitter and covers the tea.",
+          "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.",
           "sourceIds": []
         },
         {
@@ -1477,7 +1513,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Liu An",
-          "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket's bamboo leaf is often brewed with it. Aged tea can also be simmered in a larger pot, about 1 gram to 200 to 300 ml, for a few minutes or longer.",
+          "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket’s bamboo leaf is often brewed with it. An aged Liu An takes a full boil and a pot that holds the heat, because old, dense leaf opens slowly. If a cup runs heavy, pour sooner.",
           "sourceIds": []
         },
         {
@@ -1560,7 +1596,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Liu Bao",
-          "text": "Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more.",
+          "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf.",
           "sourceIds": []
         },
         {
@@ -1647,6 +1683,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "named_tea",
       "label": "Mahei Gushu Red",
       "nativeName": "麻黑古树红茶",
+      "classOf": "red",
       "sourceIds": [
         "teajia-mahei-red"
       ],
@@ -1667,6 +1704,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "named_tea",
       "label": "Malaysian Returned Liu Bao",
       "nativeName": "马来回流六堡茶",
+      "classOf": "liu-bao",
       "sourceIds": [
         "cns-malaysia-liubao-trade",
         "guangxi-archives-liubao",
@@ -1823,6 +1861,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Nanqiao Ruigong Brick",
       "nativeName": "南峤瑞贡金砖",
       "parentId": "shou",
+      "classOf": "shou",
       "sourceIds": [
         "ctma-nanqiao-company",
         "dahonghua-ruigong-brick"
@@ -1985,7 +2024,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing oolong",
-          "text": "Oolong is most often brewed gongfu style, in a small gaiwan or clay pot with plenty of leaf and short steeps, and it stands many rounds. A common start is about 4 to 6 grams to 100 ml, with a first steep of roughly 5 to 15 seconds and 5 to 10 seconds more each round. Light, green-style oolong takes water a little off the boil, about 90 to 95°C; heavily oxidised, roasted and aged oolong takes water at a full boil. Many people pour a quick first rinse to wake tightly rolled leaf. In a larger pot, use less leaf and steep for a few minutes.",
+          "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
           "sourceIds": []
         },
         {
@@ -2038,6 +2077,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "people",
           "label": "The people of the mountain",
           "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "pre-qingming",
+      "slug": "pre-qingming",
+      "kind": "leaf_grade",
+      "label": "Pre-Qingming",
+      "nativeName": "明前",
+      "classOf": "any",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Pre-Qingming means",
+          "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-valued",
+          "label": "Why the trade values it",
+          "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
+          "sourceIds": []
+        },
+        {
+          "key": "where-used",
+          "label": "Where the word belongs",
+          "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-puer",
+          "label": "On pu’er and ripe pu’er",
+          "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
+          "sourceIds": []
+        },
+        {
+          "key": "grade-and-quality",
+          "label": "What it does and does not tell you",
+          "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
           "sourceIds": []
         }
       ]
@@ -2146,6 +2226,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "wild",
+          "label": "What wild means on a tea",
+          "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+          "sourceIds": []
+        },
+        {
           "key": "ageing",
           "label": "Keeping red tea",
           "text": "Red tea has no tradition of ageing. It is a tea to drink fresh: sealed, it keeps its quality for about a year and a half to three years, and after that it turns flatter.",
@@ -2154,7 +2240,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing red tea",
-          "text": "Red tea takes water near the boil, about 90 to 100°C; hotter water draws out its aroma and flavour more fully, but its bitterness faster too. In a pot or mug, use about a rounded spoon of leaf for each cup and steep three to five minutes, less for broken leaf and a little less, and a little cooler, for a light, delicate tea. Left too long, it turns bitter and drying, because time and heat pull more tannins from the leaf.",
+          "text": "Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with water around 90 to 95°C. Delicate bud teas like the cooler end; robust, larger leaf can go toward the boil. It needs no rinse, or only a quick one. Pour from a little height and pour out quickly: the first few steeps want only 5 to 10 seconds, then add 5 to 10 seconds each round, for eight to ten infusions. Left too long it turns bitter and drying, because time pulls more tannin from the leaf, so if a cup is harsh, pour faster before you lower the heat.",
           "sourceIds": []
         },
         {
@@ -2171,6 +2257,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "named_tea",
       "label": "San He Liu Bao",
       "nativeName": "三鹤六堡茶",
+      "classOf": "liu-bao",
       "sourceIds": [
         "china-coop-san-he-baskets",
         "cns-wuzhou-aging-warehouse",
@@ -2217,6 +2304,35 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "cns-wuzhou-aging-warehouse"
           ]
+        }
+      ]
+    },
+    {
+      "id": "shai-hong",
+      "slug": "shai-hong",
+      "kind": "tea_type",
+      "label": "Shai Hong (sun-dried red)",
+      "nativeName": "晒红",
+      "parentId": "red",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Shai Hong is",
+          "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
+          "sourceIds": []
+        },
+        {
+          "key": "making",
+          "label": "How Shai Hong is made",
+          "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
+          "sourceIds": []
+        },
+        {
+          "key": "ageing",
+          "label": "Keeping Shai Hong",
+          "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
+          "sourceIds": []
         }
       ]
     },
@@ -2301,13 +2417,13 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing raw pu’er",
-          "text": "Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more.",
+          "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
           "sourceIds": []
         },
         {
           "key": "brewing-pressed",
           "label": "Breaking a pressed cake",
-          "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly.",
+          "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
           "sourceIds": []
         },
         {
@@ -2388,13 +2504,13 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing ripe pu’er",
-          "text": "Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups.",
+          "text": "Ripe pu’er takes water at a full boil: the fermented, tightly packed leaf needs the heat to open, and it is far more forgiving than raw. Use about 6 to 7 grams to 100 ml, in a small clay pot if you have one, because clay holds the heat. Rinse once or twice for 5 to 10 seconds, until the wet leaf smells clean; the rinse wakes the leaf and carries off dust and any pile smell. Keep the first steeps quick, 5 to 10 seconds, or the cup turns thick and murky, then about 20 seconds in the middle and up to a minute at the end. Drain the pot fully each time. A good ripe tea gives ten infusions or more, and an aged one wants the full boil kept up all session, since steady heat brings out its aged aroma.",
           "sourceIds": []
         },
         {
           "key": "brewing-pressed",
           "label": "Breaking a pressed tea",
-          "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup.",
+          "text": "Break a cake, brick or tuo with a pick along its layers, in flakes and small chunks rather than crumbs; dust and broken leaf make the cup muddy and harsh.",
           "sourceIds": []
         },
         {
@@ -2465,7 +2581,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Sichuan border tea",
-          "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water and plenty of leaf. The leaf is coarse and gives up its flavour slowly, so people brew it two ways. Some steep it in short gongfu pours, a little longer each time. Others use long steeps while the pot is still hot, or simmer the leaf for several minutes in a pot, which is the traditional way on the plateau.",
+          "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water, plenty of leaf, about 5 to 7 grams to 100 ml, and a clay pot that holds the heat, because the coarse leaf gives up its flavour slowly. Steep in short pours, starting around 15 to 30 seconds and a little longer each time; late steeps can run well over a minute. It gives many infusions; if a cup runs heavy, pour sooner or use less leaf.",
           "sourceIds": []
         },
         {
@@ -2478,6 +2594,41 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "notice-aged",
           "label": "What people often notice in Sichuan border tea kept for years",
           "text": "A redder, browner liquor, a rounder body and a medicinal edge, often with wood and a dark sweetness.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "suan-gan-cha",
+      "slug": "suan-gan-cha",
+      "kind": "leaf_grade",
+      "label": "Suan Gan Cha",
+      "nativeName": "酸柑茶",
+      "classOf": "own",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Suan Gan Cha is",
+          "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own. It is not a pu’er: the leaf inside is Taiwanese tea, today most often oolong or red tea, and in the old farmhouse way it was the broken leaf left over from making the year’s tea. It is often compared with pu’er only because it is pressed hard and keeps for many years.",
+          "sourceIds": []
+        },
+        {
+          "key": "how-made",
+          "label": "How it is made",
+          "text": "It starts with the tiger head citrus, a big, thick-skinned fruit far too sour to eat. The top is cut open and the flesh scooped out, then mixed back with tea leaf and herbs, most often perilla and liquorice, and packed into the empty skin. The fruit is then steamed, pressed, roasted and dried in the sun over and over, for about half a year, until it is as hard as a stone. It is made in the Hakka hill country of Hsinchu and Miaoli, and sellers call it Taiwan’s own pressed tea.",
+          "sourceIds": []
+        },
+        {
+          "key": "what-it-tells",
+          "label": "What the name does and does not tell you",
+          "text": "Sour citrus tea tells you the tea was cured inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+          "sourceIds": []
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together.",
           "sourceIds": []
         }
       ]
@@ -2582,7 +2733,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Taiwan oolong",
-          "text": "Ball-rolled Taiwan oolong takes hot water, about 90 to 100°C, a fairly generous amount of leaf and short steeps; the balls open slowly and give many infusions. Roasted Dong Ding takes water from about 95°C to a full boil. Aged oolong takes very hot water, in a pot that holds its heat, clay above all. Oriental Beauty is the exception and takes cooler water, about 80 to 95°C.",
+          "text": "Use about 6 grams to 100 ml in a gaiwan or small pot. High mountain oolong and roasted Dong Ding both take water at or near a full boil, 95 to 100°C, because the tight balls need the heat to open. Rinse by filling and pouring off at once. Give the first steep a little longer, about 25 to 45 seconds, so the balls can open, then add 5 to 15 seconds each round, for six to ten infusions. Oriental Beauty is the exception and takes cooler water, around 90°C. Aged oolong takes very hot water, in a pot that holds its heat, clay above all.",
           "sourceIds": []
         },
         {
@@ -2635,12 +2786,54 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "tender-bud",
+      "slug": "tender-bud",
+      "kind": "leaf_grade",
+      "label": "Tender bud",
+      "nativeName": "嫩芽",
+      "classOf": "any",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What tender bud means",
+          "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-bud-is-valued",
+          "label": "Why the trade values bud",
+          "text": "Young shoots hold more of the free amino acids that taste soft and sweet, and less of the harsh astringency that older leaf carries, so bud-heavy tea tends to drink sweeter and smoother. It also carries a fine coat of white or golden down, which shows in the dry leaf. The down is for looks and for the name; it is not what makes the cup sweet. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-pu-er",
+          "label": "What it means on pu'er",
+          "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
+          "sourceIds": []
+        },
+        {
+          "key": "what-it-tells-you",
+          "label": "What the word does and does not tell you",
+          "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
+          "sourceIds": []
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "three-cranes",
       "slug": "three-cranes",
       "kind": "leaf_grade",
       "label": "Three Cranes",
       "nativeName": "三鹤",
       "parentId": "liu-bao",
+      "classOf": "liu-bao",
       "sourceIds": [],
       "sections": [
         {
@@ -2717,7 +2910,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Tieguanyin",
-          "text": "Tieguanyin is usually brewed gongfu style with water at or near the boil, about 95 to 100°C; the light green style is often taken a little cooler, about 85 to 95°C. Use about 4 to 8 grams of leaf in a 100 to 150 ml gaiwan or pot, about a third full. A quick rinse, poured off at once, is common. Steeps start short, about 10 to 30 seconds, and grow a few seconds longer each round, and a good Tieguanyin gives about six to eight. In a larger pot, use about 2.5 to 5 grams for 240 to 350 ml and steep two to three minutes.",
+          "text": "Use about 7 grams in a 110 to 120 ml gaiwan. Tieguanyin takes water at or near the boil, 95 to 100°C, because the tight balls need the heat to open. Rinse quickly and pour it off to wake the leaf. Start with 10 to 20 seconds and add 5 to 10 seconds each round. A good Tieguanyin still has aroma in its seventh. Drain the gaiwan completely each time, or the leaf keeps stewing and the next cup turns bitter. An aged Tieguanyin takes a full boil, in a clay pot that holds the heat.",
           "sourceIds": []
         },
         {
@@ -2787,7 +2980,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing white tea",
-          "text": "The more delicate the leaf, the cooler the water. Silver Needle and young White Peony take water well below the boil, roughly 75 to 95°C; Shou Mei and aged white tea take water near or at the boil. In a gaiwan or small pot, about 3 to 7 grams to 100 to 150 ml, with short steeps that lengthen each round. White tea is light and bulky, so weigh it rather than measure by the spoon.",
+          "text": "The more delicate the leaf, the cooler the water. Weigh about 5 grams for 100 ml, roughly a third of a gaiwan, because white tea is light and bulky and a spoon will mislead you. Silver Needle takes water around 85 to 90°C and a first steep of 20 to 30 seconds, since the downy buds give up their flavour slowly. White Peony takes water a little hotter, up to about 95°C, and Shou Mei water at or just off the boil. Add 5 to 10 seconds each round, for five to eight infusions. Aged white tea and cakes take boiling water and a quick rinse, which wakes the leaf; keep the first pours short and lengthen them as the pressed leaf opens.",
           "sourceIds": []
         },
         {
@@ -2939,6 +3132,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Y562",
       "nativeName": "中茶吉幸Y562",
       "parentId": "shou",
+      "classOf": "shou",
       "sourceIds": [
         "china-tea-catalogue-y562",
         "puer-magazine-export-cartons",
@@ -3022,6 +3216,53 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "ya-bao",
+      "slug": "ya-bao",
+      "kind": "leaf_grade",
+      "label": "Ya Bao",
+      "nativeName": "芽苞",
+      "classOf": "own",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Ya Bao is",
+          "text": "Ya bao means bud pod: the fat, tightly closed winter bud of a wild tree in Yunnan, picked before it opens. It is a tea of its own. Sellers often file it under white tea or pu’er because of how simply it is dried, but it is a different part of the plant, and sometimes a different plant altogether.",
+          "sourceIds": []
+        },
+        {
+          "key": "how-made-and-sold",
+          "label": "Where it comes from and how it is made",
+          "text": "The buds come from wild trees that grow scattered through the forests of south-west Yunnan, not from rows in a garden. They form in late winter, and they are picked in the first weeks of the year, usually January or February, once a year only. After picking they are simply dried in the sun, with nothing else done to them. Ya bao is sold as loose buds and pressed into cakes.",
+          "sourceIds": []
+        },
+        {
+          "key": "which-plant",
+          "label": "Which plant it comes from",
+          "text": "A ya bao bud is not the slender bud of the ordinary tea plant. It is a sheaf of buds nested inside each other, like a bamboo shoot or a hop cone, that would have grown into a shoot of four or five leaves. Which plant it comes from varies, and sellers do not agree. Some name Camellia crassicolumna, a wild relative of the tea plant; others name Camellia taliensis, the wild Dali tea; others a wild variety of the Yunnan large-leaf tea plant. So a ya bao may not be Camellia sinensis at all.",
+          "sourceIds": []
+        },
+        {
+          "key": "caffeine",
+          "label": "Caffeine",
+          "text": "How much caffeine a ya bao has depends on its plant. Buds of Camellia crassicolumna are reported to have none, and some sellers describe their ya bao as having extremely little. Camellia taliensis does contain caffeine. A seller's word for the plant is the best guide you will get.",
+          "sourceIds": []
+        },
+        {
+          "key": "what-it-tells",
+          "label": "What the name does and does not tell you",
+          "text": "Ya bao tells you the tea is winter buds from wild Yunnan trees, sun dried. It does not tell you which plant they came from, which village or mountain, how old the trees are, or how the buds were kept since.",
+          "sourceIds": []
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "A pale liquor with a sweet scent. Pine needles and resin come first for most people, then fruit such as apricot, peach or berries. The cup is gentle, seldom bitter, and the buds hold up to a great many infusions.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "yancha",
       "slug": "yancha",
       "kind": "tea_type",
@@ -3079,6 +3320,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "zhuangyuan-hong",
+          "label": "Zhuangyuan Hong",
+          "text": "Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.",
+          "sourceIds": []
+        },
+        {
           "key": "meizhan",
           "label": "Meizhan",
           "text": "Meizhan is a Fujian cultivar that came from Anxi, and it is also made as Wuyi rock tea. It is less famous than Rougui and Shui Xian and is not one of the four famous bushes of Wuyi.",
@@ -3099,7 +3346,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Wuyi rock tea",
-          "text": "Wuyi tea is usually brewed gongfu style with water at or near the boil, about 95 to 100°C, and about 5 to 8 grams of leaf in a 100 to 120 ml gaiwan, a third to a half full. A quick rinse, poured off at once, is common. Steeps start short, about 5 to 20 seconds, and grow a few seconds longer each round, and good rock tea gives seven steeps or more. In a larger pot, use about 2 to 5 grams for 250 to 350 ml and steep two to three minutes.",
+          "text": "Rock tea wants plenty of leaf and water at a full boil, 95 to 100°C; a light roast can take 90 to 95°C. Use about 5 to 8 grams to 100 ml, filling a third of the gaiwan or more; a white porcelain gaiwan shows the tea honestly, and a clay pot holds the heat. Rinse once, pouring it off within a few seconds. Keep the first three steeps under about 20 seconds, then add 10 seconds or so each round. Good rock tea gives seven infusions or more. If the leaf is broken or the cup bitter, use less leaf and pour sooner. An aged rock tea takes the same full boil, in a clay pot that holds the heat.",
           "sourceIds": []
         },
         {
@@ -3221,12 +3468,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
-          "key": "yabao",
-          "label": "Yabao",
-          "text": "Yabao is made from the buds of wild-growing or old trees in south-west Yunnan, picked in late winter or early spring before they open and sun-dried with little else done to them. It is mostly sold as white tea. Which plant the buds come from is not settled: some are said to be from a wild tea species, not the cultivated tea plant.",
-          "sourceIds": []
-        },
-        {
           "key": "history",
           "label": "How Yunnan white began",
           "text": "Yunnan white is a recent tea in the market. The name Moonlight White and the trade in Yunnan white tea have grown popular only in recent years, though local practice may be older.",
@@ -3241,13 +3482,13 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "brewing",
           "label": "Brewing Yunnan white",
-          "text": "Yunnan white is brewed gently, as a white tea is, in a gaiwan or small pot, and it gives many infusions; the leaf holds up well.",
+          "text": "Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens.",
           "sourceIds": []
         },
         {
           "key": "common-impressions",
           "label": "What people often notice",
-          "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note. Yabao is sweet and silky, often with pine or herbal notes.",
+          "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note.",
           "sourceIds": []
         }
       ]
@@ -3300,6 +3541,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Zhong Cha Pai",
       "nativeName": "中茶牌",
       "parentId": "shou",
+      "classOf": "any",
       "sourceIds": [],
       "sections": [
         {

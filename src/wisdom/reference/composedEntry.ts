@@ -2,8 +2,8 @@
  * One composed entry per tea: the plan in todo/plans/tea-wisdom-composed-entry.md.
  *
  * An entry is a few paragraphs, each built from one layer of the stack (lot,
- * maker, grade, place, age, type), closed by brewing and, where allowed, what
- * people often notice about the style. Terms the writer used are marked
+ * maker, grade, place, age, type), closed, where allowed, by what people often
+ * notice about the style. No brewing: it stays on the Wisdom type pages (Adrian, 2026-11-30). Terms the writer used are marked
  * `[shown text](page:section)`; the page turns a mark into a link only when
  * the Wisdom page behind it says more than the sentence did.
  *
@@ -37,7 +37,7 @@ function pageRoute(claim: Pick<PublicClaim, 'axis' | 'pageId' | 'sectionKey'>): 
 export type EntryLayer = 'lot' | 'named' | 'maker' | 'grade' | 'place' | 'age' | 'type';
 
 export interface ComposedParagraph {
-  layer: EntryLayer | 'brewing' | 'notice';
+  layer: EntryLayer | 'notice';
   /** Plain prose with `[term](page:section)` marks. */
   text: string;
 }
@@ -45,7 +45,6 @@ export interface ComposedParagraph {
 export interface ComposedEntry {
   productId: string;
   paragraphs: readonly ComposedParagraph[];
-  brewing?: ComposedParagraph;
   /** The style sentence. Omitted where the listing carries no sensory copy. */
   notice?: ComposedParagraph & { styleName: string };
   /** What would make the entry richer, for the builder only. Never rendered to customers. */
@@ -70,7 +69,7 @@ export function entrySegments(text: string): EntrySegment[] {
 
 /** Every claim an entry rests on, in reading order, without repeats. */
 export function entryClaimUses(entry: ComposedEntry): string[] {
-  const all = [...entry.paragraphs, ...(entry.brewing ? [entry.brewing] : []), ...(entry.notice ? [entry.notice] : [])];
+  const all = [...entry.paragraphs, ...(entry.notice ? [entry.notice] : [])];
   return [...new Set(all.flatMap(paragraph => entrySegments(paragraph.text).flatMap(s => (s.claimId ? [s.claimId] : []))))];
 }
 

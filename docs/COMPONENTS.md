@@ -32,6 +32,7 @@ cropper or a photo picker that skips the editor.
 | Need | Use | Lives in |
 |---|---|---|
 | Anyone adds a photo: crop, drag, zoom, straighten | `usePhotoEditor()`: `editPhoto(file)` / `editPhotos(files)` and render `{photoEditor}` | `src/components/shared/usePhotoEditor.tsx` |
+| Hold a line and drag it up or down to set the order | `useDragReorder(keys, onReorder)`: spread `itemProps(key)` on each line; `inSavedOrder` and `moveKey` apply and move a saved order | `src/components/shared/useDragReorder.ts` |
 | The editor itself (only reach for it when the hook can't do it, such as reframing a photo already saved) | `SquareCropModal` | `src/components/shared/SquareCropModal.tsx` |
 | Open on the face | automatic for fixed shapes; the `centreFace` option | `src/components/shared/usePhotoEditor.tsx`, finder in `src/lib/faceFrame.ts` |
 | A photo shown at its own shape (events, posts, teaware, shop photos) | `editPhoto(file, { freeShape: true })` | same hook |
@@ -39,6 +40,7 @@ cropper or a photo picker that skips the editor.
 | Crop maths, framed output size | `cropToSquareBlob`, `framedOutputSize` | `src/lib/cropImage.ts` |
 | Any stored image URL | `mediaUrl(url)` | `src/lib/mediaUrl.ts` |
 | Shrinking before upload | `compressImage` | `src/lib/imageCompressor.ts` |
+| A YouTube film or Instagram reel: thumbnail, play button, embed loads on tap | `VideoEmbed` (`videoId` or `instagramId`) | `src/components/shared/VideoEmbed.tsx` |
 
 Photos the shop's analysis reads whole (package scans, imports, receipts,
 evidence) skip the editor; the guard above lists each one with its reason.
@@ -59,11 +61,12 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | The same card over the current page | `AlcoveModal` | `src/components/shop/AlcoveModal.tsx` |
 | **The shop's own tea page with an add-on on top** (the pattern for any other page that shows a tea) | `LinkTeaPage` with `top`, `footer`, `yoursLine`; it renders `ProductPage` itself | `src/components/shop/LinkTeaPage.tsx`, used by `PublicCollectionPage` and `PayInvoiceTeas` |
 | The shop's card with a page's own footer instead of the shop's Add | `AlcoveCard` / `AlcoveModal` with `linkFooter` | `src/components/shop/AlcoveCard.tsx` |
-| A tea on a private link (collection, invoice): photo, meta line, Wisdom writing | `useLinkTeaWriting`, `LinkTeaPhoto`, `LinkTeaEntry`, `linkTeaInventoryItem`, `useOpenLinkTea` | `src/components/shop/linkTea.tsx`, `useOpenLinkTea.ts` |
+| A tea on a private link (collection, invoice): photo, meta line, Wisdom writing | `useLinkTeaWriting`, `LinkTeaPhoto`, `LinkTeaEntry`, `linkTeaInventoryItem`, `useOpenLinkTea` | `src/components/shop/linkTea.tsx` (the plain item in `linkTeaItem.ts`, so pages that need only it skip the Wisdom writing), `useOpenLinkTea.ts` |
 | A Curate or Stock record shown as the shop's card | `productToInventoryItem` then `AlcoveCard` | `src/admin/utils.ts`, `src/admin/components/TeaDetailsModal.tsx` |
 | The facts box | `TeaFactsBox` | `src/components/shop/TeaFactsBox.tsx` |
 | The type illustration when a tea has no photo | `TeaPlaceholder` | `src/components/shop/TeaPlaceholder.tsx` |
 | Teaware's card | `TeawareAlcoveCard`, `TeawareGlyph` | `src/components/shop/` |
+| Where a tea sits (its own kind, or under a type) from its name, so every surface agrees | `teaPlacement`, `namePagesFor`, `ownKindLabel` | `src/wisdom/reference/teaPlacement.ts`, `src/components/shop/productDetailFields.tsx`; read by `listingFacts` |
 | A tea's writing (types, places, producers) | the Wisdom Base, never text written on the page | `docs/TEA_WISDOM_BASE.md` |
 | A tea on a list or order | `TeaCard`, `TeaCardTitle`, `TeaCardMetric`, `TeaCardControlRow` | `src/components/tea/TeaCard.tsx` |
 | Tea identity at the top of a detail panel (`plain`: no card frame, name in the tea name face, one metadata line; `facts` a second line under the supplier) | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
@@ -86,7 +89,9 @@ there, so the shop page keeps being the one place the tea is drawn.
 | Where a tea's stock is kept: the one total split privately by the shop's own places | `StockPlacesSection` (in the stock panel); the arithmetic `shared/stockSplit.ts`; server rules and every write `worker/src/stockPlaces.ts` | `src/admin/components/inventory/StockPlacesSection.tsx` |
 | Suppliers matching what is typed in Stock's search, under the field (laptop field and phone line) | `SourceSuggestions` | `src/admin/components/inventory/stock/SourceSuggestions.tsx` |
 | Stock's phone list: groups in a two-line rail that folds away (kept on the device), supplier line, tea rows | `PhoneStockList` | `src/admin/components/inventory/phone/PhoneStockList.tsx` |
-| Choosing grams or packs and adding to the cart | `TeaQuantityPicker`, `TeaWeighControl` | `src/components/shop/` |
+| Choosing grams or packs and adding to the cart; a seller choosing an invoice line's amount (`onChooseGrams` on the picker adds a 5 g sample, half a piece, two pieces and all that is left; `onStep` on the control) | `TeaQuantityPicker`, `TeaWeighControl` | `src/components/shop/` |
+| An invoice line drawn as the shop's own row, and the one add field that finds a tea by code (V1T2), vendor (V1) or name | `InvoiceLineRow`, `InvoiceAddField` | `src/admin/components/` |
+| What an amount of a tea costs at any rate, exactly as the cart prices it | `teaAmountTotalUsd` | `src/lib/shopPurchase.ts` |
 | The cart's contents and actions | the cart in the store | `src/lib/store.ts` |
 | An invoice's pay link to hand to someone (short, `teajia.com/i/<number>-<12 of the token>`) | `short_url` on the invoice's `payment`; built by `invoiceShortPath()` | `shared/invoiceShortLink.ts` |
 | The cart panel (shop, owner order, buying basket, in process) | `CartPanel` with `mode` | `src/components/shared/CartPanel.tsx` (`PublicCart`, `AdminCart`, `BuyingBasket`, `InProcess` sit behind it) |
@@ -95,9 +100,16 @@ there, so the shop page keeps being the one place the tea is drawn.
 | Send saved teas as a collection | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
 | Collection cart prices (server) | `collectionCart.ts` | `worker/src/collectionCart.ts` |
 | What happened to a sent invoice or collection link (opened, teas looked at, saved, tasted, ordered, paid) | `SendRecordPanel` (Manage; `plain` inside a sheet), `sendsApi`; record a moment with `recordLinkSignal` | `src/admin/components/SendRecordPanel.tsx`, `src/lib/sendsApi.ts`, `worker/src/sendRecords.ts` |
-| Everything sent (`/admin/sent`): the index and the sheet beside it | `SentView`; one index row `SentIndexRow` (the whole look of a row); one send written out with its actions and the `nextMove` slot `SendSheet`; the states in words `sendStates`; its small type `sendType` | `src/admin/views/SentView.tsx`, `src/admin/components/SentIndexRow.tsx`, `SendSheet.tsx`, `sendStates.ts`, `sendType.tsx` |
-| The shop's small framed tile on a row: a year, a kind or a word, over Save or over a `caption` on a tile that does not save | `TeaSaveTile` | `src/components/shop/TeaSaveTile.tsx` |
-| A seller's waiting invoices in Your Table: the sum owed, a report confirmed on its row, an invoice opened in place | `InvoicesSection` (it composes `OrderPayLink`, `SendRecordPanel` and `OrderPaymentsPanel`; never a second payments form) | `src/components/AccountPanel/InvoicesSection.tsx`, `InvoiceInPlace.tsx`, `invoicesWaiting.ts` |
+| A framed index in Manage, as Everything sent and Sales set their lists: one row (the shop's tile, a name in the display face, a figure, a line of what happened, a state) and what goes round it | `IndexRow` (the whole look of a row; `onToggle` opens it, `nameLink` is a way through to the name's own page, `press` and `aside` hold words to press beside it), `Figure`, `Settled`, `IndexFrame`, `GroupHead`, `SubHead` (with `onFold` a settled group put away until pressed), `Book` with `SheetUnder` (the sheet beside the index on a wide screen, under its row on a phone), `useIsWide`; one sheet that keeps what is typed while it moves between the two places `useSheetHost` with `SheetSlot` | `src/admin/components/IndexRow.tsx` |
+| The groups of a long index as words to jump by, each with its count | `JumpLine` | `src/admin/components/IndexRow.tsx` |
+| One thing written out the way an invoice reads, beside the index or under its row | `Sheet` (the `next` band holds the move on something that waits; `titleLink` leads to the person's page), `SheetSection`, `SheetLine`, `SheetFoot`; an action as a word `ActionWord`, the one boxed control `BoxAction` | `src/admin/components/Sheet.tsx` |
+| Something did not go through: the sentence, then "Try again". The one failure line in Sales | `Trouble` | `src/admin/components/Sheet.tsx` |
+| The theme's name where there may be no provider (a part rendered alone in a test) | `useThemeName` | `src/context/ThemeContext.tsx` |
+| Sales (`/admin/activity`): Waiting, Orders, Wholesale and the Ledger, all in the framed index and the sheet | `ActivityView`; `PendingView` (what waits, with the RSVP sheet), `TeaCreditSection`, `OrdersView` (the index and the invoice sheet), `WholesaleOrdersList`, `RecordsView` (Archive, Log, Stock Ledger); approve, waitlist or deny one RSVP `useRsvpDecision` | `src/admin/components/ActivityView.tsx`, `PendingView.tsx`, `TeaCreditSection.tsx`, `OrdersView.tsx`, `SoldItemsView.tsx`, `ApprovalCard.tsx`, `src/admin/views/WholesaleOrdersList.tsx` |
+| Everything sent (`/admin/sent`): the index and the sheet beside it | `SentView`; one index row `SentIndexRow` (a caller of `IndexRow`); one send written out with its actions and the `nextMove` slot `SendSheet` (a caller of `Sheet`), filled by `SendNextMove` (confirm, remind, paid); the states in words `sendStates`; its small type `sendType` | `src/admin/views/SentView.tsx`, `src/admin/components/SentIndexRow.tsx`, `SendSheet.tsx`, `sendStates.ts`, `sendType.tsx` |
+| The shop's small framed tile on a row: a year, a kind or a word, over Save (or another word, `actionLabel`, such as an invoice's Remove) or over a `caption` on a tile that does not save | `TeaSaveTile` | `src/components/shop/TeaSaveTile.tsx` |
+| Today (`/admin/dashboard`): what waits on the owner, longest first, each row carrying its one move (confirm a report, take stock, mark sent, make order, accept, set price, refund, count) with one question under the row before a move that cannot be undone; a tapped row opens under itself (an order through `InvoiceInPlace`, whose Edit invoice opens `EditOrderModal` over Today via `onEdit`; a request with its teas, words, WhatsApp reply and Close); the numbers, people and stock value fold at the foot | `DashboardView`; the list `TodayList`; its words and questions `todayWords` (reads the facts `GET /api/attention` sends with each item) | `src/admin/components/DashboardView.tsx`, `src/admin/components/today/TodayList.tsx`, `todayWords.ts` |
+| A seller's waiting invoices in Your Table: the sum owed, a report confirmed on its row, an invoice opened in place | `InvoicesSection` (it composes `OrderPayLink`, `SendRecordPanel` and `OrderPaymentsPanel`; never a second payments form); one invoice row as they read it `waitingInvoiceOf` | `src/components/AccountPanel/InvoicesSection.tsx`, `InvoiceInPlace.tsx`, `invoicesWaiting.ts` |
 | Fixing an invoice: name, date, notes, lines, prices, discount, shipping (any account that sells; opens from Sales as `?edit=<id>`) | `EditOrderModal` | `src/admin/components/EditOrderModal.tsx`; server `PUT /api/invoices/:id/details` and `/items`, edit words in `worker/src/invoiceEdit.ts` |
 
 There is one cart. A collection's or invoice's Add goes into it.
@@ -135,11 +147,12 @@ Never write `/signin?returnTo=...` by hand.
 |---|---|---|
 | The words on the rail and the bottom bar | `navSections` (ask Adrian before changing) | `src/components/navSections.ts` |
 | Manage rooms | `manageNav` | `src/components/manageNav.ts` |
+| Moving between a shop's Stock and your own Tea Chest (the Stock header's Stock · Tea chest toggle; Open Stock and Open Sales on the Tea Chest page) | `TeaChestStockSwitch`, `TeaChestStockLinks`, `useTeaChestStockAccount` | `src/components/AccountPanel/TeaChestStockLinks.tsx` |
 | A tab, screen or open panel in the address | `useStepParam` | `src/hooks/useStepParam.ts` |
 | Back in admin | `useAdminBack(fallback)`, `AdminHistoryBar` | `src/admin/hooks/useAdminBack.ts`, `src/admin/components/AdminHistoryBar.tsx` |
 | Page header | `PageHeader`, `PageHeaderActions`, `PageHeaderTabs` | `src/components/shared/` |
 | Tabs | `TabList`, `TabPanel` | `src/components/shared/Tabs.tsx` |
-| A row of choices in spaced capitals with a gold hairline under the chosen one (the shop's views, the kinds on Everything sent) | `CapsTabs` | `src/components/shared/CapsTabs.tsx` |
+| A row of choices in spaced capitals with a gold hairline under the chosen one (the shop's views, the kinds on Everything sent, the tabs of Sales); `count` sets a figure after a word | `CapsTabs` | `src/components/shared/CapsTabs.tsx` |
 
 ## Building blocks
 
@@ -158,11 +171,14 @@ Never write `/signin?returnTo=...` by hand.
 | Nothing here yet | `EmptyState` | `src/components/shared/EmptyState.tsx` |
 | Something didn't load | `LoadFailed` | `src/components/shared/LoadFailed.tsx` |
 | Loading | `EmblemLoader` (every page-level wait: one emblem at the centre of the screen on one breath, so waits in a row read as one), `LoadingSpinner`, `SkeletonLoader`, `SectionSkeleton` | `src/components/shared/` |
+| A page's code loaded on demand, fetched ahead of the tap | `lazyPreload` (a lazy page with `.preload()`), `preloadWhenIdle` (fetch only what is always in view, while idle) | `src/lib/lazyWithRetry.ts` |
+| A page's code loaded the moment someone reaches for its link (touch, press, focus, 65 ms hover) | `registerRoutePreloads`, `installIntentPreload`, `preloadRoute`; a button that navigates carries `data-preload="/path"` | `src/lib/routePreload.ts` |
 | A short message | `useToast`, `ToastContainer` | `src/hooks/useToast.ts`, `src/components/shared/Toast.tsx` |
 | A tooltip | `Tooltip` | `src/components/shared/Tooltip.tsx` |
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |
 | Every other icon | `Icons` or `lucide-react` | `src/components/Icons.tsx` |
 | Search across the site (the desktop rail, Cmd+K, and Home's find row `HomeFind`, which opens App's one instance with `?find=1` through `useFindStep`) | `GlobalSearch` | `src/components/shared/GlobalSearch.tsx` |
+| The account glyph on the rail and the phone bar (the person's head and shoulders) | `AccountMark` | `src/components/AccountMark.tsx` |
 | Notes with voice | `NoteThread`, `useVoiceRecorder` | `src/components/shared/NoteThread.tsx`, `src/hooks/useVoiceRecorder.ts` |
 | Rendered Markdown | `MarkdownView` | `src/components/shared/MarkdownView.tsx` |
 | Supplier facts in a sheet | `SupplierSheet` | `src/components/shared/SupplierSheet.tsx` |

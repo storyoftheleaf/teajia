@@ -11,7 +11,7 @@ import type { Product } from '../../../types';
 // Loaded lazily by the tea page so the Wisdom pages never weigh on the panel.
 
 const KIND: Record<WisdomNeed['kind'], string> = {
-  style: 'Style', place: 'Place', grade: 'Grade or mark', process: 'Process', producer: 'Producer', named: 'Named tea',
+  style: 'Style', place: 'Place', grade: 'Grade or mark', process: 'Process', producer: 'Producer', named: 'Named tea', name: 'Word in the name',
 };
 const STATE: Record<WisdomNeed['state'], string> = {
   written: 'Written', drafted: 'Drafted, not approved', record: 'Record only', missing: 'Not written',

@@ -29,10 +29,6 @@
         "text": "Xiniu Tang (犀牛塘) means “Rhinoceros Pond.” This tea is a ripe pu’er pressed into a cake."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup. Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "ripe pu’er",
@@ -45,16 +41,7 @@
       "Photos"
     ]
   },
-  "claimUses": [
-    {
-      "claimId": "shou:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:brewing",
-      "rev": 1
-    }
-  ],
+  "claimUses": [],
   "problems": [],
   "unsupported": [],
   "approvedAt": "2026-11-24T06:28:55.989Z"

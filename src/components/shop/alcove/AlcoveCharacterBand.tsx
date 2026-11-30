@@ -57,7 +57,6 @@ const POTENTIAL_LABELS: Record<string, string> = {
   feeling: 'Feeling',
   flavor: 'Taste',
   'liquor-color': 'Liquor',
-  brewing: 'Brewing',
 };
 
 function wisdomEntryPath({ entryKind, entryId }: ProductResearchResolution): string {
@@ -299,7 +298,8 @@ export const AlcoveCharacterBand: React.FC<AlcoveCharacterBandProps> = ({
           <div className="mt-2 flex flex-wrap justify-center gap-x-6 gap-y-3">
             {TASTING_CATEGORY_ORDER.map(category => {
               const terms = potentialResearch.profile.tasting[category];
-              if (!terms?.length) return null;
+              // No brewing on a tea page (Adrian, 2026-11-30).
+              if (!terms?.length || !POTENTIAL_LABELS[category]) return null;
               return (
                 <div key={category} className="max-w-full">
                   <p className="font-sans text-ui-9 uppercase tracking-[0.15em] text-tea-text-dim">

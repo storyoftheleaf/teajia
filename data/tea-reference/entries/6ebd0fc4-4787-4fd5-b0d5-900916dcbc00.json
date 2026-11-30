@@ -27,10 +27,6 @@
         "text": "At fifty-six years it sits far past the ten that the trade counts as [aged](liu-bao:age-aged), and how it was stored matters as much as how long. Liu Bao this old is [mostly stock](liu-bao:old-stock) that sat in Malaysia or Hong Kong after the mining trade ended. Because such tea is hard to date, the trade reads its age from the basket, the labels and the papers packed with it."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Liu Bao",
@@ -60,10 +56,6 @@
     },
     {
       "claimId": "liu-bao:old-stock",
-      "rev": 1
-    },
-    {
-      "claimId": "liu-bao:brewing",
       "rev": 1
     },
     {

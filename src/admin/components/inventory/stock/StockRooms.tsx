@@ -29,8 +29,15 @@ export interface RoomActions {
 type Flag = 'low' | 'uncounted';
 const FLAG_TEST: Record<Flag, (product: Product) => boolean> = { low: isLow, uncounted: isUnchecked };
 
-/** The narrowest laptop that still fits three rooms side by side. */
-export const ROOMS_MIN_WIDTH = 1280;
+/** From iPad width up, the supplier list stands beside the table (Adrian, 2026-11-29). */
+export const ROOMS_MIN_WIDTH = 768;
+/** An iPad-wide window keeps the supplier list beside the table, so the table
+ *  lets go of what the list already says (Source, when grouped by supplier) or can wait (Leaf, then Origin). */
+export function colsBesideRail<T extends { key: string }>(cols: readonly T[], width: number, bySupplier: boolean): T[] {
+  if (width >= 1280) return [...cols];
+  const drop = new Set([...(bySupplier ? ['vendor'] : []), 'form', ...(width < 1024 ? ['originRegion'] : [])]);
+  return cols.filter(col => !drop.has(col.key));
+}
 /** The open tea's room listens for this to show one of its tabs. */
 export const ROOM_TAB_EVENT = 'stock-room-tab';
 
@@ -51,7 +58,7 @@ function RailEntry({ label, count, on, low, uncounted, flag, onClick, onFlag, on
     {(low || uncounted) ? <span className="col-span-2 truncate text-ui-11 leading-snug text-tea-text-sec">
       {low ? warn('low', String(low), 'text-tea-error', `${low} low`) : null}
       {low && uncounted ? ' · ' : null}
-      {uncounted ? warn('uncounted', `${uncounted} never counted`, '') : null}
+      {uncounted ? warn('uncounted', `${uncounted} uncounted`, '') : null}
     </span> : null}
   </Button>;
 }

@@ -27,10 +27,6 @@
         "text": "Like every green tea, the leaf was [fixed](green:making) by heat soon after picking. The heat stops the leaf's own enzymes before they can turn it brown. The leaf was then rolled to give it shape and dried until little water was left, so it would keep."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Green tea takes water well below the boil, about 80°C, a little cooler for the youngest leaf and a little warmer for older, larger leaf. Boiling water draws out bitterness and dries the cup. A common start is about 2 grams of leaf to 100 ml, in a glass or a small gaiwan, with short steeps of half a minute to two minutes, and the same leaf can be brewed a few times."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "green tea",
@@ -53,10 +49,6 @@
     },
     {
       "claimId": "green:making",
-      "rev": 1
-    },
-    {
-      "claimId": "green:brewing",
       "rev": 1
     },
     {

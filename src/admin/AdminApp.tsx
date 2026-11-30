@@ -1,4 +1,6 @@
-import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useCallback, Suspense } from 'react';
+import { lazyPreload, preloadWhenIdle } from '../lib/lazyWithRetry';
+import { registerRoutePreloads } from '../lib/routePreload';
 import { tableCardOpen } from '../lib/tableCard';
 import { Routes, Route, Navigate, useNavigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
@@ -36,72 +38,66 @@ import { useAppStore } from './store';
 import { selectHasBundle, selectIsOwnerTier } from '../lib/store';
 
 // Import Components
-import { TeaTable } from './components/TeaTable';
-import { TeawareCatalog } from './components/TeawareCatalog';
 // Code-split (Wave 1): the three heaviest admin surfaces load on demand so the
 // admin shell isn't gated on a single ~1.8 MB download. Their route elements
 // are wrapped in Suspense via AdminPage below. Dashboard going lazy also
 // evicts recharts from the shell chunk. Further splitting depends on measured bundle cost.
-const InventoryView = lazy(() => import('./components/InventoryView').then((m) => ({ default: m.InventoryView })));
+const InventoryView = lazyPreload(() => import('./components/InventoryView').then((m) => ({ default: m.InventoryView })));
 import { CartPanel } from '../components/shared/CartPanel';
 import { ToastProvider, useToast } from './components/Toast';
 import { CommandPalette } from './components/CommandPalette';
 import { ErrorBoundary } from './components/ErrorBoundary';
-const DashboardView = lazy(() => import('./components/DashboardView').then((m) => ({ default: m.DashboardView })));
+const DashboardView = lazyPreload(() => import('./components/DashboardView').then((m) => ({ default: m.DashboardView })));
 import { NoMembershipGate } from './components/NoMembershipGate';
 import { shouldShowNoMembershipGate } from './membershipGate';
-import { AccountSettingsView } from './views/AccountSettingsView';
-import { PlatformAdminView } from './views/PlatformAdminView';
-import { AccessView } from './views/AccessView';
-import { PlatformAccessView } from './views/PlatformAccessView';
-import { CurrencyRatesView } from './views/CurrencyRatesView';
-import { MCPTokensView } from './views/MCPTokensView';
-import { OAuthConsentView } from './views/OAuthConsentView';
-import { WisdomView } from './views/WisdomView';
-import CustomerNotesView from './views/CustomerNotesView';
+const AccountSettingsView = lazyPreload(() => import('./views/AccountSettingsView').then((m) => ({ default: m.AccountSettingsView })));
+const PlatformAdminView = lazyPreload(() => import('./views/PlatformAdminView').then((m) => ({ default: m.PlatformAdminView })));
+const AccessView = lazyPreload(() => import('./views/AccessView').then((m) => ({ default: m.AccessView })));
+const PlatformAccessView = lazyPreload(() => import('./views/PlatformAccessView').then((m) => ({ default: m.PlatformAccessView })));
+const CurrencyRatesView = lazyPreload(() => import('./views/CurrencyRatesView').then((m) => ({ default: m.CurrencyRatesView })));
+const MCPTokensView = lazyPreload(() => import('./views/MCPTokensView').then((m) => ({ default: m.MCPTokensView })));
+const OAuthConsentView = lazyPreload(() => import('./views/OAuthConsentView').then((m) => ({ default: m.OAuthConsentView })));
+const WisdomView = lazyPreload(() => import('./views/WisdomView').then((m) => ({ default: m.WisdomView })));
+const CustomerNotesView = lazyPreload(() => import('./views/CustomerNotesView'));
 import { TEA_REFERENCE_PREVIEW_ENABLED } from '../wisdom/reference/previewMode';
-import { EventsManager } from './components/EventsManager';
-import { EventDetail } from './components/EventDetail';
-import { TastingEventsList } from './components/tasting/TastingEventsList';
-import { TastingEventForm } from './components/tasting/TastingEventForm';
-import { TastingControlRoom } from './components/tasting/TastingControlRoom';
-import { VenueManager } from './components/VenueManager';
-import { PeopleView } from './components/PeopleView';
-import { CustomerProfilePage } from './components/CustomerProfilePage';
-import { ActivityView } from './components/ActivityView';
+const EventsManager = lazyPreload(() => import('./components/EventsManager').then((m) => ({ default: m.EventsManager })));
+const EventDetail = lazyPreload(() => import('./components/EventDetail').then((m) => ({ default: m.EventDetail })));
+const TastingEventsList = lazyPreload(() => import('./components/tasting/TastingEventsList').then((m) => ({ default: m.TastingEventsList })));
+const TastingEventForm = lazyPreload(() => import('./components/tasting/TastingEventForm').then((m) => ({ default: m.TastingEventForm })));
+const TastingControlRoom = lazyPreload(() => import('./components/tasting/TastingControlRoom').then((m) => ({ default: m.TastingControlRoom })));
+const VenueManager = lazyPreload(() => import('./components/VenueManager').then((m) => ({ default: m.VenueManager })));
+const PeopleView = lazyPreload(() => import('./components/PeopleView').then((m) => ({ default: m.PeopleView })));
+const CustomerProfilePage = lazyPreload(() => import('./components/CustomerProfilePage').then((m) => ({ default: m.CustomerProfilePage })));
+const ActivityView = lazyPreload(() => import('./components/ActivityView').then((m) => ({ default: m.ActivityView })));
 // DraftsView (capture route) statically imports InventoryView, so it must also
 // be lazy, otherwise InventoryView is pulled back into the shell chunk through
 // it. Both then share a single on-demand InventoryView chunk.
-const CatalogTeaReading = lazy(() => import('./views/CatalogTeaReading'));
-const StockGalleryProposal = lazy(() => import('./views/StockGalleryProposal'));
-const PourView = lazy(() => import('./views/PourView'));
-const SessionCardPage = lazy(() => import('../pages/SessionCardPage'));
-const OwnerYixing = lazy(() => import('./views/yixing/OwnerYixing'));
-const DraftsView = lazy(() => import('./components/DraftsView').then((m) => ({ default: m.DraftsView })));
-import { IntakeWorkspace } from './views/IntakeWorkspace';
-import { CatalogView } from './views/CatalogView';
-import { PurchaseOrdersPage } from './views/PurchaseOrdersPage';
-import PeopleAuditView from './components/PeopleAuditView';
-const TeaCompass = lazy(() => import('../components/TeaCompass'));
+const CatalogTeaReading = lazyPreload(() => import('./views/CatalogTeaReading'));
+const StockGalleryProposal = lazyPreload(() => import('./views/StockGalleryProposal'));
+const PourView = lazyPreload(() => import('./views/PourView'));
+const SessionCardPage = lazyPreload(() => import('../pages/SessionCardPage'));
+const OwnerYixing = lazyPreload(() => import('./views/yixing/OwnerYixing'));
+const DraftsView = lazyPreload(() => import('./components/DraftsView').then((m) => ({ default: m.DraftsView })));
+const IntakeWorkspace = lazyPreload(() => import('./views/IntakeWorkspace').then((m) => ({ default: m.IntakeWorkspace })));
+const CatalogView = lazyPreload(() => import('./views/CatalogView').then((m) => ({ default: m.CatalogView })));
+const PurchaseOrdersPage = lazyPreload(() => import('./views/PurchaseOrdersPage').then((m) => ({ default: m.PurchaseOrdersPage })));
+const PeopleAuditView = lazyPreload(() => import('./components/PeopleAuditView'));
+const TeaCompass = lazyPreload(() => import('../components/TeaCompass'));
 import type { CompassMode } from '../components/TeaCompass';
-import { VendorProfileView } from './views/VendorProfileView';
-import { ProductStoryView } from './views/ProductStoryView';
-import { PlatformAuditLogPage } from './views/PlatformAuditLogPage';
-import { MovementStockView } from './views/MovementStockView';
-import { MagazineView } from './views/MagazineView';
-import { ContributorsView } from './views/ContributorsView';
-import { CollectionsView } from './views/CollectionsView';
-import { CollectionEditView } from './views/CollectionEditView';
-import SentView from './views/SentView';
-import { InboundCollectionView } from './views/InboundCollectionView';
-import { CatalogBrowse } from './views/CatalogBrowse';
-import { NetworkLanding } from './views/NetworkLanding';
-import { PartnerListingEdit } from './views/PartnerListingEdit';
-import { SuggestionsInbox } from './views/SuggestionsInbox';
-import { WholesaleOrdersList } from './views/WholesaleOrdersList';
-import { WholesaleOrderDraft } from './views/WholesaleOrderDraft';
-import { WholesaleOrderTimeline } from './views/WholesaleOrderTimeline';
-import { AdoptionQueue } from './views/AdoptionQueue';
+const VendorProfileView = lazyPreload(() => import('./views/VendorProfileView').then((m) => ({ default: m.VendorProfileView })));
+const ProductStoryView = lazyPreload(() => import('./views/ProductStoryView').then((m) => ({ default: m.ProductStoryView })));
+const PlatformAuditLogPage = lazyPreload(() => import('./views/PlatformAuditLogPage').then((m) => ({ default: m.PlatformAuditLogPage })));
+const MovementStockView = lazyPreload(() => import('./views/MovementStockView').then((m) => ({ default: m.MovementStockView })));
+const MagazineView = lazyPreload(() => import('./views/MagazineView').then((m) => ({ default: m.MagazineView })));
+const ContributorsView = lazyPreload(() => import('./views/ContributorsView').then((m) => ({ default: m.ContributorsView })));
+const CollectionsView = lazyPreload(() => import('./views/CollectionsView').then((m) => ({ default: m.CollectionsView })));
+const CollectionEditView = lazyPreload(() => import('./views/CollectionEditView').then((m) => ({ default: m.CollectionEditView })));
+const SentView = lazyPreload(() => import('./views/SentView'));
+const InboundCollectionView = lazyPreload(() => import('./views/InboundCollectionView').then((m) => ({ default: m.InboundCollectionView })));
+const NetworkLanding = lazyPreload(() => import('./views/NetworkLanding').then((m) => ({ default: m.NetworkLanding })));
+const PartnerListingEdit = lazyPreload(() => import('./views/PartnerListingEdit').then((m) => ({ default: m.PartnerListingEdit })));
+const WholesaleOrderDraft = lazyPreload(() => import('./views/WholesaleOrderDraft').then((m) => ({ default: m.WholesaleOrderDraft })));
+const WholesaleOrderTimeline = lazyPreload(() => import('./views/WholesaleOrderTimeline').then((m) => ({ default: m.WholesaleOrderTimeline })));
 
 // Import Modals
 import { CsvImportModal } from './components/CsvImportModal';
@@ -163,6 +159,22 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     />
   );
 };
+
+// Each room's address and its code. A room's code loads when someone reaches
+// for its link (routePreload.ts); only the rooms on the Manage rail, which are
+// always in view, load ahead while the phone is idle.
+const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
+  ['/admin/compass', TeaCompass], ['/admin/stock', InventoryView], ['/admin/capture', DraftsView],
+  ['/admin/activity', ActivityView], ['/admin/people', PeopleView], ['/admin/people/', CustomerProfilePage],
+  ['/admin/sent', SentView], ['/admin/events', EventsManager], ['/admin/events/', EventDetail], ['/admin/pour', PourView],
+  ['/admin/tasting-events', TastingEventsList], ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
+  ['/admin/collections', CollectionsView], ['/admin/collections/', CollectionEditView], ['/admin/tasting-notes', CustomerNotesView],
+  ['/admin/wisdom', WisdomView], ['/admin/contributors', ContributorsView], ['/admin/account-settings', AccountSettingsView],
+  ['/admin/access', AccessView], ['/admin/audit', PeopleAuditView], ['/admin/dashboard', DashboardView],
+  ['/admin/purchase-orders', PurchaseOrdersPage], ['/admin/intake', IntakeWorkspace], ['/admin/network', NetworkLanding],
+  ['/admin/vendors', VendorProfileView], ['/admin/catalog', CatalogView], ['/admin/mcp-tokens', MCPTokensView],
+];
+const ADMIN_RAIL_ROOMS = [TeaCompass, InventoryView, ActivityView, PeopleView, EventsManager, MagazineView, AccountSettingsView];
 
 // Suspense fallback for lazy route views. MUST carry `h-full`, it sits inside
 // the InventoryView height chain (CLAUDE.md), and a fallback without a definite
@@ -254,6 +266,10 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
     if (!isMember || !hasGatherBundle || !privateScope.ready) return;
     queryClient.prefetchQuery(eventsListQueryOptions([scopeAccount, scopeUser, scopeRevision]));
   }, [isMember, hasGatherBundle, privateScope.ready, scopeAccount, scopeUser, scopeRevision, queryClient]);
+
+  // Every room's code is its own download, so Manage opens on the shell alone.
+  useEffect(() => registerRoutePreloads(ADMIN_ROOM_PAGES), []);
+  useEffect(() => (isMember ? preloadWhenIdle(ADMIN_RAIL_ROOMS) : undefined), [isMember]);
 
   // Listen for session expiry (401 responses clear the token in api.ts)
   useEffect(() => {
@@ -402,7 +418,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
     return (
       <div className="h-full min-h-0 flex flex-col bg-tea-bg">
         <main className="flex-1 min-h-0 overflow-auto">
-          <WisdomView />
+          <Suspense fallback={<ViewFallback />}><WisdomView /></Suspense>
         </main>
       </div>
     );
@@ -547,7 +563,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               <Route path="pour" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><PourView /></AdminPage></ProtectedRoute>} />
               <Route path="events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><EventsManager /></AdminPage></ProtectedRoute>} />
               <Route path="events/:id" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><EventDetail /></AdminPage></ProtectedRoute>} />
-              {tableCardOpen() && <Route path="events/:slug/card" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><SessionCardPage /></ProtectedRoute>} />}
+              {tableCardOpen() && <Route path="events/:slug/card" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><SessionCardPage /></AdminPage></ProtectedRoute>} />}
               <Route path="tasting-events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingEventsList /></AdminPage></ProtectedRoute>} />
               <Route path="tasting-events/new" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingEventForm /></AdminPage></ProtectedRoute>} />
               <Route path="tasting-events/:sessionId" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingControlRoom /></AdminPage></ProtectedRoute>} />

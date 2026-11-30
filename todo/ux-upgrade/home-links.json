@@ -1,0 +1,1255 @@
+{
+ "about": "The machine copy of the home page mural. Every thread that changes a home link updates this file in the same change, then the link's board, the mural and its to-do. Adrian's answers live in the mural's store (collection todo, one document per to-do id; Claude's drafts in collection drafts); read them with ArtifactData list before building. Each missing item has a plain heading (head), a full description (detail), today and after, and a sentence on who does it (whoText).",
+ "mural": "https://claude.ai/artifact/9HC7U8LC5D8kMW9MDshenv",
+ "overview_board": "https://claude.ai/artifact/NrhRcA15R1gTsGPGiMTmTQ",
+ "checked": "2026-11-29, live, phone, signed out",
+ "who": {
+  "me": "I can build this on my own",
+  "draft": "I write a first version, Adrian checks it",
+  "you": "Needs Adrian: a choice, his words, his photos or a table he pours",
+  "done": "done"
+ },
+ "sections": [
+  {
+   "name": "The cover",
+   "panels": [
+    {
+     "key": "start",
+     "title": "Start here",
+     "state": "yellow",
+     "now": "Works. Three ways lead to sign-in or to the same pages.",
+     "take": "The way in for someone who has not picked a door",
+     "purpose": "For a visitor who does not yet know which door is theirs. They pick the way in that sounds like them and land on one real page that answers it.\n\nThe page is the welcome desk: it explains Teajia by the choices it offers.",
+     "use": "- Tap a card: its picture grows into the cover (?way=<id>), Back closes it\n- Tap the one button, or a row below it\n- \"Or another way in\" at the foot moves to the next way\n- Nothing to sign up for until a row needs an account",
+     "missing": [
+      {
+       "t": "\"I want to open a space\" and \"Tea for my business\" open the same two pages (/advise, /for-your-space)",
+       "who": "you",
+       "id": "start-0",
+       "today": "\"I want to open a space\" and \"Tea for my business\" lead to the same two pages.",
+       "after": "Either one way that leads there, or two ways that each lead to their own page.",
+       "head": "Two ways in that go to the same place",
+       "detail": "On Start here, \"I want to open a space\" and \"Tea for my business\" look like two different paths, but both lead to the same two pages: the design offer and the page for hotels and studios. A visitor who taps one and then the other sees the same thing twice. Either they become one way in, or each gets its own page with its own words.",
+       "whoText": "This needs your choice, because it changes how Start here is laid out and which ways in exist."
+      },
+      {
+       "t": "Hosts & Professionals: both rows send a signed-out visitor straight to sign-in with no word on hosting",
+       "who": "done",
+       "id": "start-1",
+       "today": "On Start here, \"Hosts & Professionals\" sends anyone not signed in straight to a sign-in screen.",
+       "after": "They first see a short page on what hosting is, that it is free, and how to begin. Sign-in comes after. (done)",
+       "head": "A welcome for hosts before the sign-in screen",
+       "detail": "Today a host or professional who taps their way in on Start here lands straight on a sign-in screen, with nothing telling them what hosting is. I would build a short page in front of it: what hosting a table means, that it is free, that their record stays theirs, and one button to begin. Signing in comes only when they choose to start.",
+       "whoText": "Done."
+      },
+      {
+       "t": "The Magazine promises \"contribute\" but has no Offer a piece row",
+       "who": "done",
+       "id": "start-2",
+       "today": "\"The Magazine\" way says \"contribute\", but there is no way to offer a story.",
+       "after": "A row \"Offer a piece\" opens a short form to send you a story idea. (done)",
+       "head": "A way to offer a story to the magazine",
+       "detail": "The Magazine way on Start here promises \"read, learn, and contribute\", but there is no way to contribute. I would add a row, \"Offer a piece\", that opens a short form: their name, the story idea, and how to reach them. What they send arrives in Manage for you to read. The site already has the part that receives offered pieces; this connects it.",
+       "whoText": "Done."
+      },
+      {
+       "t": "No \"I came to a table\" way for a guest after a sit",
+       "who": "done",
+       "id": "start-3",
+       "today": "A guest who just sat at a table has no way in that fits them.",
+       "after": "An eighth way, \"I came to a table\", opens their table's page from the code they were given. (done)",
+       "head": "A way in for someone who just sat at a table",
+       "detail": "A guest who sat at one of your tables and comes to the site afterwards finds seven ways in, and none of them is theirs. I would add an eighth, \"I came to a table\". It asks for the short code their host gave them and opens that table's page: the teas poured, the photos, the thank-you.",
+       "whoText": "Done."
+      },
+      {
+       "t": "Discover your tea: the result's \"Teas to try\" opens the whole shop, not those teas",
+       "who": "done",
+       "id": "start-4",
+       "today": "The tea quiz ends with \"Teas to try\", which opens the whole shop.",
+       "after": "It opens only the teas the quiz named. (done)",
+       "head": "The tea quiz shows the teas it named",
+       "detail": "The \"Discover your tea\" quiz ends by naming a few teas, but its \"Teas to try\" button opens the whole shop, so the visitor has to hunt for them. I would make that button open a shop view with only those teas on it.",
+       "whoText": "Done."
+      },
+      {
+       "t": "New to tea: Lessons has four of five pieces \"coming soon\"; Come to a table is empty",
+       "who": "you",
+       "id": "start-5",
+       "today": "\"New to tea\" leads to lessons that are mostly \"coming soon\" and a sessions page that is empty.",
+       "after": "Its lessons are written and a session is on the calendar.",
+       "head": "\"New to tea\" has little to lead to yet",
+       "detail": "The \"New to tea\" way leads to lessons that are mostly marked \"coming soon\", and to a sessions page that is empty. The way itself works; what is behind it is thin. This fills up as the lessons are written and as sessions go on the calendar (both are on your list).",
+       "whoText": "This waits on two things on your list: approving the lessons, and putting a session on the calendar."
+      },
+      {
+       "t": "I have a practice: Tea chest needs sign-in; Tea table is empty",
+       "who": "you",
+       "id": "start-6",
+       "today": "\"I have a practice\" leads to a Tea Table with nothing on it yet.",
+       "after": "The Tea Table shows tables that really happened.",
+       "head": "\"I have a practice\" leads to an empty Tea Table",
+       "detail": "The \"I have a practice\" way includes the Tea Table, which has nothing on it yet. It fills up once the first table is hosted and shared.",
+       "whoText": "This waits on the first hosted table, which only you can pour."
+      }
+     ],
+     "assets": [
+      "Rooms under \"I want to open a space\" are fillers until Adrian names his own rooms (shortlist: teajia-photos/shortlist/open-a-space)",
+      "Video loop for a cover, picked in videos.csv: 015 iron kettle steaming, 088 cup at the round window"
+     ],
+     "board": "https://claude.ai/artifact/3y9mgPZGswni8CUeNZ8YMu",
+     "live": "https://www.teajia.com/start"
+    },
+    {
+     "key": "yourteas",
+     "title": "Your teas",
+     "state": "green",
+     "now": "Works, for a returning buyer only.",
+     "take": "A returning buyer sees last time's teas",
+     "purpose": "For someone who bought before: their teas again in one line, without searching.",
+     "use": "- Tap a tea name to open it\n- Add to order, or See your order",
+     "missing": [
+      {
+       "t": "Matching any invoice by email alone (changes who can see an invoice: asked, not built)",
+       "who": "you",
+       "id": "yourteas-0",
+       "today": "A buyer only sees \"Your teas\" if they saved their invoice.",
+       "after": "Any signed-in buyer whose email is on an invoice sees their teas.",
+       "head": "Your teas for any buyer, matched by email",
+       "detail": "On home, a returning buyer sees their teas and \"Same again\", but only if they saved their invoice to their account. Most buyers never press Save. If the site matched invoices to a signed-in person by the email on the invoice, every buyer would see their teas without doing anything. It also means a person signed in with that email sees that invoice, which is why it is your call.",
+       "whoText": "This needs your yes, because it changes who can see an invoice."
+      },
+      {
+       "t": "A buyer tool to reorder from the last invoice",
+       "who": "done",
+       "id": "yourteas-1",
+       "today": "An AI assistant cannot reorder for a buyer.",
+       "after": "A buyer can say \"send me the same as last time\" to an assistant, and it prepares the order. (done)",
+       "head": "Reordering through an AI assistant",
+       "detail": "More people will ask an assistant like ChatGPT or Claude to do things for them. I would add a tool so a buyer can say \"send me the same as last time\" and the assistant prepares that order from their last invoice, for them to confirm.",
+       "whoText": "Done."
+      },
+      {
+       "t": "The next seat line (no read gives a person's next seat)",
+       "who": "me",
+       "id": "yourteas-2",
+       "today": "\"Your teas\" on home never shows a seat you have booked.",
+       "after": "If you have a seat coming up, one line says when and where.",
+       "head": "A reminder of your next seat",
+       "detail": "When someone has a seat booked at a table, \"Your teas\" on home does not say so. I would add one quiet line under their teas: the date and the place of their next seat. It shows only when there is one.",
+       "whoText": "I can build this on my own."
+      }
+     ],
+     "assets": [],
+     "board": "https://claude.ai/artifact/4WeRzbp5krnAvsWnB11WrC",
+     "live": "https://www.teajia.com/"
+    }
+   ]
+  },
+  {
+   "name": "The contents",
+   "panels": [
+    {
+     "key": "read",
+     "title": "Discover",
+     "state": "green",
+     "now": "Works. Lessons is mostly \"coming soon\".",
+     "take": "The reading side: stories, lessons and Wisdom",
+     "purpose": "For someone who came to learn. Read holds three shelves: Stories (long pieces and conversations), Lessons (the practice step by step) and Wisdom (every tea type, place, producer and mark).\n\nIt is what makes Teajia a home for tea and not only a shop.",
+     "use": "- Open a piece and read slowly; the interactive issue scrolls to pour, turns a flavour wheel, maps the mountains\n- Switch shelves with the row of three (stories, lessons, wisdom)\n- Follow a tea or a person out of a story, and come back\n- Look up a word in Wisdom or the glossary",
+     "missing": [
+      {
+       "t": "Only one conversation piece; the next edition is Direction step 3 (one published edition)",
+       "who": "you",
+       "id": "read-0",
+       "today": "Read has one conversation piece.",
+       "after": "Read has a second piece.",
+       "head": "A second magazine piece",
+       "detail": "Read has one conversation piece, Porcelain and Tea. A second piece makes it a magazine rather than a single article. One idea is already waiting: what you love about tea, built around your two films.",
+       "whoText": "This needs you: the subject, the person in it, and their words and photographs."
+      },
+      {
+       "t": "Lessons not written: Six Foundations, Brewing by Tea Type, Three Journeys, Reading and Listening",
+       "who": "draft",
+       "id": "read-1",
+       "today": "Four of the five lessons say \"coming soon\".",
+       "after": "All five lessons can be read.",
+       "head": "The four lessons still \"coming soon\"",
+       "detail": "Lessons shows five pieces and four of them say \"coming soon\": Six Foundations, Brewing by Tea Type, Three Journeys, and Reading and Listening. I would write a first version of each from the Wisdom Base and your own pieces, in your voice, gongfu only.",
+       "whoText": "I write the first versions; you read each and correct it before it goes live."
+      },
+      {
+       "t": "No Offer a piece door for a contributor",
+       "who": "done",
+       "id": "read-2",
+       "today": "Read has no way for someone to offer a story.",
+       "after": "\"Offer a piece\" at the end of Read opens the same short form. (done)",
+       "head": "Offer a piece, from Read",
+       "detail": "The same \"Offer a piece\" form as on Start here, placed at the end of Read, where a reader who wants to write would look for it.",
+       "whoText": "Done."
+      },
+      {
+       "t": "Discover vs Deepen still unsettled (proposed: Discover = reading, Deepen = the people side)",
+       "who": "you",
+       "id": "read-3",
+       "today": "Discover and Deepen sound alike, so people can't tell which to pick.",
+       "after": "Discover is reading on your own and Deepen is people and tables. Each says so.",
+       "head": "Telling Discover and Deepen apart",
+       "detail": "On home, Discover and Deepen sound alike, so a visitor can't tell which door is theirs. The proposal: Discover is reading on your own (stories, lessons, the Wisdom Base), and Deepen is the people side (tables, sessions, shared tastings). Each door's few words would say so.",
+       "whoText": "This needs your choice, because the doors are yours to name."
+      },
+      {
+       "t": "Line \"New pieces are set in type as they are finished\" reads like fine print",
+       "who": "done",
+       "id": "read-4",
+       "today": "Read carries the small line \"New pieces are set in type as they are finished\".",
+       "after": "The line is gone. (done)",
+       "head": "Removing a small-print line on Read",
+       "detail": "Read carries the line \"New pieces are set in type as they are finished\". It reads like fine print, which the site avoids. I would remove it.",
+       "whoText": "Done."
+      }
+     ],
+     "assets": [
+      "Words and photos for the next edition, with byline and image rights",
+      "Lesson videos from videos.csv: 256 Chaozhou gongfu brewing, 020 kettle over a red yixing pot, 037 pot into pitcher",
+      "Adrian's two films (youtu.be/HR_BSDiCcqU, youtu.be/kcvLGj0TDgM) as a piece: what he loves about tea"
+     ],
+     "board": "https://claude.ai/artifact/9zNsthxxH2Lp7W8UtntU9L",
+     "live": "https://www.teajia.com/read"
+    },
+    {
+     "key": "shop",
+     "title": "Source",
+     "state": "yellow",
+     "now": "Works. No tea has a photograph in the grid.",
+     "take": "Find a tea, understand it, order it in a conversation",
+     "purpose": "For a buyer. Every tea is one Adrian chose, lot by lot. The shop shows what it is, what it costs per weight, and opens a personal WhatsApp order, never a checkout.",
+     "use": "- Filter by type, place, featured, saved; switch currency\n- Weigh 50 g or 100 g and add to the order\n- Tap a tea: its page opens over the grid, Back returns\n- Save a tea; Add your tasting; Add to collection\n- The order becomes an invoice and a WhatsApp conversation",
+     "missing": [
+      {
+       "t": "Tea photographs: almost none of the public teas has one",
+       "who": "you",
+       "id": "shop-0",
+       "today": "Almost no tea in the shop has a photo.",
+       "after": "Every tea shows its leaf.",
+       "head": "A photograph for every tea",
+       "detail": "Almost no tea in the shop has a photograph, so the shop reads as a list of names. Each tea needs one picture of its leaf. Start with the five teas marked as your pick.",
+       "whoText": "This needs you: the photos are yours, from the catalogue on your Mac or taken new."
+      },
+      {
+       "t": "Gongfu brewing advice on each tea page (research done, not on the page)",
+       "who": "draft",
+       "id": "shop-1",
+       "today": "Tea pages have no brewing advice.",
+       "after": "Every tea page gives gongfu brewing: grams, water, time, how many steeps.",
+       "head": "Gongfu brewing advice on every tea page",
+       "detail": "Tea pages say nothing about how to brew. I would write gongfu advice for each tea, researched for its type and age: grams, water temperature, first steep, how many steeps. Never large-pot advice.",
+       "whoText": "I write it; you read it and correct anything before it goes live."
+      },
+      {
+       "t": "Adrian's tasting note on each tea page",
+       "who": "you",
+       "id": "shop-2",
+       "today": "Tea pages have no tasting note from you.",
+       "after": "Every tea page has a line or two in your words.",
+       "head": "Your tasting note on every tea page",
+       "detail": "Tea pages have no note from you. One or two sentences in your own words is what sets your shop apart from any other.",
+       "whoText": "This needs you: the notes have to be your words."
+      },
+      {
+       "t": "A search box on the shop (Find is only on home)",
+       "who": "done",
+       "id": "shop-3",
+       "today": "The shop has no search. You scroll through 38 teas.",
+       "after": "A search box at the top of the shop finds a tea as you type. (done)",
+       "head": "A search box on the shop",
+       "detail": "Today a buyer looking for a tea scrolls through all 38. I would put the site's own search box at the top of the shop, so typing \"liu bao\" shows the Liu Baos at once.",
+       "whoText": "Already there: the magnifier above the shop's teas searches as you type."
+      },
+      {
+       "t": "Buy again for a buyer with no saved invoice",
+       "who": "done",
+       "id": "shop-4",
+       "today": "\"Buy again\" only works if the buyer saved their invoice.",
+       "after": "A buyer who is signed in sees their past orders and can buy them again. (done)",
+       "head": "Buy again, for buyers who never saved",
+       "detail": "\"Buy again\" works only for buyers who saved their invoice. I would let any signed-in buyer see their past orders on their account page and buy them again with one tap.",
+       "whoText": "Done."
+      },
+      {
+       "t": "/about says \"139 teas\" while the shop shows 38",
+       "who": "done",
+       "id": "shop-5",
+       "today": "About said \"139 teas\" while the shop shows 38.",
+       "after": "About no longer counts teas. (done)",
+       "head": "The tea count on About",
+       "detail": "About said \"139 teas\" while the shop shows 38.",
+       "whoText": "Done. About was rewritten in your words."
+      }
+     ],
+     "assets": [
+      "One photo per tea, starting with the five \"Adrian's pick\" teas",
+      "Teaware photos: Teapots album (354), WebStore album (176), Cups (152)",
+      "Video 266 potter's hands and 001 Adrian on teapots for teaware pages"
+     ],
+     "board": "https://claude.ai/artifact/9tk21bPZ5Ptv8qh6UXc4Se",
+     "live": "https://www.teajia.com/shop"
+    },
+    {
+     "key": "deepen",
+     "title": "Deepen",
+     "state": "pink",
+     "now": "Empty. \"Nothing is on the table yet.\"",
+     "take": "The people side: tables, tastings, sharing",
+     "purpose": "For someone who drinks with others, or wants to. The Tea Table shows, newest first, what people chose to share after a sit: tastings in their own words and session recaps. It brings people to a table.",
+     "use": "- Read; switch All, Tastings, Sessions\n- Keep a piece to your favourites (count seen only by Adrian)\n- Take your own piece off\n- Go to Sessions or People from the top row\n- Ask about a tea (needs sign-in)",
+     "missing": [
+      {
+       "t": "Any piece: the first one comes from the first hosted table (Direction step 2)",
+       "who": "you",
+       "id": "deepen-0",
+       "today": "Deepen opens onto an empty Tea Table.",
+       "after": "It shows the first real table, with its recap and photos.",
+       "head": "The first piece on the Tea Table",
+       "detail": "Deepen opens onto the Tea Table, which says \"Nothing is on the table yet\". It fills from real life: a table you host, then its recap shared with a guest's yes. One shared table fills Deepen, the home strip and the past sessions all at once.",
+       "whoText": "This needs you: you pour the first table."
+      },
+      {
+       "t": "The door promises \"journal your tastings\" but the page has no way to the Journal",
+       "who": "done",
+       "id": "deepen-1",
+       "today": "The Tea Table says \"journal your tastings\" but has no way to the journal.",
+       "after": "A link opens the journal. (done)",
+       "head": "A link to the tasting journal",
+       "detail": "The Tea Table invites people to \"journal your tastings\" but offers no way to the journal. I would add the link.",
+       "whoText": "Done."
+      },
+      {
+       "t": "While empty, the door could fall through to sessions (upgrade 1, undecided; sessions are empty as well)",
+       "who": "you",
+       "id": "deepen-2",
+       "today": "While the Tea Table is empty, Deepen still opens onto it.",
+       "after": "While empty, Deepen opens sessions instead, and comes back by itself once a table is shared.",
+       "head": "Where Deepen leads while the table is empty",
+       "detail": "While the Tea Table is empty, Deepen could open the sessions page instead, and switch back by itself once a table is shared, so nobody lands on an empty page.",
+       "whoText": "This needs your choice, because where a door leads is yours to decide."
+      },
+      {
+       "t": "Ask about a tea goes straight to sign-in",
+       "who": "done",
+       "id": "deepen-3",
+       "today": "\"Ask about a tea\" on the Tea Table drops a visitor into sign-in.",
+       "after": "They first see one line on what asking does, then sign in. (done)",
+       "head": "\"Ask about a tea\" without a surprise sign-in",
+       "detail": "On the Tea Table, \"Ask about a tea\" drops a visitor straight into sign-in. I would show one line first saying what asking does (the host or the community answers you), then sign-in when they go on.",
+       "whoText": "Done."
+      }
+     ],
+     "assets": [
+      "Photos of a real table with guests: Spaces and People album (610)",
+      "Video 014 guests around the tea table, Adrian serving",
+      "One first recap, with a guest's consent"
+     ],
+     "board": "https://claude.ai/artifact/WZuzLDUcVUELQLi14yCzfm",
+     "live": "https://www.teajia.com/tea-table"
+    },
+    {
+     "key": "create",
+     "title": "Create",
+     "state": "pink",
+     "now": "Placeholders. Three \"(placeholder)\" boxes.",
+     "take": "Tea spaces: visit one, see Adrian's houses, make your own",
+     "purpose": "For someone who wants a tea space: to visit one, to work with Adrian on one, or to make their own. A tea house holds one or more spaces, and anyone can own a space.",
+     "use": "- Browse houses, open one\n- Find a space to visit and sit\n- Start a conversation (inquiry form or WhatsApp)\n- Read ideas for a corner of your own home",
+     "missing": [
+      {
+       "t": "House pages written in Manage (what Adrian did in each house)",
+       "who": "you",
+       "id": "create-0",
+       "today": "Create opens three boxes that say \"(placeholder)\".",
+       "after": "Create shows the houses you have worked on, each with its own page.",
+       "head": "House pages for the tea houses you have worked on",
+       "detail": "Create opens three boxes that say \"(placeholder)\". They become real once each house has a page: its name, where, the year, what you did there, and its photographs. I write the pages from your lines and photos.",
+       "whoText": "This needs you: a line about each house and its photographs."
+      },
+      {
+       "t": "A link from Create to the design offer (/advise)",
+       "who": "done",
+       "id": "create-1",
+       "today": "Nothing under Create reaches the design offer page (/advise).",
+       "after": "Create shows \"Design a tea space with Adrian\", which opens /advise. (done)",
+       "head": "A way from Create to the design offer",
+       "detail": "Nothing under Create reaches your design offer page (/advise), where someone can start a tea space with you. I would add a clear link, \"Design a tea space with Adrian\".",
+       "whoText": "Done."
+      },
+      {
+       "t": "Fable's Create design built (Adrian is working on it in the home page thread)",
+       "who": "you",
+       "id": "create-2",
+       "today": "Create has no finished design.",
+       "after": "Create is built to the design you picked.",
+       "head": "The Create design",
+       "detail": "Create is waiting on the design you are choosing with Fable in the home page thread. Once you pick, it gets built to that design.",
+       "whoText": "This needs your pick in that thread."
+      },
+      {
+       "t": "Words for \"Make your own\"",
+       "who": "you",
+       "id": "create-3",
+       "today": "\"Make your own\" has no words.",
+       "after": "A short page of your ideas for a corner of one's own home.",
+       "head": "Words for \"Make your own\"",
+       "detail": "The idea of helping someone make a corner of their own home has no words yet. A few of your sentences become its page.",
+       "whoText": "This needs you: the ideas are yours. Talk them and I shape them."
+      },
+      {
+       "t": "Three place lists (/tea-houses/visit, /spaces, /find-a-table) as one",
+       "who": "draft",
+       "id": "create-4",
+       "today": "There are three separate lists of places to visit.",
+       "after": "There is one list of places.",
+       "head": "One list of places instead of three",
+       "detail": "Places to visit live in three separate lists: /tea-houses/visit, /spaces and /find-a-table. A visitor can't tell which is the real one. I would draft one list that replaces all three, for you to see before it goes live.",
+       "whoText": "I draft it once you say yes to having one list."
+      },
+      {
+       "t": "Teajia Bali opens a copy of the shop instead of its own page",
+       "who": "me",
+       "id": "create-5",
+       "today": "Teajia Bali opens a copy of the shop.",
+       "after": "Teajia Bali opens its own page: the place, its photos, how to visit.",
+       "head": "A real page for Teajia Bali",
+       "detail": "Teajia Bali opens a copy of the shop instead of a page about the place. I would give it its own page: the place, its photographs, and how to visit.",
+       "whoText": "I can build the page on my own. It looks its best once your house photos are in."
+      }
+     ],
+     "assets": [
+      "Photos: a designed room, Intaaya, Teajia Bali, Teajia Home",
+      "Videos: 005 empty tea room (bonsai, stone wall), 024 Adrian at a low table in a sunlit room",
+      "A few lines on each house: place, year, what he did"
+     ],
+     "board": "https://claude.ai/artifact/8iPCh7VRCkLx7obwivbWby",
+     "live": "https://www.teajia.com/tea-houses"
+    },
+    {
+     "key": "find",
+     "title": "Find a tea, a story or a place",
+     "state": "green",
+     "now": "Works. Typing \"liu bao\" finds five teas.",
+     "take": "One search box for the buyer who forgot the name",
+     "purpose": "For a buyer who drank a tea and wants it again, or a guest who saw one at a table: type a few letters and open it.",
+     "use": "- Tap the row; a quiet panel opens (full screen on a phone)\n- Type; arrow keys move; Enter opens; Esc or Back closes",
+     "missing": [
+      {
+       "t": "The group label \"Journal (saved on this device)\" reads like fine print",
+       "who": "done",
+       "id": "find-0",
+       "today": "Search results show a small label, \"Journal (saved on this device)\".",
+       "after": "The label simply reads \"Your journal\". (done)",
+       "head": "A plainer label in search",
+       "detail": "Search results show a small label, \"Journal (saved on this device)\". I would make it read \"Your journal\".",
+       "whoText": "Done."
+      },
+      {
+       "t": "Not offered on the shop page itself",
+       "who": "done",
+       "id": "find-1",
+       "today": "Searching for teas, stories and places only exists on the home page.",
+       "after": "The same search also sits on the shop page. (done)",
+       "head": "Search on the shop page too",
+       "detail": "The search that finds teas, stories and places lives only on home. I would put the same search on the shop page.",
+       "whoText": "Already there: the magnifier above the shop's teas searches as you type."
+      }
+     ],
+     "assets": [],
+     "board": "https://claude.ai/artifact/ExDzjRSY2xiBacCLbdzeJB",
+     "live": "https://www.teajia.com/"
+    }
+   ]
+  },
+  {
+   "name": "On the table",
+   "panels": [
+    {
+     "key": "porcelain",
+     "title": "From the magazine",
+     "state": "green",
+     "now": "Works. Full story, 25 photographs.",
+     "take": "The lead story shows what Teajia cares about",
+     "purpose": "For a visitor deciding what Teajia is. A conversation with Yan Jinwen, who mends old teaware with lacquer, says more than any line about the brand.",
+     "use": "- Tap the plate, read, scroll through the photographs\n- Open Yan Jinwen or Adrian's page\n- Go on to Seven Steeps or The Vocabulary of Taste",
+     "missing": [
+      {
+       "t": "The plate is fixed in code: a new piece does not take its place by itself",
+       "who": "me",
+       "id": "porcelain-0",
+       "today": "The magazine plate on home always shows Porcelain and Tea, even when a newer piece is out.",
+       "after": "It shows the newest piece by itself.",
+       "head": "The magazine plate shows the newest piece",
+       "detail": "The magazine plate on home always shows Porcelain and Tea, because it is fixed in the code. I would make it show the newest published piece by itself, so a new piece needs no code change.",
+       "whoText": "I can build this on my own."
+      },
+      {
+       "t": "No teaware or tea from the story linked to the shop",
+       "who": "me",
+       "id": "porcelain-1",
+       "today": "Porcelain and Tea names teaware and tea, but none of it links to the shop.",
+       "after": "Each piece of teaware or tea in the story links to its page in the shop.",
+       "head": "Linking the story to the shop",
+       "detail": "Porcelain and Tea names teaware and tea, but none of it links to the shop. I would link each piece the story mentions to its shop page.",
+       "whoText": "I can build this on my own."
+      }
+     ],
+     "assets": [],
+     "board": "https://claude.ai/artifact/2dxcur6Ej3u9moVLbBsji3",
+     "live": "https://www.teajia.com/read/porcelain-and-tea"
+    },
+    {
+     "key": "featured",
+     "title": "On the shelf",
+     "state": "yellow",
+     "now": "Works. The tea has no photograph.",
+     "take": "One tea Adrian chose, to show the quality and the price",
+     "purpose": "Shows one real tea at its real price, so a visitor sees what the shop is before opening it. It is the top tea of the shop-published collection: reorder the collection and it changes.",
+     "use": "- Tap the plate: the tea's page opens\n- Weigh, add to the order, or save\n- Follow Guangxi or Dark tea into Wisdom",
+     "missing": [
+      {
+       "t": "The tea's photograph",
+       "who": "you",
+       "id": "featured-0",
+       "today": "The tea on home's shelf, Bamboo Leaf Old Tea, has no photo.",
+       "after": "It shows its leaf and its liquor.",
+       "head": "A photo for the tea on home's shelf",
+       "detail": "Bamboo Leaf Old Tea, the tea on home's shelf, has no photograph. It needs two: the dry leaf in its basket, and the liquor in a cup.",
+       "whoText": "This needs you: the photos are yours."
+      },
+      {
+       "t": "Gongfu brewing on its page",
+       "who": "draft",
+       "id": "featured-1",
+       "today": "Its page has no brewing advice.",
+       "after": "Its page gives gongfu brewing.",
+       "head": "Brewing advice for the shelf tea",
+       "detail": "Its page has no brewing advice. I write gongfu advice for it, as for every tea.",
+       "whoText": "I write it; you read it before it goes live."
+      },
+      {
+       "t": "Adrian's tasting note",
+       "who": "you",
+       "id": "featured-2",
+       "today": "Its page has no note from you.",
+       "after": "Its page has your tasting note.",
+       "head": "Your note for the shelf tea",
+       "detail": "Its page has no tasting note from you.",
+       "whoText": "This needs you: a sentence or two in your words."
+      }
+     ],
+     "assets": [
+      "Photo of Bamboo Leaf Old Tea: dry leaf in its basket, and the liquor"
+     ],
+     "board": "https://claude.ai/artifact/2XPdVBFa66zWUtKB2dneET",
+     "live": "https://www.teajia.com/shop"
+    },
+    {
+     "key": "spaces",
+     "title": "Ideas for your own space",
+     "state": "pink",
+     "now": "Wrong page for its words. No ideas on it.",
+     "take": "The words promise ideas; the page lists one space",
+     "purpose": "By its words, for someone who wants to make a tea corner of their own: ideas, setups, what to start with.",
+     "use": "- Look through spaces\n- Open one, see what it holds\n- Ask for help (inquiry) or visit",
+     "missing": [
+      {
+       "t": "Any ideas for making your own space (the words for \"Make your own\" do not exist)",
+       "who": "draft",
+       "id": "spaces-0",
+       "today": "\"Ideas for your own space\" opens a page with no ideas on it.",
+       "after": "It opens your ideas for making a tea space at home.",
+       "head": "Ideas for making a tea space at home",
+       "detail": "\"Ideas for your own space\" on home opens a page with no ideas on it. It fills with your words for \"Make your own\".",
+       "whoText": "This needs your words (on your list as \"Ideas for making your own tea space\"). I draft the page from them."
+      },
+      {
+       "t": "The WhatsApp button has no number",
+       "who": "done",
+       "id": "spaces-1",
+       "today": "The WhatsApp button on Spaces opens WhatsApp with no number.",
+       "after": "It opens a chat with the shop's own WhatsApp number. (done)",
+       "head": "The WhatsApp button that opens with no number",
+       "detail": "On /spaces the WhatsApp button opens WhatsApp with no number in it, so nobody receives the message. I would point it at the shop's own WhatsApp number, the one checkout already uses.",
+       "whoText": "Done."
+      },
+      {
+       "t": "A second list of places beside /tea-houses/visit and /find-a-table",
+       "who": "draft",
+       "id": "spaces-2",
+       "today": "/spaces is a second list of places beside two others.",
+       "after": "It is folded into the one list of places.",
+       "head": "/spaces folded into the one list",
+       "detail": "/spaces is one of the three lists of places. It folds into the one list if you say yes to it.",
+       "whoText": "I draft it once you say yes."
+      }
+     ],
+     "assets": [
+      "Photos of Teajia Home and small home setups (Spaces and People album)",
+      "Video 086 round yin-yang window with candle and yixing pot"
+     ],
+     "board": "https://claude.ai/artifact/CFSjfmwxRUzjqW3C9c2XYe",
+     "live": "https://www.teajia.com/spaces"
+    }
+   ]
+  },
+  {
+   "name": "Below the table",
+   "panels": [
+    {
+     "key": "strips",
+     "title": "Strips that wait for content",
+     "state": "yellow",
+     "now": "Hidden. Each waits for something real.",
+     "take": "Three home sections show only once they have something",
+     "purpose": "Each shows real things only and is never filled with made-up items. They make home change as the site is used.",
+     "use": "- Tap a house, a piece or a tea to open it",
+     "missing": [
+      {
+       "t": "House pages written in Manage",
+       "who": "you",
+       "id": "strips-0",
+       "today": "The \"Tea houses Adrian has worked on\" strip stays hidden because no house is written.",
+       "after": "It shows up to three houses.",
+       "head": "The houses strip on home",
+       "detail": "Home has a hidden strip, \"Tea houses Adrian has worked on\". It appears by itself once houses are written.",
+       "whoText": "This waits on your house lines and photos."
+      },
+      {
+       "t": "A first shared tasting or recap",
+       "who": "you",
+       "id": "strips-1",
+       "today": "The \"What happened at the tables\" strip stays hidden.",
+       "after": "It shows the latest shared tables.",
+       "head": "The tables strip on home",
+       "detail": "Home has a hidden strip, \"What happened at the tables\". It appears by itself once a table is shared.",
+       "whoText": "This waits on the first hosted table."
+      },
+      {
+       "t": "An approved tasting excerpt",
+       "who": "you",
+       "id": "strips-2",
+       "today": "No tasting line appears on home.",
+       "after": "One approved line from a guest's tasting appears.",
+       "head": "A guest's tasting line on home",
+       "detail": "Home can show one line from a guest's tasting, once you approve it.",
+       "whoText": "This waits on your approval of a first line."
+      }
+     ],
+     "assets": [
+      "House photographs (see the Create board)"
+     ],
+     "board": "https://claude.ai/artifact/P7w28jnMaJWKMn3WPfr5Dv",
+     "live": "https://www.teajia.com/"
+    },
+    {
+     "key": "events",
+     "title": "Come to a table",
+     "state": "pink",
+     "now": "Empty. \"No upcoming sessions.\"",
+     "take": "The sessions coming up, and a seat at one",
+     "purpose": "For someone who wants to sit with others: see the sessions coming up at tables and tea houses, and take a seat.",
+     "use": "- Read the list, open a session\n- Take a seat (a name is enough for a link session)\n- Upcoming and Past tabs\n- \"At a session? Enter its code\"",
+     "missing": [
+      {
+       "t": "Any public upcoming session",
+       "who": "you",
+       "id": "events-0",
+       "today": "Sessions says \"No upcoming sessions\".",
+       "after": "Sessions shows one you can ask a seat at.",
+       "head": "A session people can ask a seat at",
+       "detail": "Sessions says \"No upcoming sessions\". One open session on the calendar fixes it, and the Start here ways that lead there come alive too.",
+       "whoText": "This needs you: the date, the place and the teas. I can set it up from your message for you to confirm."
+      },
+      {
+       "t": "Upcoming and Past tabs are not in the address, so Back skips them",
+       "who": "done",
+       "id": "events-1",
+       "today": "On Sessions, the Upcoming and Past tabs are lost when you press Back.",
+       "after": "Back returns you to the tab you were on. (done)",
+       "head": "The Back button on Sessions",
+       "detail": "On Sessions, switching between Upcoming and Past is lost when you press Back. I would make Back return to the tab you were on, as the rest of the site does.",
+       "whoText": "Done."
+      },
+      {
+       "t": "No agent tool to see sessions or reserve a seat",
+       "who": "done",
+       "id": "events-2",
+       "today": "An AI assistant cannot see sessions or ask for a seat.",
+       "after": "An assistant can list the sessions coming up and ask for a seat for someone. (done)",
+       "head": "Sessions through an AI assistant",
+       "detail": "An assistant can't see your sessions or ask for a seat. I would add the tools so someone can ask their assistant \"what tables are coming up?\" and ask for a seat, which you still approve.",
+       "whoText": "Done."
+      },
+      {
+       "t": "Past sessions do not lead to their recaps from here",
+       "who": "done",
+       "id": "events-3",
+       "today": "A past session on Sessions does not lead to its recap.",
+       "after": "Each past session opens its recap. (done)",
+       "head": "Past sessions open their recaps",
+       "detail": "A past session on Sessions doesn't lead to its recap. I would link each past session to its recap.",
+       "whoText": "Done."
+      }
+     ],
+     "assets": [
+      "Session photos (Spaces and People album)",
+      "Video 003 \"My first tea memory\" (guests at the table), 014 guests around the table"
+     ],
+     "board": "https://claude.ai/artifact/H3UD3TavgV3S2y5enFMVLf",
+     "live": "https://www.teajia.com/events"
+    },
+    {
+     "key": "host",
+     "title": "Host a table",
+     "state": "yellow",
+     "now": "Sign-in wall for anyone signed out.",
+     "take": "Anyone can host, free, and keep the record",
+     "purpose": "For someone who pours for others: invite guests, record the teas, keep their journal and tea chest. Free, and the record stays theirs.",
+     "use": "- Tap; sign in if needed; start a table\n- Share the link; guests take a seat\n- After: name the teas, thank guests, share a recap if chosen",
+     "missing": [
+      {
+       "t": "A page that explains hosting before sign-in",
+       "who": "draft",
+       "id": "host-0",
+       "today": "A visitor not signed in sees no page about hosting.",
+       "after": "They see what hosting is, that it is free, and how to start.",
+       "head": "A page that explains hosting",
+       "detail": "Someone who isn't signed in sees nothing about hosting. I write the page: what hosting is, that it is free, that the record stays theirs, and how to start.",
+       "whoText": "I write it; you read it before it goes live."
+      },
+      {
+       "t": "The short address /host (404 today)",
+       "who": "done",
+       "id": "host-1",
+       "today": "teajia.com/host shows \"page not found\".",
+       "after": "teajia.com/host opens the hosting page. (done)",
+       "head": "The short address /host",
+       "detail": "teajia.com/host shows \"page not found\". I would make it open the hosting page, so you can say \"teajia.com/host\" out loud.",
+       "whoText": "Done."
+      }
+     ],
+     "assets": [
+      "Photo of a host pouring for guests (the hosts cover in public/start is a start)"
+     ],
+     "board": "https://claude.ai/artifact/PWoTDodTcrV4YLmDzXptcn",
+     "live": "https://www.teajia.com/account/host"
+    }
+   ]
+  },
+  {
+   "name": "The house and the footer",
+   "panels": [
+    {
+     "key": "join",
+     "title": "Join, create an account, sign in",
+     "state": "green",
+     "now": "Works.",
+     "take": "Stay connected with one email",
+     "purpose": "For someone who wants to hear about teas and tables, or keep their journal, chest and orders.",
+     "use": "- Type an email and join\n- Or create an account, or sign in",
+     "missing": [],
+     "assets": [],
+     "board": "https://claude.ai/artifact/SrH8FRcPrnFBk2ucmHjZyT",
+     "live": "https://www.teajia.com/join"
+    },
+    {
+     "key": "people",
+     "title": "People",
+     "state": "yellow",
+     "now": "Works. Two people.",
+     "take": "The people who pour, pick and teach",
+     "purpose": "Shows who is behind the tea: each page in the person's own words.",
+     "use": "- Open a person; follow them to their pieces, tables and teas",
+     "missing": [
+      {
+       "t": "More people: hosts and makers",
+       "who": "you",
+       "id": "people-0",
+       "today": "People shows two people.",
+       "after": "People shows more hosts and makers.",
+       "head": "More people on the people page",
+       "detail": "People shows two people. Hosts and makers you know fill it: a name and one line each from you, then I ask them for a portrait and their words.",
+       "whoText": "This needs you: who they are."
+      },
+      {
+       "t": "Portraits stored as product images",
+       "who": "me",
+       "id": "people-1",
+       "today": "People's portraits are stored as if they were shop product photos.",
+       "after": "Portraits are stored as portraits, so they never show up among products.",
+       "head": "Where portraits are kept",
+       "detail": "People's portraits are stored as if they were shop product photos. I would move them to where portraits belong, so they can never show up among products.",
+       "whoText": "I can fix this on my own."
+      }
+     ],
+     "assets": [
+      "Portraits and words for each new person"
+     ],
+     "board": "https://claude.ai/artifact/LqC9eCG6rjvWdeSQMqykRM",
+     "live": "https://www.teajia.com/people"
+    },
+    {
+     "key": "about",
+     "title": "About, Instagram, contact",
+     "state": "green",
+     "now": "Rewritten to your purpose (PR 758).",
+     "take": "Who Adrian is and how to reach him",
+     "purpose": "For a visitor who wants to know who is behind Teajia before buying or writing.",
+     "use": "- Read, watch a film, write by email or Instagram",
+     "missing": [
+      {
+       "t": "\"139 teas\" was typed while the shop shows 38 (rewritten, PR 758)",
+       "who": "done",
+       "id": "about-0",
+       "today": "About opened with \"139 teas. One curator.\"",
+       "after": "About opens with \"Connected over tea, wherever you are.\" (done)",
+       "head": "About opens on the purpose",
+       "detail": "About opened with \"139 teas. One curator.\" It now opens with \"Connected over tea, wherever you are.\"",
+       "whoText": "Done."
+      },
+      {
+       "t": "About is four screens deep on a phone: the home page never names Adrian",
+       "who": "you",
+       "id": "about-1",
+       "today": "Home never says who keeps the space.",
+       "after": "One quiet line on home names you and opens About.",
+       "head": "Naming you on home",
+       "detail": "Home never says who keeps the space. One quiet line could name you and open About.",
+       "whoText": "This needs your yes, because home is yours to change."
+      }
+     ],
+     "assets": [],
+     "board": "https://claude.ai/artifact/EScYG2D3CptcJvgtkQHpBL",
+     "live": "https://www.teajia.com/about"
+    }
+   ]
+  }
+ ],
+ "todos": [
+  {
+   "id": "d-discover-deepen",
+   "kind": "decide",
+   "group": "Quick choices",
+   "title": "How Discover and Deepen differ",
+   "ask": "Pick the line between the two doors.",
+   "how": "Discover is reading on your own. Deepen is the people side. One tap.",
+   "options": [
+    "Discover = reading (stories, lessons, Wisdom); Deepen = the people side (tables, sessions, shared tastings)",
+    "Keep them as they are now"
+   ],
+   "covers": [
+    "read-3"
+   ],
+   "unblocks": [
+    "read",
+    "deepen"
+   ]
+  },
+  {
+   "id": "d-empty-deepen",
+   "kind": "decide",
+   "group": "Quick choices",
+   "title": "Where Deepen leads while the Tea Table is empty",
+   "ask": "Should an empty Deepen fall through to the sessions page, and come back by itself once a piece is on the table?",
+   "how": "Where a door leads is yours to change, so this needs your yes.",
+   "options": [
+    "Yes, fall through while empty",
+    "No, keep it on the Tea Table"
+   ],
+   "covers": [
+    "deepen-2"
+   ],
+   "unblocks": [
+    "deepen"
+   ]
+  },
+  {
+   "id": "d-start-merge",
+   "kind": "decide",
+   "group": "Quick choices",
+   "title": "Two Start here ways that lead to the same pages",
+   "ask": "\"I want to open a space\" and \"Tea for my business\" open the same two pages. Merge them into one way?",
+   "how": "Start here would then show six ways instead of seven.",
+   "options": [
+    "Merge into one way",
+    "Keep both, and I will give each its own page"
+   ],
+   "covers": [
+    "start-0"
+   ],
+   "unblocks": [
+    "start"
+   ]
+  },
+  {
+   "id": "d-email-match",
+   "kind": "decide",
+   "group": "Quick choices",
+   "title": "Your teas for any buyer",
+   "ask": "May a signed-in person see their invoices when the invoice carries their email, without saving it first?",
+   "how": "This changes who can see an invoice, so it is yours to say.",
+   "options": [
+    "Yes, match by email",
+    "No, only invoices they saved"
+   ],
+   "covers": [
+    "yourteas-0"
+   ],
+   "unblocks": [
+    "yourteas"
+   ]
+  },
+  {
+   "id": "d-name-home",
+   "kind": "decide",
+   "group": "Quick choices",
+   "title": "Name you on the home page",
+   "ask": "Add one quiet line on home that names you and opens About?",
+   "how": "Today About is four screens down on a phone and home never says who keeps the space.",
+   "options": [
+    "Yes, one line",
+    "No, leave home as it is"
+   ],
+   "covers": [
+    "about-1"
+   ],
+   "unblocks": [
+    "about"
+   ]
+  },
+  {
+   "id": "d-one-place-list",
+   "kind": "decide",
+   "group": "Quick choices",
+   "title": "Three lists of places",
+   "ask": "Make /tea-houses/visit, /spaces and /find-a-table into one list of places?",
+   "how": "Say yes and I draft the one list for you to look at before it goes live.",
+   "options": [
+    "Yes, draft one list",
+    "No, keep three"
+   ],
+   "covers": [
+    "create-4",
+    "spaces-2"
+   ],
+   "unblocks": [
+    "create",
+    "spaces"
+   ]
+  },
+  {
+   "id": "w-make-your-own",
+   "kind": "write",
+   "group": "In your words",
+   "title": "Ideas for making your own tea space",
+   "ask": "A few lines for someone setting up a corner of their own home: what matters first, what to leave out.",
+   "how": "Talk it, don't polish it. Three to six sentences is plenty. I shape it into the page and show you before it goes live.",
+   "covers": [
+    "create-3",
+    "spaces-0"
+   ],
+   "unblocks": [
+    "create",
+    "spaces"
+   ]
+  },
+  {
+   "id": "w-houses",
+   "kind": "write",
+   "group": "In your words",
+   "title": "The houses you have worked on",
+   "ask": "For each house: its name, where, the year, and what you did there.",
+   "how": "One line per house is enough, e.g. \"Intaaya, Bali, 2024: designed the tea room and trained the team.\" I write the house pages from it.",
+   "covers": [
+    "create-0",
+    "strips-0",
+    "create-a2"
+   ],
+   "unblocks": [
+    "create",
+    "strips"
+   ]
+  },
+  {
+   "id": "w-note-bamboo",
+   "kind": "write",
+   "group": "In your words",
+   "title": "Your tasting note for Bamboo Leaf Old Tea",
+   "ask": "How it tastes to you, in a sentence or two. It is the tea on the home shelf.",
+   "how": "Say it as you would at the table. I keep your words as they are.",
+   "covers": [
+    "featured-2"
+   ],
+   "unblocks": [
+    "featured"
+   ]
+  },
+  {
+   "id": "w-notes-picks",
+   "kind": "write",
+   "group": "In your words",
+   "title": "Tasting notes for your five picks",
+   "ask": "A sentence or two for each of the five teas marked as your pick.",
+   "how": "Name the tea, then the note. Do them one at a time, any order.",
+   "covers": [
+    "shop-2"
+   ],
+   "unblocks": [
+    "shop"
+   ]
+  },
+  {
+   "id": "w-next-piece",
+   "kind": "write",
+   "group": "In your words",
+   "title": "The next magazine piece",
+   "ask": "What should the next piece be, and who is in it?",
+   "how": "One idea already waiting: what you love about tea, built on your two films. Say yes to that, or name another.",
+   "covers": [
+    "read-0",
+    "read-a0",
+    "read-a2"
+   ],
+   "unblocks": [
+    "read"
+   ]
+  },
+  {
+   "id": "p-bamboo",
+   "kind": "photo",
+   "group": "Photographs",
+   "title": "Bamboo Leaf Old Tea",
+   "ask": "Two photos: the dry leaf in its basket, and the liquor in a cup.",
+   "how": "Add them here, or type the catalogue number from teajia-photos/photo-catalogue.",
+   "covers": [
+    "featured-0",
+    "featured-a0"
+   ],
+   "unblocks": [
+    "featured"
+   ]
+  },
+  {
+   "id": "p-picks",
+   "kind": "photo",
+   "group": "Photographs",
+   "title": "Your five picks",
+   "ask": "One photo for each of the five teas marked as your pick.",
+   "how": "Dry leaf on a plain ground works best. Add them here or give catalogue numbers.",
+   "covers": [
+    "shop-0",
+    "shop-a0"
+   ],
+   "unblocks": [
+    "shop"
+   ]
+  },
+  {
+   "id": "p-houses",
+   "kind": "photo",
+   "group": "Photographs",
+   "title": "The houses",
+   "ask": "A photo of a designed room, and one each of Intaaya, Teajia Bali and Teajia Home.",
+   "how": "From the Spaces and People album. Add them here or give catalogue numbers.",
+   "covers": [
+    "create-a0",
+    "strips-a0",
+    "spaces-a0"
+   ],
+   "unblocks": [
+    "create",
+    "strips",
+    "spaces"
+   ]
+  },
+  {
+   "id": "p-table",
+   "kind": "photo",
+   "group": "Photographs",
+   "title": "A real table with guests",
+   "ask": "Two or three photos of people at a table with you pouring.",
+   "how": "From the Spaces and People album (610). Only photos the people in them would be glad to see.",
+   "covers": [
+    "deepen-a0",
+    "events-a0",
+    "host-a0"
+   ],
+   "unblocks": [
+    "deepen",
+    "events",
+    "host"
+   ]
+  },
+  {
+   "id": "p-open-space",
+   "kind": "photo",
+   "group": "Photographs",
+   "title": "Rooms for \"I want to open a space\"",
+   "ask": "Pick your own rooms to replace the fillers on Start here.",
+   "how": "A shortlist is ready at teajia-photos/shortlist/open-a-space on your Mac. Give the numbers you like.",
+   "covers": [
+    "start-a0"
+   ],
+   "unblocks": [
+    "start"
+   ]
+  },
+  {
+   "id": "p-films",
+   "kind": "photo",
+   "group": "Photographs",
+   "title": "Short films for covers and lessons",
+   "ask": "Which loops should go where? Suggested: 015 iron kettle steaming (Start here cover), 256 Chaozhou gongfu brewing (Lessons), 005 empty tea room (Create), 086 round window (your own space).",
+   "how": "Say yes to the suggestions, or swap numbers from videos.csv.",
+   "covers": [
+    "start-a1",
+    "read-a1",
+    "create-a1",
+    "spaces-a1",
+    "deepen-a1",
+    "events-a1",
+    "shop-a2"
+   ],
+   "unblocks": [
+    "start",
+    "read",
+    "create",
+    "spaces",
+    "deepen",
+    "events",
+    "shop"
+   ]
+  },
+  {
+   "id": "l-create-design",
+   "kind": "life",
+   "group": "At the table",
+   "title": "Finish the Create design with Fable",
+   "ask": "Pick the Create design in the home page thread so it can be built.",
+   "how": "It is waiting on your choice there. Mark it done once you have picked.",
+   "covers": [
+    "create-2"
+   ],
+   "unblocks": [
+    "create"
+   ]
+  },
+  {
+   "id": "l-first-table",
+   "kind": "life",
+   "group": "At the table",
+   "title": "Host the first table and share its recap",
+   "ask": "Pour one table through Teajia, then put its recap on the Tea Table with a guest's yes.",
+   "how": "This one piece fills Deepen, the strips on home and the past sessions at once.",
+   "covers": [
+    "deepen-0",
+    "strips-1",
+    "deepen-a2"
+   ],
+   "unblocks": [
+    "deepen",
+    "strips",
+    "events"
+   ]
+  },
+  {
+   "id": "l-public-session",
+   "kind": "life",
+   "group": "At the table",
+   "title": "Put one session on the calendar",
+   "ask": "One open session people can ask a seat at.",
+   "how": "Make it in Manage or tell me the date, place and teas and I set it up for you to confirm.",
+   "covers": [
+    "events-0",
+    "start-5",
+    "start-6"
+   ],
+   "unblocks": [
+    "events",
+    "start"
+   ]
+  },
+  {
+   "id": "l-excerpt",
+   "kind": "life",
+   "group": "At the table",
+   "title": "Approve a first tasting excerpt",
+   "ask": "Once someone shares a tasting, approve one line of it for home.",
+   "how": "It waits in Manage under tasting excerpts. One tap.",
+   "covers": [
+    "strips-2"
+   ],
+   "unblocks": [
+    "strips"
+   ]
+  },
+  {
+   "id": "l-people",
+   "kind": "write",
+   "group": "At the table",
+   "title": "The next people on the site",
+   "ask": "Who should be on the people page next? Hosts and makers you know.",
+   "how": "Names and one line each. I ask them for a portrait and their words.",
+   "covers": [
+    "people-0",
+    "people-a0"
+   ],
+   "unblocks": [
+    "people"
+   ]
+  },
+  {
+   "id": "a-gongfu",
+   "kind": "approve",
+   "group": "Claude drafts, you approve",
+   "title": "Gongfu brewing on each tea page",
+   "ask": "Read the brewing advice for each tea and say yes or change it.",
+   "how": "Gongfu only, researched per tea type, aged teas included. I put the draft link here when it is ready.",
+   "covers": [
+    "shop-1",
+    "featured-1"
+   ],
+   "unblocks": [
+    "shop",
+    "featured"
+   ]
+  },
+  {
+   "id": "a-hosting",
+   "kind": "approve",
+   "group": "Claude drafts, you approve",
+   "title": "A page that explains hosting",
+   "ask": "Read the page a signed-out visitor sees before sign-in.",
+   "how": "Free to host, your record is yours, what a host does. Draft link here when ready.",
+   "covers": [
+    "host-0"
+   ],
+   "unblocks": [
+    "host",
+    "start"
+   ]
+  },
+  {
+   "id": "a-lessons",
+   "kind": "approve",
+   "group": "Claude drafts, you approve",
+   "title": "The four lessons still coming soon",
+   "ask": "Read each draft: Six Foundations, Brewing by Tea Type, Three Journeys, Reading and Listening.",
+   "how": "Drafted from the Wisdom Base and your own pieces. You correct; nothing goes live without your yes.",
+   "covers": [
+    "read-1"
+   ],
+   "unblocks": [
+    "read",
+    "start"
+   ]
+  }
+ ]
+}

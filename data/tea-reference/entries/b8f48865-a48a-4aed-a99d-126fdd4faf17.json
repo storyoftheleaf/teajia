@@ -31,10 +31,6 @@
         "text": "[Tieguanyin](tieguanyin:definition) is both a cultivar and the partly oxidised [oolong](oolong:definition) made from it. The leaf is rolled into tight balls by [wrapping it in cloth](tieguanyin:making), pressing it and drying it a little, again and again, with each round making it tighter."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Tieguanyin is usually brewed gongfu style with water at or near the boil, about 95 to 100°C; the light green style is often taken a little cooler, about 85 to 95°C. Use about 4 to 8 grams of leaf in a 100 to 150 ml gaiwan or pot, about a third full. A quick rinse, poured off at once, is common. Steeps start short, about 10 to 30 seconds, and grow a few seconds longer each round, and a good Tieguanyin gives about six to eight. In a larger pot, use about 2.5 to 5 grams for 240 to 350 ml and steep two to three minutes."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Tieguanyin",
@@ -76,10 +72,6 @@
     },
     {
       "claimId": "tieguanyin:making",
-      "rev": 1
-    },
-    {
-      "claimId": "tieguanyin:brewing",
       "rev": 1
     },
     {

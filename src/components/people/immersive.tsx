@@ -46,7 +46,7 @@ export function PeopleRoot({ children, rootRef, testId }: { children: ReactNode;
 
 /** The one sticky block at the top of the page: the nav with its progress line. */
 export function StickyChrome({ children }: { children: ReactNode }) {
-  return <div className="sticky top-0 z-20">{children}</div>;
+  return <div className="sticky top-[env(safe-area-inset-top)] z-20">{children}</div>;
 }
 
 /** The nav: back chevron and wordmark on the left, the eyebrow on the right, the gold progress line under it. */

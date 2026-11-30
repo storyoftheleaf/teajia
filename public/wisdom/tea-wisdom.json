@@ -2,17 +2,17 @@
   "meta": {
     "name": "Teajia Tea Wisdom Base",
     "version": "1.0.0",
-    "generatedAt": "2026-11-27",
+    "generatedAt": "2026-11-30",
     "license": "CC BY 4.0, see LICENSE.txt",
     "homepage": "https://teajia.com",
     "contact": "hello@teajia.com",
     "counts": {
-      "cultivars": 79,
+      "cultivars": 80,
       "regions": 185,
       "teaVarieties": 316,
       "producers": 10,
       "styles": 10,
-      "marks": 15,
+      "marks": 20,
       "namedTeas": 22,
       "vocabulary": 25,
       "researchSources": 1,
@@ -4290,6 +4290,27 @@
       "authorshipRung": "drafted"
     },
     {
+      "id": "zhuangyuan-hong",
+      "name": "Zhuangyuan Hong",
+      "chineseName": "状元红",
+      "altNames": [],
+      "originCountry": "China",
+      "originRegion": "Wuyi Mountains (Fujian)",
+      "developedYear": null,
+      "parentage": null,
+      "description": "'Zhuangyuan red'. A Wuyi named bush (mingcong), so its tea is a rock oolong; the hong belongs to the bush's name and does not make it a red tea. It takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown. A shrub with medium-sized leaves that sprouts late, picked in early May, rare, and usually given a medium roast.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null,
+      "authorshipRung": "drafted"
+    },
+    {
       "id": "zi-juan",
       "name": "Zi Juan",
       "chineseName": "紫娟",
@@ -7656,6 +7677,19 @@
       "description": "One of the three traditional grades of loose Anhua dark tea, made from the finest, most tender tips picked in early spring. The other two grades, named alongside it in the source write-up, are Tianjian and Shengjian (neither has its own product in this collection)."
     },
     {
+      "id": "gushu",
+      "name": "Gushu",
+      "chineseName": "古树",
+      "altNames": [
+        "Gu Shu",
+        "Old Tree",
+        "Ancient Tree",
+        "Old-tree"
+      ],
+      "appliesToTypes": [],
+      "description": "A word about the tree: leaf from old tea trees, usually a hundred years or more. Seen on raw, ripe and red tea from Yunnan."
+    },
+    {
       "id": "jia-ji",
       "name": "Jia Ji",
       "chineseName": "甲级",
@@ -7666,6 +7700,18 @@
         "Dark"
       ],
       "description": "A first/A-grade leaf classification indicating higher-quality selection than standard production. Appears in this collection under more than one producer (Menghai, Liao Fu), so it is a shared grading term rather than one producer's exclusive mark."
+    },
+    {
+      "id": "pre-qingming",
+      "name": "Pre-Qingming",
+      "chineseName": "明前",
+      "altNames": [
+        "Mingqian",
+        "Ming Qian",
+        "Before Qingming"
+      ],
+      "appliesToTypes": [],
+      "description": "A picking-time word: leaf picked before the Qingming festival in early spring. Mainly a green tea term, also seen on other teas."
     },
     {
       "id": "red-seal",
@@ -7680,6 +7726,31 @@
         "Sheng"
       ],
       "description": "One of the most revered designations in pu-erh history, originally referring to cakes marked with a red seal on the wrapper by the China National Tea Corporation. The name persisted for high-grade productions after the original Red Seal era passed."
+    },
+    {
+      "id": "suan-gan-cha",
+      "name": "Suan Gan Cha",
+      "chineseName": "酸柑茶",
+      "altNames": [
+        "Sour Citrus Tea",
+        "Suan Gan Tea",
+        "Sour Orange Tea",
+        "酸柑仔茶"
+      ],
+      "appliesToTypes": [],
+      "description": "Hakka sour citrus tea from Taiwan: a tiger head citrus filled with its own flesh, tea leaf and herbs, steamed, pressed, roasted and sun dried for about half a year."
+    },
+    {
+      "id": "tender-bud",
+      "name": "Tender Bud",
+      "chineseName": "嫩芽",
+      "altNames": [
+        "Tender-Bud",
+        "Nen Ya",
+        "Nenya"
+      ],
+      "appliesToTypes": [],
+      "description": "A picking word for young, bud-rich leaf. Seen across tea types, including fine ripe pu-erh grades."
     },
     {
       "id": "three-cranes",
@@ -7707,6 +7778,19 @@
         "Dark"
       ],
       "description": "A named premium product line ('Ten Thousand Words') within the Liao Fu dark tea lineage, produced at AAA grade."
+    },
+    {
+      "id": "ya-bao",
+      "name": "Ya Bao",
+      "chineseName": "芽苞",
+      "altNames": [
+        "Yabao",
+        "Yaobao",
+        "Ya Bao Cha",
+        "Bud Pod"
+      ],
+      "appliesToTypes": [],
+      "description": "A bud-only tea: the plump unopened buds of wild or old Yunnan trees, sun dried. Seen loose and pressed."
     },
     {
       "id": "yellow-label",

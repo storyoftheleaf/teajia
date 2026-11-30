@@ -27,10 +27,6 @@
         "text": "The method [came to Yunnan in 1973](shou:piling-1973), when a team of seven from the Kunming, Menghai and Xiaguan factories went to Guangzhou to learn it. Kunming found that Guangzhou’s warm water failed in its cooler, drier air and succeeded with cold water the next year. By 1975 Menghai’s way of piling had settled into the ripe pu’er made today."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup. Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "ripe pu’er",
@@ -54,14 +50,6 @@
     },
     {
       "claimId": "shou:piling-1973",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:brewing",
       "rev": 1
     },
     {

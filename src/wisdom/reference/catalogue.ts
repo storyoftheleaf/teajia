@@ -18,28 +18,25 @@ import {
   GENERATED_TEA_REFERENCE_REGISTRY,
 } from './generatedPages';
 import { GENERATED_CLAIMS } from './generatedClaims';
+import { listingFacts } from './listingFacts';
+import { appliesTo } from './listingPassages';
 
 /**
  * A style page that is not itself a tea type (Liu Bao inside Dark) carries
- * its teas through its approved claims' conditions: a recorded type and,
- * where given, recorded origin parts. Never the product's name, except for a
- * way of making the name carries (process_in_name, GABA).
+ * its teas through its approved claims' conditions, read by the one matcher
+ * the shop and the composer use (`appliesTo`): a recorded type, recorded
+ * origin parts and, for a style, a word the tea is sold under. A place never
+ * names a style (Adrian, 2026-11-29), so a red tea from Yunnan is not listed
+ * under Dian Hong unless its name says so.
  */
 function matchesStylePage(product: PublicProduct, pageId: string): boolean {
-  const type = normalizeTeaType(product.type);
-  const parts = [product.originRegion, product.originCountry]
-    .filter(Boolean).join(',').split(',').map(part => normalizedWords(part)).filter(Boolean);
-  return GENERATED_CLAIMS.some(claim => {
-    if (claim.pageId !== pageId) return false;
-    const when = claim.appliesWhen;
-    if (!when.type || when.type !== type) return false;
-    // A way of making named in the tea's name (GABA) is the one case a name decides; it never names a place.
-    if (when.process_in_name) {
-      const words = normalizedWords(product.productName ?? '').split(' ').filter(Boolean);
-      return when.process_in_name.some(value => words.includes(value));
-    }
-    return (when.origin_includes ?? []).every(value => parts.includes(value));
+  const facts = listingFacts({
+    type: product.type,
+    originRegion: [product.originRegion, product.originCountry].filter(Boolean).join(','),
+    name: product.productName,
+    chineseName: product.chineseName,
   });
+  return GENERATED_CLAIMS.some(claim => claim.pageId === pageId && Boolean(claim.appliesWhen.type) && appliesTo(claim.appliesWhen, facts));
 }
 
 const PLACE_LEVELS = new Set<PlaceLevel>([

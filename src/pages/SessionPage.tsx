@@ -168,7 +168,7 @@ export default function SessionPage() {
 
   return (
     <div className="min-h-dvh bg-tea-bg text-tea-text flex flex-col">
-      <header className="sticky top-0 z-10 bg-tea-bg/95 backdrop-blur border-b border-tea-border">
+      <header className="sticky top-[env(safe-area-inset-top)] z-10 bg-tea-bg/95 backdrop-blur border-b border-tea-border">
         <div className="flex items-center px-4 py-3">
           <button
             type="button"

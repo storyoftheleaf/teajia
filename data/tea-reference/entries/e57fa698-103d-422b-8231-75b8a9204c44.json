@@ -31,10 +31,6 @@
         "text": "As with all Dancong, the leaf is withered in the sun, then [shaken and rested in rounds](dancong:making) to bruise its edges, fixed at high heat, rolled into long strips and roasted as it is refined. This is a 2026 tea. Freshly roasted Dancong is [rested for some months](dancong:ageing) before it is drunk, and it keeps sealed, dry, cool and out of the light."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Brew it gongfu style in a small gaiwan or clay pot, with about 3 to 8 grams for 100 to 120 ml and hot water, about 88 to 100°C; Chinese accounts mostly say 95 to 100°C. A quick rinse is common. Steeps start at a few seconds and grow a few seconds each round, and a good Dancong gives about eight to fifteen. Too long, too hot or too much leaf and it turns bitter and astringent."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Phoenix Dancong",
@@ -72,10 +68,6 @@
     },
     {
       "claimId": "dancong:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "dancong:brewing",
       "rev": 1
     },
     {

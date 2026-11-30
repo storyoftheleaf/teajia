@@ -43,7 +43,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -52,6 +52,15 @@
           "text": "In a small pot or gaiwan, use water at the boil and start with a steep of about 15 to 30 seconds, a little longer each round. Pressed and aged Anhua tea is also commonly simmered in a pot.",
           "approved_at": "2026-11-25",
           "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Anhua dark tea style kit",
+          "text": "Anhua tea takes water at a full boil, ideally in a thick clay pot that keeps the heat in. Use about 5 to 6 grams to 100 ml, eased off the brick just before you brew. Rinse once or twice, quickly. Start with 10 to 30 seconds; a tight or old brick can take the longer end at first, and once the leaf loosens after the second steep, pour faster. Then add about 10 seconds each round. A good Fu brick or Qian Liang gives ten infusions or more.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -735,9 +744,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -763,9 +778,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -797,15 +818,21 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -814,6 +841,15 @@
           "text": "Brew it gongfu style in a small gaiwan or clay pot, with about 3 to 8 grams for 100 to 120 ml and hot water, about 88 to 100°C; Chinese accounts mostly say 95 to 100°C. A quick rinse is common. Steeps start at a few seconds and grow a few seconds each round, and a good Dancong gives about eight to fifteen. Too long, too hot or too much leaf and it turns bitter and astringent.",
           "approved_at": "2026-11-25",
           "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Phoenix Dancong style kit",
+          "text": "Dancong is brewed the Chaozhou way, with plenty of leaf, very hot water and fast pours. Use about 5 to 7 grams to 100 ml in a gaiwan or small clay pot, with water at or near the boil, 95 to 100°C, which lifts its aroma. Rinse quick and light, a few seconds. Then pour almost as soon as the vessel is full, about 5 to 10 seconds for the first few steeps, and lengthen slowly as the leaf opens; a good Dancong gives eight to fifteen. Long steeps and too much leaf are what turn it bitter, so if a cup bites, pour faster or use a little less leaf.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -825,9 +861,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -859,9 +901,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -898,9 +946,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -932,9 +986,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -998,9 +1058,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -1037,9 +1103,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
         ]
       },
       "attribution": null,
@@ -1149,7 +1221,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -1158,6 +1230,15 @@
           "text": "Dark tea takes boiling water. Its leaf is mature and dense, so it gives up its flavour slowly and is hard to overbrew. Rinse it first with boiling water and pour that off within seconds: the rinse wakes the leaf and washes off dust and any stale smell from storage, and an old tea may take a second rinse. In a small pot use plenty of leaf, about 7 grams to 120 ml, then steep very briefly at first and a little longer each time; a good dark tea gives many cups.",
           "approved_at": "2026-11-24",
           "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Dark tea in general",
+          "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -1174,7 +1255,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -1183,6 +1264,15 @@
           "text": "From a brick, cake or basket, ease the leaf off along the edge or from the top with a pick rather than snapping it. Whole pieces give up their flavour steadily; crumbs release it all at once and cloud the cup.",
           "approved_at": "2026-11-24",
           "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Dark tea in general",
+          "text": "From a brick, cake or basket, ease the leaf off with a pick along a natural crack between the layers, and lift it in flakes rather than snapping it. Crumbs release everything at once and cloud the cup.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -1204,7 +1294,7 @@
           "gloss": "simmering"
         }
       ],
-      "status": "approved",
+      "status": "withdrawn",
       "current_rev": 1,
       "revisions": [
         {
@@ -1217,7 +1307,10 @@
           "evidence_ids": []
         }
       ],
-      "withdrawn": null
+      "withdrawn": {
+        "at": "2026-11-29",
+        "reason": "Adrian, 2026-11-29: no large-pot or simmering advice anywhere; gongfu only"
+      }
     },
     {
       "claim_id": "dark:common-impressions",
@@ -1368,9 +1461,13 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1396,15 +1493,19 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -1413,6 +1514,15 @@
           "text": "Dian Hong takes hot water, roughly 90 to 100°C. A common start is about 5 grams to 100 ml, with short steeps that lengthen slowly as the leaf opens.",
           "approved_at": "2026-11-24",
           "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "All red tea; Dian Hong where the origin is Yunnan",
+          "text": "Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -1424,9 +1534,13 @@
       "axis": "sensory_observation",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1452,9 +1566,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1486,9 +1604,13 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1514,9 +1636,13 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1548,9 +1674,13 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1582,9 +1712,13 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
         ]
       },
       "attribution": null,
@@ -1663,7 +1797,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -1672,6 +1806,15 @@
           "text": "Gongfu style, use about 1 gram of leaf to 15 to 25 ml of water, for example 5 grams in a 100 to 110 ml gaiwan; weigh it, since the leaf is light and bulky. Silver Needle and young, delicate tea take water below the boil, about 75 to 90°C; older, leafier or aged tea takes water at or near the boil. Start with a steep of 10 to 45 seconds and add a few seconds each round. An aged cake is often rinsed quickly first, and older pressed tea can be simmered on the stove, about 5 grams to 500 ml for 3 to 10 minutes; young, delicate tea is not.",
           "approved_at": "2026-11-25",
           "reason": "Adrian approved the Fujian white kit 2026-11-25",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Fujian white style kit",
+          "text": "Weigh about 5 grams to 100 ml, about a third of a gaiwan, because the leaf is light and bulky. Fuding and Zhenghe Silver Needle take water around 85 to 90°C and a first steep of 20 to 30 seconds; White Peony a little hotter, up to about 95°C; Shou Mei and Gong Mei take water just off a full boil. Then add about 5 seconds each round, for five to eight infusions. An aged white or a cake takes boiling water and a rinse or two, which wakes the leaf and clears any storage smell; keep the first pours short and lengthen them as the pressed leaf opens.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -2012,7 +2155,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -2021,6 +2164,15 @@
           "text": "In a cup or pot, steep it for about two to five minutes. It is forgiving of small changes in water temperature and steeping time. It can also be cold-brewed, steeped for some hours in the fridge.",
           "approved_at": "2026-11-25",
           "reason": "Adrian approved the GABA oolong kit 2026-11-25",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "GABA oolong process kit",
+          "text": "Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -2474,7 +2626,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -2483,6 +2635,15 @@
           "text": "Green tea takes water well below the boil, about 80°C, a little cooler for the youngest leaf and a little warmer for older, larger leaf. Boiling water draws out bitterness and dries the cup. A common start is about 2 grams of leaf to 100 ml, in a glass or a small gaiwan, with short steeps of half a minute to two minutes, and the same leaf can be brewed a few times.",
           "approved_at": "2026-11-25",
           "reason": "Adrian approved the green tea kit 2026-11-25",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Green tea family kit",
+          "text": "Use about 3 to 5 grams to 100 ml in a gaiwan or a small glass, with water well below the boil, about 80 to 85°C, because hotter water scalds the tender leaf and draws out bitterness. A rinse is optional; if you give one, keep it to a few seconds. Start with 10 to 15 seconds and add a few seconds each round. It gives fewer infusions than oolong, usually four or five. The youngest bud teas like the cooler end; larger, older leaf can take a little more heat and time. If a cup turns bitter, cool the water or pour sooner.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -2686,7 +2847,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -2695,6 +2856,15 @@
           "text": "In a cup or pot, use about 3 grams for 240 ml, with water at 90 to 100°C, and steep about two to five minutes, usually around three. Gongfu style, use about 5 grams in a 100 to 110 ml gaiwan or pot, with short steeps that grow a little longer each round. Too hot or too long and the smoke turns harsh and bitter and covers the tea.",
           "approved_at": "2026-11-24",
           "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Lapsang and Wuyi red style kit",
+          "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -2738,9 +2908,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Red",
+        "name_any": [
+          "lapsang",
+          "zhengshan",
+          "souchong",
+          "xiaozhong"
         ]
       },
       "attribution": null,
@@ -2782,9 +2958,15 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Red",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Red",
+        "name_any": [
+          "lapsang",
+          "zhengshan",
+          "souchong",
+          "xiaozhong"
         ]
       },
       "attribution": null,
@@ -3010,9 +3192,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3038,9 +3224,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3082,15 +3272,19 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -3099,6 +3293,15 @@
           "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket's bamboo leaf is often brewed with it. Aged tea can also be simmered in a larger pot, about 1 gram to 200 to 300 ml, for a few minutes or longer.",
           "approved_at": "2026-11-25",
           "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Liu An basket tea style kit",
+          "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket’s bamboo leaf is often brewed with it. An aged Liu An takes a full boil and a pot that holds the heat, because old, dense leaf opens slowly. If a cup runs heavy, pour sooner.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -3110,9 +3313,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3138,9 +3345,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3187,9 +3398,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3221,9 +3436,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3249,9 +3468,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3277,9 +3500,13 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan"
         ]
       },
       "attribution": null,
@@ -3305,9 +3532,14 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3333,9 +3565,14 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3361,9 +3598,14 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3389,15 +3631,20 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -3406,6 +3653,15 @@
           "text": "Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more.",
           "approved_at": "2026-11-24",
           "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Liu Bao tea",
+          "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -3417,9 +3673,14 @@
       "axis": "sensory_observation",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3456,9 +3717,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3490,9 +3756,14 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3518,9 +3789,14 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3552,9 +3828,14 @@
       "axis": "process",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3586,9 +3867,14 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3623,9 +3909,14 @@
       "axis": "sensory_observation",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3657,9 +3948,14 @@
       "axis": "type",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Dark",
         "origin_includes": [
           "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
         ]
       },
       "attribution": null,
@@ -3833,7 +4129,11 @@
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": true,
-      "applies_when": {},
+      "applies_when": {
+        "origin_includes": [
+          "menghai"
+        ]
+      },
       "attribution": null,
       "terms": [
         {
@@ -4227,7 +4527,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -4236,6 +4536,15 @@
           "text": "Oolong is most often brewed gongfu style, in a small gaiwan or clay pot with plenty of leaf and short steeps, and it stands many rounds. A common start is about 4 to 6 grams to 100 ml, with a first steep of roughly 5 to 15 seconds and 5 to 10 seconds more each round. Light, green-style oolong takes water a little off the boil, about 90 to 95°C; heavily oxidised, roasted and aged oolong takes water at a full boil. Many people pour a quick first rinse to wake tightly rolled leaf. In a larger pot, use less leaf and steep for a few minutes.",
           "approved_at": "2026-11-24",
           "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+          "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -4553,7 +4862,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -4562,6 +4871,15 @@
           "text": "Red tea takes water near the boil, about 90 to 100°C; hotter water draws out its aroma and flavour more fully, but its bitterness faster too. In a pot or mug, use about a rounded spoon of leaf for each cup and steep three to five minutes, less for broken leaf and a little less, and a little cooler, for a light, delicate tea. Left too long, it turns bitter and drying, because time and heat pull more tannins from the leaf.",
           "approved_at": "2026-11-24",
           "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "All red tea; Dian Hong where the origin is Yunnan",
+          "text": "Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with water around 90 to 95°C. Delicate bud teas like the cooler end; robust, larger leaf can go toward the boil. It needs no rinse, or only a quick one. Pour from a little height and pour out quickly: the first few steeps want only 5 to 10 seconds, then add 5 to 10 seconds each round, for eight to ten infusions. Left too long it turns bitter and drying, because time pulls more tannin from the leaf, so if a cup is harsh, pour faster before you lower the heat.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -4955,7 +5273,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -4964,6 +5282,15 @@
           "text": "Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more.",
           "approved_at": "2026-11-24",
           "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Raw pu'er in general",
+          "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -4980,7 +5307,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -4989,6 +5316,15 @@
           "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly.",
           "approved_at": "2026-11-24",
           "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Raw pu'er in general",
+          "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -5370,7 +5706,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -5379,6 +5715,15 @@
           "text": "Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups.",
           "approved_at": "2026-11-23",
           "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Gongfu brewing of ripe pu'er in general",
+          "text": "Ripe pu’er takes water at a full boil: the fermented, tightly packed leaf needs the heat to open, and it is far more forgiving than raw. Use about 6 to 7 grams to 100 ml, in a small clay pot if you have one, because clay holds the heat. Rinse once or twice for 5 to 10 seconds, until the wet leaf smells clean; the rinse wakes the leaf and carries off dust and any pile smell. Keep the first steeps quick, 5 to 10 seconds, or the cup turns thick and murky, then about 20 seconds in the middle and up to a minute at the end. Drain the pot fully each time. A good ripe tea gives ten infusions or more, and an aged one wants the full boil kept up all session, since steady heat brings out its aged aroma.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -5395,7 +5740,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -5404,6 +5749,15 @@
           "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup.",
           "approved_at": "2026-11-23",
           "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Cakes, bricks and tuo",
+          "text": "Break a cake, brick or tuo with a pick along its layers, in flakes and small chunks rather than crumbs; dust and broken leaf make the cup muddy and harsh.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -5657,7 +6011,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -5666,6 +6020,15 @@
           "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water and plenty of leaf. The leaf is coarse and gives up its flavour slowly, so people brew it two ways. Some steep it in short gongfu pours, a little longer each time. Others use long steeps while the pot is still hot, or simmer the leaf for several minutes in a pot, which is the traditional way on the plateau.",
           "approved_at": "2026-11-25",
           "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Sichuan border tea style kit",
+          "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water, plenty of leaf, about 5 to 7 grams to 100 ml, and a clay pot that holds the heat, because the coarse leaf gives up its flavour slowly. Steep in short pours, starting around 15 to 30 seconds and a little longer each time; late steeps can run well over a minute. It gives many infusions; if a cup runs heavy, pour sooner or use less leaf.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -6071,7 +6434,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -6080,6 +6443,15 @@
           "text": "Ball-rolled Taiwan oolong takes hot water, about 90 to 100°C, a fairly generous amount of leaf and short steeps; the balls open slowly and give many infusions. Roasted Dong Ding takes water from about 95°C to a full boil. Aged oolong takes very hot water, in a pot that holds its heat, clay above all. Oriental Beauty is the exception and takes cooler water, about 80 to 95°C.",
           "approved_at": "2026-11-24",
           "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+          "text": "Use about 6 grams to 100 ml in a gaiwan or small pot. High mountain oolong and roasted Dong Ding both take water at or near a full boil, 95 to 100°C, because the tight balls need the heat to open. Rinse by filling and pouring off at once. Give the first steep a little longer, about 25 to 45 seconds, so the balls can open, then add 5 to 15 seconds each round, for six to ten infusions. Oriental Beauty is the exception and takes cooler water, around 90°C. Aged oolong takes very hot water, in a pot that holds its heat, clay above all.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -6368,9 +6740,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6402,15 +6779,20 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -6419,6 +6801,15 @@
           "text": "Tieguanyin is usually brewed gongfu style with water at or near the boil, about 95 to 100°C; the light green style is often taken a little cooler, about 85 to 95°C. Use about 4 to 8 grams of leaf in a 100 to 150 ml gaiwan or pot, about a third full. A quick rinse, poured off at once, is common. Steeps start short, about 10 to 30 seconds, and grow a few seconds longer each round, and a good Tieguanyin gives about six to eight. In a larger pot, use about 2.5 to 5 grams for 240 to 350 ml and steep two to three minutes.",
           "approved_at": "2026-11-24",
           "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+          "text": "Use about 7 grams in a 110 to 120 ml gaiwan. Tieguanyin takes water at or near the boil, 95 to 100°C, because the tight balls need the heat to open. Rinse quickly and pour it off to wake the leaf. Start with 10 to 20 seconds and add 5 to 10 seconds each round. A good Tieguanyin still has aroma in its seventh. Drain the gaiwan completely each time, or the leaf keeps stewing and the next cup turns bitter. An aged Tieguanyin takes a full boil, in a clay pot that holds the heat.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -6430,9 +6821,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6458,9 +6854,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6502,9 +6903,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6541,9 +6947,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6575,9 +6986,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6603,9 +7019,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6642,9 +7063,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6707,9 +7133,14 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "anxi"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "tieguanyin",
+          "guanyin",
+          "guan"
         ]
       },
       "attribution": null,
@@ -6787,7 +7218,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -6796,6 +7227,15 @@
           "text": "The more delicate the leaf, the cooler the water. Silver Needle and young White Peony take water well below the boil, roughly 75 to 95°C; Shou Mei and aged white tea take water near or at the boil. In a gaiwan or small pot, about 3 to 7 grams to 100 to 150 ml, with short steeps that lengthen each round. White tea is light and bulky, so weigh it rather than measure by the spoon.",
           "approved_at": "2026-11-24",
           "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+          "text": "The more delicate the leaf, the cooler the water. Weigh about 5 grams for 100 ml, roughly a third of a gaiwan, because white tea is light and bulky and a spoon will mislead you. Silver Needle takes water around 85 to 90°C and a first steep of 20 to 30 seconds, since the downy buds give up their flavour slowly. White Peony takes water a little hotter, up to about 95°C, and Shou Mei water at or just off the boil. Add 5 to 10 seconds each round, for five to eight infusions. Aged white tea and cakes take boiling water and a quick rinse, which wakes the leaf; keep the first pours short and lengthen them as the pressed leaf opens.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -7230,9 +7670,18 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7264,15 +7713,24 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -7281,6 +7739,15 @@
           "text": "Wuyi tea is usually brewed gongfu style with water at or near the boil, about 95 to 100°C, and about 5 to 8 grams of leaf in a 100 to 120 ml gaiwan, a third to a half full. A quick rinse, poured off at once, is common. Steeps start short, about 5 to 20 seconds, and grow a few seconds longer each round, and good rock tea gives seven steeps or more. In a larger pot, use about 2 to 5 grams for 250 to 350 ml and steep two to three minutes.",
           "approved_at": "2026-11-24",
           "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
+          "text": "Rock tea wants plenty of leaf and water at a full boil, 95 to 100°C; a light roast can take 90 to 95°C. Use about 5 to 8 grams to 100 ml, filling a third of the gaiwan or more; a white porcelain gaiwan shows the tea honestly, and a clay pot holds the heat. Rinse once, pouring it off within a few seconds. Keep the first three steeps under about 20 seconds, then add 10 seconds or so each round. Good rock tea gives seven infusions or more. If the leaf is broken or the cup bitter, use less leaf and pour sooner. An aged rock tea takes the same full boil, in a clay pot that holds the heat.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -7292,9 +7759,18 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7364,9 +7840,18 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7398,9 +7883,18 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7442,9 +7936,18 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7470,9 +7973,18 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7541,9 +8053,18 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7569,9 +8090,18 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7613,9 +8143,18 @@
       "axis": "type",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Oolong",
         "origin_includes": [
           "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
         ]
       },
       "attribution": null,
@@ -7816,7 +8355,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -7825,6 +8364,15 @@
           "text": "Yunnan white is brewed gently, as a white tea is, in a gaiwan or small pot, and it gives many infusions; the leaf holds up well.",
           "approved_at": "2026-11-24",
           "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+          "text": "Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens.",
+          "approved_at": "2026-11-29",
+          "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
           "evidence_ids": []
         }
       ],
@@ -7844,7 +8392,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -7853,6 +8401,15 @@
           "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note. Yabao is sweet and silky, often with pine or herbal notes.",
           "approved_at": "2026-11-24",
           "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+          "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note.",
+          "approved_at": "2026-11-30",
+          "reason": "Ya Bao taken out: it is its own tea with its own page, not a Yunnan white (Adrian, 2026-11-30)",
           "evidence_ids": []
         }
       ],
@@ -8001,7 +8558,7 @@
           "gloss": "bud"
         }
       ],
-      "status": "approved",
+      "status": "withdrawn",
       "current_rev": 1,
       "revisions": [
         {
@@ -8014,7 +8571,10 @@
           "evidence_ids": []
         }
       ],
-      "withdrawn": null
+      "withdrawn": {
+        "at": "2026-11-30",
+        "reason": "Ya Bao is its own tea, not a Yunnan white (Adrian, 2026-11-30); it has its own page, ya-bao"
+      }
     },
     {
       "claim_id": "yunnan:geographic-frame",
@@ -14358,7 +14918,6 @@
       "listing_eligible": false,
       "applies_when": {
         "name_any": [
-          "wuzhou",
           "sanhe",
           "cranes"
         ],
@@ -14401,7 +14960,6 @@
       "listing_eligible": false,
       "applies_when": {
         "name_any": [
-          "wuzhou",
           "sanhe",
           "cranes"
         ],
@@ -14433,7 +14991,6 @@
       "listing_eligible": false,
       "applies_when": {
         "name_any": [
-          "wuzhou",
           "sanhe",
           "cranes"
         ],
@@ -15359,6 +15916,1051 @@
           "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
           "approved_at": "2026-11-27",
           "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pre-qingming:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "pre-qingming"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "明前",
+          "pinyin": "míng qián",
+          "gloss": "before Qingming"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
+          "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every specific in the section is common tea-trade knowledge and appears in the research note's agreed list: ming qian means picked before Qingming, around 4 or 5 April (point 1); yu qian is the next picking, to about 20 April (point 2); and the word belongs to Yangtze valley green tea (point 6). It invents nothing, keeps the picking time apart from type and place, uses no em dashes, and reads clearly without being thinned.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pre-qingming:why-valued",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "pre-qingming"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "明前",
+          "pinyin": "míng qián",
+          "gloss": "before Qingming"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
+          "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim (slow growth after winter, a pick window of days to a couple of weeks, mostly buds or a bud and one leaf, fresher and less bitter, a price above later leaf for both the cup and the scarcity) matches points 3, 4 and 5 of the research note's commonly agreed list and is well-known in the tea trade; it ties the claims to green teas like Longjing and Biluochun instead of tea in general, which keeps the grade apart from types such as pu'er where the word is borrowed; and it says why people care in plain, unhyped words with no em-dashes.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pre-qingming:where-used",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "pre-qingming"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "明前",
+          "pinyin": "míng qián",
+          "gloss": "before Qingming"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
+          "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim, that the word is a green tea word from the Yangtze valley tied to Longjing and Biluochun, borrowed elsewhere, and that the warmer south-west including Yunnan does not use it the same way, matches point 6 of the research note's agreed list and is common trade knowledge; it follows the page rules and house voice, uses no em-dashes and keeps the grade word apart from the places and teas.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pre-qingming:on-puer",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "pre-qingming"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "明前",
+          "pinyin": "míng qián",
+          "gloss": "before Qingming"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
+          "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim is backed by the research note: points 6 and 7 cover the word being borrowed from Jiangnan green tea and the first, main and late spring division with late budding on high old trees. The ripe sentence claims no more than the note, which found no standard and no source for pre-Qingming leaf in ripe pu'er. The text keeps grade, type and place apart and follows the page rules and house voice.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pre-qingming:grade-and-quality",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "pre-qingming"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "明前",
+          "pinyin": "míng qián",
+          "gloss": "before Qingming"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
+          "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim matches the research note's commonly agreed list: names a picking time only (point 1), later leaf is held by some to be stronger and to stand more steeps, and the price comes largely from low volume (point 5). It keeps time apart from place, type and quality as rule 4 requires, and it follows the house voice with no em dashes, no hype and no tasting notes.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tender-bud:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tender-bud"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嫩芽",
+          "pinyin": "nèn yá",
+          "gloss": "tender bud"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What Tender bud means and where single bud, one bud one leaf and one bud two leaves sit on the picking ladder. Tea generally.",
+          "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim (what means, the ladder from single bud to one bud two leaves to coarser bulk picking, fewer leaves meaning a more tender pick and usually a higher grade) is backed by points 1 and 2 of the research note's commonly agreed list. It keeps the trade terms, uses no em dashes and no hype, and says nothing about place, maker or type.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tender-bud:why-bud-is-valued",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tender-bud"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嫩芽",
+          "pinyin": "nèn yá",
+          "gloss": "tender bud"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
+          "text": "Young shoots hold more of the free amino acids that taste soft and sweet, and less of the harsh astringency that older leaf carries, so bud-heavy tea tends to drink sweeter and smoother. It also carries a fine coat of white or golden down, which shows in the dry leaf. The down is for looks and for the name; it is not what makes the cup sweet. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is in the research note's commonly agreed list: the amino acid and astringency link and the sweeter, smoother cup (point 4), the white or golden down that shows in the dry leaf but does not make the cup sweet (point 5), and bud-heavy leaf being scarcer and dearer (point 3). It is written about tea in general with no type, place or maker mixed in, gives the reader the reason people care, and follows the house voice with no hype and no em-dashes.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tender-bud:on-pu-er",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tender-bud"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嫩芽",
+          "pinyin": "nèn yá",
+          "gloss": "tender bud"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Bud words on ripe pu'er (Gong Ting, golden bud) name sorted-out fine grades with golden tips, market names rather than picking standards.",
+          "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: bud-rich ripe leaf is sorted out as the finest grades and sold as Gong Ting, golden bud and golden down (point 6), the golden tips (points 5 and 6), these being market names rather than picking standards, and sellers drawing the lines differently (point 7). It keeps grade apart from type and maker and follows the page rules and house voice.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tender-bud:what-it-tells-you",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tender-bud"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嫩芽",
+          "pinyin": "nèn yá",
+          "gloss": "tender bud"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Tender bud states leaf tenderness only, not place, age or quality.",
+          "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by point 8 of the research note: the word tells you how tender the leaf was, not where it grew, how old it is or how well it was made, and grade is not quality. The line that well made tea from older leaf can beat a careless bud tea is general trade knowledge, not an invented specific. The section has no em dashes, no superlatives and no tasting notes, and it says only what is true of the grade, not of any place or maker.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tender-bud:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tender-bud"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嫩芽",
+          "pinyin": "nèn yá",
+          "gloss": "tender bud"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Bud-heavy ripe pu'er is described as sweet, smooth and soft, with golden down on the dry leaf.",
+          "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim in the sentence appears in the research note's commonly agreed list. Item 6 says bud-rich ripe lots show golden down and are described as sweet and smooth, item 5 covers down as a visible mark of bud material, and all five sellers read describe the cup as sweet, smooth and soft. The sentence also keeps the grade apart from the type: it says these things of bud-heavy ripe pu'er only, not of tender bud in general.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gushu:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "gushu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "古树",
+          "pinyin": "gǔ shù",
+          "gloss": "old tree"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What Gushu means: a word about the tree (old tea trees), not a style, used on raw, ripe, red and white tea from Yunnan.",
+          "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim is in the research note's commonly agreed list: gushu means old tree (point 1), old trees rather than plantation bushes (point 4), and a word about the tree used on raw and ripe pu'er, red and white tea (point 3); it keeps grade and type apart, follows the page rules and house voice, and adds nothing invented.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gushu:age-and-plantation",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "gushu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "古树",
+          "pinyin": "gǔ shù",
+          "gloss": "old tree"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "How old a tree must be (the common 100-year line and stricter lines), the disputed big-tree tier, and old trees against plantation bushes.",
+          "text": "The line most often drawn is 100 years. Some drinkers and sellers hold gushu to a stricter 300 years. You will also meet da shu, big tree: some Chinese sources use it for the same thing as gushu, and one market scheme in English sets it apart as trees of about 50 to 100 years. Either way, both grow as full trees. Plantation tea, tai di cha, is the other end: low, clipped bushes set in rows on terraces from about the 1970s, planted for yield and easy picking. So the word separates old trees from plantation bushes, but where the age line falls is not settled.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim matches the research note: the 100-year line, the stricter 300-year line, the disputed meaning of da shu shown as disputed, old trees as full trees, and plantation bushes in rows from about the 1970s for yield; the numbers carry meaning, it has no em dashes and no hype, and grade is kept apart from type and place.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gushu:why-valued",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "gushu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "古树",
+          "pinyin": "gǔ shù",
+          "gloss": "old tree"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Why old-tree leaf is valued: low yield, and the fuller, longer-lasting cup drinkers describe; the price rests on both.",
+          "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: low yield and the fuller, longer cup are in agreed point 5 (4 of 5 sources), and the cup is put as what drinkers describe, which matches the open dispute over whether the chemistry really differs. Tying price to the cup and to scarcity is common trade knowledge. It answers why people care (rule 1), avoids data-only numbers (rule 2), is clear without being thin (rule 3), has no em-dashes or superlatives, and speaks only of the grade.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gushu:on-ripe-and-red",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "gushu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "古树",
+          "pinyin": "gǔ shù",
+          "gloss": "old tree"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 3,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
+          "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha is Yunnan red tea, dian hong, made from old-tree leaf instead of plantation leaf. It is a group of teas, not one variety, and dian hong itself is a young style from the early twentieth century, so only the trees are old.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is in the research note's agreed list: gushu means old-tree leaf on ripe and red tea alike (points 1 and 3), gushu hong cha is dian hong from old trees and a group rather than one tea, and dian hong dates from the early twentieth century (point 7). The section keeps grade and style apart by saying only the trees are old, and it breaks none of the page rules or the house voice.",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
+          "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha is Yunnan red tea, dian hong, made from old-tree leaf instead of plantation leaf. It is a group of teas, not one variety, and dian hong itself is a young style from the late 1930s, so only the trees are old.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: The only change swaps \"early twentieth century\" for \"the late 1930s\", which the research note's agreed point 7 supports (and the approved dian hong history section backs it), so the section is more exact and still true; every other claim is in the agreed list, grade and type stay separate, and it follows the page rules and house voice.",
+          "evidence_ids": []
+        },
+        {
+          "rev": 3,
+          "origin": "approved",
+          "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
+          "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha means red tea made from old-tree leaf instead of plantation leaf. The word names the trees, not a style of red tea, so it does not tell you how the red tea was made or which kind of red tea it is.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: The edit removes the live text's wrong claim that gushu hong cha is dian hong, which Adrian corrected on 2026-11-29; every remaining claim is supported by the research note (points 1, 3 and 4 and the correction), it keeps the grade apart from the type of tea, and it follows the house voice with no em-dashes or fine print.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gushu:selling-word",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "gushu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "古树",
+          "pinyin": "gǔ shù",
+          "gloss": "old tree"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Tree age is hard to prove from a finished tea, so on a label it is the seller's description; blending is common.",
+          "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim matches item 6 of the research note's commonly agreed list (6 of 8 sources: tree age is hard to prove, is estimated from the trunk or what villagers say, and gushu is blended with younger or plantation leaf), and the section follows the page rules and house voice, with no em dashes, no hype and nothing said about a type or maker that belongs to the grade.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ya-bao:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "ya-bao"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "芽苞",
+          "pinyin": "yá bāo",
+          "gloss": "bud pod"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What Ya Bao is: the plump unopened bud, a bud-only tea and a picking word.",
+          "text": "Ya bao means a bud, sometimes translated bud pod or bud sheath: the plump, unopened bud of a Yunnan tea tree, picked before any leaf has come out. The tea sold under the name is made of buds alone. It is a picking word for the part of the plant, not a place or a style.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: the bud pod and bud sheath translations come from its Chinese names list, the buds-only tea and the Yunnan trees are both commonly agreed (5 of 6 sources each), and calling it a picking word keeps the grade apart from the tea's type, as rule 4 requires; it also adds nothing about the disputed plant, method or classification, and the plain wording meets his page rules and the house voice.",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "What Ya Bao is: the plump unopened bud, a bud-only tea and a picking word.",
+          "text": "Ya bao means bud pod: the fat, tightly closed winter bud of a wild tree in Yunnan, picked before it opens. It is a tea of its own. Sellers often file it under white tea or pu’er because of how simply it is dried, but it is a different part of the plant, and sometimes a different plant altogether.",
+          "approved_at": "2026-11-30",
+          "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ya-bao:how-made-and-sold",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "ya-bao"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "芽苞",
+          "pinyin": "yá bāo",
+          "gloss": "bud pod"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Where Ya Bao comes from (wild or old Yunnan trees, picked once a year around late winter or early spring), sun dried like white tea, sold loose or pressed.",
+          "text": "Ya bao comes from wild or very old trees in Yunnan, which is why there is little of it, and it is picked once a year, in winter or early spring. It is usually made in the white tea style. It is sold as loose buds and pressed into cakes, and it is filed under white tea by some and under pu’er by others.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim matches the research note's commonly agreed list: wild or old Yunnan trees and the small supply, one picking a year in winter or early spring, the white tea style, sold loose or pressed, and the dispute over whether it is white tea or pu'er. It keeps grade and type apart, follows the page rules and the house voice, and has no em-dashes, hype or tasting notes.",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Where Ya Bao comes from (wild or old Yunnan trees, picked once a year around late winter or early spring), sun dried like white tea, sold loose or pressed.",
+          "text": "The buds come from wild trees that grow scattered through the forests of south-west Yunnan, not from rows in a garden. They form in late winter, and they are picked in the first weeks of the year, usually January or February, once a year only. After picking they are simply dried in the sun, with nothing else done to them. Ya bao is sold as loose buds and pressed into cakes.",
+          "approved_at": "2026-11-30",
+          "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ya-bao:what-it-tells",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "ya-bao"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "芽苞",
+          "pinyin": "yá bāo",
+          "gloss": "bud pod"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The word says the tea is buds; it does not say which tree, its age, the village or how it was dried.",
+          "text": "Ya bao tells you the tea is made of buds from wild or old Yunnan trees. It does not settle which tree they came from, exactly how old the trees are, which village grew them, or how the buds were dried.",
+          "approved_at": "2026-11-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: buds only (5 of 6 sources) and from wild or old Yunnan trees (5 of 6), and the limits it lists (which plant, tree age, village, drying method) are the points the note records as disputed or not settled; it keeps grade apart from place and maker and follows the page rules and house voice.",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "The word says the tea is buds; it does not say which tree, its age, the village or how it was dried.",
+          "text": "Ya bao tells you the tea is winter buds from wild Yunnan trees, sun dried. It does not tell you which plant they came from, which village or mountain, how old the trees are, or how the buds were kept since.",
+          "approved_at": "2026-11-30",
+          "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ya-bao:which-plant",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "ya-bao"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "芽苞",
+          "pinyin": "yá bāo",
+          "gloss": "bud pod"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Which plant ya bao buds come from: not the ordinary tea plant's bud; sellers name C. crassicolumna, C. taliensis or a wild large-leaf variety",
+          "text": "A ya bao bud is not the slender bud of the ordinary tea plant. It is a sheaf of buds nested inside each other, like a bamboo shoot or a hop cone, that would have grown into a shoot of four or five leaves. Which plant it comes from varies, and sellers do not agree. Some name Camellia crassicolumna, a wild relative of the tea plant; others name Camellia taliensis, the wild Dali tea; others a wild variety of the Yunnan large-leaf tea plant. So a ya bao may not be Camellia sinensis at all.",
+          "approved_at": "2026-11-30",
+          "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ya-bao:caffeine",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "ya-bao"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "芽苞",
+          "pinyin": "yá bāo",
+          "gloss": "bud pod"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Caffeine in ya bao depends on the plant: none reported in C. crassicolumna, present in C. taliensis",
+          "text": "How much caffeine a ya bao has depends on its plant. Buds of Camellia crassicolumna are reported to have none, and some sellers describe their ya bao as having extremely little. Camellia taliensis does contain caffeine. A seller's word for the plant is the best guide you will get.",
+          "approved_at": "2026-11-30",
+          "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ya-bao:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "ya-bao"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "芽苞",
+          "pinyin": "yá bāo",
+          "gloss": "bud pod"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What people often notice in Ya Bao itself (never white tea's notes): pale liquor, sweet, pine and resin, fruit, gentle, many infusions",
+          "text": "A pale liquor with a sweet scent. Pine needles and resin come first for most people, then fruit such as apricot, peach or berries. The cup is gentle, seldom bitter, and the buds hold up to a great many infusions.",
+          "approved_at": "2026-11-30",
+          "reason": "Adrian asked for Ya Bao to be researched and set right, 2026-11-30: it is its own tea, not a white tea. Sources read in full: West China Tea, Yunnan Sourcing, Path of Cha, Teasome, Wikipedia (Camellia taliensis)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "suan-gan-cha:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "suan-gan-cha"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "酸柑茶",
+          "pinyin": "suān gān chá",
+          "gloss": "sour citrus tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 3,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
+          "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own: tea leaf is one of its ingredients, but it is not a dark tea, a pu’er or any of the six families, and it is made in a way none of them is.",
+          "approved_at": "2026-11-30",
+          "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
+          "text": "Suan gan cha, sour citrus tea, is pu’er made inside a whole citrus fruit, a Hakka way of keeping tea from Taiwan. The pu’er is packed into the emptied fruit with its flesh and herbs, and the two are cured together until they are one hard piece.",
+          "approved_at": "2026-11-30",
+          "reason": "Adrian 2026-11-30: sour citrus is pu'er in orange",
+          "evidence_ids": []
+        },
+        {
+          "rev": 3,
+          "origin": "approved",
+          "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
+          "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own. It is not a pu’er: the leaf inside is Taiwanese tea, today most often oolong or red tea, and in the old farmhouse way it was the broken leaf left over from making the year’s tea. It is often compared with pu’er only because it is pressed hard and keeps for many years.",
+          "approved_at": "2026-11-30",
+          "reason": "Research 2026-11-30: Taiwanese oolong, red tea or leftover tea, not pu'er (Hakka Affairs Council, Taiwan Panorama, Epoch Times, Ho Shiuan, Leafhopper, yong-cha)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "suan-gan-cha:how-made",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "suan-gan-cha"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "酸柑茶",
+          "pinyin": "suān gān chá",
+          "gloss": "sour citrus tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: how-made",
+          "text": "It starts with the tiger head citrus, a big, thick-skinned fruit far too sour to eat. The top is cut open and the flesh scooped out, then mixed back with tea leaf and herbs, most often perilla and liquorice, and packed into the empty skin. The fruit is then steamed, pressed, roasted and dried in the sun over and over, for about half a year, until it is as hard as a stone. It is made in the Hakka hill country of Hsinchu and Miaoli, and sellers call it Taiwan’s own pressed tea.",
+          "approved_at": "2026-11-30",
+          "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "suan-gan-cha:what-it-tells",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "suan-gan-cha"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "酸柑茶",
+          "pinyin": "suān gān chá",
+          "gloss": "sour citrus tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 3,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
+          "text": "Sour citrus tea tells you the tea was made inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+          "approved_at": "2026-11-30",
+          "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
+          "text": "Sour citrus tea tells you the pu’er was cured inside a tiger head citrus with its flesh. It does not tell you which pu’er went in, which herbs, or who made it.",
+          "approved_at": "2026-11-30",
+          "reason": "Adrian 2026-11-30: sour citrus is pu'er in orange",
+          "evidence_ids": []
+        },
+        {
+          "rev": 3,
+          "origin": "approved",
+          "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
+          "text": "Sour citrus tea tells you the tea was cured inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+          "approved_at": "2026-11-30",
+          "reason": "Research 2026-11-30: Taiwanese oolong, red tea or leftover tea, not pu'er (Hakka Affairs Council, Taiwan Panorama, Epoch Times, Ho Shiuan, Leafhopper, yong-cha)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "suan-gan-cha:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "suan-gan-cha"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "酸柑茶",
+          "pinyin": "suān gān chá",
+          "gloss": "sour citrus tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: common-impressions",
+          "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together. To drink it, a piece is broken off the hard fruit and brewed with hot water.",
+          "approved_at": "2026-11-30",
+          "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: common-impressions",
+          "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together.",
+          "approved_at": "2026-11-30",
+          "reason": "Brewing line taken out: tea pages carry no brewing (Adrian, 2026-11-30)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shai-hong:definition",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "shai"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "晒红",
+          "pinyin": "shài hóng",
+          "gloss": "sun-dried red"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Red tea from Yunnan sold as Shai Hong",
+          "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
+          "approved_at": "2026-11-30",
+          "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shai-hong:making",
+      "basis": "trade_knowledge",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "shai"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Red tea from Yunnan sold as Shai Hong",
+          "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
+          "approved_at": "2026-11-30",
+          "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shai-hong:ageing",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "shai"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Red tea from Yunnan sold as Shai Hong",
+          "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
+          "approved_at": "2026-11-30",
+          "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "red:wild",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Red",
+        "process_in_name": [
+          "wild"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "野生",
+          "pinyin": "yěshēng",
+          "gloss": "wild"
+        },
+        {
+          "original": "荒野",
+          "pinyin": "huāngyě",
+          "gloss": "wild-grown; a planted garden left untended"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Red tea with wild in its name",
+          "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+          "approved_at": "2026-11-30",
+          "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yancha:zhuangyuan-hong",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "zhuangyuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "状元红",
+          "pinyin": "zhuàngyuán hóng",
+          "gloss": "Zhuangyuan red; a bush name, not a red tea"
+        },
+        {
+          "original": "名丛",
+          "pinyin": "míng cóng",
+          "gloss": "named bush"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Wuyi oolong named Zhuangyuan Hong",
+          "text": "Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.",
+          "approved_at": "2026-11-30",
+          "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
           "evidence_ids": []
         }
       ],

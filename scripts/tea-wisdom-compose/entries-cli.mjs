@@ -13,15 +13,16 @@ import { approvalRefusals } from './lib/entries.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [command, id] = process.argv.slice(2);
+const wisdomPaths = () => ({
+  pagesDirectory: path.join(ROOT, 'data', 'tea-reference', 'pages'),
+  translationsPath: path.join(ROOT, 'data', 'tea-reference', 'private', 'translations.json'),
+  claimsPath: path.join(ROOT, 'data', 'tea-reference', 'claims.json'),
+});
 if (!['approve', 'unapprove'].includes(command) || !id) { console.error('Usage: entries-cli.mjs approve|unapprove <productId>'); process.exit(2); }
 const filePath = path.join(ROOT, 'data', 'tea-reference', 'entries', `${id}.json`);
 const file = JSON.parse(await fs.readFile(filePath, 'utf8'));
 if (command === 'approve') {
-  const { claims } = await buildWisdom({
-    pagesDirectory: path.join(ROOT, 'data', 'tea-reference', 'pages'),
-    translationsPath: path.join(ROOT, 'data', 'tea-reference', 'private', 'translations.json'),
-    claimsPath: path.join(ROOT, 'data', 'tea-reference', 'claims.json'),
-  });
+  const { claims } = await buildWisdom(wisdomPaths());
   const refusals = approvalRefusals(file, claims);
   if (refusals.length) { console.error(`Not approved: ${file.record.name}\n${refusals.map(line => `  - ${line}`).join('\n')}`); process.exit(1); }
   file.status = 'approved';

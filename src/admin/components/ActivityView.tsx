@@ -2,10 +2,15 @@ import React from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useStepParam } from '../../hooks/useStepParam';
-import { ClipboardList, BarChart3, Inbox, Truck, MessageSquare, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
+import { Button } from '../../components/shared/Button';
+import { CapsTabs } from '../../components/shared/CapsTabs';
 import { OrdersView } from './OrdersView';
 import { RecordsView } from './SoldItemsView';
-import { PendingView } from './PendingView';
+import { PendingView, type InquirySlot } from './PendingView';
+import { Figure, GroupHead, IndexRow, Settled, SheetUnder } from './IndexRow';
+import { ActionWord, BoxAction, Sheet, SheetFoot, SheetLine, SheetSection, Trouble } from './Sheet';
+import { CAPS, Dot, NOTE, Waits } from './sendType';
 import { WholesaleOrdersList } from '../views/WholesaleOrdersList';
 import { usePendingAttendees } from '../hooks/useEventData';
 import { usePendingInvoicesSummary, usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
@@ -18,7 +23,6 @@ import {
 } from '../../lib/api';
 import { useToast } from './Toast';
 import { Product } from '../types';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { useAppStore } from '../../lib/store';
 
 // Sales, four tabs (2026-09-29, todo/plans/archive/manage-regroup.md): Waiting holds
@@ -101,85 +105,54 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
   const newInquiryCount = !inquiryAccountReady || inquiryCountQuery.isError ? undefined : inquiryCountQuery.data?.length;
   const claimsPendingCount = useClaimsPendingCount();
 
-  const tabs: { id: ActivityTab; label: string; icon: React.ReactNode; badge?: number; countUnavailable?: boolean }[] = [
+  const waitingCount = pendingCount + (newInquiryCount ?? 0);
+  const countUnavailable = inquiryAccountReady && inquiryCountQuery.isError;
+  const tabs: { id: ActivityTab; label: string; count?: React.ReactNode }[] = [
     {
       id: 'waiting',
       label: 'Waiting',
-      icon: <Inbox size={15} />,
-      badge: (pendingCount + (newInquiryCount ?? 0)) || undefined,
-      countUnavailable: inquiryAccountReady && inquiryCountQuery.isError,
+      count: countUnavailable
+        ? <span aria-label="Inquiry count unavailable" title="Inquiry count unavailable">(?)</span>
+        : waitingCount > 0 ? <span aria-label={`Waiting count ${waitingCount}`}>{waitingCount}</span> : undefined,
     },
-    { id: 'orders', label: 'Orders', icon: <ClipboardList size={15} />, badge: claimsPendingCount || undefined },
+    { id: 'orders', label: 'Orders', count: claimsPendingCount > 0 ? <span aria-label={`Orders count ${claimsPendingCount}`}>{claimsPendingCount}</span> : undefined },
     // The Sales route admits only the sell bundle, which is what wholesale needs.
-    { id: 'wholesale', label: 'Wholesale', icon: <Truck size={15} /> },
-    { id: 'ledger', label: 'Ledger', icon: <BarChart3 size={15} /> },
+    { id: 'wholesale', label: 'Wholesale' },
+    { id: 'ledger', label: 'Ledger' },
   ];
 
   return (
     <div className="h-full flex flex-col overflow-hidden bg-tea-bg">
-      {/* Page header */}
-      <div className="px-4 md:px-6 lg:px-10 pt-6 pb-3 flex-shrink-0">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="h2 text-tea-text">Sales</h1>
-          <div className="label-caps text-tea-text-dim mt-1">Orders, payments, and customer inquiries</div>
-        </div>
-      </div>
-
-      {/* Tab bar, bottom-border underline (§6) */}
-      <div className="border-b border-tea-border bg-tea-bg flex-shrink-0">
-        <div className="flex items-center gap-6 px-4 md:px-6 lg:px-10 max-w-7xl mx-auto overflow-x-auto hide-scrollbar">
-        {tabs.map(tab => {
-          const isActive = activeTab === tab.id;
-          return (
-            <div key={tab.id} className="flex items-center">
-              <button
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 py-2.5 text-ui-12 uppercase tracking-caps font-sans whitespace-nowrap transition-colors border-b ${
-                  isActive
-                    ? 'text-tea-text border-tea-gold'
-                    : 'text-tea-text-sec hover:text-tea-text border-transparent'
-                }`}
+      {/* Page header and tabs, in the hand of Everything sent */}
+      <div className="flex-shrink-0">
+        <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
+          <header className="flex min-w-0 flex-col gap-0.5 pb-1 pt-6 lg:flex-row lg:items-baseline lg:gap-4">
+            <h1 className="font-display text-ui-26 font-normal leading-tight tracking-[0.02em] text-tea-text lg:text-ui-32">Sales</h1>
+            <p className={`${NOTE} text-ui-13`}>Orders, payments, and customer inquiries</p>
+          </header>
+          <div className="flex flex-wrap items-center gap-x-2 border-b border-tea-border">
+            <CapsTabs ariaLabel="Sales" active={activeTab} onChange={setActiveTab} tabs={tabs} />
+            {countUnavailable && (
+              <Button
+                variant="plain"
+                type="button"
+                aria-label="Retry inquiry count"
+                title="Retry inquiry count"
+                onClick={() => { void inquiryCountQuery.refetch(); }}
+                className="tap-target text-tea-text-sec hover:text-tea-text"
               >
-                {tab.icon}
-                {tab.label}
-                {tab.badge != null && tab.badge > 0 && (
-                  <span aria-label={`${tab.label} count ${tab.badge}`} className="ml-1.5 text-tea-text-dim font-mono tabular-nums">
-                    ({tab.badge})
-                  </span>
-                )}
-                {tab.countUnavailable && (
-                  <span
-                    aria-label="Inquiry count unavailable"
-                    title="Inquiry count unavailable"
-                    className="ml-1.5 text-tea-text-dim font-mono"
-                  >
-                    (?)
-                  </span>
-                )}
-              </button>
-              {tab.countUnavailable && (
-                <button
-                  type="button"
-                  aria-label="Retry inquiry count"
-                  title="Retry inquiry count"
-                  onClick={() => { void inquiryCountQuery.refetch(); }}
-                  className="tap-target ml-1 text-tea-text-sec hover:text-tea-text"
-                >
-                  <RefreshCw size={12} aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          );
-        })}
+                <RefreshCw size={12} aria-hidden="true" />
+              </Button>
+            )}
+          </div>
         </div>
       </div>
 
       <div className="flex-1 overflow-auto">
         {activeTab === 'waiting' && (
-          <>
-            <PendingView />
-            <InquiriesView accountId={activeAccountId} accountReady={inquiryAccountReady} />
-          </>
+          <InquiriesView accountId={activeAccountId} accountReady={inquiryAccountReady}>
+            {inquiries => <PendingView inquiries={inquiries} />}
+          </InquiriesView>
         )}
         {activeTab === 'orders' && <OrdersView />}
         {activeTab === 'wholesale' && <WholesaleOrdersList embedded />}
@@ -200,19 +173,37 @@ const STATUS_LABELS: Record<InquiryStatus, string> = {
   closed: 'Closed',
 };
 
-const STATUS_COLORS: Record<InquiryStatus, string> = {
-  new: 'bg-tea-gold/10 text-tea-text ring-1 ring-inset ring-tea-gold/40',
-  seen: 'bg-tea-elevated text-tea-text-sec',
-  replied: 'bg-tea-green/10 text-tea-green ring-1 ring-inset ring-tea-green/40',
-  closed: 'bg-tea-elevated text-tea-text-dim',
-};
+const INQUIRY_FILTERS = [
+  { id: 'all', label: 'All' },
+  ...(Object.keys(STATUS_LABELS) as InquiryStatus[]).map(status => ({ id: status, label: STATUS_LABELS[status] })),
+] as const;
+type InquiryFilter = 'all' | InquiryStatus;
 
-function InquiriesView({ accountId, accountReady }: { accountId: string | null; accountReady: boolean }) {
+// Placeholder word in the tile, Adrian's to settle.
+const TILE_INQUIRY = 'Inquiry';
+const inquiryKey = (id: string) => `inquiry:${id}`;
+
+function shortDay(value: string): string {
+  const day = new Date(value);
+  return Number.isNaN(day.getTime()) ? '' : day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+const itemAmount = (item: InquiryRecord['items'][number]) =>
+  `${item.packs && item.packs > 1 ? `${item.packs} × ` : ''}${item.packGrams ?? item.quantityGrams ?? item.qty ?? ''}${item.category === 'ware' ? ' pcs' : ' g'}`;
+
+/**
+ * The inquiries of Sales > Waiting. It owns their data and what can be done to
+ * one, and hands the Waiting index its group of rows and its sheet.
+ */
+function InquiriesView({ accountId, accountReady, children }: { accountId: string | null; accountReady: boolean; children: (slot: InquirySlot) => React.ReactNode }) {
   const qc = useQueryClient();
   const scope = usePrivateQueryScope();
   const navigate = useNavigate();
   const { showToast } = useToast();
-  const [filter, setFilter] = React.useState<'all' | InquiryStatus>('all');
+  // Which statuses show: a refinement, kept in the address.
+  const [filterParam, setFilterParam] = useStepParam('inquiries', 'all');
+  const filter: InquiryFilter = INQUIRY_FILTERS.some(f => f.id === filterParam) ? filterParam as InquiryFilter : 'all';
+  const setFilter = (next: InquiryFilter) => setFilterParam(next, { refine: true }); // history: refine
   /**
    * Inquiries converted in this session, so the card flips the moment the
    * request returns rather than waiting on the list refetch. The server field
@@ -315,174 +306,155 @@ function InquiriesView({ accountId, accountReady }: { accountId: string | null; 
     ? updateStatus.variables
     : null;
 
-  return (
-    <div className="p-4 md:p-6 space-y-4">
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <h2 className="h3 text-tea-text">Inquiries</h2>
-        <div className="flex items-center gap-6 border-b border-tea-border">
-          {(['all', 'new', 'seen', 'replied', 'closed'] as const).map(s => {
-            const isActive = filter === s;
-            return (
-              <button
-                key={s}
-                onClick={() => setFilter(s)}
-                className={`min-w-tap py-2.5 text-ui-12 uppercase tracking-caps font-sans whitespace-nowrap transition-colors border-b ${
-                  isActive
-                    ? 'text-tea-text border-tea-gold'
-                    : 'text-tea-text-sec hover:text-tea-text border-transparent'
-                }`}
-              >
-                {s === 'all' ? 'All' : STATUS_LABELS[s]}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+  const convertStateOf = (inq: InquiryRecord) => {
+    const convertedInvoiceId = inq.converted_invoice_id ?? convertedHere[inq.id] ?? null;
+    const isConverting = convert.isPending && convert.variables?.id === inq.id;
+    const convertFailed = convert.isError
+      && convert.variables?.id === inq.id
+      && convert.variables?.accountId === accountId;
+    const convertErrorMessage = convert.error instanceof Error && convert.error.message
+      ? convert.error.message
+      : 'Could not turn this inquiry into an order.';
+    return { convertedInvoiceId, isConverting, convertFailed, convertErrorMessage };
+  };
+
+  const statusTrouble = failedUpdate && (
+    <Trouble onRetry={() => submitStatusUpdate(failedUpdate)}>Could not update inquiry status.</Trouble>
+  );
+
+  const sheet = (key: string): React.ReactNode | null => {
+    const inq = inquiries.find((candidate: InquiryRecord) => inquiryKey(candidate.id) === key);
+    if (!inq) return null;
+    const { convertedInvoiceId, isConverting, convertFailed, convertErrorMessage } = convertStateOf(inq);
+    return (
+      <Sheet
+        label={`Inquiry, ${inq.name}`}
+        kind="Inquiry"
+        refText={inq.source && inq.source !== 'cart' ? inq.source : undefined}
+        title={inq.name}
+        sub={<>{inq.email}{inq.phone && <><Dot />{inq.phone}</>}<Dot />{new Date(inq.created_at).toLocaleString()}</>}
+      >
+        <SheetSection>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            {inq.status === 'new' ? <Waits>{STATUS_LABELS[inq.status]}</Waits> : <Settled dim={inq.status === 'closed'}>{STATUS_LABELS[inq.status] ?? inq.status}</Settled>}
+            <select
+              value={inq.status}
+              disabled={updateStatus.isPending}
+              aria-label={`Status for ${inq.name || inq.ref_number || 'inquiry'}`}
+              onChange={e => accountId && submitStatusUpdate({ id: inq.id, status: e.target.value as InquiryStatus, accountId })}
+              className={`tap-target rounded-md border border-tea-border bg-tea-surface px-3 ${CAPS} text-tea-text`}
+            >
+              {Object.entries(STATUS_LABELS).map(([val, label]) => (
+                <option key={val} value={val}>{label}</option>
+              ))}
+            </select>
+          </div>
+          {failedUpdate?.id === inq.id && <div className="pt-2">{statusTrouble}</div>}
+        </SheetSection>
+
+        {(inq.items ?? []).length > 0 && (
+          <SheetSection>
+            <ul>
+              {inq.items.map((item, i) => <SheetLine key={i} name={item.name} amount={itemAmount(item)} />)}
+            </ul>
+            {inq.total_usd != null && (
+              <p className="flex items-baseline justify-end gap-3 pt-3">
+                <span className={`${CAPS} text-tea-text-sec`}>Total</span>
+                <span className="num text-ui-20 font-medium tabular-nums text-tea-text">${Number(inq.total_usd).toFixed(2)}</span>
+              </p>
+            )}
+          </SheetSection>
+        )}
+
+        {inq.message && (
+          <SheetSection>
+            <p className="font-body text-ui-13 italic leading-relaxed text-tea-text">{inq.message}</p>
+          </SheetSection>
+        )}
+
+        <SheetFoot>
+          {convertedInvoiceId ? (
+            <>
+              <span className={`${NOTE} text-ui-13`}>Turned into an order</span>
+              <ActionWord onClick={() => openOrder(convertedInvoiceId)}>Open order</ActionWord>
+            </>
+          ) : (
+            <BoxAction disabled={isConverting || !accountId} onClick={() => accountId && submitConvert({ id: inq.id, accountId })}>
+              {isConverting ? 'Turning into order…' : 'Turn into order'}
+            </BoxAction>
+          )}
+        </SheetFoot>
+        {convertFailed && (
+          <Trouble className="pt-2" onRetry={() => accountId && submitConvert({ id: inq.id, accountId })}>{convertErrorMessage}</Trouble>
+        )}
+      </Sheet>
+    );
+  };
+
+  const group: InquirySlot['group'] = ({ open, shown, toggle }) => (
+    <>
+      <GroupHead id="waiting-inquiries" label="Inquiries" count={accountReady && isError ? '(?)' : inquiries.length > 0 ? inquiries.length : undefined}>
+        <CapsTabs ariaLabel="Inquiries by status" active={filter} onChange={setFilter} tabs={INQUIRY_FILTERS} />
+      </GroupHead>
 
       {accountReady && isLoading && (
-        <p className="text-tea-text-sec text-sm">Loading…</p>
+        <li className={`${NOTE} px-3 py-3 text-ui-13`}>Loading…</li>
       )}
 
       {accountReady && isError && (
-        <div role="alert" className="rounded-md border border-tea-border bg-tea-surface px-4 py-3">
-          <p className={`${TYPOGRAPHY_CLASSES.link} text-tea-text-sec`}>Could not load inquiries</p>
-          <button
-            type="button"
-            onClick={() => { void refetch(); }}
-            className={`${TYPOGRAPHY_CLASSES.link} tap-target mt-2 text-tea-gold hover:text-tea-gold-lt`}
-          >
-            Try again
-          </button>
-          {error instanceof Error && <span className="sr-only">{error.message}</span>}
-        </div>
+        <li className="px-3 py-3">
+          <Trouble onRetry={() => { void refetch(); }} detail={error instanceof Error ? error.message : undefined}>Could not load inquiries</Trouble>
+        </li>
       )}
 
+      {/* On the sheet when that inquiry is the one written out; here otherwise. */}
       {failedUpdate && (
-        <div role="alert" className="rounded-md border border-tea-border bg-tea-surface px-4 py-3">
-          <p className={`${TYPOGRAPHY_CLASSES.link} text-tea-text-sec`}>Could not update inquiry status.</p>
-          <button
-            type="button"
-            onClick={() => submitStatusUpdate(failedUpdate)}
-            className={`${TYPOGRAPHY_CLASSES.link} tap-target mt-2 text-tea-gold hover:text-tea-gold-lt`}
-          >
-            Try again
-          </button>
-        </div>
+        <li className={`border-b border-tea-border px-3 py-3 ${inquiryKey(failedUpdate.id) === open ? 'hidden' : inquiryKey(failedUpdate.id) === shown ? 'lg:hidden' : ''}`}>{statusTrouble}</li>
       )}
 
       {accountReady && !isLoading && !isError && inquiries.length === 0 && (
-        <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
-          <MessageSquare size={28} strokeWidth={1.25} className="text-tea-text-dim mb-3" />
+        <li className="px-3 py-8 text-center">
           <div className="font-display text-ui-17 text-tea-text">No inquiries</div>
-          <p className="text-ui-12 text-tea-text-sec leading-relaxed mt-2">
+          <p className={`${NOTE} mt-1 text-ui-13`}>
             {filter !== 'all' ? `Nothing with status "${STATUS_LABELS[filter]}" right now.` : 'New customer inquiries will appear here.'}
           </p>
-        </div>
+        </li>
       )}
 
-      <div className="space-y-3">
-        {inquiries.map((inq: InquiryRecord) => {
-          const convertedInvoiceId = inq.converted_invoice_id ?? convertedHere[inq.id] ?? null;
-          const isConverting = convert.isPending && convert.variables?.id === inq.id;
-          const convertFailed = convert.isError
-            && convert.variables?.id === inq.id
-            && convert.variables?.accountId === accountId;
-          const convertErrorMessage = convert.error instanceof Error && convert.error.message
-            ? convert.error.message
-            : 'Could not turn this inquiry into an order.';
-          return (
-          <div key={inq.id} className="bg-tea-surface border border-tea-border rounded-xl p-4 space-y-3">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-tea-text font-medium text-sm">{inq.name}</p>
-                <p className="text-tea-text-sec text-xs">{inq.email}</p>
-                {inq.phone && <p className="text-tea-text-sec text-xs">{inq.phone}</p>}
-              </div>
-              <div className="flex items-center gap-2 flex-shrink-0">
-                {inq.source && inq.source !== 'cart' && (
-                  <span className="text-ui-10 px-2 py-0.5 rounded-full bg-tea-gold/10 text-tea-text ring-1 ring-tea-gold/40 uppercase tracking-wider">
-                    {inq.source}
-                  </span>
-                )}
-                <span className={`text-ui-10 px-2 py-0.5 rounded-full ${STATUS_COLORS[inq.status] ?? STATUS_COLORS.seen}`}>
-                  {STATUS_LABELS[inq.status] ?? inq.status}
-                </span>
-                <select
-                  value={inq.status}
-                  disabled={updateStatus.isPending}
-                  aria-label={`Status for ${inq.name || inq.ref_number || 'inquiry'}`}
-                  onChange={e => accountId && submitStatusUpdate({ id: inq.id, status: e.target.value as InquiryStatus, accountId })}
-                  className="tap-target text-ui-10 bg-tea-bg border border-tea-border rounded px-1.5 py-0.5 text-tea-text-sec"
-                >
-                  {Object.entries(STATUS_LABELS).map(([val, label]) => (
-                    <option key={val} value={val}>{label}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {(inq.items ?? []).length > 0 && (
-              <div className="space-y-1 border-t border-tea-border pt-2">
-                {inq.items.map((item, i) => (
-                  <div key={i} className="flex justify-between text-xs">
-                    <span className="text-tea-text">{item.name}</span>
-                    <span className="text-tea-text-sec num">{item.packs && item.packs > 1 ? `${item.packs} × ` : ''}{item.packGrams ?? item.quantityGrams ?? item.qty ?? ''}{item.category === 'ware' ? ' pcs' : ' g'}</span>
-                  </div>
-                ))}
-                {inq.total_usd != null && (
-                  <div className="flex justify-between text-xs font-medium pt-1 border-t border-tea-border">
-                    <span className="text-tea-text-sec">Total</span>
-                    <span className="text-tea-text num">${Number(inq.total_usd).toFixed(2)}</span>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {inq.message && (
-              <p className="text-tea-text-sec text-xs border-t border-tea-border pt-2">{inq.message}</p>
-            )}
-
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-tea-border pt-2">
-              <p className="text-tea-text-dim text-ui-10">{new Date(inq.created_at).toLocaleString()}</p>
-              {convertedInvoiceId ? (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-ui-10 text-tea-text-sec">Turned into an order</span>
-                  <button
-                    type="button"
-                    onClick={() => openOrder(convertedInvoiceId)}
-                    className="tap-target text-ui-10 uppercase tracking-caps text-tea-text-sec hover:text-tea-text transition-colors"
-                  >
-                    Open order
-                  </button>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  disabled={isConverting || !accountId}
-                  onClick={() => accountId && submitConvert({ id: inq.id, accountId })}
-                  className="tap-target text-ui-10 uppercase tracking-caps text-tea-text-sec hover:text-tea-text disabled:text-tea-text-dim transition-colors"
-                >
-                  {isConverting ? 'Turning into order…' : 'Turn into order'}
-                </button>
-              )}
-            </div>
-
-            {convertFailed && (
-              <div role="alert" className="border-t border-tea-border pt-2">
-                <p className="text-ui-11 text-tea-text-sec">{convertErrorMessage}</p>
-                <button
-                  type="button"
-                  onClick={() => accountId && submitConvert({ id: inq.id, accountId })}
-                  className={`${TYPOGRAPHY_CLASSES.link} tap-target mt-1 text-tea-gold hover:text-tea-gold-lt`}
-                >
-                  Try again
-                </button>
-              </div>
-            )}
-          </div>
-          );
-        })}
-      </div>
-    </div>
+      {inquiries.map((inq: InquiryRecord) => {
+        const key = inquiryKey(inq.id);
+        const { convertedInvoiceId } = convertStateOf(inq);
+        const items = inq.items ?? [];
+        const summary = items.length === 0 ? inq.message || undefined
+          : items.length === 1 ? items[0].name : `${items[0].name} and ${items.length - 1} more`;
+        return (
+          <IndexRow
+            key={inq.id}
+            word={TILE_INQUIRY}
+            caption={shortDay(inq.created_at)}
+            ground="White"
+            name={inq.name}
+            after={inq.source && inq.source !== 'cart' ? inq.source : undefined}
+            note={convertedInvoiceId ? 'Turned into an order' : summary}
+            noteOneLine
+            figure={inq.total_usd != null && Number(inq.total_usd) > 0 ? <Figure>${Number(inq.total_usd).toFixed(2)}</Figure> : undefined}
+            state={inq.status === 'new' ? <Waits>{STATUS_LABELS[inq.status]}</Waits> : <Settled dim={inq.status === 'closed'}>{STATUS_LABELS[inq.status] ?? inq.status}</Settled>}
+            press={convertedInvoiceId ? <ActionWord onClick={() => openOrder(convertedInvoiceId)}>Open order</ActionWord> : undefined}
+            onToggle={() => toggle(key)}
+            open={open === key}
+            shown={shown === key}
+          >
+            {open === key && <SheetUnder>{sheet(key)}</SheetUnder>}
+          </IndexRow>
+        );
+      })}
+    </>
   );
+
+  return <>{children({
+    firstKey: inquiries[0] ? inquiryKey(inquiries[0].id) : null,
+    count: accountReady && isError ? '(?)' : inquiries.length,
+    group,
+    sheet,
+  })}</>;
 }

@@ -1,6 +1,8 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
+import { ThemeProvider } from '../../context/ThemeContext';
 import { api, ApiError, setToken } from '../../lib/api';
 import type { EligibleSalesProduct } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
@@ -92,7 +94,7 @@ const testApi = {
     setToken(tokenForAccount(options.accountId || 'account-a'));
     useAppStore.setState({ activeAccountId: options.accountId || 'account-a' });
     root.render(
-      <QueryClientProvider client={queryClient}>
+      <QueryClientProvider client={queryClient}><ThemeProvider><MemoryRouter>
         <QuickInvoiceModal
           key={++mountId}
           isOpen
@@ -102,7 +104,7 @@ const testApi = {
           prefill={options.prefill as any}
           showToast={(message, type) => toasts.push({ message, type })}
         />
-      </QueryClientProvider>,
+      </MemoryRouter></ThemeProvider></QueryClientProvider>,
     );
   },
   setAccount(accountId: string) { useAppStore.setState({ activeAccountId: accountId }); },

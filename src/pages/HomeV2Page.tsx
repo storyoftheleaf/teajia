@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
-import { authPagePath } from '../lib/authNavigation';
 import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../lib/publicProductNavigation';
 import type { ProductImpression } from '../components/shop/ProductImpressions';
 import { useShopPrice } from '../components/shop/shopPrice';
@@ -20,7 +19,7 @@ import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
 import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
 import { HomeFind } from './home/HomeFind';
-import { HomeWelcomeBack, useReturningBuyer, type AddToOrder } from './home/HomeWelcomeBack';
+import { HomeYourTeas, type AddToOrder } from './home/HomeWelcomeBack';
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
 
 /**
@@ -85,7 +84,7 @@ const CONSULT_PHOTO = HOME_PHOTO.pour;
  *  public/home/README.md; they go when the real photographs arrive. */
 const TEMPLATE = {
   piece: '/home/standin-piece.webp',
-  tea: '/home/standin-tea.webp',
+  tea: '/photos/home/featured-fallback.webp',
 };
 
 /** The home page's own slug in the story-content store, for the frames it carries. */
@@ -146,8 +145,6 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
   // Launch 4's Home (HOME_BAR_OPEN): new opening lines, "Come to a table",
   // and the two strips. Closed, the page is exactly as it was.
   const launchFour = homeBarOpen();
-  // Someone greeted by name is not new here, so Start here steps aside for them.
-  const returning = useReturningBuyer();
   // A signed-in person is already connected: no sign-up, sign-in or email ask (W4-1).
   const signedIn = useSignedIn();
   const tea = useMemo(() => pickTea(Array.isArray(products) ? products : []), [products]);
@@ -196,9 +193,6 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
         <meta name="twitter:description" content={SITE_DESCRIPTION} />
       </Helmet>
 
-      {/* The welcome: one slim strip against the very top edge. */}
-      <HomeWelcomeBack edge={EDGE} onAddToOrder={onAddToCart} />
-
       {/* The opener: the statement beside the photograph of the table, the
           height of the first screen. The frame is the Read pages' own: signed
           in as owner, the editor bar turns editing on, a photograph drops,
@@ -232,12 +226,11 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           </nav>
           )}
           {/* The opener's way in: the Start Here page, six paths into the
-              practice. Discover your tea lives in Craft now, not here. */}
-          {!returning && (
+              practice, shown to everyone (Adrian, 2026-11-30: "one of the most
+              important things"). */}
           <p className={`${BODY} italic mt-5 text-tea-text-sec`}>
-            <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">Start here</Link>
+            <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">New to Teajia? Get Started</Link>
           </p>
-          )}
         </div>
         <div className={`relative lg:col-start-3 min-h-[88vw] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>
           <EditablePhoto
@@ -249,6 +242,9 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           />
         </div>
       </section>
+
+      {/* Your teas, for a returning buyer: right under the cover, full width (Adrian, 2026-11-29). */}
+      {launchFour && <HomeYourTeas className={`${EDGE} px-6 sm:px-10 mt-4 lg:mt-10`} onAddToOrder={onAddToCart} />}
 
       {/* The contents: the four doors, each a row with its picture. */}
       {launchFour && <HomeFourDoors className={`${EDGE} px-6 sm:px-10 mt-2 lg:mt-12`} />}
@@ -383,7 +379,8 @@ function HostTablePlate() {
   return (
     <div className={`${EDGE} mt-8 px-6 sm:px-10`}>
       <Link
-        to={mayHost ? HOST_TABLE_PATH : authPagePath('signin', HOST_TABLE_PATH)}
+        // Signed out, the host page first says what hosting is, then offers sign-in.
+        to={HOST_TABLE_PATH}
         className="group block rounded-md border border-tea-border bg-tea-surface p-4 hover:border-tea-gold focus-visible:outline-tea-gold"
       >
         <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold`}>Host a table</h2>

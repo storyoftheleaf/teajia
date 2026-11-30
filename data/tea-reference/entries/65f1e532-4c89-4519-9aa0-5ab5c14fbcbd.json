@@ -31,10 +31,6 @@
         "text": "English calls it black tea after the dark dry leaf, and Chinese calls it red after the colour of the cup. It is the fully oxidised tea. The fresh leaf is [withered](red:making) until it is soft enough to work, then rolled to break its cells, so that its juices and enzymes meet. It is left in warm, damp air until it turns from green to reddish brown, a step the Chinese trade calls fermentation. Hot air then dries it, which stops the change and keeps the tea stable."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Red tea takes water near the boil, about 90 to 100°C; hotter water draws out its aroma and flavour more fully, but its bitterness faster too. In a pot or mug, use about a rounded spoon of leaf for each cup and steep three to five minutes, less for broken leaf and a little less, and a little cooler, for a light, delicate tea. Left too long, it turns bitter and drying, because time and heat pull more tannins from the leaf."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "red tea",
@@ -64,10 +60,6 @@
     },
     {
       "claimId": "red:making",
-      "rev": 1
-    },
-    {
-      "claimId": "red:brewing",
       "rev": 1
     },
     {

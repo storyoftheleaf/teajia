@@ -27,10 +27,6 @@
         "text": "The leaf grows on [Phoenix Mountain](phoenix-mountain:where-it-is), the range in Chaozhou in eastern Guangdong, where gardens climb from low foothills to roughly 1,100 metres. Cloud and [mist](phoenix-mountain:mist-and-climate) sit on the upper slopes for much of the year and the nights are cool, so the bushes grow slowly. [Dancong](dancong:name) means single bush, the leaf of one bush made on its own, though today a named line is mostly grown from cuttings or grafts, so one name no longer means one tree. As an [oolong](oolong:definition), it is partly oxidised, between green tea and red."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Brew it gongfu style in a small gaiwan or clay pot, with about 3 to 8 grams for 100 to 120 ml and hot water, about 88 to 100°C; Chinese accounts mostly say 95 to 100°C. A quick rinse is common. Steeps start at a few seconds and grow a few seconds each round, and a good Dancong gives about eight to fifteen. Too long, too hot or too much leaf and it turns bitter and astringent."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Phoenix Dancong",
@@ -61,10 +57,6 @@
     },
     {
       "claimId": "oolong:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "dancong:brewing",
       "rev": 1
     },
     {

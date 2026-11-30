@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { sectionToPath } from '../lib/routes';
 import { LogoText, LogoEmblem } from './Logos';
+import { AccountMark } from './AccountMark';
 import { Section } from '../types';
 
 import { useLongPress } from '../hooks/useLongPress';
@@ -69,10 +71,9 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
   // The global nav stays visible even when a product alcove is open, the
   // alcove commerce footer (Add to Cart, etc.) is sized to clear the bar,
   // and Adrian wants the bar reachable at all times. Only the explicit
-  // `hidden` prop (e.g. cart drawer) can hide the bar. The one exception, his
-  // call on 2026-09-29: inside a conversation piece on /read the bar slides
-  // away while the reader moves down and returns on any scroll up or at the
-  // end (useQuietChrome in read/conversation, styled by conversation.css).
+  // `hidden` prop (e.g. cart drawer) can hide the bar. It no longer slides
+  // away while reading either (Adrian, 2026-11-30: "I don't need ... to hide
+  // the bar").
   const shouldHide = hidden;
 
   const { activeAccount, upcomingEventsCount } = useAppStore();
@@ -114,6 +115,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
         className="bottom-nav-word flex-none h-full flex items-center justify-center relative z-[1] transition-all duration-200 group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none"
         style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
         title={tab.label}
+        data-preload={tab.path}
         aria-current={isActive ? 'page' : undefined}
         aria-label={tab.label}
       >
@@ -207,6 +209,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
         className="bottom-nav-word flex-none h-full flex items-center justify-center relative z-[1] transition-all duration-200 group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none"
         style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
         title={section.label}
+        data-preload={section.path ?? sectionToPath(section.section)}
         aria-current={isActive ? 'page' : undefined}
         aria-label={section.label}
       >
@@ -236,7 +239,10 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
           isOnAdmin ? 'lg:hidden' : ''
         } ${shouldHide ? 'translate-y-[calc(100%+24px)]' : 'translate-y-0'}`}
         style={{
-          bottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)',
+          /* Resting place set in tokens.css (--bottom-nav-floor/-side). */
+          bottom: 'var(--bottom-nav-floor)',
+          left: 'var(--bottom-nav-side)',
+          right: 'var(--bottom-nav-side)',
           height: '52px',
           background: 'rgb(var(--tea-bg-rgb) / 0.92)',
           backdropFilter: 'blur(20px) saturate(180%)',
@@ -352,18 +358,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             aria-label={siteProblems > 0 ? `Your Table, ${siteProblems} site problem${siteProblems === 1 ? '' : 's'} to fix` : 'Your Table'}
             aria-pressed={isAccountOpen}
           >
-            <svg
-              viewBox="0 0 24 24"
-              className={`w-5 h-5 transition-colors duration-300 pointer-events-none ${isAccountOpen ? 'text-tea-gold' : siteProblems > 0 ? 'text-tea-error' : 'text-tea-text-sec group-hover:text-tea-text'}`}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.6}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-            </svg>
+            <AccountMark className={`w-5 h-5 transition-colors duration-300 pointer-events-none ${isAccountOpen ? 'text-tea-gold' : siteProblems > 0 ? 'text-tea-error' : 'text-tea-text-sec group-hover:text-tea-text'}`} />
             {upcomingEventsCount > 0 && (
               <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-tea-gold pointer-events-none" />
             )}

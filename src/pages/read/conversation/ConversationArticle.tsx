@@ -197,32 +197,6 @@ function useCurrentPart(count: number): number {
   return current;
 }
 
-/**
- * While the reader moves down through the piece, the site's own menus step
- * back: the left rail fades nearly away and the phone's bottom bar slides out.
- * Any scroll up brings both back at once, and so does reaching the end, so the
- * menus are always one small gesture away. Only these pages do this; the
- * attribute is removed when the reader leaves.
- */
-function useQuietChrome() {
-  useEffect(() => {
-    const root = document.documentElement;
-    let lastY = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      const nearEnd = y + window.innerHeight > document.documentElement.scrollHeight - window.innerHeight * 1.2;
-      if (y < 400 || nearEnd || y < lastY - 6) delete root.dataset.tjReading;
-      else if (y > lastY + 6) root.dataset.tjReading = 'quiet';
-      lastY = y;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      delete root.dataset.tjReading;
-    };
-  }, []);
-}
-
 // ── Cover and byline ─────────────────────────────────────────────────────────
 /** The hook in the story form, the dek otherwise: the words under the title on either cover. */
 const CoverWords: React.FC<{ spec: ConversationSpec }> = ({ spec }) => (spec.form === 'story' && spec.hook
@@ -322,7 +296,6 @@ const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => 
   const rootRef = useReveals([]);
   const progress = useReadingProgress();
   const current = useCurrentPart(spec.parts.length);
-  useQuietChrome();
   // The run of Adrian's telling that opens the piece joins his intro.
   const firstOther = spec.opening.findIndex((b) => b.kind !== 'n');
   const leadingTold = (firstOther === -1 ? spec.opening : spec.opening.slice(0, firstOther)) as Extract<Block, { kind: 'n' }>[];

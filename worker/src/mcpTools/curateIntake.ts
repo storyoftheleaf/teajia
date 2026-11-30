@@ -744,7 +744,8 @@ async function commitTeaWrite(env: ToolEnv, auth: ToolAuth, entryId: string, w: 
 const typedCode = (vendor: string, account: string) => `(SELECT NULLIF(TRIM(vp.vendor_code), '') FROM curate_vendor_profiles vp WHERE vp.vendor_id = ${vendor} AND vp.account_id = ${account})`;
 const shortCode = (vendor: string, account: string) => `(SELECT sc.code FROM curate_vendor_short_codes sc WHERE sc.vendor_id = ${vendor} AND sc.account_id = ${account})`;
 const TEA_VENDOR = `COALESCE(NULLIF(tea_compass_entries.linked_customer_id, ''), NULLIF(tea_compass_entries.vendor_id, ''))`;
-const TEA_VENDOR_CODE = `COALESCE(${typedCode(TEA_VENDOR, 'tea_compass_entries.account_id')}, ${shortCode(TEA_VENDOR, 'tea_compass_entries.account_id')})`;
+/** A Curate tea's vendor code, read against a `tea_compass_entries` row in scope (also the invoice's eligible teas). */
+export const TEA_VENDOR_CODE = `COALESCE(${typedCode(TEA_VENDOR, 'tea_compass_entries.account_id')}, ${shortCode(TEA_VENDOR, 'tea_compass_entries.account_id')})`;
 const TEA_VENDOR_CODES_MATCH = `? IN (UPPER(${typedCode(TEA_VENDOR, 'tea_compass_entries.account_id')}), UPPER(${shortCode(TEA_VENDOR, 'tea_compass_entries.account_id')}))`;
 const VENDOR_CODE = `COALESCE(${typedCode('customers.id', 'customers.account_id')}, ${shortCode('customers.id', 'customers.account_id')})`;
 const VENDOR_CODES_MATCH = `? IN (UPPER(${typedCode('customers.id', 'customers.account_id')}), UPPER(${shortCode('customers.id', 'customers.account_id')}))`;

@@ -37,10 +37,6 @@
         "text": "As a [green tea](green:definition), the leaf was heated soon after picking so that it never oxidised. In Japan that heat has usually come from [steam](green:styles) rather than a pan."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Green tea takes water well below the boil, about 80°C, a little cooler for the youngest leaf and a little warmer for older, larger leaf. Boiling water draws out bitterness and dries the cup. A common start is about 2 grams of leaf to 100 ml, in a glass or a small gaiwan, with short steeps of half a minute to two minutes, and the same leaf can be brewed a few times."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "green tea",
@@ -63,10 +59,6 @@
     },
     {
       "claimId": "green:styles",
-      "rev": 1
-    },
-    {
-      "claimId": "green:brewing",
       "rev": 1
     },
     {

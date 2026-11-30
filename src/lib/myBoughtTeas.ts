@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { API_URL, authedFetch } from './api';
 import { useAppStore } from './store';
-import { linkTeaInventoryItem } from '../components/shop/linkTea';
+import { linkTeaInventoryItem } from '../components/shop/linkTeaItem';
 import type { PayLinkTeaLine } from '../components/profile/types';
 import type { InventoryItem } from '../types';
 

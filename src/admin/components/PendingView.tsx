@@ -1,25 +1,215 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
+import { seatsTakenWord } from '../../lib/seatsWord';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { Loader2, ArrowRight, CalendarDays, ClipboardList, ExternalLink } from 'lucide-react';
+import { Loader2, ArrowRight, Minus, Plus } from 'lucide-react';
+import { useStepParam } from '../../hooks/useStepParam';
+import { Button } from '../../components/shared/Button';
 import { usePendingAttendees, PendingAttendee } from '../hooks/useEventData';
 import { usePendingInvoicesSummary } from '../hooks/usePrivateQueryScope';
-import { ApprovalCard } from './ApprovalCard';
+import { timeAgo, useRsvpDecision } from './ApprovalCard';
 import { TeaCreditSection } from './TeaCreditSection';
+import { Book, Figure, GroupHead, IndexFrame, IndexRow, JumpLine, Settled, SheetUnder, SubHead } from './IndexRow';
+import { ActionWord, BoxAction, Sheet, SheetFoot, SheetLine, SheetSection } from './Sheet';
+import { CAPS, Dot, NOTE, Waits } from './sendType';
+
+/**
+ * Sales > Waiting, in the hand of Everything sent: one framed index of what
+ * someone is waiting on (tea credit, pending orders, RSVPs, inquiries), with
+ * the chosen one written out on a sheet beside it, or under its row on a phone.
+ * The open one is a step in the address (`open`).
+ */
+
+// Placeholder words, Adrian's to settle: the words in the tiles, and the mark
+// on an event that happens today.
+const TILE_ORDER = 'Order';
+const TILE_RSVP = 'RSVP';
+const TODAY_MARK = 'Tonight';
+const ON_THIS_SHEET = 'On this sheet';
+
+/** The inquiries, set into this index by ActivityView, which owns their data. */
+export interface InquirySlot {
+  /** The key of the first inquiry, shown on the sheet when nothing else is. */
+  firstKey: string | null;
+  /** The number on the jump word; "(?)" while it cannot be read. */
+  count: React.ReactNode;
+  group: (index: { open: string; shown: string; toggle: (key: string) => void }) => React.ReactNode;
+  sheet: (key: string) => React.ReactNode | null;
+}
+
+function asLocalDay(dateStr: string): Date {
+  const dayOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+  return dayOnly ? new Date(Number(dayOnly[1]), Number(dayOnly[2]) - 1, Number(dayOnly[3])) : new Date(dateStr);
+}
 
 function formatEventDate(dateStr: string): string {
   try {
-    return new Date(dateStr).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    return asLocalDay(dateStr).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   } catch {
     return dateStr;
   }
 }
 
+function shortDay(dateStr: string): string {
+  const day = asLocalDay(dateStr);
+  return Number.isNaN(day.getTime()) ? '' : day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+const isToday = (dateStr: string) => asLocalDay(dateStr).toDateString() === new Date().toDateString();
+
 function getDaysAge(createdAt: string): number {
   return Math.floor((Date.now() - new Date(createdAt).getTime()) / 86_400_000);
 }
 
-export const PendingView: React.FC = () => {
+const guestsWord = (count: number) => `+${count} guest${count !== 1 ? 's' : ''}`;
+
+const journey = (attendee: PendingAttendee): React.ReactNode => ((attendee.sessionsAttended ?? 0) > 0 ? (
+  <>
+    {attendee.sessionsAttended} session{attendee.sessionsAttended !== 1 ? 's' : ''} attended
+    {attendee.favoriteTypes && attendee.favoriteTypes.length > 0 && <><Dot />fav: {attendee.favoriteTypes.join(', ')}</>}
+  </>
+) : null);
+
+interface EventGroup { eventId: string; title: string; date: string; seats?: number; seatsTaken?: number; attendees: PendingAttendee[] }
+
+/** Approve in one tap, with every guest asked for. Opening the row still gives the slots, Waitlist and Deny. */
+const ApproveWord: React.FC<{ attendee: PendingAttendee; onRefresh: () => void }> = ({ attendee, onRefresh }) => {
+  const { loading, handleApprove } = useRsvpDecision(attendee, onRefresh);
+  return (
+    <ActionWord strong disabled={!!loading} onClick={handleApprove} aria-label={`Approve ${attendee.fullName}`}>
+      {loading === 'approve' ? <Loader2 size={11} className="animate-spin" /> : 'Approve'}
+    </ActionWord>
+  );
+};
+
+/** Another guest waiting on the same event, answered from the sheet that is open. */
+const OtherRsvpLine: React.FC<{ attendee: PendingAttendee; onRefresh: () => void; onOpen: () => void }> = ({ attendee, onRefresh, onOpen }) => {
+  const { loading, requestedGuests, handleApprove, handleWaitlist } = useRsvpDecision(attendee, onRefresh);
+  const about = [requestedGuests > 0 ? guestsWord(requestedGuests) : null,
+    (attendee.sessionsAttended ?? 0) > 0 ? `${attendee.sessionsAttended} session${attendee.sessionsAttended !== 1 ? 's' : ''} attended` : null].filter(Boolean).join(' · ');
+  return (
+    <SheetLine
+      name={attendee.fullName}
+      amount={about || undefined}
+      figure={(
+        <span className="flex items-center gap-x-5">
+          <ActionWord strong disabled={!!loading} onClick={handleApprove}>Approve</ActionWord>
+          <ActionWord disabled={!!loading} onClick={handleWaitlist}>Waitlist</ActionWord>
+          {/* Deny carries a note, so it opens that guest's own sheet. */}
+          <ActionWord disabled={!!loading} onClick={onOpen}>Deny</ActionWord>
+        </span>
+      )}
+    />
+  );
+};
+
+const RsvpSheet: React.FC<{ attendee: PendingAttendee; group: EventGroup; onRefresh: () => void; onOpenOther: (id: string) => void }> = ({ attendee, group, onRefresh, onOpenOther }) => {
+  const navigate = useNavigate();
+  const {
+    loading, denyExpanded, setDenyExpanded, denyMessage, setDenyMessage, whatsappNotifyUrl,
+    requestedGuests, maxGuests, approvedGuestCount, setApprovedGuestCount, isGolden,
+    handleApprove, handleWaitlist, handleDeny,
+  } = useRsvpDecision(attendee, onRefresh);
+  const openEvent = () => navigate(`/admin/events/${group.eventId}?tab=requests`);
+  const journeyLine = journey(attendee);
+  return (
+    <Sheet
+      label={`${attendee.fullName}, ${group.title}`}
+      kind="Pending Event RSVP"
+      refText={`${group.title} · ${formatEventDate(group.date)}`}
+      title={attendee.fullName}
+      titleLink={attendee.customerId ? { title: 'View customer profile', onClick: () => navigate(`/admin/people/${attendee.customerId}`) } : undefined}
+      sub={<>
+        {isGolden && <><Waits>Golden</Waits><Dot /></>}
+        {requestedGuests > 0 && <>{guestsWord(requestedGuests)}<Dot /></>}
+        {attendee.phoneNumber && <>{attendee.phoneNumber}<Dot /></>}
+        {timeAgo(attendee.createdAt)}
+      </>}
+    >
+      {((attendee.guestRequests?.length ?? 0) > 0 || journeyLine) && (
+        <SheetSection>
+          {attendee.guestRequests && attendee.guestRequests.length > 0 && (
+            <ul>{attendee.guestRequests.map((guest, i) => <SheetLine key={i} name={`"${guest.nameHint}"`} />)}</ul>
+          )}
+          {journeyLine && <p className={`${NOTE} pt-3 text-ui-13`}>{journeyLine}</p>}
+        </SheetSection>
+      )}
+
+      {requestedGuests > 0 && (
+        <SheetSection>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className={`${CAPS} text-tea-text-sec`}>Guest slots:</span>
+            <span className="inline-flex items-center gap-0.5 overflow-hidden rounded-md border border-tea-border">
+              <Button variant="plain" type="button" aria-label="One guest fewer" disabled={approvedGuestCount === 0}
+                onClick={() => setApprovedGuestCount(Math.max(0, approvedGuestCount - 1))}
+                className="flex min-h-9 w-9 items-center justify-center text-tea-text-sec hover:text-tea-text disabled:opacity-30"><Minus size={12} /></Button>
+              <span className="num w-8 text-center text-ui-14 font-medium tabular-nums text-tea-text">{approvedGuestCount}</span>
+              <Button variant="plain" type="button" aria-label="One guest more" disabled={approvedGuestCount === maxGuests}
+                onClick={() => setApprovedGuestCount(Math.min(maxGuests, approvedGuestCount + 1))}
+                className="flex min-h-9 w-9 items-center justify-center text-tea-text-sec hover:text-tea-text disabled:opacity-30"><Plus size={12} /></Button>
+            </span>
+            <span className={`${NOTE} text-ui-13`}>of {requestedGuests} requested</span>
+          </div>
+        </SheetSection>
+      )}
+
+      {whatsappNotifyUrl ? (
+        <SheetFoot>
+          <a href={whatsappNotifyUrl} target="_blank" rel="noopener noreferrer"
+            className={`inline-flex min-h-9 items-center rounded-md border border-tea-border px-3.5 ${CAPS} text-tea-text hover:border-tea-gold/50`}>Notify via WhatsApp</a>
+          <Settled>Approved</Settled>
+        </SheetFoot>
+      ) : denyExpanded ? (
+        <SheetSection label="Deny">
+          <textarea
+            value={denyMessage}
+            onChange={(e) => setDenyMessage(e.target.value)}
+            placeholder="Optional note to guest (leave blank for no message)"
+            aria-label="Optional note to guest"
+            rows={3}
+            className="mt-1 w-full resize-none rounded-md border border-tea-border bg-transparent p-3 font-body text-ui-14 text-tea-text outline-none placeholder:text-tea-text-sec focus:border-tea-gold/50"
+          />
+          <div className="flex flex-wrap items-center gap-x-5 pt-2">
+            <BoxAction disabled={!!loading} onClick={handleDeny}>
+              {loading === 'deny' && <Loader2 size={11} className="animate-spin" />}Confirm Deny
+            </BoxAction>
+            <ActionWord disabled={!!loading} onClick={handleApprove}>Approve</ActionWord>
+            <ActionWord disabled={!!loading} onClick={handleWaitlist}>Waitlist</ActionWord>
+            <ActionWord disabled={!!loading} aria-expanded onClick={() => setDenyExpanded(false)}>Deny</ActionWord>
+            <ActionWord className="ml-auto" onClick={openEvent}>Open event</ActionWord>
+          </div>
+        </SheetSection>
+      ) : (
+        <SheetFoot>
+          <BoxAction disabled={!!loading} onClick={handleApprove}>
+            {loading === 'approve' && <Loader2 size={11} className="animate-spin" />}Approve
+          </BoxAction>
+          <ActionWord disabled={!!loading} onClick={handleWaitlist}>
+            {loading === 'waitlist' && <Loader2 size={11} className="mr-1.5 animate-spin" />}Waitlist
+          </ActionWord>
+          <ActionWord disabled={!!loading} aria-expanded={false} onClick={() => setDenyExpanded(true)}>Deny</ActionWord>
+          <ActionWord className="ml-auto" onClick={openEvent}>Open event</ActionWord>
+        </SheetFoot>
+      )}
+
+      {/* The rest of the table, so one evening is decided on one sheet. On a phone the same rows sit right below. */}
+      {group.attendees.length > 1 && (
+        <SheetSection label="Pending Event RSVPs" count={group.attendees.length} trailing={isToday(group.date) ? <Waits>{TODAY_MARK}</Waits> : undefined} className="hidden lg:block">
+          <p className={`${NOTE} pb-1 text-ui-13`}>{group.title}<Dot />{formatEventDate(group.date)}{group.seats != null && group.seatsTaken != null && <><Dot />{seatsTakenWord(group.seatsTaken, group.seats)}</>}</p>
+          <ul>
+            {group.attendees.map(other => (other.id === attendee.id
+              ? <SheetLine key={other.id} name={other.fullName} amount={requestedGuests > 0 ? guestsWord(requestedGuests) : undefined} figure={<Settled>{ON_THIS_SHEET}</Settled>} />
+              : <OtherRsvpLine key={other.id} attendee={other} onRefresh={onRefresh} onOpen={() => onOpenOther(other.id)} />))}
+          </ul>
+        </SheetSection>
+      )}
+    </Sheet>
+  );
+};
+
+const rsvpKey = (id: string) => `rsvp:${id}`;
+
+export const PendingView: React.FC<{ inquiries?: InquirySlot }> = ({ inquiries }) => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -27,12 +217,17 @@ export const PendingView: React.FC = () => {
 
   const { data: orders = [], isLoading: loadingOrders } = usePendingInvoicesSummary();
 
+  // The one that is open is a step in history (CLAUDE.md, "Back and forward").
+  const [open, setOpen] = useStepParam('open');
+  const toggle = (key: string) => setOpen(open === key ? null : key);
+  const [creditWaiting, setCreditWaiting] = useState<number | null>(null);
+
   // Group pending RSVPs by eventId: stable unique key, not title+date
   const eventGroups = useMemo(() => {
-    const groups = new Map<string, { eventId: string; title: string; date: string; attendees: PendingAttendee[] }>();
+    const groups = new Map<string, EventGroup>();
     for (const a of pendingAttendees) {
       if (!groups.has(a.eventId)) {
-        groups.set(a.eventId, { eventId: a.eventId, title: a.eventTitle, date: a.eventDate, attendees: [] });
+        groups.set(a.eventId, { eventId: a.eventId, title: a.eventTitle, date: a.eventDate, seats: a.eventSeats, seatsTaken: a.eventSeatsTaken, attendees: [] });
       }
       groups.get(a.eventId)!.attendees.push(a);
     }
@@ -50,121 +245,105 @@ export const PendingView: React.FC = () => {
     queryClient.invalidateQueries({ queryKey: ['events'] });
   };
 
+  const sheetFor = (key: string): React.ReactNode | null => {
+    if (!key) return null;
+    if (key.startsWith('rsvp:')) {
+      for (const group of eventGroups) {
+        const attendee = group.attendees.find(a => rsvpKey(a.id) === key);
+        // Keyed by the guest, so the slots and the note never carry over to the next one.
+        if (attendee) return <RsvpSheet key={key} attendee={attendee} group={group} onRefresh={() => refreshRSVPs(group.eventId)} onOpenOther={id => setOpen(rsvpKey(id))} />;
+      }
+      return null;
+    }
+    return inquiries?.sheet(key) ?? null;
+  };
+  // Beside the index on a wide screen: the open one, or the first thing that waits.
+  const firstKey = pendingAttendees[0] ? rsvpKey(pendingAttendees[0].id) : inquiries?.firstKey ?? '';
+  const openSheet = sheetFor(open);
+  const shown = openSheet ? open : firstKey;
+  const sheet = openSheet ?? sheetFor(firstKey);
+  const anyToday = eventGroups.some(group => isToday(group.date));
+
   return (
-    <div className="flex flex-col gap-8 px-3 md:px-6 py-4 pb-nav-gap">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-nav-gap md:px-6">
+      <JumpLine jumps={[
+        ...(creditWaiting != null ? [{ label: 'Tea credit', count: creditWaiting, to: 'waiting-credit' }] : []),
+        { label: 'Pending Orders', count: orders.length, to: 'waiting-orders' },
+        { label: 'Pending Event RSVPs', count: pendingAttendees.length, to: 'waiting-rsvps', mark: anyToday ? <Waits>{TODAY_MARK}</Waits> : undefined },
+        ...(inquiries ? [{ label: 'Inquiries', count: inquiries.count as number | string, to: 'waiting-inquiries' }] : []),
+      ]} />
+      <Book sheet={sheet}>
+        <IndexFrame className="mt-6">
+          {/* Tea credit for hosts (Launch 5): owner only, and only while it is open. */}
+          <TeaCreditSection id="waiting-credit" onCount={setCreditWaiting} />
 
-      {/* Tea credit for hosts (Launch 5): owner only, and only while it is open. */}
-      <TeaCreditSection />
+          <GroupHead id="waiting-orders" label="Pending Orders" count={orders.length > 0 ? orders.length : undefined}>
+            <ActionWord onClick={() => navigate('/admin/activity?tab=orders')}>View all <ArrowRight size={12} className="ml-1" /></ActionWord>
+          </GroupHead>
+          {loadingOrders ? (
+            <li className="flex items-center justify-center border-b border-tea-border py-6"><Loader2 size={18} className="animate-spin text-tea-text-dim" /></li>
+          ) : orders.length === 0 ? (
+            <li className={`${NOTE} border-b border-tea-border px-3 py-3 text-ui-13`}>No pending orders.</li>
+          ) : orders.map((order) => {
+            const total = (Number(order.computed_total) || 0) + (Number(order.shipping_cost_usd) || 0);
+            const age = getDaysAge(order.created_at);
+            return (
+              <IndexRow
+                key={order.id}
+                word={TILE_ORDER}
+                caption={shortDay(order.created_at)}
+                ground="Oolong"
+                name={order.customer_name || 'No name'}
+                after={order.invoice_number}
+                afterIsFigure
+                note={age >= 7 ? `${age}d` : undefined}
+                figure={total > 0 ? <Figure>${total.toFixed(2)}</Figure> : undefined}
+                // Requests awaiting review and accepted pending orders share this queue.
+                state={<Waits>{order.status === 'Draft' ? 'Pending request' : 'Pending'}</Waits>}
+                onToggle={() => navigate(`/admin/activity?tab=orders&search=${encodeURIComponent(order.invoice_number || '')}`)}
+              />
+            );
+          })}
 
-      {/* Pending Orders */}
-      <section>
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <ClipboardList size={14} className="text-tea-text-sec" />
-            <span className="text-ui-10 uppercase tracking-[0.15em] text-tea-text-sec">Pending Orders</span>
-            {orders.length > 0 && (
-              <span className="text-ui-10 bg-tea-gold/15 text-tea-gold dark:text-tea-gold px-1.5 py-0.5 rounded-full num">
-                {orders.length}
-              </span>
-            )}
-          </div>
-          <button
-            onClick={() => navigate('/admin/activity?tab=orders')}
-            className="flex items-center gap-1 py-3 -my-3 text-ui-11 text-tea-text-sec hover:text-tea-text transition-colors"
-          >
-            View all <ArrowRight size={12} />
-          </button>
-        </div>
-
-        {loadingOrders ? (
-          <div className="flex items-center justify-center py-6">
-            <Loader2 size={18} className="animate-spin text-tea-text-dim" />
-          </div>
-        ) : orders.length === 0 ? (
-          <p className="text-sm text-tea-text-dim py-4">No pending orders.</p>
-        ) : (
-          <div className="flex flex-col gap-2.5">
-            {orders.map((order) => {
-              const total = (Number(order.computed_total) || 0) + (Number(order.shipping_cost_usd) || 0);
-              const age = getDaysAge(order.created_at);
-              return (
-                <button
-                  key={order.id}
-                  onClick={() => navigate(`/admin/activity?tab=orders&search=${encodeURIComponent(order.invoice_number || '')}`)}
-                  className="relative flex bg-tea-surface border border-tea-border rounded-xl overflow-hidden text-left hover:bg-tea-elevated transition-colors"
-                >
-                  {/* Requests awaiting review and accepted pending orders share this queue. */}
-                  <span className="w-1 shrink-0 bg-tea-gold" aria-hidden />
-                  <div className="flex-1 min-w-0 flex items-center justify-between gap-3 px-3.5 py-3">
-                    <div className="min-w-0">
-                      <span className="block text-base font-serif text-tea-text truncate">{order.customer_name || '—'}</span>
-                      <span className="block text-ui-11 text-tea-text-sec num mt-0.5">{order.invoice_number}</span>
-                    </div>
-                    <div className="flex items-center gap-2.5 shrink-0">
-                      {age >= 7 && (
-                        <span className="text-ui-10 text-tea-gold/80 num">{age}d</span>
-                      )}
-                      {total > 0 && (
-                        <span className="text-sm text-tea-text num font-medium">${total.toFixed(2)}</span>
-                      )}
-                      <span className="badge-status badge-status-gold">{order.status === 'Draft' ? 'Pending request' : 'Pending'}</span>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      {/* Pending Event RSVPs */}
-      <section>
-        <div className="flex items-center gap-2 mb-3">
-          <CalendarDays size={14} className="text-tea-text-sec" />
-          <span className="text-ui-10 uppercase tracking-[0.15em] text-tea-text-sec">Pending Event RSVPs</span>
-          {pendingAttendees.length > 0 && (
-            <span className="text-ui-10 bg-tea-gold/15 text-tea-gold dark:text-tea-gold px-1.5 py-0.5 rounded-full num">
-              {pendingAttendees.length}
-            </span>
-          )}
-        </div>
-
-        {loadingRSVPs ? (
-          <div className="flex items-center justify-center py-6">
-            <Loader2 size={18} className="animate-spin text-tea-text-dim" />
-          </div>
-        ) : eventGroups.length === 0 ? (
-          <p className="text-sm text-tea-text-dim py-4">No pending RSVPs.</p>
-        ) : (
-          <div className="flex flex-col gap-6">
-            {eventGroups.map((group) => (
-              <div key={group.eventId}>
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium text-tea-text">{group.title}</span>
-                    <span className="text-ui-11 text-tea-text-sec">{formatEventDate(group.date)}</span>
-                  </div>
-                  <button
-                    onClick={() => navigate(`/admin/events/${group.eventId}?tab=requests`)}
-                    className="flex items-center gap-1 text-ui-11 text-tea-text-sec hover:text-tea-text transition-colors"
+          <GroupHead id="waiting-rsvps" label="Pending Event RSVPs" count={pendingAttendees.length > 0 ? pendingAttendees.length : undefined} />
+          {loadingRSVPs ? (
+            <li className="flex items-center justify-center border-b border-tea-border py-6"><Loader2 size={18} className="animate-spin text-tea-text-dim" /></li>
+          ) : eventGroups.length === 0 ? (
+            <li className={`${NOTE} border-b border-tea-border px-3 py-3 text-ui-13`}>No pending RSVPs.</li>
+          ) : eventGroups.map((group) => (
+            <React.Fragment key={group.eventId}>
+              <SubHead title={group.title} note={group.seats != null && group.seatsTaken != null ? `${formatEventDate(group.date)} · ${seatsTakenWord(group.seatsTaken, group.seats)}` : formatEventDate(group.date)} mark={isToday(group.date) ? <Waits>{TODAY_MARK}</Waits> : undefined}>
+                <ActionWord className="!min-h-0 shrink-0" onClick={() => navigate(`/admin/events/${group.eventId}?tab=requests`)}>Open event</ActionWord>
+              </SubHead>
+              {group.attendees.map((attendee) => {
+                const key = rsvpKey(attendee.id);
+                const guests = attendee.guestRequests?.length ?? 0;
+                const after = [attendee.accessTier === 'golden' ? 'Golden' : null, guests > 0 ? guestsWord(guests) : null].filter(Boolean).join(' · ');
+                return (
+                  <IndexRow
+                    key={attendee.id}
+                    word={TILE_RSVP}
+                    caption={shortDay(group.date)}
+                    ground="Green"
+                    name={attendee.fullName}
+                    after={after || undefined}
+                    note={journey(attendee) ?? undefined}
+                    state={<Settled>{timeAgo(attendee.createdAt)}</Settled>}
+                    press={<ApproveWord attendee={attendee} onRefresh={() => refreshRSVPs(group.eventId)} />}
+                    onToggle={() => toggle(key)}
+                    open={open === key}
+                    shown={shown === key}
                   >
-                    Open event <ExternalLink size={11} />
-                  </button>
-                </div>
-                <div className="flex flex-col gap-2">
-                  {group.attendees.map((attendee) => (
-                    <ApprovalCard
-                      key={attendee.id}
-                      attendee={attendee}
-                      onRefresh={() => refreshRSVPs(group.eventId)}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
+                    {open === key && <SheetUnder>{sheetFor(key)}</SheetUnder>}
+                  </IndexRow>
+                );
+              })}
+            </React.Fragment>
+          ))}
+
+          {inquiries?.group({ open, shown, toggle })}
+        </IndexFrame>
+      </Book>
     </div>
   );
 };

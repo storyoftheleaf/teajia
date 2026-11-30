@@ -27,10 +27,6 @@
         "text": "The [method began in Japan](gaba:history) and is dated to 1987. Taiwan's tea research station later changed it and adapted it to oolong, and the island is now a main source of GABA tea sold abroad. The label names only [Taiwan](taiwan:on-a-label). That tells you the leaf was grown on the island and nothing more about its mountain, height or cultivar."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "In a cup or pot, steep it for about two to five minutes. It is forgiving of small changes in water temperature and steeping time. It can also be cold-brewed, steeped for some hours in the fridge."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "gABA oolong",
@@ -61,10 +57,6 @@
     },
     {
       "claimId": "taiwan:on-a-label",
-      "rev": 1
-    },
-    {
-      "claimId": "gaba:brewing",
       "rev": 1
     },
     {

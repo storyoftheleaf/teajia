@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../components/shared/Button';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useAuth } from '../hooks/useAuth';
@@ -44,7 +44,7 @@ function HostingAccess() {
   });
   const view = partView(hosting);
 
-  if (!signedIn) return <Navigate replace to={authPagePath('signin', pathname + search)} />;
+  if (!signedIn) return <HostingWelcome returnTo={pathname + search} />;
   // Open on the site and not yet on the worker: the address is not a page yet (A10-3).
   if (view.state === 'closed') return <SiteNotFound />;
 
@@ -89,6 +89,34 @@ function HostingAccess() {
           <HostRecordDownload key={user?.email} />
         </section>
       )}
+    </main>
+  );
+}
+
+/**
+ * What a signed-out visitor sees first (home board, start-1): what hosting is,
+ * that it is free, and how to begin. Sign-in comes after, and returns here.
+ */
+function HostingWelcome({ returnTo }: { returnTo: string }) {
+  return (
+    <main className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav space-y-6" data-testid="hosting-welcome">
+      <header className="space-y-2">
+        <h1 className={TYPOGRAPHY_CLASSES.h1}>Host a table</h1>
+        <p className={textClass}>
+          Pour for friends at home, in a studio or in a tea space. Teajia keeps the invitations, the teas
+          you poured and who came, so the next table is easier than the last.
+        </p>
+      </header>
+      <ol className="space-y-3 list-decimal pl-5">
+        <li className={textClass}>Choose a day, a place and how many seats.</li>
+        <li className={textClass}>Send the link to the people you want at the table.</li>
+        <li className={textClass}>Pour. Afterwards, add a photo or a few words if you like.</li>
+      </ol>
+      <p className={textClass}>Hosting is free, and your record is yours to download at any time.</p>
+      <div className="flex flex-wrap items-center gap-3">
+        <Link to={authPagePath('signin', returnTo)} className="btn-primary tap-target">Sign in to host</Link>
+        <Link to={authPagePath('signup', returnTo)} className="btn-secondary tap-target">Make an account</Link>
+      </div>
     </main>
   );
 }

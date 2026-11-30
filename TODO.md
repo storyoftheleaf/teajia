@@ -4,6 +4,7 @@ Capture a new observation here with the affected tea, person or step and the evi
 
 ## Awaiting facts
 
+- [ ] Research the name words the Wisdom check found on public teas through `/tea-wisdom`: Sticky Rice and Wulongshan (Adrian: the origin mountain; no source found for a Yunnan Wulongshan, so the packaging is needed), Tuan Cha, Guogai, Xiao Yuan, Bamboo Leaf, Large Basket, Ginseng, Dragon, and Muyun on the Da Hong Pao (no source found; likely the maker's name). _(band: agent-runnable)_ _(effort: moderate)_ [The check](docs/agents/TEA-WISDOM-AGENTS.md#step-1-check-what-the-wisdom-base-lacks)
 - [ ] Before offering a photographed lot from the November closeout, confirm its identity from the original evidence (15 candidates, six unmatched and two conflicting matches); pots 12, 19, 30 and 33 need identifying views, including a continuous side-to-base view for 33. _(band: you-required)_ _(effort: moderate)_ [Photo handoff](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/docs/plans/from-mac/todo/teaware-photo-handoff.md)
 
 - [ ] Recount the seven Wuyi lots flagged on 24 November before relying on their figures, and identify the unpriced Meizhan Yancha 2024 and the unnamed Yancha against the original list. _(band: you-required)_ _(effort: quick)_ [Lots and placeholder weights](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/TODO.md#L7)
@@ -38,6 +39,17 @@ Capture a new observation here with the affected tea, person or step and the evi
 ### Feature guide (owner walk-throughs)
 
 <!-- scripts/intake-findings.mjs inserts owner findings immediately beneath this heading. Preserve each finding marker when triaging so a later sync can recognize it. -->
+
+### Every home link, checked live (2026-11-29, phone, signed out)
+
+Each has its own board: [Home page, link by link](https://claude.ai/artifact/NrhRcA15R1gTsGPGiMTmTQ).
+
+- [ ] `/about` says "139 teas" while the shop shows 38; work the number out from the shop or drop it. _(band: agent-runnable)_ _(effort: quick)_
+- [ ] The WhatsApp button on `/spaces` opens with no number. _(band: agent-runnable)_ _(effort: quick)_
+- [ ] `/host` is a 404 (the page is `/account/host`); send it there. _(band: agent-runnable)_ _(effort: quick)_
+- [ ] The Discover result's "Teas to try" opens the whole shop instead of the teas it names. _(band: agent-runnable)_ _(effort: moderate)_
+- [ ] No tea in the shop grid shows a photograph, and the home featured tea (Bamboo Leaf Old Tea) has no photo, brewing advice or tasting note. _(band: you-required)_ _(effort: moderate)_
+- [ ] Every Create link (the door, "Tea house design", "Work with us") lands on `/tea-houses` with three placeholder boxes, and `/advise` is not linked from home; where doors lead is Adrian's to change. _(band: you-required)_ _(effort: quick)_
 
 ### Walking an invoice as a newcomer (2026-11-28, sandbox, phone and desktop)
 

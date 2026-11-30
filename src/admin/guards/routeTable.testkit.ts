@@ -106,7 +106,7 @@ export function adminAppImports(): Map<string, string> {
     if (m[2]) names.push(...m[2].split(',').map(s => s.trim().split(/\s+as\s+/).pop()!).filter(Boolean));
     add(names, m[3]);
   }
-  for (const m of ADMIN_APP_TEXT.matchAll(/^const\s+(\w+)\s*=\s*lazy\(\s*\(\)\s*=>\s*import\(\s*['"]([^'"]+)['"]/gm)) add([m[1]], m[2]);
+  for (const m of ADMIN_APP_TEXT.matchAll(/^const\s+(\w+)\s*=\s*(?:lazy|lazyWithRetry|lazyPreload)\(\s*\(\)\s*=>\s*import\(\s*['"]([^'"]+)['"]/gm)) add([m[1]], m[2]);
   return map;
 }
 

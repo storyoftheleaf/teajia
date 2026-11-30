@@ -31,10 +31,6 @@
         "text": "Made in 2000, these heads are now twenty-six years old, well into what the trade counts as [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, which is why storage shapes it as much as the years do."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged ripe pu’er",
@@ -72,10 +68,6 @@
     },
     {
       "claimId": "shou:age-aged",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:brewing",
       "rev": 1
     },
     {

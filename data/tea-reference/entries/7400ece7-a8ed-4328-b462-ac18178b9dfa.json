@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:50:50.896Z",
+  "composedAt": "2026-11-30T06:28:27.389Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Loose Leaf",
     "year": 1990,
     "origin": "Guangxi, Cangwu (liubao), China",
+    "nameNotes": [
+      "This tea is a Liu Bao, and Bamboo Leaf in the name is how it is wrapped: in bamboo leaf."
+    ],
     "stockGrams": 100,
-    "pricePerGramUsd": 1.66,
+    "pricePerGramUsd": 1.64,
     "tags": [
       "earthy",
       "woody"
@@ -22,26 +25,22 @@
     "productId": "7400ece7-a8ed-4328-b462-ac18178b9dfa",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A loose [Liu Bao](liu-bao:definition) made in 1990 from leaf grown in Cangwu County, which came to us through the Guangzhou tea trade. That route is an old one. In the [river trade](liu-bao:nanyang-trade), the tea went by boat down to Wuzhou and on to Guangzhou, then out by sea to the Chinese miners and labourers of Southeast Asia."
+        "layer": "named",
+        "text": "This is a [Liu Bao](guangxi:known-for-liu-bao) from 1990, and the Bamboo Leaf in its name tells you how it was wrapped: in bamboo leaf. Liu Bao is the dark tea Guangxi is known for, and the trade values it for the way it ages."
       },
       {
         "layer": "place",
-        "text": "Cangwu is a county under [Wuzhou](guangxi:wuzhou-and-cangwu), in eastern Guangxi, and Liubao town, which gave the tea its name, lies inside it. The area is warm and wet, with acidic soils. The trade links that [steady damp warmth](guangxi:land-and-climate) to the slow ageing of Liu Bao, because the microbes that shape a dark tea thrive in it."
+        "text": "The leaf comes from [Cangwu](guangxi:wuzhou-and-cangwu), a county under Wuzhou in eastern Guangxi, and it is there that Liubao town gave the tea its name. That makes Cangwu the tea's original home, not one of the counties around Wuzhou that the making has spread to since. The area lies near the Tropic of Cancer, warm, wet and hilly, and people in the trade tie that [damp, steady warmth](guangxi:land-and-climate) to how slowly Liu Bao ages, because the microbes that shape a dark tea do well in it."
       },
       {
-        "layer": "age",
-        "text": "Like every dark tea, the leaf was piled after it was made so that warmth, moisture and microbes could darken and soften it, and then it was packed to age. Thirty-six years on, it is well past the ten years after which the trade counts a Liu Bao as [aged](liu-bao:age-aged). The way it was stored has shaped it as much as the years have."
+        "layer": "type",
+        "text": "As a [dark tea](dark:definition), its leaf was heated and rolled and then left to change in warmth and moisture, which is why the trade calls it post-fermented. Liu Bao was one of the styles merchants made for new markets in the Qing dynasty, and it was sent to the [tin mines of Southeast Asia](dark:history). Dark tea is [made to be kept](dark:ageing), and at thirty-six years this one has had a long time to change; how fast that change goes depends on how a tea is stored."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more."
-    },
     "notice": {
       "layer": "notice",
-      "styleName": "aged Liu Bao",
-      "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor."
+      "styleName": "dark tea",
+      "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker."
     },
     "missing": [
       "A voice note from you on this lot",
@@ -50,12 +49,8 @@
   },
   "claimUses": [
     {
-      "claimId": "liu-bao:definition",
+      "claimId": "guangxi:known-for-liu-bao",
       "rev": 1
-    },
-    {
-      "claimId": "liu-bao:nanyang-trade",
-      "rev": 2
     },
     {
       "claimId": "guangxi:wuzhou-and-cangwu",
@@ -66,19 +61,23 @@
       "rev": 1
     },
     {
-      "claimId": "liu-bao:age-aged",
+      "claimId": "dark:definition",
       "rev": 1
     },
     {
-      "claimId": "liu-bao:brewing",
+      "claimId": "dark:history",
       "rev": 1
     },
     {
-      "claimId": "liu-bao:notice-aged",
+      "claimId": "dark:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:56.080Z"
+  "approvedAt": "2026-11-30T06:28:59.527Z"
 }

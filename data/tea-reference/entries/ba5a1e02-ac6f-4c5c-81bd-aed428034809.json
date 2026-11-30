@@ -31,10 +31,6 @@
         "text": "Made in 2015, it has now been kept for eleven years. There is no settled view of how long Yunnan white should be kept. Some keep it for years, others prefer to drink it within a few, and nobody agrees on how it compares with [aged Fujian white](yunnan-white:ageing)."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Yunnan white is brewed gently, as a white tea is, in a gaiwan or small pot, and it gives many infusions; the leaf holds up well."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged white tea",
@@ -60,10 +56,6 @@
     },
     {
       "claimId": "yunnan-white:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "yunnan-white:brewing",
       "rev": 1
     },
     {

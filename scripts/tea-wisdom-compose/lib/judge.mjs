@@ -12,7 +12,7 @@ Sources cited: ${item.sources.length ? item.sources.map(source => source.title |
 The research note behind the page${note ? ':\n<research-note>\n' + note.slice(0, 20000) + '\n</research-note>' : ' is missing.'}`
     : `A composed Tea Wisdom entry for the tea "${item.groupLabel}" (${item.groupMeta}).
 ${item.paragraphs.map((text, index) => `Paragraph ${index + 1}: ${text}`).join('\n')}
-Links like [words](page:section) point to approved Wisdom sections; the checker has already confirmed every sentence rests on them or on the tea's record.`;
+Links like [words](page:section) point to approved Wisdom sections; the checker has already confirmed every sentence rests on them or on the tea's record.${item.nameNotes?.length ? `\nWhat words in the name mean, from the tea's record (Adrian's own word or the tea's Chinese name), which count as fact: ${item.nameNotes.join(' ')}` : ''}${item.leftOut?.length ? `\nWords in the name that neither research nor Adrian could explain, left out on purpose (Adrian, 2026-11-30): ${item.leftOut.join(', ')}. Do not hold the entry for leaving them out; hold it if it says anything about them.` : ''}`;
 
   return `You approve Tea Wisdom writing for Teajia, a specialist tea shop, in place of its owner Adrian. He has said he should not have to approve every item himself. He writes his standards down; you apply them. What you approve goes on the public site after his push. What needs work goes back to an agent; only what truly needs him comes to him, with your reason.
 
@@ -21,6 +21,8 @@ Approve only when all of these hold:
 2. It follows every rule in his page rules below, and the house voice.
 3. For an edit of live text: the new text is at least as good and as true as the live text.
 4. Type, grade, place and maker are kept apart: nothing about one is said as if it were true of another.
+5. Nothing is stated that the tea's record or a cited source does not give. A tea is never put in a type, style or family (white tea, Dian Hong, rock tea) unless its record or its own name-word page puts it there; a place never names a style, and a family's taste or brewing is never told of a tea that does not belong to it (Adrian, 2026-11-30: Ya Bao is its own tea, not a white tea).
+6. A name-word page (grade, picking word, named tea) says where a tea it names truly sits, from the research: under which family or type, across all types, or as a tea of its own. Hold it for rework if the research does not settle that.
 
 When it fails, choose which of two kinds of hold it is:
 - "rework": the fix is work an agent can do without Adrian: a fact needs research or a research note is missing, a rule is broken, the text is internal notes rather than writing for a reader, an unsupported sentence must be cut. It goes straight back to a research or writing agent with your reason; Adrian never sees it.

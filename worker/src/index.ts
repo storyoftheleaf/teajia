@@ -20,6 +20,7 @@ import { isNamedPourer, tablePourRoutes } from './tablePour';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
 import { boughtLineChestState, boughtLineQuantityUnit, keepBoughtLine, type BoughtOrder } from './chestKeep';
 import { firstTableOpen } from '../../src/lib/firstTable';
+import { teaShortCode } from '../../src/lib/shortCodes';
 import { createHostArticleHandlers, isHostArticleId } from './hostArticleOffers';
 import { favouritesRoutes } from './favourites';
 import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentStatements } from './emailConsent';
@@ -60,7 +61,7 @@ import { serveOwnerSitPhotoPermission, servePublicRecapPhoto, serveRecapPhotoRev
 import { listKeptSetups } from './privateKeptSetups';
 import { eraseKeptSetup, queueKeptPhotoCleanupForUser, retryKeptPhotoCleanup, serveKeptSetupPhotos } from './privateKeptSetupPhotos';
 import { serveGuestBookReview } from './sessionGuestBook';
-import { attachPublicTeawareDetails } from './teawareDetails';
+import { attachPublicTeawareDetails, TEAWARE_TEXT_LIMIT } from './teawareDetails';
 import { refreshShippingWhatsAppApproval } from './shippingWhatsAppApproval';
 import { readOrderUpdateEmail } from './orderUpdateEmail';
 import { isPersonalOffer, profileIsPersonalOfferSql } from './personalOfferNetwork';
@@ -131,7 +132,7 @@ import { CURATOR_FALLBACK_MARKUP } from './markup'; import { mentionNeedles } fr
 import { costNeedsCurrency, createMissingCost, currencyStated, stampCostCurrencySource, canonicalizeCostCurrency, COST_CURRENCY_REQUIRED, COST_REQUIRED_ON_CREATE } from './costCurrency';
 import { nameProductColumns } from './productDefaults';
 import { validateCurateContextPair } from './curateContextValidation';
-import { addTodo, markTodoDone, markTodoOpen, openTodos, pickSuggestions, waitingSuggestions } from './mcpTools/curateIntake';
+import { addTodo, markTodoDone, markTodoOpen, openTodos, pickSuggestions, TEA_VENDOR_CODE, waitingSuggestions } from './mcpTools/curateIntake';
 import { decryptSecret, encryptSecret } from './secretSeal';
 import { fileSaid } from './curateSaidFiling';
 import { driveConsentUrl, driveSeal, driveStatus, forgetDrive, saveDriveConsent, savePhotosToDrive, savePhotosToDriveQuietly } from './curateDrive';
@@ -1785,9 +1786,27 @@ async function invalidatePublicCatalogue(request:Request,env:Env){
  const wholesale=url.pathname.match(/^\/api\/wholesale\/orders\/([^/]+)/);
  if(wholesale){const order=await env.DB.prepare('SELECT supplier_account_id,buyer_account_id FROM wholesale_orders WHERE id=? AND (supplier_account_id=? OR buyer_account_id=?)').bind(wholesale[1],accountId,accountId).first() as any;if(order){accountIds.add(order.supplier_account_id);accountIds.add(order.buyer_account_id);}}
  if(url.pathname.startsWith('/api/rates')){const accounts=await env.DB.prepare("SELECT id FROM accounts WHERE status='active' LIMIT 1000").all();for(const account of accounts.results as any[])accountIds.add(account.id);}
- const paths:string[]=[];
- for(const id of accountIds){const account=await env.DB.prepare('SELECT slug FROM accounts WHERE id=?').bind(id).first() as any;if(account?.slug)paths.push(`/api/s/${encodeURIComponent(account.slug)}/products`);if(id===BALI_ACCOUNT_ID)paths.push('/api/products/public');}
- await Promise.all(paths.map(path=>cache.delete(edgeCacheKey(url.origin,path))));
+ await invalidatePublicCatalogueAccounts(url.origin, env, accountIds, cache);
+}
+
+async function invalidatePublicCatalogueAccounts(origin: string, env: Env, accountIds: Iterable<string>, cache: Cache) {
+  const paths: string[] = [];
+  for (const id of accountIds) {
+    const account = await env.DB.prepare('SELECT slug FROM accounts WHERE id = ?').bind(id).first<{ slug: string }>();
+    if (account?.slug) paths.push(`/api/s/${encodeURIComponent(account.slug)}/products`);
+    if (id === BALI_ACCOUNT_ID) paths.push('/api/products/public');
+  }
+  await Promise.all(paths.map(path => cache.delete(edgeCacheKey(origin, path))));
+}
+
+async function invalidatePouredCatalogue(request: Request, env: Env, accountId: string | null) {
+  const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
+  if (!accountId || !cache) return;
+  try {
+    await invalidatePublicCatalogueAccounts(new URL(request.url).origin, env, [accountId], cache);
+  } catch (error) {
+    console.error('Catalogue invalidation failed after saved pour', error);
+  }
 }
 
 function swrJson(data: unknown, sMaxAge: number, swr: number, status = 200): Response {
@@ -3521,7 +3540,7 @@ const handleBulkCreateProducts: Handler = async (request, env) => {
   return json({ inserted: results.filter(row => row.status === 'inserted').length, replayed: results.filter(row => row.status === 'replayed').length, movements: newLines.filter(line => line.movementInput).length + replayBalances.length, skipped: results.filter(row => row.status === 'skipped').length, skippedNames: skipped, results });
 };
 
-const PRODUCT_CATALOG_UPDATE_COLUMNS = new Set([
+const PRODUCT_CATALOG_COLUMNS = [
   'product_name', 'given_name', 'chinese_name', 'type', 'form', 'origin', 'origin_country',
   'origin_region', 'year', 'harvest', 'altitude', 'cultivar', 'processing', 'format',
   'material', 'capacity_ml', 'teaware_category', 'description', 'notes', 'tags', 'moods',
@@ -3529,7 +3548,9 @@ const PRODUCT_CATALOG_UPDATE_COLUMNS = new Set([
   'terroir', 'mood', 'experience', 'image_url', 'additional_images', 'bag_photo_url',
   'piece_weight_g', 'sold_in_whole_units',
   'tea_key', 'source_compass_entry_id',
-]);
+];
+
+const PRODUCT_CATALOG_UPDATE_COLUMNS = new Set([...PRODUCT_CATALOG_COLUMNS, 'teaware_details']);
 
 const PRODUCT_STOCK_UPDATE_COLUMNS = new Set([
   'quantity_units', 'stock', 'stock_unit', 'stock_grams', 'low_stock_threshold', 'recheck_stock',
@@ -3556,7 +3577,7 @@ const PRODUCT_PUBLICATION_UPDATE_COLUMNS = new Set([
 const PRODUCT_VISIBILITY_UPDATE_COLUMNS = new Set(['shown_in_shop']);
 
 const PRODUCT_CREATE_COLUMNS = new Set([
-  ...PRODUCT_CATALOG_UPDATE_COLUMNS,
+  ...PRODUCT_CATALOG_COLUMNS,
   ...PRODUCT_STOCK_UPDATE_COLUMNS,
   ...PRODUCT_COMMERCIAL_UPDATE_COLUMNS,
   ...PRODUCT_PUBLICATION_UPDATE_COLUMNS,
@@ -3809,6 +3830,26 @@ async function applyProductUpdate(
   ).bind(accountId, params.id).first();
   if (ownedProduct.personal_offer_source_id || publishingPersonalHolding) {
     return restError(409, 'Manage this public offer from its private Stock holding.', 'personal_offer_managed');
+  }
+
+  if (allowedColumns === PRODUCT_CATALOG_UPDATE_COLUMNS && Object.hasOwn(body, 'teaware_details')) {
+    const patch = body.teaware_details;
+    const clay = patch?.clay_type;
+    if (Object.keys(body).length !== 1 || !patch || typeof patch !== 'object' || Array.isArray(patch)
+      || Object.keys(patch).length !== 1 || !Object.hasOwn(patch, 'clay_type')
+      || (clay !== null && (typeof clay !== 'string' || !clay.trim() || clay.trim().length > TEAWARE_TEXT_LIMIT))) {
+      return restError(400, 'Save just one clay choice, or clear it.', 'validation_failed');
+    }
+    const result = await env.DB.prepare(`UPDATE products
+      SET teaware_details = json_patch(CASE WHEN json_valid(teaware_details) THEN teaware_details ELSE '{}' END, ?)
+      WHERE id = ? AND account_id = ? AND type = 'Teaware' AND status <> 'Archived'
+        AND (status = 'Draft' OR is_public = 0 OR shown_in_shop = 0)`)
+      .bind(JSON.stringify({ clay_type: clay === null ? null : clay.trim() }), params.id, accountId).run();
+    if (!result.meta.changes) {
+      return restError(409, 'Clay can be changed here only for unpublished teaware.', 'unpublished_teaware_required');
+    }
+    await auditPlatformActingWrite(env, ctx, auditAction, 'product', params.id, { fields: ['teaware_details'] });
+    return json({ success: true });
   }
 
   const publication = allowedColumns === PRODUCT_PUBLICATION_UPDATE_COLUMNS || allowedColumns === PRODUCT_VISIBILITY_UPDATE_COLUMNS
@@ -4500,8 +4541,11 @@ const handleGetEligibleSalesProducts: Handler = async (request, env) => {
         p.owner_user_id AS owner_id,u.name AS owner_name,CASE WHEN p.type='Teaware' THEN COALESCE(p.quantity_units,0) ELSE p.stock_grams END AS physical_quantity,CASE WHEN p.type='Teaware' THEN 'unit' ELSE 'g' END AS quantity_unit,
         COALESCE((SELECT SUM(h.held_grams) FROM stock_holds h WHERE h.account_id=p.account_id AND h.product_id=p.id
           AND (h.expires_at IS NULL OR julianday(h.expires_at) > julianday('now'))),0) AS held_quantity,
-        sg.id AS grant_id,sg.price_floor
+        sg.id AS grant_id,sg.price_floor,
+        tea_compass_entries.vendor_tea_number,tea_compass_entries.category AS tea_category,
+        tea_compass_entries.vendor_name,${TEA_VENDOR_CODE} AS vendor_code
        FROM products p LEFT JOIN users u ON u.id=p.owner_user_id
+       LEFT JOIN tea_compass_entries ON tea_compass_entries.id=p.source_compass_entry_id AND tea_compass_entries.account_id=p.account_id
        LEFT JOIN sales_grants sg ON sg.id=(
          SELECT winner.id FROM sales_grants winner
          WHERE winner.account_id=p.account_id AND winner.product_id=p.id AND winner.seller_user_id=?
@@ -4527,6 +4571,9 @@ const handleGetEligibleSalesProducts: Handler = async (request, env) => {
         quantity_unit:row.quantity_unit,physical_quantity: physical, held_quantity: held, available_quantity: physical - held,
         price_floor: row.price_floor == null ? null : Number(row.price_floor),
         grant_id: row.grant_id ?? null, permission_reason: permission.reason,
+        // "V1T2", so the invoice can add a tea by its code (Adrian, 2026-11-29).
+        short_code: teaShortCode(row.vendor_code, row.vendor_tea_number == null ? null : Number(row.vendor_tea_number), row.tea_category),
+        vendor_name: row.vendor_name ?? null,
       }];
     });
     return json(eligible);
@@ -5859,6 +5906,27 @@ export interface AttentionItem {
   href: string;
   /** What a person says back: the request reference or the order number. */
   reference: string | null;
+  /** Who it is about, as a plain name. */
+  person?: string;
+  /** The order it is about; for a claim `id` is the payment, so this is the order. */
+  invoice_id?: string | null;
+  invoice_number?: string | null;
+  /** Claim: the sum reported. Unsent: the sum received. Refund: still to refund. Request: the cart total. */
+  amount_usd?: number | null;
+  /** Refund only: what has gone back already. */
+  refunded_usd?: number;
+  /** Claim only: how they say they paid. */
+  method?: string | null;
+  /** The number to write back to on WhatsApp, as stored. */
+  whatsapp?: string | null;
+  /** The teas asked for or on the order, by name. */
+  teas?: string[];
+  /** Unpriced only: a line has no price (else it is a converted request still a draft). */
+  no_price?: boolean;
+  /** Unsent only: the order's stock has been taken, so it can be marked sent. */
+  stock_taken?: boolean;
+  /** Request only: what they wrote with it. */
+  message?: string | null;
 }
 
 /** Per kind. A list longer than this is not a list, it is a backlog. */
@@ -5902,6 +5970,45 @@ function attentionOrderRef(row: Record<string, any>): string {
   return String(row.invoice_number || '').trim() || 'an order';
 }
 
+/** The facts a Today row acts on and shows, beside its words. */
+function attentionFacts(row: Record<string, any>, extra: Partial<AttentionItem>): Partial<AttentionItem> {
+  return {
+    person: attentionPerson(row.customer_name),
+    invoice_number: (row.invoice_number as string | null) || null,
+    whatsapp: (row.customer_whatsapp as string | null) || null,
+    ...extra,
+  };
+}
+
+/** The tea names a cart request asked for, as the request stored them. */
+function inquiryTeaNames(itemsJson: unknown): string[] {
+  try {
+    const parsed = JSON.parse(String(itemsJson || '[]'));
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map(item => String(item?.name ?? '').trim()).filter(Boolean);
+  } catch { return []; }
+}
+
+/** The teas on each order in the list, read once for all of them. */
+async function attachInvoiceTeas(env: Env, accountId: string, items: AttentionItem[]): Promise<void> {
+  const ids = Array.from(new Set(items.map(item => item.invoice_id).filter((id): id is string => !!id)));
+  if (ids.length === 0) return;
+  const rows = await env.DB.prepare(
+    `SELECT l.invoice_id, COALESCE(NULLIF(p.given_name, ''), p.product_name, l.custom_name) AS name
+       FROM invoice_line_items l LEFT JOIN products p ON p.id = l.product_id
+      WHERE l.account_id = ? AND l.invoice_id IN (${ids.map(() => '?').join(', ')})`
+  ).bind(accountId, ...ids).all();
+  const byInvoice = new Map<string, string[]>();
+  for (const row of (rows.results ?? []) as Array<Record<string, any>>) {
+    const name = String(row.name ?? '').trim();
+    if (!name) continue;
+    const names = byInvoice.get(String(row.invoice_id)) ?? [];
+    names.push(name);
+    byInvoice.set(String(row.invoice_id), names);
+  }
+  for (const item of items) if (item.invoice_id) item.teas = byInvoice.get(item.invoice_id) ?? [];
+}
+
 /** The one link ActivityView already builds for an order, line 250 of that file. */
 function attentionOrderHref(invoiceNumber: string | null): string {
   const ref = String(invoiceNumber || '').trim();
@@ -5928,7 +6035,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A request nobody has answered. `replied` and `closed` have been answered;
     // a converted one has become an order and belongs to the unpriced kind.
     env.DB.prepare(
-      `SELECT id, name, ref_number, created_at, COUNT(*) OVER () AS total_count
+      `SELECT id, name, phone, items, total_usd, message, ref_number, created_at, COUNT(*) OVER () AS total_count
          FROM inquiries
         WHERE account_id = ?
           AND converted_invoice_id IS NULL
@@ -5942,7 +6049,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A plain draft the operator is mid-composing does not nag, and a shipped
     // order is water under the bridge.
     env.DB.prepare(
-      `SELECT i.id, i.invoice_number, i.customer_name, i.status, i.created_at,
+      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, i.status, i.created_at,
               EXISTS (SELECT 1 FROM invoice_line_items l
                        WHERE l.invoice_id = i.id AND COALESCE(l.price_at_sale, 0) <= 0) AS zero_line,
               COUNT(*) OVER () AS total_count
@@ -5966,7 +6073,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // report is not a payment: this row has moved nothing.
     env.DB.prepare(
       `SELECT p.id, p.amount_usd, p.claimed_at, p.method_label,
-              i.invoice_number, i.customer_name,
+              i.id AS invoice_id, i.invoice_number, i.customer_name, i.customer_whatsapp,
               COUNT(*) OVER () AS total_count
          FROM invoice_payments p
          JOIN invoices i ON i.id = p.invoice_id
@@ -5980,7 +6087,8 @@ const handleGetAttention: Handler = async (request, env) => {
     // as paid and the order still shows up as waiting to be sent. It waits from
     // the moment the money landed, not from when it was ordered.
     env.DB.prepare(
-      `SELECT i.id, i.invoice_number, i.customer_name, i.created_at,
+      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, i.created_at, i.inventory_deducted,
+              COALESCE(p.paid_usd, 0) AS paid_usd,
               COALESCE(p.last_paid_at, i.payment_date, i.created_at) AS paid_at,
               COUNT(*) OVER () AS total_count
          FROM invoices i
@@ -6012,9 +6120,9 @@ const handleGetAttention: Handler = async (request, env) => {
 
   const items: AttentionItem[] = [];
   const counts = { requests: 0, unpriced: 0, claims: 0, unsent: 0, refunds:0 };
-  const refunds=await env.DB.prepare(`SELECT id,invoice_number,customer_name,cancelled_at,created_at,COUNT(*) OVER() AS total_count FROM invoices WHERE account_id=? AND deleted_at IS NULL AND refund_required=1 ORDER BY COALESCE(cancelled_at,created_at) ASC LIMIT ?`).bind(accountId,ATTENTION_KIND_LIMIT).all();
+  const refunds=await env.DB.prepare(`SELECT id,invoice_number,customer_name,customer_whatsapp,cancelled_at,created_at,COUNT(*) OVER() AS total_count FROM invoices WHERE account_id=? AND deleted_at IS NULL AND refund_required=1 ORDER BY COALESCE(cancelled_at,created_at) ASC LIMIT ?`).bind(accountId,ATTENTION_KIND_LIMIT).all();
   counts.refunds=Number((refunds.results[0] as any)?.total_count||0);
-  for(const row of refunds.results as any[]){const since=toIsoTime(row.cancelled_at||row.created_at)??new Date().toISOString();items.push({kind:'refund',id:row.id,label:`Refund needed for ${attentionPerson(row.customer_name)} on ${attentionOrderRef(row)}`,meta:waitingPhrase(since),waiting_since:since,href:attentionOrderHref(row.invoice_number),reference:row.invoice_number});}
+  for(const row of refunds.results as any[]){const since=toIsoTime(row.cancelled_at||row.created_at)??new Date().toISOString();const totals=await invoiceRefundTotals(env,accountId,row.id);items.push({kind:'refund',id:row.id,label:`Refund needed for ${attentionPerson(row.customer_name)} on ${attentionOrderRef(row)}`,meta:waitingPhrase(since),waiting_since:since,href:attentionOrderHref(row.invoice_number),reference:row.invoice_number,...attentionFacts(row,{invoice_id:row.id,amount_usd:totals.refund_due_usd,refunded_usd:totals.refunded_usd})});}
   /** The window function's count survives the LIMIT; the row count would not. */
   const trueCount = (rows: Array<Record<string, any>>) =>
     rows.length === 0 ? 0 : Number(rows[0].total_count || rows.length);
@@ -6031,6 +6139,11 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: '/admin/activity?tab=inquiries',
       reference: (row.ref_number as string | null) || null,
+      person: attentionPerson(row.name),
+      whatsapp: (row.phone as string | null) || null,
+      amount_usd: row.total_usd == null ? null : Number(row.total_usd),
+      teas: inquiryTeaNames(row.items),
+      message: String(row.message ?? '').trim() || null,
     });
   }
 
@@ -6049,6 +6162,7 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: attentionOrderHref(row.invoice_number as string | null),
       reference: (row.invoice_number as string | null) || null,
+      ...attentionFacts(row, { invoice_id: String(row.id), no_price: Number(row.zero_line || 0) > 0 }),
     });
   }
 
@@ -6065,6 +6179,7 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: attentionOrderHref(row.invoice_number as string | null),
       reference: (row.invoice_number as string | null) || null,
+      ...attentionFacts(row, { invoice_id: String(row.invoice_id), amount_usd: Number(row.amount_usd || 0), method: (row.method_label as string | null) || null }),
     });
   }
 
@@ -6081,12 +6196,14 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: attentionOrderHref(row.invoice_number as string | null),
       reference: (row.invoice_number as string | null) || null,
+      ...attentionFacts(row, { invoice_id: String(row.id), amount_usd: Number(row.paid_usd || 0), stock_taken: Number(row.inventory_deducted || 0) > 0 }),
     });
   }
 
   // Across the kinds, not within them. Whoever has waited longest is first,
   // whatever kind of waiting it is.
   items.sort((left, right) => left.waiting_since.localeCompare(right.waiting_since));
+  await attachInvoiceTeas(env, accountId, items);
   // The tea half is Curate's Waiting, read by the same rule, one line a group.
   // Only for someone who manages Curate; a failed read says so and leaves the
   // orders standing.
@@ -14744,7 +14861,8 @@ const handleGetPendingAttendees: Handler = async (request, env) => {
             ea.created_at, ea.guest_requests, ea.notes, ea.access_tier,
             ea.customer_id, ea.contact_method, ea.magic_token, ea.photo_consent,
             ea.plus_one, ea.plus_one_name, ea.tea_preference,
-            e.id as event_id, e.title as event_title, e.event_date
+            e.id as event_id, e.title as event_title, e.event_date,
+            e.total_capacity as event_total_capacity, ${seatsTakenSql('e')} as event_seats_taken
      FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id
      WHERE e.account_id = ? AND ea.status = 'requested'
@@ -18143,7 +18261,7 @@ const handleGetHostedTable: Handler = async (request, env, params) => {
  * for someone who runs its sessions (they see its prices) or a person its
  * owner named as a pourer (they see names and weights only). Null for anyone else.
  */
-async function tablePourShelf(env: Env, userId: string): Promise<{ accountId: string; priced: boolean; weighs: boolean } | null> {
+async function tablePourShelf(env: Env, userId: string): Promise<{ accountId: string; priced: boolean } | null> {
   const shop = await env.DB.prepare(
     "SELECT id, kind FROM accounts WHERE is_platform_owner = 1 AND status = 'active' ORDER BY created_at ASC LIMIT 1",
   ).first<{ id: string; kind: string | null }>();
@@ -18157,9 +18275,9 @@ async function tablePourShelf(env: Env, userId: string): Promise<{ accountId: st
   const platform = who.platform_role === 'platform_owner' || who.platform_role === 'platform_admin';
   const bundles = who.role !== null ? resolveBundles(who.role as never, (shop.kind ?? 'location') as never, who.permissions) : [];
   // Running the shop's sessions opens its shelf; taking grams off it stays with those who may change its stock (pourSit.ts).
-  if (platform || bundles.includes('gather')) return { accountId: shop.id, priced: true, weighs: platform || who.role === 'owner' || bundles.includes('stock') };
+  if (platform || bundles.includes('gather')) return { accountId: shop.id, priced: true };
   // A person the owner named pours by weight: the naming is the owner's own word for exactly that.
-  return await isNamedPourer(env.DB, shop.id, userId) ? { accountId: shop.id, priced: false, weighs: true } : null;
+  return await isNamedPourer(env.DB, shop.id, userId) ? { accountId: shop.id, priced: false } : null;
 }
 
 async function requireOwnHostedTable(request: Request, env: Env, eventId: string) {
@@ -26018,6 +26136,54 @@ const handleGetMyBoughtTeas: Handler = async (request, env) => {
  * agent's list_my_orders both read through here, so an assistant sees exactly
  * the orders the page shows and no other.
  */
+/**
+ * The buy_again tool's read (home board, yourteas-1): one past order of the
+ * caller's own, the latest unless named, as lines with each tea's shop page
+ * and a WhatsApp message to the shop, ready for the buyer to send. Nothing is
+ * sent here: every order stays a personal conversation the buyer starts.
+ */
+async function myOrderAgain(env: Env, userId: string, legacyAccountId: string, orderId: string | null) {
+  const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
+  const invoice = await env.DB.prepare(
+    `SELECT i.id, i.account_id, i.invoice_number, i.created_at, a.slug AS shop_slug, a.name AS shop_name, a.whatsapp_number
+       FROM invoices i JOIN accounts a ON a.id = i.account_id
+      WHERE i.deleted_at IS NULL AND ${ownership.predicate} ${orderId ? 'AND (i.id = ? OR i.invoice_number = ?)' : "AND i.status != 'Void' AND i.cancelled_at IS NULL"}
+      ORDER BY i.created_at DESC LIMIT 1`
+  ).bind(...ownership.bindings, ...(orderId ? [orderId, orderId] : [])).first<Record<string, any>>();
+  if (!invoice) return null;
+  const lines = await env.DB.prepare(
+    `SELECT ili.product_id, ili.custom_name, ili.quantity, ili.quantity_unit, p.product_name, p.type, p.piece_weight_g, (CASE WHEN ${PUBLIC_PRODUCT_BASE_SQL} AND ${PUBLIC_PRODUCT_DETAIL_STATUS_SQL} THEN 1 ELSE 0 END) AS is_public
+       FROM invoice_line_items ili
+       LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
+      WHERE ili.invoice_id = ? AND ili.account_id = ? ORDER BY ili.id`
+  ).bind(invoice.id, invoice.account_id).all<Record<string, any>>();
+  const site = (env.APP_URL || 'https://teajia.com').replace(/\/$/, '');
+  const items = (lines.results ?? []).map(line => {
+    const unit = boughtLineQuantityUnit(line);
+    const name = String(line.custom_name || line.product_name || 'Tea');
+    return {
+      name,
+      quantity: Number(line.quantity),
+      unit,
+      shop_page: line.product_id && Number(line.is_public) === 1
+        ? `${site}${buildPublicProductHref({ id: line.product_id, account_slug: invoice.shop_slug })}`
+        : null,
+    };
+  });
+  const message = [`Hi ${invoice.shop_name || 'Teajia'}, I'd like the same as my order ${invoice.invoice_number}:`,
+    ...items.map(item => `- ${item.name}, ${item.quantity}${item.unit === 'unit' ? ' pieces' : ' g'}`)].join('\n');
+  // The shop's number only when it carries its country code, the rule the shop's own contact links follow.
+  const number = internationalWhatsAppNumber(invoice.whatsapp_number);
+  return {
+    order: invoice.invoice_number as string,
+    ordered_on: invoice.created_at as string,
+    shop: invoice.shop_name as string,
+    items,
+    message,
+    whatsapp_link: number ? `https://wa.me/${number.slice(1)}?text=${encodeURIComponent(message)}` : null,
+  };
+}
+
 async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
   const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
 
@@ -26125,8 +26291,8 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const shipping = Number(invoice.shipping_cost_usd || 0);
   const [account, payment] = await Promise.all([
     env.DB.prepare(
-      'SELECT whatsapp_number, contact_email FROM accounts WHERE id = ?'
-    ).bind(accountId).first() as Promise<{ whatsapp_number?: string | null; contact_email?: string | null } | null>,
+      'SELECT whatsapp_number, contact_email, slug FROM accounts WHERE id = ?'
+    ).bind(accountId).first() as Promise<{ whatsapp_number?: string | null; contact_email?: string | null; slug?: string | null } | null>,
     resolveInvoicePayment(env, {
       id: invoice.id as string,
       account_id: accountId,
@@ -26162,7 +26328,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   }
 
   return json({
-    id: invoice.id,account_id:accountId,
+    id: invoice.id,account_id:accountId,shop_slug:account?.slug ?? null,
     invoice_number: invoice.invoice_number,
     payment,
     journey: journeys.get(invoice.id as string) ?? null,
@@ -29118,6 +29284,38 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
   const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id);
   if (!kept.ok) return json({ error: kept.error, ...(kept.code ? { code: kept.code } : {}) }, kept.status);
   return json({ ok: true, invoice_id: link.invoice_id, already: kept.already });
+};
+
+// POST /api/public/people/:slug/pay-access/paid { token }
+// "I've paid" on an invoice's pay link (Adrian picked it, 2026-11-29): the
+// buyer says the money is sent, with no account. Only a holder of this
+// invoice's own link reaches it. It writes a report and nothing else, the
+// same claim the order page makes (createCustomerPaymentClaim), and a second
+// tap while one is waiting is the same report, not another.
+const handlePayLinkPaymentClaim: Handler = async (request, env, params) => {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!checkRateLimit(`payclaim:${ip}`, 6, 600000)) {
+    return restError(429, 'Too many payment reports. Try again shortly.', 'rate_limited');
+  }
+  const contributor = await loadPayContributor(env, params.slug);
+  if (!contributor) return json({ error: 'Not found' }, 404);
+  const body = await request.json().catch(() => ({})) as { token?: unknown };
+  const token = typeof body.token === 'string' ? body.token : null;
+  const viewer = await optionalAuthenticatedUser(request, env);
+  const { link } = await resolvePayAccess(env, contributor, viewer, token);
+  if (!link?.invoice_id) return json({ error: 'Not found' }, 404);
+  // The shop that sent it records money it sees arrive from Sales, not here.
+  if (viewer && await sendsInvoice(env, link.account_id, link.invoice_id, viewer.userId, contributor.user_id)) {
+    return json({ error: 'This is your own invoice', code: 'own_invoice' }, 403);
+  }
+  const invoice = await loadLedgerInvoice(env, link.invoice_id, link.account_id);
+  if (!invoice) return json({ error: 'Not found' }, 404);
+  const ledger = await loadInvoiceLedgerTotals(env, [invoice.id]);
+  if ((ledger.get(invoice.id)?.claims_pending ?? 0) > 0) return json({ already: true, claims_pending: ledger.get(invoice.id)?.claims_pending ?? 1 });
+  return createCustomerPaymentClaim(env, invoice, {}, {
+    name: viewer?.name || invoice.customer_name,
+    contact: viewer?.email ?? null,
+  });
 };
 
 // POST /api/public/people/:slug/pay-access/discount { token, percent }
@@ -34333,6 +34531,7 @@ const routes: [string, string, Handler][] = [
     },
   }),
   ...tablePourRoutes<Env>({
+    stockChanged: invalidatePouredCatalogue,
     requireOwnTable: async (request, env, tableId) => {
       const own = await requireOwnHostedTable(request, env, tableId);
       if ('error' in own) return own;
@@ -34349,6 +34548,7 @@ const routes: [string, string, Handler][] = [
     },
   }),
   ...pourSitRoutes<Env>({
+    stockChanged: invalidatePouredCatalogue,
     requireHost: (request, env) => requireBundle(request, env, 'gather'),
     requireUser: requireAuthenticatedUser,
     limit: (_request, env, key) => enforceDurableLimit(env.AFTER_SIT_LIMITER, 'AFTER_SIT_LIMITER', 'after-sit:' + key),
@@ -34818,6 +35018,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/public/people/:slug/pay-access', handleGetPayAccess],
   ['POST', '/api/public/people/:slug/pay-access/request', handleRequestPayAccess],
   ['POST', '/api/public/people/:slug/pay-access/keep', handleKeepPayInvoice],
+  ['POST', '/api/public/people/:slug/pay-access/paid', handlePayLinkPaymentClaim],
   ['POST', '/api/public/people/:slug/pay-access/discount', handleSetPayInvoiceDiscount],
   ['GET', '/api/public/read/publish-state', handleGetReadPublishState],
   ['GET', '/api/read/access', handleReadAccess],
@@ -35301,6 +35502,8 @@ const requestHandler = {
         wholesale: { transition: (scope, orderId, body) => transitionWholesaleOrder(env, scope, orderId, body) },
         personal: {
           orders: (userId, accountId) => listMyOrders(env, userId, accountId),
+          orderAgain: (userId, accountId, orderId) => myOrderAgain(env, userId, accountId, orderId),
+          sessions: () => upcomingListedSessions(env, ['listed']),
           teaChest: (userId) => listMyTeaChest(env, userId),
           journal: (userId, email, accountId) => listMyJournal(env, email, userId, accountId),
         },

@@ -228,3 +228,26 @@ describe('an explicitly linked named history', () => {
       .toEqual(['shou:process']);
   });
 });
+
+// A place never names a style (Adrian, 2026-11-29: "The trap is you assume that
+// certain areas only produce one type of tea"). Contract: docs/_notes/tea-wisdom-claims.md.
+const PLACE_NAMED_STYLES = new Set<string>(['anhua-dark', 'sichuan-dark', 'taiwan-oolong', 'fujian-white', 'yunnan-white']);
+
+describe('style pages: a place never names a style', () => {
+  it('no style claim matches on type and place without a name word, outside the place-named categories', async () => {
+    const { GENERATED_CLAIMS } = await import('./generatedClaims');
+    const { GENERATED_TEA_REFERENCE_REGISTRY } = await import('./generatedPages');
+    const kinds = new Map<string, string>(GENERATED_TEA_REFERENCE_REGISTRY.pages.map(page => [page.id, page.kind]));
+    const inferred = GENERATED_CLAIMS
+      .filter(item => kinds.get(item.pageId) === 'tea_type' && !PLACE_NAMED_STYLES.has(item.pageId))
+      .filter(item => item.appliesWhen.origin_includes && !item.appliesWhen.name_any && !item.appliesWhen.name_includes)
+      .map(item => item.claimId);
+    expect(inferred).toEqual([]);
+  });
+
+  it('a red tea from Yunnan is not Dian Hong unless its name says so', () => {
+    const when = { type: 'Red', origin_includes: ['yunnan'], name_any: ['dian', 'dianhong'] } as const;
+    expect(appliesTo(when, listingFacts({ type: 'Red', originRegion: 'Lincang, Yunnan, China', name: '600 Year Gushu Red' }))).toBe(false);
+    expect(appliesTo(when, listingFacts({ type: 'Red', originRegion: 'Fengqing, Yunnan, China', name: 'Dian Hong Golden Bud' }))).toBe(true);
+  });
+});

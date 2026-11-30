@@ -10,7 +10,8 @@
 //
 // The product list is read from a file (fetch it once with curl from
 // https://www.teajia.com/api/products/public). Each tea costs two model calls;
-// brewing and the style line are kit text, assembled here without a model.
+// the style line is kit text (or the tea's own page), assembled here without a model.
+// Entries carry no brewing (Adrian, 2026-11-30).
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -80,16 +81,22 @@ HOW AN ENTRY IS BUILT
 - The reader may already know the tea's type. Put general knowledge in a clause and lead with what is specific to this tea.
 - Story paragraphs carry place, craft, history and how the tea has changed with age. No taste or texture words in them at all (no sweet, smooth, woody, earthy, aroma, notes). Those go only in the notice.
 - The type layer may hold several kit sections (what the style is, how it is made, its history and trade). Use the one or two that say most about this tea; leave the rest to the Wisdom page the reader can open.
-- Write only the story paragraphs. Brewing and the style line are added from the kit after you; do not write them, and do not repeat brewing advice or taste in the story.
+- Write only the story paragraphs. The style line is added from the kit after you; do not write it. Write no brewing advice anywhere, and no taste in the story.
+- Never state what the record or a claim does not give. Do not name a type, style, plant or class for this tea unless the record's type or a supplied claim states it: a tea is never described as belonging to a family its claims do not put it in (Adrian, 2026-11-30, Ya Bao was written up as white tea).
 - The origin field is where the leaf comes from. Never say where a tea was pressed, stored or sold unless the record notes say so.
 - Check any span of years you write: count it exactly from the dates given (1993 is twenty years after 1973, so it falls in the style's third decade). If unsure, leave the comparison out.
 - Mark each term you take from a claim as [shown words](claim-id), using only the claim ids supplied, once per claim at most. Mark the words a reader would want to learn more about.
-- From the record notes, keep only statements about this lot's own history, storage or making. Ignore tree age, altitude and anything about taste in them.
+- From the record notes, keep only statements about this lot's own history, storage or making. Never say how the tea reached the shop or whom it came from ("came to us through the Guangzhou trade"): that is a supplier note, not writing for a reader. Ignore tree age, altitude and anything about taste in them.
 - Every number you write must come from the inputs. Write ages in words where it reads better. No dashes of any kind, no superlatives, no exclamation marks.
 - Write in your own words; do not copy claim sentences whole.
+- Sound conversational but direct, like the shop owner explaining the tea to a friend at the table, never like an encyclopedia or a catalogue. Tell the reader what each word in the name means and why it matters to them. Every sentence is a whole sentence with a subject and a verb: no fragments, no clipped label phrases. Explain any trade term you use in plain words, or leave it out (Adrian, 2026-11-29).
+- No opener or announcement about the entry or the name (never "Every word in this tea's name tells you something"). Begin with the first real fact; every sentence gives the reader information (Adrian, 2026-11-29).
 - Add no general tea knowledge of your own: every general statement must come from a claim supplied. If it is not in a claim, leave it out, even if you believe it is true.
 - The product name is a name, not evidence. Never say what a name refers to (a village, a mountain, a maker, a grade) unless the record's origin or a claim says so.
 - Link only words a reader would want to learn about: the tea type, a process, a place, a grade, a term of art. Never link ordinary words such as "a pick" or "boiling water".
+- Every word in the name that sets the tea apart and that a layer explains (its grade and picking words, its place) is explained, with why it matters: for the place, use the section on why people value it when one is supplied (Adrian, 2026-11-29).
+- leftOutNameWords in the record are words in the name that neither research nor Adrian could explain. Say nothing about them: do not translate, explain or mention them (Adrian, 2026-11-30).
+- The age layer describes how the type usually keeps. Never say or suggest that this lot has gone flat, faded or is past its best; the record does not say how it has aged.
 - Let the story flow: one to two paragraphs usually, joined by sense rather than by layer label. Write ages and counts in words ("thirty-six years").
 
 APPROVED ENTRIES, FOR THE VOICE ONLY (they are ripe pu’er; do not reuse their facts or their process for another kind of tea)
@@ -114,14 +121,14 @@ What counts as support: the record (its name, type, form, year, origin and notes
 - a general rule from a claim stated as general, such as storage mattering as much as age.
 Do check every span of years exactly: 1993 is twenty years after 1973, the start of a third decade, not the second.
 
-List every sentence that states something beyond that support: an invented place, date, maker, tree age, process step, or a taste or texture claimed for this lot; any general statement about tea that no claim makes, even if it is true; and anything read from the product name alone (for example calling a name a village when the origin field does not say so). Wording and style are not your concern.
+List every sentence that states something beyond that support, above all any sentence that puts the tea in a type, style or family no claim and no record field puts it in: an invented place, date, maker, tree age, process step, or a taste or texture claimed for this lot; any general statement about tea that no claim makes, even if it is true; and anything read from the product name alone (for example calling a name a village when the origin field does not say so). Wording and style are not your concern.
 
 List only sentences you would flag. Leave supported sentences out entirely; an empty list is the expected answer for a good entry.
 
 INPUTS
 ${JSON.stringify({ record: inputs.record, claims: Object.values(inputs.layers).flat().map(claimBrief) }, null, 2)}
 
-DESCRIPTION (the story paragraphs; brewing and the style line come from the kit and are not yours to check)
+DESCRIPTION (the story paragraphs; the style line comes from the kit and is not yours to check)
 ${JSON.stringify(entry.paragraphs, null, 2)}
 
 For each flag, quote the exact unsupported words. If you cannot point to words that go beyond the inputs, do not flag the sentence.
@@ -139,9 +146,8 @@ function normalised(draft, productId, missing) {
     return typeof value.text === 'string' && value.text.trim() ? { ...value, text: bare(value.text), layer: value.layer ?? layer } : undefined;
   };
   const paragraphs = (Array.isArray(draft.paragraphs) ? draft.paragraphs : []).map(value => part(value, 'type')).filter(Boolean);
-  const brewing = part(draft.brewing, 'brewing');
   const notice = part(draft.notice, 'notice');
-  return { productId, paragraphs, ...(brewing ? { brewing } : {}), ...(notice ? { notice: { styleName: notice.styleName ?? 'this style', ...notice } } : {}), missing };
+  return { productId, paragraphs, ...(notice ? { notice: { styleName: notice.styleName ?? 'this style', ...notice } } : {}), missing };
 }
 
 async function composeOne(product) {
@@ -153,7 +159,7 @@ async function composeOne(product) {
     const reply = await claude('opus', writePrompt(inputs, problems));
     await fs.writeFile(path.join(os.tmpdir(), `tea-wisdom-reply-${product.id}.txt`), reply);
     const written = normalised(jsonFrom(reply), product.id, inputs.missing);
-    entry = { productId: product.id, paragraphs: written.paragraphs, ...(inputs.fixed.brewing ? { brewing: inputs.fixed.brewing } : {}), ...(inputs.fixed.notice ? { notice: inputs.fixed.notice } : {}), missing: inputs.missing };
+    entry = { productId: product.id, paragraphs: written.paragraphs, ...(inputs.fixed.notice ? { notice: inputs.fixed.notice } : {}), missing: inputs.missing };
     problems = entryProblems(entry, inputs);
     if (!problems.length) break;
     log(`${product.product_name}: ${problems.length} check(s) failed: ${problems.map(p => p.problem).join('; ')}`);
@@ -171,7 +177,7 @@ async function composeOne(product) {
     status: ready ? 'draft' : 'needs_review',
     composedAt: new Date().toISOString(),
     writer: 'claude opus', checker: 'claude opus',
-    record: { id: product.id, name: product.product_name, chineseName: product.chinese_name ?? null, type: product.type ?? null, form: product.form ?? null, year: product.year ?? null, origin: inputs.record.origin ?? null, stockGrams: product.stock_grams ?? null, pricePerGramUsd: product.retail_price_per_gram_usd ?? null, tags: product.tasting_notes ?? [] },
+    record: { id: product.id, name: product.product_name, chineseName: product.chinese_name ?? null, type: product.type ?? null, form: product.form ?? null, year: product.year ?? null, origin: inputs.record.origin ?? null, ...(inputs.record.leftOutNameWords ? { leftOutNameWords: inputs.record.leftOutNameWords } : {}), ...(inputs.record.nameNotes ? { nameNotes: inputs.record.nameNotes } : {}), stockGrams: product.stock_grams ?? null, pricePerGramUsd: product.retail_price_per_gram_usd ?? null, tags: product.tasting_notes ?? [] },
     entry,
     claimUses,
     problems,

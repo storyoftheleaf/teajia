@@ -54,3 +54,30 @@ Adrian's pick (2026-11-29): yes to 3, "super minimal" (one line: name, last teas
 ## The preview
 
 Route `/ux-preview/home?v=now|1|2|3`, files in `src/pages/preview/uxHome/` (fake teas, every `/api/` call stubbed, writes refused). Link and PR: see the thread.
+
+## One board per home link (2026-11-29)
+
+Adrian asked for a whiteboard per link on home: its purpose, ideal contents, how people use it, what is live, what is missing and the missing assets. The overview, [Home page, link by link](https://claude.ai/artifact/NrhRcA15R1gTsGPGiMTmTQ), lists them in page order. Checked live, signed out, on a phone. Photo suggestions name albums and paths in the catalogue on Adrian's Mac (teajia-photos/photo-catalogue); nothing was uploaded.
+
+- [Start here](https://claude.ai/artifact/3y9mgPZGswni8CUeNZ8YMu): Works. Three ways lead to sign-in or to the same pages.
+- [Discover](https://claude.ai/artifact/9zNsthxxH2Lp7W8UtntU9L): Works. Lessons is mostly "coming soon".
+- [Source](https://claude.ai/artifact/9tk21bPZ5Ptv8qh6UXc4Se): Works. No tea has a photograph in the grid.
+- [Deepen](https://claude.ai/artifact/WZuzLDUcVUELQLi14yCzfm): Empty. "Nothing is on the table yet."
+- [Create](https://claude.ai/artifact/8iPCh7VRCkLx7obwivbWby): Placeholders. Three "(placeholder)" boxes.
+- [Find a tea, a story or a place](https://claude.ai/artifact/ExDzjRSY2xiBacCLbdzeJB): Works. Typing "liu bao" finds five teas.
+- [From the magazine](https://claude.ai/artifact/2dxcur6Ej3u9moVLbBsji3): Works. Full story, 25 photographs.
+- [On the shelf](https://claude.ai/artifact/2XPdVBFa66zWUtKB2dneET): Works. The tea has no photograph.
+- [Ideas for your own space](https://claude.ai/artifact/CFSjfmwxRUzjqW3C9c2XYe): Wrong page for its words. No ideas on it.
+- [Come to a table](https://claude.ai/artifact/H3UD3TavgV3S2y5enFMVLf): Empty. "No upcoming sessions."
+- [Host a table](https://claude.ai/artifact/PWoTDodTcrV4YLmDzXptcn): Sign-in wall for anyone signed out.
+- [Your teas](https://claude.ai/artifact/4WeRzbp5krnAvsWnB11WrC): Works, for a returning buyer only.
+- [Strips that wait for content](https://claude.ai/artifact/P7w28jnMaJWKMn3WPfr5Dv): Hidden. Each waits for something real.
+- [Join, create an account, sign in](https://claude.ai/artifact/SrH8FRcPrnFBk2ucmHjZyT): Works.
+- [People](https://claude.ai/artifact/LqC9eCG6rjvWdeSQMqykRM): Works. Two people.
+- [About, Instagram, contact](https://claude.ai/artifact/EScYG2D3CptcJvgtkQHpBL): Works. The tea count is wrong.
+
+Keep a board true when its link or page changes, in the same piece of work.
+
+### The mural and Adrian's list (2026-11-30)
+
+[The home page, as one wall](https://claude.ai/artifact/9HC7U8LC5D8kMW9MDshenv) shows every link as a tile, and "Your list" walks Adrian through the 25 things only he can give (choices, words, photographs, tables, approvals), saving each answer. Its machine copy is [home-links.json](home-links.json): every missing item with its id and who makes it (Claude builds, Claude drafts, Adrian), and every to-do with the items it covers. Project rule (Adrian, 2026-11-30): any work that changes a home link updates that file in the same change, then the link's board, the mural and its to-do; read Adrian's answers in the mural (`ArtifactData` list of `todo`) before building.

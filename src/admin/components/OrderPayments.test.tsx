@@ -2,7 +2,6 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import {
-  OrderClaimsFlag,
   OrderPaymentsPanelView,
   defaultRecordAmount,
   describePaymentRow,
@@ -161,14 +160,5 @@ describe('orderPaymentTotals', () => {
   it('falls back to total minus paid on a response that carries no balance', () => {
     const legacy = { recipient_slug: null, recipient_name: null, pay_url: null, has_methods: false } as unknown as InvoicePayment;
     expect(orderPaymentTotals(legacy)).toEqual({ total: 0, paid: 0, outstanding: 0, claimsPending: 0 });
-  });
-});
-
-describe('OrderClaimsFlag', () => {
-  it('marks an order with reports and stays silent otherwise', () => {
-    expect(renderToStaticMarkup(<OrderClaimsFlag payment={payment({ claims_pending: 2 })} />))
-      .toContain('2 reported');
-    expect(renderToStaticMarkup(<OrderClaimsFlag payment={payment()} />)).toBe('');
-    expect(renderToStaticMarkup(<OrderClaimsFlag payment={null} />)).toBe('');
   });
 });

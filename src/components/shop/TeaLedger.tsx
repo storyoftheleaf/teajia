@@ -28,7 +28,8 @@ interface TeaLedgerProps {
   formatPrice: (price: number) => string;
   favoriteIds: ReadonlySet<string>;
   showShopRecommendations?: boolean;
-  onToggleFavorite: (itemId: string, event: MouseEvent) => void;
+  onToggleFavorite?: (itemId: string, event: MouseEvent) => void;
+  preview?: boolean;
   onOpenProduct: (item: InventoryItem) => void;
   onChooseAmount?: (item: InventoryItem) => void;
   onAddToCart?: (item: InventoryItem, grams: number, totalUsd: number) => void;
@@ -105,6 +106,7 @@ export function TeaLedger({
   favoriteIds,
   showShopRecommendations,
   onToggleFavorite,
+  preview,
   onOpenProduct,
   onChooseAmount,
   onAddToCart,
@@ -154,7 +156,7 @@ export function TeaLedger({
                   item={item}
                   showType={showType}
                   saved={isFavorite}
-                  onToggleSave={event => onToggleFavorite(item.id, event)}
+                  onToggleSave={onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
                   onOpen={() => onOpenProduct(item)}
                   tastingCount={tastingCount}
                   bought={boughtFor?.(item)}
@@ -164,7 +166,7 @@ export function TeaLedger({
                       onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} options={linkOptions} onTaste={onTaste} />
                   ) : (
                     <span className="text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">
-                      {item.ordersPaused ? 'Ordering paused' : soldOut ? 'Sold out' : 'Unavailable'}
+                      {preview ? 'Unpublished' : item.ordersPaused ? 'Ordering paused' : soldOut ? 'Sold out' : 'Unavailable'}
                     </span>
                   )}
                 />
@@ -199,10 +201,14 @@ interface TeaLedgerRowProps {
   mark?: ReactNode;
   /** "You bought 150g": a third line on a tea the person has bought. */
   bought?: string | null;
+  /** The tile's word in place of Save (an invoice line's "Remove"). */
+  tileAction?: string;
+  /** A last line under the identity, for a caller's own words (an invoice line's price). */
+  below?: ReactNode;
 }
 
 /** The shop's tea row, shared verbatim with Library; actions belong to the caller. */
-export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought }: TeaLedgerRowProps) {
+export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, tileAction, below }: TeaLedgerRowProps) {
   const { theme } = useTheme();
   const rowTones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
@@ -243,6 +249,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           onToggle={onToggleSave}
           mark={mark}
           type={item.type}
+          actionLabel={tileAction}
         />
 
         <div className="tea-ledger-identity min-w-0 flex-1">
@@ -288,6 +295,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           {bought && (
             <p className="truncate font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-bought">{bought}</p>
           )}
+          {below}
         </div>
 
         {/* Not every tea carries a description, and without one

@@ -32,14 +32,10 @@
         "text": "The Yunnan way differs from the Fujian one. The leaf is [withered indoors or in shade](yunnan-white:making) instead of under the midday sun, then dried by air, without the final low bake that Fujian white usually gets. It was then pressed into a cake, one of the shapes Yunnan borrows from pu'er. White tea from Yunnan has only found its place in the market in recent years, though [local practice may be older](yunnan-white:history)."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Yunnan white is brewed gently, as a white tea is, in a gaiwan or small pot, and it gives many infusions; the leaf holds up well."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Yunnan white",
-      "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note. Yabao is sweet and silky, often with pine or herbal notes."
+      "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
@@ -66,12 +62,8 @@
       "rev": 1
     },
     {
-      "claimId": "yunnan-white:brewing",
-      "rev": 1
-    },
-    {
       "claimId": "yunnan-white:common-impressions",
-      "rev": 1
+      "rev": 2
     }
   ],
   "problems": [],

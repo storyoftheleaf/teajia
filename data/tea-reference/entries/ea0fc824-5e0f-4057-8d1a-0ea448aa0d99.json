@@ -27,10 +27,6 @@
         "text": "It was made into [ripe pu’er](shou:definition), fermented in a warm, damp pile so that it is ready to drink soon after making instead of after years of ageing. In [wet piling](shou:wet-piling) the wetted leaf is heaped and covered to hold in the heat its own microbes make. It is turned about once a week to spread that heat and let air in, and kept below about 65°C, since hotter than that the leaf starts to char. After the pile the tea was shaped into balls."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup. Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "ripe pu’er",
@@ -54,14 +50,6 @@
     {
       "claimId": "shou:wet-piling",
       "rev": 2
-    },
-    {
-      "claimId": "shou:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:brewing",
-      "rev": 1
     },
     {
       "claimId": "shou:common-impressions",

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:42:34.392Z",
+  "composedAt": "2026-11-29T12:16:00.382Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": null,
     "origin": "Lincang, Yunnan, China",
     "stockGrams": 118,
-    "pricePerGramUsd": 1.25,
+    "pricePerGramUsd": 1.23,
     "tags": [
       "dark honey",
       "forest floor",
@@ -26,21 +26,17 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "A [red tea](red:definition) from Lincang. Its maker, Shangming Private Reserve Tea, labels it single-tree ancient wild red: leaf from one tree over 600 years old, fully oxidised, then finished by charcoal roasting, a [final drying](dian-hong:making) over heat that fixes the leaf once oxidation is done."
+        "text": "This red tea comes from Lincang, and its maker finished it over charcoal. The maker, Shangming Private Reserve (尚茗私房茶), sells it as leaf from a single ancient tree and puts the tree at over six hundred years."
       },
       {
-        "layer": "type",
-        "text": "Lincang, in the south-west of Yunnan, holds Fengqing County, the home of [Dian Hong](dian-hong:definition), the red tea made from the province's large-leaf trees. Red tea from [old trees](dian-hong:old-tree-and-sun-dried) is a newer branch sold under the Yunnan red name. There is no agreed standard for it, and the trade has not settled whether it belongs to Dian Hong at all."
+        "layer": "grade",
+        "text": "[Gushu](gushu:definition) means old tree. It tells you the leaf came from full-grown trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) planted in rows for yield, and it says nothing about [how the red tea was made](gushu:on-ripe-and-red). No record can prove a tree's age: villagers tell it or the trunk suggests it, so the figure on a label is [the seller's word](gushu:selling-word). Old trees give little leaf, which is much of [why the trade values it](gushu:why-valued), and leaf kept from a single tree is scarcer still."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Dian Hong takes hot water, roughly 90 to 100°C. A common start is about 5 grams to 100 ml, with short steeps that lengthen slowly as the leaf opens."
-    },
     "notice": {
       "layer": "notice",
-      "styleName": "Dian Hong",
-      "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness."
+      "styleName": "red tea",
+      "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
@@ -51,31 +47,31 @@
   },
   "claimUses": [
     {
-      "claimId": "red:definition",
+      "claimId": "gushu:definition",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:making",
+      "claimId": "gushu:age-and-plantation",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:definition",
+      "claimId": "gushu:selling-word",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:old-tree-and-sun-dried",
+      "claimId": "gushu:why-valued",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:brewing",
-      "rev": 1
+      "claimId": "gushu:on-ripe-and-red",
+      "rev": 3
     },
     {
-      "claimId": "dian-hong:common-impressions",
+      "claimId": "red:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:52.033Z"
+  "approvedAt": "2026-11-29T14:37:20.965Z"
 }

@@ -231,14 +231,51 @@ for (const [index, size] of SIZES.entries()) {
       const email = host.page.getByLabel('Your email address');
       if (await email.count()) await email.fill(`l5-credit-${RUN}@sandbox.test`);
       await noSideScroll(host.page, 'checkout with credit');
+      const placeOrder = host.page.getByRole('button', { name: 'Place order request' });
+      let firstOrder: { invoice_id: string; tracking_token: string } | undefined;
+      await host.page.route('**/api/inquiries', async route => {
+        const saved = await route.fetch();
+        const { invoice_id, tracking_token } = await saved.json();
+        firstOrder = { invoice_id, tracking_token };
+        expect(saved.status()).toBe(201);
+        await route.fulfill({ response: saved, status: 502, json: { error: 'The order response was interrupted.' } });
+      }, { times: 1 });
+      await placeOrder.click();
+      await expect(host.page.getByText('The order response was interrupted.')).toBeVisible();
+
+      await host.page.reload();
+      await host.page.getByRole('button', { name: 'Open order with 1 item', exact: true }).click();
+      await expect(host.page.getByText('Your order', { exact: true })).toBeVisible();
       const sent = host.page.waitForResponse(r => r.url().endsWith('/api/inquiries') && r.request().method() === 'POST');
-      const used = useResponse();
-      await host.page.getByRole('button', { name: 'Place order request' }).click();
+      let firstCreditRequestId: string | undefined;
+      await host.page.route('**/api/me/tea-credit/orders/*/use', async route => {
+        const held = await route.fetch();
+        expect(held.status()).toBe(201);
+        firstCreditRequestId = (await held.json()).request.id;
+        await route.fulfill({ response: held, status: 502, json: { error: 'The credit response was interrupted.' } });
+      }, { times: 1 });
+      await placeOrder.click();
       const order = await sent;
-      expect(order.status(), await order.text()).toBeLessThan(300);
+      expect(order.status(), await order.text()).toBe(200);
+      expect(firstOrder?.invoice_id).toEqual(expect.any(String));
+      expect(await order.json()).toMatchObject({ ...firstOrder, idempotent: true });
       expect(Object.keys(order.request().postDataJSON() as object).filter(key => /credit/.test(key))).toEqual([]);
-      expect((await used).status()).toBe(201);
-      await expect(host.page.getByText(/You asked to use \$\d+\.\d\d of your tea credit/)).toBeVisible();
+
+      const retry = host.page.getByRole('button', { name: 'Retry tea credit request' });
+      await expect(retry).toBeVisible();
+      const used = useResponse();
+      await retry.click();
+      const creditReplay = await used;
+      expect(creditReplay.status()).toBe(200);
+      expect(firstCreditRequestId).toEqual(expect.any(String));
+      expect(await creditReplay.json()).toMatchObject({ replayed: true, request: { id: firstCreditRequestId } });
+      const requests = (await call(host.page, ON_API, ana, '/api/me/tea-credit')).body.requests;
+      expect(requests.filter((request: any) => request.invoice_id === firstOrder?.invoice_id))
+        .toEqual([expect.objectContaining({ id: firstCreditRequestId, status: 'held', amount: 5 })]);
+      const confirmation = host.page.getByText(/You asked to use \$\d+\.\d\d of your tea credit/);
+      await expect(confirmation).toBeVisible();
+      await confirmation.scrollIntoViewIfNeeded();
+      await host.page.screenshot({ path: test.info().outputPath('recovered-checkout.png') });
     } else {
       // On an open order, from the credit page.
       const row = host.page.getByRole('region', { name: 'Use it on an order' }).locator('li').filter({ hasText: 'Your order L5-ANA-2' });

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { HIT_AREA } from './typeRoles';
 
 // The second tier of the shop's tabs, set in the SAME face and tracking as the
@@ -7,7 +8,8 @@ import { HIT_AREA } from './typeRoles';
 const SUB_TAB = 'text-ui-11 uppercase tracking-[0.18em]';
 
 interface CapsTabsProps<Id extends string> {
-  tabs: ReadonlyArray<{ id: Id; label: string }>;
+  /** `count` sets a figure after the word, as the shop sets a section's count. */
+  tabs: ReadonlyArray<{ id: Id; label: string; count?: ReactNode }>;
   active: Id;
   onChange: (id: Id) => void;
   ariaLabel: string;
@@ -41,6 +43,7 @@ export function CapsTabs<Id extends string>({ tabs, active, onChange, ariaLabel 
             }`}
           >
             {tab.label}
+            {tab.count != null && <span className="num pl-1.5 tracking-normal text-tea-text-dim tabular-nums">{tab.count}</span>}
             {isActive && (
               <span
                 aria-hidden="true"

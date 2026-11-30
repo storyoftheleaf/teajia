@@ -2,15 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { QUIET_LINK } from '../../../pages/wisdom/frame';
 import type { ProductReading } from '../productDetailFields';
-import { resolveTermLabel } from '../../../data/tastingTaxonomy';
 import { AlcoveSectionHeading } from './AlcoveSectionHeading';
 
 export function AlcoveAboutSection({
   reading, variant = 'card',
 }: { reading: ProductReading; variant?: 'card' | 'page' }) {
-  const { label, teaser, sections, brewing = [] } = reading;
+  const { label, teaser, sections } = reading;
   const populated = sections.filter(section => section.paragraphs?.length || section.links?.length);
-  if (!teaser && !populated.length && !brewing.length) return null;
+  if (!teaser && !populated.length) return null;
   const onPage = variant === 'page';
   const paragraphClass = onPage
     ? 'm-0 whitespace-pre-line font-body text-[16.5px] font-normal leading-[1.82] text-tea-text-sec [text-wrap:pretty] [&+p]:mt-3 lg:text-ui-17'
@@ -92,16 +91,6 @@ export function AlcoveAboutSection({
         ))}
       </div>
 
-      {brewing.length > 0 && (
-        <div className="mx-5 mt-3.5 grid grid-cols-[92px_1fr] items-start py-2.5">
-          <div className="pt-[3px] font-sans text-ui-9 uppercase tracking-[0.2em] text-tea-text-dim">
-            Brewing
-          </div>
-          <div className="font-body text-[13.5px] leading-[1.6] text-tea-text-sec">
-            {brewing.map(termId => resolveTermLabel(termId)).join(' · ')}
-          </div>
-        </div>
-      )}
     </section>
   );
 }

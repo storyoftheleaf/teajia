@@ -40,7 +40,8 @@ const Gathering: React.FC<{ still: boolean }> = ({ still }) => (
       {START_WAYS.map((way, index) => (
         <motion.div
           key={way.id}
-          className={index === 0 ? 'sm:col-span-2 lg:col-span-3' : ''}
+          // The first way, and a last one left alone on its row, take the full width.
+          className={index === 0 || (index === START_WAYS.length - 1 && (START_WAYS.length - 1) % 3 === 1) ? 'sm:col-span-2 lg:col-span-3' : ''}
           initial={still ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.15 + index * 0.07 }}

@@ -81,29 +81,6 @@ export const OrderPayRecipientLine: React.FC<{
   );
 };
 
-/**
- * Icon-only copy control, matching the icon-only action buttons it sits beside
- * in the orders table. Renders nothing at all when there is no link.
- */
-export const OrderPayCopyButton: React.FC<{
-  payment?: InvoicePayment | null;
-  invoiceNumber?: string;
-}> = ({ payment, invoiceNumber }) => {
-  const { copy, copied, payUrl } = usePayLinkCopy(payment, invoiceNumber);
-  if (!payUrl) return null;
-  return (
-    <button
-      type="button"
-      onClick={copy}
-      title={copied ? 'Pay link copied' : 'Copy pay link'}
-      aria-label={copied ? 'Pay link copied' : 'Copy pay link'}
-      className="tap-target inline-flex items-center justify-center px-1.5 py-1 rounded-md text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated transition-colors"
-    >
-      {copied ? <Check size={14} aria-hidden="true" /> : <Link2 size={14} aria-hidden="true" />}
-    </button>
-  );
-};
-
 /** WhatsApp deep link carrying the pay link, to the customer's number when the order has one. */
 export function payLinkWhatsAppHref(payUrl: string, invoiceNumber?: string | null, phone?: string | null): string {
   const digits = (phone ?? '').replace(/[^0-9]/g, '');

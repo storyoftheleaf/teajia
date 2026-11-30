@@ -5,6 +5,7 @@ kind: named_tea
 label: Malaysian Returned Liu Bao
 native_name: 马来回流六堡茶
 parent: none
+class: liu-bao
 visibility: public
 source_ids:
   - teajia-malaysian-returned

@@ -33,14 +33,10 @@
         "text": "It is eight years old. Yunnan white is [kept like Fujian white](yunnan-white:ageing), and some keep it for years, but there is no agreed view of how long it should age or how it compares with aged Fujian white. Some drinkers prefer it within its first few years."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Yunnan white is brewed gently, as a white tea is, in a gaiwan or small pot, and it gives many infusions; the leaf holds up well."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Yunnan white",
-      "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note. Yabao is sweet and silky, often with pine or herbal notes."
+      "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
@@ -62,12 +58,8 @@
       "rev": 1
     },
     {
-      "claimId": "yunnan-white:brewing",
-      "rev": 1
-    },
-    {
       "claimId": "yunnan-white:common-impressions",
-      "rev": 1
+      "rev": 2
     }
   ],
   "problems": [],

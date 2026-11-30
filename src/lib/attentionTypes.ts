@@ -20,6 +20,27 @@ export interface AttentionItem {
   href: string;
   /** What a person says back: the request reference or the order number. */
   reference?: string | null;
+  /** Who it is about, as a plain name. */
+  person?: string;
+  /** The order it is about; for a claim `id` is the payment, so this is the order. */
+  invoice_id?: string | null;
+  invoice_number?: string | null;
+  /** Claim: the sum reported. Unsent: the sum received. Refund: still to refund. Request: the cart total. */
+  amount_usd?: number | null;
+  /** Refund only: what has gone back already. */
+  refunded_usd?: number;
+  /** Claim only: how they say they paid. */
+  method?: string | null;
+  /** The number to write back to on WhatsApp, as stored. */
+  whatsapp?: string | null;
+  /** The teas asked for or on the order, by name. */
+  teas?: string[];
+  /** Unpriced only: a line has no price (else it is a converted request still a draft). */
+  no_price?: boolean;
+  /** Unsent only: the order's stock has been taken, so it can be marked sent. */
+  stock_taken?: boolean;
+  /** Request only: what they wrote with it. */
+  message?: string | null;
 }
 
 export interface AttentionResponse {

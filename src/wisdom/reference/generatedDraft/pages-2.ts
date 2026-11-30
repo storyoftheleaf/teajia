@@ -12,6 +12,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "宫廷",
     "parentId": "shou",
+    "classOf": "shou",
     "sourceIds": [],
     "sections": [
       {
@@ -54,6 +55,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "draft",
     "nativeName": "贡尖",
     "parentId": "anhua-dark",
+    "classOf": "anhua-dark",
     "sourceIds": [],
     "sections": [
       {
@@ -257,6 +259,43 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "on-a-label",
         "label": "Guangxi on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "gushu",
+    "slug": "gushu",
+    "kind": "leaf_grade",
+    "label": "Gushu",
+    "visibility": "public",
+    "nativeName": "古树",
+    "classOf": "any",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Gushu means",
+        "sourceIds": []
+      },
+      {
+        "key": "age-and-plantation",
+        "label": "How old, and how it differs from plantation tea",
+        "sourceIds": []
+      },
+      {
+        "key": "why-valued",
+        "label": "Why the trade values it",
+        "sourceIds": []
+      },
+      {
+        "key": "on-ripe-and-red",
+        "label": "On ripe pu’er and red tea",
+        "sourceIds": []
+      },
+      {
+        "key": "selling-word",
+        "label": "A word sellers use",
         "sourceIds": []
       }
     ]
@@ -718,6 +757,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Mahei Gushu Red",
     "visibility": "public",
     "nativeName": "麻黑古树红茶",
+    "classOf": "red",
     "sourceIds": [
       "teajia-mahei-red"
     ],
@@ -738,6 +778,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Malaysian Returned Liu Bao",
     "visibility": "public",
     "nativeName": "马来回流六堡茶",
+    "classOf": "liu-bao",
     "sourceIds": [
       "cns-malaysia-liubao-trade",
       "guangxi-archives-liubao",
@@ -914,6 +955,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "南峤瑞贡金砖",
     "parentId": "shou",
+    "classOf": "shou",
     "sourceIds": [
       "ctma-nanqiao-company",
       "dahonghua-ruigong-brick"

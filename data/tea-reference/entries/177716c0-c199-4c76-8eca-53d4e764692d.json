@@ -27,10 +27,6 @@
         "text": "The cake was made in 2005 and is now twenty-one years old. Its leaf was [fried in a wok to kill the green](sheng:making) but never dried with hot air afterwards. Because of that, some of the leaf’s own activity survived, and that is what has let the tea keep changing since. At this age it is past both lines the trade draws for [aged raw pu’er](sheng:ageing): ten years for some, twenty or more for many. How far it has travelled depends on [where it was kept](sheng:storage), because heat and humidity set the pace. It also depends on [how it was pressed](sheng:pressing), because a tight cake changes more slowly than a loose one."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Sheng Pu’er",
@@ -72,14 +68,6 @@
     },
     {
       "claimId": "sheng:pressing",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing",
       "rev": 1
     },
     {

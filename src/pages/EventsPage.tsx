@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronRight } from 'lucide-react';
@@ -6,6 +6,10 @@ import { publicEventsQuery } from '../lib/publicEventsQuery';
 import type { TeaEvent } from '../types/events';
 import { PageHeader } from '../components/shared/PageHeader';
 import { Button } from '../components/shared/Button';
+import { useStepParam } from '../hooks/useStepParam';
+import { teaTableApi } from '../lib/teaTableApi';
+import { teaTableOpen } from '../lib/teaTable';
+import { recapPath } from '../lib/publicSitConnections';
 
 // ── Date helpers ─────────────────────────────────────────────────────────────
 function formatDate(dateStr: string) {
@@ -23,9 +27,11 @@ function formatDate(dateStr: string) {
 interface EventRowProps {
   event: TeaEvent & { seatsRemaining?: number; confirmedCount?: number };
   isPast: boolean;
+  /** Where the row opens; a session's own page unless said (a past one opens its recap). */
+  to?: string;
 }
 
-const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast }) => {
+const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast, to }) => {
   const navigate = useNavigate();
   const { num, month, time } = formatDate(event.eventDate);
   const seats = event.seatsRemaining ?? (event.totalCapacity - (event.confirmedCount ?? 0));
@@ -36,7 +42,7 @@ const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast }) => {
 
   return (
     <button
-      onClick={() => navigate(`/event/${event.slug}`)}
+      onClick={() => navigate(to ?? `/event/${event.slug}`)}
       className="group w-full flex items-center gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 rounded-md transition-colors"
     >
       {/* Date column */}
@@ -182,9 +188,31 @@ const EventsPage: React.FC = () => {
     });
   }, [rawEvents]);
 
-  const [filter, setFilter] = useState<Filter>('upcoming');
+  // The tab is a step in the address, so Back returns to it (home board, events-1).
+  const [show, setShow] = useStepParam('show', 'upcoming');
+  const filter: Filter = show === 'past' ? 'past' : 'upcoming';
+  const setFilter = (next: Filter) => setShow(next === 'upcoming' ? null : next);
 
-  const { upcoming, past } = useMemo(() => {
+  // Past sessions are the ones with a published recap, read from the Tea
+  // Table's own list, and each opens its recap (home board, events-3).
+  const { data: recapPage } = useQuery({
+    queryKey: ['tea-table', 'page', 'sessions', null],
+    queryFn: ({ signal }) => teaTableApi.page('sessions', null, signal),
+    enabled: teaTableOpen(),
+    staleTime: 5 * 60_000,
+    retry: false,
+  });
+  const recaps = useMemo(() => {
+    const items = [...(recapPage?.held ?? []), ...(recapPage?.items ?? [])];
+    const seen = new Set<string>();
+    return items.flatMap(item => {
+      if (item.kind !== 'recap' || seen.has(item.slug)) return [];
+      seen.add(item.slug);
+      return [item];
+    });
+  }, [recapPage]);
+
+  const { upcoming, past, recapSlugs } = useMemo(() => {
     const now = Date.now();
     const up: TeaEvent[] = [];
     const pa: TeaEvent[] = [];
@@ -195,8 +223,14 @@ const EventsPage: React.FC = () => {
     }
     up.sort((a, b) => new Date(a.eventDate).getTime() - new Date(b.eventDate).getTime());
     pa.sort((a, b) => new Date(b.eventDate).getTime() - new Date(a.eventDate).getTime());
-    return { upcoming: up, past: pa };
-  }, [events]);
+    const recapSlugs = new Set(recaps.map(r => r.slug));
+    for (const r of recaps) {
+      pa.push({ slug: r.slug, title: r.title, eventDate: r.session_date, areaHint: r.host ? `Hosted by ${r.host}` : undefined } as TeaEvent);
+    }
+    const pastRows = pa.filter((ev, i) => !recapSlugs.has(ev.slug) || pa.findIndex(o => o.slug === ev.slug) === i);
+    pastRows.sort((a, b) => new Date(b.eventDate).getTime() - new Date(a.eventDate).getTime());
+    return { upcoming: up, past: pastRows, recapSlugs };
+  }, [events, recaps]);
 
   const visible = filter === 'upcoming' ? upcoming : past;
   const isPastView = filter === 'past';
@@ -252,7 +286,8 @@ const EventsPage: React.FC = () => {
             </div>
           ) : (
             visible.map((ev) => (
-              <EventRow key={ev.slug} event={ev} isPast={isPastView} />
+              <EventRow key={ev.slug} event={ev} isPast={isPastView}
+                to={isPastView && recapSlugs.has(ev.slug) ? recapPath(ev.slug) : undefined} />
             ))
           )}
         </div>

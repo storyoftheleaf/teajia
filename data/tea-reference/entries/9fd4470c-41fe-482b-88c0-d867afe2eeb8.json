@@ -31,10 +31,6 @@
         "text": "This lot is from 2019, which makes it seven years old. That is still young by the measure of [lao cha](taiwan-oolong:ageing), Taiwan's tradition of keeping oolong for years, where those who give a figure put old tea at somewhere between ten and thirty years."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ball-rolled Taiwan oolong takes hot water, about 90 to 100°C, a fairly generous amount of leaf and short steeps; the balls open slowly and give many infusions. Roasted Dong Ding takes water from about 95°C to a full boil. Aged oolong takes very hot water, in a pot that holds its heat, clay above all. Oriental Beauty is the exception and takes cooler water, about 80 to 95°C."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Taiwan oolong",
@@ -72,10 +68,6 @@
     },
     {
       "claimId": "taiwan-oolong:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:brewing",
       "rev": 1
     },
     {

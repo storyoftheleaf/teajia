@@ -305,7 +305,7 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
       `}</style>
 
       {/* Controls — sticky within the scrollable container so they stay accessible during preview */}
-      <div className="print-hide sticky top-0 z-10 bg-tea-bg/98 backdrop-blur-sm border-b border-tea-border shadow-[0_4px_12px_rgba(0,0,0,0.3)]">
+      <div className="print-hide sticky top-[env(safe-area-inset-top)] z-10 bg-tea-bg/98 backdrop-blur-sm border-b border-tea-border shadow-[0_4px_12px_rgba(0,0,0,0.3)]">
         {/* Info row */}
         <div className="px-5 pt-4 pb-2">
           {showSetName && (

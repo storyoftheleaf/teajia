@@ -32,10 +32,6 @@
         "text": "Like the rest of [Taiwan oolong](taiwan-oolong:definition), its plants and craft came over from Fujian, and the leaves are rolled tight, as most of the island's oolong is. [Oolong reached Taiwan](taiwan-oolong:history) with settlers from Fujian, and from the 1860s it was sold abroad as Formosa Oolong."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ball-rolled Taiwan oolong takes hot water, about 90 to 100°C, a fairly generous amount of leaf and short steeps; the balls open slowly and give many infusions. Roasted Dong Ding takes water from about 95°C to a full boil. Aged oolong takes very hot water, in a pot that holds its heat, clay above all. Oriental Beauty is the exception and takes cooler water, about 80 to 95°C."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Taiwan oolong",
@@ -59,10 +55,6 @@
     },
     {
       "claimId": "taiwan-oolong:history",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:brewing",
       "rev": 1
     },
     {

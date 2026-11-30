@@ -32,10 +32,6 @@
         "text": "Raw pu’er starts as leaf from Yunnan’s large-leaf trees. The leaf is fried in a wok to [kill the green](sheng:making), then dried in the sun rather than by hot air, so some of its own activity survives. Kept loose, this tea stays close to [maocha](sheng:processing), the rough tea that other makers press into cakes. That surviving activity is why raw pu’er [keeps changing in storage](sheng:aging) over the years, and why where a tea has been kept becomes part of its history."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Sheng Pu’er",
@@ -63,10 +59,6 @@
     },
     {
       "claimId": "sheng:aging",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing",
       "rev": 1
     },
     {

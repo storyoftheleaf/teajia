@@ -95,7 +95,7 @@ export const CompareView: React.FC<CompareViewProps> = ({ items, onClose }) => {
       {/* Content */}
       <div className="relative w-full h-full overflow-y-auto">
         {/* Header */}
-        <div className="sticky top-0 z-10 bg-tea-bg border-b border-tea-border">
+        <div className="sticky top-[env(safe-area-inset-top)] z-10 bg-tea-bg border-b border-tea-border">
           <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <h2 className="text-sm uppercase tracking-[0.15em] text-tea-text font-medium">

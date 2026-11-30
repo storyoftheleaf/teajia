@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { api, type TeaChestAccount } from '../../lib/api';
@@ -22,13 +23,20 @@ interface TeaChestStockLinksProps {
   error: Error | null;
 }
 
+/** Opens one account's Stock or Sales: the one way into and out of a Tea Chest. */
+async function openAccount(accountId: string, destination: '/admin/stock' | '/admin/orders') {
+  await api.accounts.switch(accountId);
+  window.location.assign(destination);
+}
+
+async function openTeaChest(account: TeaChestAccount | null | undefined, destination: '/admin/stock' | '/admin/orders') {
+  const target = account ?? (await teaChestStockAccountApi.create()).account;
+  await openAccount(target.id, destination);
+}
+
 export function TeaChestStockLinks({ account, loading, error }: TeaChestStockLinksProps) {
   const open = useMutation({
-    mutationFn: async (destination: '/admin/stock' | '/admin/orders') => {
-      const target = account ?? (await teaChestStockAccountApi.create()).account;
-      await api.accounts.switch(target.id);
-      window.location.assign(destination);
-    },
+    mutationFn: (destination: '/admin/stock' | '/admin/orders') => openTeaChest(account, destination),
   });
   return (
     <section aria-label="Tea Chest Stock and Sales" className="space-y-2">
@@ -47,5 +55,51 @@ export function TeaChestStockLinks({ account, loading, error }: TeaChestStockLin
         )}
       </div>
     </section>
+  );
+}
+
+const LAST_SHOP_KEY = 'teajia:stock-last-shop';
+
+function readLastShop(): string | null {
+  try { return window.localStorage.getItem(LAST_SHOP_KEY); } catch { return null; }
+}
+
+function rememberShop(id: string) {
+  try { window.localStorage.setItem(LAST_SHOP_KEY, id); } catch { /* a convenience only */ }
+}
+
+/**
+ * The Stock header's toggle, Stock and Tea chest: the same screen for the
+ * shop's stock and the person's own Tea Chest, one tap apart. A person who holds only a Tea Chest sees its name, no switch.
+ */
+export function TeaChestStockSwitch({ shopName }: { shopName: string }) {
+  const { memberships, activeAccountId } = useAppStore();
+  const chest = useTeaChestStockAccount(Boolean(activeAccountId));
+  const chestId = chest.data?.account?.id ?? null;
+  const shops = memberships.filter(m => m.account_id !== chestId);
+  const inChest = Boolean(chestId) && activeAccountId === chestId;
+  const inShop = !chest.isPending && !inChest && Boolean(activeAccountId) && shops.some(m => m.account_id === activeAccountId);
+  useEffect(() => { if (inShop && activeAccountId) rememberShop(activeAccountId); }, [inShop, activeAccountId]);
+  const lastShop = readLastShop();
+  const returnShop = shops.find(m => m.account_id === lastShop) ?? shops[0];
+  const move = useMutation({
+    mutationFn: (to: 'shop' | 'chest') => to === 'chest'
+      ? openTeaChest(chest.data?.account, '/admin/stock')
+      : openAccount(returnShop!.account_id, '/admin/stock'),
+  });
+  if (chest.isPending || !returnShop) {
+    return <span className="font-mono text-ui-11 text-tea-text-dim" title={shopName}>{inChest ? 'Tea chest' : 'Stock'}</span>;
+  }
+  const word = (active: boolean) => `tap-target font-mono text-ui-11 ${active ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`;
+  return (
+    <div role="group" aria-label="Which stock" className="flex items-center gap-1" data-testid="tea-chest-switch">
+      <button type="button" aria-pressed={!inChest} disabled={move.isPending} className={word(!inChest)}
+        title={inChest ? returnShop.account_name : shopName}
+        onClick={() => { if (inChest) move.mutate('shop'); }}>Stock</button>
+      <span className="text-tea-text-dim" aria-hidden="true">·</span>
+      <button type="button" aria-pressed={inChest} disabled={move.isPending} className={word(inChest)}
+        onClick={() => { if (!inChest) move.mutate('chest'); }}>Tea chest</button>
+      {move.error && <span role="alert" className="sr-only">{move.error.message}</span>}
+    </div>
   );
 }

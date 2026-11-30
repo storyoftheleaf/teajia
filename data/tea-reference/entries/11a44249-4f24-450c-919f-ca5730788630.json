@@ -1,0 +1,66 @@
+{
+ "status": "approved",
+ "composedAt": "2026-11-30T01:15:20.145Z",
+ "writer": "claude opus (thread: tea hierarchy)",
+ "checker": "entryProblems + Adrian's request 2026-11-30",
+ "record": {
+  "id": "11a44249-4f24-450c-919f-ca5730788630",
+  "name": "Ya Bao Cake",
+  "chineseName": "芽苞",
+  "type": "White",
+  "form": "Cake",
+  "year": null,
+  "origin": null,
+  "stockGrams": 1580,
+  "pricePerGramUsd": 0.61,
+  "tags": []
+ },
+ "entry": {
+  "productId": "11a44249-4f24-450c-919f-ca5730788630",
+  "paragraphs": [
+   {
+    "layer": "grade",
+    "text": "Ya bao (芽苞) means [bud pod](ya-bao:definition): the fat, tightly closed winter bud of a wild Yunnan tree, picked before it opens. It is a tea of its own, not a white tea and not a pu’er, even though sellers often file it with one or the other because it is dried so simply. Buds like these are [picked in the first weeks of the year](ya-bao:how-made-and-sold) from trees that grow scattered through the forest rather than in garden rows, and they are dried in the sun with nothing else done to them. This cake is those buds, pressed."
+   },
+   {
+    "layer": "grade",
+    "text": "Look closely at one and you will see why it is different. Each bud is [a sheaf of buds nested inside each other](ya-bao:which-plant), like a small bamboo shoot, that would have grown into a shoot of several leaves. Which plant it comes from varies, and some ya bao is not from the ordinary tea plant at all, so [how much caffeine it has](ya-bao:caffeine) varies with the plant too. The name does not say which village these buds came from or how old the trees are."
+   }
+  ],
+  "notice": {
+   "layer": "notice",
+   "styleName": "Ya Bao",
+   "text": "A pale liquor with a sweet scent. Pine needles and resin come first for most people, then fruit such as apricot, peach or berries. The cup is gentle, seldom bitter, and the buds hold up to a great many infusions."
+  },
+  "missing": [
+   "A Wisdom entry for its place, or a more specific origin",
+   "A voice note from you on this lot",
+   "Photos"
+  ]
+ },
+ "claimUses": [
+  {
+   "claimId": "ya-bao:definition",
+   "rev": 2
+  },
+  {
+   "claimId": "ya-bao:how-made-and-sold",
+   "rev": 2
+  },
+  {
+   "claimId": "ya-bao:which-plant",
+   "rev": 1
+  },
+  {
+   "claimId": "ya-bao:caffeine",
+   "rev": 1
+  },
+  {
+   "claimId": "ya-bao:common-impressions",
+   "rev": 1
+  }
+ ],
+ "problems": [],
+ "unsupported": [],
+ "approvedAt": "2026-11-30T01:15:20.146Z"
+}

@@ -243,7 +243,7 @@ test.describe('guest public checkout', () => {
     await dock.getByRole('button', { name: 'Add to order', exact: true }).click();
     await expect(page.locator('.cart-toast-band')).toBeVisible();
 
-    for (const [width, inset] of [[320, 6], [359, 6], [360, 6], [374, 6], [375, 10], [390, 10]]) {
+    for (const [width, inset] of [[320, 4], [359, 4], [360, 6], [374, 6], [375, 10], [390, 10]]) {
       await page.setViewportSize({ width, height: 850 });
       const edges = await page.locator('.bottom-nav-bar, .commerce-dock, .cart-toast-band').evaluateAll(elements =>
         elements.map(element => {

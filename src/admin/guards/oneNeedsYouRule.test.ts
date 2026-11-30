@@ -19,10 +19,9 @@ describe('one needs-you rule', () => {
     expect(read('worker/src/needsYouRead.ts')).toMatch(/from '\.\.\/\.\.\/shared\/needsYou\/needsYou'/);
   });
 
-  it('Today shows the worker\'s Waiting groups and keeps no tea rule of its own', () => {
+  it('Today keeps no tea rule of its own (Curate\'s Waiting stays in Curate)', () => {
     const today = read('src/admin/components/DashboardView.tsx');
     expect(today).not.toMatch(/teaQuestions|Teas waiting on an answer/);
-    expect(today).toContain('attention.data.teas');
     expect(read('src/admin/lib/dashboardSignals.ts')).not.toMatch(/costAmount|quantityPurchased/);
   });
 

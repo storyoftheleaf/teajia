@@ -27,10 +27,6 @@
         "text": "Raw pu’er is never given shou’s rapid fermentation. The leaf is [fried in a wok to kill the green](sheng:making) but never hot-air dried afterwards, so some of its own activity survives, and that is what lets the tea keep changing for years. How tightly a [cake is pressed](sheng:pressing) and how warm and damp it is kept decide how fast that change runs, so [storage](sheng:storage) belongs to this cake’s history as much as its years do."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Sheng Pu’er",
@@ -61,14 +57,6 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing",
       "rev": 1
     },
     {

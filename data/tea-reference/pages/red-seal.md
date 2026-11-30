@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Red Seal
 native_name: 紅印
 parent: sheng
+class: sheng
 visibility: draft
 ---
 

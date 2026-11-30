@@ -32,10 +32,6 @@
         "text": "Unlike shou, sheng is never put through [rapid fermentation](sheng:aging). It changes slowly in storage instead, so where a cake was kept is part of its history. [Heat and humidity](sheng:storage) set the pace, because the change comes partly from slow oxidation and partly from the work of microbes. The trade disagrees about when [aged](sheng:ageing) begins: some say ten years, many wait for twenty. At forty-six years, this cake is past either mark."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Sheng Pu’er",
@@ -66,14 +62,6 @@
     },
     {
       "claimId": "sheng:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing",
       "rev": 1
     },
     {
