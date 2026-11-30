@@ -3980,6 +3980,20 @@ body:has(.commerce-dock) [data-testid='bottom-tab-bar'] {
   }
 }
 
+/* The strip behind the clock on an iPhone (App.tsx). Above the sticky page
+   bars, which now stick just under it, and below every overlay. A Read page
+   paints its own darker ground, so the strip takes that colour there. */
+.status-strip {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--tea-bg);
+  z-index: 30;
+  pointer-events: none;
+}
+html:has(.tj-immersive) .status-strip { background: var(--tj-read-bg); }
+
 /* bottom: offset, positions fixed elements clear above the bar */
 .bottom-nav    { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 1024px) { .bottom-nav { bottom: 0; } }

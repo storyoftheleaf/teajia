@@ -1495,6 +1495,11 @@ const AppContent = () => {
       </div>
 
 
+      {/* The strip behind the clock on an iPhone: the page's own colour, solid,
+          so nothing scrolls under the time and battery and Safari draws no
+          fade there (Adrian, 2026-11-30). Zero tall where there is no notch. */}
+      <div aria-hidden="true" className="status-strip" />
+
       {/* Bottom Tab Bar for Mobile, kept visible on the Read section too, so the
           reader can always navigate. The Read long-reads stay full-bleed (the
           px-0 layout still keys off isImmersiveRead); their bottom-right accent

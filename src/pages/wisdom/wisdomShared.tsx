@@ -532,7 +532,7 @@ export const RunningHead: React.FC<{ groups: Array<{ id: string; label: string; 
     <div
       ref={bar}
       aria-hidden
-      className={`sticky top-0 z-10 -mb-8 h-8 bg-tea-bg flex items-end gap-2.5 pb-1.5 ${RULE_UNDER} transition-opacity duration-200 ${
+      className={`sticky top-[env(safe-area-inset-top)] z-10 -mb-8 h-8 bg-tea-bg flex items-end gap-2.5 pb-1.5 ${RULE_UNDER} transition-opacity duration-200 ${
         showing ? 'opacity-100' : 'opacity-0'
       }`}
     >

@@ -1865,7 +1865,7 @@ function JumpNav() {
   }, []);
 
   return (
-    <nav className="sticky top-0 z-sticky bg-tea-bg/95 backdrop-blur-md border-b border-tea-border">
+    <nav className="sticky top-[env(safe-area-inset-top)] z-sticky bg-tea-bg/95 backdrop-blur-md border-b border-tea-border">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
         <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide py-3">
           {SECTIONS.map((s) => {

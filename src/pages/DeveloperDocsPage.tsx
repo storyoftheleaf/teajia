@@ -124,7 +124,7 @@ export default function DeveloperDocsPage() {
   if (activeDoc) {
     return (
       <div className="min-h-dvh bg-tea-bg pb-nav-gap-lg">
-        <div className="sticky top-0 z-10 bg-tea-bg/95 backdrop-blur-sm border-b border-tea-border">
+        <div className="sticky top-[env(safe-area-inset-top)] z-10 bg-tea-bg/95 backdrop-blur-sm border-b border-tea-border">
           <div className="max-w-[760px] mx-auto px-6 lg:px-8 py-3 flex items-center gap-3">
             <button
               onClick={() => setActive(null)}
