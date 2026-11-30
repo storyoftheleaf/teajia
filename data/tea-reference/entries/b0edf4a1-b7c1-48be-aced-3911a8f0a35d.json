@@ -1,8 +1,8 @@
 {
  "status": "approved",
- "composedAt": "2026-11-30T06:10:27.010Z",
+ "composedAt": "2026-11-30T06:27:36.115Z",
  "writer": "claude opus (thread: tea hierarchy)",
- "checker": "Adrian 2026-11-30: sour citrus is pu'er in orange",
+ "checker": "research 2026-11-30, Adrian asked to look it up",
  "record": {
   "id": "b0edf4a1-b7c1-48be-aced-3911a8f0a35d",
   "name": "Aged Sour Citrus Tea",
@@ -20,11 +20,11 @@
   "paragraphs": [
    {
     "layer": "grade",
-    "text": "This is [suan gan cha](suan-gan-cha:definition), the Hakka sour citrus tea of Taiwan, made in 1983: pu’er cured inside a whole tiger head citrus, a fruit far too sour to eat. The flesh is [scooped out, mixed with the tea and herbs](suan-gan-cha:how-made) and packed back into the skin, and the whole citrus is then steamed, pressed, roasted and dried in the sun again and again for about half a year, until it is as hard as a stone."
+    "text": "This is [suan gan cha](suan-gan-cha:definition), the Hakka sour citrus tea of Taiwan, made in 1983. It is a tea of its own, not a pu’er: Taiwanese tea, most often oolong or red tea, cured inside a whole tiger head citrus, a fruit far too sour to eat. The flesh is [scooped out, mixed with the tea and herbs](suan-gan-cha:how-made) and packed back into the skin, and the whole citrus is then steamed, pressed, roasted and dried in the sun again and again for about half a year, until it is as hard as a stone."
    },
    {
     "layer": "place",
-    "text": "It comes from [Taiwan](taiwan:on-a-label), and the label names only the island, so where it was made is not recorded. Sour citrus tea belongs to the Hakka hill country of Hsinchu and Miaoli. The name does not say [which pu’er went into it](suan-gan-cha:what-it-tells)."
+    "text": "It comes from [Taiwan](taiwan:on-a-label), and the label names only the island, so where it was made is not recorded. Sour citrus tea belongs to the Hakka hill country of Hsinchu and Miaoli. The name does not say [which tea went into it](suan-gan-cha:what-it-tells), since makers use different teas."
    }
   ],
   "notice": {
@@ -40,7 +40,7 @@
  "claimUses": [
   {
    "claimId": "suan-gan-cha:definition",
-   "rev": 2
+   "rev": 3
   },
   {
    "claimId": "suan-gan-cha:how-made",
@@ -52,7 +52,7 @@
   },
   {
    "claimId": "suan-gan-cha:what-it-tells",
-   "rev": 2
+   "rev": 3
   },
   {
    "claimId": "suan-gan-cha:common-impressions",
@@ -61,5 +61,5 @@
  ],
  "problems": [],
  "unsupported": [],
- "approvedAt": "2026-11-30T06:10:27.010Z"
+ "approvedAt": "2026-11-30T06:27:36.115Z"
 }
