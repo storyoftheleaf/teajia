@@ -339,8 +339,10 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
           {purchases.isError && <p>Purchase history could not refresh. Try again shortly.</p>}
           {purchase.quantities.map(q => <div key={q.unit} className="library-order-metrics">{([['Ordered', q.ordered], ['Received', q.received], ['Incoming', q.due]] as const).map(([label, value]) => <div key={label}><span className="text-ui-12 text-tea-text-dim">{label}</span><strong className="text-ui-16 text-tea-text">{value == null ? 'Unknown' : `${value.toLocaleString()} ${q.unit}`}</strong></div>)}</div>)}
           {purchaseHref && nextAction?.label !== 'Open supplier order' && <button type="button" className={actionClass} onClick={() => navigate(purchaseHref)}>Open supplier order</button>}
-          {/* Every Receive opens the one arrival sheet: nothing is approved unseen. */}
-          {purchase.quantities.some(q => (q.due ?? 0) > 0) && <button type="button" className={actionClass} onClick={() => arrival.open({ kind: 'tea', entryId: entry.id })}>Receive</button>}
+          {/* An arrival waiting for a yes opens the one arrival sheet (nothing is approved unseen); with none, the order's own receipt actions record it. */}
+          {purchase.quantities.some(q => (q.due ?? 0) > 0) && ((purchases.receiptProposals ?? []).some(receipt => receipt.compass_entry_id === entry.id && receipt.status === 'pending')
+            ? <button type="button" className={actionClass} onClick={() => arrival.open({ kind: 'tea', entryId: entry.id })}>Receive</button>
+            : <LibraryReceiptActions key={`${entry.id}:${accountScopeRevision}`} productId={stockProductId ?? entry.draftProductId} receipts={purchases.receipts ?? []} />)}
           {onAcquire && !previewEntry && !purchases.isLoading && !purchases.isError && !purchase.draftTransactionId && nextAction?.label !== orderLabel && <button type="button" onClick={() => onAcquire(entry.id)} className={actionClass}>Reorder {entry.category === 'teaware' ? 'this piece' : 'shop stock'}</button>}
         </div>
       </section>

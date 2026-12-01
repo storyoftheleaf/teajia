@@ -21,10 +21,8 @@ export interface CurateRedesign {
   rejectAtOnce: boolean;
   /** Q3: "Sort your tasting" folds into Waiting's "Tasted, want it?". */
   sortIntoWaiting: boolean;
-  /** Q4: Tea details is one page laid out like Source, with a jump row. */
+  /** Q4: Tea details is one page laid out like Source, with a jump row. Q5 rides on it: the page has no "Queue" star. */
   onePagePanel: boolean;
-  /** Q5: the "Queue" star is removed. */
-  dropQueue: boolean;
   /** Q6: the ruler folds into the slider, whose marks are the weights you tap. */
   weightsOnSlider: boolean;
   /** Q7: Orders holds supplier orders only (no Quick sale, no Sales filter). */
@@ -36,7 +34,7 @@ export interface CurateRedesign {
 /** Adrian's answer to every question (2026-11-29). */
 export const NEW_CURATE: CurateRedesign = {
   pair: true, pairLook: 1, rejectAtOnce: true, sortIntoWaiting: true, onePagePanel: true,
-  dropQueue: true, weightsOnSlider: true, ordersOnly: true, oneDoor: true,
+  weightsOnSlider: true, ordersOnly: true, oneDoor: true,
 };
 
 /**
