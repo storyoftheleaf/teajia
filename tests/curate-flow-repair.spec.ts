@@ -47,8 +47,9 @@ test.describe('Curate acquisition repair', () => {
       return { account: useLedgerStore.getState().accountScopeId, lines: tx.items.length, pricePerGram: tx.items[0].pricePerUnit, grams: tx.items[0].quantityGrams, proposalId: tx.items[0].receiptProposal.id };
     })).toEqual({ account: 'acct-bali', lines: 1, pricePerGram: 1, grams: 250, proposalId: expect.stringMatching(/^proposal-/) });
     await (await revealCurateTab(page, 'Library')).click();
+    // A tea on an order is wanted: its card shows Want lit, not a question.
+    await expect(page.getByTestId('library-card-pair').filter({ visible: true }).getByRole('button', { name: 'Want', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('button', { name: 'Add information for Receipt retry tea', exact: true }).filter({ visible: true }).click();
-    await expect(page.getByRole('button', { name: 'Want', exact: true })).toHaveCount(0);
     await page.getByRole('dialog', { name: 'Tea details', exact: true }).getByRole('button', { name: 'Close', exact: true }).click();
     await (await revealCurateTab(page, 'Source')).click();
     await expect(page.getByText('Inventory changes only after you accept this receipt.').filter({ visible: true })).toBeVisible();

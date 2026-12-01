@@ -33,7 +33,11 @@ test('Source has one context door and preserves capture and sourcing association
     await header.getByRole('button', { name: 'Source context', exact: true }).click();
     await expect(context.getByRole('button', { name: 'Taiwan, Spring 2026', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(context.getByRole('button', { name: 'Chen Family · Taipei', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    await context.getByRole('button', { name: 'New entry', exact: true }).click();
+    // The context sheet keeps no second New entry; the + beside it (the desk's New Entry) starts one.
+    await expect(context.getByRole('button', { name: 'New entry', exact: true })).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(context).toHaveCount(0);
+    await page.getByRole('button', { name: /^(New Entry|Start a new entry)$/ }).filter({ visible: true }).click();
     await expect(name).toHaveValue('');
     await header.getByRole('button', { name: 'Source context', exact: true }).click();
     await expect(context.getByRole('button', { name: 'Source context tea', exact: true })).toBeVisible();

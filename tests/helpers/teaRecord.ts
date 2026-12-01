@@ -1,12 +1,14 @@
 import { expect, type Page } from '@playwright/test';
 
 /**
- * The tea record's tabs, and which tab now holds each part of the record.
+ * The tea record's sections, and which one now holds each part of the record.
  *
  * Until the 2026-10-25 Library redesign each part was its own collapsible
- * section; Tea, Notes, Orders and Files tabs replaced them
- * (CompassEntryDetailPanel). A test that names a part still names the part:
- * this opens the tab it lives on and hands back that part.
+ * section; Tea, Notes, Orders and Files tabs replaced them. Since the Curate
+ * redesign (2026-12-01) the record is one page (CompassEntryDetailPanel,
+ * onePagePanel): the four are sections of it, reached from its "Jump to" row.
+ * A test that names a part still names the part: this jumps to the section it
+ * lives in and hands back that section.
  */
 const TAB_FOR_SECTION: Record<string, 'Tea' | 'Notes' | 'Orders' | 'Files'> = {
   'About this tea': 'Tea',
@@ -21,8 +23,8 @@ export async function openRecordSection(page: Page, name: string) {
   const tab = TAB_FOR_SECTION[name];
   if (!tab) throw new Error(`No tea record tab is known to hold "${name}"`);
   const record = page.getByTestId('library-entry-detail').filter({ visible: true });
-  await record.getByRole('tablist', { name: 'Tea workspace' }).getByRole('tab', { name: tab, exact: true }).click();
-  const section = record.getByRole('region', { name, exact: true });
+  await record.getByRole('tablist', { name: 'Jump to' }).getByRole('tab', { name: tab, exact: true }).click();
+  const section = record.getByRole('region', { name: tab, exact: true });
   await expect(section).toBeVisible();
   return section;
 }

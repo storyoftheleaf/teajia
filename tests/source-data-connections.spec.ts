@@ -19,8 +19,8 @@ test('tea details read shared supplier, exact shipment and store facts after rel
     await page.getByRole('tab',{name:'Library',exact:true}).filter({visible:true}).click();
     await page.getByRole('button',{name:`Add information for ${entry.name}`,exact:true}).click();
     await page.getByRole('tab',{name:'Tea',exact:true}).filter({visible:true}).click();
-    await page.getByRole('button',{name:'More fields',exact:true}).click();
-    const details=page.getByRole('dialog',{name:'Tea details',exact:true}).last();
+    // The tea's facts are in the record's Tea section, on the one page.
+    const details=page.getByTestId('library-entry-detail').filter({visible:true}).getByRole('region',{name:'Tea',exact:true});
     const sourcing=details.locator('[aria-label="Connected sourcing"]');
     await expect(sourcing).toContainText(company);
     await expect(sourcing).toContainText('Sea');
@@ -33,14 +33,11 @@ test('tea details read shared supplier, exact shipment and store facts after rel
     for(const label of ['Shop name','Shipping method','Pu-erh processing','Discount (%)','Vendor item number']) await expect(details.getByRole('textbox',{name:label,exact:true})).toHaveCount(0);
     await expect(details.locator('details, summary')).toHaveCount(0);
     await page.screenshot({path:info.outputPath(`connected-details-${width}.png`),animations:'disabled'});
-    await page.keyboard.press('Escape');
-    await page.keyboard.press('Escape');
     await page.reload();
   }
   company='Updated shared shop';freight=55;
   await page.reload();
-  await page.getByRole('button',{name:'More fields',exact:true}).click();
-  const refreshed=page.getByRole('dialog',{name:'Tea details',exact:true}).last();
+  const refreshed=page.getByTestId('library-entry-detail').filter({visible:true}).getByRole('region',{name:'Tea',exact:true});
   await expect(refreshed).toContainText('Updated shared shop');
   await expect(refreshed).toContainText('55 CNY / kg');
   await openCompass(page);

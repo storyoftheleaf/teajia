@@ -330,11 +330,14 @@ test.describe('Curate field capture preservation', () => {
     await expect(page.getByPlaceholder('Teaware name', { exact: true }).filter({ visible: true })).toBeVisible();
   });
 
-  test('teaware capture has no legacy Want control', async ({ page }) => {
+  test('teaware capture has no legacy Want control, only the one Reject and Want pair', async ({ page }) => {
     await openCompass(page, 'classic');
     await page.getByRole('tab', { name: 'Teaware', exact: true }).click();
 
-    await expect(page.getByRole('button', { name: 'Want', exact: true })).toHaveCount(0);
+    // The Curate redesign's one answer (Reject, Want) replaces the old Want toggle.
+    const pair = page.getByRole('group', { name: 'Want or reject this tea' }).filter({ visible: true });
+    await expect(pair.getByRole('button', { name: 'Want', exact: true })).toHaveCount(1);
+    await expect(page.getByRole('button', { name: 'Want', exact: true }).filter({ visible: true })).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'Wanted', exact: true })).toHaveCount(0);
   });
 
@@ -455,7 +458,8 @@ test.describe('Curate field capture preservation', () => {
     await expect(buttons).toHaveCount(3);
     await expect(buttons).toHaveText(['Buy', 'Done', 'Sample']);
     await expect(page.getByRole('button', { name: 'Tasted', exact: true })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Want', exact: true })).toHaveCount(0);
+    // Want is the redesign's pair, beside Reject, never a fourth action in the footer.
+    await expect(footer.getByRole('button', { name: 'Want', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Pass', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Bag it', exact: true })).toHaveCount(0);
 
@@ -468,7 +472,7 @@ test.describe('Curate field capture preservation', () => {
   test('Sample opens the current tea tasting without changing sourcing or possession', async ({ page }) => {
     await openCompass(page, 'classic');
     await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Decision-safe sample');
-    await page.getByRole('radio', { name: 'Considering' }).click();
+    // No answer in the pair is what Considering was.
     await page.getByTestId('capture-action-footer').filter({ visible: true })
       .getByRole('button', { name: 'Sample', exact: true }).click();
 
@@ -478,14 +482,15 @@ test.describe('Curate field capture preservation', () => {
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
       const state = useTeaCompassStore.getState();
       const entry = state.getEntry(state.activeEntryId!);
-      return { decision: entry?.decision, sampleState: entry?.sampleState ?? null };
-    })).toEqual({ decision: 'considering', sampleState: null });
+      return { decision: entry?.decision ?? null, sampleState: entry?.sampleState ?? null };
+    })).toEqual({ decision: null, sampleState: null });
   });
 
   test('tasting overlay saves from impression, clears the global nav, and protects unsaved work', async ({ page }) => {
     await openCompass(page, 'classic');
     await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Protected tasting');
-    await page.getByRole('button', { name: /tasting profile/i }).click();
+    // The classic form's own Taste row on the desk, the panel's Taste on the phone.
+    await page.getByTestId('curate-taste-button').or(page.getByRole('button', { name: /tasting profile/i })).filter({ visible: true }).first().click();
 
     const close = page.getByRole('button', { name: 'Close', exact: true }).filter({ visible: true });
     const save = page.getByRole('button', { name: 'Save notes', exact: true });

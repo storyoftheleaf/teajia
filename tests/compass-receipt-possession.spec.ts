@@ -25,11 +25,14 @@ test('a measured free sample stays private and only confirmation changes Invento
     const entry = { ...createEmptyEntry('tea'), id: 'sample-entry', name: 'Free sample', vendorName: 'Fixture Supplier', sampleState: 'received', isSample: true, status: 'noted' };
     useTeaCompassStore.setState({ entries: [entry], pendingEntries: [], activeEntryId: 'sample-entry' });
   });
-  await page.getByRole('button', { name: 'Record received sample', exact: true }).filter({ visible: true }).click();
+  // Sample, then "It is here" (already in hand): weighing it is optional, and
+  // only a weight typed offers the receipt.
+  const sample = page.getByTestId('capture-action-footer').filter({ visible: true }).getByRole('button', { name: 'Sample', exact: true });
+  await sample.click();
   const quantity = page.getByRole('spinbutton', { name: 'Received quantity' });
   const review = page.getByRole('button', { name: 'Review sample receipt' });
   await expect(quantity).toHaveValue('');
-  await expect(review).toBeDisabled();
+  await expect(review).toHaveCount(0);
   await expect(page.getByLabel('Acquisition', { exact: true })).toHaveCount(0);
   await quantity.fill('10');
   await review.click();
@@ -47,8 +50,7 @@ test('a measured free sample stays private and only confirmation changes Invento
   expect(cancelled).toBe(true);
   expect(accepted).toBe(false);
 
-  await page.getByRole('button', { name: 'Record received sample', exact: true }).filter({ visible: true }).click();
-  await expect(quantity).toHaveValue('');
+  if (!(await quantity.isVisible())) await sample.click();
   await quantity.fill('10');
   await review.click();
   await confirmation.getByRole('button', { name: 'Record 10 g', exact: true }).click();

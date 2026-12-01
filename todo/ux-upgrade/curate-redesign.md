@@ -1,6 +1,8 @@
 # Curate, redesigned around one panel
 
-A proposal for Adrian to pick from. Nothing is built. It rests on [the map of today's Curate](curate-map.md) and the screenshots in `/mnt/project-files/ux-upgrade/curate-map/`.
+**Built into the admin Curate (2026-12-01).** Adrian's pick, "New, look B, card 4, guided Waiting", is what `/admin/compass` shows: `CompassWithMode` in `src/admin/AdminApp.tsx` wraps Curate in `CurateRedesignProvider` with `NEW_CURATE`, and the look lives in `src/styles/curate-directions.css`. The other drafts (looks A and C, cards 0 to 3, Waiting 0 to 3) are deleted with their switches. The preview at `/ux-preview/curate-stock` stays, in development only, showing today's Curate beside the new one. Still to do: a wanted tea's grams go onto the supplier's draft order, which is kept on this device in the ledger store; the shop should keep it on the server so another device sees it.
+
+The proposal as Adrian read it follows. It rests on [the map of today's Curate](curate-map.md) and the screenshots in `/mnt/project-files/ux-upgrade/curate-map/`.
 
 The idea in one line: Source is the model, so every tea opens as the same control panel, and one Reject and Want pair is on every tea row. "Want" and "Reject" are placeholder words. Adrian names the pair (question 1).
 
@@ -210,7 +212,7 @@ The leaf-used line follows as today. Nothing shows during the tasting.
 
 ## Three looks
 
-Built for Adrian's pick, on the structure above, with nothing removed. In the preview: `/ux-preview/curate-stock?v=new&dir=A`, `B` or `C` (the A B C row under New). The look is one file, `src/styles/curate-directions.css`, switched by `direction` in `curateRedesign.tsx`. Pictures of Source, the Library cards, the tea panel, the tasting and Waiting, each as today, A, B and C: `/mnt/project-files/ux-upgrade/curate-directions/`.
+Built for Adrian's pick, on the structure above, with nothing removed. He picked B with card 4 and Waiting guided; A and C were deleted once B was built in. The look is one file, `src/styles/curate-directions.css`. Pictures of Source, the Library cards, the tea panel, the tasting and Waiting, each as today, A, B and C: `/mnt/project-files/ux-upgrade/curate-directions/`.
 
 - **A. Today, polished.** Today's cards and places. Every button is one height; the pair, the three actions and Save sit on the same columns; "Tea details" and "Add information" line up with the fields above them.
 - **B. Flat rows, like the shop.** No boxes. Rows run edge to edge on hairlines, words you tap are the shop's spaced capitals, an empty field reads as its own word, the note is italic serif on a gold rule. Origin, Type, Year and Price, Grams, Form share three columns with Taste, Sample, Order; a card ends in Reject, Want, Add information.

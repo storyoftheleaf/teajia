@@ -186,11 +186,16 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
   const [tasteParam, setTasteParam] = useStepParam('taste');
   const [heldTaste, setHeldTaste] = useState<string | null>(null);
   const [tasteCloseAsk, setTasteCloseAsk] = useState(0);
-  const lastTasteParam = React.useRef(tasteParam);
-  useEffect(() => {
-    if (addressTaste && lastTasteParam.current && !tasteParam) { setHeldTaste(lastTasteParam.current); setTasteCloseAsk(n => n + 1); }
-    lastTasteParam.current = tasteParam;
-  }, [addressTaste, tasteParam]);
+  // A Back that left the tasting holds it open in the same render, so the
+  // session is never remounted, and asks it to close (saving first when
+  // changed). Its own Close leaves the step without holding it.
+  const closingTaste = React.useRef(false);
+  const [lastTasteParam, setLastTasteParam] = useState(tasteParam);
+  if (lastTasteParam !== tasteParam) {
+    setLastTasteParam(tasteParam);
+    if (addressTaste && lastTasteParam && !tasteParam && !closingTaste.current) { setHeldTaste(lastTasteParam); setTasteCloseAsk(n => n + 1); }
+    if (!tasteParam) closingTaste.current = false;
+  }
   const leaveTasteStep = useAdminBack(`${location.pathname}${(() => { const q = new URLSearchParams(location.search); q.delete('taste'); const t = q.toString(); return t ? `?${t}` : ''; })()}`);
   // Curate draws the Library twice (phone and desk layouts, one hidden by CSS),
   // and both read the address: only the one on screen opens the tasting.
@@ -206,7 +211,7 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
   const activeTastingId = tastingStep ? tastingStep.id : addressTaste ? (onScreen ? tasteParam || heldTaste : null) : ownTastingId;
   const setActiveTastingId = useCallback((id: string | null) => {
     if (tastingStep) tastingStep.onChange(id, id ? 'open' : 'close');
-    else if (addressTaste) { if (id) { setHeldTaste(null); setTasteParam(id); } else if (tasteParam) leaveTasteStep(); else setHeldTaste(null); }
+    else if (addressTaste) { if (id) { setHeldTaste(null); setTasteParam(id); } else if (tasteParam) { closingTaste.current = true; leaveTasteStep(); } else setHeldTaste(null); }
     else setOwnTastingId(id);
   }, [tastingStep, addressTaste, tasteParam, setTasteParam, leaveTasteStep]);
   const [collapsedSuppliers, setCollapsedSuppliers] = useState<Set<string>>(() => new Set());

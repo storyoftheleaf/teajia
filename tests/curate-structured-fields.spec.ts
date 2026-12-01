@@ -18,19 +18,18 @@ for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
     await page.route('**/api/curate/attachments/agent-photo/content', route => route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64') }));
     // An entry link alone opens Source; the record and its files open from the Library.
     await page.goto(`${path}?tab=library&entry=structured-tea`);
-    await page.getByRole('tablist', { name: 'Tea workspace' }).getByRole('tab', { name: 'Files', exact: true }).click();
+    await page.getByRole('tablist', { name: 'Jump to' }).filter({ visible: true }).getByRole('tab', { name: 'Files', exact: true }).click();
     const tools = page.getByRole('region', { name: 'Files and change history' }).filter({ visible: true }).first();
     await expect(tools.getByRole('button', { name: /agent-leaf.png/ })).toBeVisible();
     await tools.getByRole('button', { name: 'View photo', exact: true }).click();
     await expect(tools.getByRole('img', { name: 'agent-leaf.png' })).toBeVisible();
     await tools.getByRole('button', { name: 'Hide photo', exact: true }).click();
     const section = page.getByTestId('structured-tea-fields').filter({ visible: true }).first();
-    // Curate keeps the pack facts under More fields on the record. Discount,
+    // Curate keeps the pack facts in the record's Tea section. Discount,
     // shop, shipping and route prices live on the supplier quote, which
     // tests/curate-vendor-quotes.spec.ts covers.
     const record = page.getByTestId('library-entry-detail').filter({ visible: true });
-    await record.getByRole('tablist', { name: 'Tea workspace' }).getByRole('tab', { name: 'Tea', exact: true }).click();
-    await record.getByRole('button', { name: 'More fields', exact: true }).click();
+    await record.getByRole('tablist', { name: 'Jump to' }).getByRole('tab', { name: 'Tea', exact: true }).click();
     await section.getByLabel('Quoted age', { exact: true }).fill('About 20 years old');
     await section.getByLabel('Grade', { exact: true }).fill('Special');
     await section.getByLabel('Pack weight (g)', { exact: true }).fill('357');
@@ -53,7 +52,8 @@ for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
       return useTeaCompassStore.getState().startNewCapture('tea');
     });
-    await expect(page.getByRole('region', { name: 'Files and change history' }).filter({ visible: true })).toHaveCount(0);
+    // A new local capture has no files or history of its own to read.
+    await expect(page.locator('[data-curate-source]').getByRole('region', { name: 'Files and change history' })).toHaveCount(0);
     expect(privateReads).not.toContain(localId);
     await expectNoUnhandledCompassApi(page);
   });

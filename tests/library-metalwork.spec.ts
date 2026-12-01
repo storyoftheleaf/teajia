@@ -50,11 +50,9 @@ test('metalwork keeps Library edits and actions at phone and desktop widths', as
  await card.getByRole('button',{name:/quoted grams/}).click();
  await expect(page.getByRole('heading',{name:'What does the quote cover?'})).toBeVisible();
  await page.getByRole('button',{name:'Cancel',exact:true}).click();
- await card.getByRole('button',{name:'Choose',exact:true}).click();
- await expect(card.getByRole('button',{name:'Chosen',exact:true})).toHaveAttribute('aria-pressed','true');
- await card.getByRole('button',{name:'Reject',exact:true}).click();
- await expect(page.getByRole('heading',{name:'Reject tea',exact:true})).toBeVisible();
- await page.keyboard.press('Escape');
+ // Want lights in place; Reject on the same pair is walked in compass-library.spec.ts.
+ await card.getByRole('button',{name:'Want',exact:true}).click();
+ await expect(card.getByRole('button',{name:'Want',exact:true})).toHaveAttribute('aria-pressed','true');
  // The photo button opens the phone's photo screen at once, for several photos.
  const chooser=page.waitForEvent('filechooser');
  await card.getByRole('button',{name:'Photos for Oil-Paper Tea Brick'}).click();
@@ -70,7 +68,7 @@ test('metalwork keeps Library edits and actions at phone and desktop widths', as
  await page.getByTestId('library-entry-metal-dark').filter({visible:true}).getByRole('button',{name:'Add information for Oil-Paper Tea Brick'}).click();
 
  await expect(page.getByTestId('library-entry-detail').filter({visible:true})).toBeVisible();
- await expect(page.getByRole('button',{name:'View in Stock',exact:true})).toBeVisible();
+ await expect(page.getByTestId('tea-panel-actions').filter({visible:true}).getByRole('button',{name:/In Stock/})).toBeVisible();
  await expect(page.getByRole('dialog',{name:'Tea details',exact:true})).toBeVisible();
  await page.waitForTimeout(400);
  await page.screenshot({path:'/tmp/library-details-sheet.png'});

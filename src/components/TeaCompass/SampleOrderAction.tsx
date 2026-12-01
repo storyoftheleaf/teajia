@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { useSampleCartStore } from '../../samples/sampleCartStore';
 import SampleSetCreator from '../../samples/SampleSetCreator';
@@ -38,11 +38,15 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
   const oneSheet = useCurateRedesign()?.oneDoor ?? false;
   const batchCount = useSampleStore((state) => state.sampleSets.filter(set => !set.archived).length);
   const location = useLocation();
+  const navigate = useNavigate();
   const [samplesParam, setSamplesParam] = useStepParam('samples');
   const [batchParam, setBatchParam] = useStepParam('batch');
   const leaveSheet = useAdminBack(addressWithout(location.pathname, location.search, ['samples', 'batch']));
   const leaveBatch = useAdminBack(addressWithout(location.pathname, location.search, ['batch']));
   const sheetOpen = oneSheet ? open || samplesParam === '1' : open;
+  // The batch on show: one opened from the list (`&batch=`), or one a link
+  // named (a card's batch link, Stock's new batch: `sampleOrder=manage&set=`).
+  const openBatch = batchParam || (managing ? initialSetId : undefined);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -50,7 +54,12 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
   const [nestedOverlayOpen, setNestedOverlayOpen] = React.useState(false);
 
   const close = () => {
-    if (oneSheet && samplesParam === '1') leaveSheet();
+    // Closing leaves the whole sheet: from the list it is a step back; from a
+    // batch opened in it, the address without the sheet (Back opens it again).
+    if (oneSheet && samplesParam === '1') {
+      if (batchParam) navigate(addressWithout(location.pathname, location.search, ['samples', 'batch']));
+      else leaveSheet();
+    }
     onOpenChange(false);
     onManagingChange(false);
     onRequestCloseRoute?.();
@@ -132,8 +141,9 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto pb-nav">
               {oneSheet ? (
-                batchParam ? (
-                  <SampleSetCreator key={batchParam} initialSetId={batchParam} onNestedOverlayChange={setNestedOverlayOpen} onBackToList={leaveBatch} />
+                openBatch ? (
+                  <SampleSetCreator key={openBatch} initialSetId={openBatch} onNestedOverlayChange={setNestedOverlayOpen}
+                    onBackToList={batchParam ? leaveBatch : () => onManagingChange(false)} />
                 ) : (
                   <>
                     {/* A plain box, so the list takes its own height and the batches follow it. */}

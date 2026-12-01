@@ -13,8 +13,8 @@ for (const width of [320, 390, 1280]) {
       const state = useTeaCompassStore.getState();
       state.updateEntry(state.activeEntryId, { tasting: { basicTastes: ['Umami'], flavor: ['honey'], aroma: ['honey'] } });
     });
-    await page.getByRole('button', { name: /tasting profile/i }).click();
-    await page.getByRole('button', { name: 'Taste', exact: true }).filter({ visible: true }).click();
+    await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
+    await page.getByLabel(/tasting sections/i).getByRole('button', { name: 'Taste', exact: true }).filter({ visible: true }).click();
     const family = page.getByRole('button', { name: /^Explore The five tastes/ });
     await expect(family).toHaveCount(1);
     await page.screenshot({ path: `test-results/five-tastes-overview-${width}.png`, fullPage: true });
@@ -46,7 +46,7 @@ for (const width of [320, 390, 1280]) {
     await expect(sweet).toHaveAttribute('aria-pressed', 'false');
     await page.getByRole('button', { name: 'Close', exact: true }).click();
     await page.getByRole('button', { name: 'Save and close', exact: true }).click();
-    await page.getByRole('button', { name: /tasting profile/i }).click();
+    await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
     await page.getByRole('button', { name: 'Open your impression', exact: true }).click();
     await page.getByRole('button', { name: 'Edit Savory (umami)', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Savory (umami)', exact: true })).toHaveAttribute('aria-pressed', 'true');

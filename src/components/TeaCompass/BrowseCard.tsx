@@ -17,7 +17,7 @@ import { layoutFromAddress } from '../curate/captureFormLayout';
 import { LibraryQuoteWeight } from './LibraryQuoteWeight';
 import { LibraryGivenName } from './LibraryGivenName';
 import { LibraryInlineValue } from './LibraryInlineValue';
-import { libraryCardAmounts, libraryChosen, libraryIdentity, libraryInlinePatch, type LibraryInlineField } from './libraryCardWorkflow';
+import { libraryCardAmounts, libraryChosen, libraryIdentity, libraryWanted, libraryInlinePatch, type LibraryInlineField } from './libraryCardWorkflow';
 import { TastingSession } from '../tasting/TastingSession';
 import { saveCurateTasting } from '../../lib/curateTastingSave';
 import type { TastingData } from '../../types';
@@ -193,8 +193,8 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         </>}
         actions={pairOn ? <>
           {guide?.answer}
-          {/* The pair at the left, "Add information" at the right. Sample requested stays in the quiet line; a sample that is ready lights the cup in gold instead, so the card keeps its height (Adrian, 2026-11-29). */}
-          {!guide?.answer && <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry)} note={entry.sampleState === 'requested' ? sampleStatus : null} disabled={actionBusy}
+          {/* The pair at the left, "Add information" at the right; a tea already on an order, or on a draft one, is wanted, as Chosen said. Sample requested stays in the quiet line; a sample that is ready lights the cup in gold instead, so the card keeps its height (Adrian, 2026-11-29). */}
+          {!guide?.answer && <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry) ?? (libraryWanted(entry, purchaseState) ? 'want' : null)} note={entry.sampleState === 'requested' ? sampleStatus : null} disabled={actionBusy}
             label={`Want or reject ${title}`} testId="library-card-pair"
             onAddReason={() => setRejectOpen(true)}
             onChange={next => {

@@ -1494,7 +1494,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
           onDone={handleCommit}
           doneEnabled={entryHasContent(entry)}
           saving={captureSave.busy}
-          saveError={captureSave.error}
+          saveError={panelOn ? undefined : captureSave.error}
           buyExpanded={showBuyPicker}
           purchasePickerId={purchasePickerId}
         />
@@ -1933,7 +1933,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
         onSample={primaryLast ? openSamplePicker : openTastingOverlay}
         doneEnabled={entryHasContent(entry)}
           saving={captureSave.busy}
-          saveError={captureSave.error}
+          saveError={panelOn ? undefined : captureSave.error}
         buyExpanded={showBuyPicker}
         purchasePickerId={purchasePickerId}
       />

@@ -53,3 +53,8 @@ export function libraryChosen(entry: TeaCompassEntry, purchaseState?: LibraryPur
   return entry.decision === 'selected' || ['incoming', 'in_stock', 'depleted'].includes(entry.status)
     || (!!purchaseState && ['ordered', 'partially_received', 'received'].includes(purchaseState.status));
 }
+
+/** The pair's Want stands lit for a chosen tea and for one already on a draft order. */
+export function libraryWanted(entry: TeaCompassEntry, purchaseState?: LibraryPurchaseState) {
+  return libraryChosen(entry, purchaseState) || !!purchaseState?.draftTransactionId;
+}

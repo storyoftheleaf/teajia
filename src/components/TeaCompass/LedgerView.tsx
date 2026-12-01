@@ -85,10 +85,13 @@ const LineItemRow: React.FC<{
   const [receiving, setReceiving] = useState(false);
   const [receiveError, setReceiveError] = useState('');
   const receivingRef = useRef(false);
-  // The redesign: every Receive opens the one arrival sheet on that line ("Nothing is approved unseen").
+  // The redesign: a Receive with an arrival waiting for a yes opens the one
+  // arrival sheet on that line ("Nothing is approved unseen"); with none
+  // waiting it records the arrival, as today.
   const redesign = useCurateRedesign();
   const arrival = useArrivalStep();
-  const receiveTap = () => { if (redesign && item.compassEntryId) arrival.open({ kind: 'tea', entryId: item.compassEntryId }); else void receive(); };
+  const arrivalWaiting = !!item.compassEntryId && (purchases.receiptProposals ?? []).some(receipt => receipt.compass_entry_id === item.compassEntryId && receipt.status === 'pending');
+  const receiveTap = () => { if (redesign && item.compassEntryId && arrivalWaiting) arrival.open({ kind: 'tea', entryId: item.compassEntryId }); else void receive(); };
   const tx = useLedgerStore(s => s.transactions.find(transaction => transaction.id === txId));
   const receiptId = readOnly ? tx?.purchaseOrderReceiptId : undefined;
   const linkedReceipt = receiptId

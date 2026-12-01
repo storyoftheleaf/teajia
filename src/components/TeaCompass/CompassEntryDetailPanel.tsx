@@ -52,7 +52,6 @@ import { requestRecordOnOpen } from '../curate/recordOnOpen';
 import { useCommitAndPromote } from './useCommitAndPromote';
 import { useSampleCartStore } from '../../samples/sampleCartStore';
 import { Button } from '../shared/Button';
-import { ConfirmDialog } from '../shared/ConfirmDialog';
 import { TabList, panelElementId, useTabsIds } from '../shared/Tabs';
 
 interface CompassEntryDetailPanelProps {
@@ -229,6 +228,9 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     };
     const sectionHead = (label: string) => <h3 className={`${T.label} mb-2 text-tea-gold`}>{label}</h3>;
     const tasted = entry.tasting?.quality ?? entry.tasting?.rating;
+    // The Stock record this tea is linked to, as the shared Add to Stock action
+    // reads it: the one Stock lists, else the link the promotion just made.
+    const linkedStockId = stockProductId ?? entry.draftProductId ?? promote.lastResult?.productId;
     // Closing the panel keeps typed text as a note (the effect above writes it).
     keepNoteOnClose.current = newNote.trim() ? addNote : null;
     const actionButton = (label: React.ReactNode, onClick: () => void, extra: Record<string, unknown> = {}) =>
@@ -276,8 +278,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         {actionButton('Talk', () => { requestRecordOnOpen(entry.id); setTalkKey(k => k + 1); jumpTo('notes'); })}
         {entry.category !== 'teaware' ? actionButton(onSampleList ? 'On Sample list' : 'Sample', () => setPanelOpen(panelOpen === 'sample' ? null : 'sample'), { 'aria-expanded': panelOpen === 'sample' }) : <span />}
         {actionButton('Order', () => onAcquire?.(entry.id), { disabled: !onAcquire || previewEntry != null })}
-        {stockProductId
-          ? actionButton('In Stock ›', openStock)
+        {linkedStockId
+          ? actionButton('In Stock ›', () => onOpenInventory ? onOpenInventory(linkedStockId) : navigate(sharedStockRecordHref(linkedStockId)))
           : actionButton(promote.busy ? 'Adding…' : 'Stock', () => void promote.createInventoryRecord(entry.id), { disabled: promote.busy || previewEntry != null })}
       </div>
       {promote.lastResult?.promotionError && <p role="status" className="text-ui-12 text-tea-text-sec">{promote.lastResult.retryQueued ? 'Queued until the connection returns' : `Could not add to Stock: ${promote.lastResult.promotionError}`}</p>}
@@ -346,12 +348,13 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         {sectionHead('Files')}
         <CurateRecordTools flat entityType="tea" entityId={entry.id} onChanged={() => { const account = useTeaCompassStore.getState().accountScopeId; if (account) void hydrateCompassEntries(account); }} />
         <div className="border-t border-tea-border pt-3">
-          <Button variant="quiet" type="button" className="btn-danger" onClick={() => setConfirmDelete(true)} aria-label="Delete entry"><Trash2 size={14} className="mr-1.5 inline" />Delete</Button>
+          {/* Confirmed in place: a dialog over the Tea details sheet could not be tapped. */}
+          {confirmDelete
+            ? <Button variant="quiet" type="button" className="btn-danger" onClick={() => { setConfirmDelete(false); removeEntry(entry.id); onClose(); }} aria-label="Confirm delete entry"><Trash2 size={14} className="mr-1.5 inline" />Confirm delete</Button>
+            : <Button variant="quiet" type="button" className="btn-danger" onClick={() => setConfirmDelete(true)} aria-label="Delete entry"><Trash2 size={14} className="mr-1.5 inline" />Delete</Button>}
         </div>
       </section>
     </div>
-    <ConfirmDialog isOpen={confirmDelete} title="Delete this tea?" message={`${identity.name || 'This tea'} leaves the Library. Its change history keeps a record.`} confirmText="Delete" confirmVariant="danger"
-      onConfirm={() => { setConfirmDelete(false); removeEntry(entry.id); onClose(); }} onCancel={() => setConfirmDelete(false)} />
     <RejectReasonSheet open={reasonOpen} onOpenChange={setReasonOpen} submitLabel={redesign!.rejectAtOnce ? 'Save reason' : 'Reject'}
       onSubmit={reason => {
         setReasonOpen(false);

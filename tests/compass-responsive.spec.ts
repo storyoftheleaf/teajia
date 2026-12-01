@@ -84,10 +84,17 @@ test.describe('Curate responsive preservation', () => {
       source.getByRole('button', { name: /^Category:/ }),
       source.getByRole('button', { name: 'Decrease quantity', exact: true }),
       source.getByRole('button', { name: 'Increase quantity', exact: true }),
-      source.getByRole('button', { name: 'Save piece', exact: true }),
+      source.getByRole('button', { name: 'Save teaware', exact: true }),
     ]) {
-      const box = await action.boundingBox();
-      expect(box?.height).toBeGreaterThanOrEqual(tapFloor());
+      // A slim painted control keeps its full tap height in an absolute ::after (look B's Save).
+      const height = await action.evaluate(element => {
+        const box = element.getBoundingClientRect().height;
+        const after = getComputedStyle(element, '::after');
+        if (after.content === 'none' || after.position !== 'absolute') return box;
+        const reach = (value: string) => Math.max(0, -parseFloat(value) || 0);
+        return box + reach(after.top) + reach(after.bottom);
+      });
+      expect(height).toBeGreaterThanOrEqual(tapFloor());
     }
   });
 

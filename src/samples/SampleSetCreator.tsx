@@ -852,13 +852,16 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
     setCreatingBatch(false);
     setNewBatchName('');
     setActiveSetId(newSet.id);
-    if (embeddedMode) {
+    // In the Samples sheet the new batch opens as its own step, as it opens here elsewhere.
+    if (onOpenBatch) {
+      onOpenBatch(newSet.id);
+    } else if (embeddedMode) {
       setStoreActiveSet(newSet.id);
     } else {
       setView('batch');
     }
     setBatchDetailsOpen(true);
-  }, [addSampleSet, embeddedMode, newBatchName, setStoreActiveSet]);
+  }, [addSampleSet, embeddedMode, newBatchName, onOpenBatch, setStoreActiveSet]);
 
   const handleDeleteSet = useCallback(
     (id: string) => {
@@ -999,7 +1002,8 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
           <Package size={20} className="text-tea-gold" />
           <span className="text-ui-16 font-semibold text-tea-text">{redesign ? 'Sample batches' : 'Operational batches'}</span>
           <span className="text-ui-12 text-tea-text-dim num ml-1">{visibleSets.length} batch{visibleSets.length !== 1 ? 'es' : ''}</span>
-          {!embeddedMode && (
+          {/* Every sample across the batches; the Samples sheet's list keeps it too. */}
+          {(!embeddedMode || onOpenBatch) && (
             <button
               onClick={() => { setView('all'); setStatusFilter('all'); setSearchQuery(''); }}
               className="tap-target min-h-tap text-ui-12 text-tea-gold hover:text-tea-gold-lt ml-0.5"
@@ -1501,7 +1505,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   return (
     <>
       {embeddedMode === 'list'
-        ? renderBatchList()
+        ? (view === 'all' ? renderAllSamples() : renderBatchList())
         : embeddedMode === 'detail'
           ? renderBatchDetail()
           : (

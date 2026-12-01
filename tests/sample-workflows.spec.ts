@@ -22,7 +22,6 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     await openCompass(page);
     await page.getByRole('button', { name: 'Sample list (1)' }).first().click();
     await page.getByRole('button', { name: 'Save as sample batch' }).click();
-    await page.getByRole('button', { name: 'View Sample batches' }).click();
     await page.getByRole('button', { name: /Sample list —/ }).click();
     await page.getByRole('button', { name: 'Edit 1998 Dong Ding' }).click();
 
@@ -79,7 +78,6 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     await openCompass(page);
     await page.getByRole('button', { name: 'Sample list (1)' }).first().click();
     await page.getByRole('button', { name: 'Save as sample batch' }).click();
-    await page.getByRole('button', { name: 'View Sample batches' }).click();
     await page.getByRole('button', { name: /Sample list —/ }).click();
     await page.getByRole('button', { name: 'Edit 1998 Dong Ding' }).click();
     await page.getByLabel('Inventory holding').selectOption('holding-1');
@@ -139,7 +137,6 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     expect(identity.sample).toMatchObject({
       compassEntryId: 'compass-tea-1', productId: 'product-42', teaKey: 'oolong:1998-dong-ding',
     });
-    await page.getByRole('button', { name: 'View Sample batches' }).click();
     await page.getByRole('button', { name: /Sample list —/ }).click();
     await page.getByRole('button', { name: 'Batch details' }).click();
     for (const purpose of ['Sourcing', 'Gifted', 'Event', 'Panel']) await expect(page.getByRole('button', { name: purpose, exact: true })).toBeVisible();
@@ -169,7 +166,6 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     await page.goto(`/admin/samples?set=${encodeURIComponent(identity.setId)}`);
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Sample batches' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Batch details' })).toBeVisible();
     const persisted = await page.evaluate(async () => {
       // @ts-expect-error Vite source modules are available in Playwright.
@@ -217,9 +213,9 @@ test.describe('Sample list and Sample batches interface', () => {
     await installCompassHarness(page);
     // An empty sample list shows no pill in the controls; its address still opens it.
     await page.goto('/admin/compass?sampleOrder=open', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('heading', { name: 'Sample list' })).toBeVisible();
-    await page.getByRole('button', { name: 'View Sample batches' }).click();
-    await expect(page.getByRole('heading', { name: 'Sample batches' })).toBeVisible();
+    // One Samples sheet: the list on top, its batches under it.
+    await expect(page.getByRole('heading', { name: 'Samples', exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Samples workspace' }).getByText('Sample batches', { exact: true })).toBeVisible();
 
     await expect.poll(() => page.evaluate(async () => {
       // @ts-expect-error Vite source modules are available in Playwright.

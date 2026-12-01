@@ -1435,7 +1435,8 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                             primaryLast={flowForm}
                             doneEnabled={!!activeEntryId && captureDoneReady}
                             saving={captureSaveState.busy}
-                            saveError={captureSaveState.error}
+                            // The redesign's panel says a failed save at its own Save.
+                            saveError={redesign && flowForm ? undefined : captureSaveState.error}
                             doneTestId="compass-done-desktop"
                             buyExpanded={captureBuyExpanded}
                             purchasePickerId={`capture-purchase-picker-desktop-${activeEntryId}`}
