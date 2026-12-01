@@ -45,7 +45,7 @@ import { buildEntryPossessionMap } from './libraryPossession';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAdminBack } from '../../admin/hooks/useAdminBack';
-import { plainFigures, useCurateRedesign } from '../curate/curateRedesign';
+import { useCurateRedesign } from '../curate/curateRedesign';
 import { pairAnswerOf, pairPatch } from '../curate/DecisionControl';
 import { TastingEndQuestion } from '../curate/TastingEndQuestion';
 import { saveCompassEntry } from '../curate/saveCompassEntry';
@@ -317,13 +317,13 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
     });
   }, [runningLow, possessionLoading, possessionError, visibleScopeEntries, inventoryProducts, waitingProducts]);
   const waitingIds = useMemo(() => new Set([...waitingGroups.flatMap(group => group.entries.map(entry => entry.id)), ...lowEntries.map(entry => entry.id)]), [waitingGroups, lowEntries]);
-  // Card 4: a chosen tea goes by way of its supplier's next order (Adrian,
+  // The redesign: a chosen tea goes by way of its supplier's next order (Adrian,
   // 2026-11-30), so Waiting also shows the ones ordered and not here yet.
   const ledgerTransactions = useLedgerStore(s => s.transactions);
   // The shop's own legs (supplier to forwarder, forwarder to here), so an ordered card says where the tea is.
-  const { data: logistics } = usePurchaseLogistics(plainFigures(redesign));
+  const { data: logistics } = usePurchaseLogistics(!!redesign);
   const nextOrder = useMemo(() => {
-    if (!plainFigures(redesign) || possessionLoading || possessionError) return undefined;
+    if (!!!redesign || possessionLoading || possessionError) return undefined;
     const statusOf = (entry: TeaCompassEntry) => purchases.stateFor({ entryId: entry.id, productId: entry.draftProductId, chosen: entry.decision === 'selected' }).status;
     return {
       factsFor: (entry: TeaCompassEntry) => nextOrderFacts(entry, statusOf(entry), ledgerTransactions, logistics),

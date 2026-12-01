@@ -7,12 +7,11 @@ import type { WaitingGroup } from './libraryWaiting';
 import { StockOnlyWaitingRow } from './StockOnlyWaitingRow';
 import { WaitingRow, waitingGuide, type WaitingRowContext, type WaitingRowHandlers } from './WaitingRow';
 import type { TeaCardGuideStep } from '../tea/TeaCard';
-import { WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingFoldProvider, WaitingGroupSection, WaitingImports, WaitingJump, WaitingRows, WaitingScrollToGroup, WaitingShares, WaitingSuppliers, WaitingTodos, type WaitingFaces, type WaitingImport, type WaitingShare } from './WaitingFromOthers';
+import { WaitingAgentFailed, WaitingDrive, WaitingFinds, WaitingGroupSection, WaitingImports, WaitingRows, WaitingScrollToGroup, WaitingShares, WaitingSuppliers, WaitingTodos, type WaitingFaces, type WaitingImport, type WaitingShare } from './WaitingFromOthers';
 import type { useAgentLists } from './AgentInbox';
 import { useArrivalStep } from './ArrivalReview';
-import { plainFigures, useCurateRedesign, waitingDraft, waitingIsBoard, waitingIsCards } from './curateRedesign';
+import { useCurateRedesign } from './curateRedesign';
 import { useStepParam } from '../../hooks/useStepParam';
-import { Button } from '../shared/Button';
 import { ORDER_STAGES, type NextOrderFacts, type NextOrderStage } from './nextOrder';
 import { OrderAmountSheet, OrderLegMark, ReviewLanded, TakeOffOrder, WantedAdd, WantedWeights } from './NextOrderRow';
 
@@ -45,11 +44,6 @@ export interface WaitingExtraGroup {
 /** Long groups of cards show this many, then "Show all". */
 const CARDS_FIRST = 3;
 
-/** Draft 3: the two places Waiting is opened from. The words are placeholders; the names are Adrian's. */
-type WaitingPlace = 'table' | 'desk';
-const PLACES: ReadonlyArray<{ id: WaitingPlace; word: string }> = [{ id: 'table', word: 'At the table' }, { id: 'desk', word: 'At the desk' }];
-const TABLE_GROUPS: ReadonlySet<string> = new Set<WaitingGroupId>(['taste', 'decide']);
-
 /** A chosen tea is asked how much is wanted for its supplier's next order,
  *  instead of being offered to Stock (Adrian, 2026-11-30). */
 export interface WaitingNextOrder {
@@ -77,16 +71,16 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   intake?: WaitingIntake;
   /** Optional: one more group (the preview's Running low). */
   extraGroup?: WaitingExtraGroup;
-  /** Optional: the tea's own Library card wearing this guide line. Where
-   *  Waiting is the Library guided, every tea is drawn with it. */
+  /** Optional: the tea's own Library card wearing this guide line. In the
+   *  redesign Waiting is the Library guided, and every tea is drawn with it. */
   renderCard?: (entry: TeaCompassEntry, guide: TeaCardGuideStep) => ReactNode;
   /** Optional: a supplier's face, for the rows that are not teas. */
   supplierFace?: WaitingFaces['supplier'];
-  /** Optional: chosen teas go by way of the supplier's next order (card 4). */
+  /** Optional: chosen teas go by way of the supplier's next order (the redesign). */
   nextOrder?: WaitingNextOrder;
 }) {
   const redesign = useCurateRedesign();
-  const cards = waitingIsCards(redesign) && renderCard ? renderCard : null;
+  const cards = redesign && renderCard ? renderCard : null;
   // A tea stays in the group it was in when it was tapped until Waiting is
   // left, so it does not jump away under the thumb.
   const pins = useRef(new Map<string, WaitingGroupId>());
@@ -115,7 +109,7 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
   // The card's guide line; a chosen tea also carries its answer row (how much, or the order it is on).
   const guideFor = (entry: TeaCompassEntry, shown: WaitingGroupId, step: WaitingGroupId | null): TeaCardGuideStep => {
     const facts = orders && step === 'stock' ? orders.factsFor(entry) : undefined;
-    const guide = waitingGuide({ entry, shown, now: step, context: { ...contextFor(entry), order: facts }, handlers: rowHandlers, sentence: plainFigures(redesign) });
+    const guide = waitingGuide({ entry, shown, now: step, context: { ...contextFor(entry), order: facts }, handlers: rowHandlers, sentence: !!redesign });
     if (facts?.stage === 'wanted') return { ...guide,
       below: <WantedWeights entry={entry} grams={picked[entry.id]} onPick={grams => setPicked(now => ({ ...now, [entry.id]: grams }))} onOther={() => setAmountFor(entry.id)} />,
       answer: <WantedAdd entry={entry} grams={picked[entry.id]} undoGrams={tookOff[entry.id]} /> };
@@ -183,72 +177,24 @@ export function LibraryWaiting({ groups, entries, matches, searching, agentLists
     return at < 0 ? later.length : at;
   })() : -1;
   const others = !searching;
-  // The groups that hold something, in the order they are drawn.
-  const board = waitingIsBoard(redesign);
-  const draft = waitingDraft(redesign);
-  const drawn = (id: WaitingGroupId) => ordered.some(group => group.id === id && shownIn(id).length + (searching ? 0 : group.stockOnly.length) > 0);
-  const other = (id: OtherGroupId, has: boolean) => others && has ? [id] : [];
-  const pathWords = later.filter(group => drawn(group.id)).map(group => group.id as WaitingGroupId | { id: string; word: string });
-  if (extraGroup && extraList.length > 0) {
-    const at = pathWords.findIndex(group => typeof group === 'string' && GROUP_ORDER.indexOf(group) > GROUP_ORDER.indexOf(extraGroup.after));
-    pathWords.splice(at < 0 ? pathWords.length : at, 0, { id: extraGroup.id, word: extraGroup.title });
-  }
-  const order = [
-    ...(drawn('arrival') ? ['arrival' as const] : []),
-    ...other('found', agentLists.groups.length > 0), ...other('shared', !!intake?.shares.length), ...other('imports', !!intake?.imports.length),
-    ...other('todo', !agentLists.todosLoading && agentLists.todos.length > 0),
-    ...pathWords,
-    ...other('reach', reach.length > 0), ...other('drive', driveBroken),
-  ];
-  const ids = order.map(group => typeof group === 'string' ? group : group.id);
-  // Draft 2, what is next: every group folded to its heading but the one
-  // opened (`&open=`, or the group a link named); with none, the first peeks.
-  const [openParam, setOpenParam] = useStepParam('open');
-  const [linked] = useStepParam('group');
-  const opened = openParam || linked;
-  const fold = draft === 2 ? {
-    open: opened && ids.includes(opened) ? opened : null,
-    first: opened ? null : ids[0] ?? null,
-    // history: refine (which group of the same list is unfolded)
-    onToggle: (id: string) => setOpenParam(opened === id ? 'none' : id, { refine: true }),
-  } : null;
-  // Draft 3, by where you are: the table holds the teas to taste and answer,
-  // the desk the rest. One word is lit; with one side empty there is no choice.
-  const [placeParam, setPlaceParam] = useStepParam('place');
-  const atTable = (id: string) => TABLE_GROUPS.has(id);
-  const places = draft === 3 && ids.some(atTable) && ids.some(id => !atTable(id));
-  const place: WaitingPlace | null = !places ? null : placeParam === 'desk' ? 'desk' : 'table';
-  const here = (id: string) => !place || atTable(id) === (place === 'table');
-  const desk = others && place !== 'table';
-  const body = (
-    <>
-      {ordered.filter(group => group.id === 'arrival' && here(group.id)).map(teaGroup)}
-      {desk && <WaitingFinds groups={agentLists.groups} />}
-      {desk && intake && <WaitingShares shares={intake.shares} acting={intake.actingShare} onTake={intake.onTakeShare} onDecline={intake.onDeclineShare} />}
-      {desk && intake && <WaitingImports imports={intake.imports} onContinue={intake.onContinueImport} />}
-      {desk && !agentLists.todosLoading && <WaitingTodos todos={agentLists.todos} onOpenTea={onOpenTodoTea} faces={faces} />}
-      {later.flatMap((group, index) => {
-        const tea = here(group.id) ? teaGroup(group, index + (extraAt >= 0 && index >= extraAt ? 2 : 1)) : null;
-        return index === extraAt && extraGroup && here(extraGroup.id) ? [extraSection(index + 1), tea] : [tea];
-      })}
-      {extraAt === later.length && extraGroup && here(extraGroup.id) && extraSection(later.length + 1)}
-      {desk && <WaitingSuppliers suppliers={reach} faces={faces} />}
-      {desk && <WaitingDrive broken={driveBroken} />}
-    </>
-  );
   return (
     <div className="library-supplier-groups library-waiting" data-testid="library-waiting">
       <WaitingScrollToGroup />
-      <WaitingJump groups={board ? order : []} />
-      {place && <div role="group" aria-label="Where you are" className="library-waiting-places flex flex-wrap gap-x-3 px-1" data-testid="library-waiting-places">
-        {PLACES.map(item => <Button key={item.id} variant="plain" type="button" className="tap-target text-ui-14 text-tea-text-sec" aria-pressed={item.id === place}
-          // history: refine (which half of the same list is shown)
-          onClick={() => setPlaceParam(item.id === 'table' ? null : item.id, { refine: true })}>{item.word}</Button>)}
-      </div>}
       {teaCount === 0 && (searching || waitingOthers === 0) && !agentLists.failed && !agentLists.todosLoading
         && <p className="py-8 text-center text-ui-12 text-tea-text-sec">Nothing is waiting on you.</p>}
       {agentLists.failed && <WaitingAgentFailed onRetry={agentLists.retry} />}
-      {fold ? <WaitingFoldProvider value={fold}>{body}</WaitingFoldProvider> : body}
+      {ordered.filter(group => group.id === 'arrival').map(teaGroup)}
+      {others && <WaitingFinds groups={agentLists.groups} />}
+      {others && intake && <WaitingShares shares={intake.shares} acting={intake.actingShare} onTake={intake.onTakeShare} onDecline={intake.onDeclineShare} />}
+      {others && intake && <WaitingImports imports={intake.imports} onContinue={intake.onContinueImport} />}
+      {others && !agentLists.todosLoading && <WaitingTodos todos={agentLists.todos} onOpenTea={onOpenTodoTea} faces={faces} />}
+      {later.flatMap((group, index) => {
+        const tea = teaGroup(group, index + (extraAt >= 0 && index >= extraAt ? 2 : 1));
+        return index === extraAt && extraGroup ? [extraSection(index + 1), tea] : [tea];
+      })}
+      {extraAt === later.length && extraGroup && extraSection(later.length + 1)}
+      {others && <WaitingSuppliers suppliers={reach} faces={faces} />}
+      {others && <WaitingDrive broken={driveBroken} />}
       {orders && <OrderAmountSheet entry={byId.get(amountFor) ?? null} facts={byId.has(amountFor) ? orders.factsFor(byId.get(amountFor)!) : null} onClose={() => setAmountFor(null)} />}
     </div>
   );

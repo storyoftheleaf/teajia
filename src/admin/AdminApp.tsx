@@ -84,6 +84,7 @@ const PurchaseOrdersPage = lazyPreload(() => import('./views/PurchaseOrdersPage'
 const PeopleAuditView = lazyPreload(() => import('./components/PeopleAuditView'));
 const TeaCompass = lazyPreload(() => import('../components/TeaCompass'));
 import type { CompassMode } from '../components/TeaCompass';
+import { CurateRedesignProvider, NEW_CURATE } from '../components/curate/curateRedesign';
 const VendorProfileView = lazyPreload(() => import('./views/VendorProfileView').then((m) => ({ default: m.VendorProfileView })));
 const ProductStoryView = lazyPreload(() => import('./views/ProductStoryView').then((m) => ({ default: m.ProductStoryView })));
 const PlatformAuditLogPage = lazyPreload(() => import('./views/PlatformAuditLogPage').then((m) => ({ default: m.PlatformAuditLogPage })));
@@ -132,7 +133,10 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     capture === 'teaware' ? 'teaware' :
     capture === 'tea' ? 'tea' :
     undefined;
+  // Curate wears the redesign Adrian picked (2026-12-01): look B, the tinted
+  // card with its line of figures, and Waiting as the Library, guided.
   return (
+    <CurateRedesignProvider value={NEW_CURATE}>
     <TeaCompass
       onBack={onBack}
       initialMode={initialMode}
@@ -157,6 +161,7 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         navigate({ pathname: '/admin/compass', search: next.toString() ? `?${next}` : '' }, { replace: true });
       }}
     />
+    </CurateRedesignProvider>
   );
 };
 

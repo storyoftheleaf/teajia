@@ -90,7 +90,8 @@ function keepStorageInPage() {
 }
 
 export function installPreviewStub(): readonly PreviewCall[] {
-  if (installed || typeof window === 'undefined' || !PREVIEW_PATH.test(window.location.pathname)) return calls;
+  // The preview is reachable only while developing (App.tsx); on the live site this does nothing.
+  if (!import.meta.env.DEV || installed || typeof window === 'undefined' || !PREVIEW_PATH.test(window.location.pathname)) return calls;
   installed = true;
   keepStorageInPage();
   // What the page answered or refused, readable from the browser for the preview's checks.

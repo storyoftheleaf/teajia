@@ -42,7 +42,7 @@ import { curateTastingUpdate } from '../../lib/curateTastingSave';
 import type { TastingData } from '../../types';
 import type { TeaCompassEntry } from './types';
 import { entryIsRejected, restoreRejectedPatch } from './types';
-import { docksAnswers, useCurateRedesign } from '../curate/curateRedesign';
+import { useCurateRedesign } from '../curate/curateRedesign';
 import { DecisionPair, pairAnswerOf, pairPatch, rejectReasonNotes } from '../curate/DecisionControl';
 import { RejectReasonSheet } from '../curate/RejectReasonSheet';
 import { SampleChoice } from '../curate/SampleChoice';
@@ -233,9 +233,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     keepNoteOnClose.current = newNote.trim() ? addNote : null;
     const actionButton = (label: React.ReactNode, onClick: () => void, extra: Record<string, unknown> = {}) =>
       <Button variant="secondary" type="button" className="min-w-0" onClick={onClick} {...extra}>{label}</Button>;
-    // The pair: under the path line, or (direction C) in a bar at the bottom of the panel.
-    const dockPair = docksAnswers(redesign);
-    const pairRow = <div className={dockPair ? 'tea-panel-dock' : 'tea-panel-pair-row py-2'}>
+    // The pair, under the path line.
+    const pairRow = <div className="tea-panel-pair-row py-2">
       <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry)} label="Want or reject this tea" testId="tea-panel-pair"
         onAddReason={() => setReasonOpen(true)}
         onChange={next => { if (next === 'reject' && !redesign!.rejectAtOnce) { setReasonOpen(true); return; } return savePatch(pairPatch(entry, next)); }} />
@@ -260,7 +259,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         {onShare && <Button variant="icon" type="button" className="tap-target shrink-0" aria-label="Share" onClick={() => onShare(entryId)}><Share2 size={16} /></Button>}
       </div>
       {!previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions} /> : null}
-      {!dockPair && pairRow}
+      {pairRow}
       <div className="tea-record-figures tea-panel-figures" aria-label="Supplier quote figures">
         <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.priceAmount != null ? `Supplier quote ${amounts.currency} ${amounts.quote}, edit` : 'Add supplier quote'}>
           <strong className={entry.priceAmount != null ? undefined : 'text-tea-gold-lt'}>{entry.priceAmount != null ? <><small>{amounts.currency}</small>{amounts.quote}</> : 'Add'}</strong><span>{entry.category === 'teaware' ? 'Quote / piece' : 'Quote'}</span>
@@ -351,7 +350,6 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         </div>
       </section>
     </div>
-    {dockPair && pairRow}
     <ConfirmDialog isOpen={confirmDelete} title="Delete this tea?" message={`${identity.name || 'This tea'} leaves the Library. Its change history keeps a record.`} confirmText="Delete" confirmVariant="danger"
       onConfirm={() => { setConfirmDelete(false); removeEntry(entry.id); onClose(); }} onCancel={() => setConfirmDelete(false)} />
     <RejectReasonSheet open={reasonOpen} onOpenChange={setReasonOpen} submitLabel={redesign!.rejectAtOnce ? 'Save reason' : 'Reject'}

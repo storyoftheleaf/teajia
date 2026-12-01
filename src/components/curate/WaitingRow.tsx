@@ -61,7 +61,7 @@ export function waitingGuide({ entry, shown, now, context, handlers, sentence }:
   now: WaitingGroupId | null;
   context: WaitingRowContext;
   handlers: WaitingRowHandlers;
-  /** Optional: say it as one plain sentence of what happened and what to do (card 4). */
+  /** Optional: say it as one plain sentence of what happened and what to do (the redesign). */
   sentence?: boolean;
 }): TeaCardGuideStep {
   if (sentence) return waitingSentence(entry, now, context, handlers);

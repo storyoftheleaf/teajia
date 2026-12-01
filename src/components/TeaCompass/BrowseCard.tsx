@@ -26,7 +26,7 @@ import { entryHasBeenTasted, entryIsRejected, restoreRejectedPatch } from './typ
 import { DEFAULT_LIBRARY_PRICE, type LibraryPricePreference } from './libraryPriceDisplay';
 import type { RateRow } from '../../lib/currency';
 import { type LibraryPurchaseState } from '../../lib/libraryPurchaseState';
-import { plainFigures, useCurateRedesign } from '../curate/curateRedesign';
+import { useCurateRedesign } from '../curate/curateRedesign';
 import { DecisionPair, pairAnswerOf, pairPatch, rejectReasonNotes } from '../curate/DecisionControl';
 import { RejectReasonSheet } from '../curate/RejectReasonSheet';
 
@@ -83,7 +83,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   const { showToast } = useToast();
   const redesign = useCurateRedesign();
   const pairOn = !!redesign?.pair && !readOnly;
-  const plain = plainFigures(redesign);
+  const plain = !!redesign;
   const priceWord = plain ? 'Price' : 'Quote';
   const [typeOpen, setTypeOpen] = useState(false);
   const [typeBusy, setTypeBusy] = useState(false);

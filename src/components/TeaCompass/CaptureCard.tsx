@@ -3,7 +3,7 @@ import { TeaCup } from '../TeaCupIcon';
 import { TeawareSheets } from '../curate/TeawareSheets';
 import { CaptureFlowLayout } from '../curate/CaptureFlowLayout';
 import { BUY_GRAM_CHIPS } from '../curate/samplePreset';
-import { docksAnswers, quoteWeightsFor } from '../curate/curateRedesign';
+import { quoteWeightsFor } from '../curate/curateRedesign';
 import { CapturePanelActions, CapturePanelDecision, CapturePanelSample, CapturePanelSave, useCapturePanel } from '../curate/CapturePanelParts';
 import { CapturePurchaseResult } from '../curate/CapturePurchaseResult';
 import { StructuredTeaFields } from './StructuredTeaFields';
@@ -1515,7 +1515,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
           subBand={<>{teawareOriginField}{teawareCapacityField}</>} subBandTestId="curate-teaware-provenance-row"
           purchase={teawarePurchaseInner} sheets={teawareSheets}
           photo={photoCapture} composer={noteThread('composer')} list={noteThread('list')} intent={intentBar}
-          decision={decisionControl} actions={panelOn ? panelActions(false) : teawareActionFooter(true)} buyPanel={<>{teawareReceiptError}{renderTeawarePurchaseSection()}</>} panel={panelOn} save={panelSave} dock={panelOn && docksAnswers(redesign)} details={panelOn ? <span /> : undefined}
+          decision={decisionControl} actions={panelOn ? panelActions(false) : teawareActionFooter(true)} buyPanel={<>{teawareReceiptError}{renderTeawarePurchaseSection()}</>} panel={panelOn} save={panelSave} details={panelOn ? <span /> : undefined}
         />
       );
     }
@@ -2149,7 +2149,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
         photo={photoCapture} taste={tasteButton(true)} tastingSummary={qualityRow && <>{qualityRow}{tastingLine}</>} composer={noteThread('composer')} list={noteThread('list')} intent={intentBar}
         details={<>{teaDetailsWith(<div className="flex">{chineseNameField}</div>, true)}{storageSection}</>}
         decision={decisionControl} actions={panelOn ? panelActions(true) : teaActionFooter(true)} buyPanel={teaBuySection} share={<CaptureShareButton onShare={onShare} />}
-        outside={<>{teaReceiptError}{tastingOverlay}</>} panel={panelOn} save={panelSave} dock={panelOn && docksAnswers(redesign)}
+        outside={<>{teaReceiptError}{tastingOverlay}</>} panel={panelOn} save={panelSave}
       />
     );
   }

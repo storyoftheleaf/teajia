@@ -108,9 +108,11 @@ const SampleHistoryPage = lazyWithRetry(() => import('./pages/SampleHistoryPage'
 const WisdomPilotPreview = import.meta.env.DEV
   ? lazyWithRetry(() => import('./pages/preview/wisdomPilot/WisdomPilotPreview'))
   : null;
-// UX preview of Curate and Stock (preview branch only, never merged): made-up
-// data, every API call answered in the page.
-const CurateStockPreview = lazyWithRetry(() => import('./pages/preview/uxCurateStock/CurateStockPreview'));
+// UX preview of Curate and Stock: made-up data, every API call answered in
+// the page. Reachable while developing, never on the live site.
+const CurateStockPreview = import.meta.env.DEV
+  ? lazyWithRetry(() => import('./pages/preview/uxCurateStock/CurateStockPreview'))
+  : null;
 // Repository docs can contain historical external URLs and are a development
 // tool, so do not ship their raw contents in the public production bundle.
 const DeveloperDocsPage = import.meta.env.DEV
@@ -1297,7 +1299,7 @@ const AppContent = () => {
                 <Route path="/connect/:requestId" element={<ErrorBoundary><Suspense fallback={null}><ConnectAssistantPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/host/:id" element={<ErrorBoundary><Suspense fallback={null}><HostedTablePage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/briefing"element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><BriefingPage /></Suspense></ErrorBoundary>} />
-                <Route path="/ux-preview/curate-stock/*" element={<ErrorBoundary><Suspense fallback={null}><CurateStockPreview /></Suspense></ErrorBoundary>} />
+                {CurateStockPreview && <Route path="/ux-preview/curate-stock/*" element={<ErrorBoundary><Suspense fallback={null}><CurateStockPreview /></Suspense></ErrorBoundary>} />}
                 {/* Design harnesses: reachable while developing (and by the browser
                     suite, which runs the dev server), never on the live site. */}
                 {import.meta.env.DEV && (<>

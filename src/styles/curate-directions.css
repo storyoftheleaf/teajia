@@ -62,50 +62,6 @@ html[data-curate-dir] .curate-samples-pill > span:last-child { color: var(--tea-
 
 /* ═══ A. Today, polished ═══════════════════════════════════════════════════ */
 
-/* Source. The note, the pair and the three actions are one block of rows
-   with one gap; no hairline cuts the pair from its actions. */
-html[data-curate-dir='A'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { border-top: 0; padding-block: 0 var(--space-2); }
-html[data-curate-dir='A'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding-block: var(--space-1); margin-bottom: var(--space-2); border-bottom: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='A'] [data-form-layout='flow'] .curate-panel-note-row > .shrink-0 { margin-inline-start: calc(var(--space-3) * -1); }
-/* The last row sits on the same three columns as Taste, Sample and Order:
-   Tea details under Taste, Share beside Save, Save under Order. */
-html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-details {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); align-items: center;
-  padding: var(--space-1) var(--cd-inset) var(--space-1);
-}
-html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-details > :first-child button { padding-inline: 0; justify-content: flex-start; }
-html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-details > .pill-quiet { justify-self: end; }
-html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-details > :last-child { align-items: stretch; }
-html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-details > :last-child > button { width: 100%; min-height: var(--tap-min); }
-/* The price row and the slider breathe the same amount. */
-html[data-curate-dir='A'] [data-form-layout='flow'] .curate-flow-purchase { padding-block: var(--space-2) var(--space-3); }
-
-/* Library card. The pair starts where the name starts; "Add information"
-   ends where the weight ends; the quiet line has its own row. */
-html[data-curate-dir='A'] .library-tea-card[data-testid^='library-entry-'] .library-tea-actions {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-2); align-items: center;
-  padding: var(--space-2) calc(var(--cd-inset) - var(--border-w));
-}
-html[data-curate-dir='A'] .library-tea-card .library-tea-actions > .decision-pair-wrap { display: contents; }
-html[data-curate-dir='A'] .library-tea-card .library-tea-actions .decision-pair { grid-column: 1 / span 2; }
-html[data-curate-dir='A'] .library-tea-card .library-tea-actions .decision-pair-line { grid-column: 1 / -1; grid-row: 2; }
-html[data-curate-dir='A'] .library-tea-card .library-tea-actions > .library-add-information {
-  grid-column: 3; grid-row: 1; margin: 0; padding: 0; min-height: var(--tap-min); justify-content: flex-end; text-align: right; font-size: var(--fs-ui-12);
-}
-/* Waiting. Taste is the pair's twin: same height, same frame. */
-html[data-curate-dir='A'] .library-waiting-row .tea-card-action-row button:not(.decision-pair-word) { min-height: var(--tap-min); border-color: var(--tea-border); border-radius: var(--radius-control); font-weight: 400; color: var(--tea-text-sec); }
-html[data-curate-dir='A'] .library-waiting .library-waiting-row .library-card-title-row > span { padding-inline-start: 0; }
-html[data-curate-dir='A'] .library-waiting .library-tea-card.library-waiting-row { padding-inline: calc(var(--cd-inset) - var(--border-w)); }
-html[data-curate-dir='A'] .library-waiting .library-waiting-row :is(.library-tea-identity, .library-card-title-row) { padding-inline: 0; }
-/* Tea panel. One gap between the pair, the figures and the six buttons. */
-html[data-curate-dir='A'] .tea-panel-one-page .tea-panel-pair-row { padding-block: var(--space-3); }
-html[data-curate-dir='A'] .tea-panel-one-page .tea-panel-figures { margin-top: 0; padding-block: var(--space-3); gap: var(--space-2); }
-html[data-curate-dir='A'] .tea-panel-one-page .tea-panel-actions { padding-block: 0 var(--space-3); }
-html[data-curate-dir='A'] .tea-panel-one-page .tea-panel-actions > button { min-height: var(--tap-min); border-color: var(--tea-border); border-radius: var(--radius-control); font-weight: 400; }
-/* Tasting. The question reads in the tasting's own serif, on its own hairline. */
-html[data-curate-dir='A'] .tasting-end-question > div { border-block: var(--border-w) solid var(--tea-border); padding-block: var(--space-2); }
-html[data-curate-dir='A'] .tasting-end-question > div > span { font-family: var(--font-display); font-size: var(--fs-ui-20); }
-
 /* ═══ B. Flat rows, like the shop ══════════════════════════════════════════ */
 
 /* The shop's spaced capitals, for every word you tap. */
@@ -215,53 +171,6 @@ html[data-curate-dir='B'] .library-tea-card .library-tea-actions .decision-pair 
 html[data-curate-dir='B'] .library-tea-card .library-tea-actions .decision-pair-line { grid-column: 1 / -1; grid-row: 2; padding-inline: var(--cd-gutter); border-top: var(--border-w) solid var(--tea-border); }
 html[data-curate-dir='B'] .library-tea-card .library-tea-actions > .library-add-information { grid-row: 1; grid-column: 3; margin: 0; padding-inline: var(--space-1); min-height: var(--space-12); border-radius: 0; border-inline-start: var(--border-w) solid var(--tea-border); font-size: var(--fs-ui-10); letter-spacing: 0.08em; white-space: nowrap; }
 
-/* Waiting is a to-do board, not a second Library (Adrian, 2026-11-29): a
-   frame around each group as A draws it, every tea its own slim card inside,
-   in B's own type and tints. A card is the name, one line of facts with the
-   code, and the group's one action in a cell at its right edge. Taste, Reject
-   and Want are one fixed column each, so they stay under the same thumb. */
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting { --cd-wait-col: calc(var(--space-12) * 1.25); }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-waiting-jump { margin-bottom: var(--space-2); border-bottom: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-supplier-group { margin: 0 0 var(--space-3); padding: 0 var(--space-2) var(--space-2); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); box-shadow: none; scroll-margin-top: var(--space-2); }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-supplier-header { min-height: 0; padding: var(--space-2) var(--space-1); border: 0; background: transparent; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-supplier-header .library-supplier-name { font-family: var(--font-display); font-size: var(--fs-ui-18); font-weight: 500; line-height: var(--lh-tight); color: var(--tea-text); }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-supplier-content { display: grid; gap: var(--space-1); }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-waiting-more { min-height: var(--tap-min); padding-inline: var(--space-1); font-family: var(--font-sans); font-size: var(--cd-caps-size); font-weight: 500; letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-text-sec); }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 0; min-height: 0; margin: 0; padding: 0; overflow: hidden; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--tea-bg); box-shadow: none; }
-/* The tea: its name, and one line of facts with the code. */
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card > .library-tea-identity { align-self: center; min-width: 0; padding: var(--space-2) var(--space-3); }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card :is(.library-card-title-row, .library-card-subrow) { min-height: 0; margin: 0; padding: 0; border: 0; background: transparent; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card .tea-card-title { min-height: 0; margin: 0; padding: 0; font-size: var(--fs-ui-18); line-height: var(--lh-tight); }
-/* The whole card opens the tea; the action cell sits above it. */
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card { position: relative; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card .tea-card-title > button { min-height: 0; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card .tea-card-title > button::after { content: ''; position: absolute; inset: 0; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card > .tea-card-action-row { position: relative; z-index: 1; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card :is(.tea-card-title + span, .library-card-meta-primary) { text-wrap: balance; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting :is(.library-waiting-more, [data-testid='library-waiting-add-todo']) { justify-content: flex-start; padding-inline: var(--space-1); }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card .library-card-meta-primary { white-space: normal; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-waiting-row .library-card-title-row > span { padding: 0; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-waiting-row .library-waiting-photo { display: none; }
-/* The action: one cell of words at the card's right edge, hairlines between. */
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card > .tea-card-action-row { display: flex; align-items: stretch; justify-content: flex-end; width: auto; margin: 0; padding: 0; border: 0; background: transparent; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card > .tea-card-action-row:empty { display: none; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card > .tea-card-action-row > span { display: flex; flex-wrap: nowrap; align-items: stretch; justify-content: flex-end; gap: 0; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card .decision-pair-wrap,
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card .decision-pair { display: contents; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card .tea-card-action-row :is(button, a) {
-  display: flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; width: auto; min-width: var(--cd-wait-col); max-width: calc(var(--space-12) * 2.5); height: auto; min-height: var(--tap-min); margin: 0; padding: var(--space-1) var(--space-2);
-  border: 0; border-inline-start: var(--border-w) solid var(--tea-border); border-radius: 0; background: var(--cd-ground-1); text-align: center; text-decoration: none; white-space: normal;
-  font-family: var(--font-sans); font-size: var(--cd-caps-size); font-weight: 500; line-height: var(--lh-snug); letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-text-sec);
-}
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card .tea-card-action-row .decision-pair-word { width: var(--cd-wait-col); padding-inline: 0; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-tea-card .tea-card-action-row .decision-pair-word[data-answer='want'] { color: var(--tea-text); }
-/* A sample has three answers: the name runs the card's width, the facts sit beside the three words. */
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-waiting-row:has(button:not(.decision-pair-word) + .decision-pair-wrap) :is(.library-tea-identity, .library-card-title-row, .library-card-title-row > span, .library-card-title-row > span > span) { display: contents; }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-waiting-row:has(button:not(.decision-pair-word) + .decision-pair-wrap) .tea-card-title { grid-column: 1 / -1; padding: var(--space-2) var(--space-3) var(--space-1); }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-waiting-row:has(button:not(.decision-pair-word) + .decision-pair-wrap) .tea-card-title + span { grid-column: 1; align-self: center; padding: 0 var(--space-3) var(--space-1); }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-waiting-row:has(button:not(.decision-pair-word) + .decision-pair-wrap) > .tea-card-action-row { grid-column: 2; border-top: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B']:not([data-curate-wait]) .library-waiting .library-waiting-row:has(button:not(.decision-pair-word) + .decision-pair-wrap) .tea-card-action-row button:not(.decision-pair-word) { width: var(--cd-wait-col); padding-inline: 0; }
-
 /* Three calm drafts of Waiting (?wait=1|2|3; Adrian, 2026-11-29: the board
    was cluttered, big and busy). All three are one ruled list: a tea is its
    name, one dim line, and its action as a plain word at the right. No frame,
@@ -329,19 +238,6 @@ html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-guided
 /* Rows that are not teas: the face at the left, the one action in gold at the right. */
 html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-tea-card:not(.library-guided-card) .tea-card-action-row :is(button:not(.btn-quiet), a) { color: var(--tea-gold-lt); }
 
-/* Draft 2, what is next: every group is one line to tap; the open one reads as the checklist does. */
-html[data-curate-dir='B'][data-curate-wait='2'] .library-waiting .library-supplier-group { border-top: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'][data-curate-wait='2'] .library-waiting .library-supplier-group:first-of-type { border-top: 0; }
-html[data-curate-dir='B'][data-curate-wait='2'] .library-waiting .library-supplier-group .library-supplier-header { padding: 0; }
-html[data-curate-dir='B'][data-curate-wait='2'] .library-waiting .library-waiting-fold { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: var(--tap-min); padding: 0; text-align: left; }
-html[data-curate-dir='B'][data-curate-wait='2'] .library-waiting .library-waiting-fold > svg { flex: none; color: var(--tea-text-dim); }
-html[data-curate-dir='B'][data-curate-wait='2'] .library-waiting .library-supplier-group:not([data-open='true']) .library-supplier-name { font-size: var(--fs-ui-14); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--tea-text); }
-html[data-curate-dir='B'][data-curate-wait='2'] .library-waiting .library-supplier-group[data-open='true'] { padding-bottom: var(--space-3); }
-
-/* Draft 3, by where you are: two words, the lit one in gold. */
-html[data-curate-dir='B'][data-curate-wait='3'] .library-waiting .library-waiting-places > button { min-height: var(--tap-min); padding-inline: 0 var(--space-3); font-family: var(--font-sans); }
-html[data-curate-dir='B'][data-curate-wait='3'] .library-waiting .library-waiting-places > button[aria-pressed='true'] { color: var(--tea-gold-lt); }
-
 /* Tea panel: the pair, the figures and the six actions as hairline rows. */
 html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-pair-row { margin-inline: calc(var(--space-4) * -1); padding: 0; border-block: var(--border-w) solid var(--tea-border); }
 html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-pair-row .decision-pair-line { padding-inline: var(--space-4); border-top: var(--border-w) solid var(--tea-border); }
@@ -367,118 +263,6 @@ html[data-curate-dir='B'] .tasting-end-question .decision-pair { display: conten
 html[data-curate-dir='B'] .tasting-end-question button:not(.decision-pair-word) { min-height: var(--space-12); border-radius: 0; border-inline-start: var(--border-w) solid var(--tea-border); }
 
 /* ═══ C. Every answer under the thumb ══════════════════════════════════════ */
-
-/* Source: the form fills the screen so the bar rests at the bottom of it.
-   (The preview has no bottom bar of its own; in Curate the bar sits on top of it.) */
-html[data-curate-dir='C'] div:has(> div > [data-curate-source]) { padding-bottom: 0; }
-html[data-curate-dir='C'] div:has(> [data-curate-source]) { display: flex; flex-direction: column; min-block-size: 100%; }
-html[data-curate-dir='C'] [data-curate-source][data-form-layout='flow'] { flex: 1; display: flex; flex-direction: column; padding-bottom: 0; }
-html[data-curate-dir='C'] [data-form-layout='flow'] > .library-supplier-group { flex: 1; display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-html[data-curate-dir='C'] [data-form-layout='flow'] [data-testid='curate-primary-workflow'] { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-/* The bar: three columns, two rows. Taste, Sample, Order; Reject, Want, Save. */
-html[data-curate-dir='C'] .curate-dock,
-html[data-curate-dir='C'] .tea-panel-dock,
-html[data-curate-dir='C'] .tasting-end-question {
-  background: var(--tea-surface); border-top: var(--border-w) solid var(--tea-keyline);
-  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-}
-html[data-curate-dir='C'] .curate-dock {
-  position: sticky; bottom: 0; z-index: 3; margin: auto calc(var(--cd-gutter) * -1) 0;
-  padding: var(--space-3) var(--cd-gutter) calc(var(--space-3) + env(safe-area-inset-bottom, 0));
-  display: grid; gap: var(--space-2);
-}
-html[data-curate-dir='C'] .curate-dock-row > [data-testid='capture-action-footer'] { gap: var(--space-2); }
-html[data-curate-dir='C'] .curate-dock-answer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); align-items: start; }
-html[data-curate-dir='C'] .curate-dock-answer > .decision-pair-wrap { grid-column: 1 / span 2; }
-html[data-curate-dir='C'] .curate-dock-answer > :last-child { align-items: stretch; }
-html[data-curate-dir='C'] .curate-dock-answer > :last-child > button { box-sizing: border-box; width: 100%; min-height: var(--space-12); margin: 0; }
-html[data-curate-dir='C'] .curate-dock .decision-pair { min-height: var(--space-12); background: var(--tea-bg); }
-html[data-curate-dir='C'] .curate-dock .decision-pair-word { min-height: var(--space-12); font-size: var(--fs-ui-14); }
-html[data-curate-dir='C'] .curate-dock [data-testid='capture-action-footer'] > button { min-height: var(--space-12); }
-html[data-curate-dir='C'] .curate-dock [data-testid='capture-action-footer'] .curate-compact-chrome {
-  display: flex; align-items: center; justify-content: center; width: 100%;
-  height: var(--space-12); min-height: var(--space-12); max-height: var(--space-12); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--tea-bg); font-size: var(--fs-ui-14);
-}
-html[data-curate-dir='C'] .curate-dock [data-testid='capture-action-footer'] > button[aria-expanded='true'] .curate-compact-chrome { border-color: var(--tea-gold); color: var(--tea-text); }
-html[data-curate-dir='C'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding-block: var(--space-1); }
-html[data-curate-dir='C'] [data-form-layout='flow'] .curate-panel-note-row > .shrink-0 { margin-inline-start: calc(var(--space-3) * -1); }
-html[data-curate-dir='C'] [data-form-layout='flow'] .curate-flow-details { padding-inline: var(--cd-inset) 0; align-items: center; }
-html[data-curate-dir='C'] [data-form-layout='flow'] .curate-flow-where { padding-inline-start: var(--space-2); }
-html[data-curate-dir='C'] [data-form-layout='flow'] .curate-flow-details > :first-child button { padding-inline: 0; }
-
-@media (min-width: 1024px) {
-  html[data-curate-dir='C'] .curate-dock { margin-inline: 0; border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-2xl); bottom: var(--space-4); }
-}
-
-/* Library: every tap of a tea in one column at the right, 132 wide:
-   Talk, Photo, Taste; then Reject and Want; then Add information. */
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] {
-  display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, var(--tap-min)); grid-auto-rows: min-content;
-  column-gap: 0; row-gap: var(--space-1); align-items: center; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
-}
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] :is(.library-tea-identity, .library-card-title-row, .library-workbar, .library-quick-actions, .library-tea-actions, .library-tea-actions > .decision-pair-wrap) { display: contents; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-name { grid-column: 1; grid-row: 1; align-self: start; padding-inline-end: var(--space-2); }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-name > button { white-space: normal; overflow: visible; text-overflow: clip; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-code { position: absolute; width: var(--border-w); height: var(--border-w); overflow: hidden; clip-path: inset(50%); }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-more-action { grid-column: 2; grid-row: 1; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions > button:first-of-type { grid-column: 3; grid-row: 1; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions > .library-tea-primary { grid-column: 4; grid-row: 1; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] :is(.library-more-action, .library-quick-actions > button) { width: var(--tap-min); min-width: var(--tap-min); height: var(--tap-min); margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; align-self: start; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow { grid-column: 1; grid-row: 2; height: auto; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 0 var(--space-3); margin: 0; padding: 0 var(--space-2) 0 0; border: 0; background: transparent; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow > .library-given-name { flex: 1 0 100%; border: 0; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow :is(.library-given-name > button, .library-card-year > button, .library-card-type) { height: var(--cd-line); min-height: var(--cd-line); align-items: center; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow .library-card-type { min-width: 0; position: relative; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow .library-card-type::after { content: ''; position: absolute; inset: -8px -8px; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow > :not(.library-given-name) { flex: none; border: 0; padding: 0; text-align: left; justify-content: flex-start; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair { grid-column: 2 / span 3; grid-row: 2; width: 100%; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word { padding-inline: 0; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-prices { grid-column: 1; grid-row: 3; padding-inline-end: var(--space-2); }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric { padding: 0; min-height: var(--tap-min); text-align: left; align-items: flex-start; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric > span:first-child { text-align: left; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button { justify-content: flex-start; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information { grid-column: 2 / span 3; grid-row: 3; width: 100%; margin: 0; padding: 0; min-height: var(--tap-min); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); font-size: var(--fs-ui-12); white-space: nowrap; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-line { grid-column: 1 / -1; grid-row: 4; }
-html[data-curate-dir='C'] .library-workspace .library-tea-card[data-testid^='library-entry-'] > :is(.library-sample-batch, p) { grid-column: 1 / -1; }
-
-/* Waiting: the same right-hand column. Taste above the pair. */
-html[data-curate-dir='C'] .library-waiting .library-tea-card.library-waiting-row { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--tap-min) * 3); gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); }
-html[data-curate-dir='C'] .library-waiting .library-waiting-row > .library-tea-identity { padding: 0; min-width: 0; }
-html[data-curate-dir='C'] .library-waiting .library-waiting-row .library-card-title-row { padding: 0; }
-html[data-curate-dir='C'] .library-waiting .library-waiting-row .library-card-title-row > span { padding: 0; align-items: flex-start; }
-html[data-curate-dir='C'] .library-waiting .library-waiting-row > .tea-card-action-row { margin: 0; padding: 0; width: 100%; display: block; }
-html[data-curate-dir='C'] .library-waiting .library-waiting-row > .tea-card-action-row > span { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: var(--space-1); }
-html[data-curate-dir='C'] .library-waiting .library-waiting-row .tea-card-action-row :is(button:not(.decision-pair-word), a) { width: 100%; min-height: var(--tap-min); margin: 0; justify-content: center; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); font-weight: 400; color: var(--tea-text-sec); }
-html[data-curate-dir='C'] .library-waiting .library-waiting-row .tea-card-action-row a { text-decoration: none; }
-html[data-curate-dir='C'] .library-waiting .library-waiting-row .decision-pair-wrap { display: flex; }
-html[data-curate-dir='C'] .library-waiting .library-waiting-row .decision-pair { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-html[data-curate-dir='C'] .library-waiting .library-waiting-row .decision-pair-word { padding-inline: 0; }
-
-/* Tea panel: the pair rests at the bottom of the sheet while the page scrolls;
-   the six actions are one keypad. */
-html[data-curate-dir='C'] .tea-panel-dock {
-  position: sticky; bottom: 0; z-index: 3; margin-inline: calc(var(--space-2) * -1);
-  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0));
-}
-html[data-curate-dir='C'] .tea-panel-dock .decision-pair { min-height: var(--space-12); background: var(--tea-bg); }
-html[data-curate-dir='C'] .tea-panel-dock .decision-pair-word { min-height: var(--space-12); font-size: var(--fs-ui-14); }
-html[data-curate-dir='C'] .tea-panel-one-page [data-testid='tea-record-scroll'] { padding-bottom: var(--space-6); }
-html[data-curate-dir='C'] div:has(> .tea-panel-one-page) { padding-bottom: 0; scroll-padding-bottom: 0; }
-html[data-curate-dir='C'] .tea-panel-one-page .tea-panel-figures { margin-top: 0; }
-html[data-curate-dir='C'] .tea-panel-one-page .tea-panel-actions > button { min-height: var(--space-12); border-color: var(--tea-border); border-radius: var(--radius-control); font-weight: 400; }
-
-/* Tasting: the question rests on top of the tasting's own bar, as the shop's
-   order bar rests on its bar. */
-html[data-curate-dir='C'] .tasting-end-question {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
-  max-width: none; padding: var(--space-2) var(--space-4) calc(var(--cd-capsule) + var(--space-2) + var(--space-3) + env(safe-area-inset-bottom, 0) + var(--space-2));
-}
-html[data-curate-dir='C'] .tasting-end-question > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1) var(--space-2); padding: 0; }
-html[data-curate-dir='C'] .tasting-end-question > div > span { grid-column: 1 / -1; font-family: var(--font-display); font-size: var(--fs-ui-20); }
-html[data-curate-dir='C'] .tasting-end-question > div > div { display: contents; }
-html[data-curate-dir='C'] .tasting-end-question .decision-pair-wrap { grid-column: 2 / span 2; grid-row: 2; display: flex; }
-html[data-curate-dir='C'] .tasting-end-question .decision-pair { display: grid; grid-template-columns: 1fr 1fr; width: 100%; min-height: var(--space-12); background: var(--tea-bg); }
-html[data-curate-dir='C'] .tasting-end-question .decision-pair-word { min-height: var(--space-12); font-size: var(--fs-ui-14); }
-html[data-curate-dir='C'] .tasting-end-question button:not(.decision-pair-word) { grid-column: 1; grid-row: 2; width: 100%; min-height: var(--space-12); justify-content: center; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--tea-bg); font-weight: 400; font-size: var(--fs-ui-14); }
 
 /* Short code stacked at the card's right edge, mic just inside it (Adrian, 2026-11-29). */
 .library-tea-card .library-card-code-stacked { display: inline-flex; flex-direction: column; align-items: flex-end; align-self: center; line-height: var(--lh-tight); margin-inline: 0 calc(var(--space-1) * -1.5); }
@@ -521,7 +305,7 @@ html[data-curate-dir='B'] .tasting-end-question > div > div { background: var(--
 html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-title { font-family: var(--font-display); font-size: var(--fs-ui-30); line-height: var(--lh-tight); }
 html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-meta { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
 /* "Next: Want it?" says what the pair right under it already asks, so it is not drawn. */
-html[data-curate-dir]:not([data-curate-dir='C']) .tea-panel-one-page .tea-path-lead[data-next='decide'] { display: none; }
+html[data-curate-dir='B'][data-curate-wait] .tea-panel-one-page .tea-path-lead[data-next='decide'] { display: none; }
 html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-plain { padding-bottom: var(--space-3); }
 /* Any other next step: a small gold word, then the step in the display serif. */
 html[data-curate-dir='B'] .tea-panel-one-page .tea-path-lead { margin: 0 calc(var(--space-4) * -1); padding-inline: var(--space-4); border-top: var(--border-w) solid var(--tea-border); background: var(--cd-ground-2); }
@@ -620,7 +404,7 @@ html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card
 html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); min-height: var(--tap-min); margin: 0; padding: 0 var(--cc-pad); border-top: 0; background: var(--cc-foot); }
 html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .decision-pair-wrap { display: contents; }
 html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair { display: inline-flex; width: auto; min-height: 0; height: var(--cc-chrome); gap: 0; overflow: visible; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); box-shadow: none; background: var(--cd-ground-2); }
-html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word { position: relative; height: 100%; min-height: 0; min-width: calc(var(--space-12) + var(--space-2)); padding-inline: var(--space-3); border: 0; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word { position: relative; block-size: 100%; min-height: 0; min-width: calc(var(--space-12) + var(--space-2)); padding-inline: var(--space-3); border: 0; }
 html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
 html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-border); }
 html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word[data-answer='want'] { color: var(--tea-text); }
@@ -643,75 +427,30 @@ html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card
 /* ─── 1. Today's tinted card, sleeker ─────────────────────────────────────
    The band under the name wears the tea type, as today's card does; the
    figures sit beside the tools; the answers rest on the card's foot. */
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow {
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow {
   background: linear-gradient(180deg, var(--cc-tint-hi), var(--cc-tint) 30%, var(--cc-tint-lo));
   border-top: var(--border-w) solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 42%, var(--tea-bg));
   border-bottom: var(--border-w) solid var(--tea-border);
 }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-given-name > button { color: var(--tea-text); }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric { align-items: center; text-align: center; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-given-name > button { color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric { align-items: center; text-align: center; }
 
 /* ─── 2. A ledger ─────────────────────────────────────────────────────────
    Four even lines. The type is a thin stripe down the card's edge and the
    colour of its own word; the figures line is the one ruled band, each number
    with its label beside it; tools and answers share the last line. */
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] { border-color: var(--tea-border); border-inline-start: 3px solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 72%, var(--tea-bg)); }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-code-stacked { flex-direction: row; gap: var(--space-1); margin-inline-end: var(--space-1); }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow { padding-bottom: var(--space-1); }
-html[data-curate-dir='B']:is([data-curate-card='2'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-workbar { display: contents; }
-html[data-curate-dir='B']:is([data-curate-card='2'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] { display: flex; flex-direction: column; }
-html[data-curate-dir='B']:is([data-curate-card='2'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-prices { order: 1; display: flex; justify-content: space-between; gap: var(--space-2); padding: 0 var(--cc-pad); background: color-mix(in srgb, var(--cc-tint) 38%, var(--cd-ground-2)); }
-html[data-curate-dir='B']:is([data-curate-card='2'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: var(--space-1); min-height: 0; height: var(--space-8); width: auto; flex: none; }
-html[data-curate-dir='B']:is([data-curate-card='2'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric > span:first-child { font-size: var(--fs-ui-10); font-weight: 400; letter-spacing: 0; text-transform: lowercase; line-height: var(--space-8); min-height: 0; }
-html[data-curate-dir='B']:is([data-curate-card='2'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric :is(strong, .library-inline-value) { font-size: var(--fs-ui-17); line-height: var(--space-8); width: auto; display: block; }
-html[data-curate-dir='B']:is([data-curate-card='2'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button { position: relative; width: auto; height: var(--space-8); min-height: 0; min-width: 0; }
-html[data-curate-dir='B']:is([data-curate-card='2'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) calc(var(--space-2) * -1); }
-/* The last line: tools at the left, the three answers as plain words at the right. */
-html[data-curate-dir='B']:is([data-curate-card='2'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions { order: 2; position: relative; z-index: 1; align-self: flex-start; margin-bottom: calc(var(--tap-min) * -1); padding-inline-start: var(--space-1); }
-html[data-curate-dir='B']:is([data-curate-card='2'], [data-curate-card='4']) .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions > button { width: var(--space-8); }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions { order: 3; flex-wrap: wrap; justify-content: flex-end; gap: 0; padding-inline: calc(var(--space-8) * 3 + var(--space-2)) var(--space-1); background: transparent; }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair { height: var(--tap-min); border: 0; background: transparent; }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word { min-width: var(--tap-min); padding-inline: var(--space-2); }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word::after { inset: 0; }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word + .decision-pair-word { border-inline-start: 0; }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word[aria-pressed='true'] { background: transparent; }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information { margin: 0; padding-inline: var(--space-2); }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-line { padding-inline: 0 var(--space-2); text-align: right; justify-content: flex-end; }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information { position: relative; margin-inline-start: var(--space-2); padding-inline-start: var(--space-3); }
-html[data-curate-dir='B'][data-curate-card='2'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information::before { content: ''; position: absolute; inset: var(--space-4) auto var(--space-4) 0; width: var(--border-w); background: var(--tea-border); }
-html[data-curate-dir='B'][data-curate-card='2'] .library-waiting .library-guided-card .tea-card-guide { background: transparent; border-bottom: var(--border-w) solid var(--tea-border); }
 
-/* ─── 3. Two columns ──────────────────────────────────────────────────────
-   The tea at the left: name, kept name and year, tools, answers. At the right
-   the type's own ground, headed by the type's word, its three figures one
-   under another. */
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] {
-  --cc-fig: calc(var(--space-12) * 2 + var(--space-6));
-  --cc-line: calc(var(--space-6) + var(--space-1));
-  display: grid; grid-template-columns: auto minmax(0, 1fr) var(--cc-fig); grid-auto-rows: min-content; align-items: center;
-}
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] :is(.library-tea-identity, .library-card-title-row, .library-card-subrow, .library-workbar, .library-tea-actions, .library-tea-actions > .decision-pair-wrap) { display: contents; }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] > .tea-card-guide { grid-column: 1 / -1; grid-row: 1; }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-name { grid-column: 1 / span 2; grid-row: 2; padding-inline: var(--cc-pad) var(--space-2); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-given-name { grid-column: 1 / span 2; grid-row: 3; min-width: 0; padding-inline: var(--cc-pad) calc(var(--space-12) + var(--space-8)); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-year { grid-column: 2; grid-row: 3; justify-self: end; position: relative; z-index: 1; padding-inline-end: var(--cc-pad); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions { grid-column: 1 / span 2; grid-row: 4; padding-inline-start: var(--space-1); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-code { grid-column: 2; grid-row: 4; justify-self: end; flex-direction: row; gap: var(--space-1); margin: 0; padding-inline-end: var(--cc-pad); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair { grid-column: 1; grid-row: 5; margin: 0 0 var(--space-2) var(--cc-pad); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-word { min-width: calc(var(--space-12) + var(--space-1)); padding-inline: var(--space-2); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information { grid-column: 2; grid-row: 5; justify-self: end; position: relative; min-height: var(--cc-chrome); margin: 0 var(--cc-pad) var(--space-2) 0; }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions > .library-add-information::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-tea-actions .decision-pair-line { grid-column: 1 / -1; grid-row: 6; padding: 0 var(--cc-pad) var(--space-1); background: var(--cc-foot); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] > :is(.library-sample-batch, p:not(.tea-card-guide)) { grid-column: 1 / -1; }
-/* The right column: the type's word on top, then per gram, quote and weight. */
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow button.library-card-type { grid-column: 3; grid-row: 2; align-self: stretch; justify-content: flex-start; height: auto; padding-inline: var(--space-3) var(--space-2); background: var(--cc-tint-hi); border-inline-start: var(--border-w) solid var(--cc-edge); color: var(--tea-text); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow > span:not([class*='library-']) { grid-column: 3; grid-row: 2; justify-self: end; align-self: center; line-height: 1; position: relative; z-index: 1; padding-inline-end: var(--cc-pad); pointer-events: none; }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-prices { grid-column: 3; grid-row: 3 / span 3; align-self: stretch; display: flex; flex-direction: column; justify-content: space-evenly; padding: 0 var(--cc-pad) var(--space-1) var(--space-3); background: linear-gradient(180deg, var(--cc-tint-hi), var(--cc-tint) 30%, var(--cc-tint-lo)); border-inline-start: var(--border-w) solid var(--cc-edge); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric { flex-direction: row; align-items: baseline; justify-content: space-between; gap: var(--space-1); min-height: 0; height: var(--cc-line); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric > span:first-child { order: 0; font-size: var(--fs-ui-10); font-weight: 400; letter-spacing: 0; text-transform: lowercase; white-space: nowrap; min-height: 0; line-height: var(--cc-line); }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric :is(strong, .library-inline-value) { order: 1; flex: none; width: auto; display: block; font-size: var(--fs-ui-17); line-height: var(--cc-line); white-space: nowrap; }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button { position: relative; width: auto; min-width: 0; height: var(--cc-line); min-height: 0; white-space: nowrap; }
-html[data-curate-dir='B'][data-curate-card='3'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) calc(var(--space-3) * -1) calc(var(--space-2) * -1) calc(var(--space-12) * -1.5); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-workbar { display: contents; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] { display: flex; flex-direction: column; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-prices { order: 1; display: flex; justify-content: space-between; gap: var(--space-2); padding: 0 var(--cc-pad); background: color-mix(in srgb, var(--cc-tint) 38%, var(--cd-ground-2)); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: var(--space-1); min-height: 0; height: var(--space-8); width: auto; flex: none; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric > span:first-child { font-size: var(--fs-ui-10); font-weight: 400; letter-spacing: 0; text-transform: lowercase; line-height: var(--space-8); min-height: 0; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric :is(strong, .library-inline-value) { font-size: var(--fs-ui-17); line-height: var(--space-8); width: auto; display: block; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button { position: relative; width: auto; height: var(--space-8); min-height: 0; min-width: 0; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) calc(var(--space-2) * -1); }
+/* The last line: tools at the left, the three answers as plain words at the right. */
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions { order: 2; position: relative; z-index: 1; align-self: flex-start; margin-bottom: calc(var(--tap-min) * -1); padding-inline-start: var(--space-1); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-quick-actions > button { width: var(--space-8); }
 
 /* ─── Source, shared by the three ─────────────────────────────────────────
    The same voices as the card: the name and every figure in the display
@@ -754,7 +493,7 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-pa
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { border-bottom: 0; }
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons .decision-pair-wrap { background: transparent; }
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair { height: var(--cc-chrome); min-height: 0; margin-block: calc((var(--tap-min) - var(--cc-chrome)) / 2); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
-html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word { position: relative; height: 100%; min-height: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word { position: relative; block-size: 100%; min-height: 0; }
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word[data-answer='want'] { color: var(--tea-text); }
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair > .decision-pair-word[aria-pressed='true'] { color: var(--tea-gold-lt); box-shadow: none; }
@@ -765,100 +504,28 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-test
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome { height: var(--cc-chrome); min-height: var(--cc-chrome); max-height: var(--cc-chrome); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: transparent; color: var(--tea-text-sec); }
 /* What Sample and Order open: the same slim outlines. */
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .curate-flow-buy-body { padding-inline: var(--space-3); }
-html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary { min-height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tea-text-sec); }
-html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary::before,
-html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary::after { content: none; }
-html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary > span { display: flex; align-items: center; justify-content: center; width: 100%; height: var(--cc-chrome); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
-html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary[aria-pressed='true'] > span { background: var(--tea-accent-sub); color: var(--tea-gold-lt); }
 /* Save: the one gold button, slim. */
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details { padding-block: var(--space-1); }
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child { align-items: flex-end; }
-html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child > button { position: relative; width: auto; min-width: calc(var(--space-12) * 2); min-height: 0; height: calc(var(--space-8) + 2px); padding-inline: var(--space-6); font-size: var(--fs-ui-13); font-weight: 600; border-radius: var(--radius-control); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child > button { position: relative; width: auto; min-width: calc(var(--space-12) * 2); min-height: 0; height: var(--control-h-slim); padding-inline: var(--space-6); font-size: var(--fs-ui-13); font-weight: 600; border-radius: var(--radius-control); }
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child > button::after { content: ''; position: absolute; inset: calc(var(--space-1) * -1.25) 0; }
 
 /* ─── Source 1. Today's panel, sleeker ────────────────────────────────────
    One framed panel, as today's Source is: where it is from on the panel's
    darkest ground, the name, the band wearing the tea type, the price fields
    set in, the note, then the answers on the panel's foot. */
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] .library-supplier-group { margin-inline: 0; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] .curate-flow-where { padding-inline: var(--space-3) 0; background: var(--tea-bg); border-radius: var(--radius-control) var(--radius-control) 0 0; }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] .curate-flow-name { padding-inline: var(--space-3) var(--space-1); background: transparent; border-bottom: 0; }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] .curate-flow-card .curate-flow-band { background: linear-gradient(180deg, var(--cc-tint-hi), var(--cc-tint) 30%, var(--cc-tint-lo)); border-top: var(--border-w) solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 42%, var(--tea-bg)); }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] .curate-flow-band > *,
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * { padding-inline: var(--space-3) var(--space-2); }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] .curate-flow-purchase { background: var(--tea-bg); }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] .capture-mobile-weight-tools { padding-inline: var(--space-3); background: var(--cd-ground-2); border-top: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding-inline: 0 var(--space-1); }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { padding-inline: var(--space-3); background: var(--tea-bg); }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons + .curate-flow-buttons { margin-top: calc(var(--space-2) * -1); border-bottom: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B']:is([data-curate-card='1'], [data-curate-card='4']) [data-form-layout='flow'] .curate-flow-details { padding-inline: var(--space-3); }
-
-/* ─── Source 2. A ledger ──────────────────────────────────────────────────
-   Flat lines edge to edge, the type as a thin stripe down the form's edge.
-   The answers are one line of plain words: Reject and Want, then Taste,
-   Sample and Order. */
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-card { border-inline-start: 3px solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 72%, var(--tea-bg)); }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-name { background: transparent; }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band { background: color-mix(in srgb, var(--cc-tint) 38%, var(--cd-ground-2)); }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-purchase { background: transparent; }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-arrangement='panel'] { display: flex; flex-wrap: wrap; align-items: center; border-bottom: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-arrangement='panel'] > * { flex: 1 0 100%; min-width: 0; }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { flex: 0 1 auto; padding-inline: var(--space-2) 0; }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons + .curate-flow-buttons { flex: 1 1 auto; padding-inline: 0 var(--space-2); }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons:has(.decision-pair-line) { flex-basis: 100%; }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-wrap { align-items: flex-start; }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair { height: var(--tap-min); margin-block: 0; border: 0; grid-template-columns: auto auto; width: auto; }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word { min-width: var(--tap-min); padding-inline: var(--space-2); font-size: var(--fs-ui-13); }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair > .decision-pair-word + .decision-pair-word { border-inline-start: 0; }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair > .decision-pair-word[aria-pressed='true'] { background: transparent; }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-testid='capture-action-footer'] { display: flex; justify-content: flex-end; gap: 0; }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-testid='capture-action-footer']::before { content: ''; align-self: center; width: var(--border-w); height: var(--space-3); margin-inline: auto var(--space-1); background: var(--tea-border); }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button { width: auto; flex: none; }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome { width: auto; padding-inline: var(--space-2); border: 0; font-size: var(--fs-ui-13); }
-html[data-curate-dir='B'][data-curate-card='2'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button[aria-expanded='true'] .curate-compact-chrome { background: transparent; }
-
-/* ─── Source 3. Two columns ───────────────────────────────────────────────
-   As the card: the tea at the left (name, origin and year, the note), and at
-   the right, on the type's own ground, the type's word, then price, grams and
-   form one under another. The slider and the answers run the full width. */
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .library-supplier-group { margin-inline: 0; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-where { padding-inline: var(--space-3) 0; background: var(--tea-bg); border-radius: var(--radius-control) var(--radius-control) 0 0; }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-testid='curate-primary-workflow'] { --cs-fig: calc(var(--space-12) * 3 - var(--space-2)); display: grid; grid-template-columns: minmax(0, 1fr) var(--cs-fig); grid-auto-rows: min-content; align-items: stretch; }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-testid='curate-primary-workflow'] > *,
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-card:not(.curate-flow-record) > *,
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-purchase > div > *,
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-purchase .capture-quote > * { grid-column: 1 / -1; }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .library-tea-card.curate-flow-card:not(.curate-flow-record),
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band,
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-card .curate-flow-purchase,
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-purchase > div,
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-purchase .capture-quote,
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) { display: contents; }
-/* The left column. */
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-card > .curate-flow-name { grid-column: 1; grid-row: 1; padding-inline: var(--space-3) var(--space-1); background: transparent; border-bottom: 0; }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > :first-child { grid-column: 1; grid-row: 2; padding-inline: var(--space-3) calc(var(--space-12) + var(--space-8)); border-top: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > :last-child { grid-column: 1; grid-row: 2; justify-self: end; position: relative; z-index: 1; width: calc(var(--space-12) + var(--space-6)); padding-inline: 0 var(--space-3); }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > :last-child input { text-align: right; }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { grid-column: 1; grid-row: 3 / span 2; align-items: flex-start; padding: var(--space-1) 0; border-top: var(--border-w) solid var(--tea-border); border-bottom: 0; }
-/* The right column, on the type's ground. */
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > button.curate-flow-cell,
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * { grid-column: 2; padding-inline: var(--space-3) var(--space-2); background: var(--cc-tint); border-inline-start: var(--border-w) solid var(--cc-edge); }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > button.curate-flow-cell { grid-row: 1; background: var(--cc-tint-hi); }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-band > button.curate-flow-cell .curate-flow-value:not(.text-tea-text-dim) { font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tea-text); }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > :nth-child(1) { grid-row: 2; }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > :nth-child(2) { grid-row: 3; }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > :nth-child(3) { grid-row: 4; background: var(--cc-tint-lo); }
-/* Full width: the slider, then the answers on one line. */
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .capture-mobile-weight-tools { padding-inline: var(--space-3); border-top: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { padding-inline: var(--space-3); background: var(--tea-bg); }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-wrap { align-items: flex-start; }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair { display: inline-grid; width: auto; grid-template-columns: auto auto; }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word { min-width: calc(var(--space-12) + var(--space-1)); padding-inline: var(--space-2); }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons + .curate-flow-buttons { justify-self: end; margin-top: calc(var(--tap-min) * -1); background: transparent; }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-testid='capture-action-footer'] { display: flex; gap: var(--space-1); }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button { width: auto; flex: none; }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome { width: auto; min-width: calc(var(--space-12) + var(--space-2)); padding-inline: var(--space-2); }
-html[data-curate-dir='B'][data-curate-card='3'] [data-form-layout='flow'] .curate-flow-details { padding-inline: var(--space-3); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .library-supplier-group { margin-inline: 0; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-where { padding-inline: var(--space-3) 0; background: var(--tea-bg); border-radius: var(--radius-control) var(--radius-control) 0 0; }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-name { padding-inline: var(--space-3) var(--space-1); background: transparent; border-bottom: 0; }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band { background: linear-gradient(180deg, var(--cc-tint-hi), var(--cc-tint) 30%, var(--cc-tint-lo)); border-top: var(--border-w) solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 42%, var(--tea-bg)); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-band > *,
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * { padding-inline: var(--space-3) var(--space-2); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-purchase { background: var(--tea-bg); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .capture-mobile-weight-tools { padding-inline: var(--space-3); background: var(--cd-ground-2); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding-inline: 0 var(--space-1); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { padding-inline: var(--space-3); background: var(--tea-bg); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons + .curate-flow-buttons { margin-top: calc(var(--space-2) * -1); border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-details { padding-inline: var(--space-3); }
 
 /* ─── 4. One and two together (Adrian, 2026-11-29; what B now shows) ──────
    Card 1 with card 2's figures: the tinted band under the name, then one line
@@ -878,7 +545,7 @@ html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-
 /* A little more room, spread over the lines (no more than a fifth taller in all):
    the name, the band, the figures, the foot, and the gap between cards. */
 html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] { --cc-row: calc(var(--space-8) + var(--space-2) + 2px); --cc-fig-line: calc(var(--space-8) + var(--space-2)); --cc-foot-line: calc(var(--tap-min) + var(--space-2)); }
-html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow { min-height: calc(var(--space-8) + 2px); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-card-subrow { min-height: var(--control-h-slim); }
 html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric,
 html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric .library-inline-value > button { height: var(--cc-fig-line); }
 html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card[data-testid^='library-entry-'] .library-ribbon-metric > span:first-child,

@@ -246,6 +246,8 @@
   --control-h-sm: 28px;
   --control-h: 32px;
   --control-h-lg: 36px;
+  /* Curate's slim gold Save, and a Curate card's one-line row. */
+  --control-h-slim: 34px;
   --radius-control: 4px;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -828,6 +830,14 @@ body {
   color: var(--tea-gold);
   font-weight: 600;
 }
+
+/* Curate's Sample and Order choices (curate-directions.css): the secondary
+   button drawn as a slim hairline outline inside its full tap height. */
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary { min-height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary::before,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary::after { content: none; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary > span { display: flex; align-items: center; justify-content: center; width: 100%; height: var(--cc-chrome); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary[aria-pressed='true'] > span { background: var(--tea-accent-sub); color: var(--tea-gold-lt); }
 
 /* chip: a small outlined toggle. On by the same signals as a tab. */
 .btn-chip {
