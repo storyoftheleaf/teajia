@@ -63,6 +63,8 @@ interface PricingRowProps {
   onPriceChange: (amount: number | undefined) => void;
   onCurrencyChange: (currency: Currency) => void;
   unit: PricingRowUnit;
+  /** Optional: one list of weights for the slider, its marks tappable, and no ruler (the redesign's question 6). */
+  weights?: readonly number[];
 }
 
 export const PricingRow: React.FC<PricingRowProps> = ({
@@ -72,12 +74,13 @@ export const PricingRow: React.FC<PricingRowProps> = ({
   onPriceChange,
   onCurrencyChange,
   unit,
+  weights,
 }) => {
   const [formSheetOpen, setFormSheetOpen] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
   const [otherWeight, setOtherWeight] = useState('');
   const [weightPresetsOpen, setWeightPresetsOpen] = useState(false);
-  const gramPresets = unit.mode === 'grams' ? (GRAM_PRESETS[unit.form || 'Loose'] ?? []) : [];
+  const gramPresets = unit.mode === 'grams' ? (weights ? [...weights] : GRAM_PRESETS[unit.form || 'Loose'] ?? []) : [];
   // Shared outlined fields match the photo and tasting controls.
   const fieldShellClass = 'capture-quote-field';
 
@@ -198,14 +201,14 @@ export const PricingRow: React.FC<PricingRowProps> = ({
       {unit.mode === 'grams' && gramPresets.length > 0 && (
         <>
           <div className={showQuoteLabels ? 'capture-mobile-weight-tools min-w-0 items-center gap-2' : undefined}>
-            <GramSlider presets={gramPresets} value={unit.pricePerUnitGrams} onChange={unit.onGramsChange} className="min-w-0 flex-1" />
-            {showQuoteLabels && <Button type="button" variant="icon" size="sm" className="tap-target shrink-0"
+            <GramSlider presets={gramPresets} value={unit.pricePerUnitGrams} onChange={unit.onGramsChange} className="min-w-0 flex-1" tapMarks={!!weights} />
+            {showQuoteLabels && !weights && <Button type="button" variant="icon" size="sm" className="tap-target shrink-0"
               aria-label="Choose preset weight" title="Quoted weight"
               onClick={() => { setOtherWeight(unit.pricePerUnitGrams == null ? '' : String(unit.pricePerUnitGrams)); setWeightPresetsOpen(true); }}>
               <Ruler size={14} aria-hidden />
             </Button>}
           </div>
-          {showQuoteLabels && <Modal isOpen={weightPresetsOpen} onClose={() => setWeightPresetsOpen(false)} title="Quoted weight">
+          {showQuoteLabels && !weights && <Modal isOpen={weightPresetsOpen} onClose={() => setWeightPresetsOpen(false)} title="Quoted weight">
             <div className="grid grid-cols-2 gap-2 px-4 pb-4 sm:grid-cols-3">
               {gramPresets.map(grams => <Button key={grams} type="button" size="sm"
                 variant={grams === unit.pricePerUnitGrams ? 'secondary' : 'ghost'} aria-pressed={grams === unit.pricePerUnitGrams}

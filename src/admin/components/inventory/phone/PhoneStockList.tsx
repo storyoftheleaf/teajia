@@ -6,7 +6,7 @@ import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Product } from '../../../types';
 import type { IncomingInventorySummary } from '../domain';
 import { fmtNum } from '../../../../utils/formatNumber';
-import { PhoneTeaSheet } from './PhoneTeaSheet';
+import { PhoneTeaSheet, type PhoneTeaSheetProps } from './PhoneTeaSheet';
 import { getThemeTextColor } from '../../../themeUtils';
 import {
   PHONE_GROUP_LABELS, groupStock, isLow, isTeaware, onHand, sellingPricePerGram,
@@ -115,6 +115,12 @@ export interface PhoneStockListProps {
    *  vendor number): its page, its V code and its face, found by the group's
    *  linked card or, for teas that only carry the name, by that name. */
   supplierCard?: (name: string, vendorId: string | undefined) => { id: string; code?: string; photo?: string } | null;
+  /** Optional: the tea's short code (V1T3), small under its name. */
+  codeOf?: (product: Product) => string | null | undefined;
+  /** Optional: the open tea sheet held by the caller (a step in the address). Left out, the list keeps it. */
+  sheet?: { id: string | null; onChange: (id: string | null) => void };
+  /** Optional, passed to the tea sheet: how its On the shelf line reads what is typed, and the line as a step. */
+  sheetCount?: Pick<PhoneTeaSheetProps, 'readCount' | 'countStep'>;
 }
 
 export type PhoneSortKey = 'productName' | 'year' | 'stockGrams' | 'pricePerGramUSD' | 'costPerGramUSD';
@@ -126,10 +132,12 @@ function money(n: number): string {
 export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   products, emptyText = 'Nothing matches this view.', groupBy, priceMode, searchActive, selectedIds, incomingByProductId,
   onToggleSelect, onOpenEditor, onUpdate, onMovementRecorded, onOpenSource,
-  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions, supplierCard,
+  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions, supplierCard, codeOf, sheet, sheetCount,
 }) => {
   const [open, setOpen] = useState<Set<string>>(readOpen);
-  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const [ownFocusedId, setOwnFocusedId] = useState<string | null>(null);
+  const focusedId = sheet ? sheet.id : ownFocusedId;
+  const setFocusedId = sheet ? sheet.onChange : setOwnFocusedId;
 
   useEffect(() => { try { sessionStorage.setItem(OPEN_KEY, JSON.stringify([...open])); } catch { /* storage blocked */ } }, [open]);
 
@@ -333,7 +341,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
               const qty = onHand(p);
               const qtyTone = qty <= 0 ? 'text-tea-text-dim' : isLow(p) ? 'text-tea-error' : 'text-tea-text';
               return (
-                <div key={p.id} className={`relative flex items-center ${isSel || isFocused ? 'bg-tea-surface' : ''} after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-tea-border`}>
+                <div key={p.id} data-product-id={p.id} className={`relative flex items-center ${isSel || isFocused ? 'bg-tea-surface' : ''} after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-tea-border`}>
                   {/* No tick circle (Adrian, 2026-11-28): in select mode a tap ticks the
                       row, a ticked row is lit with its name in gold, and the name keeps
                       the room. The supplier line still counts the teas never counted. */}
@@ -355,6 +363,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                     <span className="min-w-0 py-1.5 pr-2">
                       <span className={`block truncate font-display text-ui-17 font-semibold leading-tight ${isFocused || isSel ? 'text-tea-gold' : 'text-tea-text'}`}>{p.productName}</span>
                       <span className="flex items-center gap-1.5 text-ui-11 leading-tight text-tea-text-sec min-w-0">
+                        {codeOf?.(p) && <span className="shrink-0 font-mono text-ui-10 tracking-[0.04em] text-tea-text-dim" data-testid="stock-row-code">{codeOf(p)}</span>}
                         {String(p.year ?? '').trim() && <span className="shrink-0 font-mono tabular-nums text-tea-text">{String(p.year).trim()} ·</span>}
                         {(() => {
                           // The second line is the name Adrian gives the tea, then its kind
@@ -393,6 +402,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
           onUpdate={onUpdate}
           onMovementRecorded={onMovementRecorded}
           tools={tools?.(focused)}
+          {...sheetCount}
         />
       )}
     </div>

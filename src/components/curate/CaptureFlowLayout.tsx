@@ -58,6 +58,21 @@ export interface CaptureFlowLayoutProps {
   actions: React.ReactNode;
   buyPanel: React.ReactNode;
   outside?: React.ReactNode;
+  /**
+   * Optional: the redesign's one control panel (todo/ux-upgrade/curate-redesign.md,
+   * Source). Under the same top card: the camera, the note box and its mic on
+   * one row; the Reject and Want pair; Taste, Sample and Order (`actions`);
+   * then the details fold, Share and `save` on the last row.
+   */
+  panel?: boolean;
+  /** With `panel`: the Save button, at the right of the last row. */
+  save?: React.ReactNode;
+  /**
+   * With `panel`: Taste, Sample and Order, then the pair and Save, sit in one
+   * bar at the bottom of the screen, three columns wide, so every answer is
+   * under the thumb (the redesign's direction C).
+   */
+  dock?: boolean;
 }
 
 // The Library card clips its corners; the form's suggestion lists must not be clipped.
@@ -102,6 +117,35 @@ export function CaptureFlowLayout(props: CaptureFlowLayoutProps) {
 
           {props.afterIdentity}
 
+          {props.panel ? <>
+          <article className={CARD} style={cardStyle} data-testid="curate-cluster-capture" data-zone="capture" data-arrangement="panel">
+            <div className={`${ROW} curate-flow-notes curate-panel-note-row`} data-testid="curate-notes-band" data-zone="notes">
+              <div className="shrink-0">{props.photo}</div>
+              <div className="min-w-0 flex-1">{props.composer}</div>
+            </div>
+            <div ref={props.setStripSlot} className={`${ROW} curate-flow-strip empty:hidden`} />
+            <div className="curate-intent-inline empty:hidden">{props.intent}</div>
+            {!props.dock && <div className={`${ROW} curate-flow-buttons`} data-zone="decide">{props.decision}</div>}
+            {!props.dock && <div className={`${ROW} curate-flow-buttons`} data-testid="curate-cluster-decide">{props.actions}</div>}
+          </article>
+          {props.buyPanel}
+          {props.recordTools}
+          <article className={`${CARD} curate-flow-record empty:hidden`} style={cardStyle} data-testid="curate-cluster-record" data-zone="record">
+            {props.tastingSummary && <div className="curate-flow-tasting-summary lg:hidden">{props.tastingSummary}</div>}
+            {props.list}
+          </article>
+          <div className="curate-flow-details" data-testid="curate-details-row">
+            <div className="min-w-0 flex-1">{props.details}</div>
+            {props.share}
+            {!props.dock && props.save}
+          </div>
+          {props.dock && (
+            <div className="curate-dock" data-testid="curate-dock">
+              <div className="curate-dock-row" data-testid="curate-cluster-decide">{props.actions}</div>
+              <div className="curate-dock-row curate-dock-answer" data-zone="decide">{props.decision}{props.save}</div>
+            </div>
+          )}
+          </> : <>
           <article className={CARD} style={cardStyle} data-testid="curate-cluster-capture" data-zone="capture">
             <div className={`${ROW} curate-flow-buttons grid gap-2 ${props.taste ? 'grid-cols-2' : 'grid-cols-1'}`}>
               <div className="min-w-0">{props.photo}</div>
@@ -137,6 +181,7 @@ export function CaptureFlowLayout(props: CaptureFlowLayoutProps) {
               {props.share}
             </div>
           )}
+          </>}
         </div>
       </section>
 

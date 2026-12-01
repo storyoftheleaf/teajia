@@ -1,3 +1,4 @@
+import { useCurateRedesign } from '../curate/curateRedesign';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
@@ -131,6 +132,17 @@ interface TastingSessionProps {
    * it passes its scope here. With none, the session is exactly as before.
    */
   className?: string;
+  /**
+   * Optional: one row under the top bar once the tasting is saved, where
+   * "Saved" shows (Curate's "Do you want it?"). Nothing shows during the
+   * tasting. `wantToPurchase` is the impression's "Want to purchase this".
+   */
+  endQuestion?: (context: { wantToPurchase: boolean }) => React.ReactNode;
+  /**
+   * Optional: each new number asks the session to close, as its X does, so
+   * a browser Back that left the tasting still asks to save changes.
+   */
+  closeRequest?: number;
 }
 
 const TeaLeafRating: React.FC<{ rating: number }> = ({ rating }) => (
@@ -188,7 +200,7 @@ function tastingFingerprint(value: unknown): string {
 
 export const TastingSession: React.FC<TastingSessionProps> = ({
   item, onClose, onSave, onAfterSave, adminMode = false, initialData, showVerdict = false, onOrderTea, onCreatePO, onWriteDescription, writeDraftReview = false,
-  detailsPanel, startOnDetails = false, startOnWheel = false, sequence, className, privatePhotographs, previewOnly = false,
+  detailsPanel, startOnDetails = false, startOnWheel = false, sequence, className, privatePhotographs, previewOnly = false, endQuestion, closeRequest,
 }) => {
   const { updateTasting, upsertTastingByProductId, activeAccountId, activeUserId, activeAccount, tastingJournal, favoriteTeas, toggleFavoriteTea } = useAppStore();
   const { addNote } = useNotesStore();
@@ -256,6 +268,9 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
   useScrollLock(true);
 
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const hasSavedReview = !!(guestTasting || onOrderTea || onCreatePO || onWriteDescription);
+  // New Curate (Adrian, 2026-11-29): "Saved" itself opens the saved tasting, no extra row.
+  const savedOpensReview = !!useCurateRedesign() && hasSavedReview;
   const [savedEntryId, setSavedEntryId] = useState<string | null>(null);
 
   // Live draft review (admin + teaKey only): Mode 3 async collaborative tasting
@@ -393,6 +408,12 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
   }, [isDirty, saveState]);
 
   const handleCloseRequest = useCallback(() => requestExit(onClose), [requestExit, onClose]);
+  const lastCloseRequest = useRef(closeRequest);
+  useEffect(() => {
+    if (closeRequest === lastCloseRequest.current) return;
+    lastCloseRequest.current = closeRequest;
+    handleCloseRequest();
+  }, [closeRequest, handleCloseRequest]);
   const cancelExit = useCallback(() => {
     pendingExit.current = null;
     setClosePrompt(false);
@@ -616,17 +637,19 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
         </button>}
         </div>
         <div className="tasting-save-control" role="group" aria-label="Save tasting controls" data-pending={isDirty && canSave && silentVoice.state === 'idle'}>
-        <button type="button" className="tasting-heading-save tap-target" aria-label={saveState === 'saving' ? 'Saving tasting' : saveState === 'saved' ? 'Tasting saved' : 'Save tasting'} disabled={saveState === 'saving' || saveState === 'saved' || silentVoice.state !== 'idle'} onClick={() => {
+        <button type="button" className="tasting-heading-save tap-target" aria-label={saveState === 'saving' ? 'Saving tasting' : saveState === 'saved' ? (savedOpensReview ? 'Tasting saved, open it' : 'Tasting saved') : 'Save tasting'} disabled={saveState === 'saving' || (saveState === 'saved' && !savedOpensReview) || silentVoice.state !== 'idle'} onClick={() => {
+          if (saveState === 'saved' && savedOpensReview) { setPhase('saved'); return; }
           if (canSave) { setShowSaveGuidance(false); void handleSaveThenShare(); }
           else { setPhase('tasting'); setShowNote(true); setShowSaveGuidance(true); }
         }}>{saveState === 'saving' ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : null}{saveState === 'saved' ? 'Saved' : saveState === 'saving' ? 'Saving' : saveState === 'error' ? 'Retry' : 'Save'}</button>
         </div>
         </div>
-        {saveState === 'saved' && (guestTasting || onOrderTea || onCreatePO || onWriteDescription) && <div className="tasting-heading-tools"><button type="button" className="tap-target" onClick={() => setPhase('saved')}>Review saved tasting</button></div>}
+        {saveState === 'saved' && hasSavedReview && !savedOpensReview && <div className="tasting-heading-tools"><button type="button" className="tap-target" onClick={() => setPhase('saved')}>Review saved tasting</button></div>}
         {detailsPanel && <div className="tasting-heading-tools">
           <button type="button" className="tap-target" onClick={() => setPhase(phase === 'details' ? 'tasting' : 'details')}>{phase === 'details' ? 'Tasting' : 'Tea details'}</button>
         </div>}
       </div>
+      {endQuestion && saveState === 'saved' && <div className="tasting-end-question mx-auto w-full max-w-xl px-4" data-testid="tasting-end-question">{endQuestion({ wantToPurchase: !!wouldBuy })}</div>}
       {sequence && sequence.count > 1 && (
         <div className="mx-auto w-full max-w-xl px-4">
           <TastingSequenceNav

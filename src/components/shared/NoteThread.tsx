@@ -308,6 +308,9 @@ interface NoteThreadProps {
    *  (the saved notes, lower down, so a growing list never pushes the form's
    *  decision down). Only the composer writes or syncs notes. */
   part?: 'all' | 'composer' | 'list';
+  /** Optional: set to a function that keeps what is typed in the box as a
+   *  note, so a Save elsewhere on the form can keep it (the redesign's Source). */
+  keepDraftRef?: React.MutableRefObject<(() => void) | null>;
 }
 
 type RecState = 'idle' | 'recording' | 'transcribing';
@@ -323,6 +326,7 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
   larger = false,
   sans = false,
   part = 'all',
+  keepDraftRef,
 }) => {
   const noteFont = sans ? 'var(--font-sans)' : 'var(--font-body)';
   const textareaRows = larger ? 3 : compact ? 1 : 2;
@@ -409,6 +413,7 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
     writeNote(draft, 'manual');
     setDraft('');
   }, [draft, writeNote]);
+  if (keepDraftRef && part !== 'list') keepDraftRef.current = submitDraft;
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitDraft(); }

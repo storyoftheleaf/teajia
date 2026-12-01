@@ -36,6 +36,15 @@ export function useArrivalStep() {
   return { scope: value ? readArrivalParam(value) : null, open: (scope: ArrivalScope) => setValue(arrivalParam(scope)), close: () => setValue(null) };
 }
 
+/** The page can draw a part twice (phone and desktop). A sheet held by such a
+ *  part opens only from the copy on screen: put `anchor` on an empty span beside it. */
+export function useOnScreen(dep: unknown) {
+  const anchor = useRef<HTMLSpanElement>(null);
+  const [onScreen, setOnScreen] = useState(false);
+  useLayoutEffect(() => { setOnScreen(!!anchor.current && anchor.current.getClientRects().length > 0); }, [dep]);
+  return { anchor, onScreen };
+}
+
 const settledThisVisit = new Map<string, Set<string>>();
 
 const what = (receipt: CuratePurchaseReceipt) => `${receipt.quantity.toLocaleString()} ${receipt.unit === 'g' ? 'g' : receipt.quantity === 1 ? 'piece' : 'pieces'}${receipt.purpose === 'sample' ? ', a sample' : ''}`;
@@ -91,11 +100,7 @@ export function ArrivalReview({ accepts, orderLines, onOrderDone }: {
   const close = step.close;
   const purchases = useLibraryPurchases();
   const queryClient = useQueryClient();
-  // The page can draw a part twice (phone and desktop); only the copy on
-  // screen opens the sheet.
-  const anchor = useRef<HTMLSpanElement>(null);
-  const [onScreen, setOnScreen] = useState(false);
-  useLayoutEffect(() => { setOnScreen(!!anchor.current && anchor.current.getClientRects().length > 0); }, [scope]);
+  const { anchor, onScreen } = useOnScreen(scope);
   // A line settled while the sheet is open keeps its row and says what
   // happened, even if the page redraws the sheet; kept until it is closed.
   const key = scope ? arrivalParam(scope) : '';
