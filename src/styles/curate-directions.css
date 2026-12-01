@@ -586,3 +586,14 @@ html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .order-leg-mark
 html[data-curate-dir='B'][data-curate-card='4'] .library-waiting :is(.next-order-add, .next-order-word) { flex: none; min-height: var(--tap-min); font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; white-space: nowrap; color: var(--tea-text); }
 html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-add { font-weight: 600; color: var(--tea-gold-lt); }
 html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-add:disabled { color: var(--tea-text-sec); }
+
+/* The Library's All, To taste, Chosen and Waiting: the chosen word is gold, with
+   no bar under it, as on the Source, Library and Orders row (Adrian, 2026-12-01:
+   underlines are "not my style"). Each word keeps its own width, so no two touch. */
+html[data-curate-dir='B'] .library-segments { gap: var(--space-3); }
+html[data-curate-dir='B'] .library-segment { position: relative; flex: none; min-width: 0; border-bottom: 0; }
+/* The word is as wide as it reads; its tap reaches into the gap on each side. */
+html[data-curate-dir='B'] .library-segment::after { content: ''; position: absolute; inset: 0 calc(var(--space-2) * -1); }
+html[data-curate-dir='B'] .library-segment:first-child::after { inset-inline-start: calc(var(--space-6) * -1); }
+html[data-curate-dir='B'] .library-segment[aria-pressed='true'] { color: var(--tea-gold); }
+html[data-curate-dir='B'] .library-controls .list-controls-icons { margin-inline-start: var(--space-2); }
