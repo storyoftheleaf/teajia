@@ -31,6 +31,8 @@ const RAIL_KEY = 'teajia.stockPhone.railClosed';
 // it up or down. Kept on this phone for each way of grouping; groups he has not
 // moved keep their place, biggest first, after the ones he has.
 const ORDER_KEY = 'teajia.stockPhone.order.';
+/** Longest supplier name that fits the rail at its usual size (about 11 letters in 76px of Lora at 12px). */
+const RAIL_FIT_CHARS = 11;
 function readOrder(by: PhoneGroupBy): string[] | null {
   try {
     const saved = JSON.parse(localStorage.getItem(ORDER_KEY + by) ?? 'null');
@@ -214,6 +216,9 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
     [priceKey, ware ? '$ ea' : '$/g', 'text-right'],
   ];
 
+  // A name too long for the rail at the usual size is set in the narrower
+  // display face, a little smaller and over two lines, so the whole name shows
+  // (Adrian, 2026-12-01: "different font for large words ... so name fits").
   // Folding the rail (Adrian, 2026-11-29): open, a quiet "Hide" heads it;
   // folded, a flat strip runs the whole height of the list's left edge, with an
   // arrow and the grouping's name written down it; the whole strip opens the rail.
@@ -233,7 +238,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
         {groups.map(group => <Button key={group.key} variant="plain" type="button" aria-pressed={activeRoom === group.key} {...reorder.itemProps(group.key)}
           aria-label={`${group.label}, ${group.count} ${group.count === 1 ? 'tea' : 'teas'}${group.low > 0 ? `, ${group.low} low` : ''}`}
           onClick={() => { setRoom(group.key); setFocusedId(null); }}>
-          <span>{group.label}</span><span>{group.count} {group.count === 1 ? 'tea' : 'teas'}{group.low > 0 && <> · <em>{group.low} low</em></>}</span>
+          <span data-long={group.label.length > RAIL_FIT_CHARS ? '' : undefined}>{group.label}</span><span>{group.count} {group.count === 1 ? 'tea' : 'teas'}{group.low > 0 && <> · <em>{group.low} low</em></>}</span>
         </Button>)}
       </nav>}
       <div className="stock-phone-room">

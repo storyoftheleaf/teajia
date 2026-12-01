@@ -7861,6 +7861,7 @@ body.cart-panel-open .commerce-dock {
 .stock-phone-strip>button[aria-pressed="true"] { box-shadow:inset calc(var(--border-w) * 2) 0 0 var(--tea-gold-lt); }
 .stock-phone-strip>button:not(.stock-phone-rail-toggle)>span:first-child { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--tea-text-sec); font-size:var(--fs-ui-12); line-height:1.25; }
 .stock-phone-strip>button[aria-pressed="true"]>span:first-child { color:var(--tea-text); }
+.stock-phone-strip>button:not(.stock-phone-rail-toggle)>span[data-long] { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; overflow-wrap:anywhere; font-family:var(--font-display); font-weight:var(--fw-semibold); font-size:var(--fs-ui-13); line-height:1.1; }
 /* How many teas, very small and plain under the name. */
 .stock-phone-strip>button:not(.stock-phone-rail-toggle)>span:last-child { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-variant-numeric:tabular-nums; font-size:var(--fs-ui-10); line-height:1.25; color:var(--tea-text-dim); }
 .stock-phone-strip em { color:var(--tea-error); font-style:normal; }
