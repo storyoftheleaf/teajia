@@ -1,0 +1,599 @@
+/* Three looks for the Curate redesign (todo/ux-upgrade/curate-redesign.md, Three looks),
+   for Adrian to pick from in the UX preview (?v=new&dir=A|B|C). Each is the
+   same parts in the same order of work; only the look and where the taps sit
+   differ. The page is told which one by CurateRedesignProvider
+   (html[data-curate-dir]). Loaded by the preview only.
+
+   A  Today, polished: today's cards, with every row on one grid.
+   B  Flat rows, like the shop: no boxes, hairlines edge to edge, spaced capitals.
+   C  Every answer under the thumb: a bar at the bottom, one column of taps at the right. */
+
+html[data-curate-dir] {
+  --cd-gutter: var(--space-4);
+  --cd-inset: 11px; /* the card's border and padding: where its fields start */
+  --cd-caps-size: var(--fs-ui-11);
+  --cd-caps-space: 0.14em;
+  --cd-line: calc(var(--space-6) + var(--space-1)); /* one line of small words in a card */
+  --cd-capsule: calc(var(--space-12) + var(--space-1)); /* the tasting's own bar */
+}
+
+/* ─── Shared by all three: one height, one frame, clean columns ─────────── */
+
+/* The pair is as tall as every button beside it. */
+html[data-curate-dir] .decision-pair { box-sizing: border-box; min-height: var(--tap-min); }
+html[data-curate-dir] .decision-pair-word { min-height: var(--tap-min); }
+html[data-curate-dir] .decision-pair[data-look='1'] { border: 0; box-shadow: inset 0 0 0 var(--border-w) var(--tea-border); }
+/* Every tap on a tea is at least the tap height, the small words included. */
+html[data-curate-dir] .library-tea-card :is(.library-card-name > button, .library-more-action, .tea-card-title > button) { min-height: var(--tap-min); }
+html[data-curate-dir] .library-tea-card .library-card-type { position: relative; }
+html[data-curate-dir] .library-tea-card .library-card-type::after { content: ''; position: absolute; inset: -6px 0; }
+html[data-curate-dir] .gram-slider-num.gram-slider-mark { min-width: var(--tap-min); padding-inline: 0; }
+html[data-curate-dir] .decision-pair[data-look='1'] > .decision-pair-word + .decision-pair-word { border-inline-start-color: var(--tea-border); }
+html[data-curate-dir] .decision-pair-line { min-height: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); }
+html[data-curate-dir] .decision-pair-link { min-height: var(--tap-min); display: inline-flex; align-items: center; }
+
+/* Source: Taste, Sample and Order fill their tap height, as the pair does. */
+html[data-curate-dir] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome {
+  height: var(--tap-min); min-height: var(--tap-min); max-height: var(--tap-min); border-radius: var(--radius-control);
+  font-size: var(--fs-ui-13);
+}
+/* On a wide screen the panel already holds Taste, Sample, Order and Save: the
+   second row of the same buttons under the form is not drawn. */
+html[data-curate-dir] [data-testid='curate-desktop-canvas']:has([data-arrangement='panel']) > [data-testid='capture-action-footer'] { display: none; }
+/* The slider's marks: the lit weight in gold, the rest plain. */
+html[data-curate-dir] .gram-slider-mark { font-variant-numeric: tabular-nums lining-nums; }
+
+/* The screen tabs and Tea, Teaware, Import: the place you are in is the word in
+   gold, as the site's own bar marks it. No line under it (Adrian, 2026-11-29). */
+html[data-curate-dir] [role='tab'] > .curate-compact-chrome { border-bottom-color: transparent; background: transparent; }
+html[data-curate-dir] [role='tab'][aria-selected='true'] > .curate-compact-chrome { color: var(--tea-gold); font-weight: 600; }
+/* Samples: a slim hairline chip, not a round pill. The tap stays full height. */
+html[data-curate-dir] .curate-samples-pill {
+  position: relative; min-height: var(--tap-min); margin-inline: var(--space-2) var(--space-2); padding-inline: var(--space-2); gap: var(--space-2);
+  border-radius: 0; background: transparent; color: var(--tea-text-sec); font-size: var(--fs-ui-12);
+}
+html[data-curate-dir] .curate-samples-pill::before {
+  content: ''; position: absolute; inset: var(--space-2) 0; pointer-events: none;
+  border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-sm);
+}
+html[data-curate-dir] .curate-samples-pill > span:last-child { color: var(--tea-gold-lt); font-variant-numeric: lining-nums tabular-nums; }
+/* A sample that has arrived and is not yet tasted: the cup in gold. */
+.library-tea-card .library-quick-actions .library-tea-primary.is-sample-ready { color: var(--tea-gold); }
+
+/* ═══ A. Today, polished ═══════════════════════════════════════════════════ */
+
+/* ═══ B. Flat rows, like the shop ══════════════════════════════════════════ */
+
+/* The shop's spaced capitals, for every word you tap. */
+html[data-curate-dir='B'] .decision-pair-word,
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome,
+html[data-curate-dir='B'] .library-tea-card .library-add-information,
+html[data-curate-dir='B'] .library-waiting-row .tea-card-action-row :is(button:not(.decision-pair-word), a),
+html[data-curate-dir='B'] .tasting-end-question button:not(.decision-pair-word),
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details > :first-child button,
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-where :is(.library-supplier-name, .pill-quiet > span, div:last-child button, div:last-child button span) {
+  font-family: var(--font-sans); font-size: var(--cd-caps-size); font-weight: 500; letter-spacing: var(--cd-caps-space);
+  text-transform: uppercase; color: var(--tea-text-sec);
+}
+/* The pair: two words in one row, a hairline between, no frame. */
+html[data-curate-dir='B'] .decision-pair[data-look] { border: 0; border-radius: 0; box-shadow: none; gap: 0; overflow: visible; }
+html[data-curate-dir='B'] .decision-pair-word { min-height: var(--space-12); border: 0; border-radius: 0; padding-inline: var(--space-2); }
+html[data-curate-dir='B'] .decision-pair[data-look] > .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-weight: 600; }
+
+/* Source: the boxes go; rows run to the edges of the screen. */
+html[data-curate-dir='B'] [data-form-layout='flow'] .library-supplier-group { margin-inline: calc(var(--cd-gutter) * -1); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='curate-primary-workflow'] { gap: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .library-tea-card.curate-flow-card { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-where { padding-inline: var(--cd-gutter) var(--space-1); border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-where .library-supplier-name { color: var(--tea-gold-lt); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-name { padding: var(--space-2) var(--cd-gutter); border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-name input { font-size: var(--fs-ui-28); line-height: var(--lh-snug); min-height: var(--space-12); }
+/* Origin, Type, Year and Price, Grams, Form: two rows on the same three columns. */
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; height: auto; min-height: var(--space-12);
+  margin: 0; padding: 0; border: 0; border-bottom: var(--border-w) solid var(--tea-border); border-radius: 0; background: transparent;
+}
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band > *,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * {
+  width: auto; min-width: 0; min-height: var(--space-12); margin: 0; padding-inline: var(--cd-gutter) var(--space-2);
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band > * + *,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * + * { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band input,
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase input { padding-inline: 0; text-align: left; font-family: var(--font-display); font-size: var(--fs-ui-20); font-variant-numeric: lining-nums tabular-nums; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band .curate-flow-value { font-family: var(--font-display); font-size: var(--fs-ui-20); }
+/* An empty field reads as its own word in the shop's capitals. */
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band input::placeholder,
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase input::placeholder,
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band .curate-flow-value.text-tea-text-dim,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-form-trigger > span,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-currency-trigger {
+  font-family: var(--font-sans); font-size: var(--cd-caps-size); font-weight: 500; letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-text-dim); opacity: 1;
+}
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-band > button.curate-flow-cell,
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-form-trigger { justify-content: space-between; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-currency-trigger { padding-inline: 0 var(--space-2); min-width: 0; color: var(--tea-text-sec); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase { padding: 0; border-top: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-quote-labels { display: none; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase .capture-quote { margin: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase .capture-quote > * + * { margin-top: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .capture-mobile-weight-tools { padding: var(--space-2) var(--cd-gutter) var(--space-3); border-bottom: var(--border-w) solid var(--tea-border); }
+/* The note is the shop's curator's note: italic serif on a gold rule. */
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding: var(--space-2) var(--space-1) var(--space-2) var(--space-1); border-top: 0; border-bottom: var(--border-w) solid var(--tea-border); gap: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-panel-note-row .tasting-voice-field { border-inline-start: 2px solid var(--tea-gold); padding-inline-start: var(--space-3); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-panel-note-row .tasting-voice-field textarea { font-family: var(--font-serif) !important; font-style: italic; font-size: var(--fs-ui-17); }
+/* Reject and Want, then Taste, Sample and Order: two rows of words, hairlines only. */
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { padding: 0; border-top: 0; border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .decision-pair-line { padding-inline: var(--cd-gutter); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] { gap: 0; }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button { min-height: var(--space-12); }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button + button { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome { height: var(--space-12); min-height: var(--space-12); max-height: var(--space-12); border: 0; border-radius: 0; background: transparent; }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button[aria-expanded='true'] .curate-compact-chrome { color: var(--tea-gold-lt); background: var(--tea-accent-sub); }
+/* Tea details, Share, Save: the same three columns. */
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; padding: var(--space-3) var(--cd-gutter);
+}
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details > :first-child button { padding-inline: 0; justify-content: flex-start; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details > .pill-quiet { justify-self: end; margin-inline-end: var(--space-2); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details > :last-child { align-items: stretch; }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-details > :last-child > button { width: 100%; min-height: var(--tap-min); border-radius: var(--radius-sm); font-size: var(--cd-caps-size); letter-spacing: var(--cd-caps-space); text-transform: uppercase; }
+
+/* Library: a supplier is a heading, a tea is rows under it, as in the shop. */
+html[data-curate-dir='B'] .library-supplier-groups:not(.library-waiting) .library-supplier-group { margin-inline: calc(var(--cd-gutter) * -1); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='B'] .library-workspace .supplier-line { padding: var(--space-3) var(--cd-gutter) var(--space-2); border-bottom: var(--border-w) solid var(--tea-keyline); }
+html[data-curate-dir='B'] .library-workspace .supplier-line-text { font-size: var(--fs-ui-26); }
+html[data-curate-dir='B'] .library-workspace .library-card-grid { gap: 0; }
+html[data-curate-dir='B'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) { padding: var(--space-2) 0 0; border: 0; border-bottom: var(--border-w) solid var(--tea-keyline); border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='B'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-title-row { padding-inline: var(--cd-gutter) var(--space-1); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-card-name { font-size: var(--fs-ui-24); }
+html[data-curate-dir='B'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-subrow { margin: 0; padding-inline: var(--cd-gutter); border: 0; background: transparent; }
+html[data-curate-dir='B'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-subrow > .library-card-year { flex: none; white-space: nowrap; }
+html[data-curate-dir='B'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-workbar { padding-inline: var(--space-1) var(--space-2); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-given-name > button { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-ui-14); color: var(--tea-text-sec); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-card-type,
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-card-year > button,
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-card-code { font-family: var(--font-sans); font-size: var(--fs-ui-10); letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-text-sec); border: 0; background: transparent; }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-card-type { color: var(--tea-gold-lt); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-ribbon-metric > span:first-child { font-size: var(--fs-ui-9); letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-gold-lt); }
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-ribbon-metric > strong,
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-ribbon-metric .library-inline-value { font-family: var(--font-display); font-size: var(--fs-ui-20); font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
+/* Reject, Want, Add information: three equal words under every tea. */
+html[data-curate-dir='B'] .library-tea-card[data-testid^='library-entry-'] .library-tea-actions {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; min-height: var(--space-12);
+  border-top: var(--border-w) solid var(--tea-border); background: transparent;
+}
+html[data-curate-dir='B'] .library-tea-card .library-tea-actions > .decision-pair-wrap,
+html[data-curate-dir='B'] .library-tea-card .library-tea-actions .decision-pair { display: contents; }
+html[data-curate-dir='B'] .library-tea-card .library-tea-actions .decision-pair-line { grid-column: 1 / -1; grid-row: 2; padding-inline: var(--cd-gutter); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .library-tea-card .library-tea-actions > .library-add-information { grid-row: 1; grid-column: 3; margin: 0; padding-inline: var(--space-1); min-height: var(--space-12); border-radius: 0; border-inline-start: var(--border-w) solid var(--tea-border); font-size: var(--fs-ui-10); letter-spacing: 0.08em; white-space: nowrap; }
+
+/* Three calm drafts of Waiting (?wait=1|2|3; Adrian, 2026-11-29: the board
+   was cluttered, big and busy). All three are one ruled list: a tea is its
+   name, one dim line, and its action as a plain word at the right. No frame,
+   no card, no cell. Taste, Reject and Want keep one column each. */
+html[data-curate-dir='B'][data-curate-wait] .library-waiting { --cd-wait-col: calc(var(--space-12) + var(--space-2)); gap: 0; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-supplier-group { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; scroll-margin-top: var(--space-2); }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-supplier-header { min-height: 0; padding: var(--space-6) 0 var(--space-2); border: 0; background: transparent; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-supplier-heading { display: flex; min-height: 0; padding: 0; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-supplier-name { font-family: var(--font-sans); font-size: var(--cd-caps-size); font-weight: 500; line-height: var(--lh-snug); letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-gold); }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-supplier-content { display: block; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-3); min-height: 0; margin: 0; padding: var(--space-1) 0; overflow: visible; border: 0; border-top: var(--border-w) solid var(--tea-border); border-radius: 0; background: transparent; box-shadow: none; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) > .library-tea-identity { min-width: 0; padding: var(--space-1) 0; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) :is(.library-card-title-row, .library-card-subrow) { min-height: 0; margin: 0; padding: 0; border: 0; background: transparent; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-waiting-row .library-card-title-row > span { padding: 0; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-waiting-row .library-waiting-photo { display: none; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) .tea-card-title { min-height: 0; margin: 0; padding: 0; font-size: var(--fs-ui-18); line-height: var(--lh-tight); }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) .tea-card-title > button { min-height: 0; padding: 0; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) .tea-card-title > button::after { content: ''; position: absolute; inset: 0; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) :is(.tea-card-title + span, .library-card-meta-primary) { display: block; overflow: hidden; line-height: var(--lh-normal, 1.5); text-overflow: ellipsis; white-space: nowrap; }
+/* A tight line shortens the supplier first; the one fact stays whole. */
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) .library-waiting-line:has(> span) { display: flex; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-waiting-line > span { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-waiting-line > span:not(:first-child) { flex: none; }
+/* The action: a word, no box. */
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) > .tea-card-action-row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: flex-end; width: auto; margin: 0; padding: 0; border: 0; background: transparent; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) > .tea-card-action-row:empty { display: none; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) > .tea-card-action-row > span { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 0; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) :is(.decision-pair-wrap, .decision-pair) { display: contents; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) .tea-card-action-row :is(button, a) {
+  display: flex; flex: none; align-items: center; justify-content: flex-end; box-sizing: border-box; width: auto; min-width: var(--cd-wait-col); height: auto; min-height: var(--tap-min); margin: 0; padding: 0 0 0 var(--space-3);
+  border: 0; border-radius: 0; background: transparent; box-shadow: none; text-decoration: none; white-space: nowrap;
+  font-family: var(--font-sans); font-size: var(--fs-ui-13); font-weight: 400; line-height: var(--lh-snug); letter-spacing: 0; text-transform: none; color: var(--tea-text);
+}
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) .tea-card-action-row :is(.btn-quiet, .decision-pair-word[data-answer='reject']) { color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) .tea-card-action-row .decision-pair-word { width: var(--cd-wait-col); padding-inline-start: 0; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-tea-card:not(.library-guided-card) .tea-card-action-row button:not(.decision-pair-word):has(+ .decision-pair-wrap) { width: var(--cd-wait-col); padding-inline-start: 0; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting :is(.library-waiting-more, [data-testid='library-waiting-add-todo']) { display: flex; align-items: center; justify-content: flex-start; width: 100%; min-height: var(--tap-min); padding: 0; border-top: var(--border-w) solid var(--tea-border); font-family: var(--font-sans); font-size: var(--fs-ui-13); font-weight: 400; color: var(--tea-text-sec); }
+
+/* A tea with Want and Reject: the name runs the row, its line sits beside the words. */
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-waiting-row:has(.decision-pair-wrap) :is(.library-tea-identity, .library-card-title-row, .library-card-title-row > span, .library-card-title-row > span > span) { display: contents; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-waiting-row:has(.decision-pair-wrap) { padding-block: var(--space-3) 0; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-waiting-row:has(.decision-pair-wrap) .tea-card-title { grid-column: 1 / -1; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-waiting-row:has(.decision-pair-wrap) .tea-card-title + span { grid-column: 1; align-self: center; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-waiting-row:has(.decision-pair-wrap) > .tea-card-action-row { grid-column: 2; margin-top: calc(var(--space-3) * -1); }
+/* Housekeeping with a long action: the supplier's name says it with the action; the Drive row stacks. */
+html[data-curate-dir='B'][data-curate-wait] .library-waiting [data-waiting-group='reach'] .library-card-subrow { display: none; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting [data-waiting-group='drive'] .library-tea-card { grid-template-columns: minmax(0, 1fr); }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting [data-waiting-group='drive'] .library-card-meta-primary { white-space: normal; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting [data-waiting-group='drive'] .tea-card-action-row { justify-content: flex-start; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting [data-waiting-group='drive'] .tea-card-action-row a { padding-inline-start: 0; }
+html[data-curate-dir='B'][data-curate-wait] .library-waiting .library-supplier-group:first-of-type .library-supplier-header { padding-top: var(--space-3); }
+
+/* Waiting is the Library, guided (?wait=4, and what B shows; Adrian,
+   2026-11-29: words alone were hard to answer). A tea is its own Library card,
+   edge to edge as in the Library, under the step it waits for, with one guide
+   line on top. What is not a tea stays a ruled row, led by a face or a photo. */
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-supplier-name { font-family: var(--font-display); font-size: var(--fs-ui-20); font-weight: 500; line-height: var(--lh-tight); letter-spacing: 0; text-transform: none; color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-supplier-header { padding: var(--space-8) 0 var(--space-2); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-supplier-group:first-of-type .library-supplier-header { padding-top: var(--space-3); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-waiting-cards { display: grid; gap: var(--space-3); margin: 0; padding-top: var(--space-1); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting :is(.library-waiting-more, [data-testid='library-waiting-add-todo']) { border-top: 0; }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-guided-card { padding-top: 0; }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .tea-card-guide { padding-inline: var(--cd-gutter); font-family: var(--font-sans); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-guided-card .library-card-title-row { margin-top: calc(var(--space-2) * -1); }
+/* Rows that are not teas: the face at the left, the one action in gold at the right. */
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-tea-card:not(.library-guided-card) .tea-card-action-row :is(button:not(.btn-quiet), a) { color: var(--tea-gold-lt); }
+
+/* Tea panel: the pair, the figures and the six actions as hairline rows. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-pair-row { margin-inline: calc(var(--space-4) * -1); padding: 0; border-block: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-pair-row .decision-pair-line { padding-inline: var(--space-4); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures { gap: 0; margin: 0 calc(var(--space-4) * -1); padding: 0; border-top: 0; border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures > * { padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures > * + * { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures span { order: -1; margin: 0 0 var(--space-1); font-size: var(--fs-ui-10); letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-gold-lt); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures strong { font-family: var(--font-display); font-size: var(--fs-ui-22); font-variant-numeric: lining-nums tabular-nums; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions { gap: 0; margin-inline: calc(var(--space-4) * -1); padding: 0; border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > * { min-height: var(--space-12); border: 0; border-radius: 0; background: transparent; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(3n + 2),
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(3n + 3) { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(n + 4) { border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button { flex: 1; justify-content: center; }
+
+/* Tasting: the question in gold capitals, then three equal words. */
+html[data-curate-dir='B'] .tasting-end-question { padding-inline: 0; }
+html[data-curate-dir='B'] .tasting-end-question > div { display: block; padding: 0; border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tasting-end-question > div > span { display: block; padding: var(--space-2) var(--space-4); font-family: var(--font-sans); font-size: var(--cd-caps-size); letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-gold-lt); border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'] .tasting-end-question > div > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+html[data-curate-dir='B'] .tasting-end-question .decision-pair-wrap,
+html[data-curate-dir='B'] .tasting-end-question .decision-pair { display: contents; }
+html[data-curate-dir='B'] .tasting-end-question button:not(.decision-pair-word) { min-height: var(--space-12); border-radius: 0; border-inline-start: var(--border-w) solid var(--tea-border); }
+
+/* ═══ C. Every answer under the thumb ══════════════════════════════════════ */
+
+/* Short code stacked at the card's right edge, mic just inside it (Adrian, 2026-11-29). */
+.library-tea-card .library-card-code-stacked { display: inline-flex; flex-direction: column; align-items: flex-end; align-self: center; line-height: var(--lh-tight); margin-inline: 0 calc(var(--space-1) * -1.5); }
+.library-tea-card .library-card-code-stacked + * { margin-inline-start: 0; }
+.library-tea-card .library-card-title-row:has(.library-card-code-stacked) .library-more-action { margin-inline-start: auto; flex-basis: var(--tap-min); }
+
+/* B: the stacked code ends a hair inside the row's right edge, never past it. */
+html[data-curate-dir='B'] .library-tea-card .library-card-code-stacked { margin-inline-end: 0; }
+
+/* ═══ B. Landing places ════════════════════════════════════════════════════
+   The rows stay flat and the hairlines stay; each group of a tea rests on its
+   own quiet ground so the eye has somewhere to land (Adrian, 2026-11-29). */
+html[data-curate-dir='B'] {
+  --cd-ground-1: var(--tea-surface);
+  --cd-ground-2: color-mix(in srgb, var(--tea-surface) 50%, var(--tea-bg));
+  --cd-ground-type: color-mix(in srgb, var(--library-accent, var(--tea-gold)) 9%, var(--tea-surface));
+}
+/* Source: the name and where it is from; what it costs; the answer; what to do next. */
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-name { background: var(--cd-ground-1); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band { background: var(--cd-ground-type); }
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-purchase { background: var(--cd-ground-2); }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons .decision-pair-wrap { background: var(--cd-ground-1); }
+html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action-footer'] { background: var(--cd-ground-2); }
+/* Library and Waiting: the supplier, the figures, the answer. */
+html[data-curate-dir='B'] .library-workspace .supplier-line { background: var(--cd-ground-1); }
+html[data-curate-dir='B'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-workbar { background: var(--cd-ground-2); }
+html[data-curate-dir='B'] .library-tea-card[data-testid^='library-entry-'] .library-tea-actions { background: var(--cd-ground-1); }
+/* Tea panel: the answer, the figures, the six actions. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-pair-row { background: var(--cd-ground-1); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures { background: var(--cd-ground-type); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions { background: var(--cd-ground-2); }
+/* Tasting: the question and its three words. */
+html[data-curate-dir='B'] .tasting-end-question > div > span { background: var(--cd-ground-2); }
+html[data-curate-dir='B'] .tasting-end-question > div > div { background: var(--cd-ground-1); }
+
+/* ═══ B. Tea panel, with the feel of A's cards ═════════════════════════════
+   Sizes step down from the name to the small labels, and each family does one
+   job: the display serif for the name, figures and headings, the italic serif
+   for the quiet facts, the sans for words you tap (Adrian, 2026-11-29). */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-title { font-family: var(--font-display); font-size: var(--fs-ui-30); line-height: var(--lh-tight); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-meta { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+/* "Next: Want it?" says what the pair right under it already asks, so it is not drawn. */
+html[data-curate-dir='B'][data-curate-wait] .tea-panel-one-page .tea-path-lead[data-next='decide'] { display: none; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-plain { padding-bottom: var(--space-3); }
+/* Any other next step: a small gold word, then the step in the display serif. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-path-lead { margin: 0 calc(var(--space-4) * -1); padding-inline: var(--space-4); border-top: var(--border-w) solid var(--tea-border); background: var(--cd-ground-2); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-path-now { font-family: var(--font-display); font-size: var(--fs-ui-18); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-path-next-word { margin-inline-end: var(--space-2); font-family: var(--font-sans); font-size: var(--fs-ui-10); font-weight: 500; letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-gold-lt); }
+/* The figures: the number large in the display serif, its label small above. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures strong { font-size: var(--fs-ui-22); font-weight: 500; white-space: nowrap; overflow-wrap: normal; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures small { font-family: var(--font-sans); font-size: var(--fs-ui-10); white-space: nowrap; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures > * { padding-inline: var(--space-4) var(--space-1); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures span { font-size: var(--fs-ui-9); }
+/* The six actions read as A's do: plain words in the sans, not capitals. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > button { font-family: var(--font-sans); font-size: var(--fs-ui-13); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--tea-text-sec); }
+/* Tea, Notes, Orders, Files: headings in the display serif; where you are is the word in gold. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button { font-family: var(--font-display); font-size: var(--fs-ui-18); letter-spacing: 0; text-transform: none; border-bottom-color: transparent; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button[aria-selected='true'] { color: var(--tea-gold); font-weight: 600; border-bottom-color: transparent; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section > h3 { font-family: var(--font-display); font-size: var(--fs-ui-24); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tea-text); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); }
+/* Scan and Photo are one pair: the same height, the same hairline frame, on the heading's own line. */
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section > h3 { display: flex; align-items: center; min-height: var(--tap-min); margin-bottom: 0; }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section > h3 + div:has([data-testid='curate-photo-slot']) { margin-top: calc(var(--tap-min) * -1); margin-bottom: var(--space-3); padding-inline-start: 40%; }
+html[data-curate-dir] .tea-panel-one-page .tea-panel-section [aria-label='Scan label'] { padding: 0; margin: 0; }
+html[data-curate-dir] .tea-panel-one-page .tea-panel-section [aria-label='Scan label'] > .curate-compact-chrome { box-sizing: border-box; height: var(--tap-min); min-height: var(--tap-min); max-height: var(--tap-min); padding-inline: var(--space-3); border-radius: var(--radius-control); font-size: var(--fs-ui-13); }
+html[data-curate-dir] .tea-panel-one-page .tea-panel-section [data-testid='curate-photo-slot'] { box-sizing: border-box; border-radius: var(--radius-control); background: transparent; }
+html[data-curate-dir] .tea-panel-one-page .tea-panel-section [data-testid='curate-photo-slot'] > button { block-size: 100%; font-size: var(--fs-ui-13); }
+html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button > span[aria-hidden='true'] { display: none; }
+
+/* Each thing its own object (Adrian, 2026-11-29: "I can't tell where one
+   ends and the next one begins"). In B's Library and in Waiting a tea is one
+   card on its own ground: a hairline, the site's small corner, a gap before
+   the next. No shadow, and no frame around a group. */
+html[data-curate-dir='B'] .library-workspace .library-card-grid { gap: var(--space-3); padding: var(--space-3) var(--cd-gutter); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-card-grid { padding: 0; }
+html[data-curate-dir='B'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) { --cd-gutter: var(--space-3); padding: var(--space-1) 0 0; overflow: hidden; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); box-shadow: none; }
+html[data-curate-dir='B'] .library-workspace .library-tea-card.library-guided-card[data-testid^='library-entry-'] { padding-top: 0; }
+/* What is not a tea: the same small card, the face inside it at the left. */
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-supplier-content:not(.library-waiting-cards) { display: grid; gap: var(--space-2); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-tea-card:not(.library-guided-card) { min-height: calc(var(--space-12) + var(--space-4)); padding: var(--space-1) var(--space-3); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-tea-card:not(.library-guided-card):has(.library-waiting-face) { padding-inline-start: calc(var(--space-12) + var(--space-4)); }
+html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-waiting-face { position: absolute; inset-inline-start: var(--space-3); top: 50%; transform: translateY(-50%); }
+/* Photo, cup and mic: one row of tools, each a full tap wide (Adrian, 2026-11-29). */
+html[data-curate-dir='B'] .library-workspace .library-tea-card .library-quick-actions > button { flex: none; width: var(--tap-min); }
+html[data-curate-dir='B'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-workbar { padding-inline: var(--space-1); }
+
+/* ═══ B. Three refined drafts of the tea card (?card=1|2|3) ════════════════
+   Adrian, 2026-11-29: closer, but lines still bleed together, some things are
+   too big, the type tints were lost and the buttons are way too big. Each
+   draft starts from B's separate cards and gives every line one job in its own
+   voice: the name in the display serif, the kept name in the italic serif,
+   labels in the small sans, figures in the display serif, tools as plain
+   icons, answers as small quiet buttons. The tea type's colour is back on
+   every card. Nothing here is taller than a thumb needs: the painted button
+   is about 30 high inside its full tap height.
+
+   1  Today's tinted card, made sleeker: the band under the name wears the type.
+   2  A ledger: even lines, the type as a thin stripe down the card's edge.
+   3  Two columns: the tea at the left, its figures on the type's ground at the right.
+   4  One and two together: card 1 with card 2's line of figures. What B shows. */
+
+/* ─── Shared by the three: the type's colour, the voices, the small taps ─── */
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) {
+  --cc-pad: var(--space-3);
+  --cc-row: calc(var(--space-8) + var(--space-1)); /* one slim line of a card */
+  --cc-chrome: calc(var(--space-8) - 2px); /* the painted height of a small button */
+  --cc-tint: oklch(from var(--library-metal-hue) var(--library-metal-l) calc(c * .35) h);
+  --cc-tint-hi: oklch(from var(--library-metal-hue) calc(var(--library-metal-l) + .03) calc(c * .35) h);
+  --cc-tint-lo: oklch(from var(--library-metal-hue) calc(var(--library-metal-l) - .02) calc(c * .35) h);
+  --cc-edge: color-mix(in srgb, var(--library-accent, var(--tea-gold)) 26%, var(--tea-border));
+  --cc-foot: var(--tea-bg);
+  padding: 0; border-color: var(--cc-edge); background: var(--cd-ground-2);
+}
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-card-grid { gap: var(--space-2); }
+/* The name: the display serif, one slim line, the code small beside it. */
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-title-row { min-height: 0; margin: 0; padding-inline: var(--cc-pad) var(--space-2); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-name { font-size: var(--fs-ui-20); line-height: var(--lh-tight); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-name > button { position: relative; min-height: var(--cc-row); padding-block: 0; }
+/* An order line's name is plain words, not the card's name button: it keeps the same row height. */
+html[data-curate-dir='B'][data-curate-card] .library-tea-card.tea-order-line .library-card-name:not(:has(> button, > a)) { display: flex; align-items: center; min-height: var(--cc-row); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-name > button::after { content: ''; position: absolute; inset: calc(var(--space-1) * -1) 0; }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-code { font-size: var(--fs-ui-9); letter-spacing: 0.08em; color: var(--tea-text-sec); }
+/* The identity line: the kept name in the italic serif, then type, score and year as small labels. */
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-subrow { height: auto; min-height: calc(var(--space-6) + var(--space-1)); margin: 0; padding-inline: var(--cc-pad); gap: var(--space-2); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-subrow :is(.library-given-name > button, .library-card-year > button, .library-card-type) { position: relative; height: calc(var(--space-6) + var(--space-1)); min-height: 0; }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-subrow :is(.library-given-name > button, .library-card-year > button, .library-card-type)::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-given-name > button { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-ui-13); color: var(--tea-text-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; text-align: left; line-height: calc(var(--space-6) + var(--space-1)); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) :is(.library-card-type, .library-card-year > button, .library-card-subrow > span:not([class*='library-'])) { font-family: var(--font-sans); font-size: var(--fs-ui-10); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-type { padding: 0; border: 0; color: var(--library-accent, var(--tea-gold-lt)); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-subrow > .library-card-year { flex: none; }
+/* The figures: the number in the display serif, its label small in the sans. */
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-workbar { background: transparent; padding-inline: var(--space-1) var(--cc-pad); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric { min-height: var(--tap-min); padding: 0; }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric > span:first-child { font-family: var(--font-sans); font-size: var(--fs-ui-9); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric :is(strong, .library-inline-value) { font-family: var(--font-display); font-size: var(--fs-ui-18); font-weight: 500; line-height: var(--lh-tight); min-height: 0; font-variant-numeric: lining-nums tabular-nums; }
+/* The tools: photo, cup and mic, plain and a little closer together. */
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-quick-actions > button { width: calc(var(--space-8) + var(--space-2)); flex: none; position: relative; }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-quick-actions > button::after { content: ''; position: absolute; inset: 0 calc(var(--space-1) / -2); }
+/* The answers: sentence case in the small sans; the tap keeps its full height around a slim painted button. */
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) :is(.decision-pair-word, .library-add-information) { font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); min-height: var(--tap-min); margin: 0; padding: 0 var(--cc-pad); border-top: 0; background: var(--cc-foot); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions > .decision-pair-wrap { display: contents; }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions .decision-pair { display: inline-flex; width: auto; min-height: 0; height: var(--cc-chrome); gap: 0; overflow: visible; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); box-shadow: none; background: var(--cd-ground-2); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions .decision-pair-word { position: relative; block-size: 100%; min-height: 0; min-width: calc(var(--space-12) + var(--space-2)); padding-inline: var(--space-3); border: 0; }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions .decision-pair-word::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions .decision-pair-word[data-answer='want'] { color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-weight: 600; box-shadow: none; }
+html[data-curate-dir='B'][data-curate-card] .library-workspace .library-tea-card.library-guide-lead-pair .decision-pair-word[data-answer='want'][aria-pressed='false'] { color: var(--tea-gold-lt); }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions .decision-pair-line { order: 9; flex: 1 0 100%; padding: 0; border: 0; }
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions > .library-add-information { flex: none; min-height: var(--tap-min); margin: 0 0 0 auto; padding: 0; border: 0; border-radius: 0; color: var(--tea-text-sec); }
+/* Waiting's guide line: a slim strip on the card's darkest ground, the one action the only gold on the card. */
+html[data-curate-dir='B'][data-curate-card] .library-waiting .library-guided-card .tea-card-guide { min-height: var(--space-8); padding-inline: var(--cc-pad); background: var(--cc-foot); }
+html[data-curate-dir='B'][data-curate-card] .library-waiting .library-guided-card .tea-card-guide-fact { font-family: var(--font-sans); font-size: var(--fs-ui-11); color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card] .library-waiting .library-guided-card .tea-card-guide-act { position: relative; min-height: var(--space-8); font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; color: var(--tea-gold-lt); }
+html[data-curate-dir='B'][data-curate-card] .library-waiting .library-guided-card .tea-card-guide-act::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) calc(var(--space-2) * -1); }
+html[data-curate-dir='B'][data-curate-wait='4'][data-curate-card] .library-waiting .library-guided-card .library-card-title-row { margin-top: 0; }
+html[data-curate-dir='B'][data-curate-wait='4'][data-curate-card] .library-waiting .library-waiting-cards { gap: var(--space-2); }
+html[data-curate-dir='B'][data-curate-wait='4'][data-curate-card] .library-waiting .library-supplier-header { padding-top: var(--space-6); }
+
+/* A tasted cup is its colour, not a tile. */
+html[data-curate-dir='B'][data-curate-card] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-quick-actions .library-tea-primary { background: transparent; }
+
+/* ─── 1. Today's tinted card, sleeker ─────────────────────────────────────
+   The band under the name wears the tea type, as today's card does; the
+   figures sit beside the tools; the answers rest on the card's foot. */
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-subrow {
+  background: linear-gradient(180deg, var(--cc-tint-hi), var(--cc-tint) 30%, var(--cc-tint-lo));
+  border-top: var(--border-w) solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 42%, var(--tea-bg));
+  border-bottom: var(--border-w) solid var(--tea-border);
+}
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-given-name > button { color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric { align-items: center; text-align: center; }
+
+/* ─── 2. A ledger ─────────────────────────────────────────────────────────
+   Four even lines. The type is a thin stripe down the card's edge and the
+   colour of its own word; the figures line is the one ruled band, each number
+   with its label beside it; tools and answers share the last line. */
+
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-workbar { display: contents; }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) { display: flex; flex-direction: column; }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-prices { order: 1; display: flex; justify-content: space-between; gap: var(--space-2); padding: 0 var(--cc-pad); background: color-mix(in srgb, var(--cc-tint) 38%, var(--cd-ground-2)); }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: var(--space-1); min-height: 0; height: var(--space-8); width: auto; flex: none; }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric > span:first-child { font-size: var(--fs-ui-10); font-weight: 400; letter-spacing: 0; text-transform: lowercase; line-height: var(--space-8); min-height: 0; }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric :is(strong, .library-inline-value) { font-size: var(--fs-ui-17); line-height: var(--space-8); width: auto; display: block; }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric .library-inline-value > button { position: relative; width: auto; height: var(--space-8); min-height: 0; min-width: 0; }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric .library-inline-value > button::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) calc(var(--space-2) * -1); }
+/* The last line: tools at the left, the three answers as plain words at the right. */
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-quick-actions { order: 2; position: relative; z-index: 1; align-self: flex-start; margin-bottom: calc(var(--tap-min) * -1); padding-inline-start: var(--space-1); }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-quick-actions > button { width: var(--space-8); }
+
+/* ─── Source, shared by the three ─────────────────────────────────────────
+   The same voices as the card: the name and every figure in the display
+   serif, the note in the italic serif, every word you tap in the small sans,
+   sentence case. A button is a slim outline inside its full tap height. */
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-card {
+  --cc-pad: var(--space-3);
+  --cc-chrome: calc(var(--space-8) - 2px);
+  --cc-tint: oklch(from var(--library-metal-hue) var(--library-metal-l) calc(c * .35) h);
+  --cc-tint-hi: oklch(from var(--library-metal-hue) calc(var(--library-metal-l) + .03) calc(c * .35) h);
+  --cc-tint-lo: oklch(from var(--library-metal-hue) calc(var(--library-metal-l) - .02) calc(c * .35) h);
+  --cc-edge: color-mix(in srgb, var(--library-accent, var(--tea-gold)) 26%, var(--tea-border));
+}
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .decision-pair-word,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :first-child button,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child > button,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-where :is(.library-supplier-name, .pill-quiet > span, div:last-child button, div:last-child button span) { font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0; text-transform: none; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-where { min-height: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-where .library-supplier-name { color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-name { padding-block: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-name input { font-size: var(--fs-ui-24); min-height: var(--tap-min); padding-block: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band input,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-purchase input,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band .curate-flow-value { font-size: var(--fs-ui-18); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band input::placeholder,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-purchase input::placeholder,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band .curate-flow-value.text-tea-text-dim,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .capture-form-trigger > span,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .capture-currency-trigger { font-size: var(--fs-ui-13); font-weight: 400; letter-spacing: 0; text-transform: none; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-card .curate-flow-band,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) { min-height: var(--tap-min); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band > *,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * { min-height: var(--tap-min); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-band > * + *,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * + * { border-inline-start: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-panel-note-row .tasting-voice-field { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-panel-note-row .tasting-voice-field textarea { font-size: var(--fs-ui-16); } /* 16px: a phone never zooms into a field */
+/* Reject and Want: one slim frame. Taste, Sample and Order: three slim outlines. */
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { border-bottom: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons .decision-pair-wrap { background: transparent; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair { height: var(--cc-chrome); min-height: 0; margin-block: calc((var(--tap-min) - var(--cc-chrome)) / 2); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word { position: relative; block-size: 100%; min-height: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair-word[data-answer='want'] { color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buttons .decision-pair > .decision-pair-word[aria-pressed='true'] { color: var(--tea-gold-lt); box-shadow: none; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .decision-pair-line { padding-inline: 0; border-top: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-testid='capture-action-footer'] { gap: var(--space-2); background: transparent; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button { min-height: var(--tap-min); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-testid='capture-action-footer'] > button + button { border-inline-start: 0; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] [data-testid='capture-action-footer'] .curate-compact-chrome { height: var(--cc-chrome); min-height: var(--cc-chrome); max-height: var(--cc-chrome); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: transparent; color: var(--tea-text-sec); }
+/* What Sample and Order open: the same slim outlines. */
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .curate-flow-buy-body { padding-inline: var(--space-3); }
+/* Save: the one gold button, slim. */
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details { padding-block: var(--space-1); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child { align-items: flex-end; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child > button { position: relative; width: auto; min-width: calc(var(--space-12) * 2); min-height: 0; height: var(--control-h-slim); padding-inline: var(--space-6); font-size: var(--fs-ui-13); font-weight: 600; border-radius: var(--radius-control); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-details > :last-child > button::after { content: ''; position: absolute; inset: calc(var(--space-1) * -1.25) 0; }
+
+/* ─── Source 1. Today's panel, sleeker ────────────────────────────────────
+   One framed panel, as today's Source is: where it is from on the panel's
+   darkest ground, the name, the band wearing the tea type, the price fields
+   set in, the note, then the answers on the panel's foot. */
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .library-supplier-group { margin-inline: 0; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-where { padding-inline: var(--space-3) 0; background: var(--tea-bg); border-radius: var(--radius-control) var(--radius-control) 0 0; }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-name { padding-inline: var(--space-3) var(--space-1); background: transparent; border-bottom: 0; }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band { background: linear-gradient(180deg, var(--cc-tint-hi), var(--cc-tint) 30%, var(--cc-tint-lo)); border-top: var(--border-w) solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 42%, var(--tea-bg)); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-band > *,
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * { padding-inline: var(--space-3) var(--space-2); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-purchase { background: var(--tea-bg); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .capture-mobile-weight-tools { padding-inline: var(--space-3); background: var(--cd-ground-2); border-top: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding-inline: 0 var(--space-1); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { padding-inline: var(--space-3); background: var(--tea-bg); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons + .curate-flow-buttons { margin-top: calc(var(--space-2) * -1); border-bottom: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-details { padding-inline: var(--space-3); }
+
+/* ─── 4. One and two together (Adrian, 2026-11-29; what B now shows) ──────
+   Card 1 with card 2's figures: the tinted band under the name, then one line
+   of figures, each number with its small label beside it (per gram, price, g),
+   then the tools, the small framed pair and Add information on the foot.
+   Source is draft 1's panel. */
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-prices { background: transparent; }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions { order: 3; gap: 0 var(--space-2); padding-inline: calc(var(--space-8) * 4) var(--cc-pad); }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions .decision-pair-word { min-width: var(--space-12); padding-inline: var(--space-2); }
+/* Source 4's lines and words (Adrian, 2026-11-29: "easier on the eyes"): the
+   card's frame is the same hairline as Source's panel, the pair has no ground
+   of its own, and the small labels beside the figures are the dim of Source's
+   own "g". */
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) { border-color: var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions .decision-pair { background: transparent; }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric > span:first-child { color: var(--tea-text-dim); }
+/* A little more room, spread over the lines (no more than a fifth taller in all):
+   the name, the band, the figures, the foot, and the gap between cards. */
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) { --cc-row: calc(var(--space-8) + var(--space-2) + 2px); --cc-fig-line: calc(var(--space-8) + var(--space-2)); --cc-foot-line: calc(var(--tap-min) + var(--space-2)); }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-card-subrow { min-height: var(--control-h-slim); }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric,
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric .library-inline-value > button { height: var(--cc-fig-line); }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric > span:first-child,
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric :is(strong, .library-inline-value) { line-height: var(--cc-fig-line); }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions { min-height: var(--cc-foot-line); }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-quick-actions { margin-bottom: calc(var(--cc-foot-line) * -1); padding-block: var(--space-1); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide { min-height: calc(var(--space-8) + var(--space-1)); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-card-grid,
+html[data-curate-dir='B'][data-curate-wait='4'][data-curate-card='4'] .library-waiting .library-waiting-cards { gap: var(--space-3); }
+/* The page and the card are close in tone (Adrian, 2026-11-30: "the back and
+   the front are the same contrast"), so card 4 stands off the page on a soft
+   dark glow: no offset, no light edge. */
+html[data-curate-dir='B'][data-curate-card='4'] { --cc-glow: 0 0 var(--space-1) rgb(var(--tea-shadow-rgb) / 0.45), 0 0 var(--space-6) rgb(var(--tea-shadow-rgb) / 0.6); }
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line),
+html[data-curate-dir='B'][data-curate-wait='4'][data-curate-card='4'] .library-waiting .library-tea-card:not(.library-guided-card),
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .library-supplier-group { box-shadow: var(--cc-glow); }
+/* Waiting's guide line is one sentence in the card's own small sans. */
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide-sentence { font-family: var(--font-sans); font-size: var(--fs-ui-12); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide-sentence :is(.tea-card-guide-fact, .tea-card-guide-act) { font-size: inherit; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide-sentence .tea-card-guide-act { min-height: 0; vertical-align: baseline; }
+/* A chosen tea (Adrian, 2026-11-30: "how much of it I want"): the form's
+   weights sit under the question as one slim strip, each a full tap, and the
+   card's answer row holds the one gold action. */
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .tea-card-guide-below { padding: 0 var(--cc-pad) var(--space-2); background: var(--cc-foot); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights { display: flex; height: var(--cc-chrome); margin-block: var(--space-1) var(--space-2); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--cd-ground-2); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights > button { position: relative; flex: 1 1 0; min-width: 0; font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights > button::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights > button + button { border-inline-start: var(--border-w) solid var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights > button[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-weight: 600; }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-weights > button:last-child { color: var(--tea-text-sec); }
+/* An ordered tea's way here: supplier, boat, you, as three small marks on a hairline, lit as far as it has come. */
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .order-leg-mark { display: flex; align-items: center; width: 100%; height: var(--space-2); margin-top: calc(var(--space-2) * -1); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .order-leg-mark > i { flex: none; width: calc(var(--space-1) * 1.25); height: calc(var(--space-1) * 1.25); background: var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .order-leg-mark > b { flex: 1 1 0; height: var(--border-w); background: var(--tea-border); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .order-leg-mark > :first-child, html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .order-leg-mark > :nth-child(2), html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .order-leg-mark:not([data-reach='1']) > :nth-child(3), html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .order-leg-mark[data-reach='3'] > :nth-child(4), html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .order-leg-mark[data-reach='4'] > :nth-child(n + 4) { background: var(--tea-gold-lt); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting :is(.next-order-add, .next-order-word) { flex: none; min-height: var(--tap-min); font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; white-space: nowrap; color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-add { font-weight: 600; color: var(--tea-gold-lt); }
+html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-add:disabled { color: var(--tea-text-sec); }
+
+/* The Library's All, To taste, Chosen and Waiting: the chosen word is gold, with
+   no bar under it, as on the Source, Library and Orders row (Adrian, 2026-12-01:
+   underlines are "not my style"). Each word keeps its own width, so no two touch. */
+html[data-curate-dir='B'] .library-segments { gap: var(--space-3); }
+html[data-curate-dir='B'] .library-segment { position: relative; flex: none; min-width: 0; border-bottom: 0; }
+/* The word is as wide as it reads; its tap reaches into the gap on each side. */
+html[data-curate-dir='B'] .library-segment::after { content: ''; position: absolute; inset: 0 calc(var(--space-2) * -1); }
+html[data-curate-dir='B'] .library-segment:first-child::after { inset-inline-start: calc(var(--space-6) * -1); }
+html[data-curate-dir='B'] .library-segment[aria-pressed='true'] { color: var(--tea-gold); }
+html[data-curate-dir='B'] .library-controls .list-controls-icons { margin-inline-start: var(--space-2); }

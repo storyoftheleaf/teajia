@@ -40,10 +40,10 @@ test.describe('Library compact row and shared tea record', () => {
     // display currency (libraryCardAmounts), with the quoted weight beside them.
     await expect(perGram(entry)).toHaveText('2');
     await expect(entry.getByRole('button', { name: /^Edit quote in / })).toHaveText('20.00');
-    for (const name of ['Taste Cloud Peak', 'Add information for Cloud Peak', 'Choose', 'Reject']) {
+    for (const name of ['Taste Cloud Peak', 'Add information for Cloud Peak', 'Want', 'Reject']) {
       await expect(entry.getByRole('button', { name, exact: true })).toBeVisible();
     }
-    await expect(entry.getByRole('button', { name: /^(Save|Unsave|Want|Edit entry|Delete entry)/ })).toHaveCount(0);
+    await expect(entry.getByRole('button', { name: /^(Save|Unsave|Chosen|Edit entry|Delete entry)/ })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const box = await entry.boundingBox();
     expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
@@ -80,16 +80,20 @@ test.describe('Library compact row and shared tea record', () => {
   test('keeps Sample list action in the shared record', async ({ page }) => {
     await page.getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).filter({ visible: true }).click();
     const record = page.getByTestId('library-entry-detail').filter({ visible: true });
-    await openRecordSection(page, 'Files & history');
-    await record.getByRole('button', { name: 'Add to Sample list', exact: true }).click();
-    await expect(record.getByRole('button', { name: 'In Sample list', exact: true })).toBeVisible();
+    // Sample is one of the record's six actions; "Ask for one" puts the tea on the Sample list.
+    const actions = record.getByTestId('tea-panel-actions');
+    await actions.getByRole('button', { name: 'Sample', exact: true }).click();
+    const choice = record.getByTestId('sample-choice');
+    await choice.getByRole('button', { name: 'Ask for one', exact: true }).click();
+    await expect(choice.getByRole('button', { name: 'On Sample list', exact: true })).toBeVisible();
+    await expect(actions.getByRole('button', { name: 'On Sample list', exact: true })).toBeVisible();
     expect(await page.evaluate(async id => {
       // @ts-expect-error Vite source module.
       const { useSampleCartStore } = await import('/src/samples/sampleCartStore.ts');
       return useSampleCartStore.getState().items.some((item: any) => item.compassEntryId === id);
     }, entryId)).toBe(true);
-    await record.getByRole('button', { name: 'In Sample list', exact: true }).click();
-    await expect(record.getByRole('button', { name: 'Add to Sample list', exact: true })).toBeVisible();
+    await choice.getByRole('button', { name: 'Remove', exact: true }).click();
+    await expect(choice.getByRole('button', { name: 'Ask for one', exact: true })).toBeVisible();
   });
 
   test('opens the existing Taste flow and returns to the same record', async ({ page }) => {
@@ -135,7 +139,8 @@ test.describe('Library compact row and shared tea record', () => {
 
   test('Add contains imports and has no secondary row action menu', async ({ page }) => {
     await page.getByRole('button', { name: 'Add to Library', exact: true }).filter({ visible: true }).click();
-    await expect(page.getByRole('button', { name: /Import files/ })).toBeVisible();
+    // Several teas at once opens Import, the one door for lists and files.
+    await expect(page.getByRole('button', { name: /Several teas at once/ })).toBeVisible();
     await expect(page.getByRole('button', { name: /New tea Capture/ })).toBeVisible();
   });
 });

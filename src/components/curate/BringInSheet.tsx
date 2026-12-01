@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
+import { useCurateRedesign } from './curateRedesign';
 
 /** What the tea is when it comes in. "sample" opens Source's Sample record
  *  (a received sample, never weighed); "bought" opens its Buy record. */
@@ -23,6 +24,7 @@ export const BringInSheet: React.FC<{
   children?: React.ReactNode;
 }> = ({ open, onOpenChange, onNewTea, onNewTeaware, onImport, children }) => {
   const [kind, setKind] = useState<BringInKind>('noted');
+  const redesign = useCurateRedesign();
   const close = () => onOpenChange(false);
   return (
     <BottomSheet open={open} onOpenChange={onOpenChange} title="Bring in" description="A tea, a sample or a list" large>
@@ -36,7 +38,8 @@ export const BringInSheet: React.FC<{
       <SheetOption label="New tea" hint="Capture it by typing a name, talking, or a photo of the package" onSelect={() => { close(); onNewTea(kind); }} />
       <SheetOption label="New teaware" hint="Capture a piece and its provenance" onSelect={() => { close(); onNewTeaware(kind); }} />
       <SheetOption label="Several teas at once" hint="Talk them through, or paste a list; each one waits for you to confirm" onSelect={() => { close(); onImport(); }} />
-      <SheetOption label="Import files" hint="A WeChat list, an invoice, a sheet or photos" onSelect={() => { close(); onImport(); }} />
+      {/* The redesign's question 8: "Several teas at once" opens the same panel. */}
+      {!redesign?.oneDoor && <SheetOption label="Import files" hint="A WeChat list, an invoice, a sheet or photos" onSelect={() => { close(); onImport(); }} />}
       {children}
     </BottomSheet>
   );

@@ -1,3 +1,5 @@
+// The UX preview answers its own API calls; it must be in place before anything fetches.
+import './pages/preview/uxCurateStock/installStub';
 import { shouldRetryQuery } from './lib/serviceAvailability';
 import React from 'react';
 import ReactDOM from 'react-dom/client';

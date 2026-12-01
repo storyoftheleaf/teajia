@@ -22,8 +22,9 @@ export async function openViewAndSort(page: Page) {
  * then slides away, staying in the DOM (and visible to Playwright) meanwhile.
  */
 async function sheetClosed(sheet: ReturnType<Page['getByRole']>) {
-  await expect(sheet).toHaveAttribute('data-state', 'closed');
-  await expect(sheet).not.toBeInViewport();
+  // It may also leave the DOM before the closed state is read.
+  await expect.poll(async () => (await sheet.count()) === 0 || (await sheet.getAttribute('data-state').catch(() => null)) === 'closed').toBe(true);
+  if (await sheet.count()) await expect(sheet).not.toBeInViewport();
 }
 
 /** Switch between List and Photos. */
@@ -65,12 +66,6 @@ export async function openLibraryFilters(page: Page) {
   const sheet = await openViewAndSort(page);
   await sheet.getByRole('button', { name: /^More filters/ }).click();
   await expect(page.getByLabel('Decision', { exact: true })).toBeVisible();
-}
-
-/** Batch review of tasted teas, reached from the View sheet. */
-export async function openTastingReview(page: Page) {
-  const sheet = await openViewAndSort(page);
-  await sheet.getByRole('button', { name: /^Review \d+ tasted teas$/ }).click();
 }
 
 /**

@@ -5,6 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import { useSampleStore } from './sampleStore';
 import { createEmptySample, createEmptySampleSet, SAMPLE_GRAM_PRESETS, SAMPLE_STATUS_CONFIG } from './types';
 import { SampleLabelSheet } from './SampleLabelSheet';
+import { useCurateRedesign } from '../components/curate/curateRedesign';
+import { PAIR_WORDS } from '../components/curate/DecisionControl';
 import type { TeaSample, SampleSet, SampleSetPurpose, SampleStatus } from './types';
 import type { TeaType, TeaCompassEntry } from '../components/TeaCompass/types';
 import { TEA_TYPES, createEmptyEntry, generateTeaKey } from '../components/TeaCompass/types';
@@ -337,6 +339,16 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
   );
 }
 
+/** A status's word: with the redesign's pair on, To Order and Passed read as Want and Reject (Q1). */
+function useStatusLabel() {
+  const pair = useCurateRedesign()?.pair ?? false;
+  return useCallback((status: SampleStatus) => {
+    if (pair && status === 'ordering') return PAIR_WORDS.want;
+    if (pair && status === 'passed') return PAIR_WORDS.reject;
+    return SAMPLE_STATUS_CONFIG[status].label;
+  }, [pair]);
+}
+
 // ── Sample Card (compact row) ──────────────────────────────────────────
 
 interface SampleCardProps {
@@ -355,7 +367,8 @@ interface SampleCardProps {
 function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGraduate, bulkMode, isSelected, onToggleSelect, noteCount }: SampleCardProps) {
   const navigate = useNavigate();
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const statusCfg = SAMPLE_STATUS_CONFIG[sample.status];
+  const statusLabel = useStatusLabel();
+  const statusCfg = { ...SAMPLE_STATUS_CONFIG[sample.status], label: statusLabel(sample.status) };
 
   return (
     <motion.div
@@ -500,10 +513,11 @@ interface BatchCardProps {
 
 function BatchCard({ sampleSet, tastedCount, totalCount, favoriteCount, graduatedCount, passedCount, onClick, isActive }: BatchCardProps & { isActive?: boolean }) {
   const purposeLabel = PURPOSE_LABEL[sampleSet.purpose] ?? sampleSet.purpose;
+  const pair = useCurateRedesign()?.pair ?? false;
   return (
     <button
       onClick={onClick}
-      className={`tap-target min-h-tap w-full text-left rounded-md border border-tea-border px-4 py-3 hover:bg-tea-elevated transition-colors ${isActive ? 'bg-tea-elevated ring-1 ring-inset ring-tea-gold/25' : 'bg-tea-surface'}`}
+      className={`tap-target min-h-tap flex w-full flex-col items-stretch text-left rounded-md border border-tea-border px-4 py-3 hover:bg-tea-elevated transition-colors ${isActive ? 'bg-tea-elevated ring-1 ring-inset ring-tea-gold/25' : 'bg-tea-surface'}`}
     >
       <div className="flex items-start justify-between gap-2 mb-1">
         <div className="flex-1 min-w-0">
@@ -530,7 +544,7 @@ function BatchCard({ sampleSet, tastedCount, totalCount, favoriteCount, graduate
             <span className="text-ui-12 text-tea-gold num">{graduatedCount} in stock</span>
           )}
           {passedCount > 0 && (
-            <span className="text-ui-12 text-tea-text-dim num">{passedCount} passed</span>
+            <span className="text-ui-12 text-tea-text-dim num">{passedCount} {pair ? 'rejected' : 'passed'}</span>
           )}
         </div>
       )}
@@ -671,7 +685,17 @@ function CompassImportModal({ setId, onClose, defaultVendorId, defaultVendorName
 
 // ── Main Component ─────────────────────────────────────────────────────
 
-export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedOverlayChange }: { embeddedMode?: 'list' | 'detail'; initialSetId?: string; onNestedOverlayChange?: (open: boolean) => void } = {}) {
+export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedOverlayChange, onOpenBatch, onBackToList }: {
+  embeddedMode?: 'list' | 'detail';
+  initialSetId?: string;
+  onNestedOverlayChange?: (open: boolean) => void;
+  /** The batch row opens a step the caller keeps in the address (the Samples sheet's `&batch=`). */
+  onOpenBatch?: (id: string) => void;
+  /** Back from a batch is the caller's step back. */
+  onBackToList?: () => void;
+} = {}) {
+  const redesign = useCurateRedesign();
+  const statusLabel = useStatusLabel();
   const {
     sampleSets,
     samples,
@@ -758,6 +782,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   }, [showLabels, editingSampleId, onNestedOverlayChange]);
 
   const visibleSets = sampleSets.filter(s => !s.archived);
+  const toList = () => { if (onBackToList) onBackToList(); else setView('batches'); };
   const activeSet = visibleSets.find((s) => s.id === activeSetId);
   const activeSamples = activeSetId ? getSamplesForSet(activeSetId) : [];
 
@@ -827,13 +852,16 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
     setCreatingBatch(false);
     setNewBatchName('');
     setActiveSetId(newSet.id);
-    if (embeddedMode) {
+    // In the Samples sheet the new batch opens as its own step, as it opens here elsewhere.
+    if (onOpenBatch) {
+      onOpenBatch(newSet.id);
+    } else if (embeddedMode) {
       setStoreActiveSet(newSet.id);
     } else {
       setView('batch');
     }
     setBatchDetailsOpen(true);
-  }, [addSampleSet, embeddedMode, newBatchName, setStoreActiveSet]);
+  }, [addSampleSet, embeddedMode, newBatchName, onOpenBatch, setStoreActiveSet]);
 
   const handleDeleteSet = useCallback(
     (id: string) => {
@@ -972,9 +1000,10 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
         style={embeddedMode === 'list' ? undefined : { borderBottom: '1px solid var(--tea-accent-sub)' }}>
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <Package size={20} className="text-tea-gold" />
-          <span className="text-ui-16 font-semibold text-tea-text">Operational batches</span>
+          <span className="text-ui-16 font-semibold text-tea-text">{redesign ? 'Sample batches' : 'Operational batches'}</span>
           <span className="text-ui-12 text-tea-text-dim num ml-1">{visibleSets.length} batch{visibleSets.length !== 1 ? 'es' : ''}</span>
-          {!embeddedMode && (
+          {/* Every sample across the batches; the Samples sheet's list keeps it too. */}
+          {(!embeddedMode || onOpenBatch) && (
             <button
               onClick={() => { setView('all'); setStatusFilter('all'); setSearchQuery(''); }}
               className="tap-target min-h-tap text-ui-12 text-tea-gold hover:text-tea-gold-lt ml-0.5"
@@ -1055,6 +1084,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                   passedCount={passed}
                   isActive={embeddedMode === 'list' && ss.id === storeActiveSetId}
                   onClick={() => {
+                    if (onOpenBatch) { onOpenBatch(ss.id); return; }
                     setActiveSetId(ss.id);
                     if (embeddedMode === 'list') {
                       setStoreActiveSet(ss.id);
@@ -1090,7 +1120,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
           style={{ borderBottom: '1px solid var(--tea-accent-sub)' }}>
           {embeddedMode !== 'detail' && (
             <button
-              onClick={() => setView('batches')}
+              onClick={toList}
               className="tap-target p-1 -ml-1 text-tea-text-sec hover:text-tea-text transition-colors"
               aria-label="Back to batches"
             >
@@ -1279,7 +1309,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                           archiveSampleSet(activeSet.id);
                           const next = visibleSets.find(s => s.id !== activeSet.id && !s.archived);
                           setActiveSetId(next?.id ?? null);
-                          if (embeddedMode) { setStoreActiveSet(next?.id ?? null); } else { setView('batches'); }
+                          if (embeddedMode) { setStoreActiveSet(next?.id ?? null); } else { toList(); }
                         }
                       }}
                       className="tap-target min-h-tap flex items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors"
@@ -1291,7 +1321,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                       onClick={() => {
                         if (window.confirm(`Delete "${activeSet.name || 'this batch'}"? This will permanently delete all ${activeSamples.length} sample${activeSamples.length !== 1 ? 's' : ''} and their tasting records.`)) {
                           handleDeleteSet(activeSet.id);
-                          if (!embeddedMode) setView('batches');
+                          if (!embeddedMode) toList();
                         }
                       }}
                       className="tap-target min-h-tap flex items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors"
@@ -1321,9 +1351,9 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
               { label: 'untasted', count: statusCounts.untasted },
               { label: 'tasted', count: statusCounts.tasted },
               { label: 'favorite', count: statusCounts.favorite },
-              { label: 'to order', count: statusCounts.ordering },
-              { label: 'passed', count: statusCounts.passed },
-              { label: 'graduated', count: statusCounts.graduated },
+              { label: redesign?.pair ? 'want' : 'to order', count: statusCounts.ordering },
+              { label: redesign?.pair ? 'rejected' : 'passed', count: statusCounts.passed },
+              { label: redesign ? 'in Stock' : 'graduated', count: statusCounts.graduated },
             ].map(({ label, count }) => (
               <span
                 key={label}
@@ -1357,7 +1387,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                 onClick={() => setStatusFilter(s)}
                 className={`pill text-ui-12 ${statusFilter === s ? 'pill-active' : ''}`}
               >
-                {s === 'all' ? 'All' : SAMPLE_STATUS_CONFIG[s].label}
+                {s === 'all' ? 'All' : statusLabel(s)}
               </button>
             ))}
           </div>
@@ -1402,7 +1432,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
       <div className="flex items-center gap-2 px-3 pt-3 pb-2"
         style={{ borderBottom: '1px solid var(--tea-accent-sub)' }}>
         <button
-          onClick={() => setView('batches')}
+          onClick={toList}
           className="tap-target p-1 -ml-1 text-tea-text-sec hover:text-tea-text transition-colors"
           aria-label="Back to batches"
         >
@@ -1435,7 +1465,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
               onClick={() => setStatusFilter(s)}
               className={`pill text-ui-12 ${statusFilter === s ? 'pill-active' : ''}`}
             >
-              {s === 'all' ? 'All' : SAMPLE_STATUS_CONFIG[s].label}
+              {s === 'all' ? 'All' : statusLabel(s)}
             </button>
           ))}
         </div>
@@ -1475,7 +1505,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   return (
     <>
       {embeddedMode === 'list'
-        ? renderBatchList()
+        ? (view === 'all' ? renderAllSamples() : renderBatchList())
         : embeddedMode === 'detail'
           ? renderBatchDetail()
           : (
@@ -1502,7 +1532,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
               }}
               className="pill text-ui-12"
             >
-              → {SAMPLE_STATUS_CONFIG[s].label}
+              → {statusLabel(s)}
             </button>
           ))}
         </div>

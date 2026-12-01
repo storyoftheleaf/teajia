@@ -5644,7 +5644,7 @@ body.cart-panel-open .commerce-dock {
 .library-tea-card .library-card-name > button, .library-more-action { min-height:40px; }
 .library-tea-card .library-card-subrow { min-height:32px; }
 .library-tea-card .library-given-name > button, .library-tea-card .library-card-year > button { height:32px; min-height:32px; }
-.library-workbar { display:grid; grid-template-columns:76px minmax(0,1fr); align-items:center; }
+.library-workbar { display:grid; grid-template-columns:minmax(76px,auto) minmax(0,1fr); align-items:center; }
 .library-quick-actions { display:flex; align-items:center; }
 .library-quick-actions > button { width:38px; min-height:var(--tap-min); display:flex; align-items:center; justify-content:center; color:var(--tea-text-sec); background:transparent; border:0; padding:0; }
 .library-quick-actions .library-tea-primary.is-tasted { color:var(--library-accent); }
@@ -7875,6 +7875,8 @@ body.cart-panel-open .commerce-dock {
 .stock-phone-folded .stock-phone-room [role="row"] { border-top-left-radius:0; }
 /* Stock's supplier header: the name with its V number beside it, then its facts under the name. */
 .stock-phone-supplier { padding:var(--space-1) 0 var(--space-2) var(--space-3); }
+/* Count mode on the phone: the tea being counted is raised a tone, as on the laptop. */
+div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .stock-phone-supplier .supplier-line { padding:0; }
 .stock-phone-supplier-facts { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 var(--space-2); margin-top:calc(var(--space-2) * -1); padding:0 var(--space-3) 0 0; }
 /* The last rules in the Stock top bar go too: the chosen tab and the chosen
@@ -7997,6 +7999,20 @@ body.cart-panel-open .commerce-dock {
 .library-waiting-photo { width: var(--tap-min); height: var(--tap-min); }
 .library-waiting-row .tea-card-title > button { white-space: normal; overflow: visible; }
 .library-waiting { max-width: calc(var(--space-12) * 15); }
+/* A tea card's guide line (TeaCardGuide): what the card waits for, dim, and
+   its one action as a gold word. `lead` lights the card's own control instead. */
+.tea-card-guide { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap-min); margin: 0; }
+.tea-card-guide-fact { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-ui-12); color: var(--tea-text-sec); }
+.tea-card-guide-act { display: inline-flex; flex: none; align-items: center; min-height: var(--tap-min); font-size: var(--fs-ui-13); color: var(--tea-gold-lt); white-space: nowrap; }
+/* The guide said as one sentence: it wraps, and the action is words inside it. */
+.tea-card-guide-sentence { display: block; padding-block: var(--space-2); line-height: var(--lh-normal, 1.5); }
+.tea-card-guide-sentence .tea-card-guide-fact { overflow: visible; white-space: normal; }
+.tea-card-guide-sentence .tea-card-guide-act { position: relative; display: inline; min-width: 0; min-height: 0; padding: 0; font-size: inherit; line-height: inherit; }
+.tea-card-guide-sentence .tea-card-guide-act::after { content: ''; position: absolute; inset: calc(var(--space-3) * -1) calc(var(--space-2) * -1); }
+.library-guide-lead-pair .decision-pair-word[data-answer='want'][aria-pressed='false'] { color: var(--tea-gold-lt); }
+.library-guide-lead-pair .decision-pair-word[data-answer='reject'][aria-pressed='false'] { color: var(--tea-text); }
+.library-guide-lead-cup .library-quick-actions .library-tea-primary { color: var(--tea-gold); }
+.library-waiting-face { display: block; flex: none; width: calc(var(--space-8) + var(--space-2)); }
 
 /* One row of list controls (ListControls) and one wide supplier line
    (SupplierLine), shared by the Curate Library and Stock's phone list
@@ -8056,3 +8072,37 @@ body.cart-panel-open .commerce-dock {
 /* Hold a supplier on the phone rail and drag it (Adrian, 2026-11-29). */
 .stock-phone-strip>[data-reorder-key] { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; transition:transform var(--dur-micro) var(--ease-default); }
 .stock-phone-strip>[data-dragging="true"] { transition:none; background:var(--tea-elevated); box-shadow:inset calc(var(--border-w) * 2) 0 0 var(--tea-gold), var(--shadow-lg); }
+/* The Reject and Want pair (curate/DecisionControl.tsx, DecisionPair). Three
+   looks for Adrian's pick; every one keeps Reject left and Want right, one tap,
+   and the quiet line under it. */
+.decision-pair-wrap { display: inline-flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.decision-pair-wrap.w-full { display: flex; }
+.decision-pair { display: inline-flex; min-width: 0; align-items: stretch; }
+.decision-pair-full { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+.decision-pair-word { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: var(--tap-min); min-width: 0; padding-inline: var(--space-3); color: var(--tea-text-sec); font-size: var(--fs-ui-13); white-space: nowrap; transition: color 120ms ease-out, background-color 120ms ease-out; }
+.decision-pair-word:hover { color: var(--tea-text); }
+.decision-pair-word:disabled { opacity: 0.6; }
+/* Look 1: one thin frame, a hairline between, the lit word lifted with the gold underline of today's "Chosen". */
+.decision-pair[data-look='1'] { border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-control); overflow: hidden; }
+.decision-pair[data-look='1'] > .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-keyline); }
+.decision-pair[data-look='1'] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-elevated); color: var(--tea-text); box-shadow: inset 0 -2px var(--tea-gold); }
+/* Look 2: two outlined buttons apart, the lit one filled. */
+.decision-pair[data-look='2'] { gap: var(--space-2); }
+.decision-pair[data-look='2'] > .decision-pair-word { border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
+.decision-pair[data-look='2'] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); border-color: var(--tea-gold); color: var(--tea-gold); }
+/* Look 3: two words on the card, no frame, the lit one gold with a check. */
+.decision-pair[data-look='3'] { gap: var(--space-1); }
+.decision-pair[data-look='3'] > .decision-pair-word[aria-pressed='true'] { color: var(--tea-gold); font-weight: 600; }
+.decision-pair-line { margin: 0; line-height: 1.4; }
+.decision-pair-link { color: var(--tea-text); text-decoration: underline; text-underline-offset: 3px; }
+/* The slider's marks as words you tap (the redesign's question 6). */
+.gram-slider-num.gram-slider-mark { pointer-events: auto; top: -15px; min-width: var(--tap-min); min-height: var(--tap-min); justify-content: center; padding-inline: 0; line-height: 1; }
+/* The pair on a Library card takes the two cells Choose and Reject had. */
+.library-tea-card .library-tea-actions > .decision-pair-wrap { grid-column: span 2; }
+/* The redesign's Source: camera, note box and mic on one row. */
+[data-form-layout='flow'] .curate-panel-note-row { display: flex; flex-direction: row; align-items: center; gap: var(--space-2); }
+/* The redesign's one-page tea panel: the jump row stays at the top while scrolling. */
+.tea-panel-jump { position: sticky; top: 0; z-index: 2; background: var(--tea-bg); margin-inline: calc(var(--space-2) * -1); padding-inline: var(--space-2); }
+.tea-panel-section { padding-block: var(--space-4); border-bottom: var(--border-w) solid var(--tea-border); scroll-margin-top: var(--tap-min); }
+.tea-panel-section:last-child { border-bottom: 0; }
+.tea-panel-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }

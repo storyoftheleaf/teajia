@@ -18,11 +18,14 @@ export interface GramSliderProps {
   value: number | undefined;
   onChange: (grams: number) => void;
   className?: string;
+  /** Optional: the marks under the rail are words you tap for that weight,
+   *  spaced evenly (each preset one step along the rail) so none is dropped. */
+  tapMarks?: boolean;
 }
 
 const FREE_STEP = 5; // in-between values round to the nearest 5g
 
-export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange, className = '' }) => {
+export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange, className = '', tapMarks = false }) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
 
@@ -32,8 +35,27 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
   const max = presets[presets.length - 1];
   const range = Math.max(1, max - min);
 
+  // Where a weight sits along the rail, 0 to 1: by value, or with tap marks one
+  // even step per preset (in-between weights are placed between their two).
+  const even = tapMarks && presets.length > 1;
+  const toFraction = (grams: number): number => {
+    if (!even) return (grams - min) / range;
+    const steps = presets.length - 1;
+    for (let i = 0; i < steps; i += 1) {
+      if (grams <= presets[i + 1]) return (i + (grams - presets[i]) / Math.max(1, presets[i + 1] - presets[i])) / steps;
+    }
+    return 1;
+  };
+  const fromFraction = (f: number): number => {
+    if (!even) return min + f * range;
+    const steps = presets.length - 1;
+    const at = f * steps;
+    const i = Math.min(steps - 1, Math.floor(at));
+    return presets[i] + (at - i) * (presets[i + 1] - presets[i]);
+  };
+
   const current = value != null ? Math.min(max, Math.max(min, value)) : min;
-  const fraction = (current - min) / range;
+  const fraction = toFraction(current);
   const isPreset = value != null && presets.includes(value);
   const isSet = value != null;
 
@@ -43,14 +65,14 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
       if (!track) return min;
       const rect = track.getBoundingClientRect();
       const f = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-      const raw = min + f * range;
+      const raw = fromFraction(f);
       // Soft snap: magnetize to a preset only within a small window; otherwise
       // keep the free value rounded to 5g so any in-between amount is reachable.
-      const snapWindow = range * 0.035;
+      const snapWindow = 0.035;
       let best = presets[0];
       let bestDiff = Infinity;
       for (const p of presets) {
-        const d = Math.abs(p - raw);
+        const d = Math.abs(toFraction(p) - f);
         if (d < bestDiff) {
           bestDiff = d;
           best = p;
@@ -59,7 +81,8 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
       if (bestDiff <= snapWindow) return best;
       return Math.min(max, Math.max(min, Math.round(raw / FREE_STEP) * FREE_STEP));
     },
-    [presets, min, max, range]
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- toFraction/fromFraction follow presets and tapMarks
+    [presets, min, max, range, even]
   );
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -97,7 +120,7 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
   const labels: { p: number; pct: number }[] = [];
   let lastPct = -Infinity;
   presets.forEach((p, i) => {
-    const pct = ((p - min) / range) * 100;
+    const pct = toFraction(p) * 100;
     const isEnd = i === 0 || i === presets.length - 1;
     if (isEnd || pct - lastPct >= 11) {
       labels.push({ p, pct });
@@ -143,7 +166,7 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
               <span
                 key={`tick-${p}`}
                 className="gram-slider-tick"
-                style={{ left: `${((p - min) / range) * 100}%` }}
+                style={{ left: `${toFraction(p) * 100}%` }}
                 aria-hidden
               />
             ))}
@@ -169,6 +192,22 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
           {/* Preset numbers on a clean scale beneath the rail. */}
           <div className="gram-slider-scale">
             {labels.map(({ p, pct: lpct }, i) => (
+              tapMarks ? (
+              <button
+                type="button"
+                key={p}
+                className={`gram-slider-num gram-slider-mark tap-target font-sans text-ui-12 tabular-nums ${
+                  isPreset && value === p ? 'text-tea-gold font-medium' : 'text-tea-text-sec'
+                }`}
+                style={{ left: `${lpct}%`, transform: 'translateX(-50%)' }}
+                aria-label={`${p} grams`}
+                aria-pressed={value === p}
+                onPointerDown={event => event.stopPropagation()}
+                onClick={() => onChange(p)}
+              >
+                {p}
+              </button>
+              ) : (
               <span
                 key={p}
                 className={`gram-slider-num font-sans text-ui-12 tabular-nums ${
@@ -187,6 +226,7 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
               >
                 {p}
               </span>
+              )
             ))}
           </div>
         </div>

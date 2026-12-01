@@ -5,6 +5,7 @@ import type { CompassCategory } from './types';
 import { BottomSheet } from '../shared/BottomSheet';
 import { SyncIndicator } from './SyncIndicator';
 import { Button } from '../shared/Button';
+import { useCurateRedesign } from '../curate/curateRedesign';
 
 /** Source header: vendor, one context action, new entry and save.
  *
@@ -26,6 +27,8 @@ interface CaptureContextChipsProps {
   batchMode?: boolean;
   onToggleBatchMode?: () => void;
   onShare?: () => void;
+  /** Optional: runs before the small Save (the redesign keeps the note box's text). */
+  beforeSave?: () => void;
   /** 'row' (default): one line of chips. 'supplier' (the 'flow' form): one
    *  line, the vendor as the heading holding Run and `secondLine` beside it,
    *  the plus at the end. Share is not drawn there: the form puts
@@ -45,8 +48,10 @@ export const CaptureContextChips: React.FC<CaptureContextChipsProps> = ({
   onShare,
   variant = 'row',
   secondLine,
+  beforeSave,
 }) => {
   const [runSheetOpen, setRunSheetOpen] = React.useState(false);
+  const redesign = useCurateRedesign();
 
   const sessionEntryIds = useTeaCompassStore((s) => s.sessionEntryIds);
   const pendingEntries = useTeaCompassStore((s) => s.pendingEntries);
@@ -146,7 +151,7 @@ export const CaptureContextChips: React.FC<CaptureContextChipsProps> = ({
 
   const syncIndicator = (
       <div className="shrink-0 pl-1 md:ml-auto">
-        <SyncIndicator entryId={entryId} />
+        <SyncIndicator entryId={entryId} beforeSave={beforeSave} />
       </div>
   );
 
@@ -194,11 +199,12 @@ export const CaptureContextChips: React.FC<CaptureContextChipsProps> = ({
           })}
 
           <div className="flex flex-wrap items-center gap-2 px-3">
-          <Button variant="secondary" size="sm"
+          {/* The redesign's question 8: the "+" beside the Context chip is the one door. */}
+          {!redesign?.oneDoor && <Button variant="secondary" size="sm"
             type="button"
             onClick={() => { startNewCapture(category); setRunSheetOpen(false); }}
             icon={<Plus size={14} aria-hidden />}
-          >New entry</Button>
+          >New entry</Button>}
 
           {onToggleBatchMode && (
             <Button variant="secondary" size="sm"

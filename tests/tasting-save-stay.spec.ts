@@ -9,6 +9,7 @@ test('Save keeps tasting open even after the tea leaves To taste', async ({ page
   }] });
   await page.goto('/admin/compass?tab=library');
   await page.getByRole('button', { name: /^To taste/ }).click();
+  await expect(page.getByRole('button', { name: /^To taste/ })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Taste Save in place tea', exact: true }).click();
   const nav = page.getByRole('navigation', { name: 'Tasting sections' });
   await nav.getByRole('button', { name: 'Effect', exact: true }).click();

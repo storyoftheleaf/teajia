@@ -16,6 +16,7 @@ const unfinishedImport = { batch: { id: 'unfinished-source', title: 'Chen unfini
 const visible = (page: Page, testId: string) => page.getByTestId(testId).filter({ visible: true });
 const row = (page: Page) => visible(page, `library-entry-${entryId}`);
 const record = (page: Page) => visible(page, 'library-entry-detail');
+const stockButton = (page: Page) => record(page).getByTestId('tea-panel-actions').getByRole('button', { name: 'Stock', exact: true });
 
 
 async function noOverflow(page: Page) {
@@ -47,16 +48,15 @@ test.describe('Library workspace handoffs', () => {
     await openLibrary(page);
     // Per gram is a bare number in the display currency (libraryCardAmounts).
     await expect(row(page).locator('span:text-is("Per gram") + strong')).toHaveText('0.1');
-    await expect(row(page)).toContainText('Chosen');
-    // Ordered teas read as Chosen on their cards; the quantities live in the record's Orders tab.
-    for (const id of ['workspace-white', 'workspace-oolong']) {
-      await expect(visible(page, `library-entry-${id}`).getByRole('button', { name: 'Chosen', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    // A chosen tea, and an ordered one, has Want lit on its card; the quantities live in the record's Orders section.
+    for (const id of [entryId, 'workspace-white', 'workspace-oolong']) {
+      await expect(visible(page, `library-entry-${id}`).getByRole('button', { name: 'Want', exact: true })).toHaveAttribute('aria-pressed', 'true');
     }
     await visible(page, 'library-entry-workspace-oolong').getByRole('button', { name: 'Add information for Mountain Oolong', exact: true }).click();
     const oolongOrders = await openRecordSection(page, 'Purchasing');
-    await expect(oolongOrders.getByRole('region', { name: 'Purchase facts' })).toContainText(/Ordered\s*100/);
-    await expect(oolongOrders.getByRole('region', { name: 'Purchase facts' })).toContainText(/Received\s*60/);
-    await expect(oolongOrders.getByRole('region', { name: 'Purchase facts' })).toContainText(/Incoming\s*40/);
+    await expect(oolongOrders).toContainText(/Ordered\s*100/);
+    await expect(oolongOrders).toContainText(/Received\s*60/);
+    await expect(oolongOrders).toContainText(/Incoming\s*40/);
     await closeRecord(page);
     await expect(row(page).getByRole('button', { name: /Save|Carry|Pass|Add to/ })).toHaveCount(0);
     for (const theme of ['light', 'dark']) {
@@ -81,7 +81,8 @@ test.describe('Library workspace handoffs', () => {
     await expect(record(page).getByRole('textbox', { name: 'Add a note', exact: true })).toBeVisible();
     // Taste is on the record's own row and again on the tea's path; either opens the tasting.
     await expect(record(page).getByTestId('tea-record-scroll').getByRole('button', { name: 'Taste', exact: true }).first()).toBeVisible();
-    await expect(record(page).getByTestId('tea-record-scroll').getByRole('region', { name: 'Inventory handoff' })).toHaveCount(1);
+    // Stock is one of the record's six actions, once.
+    await expect(stockButton(page)).toHaveCount(1);
     await page.screenshot({ path: `/tmp/library-workspace-${info.project.name.includes('Mobile') ? 'phone393' : 'desktop'}-record-top.png`, fullPage: false, animations: 'disabled' });
     await record(page).getByRole('textbox', { name: 'Add a note', exact: true }).fill('The farmer picked this before the spring rain.');
     await record(page).getByRole('button', { name: 'Add note', exact: true }).click();
@@ -89,8 +90,8 @@ test.describe('Library workspace handoffs', () => {
     await openRecordSection(page, 'Source material');
     await expect(record(page).getByRole('textbox', { name: 'Note from You', exact: true })).toHaveValue('The farmer picked this before the spring rain.');
     await expect(record(page).getByRole('textbox', { name: 'Notes', exact: true })).toHaveValue(sourceEntry.notes);
-    await openRecordSection(page, 'Tea photos');
-    await expect(record(page).getByRole('region', { name: 'Tea photos' }).getByAltText('Photo 1').first()).toBeVisible();
+    const photos = await openRecordSection(page, 'Tea photos');
+    await expect(photos.getByAltText('Photo 1').first()).toBeVisible();
     await openRecordSection(page, 'Story & description');
     await record(page).getByRole('textbox', { name: 'Description', exact: true }).fill('Edited description with a clear origin and harvest.');
     await record(page).getByRole('textbox', { name: 'Description', exact: true }).press('Tab');
@@ -103,12 +104,12 @@ test.describe('Library workspace handoffs', () => {
     expect((await sourceState(page))?.description).toBe('Edited description with a clear origin and harvest.');
     await noOverflow(page);
     await record(page).getByTestId('tea-record-scroll').evaluate(element => { element.scrollTop = element.scrollHeight; });
-    await record(page).getByRole('button', { name: 'Add to Stock', exact: true }).scrollIntoViewIfNeeded();
+    await stockButton(page).scrollIntoViewIfNeeded();
     await page.screenshot({ path: `/tmp/library-workspace-${info.project.name.includes('Mobile') ? 'phone393' : 'desktop'}-record-footer.png`, fullPage: false, animations: 'disabled' });
     expect((await header.boundingBox())!.y).toBeCloseTo(headerBox!.y, 0);
     await expect(record(page).getByRole('textbox', { name: 'Add a note', exact: true })).not.toBeInViewport();
     if (info.project.name.includes('Mobile')) {
-      const footerAction = await record(page).getByRole('button', { name: 'Add to Stock', exact: true }).boundingBox();
+      const footerAction = await stockButton(page).boundingBox();
       // The open sheet hides the page from the accessibility tree, so find the bar by its markup.
       const bottomNav = await page.locator('nav[aria-label="Main navigation"]').filter({ visible: true }).boundingBox();
       expect(footerAction).not.toBeNull();
@@ -124,7 +125,7 @@ test.describe('Library workspace handoffs', () => {
     await expect(page.getByRole('button', { name: 'Open Chen unfinished invoice' })).toBeHidden();
     await page.getByRole('button', { name: 'Add to Library' }).filter({ visible: true }).click();
     await expect(page.getByRole('button', { name: 'Open Chen unfinished invoice' })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Import files/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Several teas at once/ })).toBeVisible();
     await page.keyboard.press('Escape');
     // The display currency is one choice in Price display; cards always compare per gram.
     const perGram = row(page).locator('span:text-is("Per gram") + strong');
@@ -146,7 +147,7 @@ test.describe('Library workspace handoffs', () => {
   test('explicit promotion leaves the active Library and retains its same shared record under Transferred', async ({ page }) => {
     await openLibrary(page);
     await row(page).getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).click();
-    await record(page).getByRole('button', { name: 'Add to Stock', exact: true }).click();
+    await stockButton(page).click();
     await expect.poll(() => compassCreatedProducts(page).length).toBe(1);
     await expect.poll(async () => (await sourceState(page))?.draftProductId).toBe(`product-${entryId}`);
     await closeRecord(page);
@@ -159,9 +160,9 @@ test.describe('Library workspace handoffs', () => {
     await row(page).getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).click();
     await openRecordSection(page, 'Source material');
     await expect(record(page).getByRole('textbox', { name: 'Notes', exact: true })).toHaveValue(sourceEntry.notes);
-    await expect(record(page).getByRole('button', { name: /View in Stock/ })).toBeVisible();
-    await openRecordSection(page, 'Tea photos');
-    await expect(record(page).getByRole('region', { name: 'Tea photos' }).getByAltText('Photo 1').first()).toBeVisible();
+    await expect(record(page).getByTestId('tea-panel-actions').getByRole('button', { name: /In Stock/ })).toBeVisible();
+    const photos = await openRecordSection(page, 'Tea photos');
+    await expect(photos.getByAltText('Photo 1').first()).toBeVisible();
     await noOverflow(page);
   });
 });

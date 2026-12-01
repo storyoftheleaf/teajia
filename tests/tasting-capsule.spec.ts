@@ -6,7 +6,7 @@ test('mobile tasting capsule keeps all sections reachable and preserves storage 
   await installCompassHarness(page);
   await openCompass(page);
   await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Capsule tasting');
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   const nav = page.getByRole('navigation', { name: 'Tasting sections' });
   await expect(nav).toBeVisible();
   for (const label of ['Texture', 'Effect', 'Taste', 'Storage']) {

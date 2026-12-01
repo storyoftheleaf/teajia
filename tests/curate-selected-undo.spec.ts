@@ -13,7 +13,7 @@ for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
       return route.fulfill({ json: {confirmation_token:'chosen-token',preview:{changes:[{entity:'tea',id:'undo-tea',before:{name:'Sample for undo'},after:{name:'Old name'}}]}} });
     });
     await page.goto(`${path}?tab=library&entry=undo-tea`);
-    await page.getByRole('tablist',{name:'Tea workspace'}).getByRole('tab',{name:'Files',exact:true}).click();
+    await page.getByRole('tablist',{name:'Jump to'}).filter({visible:true}).getByRole('tab',{name:'Files',exact:true}).click();
     const tools=page.getByRole('region',{name:'Files and change history'}).filter({visible:true}).first();
     await tools.getByText('Change history (1)',{exact:true}).click();
     await tools.getByRole('button',{name:'Preview undo',exact:true}).click();

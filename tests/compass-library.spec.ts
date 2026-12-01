@@ -1,7 +1,7 @@
 import { test, expect, type Page, tapFloor } from './fixtures';
 import { compassRequestCount, expectNoUnhandledCompassApi, installCompassHarness, openCompass } from './helpers/compassHarness';
 import { closeRecord, openRecordSection } from './helpers/teaRecord';
-import { librarySearch, openLibraryFilters, openTastingReview, openViewAndSort, showRejected, showTransferred, toggleLibraryPhotos } from './helpers/libraryView';
+import { librarySearch, openLibraryFilters, openViewAndSort, showRejected, showTransferred, toggleLibraryPhotos } from './helpers/libraryView';
 
 
 test.describe('Curate context retrieval', () => {
@@ -232,20 +232,23 @@ test.describe('Curate Library decisions and retrieval', () => {
       return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ id: 'inventory-river', alreadyPromoted: false }) });
     });
     await page.getByRole('button', { name: 'Add information for River Stone', exact: true }).filter({ visible: true }).click();
-    const createAction = page.getByRole('button', { name: 'Add to Stock', exact: true });
+    // The one-page tea record's Stock action (Taste, Photo, Talk; Sample, Order, Stock).
+    const actions = page.getByTestId('tea-panel-actions').filter({ visible: true });
+    const createAction = actions.getByRole('button', { name: 'Stock', exact: true });
     // The control is a .pill now rather than a .tap-target. Both carry the
     // 44px floor, so assert the floor itself: which class delivers it is an
     // implementation detail, and the reason this assertion exists is the
     // target size.
     await expect.poll(async () => (await createAction.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(tapFloor());
     await createAction.click();
-    await expect(page.getByRole('button', { name: /View in Stock/ })).toBeVisible();
+    const inStock = actions.getByRole('button', { name: /In Stock/ });
+    await expect(inStock).toBeVisible();
     // Same as above: .pill carries the same 44px floor, so measure the floor.
     await expect
-      .poll(async () => (await page.getByRole('button', { name: /View in Stock/ }).boundingBox())?.height ?? 0)
+      .poll(async () => (await inStock.boundingBox())?.height ?? 0)
       .toBeGreaterThanOrEqual(tapFloor());
     expect(promotions).toBe(1);
-    await page.getByRole('button', { name: /View in Stock/ }).click();
+    await inStock.click();
     await expect(page).toHaveURL(/\/admin\/stock\?panel=inventory-river/);
   });
 
@@ -258,7 +261,7 @@ test.describe('Curate Library decisions and retrieval', () => {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'inventory-river', alreadyPromoted: true }) });
     });
     await page.getByRole('button', { name: 'Add information for River Stone', exact: true }).filter({ visible: true }).click();
-    await page.getByRole('button', { name: 'Add to Stock', exact: true }).click();
+    await page.getByTestId('tea-panel-actions').filter({ visible: true }).getByRole('button', { name: 'Stock', exact: true }).click();
     await expect(page.getByText('Queued until the connection returns', { exact: true })).toBeVisible();
     expect(await page.evaluate(async () => {
       // @ts-expect-error Vite source import.
@@ -285,7 +288,7 @@ test.describe('Curate Library decisions and retrieval', () => {
       route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'Compass entry not found' }) }),
     );
     await page.getByRole('button', { name: 'Add information for River Stone', exact: true }).filter({ visible: true }).click();
-    await page.getByRole('button', { name: 'Add to Stock', exact: true }).click();
+    await page.getByTestId('tea-panel-actions').filter({ visible: true }).getByRole('button', { name: 'Stock', exact: true }).click();
     await expect(page.getByText('Could not add to Stock: Compass entry not found', { exact: true })).toBeVisible();
     expect(await page.evaluate(async () => {
       // @ts-expect-error Vite source import.
@@ -301,27 +304,31 @@ test.describe('Curate Library decisions and retrieval', () => {
       return { is_public: product.is_public, shown_in_shop: product.shown_in_shop };
     });
     await page.getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).filter({ visible: true }).click();
-    // Choose and Reject are the same two words as the card; neither pressed is considering.
-    const decision = page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('group', { name: 'Decision' });
+    // Reject and Want are the same two words as the card; neither pressed is considering.
+    const decision = page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('group', { name: 'Want or reject this tea' });
     const read = () => page.evaluate(async () => {
       // @ts-expect-error Vite source import.
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
       const entry = useTeaCompassStore.getState().entries.find((item: any) => item.id === 'unresolved');
       return { decision: entry.decision, verdict: entry.verdict, status: entry.status };
     });
-    await decision.getByRole('button', { name: 'Choose', exact: true }).click();
-    await expect(decision.getByRole('button', { name: 'Chosen', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    expect(await read()).toEqual({ decision: 'selected', verdict: 'love', status: 'incoming' });
-    await decision.getByRole('button', { name: 'Chosen', exact: true }).click();
-    expect(await read()).toEqual({ decision: 'considering', verdict: 'love', status: 'incoming' });
-    await decision.getByRole('button', { name: 'Reject', exact: true }).click();
-    await expect(decision.getByRole('button', { name: 'Restore', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    expect((await read()).decision).toBe('passed_on');
+    const want = decision.getByRole('button', { name: 'Want', exact: true });
+    const reject = decision.getByRole('button', { name: 'Reject', exact: true });
+    await want.click();
+    await expect(want).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(read).toEqual({ decision: 'selected', verdict: 'love', status: 'incoming' });
+    await want.click();
+    await expect(want).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(read).toEqual({ decision: 'considering', verdict: 'love', status: 'incoming' });
+    await reject.click();
+    await expect(reject).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(async () => (await read()).decision).toBe('passed_on');
     for (const control of await decision.getByRole('button').all()) {
       expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(tapFloor());
     }
-    await decision.getByRole('button', { name: 'Restore', exact: true }).click();
-    expect(await read()).toEqual({ decision: 'considering', verdict: 'love', status: 'incoming' });
+    await reject.click();
+    await expect(reject).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(read).toEqual({ decision: 'considering', verdict: 'love', status: 'incoming' });
     const publicationAfter = await page.evaluate(async () => {
       const response = await fetch('/api/products');
       const [product] = await response.json();
@@ -458,29 +465,23 @@ test.describe('Curate Library decisions and retrieval', () => {
     await expect(page.getByText('Cloud Peak', { exact: true }).filter({ visible: true })).toBeVisible();
   });
 
-  test('keeps verdict separate and requires an explicit sourcing decision in tasting review', async ({ page }) => {
+  test('keeps verdict separate and asks for the sourcing decision in Waiting', async ({ page }) => {
+    // The redesign folds "Sort your tasting" into Waiting's "Tasted, want it?":
+    // the tasting keeps its verdict, and Want there sets only the decision.
     await page.evaluate(async () => {
       // @ts-expect-error Vite source import.
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
-      useTeaCompassStore.setState((state: any) => ({ entries: state.entries.map((entry: any) => ({ ...entry, tasting: { quality: 8 }, verdict: undefined, decision: null, status: 'noted' })) }));
+      useTeaCompassStore.setState((state: any) => ({ entries: state.entries.map((entry: any) => ({ ...entry, tasting: { quality: 8 }, verdict: entry.id === 'unresolved' ? 'love' : undefined, decision: null, status: 'noted' })) }));
     });
-    await openTastingReview(page);
-    // The review lists teas in its own order, so follow the tea that was actually rated.
-    await page.getByRole('button', { name: 'Love' }).first().click();
-    const loved = await page.evaluate(async () => {
+    await page.getByRole('button', { name: /^Waiting \d+$/ }).click();
+    const card = page.getByTestId('library-waiting-decide').filter({ visible: true }).getByTestId('library-entry-unresolved');
+    await card.getByRole('button', { name: 'Want', exact: true }).click();
+    await expect.poll(() => page.evaluate(async () => {
       // @ts-expect-error Vite source import.
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
-      const entries = useTeaCompassStore.getState().entries.filter((item: any) => item.verdict === 'love');
-      return entries.map((entry: any) => ({ id: entry.id, verdict: entry.verdict, decision: entry.decision, status: entry.status }));
-    });
-    expect(loved).toHaveLength(1);
-    expect(loved[0]).toMatchObject({ verdict: 'love', decision: null, status: 'noted' });
-    await page.getByRole('radio', { name: 'Selected' }).first().click();
-    expect(await page.evaluate(async (id) => {
-      // @ts-expect-error Vite source import.
-      const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
-      return useTeaCompassStore.getState().entries.find((item: any) => item.id === id).decision;
-    }, loved[0].id)).toBe('selected');
+      const entry = useTeaCompassStore.getState().entries.find((item: any) => item.id === 'unresolved');
+      return { verdict: entry.verdict, decision: entry.decision, status: entry.status };
+    })).toEqual({ verdict: 'love', decision: 'selected', status: 'noted' });
     await expect(page.getByText(/want list/i)).toHaveCount(0);
   });
 
@@ -508,8 +509,8 @@ test.describe('Curate Library decisions and retrieval', () => {
     await expect(page.getByText('Co-Tasting', { exact: true })).toHaveCount(0);
     expect(await page.locator('[data-testid^="library-entry-"] button button').count()).toBe(0);
 
-    // A tea on its way counts as chosen, so its card says Chosen rather than its sample state.
-    await expect(page.getByTestId('library-entry-unresolved').filter({ visible: true }).getByRole('button', { name: 'Chosen', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    // A tea on its way counts as chosen, so its card's Want is lit.
+    await expect(page.getByTestId('library-entry-unresolved').filter({ visible: true }).getByRole('button', { name: 'Want', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
     let proposals = 0;
     await page.route('**/api/compass/entries/selected/receipt-proposals', async route => {
@@ -590,14 +591,14 @@ test.describe('Curate Library decisions and retrieval', () => {
     const selectedRail = page.getByTestId('library-entry-selected').filter({ visible: true });
     await selectedRail.getByRole('button', { name: 'Add information for River Stone', exact: true }).click();
     const detail = page.getByTestId('library-entry-detail').filter({ visible: true });
-    // The tasting sits in the figures above the tabs; ordering is on Orders; the other actions are in Files.
-    await expect(detail.getByRole('button', { name: 'Tasting recorded, open it', exact: true })).toBeVisible();
-    const nextStep = detail.getByRole('group', { name: 'Next step for this tea' });
-    await openRecordSection(page, 'Purchasing');
-    await expect(nextStep.getByRole('button', { name: 'Order shop stock', exact: true })).toBeVisible();
+    // The one-page record: Taste, Photo, Talk; Sample, Order, Stock under the
+    // pair, Share at its head, Delete in Files. The Queue star is gone (Q5).
+    const actions = detail.getByTestId('tea-panel-actions');
+    await expect(actions.getByTestId('tea-panel-taste')).toHaveText('Tasted 5/10');
+    for (const name of ['Photo', 'Talk', 'Sample', 'Order', 'Stock']) await expect(actions.getByRole('button', { name, exact: true })).toBeVisible();
     const files = await openRecordSection(page, 'Files & history');
-    for (const name of ['Queue', 'Share', 'Delete entry']) await expect(files.getByRole('button', { name, exact: true })).toBeVisible();
-    await expect(files.getByRole('button', { name: /Add to Sample list/i })).toBeVisible();
+    await expect(files.getByRole('button', { name: 'Delete entry', exact: true })).toBeVisible();
+    await expect(detail.getByRole('button', { name: 'Queue', exact: true })).toHaveCount(0);
     await detail.getByRole('button', { name: 'Share', exact: true }).click();
     await expect(page.locator('p').filter({ hasText: /^Share$/ }).filter({ visible: true })).toBeVisible();
   });
@@ -738,18 +739,25 @@ test.describe('Library Waiting opens at a group named in the address', () => {
 
 test.describe('Library Waiting rows stay where they were tapped', () => {
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
-  test('Want saves in place, the row says what is next, and Undo puts it back', async ({ page }) => {
+  test('Want saves in place, and the card asks how much for the next order', async ({ page }) => {
     await installCompassHarness(page, {
       compassEntries: [{ id: 'tasted', name: 'Honey Orchid Dancong', category: 'tea', type: 'Oolong', status: 'noted', sample_state: 'received', tasting: JSON.stringify({ quality: 8 }), vendor_name: 'Li', created_at: '2026-11-19T00:00:00.000Z' }],
     });
     await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    // Waiting is the Library, guided: the tea is its Library card under a guide line.
     const decide = page.getByTestId('library-waiting-decide').filter({ visible: true });
-    const row = decide.getByTestId('library-waiting-row');
-    await expect(row).toContainText('Li · Scored 8', { timeout: 15_000 });
-    await row.getByRole('button', { name: 'Want' }).click();
-    await expect(row).toContainText('Next: Chosen, not in Stock yet');
-    await row.getByRole('button', { name: 'Undo' }).click();
-    await expect(row.getByRole('button', { name: 'Want' })).toBeVisible();
+    const card = decide.getByTestId('library-entry-tasted');
+    await expect(card).toContainText('Honey Orchid Dancong', { timeout: 15_000 });
+    await card.getByRole('button', { name: 'Want', exact: true }).click();
+    // It stays where it was tapped. Want is not an order (Adrian, 2026-11-30):
+    // the card now asks how much for the supplier's next order.
+    await expect(card).toContainText('You want it. How many grams for your next order?');
+    await expect(card.getByRole('button', { name: 'Add to next order', exact: true })).toBeDisabled();
+    await expect.poll(() => page.evaluate(async () => {
+      // @ts-expect-error Vite source import.
+      const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
+      return useTeaCompassStore.getState().entries.find((entry: any) => entry.id === 'tasted')?.decision;
+    })).toBe('selected');
     // One line a tea, never wider than the phone.
     const width = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(width).toBeLessThanOrEqual(0);

@@ -58,6 +58,9 @@ interface PhotoCaptureProps {
    *  phone's photo screen (library, camera or scan, several at once) opens at
    *  once. Only a line saying the photos are saving is drawn. */
   pickerRef?: React.MutableRefObject<(() => void) | null>;
+  /** Strip variant, split only: the Photo button is a camera icon that shows
+   *  the first photo and the count once there are any (the redesign's Source). */
+  iconButton?: boolean;
 }
 
 interface PendingPreview {
@@ -132,6 +135,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   stripTarget,
   onViewerClose,
   pickerRef,
+  iconButton = false,
 }) => {
   const canScan = useAppStore(selectIsOwnerTier);
   const split = scanTarget !== undefined;
@@ -1135,7 +1139,14 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
         </div>
   );
 
-  const photoButton = addPhotoButton(true);
+  const photoButton = iconButton ? (
+    <button type="button" onClick={() => fileInputRef.current?.click()} className="btn-icon tap-target relative shrink-0" aria-label={addPhotoLabel} title={addPhotoLabel} data-testid="curate-photo-slot">
+      {validPhotos[0] ? <span className="relative inline-block align-middle">
+        <CapturePhotoThumbnail src={validPhotos[0]} alt="" small />
+        {validPhotos.length > 1 && <span className="absolute bottom-0.5 right-0.5 rounded-md bg-tea-bg px-1 text-ui-10 tabular-nums leading-tight text-tea-text">{validPhotos.length}</span>}
+      </span> : <Camera size={btnIcon} strokeWidth={1.5} />}
+    </button>
+  ) : addPhotoButton(true);
 
   // ── Inline row ─────────────────────────────────────────────────────────────
   const stripRow = split ? (

@@ -44,6 +44,7 @@ import { LibraryImportsSection, nextLibraryImportFocusId, type LibraryImportFocu
 import { SampleOrderAction } from './SampleOrderAction';
 import { CaptureActionFooter } from './CaptureActionFooter';
 import { useModeInAddress } from '../../hooks/useModeInAddress';
+import { useCurateRedesign } from '../curate/curateRedesign';
 
 export type CompassMode = 'sourcing' | 'library' | 'buying';
 
@@ -101,6 +102,7 @@ const CompassRightEmptyState: React.FC<{
 
 export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, initialEntryId, initialDevelopmentProduct, initialCaptureOption, initialBringIn, initialSampleOrder, initialSampleSetId, onSampleOrderRouteClose, onModeChange }) => {
   useReconcileReceivedSampleDrafts();
+  const redesign = useCurateRedesign();
   const [libraryDisplayPreference, setLibraryDisplayPreference] = useState(readLibraryPricePreference);
   const activeEntryId = useTeaCompassStore((s) => s.activeEntryId);
   const setActiveEntry = useTeaCompassStore((s) => s.setActiveEntry);
@@ -445,7 +447,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   const waitingIntake: WaitingIntake = useMemo(() => ({
     shares: visibleShares.map(share => {
       const meta = share.shared_metadata || {};
-      return { id: share.id, from: share.source_user_name || share.source_account_name || 'A taster', name: meta.name || meta.teaName || share.tea_key || 'Unnamed card', detail: [meta.type, meta.year].filter(Boolean).join(' · ') };
+      return { id: share.id, from: share.source_user_name || share.source_account_name || 'A taster', name: meta.name || meta.teaName || share.tea_key || 'Unnamed card', detail: [meta.type, meta.year].filter(Boolean).join(' · '), type: meta.type ?? null, photo: (Array.isArray(meta.photos) ? meta.photos.find(Boolean) : undefined) || undefined };
     }),
     actingShare: actingShareId,
     onTakeShare: id => acceptShareMutation.mutate(id),
@@ -860,17 +862,20 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
 
         </div>
 
-        {mode === 'buying' && (
+        {mode === 'buying' && (savedPurchasesAction || !redesign?.oneDoor) && (
           <div className="flex min-h-tap flex-wrap items-center gap-2 border-b border-tea-border px-2 sm:hidden">
             {savedPurchasesAction}
-            <button
-              type="button"
-              onClick={() => handleNewCapture()}
-              className="tap-target ml-auto flex min-h-tap items-center gap-1 rounded-md border border-tea-gold/40 bg-tea-gold/10 px-3 text-ui-12 text-tea-text"
-            >
-              <Plus size={12} />
-              New entry
-            </button>
+            {/* The redesign's question 8: the Source tab beside it is the one door. */}
+            {!redesign?.oneDoor && (
+              <button
+                type="button"
+                onClick={() => handleNewCapture()}
+                className="tap-target ml-auto flex min-h-tap items-center gap-1 rounded-md border border-tea-gold/40 bg-tea-gold/10 px-3 text-ui-12 text-tea-text"
+              >
+                <Plus size={12} />
+                New entry
+              </button>
+            )}
           </div>
         )}
 
@@ -1430,7 +1435,8 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                             primaryLast={flowForm}
                             doneEnabled={!!activeEntryId && captureDoneReady}
                             saving={captureSaveState.busy}
-                            saveError={captureSaveState.error}
+                            // The redesign's panel says a failed save at its own Save.
+                            saveError={redesign && flowForm ? undefined : captureSaveState.error}
                             doneTestId="compass-done-desktop"
                             buyExpanded={captureBuyExpanded}
                             purchasePickerId={`capture-purchase-picker-desktop-${activeEntryId}`}

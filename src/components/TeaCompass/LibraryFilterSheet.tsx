@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { BottomSheet } from '../shared/BottomSheet';
 import type { LibraryFilters } from './types';
+import { useCurateRedesign } from '../curate/curateRedesign';
+
+/** The redesign's words: the pair's three answers, and the tasting's own Love, Like, Neutral, Dislike. */
+const PAIR_FILTER_OPTIONS: Partial<Record<keyof LibraryFilters, Array<[string, string]>>> = {
+  decision: [['none', 'No answer'], ['selected', 'Want'], ['passed_on', 'Reject']],
+  verdict: [['love', 'Love'], ['like', 'Like'], ['neutral', 'Neutral'], ['pass', 'Dislike']],
+};
 
 type FilterGroup = 'Encounter' | 'Tea' | 'State' | 'Samples & Inventory' | 'Completeness';
 const FILTER_GROUPS: FilterGroup[] = ['Encounter', 'Tea', 'State', 'Samples & Inventory', 'Completeness'];
@@ -27,6 +34,7 @@ export const LibraryFilterSheet: React.FC<{
   contextOptions?: Partial<Record<'journey' | 'vendor' | 'place', Array<{ value: string; label: string }>>>;
 }> = ({ open, filters, onOpenChange, onApply, contextOptions = {} }) => {
   const [draft, setDraft] = useState(filters);
+  const pairWords = !!useCurateRedesign()?.pair;
   useEffect(() => { if (open) setDraft(filters); }, [open, filters]);
   return (
     <BottomSheet open={open} onOpenChange={onOpenChange} title="Filter Library" description="Narrow by any detail you remember">
@@ -44,7 +52,7 @@ export const LibraryFilterSheet: React.FC<{
                 className="min-h-tap w-full rounded-md border border-tea-border bg-tea-surface px-3 text-ui-16 text-tea-text outline-none focus:border-tea-gold"
               >
                 <option value="">Any</option>
-                {(field.options ?? contextOptions[field.key as 'journey' | 'vendor' | 'place']?.map((option) => [option.value, option.label]) ?? []).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                {((pairWords && PAIR_FILTER_OPTIONS[field.key]) || field.options || contextOptions[field.key as 'journey' | 'vendor' | 'place']?.map((option) => [option.value, option.label] as [string, string]) || []).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             ) : (
               <input
