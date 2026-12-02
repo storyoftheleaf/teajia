@@ -3,6 +3,7 @@ import { Bookmark } from 'lucide-react';
 import type { EventAttendee, TeaEvent } from '../../../types/events';
 import { formatEventDate } from './helpers';
 import HostedByFoot from './HostedByFoot';
+import { AskForATea } from '../AskForATea';
 
 interface RequestedViewProps {
   attendee: EventAttendee;
@@ -75,6 +76,10 @@ const RequestedView: React.FC<RequestedViewProps> = ({ attendee, event }) => {
               </ul>
             </div>
           )}
+        </div>
+
+        <div className="mt-6">
+          <AskForATea token={attendee.magicToken} hostName={event.host?.name} />
         </div>
 
         {/* Bookmark hint */}

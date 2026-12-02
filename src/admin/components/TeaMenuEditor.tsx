@@ -6,6 +6,7 @@ import { useProducts } from '../hooks/useAdminData';
 import { useToast } from './Toast';
 import { TeaMenuItem } from '../../types/events';
 import { ConfirmModal } from './ConfirmModal';
+import { GuestTeaRequests } from './GuestTeaRequests';
 
 interface TeaMenuEditorProps {
   eventId: string;
@@ -151,6 +152,7 @@ export const TeaMenuEditor: React.FC<TeaMenuEditorProps> = ({ eventId }) => {
 
   return (
     <div className="relative">
+      <GuestTeaRequests eventId={eventId} onAccepted={() => { void refetch(); }} />
       {/* Menu Items */}
       {sortedItems.length === 0 ? (
         <div className="text-center py-8 text-tea-text-sec text-sm">

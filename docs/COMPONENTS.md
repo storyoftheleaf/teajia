@@ -127,6 +127,8 @@ There is one cart. A collection's or invoice's Add goes into it.
 | The impression fields | `YourImpression` | `src/components/tasting/YourImpression.tsx` |
 | The tasting a tea shows (owner, community, source) | `useProductTasting` | `src/hooks/useProductTasting.ts` |
 | Tasting photographs | `TastingPhotographRow` | `src/components/tasting/TastingPhotographRow.tsx` |
+| A guest asks the host for a tea (from their seat link) | `AskForATea` | `src/components/events/AskForATea.tsx` |
+| The host answers guests' tea requests (Manage > Events > Tea menu) | `GuestTeaRequests` | `src/admin/components/GuestTeaRequests.tsx` |
 
 The interactive reference for cards, panels and tasting is `/preview/tea-ui/`
 (`npm run dev:test`), described in
@@ -230,6 +232,7 @@ New optional props on shared parts, all off by default: `GramSlider` `tapMarks` 
 | A site problem for the builder | `recordHealthProblem`, `clearHealthProblem` | `worker/src/incidents.ts` |
 | An agent tool | a module in `worker/src/mcpTools/`, tickets from `tickets.ts` | `docs/claude/mcp.md` |
 | A product insert with its money columns | `nameProductColumns` | `docs/claude/money.md` |
+| A guest's tea request on a sit, and the host's answer | `teaRequestRoutes` | `worker/src/teaRequests.ts` |
 | Voice transcription words | `shared/words.ts`, `shared/teaWords.ts` | `shared/` |
 
 ## Known second copies, being replaced
