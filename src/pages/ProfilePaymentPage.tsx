@@ -8,6 +8,7 @@ import { PayInvoiceGift } from '../components/profile/PayInvoiceGift';
 import { PayInvoiceAfter, PayInvoiceSend, invoiceJoinPath, invoiceKeepTeas, useInvoiceKeep } from '../components/profile/PayInvoiceGuide';
 import { PayInvoiceDiscount } from '../components/profile/PayInvoiceDiscount';
 import { Button } from '../components/shared/Button';
+import { MarkPaidButton } from '../components/shared/MarkPaidButton';
 import { useReturnPlace } from '../hooks/useReturnPlace';
 import type { InventoryItem } from '../types';
 import { CurrencySelect } from '../components/shop/CurrencySelect';
@@ -282,6 +283,12 @@ export default function ProfilePaymentPage({ onAddToCart }: {
                 Log in to save
               </Button>
             )}
+            {access.invoice?.yours_to_send && shareToken && (access.invoice.settled ? (
+              <span className="label-caps text-tea-text-sec" data-testid="pay-sheet-paid">Paid</span>
+            ) : (
+              <MarkPaidButton payLink={{ slug, token: shareToken }}
+                onPaid={() => queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] })} />
+            ))}
           </div>
           <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text">{heading}</h1>
           {visibleCount > 0 && <p className="mt-1.5 font-body text-ui-14 italic leading-[1.5] text-tea-text-sec">{waysLine}</p>}

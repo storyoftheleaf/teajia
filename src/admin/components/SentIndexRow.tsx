@@ -3,6 +3,7 @@ import { Figure, IndexRow } from './IndexRow';
 import { earlierViews, sendStates, sentDay, waitsOnSeller } from './sendStates';
 import { Dot, MICRO, Waits, usd } from './sendType';
 import type { SendSummary } from '../types';
+import { MarkPaidButton } from '../../components/shared/MarkPaidButton';
 
 /**
  * One line of the index on Everything sent, set to the rhythm of the shop's
@@ -73,6 +74,10 @@ export const SentIndexRow: React.FC<{
       : <Figure quiet>{send.teas} {send.teas === 1 ? 'tea' : 'teas'}</Figure>}
     state={<StateWord send={send} />}
     extra={earlierViews(send) || undefined}
+    press={send.live && send.kind === 'invoice' && send.payment_status !== 'paid'
+      ? <MarkPaidButton invoiceId={send.id} variant="quiet" />
+      : undefined}
+    pressUnder
     onToggle={onToggle}
     open={isOpen}
     shown={isShown}

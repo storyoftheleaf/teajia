@@ -6,6 +6,7 @@ import type {
   InvoicePaymentRecord,
   RecordPaymentInput,
 } from '../types';
+import { MarkPaidButton } from '../../components/shared/MarkPaidButton';
 import { ConfirmModal } from './ConfirmModal';
 import { useToast } from './Toast';
 
@@ -247,12 +248,14 @@ export interface OrderPaymentsPanelViewProps {
   onRequestConfirm: (row: InvoicePaymentRecord) => void;
   onReject: (row: InvoicePaymentRecord) => void;
   onRecord: (input: RecordPaymentInput) => void;
+  /** After Mark paid on this order. */
+  onMarkedPaid?: () => void;
   className?: string;
 }
 
 export const OrderPaymentsPanelView: React.FC<OrderPaymentsPanelViewProps> = ({
   payment, rows, mode, pendingRowId, recording, recordError, invoiceId,
-  onRetry, onRequestConfirm, onReject, onRecord, className = '', readOnly = false,
+  onRetry, onRequestConfirm, onReject, onRecord, onMarkedPaid, className = '', readOnly = false,
 }) => {
   const totals = orderPaymentTotals(payment);
   const claims = rows.filter((row) => row.status === 'claimed');
@@ -390,7 +393,12 @@ export const OrderPaymentsPanelView: React.FC<OrderPaymentsPanelViewProps> = ({
       )}
 
       {mode === 'ready' && !readOnly && (
-        totals.outstanding > 0 ? (
+        totals.outstanding > 0 ? (<>
+          {invoiceId && (
+            <div className="mt-4 flex justify-end border-t border-tea-border pt-4">
+              <MarkPaidButton invoiceId={invoiceId} onPaid={onMarkedPaid} />
+            </div>
+          )}
           <RecordPaymentForm
             invoiceId={invoiceId}
             outstanding={totals.outstanding}
@@ -399,7 +407,7 @@ export const OrderPaymentsPanelView: React.FC<OrderPaymentsPanelViewProps> = ({
             defaultAmount={defaultRecordAmount(payment)}
             onSubmit={onRecord}
           />
-        ) : (
+        </>) : (
           <p className="mt-4 pt-4 border-t border-tea-border text-ui-11 text-tea-text-sec">
             Nothing outstanding on this order.
           </p>
@@ -530,6 +538,7 @@ export const OrderPaymentsPanel: React.FC<OrderPaymentsPanelProps> = ({
         onRequestConfirm={setConfirming}
         onReject={(row) => rejectMutation.mutate(row)}
         onRecord={(input) => recordMutation.mutate(input)}
+        onMarkedPaid={settleCaches}
         className={className}
       />
       <ConfirmModal
