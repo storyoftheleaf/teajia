@@ -13,6 +13,7 @@
  * whole module, so every page keeps importing from one place.
  */
 import React, { useState } from 'react';
+import { ReadShelves } from '../../components/shared/ReadShelves';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { TEA_REFERENCE_PREVIEW_ENABLED } from '../../wisdom/reference/previewMode';
@@ -294,7 +295,8 @@ export function wisdomSections(previewEnabled: boolean): WisdomSection[] {
   return [
     { id: 'overview', label: 'Overview', path: '/wisdom' },
     { id: 'cultivars', label: 'Plants', path: '/wisdom/cultivars' },
-    ...(previewEnabled ? [{ id: 'types', label: 'Types', path: '/wisdom/types' }] : []),
+    // Tea Types sits second, at the top of the hierarchy (family > type > tea), in every build (2026-12-02).
+    { id: 'types', label: 'Types', path: '/wisdom/types' },
     { id: 'regions', label: previewEnabled ? 'Origins' : 'Regions', path: '/wisdom/regions' },
     { id: 'producers', label: 'Producers', path: '/wisdom/producers' },
     { id: 'marks', label: 'Marks', path: '/wisdom/marks' },
@@ -304,7 +306,7 @@ export function wisdomSections(previewEnabled: boolean): WisdomSection[] {
   ];
 }
 
-/** The active build's holdings. Normal development, tests and production retain the established seven. */
+/** The active build's holdings: Tea Types is in every build since 2026-12-02; the preview only renames Regions to Origins. */
 export const WISDOM_SECTIONS: WisdomSection[] = wisdomSections(
   TEA_REFERENCE_PREVIEW_ENABLED,
 );
@@ -464,6 +466,9 @@ const WisdomCompactNav: React.FC<{ active: WisdomSection['id'] }> = ({ active })
  */
 export const WisdomSubNav: React.FC<{ active: WisdomSection['id'] }> = ({ active }) => (
   <>
+    {/* Read's three shelves sit above the strip on every Wisdom page, so a
+        reader deep in the reference keeps the way back to Stories and Lessons. */}
+    <ReadShelves here="wisdom" />
     <div className="sm:hidden">
       <WisdomCompactNav active={active} />
     </div>

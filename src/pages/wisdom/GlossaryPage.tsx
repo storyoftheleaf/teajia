@@ -8,7 +8,6 @@
  */
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { ReadShelves } from '../../components/shared/ReadShelves';
 import { TeaGlossary } from '../../components/TeaGlossary';
 import { PAGE, PageHead, SPACE, WisdomSubNav } from './wisdomShared';
 
@@ -18,7 +17,6 @@ const GlossaryPage: React.FC = () => (
       <title>Glossary · The Tea Wisdom Base · Teajia</title>
       <meta name="description" content="The language of tea, one word at a time: terms, characters and their meanings." />
     </Helmet>
-    <ReadShelves here="wisdom" />
     <WisdomSubNav active="glossary" />
     <div className="mt-7">
       <PageHead kind="The reference" title="Glossary" note="Terms, characters and their meanings." />

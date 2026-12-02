@@ -8,7 +8,6 @@ import type { LibrarySubView } from '../../types/library';
 import { LearnReadingLists } from '../../components/LearnReadingLists';
 import { JourneysView } from '../../components/learn/JourneysView';
 import { CommunityWisdomView } from '../../components/learn/CommunityWisdomView';
-import { TeaSpacesView } from '../../components/learn/TeaSpacesView';
 import { useSubViewNavigation } from '../../hooks/useSubViewNavigation';
 import { useScrollRestoration } from '../../hooks/useScrollRestoration';
 import { Breadcrumb } from '../../components/shared/Breadcrumb';
@@ -19,9 +18,10 @@ import { Breadcrumb } from '../../components/shared/Breadcrumb';
  * Craft left the bar on 2026-11-27; the sub-views and their addresses moved
  * from /craft?v= to /read/lessons?v= unchanged.
  *
- * Tea Spaces (?v=spaces) and Shared Wisdom (?v=wisdom) are Room pieces bound
- * for Tea house and Tea table. They stay here, unlisted, until those pages
- * take them, so nothing is lost on the way. The glossary moved to the Wisdom
+ * Tea Spaces (?v=spaces) moved to Tea spaces at /tea-houses/ideas
+ * (2026-12-02), and the old address forwards there. Shared Wisdom (?v=wisdom)
+ * stays here, unlisted: its entries are sample quotes, not words people shared,
+ * so it does not go on the Tea table. The glossary moved to the Wisdom
  * Base, so ?v=glossary forwards to /wisdom/glossary.
  */
 type LearnView = 'overview' | 'course' | 'glossary' | 'reading' | 'journeys' | 'wisdom' | 'spaces';
@@ -57,7 +57,6 @@ export const LessonsHub: React.FC<LearnHubProps> = ({
   onCartClick,
   onAccountClick,
   cartItemCount = 0,
-  onNavigateToAdvise,
 }) => {
   // URL-synced sub-view navigation, browser back works properly
   const { currentView, navigateTo, navigateBack, isSubView } = useSubViewNavigation<LearnView>('v', 'overview');
@@ -120,7 +119,8 @@ export const LessonsHub: React.FC<LearnHubProps> = ({
       case 'wisdom':
         return <CommunityWisdomView onBack={navigateBack} />;
       case 'spaces':
-        return <TeaSpacesView onBack={navigateBack} onNavigateToAdvise={onNavigateToAdvise} />;
+        // Moved to Tea spaces (2026-12-02); an old link lands on its new home.
+        return <Navigate to="/tea-houses/ideas" replace />;
       default:
         return null;
     }

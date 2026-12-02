@@ -95,6 +95,10 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
         ...(owner || f.hasStock ? [{ id: 'purchases', path: '/admin/purchase-orders', label: 'Purchases' }] : []),
         // The network catalog: carrying other houses' teas into this shop.
         { id: 'network', path: '/admin/network?tab=catalog', label: 'Network' },
+        // Teajia Bali's teas at wholesale prices, for a partner shop to source.
+        // It sat under Stock as "Tea Glossary", a name the Wisdom Base already
+        // uses; sourcing is Curate's work (site map, 2026-12-02).
+        ...(f.hasCatalog ? [{ id: 'catalog', path: '/admin/catalog', label: 'Teajia Catalog' }] : []),
       ],
     },
     // The shelf.
@@ -105,7 +109,6 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
             // Teas still being written up before they go on the shelf (was
             // "Capture", a second word for the capturing Curate does).
             { id: 'drafts', path: '/admin/capture', label: 'Drafts' },
-            { id: 'catalog', path: '/admin/catalog', label: 'Tea Glossary' },
           ]
         : undefined,
     },

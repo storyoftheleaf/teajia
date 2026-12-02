@@ -279,7 +279,7 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           body="Taiwan, China, Japan, Bali, and beyond. Tea for your practice, your collection, your space."
           links={[
             { to: launchFour ? consultPlatePath() : '/advise', label: 'Work with us' },
-            { to: '/spaces', label: 'Ideas for your own space' },
+            { to: '/tea-houses/ideas', label: 'Ideas for your own space' },
           ]}
           src={CONSULT_PHOTO}
           crop={{ scale: 1, x: 0.62, y: 0.45 }}
@@ -358,7 +358,7 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           <nav aria-label="More from Teajia" className={`${META} mt-14 pt-7 border-t border-tea-border w-full max-w-[680px] grid grid-cols-3 gap-x-3 gap-y-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-6 text-tea-text-sec`}>
             <Link to="/events" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">sessions</Link>
             <Link to="/people" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">people</Link>
-            <Link to="/spaces" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">spaces</Link>
+            <Link to="/tea-houses" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">spaces</Link>
             <Link to="/about" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">about</Link>
             <a href={INSTAGRAM_URL} className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">instagram</a>
             <a href="mailto:hello@teajia.com" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">contact</a>
