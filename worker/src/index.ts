@@ -15583,8 +15583,9 @@ const handleGetPublicTeaMenu: Handler = async (_request, env, params) => {
      WHERE e.slug = ?
        AND e.status = 'active'
        AND e.lifecycle_status = 'published'
-       AND ((e.public_visibility = 'public' AND ${PUBLIC_EVENT_HOST})
-         OR (${PUBLIC_EVENT_DIRECT} AND ${personalAccountSql('a')} AND ${sessionLinkHostSql(env)}))`
+       -- Whoever can open the session's page by its link sees its teas,
+       -- an unlisted shop session too (the same door as handleGetEventBySlug).
+       AND ${PUBLIC_EVENT_DIRECT} AND ${sessionLinkHostSql(env)}`
   ).bind(params.slug).first();
   if (!event) return json({ error: 'Event not found' }, 404);
 

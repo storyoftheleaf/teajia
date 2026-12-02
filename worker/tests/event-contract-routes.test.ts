@@ -1543,7 +1543,6 @@ describe('Events Release 1 persisted route contracts', () => {
     ['inactive legacy status', `UPDATE events SET status = 'draft' WHERE id = 'event-a'`],
     ['draft lifecycle', `UPDATE events SET lifecycle_status = 'draft' WHERE id = 'event-a'`],
     ['private visibility', `UPDATE events SET public_visibility = 'private' WHERE id = 'event-a'`],
-    ['unlisted visibility', `UPDATE events SET public_visibility = 'unlisted' WHERE id = 'event-a'`],
     ['inactive account', `UPDATE accounts SET status = 'suspended' WHERE id = 'account-a'`],
     ['disabled public account', `UPDATE accounts SET public_enabled = 0 WHERE id = 'account-a'`],
   ])('hides public tea menus for %s', async (_label, mutation) => {
@@ -1553,6 +1552,19 @@ describe('Events Release 1 persisted route contracts', () => {
       const response = await worker.fetch(new Request('https://worker.test/api/events/cliff-tea/tea-menu'), { DB: db } as any);
       expect(response.status).toBe(404);
       expect(await response.json()).toEqual({ error: 'Event not found' });
+    } finally {
+      db.close();
+    }
+  });
+
+  // An invitation sent by link is an unlisted session: whoever holds the link
+  // sees its page, so they see its teas too (Bonsai Heart, 2026-12-02).
+  it('shows the tea menu to whoever holds an unlisted session\'s link', async () => {
+    const db = seedEventContractDb();
+    try {
+      db.exec(`UPDATE events SET public_visibility = 'unlisted' WHERE id = 'event-a'`);
+      const response = await worker.fetch(new Request('https://worker.test/api/events/cliff-tea/tea-menu'), { DB: db } as any);
+      expect(response.status).toBe(200);
     } finally {
       db.close();
     }
