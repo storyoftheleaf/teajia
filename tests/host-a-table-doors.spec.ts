@@ -49,7 +49,8 @@ async function mockSite(
 async function openLaunchpad(page: Page) {
   await openYourTable(page);
   await expect(page.getByRole('heading', { name: 'Your Table', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^journal/ })).toBeVisible();
+  // Your Table is the Ledger since PR 809: its journal block stands for the page having loaded.
+  await expect(page.getByRole('region', { name: 'Your journal' })).toBeVisible();
   // Your Table opens as the page's own main region now, not a scrolling panel.
   return page.getByRole('main');
 }
