@@ -13,7 +13,7 @@ Follow one tea. Adrian can keep the supplier’s words, photographs and quote to
 | **Tea spaces** | Discover where people sit, learn about Adrian’s work with tea houses, or arrange a visit. One house can hold several spaces. A person can host in a space without operating a shop. |
 | **Shop** | Explore teas, teaware and collections, open a tea’s own page, and order from the person or shop offering it. An invoice, invitation or collection can lead back to the same tea with its original context. |
 
-**Your Table** is the person’s private side of the site. **Manage** is where authorized operators and staff work for a selected shop. Each shop keeps its own holdings, prices, buyers and invoices. A public profile, a place to sit and permission to sell are separate choices.
+**Your Table** is the person’s private side of the site, and for anyone who works a shop or hosts it is also the door to **Manage**, where authorized operators and staff work for a selected shop. On a phone, Your Table and every Manage room show that person's rooms in the bar; the logo always leads home. Each shop keeps its own holdings, prices, buyers and invoices. A public profile, a place to sit and permission to sell are separate choices.
 
 ## From a supplier to the shelf
 

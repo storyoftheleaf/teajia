@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useManageNav, isManagePathActive, type ManageChild } from './manageNav';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { homeBarOpen } from '../lib/homeBar';
 
@@ -9,9 +8,9 @@ import { homeBarOpen } from '../lib/homeBar';
 // more than seven places, so the left end of the bar opens this panel the way
 // the right end opens Your Table: left door is the site, right door is you,
 // the four words stay between them. It lists what the desktop rail carries
-// beyond the four words (search, sessions, people, places, tea wisdom, cart)
-// and, for anyone with a Manage room, the same rooms the desktop column
-// shows, read from the same list. A customer never sees the second band.
+// beyond the four words (search, sessions, people, places, tea wisdom, cart).
+// The Manage rooms are not here (Adrian, 2026-12-02): the bar carries them on
+// Your Table and in every room, and Your Table lists them as doors.
 //
 // Desktop never mounts it: the rail already holds every one of these.
 
@@ -47,7 +46,6 @@ const LAUNCH_FOUR_LINKS: SiteLink[] = [
 ];
 
 const ROW_CLASS = 'flex items-center justify-between w-full min-h-tap px-5 font-display text-ui-17 lowercase tracking-[0.03em] transition-colors duration-200';
-const CHILD_ROW_CLASS = 'flex items-center w-full min-h-tap pl-10 pr-5 font-display text-ui-15 lowercase tracking-[0.03em] transition-colors duration-200';
 const ROW_IDLE = 'text-tea-text-sec hover:text-tea-text';
 const ROW_ACTIVE = 'text-tea-gold';
 const ACTIVE_GLOW: React.CSSProperties = {
@@ -60,7 +58,6 @@ const BandLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 export const SiteMenu: React.FC<SiteMenuProps> = ({ isOpen, onClose, onSearchClick, onCartClick, cartItemCount = 0 }) => {
   const location = useLocation();
-  const manageNav = useManageNav();
   const trapRef = useFocusTrap(isOpen);
 
   // Escape closes; a route change closes, because every row is a navigation.
@@ -73,7 +70,6 @@ export const SiteMenu: React.FC<SiteMenuProps> = ({ isOpen, onClose, onSearchCli
 
   const isActive = (path: string) =>
     location.pathname === path || location.pathname.startsWith(path + '/');
-  const here = (path: string) => isManagePathActive(path, location.pathname, location.search);
 
   return (
     <AnimatePresence>
@@ -157,66 +153,6 @@ export const SiteMenu: React.FC<SiteMenuProps> = ({ isOpen, onClose, onSearchCli
                 About
               </Link>
 
-              {manageNav.hasManageRoom && (
-                <>
-                  <div className="h-px bg-tea-border mx-5 mt-2" />
-                  <BandLabel>Manage</BandLabel>
-                  {/* Today, the owner's overview, leads the band: on a laptop it is
-                      the word Manage at the top of the column. */}
-                  {manageNav.today && (() => {
-                    const active = here(manageNav.today.path);
-                    return (
-                      <Link
-                        to={manageNav.today.path}
-                        onClick={onClose}
-                        className={`${ROW_CLASS} ${active ? ROW_ACTIVE : ROW_IDLE}`}
-                        style={active ? ACTIVE_GLOW : undefined}
-                        aria-current={active ? 'page' : undefined}
-                      >
-                        {manageNav.today.label}
-                      </Link>
-                    );
-                  })()}
-                  {(manageNav.items.length > 0
-                    ? manageNav.items
-                    : [{ id: 'collections', label: 'Collections', path: '/admin/collections', children: undefined as ManageChild[] | undefined }]
-                  ).map(item => {
-                    // A room's own screens open under it once you are in it, the
-                    // same rule as the laptop column, so seven rooms stay seven rows.
-                    const childActive = item.children?.some(c => here(c.path)) ?? false;
-                    const inRoom = here(item.path) || childActive;
-                    const active = inRoom && !childActive;
-                    return (
-                      <React.Fragment key={item.id}>
-                        <Link
-                          to={item.path}
-                          onClick={onClose}
-                          className={`${ROW_CLASS} ${inRoom ? ROW_ACTIVE : ROW_IDLE}`}
-                          style={active ? ACTIVE_GLOW : undefined}
-                          aria-current={active ? 'page' : undefined}
-                        >
-                          {item.label}
-                        </Link>
-                        {inRoom && item.children?.map(child => {
-                          const on = here(child.path);
-                          return (
-                            <Link
-                              key={child.id}
-                              to={child.path}
-                              onClick={onClose}
-                              className={`${CHILD_ROW_CLASS} ${on ? ROW_ACTIVE : ROW_IDLE}`}
-                              style={on ? ACTIVE_GLOW : undefined}
-                              aria-current={on ? 'page' : undefined}
-                            >
-                              {child.label}
-                            </Link>
-                          );
-                        })}
-                      </React.Fragment>
-                    );
-                  })}
-                </>
-              )}
             </div>
           </motion.div>
         </>

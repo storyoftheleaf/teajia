@@ -5,7 +5,6 @@ import { LogoText, LogoEmblem } from './Logos';
 import { AccountMark } from './AccountMark';
 import { Section } from '../types';
 
-import { useLongPress } from '../hooks/useLongPress';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAppStore, selectHasBundle, selectIsOwnerTier } from '../lib/store';
 import { useAuth } from '../hooks/useAuth';
@@ -13,6 +12,8 @@ import { useSiteProblemCount } from '../lib/useSiteIncidents';
 import { ADMIN_BAR_TABS, type AdminTab } from './adminBarTabs';
 import { barSections, barSectionActive, type BarSection } from './navSections';
 import { homeBarOpen } from '../lib/homeBar';
+import { useManageNav } from './manageNav';
+import { barShowsBack } from './barSide';
 
 
 
@@ -26,7 +27,6 @@ interface BottomTabBarProps {
   onMenuClick?: () => void;
   onMenuClose?: () => void;
   isMenuOpen?: boolean;
-  isAdminRoute?: boolean;
 }
 
 /** Words with an equal spacer before, between and after them. */
@@ -46,7 +46,6 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
   onMenuClick,
   onMenuClose,
   isMenuOpen = false,
-  isAdminRoute = false,
 }) => {
   const [returningFromTasting, setReturningFromTasting] = React.useState(false);
   React.useEffect(() => {
@@ -95,6 +94,12 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
     ?? activeAccount?.location_city?.slice(0, 2).toUpperCase()
     ?? null;
 
+  // Which side of the bar shows is read from the address, never remembered
+  // (barSide.ts): the back words on Manage and on Your Table for anyone with a
+  // Manage room, the site's words everywhere else.
+  const manageNav = useManageNav();
+  const inBack = barShowsBack(location.pathname, manageNav.hasManageRoom);
+
   // Admin tab definitions (path-based routing), one set per role.
   const [adminLeftTabs, adminRightTabs] = ADMIN_BAR_TABS[runsAShop ? 'shop' : isStaff ? 'staff' : 'member'];
 
@@ -135,37 +140,24 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
     );
   };
 
-  const centerLongPress = useLongPress({
-    delay: 500,
-    onLongPress: () => {
-      if ('vibrate' in navigator) { navigator.vibrate?.(20); }
-      if (isOnAdmin) {
-        navigate('/');
-      } else {
-        navigate('/admin');
-      }
-    },
-    onClick: () => {
-      if (isOnAdmin) {
-        onMenuClose?.();
-        onAccountClose?.();
-        navigate('/admin/dashboard');
-        return;
-      }
-      onMenuClose?.();
-      onAccountClose?.();
-      // Always return to the home screen. We route on the actual pathname,
-      // not the derived section: pages like /discover or /start fall back to
-      // the HOME section, which would make onNavigate('HOME') a no-op and
-      // strand the user. Navigating to '/' directly always lands home.
-      if (location.pathname === '/') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        navigate('/');
-        setTimeout(() => window.scrollTo({ top: 0 }), 150);
-      }
-    },
-  });
+  // The logo is always the site: one tap goes home, from the front and from
+  // the back alike, so it is the one way out of the back (Adrian,
+  // 2026-12-02). The old hold that swapped to a hidden second bar is gone:
+  // the person glyph opens Your Table, and the back words show there.
+  const goHome = () => {
+    if ('vibrate' in navigator) { navigator.vibrate?.(10); }
+    onMenuClose?.();
+    onAccountClose?.();
+    // Route on the actual pathname, not the derived section: pages like
+    // /discover fall back to the HOME section, which would make
+    // onNavigate('HOME') a no-op and strand the user.
+    if (location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate('/');
+      setTimeout(() => window.scrollTo({ top: 0 }), 150);
+    }
+  };
 
   // The four words come from one list (navSections.ts), which the desktop
   // rail reads too. The "Read" tab lands on /read (the unified Read section),
@@ -180,7 +172,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
   const renderTabButton = (section: BarSection, index: number) => {
     // A path-override tab (Read → /read) is active when on that path; otherwise
     // fall back to the section match.
-    const isActive = !isOnAdmin && barSectionActive(section, location.pathname, activeSection, location.search);
+    const isActive = !inBack && barSectionActive(section, location.pathname, activeSection, location.search);
 
     return (
       <motion.button
@@ -307,7 +299,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
               no button box wider than what it draws, so the gaps you see
               between the menu, the words and the logo are the same. */}
           <div className="flex flex-1 basis-0 min-w-0 h-full">
-          {spaced(isAdminRoute
+          {spaced(inBack
             ? adminLeftTabs.map((tab, index) => renderAdminTabButton(tab, index))
             : leftSections.map((section, index) => renderTabButton(section, index)), 'left')}
           </div>
@@ -316,7 +308,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
               affordance; contextual actions (e.g. voice capture on the
               Compass) live in-panel, not in the global nav. */}
           <motion.button
-            {...centerLongPress}
+            onClick={goHome}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: leftSections.length * 0.05, duration: 0.25, ease: 'easeOut' }}
@@ -326,14 +318,14 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
               WebkitUserSelect: 'none',
               touchAction: 'manipulation',
             }}
-            title={isAdminRoute ? 'Admin Home · Long press to go to storefront' : 'Home · Long press for admin'}
-            aria-label={isAdminRoute ? 'Admin home, long press to go to storefront' : 'Return to home, long press to open launchpad'}
+            title="Home"
+            aria-label="Home"
           >
             {/* Sized, not scaled: a transform shrinks what you see but not
                 the box, which left the logo's layout 6px wider than its ink. */}
             <LogoText
               size="sm"
-              color={isAdminRoute
+              color={inBack
                 ? 'var(--tea-text-sec)'
                 : (activeSection === 'HOME' ? 'var(--tea-gold)' : 'var(--tea-text-sec)')}
               className="h-[clamp(16px,5.1vw,19px)] w-auto transition-all duration-300 pointer-events-none"
@@ -341,7 +333,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
           </motion.button>
 
           <div className="flex flex-1 basis-0 min-w-0 h-full">
-          {spaced(isAdminRoute
+          {spaced(inBack
             ? adminRightTabs.map((tab, index) => renderAdminTabButton(tab, index + adminLeftTabs.length + 1))
             : rightSections.map((section, index) => renderTabButton(section, index + leftSections.length + 1)), 'right')}
           </div>
@@ -358,7 +350,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             aria-label={siteProblems > 0 ? `Your Table, ${siteProblems} site problem${siteProblems === 1 ? '' : 's'} to fix` : 'Your Table'}
             aria-pressed={isAccountOpen}
           >
-            <AccountMark className={`w-5 h-5 transition-colors duration-300 pointer-events-none ${isAccountOpen ? 'text-tea-gold' : siteProblems > 0 ? 'text-tea-error' : 'text-tea-text-sec group-hover:text-tea-text'}`} />
+            <AccountMark className={`w-5 h-5 transition-colors duration-300 pointer-events-none ${isAccountOpen || inBack ? 'text-tea-gold' : siteProblems > 0 ? 'text-tea-error' : 'text-tea-text-sec group-hover:text-tea-text'}`} />
             {upcomingEventsCount > 0 && (
               <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-tea-gold pointer-events-none" />
             )}
