@@ -632,7 +632,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
             </a>
           )}
 
-          {/* Once the seat is asked for: how the sit goes, and its teas. */}
+          {/* Once the seat is asked for: how the sit goes. The teas show to everyone, as the shop's own rows. */}
           {myAttendee && flow.length > 0 && (
             <section className="mt-10" aria-labelledby="how-it-goes" data-testid="how-it-goes">
               <h2 id="how-it-goes" className="label-caps text-tea-gold">How the sit goes</h2>
@@ -650,8 +650,8 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
               </ol>
             </section>
           )}
-          {myAttendee && publicTeaMenu.length > 0 && (
-            <div className="mt-10">
+          {publicTeaMenu.length > 0 && (
+            <div className="mt-10" data-testid="pass-teas">
               <PublicTeaMenuSection items={publicTeaMenu} onAddToCart={onAddToCart} host={hostFirst || undefined} />
             </div>
           )}

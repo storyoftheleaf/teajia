@@ -139,3 +139,14 @@ test('at a full by-link table, says so and offers no waiting list', async ({ pag
   await expect(page.getByRole('button', { name: 'Join the waitlist' })).toHaveCount(0);
   await noSideScroll(page);
 });
+
+test('shows the sit’s teas before the guest asks for a seat', async ({ page }) => {
+  await mock(page, session());
+  await page.route('**/api/events/ana-table/tea-menu', route => route.fulfill({ json: [
+    { id: 'm1', custom_name: 'Phoenix Mountain', product_type: 'Oolong', brew_order: 1 },
+  ] }));
+  await page.goto('/event/ana-table');
+  await expect(page.getByTestId('pass-ask')).toBeVisible();
+  await expect(page.getByTestId('pass-teas')).toContainText('Phoenix Mountain');
+  await noSideScroll(page);
+});
