@@ -169,4 +169,25 @@ test.describe('the tea spaces page', () => {
     expect(await page.getByTestId('tea-houses-overview').innerText()).not.toMatch(NOTHING_COUNTED);
     await noHorizontalOverflow(page);
   });
+
+  test('every door in the three rows opens its page', async ({ page }) => {
+    await prepare(page);
+    await page.route(/\/api\/tea-spaces$/, route => route.fulfill({ headers: CORS, json: { houses: [], spaces: [] } }));
+    await page.goto('/tea-houses');
+    const rows = page.getByTestId('tea-spaces-row');
+    await expect(rows).toHaveCount(3);
+    await expect(rows.nth(1).getByRole('link', { name: 'Ideas for your own space' })).toHaveAttribute('href', '/tea-houses/ideas');
+    await expect(rows.nth(2).getByRole('link', { name: 'Open a tea space' })).toHaveAttribute('href', '/advise');
+    await expect(page.getByTestId('tea-spaces-cover')).toBeVisible();
+  });
+
+  test('ideas for your own space: five first things, what to leave out, and a way on to Open a tea space', async ({ page }) => {
+    await prepare(page);
+    await page.goto('/tea-houses/ideas');
+    await expect(page.getByRole('heading', { level: 1, name: 'Ideas for your own space' })).toBeVisible();
+    await expect(page.getByTestId('tea-space-ideas').getByRole('heading', { level: 3 })).toHaveCount(5);
+    await expect(page.getByRole('heading', { level: 2, name: 'What to leave out' })).toBeVisible();
+    await expect(page.getByTestId('ideas-open-a-tea-space')).toHaveAttribute('href', '/advise');
+    await noHorizontalOverflow(page);
+  });
 });

@@ -1,7 +1,10 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { BAR_WORDS } from '../../components/navSections';
-import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
+import {
+  Band, BandDoors, BandImage, BandPhoto, BandRows, BandRun, CoverBand, SplitBand, TeaSpaceRoot, type BandDoorPicture,
+} from '../../components/teaSpace/TeaSpaceBands';
+import { KettleDrawing, RoomPlan, ShelfDrawing, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
 import { useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
 
 /**
@@ -16,6 +19,11 @@ import { useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
  * with two spaces, plainly marked for him to replace (his words: placeholders
  * never hold a build). Below it, every Tea spaces page in three rows: Visit,
  * Make your own, Work with Adrian.
+ *
+ * Built from the tea space bands (src/components/teaSpace/, 2026-12-02): the
+ * cover photograph full-bleed with the title over it, the houses beside a
+ * photograph, then each row as a band of doors, every door a photograph or a
+ * line drawing, the two in turn.
  */
 /** The cover photograph at the top of the page. */
 const COVER_PHOTO = '/photos/tea-houses/cover.webp';
@@ -24,6 +32,26 @@ const PLACEHOLDER_HOUSE = {
   name: 'Adrian’s house',
   spaces: ['First tea space', 'Second tea space'],
 };
+
+/** Each door's picture, photograph and drawing in turn along a row. */
+const DOOR_PICTURES: Record<string, BandDoorPicture> = {
+  '/tea-houses/visit': { photo: '/start/open-a-space-cover.webp', position: '50% 45%' },
+  '/spaces': { drawing: <TwoCupsDrawing /> },
+  '/find-a-table': { photo: '/read/porcelain-and-tea/cup-on-wood.jpg', position: '50% 50%' },
+  '/tea-houses/ideas': { photo: '/start/new-to-tea-row-3.webp', position: '50% 55%' },
+  '/advise': { drawing: <RoomPlan kind="quiet" /> },
+  '/for-your-space': { photo: '/start/business-cover.webp', position: '50% 60%' },
+  '/store-launch-playbook': { drawing: <ShelfDrawing /> },
+  '/tea-houses/build': { photo: '/read/porcelain-and-tea/pouring.jpg', position: '50% 64%' },
+  '/tea-houses/work': { drawing: <TeaTableDrawing /> },
+};
+const FALLBACK_PICTURE: BandDoorPicture = { drawing: <KettleDrawing /> };
+
+/** "Tea spaces" set as "Tea" and an italic gold "spaces". */
+function splitTitle(words: string): { title: string; italic?: string } {
+  const cut = words.lastIndexOf(' ');
+  return cut > 0 ? { title: words.slice(0, cut), italic: words.slice(cut + 1) } : { title: words };
+}
 
 export default function TeaHousesOverviewPage() {
   const work = useTeaHouseWork();
@@ -62,83 +90,93 @@ export default function TeaHousesOverviewPage() {
     },
   ];
   const title = BAR_WORDS.houses;
+  const showPlaceholder = houses.length === 0 && spaces.isSuccess;
 
   return (
-    <div className="w-full max-w-3xl mx-auto pt-12 pb-16 pb-nav-gap" data-testid="tea-houses-overview">
+    <TeaSpaceRoot testId="tea-houses-overview" revealDeps={[houses.length, ownSpaces.length, hasWork]} padNav>
       <Helmet><title>{`${title} · Teajia`}</title></Helmet>
-      <header className="text-center mb-10">
-        <h1 className={T.h1}>{title}</h1>
-      </header>
 
       {/* The page's cover: Adrian's own tea space photograph, the same one on home's Create door (2026-12-02). */}
-      <img
-        src={COVER_PHOTO}
-        alt="A tea space open to a stone garden: a low wooden table on tatami, a kettle and cups set out in the afternoon light"
-        width={1600}
-        height={900}
-        fetchPriority="high"
-        className="mb-10 block aspect-[16/9] w-full object-cover saturate-[.85]"
-        data-testid="tea-spaces-cover"
+      <CoverBand
+        media={(
+          <BandImage
+            src={COVER_PHOTO}
+            alt="A tea space open to a stone garden: a low wooden table on tatami, a kettle and cups set out in the afternoon light"
+            position="62% 50%"
+            eager
+            testId="tea-spaces-cover"
+          />
+        )}
+        {...splitTitle(title)}
       />
 
-      <section aria-label="Tea houses and their spaces" className="border-t border-tea-border" data-testid="tea-spaces-houses">
-        {houses.length === 0 && spaces.isSuccess && (
-          <article className="border-b border-tea-border py-5" data-testid="tea-spaces-placeholder">
-            <h2 className={`${T.h3} text-tea-text`}>{PLACEHOLDER_HOUSE.name} <span className="text-tea-text-dim">(placeholder)</span></h2>
-            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-              {PLACEHOLDER_HOUSE.spaces.map(name => (
-                <li key={name} className="text-ui-14 text-tea-text-sec">{name} <span className="text-tea-text-dim">(placeholder)</span></li>
+      <BandRun>
+        <SplitBand
+          title="Tea houses and their spaces"
+          level={2}
+          headingId="tea-spaces-houses-heading"
+          media={<BandPhoto src="/start/open-a-space-row-1.webp" position="50% 55%" />}
+        >
+          <div data-testid="tea-spaces-houses">
+            <BandRows>
+              {showPlaceholder && (
+                <li>
+                  <article data-testid="tea-spaces-placeholder">
+                    <h3 className="tsb-way-title">{PLACEHOLDER_HOUSE.name} <span className="tsb-dim">(placeholder)</span></h3>
+                    <ul className="tsb-names">
+                      {PLACEHOLDER_HOUSE.spaces.map(name => (
+                        <li key={name}>{name} <span className="tsb-dim">(placeholder)</span></li>
+                      ))}
+                    </ul>
+                  </article>
+                </li>
+              )}
+              {houses.map(house => (
+                <li key={house.slug}>
+                  <article data-testid="tea-spaces-house">
+                    <h3 className="tsb-way-title">
+                      <Link to={`/tea-houses/work/${encodeURIComponent(house.slug)}`} className="tap-target inline-flex items-center">{house.name}</Link>
+                    </h3>
+                    {house.spaces.length > 0 && (
+                      <ul className="tsb-names">
+                        {house.spaces.map(name => <li key={name}>{name}</li>)}
+                      </ul>
+                    )}
+                  </article>
+                </li>
               ))}
-            </ul>
-          </article>
-        )}
-        {houses.map(house => (
-          <article key={house.slug} className="border-b border-tea-border py-5" data-testid="tea-spaces-house">
-            <h2 className={T.h3}>
-              <Link to={`/tea-houses/work/${encodeURIComponent(house.slug)}`} className="tap-target text-tea-text hover:text-tea-gold-lt">{house.name}</Link>
-            </h2>
-            {house.spaces.length > 0 && (
-              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-                {house.spaces.map(name => <li key={name} className="text-ui-14 text-tea-text-sec">{name}</li>)}
-              </ul>
-            )}
-          </article>
-        ))}
-      </section>
+            </BandRows>
+          </div>
+        </SplitBand>
+      </BandRun>
 
       {ownSpaces.length > 0 && (
-        <section aria-label="Hosts’ own tea spaces" className="mt-10" data-testid="tea-spaces-own">
-          <h2 className={`${T.label} text-tea-text-sec`}>At a host’s own table</h2>
-          <ul className="mt-3 flex flex-col border-t border-tea-border">
+        <Band drawn heading="At a host’s own table" headingId="tea-spaces-own-heading" testId="tea-spaces-own">
+          <BandRows>
             {ownSpaces.map(space => (
-              <li key={space.id} className="border-b border-tea-border py-4" data-testid="tea-spaces-space">
-                <p className="text-ui-16 text-tea-text">{space.area}</p>
+              <li key={space.id} data-testid="tea-spaces-space">
+                <p className="tsb-way-title">{space.area}</p>
                 {space.served_by && (
-                  <p className="mt-1 text-ui-13 text-tea-text-sec">
+                  <p className="tsb-meta">
                     Served by{' '}
-                    <Link to={`/people/${encodeURIComponent(space.served_by.slug)}`} className="tap-target underline decoration-tea-border underline-offset-4 hover:text-tea-text">
+                    <Link to={`/people/${encodeURIComponent(space.served_by.slug)}`} className="tap-target inline-flex items-center">
                       {space.served_by.name}
                     </Link>
                   </p>
                 )}
               </li>
             ))}
-          </ul>
-        </section>
+          </BandRows>
+        </Band>
       )}
 
       {rows.map(row => (
-        <section key={row.label} className="mt-10" aria-label={row.label} data-testid="tea-spaces-row">
-          <h2 className={`${T.label} text-tea-text-sec`}>{row.label}</h2>
-          <ul className="mt-3 flex flex-col border-t border-tea-border">
-            {row.doors.map(door => (
-              <li key={door.to} className="border-b border-tea-border">
-                <Link to={door.to} className={`${T.h3} text-tea-text hover:text-tea-gold-lt flex items-center py-5 tap-target`}>{door.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Band key={row.label} heading={row.label} label={row.label} testId="tea-spaces-row">
+          <BandDoors
+            doors={row.doors.map(door => ({ ...door, picture: DOOR_PICTURES[door.to] ?? FALLBACK_PICTURE }))}
+          />
+        </Band>
       ))}
-    </div>
+    </TeaSpaceRoot>
   );
 }
