@@ -266,7 +266,9 @@ export function pourSitRoutes<E extends PourEnv>(deps: Deps<E>): [string, string
     if ('error' in host) return host.error;
     const authority = await readStockAuthority(env.DB, host);
     const owner = (row: Record<string, unknown>) => (typeof row.owner_user_id === 'string' && row.owner_user_id.trim() ? row.owner_user_id.trim() : null);
-    return reply({ teas: await shelfTeas(env, host.accountId, true, row => ({ can_deduct: canMovePourStock(authority, owner(row)) })) });
+    // The shop's own pour page may open the shelf by supplier, so it carries the supplier's name.
+    const supplier = (row: Record<string, unknown>) => (typeof row.vendor === 'string' && row.vendor.trim() ? row.vendor.trim() : null);
+    return reply({ teas: await shelfTeas(env, host.accountId, true, row => ({ can_deduct: canMovePourStock(authority, owner(row)), vendor: supplier(row) })) });
   };
 
   // GET /api/admin/pour/sits?date=YYYY-MM-DD: the sits a pour could belong to.
@@ -325,9 +327,10 @@ export function pourSitRoutes<E extends PourEnv>(deps: Deps<E>): [string, string
     });
   };
 
-  // PUT /api/admin/pour/sits/:id { title?, note?, place_id?, link? }: name it,
-  // say a word to the guests, choose a place, or create or remove the shared
-  // link without changing the session's RSVP door.
+  // PUT /api/admin/pour/sits/:id { title?, note?, place_id?, link?, order? }: name it,
+  // say a word to the guests, choose a place, create or remove the shared
+  // link without changing the session's RSVP door, or put its teas in the
+  // order they were drunk (`order`: every tea of the sit, by id).
   const changeSit: Handler<E> = async (request, env, { id }) => {
     const host = await deps.requireHost(request, env);
     if ('error' in host) return host.error;
@@ -366,6 +369,18 @@ export function pourSitRoutes<E extends PourEnv>(deps: Deps<E>): [string, string
         ).bind(sit.id, host.accountId, String(body.place_id), await ownAccount(env, host)).run();
         if (!placed.meta?.changes) return refuse('That place is not one of yours.', 'sit_place', 404);
       }
+    }
+    if (body.order !== undefined) {
+      const order = Array.isArray(body.order) ? body.order.filter((one): one is string => typeof one === 'string') : [];
+      const { results: rows } = await env.DB.prepare('SELECT id FROM event_tea_menu WHERE event_id = ? AND account_id = ?')
+        .bind(sit.id, host.accountId).all<{ id: string }>();
+      const held = new Set(rows.map(row => row.id));
+      if (order.length !== held.size || new Set(order).size !== order.length || order.some(one => !held.has(one))) {
+        return refuse('The teas changed. Open the sit again.', 'sit_order', 409);
+      }
+      await env.DB.batch(order.map((one, index) => env.DB.prepare(
+        'UPDATE event_tea_menu SET brew_order = ? WHERE id = ? AND event_id = ? AND account_id = ?',
+      ).bind(index + 1, one, sit!.id, host.accountId)));
     }
     if (body.note !== undefined) {
       const note = typeof body.note === 'string' ? body.note.trim() : '';

@@ -14,7 +14,7 @@
 // number pad open on one tea, `sit` is the sit's own sheet. Day, kind, search
 // and order refine in place.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Delete, Share2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Delete, Share2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { API_URL, ApiError, authedFetch } from '../../lib/api';
@@ -29,7 +29,7 @@ import { PourersSheet } from '../components/PourersSheet';
 import { hostTableQueryKey } from '../../components/host/hostTableParts';
 import { BottomSheet } from '../../components/shared/BottomSheet';
 import { Button } from '../../components/shared/Button';
-import { addKey, byPrice, gramsOf, kindCounts, localDay, pricePerGram, matchesTea, namedKindsFrom, sitForDay, type NamedKind, type PouredTea, type PourSit, type PourTea } from './pourPage';
+import { addKey, byPrice, gramsOf, groupCounts, localDay, pricePerGram, matchesTea, namedKindsFrom, namedWithin, sitForDay, type NamedKind, type PouredTea, type PourGrouping, type PourSit, type PourTea } from './pourPage';
 
 type Place = { id: string; name: string; space: boolean; sat: boolean };
 type PendingAction = {
@@ -76,6 +76,10 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
   const timezone = useMemo(() => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', []);
   const [day, setDay] = useStepParam('day', today);
   const [kind, setKind] = useStepParam('kind');
+  // The first screen by the shop's types or by supplier; a named kind (Liu Bao) is chosen inside a type.
+  const [byParam, setBy] = useStepParam('by', 'type');
+  const by: PourGrouping = byParam === 'supplier' ? 'supplier' : 'type';
+  const [within, setWithin] = useStepParam('within');
   const [query, setQuery] = useStepParam('q');
   const { theme } = useTheme();
   const [order, setOrder] = useStepParam('order', 'price');
@@ -90,6 +94,8 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
   const [teas, setTeas] = useState<PourTea[] | null>(null);
   const [sits, setSits] = useState<PourSit[]>([]);
   const [chosenSit, setChosenSit] = useState<string | null>(null);
+  // The tea just poured, said once on the sit: guests see the sit's teas in this order.
+  const [justPoured, setJustPoured] = useState<{ name: string; at: number } | null>(null);
   const [failed, setFailed] = useState('');
   const [busy, setBusy] = useState(false);
   const saving = useRef(false);
@@ -153,14 +159,16 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
   };
 
   const pouredTotal = Math.round((sit?.teas ?? []).reduce((sum, one) => sum + (one.grams ?? 0), 0) * 10) / 10;
-  const kinds = useMemo(() => kindCounts(teas ?? [], named), [teas, named]);
-  // The kinds are the first screen; a kind, or words in the search, opens the teas.
+  const kinds = useMemo(() => groupCounts(teas ?? [], by), [teas, by]);
+  // The groups are the first screen; a group, or words in the search, opens the teas.
   const inside = Boolean(kind) || Boolean(query.trim());
+  const inGroup = useMemo(() => (teas ?? []).filter(tea => matchesTea(tea, { by, group: kind }, '', named)), [teas, by, kind, named]);
+  const withinKinds = useMemo(() => (kind ? namedWithin(inGroup, named) : []), [kind, inGroup, named]);
   const shown = useMemo(() => {
-    const list = (teas ?? []).filter(tea => matchesTea(tea, kind, query, named));
+    const list = (teas ?? []).filter(tea => matchesTea(tea, { by, group: kind, within }, query, named));
     if (order === 'name') return [...list].sort((a, b) => a.name.localeCompare(b.name));
     return order === 'newest' ? list : byPrice(list);
-  }, [teas, kind, query, order, named]);
+  }, [teas, by, kind, within, query, order, named]);
   const tea = teaId === 'name' ? null : (teas ?? []).find(one => one.id === teaId) ?? null;
   const typedName = query.trim();
 
@@ -179,6 +187,7 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
     if (action.productId) notifyCommerceChanged(undefined, false, [action.productId]);
     if (action.method === 'POST') {
       if (result.sit) keep(tableId ? result.sit : await placed(result.sit, action.placeId));
+      if (result.sit) setJustPoured({ name: action.label, at: (result.sit as PourSit).teas.length });
       if (teaId === action.padId) back();
     } else {
       keep(result.sit);
@@ -199,6 +208,15 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
         ...(tea ? { product_id: tea.id } : { name: typedName }),
       },
     });
+  };
+  // Put a tea earlier or later in the order the sit drank them; guests' cards follow.
+  const move = (index: number, step: -1 | 1) => {
+    if (!sit || pending || tableId) return;
+    const ids = sit.teas.map(one => one.id);
+    const target = index + step;
+    if (target < 0 || target >= ids.length) return;
+    [ids[index], ids[target]] = [ids[target], ids[index]];
+    void guard(async () => keep((await send('PUT', `/sits/${encodeURIComponent(sit.id)}`, { order: ids })).sit));
   };
   const takeBack = (poured: PouredTea) => {
     if (pending) return;
@@ -264,8 +282,13 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
               </Button>
             )}
           </div>
+          {sit && justPoured && sit.teas.some(one => one.name === justPoured.name) && (
+            <p role="status" className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2`}>
+              {justPoured.name} is tea {justPoured.at} at this sit. Guests see the teas in this order.
+            </p>
+          )}
           {sit && sit.teas.length > 0 && (
-            <details className="mt-2">
+            <details className="mt-2" open={Boolean(justPoured) || undefined}>
               <summary className={`${TYPOGRAPHY_CLASSES.bodyLight} tap-target cursor-pointer text-tea-text-sec`}>
                 {sit.teas.length} {sit.teas.length === 1 ? 'tea' : 'teas'} poured{pouredTotal > 0 ? `, ${pouredTotal} g` : ''}
               </summary>
@@ -277,6 +300,14 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
                   <span className={`${TYPOGRAPHY_CLASSES.mono} text-tea-text-sec`}>
                     {grams(poured.grams)}{poured.short ? ', more than the shelf held' : ''}
                   </span>
+                  {!tableId && sit.teas.length > 1 && (
+                    <span className="flex shrink-0 gap-1">
+                      <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={busy || Boolean(pending) || index === 0}
+                        aria-label={`Move ${poured.name} earlier`} onClick={() => move(index, -1)}><ArrowUp size={16} aria-hidden /></Button>
+                      <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={busy || Boolean(pending) || index === sit.teas.length - 1}
+                        aria-label={`Move ${poured.name} later`} onClick={() => move(index, 1)}><ArrowDown size={16} aria-hidden /></Button>
+                    </span>
+                  )}
                   <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={busy || Boolean(pending) || !poured.can_take_back}
                     aria-label={`Take back ${poured.name}`} onClick={() => takeBack(poured)}>Take back</Button>
                   {!poured.can_take_back && (
@@ -299,11 +330,17 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
 
         {teas === null && !failed && <p role="status" className={TYPOGRAPHY_CLASSES.bodyLight}>Reading the shelf…</p>}
         {!inside && (
-          <ul className="-mx-3 grid grid-cols-2 gap-px border-y border-tea-border bg-tea-border sm:mx-0 sm:grid-cols-3 sm:border-x" aria-label="Kind of tea">
+          <div className="flex flex-wrap gap-1" role="group" aria-label="Open the shelf by">
+            <Button type="button" variant="chip" className="tap-target" aria-pressed={by === 'type'} onClick={() => setBy('type', { refine: true })}>Type</Button>
+            <Button type="button" variant="chip" className="tap-target" aria-pressed={by === 'supplier'} onClick={() => setBy('supplier', { refine: true })}>Supplier</Button>
+          </div>
+        )}
+        {!inside && (
+          <ul className="-mx-3 grid grid-cols-2 gap-px border-y border-tea-border bg-tea-border sm:mx-0 sm:grid-cols-3 sm:border-x" aria-label={by === 'supplier' ? 'Supplier' : 'Kind of tea'}>
             {kinds.map(one => (
               <li key={one.kind} className="min-w-0 bg-tea-bg">
                 <Button type="button" variant="plain" onClick={() => setKind(one.kind)}
-                  style={{ backgroundImage: `linear-gradient(to bottom right, ${getTeaLedgerTones(one.kind, theme).wash}, transparent 70%)` }}
+                  style={by === 'type' ? { backgroundImage: `linear-gradient(to bottom right, ${getTeaLedgerTones(one.kind, theme).wash}, transparent 70%)` } : undefined}
                   className="flex h-28 w-full flex-col justify-between p-3 text-left transition-colors active:bg-tea-elevated">
                   <span className="break-words font-display text-ui-24 leading-tight text-tea-text">{one.kind}</span>
                   <span className="text-ui-11 uppercase tracking-widest text-tea-text-sec">{one.count} {one.count === 1 ? 'tea' : 'teas'}</span>
@@ -316,9 +353,18 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex min-w-0 flex-wrap items-center gap-2">
-                <Button type="button" variant="quiet" size="sm" className="tap-target" onClick={() => (kind ? back() : setQuery('', { refine: true }))}>All kinds</Button>
+                <Button type="button" variant="quiet" size="sm" className="tap-target" onClick={() => (kind ? back() : setQuery('', { refine: true }))}>{by === 'supplier' ? 'All suppliers' : 'All kinds'}</Button>
                 {kind && <h2 className={TYPOGRAPHY_CLASSES.h2}>{kind}</h2>}
               </div>
+              {withinKinds.length > 0 && (
+                <div className="flex basis-full flex-wrap gap-1" role="group" aria-label={`Inside ${kind}`}>
+                  <Button type="button" variant="chip" className="tap-target" aria-pressed={!within} onClick={() => setWithin('', { refine: true })}>All {kind}</Button>
+                  {withinKinds.map(one => (
+                    <Button key={one.kind} type="button" variant="chip" className="tap-target" aria-pressed={within === one.kind}
+                      onClick={() => setWithin(one.kind, { refine: true })}>{one.kind} · {one.count}</Button>
+                  ))}
+                </div>
+              )}
               <div className="flex flex-wrap gap-1" role="group" aria-label="Order">
                 <Button type="button" variant="chip" className="tap-target" aria-pressed={order !== 'name' && order !== 'newest'} onClick={() => setOrder('price', { refine: true })}>Price, low to high</Button>
                 <Button type="button" variant="chip" className="tap-target" aria-pressed={order === 'newest'} onClick={() => setOrder('newest', { refine: true })}>Newest</Button>

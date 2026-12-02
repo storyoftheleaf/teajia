@@ -1,6 +1,8 @@
 // The small rules of the pour page (PourView.tsx), kept apart so they can be
 // checked without a browser.
 
+import { normalizeTeaType, TEA_TYPES, type TeaType } from '../../wisdom/vocabulary';
+
 export type PourTea = {
   id: string; name: string; product_name: string | null; chinese_name: string | null; type: string | null; classification: string | null;
   year: number | null; image_url: string | null; stock_grams: number | null; status: string | null;
@@ -9,6 +11,8 @@ export type PourTea = {
   price_per_gram?: number | null;
   /** At a host's own table: the shop's shelf or the host's own chest. */
   shelf?: 'shop' | 'chest';
+  /** Who supplied it, on the shop's own pour page only. */
+  vendor?: string | null;
 };
 export type PouredTea = {
   id: string; pour_id?: string | null; product_id: string | null; name: string; grams: number | null; short: boolean; can_take_back: boolean;
@@ -65,48 +69,64 @@ export function namedKindsFrom(pages: readonly { kind: string; label: string; na
 
 const namesOf = (tea: PourTea) => fold([tea.name, tea.product_name, tea.chinese_name, tea.classification].filter(Boolean).join(' '));
 
-/** A tea's kinds: its type, then every named kind its names carry. */
-function kindsOfTea(tea: PourTea, named: readonly NamedKind[]): string[] {
-  const type = tea.type?.trim();
-  const names = namesOf(tea);
-  return [
-    ...(type && type !== 'MISSING_TYPE' ? [type] : []),
-    ...named.filter(kind => kind.needles.some(needle => names.includes(needle))).map(kind => kind.label),
-  ];
+/** How the shelf opens: by the shop's tea types, or by who supplied the tea. */
+export type PourGrouping = 'type' | 'supplier';
+export const NO_TYPE = 'No type';
+export const NO_SUPPLIER = 'No supplier';
+
+/** A tea's type in the shop's own words (Sheng Puer is Sheng), or No type. */
+export function typeOf(tea: PourTea): string {
+  return normalizeTeaType(tea.type) ?? NO_TYPE;
+}
+
+const supplierOf = (tea: PourTea) => tea.vendor?.trim().replace(/\s+/g, ' ') || NO_SUPPLIER;
+
+/** The group a tea sits in under one grouping. */
+export function groupOf(tea: PourTea, by: PourGrouping): string {
+  return by === 'supplier' ? supplierOf(tea) : typeOf(tea);
 }
 
 /**
- * Every kind on the shelf as a button: the types, then the named kinds, each
- * with the most teas first. A named kind that only repeats a type (Shou beside
- * Shou Puer) is left out.
+ * The first screen's tiles: the shop's types in the shop's order (never a
+ * kind the Wisdom Base names, which sits inside its type), or the suppliers
+ * with the most teas first. The tea with no type or supplier comes last.
  */
-export function kindsOf(teas: PourTea[], named: readonly NamedKind[] = []): string[] {
-  const types = new Map<string, number>();
-  for (const tea of teas) {
-    const type = tea.type?.trim();
-    if (type && type !== 'MISSING_TYPE') types.set(type, (types.get(type) ?? 0) + 1);
-  }
-  const foldedTypes = [...types.keys()].map(fold);
-  const fresh = named.filter(kind => !foldedTypes.some(type => type.includes(fold(kind.label)) || fold(kind.label).includes(type)));
-  const families = new Map<string, number>();
-  for (const tea of teas) for (const kind of kindsOfTea(tea, fresh).slice(tea.type?.trim() && tea.type !== 'MISSING_TYPE' ? 1 : 0)) {
-    families.set(kind, (families.get(kind) ?? 0) + 1);
-  }
-  const byCount = (counts: Map<string, number>) => [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([kind]) => kind);
-  return [...byCount(types), ...byCount(families)];
+export function groupCounts(teas: PourTea[], by: PourGrouping = 'type'): { kind: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const tea of teas) counts.set(groupOf(tea, by), (counts.get(groupOf(tea, by)) ?? 0) + 1);
+  const none = by === 'supplier' ? NO_SUPPLIER : NO_TYPE;
+  const named = [...counts].filter(([kind]) => kind !== none);
+  const ordered = by === 'type'
+    ? named.sort((a, b) => TEA_TYPES.indexOf(a[0] as TeaType) - TEA_TYPES.indexOf(b[0] as TeaType))
+    : named.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  return [...ordered, ...(counts.has(none) ? [[none, counts.get(none)!] as [string, number]] : [])].map(([kind, count]) => ({ kind, count }));
 }
 
-export function matchesTea(tea: PourTea, kind: string, query: string, named: readonly NamedKind[] = []): boolean {
-  if (kind && !kindsOfTea(tea, named).includes(kind)) return false;
+/** The named kinds a tea's own names carry (Liu Bao, Yancha), never one that only repeats its type (Shou). */
+function namedOf(tea: PourTea, named: readonly NamedKind[]): string[] {
+  const names = namesOf(tea);
+  const type = fold(typeOf(tea));
+  return named.filter(kind => kind.needles.some(needle => names.includes(needle)))
+    .map(kind => kind.label).filter(label => !fold(label).includes(type) && !type.includes(fold(label)));
+}
+
+/** Inside one group: the named kinds its teas carry, as smaller choices, the most teas first. */
+export function namedWithin(teas: PourTea[], named: readonly NamedKind[]): { kind: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const tea of teas) for (const kind of namedOf(tea, named)) counts.set(kind, (counts.get(kind) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([kind, count]) => ({ kind, count }));
+}
+
+/** What the shelf shows: one group (and one named kind inside it) and every typed word. */
+export type PourFilter = { by?: PourGrouping; group?: string; within?: string };
+
+export function matchesTea(tea: PourTea, filter: PourFilter, query: string, named: readonly NamedKind[] = []): boolean {
+  if (filter.group && groupOf(tea, filter.by ?? 'type') !== filter.group) return false;
+  if (filter.within && !namedOf(tea, named).includes(filter.within)) return false;
   const words = fold(query).split(' ').filter(Boolean);
   if (words.length === 0) return true;
   const text = fold([tea.name, tea.product_name, tea.chinese_name, tea.type, tea.classification, tea.year].filter(Boolean).join(' '));
   return words.every(word => text.includes(word));
-}
-
-/** How many teas each kind holds, in the order of kindsOf. */
-export function kindCounts(teas: PourTea[], named: readonly NamedKind[] = []): { kind: string; count: number }[] {
-  return kindsOf(teas, named).map(kind => ({ kind, count: teas.filter(tea => matchesTea(tea, kind, '', named)).length }));
 }
 
 /** Lowest price of a gram first; a tea with no price goes last, then by name. */
