@@ -44,10 +44,6 @@ Capture a new observation here with the affected tea, person or step and the evi
 
 Each has its own board: [Home page, link by link](https://claude.ai/artifact/NrhRcA15R1gTsGPGiMTmTQ).
 
-- [ ] `/about` says "139 teas" while the shop shows 38; work the number out from the shop or drop it. _(band: agent-runnable)_ _(effort: quick)_
-- [ ] The WhatsApp button on `/spaces` opens with no number. _(band: agent-runnable)_ _(effort: quick)_
-- [ ] `/host` is a 404 (the page is `/account/host`); send it there. _(band: agent-runnable)_ _(effort: quick)_
-- [ ] The Discover result's "Teas to try" opens the whole shop instead of the teas it names. _(band: agent-runnable)_ _(effort: moderate)_
 - [ ] No tea in the shop grid shows a photograph, and the home featured tea (Bamboo Leaf Old Tea) has no photo, brewing advice or tasting note. _(band: you-required)_ _(effort: moderate)_
 - [ ] Every Create link (the door, "Tea house design", "Work with us") lands on `/tea-houses` with three placeholder boxes, and `/advise` is not linked from home; where doors lead is Adrian's to change. _(band: you-required)_ _(effort: quick)_
 
