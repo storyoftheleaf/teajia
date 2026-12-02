@@ -317,6 +317,18 @@ describe('the pour page', () => {
     const other = await call('DELETE', '/api/admin/pour/:menuId', { host: 'shop-b', params: { menuId: named.body.poured } });
     expect(other.status).toBe(404);
   });
+
+  it('puts the sit\'s teas in the order they were drunk, and refuses an order that is not the whole sit', async () => {
+    await pour({ name: 'First', grams: null });
+    const { body } = await pour({ name: 'Second', grams: null });
+    const ids = body.sit.teas.map((one: { id: string }) => one.id);
+    const moved = await call('PUT', '/api/admin/pour/sits/:id', { host: 'shop-a', params: { id: body.sit.id }, body: { order: [ids[1], ids[0]] } });
+    expect(moved.body.sit.teas.map((one: { name: string }) => one.name)).toEqual(['Second', 'First']);
+    const short = await call('PUT', '/api/admin/pour/sits/:id', { host: 'shop-a', params: { id: body.sit.id }, body: { order: [ids[0]] } });
+    expect(short.status).toBe(409);
+    const theirs = await call('PUT', '/api/admin/pour/sits/:id', { host: 'shop-b', params: { id: body.sit.id }, body: { order: ids } });
+    expect(theirs.status).toBe(404);
+  });
 });
 
 describe('the one link', () => {
