@@ -15572,9 +15572,8 @@ const handleGetTeaMenu: Handler = async (request, env, params) => {
   return json(result.results);
 };
 
-// A shop's tea list shows for a public session only, as before. An approved
-// host's table is always unlisted and lives by its link, so its tea list
-// opens through the same door as its page (Launch 2, H2).
+// A session's tea list opens through the same door as its page: public or
+// unlisted, published, and the account's link door (Launch 2, H2).
 const handleGetPublicTeaMenu: Handler = async (_request, env, params) => {
   const event = await env.DB.prepare(
     `SELECT e.id, e.account_id, (a.public_enabled = 1 AND a.status = 'active') AS account_public

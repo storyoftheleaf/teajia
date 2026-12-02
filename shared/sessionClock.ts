@@ -41,13 +41,13 @@ function viewerZone(): string {
   }
 }
 
-/** The zone said in words: the city of an IANA name, else its short name. */
 /** Zones whose city is not the name the people there use for their time. */
 const SPOKEN_ZONE: Readonly<Record<string, string>> = {
   // Bali keeps Makassar's clock (WITA); guests there say "Bali time".
   'Asia/Makassar': 'Bali time',
 };
 
+/** The zone said in words: the city of an IANA name, else its short name. */
 export function zoneName(timeZone: string, at = Date.now()): string {
   if (/^(Etc\/)?(UTC|GMT|Universal|Zulu)$/i.test(timeZone)) return 'UTC';
   if (SPOKEN_ZONE[timeZone]) return SPOKEN_ZONE[timeZone];
