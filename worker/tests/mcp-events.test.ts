@@ -95,7 +95,7 @@ const source = (file: string) => readFileSync(join(process.cwd(), 'worker/src', 
 describe('module registration', () => {
   it('folds into the registry with a handler behind every definition', () => {
     const { defs, handlers } = combineToolModules([eventsToolModule]);
-    expect(defs).toHaveLength(9);
+    expect(defs).toHaveLength(10);
     for (const def of defs) expect(typeof handlers[def.name]).toBe('function');
   });
 

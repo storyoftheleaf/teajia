@@ -160,6 +160,10 @@ type EventMutation =
   | {
       kind: 'add_event_teas'; accountId: string; userEmail: string; eventId: string; title: string;
       teas: { productId: string | null; name: string; note: string | null }[];
+    }
+  | {
+      kind: 'set_event_host'; accountId: string; userEmail: string; eventId: string; title: string;
+      contributorId: string; name: string;
     };
 
 
@@ -1286,7 +1290,62 @@ const defs: ToolDefinition[] = [
       required: ['teas'],
     },
   },
+  {
+    name: 'set_event_host',
+    scope: 'catalog:write',
+    description: "Name who hosts a session: one of this shop's people with a published page (find ids with list_contributors). The invitation then reads \"<first name> invites you\" and names them as host. Two-step preview/confirm.",
+    inputSchema: {
+      type: 'object',
+      properties: {
+        ...EVENT_REF,
+        contributor_id: { type: 'string', description: 'From list_contributors.' },
+        confirm: { type: 'string', description: 'Confirmation token from the preview.' },
+      },
+      required: ['contributor_id'],
+    },
+  },
 ];
+
+/**
+ * The session's lead host: a published person of this shop, as an
+ * event_contributors row (the one rule in sessionHost.ts reads it). Adds a row
+ * or makes an existing credit public; rewrites nothing else.
+ */
+const setEventHost: ToolHandler = async (env, auth, args) => {
+  const confirm = enteredText(args?.confirm);
+  const key = requiredText('event', args?.event_id ?? args?.slug);
+  const current = await loadEvent(env, auth.accountId, key);
+  if (!current) return { error: 'event_not_found' };
+  if (!confirm) {
+    const contributorId = requiredText('contributor_id', args?.contributor_id);
+    const person = await env.DB.prepare(
+      `SELECT c.id, c.display_name FROM contributor_accounts ca JOIN contributors c ON c.id = ca.contributor_id
+        WHERE ca.account_id = ? AND c.id = ?`
+    ).bind(auth.accountId, contributorId).first<{ id: string; display_name: string }>();
+    if (!person) return { error: 'person_not_found', message: `No person of this shop has the id ${contributorId}. Find it with list_contributors.` };
+    const token = await issueTicket(env, {
+      kind: 'set_event_host', accountId: auth.accountId, userEmail: auth.userEmail,
+      eventId: current.id, title: current.title, contributorId: person.id, name: String(person.display_name),
+    }, auth.tokenId);
+    return previewEnvelope({
+      action: 'set_event_host',
+      event: { id: current.id, slug: current.slug, title: current.title },
+      host: { id: person.id, name: person.display_name },
+    }, token);
+  }
+  const pending = await consumeShared<EventMutation, 'set_event_host'>(env, confirm, 'set_event_host', auth);
+  if (!pending || pending.eventId !== current.id) return expiredTicket;
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO event_contributors (id, account_id, event_id, contributor_id, role, is_public)
+       VALUES (?, ?, ?, ?, 'lead_host', 1)
+       ON CONFLICT(event_id, contributor_id, role) DO UPDATE SET is_public = 1`
+    ).bind(crypto.randomUUID(), pending.accountId, pending.eventId, pending.contributorId),
+    activityLog(env, 'event_host_set', `${pending.name} hosts "${pending.title}" via MCP`,
+      pending.userEmail, 'event', pending.eventId, pending.accountId),
+  ]);
+  return { committed: true, action: 'set_event_host', event_id: pending.eventId, host: pending.name };
+};
 
 /**
  * Add the shop's teas to a session's lineup, poured after the ones already
@@ -1364,6 +1423,7 @@ export const eventsToolModule: ToolModule = {
     record_event_rsvp: recordEventRsvp,
     approve_event_rsvp: approveEventRsvp,
     add_event_teas: addEventTeas,
+    set_event_host: setEventHost,
   },
 };
 
