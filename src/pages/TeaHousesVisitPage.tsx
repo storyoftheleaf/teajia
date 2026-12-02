@@ -8,7 +8,7 @@ import { fetchNetworkStores } from '../lib/storefrontApi';
 import { SectionSkeleton } from '../components/shared/SectionSkeleton';
 import { TYPOGRAPHY_CLASSES as T } from '../designTokens';
 import { useTeaHouseWork } from '../lib/teaHousesApi';
-import { teaHousePagePath } from '../lib/teaHousesContract';
+import { teaHousePagePath, visitPlacePath } from '../lib/teaHousesContract';
 import {
   ActionBand, Band, BandDrawing, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../components/teaSpace/TeaSpaceBands';
@@ -51,7 +51,7 @@ function HouseRow({ house, hasPortfolio }: { house: Account; hasPortfolio: boole
   return (
     <li className="flex flex-col gap-1 border-b border-tea-border pb-4">
       <Link
-        to={`/store/${encodeURIComponent(house.slug)}`}
+        to={visitPlacePath(house.slug, hasPortfolio)}
         className="group flex flex-col sm:flex-row gap-4 sm:gap-8 pt-6 pb-2"
       >
         {house.cover_image_url && (

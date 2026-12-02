@@ -130,6 +130,9 @@ test.describe('the tea house portfolio, open', () => {
     const links = page.getByTestId('house-portfolio-link');
     await expect(links).toHaveCount(1);
     await expect(links.first()).toHaveAttribute('href', '/tea-houses/work/ubud-house');
+    // The place itself opens its house page where it has one, and the host's page otherwise.
+    await expect(page.getByRole('link', { name: /^Ubud House/ })).toHaveAttribute('href', '/tea-houses/work/ubud-house');
+    await expect(page.getByRole('link', { name: /^Cedar Room/ })).toHaveAttribute('href', '/store/cedar-room');
     await noHorizontalOverflow(page);
   });
 });
