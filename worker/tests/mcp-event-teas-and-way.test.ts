@@ -86,3 +86,20 @@ describe('way_in_steps', () => {
     await expect(call('update_event', db, { slug: 'bonsai', way_in_steps: ['Park', ' '] })).rejects.toThrow(/sentence/);
   });
 });
+
+describe('a client holding an older tool list', () => {
+  it('sets steps and teas through update_event, lists sent as their JSON text', async () => {
+    const db = makeDb();
+    insertProduct(db, 'p1', 'acct', 'Phoenix Mountain');
+    await confirmed('update_event', db, { slug: 'bonsai', way_in_steps: JSON.stringify(['Park in the guest parking']) });
+    const way = JSON.parse((db.sqlite.prepare(`SELECT venue_guide FROM events WHERE id = 'e1'`).get() as { venue_guide: string }).venue_guide);
+    expect(way.steps).toEqual([{ description: 'Park in the guest parking' }]);
+    const done = await confirmed('update_event', db, { slug: 'bonsai', teas: JSON.stringify([{ product_id: 'p1' }, { name: '2007 Ginseng Pu\'er Cake' }]) });
+    expect(done).toMatchObject({ committed: true, added: ['Phoenix Mountain', "2007 Ginseng Pu'er Cake"] });
+  });
+
+  it('refuses teas sent with other fields rather than dropping them', async () => {
+    const db = makeDb();
+    await expect(call('update_event', db, { slug: 'bonsai', title: 'New', teas: [{ name: 'X' }] })).rejects.toThrow(/alone/);
+  });
+});
