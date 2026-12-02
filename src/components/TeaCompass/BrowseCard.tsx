@@ -142,7 +142,8 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   const sampleReadyCup = pairOn && entry.sampleState === 'received' && !tasted;
   const description = [entry.originRegion || entry.originCountry, entry.type || (entry.category === 'teaware' ? 'Teaware' : null)].filter(Boolean).join(' · ');
 
-  const code = shortCode && <span className={`library-card-code text-ui-10 text-tea-text-sec tabular-nums${redesign ? ' library-card-code-stacked' : ''}`} data-testid="library-card-code" title="Short code: say or type it to find this tea" aria-label={shortCode}>{redesign ? (shortCode.match(/^(V\d+)(T\d+)$/)?.slice(1) ?? [shortCode]).map(part => <span key={part} aria-hidden="true">{part}</span>) : shortCode}</span>;
+  // Tapping the code opens the tea's details (Adrian, 2026-11-28); the rest of the row stays plain text.
+  const code = shortCode && <Button variant="plain" type="button" className={`tap-target library-card-code text-ui-10 text-tea-text-sec tabular-nums bg-transparent${redesign ? ' library-card-code-stacked' : ''}`} data-testid="library-card-code" title="Open this tea's details" aria-label={`${shortCode}: open details for ${title}`} onClick={openDetail}>{redesign ? (shortCode.match(/^(V\d+)([TO]\d+)$/)?.slice(1) ?? [shortCode]).map(part => <span key={part} aria-hidden="true">{part}</span>) : shortCode}</Button>;
   // New Curate (Adrian, 2026-11-29): the code stacked V1 over T7 in the card's top right corner, and the mic with the photo and the cup, one row of tools.
   const mic = !readOnly && <Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Talk about ${title}`} title="Record a note about this tea" onClick={() => { requestRecordOnOpen(entry.id); openDetail(); }}><Mic size={16} /></Button>;
 

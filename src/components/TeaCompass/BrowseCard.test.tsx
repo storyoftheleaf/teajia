@@ -18,6 +18,10 @@ const entry = { ...createEmptyEntry(), name: 'Silver Needle', year: 2024, type: 
 const render = (extra: Record<string, unknown> = {}) => renderToStaticMarkup(<QueryClientProvider client={new QueryClient()}><BrowseCard entry={entry} onEdit={() => {}} onAcquire={() => {}} onOpenDetail={() => {}} rates={[{ currency: 'Yuan', rateToUSD: 7 }]} {...extra} /></QueryClientProvider>);
 
 describe('Library phone row', () => {
+  it('makes the T code the one button that opens the tea', () => {
+    const markup = render({ shortCode: 'V1T12' });
+    expect(markup).toMatch(/<button[^>]*data-testid="library-card-code"[^>]*aria-label="V1T12: open details for Silver Needle"/);
+  });
   it('renders a named source price, quiet harvest and preparation line, and three actions', () => {
     const markup = render();
     expect(markup).toContain('Silver Needle');
