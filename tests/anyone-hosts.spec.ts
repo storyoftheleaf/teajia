@@ -231,7 +231,7 @@ async function askForSeat(
   // anyone else leaves a WhatsApp number.
   if (!options.as) {
     await sheet.getByRole('button', { name: 'WhatsApp', exact: true }).click();
-    await sheet.getByLabel('Country code').fill('+62');
+    await sheet.getByLabel('Country', { exact: true }).selectOption('ID');
     await sheet.getByLabel('WhatsApp number').fill(options.phone);
   }
   const sent = guest.page.waitForResponse(r => /\/api\/events\/[^/]+\/rsvp$/.test(r.url()) && r.request().method() === 'POST');
@@ -772,7 +772,7 @@ for (const size of SIZES) {
           if (await sheet.count() === 0) return; // no door offered is an answer too
           await sheet.getByLabel('Your name').fill(`Late Guest ${RUN}${tag}`);
           await sheet.getByRole('button', { name: 'WhatsApp', exact: true }).click();
-          await sheet.getByLabel('Country code').fill('+62');
+          await sheet.getByLabel('Country', { exact: true }).selectOption('ID');
           await sheet.getByLabel('WhatsApp number').fill('81399900011');
           const sent = late.page.waitForResponse(r => /\/api\/events\/[^/]+\/rsvp$/.test(r.url()) && r.request().method() === 'POST');
           await sheet.getByRole('button', { name: /^(Request my seat|Join the waitlist)/ }).click();

@@ -1,3 +1,4 @@
+import { DIAL_COUNTRIES, dialCountryFor, guessDialCountry } from '../../lib/dialCodes';
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { X, LogIn } from 'lucide-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -73,7 +74,12 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
   const savedPhone = parseSavedPhone(user?.phone);
   const defaultContact = (user?.phone) ? 'whatsapp' : user ? 'email' : 'whatsapp';
 
-  const [countryCode, setCountryCode] = useState(draft?.countryCode || savedPhone.dialCode);
+  const [countryCode, setCountryCode] = useState(() => draft?.countryCode || savedPhone.dialCode || guessDialCountry()?.dial || '');
+  // The country picked in the selector: a listed country, 'other' for a typed code, or '' for none yet.
+  const [dialRegion, setDialRegion] = useState(() => {
+    if (!countryCode) return '';
+    return dialCountryFor(countryCode, guessDialCountry()?.region)?.region ?? 'other';
+  });
   const [localPhone, setLocalPhone] = useState(draft?.localPhone || savedPhone.local);
 
   const [formData, setFormData] = useState<RSVPFormData>(() => draft?.formData ?? ({
@@ -100,6 +106,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
       }));
       const phone = parseSavedPhone(user.phone);
       setCountryCode(prev => prev || phone.dialCode);
+      if (phone.dialCode) setDialRegion(prev => prev || (dialCountryFor(phone.dialCode, guessDialCountry()?.region)?.region ?? 'other'));
       setLocalPhone(prev => prev || phone.local);
     }
   }, [user?.email, user?.phone]);
@@ -325,19 +332,37 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
                   {formData.contactMethod === 'whatsapp' ? (
                     <div>
                       <div className="flex gap-0 border border-tea-border rounded-md overflow-hidden focus-within:border-tea-gold/50 transition-colors">
-                        <input
-                          type="tel"
-                          value={countryCode}
+                        <select
+                          value={dialRegion}
                           onChange={(e) => {
-                            const cleaned = e.target.value.replace(/[^\d+]/g, '');
-                            if (cleaned.length === 0) { setCountryCode(''); return; }
-                            setCountryCode(cleaned.startsWith('+') ? cleaned : `+${cleaned}`);
+                            const region = e.target.value;
+                            setDialRegion(region);
+                            const country = DIAL_COUNTRIES.find(item => item.region === region);
+                            setCountryCode(country ? country.dial : region === 'other' ? '+' : '');
                           }}
-                          placeholder="+1"
-                          autoComplete="tel-country-code"
-                          aria-label="Country code"
-                          className="bg-tea-bg text-tea-text text-ui-14 px-3 py-2.5 border-r border-tea-border focus:outline-none shrink-0 w-[72px]"
-                        />
+                          aria-label="Country"
+                          className="bg-tea-bg text-tea-text text-ui-14 pl-3 pr-1 py-2.5 border-r border-tea-border focus:outline-none shrink-0 w-[96px]"
+                        >
+                          <option value="">Country</option>
+                          {DIAL_COUNTRIES.map(country => (
+                            <option key={country.region} value={country.region}>{country.dial} {country.name}</option>
+                          ))}
+                          <option value="other">Another code</option>
+                        </select>
+                        {dialRegion === 'other' && (
+                          <input
+                            type="tel"
+                            value={countryCode}
+                            onChange={(e) => {
+                              const cleaned = e.target.value.replace(/[^\d+]/g, '');
+                              setCountryCode(cleaned.startsWith('+') ? cleaned : `+${cleaned}`);
+                            }}
+                            placeholder="+"
+                            autoComplete="tel-country-code"
+                            aria-label="Country code"
+                            className="bg-tea-bg text-tea-text text-ui-14 px-3 py-2.5 border-r border-tea-border focus:outline-none shrink-0 w-[72px]"
+                          />
+                        )}
                         <input
                           id="rsvp-phone"
                           type="tel"
@@ -352,7 +377,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
                           className="flex-1 min-w-0 px-3 py-2.5 bg-tea-bg text-tea-text text-ui-14 placeholder:text-tea-text-dim focus:outline-none"
                         />
                       </div>
-                      <p className="mt-1.5 text-ui-10 text-tea-text-dim">Include the country code (we'll add the + for you)</p>
+                      <p className="mt-1.5 text-ui-12 text-tea-text-sec">{countryCode && countryCode !== '+' ? `Your number after ${countryCode}` : 'Pick your country, then your number'}</p>
                       <button
                         type="button"
                         onClick={() => setContactMethod('email')}
