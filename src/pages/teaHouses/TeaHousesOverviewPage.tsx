@@ -17,6 +17,9 @@ import { useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
  * never hold a build). Below it, every Tea spaces page in three rows: Visit,
  * Make your own, Work with Adrian.
  */
+/** The cover photograph at the top of the page. */
+const COVER_PHOTO = '/photos/tea-houses/cover.webp';
+
 const PLACEHOLDER_HOUSE = {
   name: 'Adrian’s house',
   spaces: ['First tea space', 'Second tea space'],
@@ -66,6 +69,17 @@ export default function TeaHousesOverviewPage() {
       <header className="text-center mb-10">
         <h1 className={T.h1}>{title}</h1>
       </header>
+
+      {/* The page's cover: Adrian's own tea space photograph, the same one on home's Create door (2026-12-02). */}
+      <img
+        src={COVER_PHOTO}
+        alt="A tea space open to a stone garden: a low wooden table on tatami, a kettle and cups set out in the afternoon light"
+        width={1600}
+        height={900}
+        fetchPriority="high"
+        className="mb-10 block aspect-[16/9] w-full object-cover saturate-[.85]"
+        data-testid="tea-spaces-cover"
+      />
 
       <section aria-label="Tea houses and their spaces" className="border-t border-tea-border" data-testid="tea-spaces-houses">
         {houses.length === 0 && spaces.isSuccess && (
