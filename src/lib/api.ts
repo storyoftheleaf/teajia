@@ -2569,11 +2569,16 @@ export const api = {
   uploadImageProgress: async (
     file: File | Blob,
     onProgress: (p: number) => void,
-    options?: { filename?: string },
+    options?: { filename?: string; person?: { id: string | null } },
   ): Promise<string> => {
     const formData = new FormData();
     const filename = options?.filename ?? (file instanceof File ? file.name : 'photo.jpg');
     formData.append('file', file, filename);
+    // A person's photo is kept under that person, never among the shop's products (worker/src/uploadImageKey.ts).
+    if (options?.person) {
+      formData.append('for', 'person');
+      if (options.person.id) formData.append('person_id', options.person.id);
+    }
     // Use the same headers authedFetch sends (Authorization + X-Teajia-Account),
     // but NOT Content-Type, the browser sets the multipart boundary itself.
     // Network-level failures (timeout / connection reset) retry on a fresh

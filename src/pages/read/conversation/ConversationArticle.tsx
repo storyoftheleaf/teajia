@@ -404,6 +404,11 @@ const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => 
             <PublishControl />
             <footer className="tj-conv-credit">
               {spec.credit.map((line) => <p key={line}>{line}</p>)}
+              {spec.shop && spec.shop.length > 0 && (
+                <nav className="tj-conv-credit-links" aria-label="In the shop">
+                  {spec.shop.map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+                </nav>
+              )}
               <p className="tj-conv-credit-links">
                 {spec.author.links.map((l) => (l.href.startsWith('/')
                   ? <Link key={l.href} to={l.href}>{l.label}</Link>

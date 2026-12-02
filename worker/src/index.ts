@@ -301,6 +301,7 @@ import { readStoryDraft, saveStoryDraft, publishStoryDraft, storyReviewDigest } 
 import { countAtPlace, describeSplit, isRefusal, listStockPlaces, movementGuardFor, readStockSplit, shiftPlace, writeSplitStatements, type StockSplit } from './stockPlaces';
 import { stockPlaceRoutes } from './stockPlaceRoutes';
 import { guestWhatsAppUrl } from './guestWhatsApp';
+import { uploadImageKey } from './uploadImageKey';
 
 interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv {
   DB: D1Database;
@@ -12545,27 +12546,9 @@ const handleUploadImage: Handler = async (request, env) => {
   const fileError = await validateUpload(file, 'image', MAX_IMAGE_BYTES);
   if (fileError) return fileError;
 
-  const productId = (formData.get('product_id') as string | null)?.trim() || '';
-  const slotRaw = (formData.get('slot') as string | null)?.trim() || '';
-  const allowedSlots = new Set(['main', '1', '2', 'bag']);
-
-  // Stable key path — only when both inputs are provided and well-formed.
-  let key: string;
-  const ext = safeUploadExtension(file.type);
-  if (productId && allowedSlots.has(slotRaw)) {
-    if (!/^[a-zA-Z0-9_-]+$/.test(productId)) {
-      return json({ error: 'Invalid product_id' }, 400);
-    }
-    // Verify the product belongs to this account before letting the caller
-    // overwrite an arbitrary R2 key.
-    const product = await env.DB.prepare(
-      'SELECT id FROM products WHERE id = ? AND account_id = ?'
-    ).bind(productId, accountId).first();
-    if (!product) return json({ error: 'Product not found' }, 404);
-    key = `accounts/${accountId}/products/${productId}/${slotRaw}.${ext}`;
-  } else {
-    key = `accounts/${accountId}/products/${crypto.randomUUID()}.${ext}`;
-  }
+  const placed = await uploadImageKey(env, accountId, formData, safeUploadExtension(file.type));
+  if ('error' in placed) return json({ error: placed.error }, placed.status);
+  const { key } = placed;
 
   await env.MEDIA_BUCKET.put(key, file.stream(), {
     httpMetadata: { contentType: file.type || 'image/jpeg' },

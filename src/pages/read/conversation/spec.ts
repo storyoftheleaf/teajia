@@ -116,6 +116,12 @@ export interface ConversationSpec {
   /** Closing credit lines. Say how the conversation reached the page. */
   credit: string[];
   next: MoreLink[];
+  /**
+   * The shop under the story: what it names that the shop sells. Each link
+   * goes to the shop's own page for that tea or piece (`buildPublicProductHref`),
+   * or to the shop's section when nothing in the shop is the thing named.
+   */
+  shop?: { label: string; to: string }[];
   /** The share card: one of the piece's own lines, by id, and one object photograph to set above it. */
   share?: { line: string; photo?: Shot };
 }
