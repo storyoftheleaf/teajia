@@ -5857,7 +5857,28 @@ async function settleInvoiceAsPaid(
           invoice, fields, amount: owed,
           claimedBy: 'operator', status: 'confirmed', confirmedByUserId: ctx.userId, requestId,
         });
-        if (payment.inserted) recordedUsd = owed;
+        if (payment.inserted) {
+          recordedUsd = owed;
+          // Two taps with different request ids can both read the same balance
+          // and both insert. Whoever sees the ledger above the total takes
+          // their own row back, so the order is never paid twice.
+          const after = (await loadInvoiceLedgerTotals(env, [invoice.id])).get(invoice.id);
+          // Only the later row steps back (by id), so one of two racing taps stays.
+          const earlier = settledUsd(after) > invoice.total_usd + PAYMENT_EPSILON
+            ? await env.DB.prepare(
+                `SELECT 1 FROM invoice_payments
+                  WHERE invoice_id = ? AND account_id = ? AND status = 'confirmed'
+                    AND claimed_by = 'operator' AND note = 'Marked paid' AND id < ? LIMIT 1`
+              ).bind(invoice.id, ctx.accountId, payment.id).first()
+            : null;
+          if (earlier) {
+            await env.DB.prepare(
+              `UPDATE invoice_payments SET status = 'rejected', confirmed_at = NULL
+                WHERE id = ? AND account_id = ? AND status = 'confirmed'`
+            ).bind(payment.id, ctx.accountId).run();
+            recordedUsd = 0;
+          }
+        }
       } catch (error) {
         if (/payment_request_conflict/i.test(String(error))) {
           // The same tap already landed with a different balance: the order is settled.
