@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Icons } from '../Icons';
 import { Button } from '../shared/Button';
+import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 import { INQUIRY_OPTIONS, InquiryFormData } from '../../types/advise';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
@@ -396,13 +397,11 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
 
                 {optionalOpen && (
                   <div className="mt-4 animate-[fadeIn_0.2s_ease-out]">
-                    <FloatingField
-                      label="WhatsApp number (for Bali-based conversations)"
-                      type="text"
-                      value={formData.whatsapp}
-                      onChange={v => setFormData(p => ({ ...p, whatsapp: v }))}
-                      autoComplete="tel"
-                    />
+                    <div className="mb-4">
+                      <label htmlFor="inquiry-whatsapp" className="block text-xs text-tea-text-sec mb-2">WhatsApp number (for Bali-based conversations)</label>
+                      <PhoneNumberInput id="inquiry-whatsapp" value={formData.whatsapp} label="WhatsApp number"
+                        onChange={whole => setFormData(p => ({ ...p, whatsapp: whole }))} />
+                    </div>
 
                     <FloatingField
                       label="City or country"

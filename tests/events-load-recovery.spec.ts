@@ -92,7 +92,7 @@ test('a full session invite supports private guest RSVP recovery and the confirm
   await page.getByRole('button', { name: 'Find my seat' }).click();
   const recovery = page.getByRole('dialog', { name: 'Find my RSVP' });
   const find = recovery.getByRole('button', { name: 'Find my RSVP' });
-  await recovery.getByLabel('Phone number').fill('+621234567890');
+  await recovery.getByLabel('Phone number', { exact: true }).fill('+621234567890');
   await find.click();
   await expect(recovery.getByRole('status')).toHaveText(confirmation);
   await expect(page).toHaveURL(eventPath);

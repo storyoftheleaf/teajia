@@ -13,6 +13,7 @@ import { api } from '../lib/api';
 import { Icons } from '../components/Icons';
 import type { ContactMethod } from '../types/events';
 import { AccountInviteAccept } from '../components/auth/AccountInviteAccept';
+import { PhoneNumberInput } from '../components/shared/PhoneNumberInput';
 
 const inputClass = "w-full bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors placeholder-tea-text-dim";
 const labelClass = "block label-caps text-tea-text-sec mb-1.5";
@@ -236,14 +237,7 @@ const GuestInviteClaimPage: React.FC = () => {
           </div>
 
           {method === 'whatsapp' ? (
-            <input
-              type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="0912-345-678"
-              autoComplete="tel"
-              className={inputClass}
-            />
+            <PhoneNumberInput value={phone} onChange={setPhone} label="WhatsApp number" />
           ) : (
             <input
               type="email"

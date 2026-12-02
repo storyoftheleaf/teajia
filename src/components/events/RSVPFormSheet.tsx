@@ -1,7 +1,6 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { X, LogIn } from 'lucide-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { DIAL_COUNTRIES, dialCountryFor, guessDialCountry } from '../../lib/dialCodes';
 import { api } from '../../lib/api';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { authPagePath } from '../../lib/authNavigation';
@@ -10,6 +9,7 @@ import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAuth } from '../../hooks/useAuth';
 import type { RSVPFormData, ContactMethod, RSVPResponse, SessionDoor } from '../../types/events';
 import { seatKeyFor } from '../../lib/seatKey';
+import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 import { Button } from '../shared/Button';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
@@ -46,13 +46,13 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
   const location = useLocation();
   const draftKey = `teajia_rsvp_draft_${slug}`;
   const [draft] = useState<{
-    formData: RSVPFormData; countryCode: string; localPhone: string;
+    formData: RSVPFormData; phone: string;
   } | null>(() => {
     try {
       const saved = JSON.parse(sessionStorage.getItem(draftKey) ?? 'null');
       return saved && typeof saved.formData?.fullName === 'string' &&
         ['whatsapp', 'email'].includes(saved.formData.contactMethod) &&
-        typeof saved.countryCode === 'string' && typeof saved.localPhone === 'string'
+        typeof saved.phone === 'string'
         ? saved : null;
     } catch { return null; }
   });
@@ -64,23 +64,10 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
   useScrollLock(!inline);
 
   // Parse saved phone into dial code + local number
-  const parseSavedPhone = (phone?: string | null) => {
-    if (!phone) return { dialCode: '', local: '' };
-    const match = phone.match(/^(\+\d{1,4})\s*(.*)$/);
-    if (match) return { dialCode: match[1], local: match[2] };
-    return { dialCode: '', local: phone };
-  };
-
-  const savedPhone = parseSavedPhone(user?.phone);
   const defaultContact = (user?.phone) ? 'whatsapp' : user ? 'email' : 'whatsapp';
 
-  const [countryCode, setCountryCode] = useState(() => draft?.countryCode || savedPhone.dialCode || guessDialCountry()?.dial || '');
-  // The country picked in the selector: a listed country, 'other' for a typed code, or '' for none yet.
-  const [dialRegion, setDialRegion] = useState(() => {
-    if (!countryCode) return '';
-    return dialCountryFor(countryCode, guessDialCountry()?.region)?.region ?? 'other';
-  });
-  const [localPhone, setLocalPhone] = useState(draft?.localPhone || savedPhone.local);
+  // The whole WhatsApp number, "+62811222333", from the one phone field.
+  const [phone, setPhone] = useState(draft?.phone || (user?.phone ?? '').replace(/\s+/g, ''));
 
   const [formData, setFormData] = useState<RSVPFormData>(() => draft?.formData ?? ({
     fullName: user?.name ?? '',
@@ -104,19 +91,16 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
         email: prev.email || user.email || '',
         contactMethod: prev.contactMethod === 'whatsapp' && !prev.phoneNumber && !user.phone ? 'email' : prev.contactMethod,
       }));
-      const phone = parseSavedPhone(user.phone);
-      setCountryCode(prev => prev || phone.dialCode);
-      if (phone.dialCode) setDialRegion(prev => prev || (dialCountryFor(phone.dialCode, guessDialCountry()?.region)?.region ?? 'other'));
-      setLocalPhone(prev => prev || phone.local);
+      setPhone(prev => prev || (user.phone ?? '').replace(/\s+/g, ''));
     }
   }, [user?.email, user?.phone]);
 
   // Sync combined phone number whenever parts change
   useEffect(() => {
     if (formData.contactMethod === 'whatsapp') {
-      setFormData(prev => ({ ...prev, phoneNumber: localPhone ? `${countryCode}${localPhone}` : '' }));
+      setFormData(prev => ({ ...prev, phoneNumber: phone }));
     }
-  }, [countryCode, localPhone, formData.contactMethod]);
+  }, [phone, formData.contactMethod]);
 
   // Whether the signed-in user wants to override their saved contact
   const [overrideContact, setOverrideContact] = useState(false);
@@ -228,7 +212,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
 
   const handleSignIn = () => {
     try {
-      sessionStorage.setItem(draftKey, JSON.stringify({ formData, countryCode, localPhone }));
+      sessionStorage.setItem(draftKey, JSON.stringify({ formData, phone }));
     } catch { /* Sign-in remains available when storage is unavailable. */ }
     const params = new URLSearchParams(location.search);
     params.set('rsvp', '1');
@@ -331,53 +315,8 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
 
                   {formData.contactMethod === 'whatsapp' ? (
                     <div>
-                      <div className="flex gap-0 border border-tea-border rounded-md overflow-hidden focus-within:border-tea-gold/50 transition-colors">
-                        <select
-                          value={dialRegion}
-                          onChange={(e) => {
-                            const region = e.target.value;
-                            setDialRegion(region);
-                            const country = DIAL_COUNTRIES.find(item => item.region === region);
-                            setCountryCode(country ? country.dial : region === 'other' ? '+' : '');
-                          }}
-                          aria-label="Country"
-                          className="bg-tea-bg text-tea-text text-ui-14 pl-3 pr-1 py-2.5 border-r border-tea-border focus:outline-none shrink-0 w-[96px]"
-                        >
-                          <option value="">Country</option>
-                          {DIAL_COUNTRIES.map(country => (
-                            <option key={country.region} value={country.region}>{country.dial} {country.name}</option>
-                          ))}
-                          <option value="other">Another code</option>
-                        </select>
-                        {dialRegion === 'other' && (
-                          <input
-                            type="tel"
-                            value={countryCode}
-                            onChange={(e) => {
-                              const cleaned = e.target.value.replace(/[^\d+]/g, '');
-                              setCountryCode(cleaned.startsWith('+') ? cleaned : `+${cleaned}`);
-                            }}
-                            placeholder="+"
-                            autoComplete="tel-country-code"
-                            aria-label="Country code"
-                            className="bg-tea-bg text-tea-text text-ui-14 px-3 py-2.5 border-r border-tea-border focus:outline-none shrink-0 w-[72px]"
-                          />
-                        )}
-                        <input
-                          id="rsvp-phone"
-                          type="tel"
-                          value={localPhone}
-                          onChange={(e) => setLocalPhone(e.target.value.replace(/\D/g, ''))}
-                          placeholder="912 345 678"
-                          autoComplete="tel-national"
-                          required={contactRequired}
-                          aria-required={contactRequired}
-                          aria-invalid={contactRequired && contactValue.trim().length === 0}
-                          aria-label="WhatsApp number"
-                          className="flex-1 min-w-0 px-3 py-2.5 bg-tea-bg text-tea-text text-ui-14 placeholder:text-tea-text-dim focus:outline-none"
-                        />
-                      </div>
-                      <p className="mt-1.5 text-ui-12 text-tea-text-sec">{countryCode && countryCode !== '+' ? `Your number after ${countryCode}` : 'Pick your country, then your number'}</p>
+                      <PhoneNumberInput id="rsvp-phone" value={phone} onChange={setPhone} label="WhatsApp number"
+                        required={contactRequired} invalid={contactRequired && contactValue.trim().length === 0} />
                       <button
                         type="button"
                         onClick={() => setContactMethod('email')}
