@@ -5,7 +5,6 @@
 Adrian picked 2 and 3 (2026-11-29). Fable designed their look (search line as the last door row, a quiet full-screen search panel on phones, welcome back as one line). Built into the real home page in PR 709 (the preview was removed from the branch before it became the shipping PR). Adrian then asked for welcome back in two lines, on brand: Fable folded it into the opener's kicker line (PR 717, live 2026-11-29), and Start here hides for a returning buyer (coordinator's call, easy to undo). Still open:
 - Upgrade 1 and Discover vs Deepen: Adrian asked how the two differ. Proposed Discover = reading (stories, lessons, Wisdom), Deepen = the people side (tables, sessions, Host a table, shared tastings). Waiting on his word; door changes need his yes.
 - Welcome back shows for invoices already tied to the account (linked customer, saved, or the shop's own members by email or phone). Matching any invoice by email alone across shops changes who can see an invoice: asked Adrian, not built.
-- Welcome back's seat line was in the preview only: no read gives a person's next seat yet.
 - Agent path for "same again": needs a buyer tool to reorder from the last invoice.
 - The search group label "Journal (saved on this device)" reads like fine print: Adrian's call.
 

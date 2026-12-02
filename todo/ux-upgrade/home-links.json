@@ -130,14 +130,14 @@
        "whoText": "Done."
       },
       {
-       "t": "The next seat line (no read gives a person's next seat)",
-       "who": "me",
+       "t": "The next seat line",
+       "who": "done",
        "id": "yourteas-2",
-       "today": "\"Your teas\" on home never shows a seat you have booked.",
-       "after": "If you have a seat coming up, one line says when and where.",
+       "today": "\"Your teas\" on home shows your next seat at a table: its title, linking to it, and its day.",
+       "after": "If you have a seat coming up, one line says when and where. (done)",
        "head": "A reminder of your next seat",
-       "detail": "When someone has a seat booked at a table, \"Your teas\" on home does not say so. I would add one quiet line under their teas: the date and the place of their next seat. It shows only when there is one.",
-       "whoText": "I can build this on my own."
+       "detail": "When someone has a seat booked at a table, \"Your teas\" on home now says so in one quiet line under their teas, read from the same seats list as Your Table. It shows only when there is one.",
+       "whoText": "Done. The line's label, \"Your next seat\", is a placeholder for you to name."
       }
      ],
      "assets": [],
@@ -709,7 +709,7 @@
      "key": "host",
      "title": "Host a table",
      "state": "yellow",
-     "now": "Sign-in wall for anyone signed out.",
+     "now": "A short page on hosting for anyone signed out, then sign-in that returns here.",
      "take": "Anyone can host, free, and keep the record",
      "purpose": "For someone who pours for others: invite guests, record the teas, keep their journal and tea chest. Free, and the record stays theirs.",
      "use": "- Tap; sign in if needed; start a table\n- Share the link; guests take a seat\n- After: name the teas, thank guests, share a recap if chosen",
@@ -718,11 +718,11 @@
        "t": "A page that explains hosting before sign-in",
        "who": "draft",
        "id": "host-0",
-       "today": "A visitor not signed in sees no page about hosting.",
-       "after": "They see what hosting is, that it is free, and how to start.",
+       "today": "A visitor not signed in sees a short page on hosting at /account/host (and /host): what a host does, that it is free, that the record is theirs, and one action to sign in or create an account.",
+       "after": "They see what hosting is, that it is free, and how to start. (built, waiting on your read)",
        "head": "A page that explains hosting",
-       "detail": "Someone who isn't signed in sees nothing about hosting. I write the page: what hosting is, that it is free, that the record stays theirs, and how to start.",
-       "whoText": "I write it; you read it before it goes live."
+       "detail": "Someone who isn't signed in now sees what hosting is before any sign-in: choose a day, invite guests with one link, pour, and write the recap afterwards. Free, and the record is theirs. One action ends it, and sign-in brings them back to the host page.",
+       "whoText": "Written and built; you read it before it goes live. The button words are a placeholder for you to name."
       },
       {
        "t": "The short address /host (404 today)",

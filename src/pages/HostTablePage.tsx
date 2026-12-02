@@ -24,6 +24,8 @@ import { PART_QUERY, partView } from '../lib/closedPart';
 const textClass = `${TYPOGRAPHY_CLASSES.body} text-tea-text-sec`;
 const fieldClass = 'btn-field block min-h-tap w-full min-w-0';
 const labelClass = `${TYPOGRAPHY_CLASSES.label} grid min-w-0 gap-1 text-tea-text-sec`;
+/** The one action under the signed-out welcome. Placeholder, Adrian to name. */
+const HOST_WELCOME_ACTION = 'Sign in or create an account';
 
 // Closed on the site, the address is what it was before Launch 2: the site's
 // not-found page, never a blank one (A10-8, W1-16).
@@ -94,28 +96,25 @@ function HostingAccess() {
 }
 
 /**
- * What a signed-out visitor sees first (home board, start-1): what hosting is,
- * that it is free, and how to begin. Sign-in comes after, and returns here.
+ * What a signed-out visitor sees first (home board, start-1, host-0): what a
+ * host does, that it is free, and that the record is theirs. One action ends
+ * it: sign in, where joining is one tap more, and both come back here.
  */
 function HostingWelcome({ returnTo }: { returnTo: string }) {
   return (
     <main className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav space-y-6" data-testid="hosting-welcome">
       <header className="space-y-2">
         <h1 className={TYPOGRAPHY_CLASSES.h1}>Host a table</h1>
-        <p className={textClass}>
-          Pour for friends at home, in a studio or in a tea space. Teajia keeps the invitations, the teas
-          you poured and who came, so the next table is easier than the last.
-        </p>
+        <p className={textClass}>Pour for people you know, at home, in a studio or in a tea space.</p>
       </header>
       <ol className="space-y-3 list-decimal pl-5">
         <li className={textClass}>Choose a day, a place and how many seats.</li>
-        <li className={textClass}>Send the link to the people you want at the table.</li>
-        <li className={textClass}>Pour. Afterwards, add a photo or a few words if you like.</li>
+        <li className={textClass}>Invite your guests with one link.</li>
+        <li className={textClass}>Pour. Afterwards, write the recap: the teas, a photo, a few words.</li>
       </ol>
-      <p className={textClass}>Hosting is free, and your record is yours to download at any time.</p>
+      <p className={textClass}>Hosting is free, and your record is yours to keep.</p>
       <div className="flex flex-wrap items-center gap-3">
-        <Link to={authPagePath('signin', returnTo)} className="btn-primary tap-target">Sign in to host</Link>
-        <Link to={authPagePath('signup', returnTo)} className="btn-secondary tap-target">Make an account</Link>
+        <Link to={authPagePath('signin', returnTo)} className="btn-primary tap-target">{HOST_WELCOME_ACTION}</Link>
       </div>
     </main>
   );
