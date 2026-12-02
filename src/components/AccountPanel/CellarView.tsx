@@ -10,6 +10,7 @@ import { MY_FAVOURITES_KEY } from '../../lib/favouritesTypes';
 import { CellarOfferEditor } from './CellarOfferEditor';
 import { TeaChestStockLinks, useTeaChestStockAccount } from './TeaChestStockLinks';
 import { Button } from '../shared/Button';
+import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 
 import { enteredNumber } from '../../admin/productUpdatePayload';
 import { formatPersonalTeaMoney, readPersonalTeaMoney } from '../../lib/personalTeaMoney';
@@ -354,15 +355,7 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
             className="w-full bg-tea-bg border border-tea-border rounded-md px-3 py-2 text-ui-13 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none"
           />
           <div className="flex items-center gap-2">
-            <input
-              type="tel"
-              inputMode="tel"
-              value={whatsapp}
-              onChange={e => setWhatsapp(e.target.value)}
-              aria-label="Personal WhatsApp number"
-              placeholder="WhatsApp with country code"
-              className="min-w-0 flex-1 bg-tea-bg border border-tea-border rounded-md px-3 py-2 text-ui-13 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none"
-            />
+            <PhoneNumberInput value={whatsapp} onChange={setWhatsapp} label="Personal WhatsApp number" className="min-w-0 flex-1" />
             <Button type="button" variant="secondary" size="sm"
               onClick={() => saveShelfMut.mutate({ title: shelfTitle, whatsapp })}
               disabled={saveShelfMut.isPending || !shelfDirty}

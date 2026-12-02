@@ -60,7 +60,7 @@ const InterestCapture: React.FC<InterestCaptureProps> = ({ slug, className = '' 
             <button
               key={m}
               type="button"
-              onClick={() => setMethod(m)}
+              onClick={() => { setMethod(m); setContact(''); }}
               className={`relative -mb-px pb-2 pt-1 transition-colors ${
                 isActive ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
               }`}
