@@ -10,22 +10,10 @@
 // still a next seat until the day is over.
 import { attendeeIdentitySql, hasApprovedSeatSourceSql } from './seatRequest';
 import { publicLeadHostSql } from './sessionHost';
+import type { MySeat } from '../../src/lib/mySeatsTypes';
 
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
 type Authorization<E, Scope> = (request: Request, env: E) => Promise<Scope | { error: Response }>;
-
-export interface MySeat {
-  id: string;
-  status: 'confirmed' | 'requested' | 'waitlist';
-  attended: boolean;
-  title: string;
-  slug: string;
-  event_date: string;
-  timezone: string | null;
-  area: string | null;
-  photo: string | null;
-  host: string | null;
-}
 
 const LIMIT = 12;
 
