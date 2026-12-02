@@ -13,10 +13,12 @@ export function restoreWindowScroll(target: number, options: { timeoutMs?: numbe
     window.removeEventListener('wheel', stop);
     window.removeEventListener('touchstart', stop);
     window.removeEventListener('keydown', stop);
+    window.removeEventListener('pointerdown', stop);
   };
   window.addEventListener('wheel', stop, { passive: true });
   window.addEventListener('touchstart', stop, { passive: true });
   window.addEventListener('keydown', stop);
+  window.addEventListener('pointerdown', stop, { passive: true });
   const attempt = () => {
     if (stopped) return;
     window.scrollTo(0, target);

@@ -13,20 +13,33 @@ import { restoreWindowScroll } from '../lib/restoreWindowScroll';
 export function useRouteScroll(location: Location, hasBackground: boolean) {
   const navigationType = useNavigationType();
   const lastPathname = useRef(location.pathname);
-  const lastKey = useRef(location.key);
   const lastHadBackground = useRef(hasBackground);
   const entryScroll = useRef<Record<string, number>>({});
+  const stopRestore = useRef<(() => void) | null>(null);
+  // Each entry's place is kept as the reader scrolls. Reading scrollY once the
+  // next page has rendered would get a height the browser already clamped to
+  // the shorter page. The entry being shown is set while rendering, so the
+  // clamp's own scroll counts against the new entry, never the one left.
+  const shownKey = useRef(location.key);
+  shownKey.current = location.key;
+  useEffect(() => {
+    const keep = () => { entryScroll.current[shownKey.current] = window.scrollY; };
+    window.addEventListener('scroll', keep, { passive: true });
+    return () => window.removeEventListener('scroll', keep);
+  }, []);
+  // A restore still retrying must not pull the reader on a page they have left.
+  useEffect(() => () => stopRestore.current?.(), []);
   useEffect(() => {
     if (lastPathname.current !== location.pathname) {
-      entryScroll.current[lastKey.current] = window.scrollY;
+      stopRestore.current?.();
+      stopRestore.current = null;
       lastPathname.current = location.pathname;
       if (!hasBackground && !lastHadBackground.current) {
         const saved = navigationType === 'POP' ? entryScroll.current[location.key] : undefined;
-        if (saved) restoreWindowScroll(saved);
+        if (saved) stopRestore.current = restoreWindowScroll(saved);
         else window.scrollTo(0, 0);
       }
     }
-    lastKey.current = location.key;
     lastHadBackground.current = hasBackground;
   }, [location.pathname, location.key, hasBackground, navigationType]);
 }
