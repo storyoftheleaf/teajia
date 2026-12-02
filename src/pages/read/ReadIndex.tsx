@@ -21,7 +21,7 @@ import { api } from '../../lib/api';
 import { hostArticlesOpen } from '../../lib/hostArticles';
 import { OFFER_A_PIECE_PATH } from '../start/startWays';
 import {
-  C, F, ImmersiveRoot, ProgressTrack,
+  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, ProgressTrack,
   useReadingProgress, useImmersiveChrome, useReveals,
   ACCENTS,
 } from './immersive';
@@ -336,32 +336,19 @@ const ReadIndex: React.FC = () => {
       <style>{ROOM_RESPONSIVE_STYLE}</style>
 
       {/* NAV, index variant: no back arrow, no owner toggle */}
-      <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
-        <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
-        <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>Read · The Art of Tea</span>
-        <ProgressTrack progress={progress} />
-      </nav>
+      <ReadRoomBar room="The Art of Tea" progress={progress} />
 
       <article style={{ position: 'relative', zIndex: 1 }}>
 
         <ReadShelves here="stories" />
 
         {/* MASTHEAD */}
-        <header style={{ position: 'relative', maxWidth: 1240, margin: '0 auto', padding: 'clamp(54px,9vw,118px) clamp(24px,5vw,56px) clamp(34px,5vw,56px)', overflow: 'hidden' }}>
-          <div aria-hidden="true" style={{ position: 'absolute', top: '-12%', right: '-2%', fontFamily: F.cn, fontWeight: 200, fontSize: 'min(46vw,440px)', lineHeight: 1, color: 'rgb(var(--tj-read-gold-rgb) / 0.05)', pointerEvents: 'none', userSelect: 'none' }}>茶</div>
-          <div style={{ position: 'relative', maxWidth: 760 }}>
-            <div style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.42em', textTransform: 'uppercase', color: C.gold, marginBottom: 26 }}>
-              A reading room · {piecesLabel.toLowerCase()}
-            </div>
-            <h1 style={{ fontFamily: F.display, fontWeight: 500, fontSize: 'clamp(54px,10vw,124px)', lineHeight: 0.92, letterSpacing: '0.01em', color: 'var(--tj-read-cream)', margin: 0 }}>
-              The Art{' '}
-              <span style={{ fontStyle: 'italic', color: C.gold }}>of Tea</span>
-            </h1>
-            <p style={{ fontFamily: F.display, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(19px,2.4vw,27px)', lineHeight: 1.45, color: 'var(--tj-read-taupe)', margin: '26px 0 0', maxWidth: 540 }}>
-              Long, slow pieces on the people and patience behind the world&rsquo;s oldest drink. Sit. The kettle is on.
-            </p>
-          </div>
-        </header>
+        <ReadRoomMasthead
+          eyebrow={<>A reading room · {piecesLabel.toLowerCase()}</>}
+          title="The Art"
+          italic="of Tea"
+          lede={<>Long, slow pieces on the people and patience behind the world&rsquo;s oldest drink. Sit. The kettle is on.</>}
+        />
 
         {/* READING ROOM: two-column index + cover rail */}
         <div

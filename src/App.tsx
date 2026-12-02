@@ -167,6 +167,7 @@ const ContributorsIndexPage = lazyWithRetry(() => import('./pages/ContributorsIn
 const StoreLaunchPlaybookPage = lazyWithRetry(() => import('./pages/StoreLaunchPlaybookPage'));
 const McpPage = lazyWithRetry(() => import('./pages/McpPage'));
 // The public tea reference: a page per holding, read out of src/wisdom.
+const WisdomRoom = lazyPreload(() => import('./pages/wisdom/WisdomRoom'));
 const WisdomHomePage = import.meta.env.MODE === 'tea-reference-preview'
   ? lazyPreload(() => import('./pages/wisdom/PreviewWisdomHomePage'))
   : lazyPreload(() => import('./pages/wisdom/WisdomHomePage'));
@@ -342,7 +343,7 @@ const AppContent = () => {
   // PageHeader, padding and pull-to-refresh, as Craft's sub-views did.
   const isLessonView = location.pathname === '/read/lessons' && new URLSearchParams(location.search).has('v');
   const isImmersiveReadRoute =
-    ((location.pathname === '/read' || location.pathname.startsWith('/read/')) && !isLessonView) ||
+    ((location.pathname === '/read' || location.pathname.startsWith('/read/')) && !isLessonView) || location.pathname === '/wisdom' || location.pathname.startsWith('/wisdom/') ||
     (location.pathname === '/advise' && !new URLSearchParams(location.search).has('v'));
   // Pull-to-refresh: re-fetch inventory + invalidate active server queries so
   // public pages (Shop, Magazine, Events) reflect any updates made elsewhere.
@@ -1206,8 +1207,8 @@ const AppContent = () => {
                     </Suspense>
                   </ErrorBoundary>
                 } />
-                {/* The public tea reference. /wisdom is the front door naming every holding;
-                    each holding has its own index and detail page. */}
+                {/* The public tea reference, in Read's room (WisdomRoom: Read's bar and shelves). */}
+                <Route element={<ErrorBoundary><Suspense fallback={<WisdomFallback />}><WisdomRoom /></Suspense></ErrorBoundary>}>
                 <Route path="/wisdom" element={
                   <ErrorBoundary><Suspense fallback={<WisdomFallback />}><WisdomHomePage /></Suspense></ErrorBoundary>
                 } />
@@ -1262,6 +1263,7 @@ const AppContent = () => {
                 <Route path={TEA_REFERENCE_ROUTE_PATHS.type} element={
                   <ErrorBoundary><Suspense fallback={<WisdomFallback />}><TeaTypePage /></Suspense></ErrorBoundary>
                 } />
+                </Route>
                 <Route path="/about" element={<ErrorBoundary><AboutPage /></ErrorBoundary>} />
                 <Route path="/privacy" element={<ErrorBoundary><PrivacyPage /></ErrorBoundary>} />
                 <Route path="/photographs" element={<ErrorBoundary><PhotographsPage /></ErrorBoundary>} />
