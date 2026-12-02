@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PrintCardButton } from '../../components/events/PrintCardButton';
+import { SessionPourLink } from '../../components/host/PourLink';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useStepParam } from '../../hooks/useStepParam';
 import { ArrowLeft, Check, Lock, Edit3, Loader2, Users, Clock, MapPin, Share2, Bell, Star, Upload, MoreHorizontal, X, ChevronDown, Save, ExternalLink } from 'lucide-react';
@@ -576,6 +577,9 @@ export const EventDetail: React.FC = () => {
               {event.status}
             </span>
             <div className="flex items-center gap-3 flex-wrap justify-end">
+              {event.lifecycleStatus !== 'cancelled' && event.lifecycleStatus !== 'archived' && (
+                <SessionPourLink sessionId={event.id} day={String(event.eventDate).slice(0, 10)} />
+              )}
               <a
                 href={`/event/${event.slug}`}
                 target="_blank"

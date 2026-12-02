@@ -10,8 +10,10 @@ import { Link } from 'react-router-dom';
 import type { HostedTableSummary } from '../../lib/hostingApi';
 import { selectHasBundle, useAppStore } from '../../lib/store';
 
-export function pourPath({ tableId, placeId }: { tableId?: string | null; placeId?: string | null }): string {
+export function pourPath({ tableId, placeId, sessionId, day }: { tableId?: string | null; placeId?: string | null; sessionId?: string | null; day?: string | null }): string {
   if (tableId) return `/account/host/${encodeURIComponent(tableId)}?pour=1`;
+  // A session opens the pad pouring into that session, on its own day.
+  if (sessionId) return `/admin/pour?${new URLSearchParams({ ...(day ? { day } : {}), session: sessionId })}`;
   return placeId ? `/admin/pour?${new URLSearchParams({ place: placeId })}` : '/admin/pour';
 }
 
@@ -44,4 +46,11 @@ export function SpacePourLink({ placeId, tables }: { placeId: string; tables?: H
   if (table) return <TablePourLink tableId={table.id} />;
   if (!pours) return null;
   return <Link to={pourPath({ placeId })} className={linkClass} data-pour-link="space">Pour</Link>;
+}
+
+/** Pour into one session from its own page in Manage: the grams come out of stock there (Adrian, 2026-12-02). */
+export function SessionPourLink({ sessionId, day }: { sessionId: string; day: string }) {
+  const pours = useAppStore(state => selectHasBundle(state, 'gather'));
+  if (!pours) return null;
+  return <Link to={pourPath({ sessionId, day })} className={linkClass} data-pour-link="session">Pour</Link>;
 }
