@@ -24,13 +24,13 @@
      "missing": [
       {
        "t": "\"I want to open a space\" and \"Tea for my business\" open the same two pages (/advise, /for-your-space)",
-       "who": "you",
+       "who": "done",
        "id": "start-0",
        "today": "\"I want to open a space\" and \"Tea for my business\" lead to the same two pages.",
-       "after": "Either one way that leads there, or two ways that each lead to their own page.",
+       "after": "Either one way that leads there, or two ways that each lead to their own page. (done)",
        "head": "Two ways in that go to the same place",
        "detail": "On Start here, \"I want to open a space\" and \"Tea for my business\" look like two different paths, but both lead to the same two pages: the design offer and the page for hotels and studios. A visitor who taps one and then the other sees the same thing twice. Either they become one way in, or each gets its own page with its own words.",
-       "whoText": "This needs your choice, because it changes how Start here is laid out and which ways in exist."
+       "whoText": "Done: one way in, with Open a tea space, Tea for your business and Open a tea shop inside it (title is a placeholder)."
       },
       {
        "t": "Hosts & Professionals: both rows send a signed-out visitor straight to sign-in with no word on hosting",
@@ -190,13 +190,13 @@
       },
       {
        "t": "Discover vs Deepen still unsettled (proposed: Discover = reading, Deepen = the people side)",
-       "who": "you",
+       "who": "done",
        "id": "read-3",
        "today": "Discover and Deepen sound alike, so people can't tell which to pick.",
-       "after": "Discover is reading on your own and Deepen is people and tables. Each says so.",
+       "after": "Discover is reading on your own and Deepen is people and tables. Each says so. (done)",
        "head": "Telling Discover and Deepen apart",
        "detail": "On home, Discover and Deepen sound alike, so a visitor can't tell which door is theirs. The proposal: Discover is reading on your own (stories, lessons, the Wisdom Base), and Deepen is the people side (tables, sessions, shared tastings). Each door's few words would say so.",
-       "whoText": "This needs your choice, because the doors are yours to name."
+       "whoText": "Adrian: Discover is where you learn, Deepen is where you experience."
       },
       {
        "t": "Line \"New pieces are set in type as they are finished\" reads like fine print",
@@ -816,13 +816,13 @@
       },
       {
        "t": "About is four screens deep on a phone: the home page never names Adrian",
-       "who": "you",
+       "who": "done",
        "id": "about-1",
        "today": "Home never says who keeps the space.",
-       "after": "One quiet line on home names you and opens About.",
+       "after": "One quiet line on home names you and opens About. (done)",
        "head": "Naming you on home",
        "detail": "Home never says who keeps the space. One quiet line could name you and open About.",
-       "whoText": "This needs your yes, because home is yours to change."
+       "whoText": "Adrian: no. Teajia is a platform, not about him, though he is a big part of it."
       }
      ],
      "assets": [],
