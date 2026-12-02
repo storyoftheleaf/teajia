@@ -158,6 +158,12 @@ test.describe('Your Table as a page, open', () => {
       await ledger.locator('[data-block="foot"]').getByRole('link', { name: 'Tea Chest', exact: true }).click();
       await expect(page).toHaveURL(/\/account\/cellar$/);
       await page.goBack();
+      // The Add line opens the Tea Chest with its form ready, and back closes it.
+      await ledger.locator('[data-block="add"]').getByRole('link', { name: 'A tea you own', exact: true }).click();
+      await expect(page).toHaveURL(/\/account\/cellar\?add=1$/);
+      await expect(page.getByPlaceholder('Tea name')).toBeVisible();
+      await page.goBack();
+      await expect(ledger.locator('[data-block="tea-chest"]').getByRole('link', { name: 'Add', exact: true })).toBeVisible();
       await ledger.locator('[data-block="journal"]').getByRole('link', { name: 'Write', exact: true }).click();
       await expect(page).toHaveURL(/\/account\/journal$/);
 
