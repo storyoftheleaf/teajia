@@ -12,7 +12,7 @@ import { api, type HostedTableSummary } from '../../../lib/api';
 import { MY_SEATS_KEY, type MySeat } from '../../../lib/mySeatsTypes';
 import { fetchMySeats } from '../../../lib/mySeatsApi';
 import { MY_FAVOURITES_KEY } from '../../../lib/favouritesTypes';
-import type { CellarItem } from '../../../lib/teaChestTypes';
+import { ADD_CHEST_TEA_PATH, tasteChestTeaPath, type CellarItem } from '../../../lib/teaChestTypes';
 import type { AttentionItem } from '../../../lib/api';
 import type { CustomerTasting } from '../../../types';
 import type { TeaMasterReadiness } from '../../readiness/teaMasterReadiness';
@@ -64,12 +64,6 @@ export interface LedgerViewProps {
   onOpenLocationSwitcher: () => void;
   onSignOut: () => void;
 }
-
-/** Where a tea you own is added: the Tea Chest, with its add form open. */
-export const ADD_CHEST_TEA_PATH = '/account/cellar?add=1';
-
-/** A tea in the Tea Chest, written up in the journal. */
-export const tasteChestTeaPath = (id: string) => `/account/journal?chest=${encodeURIComponent(id)}`;
 
 /** A Tea Chest tea in a few words: its kind, year and what is left. */
 function chestMeta(item: CellarItem): string {
