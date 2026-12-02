@@ -58,10 +58,8 @@ export const DashboardView = ({ products = [], isLoading }: { products?: Product
   const customers = useQuery({ queryKey: ['dashboard-rfm', ...scope], queryFn: async () => await api.analytics.rfm() as RFMData, staleTime: 60_000, retry: false });
   const metrics = useMemo(() => inventoryMetrics(products, rates), [products, rates]);
   const signals = useMemo(() => dashboardStockSignals(products), [products]);
-  const stock = useMemo<StockRow[]>(() => [
-    ...signals.recheck.map(product => ({ product, word: 'Stock', note: product.stockKnownAt ? 'Check what is on hand' : 'Never counted' })),
-    ...signals.low.map(product => ({ product, word: 'Low', note: `${product.stockGrams} g on hand` })),
-  ], [signals]);
+  const stock = useMemo<StockRow[]>(() => signals.low.map(product => ({ product, word: 'Low', note: `${product.stockGrams} g on hand` })), [signals]);
+  const toCount = signals.recheck;
   const weeks = revenue.data?.weekly_revenue ?? [];
   const salesTotal = weeks.reduce((total, w) => total + w.revenue, 0);
   const orderCount = weeks.reduce((total, w) => total + w.order_count, 0);
@@ -69,7 +67,7 @@ export const DashboardView = ({ products = [], isLoading }: { products?: Product
   const refresh = () => { void attention.refetch(); void revenue.refetch(); void customers.refetch(); };
   const refreshing = attention.isFetching || revenue.isFetching || customers.isFetching;
   const items = attention.isSuccess ? attention.data.items : [];
-  const clear = attention.isSuccess && items.length === 0 && !isLoading && stock.length === 0;
+  const clear = attention.isSuccess && items.length === 0 && !isLoading && stock.length === 0 && toCount.length === 0;
   const resting = revenue.data?.inventory_age_alerts ?? [];
 
   return <>
@@ -81,7 +79,7 @@ export const DashboardView = ({ products = [], isLoading }: { products?: Product
       <section aria-label="What needs you">
         {(attention.isError || attention.isPending) && <div className="px-4 md:px-6"><ReadState failed={attention.isError} loading={attention.isPending} retry={() => void attention.refetch()} /></div>}
         {clear && <p className={`${T.bodyLight} border-b border-tea-border px-4 py-8 text-center text-tea-text-sec md:px-6`}>Nothing is waiting on you.</p>}
-        {(items.length > 0 || stock.length > 0) && <TodayList items={items} stock={stock} products={products} open={open} setOpen={setOpen} />}
+        {(items.length > 0 || stock.length > 0 || toCount.length > 0) && <TodayList items={items} toCount={toCount} stock={stock} products={products} open={open} setOpen={setOpen} />}
       </section>
 
       <ul className="mt-10 border-t border-tea-border" aria-label="The shop">

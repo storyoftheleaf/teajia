@@ -56,6 +56,19 @@ export function isUnchecked(product: Product): boolean {
   return onHand(product) > 0 && !product.stockVerifiedAt;
 }
 
+/**
+ * Wants counting: flagged for a recount, on the shelf and never counted (what
+ * Stock calls uncounted), or on sale with no amount entered at all. A tea
+ * counted once (Stock's count mode, the Recount sheet, count_stock) is off the
+ * list; an archived one never shows, and a draft or sold-out tea with nothing
+ * on the books has nothing to count. Today asks this; Stock's "uncounted" is its core.
+ */
+export function needsCount(product: Product): boolean {
+  if (product.status === 'Archived') return false;
+  if (product.recheckStock || isUnchecked(product)) return true;
+  return product.status === 'Active' && !product.stockKnownAt && onHand(product) === 0;
+}
+
 type IncomingMap = Readonly<Record<string, IncomingInventorySummary>>;
 
 function rawLabel(product: Product, by: PhoneGroupBy, incoming?: IncomingMap): string {
