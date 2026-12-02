@@ -155,6 +155,10 @@ type EventMutation =
   | {
       kind: 'approve_event_rsvp'; accountId: string; userEmail: string; eventId: string;
       attendeeId: string; fullName: string; approvedGuests: number;
+    }
+  | {
+      kind: 'add_event_teas'; accountId: string; userEmail: string; eventId: string; title: string;
+      teas: { productId: string; name: string; note: string | null }[];
     };
 
 
@@ -506,7 +510,33 @@ function readEventFields(args: any): Record<string, unknown> {
     if (!allowed.includes(value)) throw new Error(`${key} must be one of: ${allowed.join(', ')}`);
     fields[key] = value;
   }
+  const steps = wayInSteps(args?.way_in_steps);
+  if (steps) fields.venue_guide = JSON.stringify({ steps: steps.map(description => ({ description })) });
   return fields;
+}
+
+/**
+ * The way in, said as steps ("Park in the guest parking", "Take the first
+ * left"). Shown only to a confirmed guest, like the address. Undefined when
+ * the call does not mention it.
+ */
+function wayInSteps(value: unknown): string[] | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (!Array.isArray(value)) throw new Error('way_in_steps must be a list of steps, each a sentence');
+  const steps = value.map(step => (typeof step === 'string' ? step.trim() : ''));
+  if (steps.length === 0 || steps.length > 12) throw new Error('way_in_steps takes 1 to 12 steps');
+  if (steps.some(step => !step || step.length > 400)) throw new Error('Each way-in step is a sentence of up to 400 characters');
+  return steps;
+}
+
+/** New steps keep the way's other parts (its photograph, a number to call) and each step's photo or film. */
+function mergedWay(current: string | null | undefined, next: string): string {
+  let before: Record<string, unknown> = {};
+  try { before = current ? JSON.parse(current) : {}; } catch { before = {}; }
+  const incoming = JSON.parse(next) as { steps: { description: string }[] };
+  const oldSteps = Array.isArray(before.steps) ? before.steps as Record<string, unknown>[] : [];
+  const steps = incoming.steps.map((step, i) => ({ ...(oldSteps[i] ?? {}), description: step.description }));
+  return JSON.stringify({ ...before, steps });
 }
 
 const createEvent: ToolHandler = async (env, auth, args) => {
@@ -544,7 +574,7 @@ const createEvent: ToolHandler = async (env, auth, args) => {
       // it is a separate decision: it puts a page on the public internet and
       // opens the door to RSVPs.
       lifecycle_status: 'draft',
-      public_url_when_published: `/events/${slug}`,
+      public_url_when_published: `/event/${slug}`,
       fields,
       capacity_note: Number(fields.total_capacity) === 0
         ? 'Capacity is zero, so no seat can be held on this event once published.'
@@ -600,6 +630,11 @@ const updateEvent: ToolHandler = async (env, auth, args) => {
     }
 
     if (Object.keys(fields).length === 0) throw new Error('Nothing to change — name at least one field, or list one in clear_fields');
+    if (typeof fields.venue_guide === 'string') {
+      const way = await env.DB.prepare('SELECT venue_guide FROM events WHERE id = ? AND account_id = ?')
+        .bind(current.id, auth.accountId).first<{ venue_guide: string | null }>();
+      fields.venue_guide = mergedWay(way?.venue_guide, fields.venue_guide);
+    }
 
     // A hosted table keeps its door and requires_approval together; the door
     // is changed on the table's own page (slice H5, case 4).
@@ -1096,6 +1131,10 @@ const EDITABLE_PROPERTIES: Record<string, unknown> = {
   requires_approval: { type: 'boolean', description: 'true (default) means a public RSVP arrives as a request holding no seat.' },
   public_visibility: { type: 'string', enum: ['public', 'unlisted', 'private'] },
   gathering_type: { type: 'string', enum: ['private', 'public', 'invite_only'] },
+  way_in_steps: {
+    type: 'array', items: { type: 'string' },
+    description: 'The way in, one sentence per step, e.g. ["Park in the guest parking", "Take the first left"]. Shown only to a confirmed guest, like the address. Replaces the step words; photos already on a step stay.',
+  },
 };
 
 const defs: ToolDefinition[] = [
@@ -1210,7 +1249,77 @@ const defs: ToolDefinition[] = [
       required: ['attendee_id'],
     },
   },
+  {
+    name: 'add_event_teas',
+    scope: 'catalog:write',
+    description: "Add teas of this shop to a session's lineup, poured after the teas already on it. Each is { product_id, note? }: find ids with search_tea. Guests see them on the session page and their own page, each opening the tea's shop page. Two-step preview/confirm.",
+    inputSchema: {
+      type: 'object',
+      properties: {
+        ...EVENT_REF,
+        teas: {
+          type: 'array',
+          items: { type: 'object', properties: { product_id: { type: 'string' }, note: { type: 'string', description: 'A line about this tea for the guests. Optional.' } }, required: ['product_id'] },
+        },
+        confirm: { type: 'string', description: 'Confirmation token from the preview.' },
+      },
+      required: ['teas'],
+    },
+  },
 ];
+
+/**
+ * Add the shop's teas to a session's lineup, poured after the ones already
+ * on it. The same rows Manage's Tea Menu writes, so a guest's page, the
+ * thank-you and a pour all read them. Teas only of this shop.
+ */
+const addEventTeas: ToolHandler = async (env, auth, args) => {
+  const confirm = enteredText(args?.confirm);
+  const key = requiredText('event', args?.event_id ?? args?.slug);
+  const current = await loadEvent(env, auth.accountId, key);
+  if (!current) return { error: 'event_not_found' };
+
+  if (!confirm) {
+    const asked = Array.isArray(args?.teas) ? args.teas : [];
+    if (asked.length === 0 || asked.length > 12) throw new Error('teas takes 1 to 12 teas, each { product_id, note? }');
+    const teas: { productId: string; name: string; note: string | null }[] = [];
+    for (const entry of asked) {
+      const productId = requiredText('product_id', entry?.product_id);
+      const product = await env.DB.prepare(
+        'SELECT id, COALESCE(NULLIF(given_name, \'\'), product_name) AS name FROM products WHERE id = ? AND account_id = ?'
+      ).bind(productId, auth.accountId).first<{ id: string; name: string }>();
+      if (!product) return { error: 'tea_not_found', message: `No tea of this shop has the id ${productId}. Find it with search_tea.` };
+      const note = enteredText(entry?.note);
+      if (note && note.length > 400) throw new Error('A tea note is up to 400 characters');
+      teas.push({ productId: product.id, name: product.name, note: note ?? null });
+    }
+    const token = await issueTicket(env, {
+      kind: 'add_event_teas', accountId: auth.accountId, userEmail: auth.userEmail,
+      eventId: current.id, title: current.title, teas,
+    }, auth.tokenId);
+    return previewEnvelope({
+      action: 'add_event_teas',
+      event: { id: current.id, slug: current.slug, title: current.title, lifecycle_status: current.lifecycle_status },
+      adding: teas.map(t => ({ product_id: t.productId, name: t.name, note: t.note })),
+    }, token);
+  }
+
+  const pending = await consumeShared<EventMutation, 'add_event_teas'>(env, confirm, 'add_event_teas', auth);
+  if (!pending || pending.eventId !== current.id) return expiredTicket;
+  const last = await env.DB.prepare(
+    'SELECT COALESCE(MAX(brew_order), 0) AS n FROM event_tea_menu WHERE event_id = ? AND account_id = ?'
+  ).bind(pending.eventId, pending.accountId).first<{ n: number }>();
+  const start = Number(last?.n ?? 0);
+  await env.DB.batch([
+    ...pending.teas.map((tea, i) => env.DB.prepare(
+      `INSERT INTO event_tea_menu (id, account_id, event_id, product_id, custom_name, custom_description, reveal_date, brew_order)
+       VALUES (?, ?, ?, ?, NULL, ?, NULL, ?)`
+    ).bind(crypto.randomUUID(), pending.accountId, pending.eventId, tea.productId, tea.note, start + i + 1)),
+    activityLog(env, 'event_teas_added', `Added ${pending.teas.map(t => t.name).join(', ')} to "${pending.title}" via MCP`,
+      pending.userEmail, 'event', pending.eventId, pending.accountId),
+  ]);
+  return { committed: true, action: 'add_event_teas', event_id: pending.eventId, added: pending.teas.map(t => t.name) };
+};
 
 export const eventsToolModule: ToolModule = {
   area: 'events',
@@ -1224,6 +1333,7 @@ export const eventsToolModule: ToolModule = {
     set_event_lifecycle: setEventLifecycle,
     record_event_rsvp: recordEventRsvp,
     approve_event_rsvp: approveEventRsvp,
+    add_event_teas: addEventTeas,
   },
 };
 

@@ -137,7 +137,7 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     copy: 'Open sessions, answer who is coming, and look after what is shown on the Tea Table.',
     tools: [
       'list_events', 'get_event', 'create_event', 'update_event', 'set_event_lifecycle',
-      'list_event_rsvps', 'record_event_rsvp', 'approve_event_rsvp',
+      'list_event_rsvps', 'record_event_rsvp', 'approve_event_rsvp', 'add_event_teas',
       'get_session_thanks', 'list_readings', 'set_session_reading',
       'hold_tea_table_piece', 'hide_tea_table_piece', 'set_tea_table_keep',
       'set_host_approval', 'stop_host', 'let_host_again',
