@@ -7,7 +7,8 @@ import { api } from '../../../lib/api';
 import { buildWhatsAppUrl } from '../../../lib/whatsapp';
 import { Button } from '../../../components/shared/Button';
 import { GroupHead, IndexRow, Settled } from '../IndexRow';
-import { CAPS, NOTE } from '../sendType';
+import { NOTE } from '../sendType';
+import { ActionWord } from '../Sheet';
 import { useToast } from '../Toast';
 import { waitingInvoiceOf } from '../../../components/AccountPanel/invoicesWaiting';
 import type { InvoicePayment } from '../../../lib/api';
@@ -223,11 +224,10 @@ export const TodayList: React.FC<{
               <GroupHead label={group.label} count={group.rows.length} />
               {rows.map(row => row.node)}
               {more > 0 && (
-                <li className="border-b border-tea-border">
-                  <Button variant="plain" type="button" data-testid={`today-more-${group.id}`} onClick={() => setShownAll(current => new Set(current).add(group.id))}
-                    className={`flex min-h-tap w-full items-center px-3 text-left ${CAPS} text-tea-text-sec hover:text-tea-text focus:outline-none focus-visible:text-tea-text`}>
+                <li className="flex border-b border-tea-border px-3">
+                  <ActionWord data-testid={`today-more-${group.id}`} onClick={() => setShownAll(current => new Set(current).add(group.id))}>
                     {more} more
-                  </Button>
+                  </ActionWord>
                 </li>
               )}
             </React.Fragment>
