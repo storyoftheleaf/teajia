@@ -239,6 +239,12 @@ export interface TeaMenuItem {
   productName?: string;
   productType?: string;
   productImageUrl?: string;
+  // A shop tea's own facts and writing, so it opens as the shop's page (public menu only).
+  year?: string;
+  originCountry?: string;
+  form?: string;
+  images?: string[];
+  detail?: import('../components/shop/linkTeaItem').LinkTeaDetailFields;
 }
 
 // ============================================================

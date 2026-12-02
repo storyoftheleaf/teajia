@@ -236,7 +236,7 @@ for (const size of SIZES) {
         await expect(stranger.page.getByText('7:00 PM')).toBeVisible();
         await expect(stranger.page.getByTestId('session-host')).toHaveText(/Hosted by Ana/);
         await expect(stranger.page.getByText(/6 of 6 seats open/i)).toBeVisible();
-        await expect(stranger.page.getByTestId('photographs-line')).toContainText('Photographs are sometimes taken at the table');
+        await expect(stranger.page.getByTestId('share-link-row').first()).toContainText('Copy link');
         await expect(stranger.page.getByRole('button', { name: 'Request your seat' })).toBeVisible();
         await expectNoWay(stranger.page);
         // The area the host gave in step 1, and never the placeholder.

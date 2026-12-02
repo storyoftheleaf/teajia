@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { X, Plus, Trash2, LogIn } from 'lucide-react';
+import { X, LogIn } from 'lucide-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -10,6 +10,7 @@ import { useAuth } from '../../hooks/useAuth';
 import type { RSVPFormData, ContactMethod, RSVPResponse, SessionDoor } from '../../types/events';
 import { seatKeyFor } from '../../lib/seatKey';
 import { Button } from '../shared/Button';
+import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
 
 interface RSVPFormSheetProps {
@@ -19,9 +20,11 @@ interface RSVPFormSheetProps {
   requiresApproval?: boolean;
   /** A hosted table's door. At 'link' a name is enough and the seat is the guest's at once. */
   door?: SessionDoor;
+  /** The session's name, for the invitation a guest sends on. */
+  title?: string;
 }
 
-const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLocationCountry, requiresApproval = true, door = null }) => {
+const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLocationCountry, requiresApproval = true, door = null, title }) => {
   const byLink = door === 'link';
   const [seatKey] = useState(() => seatKeyFor(slug));
   const [copied, setCopied] = useState(false);
@@ -68,6 +71,8 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
     contactMethod: defaultContact,
     guests: [],
     notes: '',
+    // A guest at the table is seen by the others at it: their first name, to confirmed guests.
+    show_in_guest_list: true,
   }));
 
   // Pre-fill when auth resolves after mount
@@ -192,24 +197,6 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
       phoneNumber: method === 'email' ? '' : prev.phoneNumber,
       email: method === 'whatsapp' ? '' : prev.email,
     }));
-  };
-
-  const addGuest = () => {
-    const guests = formData.guests ?? [];
-    if (guests.length >= 3) return;
-    updateField('guests', [...guests, { nameHint: '' }]);
-  };
-
-  const removeGuest = (idx: number) => {
-    const guests = (formData.guests ?? []).filter((_, i) => i !== idx);
-    updateField('guests', guests);
-  };
-
-  const updateGuest = (idx: number, patch: Partial<{ nameHint: string; contact: string }>) => {
-    const guests = (formData.guests ?? []).map((g, i) =>
-      i === idx ? { ...g, ...patch } : g
-    );
-    updateField('guests', guests);
   };
 
   const handleSignIn = () => {
@@ -511,65 +498,13 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
                 </div>
               )}
 
-              {/* Guest Requests */}
-              <div>
-                <label className="label-caps block mb-3">
-                  Bringing anyone?
-                </label>
-                <div className="space-y-3">
-                  {(formData.guests ?? []).map((guest, idx) => (
-                    <div
-                      key={idx}
-                      className="border border-tea-border rounded-md p-3 space-y-2 animate-[fadeIn_0.25s_ease-out]"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="label-caps shrink-0">
-                          Guest {idx + 1}
-                        </span>
-                        <input
-                          type="text"
-                          value={guest.nameHint}
-                          onChange={(e) => updateGuest(idx, { nameHint: e.target.value })}
-                          placeholder="e.g. my partner"
-                          aria-label={`Guest ${idx + 1} name`}
-                          className={inputClass + ' flex-1'}
-                        />
-                        <button
-                          type="button"
-                          onClick={() => removeGuest(idx)}
-                          className="tap-target p-1.5 text-tea-text-sec hover:text-tea-error transition-colors shrink-0"
-                          aria-label={`Remove guest ${idx + 1}`}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                      <div>
-                        <input
-                          type="text"
-                          value={guest.contact ?? ''}
-                          onChange={(e) => updateGuest(idx, { contact: e.target.value })}
-                          placeholder="Their WhatsApp or email (we'll reach out, or message you if we can't)"
-                          aria-label={`Guest ${idx + 1} contact`}
-                          className={inputClass}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {(formData.guests ?? []).length < 3 && (
-                  <button
-                    type="button"
-                    onClick={addGuest}
-                    className="mt-3 inline-flex items-center gap-2 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors py-1"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    {(formData.guests ?? []).length === 0
-                      ? 'Add a guest'
-                      : 'Add another guest'}
-                  </button>
-                )}
-              </div>
+              {/* Bringing someone: they get the invitation itself, from the guest's own WhatsApp. */}
+              <ShareLinkRow
+                url={`${window.location.origin}/event/${encodeURIComponent(slug)}`}
+                message={title ? `Come to ${title} with me:` : 'Come to this tea session with me:'}
+                label="Bringing someone? Send them the invitation."
+                className="text-center"
+              />
 
               {/* Notes */}
               <div>
@@ -581,38 +516,11 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
                   id="rsvp-notes"
                   value={formData.notes ?? ''}
                   onChange={(e) => updateField('notes', e.target.value)}
-                  placeholder="Dietary restrictions, questions, anything…"
+                  placeholder="Questions, anything…"
                   rows={3}
                   className={inputClass + ' resize-none'}
                 />
               </div>
-
-              {/* Guest list opt-in */}
-              <label className="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  checked={!!formData.show_in_guest_list}
-                  onChange={(e) => updateField('show_in_guest_list', e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded-md border border-tea-border bg-tea-bg accent-tea-gold cursor-pointer"
-                />
-                <span className="text-ui-12 text-tea-text-sec leading-relaxed group-hover:text-tea-text transition-colors">
-                  Show my first name to other confirmed guests
-                  <span className="block text-ui-10 text-tea-text-dim mt-0.5">So people can see who's coming</span>
-                </span>
-              </label>
-
-              {/* The guest's own wish about photographs. Unticked sends nothing. */}
-              <label className="flex items-start gap-3 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  checked={!!formData.noPhotographs}
-                  onChange={(e) => updateField('noPhotographs', e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded-md border border-tea-border bg-tea-bg accent-tea-gold cursor-pointer"
-                />
-                <span className="text-ui-12 text-tea-text-sec leading-relaxed group-hover:text-tea-text transition-colors">
-                  Please, no photographs of me
-                </span>
-              </label>
 
               {/* Error */}
               {submitMutation.isError && (

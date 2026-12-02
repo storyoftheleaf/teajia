@@ -15611,6 +15611,7 @@ const handleGetPublicTeaMenu: Handler = async (_request, env, params) => {
        COALESCE(own.year, shop.year) AS product_year,
        COALESCE(own.origin_region, shop.origin_region) AS product_origin_region,
        COALESCE(own.origin_country, shop.origin_country) AS product_origin_country,
+       ${menuTeaDetailColumns()},
        ${shopTeaAddressColumns()}
      FROM event_tea_menu etm
      ${menuProductJoins('etm')}
@@ -15622,12 +15623,37 @@ const handleGetPublicTeaMenu: Handler = async (_request, env, params) => {
 
   // Year and place are for the card (Launch 5, M3); closed, the menu answers as before.
   const card = tableCardOpen(env);
-  return json((result.results || []).map(({ shop_address, shop_store, product_year, product_origin_region, product_origin_country, ...row }) => ({
-    ...row,
-    shop_path: shop_address ? shopTeaPath(String(shop_address), shop_store ? String(shop_store) : null) : null,
-    ...(card ? { product_year, product_origin_region, product_origin_country } : {}),
-  })));
+  return json((result.results || []).map(({ shop_address, shop_store, product_year, product_origin_region, product_origin_country, ...rest }) => {
+    const { row, detail } = splitMenuTeaDetail(rest);
+    return {
+      ...row,
+      shop_path: shop_address ? shopTeaPath(String(shop_address), shop_store ? String(shop_store) : null) : null,
+      ...(card ? { product_year, product_origin_region, product_origin_country } : {}),
+      // The shop's own writing and photographs, so the tea opens as the shop's page (publicLinkTea.ts).
+      ...(row.product_id ? {
+        product_description: detail.description ?? null,
+        product_form: detail.form ?? null,
+        product_images: linkTeaPhotos(row.product_image_url, detail.additional_images),
+        ...linkTeaDetail({ ...detail, variant_name: row.product_name }),
+      } : {}),
+    };
+  }));
 };
+
+/** The written fields of a menu tea, read only where the menu already names the product (own when public, else the shop's). */
+const MENU_TEA_DETAIL = ['description', 'form', 'additional_images', 'lore', 'terroir', 'processing_notes', 'mood', 'experience', 'cultivar', 'tasting'] as const;
+function menuTeaDetailColumns(): string {
+  return MENU_TEA_DETAIL.map(field => `COALESCE(CASE WHEN ?3 = 1 THEN own.${field} END, shop.${field}) AS detail_${field}`).join(',\n       ');
+}
+function splitMenuTeaDetail(rest: Record<string, unknown>) {
+  const row: Record<string, unknown> = {};
+  const detail: Record<string, any> = {};
+  for (const [key, value] of Object.entries(rest)) {
+    if (key.startsWith('detail_')) detail[key.slice(7)] = value;
+    else row[key] = value;
+  }
+  return { row, detail };
+}
 
 const handleUpsertTeaMenu: Handler = async (request, env, params) => {
   const ctx = await requireBundle(request, env, 'gather');
