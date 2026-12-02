@@ -1,32 +1,38 @@
 /**
  * Open a tea space (/advise), one of the four ways inside "Your tea space"
- * on Start here (Adrian, 2026-12-02). Built in the Read immersive frame
- * (ImmersiveRoot, masthead, two-column room + sticky cover rail).
+ * on Start here (Adrian, 2026-12-02). Built from the tea space bands
+ * (src/components/teaSpace/, option 2, approved 2026-12-02): the stone garden
+ * tea space as the cover with the title over it, the five-step path on a
+ * drawn band, each step in its own band alternating photograph and drawing,
+ * the spaces already made, Start a conversation as a full-bleed band, then
+ * the business cover with the quote and the other three ways in.
  *
- * The page walks through how a build goes in five steps, lists spaces
- * already made this way, and links the other three ways in (Tea for your
- * business, Open a tea shop, Visit a tea space). Sourcing lives on Tea for
- * your business and sessions on Visit a tea space, so each offer has one
- * home. Every row answers to `adviseLive.ts`: `live` is a real link, `soon`
- * a title with no way in for a visitor, `draft` the owner's alone.
+ * Sourcing lives on Tea for your business and sessions on Visit a tea space,
+ * so each offer has one home. Every row answers to `adviseLive.ts`: `live` is
+ * a real link, `soon` a title with no way in for a visitor, `draft` the
+ * owner's alone.
  *
  * The row verb ("open") is drawn by CSS from `data-act`; a row that only
  * tells (a space already made) carries no verb.
  *
- * Photos: inline-edit slots through StoryEditProvider slug="advise".
+ * Photos: the cover is an inline-edit slot through StoryEditProvider
+ * slug="advise"; every other photograph is a site file.
  */
 import React, { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import {
-  C, F, ImmersiveRoot, useImmersiveChrome, useReveals, useReadingProgress,
-  ProgressTrack, ACCENTS,
-} from '../read/immersive';
+import { C, F, useReadingProgress, ProgressTrack } from '../read/immersive';
 import { useIsReadOwner } from '../read/publishGate';
 import { StoryEditProvider } from '../read/storyEdit';
 import EditablePhoto from '../read/EditablePhoto';
 import StoryEditorBar from '../read/StoryEditorBar';
 import { InquiryForm } from '../../components/advise/InquiryForm';
+import {
+  ActionBand, Band, BandDrawing, BandImage, BandLine, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
+} from '../../components/teaSpace/TeaSpaceBands';
+import {
+  FiveStepsPath, RoomPlans, SpaceGlyph, TeaTableDrawing, TwoCupsDrawing, type SpaceGlyphKind,
+} from '../../components/teaSpace/drawings';
 import { adviseTestimonials } from '../../data/adviseTestimonials';
 import { teaHousesOpen } from '../../lib/teaHouses';
 import { ADVISE_STATE, type AdviseState } from './adviseLive';
@@ -47,6 +53,8 @@ type AdviseSubRowData = {
   href?: string;
   /** Preselect this row opens the inquiry form with, when it has no href. */
   ask?: string;
+  /** The small plan drawn at the start of a space already made. */
+  glyph?: SpaceGlyphKind;
 };
 
 export const ADVISE_STEPS: { title: string; line: string }[] = [
@@ -57,12 +65,28 @@ export const ADVISE_STEPS: { title: string; line: string }[] = [
   { title: 'We stay.', line: 'Through the opening and after it: support, reordering, deepening knowledge and growing the practice.' },
 ];
 
+/** Each step's picture, photograph and drawing in turn (option 2). */
+const STEP_MEDIA: React.ReactNode[] = [
+  <BandPhoto key="meet" src="/start/discover-row-2.webp" position="50% 52%" />,
+  <BandDrawing key="purpose">
+    <RoomPlans plans={[
+      { kind: 'many', label: 'Many people' },
+      { kind: 'social', label: 'Social' },
+      { kind: 'quiet', label: 'Quiet' },
+      { kind: 'mixed', label: 'Mixed use' },
+    ]} />
+  </BandDrawing>,
+  <BandPhoto key="have" src="/start/open-a-space-row-2.webp" />,
+  <BandDrawing key="bring" wide><TeaTableDrawing /></BandDrawing>,
+  <BandPhoto key="stay" src="/read/porcelain-and-tea/kettle-over-charcoal.jpg" position="40% 62%" />,
+];
+
 const SPACES_MADE: AdviseSubRowData[] = [
-  { key: 'resort', title: 'A resort tea house', dek: 'Staff trained in brewing, ceremony and service.' },
-  { key: 'home-room', title: 'A home tea room', dek: 'Now host to monthly gatherings.' },
-  { key: 'conversation-studio', title: 'A conversation studio', dek: 'Two people across a table: talks, podcasts, friendships.' },
-  { key: 'ceremonial-room', title: 'A ceremonial room', dek: 'Twelve seats on the floor, charcoal, sound, silence.' },
-  { key: 'studio-shop', title: 'A studio that is also a shop', dek: 'Where most people first meet tea.' },
+  { key: 'resort', title: 'A resort tea house', dek: 'Staff trained in brewing, ceremony and service.', glyph: 'resort' },
+  { key: 'home-room', title: 'A home tea room', dek: 'Now host to monthly gatherings.', glyph: 'home' },
+  { key: 'conversation-studio', title: 'A conversation studio', dek: 'Two people across a table: talks, podcasts, friendships.', glyph: 'studio' },
+  { key: 'ceremonial-room', title: 'A ceremonial room', dek: 'Twelve seats on the floor, charcoal, sound, silence.', glyph: 'ceremonial' },
+  { key: 'studio-shop', title: 'A studio that is also a shop', dek: 'Where most people first meet tea.', glyph: 'shop' },
 ];
 
 const INSIDE_YOUR_TEA_SPACE: AdviseSubRowData[] = [
@@ -96,10 +120,12 @@ const AdviseSubRow: React.FC<{
   if (hoverable) classNames.push('tj-advise-hoverable');
   if (isSoon) classNames.push('tj-advise-soon');
   if (isDraft) classNames.push('tj-advise-draft');
+  if (row.glyph) classNames.push('tj-advise-glyph');
   const className = classNames.join(' ');
 
   const content = (
     <>
+      {row.glyph && <span className="tj-advise-row-glyph"><SpaceGlyph kind={row.glyph} /></span>}
       <span className="tj-advise-row-title">{row.title}</span>
       <span className="tj-advise-row-sd">{row.dek}</span>
       <span className="tj-advise-verb-wrap">
@@ -130,178 +156,52 @@ const AdviseSubRow: React.FC<{
   );
 };
 
-// ── A titled group of rows, the shape the services ledger had. ───────────
-const AdviseRowGroup: React.FC<{
-  rubric: string;
-  title: string;
+// ── The rows of one group, the ones this reader may see. ─────────────────
+const AdviseRows: React.FC<{
   rows: AdviseSubRowData[];
   rowStates: Record<string, AdviseState>;
   isOwner: boolean;
   onAsk: (preselect: string) => void;
-}> = ({ rubric, title, rows, rowStates, isOwner, onAsk }) => {
+}> = ({ rows, rowStates, isOwner, onAsk }) => {
   const visibleRows = rows.filter((r) => isOwner || (rowStates[r.key] ?? 'draft') !== 'draft');
   if (visibleRows.length === 0) return null;
   return (
-    <div className="tj-advise-svc" style={{ marginTop: 46 }}>
-      <div style={{ fontFamily: F.ui, fontSize: 9, fontWeight: 500, letterSpacing: '0.22em', textTransform: 'uppercase', color: C.dim, marginBottom: 10 }}>
-        {rubric}
-      </div>
-      <h2 style={{ fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(26px,3vw,34px)', lineHeight: 1.04, color: 'var(--tj-read-ink)', margin: 0 }}>
-        {title}
-      </h2>
-      <div className="tj-advise-subs">
-        {visibleRows.map((row) => (
-          <AdviseSubRow key={row.key} row={row} state={rowStates[row.key] ?? 'draft'} isOwner={isOwner} onAsk={onAsk} />
-        ))}
-      </div>
+    <div className="tj-advise-subs">
+      {visibleRows.map((row) => (
+        <AdviseSubRow key={row.key} row={row} state={rowStates[row.key] ?? 'draft'} isOwner={isOwner} onAsk={onAsk} />
+      ))}
     </div>
   );
 };
 
-// ── The five steps, numbered. ─────────────────────────────────────────────
-const AdviseSteps: React.FC = () => (
-  <ol style={{ listStyle: 'none', margin: '18px 0 0', padding: 0, borderTop: '1px solid rgb(var(--tj-read-gold-rgb) / 0.10)' }}>
-    {ADVISE_STEPS.map((step, i) => (
-      <li key={step.title} style={{ display: 'grid', gridTemplateColumns: '28px minmax(0,1fr)', gap: 12, padding: '14px 0', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.10)' }}>
-        <span style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 19, lineHeight: 1.2, color: C.gold }}>{i + 1}</span>
-        <span>
-          <span style={{ display: 'block', fontFamily: F.display, fontSize: 21, lineHeight: 1.15, color: 'var(--tj-read-warm)' }}>{step.title}</span>
-          <span style={{ display: 'block', fontFamily: F.body, fontSize: 14, lineHeight: 1.6, color: 'var(--tj-read-taupe)', marginTop: 4 }}>{step.line}</span>
-        </span>
-      </li>
-    ))}
-  </ol>
+// The cover is the tea space by the stone garden Adrian chose for Create
+// (2026-12-02: "it's not about me, it's about creating the tea space").
+const COVER_PHOTO = { url: '/photos/tea-houses/cover.webp', x: 0.62, y: 0.5 };
+
+// ── The business cover beside the quote: a photographed link. ────────────
+const AdviseBusinessCover: React.FC = () => (
+  <Link to="/for-your-space" className="tj-advise-frame tj-advise-business">
+    <span className="tj-advise-business-photo" aria-hidden="true"><BandImage src="/start/business-cover.webp" /></span>
+    <span aria-hidden="true" className="tj-advise-business-shade" />
+    <span className="tj-advise-business-in">
+      <span className="tsb-kicker">For a business</span>
+      <span className="tj-advise-business-title">
+        Tea for your <span style={{ fontStyle: 'italic', color: C.gold }}>business</span>
+      </span>
+    </span>
+  </Link>
 );
 
-// ── Lead cover: "Start here". A button, not a link, since it opens the
-// inquiry form rather than navigating. Its accessible name is fixed at
-// "Start a conversation" via aria-label, matched exactly by
-// tests/inquiry-delivery.spec.ts. ───────────────────────────────────────────
-const AdviseLeadCover: React.FC<{ onOpen: () => void }> = ({ onOpen }) => (
-  <button
-    type="button"
-    aria-label="Start a conversation"
-    onClick={onOpen}
-    className="tj-advise-frame"
-    style={{
-      position: 'relative',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'flex-end',
-      minHeight: 'clamp(320px,40vw,400px)',
-      width: '100%',
-      border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.24)',
-      overflow: 'hidden',
-      textDecoration: 'none',
-      color: 'inherit',
-      background: 'linear-gradient(158deg,var(--tj-read-card-from) 0%,var(--tj-read-card-to) 56%,var(--tj-read-bg) 100%)',
-      cursor: 'pointer',
-      padding: 0,
-      font: 'inherit',
-      textAlign: 'left',
-    }}
-  >
-    <div className="tj-advise-photo" style={{ position: 'absolute', inset: 0 }}>
-      <EditablePhoto slot="cover-conversation" alt="" fill placeholderBg="var(--tj-read-bg)" defaultPhoto={advisePhoto('cover-conversation')} />
-    </div>
-    <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 64% 56% at 60% 28%, rgb(var(--tj-read-gold-rgb) / 0.10), transparent 64%)' }} />
-    <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.97) 0%, rgb(var(--tj-read-bg-rgb) / 0.86) 42%, transparent 78%)' }} />
-    <div style={{ position: 'relative', padding: 'clamp(24px,3vw,32px)' }}>
-      <div style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold, marginBottom: 14 }}>
-        Start here
-      </div>
-      <div style={{ fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(34px,4.4vw,46px)', lineHeight: 0.98, color: 'var(--tj-read-cream)' }}>
-        Start a <span style={{ fontStyle: 'italic', color: C.gold }}>conversation</span>
-      </div>
-      <div style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 14, lineHeight: 1.5, color: 'var(--tj-read-taupe)', marginTop: 14, maxWidth: 330 }}>
-        Where you are, what the space is for, and what you have already. The rest is for the meeting.
-      </div>
-    </div>
-  </button>
-);
-
-/** Adrian's own photographs, shipped as site files, under each Advise frame until he drops another in (2026-11-29). */
-// The conversation cover is the tea space by the stone garden Adrian chose
-// for Create (2026-12-02: "it's not about me, it's about creating the tea space").
-const ADVISE_PHOTO_FILES: Record<string, string> = { 'cover-conversation': '/photos/tea-houses/cover.webp' };
-const ADVISE_PHOTOS: Record<string, number> = { 'cover-conversation': 0.5, 'cover-design': 0.5, 'cover-sourcing': 0.6, 'soon-projects': 0.55, 'soon-journeys': 0.5 };
-const advisePhoto = (slot: string) => (slot in ADVISE_PHOTOS ? { url: ADVISE_PHOTO_FILES[slot] ?? `/photos/advise/${slot}.webp`, x: 0.5, y: ADVISE_PHOTOS[slot] } : undefined);
-
-
-// ── Secondary cover, reused for the Design / Sourcing / Projects slots.
-// Renders a Link when `to` is given (Projects, once live), a button opening
-// the form otherwise. ───────────────────────────────────────────────────────
-const AdviseSecondaryCover: React.FC<{
-  kicker: string;
-  title: React.ReactNode;
-  slot: string;
-  to?: string;
-  onClick?: () => void;
-}> = ({ kicker, title, slot, to, onClick }) => {
-  const inner = (
-    <>
-      <div className="tj-advise-photo" style={{ position: 'absolute', inset: 0 }}>
-        <EditablePhoto slot={slot} alt="" fill placeholderBg="var(--tj-read-bg)" defaultPhoto={advisePhoto(slot)} />
-      </div>
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.86), transparent 64%)' }} />
-      <div style={{ position: 'relative', padding: '16px 18px' }}>
-        <div style={{ fontFamily: F.mono, fontSize: 8.5, letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: 7 }}>
-          {kicker}
-        </div>
-        <div style={{ fontFamily: F.display, fontSize: 25, lineHeight: 1, color: 'var(--tj-read-cream)' }}>
-          {title}
-        </div>
-      </div>
-    </>
-  );
-  const sharedStyle: React.CSSProperties = {
-    position: 'relative',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'flex-end',
-    minHeight: 150,
-    width: '100%',
-    border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.18)',
-    overflow: 'hidden',
-    textDecoration: 'none',
-    color: 'inherit',
-    background: 'linear-gradient(150deg,var(--tj-read-card-from),var(--tj-read-card-to))',
-    cursor: 'pointer',
-    padding: 0,
-    font: 'inherit',
-    textAlign: 'left',
-  };
-  if (to) {
-    return <Link to={to} className="tj-advise-frame" style={sharedStyle}>{inner}</Link>;
-  }
-  return (
-    <button type="button" className="tj-advise-frame" style={sharedStyle} onClick={onClick}>
-      {inner}
-    </button>
-  );
-};
-
-// ── Responsive rule for the two-column room collapse, and the ledger's own
-// hover/verb mechanics. Scoped to this page so it never fights the
-// identically-shaped rules ReadIndex and CraftIndex inject for their own
-// pages. The verb text ("open" / "ask" / "coming soon") is CSS-generated
+// ── The ledger's own hover/verb mechanics and the business cover. Scoped to
+// this page. The verb text ("open" / "ask" / "coming soon") is CSS-generated
 // content, never React text, so a visitor's markup carries the words
 // "coming soon" exactly once per soon row (in that row's own aria-label),
 // not twice. ─────────────────────────────────────────────────────────────
-const ADVISE_ROOM_RESPONSIVE_STYLE = `
-  @media (max-width: 900px) {
-    .tj-advise-room { grid-template-columns: minmax(0,1fr) !important; gap: 48px !important; }
-    .tj-advise-rail { position: static !important; order: -1; }
-  }
-  .tj-advise-photo img { filter: saturate(0.85); }
-
+const ADVISE_ROW_STYLE = `
   .tj-advise-frame { transition: border-color 240ms; }
   .tj-advise-frame:hover { border-color: rgb(var(--tj-read-gold-rgb) / 0.5); }
 
-  .tj-advise-svc-title { transition: color 240ms; }
-  .tj-advise-svc-title:hover { color: var(--tj-read-hover-ink); }
-
-  .tj-advise-subs { margin: 18px 0 0; padding: 0; border-top: 1px solid rgb(var(--tj-read-gold-rgb) / 0.10); }
+  .tj-advise-subs { margin: 1.6em 0 0; padding: 0; border-top: 1px solid rgb(var(--tj-read-gold-rgb) / 0.14); }
 
   .tj-advise-row {
     position: relative;
@@ -309,8 +209,8 @@ const ADVISE_ROOM_RESPONSIVE_STYLE = `
     grid-template-columns: minmax(0,auto) minmax(0,1fr) auto;
     align-items: baseline;
     gap: 14px;
-    padding: 11px 8px 11px 0;
-    border-bottom: 1px solid rgb(var(--tj-read-gold-rgb) / 0.10);
+    padding: 13px 8px 13px 0;
+    border-bottom: 1px solid rgb(var(--tj-read-gold-rgb) / 0.14);
     text-decoration: none;
     color: inherit;
     background: none;
@@ -343,7 +243,7 @@ const ADVISE_ROOM_RESPONSIVE_STYLE = `
   .tj-advise-row-title {
     position: relative;
     font-family: var(--font-display);
-    font-size: 19px;
+    font-size: var(--fs-band-row);
     line-height: 1.1;
     color: var(--tj-read-warm);
     white-space: nowrap;
@@ -358,7 +258,7 @@ const ADVISE_ROOM_RESPONSIVE_STYLE = `
   .tj-advise-row-sd {
     font-family: var(--font-body);
     font-style: italic;
-    font-size: 12.5px;
+    font-size: var(--fs-ui-13);
     line-height: 1.4;
     color: var(--tj-read-dim);
   }
@@ -402,20 +302,46 @@ const ADVISE_ROOM_RESPONSIVE_STYLE = `
 
   .tj-advise-row.tj-advise-draft { opacity: 0.5; }
 
-  .tj-advise-quiet .tj-advise-row-title { font-size: 17px; }
-
   @media (max-width: 520px) {
     .tj-advise-row { grid-template-columns: minmax(0,1fr) auto; row-gap: 2px; }
     .tj-advise-row-title { grid-row: 1; grid-column: 1; }
     .tj-advise-verb-wrap { grid-row: 1; grid-column: 2; }
     .tj-advise-row-sd { grid-row: 2; grid-column: 1 / -1; }
   }
+
+  .tj-advise-row.tj-advise-glyph { grid-template-columns: 44px minmax(0,1fr) auto; row-gap: 3px; align-items: center; }
+  .tj-advise-glyph .tj-advise-row-glyph { grid-row: 1 / 3; grid-column: 1; display: flex; align-items: center; }
+  .tj-advise-glyph .tj-advise-row-title { grid-row: 1; grid-column: 2; white-space: normal; }
+  .tj-advise-glyph .tj-advise-row-sd { grid-row: 2; grid-column: 2; }
+  .tj-advise-glyph .tj-advise-verb-wrap { grid-row: 1 / 3; grid-column: 3; }
+
+  .tj-advise-after { display: grid; grid-template-columns: minmax(0,1fr); gap: 2.4em; }
+  .tj-advise-business {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: var(--band-photo-h);
+    border: 1px solid rgb(var(--tj-read-gold-rgb) / 0.18);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+  }
+  .tj-advise-business-photo { position: absolute; inset: 0; }
+  .tj-advise-business-photo img { filter: saturate(0.85); }
+  .tj-advise-business-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.9), transparent 70%); }
+  .tj-advise-business-in { position: relative; padding: 1.6em 1.8em; }
+  .tj-advise-business-title { display: block; margin-top: 0.6em; font-family: var(--font-display); font-size: var(--fs-ui-30); line-height: 1em; color: var(--tj-read-cream); }
+  .tj-advise-quote { font-family: var(--font-display); font-style: italic; font-size: var(--fs-band-lede); line-height: var(--lh-band-lede); color: var(--tj-read-dim); margin: 0; }
+  .tj-advise-quote-by { display: block; font-family: var(--font-sans); font-style: normal; font-size: var(--fs-ui-9); letter-spacing: 0.24em; text-transform: uppercase; margin-top: 1.4em; }
+  @media (min-width: 900px) {
+    .tj-advise-after { grid-template-columns: 1fr 1fr; gap: 4em; align-items: center; }
+    .tj-advise-business { min-height: 0; aspect-ratio: 16 / 7; }
+  }
 `;
 
 // ── Main component ───────────────────────────────────────────────────────
 const AdviseIndex: React.FC = () => {
-  useImmersiveChrome(ACCENTS[0]);
-
   const isOwner = useIsReadOwner();
   const rowStates: Record<string, AdviseState> = teaHousesOpen() ? { ...ADVISE_STATE, visit: 'live' } : ADVISE_STATE;
 
@@ -427,19 +353,17 @@ const AdviseIndex: React.FC = () => {
   }, []);
 
   const testimonial = adviseTestimonials[0];
-
-  const rootRef = useReveals([isOwner]);
   const progress = useReadingProgress();
 
   return (
     <StoryEditProvider slug="advise">
-    <ImmersiveRoot rootRef={rootRef}>
+    <TeaSpaceRoot revealDeps={[isOwner]}>
       <Helmet>
         <title>Open a tea space · Teajia</title>
         <meta name="description" content="Open a tea space, from a corner of a home to a room inside a resort. Every tea space starts with a conversation about who it is for." />
       </Helmet>
 
-      <style>{ADVISE_ROOM_RESPONSIVE_STYLE}</style>
+      <style>{ADVISE_ROW_STYLE}</style>
 
       <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
         <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
@@ -447,85 +371,68 @@ const AdviseIndex: React.FC = () => {
         <ProgressTrack progress={progress} />
       </nav>
 
-      <article style={{ position: 'relative', zIndex: 1 }}>
+      <article>
+        <CoverBand
+          underBar
+          media={<EditablePhoto slot="cover-conversation" alt="" fill placeholderBg="var(--tj-read-bg)" defaultPhoto={COVER_PHOTO} />}
+          kicker="Your tea space"
+          title="Open a"
+          italic="tea space"
+          lede="Every tea space starts with a conversation about who it is for. Bring a sketch, a room you already have, or only the wish."
+        />
 
-        {/* MASTHEAD */}
-        <header style={{ position: 'relative', maxWidth: 1240, margin: '0 auto', padding: 'clamp(54px,9vw,118px) clamp(24px,5vw,56px) clamp(34px,5vw,56px)', overflow: 'hidden' }}>
-          <div aria-hidden="true" style={{ position: 'absolute', top: '-12%', right: '-2%', fontFamily: F.cn, fontWeight: 200, fontSize: 'min(46vw,440px)', lineHeight: 1, color: 'rgb(var(--tj-read-gold-rgb) / 0.05)', pointerEvents: 'none', userSelect: 'none' }}>茶</div>
-          <div style={{ position: 'relative', maxWidth: 760 }}>
-            <div style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.42em', textTransform: 'uppercase', color: C.gold, marginBottom: 26 }}>
-              Your tea space
-            </div>
-            <h1 style={{ fontFamily: F.display, fontWeight: 500, fontSize: 'clamp(54px,10vw,124px)', lineHeight: 0.92, letterSpacing: '0.01em', color: 'var(--tj-read-cream)', margin: 0 }}>
-              Open a{' '}
-              <span style={{ fontStyle: 'italic', color: C.gold, whiteSpace: 'nowrap' }}>tea space</span>
-            </h1>
-            <p style={{ fontFamily: F.display, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(19px,2.4vw,27px)', lineHeight: 1.45, color: 'var(--tj-read-taupe)', margin: '26px 0 0', maxWidth: 560 }}>
-              Every tea space starts with a conversation about who it is for. Bring a sketch, a room you already have, or only the wish.
+        <Band drawn centered kicker="Five steps" heading="How a space comes together">
+          <FiveStepsPath />
+        </Band>
+
+        <BandRun>
+          {ADVISE_STEPS.map((step, i) => (
+            <SplitBand key={step.title} numeral={i + 1} title={step.title} media={STEP_MEDIA[i]}>
+              <BandLine>{step.line}</BandLine>
+            </SplitBand>
+          ))}
+          <SplitBand
+            kicker="Made this way"
+            title="Spaces made this way"
+            level={2}
+            media={<BandPhoto src="/start/open-a-space-cover.webp" position="50% 45%" />}
+          >
+            <AdviseRows rows={SPACES_MADE} rowStates={rowStates} isOwner={isOwner} onAsk={openInquiry} />
+          </SplitBand>
+        </BandRun>
+
+        {/* Start here: a button, not a link, since it opens the inquiry form
+            rather than navigating. Its accessible name is fixed at "Start a
+            conversation", matched exactly by tests/inquiry-delivery.spec.ts. */}
+        <ActionBand
+          src="/read/porcelain-and-tea/setting-cups.jpg"
+          kicker="Start here"
+          title="Start a"
+          italic="conversation"
+          line="Where you are, what the space is for, and what you have already. The rest is for the meeting."
+          ariaLabel="Start a conversation"
+          onClick={() => openInquiry('Space design or tea integration')}
+          corner={<TwoCupsDrawing />}
+        />
+
+        <Band>
+          <div className="tj-advise-after">
+            <AdviseBusinessCover />
+            <p className="tj-advise-quote">
+              “{testimonial.quote}”
+              <span className="tj-advise-quote-by">{testimonial.name} · {testimonial.title}</span>
             </p>
           </div>
-        </header>
+        </Band>
 
-        {/* ROOM: the steps and rows + cover rail */}
-        <div
-          className="tj-advise-room"
-          data-reveal
-          style={{
-            maxWidth: 1240,
-            margin: '0 auto',
-            padding: 'clamp(20px,3vw,40px) clamp(24px,5vw,56px) clamp(40px,6vw,80px)',
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0,1.55fr) minmax(0,1fr)',
-            gap: 'clamp(36px,5vw,76px)',
-            alignItems: 'start',
-          }}
-        >
-          <section>
-            <div className="tj-advise-svc">
-              <div style={{ fontFamily: F.ui, fontSize: 9, fontWeight: 500, letterSpacing: '0.22em', textTransform: 'uppercase', color: C.dim, marginBottom: 10 }}>
-                Five steps
-              </div>
-              <h2 style={{ fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(28px,3.2vw,38px)', lineHeight: 1.04, color: 'var(--tj-read-ink)', margin: 0 }}>
-                How a space comes together
-              </h2>
-              <AdviseSteps />
-            </div>
-
-            <AdviseRowGroup rubric="Made this way" title="Spaces made this way" rows={SPACES_MADE} rowStates={rowStates} isOwner={isOwner} onAsk={openInquiry} />
-            <AdviseRowGroup rubric="Also inside" title="Your tea space" rows={INSIDE_YOUR_TEA_SPACE} rowStates={rowStates} isOwner={isOwner} onAsk={openInquiry} />
-          </section>
-
-          {/* RIGHT: COVER RAIL (sticky) */}
-          <aside className="tj-advise-rail" style={{ position: 'sticky', top: 88 }}>
-            <div style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 18 }}>
-              Start here
-            </div>
-
-            <AdviseLeadCover onOpen={() => openInquiry('Space design or tea integration')} />
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 14 }}>
-              <AdviseSecondaryCover
-                kicker="For a business"
-                title={<>Tea for your <span style={{ fontStyle: 'italic', color: C.gold }}>business</span></>}
-                slot="cover-sourcing"
-                to="/for-your-space"
-              />
-            </div>
-
-            <p style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 17, lineHeight: 1.5, color: C.dim, margin: '24px 2px 0' }}>
-              “{testimonial.quote}”
-              <span style={{ display: 'block', fontFamily: F.ui, fontStyle: 'normal', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dim, marginTop: 8 }}>
-                {testimonial.name} · {testimonial.title}
-              </span>
-            </p>
-          </aside>
-        </div>
+        <Band drawn kicker="Also inside" heading="Your tea space">
+          <AdviseRows rows={INSIDE_YOUR_TEA_SPACE} rowStates={rowStates} isOwner={isOwner} onAsk={openInquiry} />
+        </Band>
 
         {/* Footer is rendered globally by App.tsx for all browse pages, no
             page-local footer here, or it double-renders. */}
-
       </article>
-    </ImmersiveRoot>
+    </TeaSpaceRoot>
     <InquiryForm isOpen={inquiryOpen} onClose={() => setInquiryOpen(false)} preselect={inquiryPreselect} />
     <StoryEditorBar />
     </StoryEditProvider>

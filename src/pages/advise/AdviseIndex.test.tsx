@@ -141,6 +141,22 @@ describe('AdviseIndex, visitor', () => {
     expect(html).toContain(adviseTestimonials[0].quote);
   });
 
+  it('sets each step under its own numeral', () => {
+    ADVISE_STEPS.forEach((step, i) => {
+      const at = html.indexOf(step.title);
+      const numeral = html.lastIndexOf(`aria-hidden="true">${i + 1}</span>`, at);
+      expect(numeral, `expected numeral ${i + 1} before "${step.title}"`).toBeGreaterThan(-1);
+    });
+  });
+
+  it("shows only the site's own photographs of rooms and tea", () => {
+    const sources = [...html.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
+    expect(sources.length).toBeGreaterThan(4);
+    for (const src of sources) {
+      expect(src, `unexpected photograph ${src}`).toMatch(/^\/(photos\/tea-houses|start|read\/porcelain-and-tea)\//);
+    }
+  });
+
   it('never shows a price', () => {
     expect(html.includes('$')).toBe(false);
   });

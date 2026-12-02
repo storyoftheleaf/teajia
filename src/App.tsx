@@ -935,6 +935,12 @@ const AppContent = () => {
   // edge to edge: the masthead, the photo grid and the tea rows reach the
   // screen's sides, and every block of words carries its own gutter inside.
   const isPeopleRoute = /^\/people(\/|$)/.test(location.pathname);
+  // The three ways in beside Open a tea space are built from the same tea
+  // space bands (src/components/teaSpace/): a full-bleed cover and edge to
+  // edge bands, so the shell adds no gutter. The shop's setup steps
+  // (/store-launch-playbook?v=steps) keep the shell's padding.
+  const isTeaSpaceBandRoute = location.pathname === '/for-your-space' || location.pathname === '/tea-houses/visit' ||
+    (location.pathname === '/store-launch-playbook' && new URLSearchParams(location.search).get('v') !== 'steps');
 
   // The sidebar sets --teajia-sidebar-w while it is mounted, and it now mounts
   // on public routes too. This only has to zero the variable where the sidebar
@@ -997,7 +1003,7 @@ const AppContent = () => {
         </Suspense>
       ) : (
       <>
-      <main id="main-content" className={`${isFocusedShareRoute || isImmersiveRead ? 'px-0 pb-0' : `${isCollectionLink ? 'px-0' : isProductPage || isPeopleRoute ? 'px-0 lg:px-10' : 'px-4 md:px-6 lg:px-10'} pb-nav-gap-lg lg:pb-8`} pt-0 lg:pt-0 min-h-screen w-full flex-1 transition-opacity duration-300`}>
+      <main id="main-content" className={`${isFocusedShareRoute || isImmersiveRead || isTeaSpaceBandRoute ? 'px-0 pb-0' : `${isCollectionLink ? 'px-0' : isProductPage || isPeopleRoute ? 'px-0 lg:px-10' : 'px-4 md:px-6 lg:px-10'} pb-nav-gap-lg lg:pb-8`} pt-0 lg:pt-0 min-h-screen w-full flex-1 transition-opacity duration-300`}>
           <AnimatePresence mode="wait">
           {viewState === 'BROWSE' && (
             <AnimatedRoutes location={displayLocation}>

@@ -9,6 +9,10 @@ import { SectionSkeleton } from '../components/shared/SectionSkeleton';
 import { TYPOGRAPHY_CLASSES as T } from '../designTokens';
 import { useTeaHouseWork } from '../lib/teaHousesApi';
 import { teaHousePagePath } from '../lib/teaHousesContract';
+import {
+  ActionBand, Band, BandDrawing, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
+} from '../components/teaSpace/TeaSpaceBands';
+import { TwoCupsDrawing } from '../components/teaSpace/drawings';
 
 /**
  * Visit a tea space (one of the four ways inside "Your tea space", Adrian
@@ -45,21 +49,21 @@ function ComingSession({ session }: { session: NetworkNextSession }) {
 function HouseRow({ house, hasPortfolio }: { house: Account; hasPortfolio: boolean }) {
   const place = [house.location_city, house.location_country].filter(Boolean).join(', ');
   return (
-    <li className="flex flex-col gap-1">
+    <li className="flex flex-col gap-1 border-b border-tea-border pb-4">
       <Link
         to={`/store/${encodeURIComponent(house.slug)}`}
-        className="group flex flex-col sm:flex-row gap-4 p-4 bg-tea-surface border border-tea-border rounded-xl hover:border-tea-gold focus-visible:border-tea-gold transition-colors"
+        className="group flex flex-col sm:flex-row gap-4 sm:gap-8 pt-6 pb-2"
       >
         {house.cover_image_url && (
           <img
             src={house.cover_image_url}
             alt=""
             loading="lazy"
-            className="w-full sm:w-48 aspect-[3/2] object-cover rounded-md bg-tea-elevated flex-shrink-0"
+            className="tsb-house-img w-full sm:w-56 aspect-[3/2] object-cover bg-tea-elevated flex-shrink-0"
           />
         )}
         <div className="min-w-0 flex-1">
-          <h2 className={`${T.h3} text-tea-text break-words`}>{house.name}</h2>
+          <h2 className="tsb-way-title break-words group-hover:text-tea-gold transition-colors">{house.name}</h2>
           {place && <p className={`${T.bodyLight} text-tea-text-dim mt-1`}>{place}</p>}
           {house.tagline && <p className={`${T.body} text-tea-text-sec mt-2 break-words`}>{house.tagline}</p>}
           {house.next_session && <ComingSession session={house.next_session} />}
@@ -87,21 +91,18 @@ export const WAYS_TO_SIT = [
 
 function WaysToSit() {
   return (
-    <section className="mt-14" aria-labelledby="ways-to-sit">
-      <h2 id="ways-to-sit" className={`${T.h2} text-tea-text mb-4`}>Ways to sit</h2>
-      <ul className="border-t border-tea-border">
-        {WAYS_TO_SIT.map(way => (
-          <li key={way.title} className="border-b border-tea-border py-4">
-            <p className={`${T.h3} text-tea-text`}>{way.title}</p>
-            <p className={`${T.bodyLight} text-tea-text-sec mt-1`}>{way.line}</p>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-8 flex flex-wrap items-center gap-4">
-        <Link to="/find-a-table" className="btn-primary btn-primary-lg" data-testid="visit-take-a-seat">Take a seat</Link>
-        <Link to="/events" className={`${T.link} tap-target inline-flex items-center`}>Every date at the table</Link>
-      </div>
-    </section>
+    <BandRun>
+      <SplitBand title="Ways to sit" level={2} headingId="ways-to-sit" media={<BandDrawing small><TwoCupsDrawing /></BandDrawing>}>
+        <ul className="tsb-list">
+          {WAYS_TO_SIT.map(way => (
+            <li key={way.title}>
+              <p className="tsb-way-title">{way.title}</p>
+              <p className="mt-1">{way.line}</p>
+            </li>
+          ))}
+        </ul>
+      </SplitBand>
+    </BandRun>
   );
 }
 
@@ -115,7 +116,7 @@ export default function TeaHousesVisitPage() {
   const withPortfolio = new Set((work.data?.houses ?? []).map(house => house.slug));
 
   return (
-    <div className="w-full max-w-3xl mx-auto pt-12 pb-16" data-testid="tea-houses-visit">
+    <TeaSpaceRoot testId="tea-houses-visit">
       <Helmet>
         <title>Visit a tea space · Teajia</title>
         <meta
@@ -124,33 +125,47 @@ export default function TeaHousesVisitPage() {
         />
       </Helmet>
 
-      <header className="text-center mb-8">
-        <p className={`${T.label} text-tea-text-dim mb-3`}>Your tea space</p>
-        <h1 className={`${T.h1} mb-4`}>Visit a tea space</h1>
-        <p className={T.subtitle}>
-          Places to sit for tea, each kept by its own host.
-        </p>
-      </header>
+      <CoverBand
+        src="/start/open-a-space-row-1.webp"
+        position="50% 55%"
+        kicker="Your tea space"
+        title="Visit a"
+        italic="tea space"
+        lede="Places to sit for tea, each kept by its own host."
+      />
 
-      {isLoading && <SectionSkeleton variant="grid" />}
+      <Band>
+        {isLoading && <SectionSkeleton variant="grid" />}
 
-      {isError && (
-        <LoadFailed className="justify-center py-12" sentence="The tea spaces could not be loaded just now." onRetry={() => void refetch()} />
-      )}
+        {isError && (
+          <LoadFailed className="justify-center py-12" sentence="The tea spaces could not be loaded just now." onRetry={() => void refetch()} />
+        )}
 
-      {!isLoading && !isError && houses.length === 0 && (
-        <div className="text-center py-12" data-testid="visit-empty">
-          <p className={`${T.body} text-tea-text-sec`}>No tea spaces are listed yet. The ways to sit below are open now.</p>
-        </div>
-      )}
+        {!isLoading && !isError && houses.length === 0 && (
+          <div className="py-6" data-testid="visit-empty">
+            <p className="tsb-line">No tea spaces are listed yet. The ways to sit below are open now.</p>
+          </div>
+        )}
 
-      {houses.length > 0 && (
-        <ul className="flex flex-col gap-4" aria-label="Tea spaces">
-          {houses.map(house => <HouseRow key={house.id} house={house} hasPortfolio={withPortfolio.has(house.slug)} />)}
-        </ul>
-      )}
+        {houses.length > 0 && (
+          <ul className="tsb-houses" aria-label="Tea spaces">
+            {houses.map(house => <HouseRow key={house.id} house={house} hasPortfolio={withPortfolio.has(house.slug)} />)}
+          </ul>
+        )}
+      </Band>
 
       <WaysToSit />
-    </div>
+
+      <ActionBand
+        src="/read/porcelain-and-tea/cup-on-wood.jpg"
+        position="50% 50%"
+        title="Take a"
+        italic="seat"
+        to="/find-a-table"
+        testId="visit-take-a-seat"
+      >
+        <Link to="/events" className={`${T.link} tap-target inline-flex items-center`}>Every date at the table</Link>
+      </ActionBand>
+    </TeaSpaceRoot>
   );
 }

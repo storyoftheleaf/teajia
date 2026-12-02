@@ -35,3 +35,14 @@ test('the lead cover opens the inquiry form', async ({ page }) => {
   await expect(page.getByLabel('Your name')).toBeVisible();
   await expect(page.getByText('What is the space for?')).toBeVisible();
 });
+
+test('on a desk each step band halves, the picture and the words swapping sides', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openAdvise(page);
+  const sides = await page.locator('.tsb-run > .tsb-split').evaluateAll(bands => bands.slice(0, 5).map(band => {
+    const words = band.querySelector('.tsb-words')!.getBoundingClientRect();
+    const media = band.querySelector('.tsb-media')!.getBoundingClientRect();
+    return media.left < words.left ? 'picture-left' : 'picture-right';
+  }));
+  expect(sides).toEqual(['picture-left', 'picture-right', 'picture-left', 'picture-right', 'picture-left']);
+});
