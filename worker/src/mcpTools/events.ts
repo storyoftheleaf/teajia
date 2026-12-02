@@ -89,6 +89,7 @@
 import { customerTagList } from '../customerContactHandles';
 import { guestLinkSessions } from '../guestLinkHolders';
 import { accountHostingStopped, HOSTING_STOPPED_SAYS } from '../hostApproval';
+import { guardGuideWrite, WAY_MAX_STEPS, WAY_STEP_MAX } from '../hostTableWay';
 import { SEAT_OF_A_GUEST_STILL_COMING, seatsTakenSql } from '../hostTableGuests';
 import {
   EVENT_TRANSITIONS,
@@ -524,8 +525,8 @@ function wayInSteps(value: unknown): string[] | undefined {
   if (value === undefined || value === null) return undefined;
   if (!Array.isArray(value)) throw new Error('way_in_steps must be a list of steps, each a sentence');
   const steps = value.map(step => (typeof step === 'string' ? step.trim() : ''));
-  if (steps.length === 0 || steps.length > 12) throw new Error('way_in_steps takes 1 to 12 steps');
-  if (steps.some(step => !step || step.length > 400)) throw new Error('Each way-in step is a sentence of up to 400 characters');
+  if (steps.length === 0 || steps.length > WAY_MAX_STEPS) throw new Error(`way_in_steps takes 1 to ${WAY_MAX_STEPS} steps`);
+  if (steps.some(step => !step || step.length > WAY_STEP_MAX)) throw new Error(`Each way-in step is a sentence of up to ${WAY_STEP_MAX} characters`);
   return steps;
 }
 
@@ -633,7 +634,9 @@ const updateEvent: ToolHandler = async (env, auth, args) => {
     if (typeof fields.venue_guide === 'string') {
       const way = await env.DB.prepare('SELECT venue_guide FROM events WHERE id = ? AND account_id = ?')
         .bind(current.id, auth.accountId).first<{ venue_guide: string | null }>();
-      fields.venue_guide = mergedWay(way?.venue_guide, fields.venue_guide);
+      const guarded = guardGuideWrite(mergedWay(way?.venue_guide, fields.venue_guide), auth.accountId, way?.venue_guide);
+      if ('refused' in guarded) throw new Error(guarded.refused.error);
+      fields.venue_guide = guarded.venue_guide;
     }
 
     // A hosted table keeps its door and requires_approval together; the door
@@ -737,7 +740,7 @@ const setEventLifecycle: ToolHandler = async (env, auth, args) => {
       from, to,
       ...seatsFor(current),
       effect: to === 'published'
-        ? `"${current.title}" goes live at /events/${current.slug} and starts accepting RSVPs.`
+        ? `"${current.title}" goes live at /event/${current.slug} and starts accepting RSVPs.`
         : to === 'registration_closed'
           ? 'No new seats can be held. Everyone already confirmed keeps their seat.'
           : to === 'cancelled'
