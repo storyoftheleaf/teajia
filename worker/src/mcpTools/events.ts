@@ -517,11 +517,6 @@ function readEventFields(args: any): Record<string, unknown> {
 }
 
 /**
- * The way in, said as steps ("Park in the guest parking", "Take the first
- * left"). Shown only to a confirmed guest, like the address. Undefined when
- * the call does not mention it.
- */
-/**
  * A list as sent. A client still holding an older copy of this tool's schema
  * sends a list it does not know about as its JSON text, so that is read too.
  */
@@ -530,6 +525,11 @@ function listArg(value: unknown): unknown {
   try { return JSON.parse(value); } catch { return value; }
 }
 
+/**
+ * The way in, said as steps ("Park in the guest parking", "Take the first
+ * left"). Shown only to a confirmed guest, like the address. Undefined when
+ * the call does not mention it.
+ */
 function wayInSteps(raw: unknown): string[] | undefined {
   const value = listArg(raw);
   if (value === undefined || value === null) return undefined;
@@ -627,7 +627,11 @@ const createEvent: ToolHandler = async (env, auth, args) => {
 const updateEvent: ToolHandler = async (env, auth, args) => {
   // Teas are the lineup's own change: the same handler as add_event_teas, here
   // too so a client with an older tool list can still set a session's teas.
-  if (args?.teas !== undefined) return addEventTeas(env, auth, args);
+  if (args?.teas !== undefined) {
+    const alongside = Object.keys(args).filter(k => !['teas', 'event_id', 'slug', 'confirm'].includes(k) && args[k] !== undefined);
+    if (alongside.length) throw new Error(`teas is sent alone: it was sent with ${alongside.join(', ')}, which would be dropped. Change those in a separate update_event call.`);
+    return addEventTeas(env, auth, args);
+  }
   const confirm = enteredText(args?.confirm);
   const key = requiredText('event', args?.event_id ?? args?.slug);
   const current = await loadEvent(env, auth.accountId, key);

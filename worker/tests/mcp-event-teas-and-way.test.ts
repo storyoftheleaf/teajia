@@ -97,4 +97,9 @@ describe('a client holding an older tool list', () => {
     const done = await confirmed('update_event', db, { slug: 'bonsai', teas: JSON.stringify([{ product_id: 'p1' }, { name: '2007 Ginseng Pu\'er Cake' }]) });
     expect(done).toMatchObject({ committed: true, added: ['Phoenix Mountain', "2007 Ginseng Pu'er Cake"] });
   });
+
+  it('refuses teas sent with other fields rather than dropping them', async () => {
+    const db = makeDb();
+    await expect(call('update_event', db, { slug: 'bonsai', title: 'New', teas: [{ name: 'X' }] })).rejects.toThrow(/alone/);
+  });
 });
