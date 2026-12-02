@@ -9,6 +9,7 @@ import { PayInvoiceAfter, PayInvoiceSend, invoiceJoinPath, invoiceKeepTeas, useI
 import { PayInvoiceDiscount } from '../components/profile/PayInvoiceDiscount';
 import { Button } from '../components/shared/Button';
 import { MarkPaidButton } from '../components/shared/MarkPaidButton';
+import { sentInvoicePath } from '../lib/sentPaths';
 import { useReturnPlace } from '../hooks/useReturnPlace';
 import type { InventoryItem } from '../types';
 import { CurrencySelect } from '../components/shop/CurrencySelect';
@@ -286,8 +287,14 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             {access.invoice?.yours_to_send && shareToken && (access.invoice.settled ? (
               <span className="label-caps text-tea-text-sec" data-testid="pay-sheet-paid">Paid</span>
             ) : (
-              <MarkPaidButton payLink={{ slug, token: shareToken }}
-                onPaid={() => queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] })} />
+              <span className="flex flex-wrap items-center gap-2">
+                {access.invoice.id && access.invoice.deletable && (
+                  /* The delete itself is Everything sent's, with its one question. */
+                  <Link to={sentInvoicePath(access.invoice.id, 'delete')} className="tap-target inline-flex items-center label-caps text-tea-text-sec hover:text-tea-text" data-testid="pay-sheet-delete">Delete</Link>
+                )}
+                <MarkPaidButton payLink={{ slug, token: shareToken }}
+                  onPaid={() => queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] })} />
+              </span>
             ))}
           </div>
           <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text">{heading}</h1>
