@@ -9,18 +9,18 @@ const PAIR_FILTER_OPTIONS: Partial<Record<keyof LibraryFilters, Array<[string, s
   verdict: [['love', 'Love'], ['like', 'Like'], ['neutral', 'Neutral'], ['pass', 'Dislike']],
 };
 
-type FilterGroup = 'Encounter' | 'Tea' | 'State' | 'Samples & Inventory' | 'Completeness';
-const FILTER_GROUPS: FilterGroup[] = ['Encounter', 'Tea', 'State', 'Samples & Inventory', 'Completeness'];
+type FilterGroup = 'Where and when' | 'Tea' | 'State' | 'Samples & Inventory' | 'Completeness';
+const FILTER_GROUPS: FilterGroup[] = ['Where and when', 'Tea', 'State', 'Samples & Inventory', 'Completeness'];
 
 export const LIBRARY_FILTER_FIELDS: Array<{ key: keyof LibraryFilters; label: string; group: FilterGroup; options?: Array<[string, string]> }> = [
-  { key: 'journey', label: 'Journey', group: 'Encounter' }, { key: 'vendor', label: 'Vendor', group: 'Encounter' }, { key: 'place', label: 'Place', group: 'Encounter' },
-  { key: 'date', label: 'Date', group: 'Encounter', options: [['today', 'Today'], ['7_days', 'Past 7 days'], ['30_days', 'Past 30 days'], ['this_year', 'This year']] },
+  { key: 'journey', label: 'Trip', group: 'Where and when' }, { key: 'vendor', label: 'Vendor', group: 'Where and when' }, { key: 'place', label: 'Place', group: 'Where and when' },
+  { key: 'date', label: 'Date', group: 'Where and when', options: [['today', 'Today'], ['7_days', 'Past 7 days'], ['30_days', 'Past 30 days'], ['this_year', 'This year']] },
   { key: 'category', label: 'Category', group: 'Tea', options: [['tea', 'Tea'], ['teaware', 'Teaware']] },
   { key: 'type', label: 'Type', group: 'Tea' }, { key: 'origin', label: 'Origin', group: 'Tea' }, { key: 'year', label: 'Year', group: 'Tea' },
   { key: 'price', label: 'Price', group: 'Tea', options: [['known', 'Price known'], ['missing', 'Price missing']] },
   { key: 'decision', label: 'Decision', group: 'State', options: [['none', 'No decision'], ['considering', 'Considering'], ['selected', 'Selected'], ['passed_on', 'Passed on']] },
   { key: 'verdict', label: 'Verdict', group: 'State', options: [['love', 'Love'], ['like', 'Like'], ['neutral', 'Neutral'], ['pass', 'Pass']] },
-  { key: 'possession', label: 'Possession', group: 'Samples & Inventory', options: [['none', 'None'], ['sample', 'Sample'], ['working', 'Working'], ['personal', 'Personal']] },
+  { key: 'possession', label: 'Kept as', group: 'Samples & Inventory', options: [['none', 'None'], ['sample', 'Sample'], ['working', 'Working'], ['personal', 'Personal']] },
   { key: 'sampleState', label: 'Sample state', group: 'Samples & Inventory', options: [['requested', 'Requested'], ['received', 'Received'], ['tasted', 'Tasted']] },
   { key: 'photos', label: 'Photos', group: 'Completeness', options: [['with', 'Has photos'], ['without', 'No photos']] },
   { key: 'missing', label: 'Missing information', group: 'Completeness', options: [['name', 'Name'], ['price', 'Price'], ['type', 'Type'], ['origin', 'Origin'], ['notes', 'Notes']] },

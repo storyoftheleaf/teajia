@@ -1,4 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
+import { weightWord } from '../curate/curateRedesign';
 
 /**
  * GramSlider: a CONTINUOUS grams slider styled as a precision gauge. The value
@@ -205,7 +206,7 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
                 onPointerDown={event => event.stopPropagation()}
                 onClick={() => onChange(p)}
               >
-                {p}
+                {weightWord(p)}
               </button>
               ) : (
               <span
