@@ -15,7 +15,7 @@ One page grows with what the person does (`src/components/AccountPanel/ledger/Le
 | The site | platform owner | site problems to fix, doors to Today, Tea atlas, Library, Fixes |
 | Your shop | a seller | Invoices (`InvoicesSection`), Waiting on you (Today's `TodayList`, reported payments left to Invoices), Manage rooms |
 | Hosting | someone hosting or setting up | Setting up, Your tables (seats taken, people asking, Answer), Pay requests, Tea credit |
-| Your table | everyone | Your next seat, Your orders, Your sits (`GET /api/me/seats`), Teas you kept, Your journal, Host a table for someone who may host and has nothing waiting, Find your tea until the quiz is taken; foot: Tea Chest, Favourites, Journey, Your page, Switch table, Settings, Sign out |
+| Your table | everyone | Your next seat, Your orders, Your sits (`GET /api/me/seats`), Teas you kept, Your journal, Host a table for someone who may host and has nothing waiting, Find your tea until the quiz is taken; foot: Tea Chest, Favourites, Orders, Journey, Your page, All your tables, Settings, Sign out |
 
 "remember" is Favourites and "sessions" is Journey and Your sits; neither is a door of its own any more.
 

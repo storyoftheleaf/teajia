@@ -34,7 +34,7 @@ export function LedgerGroup({ name, children }: { name: string; children: React.
 
 /** The small square at a row's left: a photograph, else a day or initials. */
 export function LedgerTile({ photo, mark, small = false }: { photo?: string | null; mark?: [string, string?]; small?: boolean }) {
-  const box = small ? 'h-9 w-9' : 'h-12 w-12 lg:h-[3.25rem] lg:w-[3.25rem]';
+  const box = small ? 'h-9 w-9' : 'h-12 w-12';
   if (photo) return <img src={mediaUrl(photo)} alt="" loading="lazy" className={`${box} shrink-0 rounded-md object-cover`} />;
   const [top, bottom] = mark ?? ['·'];
   return (

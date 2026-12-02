@@ -142,7 +142,7 @@ test.describe('Your Table as a page, open', () => {
       await table.getByRole('button', { name: 'Back' }).click();
       await expect(page).toHaveURL(/\/account$/);
 
-      await table.getByRole('button', { name: 'Switch table', exact: true }).click();
+      await table.getByRole('button', { name: 'All your tables', exact: true }).click();
       await expect(page).toHaveURL(/\/account\/tea-houses$/);
       await expect(table.getByRole('heading', { level: 1, name: 'Switch table' })).toBeVisible();
       await expect(table.getByRole('button', { name: /^Second Table/ })).toBeVisible();

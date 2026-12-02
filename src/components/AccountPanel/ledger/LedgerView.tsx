@@ -155,7 +155,8 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   // in Money, so the list below it carries everything else that waits.
   const [openRow, setOpenRow] = useStepParam('row');
   const shopWaiting = (attentionItems ?? []).filter(item => item.kind !== 'claim');
-  const isSeller = Boolean(invoicesTable) || attentionItems !== null;
+  // Anyone with a Manage room keeps its door here, whatever has loaded.
+  const isSeller = hasManageRoom || Boolean(invoicesTable) || attentionItems !== null;
   const setupNext = readiness && !readiness.isComplete ? readiness.nextStep : null;
   const pendingPay = payAccess?.pending ?? [];
   // Someone who may host but has nothing waiting keeps "Host a table" among their own things,
@@ -202,9 +203,9 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
           </React.Suspense>
         </LedgerBlock>
       )}
-      {hasManageRoom && manageRooms.length > 0 && (
+      {hasManageRoom && (
         <LedgerBlock id="manage" label="Manage">
-          <LedgerDoors doors={manageRooms.map(room => ({ label: room.label, to: room.path }))} />
+          <LedgerDoors doors={manageRooms.length > 0 ? manageRooms.map(room => ({ label: room.label, to: room.path })) : [{ label: 'Open Manage', to: manageEntryPath }]} />
         </LedgerBlock>
       )}
     </LedgerGroup>
@@ -380,9 +381,10 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       <LedgerDoors doors={[
         { label: 'Tea Chest', to: '/account/cellar' },
         { label: 'Favourites', to: favouritesPath() },
+        { label: 'Orders', to: '/account/orders' },
         { label: 'Journey', to: '/account/journey' },
         { label: 'Your page', to: '/account/profile' },
-        ...(membershipsCount > 1 ? [{ label: 'Switch table', onClick: onOpenLocationSwitcher }] : []),
+        ...(membershipsCount > 1 ? [{ label: 'All your tables', onClick: onOpenLocationSwitcher }] : []),
         { label: 'Settings', to: '/account/settings' },
         { label: 'Sign out', onClick: onSignOut },
       ]} />

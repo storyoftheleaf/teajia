@@ -274,7 +274,7 @@ test.describe('Account Panel — mobile audit', () => {
     await goto(page, '/');
     await openPanel(page);
 
-    await page.getByRole('button', { name: /^manage/i }).click();
+    await page.locator('[data-block="manage"]').getByRole('link').first().click();
     await expect(page).toHaveURL(/\/admin\//);
     await expect(page.locator('.fixed.top-0.right-0')).toHaveCount(0);
   });
@@ -284,8 +284,8 @@ test.describe('Account Panel — mobile audit', () => {
     await goto(page, '/');
     await openPanel(page);
 
-    await expect(page.getByRole('button', { name: /^manage/i })).toHaveCount(0);
-    await page.getByRole('button', { name: /^orders/i }).click();
+    await expect(page.locator('[data-block="manage"]')).toHaveCount(0);
+    await page.locator('[data-block="foot"]').getByRole('link', { name: 'Orders', exact: true }).click();
     await expect(page).toHaveURL(/\/account\/orders/);
   });
 
@@ -323,7 +323,7 @@ test.describe('Account Panel — mobile audit', () => {
     await goto(page, '/');
     await openPanel(page);
 
-    const orders = page.getByRole('button', { name: /^manage/i });
+    const orders = page.locator('[data-block="manage"]');
     await expect(orders).toBeVisible();
     await page.getByRole('button', { name: /switch table/i }).click();
     await page.getByRole('option', { name: /Member Table/i }).click();
