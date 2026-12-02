@@ -89,7 +89,7 @@ test.describe('the tea house portfolio, open', () => {
     await prepare(page);
     await page.goto('/tea-houses/work/somewhere-else');
     await expect(page.getByText('This house has no page here.')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Find a tea house to visit' })).toHaveAttribute('href', '/tea-houses/visit');
+    await expect(page.getByRole('link', { name: 'Visit a tea space' })).toHaveAttribute('href', '/tea-houses/visit');
   });
 
   test('Work lists the houses in his order, each opening its page, with nothing counted', async ({ page }) => {
@@ -148,7 +148,7 @@ test.describe('the tea spaces page', () => {
     await expect(placeholder.getByRole('heading')).toContainText('(placeholder)');
     await expect(placeholder.getByRole('listitem')).toHaveCount(2);
     await expect(page.getByTestId('tea-spaces-own')).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'Find a tea house to visit' })).toHaveAttribute('href', '/tea-houses/visit');
+    await expect(page.getByRole('link', { name: 'Visit a tea space' })).toHaveAttribute('href', '/tea-houses/visit');
     await noHorizontalOverflow(page);
   });
 

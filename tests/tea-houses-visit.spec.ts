@@ -48,8 +48,8 @@ test('three houses: name, place, photograph when there is one, the coming sessio
   await directory(page, THREE);
   await page.goto('/tea-houses/visit');
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Find a tea house' })).toBeVisible();
-  const list = page.getByRole('list', { name: 'Tea houses' });
+  await expect(page.getByRole('heading', { level: 1, name: 'Visit a tea space' })).toBeVisible();
+  const list = page.getByRole('list', { name: 'Tea spaces' });
   const rows = list.getByRole('listitem');
   await expect(rows).toHaveCount(3);
 
@@ -78,13 +78,14 @@ test('three houses: name, place, photograph when there is one, the coming sessio
   await expect(page).toHaveURL(/\/store\/bamboo-house$/);
 });
 
-test('no houses: one plain sentence and a link to the sessions', async ({ page }) => {
+test('no spaces: one plain sentence, then the ways to sit', async ({ page }) => {
   await directory(page, []);
   await page.goto('/tea-houses/visit');
 
   const empty = page.getByTestId('visit-empty');
-  await expect(empty).toContainText('No tea houses are open to visitors yet.');
-  await expect(empty.getByRole('link', { name: 'See the sessions' })).toHaveAttribute('href', '/events');
-  await expect(page.getByRole('list', { name: 'Tea houses' })).toHaveCount(0);
+  await expect(empty).toContainText('No tea spaces are listed yet.');
+  await expect(page.getByRole('heading', { name: 'Ways to sit' })).toBeVisible();
+  await expect(page.getByTestId('visit-take-a-seat')).toHaveAttribute('href', '/find-a-table');
+  await expect(page.getByRole('list', { name: 'Tea spaces' })).toHaveCount(0);
   await noHorizontalOverflow(page);
 });

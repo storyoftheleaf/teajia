@@ -38,7 +38,7 @@ export default function TeaHousesOverviewPage() {
     {
       label: 'Visit',
       doors: [
-        { to: '/tea-houses/visit', label: 'Find a tea house to visit' },
+        { to: '/tea-houses/visit', label: 'Visit a tea space' },
         { to: '/spaces', label: 'Places to sit with tea' },
         { to: '/find-a-table', label: 'Find a table near you' },
       ],
@@ -51,8 +51,8 @@ export default function TeaHousesOverviewPage() {
       label: 'Work with Adrian',
       doors: [
         // The design offer, reachable from Create (home board, create-1).
-        { to: '/advise', label: 'Design a tea space with Adrian' },
-        { to: '/for-your-space', label: 'Bring tea to your space' },
+        { to: '/advise', label: 'Open a tea space' },
+        { to: '/for-your-space', label: 'Tea for your business' },
         { to: '/store-launch-playbook', label: 'Open a tea shop' },
         ...(hasWork ? [
           { to: '/tea-houses/build', label: 'Build one with me' },
