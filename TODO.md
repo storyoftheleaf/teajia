@@ -34,7 +34,7 @@ Capture a new observation here with the affected tea, person or step and the evi
 - [ ] On stock lists (Stock, Curate and the stock count page), tapping a tea's T code (VxTy) opens all of that tea's details, and the rest of the row stays plain selectable text (Adrian, 2026-11-28, later). _(band: agent-runnable)_ _(effort: moderate)_
 
 - [ ] `curate_promote_tea` confirm answered "Database unavailable" every time on the live shop while making TJB-00008 (2026-11-29) and passes against the migrations in tests, so the failure is D1-specific; reproduce it on the live connector with one throwaway Curate tea before trusting `make_invoice` on a Curate tea with nothing on its way (it uses the arrival path whenever an arrival is pending). _(band: agent-runnable)_ _(effort: moderate)_
-- [ ] `fulfill_invoice`, `void_invoice` and `record_sale` count teaware in `stock_grams` while arrivals keep it in `quantity_units`, so a fulfilled or voided teaware line moves the wrong column; route them through `applyStockMovement` as `make_invoice` does. _(band: agent-runnable)_ _(effort: moderate)_
+- [ ] Filling a teaware invoice (the Orders screen's fill, `fulfill_invoice`, `record_sale`) still checks and moves `stock_grams`, so a teapot with pieces on the shelf is refused as out of stock; route them through `applyStockMovement` as `make_invoice` does. Voiding already returns pieces (`worker/src/voidStockReturn.ts`). _(band: agent-runnable)_ _(effort: moderate)_
 
 ### Feature guide (owner walk-throughs)
 

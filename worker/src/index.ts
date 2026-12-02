@@ -1,4 +1,5 @@
 import { casualSitPublicationRoutes } from './casualSitPublications';
+import { voidStockReturnStatements } from './voidStockReturn';
 import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, sendsInvoice } from './payInvoiceKeep';
 import { collectionSendRecord, invoiceSendRecord, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
 import { discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
@@ -7464,21 +7465,16 @@ const handleVoidInvoice: Handler = async (request, env) => {
     for (const item of items.results as any[]) {
       if (!item.product_id) continue; // custom line items have no stock to restore
       const product = await env.DB.prepare(
-        'SELECT id, stock_grams, given_name, product_name, status, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
-      ).bind(item.product_id, accountId).first();
-      const currentStock = product ? Number(product.stock_grams) || 0 : 0;
+        'SELECT id, type, stock_grams, quantity_units, given_name, product_name, status, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
+      ).bind(item.product_id, accountId).first() as any;
       const qty = Number(item.quantity) || 0;
-      const newBalance = currentStock + qty;
-
-      stmts.push(
-        env.DB.prepare('UPDATE products SET stock_grams = stock_grams + ? WHERE id = ? AND account_id = ?')
-          .bind(qty, item.product_id, accountId)
-      );
-      stmts.push(buildListingStockDelta(env, item.product_id as string, qty));
-      stmts.push(buildStockLedgerEntry(
-        env, item.product_id as string, qty, newBalance, 'VOID',
-        userEmail, invoice_id, invoice.invoice_number as string, null, accountId
-      ));
+      // Grams for tea, whole pieces for teaware (worker/src/voidStockReturn.ts).
+      const restored = voidStockReturnStatements<D1PreparedStatement>(env.DB, {
+        accountId, product: product ?? { id: item.product_id }, quantity: qty,
+        invoiceId: invoice_id, invoiceNumber: invoice.invoice_number as string, userEmail, note: null,
+      });
+      const newBalance = restored.balanceAfter;
+      stmts.push(...restored.statements);
 
       if (product && product.status === 'Sold Out' && newBalance > 0) {
         stmts.push(
