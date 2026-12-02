@@ -4,6 +4,7 @@ import React, { useState, useMemo, useEffect, useRef, useCallback, Suspense } fr
 import { lazyPreload, lazyWithRetry, preloadWhenIdle } from './lib/lazyWithRetry'; import { installIntentPreload, registerRoutePreloads } from './lib/routePreload';
 import { teaTableOpen } from './lib/teaTable'; import { favouritesOpen } from './lib/favouritesOpen';
 import { Routes, Route, Navigate, useLocation, useNavigate, useParams, type Location } from 'react-router-dom';
+import { useRouteScroll } from './hooks/useRouteScroll';
 import { FollowRenamedPerson } from './pages/renamedPeople';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { TEA_REFERENCE_ROUTE_PATHS } from './wisdom/reference/previewMode';
@@ -437,21 +438,8 @@ const AppContent = () => {
   // Reset scroll on any pathname change. The activeSection effect above only
   // fires for Section-tracked routes; pages like /signin, /signup, /account/*
   // are not in that enum, so without this they inherit the previous scrollY.
-  //
-  // Product-modal navigations are exempt: opening/swiping (new location has a
-  // background) and closing (previous one had a background) keep the shop
-  // mounted underneath, so its scroll position must survive untouched.
-  const lastPathname = useRef(location.pathname);
-  const lastHadBackground = useRef(!!backgroundLocation);
-  useEffect(() => {
-    if (lastPathname.current !== location.pathname) {
-      lastPathname.current = location.pathname;
-      if (!backgroundLocation && !lastHadBackground.current) {
-        window.scrollTo(0, 0);
-      }
-    }
-    lastHadBackground.current = !!backgroundLocation;
-  }, [location.pathname, backgroundLocation]);
+  // Back and Forward restore the entry's place instead (src/hooks/useRouteScroll.ts).
+  useRouteScroll(location, !!backgroundLocation);
 
   // Update document title on section change
   useEffect(() => {

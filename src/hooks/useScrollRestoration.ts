@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { restoreWindowScroll } from '../lib/restoreWindowScroll';
 
 /**
  * Saves and restores scroll position via sessionStorage.
@@ -21,11 +22,10 @@ export function useScrollRestoration(key?: string, options?: { useWindow?: boole
     const savedPos = saved ? parseInt(saved, 10) : 0;
 
     if (useWindow) {
-      if (savedPos > 0) {
-        // rAF ensures the route content has painted before we scroll
-        requestAnimationFrame(() => window.scrollTo(0, savedPos));
-      }
+      // Keeps trying until the route content is tall enough to hold it.
+      const stop = savedPos > 0 ? restoreWindowScroll(savedPos) : undefined;
       return () => {
+        stop?.();
         sessionStorage.setItem(storageKey, String(window.scrollY));
       };
     }
