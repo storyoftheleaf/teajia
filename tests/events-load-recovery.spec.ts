@@ -67,7 +67,7 @@ test('the calendar shows loading, failure and recovered sessions as distinct sta
   await session.click();
   await expect(page).toHaveURL(`/event/${event.slug}`);
   await expect(page.getByRole('button', { name: 'Join the waitlist' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Find my RSVP' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Find my seat' })).toBeVisible();
 });
 
 test('a genuinely empty calendar keeps both tab empty states', async ({ page }) => {
@@ -89,7 +89,7 @@ test('a full session invite supports private guest RSVP recovery and the confirm
     return route.fulfill({ json: { ok: true, message: 'Generic server response' } });
   });
   await page.goto(eventPath);
-  await page.getByRole('button', { name: 'Find my RSVP' }).click();
+  await page.getByRole('button', { name: 'Find my seat' }).click();
   const recovery = page.getByRole('dialog', { name: 'Find my RSVP' });
   const find = recovery.getByRole('button', { name: 'Find my RSVP' });
   await recovery.getByLabel('Phone number').fill('+621234567890');
@@ -133,7 +133,7 @@ test('a verified account lookup opens the seat only when it returns a token', as
   const initialLookup = page.waitForResponse(`**/api/events/${event.slug}/find-rsvp`);
   await page.goto(eventPath);
   await initialLookup;
-  await page.getByRole('button', { name: 'Find my RSVP' }).click();
+  await page.getByRole('button', { name: 'Find my seat' }).click();
   const recovery = page.getByRole('dialog', { name: 'Find my RSVP' });
   await expect(recovery.getByText('Looking up RSVP for')).toBeVisible();
   const find = recovery.getByRole('button', { name: 'Find my RSVP' });

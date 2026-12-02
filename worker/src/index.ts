@@ -16,6 +16,7 @@ import { servePrivateSubjectPhotos } from './privateSubjectPhotos';
 import { createMemberPrivateSitsHandler } from './memberPrivateSits';
 import { afterSitRoutes, issueAfterSitLink } from './afterSitAccess';
 import { teaRequestRoutes } from './teaRequests';
+import { seatKeepRoutes } from './seatKeep';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
@@ -13363,6 +13364,8 @@ const handleRSVP: Handler = async (request, env, params) => {
     photo_consent, notes, tea_preference, bringing_tea,
     show_in_guest_list,
   } = body;
+  // "Let this host tell me about future sits": kept only when the guest answered.
+  const futureSits = body.future_sits === true ? 1 : body.future_sits === false ? 0 : null;
 
   // Launch 2, slice H5: a by-link door seats a guest by name alone. The
   // decisions live in worker/src/seatRequest.ts; an older session (door NULL)
@@ -13529,7 +13532,7 @@ const handleRSVP: Handler = async (request, env, params) => {
         columns: [
           'customer_id', 'full_name', 'phone_number', 'email', 'plus_one', 'plus_one_name',
           'access_tier', 'magic_token', 'photo_consent', 'notes', 'tea_preference', 'bringing_tea',
-          'guest_requests', 'contact_method', 'source', 'show_in_guest_list', 'user_id',
+          'guest_requests', 'contact_method', 'source', 'show_in_guest_list', 'user_id', 'future_sits_ok',
         ],
         values: [
           customerNeedsCreation ? null : customerId,
@@ -13550,6 +13553,7 @@ const handleRSVP: Handler = async (request, env, params) => {
           'direct',
           show_in_guest_list ? 1 : 0,
           seatUserId,
+          futureSits,
         ],
       },
     });
@@ -34555,6 +34559,7 @@ const routes: [string, string, Handler][] = [
     readPublic: sessionTeaReader,
   }),
   ...teaRequestRoutes<Env>({ requireHost: (request, env) => requireBundle(request, env, 'gather') }),
+  ...seatKeepRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...afterSitRoutes<Env>({
     requireHost: (request, env) => requireBundle(request, env, 'gather'),
     requireUser: requireAuthenticatedUser,

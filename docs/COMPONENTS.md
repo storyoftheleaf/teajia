@@ -129,6 +129,9 @@ There is one cart. A collection's or invoice's Add goes into it.
 | The tasting a tea shows (owner, community, source) | `useProductTasting` | `src/hooks/useProductTasting.ts` |
 | Tasting photographs | `TastingPhotographRow` | `src/components/tasting/TastingPhotographRow.tsx` |
 | A guest asks the host for a tea (from their seat link) | `AskForATea` | `src/components/events/AskForATea.tsx` |
+| A session's invitation as one pass: photo, when, where, host, seats taken, the ask under a tear line | `InvitationPass`, `SeatDots` | `src/components/events/InvitationPass.tsx` |
+| The ask for a seat on a page, not in a sheet (name, WhatsApp, opt-in, sign-in) | `RSVPFormSheet` with `inline` | `src/components/events/RSVPFormSheet.tsx` |
+| The guest's own pass once asked: seat state, bring someone, keep it in the account | `YourPass` | `src/components/events/YourPass.tsx` |
 | The host answers guests' tea requests (Manage > Events > Tea menu) | `GuestTeaRequests` | `src/admin/components/GuestTeaRequests.tsx` |
 
 The interactive reference for cards, panels and tasting is `/preview/tea-ui/`
@@ -235,6 +238,7 @@ New optional props on shared parts, all off by default: `GramSlider` `tapMarks` 
 | An agent tool | a module in `worker/src/mcpTools/`, tickets from `tickets.ts` | `docs/claude/mcp.md` |
 | A product insert with its money columns | `nameProductColumns` | `docs/claude/money.md` |
 | A guest's tea request on a sit, and the host's answer | `teaRequestRoutes` | `worker/src/teaRequests.ts` |
+| A seat asked for without an account kept by the account that signs in | `seatKeepRoutes` | `worker/src/seatKeep.ts` |
 | Voice transcription words | `shared/words.ts`, `shared/teaWords.ts` | `shared/` |
 
 ## Known second copies, being replaced

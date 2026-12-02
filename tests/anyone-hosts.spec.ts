@@ -223,8 +223,9 @@ async function askForSeat(
   const guest = await newPerson(browser, size);
   if (options.as) await signIn(guest.page, options.as[0], options.as[1]);
   await guest.page.goto(path);
-  await guest.page.getByRole('button', { name: options.open }).click();
-  const sheet = guest.page.getByRole('dialog');
+  // The ask sits on the invitation itself (the pass, 2026-12-02); `open` names the old door.
+  void options.open;
+  const sheet = guest.page.getByTestId('pass-ask');
   await sheet.getByLabel('Your name').fill(options.name);
   // A signed-in guest keeps the email their account gives (that is what ties the seat to the account);
   // anyone else leaves a WhatsApp number.
@@ -362,8 +363,8 @@ for (const size of SIZES) {
             expect(answer.status(), 'the public answer').toBe(200);
             expectNoWayInAnswer(await answer.text(), `/api/events/${t1!.slug}/public`);
             await expectNoWay(stranger0.page);
-            await expect(stranger0.page.getByRole('button', { name: 'Request your seat' })).toBeVisible();
-            await expect(stranger0.page.getByTestId('session-host')).toHaveText(/Hosted by Joss/);
+            await expect(stranger0.page.getByTestId('pass-ask')).toBeVisible();
+            await expect(stranger0.page.getByTestId('session-host')).toHaveText(/Joss/);
             // Not a tasting, so the page does not call it one (J13 finding 4).
             await expect(stranger0.page.getByText(/private tasting/i)).toHaveCount(0);
             await assertNoOverflow(stranger0.page, 'public page');
@@ -767,10 +768,8 @@ for (const size of SIZES) {
         });
         await check(late, 'no new seat: a new guest cannot ask', `7-${tag}`, async () => {
           await late.page.goto(plain!.path);
-          const door = late.page.getByRole('button', { name: /Request your seat|Join the waitlist/ });
-          if (await door.count() === 0) return; // no door offered is an answer too
-          await door.click();
-          const sheet = late.page.getByRole('dialog');
+          const sheet = late.page.getByTestId('pass-ask');
+          if (await sheet.count() === 0) return; // no door offered is an answer too
           await sheet.getByLabel('Your name').fill(`Late Guest ${RUN}${tag}`);
           await sheet.getByRole('button', { name: 'WhatsApp', exact: true }).click();
           await sheet.getByLabel('Country code').fill('+62');

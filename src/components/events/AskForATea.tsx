@@ -29,7 +29,7 @@ export function AskForATea({ token, hostName }: { token: string; hostName?: stri
     let live = true;
     myTeaRequests(token).then(data => {
       if (!live) return;
-      setRequests(data.requests);
+      setRequests(Array.isArray(data.requests) ? data.requests : null);
       setLimit(data.open_limit);
     }, () => { if (live) setRequests(null); });
     return () => { live = false; };

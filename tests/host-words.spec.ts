@@ -58,7 +58,7 @@ test('names a host with a page as a link, and one person pouring without a page 
   }));
   await page.goto('/event/ana-table');
   const host = page.getByTestId('session-host');
-  await expect(host).toHaveText('Hosted by Ana Lestari');
+  await expect(host).toHaveText('Ana Lestari');
   await expect(host.getByRole('link', { name: 'Ana Lestari' })).toHaveAttribute('href', '/people/ana-lestari');
   const pouring = page.getByTestId('session-pouring');
   await expect(pouring).toHaveText('Pouring: Bo');
@@ -68,13 +68,12 @@ test('names a host with a page as a link, and one person pouring without a page 
   await noSideScroll(page);
 });
 
-test('names a host only, as plain words, with no pouring line and no second "Hosted by" at the foot', async ({ page }) => {
+test('names a host only, as plain words, with no pouring line', async ({ page }) => {
   await mock(page, session({ host: { name: 'Ana', path: null }, account_name: 'Ana' }));
   await page.goto('/event/ana-table');
-  await expect(page.getByTestId('session-host')).toHaveText('Hosted by Ana');
+  await expect(page.getByTestId('session-host')).toHaveText('Ana');
   await expect(page.getByTestId('session-host').getByRole('link')).toHaveCount(0);
   await expect(page.getByTestId('session-pouring')).toHaveCount(0);
-  await expect(page.getByText(/Hosted by/)).toHaveCount(1);
   await noSideScroll(page);
 });
 
@@ -85,15 +84,19 @@ test('asks nothing about photographs and lets the guest send the invitation on',
   await expect(page.getByText(/photographs/i)).toHaveCount(0);
   await expect(page.getByTestId('share-link-row').first()).toContainText('Send on WhatsApp');
 
-  await page.getByRole('button', { name: 'Request your seat', exact: true }).click();
-  const sheet = page.getByRole('dialog', { name: 'Request your seat' });
+  // The ask sits on the pass itself, under its tear line (Adrian, 2026-12-02).
+  const sheet = page.getByTestId('pass-ask');
   await expect(sheet.getByText(/photographs/i)).toHaveCount(0);
-  await expect(sheet.getByText('Bringing someone? Send them the invitation.')).toBeVisible();
   await sheet.getByLabel('Your name').fill('Mei');
   await sheet.getByLabel('WhatsApp number').fill('811222333');
   await noSideScroll(page);
   await sheet.getByRole('button', { name: 'Request my seat', exact: true }).click();
   await expect.poll(() => sent.length).toBe(1);
+  // Once asked, a +1 is sent the invitation to claim their own seat.
+  const bring = page.getByTestId('bring-someone');
+  await bring.getByLabel('Bringing someone?').fill('Lin Wu');
+  await expect(bring).toContainText('Seats are limited, so Lin claims their own seat here. Their seat is not held until they claim it.');
+  await noSideScroll(page);
   // A guest at the table is seen by name by the other confirmed guests.
   expect(sent[0].show_in_guest_list).toBe(true);
   // A by-request door asks for no browser key; contact tells guests apart there.
@@ -103,8 +106,7 @@ test('asks nothing about photographs and lets the guest send the invitation on',
 test('leaves photo_consent out when the guest does not tick the choice', async ({ page }) => {
   const sent = await mock(page, session());
   await page.goto('/event/ana-table');
-  await page.getByRole('button', { name: 'Request your seat', exact: true }).click();
-  const sheet = page.getByRole('dialog', { name: 'Request your seat' });
+  const sheet = page.getByTestId('pass-ask');
   await sheet.getByLabel('Your name').fill('Tao');
   await sheet.getByLabel('WhatsApp number').fill('811222444');
   await sheet.getByRole('button', { name: 'Request my seat', exact: true }).click();
@@ -115,8 +117,7 @@ test('leaves photo_consent out when the guest does not tick the choice', async (
 test('at a by-link door, a name is a seat, and the guest is handed their own link to keep', async ({ page }) => {
   const sent = await mock(page, session({ door: 'link', requires_approval: 0 }));
   await page.goto('/event/ana-table');
-  await page.getByRole('button', { name: 'Reserve my seat', exact: true }).click();
-  const sheet = page.getByRole('dialog', { name: 'Reserve your seat' });
+  const sheet = page.getByTestId('pass-ask');
   await expect(sheet.getByText('(optional)').first()).toBeVisible();
   await sheet.getByLabel('Your name').fill('Mei');
   await sheet.getByRole('button', { name: 'Reserve my seat', exact: true }).click();
@@ -124,8 +125,8 @@ test('at a by-link door, a name is a seat, and the guest is handed their own lin
   expect(sent[0]).not.toHaveProperty('phone_number');
   expect(sent[0]).not.toHaveProperty('email');
   expect(String(sent[0].seat_key)).toMatch(/^[A-Za-z0-9_-]{22,128}$/);
-  const done = sheet.getByTestId('seat-by-link-done');
-  await expect(done.getByText('You have a seat.')).toBeVisible();
+  await expect(page.getByTestId('my-seat')).toHaveText('Your seat is held');
+  const done = page.getByTestId('seat-by-link-done');
   await expect(done.getByText('https://teajia.test/m/token-mei')).toBeVisible();
   await expect(done.getByRole('button', { name: 'Copy my link' })).toBeVisible();
   await noSideScroll(page);

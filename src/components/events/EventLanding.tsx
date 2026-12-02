@@ -27,6 +27,9 @@ import { useOpenLinkTea } from '../shop/useOpenLinkTea';
 import { linkTeaInventoryItem, type LinkTeaDetailFields } from '../shop/linkTeaItem';
 import { SaleTeaRow, SessionTeaRow } from '../sessions/SessionTeaRow';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
+import { InvitationPass, SeatDots, seatsTakenWords } from './InvitationPass';
+import { YourPass } from './YourPass';
+import { AskForATea } from './AskForATea';
 
 type PublicEvent = TeaEvent & {
   reading?: { slug: string; title: string } | null;
@@ -360,6 +363,20 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   // state and a way back to their page instead of the form (H13 finding 3).
   // Asked again when the seat sheet closes, so a request just sent shows at once.
   const [seatLookups, setSeatLookups] = useState(0);
+
+  // Back from "Keep this sit in your account": the seat asked for on this
+  // device becomes the account's (worker/src/seatKeep.ts), once.
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('keep') !== '1' || !slug || !hasToken()) return;
+    params.delete('keep');
+    const search = params.toString();
+    navigate(`${location.pathname}${search ? `?${search}` : ''}${location.hash}`, { replace: true });
+    let token: string | null = null;
+    try { token = localStorage.getItem(`teajia_rsvp_${slug}`); } catch { /* private mode */ }
+    if (!token) return;
+    api.rsvp.keep(token).catch(() => undefined).finally(() => setSeatLookups(n => n + 1));
+  }, [slug, location.pathname, location.search, location.hash, navigate]);
   useEffect(() => {
     if (!slug || !event) return;
     let live = true;
@@ -491,6 +508,169 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     'wild-puerh-may-2026': ['#3a2a15', '#1a1108', '#544020'],
   };
   const gradientColors = (slug && teaGradients[slug]) || ['#3d2817', '#1a0e08', '#5a3a20'];
+
+  // An upcoming session is an invitation: one pass (Adrian, 2026-12-02, the
+  // ticket look). A session that is over or cancelled keeps the page below.
+  if (!isCompleted && !isCancelled) {
+    const capacity = Number(ev.total_capacity ?? ev.totalCapacity ?? ev.capacity) || null;
+    const seatsLine = seatsTakenWords(capacity, seatsRemaining);
+    const hostName = sessionHost?.name ?? ev.account_name ?? ev.accountName ?? null;
+    const hostFirst = (hostName ?? '').split(/\s+/)[0] || null;
+    const venuePhotos: string[] = Array.isArray(ev.venue_photos ?? ev.venuePhotos) ? (ev.venue_photos ?? ev.venuePhotos) : [];
+    const photo = flyerImageUrl || venuePhotos[0] || null;
+    const inviteUrl = `${window.location.origin}/event/${encodeURIComponent(slug ?? '')}`;
+    const myToken: string | null = myAttendee ? (myAttendee.magic_token || myAttendee.magicToken || null) : null;
+    const flow: Array<{ title: string; description?: string; duration_minutes?: number }> = (() => {
+      const raw = ev.sessionFlow ?? ev.session_flow;
+      try {
+        const list = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        return Array.isArray(list) ? list.filter((step: any) => step && typeof step.title === 'string' && step.title.trim()) : [];
+      } catch { return []; }
+    })();
+    const moodLine = (moodHints ?? []).map(hint => String(hint).trim()).filter(Boolean).join(' · ');
+    const goodToKnow = [
+      ...(moodLine ? [moodLine] : []),
+      ...(guidelinesText ?? '').split('\n').map(line => line.trim()).filter(Boolean),
+    ];
+    const facts = [
+      { label: 'When', value: formattedTime, note: `${formattedDay}, ${formattedDate}` },
+      ...((locationName || areaHint) ? [{
+        label: 'Where',
+        value: locationName || <span data-testid="session-area">{areaHint}</span>,
+        note: locationName && areaHint && locationName !== areaHint ? <span data-testid="session-area">{areaHint}</span> : undefined,
+      }] : []),
+      ...(hostName ? [{
+        label: 'Host',
+        value: <span data-testid="session-host">{sessionHost ? <PersonName person={sessionHost} /> : hostName}</span>,
+        note: pouring.length > 0 ? (
+          <span data-testid="session-pouring">
+            Pouring:{' '}
+            {pouring.map((person, index) => (
+              <React.Fragment key={`${person.name}-${index}`}>{index > 0 && ', '}<PersonName person={person} /></React.Fragment>
+            ))}
+          </span>
+        ) : publicTeaMenu.length > 0 ? `pours ${publicTeaMenu.length === 1 ? 'one tea' : `${publicTeaMenu.length} teas`}` : undefined,
+      }] : []),
+      ...(seatsLine ? [{ label: 'Seats', value: isFull ? 'The table is full' : seatsLine, note: <SeatDots capacity={capacity} remaining={seatsRemaining} /> }] : []),
+    ];
+    return (
+      <div className={`min-h-screen bg-tea-bg ${reducedMotion ? '' : 'animate-[fadeIn_0.5s_ease-out]'}`}>
+        <div className="mx-auto max-w-xl px-4 pb-nav-gap pt-14 md:pt-10">
+          <button
+            onClick={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }}
+            className="tap-target absolute left-4 top-3 z-dropdown flex h-9 w-9 items-center justify-center rounded-full text-tea-text-sec transition-colors hover:text-tea-text"
+            aria-label="Back"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 12H5m7-7l-7 7 7 7"/></svg>
+          </button>
+          {isAdmin && event.id && (
+            <button onClick={() => navigate(`/admin/events/${event.id}`)} className="btn-primary absolute right-4 top-3 z-dropdown">
+              <Edit3 size={13} /> Edit
+            </button>
+          )}
+
+          <InvitationPass
+            photoUrl={photo}
+            photoAlt={locationName || event.title}
+            eyebrow={myAttendee ? 'Your pass' : hostFirst ? `${hostFirst} invites you` : 'You are invited'}
+            title={event.title}
+            subtitle={event.subtitle}
+            line={contribution ? <span data-testid="session-contribution">{contribution}</span> : null}
+            facts={facts}
+          >
+            {myAttendee ? (
+              <YourPass status={myAttendee.status} name={myAttendee.full_name ?? myAttendee.fullName}
+                token={myToken} inviteUrl={inviteUrl} title={event.title} signedIn={hasToken()}
+                ownLink={door === 'link' ? (myAttendee.link ?? null) : null}>
+                {myToken && <AskForATea token={myToken} hostName={hostFirst} />}
+              </YourPass>
+            ) : (canRSVP || showWaitlist) && slug ? (
+              <>
+                {showWaitlist && <p className="subtitle mb-4">The table is full. Ask for a place on the waiting list.</p>}
+                <Suspense fallback={null}>
+                  <RSVPFormSheet slug={slug} onClose={() => undefined}
+                    accountLocationCountry={(event as any).account_location_country}
+                    requiresApproval={!isInstantConfirm} door={door} title={ev.title}
+                    inline={{
+                      waitlist: showWaitlist,
+                      hostName: hostFirst,
+                      onAsked: answer => {
+                        setMyAttendee({ ...answer, status: answer.status ?? (isInstantConfirm ? 'confirmed' : 'requested') });
+                        setSeatLookups(n => n + 1);
+                      },
+                    }} />
+                </Suspense>
+                <p className="mt-4 text-center text-ui-13 text-tea-text-sec">
+                  Asked already?{' '}
+                  <button onClick={() => setShowFindRSVP(true)} className="tap-target font-semibold text-tea-readgold hover:text-tea-gold-lt">Find my seat</button>
+                </p>
+              </>
+            ) : (
+              <p className="subtitle" data-testid="table-full">This table is full.</p>
+            )}
+          </InvitationPass>
+
+          {goodToKnow.length > 0 && (
+            <section className="mt-10" aria-labelledby="good-to-know" data-testid="good-to-know">
+              <h2 id="good-to-know" className="label-caps text-tea-gold">Good to know</h2>
+              <ul className="mt-3 divide-y divide-tea-border border-y border-tea-border">
+                {goodToKnow.map((line, index) => (
+                  <li key={index} className="py-3 text-ui-16 text-tea-text">{line}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {event.description && (
+            <p className="body-prose mt-8 whitespace-pre-line">{event.description}</p>
+          )}
+          {reading && (
+            <a href={`/article/${encodeURIComponent(reading.slug)}`}
+              className="tap-target mt-6 inline-flex flex-wrap items-center gap-1.5 text-ui-14 text-tea-gold hover:text-tea-gold-lt">
+              <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>To read before you come: {reading.title}</span>
+            </a>
+          )}
+
+          {/* Once the seat is asked for: how the sit goes, and its teas. */}
+          {myAttendee && flow.length > 0 && (
+            <section className="mt-10" aria-labelledby="how-it-goes" data-testid="how-it-goes">
+              <h2 id="how-it-goes" className="label-caps text-tea-gold">How the sit goes</h2>
+              <ol className="mt-4 border-l border-tea-border pl-5">
+                {flow.map((step, index) => (
+                  <li key={index} className="relative pb-5 last:pb-0">
+                    <span className="absolute -left-[25px] top-2 h-2 w-2 rounded-full bg-tea-gold" aria-hidden="true" />
+                    <p className="font-display text-ui-20 text-tea-text">
+                      {step.title}
+                      {step.duration_minutes ? <span className="ml-2 text-ui-14 text-tea-text-sec">{step.duration_minutes} min</span> : null}
+                    </p>
+                    {step.description && <p className="subtitle text-ui-15">{step.description}</p>}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+          {myAttendee && publicTeaMenu.length > 0 && (
+            <div className="mt-10">
+              <PublicTeaMenuSection items={publicTeaMenu} onAddToCart={onAddToCart} host={hostFirst || undefined} />
+            </div>
+          )}
+
+          {slug && (
+            <ShareLinkRow url={inviteUrl} message={`${ev.title}:`} label="Pass the invitation on" className="mt-10 text-center" />
+          )}
+          <div className="pb-12 pt-6 text-center">
+            {slug && <ReportLink targetKind="session" targetSlug={slug} />}
+          </div>
+        </div>
+        {showFindRSVP && slug && (
+          <Suspense fallback={null}>
+            <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} />
+          </Suspense>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className={`min-h-screen bg-tea-bg ${reducedMotion ? '' : 'animate-[fadeIn_0.5s_ease-out]'}`}>

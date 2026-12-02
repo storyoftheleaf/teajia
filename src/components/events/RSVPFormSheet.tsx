@@ -22,13 +22,25 @@ interface RSVPFormSheetProps {
   door?: SessionDoor;
   /** The session's name, for the invitation a guest sends on. */
   title?: string;
+  /**
+   * The invitation pass (Adrian, 2026-12-02, the ticket look): the form sits on
+   * the pass itself, with no sheet, and the pass shows the answer. The fields,
+   * sign-in draft and by-link door are the same as the sheet's.
+   */
+  inline?: {
+    onAsked: (answer: RSVPResponse & { magic_token?: string; full_name?: string }) => void;
+    /** Asking for a waiting-list place on a full table. */
+    waitlist?: boolean;
+    /** Who the opt-in names: "Let Adrian tell me about future sits". */
+    hostName?: string | null;
+  };
 }
 
-const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLocationCountry, requiresApproval = true, door = null, title }) => {
+const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLocationCountry, requiresApproval = true, door = null, title, inline }) => {
   const byLink = door === 'link';
   const [seatKey] = useState(() => seatKeyFor(slug));
   const [copied, setCopied] = useState(false);
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const draftKey = `teajia_rsvp_draft_${slug}`;
@@ -48,7 +60,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
     try { sessionStorage.removeItem(draftKey); } catch { /* private mode */ }
   }, [draftKey]);
   const queryClient = useQueryClient();
-  useScrollLock(true);
+  useScrollLock(!inline);
 
   // Parse saved phone into dial code + local number
   const parseSavedPhone = (phone?: string | null) => {
@@ -74,14 +86,16 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
     // A guest at the table is seen by the others at it: their first name, to confirmed guests.
     show_in_guest_list: true,
   }));
+  // "Let this host tell me about future sits", asked on the pass only. Unticked sends no.
+  const [futureSits, setFutureSits] = useState(false);
 
   // Pre-fill when auth resolves after mount
   useEffect(() => {
     if (user) {
       setFormData(prev => ({
         ...prev,
-        fullName: prev.fullName || user.name,
-        email: prev.email || user.email,
+        fullName: prev.fullName || user.name || '',
+        email: prev.email || user.email || '',
         contactMethod: prev.contactMethod === 'whatsapp' && !prev.phoneNumber && !user.phone ? 'email' : prev.contactMethod,
       }));
       const phone = parseSavedPhone(user.phone);
@@ -108,7 +122,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
   const formRef = useRef<HTMLFormElement>(null);
 
   // Focus trap on the dialog/sheet container. Merged with sheetRef via callback ref.
-  const focusTrapRef = useFocusTrap<HTMLDivElement>(true);
+  const focusTrapRef = useFocusTrap<HTMLDivElement>(!inline);
   const setSheetRef = useCallback((node: HTMLDivElement | null) => {
     sheetRef.current = node;
     (focusTrapRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
@@ -116,7 +130,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !inline) onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -155,6 +169,11 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
       if (token) {
         try { localStorage.setItem(`teajia_rsvp_${slug}`, token); } catch { /* ignore quota / private mode */ }
       }
+      if (inline) {
+        queryClient.invalidateQueries({ queryKey: ['event-public', slug] });
+        inline.onAsked({ ...(response as RSVPResponse & { magic_token?: string }), full_name: formData.fullName.trim() });
+        return;
+      }
       setSubmitted(true);
     },
   });
@@ -169,7 +188,8 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
       invalid?.focus();
       return;
     }
-    submitMutation.mutate(byLink ? { ...formData, seatKey } : formData);
+    const asked = inline ? { ...formData, future_sits: futureSits } : formData;
+    submitMutation.mutate(byLink ? { ...asked, seatKey } : asked);
   };
 
   // At a by-link door the answer carries the guest's own page, to keep.
@@ -221,6 +241,195 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
   const sheetTitle = requiresApproval === false ? 'Reserve your seat' : 'Request your seat';
   const inputClass =
     'w-full px-3 py-2.5 bg-tea-bg border border-tea-border rounded-md text-tea-text text-ui-14 placeholder:text-tea-text-dim focus:outline-none focus:border-tea-gold/50 transition-colors';
+
+  const fields = (
+    <>
+              {/* Full Name */}
+              <div>
+                <label htmlFor="rsvp-name" className="label-caps block mb-2">
+                  Your name
+                  <span aria-hidden="true" className="text-tea-gold"> *</span>
+                  <span className="sr-only"> (required)</span>
+                </label>
+                <input
+                  id="rsvp-name"
+                  type="text"
+                  value={formData.fullName}
+                  onChange={(e) => updateField('fullName', e.target.value)}
+                  placeholder="Your full name"
+                  autoComplete="name"
+                  required
+                  aria-required="true"
+                  aria-invalid={formData.fullName.trim().length === 0}
+                  className={inputClass}
+                />
+              </div>
+
+              {/* Contact Method, hidden if signed-in user already has contact saved */}
+              {isAuthenticated && (user?.phone || user?.email) && !overrideContact ? (
+                <div className="flex items-center justify-between gap-2 px-3 py-2.5 bg-tea-bg border border-tea-border rounded-md">
+                  <span className="text-ui-12 text-tea-text-sec truncate">
+                    {user?.phone
+                      ? <>We'll reach you on <span className="text-tea-text">WhatsApp</span> at <span className="text-tea-text">{user.phone}</span></>
+                      : <>We'll reach you at <span className="text-tea-text">{user?.email}</span></>
+                    }
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setOverrideContact(true)}
+                    className="label-caps text-tea-text-sec hover:text-tea-text transition-colors shrink-0"
+                  >
+                    Change
+                  </button>
+                </div>
+              ) : (
+                <div>
+                  {contactRequired ? (
+                    <label className="label-caps block mb-2">
+                      How should we reach you?
+                      <span aria-hidden="true" className="text-tea-gold"> *</span>
+                      <span className="sr-only"> (required)</span>
+                    </label>
+                  ) : (
+                    <label className="label-caps block mb-2">
+                      A way for the host to reach you{' '}
+                      <span className="normal-case tracking-normal text-tea-text-dim">(optional)</span>
+                    </label>
+                  )}
+                  {/* Method toggle, underline tabs */}
+                  <div className="flex gap-6 border-b border-tea-border mb-3">
+                    {(['whatsapp', 'email'] as ContactMethod[]).map((m) => {
+                      const isActive = formData.contactMethod === m;
+                      return (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => setContactMethod(m)}
+                          className={`relative -mb-px pb-2 pt-1 transition-colors ${
+                            isActive ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
+                          }`}
+                        >
+                          <span className="text-ui-12 font-semibold">
+                            {m === 'whatsapp' ? 'WhatsApp' : 'Email'}
+                          </span>
+                          <span
+                            className={`absolute left-0 right-0 -bottom-px h-px transition-colors ${
+                              isActive ? 'bg-tea-gold' : 'bg-transparent'
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {formData.contactMethod === 'whatsapp' ? (
+                    <div>
+                      <div className="flex gap-0 border border-tea-border rounded-md overflow-hidden focus-within:border-tea-gold/50 transition-colors">
+                        <input
+                          type="tel"
+                          value={countryCode}
+                          onChange={(e) => {
+                            const cleaned = e.target.value.replace(/[^\d+]/g, '');
+                            if (cleaned.length === 0) { setCountryCode(''); return; }
+                            setCountryCode(cleaned.startsWith('+') ? cleaned : `+${cleaned}`);
+                          }}
+                          placeholder="+1"
+                          autoComplete="tel-country-code"
+                          aria-label="Country code"
+                          className="bg-tea-bg text-tea-text text-ui-14 px-3 py-2.5 border-r border-tea-border focus:outline-none shrink-0 w-[72px]"
+                        />
+                        <input
+                          id="rsvp-phone"
+                          type="tel"
+                          value={localPhone}
+                          onChange={(e) => setLocalPhone(e.target.value.replace(/\D/g, ''))}
+                          placeholder="912 345 678"
+                          autoComplete="tel-national"
+                          required={contactRequired}
+                          aria-required={contactRequired}
+                          aria-invalid={contactRequired && contactValue.trim().length === 0}
+                          aria-label="WhatsApp number"
+                          className="flex-1 min-w-0 px-3 py-2.5 bg-tea-bg text-tea-text text-ui-14 placeholder:text-tea-text-dim focus:outline-none"
+                        />
+                      </div>
+                      <p className="mt-1.5 text-ui-10 text-tea-text-dim">Include the country code (we'll add the + for you)</p>
+                      <button
+                        type="button"
+                        onClick={() => setContactMethod('email')}
+                        className="mt-2 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors"
+                      >
+                        Don't have WhatsApp? Use email instead
+                      </button>
+                    </div>
+                  ) : (
+                    <input
+                      id="rsvp-email"
+                      type="email"
+                      value={formData.email ?? ''}
+                      onChange={(e) => updateField('email', e.target.value)}
+                      placeholder="your@email.com"
+                      autoComplete="email"
+                      required={contactRequired}
+                      aria-required={contactRequired}
+                      aria-invalid={contactRequired && contactValue.trim().length === 0}
+                      aria-label="Email address"
+                      className={inputClass}
+                    />
+                  )}
+                </div>
+              )}
+
+    </>
+  );
+
+  const errorBox = (
+    <>
+              {/* Error */}
+              {submitMutation.isError && (
+                <div role="alert" className="p-3 bg-tea-error/10 border border-tea-error/20 rounded-md">
+                  <p className="text-ui-12 text-tea-error">
+                    {submitMutation.error?.message || 'Something went wrong. Please try again.'}
+                  </p>
+                </div>
+              )}
+
+    </>
+  );
+
+  if (inline) {
+    const host = inline.hostName?.trim();
+    return (
+      <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" noValidate data-testid="pass-ask">
+        {isAuthenticated && user && (
+          <p className="flex flex-wrap items-center gap-x-2 text-ui-14 text-tea-text-sec" data-testid="pass-signed-in">
+            <span>Signed in as <span className="text-tea-text">{user.name}</span>.</span>
+            <button type="button" onClick={() => logout()} className="tap-target text-tea-gold underline underline-offset-4 hover:text-tea-gold-lt">
+              Not you? Log out
+            </button>
+          </p>
+        )}
+        {fields}
+        <label className="flex items-start gap-3 text-ui-14 text-tea-text-sec cursor-pointer">
+          <input type="checkbox" checked={futureSits} onChange={e => setFutureSits(e.target.checked)}
+            className="mt-1 h-4 w-4 shrink-0 accent-tea-gold" />
+          <span>Let {host || 'the host'} tell me about future sits</span>
+        </label>
+        {errorBox}
+        <Button type="submit" size="lg" fullWidth loading={submitMutation.isPending} disabled={!isValid}>
+          {inline.waitlist ? 'Join the waitlist' : requiresApproval === false || byLink ? 'Reserve my seat' : 'Request my seat'}
+        </Button>
+        {!isAuthenticated && (
+          <p className="text-center text-ui-14 text-tea-text-sec">
+            or{' '}
+            <button type="button" onClick={handleSignIn} className="tap-target text-tea-gold underline underline-offset-4 hover:text-tea-gold-lt">
+              sign in
+            </button>
+            {' '}and keep it after the sit
+          </p>
+        )}
+      </form>
+    );
+  }
 
   return (
     <div
@@ -363,146 +572,13 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
                 </button>
               )}
 
-              {/* Full Name */}
-              <div>
-                <label htmlFor="rsvp-name" className="label-caps block mb-2">
-                  Your name
-                  <span aria-hidden="true" className="text-tea-gold"> *</span>
-                  <span className="sr-only"> (required)</span>
-                </label>
-                <input
-                  id="rsvp-name"
-                  type="text"
-                  value={formData.fullName}
-                  onChange={(e) => updateField('fullName', e.target.value)}
-                  placeholder="Your full name"
-                  autoComplete="name"
-                  required
-                  aria-required="true"
-                  aria-invalid={formData.fullName.trim().length === 0}
-                  className={inputClass}
-                />
-              </div>
-
-              {/* Contact Method, hidden if signed-in user already has contact saved */}
-              {isAuthenticated && (user?.phone || user?.email) && !overrideContact ? (
-                <div className="flex items-center justify-between gap-2 px-3 py-2.5 bg-tea-bg border border-tea-border rounded-md">
-                  <span className="text-ui-12 text-tea-text-sec truncate">
-                    {user?.phone
-                      ? <>We'll reach you on <span className="text-tea-text">WhatsApp</span> at <span className="text-tea-text">{user.phone}</span></>
-                      : <>We'll reach you at <span className="text-tea-text">{user?.email}</span></>
-                    }
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setOverrideContact(true)}
-                    className="label-caps text-tea-text-sec hover:text-tea-text transition-colors shrink-0"
-                  >
-                    Change
-                  </button>
-                </div>
-              ) : (
-                <div>
-                  {contactRequired ? (
-                    <label className="label-caps block mb-2">
-                      How should we reach you?
-                      <span aria-hidden="true" className="text-tea-gold"> *</span>
-                      <span className="sr-only"> (required)</span>
-                    </label>
-                  ) : (
-                    <label className="label-caps block mb-2">
-                      A way for the host to reach you{' '}
-                      <span className="normal-case tracking-normal text-tea-text-dim">(optional)</span>
-                    </label>
-                  )}
-                  {/* Method toggle, underline tabs */}
-                  <div className="flex gap-6 border-b border-tea-border mb-3">
-                    {(['whatsapp', 'email'] as ContactMethod[]).map((m) => {
-                      const isActive = formData.contactMethod === m;
-                      return (
-                        <button
-                          key={m}
-                          type="button"
-                          onClick={() => setContactMethod(m)}
-                          className={`relative -mb-px pb-2 pt-1 transition-colors ${
-                            isActive ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
-                          }`}
-                        >
-                          <span className="text-ui-12 font-semibold">
-                            {m === 'whatsapp' ? 'WhatsApp' : 'Email'}
-                          </span>
-                          <span
-                            className={`absolute left-0 right-0 -bottom-px h-px transition-colors ${
-                              isActive ? 'bg-tea-gold' : 'bg-transparent'
-                            }`}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {formData.contactMethod === 'whatsapp' ? (
-                    <div>
-                      <div className="flex gap-0 border border-tea-border rounded-md overflow-hidden focus-within:border-tea-gold/50 transition-colors">
-                        <input
-                          type="tel"
-                          value={countryCode}
-                          onChange={(e) => {
-                            const cleaned = e.target.value.replace(/[^\d+]/g, '');
-                            if (cleaned.length === 0) { setCountryCode(''); return; }
-                            setCountryCode(cleaned.startsWith('+') ? cleaned : `+${cleaned}`);
-                          }}
-                          placeholder="+1"
-                          autoComplete="tel-country-code"
-                          aria-label="Country code"
-                          className="bg-tea-bg text-tea-text text-ui-14 px-3 py-2.5 border-r border-tea-border focus:outline-none shrink-0 w-[72px]"
-                        />
-                        <input
-                          id="rsvp-phone"
-                          type="tel"
-                          value={localPhone}
-                          onChange={(e) => setLocalPhone(e.target.value.replace(/\D/g, ''))}
-                          placeholder="912 345 678"
-                          autoComplete="tel-national"
-                          required={contactRequired}
-                          aria-required={contactRequired}
-                          aria-invalid={contactRequired && contactValue.trim().length === 0}
-                          aria-label="WhatsApp number"
-                          className="flex-1 min-w-0 px-3 py-2.5 bg-tea-bg text-tea-text text-ui-14 placeholder:text-tea-text-dim focus:outline-none"
-                        />
-                      </div>
-                      <p className="mt-1.5 text-ui-10 text-tea-text-dim">Include the country code (we'll add the + for you)</p>
-                      <button
-                        type="button"
-                        onClick={() => setContactMethod('email')}
-                        className="mt-2 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors"
-                      >
-                        Don't have WhatsApp? Use email instead
-                      </button>
-                    </div>
-                  ) : (
-                    <input
-                      id="rsvp-email"
-                      type="email"
-                      value={formData.email ?? ''}
-                      onChange={(e) => updateField('email', e.target.value)}
-                      placeholder="your@email.com"
-                      autoComplete="email"
-                      required={contactRequired}
-                      aria-required={contactRequired}
-                      aria-invalid={contactRequired && contactValue.trim().length === 0}
-                      aria-label="Email address"
-                      className={inputClass}
-                    />
-                  )}
-                </div>
-              )}
+              {fields}
 
               {/* Bringing someone: they get the invitation itself, from the guest's own WhatsApp. */}
               <ShareLinkRow
                 url={`${window.location.origin}/event/${encodeURIComponent(slug)}`}
                 message={title ? `Come to ${title} with me:` : 'Come to this tea session with me:'}
-                label="Bringing someone? Send them the invitation."
+                label="Bringing someone? Seats are limited, so have them claim their own seat here."
                 className="text-center"
               />
 
@@ -522,14 +598,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
                 />
               </div>
 
-              {/* Error */}
-              {submitMutation.isError && (
-                <div role="alert" className="p-3 bg-tea-error/10 border border-tea-error/20 rounded-md">
-                  <p className="text-ui-12 text-tea-error">
-                    {submitMutation.error?.message || 'Something went wrong. Please try again.'}
-                  </p>
-                </div>
-              )}
+              {errorBox}
 
               {/* Footer: Cancel-left, primary-right */}
               <div className="flex justify-between items-center gap-3 pt-2">
