@@ -9,6 +9,7 @@ import { useAppStore } from '../../lib/store';
 import { useStepParam } from '../../hooks/useStepParam';
 import { Button } from '../shared/Button';
 import { MarkPaidButton } from '../shared/MarkPaidButton';
+import { SENT_PAID_PATH, SENT_PATH, sentInvoicePath } from '../../lib/sentPaths';
 import { formatUsd } from '../shared/paymentClaimDomain';
 import {
   openedNote, owedTotal, sentNote, standingNote, waitingInvoicePath,
@@ -141,6 +142,9 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
 
                 {!invoice.claimed && !open && (
                   <div className="flex flex-wrap items-center justify-end gap-2 pb-3 pl-5">
+                    {!invoice.part_paid && (
+                      <Button variant="quiet" size="sm" onClick={() => onGo(sentInvoicePath(invoice.id, 'delete'))} data-testid="table-invoice-delete">Delete</Button>
+                    )}
                     <MarkPaidButton invoiceId={invoice.id} variant="quiet" onPaid={() => onPaid?.(invoice)} />
                   </div>
                 )}
@@ -173,7 +177,16 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
 
       <button
         type="button"
-        onClick={() => onGo('/admin/activity')}
+        onClick={() => onGo(SENT_PAID_PATH)}
+        className="flex w-full min-h-tap items-center border-t border-tea-border px-1 text-left font-display text-ui-15 text-tea-text hover:bg-tea-accent-sub transition-colors"
+        style={{ WebkitTapHighlightColor: 'transparent' }}
+        data-testid="table-invoices-paid"
+      >
+        Paid invoices
+      </button>
+      <button
+        type="button"
+        onClick={() => onGo(`${SENT_PATH}?kind=invoice`)}
         className="flex w-full min-h-tap items-center border-y border-tea-border px-1 text-left font-display text-ui-15 text-tea-text hover:bg-tea-accent-sub transition-colors"
         style={{ WebkitTapHighlightColor: 'transparent' }}
         data-testid="table-invoices-all"

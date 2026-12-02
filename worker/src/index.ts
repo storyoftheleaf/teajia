@@ -29311,7 +29311,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
   if (refusal) return json(refusal, 409);
 
   let invoice: { invoice_number: string | null; customer_name: string | null; date: string | null; outstanding_usd: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
-    discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean } | null = null;
+    discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean; id?: string; deletable?: boolean } | null = null;
   if (link) {
     await env.DB.prepare(
       `UPDATE payment_share_links SET open_count = open_count + 1, last_opened_at = datetime('now') WHERE id = ?`
@@ -29371,6 +29371,14 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           // A discount the shop offered, and for the shop itself whether it can still change it.
           discount: discount?.percent ? { percent: discount.percent, amount_usd: discount.discount_usd, subtotal_usd: discount.subtotal_usd } : null,
           discount_editable: yoursToSend && Boolean(discount?.editable),
+          // The shop's own view: which invoice, and whether it can still be deleted
+          // (nothing paid or reported, not filled), the same rule as Everything sent.
+          ...(yoursToSend ? {
+            id: ledgerInvoice.id,
+            deletable: !['Void', 'Filled'].includes(String(ledgerInvoice.status || ''))
+              && String(ledgerInvoice.payment_status || 'unpaid') === 'unpaid'
+              && !(ledger.get(ledgerInvoice.id)?.paid_usd) && !(ledger.get(ledgerInvoice.id)?.claims_pending),
+          } : {}),
         };
       }
     }

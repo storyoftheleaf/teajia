@@ -48,10 +48,13 @@ export const stillOwed = (send: SendSummary) => send.live && send.kind === 'invo
  * when asked, and a buyer who says they paid at the top (they are waiting on
  * you). Otherwise newest first, as the worker sends it.
  */
-export function sentList(all: SendSummary[], { showRemoved, owedOnly }: { showRemoved: boolean; owedOnly: boolean }): SendSummary[] {
+export const paidInvoice = (send: SendSummary) => send.live && send.kind === 'invoice' && send.payment_status === 'paid';
+
+export function sentList(all: SendSummary[], { showRemoved, owedOnly, paidOnly = false }: { showRemoved: boolean; owedOnly: boolean; paidOnly?: boolean }): SendSummary[] {
   const reported = (send: SendSummary) => Number(send.payment_reported && stillOwed(send));
   return (showRemoved ? all : all.filter(send => send.live))
     .filter(send => !owedOnly || stillOwed(send))
+    .filter(send => !paidOnly || paidInvoice(send))
     .map((send, index) => ({ send, index }))
     .sort((a, b) => reported(b.send) - reported(a.send) || a.index - b.index)
     .map(row => row.send);
@@ -64,6 +67,7 @@ const SentView: React.FC = () => {
   const [open, setOpen] = useStepParam('send');
   const [removing, setRemoving] = useStepParam('remove');
   const [owedOnly, setOwedOnly] = useStepParam('owed');
+  const [paidOnly, setPaidOnly] = useStepParam('paid');
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { data, isLoading, isError } = useQuery({
@@ -73,7 +77,7 @@ const SentView: React.FC = () => {
   });
   const all = Array.isArray(data?.sends) ? data.sends : [];
   const showRemoved = shown === 'all';
-  const sends = sentList(all, { showRemoved, owedOnly: owedOnly === '1' });
+  const sends = sentList(all, { showRemoved, owedOnly: owedOnly === '1', paidOnly: paidOnly === '1' });
   const hiddenCount = all.length - all.filter(send => send.live).length;
   const copies = React.useMemo(() => copiesOf(all), [all]);
 
@@ -81,7 +85,7 @@ const SentView: React.FC = () => {
   const openedCount = live.filter(send => send.opened_times > 0).length;
   const unpaid = live.filter(stillOwed);
   const owed = unpaid.reduce((sum, send) => sum + (send.total_usd ?? 0), 0);
-  const paidCount = live.filter(send => send.kind === 'invoice' && send.payment_status === 'paid').length;
+  const paidCount = live.filter(paidInvoice).length;
   const totals = [
     { label: 'Sent', value: String(live.length) },
     { label: 'Opened', value: String(openedCount) },
@@ -92,7 +96,8 @@ const SentView: React.FC = () => {
   // Beside the list a sheet is always written out: the opened send, or the newest until one is opened.
   const beside = sends.find(send => keyOf(send) === open) ?? sends[0] ?? null;
 
-  const target = all.find(send => keyOf(send) === removing) ?? null;
+  // Only what can still be removed: an address cannot void a paid invoice.
+  const target = all.find(send => keyOf(send) === removing && canRemove(send)) ?? null;
   const remove = async () => {
     if (!target) return;
     try {
@@ -103,7 +108,7 @@ const SentView: React.FC = () => {
         if (target.status !== 'Void') await api.rpc.cancelInvoice(target.id);
         await api.invoices.delete(target.id);
         queryClient.invalidateQueries({ queryKey: ['products'] });
-        showToast(`${target.title} is voided and off the list.`, 'success');
+        showToast(`${target.title} is deleted.`, 'success');
       }
       queryClient.invalidateQueries({ queryKey: ['sends'] });
       queryClient.invalidateQueries({ queryKey: ['send-record', target.kind, target.id] });
@@ -158,6 +163,18 @@ const SentView: React.FC = () => {
             className={`flex min-h-tap shrink-0 items-center ${CAPS} transition-colors hover:text-tea-text ${owedOnly === '1' ? 'text-tea-text' : 'text-tea-text-sec'}`}
           >
             Still owed ({unpaid.length})
+          </Button>
+        )}
+        {(paidCount > 0 || paidOnly === '1') && (
+          <Button
+            variant="plain"
+            type="button"
+            aria-pressed={paidOnly === '1'}
+            onClick={() => setPaidOnly(paidOnly === '1' ? null : '1', { refine: true })} // history: refine
+            className={`flex min-h-tap shrink-0 items-center ${CAPS} transition-colors hover:text-tea-text ${paidOnly === '1' ? 'text-tea-text' : 'text-tea-text-sec'}`}
+            data-testid="sent-paid-only"
+          >
+            Paid ({paidCount})
           </Button>
         )}
         {hiddenCount > 0 && (
@@ -216,11 +233,11 @@ const SentView: React.FC = () => {
 
       <ConfirmDialog
         isOpen={Boolean(target)}
-        title={target?.kind === 'invoice' ? `Void ${target?.title}?` : `Take down ${target?.title}?`}
+        title={target?.kind === 'invoice' ? `Delete ${target?.title}?` : `Take down ${target?.title}?`}
         message={target?.kind === 'invoice'
-          ? `${target?.title} for ${target?.to || 'this person'} is voided and leaves this list. Its pay link stops working and any stock it held comes back.`
+          ? `${target?.title} for ${target?.to || 'this person'} is voided and leaves this list (Show removed still finds it). Its pay link stops working and any stock it held comes back.`
           : `The link sent to ${target?.to || 'this person'} stops opening. The collection itself stays, and you can send it again.`}
-        confirmText={target?.kind === 'invoice' ? 'Void it' : 'Take it down'}
+        confirmText={target?.kind === 'invoice' ? 'Delete it' : 'Take it down'}
         confirmVariant="danger"
         onConfirm={remove}
         onCancel={() => setRemoving(null)}

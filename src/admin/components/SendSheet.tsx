@@ -85,7 +85,7 @@ const SendActions: React.FC<{ send: SendSummary; onRemove: () => void }> = ({ se
       <Button variant="plain" type="button" onClick={openLink} className={ACTION}>Open</Button>
       <Button variant="plain" type="button" onClick={edit} className={ACTION}>Edit</Button>
       {canRemove(send) && (
-        <Button variant="plain" type="button" onClick={onRemove} className={`${ACTION} ml-auto`}>Remove</Button>
+        <Button variant="plain" type="button" onClick={onRemove} className={`${ACTION} ml-auto`}>{send.kind === 'invoice' ? 'Delete' : 'Remove'}</Button>
       )}
     </div>
   );
