@@ -2928,12 +2928,16 @@ export const api = {
         // Only a tick on "Please, no photographs of me" is sent; silence stays silence.
         photo_consent: data.noPhotographs ? false : undefined,
         seat_key: data.seatKey || undefined,
+        // The pass's "Let this host tell me about future sits": sent only from the pass.
+        future_sits: typeof data.future_sits === 'boolean' ? data.future_sits : undefined,
       };
       return authedFetch(`${API_URL}/api/events/${slug}/rsvp`, {
         method: 'POST',
         body: JSON.stringify(body),
       });
     },
+    /** The signed-in account keeps a seat asked for without one (worker/src/seatKeep.ts). */
+    keep: async (token: string) => authedFetch(`${API_URL}/api/rsvp/${encodeURIComponent(token)}/keep`, { method: 'POST' }),
     get: async (token: string) => {
       const res = await fetchWithTimeout(`${API_URL}/api/rsvp/${token}`, {
         headers: { 'Content-Type': 'application/json' },

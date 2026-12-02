@@ -418,6 +418,8 @@ export interface RSVPFormData {
   noPhotographs?: boolean;
   /** A random key kept by this browser per session, so a second tap finds the first seat. */
   seatKey?: string;
+  /** The pass's "Let this host tell me about future sits". Absent from the sheet. */
+  future_sits?: boolean;
 }
 
 export interface EventFormData {
