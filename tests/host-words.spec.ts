@@ -150,3 +150,16 @@ test('shows the sit’s teas before the guest asks for a seat', async ({ page })
   await expect(page.getByTestId('pass-teas')).toContainText('Phoenix Mountain');
   await noSideScroll(page);
 });
+
+test('a guest picks their country for the WhatsApp number, from anywhere', async ({ page }) => {
+  const sent = await mock(page, session());
+  await page.goto('/event/ana-table');
+  const ask = page.getByTestId('pass-ask');
+  await ask.getByLabel('Your name').fill('Mei');
+  await ask.getByLabel('Country', { exact: true }).selectOption('ID');
+  await ask.getByLabel('WhatsApp number').fill('811222333');
+  await ask.getByRole('button', { name: 'Request my seat', exact: true }).click();
+  await expect.poll(() => sent.length).toBe(1);
+  expect(sent[0].phone_number).toBe('+62811222333');
+  await noSideScroll(page);
+});

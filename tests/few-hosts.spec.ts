@@ -264,7 +264,7 @@ for (const size of SIZES) {
         const change = sheet.getByRole('button', { name: 'Change' });
         if (await change.count()) await change.click();
         await sheet.getByRole('button', { name: 'WhatsApp', exact: true }).click();
-        await sheet.getByLabel('Country code').fill('+62');
+        await sheet.getByLabel('Country', { exact: true }).selectOption('ID');
         await sheet.getByLabel('WhatsApp number').fill('812345678');
         const sent = guest.page.waitForResponse(r => /\/api\/events\/[^/]+\/rsvp$/.test(r.url()) && r.request().method() === 'POST');
         await sheet.getByRole('button', { name: 'Request my seat' }).click();
