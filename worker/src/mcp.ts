@@ -1,3 +1,4 @@
+import { voidStockReturnStatements } from './voidStockReturn';
 import { hasPublicStatus } from '../../src/lib/productPublication';
 import { INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { personalInventoryAccessSql } from './personalShelf';
@@ -3024,33 +3025,19 @@ async function commitVoidInvoice(
     for (const item of lineItems) {
       if (!item.product_id) continue;
       const product = await env.DB.prepare(
-        'SELECT id, stock_grams, given_name, product_name, status, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
+        'SELECT id, type, stock_grams, quantity_units, given_name, product_name, status, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
       ).bind(item.product_id, m.accountId).first() as any;
       if (!product) continue;
 
-      const currentStock = Number(product.stock_grams || 0);
       const qty = Number(item.quantity) || 0;
-      const newBalance = currentStock + qty;
-
-      stmts.push(
-        env.DB.prepare('UPDATE products SET stock_grams = stock_grams + ? WHERE id = ? AND account_id = ?')
-          .bind(qty, item.product_id, m.accountId)
-      );
-      stmts.push(
-        env.DB.prepare(
-          'UPDATE product_listings SET stock_grams = stock_grams + ?, updated_at = datetime(\'now\') WHERE id = ?'
-        ).bind(qty, `list_${item.product_id}`)
-      );
-      stmts.push(
-        env.DB.prepare(
-          `INSERT INTO stock_ledger (id, product_id, delta, balance_after, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
-           VALUES (?, ?, ?, ?, 'VOID', ?, ?, ?, ?, ?)`
-        ).bind(
-          crypto.randomUUID(), item.product_id, qty, newBalance,
-          m.invoiceId, invoice.invoice_number, m.userEmail,
-          `MCP void_invoice${m.reason ? ': ' + m.reason : ''}`, m.accountId,
-        )
-      );
+      // Grams for tea, whole pieces for teaware, as the Orders screen's void does.
+      const restored = voidStockReturnStatements<D1PreparedStatement>(env.DB, {
+        accountId: m.accountId, product, quantity: qty,
+        invoiceId: m.invoiceId, invoiceNumber: invoice.invoice_number, userEmail: m.userEmail,
+        note: `MCP void_invoice${m.reason ? ': ' + m.reason : ''}`,
+      });
+      const newBalance = restored.balanceAfter;
+      stmts.push(...restored.statements);
 
       if (product.status === 'Sold Out' && newBalance > 0) {
         stmts.push(
