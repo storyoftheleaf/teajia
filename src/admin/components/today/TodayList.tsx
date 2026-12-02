@@ -50,7 +50,7 @@ export interface StockRow { product: Product; word: string; note: string }
 /** How many rows a group shows before its "more" line (Adrian, 2026-12-02: "three plus from each section"). */
 const TODAY_SHOWN = 3;
 
-/** Today's groups, in the order the day is worked. Labels are placeholders. */
+/** Today's groups, in the order the day is worked. Names: Adrian's yes, 2026-12-02. */
 const TODAY_GROUPS: Array<{ id: string; label: string; kinds: AttentionItem['kind'][] }> = [
   { id: 'money', label: 'Payments to confirm', kinds: ['claim'] },
   { id: 'send', label: 'To send', kinds: ['unsent'] },
