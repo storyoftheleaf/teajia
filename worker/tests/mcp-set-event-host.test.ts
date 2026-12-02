@@ -42,4 +42,12 @@ describe('set_event_host', () => {
     expect(await call(db, { slug: 'bonsai', contributor_id: 'theirs' })).toMatchObject({ error: 'person_not_found' });
     expect(await call(db, { slug: 'bonsai', contributor_id: 'draft' })).toMatchObject({ error: 'person_not_found' });
   });
+
+  it('is reached through update_event by a client with an older tool list', async () => {
+    const db = makeDb();
+    const update = (args: unknown) => H.update_event({ DB: db as unknown as D1Database }, AUTH as never, args);
+    const preview = await update({ slug: 'bonsai', host_contributor_id: 'adrian' }) as any;
+    expect(await update({ slug: 'bonsai', host_contributor_id: 'adrian', confirm: preview.confirmation_token })).toMatchObject({ committed: true });
+    expect(db.sqlite.prepare(`SELECT contributor_id FROM event_contributors WHERE role = 'lead_host'`).all()).toEqual([{ contributor_id: 'adrian' }]);
+  });
 });
