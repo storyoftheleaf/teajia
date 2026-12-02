@@ -637,6 +637,13 @@ const updateEvent: ToolHandler = async (env, auth, args) => {
     if (alongside.length) throw new Error(`teas is sent alone: it was sent with ${alongside.join(', ')}, which would be dropped. Change those in a separate update_event call.`);
     return addEventTeas(env, auth, args);
   }
+  // The host likewise: set_event_host's handler, for a client whose tool list
+  // predates it. Send host_contributor_id alone, on the preview and the confirm.
+  if (args?.host_contributor_id !== undefined) {
+    const alongside = Object.keys(args).filter(k => !['host_contributor_id', 'event_id', 'slug', 'confirm'].includes(k) && args[k] !== undefined);
+    if (alongside.length) throw new Error(`host_contributor_id is sent alone: it was sent with ${alongside.join(', ')}, which would be dropped. Change those in a separate update_event call.`);
+    return setEventHost(env, auth, { ...args, contributor_id: args.host_contributor_id });
+  }
   const confirm = enteredText(args?.confirm);
   const key = requiredText('event', args?.event_id ?? args?.slug);
   const current = await loadEvent(env, auth.accountId, key);
@@ -1218,6 +1225,7 @@ const defs: ToolDefinition[] = [
       properties: {
         ...EVENT_REF,
         ...EDITABLE_PROPERTIES,
+        host_contributor_id: { type: 'string', description: 'Sent alone: names who hosts the session, as set_event_host does (ids from list_contributors).' },
         clear_fields: {
           type: 'array', items: { type: 'string' },
           description: `Optional fields to blank: ${[...CLEARABLE].join(', ')}.`,
