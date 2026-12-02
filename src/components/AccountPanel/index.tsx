@@ -1,5 +1,6 @@
 
 import { invoicesTable } from './invoicesWaiting';
+import { LedgerView } from './ledger/LedgerView';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Sun, Moon, Loader2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -998,7 +999,34 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
             {/* MAIN: Launchpad for any authenticated tier (member, staff, owner).
                 Tier gates which tiles appear inside LaunchpadView. ReaderView
                 still handles the signed-out case below. */}
-            {panelView === 'main' && auth.isAuthenticated && (
+            {panelView === 'main' && auth.isAuthenticated && asPage && (
+              <LedgerView
+                user={auth.user}
+                avatarDataUrl={avatarDataUrl}
+                onAvatarClick={handleAvatarClick}
+                hasManageRoom={isTokenScopedToAccount(activeAccountId) && manageNav.hasTableRoom}
+                manageEntryPath={manageNav.today?.path ?? manageNav.tableItems[0]?.path ?? '/admin/collections'}
+                manageRooms={manageNav.tableItems.filter(item => item.id !== 'settings')}
+                isPlatformOwner={auth.isAdmin}
+                siteProblemCount={siteProblemCount}
+                canReadAtlas={canReadAtlas}
+                membershipsCount={memberships.length}
+                invoicesTable={invoiceCounts?.table ?? null}
+                attentionItems={attentionItems}
+                readiness={teaMasterReadiness}
+                payAccess={payAccessQuery.data ?? null}
+                payAccessBusy={payAccessMutation.isPending}
+                teaCredit={teaCredit}
+                onApprovePayAccess={id => payAccessMutation.mutate({ id, decision: 'approve' })}
+                onDeclinePayAccess={id => payAccessMutation.mutate({ id, decision: 'decline' })}
+                lastTasting={tastingJournal[0] ?? null}
+                dispositionName={dispositionName}
+                onOpenLocationSwitcher={() => setPanelView('location-switcher')}
+                onSignOut={handleSignOut}
+              />
+            )}
+
+            {panelView === 'main' && auth.isAuthenticated && !asPage && (
               <LaunchpadView
                 user={auth.user}
                 avatarDataUrl={avatarDataUrl}

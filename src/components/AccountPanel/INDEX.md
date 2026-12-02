@@ -6,7 +6,9 @@
 
 - `index.tsx`: authentication, panel navigation, focus/scroll behavior, account context, and view dispatch.
 - `ReaderView.tsx`: signed-out entry and public exploration.
-- `LaunchpadView.tsx`: signed-in member, staff, owner, and platform tiles.
+- `ledger/LedgerView.tsx`: Your Table as a page, the Ledger look Adrian chose (2026-12-02). One page that grows by what the person does: The site (platform owner), Your shop (a seller: `InvoicesSection`, the shop's waiting list through Today's own `TodayList`, the Manage rooms), Hosting (setting up, their tables with seats asked for, pay requests, tea credit), then Your table (next seat, orders, sits from `GET /api/me/seats`, teas kept, journal). Group names are placeholders until Adrian names them.
+- `ledger/ledgerParts.tsx`: the Ledger's row, block label, door line and tea photographs.
+- `LaunchpadView.tsx`: the overlay's tiles (only while the page switch is off), and `buildWaitingLine`, which the Ledger's line under the name reuses.
 - `AccountSwitcherChip.tsx`: which table the person is sitting at, and the switch between tables.
 - `TastingJournalView.tsx`, `MyCollection.tsx`, `CellarView.tsx`: personal tea surfaces.
 - `workflows.ts`: the signed-out explore links (`READER_EXPLORE_LINKS`).
@@ -20,7 +22,7 @@
 
 - `src/lib/yourTablePage.ts` is the switch (off; `VITE_YOUR_TABLE_PAGE_OPEN` on the site, `YOUR_TABLE_PAGE_OPEN` in the worker). Plan: `todo/plans/your-table.md`, build stages 1 to 3.
 - Open, `index.tsx` renders with `asPage` at `/account`, `/account/sessions` and `/account/tea-houses`: the view is the address, the session tabs are `?when=`, the switcher's search is `?q=`, and the journal and Tea Chest tiles go to their own pages instead of the panel's copies. `useYourTablePage.ts` is how the app shell sends the glyph and "open Your Table" there.
-- `LaunchpadView` takes `grouped` for the page: the same tiles, each keeping its word, under the plan's quiet headings (`TILE_GROUPS`).
+- The page renders `LedgerView` instead of the tiles. The sessions view (`/account/sessions`) and the switcher (`/account/tea-houses`) keep their addresses; the switcher opens from "Switch table" in the Ledger's foot.
 - Each journal tasting carries one share line (`src/components/tasting/JournalShareLine.tsx`), read in one call from `GET /api/family/tasting-shares`, and opens the one Share step.
 - Closed, none of this runs and the overlay below is unchanged.
 

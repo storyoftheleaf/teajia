@@ -2,7 +2,27 @@
 
 > Original account grouping and return-navigation decisions. The [current delivery plan](../../docs/CONSOLIDATED_DIRECTION.md) determines which work proceeds.
 
-Status: proposal, 2026-11-25. Nothing built. It waits on Adrian's yes in [docs/SECTIONS.md](../../docs/SECTIONS.md), decision 6.
+Status: the page, its addresses and the share lines are built (stages 1 to 3). On 2026-12-02 Adrian chose the Ledger look (option 2 of three) and the tiles of decision 3 gave way to it; see "The Ledger" below.
+
+## The Ledger (Adrian, 2026-12-02)
+
+Adrian asked for Your Table redone from scratch, "one for me as the admin" and for the guests, deciding per kind of person what belongs. Three looks were drawn and he picked 2, the Ledger: no cover photograph, the name with one gold italic line for the most pressing thing, and on a wide screen two columns, what needs you on a quiet tint and what is yours beside it, in the shop's own rows.
+
+One page grows with what the person does (`src/components/AccountPanel/ledger/LedgerView.tsx`):
+
+| Group (placeholder name) | Who | Blocks |
+|---|---|---|
+| The site | platform owner | site problems to fix, doors to Today, Tea atlas, Library, Fixes |
+| Your shop | a seller | Invoices (`InvoicesSection`), Waiting on you (Today's `TodayList`, reported payments left to Invoices), Manage rooms |
+| Hosting | someone hosting or setting up | Setting up, Your tables (seats taken, people asking, Answer), Pay requests, Tea credit |
+| Your table | everyone | Your next seat, Your orders, Your sits (`GET /api/me/seats`), Teas you kept, Your journal, Host a table for someone who may host and has nothing waiting, Find your tea until the quiz is taken; foot: Tea Chest, Favourites, Journey, Your page, Switch table, Settings, Sign out |
+
+"remember" is Favourites and "sessions" is Journey and Your sits; neither is a door of its own any more.
+
+Still open:
+- The group and block names are placeholders; Adrian names them.
+- Not built, no read behind them yet: After a table (thank-you to send, guest book words, photos offered) as one list, low stock on Your Table, hosts waiting for approval and reports, Tea table holds for Adrian, and blocks for staff in another shop, a tea space owner and a writer.
+- Real use: a guest with a kept seat, a seller and Adrian each open `/account` on a phone and find what they came for.
 
 > **Revised 2026-11-25, second pass.** Your Table also gains two doors from [guests-and-tea-masters.md](guests-and-tea-masters.md): "Host a table" and "add your table" (private, area only), and favourites in three kinds (articles, shop teas, Tea Chest teas).
 >
@@ -31,7 +51,7 @@ Your Table is everything that is yours on Teajia: what you tasted, what you phot
 
 1. **Your Table becomes a page at `/account`.** The same glyph opens it. On a phone the panel was already a full sheet, so the look barely changes; what changes is that it is a real address and back works.
 2. **It is not a bar word.** The glyph is its door, on the bar and on the rail, as now.
-3. **Every tile keeps its word.** No label changes. The tiles are grouped under five quiet headings:
+3. **Superseded 2026-12-02 by the Ledger.** Every tile keeps its word. No label changes. The tiles are grouped under five quiet headings:
 
    | Group | Tiles | Where each goes |
    |---|---|---|

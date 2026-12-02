@@ -1,0 +1,159 @@
+// The Ledger's parts (Adrian chose look 2, 2026-12-02): the shop's own row
+// made for people, tables and teas, a block's spaced gold label, a line of
+// quiet doors and a wrapping line of tea photographs. They decide nothing but
+// the row; LedgerView decides who sees which block.
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { TYPOGRAPHY_CLASSES } from '../../../designTokens';
+import { mediaUrl } from '../../../lib/mediaUrl';
+
+export const LEDGER_LABEL = `${TYPOGRAPHY_CLASSES.label} text-tea-gold`;
+
+/** A block: its gold label, an optional italic line beside it, then its rows. */
+export function LedgerBlock({ id, label, line, children }: { id: string; label: string; line?: string | null; children: React.ReactNode }) {
+  return (
+    <section className="mt-6" data-block={id} aria-label={label}>
+      <div className="flex flex-wrap items-baseline gap-x-3 border-b border-tea-border pb-2">
+        <h3 className={`${LEDGER_LABEL} m-0`}>{label}</h3>
+        {line && <p className="m-0 font-body text-ui-13 italic text-tea-text-sec">{line}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** A group's name, said once above its blocks when a column holds more than one group. */
+export function LedgerGroup({ name, children }: { name: string; children: React.ReactNode }) {
+  return (
+    <div className="pt-4" data-group={name}>
+      <h2 className="m-0 font-display text-ui-24 font-normal text-tea-text">{name}</h2>
+      {children}
+    </div>
+  );
+}
+
+/** The small square at a row's left: a photograph, else a day or initials. */
+export function LedgerTile({ photo, mark, small = false }: { photo?: string | null; mark?: [string, string?]; small?: boolean }) {
+  const box = small ? 'h-9 w-9' : 'h-12 w-12 lg:h-[3.25rem] lg:w-[3.25rem]';
+  if (photo) return <img src={mediaUrl(photo)} alt="" loading="lazy" className={`${box} shrink-0 rounded-md object-cover`} />;
+  const [top, bottom] = mark ?? ['·'];
+  return (
+    <span className={`${box} flex shrink-0 flex-col items-center justify-center rounded-md bg-tea-accent-sub text-tea-text`} aria-hidden="true">
+      <span className={`font-display leading-none ${small ? 'text-ui-14' : 'text-ui-18'}`}>{top}</span>
+      {bottom && !small && <span className="mt-0.5 font-sans text-ui-10 leading-none text-tea-text-sec">{bottom}</span>}
+    </span>
+  );
+}
+
+/**
+ * One row, as the shop draws a tea: tile, title and meta, an italic note, and
+ * a right-hand block for an amount and what to do. On a phone the right-hand
+ * block drops under the words rather than squeezing them. `to` makes the
+ * words open the row's own page; `end` carries its actions.
+ */
+export function LedgerRow({ tile, title, meta, note, amount, end, to, under = false, testId }: {
+  tile: React.ReactNode;
+  title: string;
+  meta?: string | null;
+  note?: string | null;
+  amount?: string | null;
+  end?: React.ReactNode;
+  to?: string;
+  under?: boolean;
+  testId?: string;
+}) {
+  const words = (
+    <>
+      <span className={`block font-display font-medium leading-tight text-tea-text ${under ? 'text-ui-16' : 'text-ui-18'}`}>{title}</span>
+      {meta && <span className="mt-0.5 block font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">{meta}</span>}
+      {note && <span className="mt-0.5 block font-body text-ui-13 italic leading-snug text-tea-text-sec">{note}</span>}
+    </>
+  );
+  return (
+    <li className={`flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-tea-border py-3 ${under ? 'pl-6 lg:pl-8' : ''}`} data-testid={testId}>
+      {tile}
+      {to
+        ? <Link to={to} className="min-w-0 flex-1 basis-36 hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</Link>
+        : <div className="min-w-0 flex-1 basis-36">{words}</div>}
+      {(amount || end) && (
+        <div className="ml-auto flex shrink-0 items-center gap-3">
+          {amount && <span className="num font-sans text-ui-14 font-medium tabular-nums text-tea-text">{amount}</span>}
+          {end}
+        </div>
+      )}
+    </li>
+  );
+}
+
+/** A quiet word that goes somewhere, for a row's right-hand block. */
+export function LedgerGo({ to, children, gold = false }: { to: string; children: React.ReactNode; gold?: boolean }) {
+  return (
+    <Link
+      to={to}
+      className={`tap-target inline-flex min-h-tap items-center px-1 font-sans text-ui-13 transition-colors ${gold ? 'text-tea-gold-lt hover:text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/** One quiet line of doors, wrapping, never scrolling sideways; space between, so a wrapped line never starts on a dot. */
+export function LedgerDoors({ doors, label }: { doors: ReadonlyArray<{ label: string; to?: string; onClick?: () => void }>; label?: string }) {
+  return (
+    <p className="m-0 flex flex-wrap items-center gap-x-5 py-1 font-sans text-ui-13 text-tea-text-sec">
+      {label && <span className={LEDGER_LABEL}>{label}</span>}
+      {doors.map(door => (
+        <span key={door.label} className="flex items-center">
+          {door.to
+            ? <Link to={door.to} className="tap-target inline-flex min-h-tap items-center font-sans text-ui-13 text-tea-text-sec hover:text-tea-gold-lt">{door.label}</Link>
+            : <button type="button" onClick={door.onClick} className="tap-target inline-flex min-h-tap items-center font-sans text-ui-13 text-tea-text-sec hover:text-tea-gold-lt">{door.label}</button>}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** Teas as a line of small photographs that wraps; each opens its own page. */
+export function LedgerTeas({ teas, wide = false }: { teas: ReadonlyArray<{ id: string; name: string; meta?: string | null; photo?: string | null; to: string }>; wide?: boolean }) {
+  return (
+    <ul className={`m-0 grid list-none gap-x-3 gap-y-4 p-0 pt-3 ${wide ? 'grid-cols-3 sm:grid-cols-4 lg:grid-cols-6' : 'grid-cols-3 sm:grid-cols-4'}`}>
+      {teas.map(tea => (
+        <li key={tea.id} className="min-w-0">
+          <Link to={tea.to} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">
+            {tea.photo
+              ? <img src={mediaUrl(tea.photo)} alt="" loading="lazy" className="aspect-square w-full rounded-md object-cover" />
+              : <span className="flex aspect-square w-full items-center justify-center rounded-md bg-tea-accent-sub font-display text-ui-24 text-tea-text-sec" aria-hidden="true">{tea.name.charAt(0)}</span>}
+            <span className="mt-2 block font-display text-ui-16 font-medium leading-tight text-tea-text group-hover:text-tea-gold">{tea.name}</span>
+            {tea.meta && <span className="mt-0.5 block font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">{tea.meta}</span>}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A day as the tile shows it: "6" over "Dec". */
+export function dayMark(iso: string, timeZone?: string | null): [string, string] {
+  const date = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
+  if (Number.isNaN(date.getTime())) return ['·', ''];
+  const zone = timeZone || undefined;
+  try {
+    return [
+      new Intl.DateTimeFormat('en-GB', { day: 'numeric', timeZone: zone }).format(date),
+      new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: zone }).format(date),
+    ];
+  } catch {
+    return [String(date.getUTCDate()), date.toLocaleDateString('en-GB', { month: 'short' })];
+  }
+}
+
+/** A day as a row says it: "Sun 6 Dec". */
+export function dayWords(iso: string, timeZone?: string | null): string {
+  const date = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
+  if (Number.isNaN(date.getTime())) return '';
+  try {
+    return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: timeZone || undefined }).format(date).replace(',', '');
+  } catch {
+    return date.toDateString();
+  }
+}
