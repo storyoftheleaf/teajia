@@ -649,13 +649,13 @@ describe('wayfinding', () => {
     }
   });
 
-  it('keeps wayfinding preview-only while the approved reference routes work in the normal app', () => {
+  it('lists Tea Types in every build, with Origins kept to the preview', () => {
     expect(wisdomSections(true)).toEqual(expect.arrayContaining([
       expect.objectContaining({ id: 'types', label: 'Types', path: '/wisdom/types' }),
       expect.objectContaining({ id: 'regions', label: 'Origins', path: '/wisdom/regions' }),
     ]));
     expect(wisdomSections(false).map(section => section.label)).toEqual([
-      'Overview', 'Plants', 'Regions', 'Producers', 'Marks', 'Styles', 'Named', 'Glossary',
+      'Overview', 'Plants', 'Types', 'Regions', 'Producers', 'Marks', 'Styles', 'Named', 'Glossary',
     ]);
     expect(sectionForPath('/wisdom/glossary')).toBe('glossary');
     expect(WISDOM_SECTIONS).toEqual(wisdomSections(TEA_REFERENCE_PREVIEW_ENABLED));
@@ -755,7 +755,7 @@ describe('wayfinding', () => {
     for (const section of WISDOM_SECTIONS) {
       expect(html).toContain(`href="${section.path}"`);
     }
-    expect(html.includes('href="/wisdom/types"')).toBe(TEA_REFERENCE_PREVIEW_ENABLED);
+    expect(html).toContain('href="/wisdom/types"');
     expect(html).toContain(TEA_REFERENCE_PREVIEW_ENABLED ? '>Origins<' : '>Regions<');
   });
 
@@ -853,14 +853,10 @@ describe('Tea Reference type preview', () => {
     expect(index).toContain('href="/wisdom/family/puer"');
     expect(index).toContain('href="/wisdom/type/sheng"');
     expect(index).not.toContain('href="/wisdom/type/shou"');
-    if (TEA_REFERENCE_PREVIEW_ENABLED) {
-      expect(index).toContain('>Types<');
-      expect(index).toContain('>Origins<');
-      expect(index).toContain('8 sections');
-    } else {
-      expect(index).not.toContain('href="/wisdom/types"');
-      expect(index).toContain('>Regions<');
-    }
+    expect(index).toContain('href="/wisdom/types"');
+    expect(index).toContain('>Types<');
+    expect(index).toContain('9 sections');
+    expect(index).toContain(TEA_REFERENCE_PREVIEW_ENABLED ? '>Origins<' : '>Regions<');
 
     const family = renderPreview('/wisdom/family/puer');
     expect(family).toContain('Pu’er');

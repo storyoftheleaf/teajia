@@ -14,7 +14,8 @@ import { useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
  *
  * Until his own house is shown, it stands first as a placeholder, one house
  * with two spaces, plainly marked for him to replace (his words: placeholders
- * never hold a build). The doors to Build, Work and Visit stay below.
+ * never hold a build). Below it, every Tea spaces page in three rows: Visit,
+ * Make your own, Work with Adrian.
  */
 const PLACEHOLDER_HOUSE = {
   name: 'Adrian’s house',
@@ -27,14 +28,35 @@ export default function TeaHousesOverviewPage() {
   const hasWork = (work.data?.houses.length ?? 0) > 0;
   const houses = spaces.data?.houses ?? [];
   const ownSpaces = spaces.data?.spaces ?? [];
-  const doors = [
-    ...(hasWork ? [
-      { to: '/tea-houses/build', label: 'Build one with me' },
-      { to: '/tea-houses/work', label: 'Houses I have worked on' },
-    ] : []),
-    { to: '/tea-houses/visit', label: 'Find a tea house to visit' },
-    // The design offer, reachable from Create (home board, create-1).
-    { to: '/advise', label: 'Design a tea space with Adrian' },
+  // Every Tea spaces page is listed here, in three rows, so none is found
+  // only from a side link (site map, 2026-12-02). The row names are
+  // placeholders until Adrian names them.
+  const rows: { label: string; doors: { to: string; label: string }[] }[] = [
+    {
+      label: 'Visit',
+      doors: [
+        { to: '/tea-houses/visit', label: 'Find a tea house to visit' },
+        { to: '/spaces', label: 'Places to sit with tea' },
+        { to: '/find-a-table', label: 'Find a table near you' },
+      ],
+    },
+    {
+      label: 'Make your own',
+      doors: [{ to: '/tea-houses/ideas', label: 'Ideas for your own space' }],
+    },
+    {
+      label: 'Work with Adrian',
+      doors: [
+        // The design offer, reachable from Create (home board, create-1).
+        { to: '/advise', label: 'Design a tea space with Adrian' },
+        { to: '/for-your-space', label: 'Bring tea to your space' },
+        { to: '/store-launch-playbook', label: 'Open a tea shop' },
+        ...(hasWork ? [
+          { to: '/tea-houses/build', label: 'Build one with me' },
+          { to: '/tea-houses/work', label: 'Houses I have worked on' },
+        ] : []),
+      ],
+    },
   ];
   const title = BAR_WORDS.houses;
 
@@ -91,13 +113,18 @@ export default function TeaHousesOverviewPage() {
         </section>
       )}
 
-      <ul className="mt-10 flex flex-col border-t border-tea-border" aria-label="More about tea houses">
-        {doors.map(door => (
-          <li key={door.to} className="border-b border-tea-border">
-            <Link to={door.to} className={`${T.h3} text-tea-text hover:text-tea-gold-lt flex items-center py-5 tap-target`}>{door.label}</Link>
-          </li>
-        ))}
-      </ul>
+      {rows.map(row => (
+        <section key={row.label} className="mt-10" aria-label={row.label} data-testid="tea-spaces-row">
+          <h2 className={`${T.label} text-tea-text-sec`}>{row.label}</h2>
+          <ul className="mt-3 flex flex-col border-t border-tea-border">
+            {row.doors.map(door => (
+              <li key={door.to} className="border-b border-tea-border">
+                <Link to={door.to} className={`${T.h3} text-tea-text hover:text-tea-gold-lt flex items-center py-5 tap-target`}>{door.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

@@ -12,7 +12,7 @@
  * 10px caps the reference used to run under every row on every page.
  */
 import React, { useMemo, useState } from 'react';
-import { ReadShelves } from '../../components/shared/ReadShelves';
+import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { CULTIVARS, MARKS, NAMED_TEAS, PRODUCERS, REGIONS, STYLES } from '../../wisdom';
@@ -110,8 +110,11 @@ export const WisdomHomeContent: React.FC<{
   previewDiagnostic?: string;
   previewDataset?: boolean;
   pageClassName?: string;
+  /** Rows listed above the holdings that are not part of the static dataset's count, such as Tea Types. */
+  leading?: Holding[];
 }> = ({
   holdings = PUBLISHED_WISDOM_HOLDINGS,
+  leading = [],
   search = searchHoldings,
   previewDiagnostic,
   previewDataset = false,
@@ -156,7 +159,6 @@ export const WisdomHomeContent: React.FC<{
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
 
-      <ReadShelves here="wisdom" />
       <WisdomSubNav active="overview" />
 
       <div className="mt-7">
@@ -180,12 +182,12 @@ export const WisdomHomeContent: React.FC<{
 
         {!searching && (
           <IndexList>
-            {holdings.map(holding => (
+            {[...leading, ...holdings].map(holding => (
               <HoldingRow
                 key={holding.to}
                 to={holding.to}
                 name={holding.label}
-                cells={[`${holding.count} entries`]}
+                cells={holding.count > 0 ? [`${holding.count} entries`] : []}
                 note={holding.description}
               />
             ))}
@@ -267,6 +269,23 @@ export const WisdomHomeContent: React.FC<{
   );
 };
 
-const WisdomHomePage: React.FC = () => <WisdomHomeContent />;
+/**
+ * Tea Types (families, then the types they hold) opens the list, because it is
+ * the top of the hierarchy a tea sits in. Its rows come from the live shop, so
+ * it is counted apart from the static dataset's total below.
+ */
+export function teaTypesHolding(catalogue: { families: unknown[]; types: unknown[] } | null): Holding {
+  return {
+    label: 'Tea Types',
+    to: '/wisdom/types',
+    count: catalogue ? catalogue.families.length + catalogue.types.length : 0,
+    description: 'Tea families and the types they hold, connected to teas in the shop.',
+  };
+}
+
+const WisdomHomePage: React.FC = () => {
+  const { catalogue } = useTeaReferenceCatalogue();
+  return <WisdomHomeContent leading={[teaTypesHolding(catalogue)]} />;
+};
 
 export default WisdomHomePage;

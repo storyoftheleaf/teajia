@@ -24,6 +24,7 @@ import { SessionPhoto } from '../components/sessions/SessionPhoto';
 import { TeaCard, TeaCardMeta, TeaCardTitle } from '../components/tea/TeaCard';
 import { AskAboutATea, AskForm, QuestionPage, QuestionPiece } from '../components/teaTable/KnowThisTea';
 import { useHeldTitle } from '../hooks/useHeldTitle';
+import { HOST_TABLE_PATH, hostedTablesOpen } from '../hooks/useMayHost';
 
 // The Tea Table (todo/plans/tea-table.md; the rule is "The Tea Table" in
 // CLAUDE.md). What people chose to put on the table, newest first, grouped by
@@ -268,6 +269,8 @@ export default function TeaTablePage() {
           <span aria-current="page" className="btn-tab">On the table</span>
           <Link to="/events" className="btn-tab">Sessions</Link>
           <Link to="/people" className="btn-tab">People</Link>
+          {/* Hosting belongs with the table (site map, 2026-12-02); before, only Home led here. */}
+          {hostedTablesOpen() && <Link to={HOST_TABLE_PATH} className="btn-tab">Host a table</Link>}
         </div>
 
         {questions && questionId ? <QuestionPage id={questionId} onBack={() => setQuestion(null)} /> : questions && asking ? (

@@ -553,9 +553,9 @@
     {
      "key": "spaces",
      "title": "Ideas for your own space",
-     "state": "pink",
-     "now": "Wrong page for its words. No ideas on it.",
-     "take": "The words promise ideas; the page lists one space",
+     "state": "yellow",
+     "now": "Opens the ideas for a tea space of your own at /tea-houses/ideas (2026-12-02). The page of places it used to open, /spaces, now sits under Visit on Tea spaces.",
+     "take": "Ideas for making a tea space of your own",
      "purpose": "By its words, for someone who wants to make a tea corner of their own: ideas, setups, what to start with.",
      "use": "- Look through spaces\n- Open one, see what it holds\n- Ask for help (inquiry) or visit",
      "missing": [
@@ -563,11 +563,11 @@
        "t": "Any ideas for making your own space (the words for \"Make your own\" do not exist)",
        "who": "draft",
        "id": "spaces-0",
-       "today": "\"Ideas for your own space\" opens a page with no ideas on it.",
-       "after": "It opens your ideas for making a tea space at home.",
+       "today": "\"Ideas for your own space\" opens the six tea space ideas that sat unlisted in Lessons.",
+       "after": "The ideas page carries your own words and photos for \"Make your own\".",
        "head": "Ideas for making a tea space at home",
-       "detail": "\"Ideas for your own space\" on home opens a page with no ideas on it. It fills with your words for \"Make your own\".",
-       "whoText": "This needs your words (on your list as \"Ideas for making your own tea space\"). I draft the page from them."
+       "detail": "\"Ideas for your own space\" now opens the six tea space ideas (moved out of Lessons on 2026-12-02). They are the old Craft words; your own words and photos for making a tea space at home would replace them.",
+       "whoText": "This needs your words and photos. I draft the page from them."
       },
       {
        "t": "The WhatsApp button has no number",
@@ -583,10 +583,10 @@
        "t": "A second list of places beside /tea-houses/visit and /find-a-table",
        "who": "draft",
        "id": "spaces-2",
-       "today": "/spaces is a second list of places beside two others.",
+       "today": "/spaces is listed on Tea spaces under Visit, beside /tea-houses/visit and /find-a-table.",
        "after": "It is folded into the one list of places.",
        "head": "/spaces folded into the one list",
-       "detail": "/spaces is one of the three lists of places. It folds into the one list if you say yes to it.",
+       "detail": "/spaces is one of three lists of places. All three now sit together under Visit on the Tea spaces page; folding them into one list is still open.",
        "whoText": "I draft it once you say yes."
       }
      ],
@@ -595,7 +595,7 @@
       "Video 086 round yin-yang window with candle and yixing pot"
      ],
      "board": "https://claude.ai/artifact/CFSjfmwxRUzjqW3C9c2XYe",
-     "live": "https://www.teajia.com/spaces"
+     "live": "https://www.teajia.com/tea-houses/ideas"
     }
    ]
   },

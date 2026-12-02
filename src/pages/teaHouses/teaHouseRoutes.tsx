@@ -17,6 +17,7 @@ const TeaHousesOverviewPage = lazyWithRetry(() => import('./TeaHousesOverviewPag
 const TeaHousesBuildPage = lazyWithRetry(() => import('./TeaHousesBuildPage'));
 const TeaHousesWorkPage = lazyWithRetry(() => import('./TeaHousesWorkPage'));
 const TeaHousePortfolioPage = lazyWithRetry(() => import('./TeaHousePortfolioPage'));
+const TeaSpaceIdeasPage = lazyWithRetry(() => import('./TeaSpaceIdeasPage'));
 
 const page = (Page: ComponentType) => <ErrorBoundary><Suspense fallback={<EmblemLoader />}><Page /></Suspense></ErrorBoundary>;
 
@@ -26,6 +27,7 @@ export function teaHouseRoutes() {
   return [
     <Route key="visit" path="/tea-houses/visit" element={page(TeaHousesVisitPage)} />,
     <Route key="overview" path="/tea-houses" element={page(TeaHousesOverviewPage)} />,
+    <Route key="ideas" path="/tea-houses/ideas" element={page(TeaSpaceIdeasPage)} />,
     <Route key="build" path="/tea-houses/build" element={page(TeaHousesBuildPage)} />,
     <Route key="work" path="/tea-houses/work" element={page(TeaHousesWorkPage)} />,
     <Route key="house" path="/tea-houses/work/:slug" element={page(TeaHousePortfolioPage)} />,

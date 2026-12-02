@@ -7,10 +7,12 @@ const BACK_BTN = 'flex items-center gap-1.5 mb-8 group min-h-tap rounded-md hove
 
 interface TeaSpacesViewProps {
   onBack: () => void;
+  /** The word on the back button: where Back goes. */
+  backLabel?: string;
   onNavigateToAdvise?: () => void;
 }
 
-export const TeaSpacesView: React.FC<TeaSpacesViewProps> = ({ onBack, onNavigateToAdvise }) => {
+export const TeaSpacesView: React.FC<TeaSpacesViewProps> = ({ onBack, backLabel = 'Back', onNavigateToAdvise }) => {
   const [expandedSpace, setExpandedSpace] = useState<string | null>(null);
 
   const toggleSpace = (id: string) => {
@@ -21,7 +23,7 @@ export const TeaSpacesView: React.FC<TeaSpacesViewProps> = ({ onBack, onNavigate
     <div className="w-full pb-32">
       <button onClick={onBack} className={BACK_BTN}>
         <Icons.Back className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform text-tea-text-sec" />
-        <span className="font-serif text-sm text-tea-text-sec">Craft</span>
+        <span className="font-serif text-sm text-tea-text-sec">{backLabel}</span>
       </button>
 
       <div className="mb-6">
