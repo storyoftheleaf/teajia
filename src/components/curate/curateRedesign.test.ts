@@ -2,9 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { quoteWeightsFor, weightWord } from './curateRedesign';
 
 describe('the standard weights on the gram slider', () => {
-  it('marks loose leaf from 50 g to the kilo, with both jin', () => {
-    expect(quoteWeightsFor('Loose')).toEqual([50, 100, 150, 250, 500, 600, 1000]);
+  it('marks the weights Adrian named for loose leaf: the kilo and both jin', () => {
+    expect(quoteWeightsFor('Loose')).toEqual(expect.arrayContaining([500, 600, 1000]));
     expect(quoteWeightsFor(undefined)).toEqual(quoteWeightsFor('Loose'));
+  });
+
+  it('runs every form low to high, as the slider needs', () => {
+    for (const form of ['Loose', 'Rolled', 'Cake', 'Brick', 'Tuo', 'Ball', 'Bag'] as const) {
+      const marks = quoteWeightsFor(form);
+      expect([...marks].sort((a, b) => a - b)).toEqual([...marks]);
+    }
   });
 
   it('marks cakes at their pressed sizes', () => {
