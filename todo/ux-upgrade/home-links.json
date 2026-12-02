@@ -173,10 +173,10 @@
        "who": "draft",
        "id": "read-1",
        "today": "Four of the five lessons say \"coming soon\".",
-       "after": "All five lessons can be read.",
+       "after": "All four lessons are written as Read pages. Only you see them until you approve each one.",
        "head": "The four lessons still \"coming soon\"",
        "detail": "Lessons shows five pieces and four of them say \"coming soon\": Six Foundations, Brewing by Tea Type, Three Journeys, and Reading and Listening. I would write a first version of each from the Wisdom Base and your own pieces, in your voice, gongfu only.",
-       "whoText": "I write the first versions; you read each and correct it before it goes live."
+       "whoText": "Drafted. Read each one and correct it before it goes live."
       },
       {
        "t": "No Offer a piece door for a contributor",
@@ -414,13 +414,13 @@
       },
       {
        "t": "Teajia Bali opens a copy of the shop instead of its own page",
-       "who": "me",
+       "who": "you",
        "id": "create-5",
        "today": "Teajia Bali opens a copy of the shop.",
-       "after": "Teajia Bali opens its own page: the place, its photos, how to visit.",
+       "after": "A place opens its own house page once Adrian has shown one; Teajia Bali still opens the shop until its house page is shown.",
        "head": "A real page for Teajia Bali",
        "detail": "Teajia Bali opens a copy of the shop instead of a page about the place. I would give it its own page: the place, its photographs, and how to visit.",
-       "whoText": "I can build the page on my own. It looks its best once your house photos are in."
+       "whoText": "Built. Teajia Bali gets its own page as soon as you show its house page with photos."
       }
      ],
      "assets": [
@@ -481,23 +481,23 @@
      "missing": [
       {
        "t": "The plate is fixed in code: a new piece does not take its place by itself",
-       "who": "me",
+       "who": "done",
        "id": "porcelain-0",
        "today": "The magazine plate on home always shows Porcelain and Tea, even when a newer piece is out.",
-       "after": "It shows the newest piece by itself.",
+       "after": "The plate shows the newest story published from Manage, and Porcelain and Tea when none is. (done)",
        "head": "The magazine plate shows the newest piece",
        "detail": "The magazine plate on home always shows Porcelain and Tea, because it is fixed in the code. I would make it show the newest published piece by itself, so a new piece needs no code change.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       },
       {
        "t": "No teaware or tea from the story linked to the shop",
-       "who": "me",
+       "who": "done",
        "id": "porcelain-1",
        "today": "Porcelain and Tea names teaware and tea, but none of it links to the shop.",
-       "after": "Each piece of teaware or tea in the story links to its page in the shop.",
+       "after": "The story links to the shop's teaware. The shop has no teaware listed yet and the story names no tea by name, so it is one link for now. (done)",
        "head": "Linking the story to the shop",
        "detail": "Porcelain and Tea names teaware and tea, but none of it links to the shop. I would link each piece the story mentions to its shop page.",
-       "whoText": "I can build this on my own."
+       "whoText": "Done."
       }
      ],
      "assets": [],
@@ -780,13 +780,13 @@
       },
       {
        "t": "Portraits stored as product images",
-       "who": "me",
+       "who": "done",
        "id": "people-1",
        "today": "People's portraits are stored as if they were shop product photos.",
-       "after": "Portraits are stored as portraits, so they never show up among products.",
+       "after": "New portraits from Manage are kept under the person, beside what people upload themselves. (done)",
        "head": "Where portraits are kept",
        "detail": "People's portraits are stored as if they were shop product photos. I would move them to where portraits belong, so they can never show up among products.",
-       "whoText": "I can fix this on my own."
+       "whoText": "Done."
       }
      ],
      "assets": [
