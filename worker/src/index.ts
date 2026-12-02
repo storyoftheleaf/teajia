@@ -296,6 +296,7 @@ import { commitEditorialPilot, editorialPilotDigest, isApprovedPilotProjection, 
 import { readStoryDraft, saveStoryDraft, publishStoryDraft, storyReviewDigest } from './storyContentPublication';
 import { countAtPlace, describeSplit, isRefusal, listStockPlaces, movementGuardFor, readStockSplit, shiftPlace, writeSplitStatements, type StockSplit } from './stockPlaces';
 import { stockPlaceRoutes } from './stockPlaceRoutes';
+import { guestWhatsAppUrl } from './guestWhatsApp';
 
 interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv {
   DB: D1Database;
@@ -20393,17 +20394,13 @@ const handleApproveAttendee: Handler = async (request, env, params) => {
   const att = attendee as any;
   // The guest's own page link travels only to the owner and the session's host.
   const holdsLink = (await guestLinkSessions(env.DB, await guestLinkCaller(env, ctx), [String(att.event_id)])).has(String(att.event_id));
-  const ticketUrl = holdsLink && att.magic_token ? `/m/${att.magic_token}` : '';
-  const phone = att.phone_number as string | null;
-  const whatsappNotifyUrl = phone
-    ? (() => {
-        const digits = phone.replace(/\D/g, '');
-        const msg = ticketUrl
-          ? `Your seat at ${att.event_title} is confirmed! View your ticket: ${ticketUrl}`
-          : `Your seat at ${att.event_title} is confirmed!`;
-        return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
-      })()
-    : null;
+  const whatsappNotifyUrl = guestWhatsAppUrl({
+    answer: 'confirmed',
+    phone: att.phone_number as string | null,
+    eventTitle: String(att.event_title ?? ''),
+    origin: appOrigin(env),
+    magicToken: holdsLink ? (att.magic_token as string | null) : null,
+  });
 
   return json({ success: true, status: 'confirmed', approved_guests: approvedGuests, whatsapp_notify_url: whatsappNotifyUrl });
 };
@@ -20415,7 +20412,7 @@ const handleDenyAttendee: Handler = async (request, env, params) => {
   const { accountId } = ctx;
 
   const attendee = await env.DB.prepare(
-    `SELECT ea.id, ea.full_name, ea.event_id, e.claim_window_minutes FROM event_attendees ea
+    `SELECT ea.id, ea.full_name, ea.event_id, ea.phone_number, ea.magic_token, e.title AS event_title, e.claim_window_minutes FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id
      WHERE ea.id = ? AND e.account_id = ?`
   ).bind(params.id, accountId).first() as any;
@@ -20451,7 +20448,18 @@ const handleDenyAttendee: Handler = async (request, env, params) => {
   ).run();
   if (!open) await offerNextAsMain(env.DB, { eventId: attendee.event_id as string, accountId });
 
-  return json({ success: true, status: 'denied' });
+  // The guest's own page link travels only to the owner and the session's host, as on approval.
+  const holdsLink = (await guestLinkSessions(env.DB, await guestLinkCaller(env, ctx), [String(attendee.event_id)])).has(String(attendee.event_id));
+  const whatsappNotifyUrl = guestWhatsAppUrl({
+    answer: 'denied',
+    phone: attendee.phone_number as string | null,
+    eventTitle: String(attendee.event_title ?? ''),
+    origin: appOrigin(env),
+    magicToken: holdsLink ? (attendee.magic_token as string | null) : null,
+    message: body.message ?? null,
+  });
+
+  return json({ success: true, status: 'denied', whatsapp_notify_url: whatsappNotifyUrl });
 };
 
 // PUT /api/admin/attendees/:id/waitlist

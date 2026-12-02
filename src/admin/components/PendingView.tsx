@@ -106,10 +106,10 @@ const OtherRsvpLine: React.FC<{ attendee: PendingAttendee; onRefresh: () => void
 const RsvpSheet: React.FC<{ attendee: PendingAttendee; group: EventGroup; onRefresh: () => void; onOpenOther: (id: string) => void }> = ({ attendee, group, onRefresh, onOpenOther }) => {
   const navigate = useNavigate();
   const {
-    loading, denyExpanded, setDenyExpanded, denyMessage, setDenyMessage, whatsappNotifyUrl,
+    loading, denyExpanded, setDenyExpanded, denyMessage, setDenyMessage, whatsappNotifyUrl, answered, done,
     requestedGuests, maxGuests, approvedGuestCount, setApprovedGuestCount, isGolden,
     handleApprove, handleWaitlist, handleDeny,
-  } = useRsvpDecision(attendee, onRefresh);
+  } = useRsvpDecision(attendee, onRefresh, { holdForMessage: true });
   const openEvent = () => navigate(`/admin/events/${group.eventId}?tab=requests`);
   const journeyLine = journey(attendee);
   return (
@@ -155,9 +155,10 @@ const RsvpSheet: React.FC<{ attendee: PendingAttendee; group: EventGroup; onRefr
 
       {whatsappNotifyUrl ? (
         <SheetFoot>
-          <a href={whatsappNotifyUrl} target="_blank" rel="noopener noreferrer"
-            className={`inline-flex min-h-9 items-center rounded-md border border-tea-border px-3.5 ${CAPS} text-tea-text hover:border-tea-gold/50`}>Notify via WhatsApp</a>
-          <Settled>Approved</Settled>
+          <a href={whatsappNotifyUrl} target="_blank" rel="noopener noreferrer" onClick={done}
+            className={`inline-flex min-h-9 items-center rounded-md border border-tea-border px-3.5 ${CAPS} text-tea-text hover:border-tea-gold/50`}>Tell them on WhatsApp</a>
+          <Settled>{answered === 'denied' ? 'Denied' : 'Approved'}</Settled>
+          <BoxAction onClick={done}>Done</BoxAction>
         </SheetFoot>
       ) : denyExpanded ? (
         <SheetSection label="Deny">
