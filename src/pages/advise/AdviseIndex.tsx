@@ -205,7 +205,7 @@ const AdviseLeadCover: React.FC<{ onOpen: () => void }> = ({ onOpen }) => (
       <EditablePhoto slot="cover-conversation" alt="" fill placeholderBg="var(--tj-read-bg)" defaultPhoto={advisePhoto('cover-conversation')} />
     </div>
     <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 64% 56% at 60% 28%, rgb(var(--tj-read-gold-rgb) / 0.10), transparent 64%)' }} />
-    <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.92), transparent 52%)' }} />
+    <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.97) 0%, rgb(var(--tj-read-bg-rgb) / 0.86) 42%, transparent 78%)' }} />
     <div style={{ position: 'relative', padding: 'clamp(24px,3vw,32px)' }}>
       <div style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold, marginBottom: 14 }}>
         Start here
@@ -221,8 +221,11 @@ const AdviseLeadCover: React.FC<{ onOpen: () => void }> = ({ onOpen }) => (
 );
 
 /** Adrian's own photographs, shipped as site files, under each Advise frame until he drops another in (2026-11-29). */
+// The conversation cover is the tea space by the stone garden Adrian chose
+// for Create (2026-12-02: "it's not about me, it's about creating the tea space").
+const ADVISE_PHOTO_FILES: Record<string, string> = { 'cover-conversation': '/photos/tea-houses/cover.webp' };
 const ADVISE_PHOTOS: Record<string, number> = { 'cover-conversation': 0.5, 'cover-design': 0.5, 'cover-sourcing': 0.6, 'soon-projects': 0.55, 'soon-journeys': 0.5 };
-const advisePhoto = (slot: string) => (slot in ADVISE_PHOTOS ? { url: `/photos/advise/${slot}.webp`, x: 0.5, y: ADVISE_PHOTOS[slot] } : undefined);
+const advisePhoto = (slot: string) => (slot in ADVISE_PHOTOS ? { url: ADVISE_PHOTO_FILES[slot] ?? `/photos/advise/${slot}.webp`, x: 0.5, y: ADVISE_PHOTOS[slot] } : undefined);
 
 
 // ── Secondary cover, reused for the Design / Sourcing / Projects slots.
