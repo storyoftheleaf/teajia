@@ -15,6 +15,10 @@ Record dated results here as people complete the journeys in [Direction](CONSOLI
 | One hosted table | Consenting guest followed the invitation, returned to the same tea, kept or withdrew their contribution, and confirmed the intended audience. |
 | One published edition | Rights and byline approved, exact edition published, reader followed a tea and returned, replacement and withdrawal checked. |
 
+**One flagship sale, 2026-12-02 (Adrian's word).** Adrian has made real sales and names Max's invoice (TJB-00008, 29 Nov 2026, Wise tag payment) as the flagship: "That invoice is good." Still to record from that sale: the buyer confirming delivery and opening their own receipt.
+
+**One published edition, 2026-12-02.** Porcelain and Tea (`/read/porcelain-and-tea`), a conversation with Yan Jinwen by Adrian Rasmussen, is the chosen edition and is live with both bylines. Checked on the live site at 390 and 1280 px: both bylines open the person's page, and Yan Jinwen's page links back to the story. Back from a byline returned the reader near the top until PR 812; with it, a reader 3000 px in returns to 3000 px (checked on the branch, 2026-12-02). Still to record: one real reader following the story and its bylines unassisted.
+
 ## A. Launch-required validation
 
 Select the checks that support the release or operating claim being made. The second-shop checks belong to that rollout. Fixtures, local mocks, and code inspection cannot complete them.

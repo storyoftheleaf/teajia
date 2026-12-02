@@ -4,6 +4,8 @@
 
 ## 1. One flagship sale
 
+The real sale is Max's invoice TJB-00008 (Adrian, 2026-12-02); what it still owes is in [Launch Validation](LAUNCH_VALIDATION.md#flagship-journeys).
+
 Choose one physically counted lot and one buyer. Start at its supplier's Library record or its existing holding. Carry the quote, purchase, counted amount and outstanding quantity into Stock. Follow the same offer through Shop, invoice, payment, dispatch and the buyer's receipt.
 
 - **Before using the affected path:** verify that saving an invoice grants only that invoice and releasing it preserves other legitimate access. Check buyer-field visibility for staff. Use the approved terms for the chosen sale. A wholesale quote must agree from picker through confirmation and both shops' invoices (100 g at CNY 1.80/g gives CNY 180). Preserve unknown freight, explicit free freight, currency and separate customer postage. For wholesale verification, record the worked values, exact revision and release evidence for the affected surfaces. The retail sale can proceed on its verified path while wholesale is qualified.
@@ -19,6 +21,8 @@ Adrian can host the first sit. Use a real consenting guest and one tea. Keep cas
 - **Done when:** the guest can return unassisted, keep the tea and leave a private note or an optional Guest Book entry. A public recap requires deliberate sharing. Record the result in [Launch Validation](LAUNCH_VALIDATION.md#flagship-journeys).
 
 ## 3. One published edition
+
+The chosen edition is Porcelain and Tea, already live (Adrian, 2026-12-02); what it still owes is in [Launch Validation](LAUNCH_VALIDATION.md#flagship-journeys).
 
 Select one keeper and confirm its byline, subjects, words, image rights and intended Read placement. Use the existing AR Create / WordForge handoff and exact-revision approval. Prepare material while the first two journeys proceed.
 
