@@ -198,7 +198,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         <LedgerBlock id="asked-for" label="Waiting on you">
           <React.Suspense fallback={<p className="py-3 font-body text-ui-13 italic text-tea-text-sec">Opening…</p>}>
             <ToastProvider>
-              <TodayList items={shopWaiting} stock={[]} products={[]} open={openRow} setOpen={setOpenRow} />
+              <TodayList items={shopWaiting} toCount={[]} stock={[]} products={[]} open={openRow} setOpen={setOpenRow} />
             </ToastProvider>
           </React.Suspense>
         </LedgerBlock>
