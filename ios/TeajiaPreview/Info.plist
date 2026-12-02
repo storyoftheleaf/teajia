@@ -2,28 +2,32 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleDisplayName</key>
-    <string>Teajia</string>
-    <key>ITSAppUsesNonExemptEncryption</key>
-    <false/>
-    <key>NSCameraUsageDescription</key>
-    <string>Take photos for your notes and records in Teajia.</string>
-    <key>NSMicrophoneUsageDescription</key>
-    <string>Record voice notes in Teajia.</string>
-    <key>UISupportedInterfaceOrientations</key>
-    <array>
-        <string>UIInterfaceOrientationPortrait</string>
-    </array>
-    <key>UISupportedInterfaceOrientations~ipad</key>
-    <array>
-        <string>UIInterfaceOrientationPortrait</string>
-        <string>UIInterfaceOrientationPortraitUpsideDown</string>
-        <string>UIInterfaceOrientationLandscapeLeft</string>
-        <string>UIInterfaceOrientationLandscapeRight</string>
-    </array>
-    <key>TeajiaPreviewHost</key>
-    <string>$(TEAJIA_PREVIEW_HOST)</string>
-    <key>TeajiaPreviewPort</key>
-    <string>$(TEAJIA_PREVIEW_PORT)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Teajia</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>Take photos for your notes and records in Teajia.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Record voice notes in Teajia.</string>
+	<key>TeajiaPreviewHost</key>
+	<string>$(TEAJIA_PREVIEW_HOST)</string>
+	<key>TeajiaPreviewPort</key>
+	<string>$(TEAJIA_PREVIEW_PORT)</string>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
 </dict>
 </plist>

@@ -28,6 +28,10 @@ struct TeajiaPreviewApp: App {
     }
 }
 
+/// The site's own background (`--tea-bg`, #22201c), shown behind the web view
+/// so there is no black flash before the first page paints.
+private let siteBackground = UIColor(red: 34 / 255, green: 32 / 255, blue: 28 / 255, alpha: 1)
+
 private struct PreviewScreen: View {
     @StateObject private var browser: PreviewBrowser
 
@@ -35,43 +39,28 @@ private struct PreviewScreen: View {
         _browser = StateObject(wrappedValue: PreviewBrowser(url: url))
     }
 
+    // No native bar, title, reload button or progress line: the website fills
+    // the screen edge to edge and handles the notch and home bar itself with
+    // viewport-fit=cover and env(safe-area-inset-*). Swipe from the edge to go
+    // back, pull down to reload.
     var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                Button("Back", systemImage: "chevron.backward") {
-                    browser.webView.goBack()
-                }
-                .labelStyle(.iconOnly)
-                .disabled(!browser.canGoBack)
-
-                Spacer()
-                Text("Teajia").font(.headline)
-                Spacer()
-
-                Button("Reload", systemImage: "arrow.clockwise", action: browser.reload)
-                    .labelStyle(.iconOnly)
-            }
-            .buttonStyle(.borderless)
-            .controlSize(.large)
-            .padding(.horizontal)
-
-            Divider()
-            PreviewWebView(webView: browser.webView)
-                .overlay {
-                    if browser.failed {
-                        ContentUnavailableView {
-                            Label("Teajia unavailable", systemImage: "wifi.exclamationmark")
-                        } description: {
-                            Text("Check your internet connection and try again.")
-                        } actions: {
-                            Button("Try again", action: browser.reload)
-                                .buttonStyle(.borderedProminent)
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(.background)
+        PreviewWebView(webView: browser.webView)
+            .ignoresSafeArea()
+            .background(Color(siteBackground).ignoresSafeArea())
+            .overlay {
+                if browser.failed {
+                    ContentUnavailableView {
+                        Label("Teajia unavailable", systemImage: "wifi.exclamationmark")
+                    } description: {
+                        Text("Check your internet connection and try again.")
+                    } actions: {
+                        Button("Try again", action: browser.reload)
+                            .buttonStyle(.borderedProminent)
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color(siteBackground).ignoresSafeArea())
                 }
-        }
+            }
     }
 }
 
@@ -87,7 +76,7 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
     let webView: WKWebView
     private let home: URL
     @Published private(set) var failed = false
-    @Published private(set) var canGoBack = false
+    private let refresher = UIRefreshControl()
 
     init(url: URL) {
         home = url
@@ -98,7 +87,20 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
         webView.navigationDelegate = self
         webView.uiDelegate = self
         webView.allowsBackForwardNavigationGestures = true
+        webView.isOpaque = false
+        webView.backgroundColor = siteBackground
+        webView.underPageBackgroundColor = siteBackground
+        webView.scrollView.backgroundColor = siteBackground
+        webView.scrollView.contentInsetAdjustmentBehavior = .never
+        refresher.tintColor = UIColor(red: 168 / 255, green: 135 / 255, blue: 77 / 255, alpha: 1)
+        refresher.addTarget(self, action: #selector(pulledToRefresh), for: .valueChanged)
+        webView.scrollView.refreshControl = refresher
         reload()
+    }
+
+    @objc private func pulledToRefresh() {
+        failed = false
+        webView.reload()
     }
 
     func reload() {
@@ -142,7 +144,7 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
 
     func webView(_ view: WKWebView, didFinish navigation: WKNavigation!) {
         failed = false
-        canGoBack = view.canGoBack
+        refresher.endRefreshing()
     }
 
     func webView(_ view: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
@@ -158,6 +160,7 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
     }
 
     private func showFailure(_ error: Error) {
+        refresher.endRefreshing()
         let response = error as NSError
         if response.domain != NSURLErrorDomain || response.code != NSURLErrorCancelled {
             failed = true
