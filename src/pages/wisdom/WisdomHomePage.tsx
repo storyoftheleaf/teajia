@@ -13,6 +13,7 @@
  */
 import React, { useMemo, useState } from 'react';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
+import { ReadRoomMasthead } from '../read/immersive';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { CULTIVARS, MARKS, NAMED_TEAS, PRODUCERS, REGIONS, STYLES } from '../../wisdom';
@@ -28,7 +29,6 @@ import {
   MEASURE,
   PAGE,
   NoMatch,
-  PageHead,
   QUIET_LINK,
   RULE_FULL,
   SPACE,
@@ -159,15 +159,15 @@ export const WisdomHomeContent: React.FC<{
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
 
+      {/* The same masthead as Stories and Lessons, so Wisdom's front page reads as one of Read's rooms. */}
+      <ReadRoomMasthead
+        eyebrow={<>The reference · {totalEntries} entries</>}
+        title="The Tea"
+        italic="Wisdom Base"
+        lede="What a tea is, held once, true regardless of who stocks it. Not a product catalog."
+        flush
+      />
       <WisdomSubNav active="overview" />
-
-      <div className="mt-7">
-        <PageHead
-          kind="The reference"
-          title="The Tea Wisdom Base"
-          note="What a tea is, held once, true regardless of who stocks it. Not a product catalog."
-        />
-      </div>
 
       <div className={SPACE.section}>
         <WisdomToolbar

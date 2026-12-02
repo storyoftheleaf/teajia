@@ -1,9 +1,9 @@
 {
   "master": "src/styles/tokens.css",
   "totals": {
-    "colors": 1571,
-    "sizes": 1605,
-    "fonts": 788
+    "colors": 1546,
+    "sizes": 1580,
+    "fonts": 765
   },
   "files": {
     "index.html": {
@@ -13,7 +13,7 @@
     },
     "src/App.tsx": {
       "colors": 0,
-      "sizes": 2,
+      "sizes": 1,
       "fonts": 0
     },
     "src/admin/components/AddProductModal.tsx": {
@@ -211,11 +211,6 @@
       "sizes": 5,
       "fonts": 0
     },
-    "src/admin/views/WholesaleOrdersList.tsx": {
-      "colors": 0,
-      "sizes": 3,
-      "fonts": 0
-    },
     "src/atlas/AtlasIndex.tsx": {
       "colors": 0,
       "sizes": 1,
@@ -264,16 +259,6 @@
     "src/components/ContributorProfile.tsx": {
       "colors": 0,
       "sizes": 1,
-      "fonts": 0
-    },
-    "src/components/curate/AgentInbox.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
-    "src/components/curate/PhotoCapture.tsx": {
-      "colors": 2,
-      "sizes": 4,
       "fonts": 0
     },
     "src/components/LearnCurriculum.tsx": {
@@ -405,6 +390,16 @@
       "colors": 10,
       "sizes": 12,
       "fonts": 7
+    },
+    "src/components/curate/AgentInbox.tsx": {
+      "colors": 0,
+      "sizes": 1,
+      "fonts": 0
+    },
+    "src/components/curate/PhotoCapture.tsx": {
+      "colors": 2,
+      "sizes": 4,
+      "fonts": 0
     },
     "src/components/events/AvailabilityBadge.tsx": {
       "colors": 0,
@@ -578,8 +573,8 @@
     },
     "src/components/shop/alcove/AlcoveAboutSection.tsx": {
       "colors": 0,
-      "sizes": 1,
-      "fonts": 5
+      "sizes": 0,
+      "fonts": 4
     },
     "src/components/shop/alcove/AlcoveCarouselShell.tsx": {
       "colors": 0,
@@ -758,7 +753,7 @@
     },
     "src/pages/HomeV2Page.tsx": {
       "colors": 0,
-      "sizes": 4,
+      "sizes": 1,
       "fonts": 2
     },
     "src/pages/ImmersiveArticlePage.tsx": {
@@ -818,8 +813,8 @@
     },
     "src/pages/lessons/LessonsIndex.tsx": {
       "colors": 0,
-      "sizes": 6,
-      "fonts": 12
+      "sizes": 4,
+      "fonts": 8
     },
     "src/pages/read/AtlasMapOfMountains.tsx": {
       "colors": 12,
@@ -883,8 +878,8 @@
     },
     "src/pages/read/ReadIndex.tsx": {
       "colors": 6,
-      "sizes": 5,
-      "fonts": 11
+      "sizes": 3,
+      "fonts": 8
     },
     "src/pages/read/ReadNotFound.tsx": {
       "colors": 0,
@@ -933,8 +928,8 @@
     },
     "src/pages/read/immersive.tsx": {
       "colors": 5,
-      "sizes": 9,
-      "fonts": 11
+      "sizes": 10,
+      "fonts": 14
     },
     "src/pages/read/publishControl.css": {
       "colors": 0,
@@ -949,6 +944,11 @@
     "src/pages/wisdom/LineageTree.tsx": {
       "colors": 0,
       "sizes": 4,
+      "fonts": 0
+    },
+    "src/pages/wisdom/WisdomRoom.tsx": {
+      "colors": 0,
+      "sizes": 1,
       "fonts": 0
     },
     "src/pages/wisdom/frame.tsx": {
@@ -973,7 +973,7 @@
     },
     "src/styles/card-utilities.css": {
       "colors": 176,
-      "sizes": 630,
+      "sizes": 629,
       "fonts": 19
     },
     "src/styles/reader-animations.css": {

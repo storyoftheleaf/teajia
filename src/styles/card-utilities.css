@@ -4551,6 +4551,14 @@ body:has([data-tasting-session-overlay]) [data-testid="bottom-tab-bar"] {
     inset 0 1px 0 rgba(244, 236, 224, 0.45);
 }
 
+/* Inside Read's room (Wisdom since 2026-12-02) the lists sit on Read's own
+   ground, as Stories' and Lessons' contents do, so the raised block steps back. */
+.tj-immersive .wisdom-ground,
+.light .tj-immersive .wisdom-ground {
+  background: transparent;
+  box-shadow: none;
+}
+
 /* One row from the next, scored rather than drawn.
    A hairline in the border tone is bronze at 14 percent, and a run of them down
    a list is the wash the palette rules exist to prevent: the line is doing the

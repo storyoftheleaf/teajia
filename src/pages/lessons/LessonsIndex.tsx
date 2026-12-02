@@ -27,7 +27,7 @@ import { ReadShelves } from '../../components/shared/ReadShelves';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
-  C, F, ImmersiveRoot, useImmersiveChrome, useReveals, useReadingProgress,
+  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, useImmersiveChrome, useReveals, useReadingProgress,
   ProgressTrack, ACCENTS,
 } from '../read/immersive';
 import { isArticleVisible, useIsReadOwner, useKnownReadOverrides } from '../read/publishGate';
@@ -432,32 +432,19 @@ const LessonsIndex: React.FC = () => {
       <style>{LESSONS_RESPONSIVE_STYLE}</style>
 
       {/* NAV: same chrome as the Read index, no back arrow, no owner toggle */}
-      <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
-        <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
-        <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>Read · Lessons</span>
-        <ProgressTrack progress={progress} />
-      </nav>
+      <ReadRoomBar room="Lessons" progress={progress} />
 
       <article style={{ position: 'relative', zIndex: 1 }}>
 
         <ReadShelves here="lessons" />
 
         {/* MASTHEAD */}
-        <header style={{ position: 'relative', maxWidth: 1240, margin: '0 auto', padding: 'clamp(54px,9vw,118px) clamp(24px,5vw,56px) clamp(34px,5vw,56px)', overflow: 'hidden' }}>
-          <div aria-hidden="true" style={{ position: 'absolute', top: '-12%', right: '-2%', fontFamily: F.cn, fontWeight: 200, fontSize: 'min(46vw,440px)', lineHeight: 1, color: 'rgb(var(--tj-read-gold-rgb) / 0.05)', pointerEvents: 'none', userSelect: 'none' }}>茶</div>
-          <div style={{ position: 'relative', maxWidth: 760 }}>
-            <div style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.42em', textTransform: 'uppercase', color: C.gold, marginBottom: 26 }}>
-              Lessons · {eyebrowLabel.toLowerCase()}
-            </div>
-            <h1 style={{ fontFamily: F.display, fontWeight: 500, fontSize: 'clamp(54px,10vw,124px)', lineHeight: 0.92, letterSpacing: '0.01em', color: 'var(--tj-read-cream)', margin: 0 }}>
-              The Work{' '}
-              <span style={{ fontStyle: 'italic', color: C.gold }}>of Tea</span>
-            </h1>
-            <p style={{ fontFamily: F.display, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(19px,2.4vw,27px)', lineHeight: 1.45, color: 'var(--tj-read-taupe)', margin: '26px 0 0', maxWidth: 540 }}>
-              Everything I wish someone had given me when I started. Take what you need.
-            </p>
-          </div>
-        </header>
+        <ReadRoomMasthead
+          eyebrow={<>Lessons · {eyebrowLabel.toLowerCase()}</>}
+          title="The Work"
+          italic="of Tea"
+          lede={<>Everything I wish someone had given me when I started. Take what you need.</>}
+        />
 
         {/* WORKSHOP: two-column index + cover rail */}
         <div

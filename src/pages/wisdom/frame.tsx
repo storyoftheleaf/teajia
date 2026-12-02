@@ -13,7 +13,6 @@
  * whole module, so every page keeps importing from one place.
  */
 import React, { useState } from 'react';
-import { ReadShelves } from '../../components/shared/ReadShelves';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { TEA_REFERENCE_PREVIEW_ENABLED } from '../../wisdom/reference/previewMode';
@@ -466,9 +465,6 @@ const WisdomCompactNav: React.FC<{ active: WisdomSection['id'] }> = ({ active })
  */
 export const WisdomSubNav: React.FC<{ active: WisdomSection['id'] }> = ({ active }) => (
   <>
-    {/* Read's three shelves sit above the strip on every Wisdom page, so a
-        reader deep in the reference keeps the way back to Stories and Lessons. */}
-    <ReadShelves here="wisdom" />
     <div className="sm:hidden">
       <WisdomCompactNav active={active} />
     </div>
