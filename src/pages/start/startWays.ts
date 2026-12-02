@@ -91,32 +91,23 @@ export const START_WAYS: StartWay[] = [
     ],
   },
   {
+    // One way in for a space, opened or supplied, with the choices inside
+    // (Adrian, 2026-12-02: "the same place has different options inside").
+    // "I want to open a space" and "Tea for my business" were two ways to the
+    // same pages. The title and line are placeholders until he names them.
     id: 'open-a-space',
-    title: 'I want to open a space',
-    line: 'A tea house, a tea room, a corner of your home',
-    lede: 'Twenty years in tea culture. Taiwan, China, Japan, Bali, and beyond. From concept through opening.',
+    title: 'Your tea space',
+    line: 'Open one, or bring tea to the one you have',
+    lede: 'Twenty years in tea culture, from Taiwan to Bali. Open a tea space from the first idea, or bring tea, training and sessions to the one you have.',
     action: 'Start a conversation',
     to: '/advise',
     photo: cover('open-a-space'),
     position: '50% 55%',
     things: [
-      { title: 'Tea house design and curation', line: 'design, tea selection, training, operations', to: '/advise', photo: row('open-a-space', 1) },
-      { title: 'Tea for your business', line: 'hotels, studios, and teams', to: '/for-your-space', photo: row('open-a-space', 2) },
+      { title: 'Open a tea space', line: 'design, tea selection, training, opening', to: '/advise', photo: row('open-a-space', 1) },
+      { title: 'Tea for your business', line: 'hotels, studios and retreats: tea kept in stock, a team that can serve it', to: '/for-your-space', photo: row('business', 1) },
+      { title: 'Open a tea shop', line: 'from the first order to the shelf', to: '/store-launch-playbook', photo: row('open-a-space', 2) },
       { title: 'Visit a tea space', line: 'come and sit', to: '/tea-houses/visit', photo: row('open-a-space', 3), open: teaHousesOpen },
-    ],
-  },
-  {
-    id: 'business',
-    title: 'Tea for my business',
-    line: 'Tea in your hotel, studio, or retreat',
-    lede: 'A menu sourced and kept in stock, a team that knows how to serve it, and sessions for your guests.',
-    action: 'See what we do for a space',
-    to: '/for-your-space',
-    photo: cover('business'),
-    position: '45% 50%',
-    things: [
-      { title: 'For your space', line: 'hotels, studios, and teams', to: '/for-your-space', photo: row('business', 1) },
-      { title: 'Start a conversation', line: 'every engagement begins with one', to: '/advise', photo: row('business', 2) },
     ],
   },
   {
