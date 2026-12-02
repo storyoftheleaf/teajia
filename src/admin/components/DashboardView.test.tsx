@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const state = vi.hoisted(() => ({ failed: false, attention: [] as unknown[], alerts: [] as unknown[] }));
+const state = vi.hoisted(() => ({ failed: false, attention: [] as unknown[], alerts: [] as unknown[], products: [] as unknown[] }));
 vi.mock('../../lib/store', () => ({ useAppStore: () => 'account-test' }));
 vi.mock('../../lib/api', () => ({ getTokenClaims: () => ({ sub: 'owner-test' }), api: { attention: { list: vi.fn() }, analytics: { revenue: vi.fn(), rfm: vi.fn() } } }));
 vi.mock('../hooks/useAdminData', () => ({ useRates: () => ({ data: [{ currency: 'USD', rateToUSD: 1 }], isLoading: false }) }));
@@ -16,9 +16,9 @@ vi.mock('@tanstack/react-query', () => ({
   },
 }));
 import { DashboardView } from './DashboardView';
-const render = (path = '/admin/dashboard') => renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><DashboardView products={[]} isLoading={false} /></MemoryRouter>);
+const render = (path = '/admin/dashboard') => renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><DashboardView products={state.products as never[]} isLoading={false} /></MemoryRouter>);
 
-beforeEach(() => { state.failed = false; state.attention = []; state.alerts = []; });
+beforeEach(() => { state.failed = false; state.attention = []; state.alerts = []; state.products = []; });
 describe('Today', () => {
   it('says once that nothing waits, and keeps the shop folded at the foot', () => {
     const html = render();
@@ -46,6 +46,18 @@ describe('Today', () => {
     expect(html).toContain('2 more');
     expect(html).toContain('today-claim-pay-C');
     expect(html).not.toContain('today-claim-pay-D');
+  });
+  it('sorts the teas to count by supplier, one line each, and by kind from the address', () => {
+    const tea = (id: string, vendor: string, type: string, extra = {}) => ({ id, productName: id, vendor, type, status: 'Active', stockGrams: 100, lowStockThreshold: 0, stockKnownAt: '2026-09-01', stockVerifiedAt: null, ...extra });
+    state.products = [tea('a', 'Lao Tongzhi', 'Shou Puer'), tea('b', 'Lao Tongzhi', 'Oolong'), tea('c', 'Lidia', 'Oolong'), tea('counted', 'Lidia', 'Oolong', { stockVerifiedAt: '2026-11-28' })];
+    const html = render();
+    expect(html).toContain('To count');
+    expect(html).toContain('Lao Tongzhi');
+    expect(html).toContain('Count 2');
+    expect(html).toContain('Count 1');
+    const byKind = render('/admin/dashboard?count_by=type');
+    expect(byKind).toContain('today-count-by-oolong');
+    expect(byKind).toContain('today-count-by-shou puer');
   });
   it('keeps age alerts in their fold, opened from the address', () => {
     state.alerts = [{ id: 'tea', product_name: 'An old tea', stock_grams: 100, last_sold_at: null }];

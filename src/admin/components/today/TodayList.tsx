@@ -1,12 +1,14 @@
 import React from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import type { AttentionItem } from '../../../lib/attentionTypes';
 import type { Product } from '../../types';
 import { api } from '../../../lib/api';
 import { buildWhatsAppUrl } from '../../../lib/whatsapp';
 import { Button } from '../../../components/shared/Button';
-import { GroupHead, IndexRow, Settled } from '../IndexRow';
+import { GroupHead, IndexRow, Settled, useIsWide } from '../IndexRow';
+import { groupStock, onHand } from '../inventory/phone/groupStock';
+import { StockCountBar } from '../inventory/stock/StockCount';
 import { NOTE } from '../sendType';
 import { ActionWord } from '../Sheet';
 import { useToast } from '../Toast';
@@ -55,8 +57,21 @@ const TODAY_GROUPS: Array<{ id: string; label: string; kinds: AttentionItem['kin
   { id: 'requests', label: 'Requests', kinds: ['request'] },
   { id: 'orders', label: 'Orders to finish', kinds: ['unpriced'] },
   { id: 'refunds', label: 'Refunds', kinds: ['refund'] },
-  { id: 'stock', label: 'Stock', kinds: [] },
+  { id: 'count', label: 'To count', kinds: [] },
+  { id: 'stock', label: 'Running low', kinds: [] },
 ];
+
+/** How the teas to count are sorted out: who they came from, or their kind. */
+type CountBy = 'vendor' | 'type';
+const COUNT_BY_WORD: Record<CountBy, string> = { vendor: 'By supplier', type: 'By kind' };
+
+/** What one tea to count says on its line: what the books hold, if anything. */
+function countNote(product: Product): string {
+  const amount = onHand(product);
+  if (!product.stockKnownAt && amount === 0) return 'no amount yet';
+  const books = product.type === 'Teaware' ? `${amount} on the books` : `${amount} g on the books`;
+  return product.recheckStock ? `${books}, marked to check` : books;
+}
 
 /**
  * Today's list: whoever has waited longest first, every row carrying its one
@@ -69,11 +84,13 @@ const TODAY_GROUPS: Array<{ id: string; label: string; kinds: AttentionItem['kin
  */
 export const TodayList: React.FC<{
   items: AttentionItem[];
+  /** Teas that want counting (`needsCount`), sorted out by supplier or kind. */
+  toCount: Product[];
   stock: StockRow[];
   products: Product[];
   open: string;
   setOpen: (value: string | null) => void;
-}> = ({ items, stock, products, open, setOpen }) => {
+}> = ({ items, toCount, stock, products, open, setOpen }) => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { showToast } = useToast();
@@ -84,6 +101,11 @@ export const TodayList: React.FC<{
   const [done, setDone] = React.useState<ReadonlyMap<string, string>>(new Map());
   // A paid order whose stock was just taken stays on its row, now ready to send.
   const [taken, setTaken] = React.useState<ReadonlySet<string>>(new Set());
+  const [counting, setCounting] = React.useState<{ ids: string[]; group: string } | null>(null); // history: not a step
+  const [params, setParams] = useSearchParams();
+  const countBy: CountBy = params.get('count_by') === 'type' ? 'type' : 'vendor';
+  const setCountBy = (by: CountBy) => setParams(current => { const next = new URLSearchParams(current); if (by === 'vendor') next.delete('count_by'); else next.set('count_by', by); return next; }, { replace: true }); // history: refine
+  const wide = useIsWide();
   const [orderRow, setOrderRow] = React.useState<Record<string, unknown> | null>(null);
   const key = (item: AttentionItem) => `${item.kind}-${item.id}`;
 
@@ -133,7 +155,11 @@ export const TodayList: React.FC<{
     readOrder(openedItem).catch(failure => setFailed({ id: key(openedItem), message: errorWords(failure) }));
   }, [openedItem?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const refreshOrder = () => { if (openedItem) void readOrder(openedItem).catch(() => undefined); settle(); };
-  const countProduct = open.startsWith('count-') ? stock.find(row => `count-${row.product.id}` === open) : undefined;
+  const countGroups = React.useMemo(() => groupStock(toCount, countBy), [toCount, countBy]);
+  const countProduct = open.startsWith('count-') && !open.startsWith('count-by-')
+    ? [...stock.map(row => row.product), ...toCount].find(product => `count-${product.id}` === open)
+    : undefined;
+  const groupOf = (productId: string) => countGroups.find(group => group.products.some(product => product.id === productId));
 
   const renderItem = (listed: AttentionItem) => {
           const id = key(listed);
@@ -195,6 +221,9 @@ export const TodayList: React.FC<{
             </IndexRow>
           );
         };
+  const counted = (after: number, unit: 'g' | 'unit') => (unit === 'g' ? `${after} g counted` : `${after} counted`);
+  // A count opened from a supplier's line goes back to that line when it closes.
+  const back = (productId: string) => { const group = groupOf(productId); return group ? `count-by-${group.key}` : null; };
   const renderStock = ({ product, word, note }: StockRow) => {
           const id = `stock-${product.id}`;
           const settled = done.get(id);
@@ -205,9 +234,44 @@ export const TodayList: React.FC<{
           );
         };
 
+  // One line a supplier (or kind): how many want counting, a Count that walks
+  // them with Stock's own count bar, and opened, every tea with its own Count.
+  const renderCountGroup = (group: ReturnType<typeof groupStock>[number]) => {
+    const step = `count-by-${group.key}`;
+    const left = group.products.filter(product => !done.has(`stock-${product.id}`));
+    const opened = open === step || group.products.some(product => open === `count-${product.id}`) || counting?.group === group.key;
+    const noAmount = group.products.filter(product => !product.stockKnownAt && onHand(product) === 0).length;
+    return (
+      <IndexRow key={step} testId={`today-${step}`} word="Count" caption={String(group.count)} ground={group.products[0]?.type ?? ''} name={group.label}
+        note={left.length === 0 ? 'All counted' : [`${left.length} to count`, noAmount ? `${noAmount} with no amount yet` : ''].filter(Boolean).join(' · ')}
+        dim={left.length === 0} open={opened} onToggle={() => setOpen(open === step ? null : step)}
+        press={left.length === 0 ? <Settled>Done</Settled> : <Button variant="secondary" size="sm" data-testid={`today-count-${group.key}`}
+          onClick={() => { setOpen(step); setCounting({ ids: left.map(product => product.id), group: group.key }); }}>Count {left.length}</Button>}>
+        {opened && (
+          <ul className="bg-tea-surface pb-2" data-testid={`today-open-${step}`}>
+            {group.products.map(product => {
+              const settled = done.get(`stock-${product.id}`);
+              return (
+                <li key={product.id} data-product-id={product.id} className={`flex items-center gap-3 px-3 py-2 data-[counting]:bg-tea-elevated ${settled ? 'opacity-60' : ''}`}>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-ui-14 text-tea-text">{product.givenName || product.productName}</span>
+                    <span className={`${NOTE} block text-ui-12`}>{settled ?? countNote(product)}</span>
+                  </span>
+                  {settled ? <Settled>Done</Settled> : <Button variant="quiet" size="sm" onClick={() => setOpen(`count-${product.id}`)}>Count</Button>}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </IndexRow>
+    );
+  };
+
   const groups = TODAY_GROUPS.map(group => ({
     ...group,
-    rows: group.id === 'stock'
+    rows: group.id === 'count'
+      ? countGroups.map(row => ({ node: renderCountGroup(row), opens: [`count-by-${row.key}`, ...row.products.map(product => `count-${product.id}`)] }))
+      : group.id === 'stock'
       ? stock.map(row => ({ node: renderStock(row), opens: [`count-${row.product.id}`] }))
       : items.filter(item => group.kinds.includes(item.kind)).map(item => ({ node: renderItem(item), opens: [`order-${item.id}`, `edit-${item.id}`, `refund-${item.id}`] })),
   })).filter(group => group.rows.length > 0);
@@ -221,7 +285,15 @@ export const TodayList: React.FC<{
           const more = group.rows.length - rows.length;
           return (
             <React.Fragment key={group.id}>
-              <GroupHead label={group.label} count={group.rows.length} />
+              <GroupHead label={group.label} count={group.id === 'count' ? toCount.length : group.rows.length}>
+                {group.id === 'count' && (
+                  <span className="flex items-center gap-3" data-testid="today-count-by">
+                    {(Object.keys(COUNT_BY_WORD) as CountBy[]).map(by => (
+                      <ActionWord key={by} aria-pressed={countBy === by} className={countBy === by ? 'text-tea-text underline decoration-tea-gold underline-offset-4' : 'text-tea-text-dim'} onClick={() => setCountBy(by)}>{COUNT_BY_WORD[by]}</ActionWord>
+                    ))}
+                  </span>
+                )}
+              </GroupHead>
               {rows.map(row => row.node)}
               {more > 0 && (
                 <li className="flex border-b border-tea-border px-3">
@@ -243,9 +315,13 @@ export const TodayList: React.FC<{
       )}
       {countProduct && (
         <React.Suspense fallback={null}>
-          <StockMovementPanel product={countProduct.product} products={products} initialMovementType="recount" onClose={() => setOpen(null)}
-            onRecorded={(after, unit) => { markDone(`stock-${countProduct.product.id}`, unit === 'g' ? `${after} g on hand` : `${after} on hand`); setOpen(null); void queryClient.invalidateQueries({ queryKey: ['products'] }); }} />
+          <StockMovementPanel product={countProduct} products={products} initialMovementType="recount" onClose={() => setOpen(back(countProduct.id))}
+            onRecorded={(after, unit) => { markDone(`stock-${countProduct.id}`, counted(after, unit)); setOpen(back(countProduct.id)); void queryClient.invalidateQueries({ queryKey: ['products'] }); }} />
         </React.Suspense>
+      )}
+      {counting && (
+        <StockCountBar ids={counting.ids} from={0} rows="li" phone={!wide} find={id => products.find(product => product.id === id)}
+          onCounted={(id, after, unit) => markDone(`stock-${id}`, counted(after, unit))} onClose={() => setCounting(null)} />
       )}
     </>
   );
