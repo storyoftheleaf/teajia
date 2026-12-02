@@ -132,6 +132,7 @@ There is one cart. A collection's or invoice's Add goes into it.
 | A guest asks the host for a tea (from their seat link) | `AskForATea` | `src/components/events/AskForATea.tsx` |
 | A session's invitation as one pass: photo, when, where, host, seats taken, the ask under a tear line | `InvitationPass`, `SeatDots` | `src/components/events/InvitationPass.tsx` |
 | The ask for a seat on a page, not in a sheet (name, WhatsApp, opt-in, sign-in) | `RSVPFormSheet` with `inline` | `src/components/events/RSVPFormSheet.tsx` |
+| A phone number a person types (country picker, then the number; value is the whole number) | `PhoneNumberInput` | `src/components/shared/PhoneNumberInput.tsx` |
 | Country calling codes for a phone field (list, the browser's region) | `DIAL_COUNTRIES`, `guessDialCountry`, `dialCountryFor` | `src/lib/dialCodes.ts` |
 | The guest's own pass once asked: seat state, bring someone, keep it in the account | `YourPass` | `src/components/events/YourPass.tsx` |
 | The host answers guests' tea requests (Manage > Events > Tea menu) | `GuestTeaRequests` | `src/admin/components/GuestTeaRequests.tsx` |

@@ -4,6 +4,7 @@ import { Icons } from './Icons';
 import { Button } from './shared/Button';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { PhoneNumberInput } from './shared/PhoneNumberInput';
 
 export type ServiceType = 'teaching' | 'design' | 'general';
 export type TeachingFormat = 'online' | 'one-on-one' | 'online-training';
@@ -330,15 +331,8 @@ export const GuidanceInquiryModal: React.FC<GuidanceInquiryModalProps> = ({ onCl
                       <label htmlFor="phone" className="block text-xs text-tea-text/80 mb-2">
                         Phone
                       </label>
-                      <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        className="w-full px-4 py-2 input-warm rounded-md text-tea-text placeholder-tea-text-sec focus:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg transition-colors duration-300"
-                        placeholder="Your phone number"
-                      />
+                      <PhoneNumberInput id="phone" value={formData.phone} label="Phone"
+                        onChange={whole => setFormData(prev => ({ ...prev, phone: whole }))} />
                     </div>
                   </div>
                 )}

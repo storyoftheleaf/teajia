@@ -6,6 +6,7 @@ import { api } from '../../lib/api';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAuth } from '../../hooks/useAuth';
+import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 
 interface FindRSVPSheetProps {
   slug: string;
@@ -176,19 +177,24 @@ const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose }) => {
                 <label htmlFor={contactId} className="label-caps block mb-2">
                   {method === 'phone' ? 'Phone number' : 'Email address'}
                 </label>
-                <input
-                  id={contactId}
-                  type={method === 'email' ? 'email' : 'tel'}
-                  value={contact}
-                  disabled={findMutation.isPending}
-                  onChange={(e) => {
-                    setContact(e.target.value);
-                    findMutation.reset();
-                  }}
-                  placeholder={method === 'email' ? 'your@email.com' : '+62 812 3456 7890'}
-                  autoFocus
-                  className={inputClass}
-                />
+                {method === 'phone' ? (
+                  <PhoneNumberInput id={contactId} value={contact} disabled={findMutation.isPending} autoFocus
+                    onChange={whole => { setContact(whole); findMutation.reset(); }} />
+                ) : (
+                  <input
+                    id={contactId}
+                    type="email"
+                    value={contact}
+                    disabled={findMutation.isPending}
+                    onChange={(e) => {
+                      setContact(e.target.value);
+                      findMutation.reset();
+                    }}
+                    placeholder="your@email.com"
+                    autoFocus
+                    className={inputClass}
+                  />
+                )}
               </div>
             )}
 

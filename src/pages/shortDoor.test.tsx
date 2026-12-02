@@ -26,7 +26,7 @@ describe('the short door', () => {
   });
 
   it('asks for the phone where an order is first placed, which is already there', () => {
-    expect(source('../components/shared/PublicCart.tsx')).toContain("'Your WhatsApp number'");
+    expect(source('../components/shared/PublicCart.tsx')).toContain('label="Your WhatsApp number"');
   });
 
   it('sends a signed-out person back to the tasting, not only the tea', () => {

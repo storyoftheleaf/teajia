@@ -23,6 +23,7 @@ import { agreedItemForDisplay } from '../../lib/orderTrackingDomain';
 import { createHumanOrderRef, createInquiryPayloadKey, createTrackingToken, validateStoreCart } from '../../lib/publicCartDomain';
 import { checkoutLocation, isUsDelivery, readCheckoutDetails, validateCheckoutDetails, type CheckoutDetails, type DeliveryChoice, type ReplyChannel } from '../../lib/checkoutDetails';
 import { readRecentOrderRequests, rememberRecentOrderRequest, recentOrderRequestPath, type RecentOrderRequest } from '../../lib/recentOrderRequests';
+import { PhoneNumberInput } from './PhoneNumberInput';
 
 export interface PublicCartProps {
   storeSlug: string;
@@ -453,7 +454,14 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
               <span className="font-body text-ui-12 leading-tight text-tea-text-sec">{restoreCredit ? 'Your choice from the previous attempt is saved.' : `You have ${formatCredit(creditAvailable)}. The shop approves it by hand.`}</span>
             </label>}
             {field('name', 'Your name', { autoComplete: 'name' })}
-            {field('contact', replyMode === 'website' ? 'Your email address' : 'Your WhatsApp number', { type: replyMode === 'website' ? 'email' : 'tel', inputMode: replyMode === 'website' ? 'email' : 'tel', autoComplete: replyMode === 'website' ? 'email' : 'tel', placeholder: replyMode === 'website' ? 'you@example.com' : '+62… (optional)' })}
+            {replyMode === 'website'
+              ? field('contact', 'Your email address', { type: 'email', inputMode: 'email', autoComplete: 'email', placeholder: 'you@example.com' })
+              : <div className="space-y-1">
+                  <label className="block font-body text-ui-13 text-tea-text-sec" htmlFor="checkout-contact">Your WhatsApp number</label>
+                  <PhoneNumberInput id="checkout-contact" value={details.contact} onChange={whole => updateDetail('contact', whole)} label="Your WhatsApp number"
+                    invalid={!!errors.contact} describedBy={errors.contact ? 'checkout-contact-error' : undefined} />
+                  {errors.contact && <p id="checkout-contact-error" role="alert" className={`${T.bodyLight} text-tea-text`}>{errors.contact}</p>}
+                </div>}
             {channel === 'whatsapp' && <WhatsAppUpdatesConsent storeName={storeName} consent={whatsappConsent} onConsent={setWhatsappConsent} email={updateEmail} onEmail={value => { setUpdateEmail(value); setErrors(previous => ({ ...previous, updateEmail: '' })); }} error={errors.updateEmail} />}
             <details><summary className="checkout-text-action text-ui-13 cursor-pointer">Add a note (optional)</summary><label htmlFor="checkout-notes" className="sr-only">Order note</label><textarea id="checkout-notes" value={details.notes} onChange={event => updateDetail('notes', event.target.value)} className="checkout-input mt-2" rows={3} /></details>
           </fieldset>

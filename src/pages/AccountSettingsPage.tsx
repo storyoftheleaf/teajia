@@ -10,6 +10,7 @@ import { useTheme } from '../context/ThemeContext';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { anyoneHostsOpen } from '../lib/anyoneHosts';
 import { EmailConsentSettings } from '../components/account/EmailConsentSettings';
+import { PhoneNumberInput } from '../components/shared/PhoneNumberInput';
 
 const inputClass = "w-full bg-tea-surface border border-tea-border rounded-md px-3 min-h-tap py-2 text-ui-16 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors";
 const labelClass = "block label-caps text-tea-text-sec mb-1.5";
@@ -214,8 +215,7 @@ export default function AccountSettingsPage() {
             </div>
             <div>
               <label htmlFor="profile-phone" className={labelClass}>WhatsApp / Phone <span className="normal-case tracking-normal">(optional)</span></label>
-              <input id="profile-phone" disabled={profileLoading} type="tel" autoComplete="tel" placeholder="+886 912 345 678" value={editPhone} onChange={e => { edited('phone'); setEditPhone(e.target.value); }} className={inputClass} aria-describedby="phone-help" />
-              <p id="phone-help" className={helperClass}>Include your country code for reservations.</p>
+              <PhoneNumberInput id="profile-phone" disabled={profileLoading} value={editPhone} onChange={whole => { edited('phone'); setEditPhone(whole); }} label="WhatsApp / Phone" />
             </div>
             <FormError error={profileError} />
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
