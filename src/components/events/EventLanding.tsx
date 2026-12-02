@@ -1,4 +1,4 @@
-import React, { useState, lazy, Suspense, useEffect } from 'react';
+import React, { useState, lazy, Suspense, useEffect, useMemo } from 'react';
 import { usableSeat } from '../../lib/mySeat';
 import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -21,11 +21,12 @@ import { SessionSeriesLine } from './SessionSeriesLine';
 import { sessionClock } from '../../../shared/sessionClock';
 import { sessionHasEnded } from '../../../shared/sessionEnd';
 import { SITE_TITLE } from '../../lib/siteMeta';
-
-// ── Public Tea Menu Preview ───────────────────────────────────────────────
-interface PublicTeaMenuProps {
-  items: TeaMenuItem[];
-}
+import type { InventoryItem } from '../../types';
+import { LinkTeaPage } from '../shop/LinkTeaPage';
+import { useOpenLinkTea } from '../shop/useOpenLinkTea';
+import { linkTeaInventoryItem, type LinkTeaDetailFields } from '../shop/linkTeaItem';
+import { SaleTeaRow, SessionTeaRow } from '../sessions/SessionTeaRow';
+import { ShareLinkRow } from '../shared/ShareLinkRow';
 
 type PublicEvent = TeaEvent & {
   reading?: { slug: string; title: string } | null;
@@ -59,37 +60,76 @@ const PersonName: React.FC<{ person: SessionPerson }> = ({ person }) => (
     : <span className="text-tea-text">{person.name}</span>
 );
 
-const PublicTeaMenuSection: React.FC<PublicTeaMenuProps> = ({ items }) => {
-  if (items.length === 0) return null;
-  const sorted = [...items].sort((a, b) => (a.brewOrder ?? 0) - (b.brewOrder ?? 0));
+// ── The teas of the session ──────────────────────────────────────────────
+type CartAdd = (item: InventoryItem, grams: number, totalUsd: number) => void;
+
+/** A menu tea as the shop's own card reads it, from what the public menu carries. */
+export function menuTeaItem(item: TeaMenuItem): InventoryItem {
+  return linkTeaInventoryItem({
+    productId: item.productId ?? item.id,
+    name: item.customName || item.productName,
+    type: item.productType,
+    form: item.form,
+    originRegion: item.originRegion,
+    originCountry: item.originCountry,
+    year: item.year,
+    image: item.productImageUrl,
+    images: item.images,
+    ...item.detail,
+  });
+}
+
+/**
+ * The teas to be poured, in pouring order, each the shop's own row. A tea of
+ * the shop opens as the shop's own tea page over the invitation, with the
+ * host's few words on top; ?tea= holds it in the address, so Back and Forward
+ * move between the invitation and each tea, and the arrows walk the menu.
+ * A tea named only by the host keeps its row and its words, with nothing to open.
+ */
+const PublicTeaMenuSection: React.FC<{ items: TeaMenuItem[]; host?: string; onAddToCart?: CartAdd }> = ({ items, host, onAddToCart }) => {
+  const { openId, open, move, close } = useOpenLinkTea();
+  const sorted = useMemo(() => [...items].sort((a, b) => (a.brewOrder ?? 0) - (b.brewOrder ?? 0)), [items]);
+  const shop = useMemo(() => sorted.filter(item => item.productId).map(item => ({ menu: item, tea: menuTeaItem(item) })), [sorted]);
+  if (sorted.length === 0) return null;
+  const at = openId ? shop.findIndex(entry => entry.tea.id === openId) : -1;
   return (
-    <div className="mb-10">
-      <h3 className="h3 mb-1">What we'll be tasting</h3>
-      <p className="label-caps text-tea-text-dim mb-6">
-        {sorted.length} {sorted.length === 1 ? 'tea' : 'teas'} for this session
+    <section aria-labelledby="session-teas" className="mb-10">
+      <h3 id="session-teas" className="h3 mb-1">What we'll be tasting</h3>
+      <p className="label-caps text-tea-text-dim mb-3">
+        {sorted.length} {sorted.length === 1 ? 'tea' : 'teas'}, in pouring order
       </p>
-      <div className="space-y-3">
-        {sorted.map((item, idx) => (
-          <div key={item.id} className="flex items-start gap-4 p-4 bg-tea-surface border border-tea-border rounded-xl">
-            <span className="text-ui-20 text-tea-gold/30 leading-none shrink-0 mt-0.5" style={{ fontFamily: 'var(--font-display)' }}>{idx + 1}</span>
-            <div className="flex-1 min-w-0">
-              {item.productType && (
-                <p className="text-ui-10 uppercase tracking-[1.2px] text-tea-readgold mb-0.5">{item.productType}</p>
-              )}
-              <p className="text-ui-16 text-tea-text" style={{ fontFamily: 'var(--font-display)' }}>
-                {/* A tea of Teajia's shop leads to its page (Launch 2, H6); any other tea is its name. */}
-                {item.shopPath
-                  ? <Link to={item.shopPath} className="underline decoration-tea-border underline-offset-4 hover:decoration-tea-gold">{item.customName || item.productName}</Link>
-                  : item.customName || item.productName}
-              </p>
+      <div>
+        {sorted.map(item => {
+          const tea = item.productId ? menuTeaItem(item) : null;
+          const name = item.customName || item.productName || 'Tea';
+          return (
+            <div key={item.id}>
+              {tea
+                ? <SaleTeaRow identity={tea} href={null} onOpen={() => open(tea.id)} />
+                : <SessionTeaRow tea={{ kind: 'name', id: item.id, name }} />}
               {item.customDescription && (
-                <p className="body-light mt-1">{item.customDescription}</p>
+                <p className="body-light -mt-1 pb-3 pl-12 pr-4 border-b border-tea-border">{item.customDescription}</p>
               )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
-    </div>
+      {at >= 0 && (
+        <LinkTeaPage
+          item={shop[at].tea}
+          onClose={close}
+          onAddToCart={onAddToCart}
+          yoursLine="Poured at this session"
+          yoursNote={{ text: shop[at].menu.customDescription, by: host }}
+          yoursNav={{
+            index: at + 1,
+            count: shop.length,
+            onPrev: at > 0 ? () => move(shop[at - 1].tea.id) : undefined,
+            onNext: at < shop.length - 1 ? () => move(shop[at + 1].tea.id) : undefined,
+          }}
+        />
+      )}
+    </section>
   );
 };
 
@@ -178,7 +218,18 @@ function formatEventDate(dateStr: string, timeZone?: string | null): { date: str
   return { date: clock?.date ?? '', time: clock?.time ?? '', day: clock?.day ?? '' };
 }
 
-const EventLanding: React.FC = () => {
+/** The shop's written fields the public menu sends for a shop tea (worker handleGetPublicTeaMenu). */
+function menuTeaDetail(m: Record<string, unknown>): LinkTeaDetailFields {
+  const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value : null);
+  return {
+    description: text(m.product_description),
+    lore: text(m.lore), terroir: text(m.terroir), processing_notes: text(m.processing_notes),
+    mood: text(m.mood), experience: text(m.experience), cultivar: text(m.cultivar),
+    tasting: text(m.tasting), variant_name: text(m.variant_name),
+  };
+}
+
+const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const location = useLocation();
@@ -208,6 +259,12 @@ const EventLanding: React.FC = () => {
           productName: (m.product_name as string) || undefined,
           productType: (m.product_type as string) || undefined,
           productImageUrl: (m.product_image_url as string) || undefined,
+          year: m.product_year != null ? String(m.product_year) : undefined,
+          originRegion: (m.product_origin_region as string) || undefined,
+          originCountry: (m.product_origin_country as string) || undefined,
+          form: (m.product_form as string) || undefined,
+          images: Array.isArray(m.product_images) ? (m.product_images as string[]) : undefined,
+          detail: menuTeaDetail(m),
         })) as TeaMenuItem[];
       } catch {
         return [];
@@ -746,10 +803,13 @@ const EventLanding: React.FC = () => {
             <p className="subtitle" data-testid="table-full">This table is full.</p>
           )}
 
-          {(canRSVP || showWaitlist) && (
-            <p className="text-center text-ui-12 text-tea-text-dim leading-relaxed max-w-xs mx-auto pt-3" data-testid="photographs-line">
-              Photographs are sometimes taken at the table. Tell the host if you would rather not be in them.
-            </p>
+          {/* The invitation, passed on by whoever holds it. */}
+          {slug && (
+            <ShareLinkRow
+              url={`${window.location.origin}/event/${encodeURIComponent(slug)}`}
+              message={`${ev.title}:`}
+              className="pt-3"
+            />
           )}
 
           {!myAttendee && (canRSVP || showWaitlist) && (
@@ -818,7 +878,7 @@ const EventLanding: React.FC = () => {
 
         {/* Tea Menu Preview */}
         {publicTeaMenu.length > 0 && (
-          <PublicTeaMenuSection items={publicTeaMenu} />
+          <PublicTeaMenuSection items={publicTeaMenu} onAddToCart={onAddToCart} host={(sessionHost?.name ?? ev.account_name ?? ev.accountName ?? '').split(/\s+/)[0] || undefined} />
         )}
 
         {/* Guidelines (expandable) */}
@@ -893,7 +953,7 @@ const EventLanding: React.FC = () => {
       {/* RSVP Form Sheet */}
       {showRSVP && slug && (
         <Suspense fallback={null}>
-          <RSVPFormSheet slug={slug} onClose={() => { setShowRSVP(false); setSeatLookups(n => n + 1); }} accountLocationCountry={(event as any).account_location_country} requiresApproval={!isInstantConfirm} door={door} />
+          <RSVPFormSheet slug={slug} onClose={() => { setShowRSVP(false); setSeatLookups(n => n + 1); }} accountLocationCountry={(event as any).account_location_country} requiresApproval={!isInstantConfirm} door={door} title={ev.title} />
         </Suspense>
       )}
 

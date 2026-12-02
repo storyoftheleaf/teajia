@@ -78,23 +78,24 @@ test('names a host only, as plain words, with no pouring line and no second "Hos
   await noSideScroll(page);
 });
 
-test('says photographs may be taken, and sends photo_consent false only when the guest ticks "Please, no photographs of me"', async ({ page }) => {
+test('asks nothing about photographs and lets the guest send the invitation on', async ({ page }) => {
   const sent = await mock(page, session());
   await page.goto('/event/ana-table');
-  await expect(page.getByTestId('photographs-line'))
-    .toHaveText('Photographs are sometimes taken at the table. Tell the host if you would rather not be in them.');
+  // Photographs are said in person (Adrian, 2026-12-02): the page and the sheet are silent on them.
+  await expect(page.getByText(/photographs/i)).toHaveCount(0);
+  await expect(page.getByTestId('share-link-row').first()).toContainText('Send on WhatsApp');
 
   await page.getByRole('button', { name: 'Request your seat', exact: true }).click();
   const sheet = page.getByRole('dialog', { name: 'Request your seat' });
-  const choice = sheet.getByRole('checkbox', { name: 'Please, no photographs of me' });
-  await expect(choice).not.toBeChecked();
+  await expect(sheet.getByText(/photographs/i)).toHaveCount(0);
+  await expect(sheet.getByText('Bringing someone? Send them the invitation.')).toBeVisible();
   await sheet.getByLabel('Your name').fill('Mei');
   await sheet.getByLabel('WhatsApp number').fill('811222333');
-  await choice.check();
   await noSideScroll(page);
   await sheet.getByRole('button', { name: 'Request my seat', exact: true }).click();
   await expect.poll(() => sent.length).toBe(1);
-  expect(sent[0].photo_consent).toBe(false);
+  // A guest at the table is seen by name by the other confirmed guests.
+  expect(sent[0].show_in_guest_list).toBe(true);
   // A by-request door asks for no browser key; contact tells guests apart there.
   expect(sent[0]).not.toHaveProperty('seat_key');
 });

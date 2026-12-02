@@ -1494,6 +1494,11 @@ describe('Events Release 1 persisted route contracts', () => {
       const response = await worker.fetch(new Request('https://worker.test/api/events/cliff-tea/tea-menu'), { DB: db, TABLE_CARD_OPEN: 'true' } as any);
 
       expect(response.status).toBe(200);
+      const shopWriting = {
+        product_description: null, product_form: null, product_images: ['https://media.test/tea.jpg'],
+        lore: null, terroir: null, processing_notes: null, mood: null, experience: null, cultivar: null,
+        tasting: expect.anything(), variant_name: 'Public Tea',
+      };
       expect(await response.json()).toEqual([
         {
           id: 'menu-a',
@@ -1513,6 +1518,8 @@ describe('Events Release 1 persisted route contracts', () => {
           product_year: 2021,
           product_origin_region: 'Wuyi',
           product_origin_country: 'China',
+          // The shop's own writing, so the tea opens as the shop's page; never cost or vendor.
+          ...shopWriting,
         },
         {
           id: 'menu-revealed',
@@ -1532,6 +1539,8 @@ describe('Events Release 1 persisted route contracts', () => {
           product_year: 2021,
           product_origin_region: 'Wuyi',
           product_origin_country: 'China',
+          // The shop's own writing, so the tea opens as the shop's page; never cost or vendor.
+          ...shopWriting,
         },
       ]);
     } finally {
