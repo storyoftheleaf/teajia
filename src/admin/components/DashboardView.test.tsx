@@ -39,6 +39,14 @@ describe('Today', () => {
     expect(html).toContain('says they sent $64.00 · by Wise');
     expect(html).not.toContain('href="/admin/activity');
   });
+  it('groups the day and shows three a group, the rest behind one line', () => {
+    state.attention = ['A', 'B', 'C', 'D', 'E'].map(person => ({ kind: 'claim', id: `pay-${person}`, person, invoice_id: `inv-${person}`, amount_usd: 10, label: '', meta: null, waiting_since: new Date().toISOString(), href: '/' }));
+    const html = render();
+    expect(html).toContain('Payments to confirm');
+    expect(html).toContain('2 more');
+    expect(html).toContain('today-claim-pay-C');
+    expect(html).not.toContain('today-claim-pay-D');
+  });
   it('keeps age alerts in their fold, opened from the address', () => {
     state.alerts = [{ id: 'tea', product_name: 'An old tea', stock_grams: 100, last_sold_at: null }];
     expect(render()).not.toContain('An old tea');

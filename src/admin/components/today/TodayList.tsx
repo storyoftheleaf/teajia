@@ -6,8 +6,8 @@ import type { Product } from '../../types';
 import { api } from '../../../lib/api';
 import { buildWhatsAppUrl } from '../../../lib/whatsapp';
 import { Button } from '../../../components/shared/Button';
-import { IndexRow, Settled } from '../IndexRow';
-import { NOTE } from '../sendType';
+import { GroupHead, IndexRow, Settled } from '../IndexRow';
+import { CAPS, NOTE } from '../sendType';
 import { useToast } from '../Toast';
 import { waitingInvoiceOf } from '../../../components/AccountPanel/invoicesWaiting';
 import type { InvoicePayment } from '../../../lib/api';
@@ -44,6 +44,19 @@ const UnderRow: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 export interface StockRow { product: Product; word: string; note: string }
 
+/** How many rows a group shows before its "more" line (Adrian, 2026-12-02: "three plus from each section"). */
+const TODAY_SHOWN = 3;
+
+/** Today's groups, in the order the day is worked. Labels are placeholders. */
+const TODAY_GROUPS: Array<{ id: string; label: string; kinds: AttentionItem['kind'][] }> = [
+  { id: 'money', label: 'Payments to confirm', kinds: ['claim'] },
+  { id: 'send', label: 'To send', kinds: ['unsent'] },
+  { id: 'requests', label: 'Requests', kinds: ['request'] },
+  { id: 'orders', label: 'Orders to finish', kinds: ['unpriced'] },
+  { id: 'refunds', label: 'Refunds', kinds: ['refund'] },
+  { id: 'stock', label: 'Stock', kinds: [] },
+];
+
 /**
  * Today's list: whoever has waited longest first, every row carrying its one
  * move. A move that cannot be undone asks once under its row. A done row
@@ -64,6 +77,7 @@ export const TodayList: React.FC<{
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [asking, setAsking] = React.useState<string | null>(null); // history: not a step
+  const [shownAll, setShownAll] = React.useState<ReadonlySet<string>>(new Set()); // history: not a step
   const [busy, setBusy] = React.useState<string | null>(null);
   const [failed, setFailed] = React.useState<{ id: string; message: string } | null>(null);
   const [done, setDone] = React.useState<ReadonlyMap<string, string>>(new Map());
@@ -120,10 +134,7 @@ export const TodayList: React.FC<{
   const refreshOrder = () => { if (openedItem) void readOrder(openedItem).catch(() => undefined); settle(); };
   const countProduct = open.startsWith('count-') ? stock.find(row => `count-${row.product.id}` === open) : undefined;
 
-  return (
-    <>
-      <ul className="border-y border-tea-border" data-testid="today-list">
-        {items.map(listed => {
+  const renderItem = (listed: AttentionItem) => {
           const id = key(listed);
           const item = taken.has(id) ? { ...listed, stock_taken: true } : listed;
           const settled = done.get(id);
@@ -182,14 +193,44 @@ export const TodayList: React.FC<{
               )}
             </IndexRow>
           );
-        })}
-        {stock.map(({ product, word, note }) => {
+        };
+  const renderStock = ({ product, word, note }: StockRow) => {
           const id = `stock-${product.id}`;
           const settled = done.get(id);
           return (
             <IndexRow key={id} testId={`today-${id}`} word={word} caption="" ground={product.type} name={product.givenName || product.productName}
               note={settled ?? note} dim={!!settled}
               press={settled ? <Settled>Done</Settled> : <Button variant="secondary" size="sm" onClick={() => setOpen(`count-${product.id}`)}>Count</Button>} />
+          );
+        };
+
+  const groups = TODAY_GROUPS.map(group => ({
+    ...group,
+    rows: group.id === 'stock'
+      ? stock.map(row => ({ node: renderStock(row), opens: [`count-${row.product.id}`] }))
+      : items.filter(item => group.kinds.includes(item.kind)).map(item => ({ node: renderItem(item), opens: [`order-${item.id}`, `edit-${item.id}`, `refund-${item.id}`] })),
+  })).filter(group => group.rows.length > 0);
+
+  return (
+    <>
+      <ul className="border-y border-tea-border" data-testid="today-list">
+        {groups.map(group => {
+          const full = shownAll.has(group.id) || group.rows.slice(TODAY_SHOWN).some(row => row.opens.some(step => open === step));
+          const rows = full ? group.rows : group.rows.slice(0, TODAY_SHOWN);
+          const more = group.rows.length - rows.length;
+          return (
+            <React.Fragment key={group.id}>
+              <GroupHead label={group.label} count={group.rows.length} />
+              {rows.map(row => row.node)}
+              {more > 0 && (
+                <li className="border-b border-tea-border">
+                  <Button variant="plain" type="button" data-testid={`today-more-${group.id}`} onClick={() => setShownAll(current => new Set(current).add(group.id))}
+                    className={`flex min-h-tap w-full items-center px-3 text-left ${CAPS} text-tea-text-sec hover:text-tea-text focus:outline-none focus-visible:text-tea-text`}>
+                    {more} more
+                  </Button>
+                </li>
+              )}
+            </React.Fragment>
           );
         })}
       </ul>
