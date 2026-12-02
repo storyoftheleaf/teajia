@@ -9,6 +9,9 @@ import { useInventory } from '../../context/InventoryContext';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../../lib/publicProductNavigation';
 import type { InventoryItem } from '../../types';
+import { MY_SEATS_KEY, type MySeat } from '../../lib/mySeatsTypes';
+import { fetchMySeats } from '../../lib/mySeatsApi';
+import { dayWords } from '../../components/AccountPanel/ledger/ledgerParts';
 
 export type AddToOrder = (item: InventoryItem, grams: number, totalUsd: number) => void;
 
@@ -40,6 +43,9 @@ type Now =
   | { kind: 'cart'; teas: NowTea[] }
   | { kind: 'order'; stage: LiveStage; teas: NowTea[] }
   | { kind: 'last'; teas: NowTea[] };
+
+/** The kicker over the person's next held seat. Placeholder, Adrian to name. */
+export const NEXT_SEAT_LABEL = 'Your next seat';
 
 /** The few words for each state. Placeholders, Adrian to name. */
 const STATE_WORDS: Record<'cart' | 'last' | LiveStage, string> = {
@@ -84,6 +90,15 @@ function useWelcome(onAddToOrder?: AddToOrder) {
     staleTime: 60_000,
     retry: false,
   });
+  // The person's own seats: the same read, under the same key, as the Ledger's "Your next seat".
+  const { data: seatData } = useQuery({
+    queryKey: MY_SEATS_KEY,
+    queryFn: fetchMySeats,
+    enabled: Boolean(authUser),
+    staleTime: 60_000,
+    retry: false,
+  });
+  const nextSeat: MySeat | null = authUser ? seatData?.next?.[0] ?? null : null;
 
   const last = lastOrderTeas(teas.filter(tea => tea.unit === 'g'));
   const onShelf = last
@@ -126,7 +141,7 @@ function useWelcome(onAddToOrder?: AddToOrder) {
       : <button type="button" onClick={orderAgain} className={cls}>{words(ORDER_AGAIN_LABEL)}</button>;
   };
 
-  return { authUser, now, action };
+  return { authUser, now, action, nextSeat };
 }
 
 /**
@@ -134,26 +149,45 @@ function useWelcome(onAddToOrder?: AddToOrder) {
  * (Adrian, 2026-11-29, chose look 3 of three: "Look three is good"). No box,
  * no picture, no italics: what is happening now in the cover's gold capitals,
  * the teas' names in full as one centred serif sentence, and the one way to
- * act under it as gold words with an arrow. The account icon stays a person;
- * signed out, or with nothing to show, there is no row.
+ * act under it as gold words with an arrow. A seat the person holds at a
+ * table follows as one line, or stands alone when there are no teas to show.
+ * The account icon stays a person; signed out, or with nothing to show,
+ * there is no row.
  */
 export const HomeYourTeas: React.FC<{ onAddToOrder?: AddToOrder; className?: string }> = ({ onAddToOrder, className = '' }) => {
-  const { authUser, now, action } = useWelcome(onAddToOrder);
-  if (!authUser || !now) return null;
+  const { authUser, now, action, nextSeat } = useWelcome(onAddToOrder);
+  if (!authUser || (!now && !nextSeat)) return null;
   return (
     <section aria-label="Your teas" data-testid="home-your-teas" className={className}>
       <div className="flex flex-col items-center border-b border-tea-border pb-3 pt-5 text-center lg:pb-5 lg:pt-7">
-        <p className={KICKER}>{stateWords(now)}</p>
-        <p className="mt-1.5 max-w-[36ch] font-display text-ui-15 font-light leading-[1.25] text-tea-text lg:max-w-[52ch] lg:text-ui-20" style={{ textWrap: 'balance' }}>
-          {now.teas.map((tea, i) => (
-            <React.Fragment key={tea.key}>
-              {i > 0 && (i === now.teas.length - 1 ? <span className="text-tea-text-sec"> and </span> : ', ')}
-              {tea.href ? <Link to={tea.href} className={NAME_LINK}>{tea.name}</Link> : <span>{tea.name}</span>}
-            </React.Fragment>
-          ))}
-        </p>
-        <p className="mt-1 lg:mt-2">{action('text-ui-13')}</p>
+        {now && (
+          <>
+            <p className={KICKER}>{stateWords(now)}</p>
+            <p className="mt-1.5 max-w-[36ch] font-display text-ui-15 font-light leading-[1.25] text-tea-text lg:max-w-[52ch] lg:text-ui-20" style={{ textWrap: 'balance' }}>
+              {now.teas.map((tea, i) => (
+                <React.Fragment key={tea.key}>
+                  {i > 0 && (i === now.teas.length - 1 ? <span className="text-tea-text-sec"> and </span> : ', ')}
+                  {tea.href ? <Link to={tea.href} className={NAME_LINK}>{tea.name}</Link> : <span>{tea.name}</span>}
+                </React.Fragment>
+              ))}
+            </p>
+            <p className="mt-1 lg:mt-2">{action('text-ui-13')}</p>
+          </>
+        )}
+        {nextSeat && <NextSeatLine seat={nextSeat} />}
       </div>
     </section>
   );
 };
+
+/** The next seat: the Ledger's own address for it, its title in serif, and its day. */
+function NextSeatLine({ seat }: { seat: MySeat }) {
+  const day = dayWords(seat.event_date, seat.timezone);
+  return (
+    <p data-testid="home-next-seat" className="mt-1 flex flex-wrap items-center justify-center gap-x-2 text-ui-13 text-tea-text-sec lg:mt-2">
+      <span className={KICKER}>{NEXT_SEAT_LABEL}</span>
+      <Link to={`/event/${encodeURIComponent(seat.slug)}`} className={`inline-flex min-h-tap items-center font-display text-ui-15 text-tea-text ${NAME_LINK}`}>{seat.title}</Link>
+      {day && <time dateTime={seat.event_date}>{day}</time>}
+    </p>
+  );
+}

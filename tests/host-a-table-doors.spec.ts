@@ -121,7 +121,7 @@ test('signed-out Home visitors first see what hosting is, then sign in with the 
   await plate.click();
   await expect(page.getByTestId('hosting-welcome')).toBeVisible();
   await noSidewaysScroll(page);
-  await page.getByRole('link', { name: 'Sign in to host' }).click();
+  await page.getByRole('link', { name: 'Sign in or create an account' }).click();
   await expect(page).toHaveURL(url => url.pathname === '/signin' && url.searchParams.get('returnTo') === hostPath);
   expect(hostingRequests).toEqual([]);
 });
