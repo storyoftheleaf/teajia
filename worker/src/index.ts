@@ -5796,6 +5796,115 @@ const handleRecordInvoicePayment: Handler = async (request, env, params) => {
   return json({ payment_id: paymentId, ...result, stock }, 201);
 };
 
+// POST /api/invoices/:id/mark-paid { request_id } — the seller's one tap.
+// Settles whatever is still owed, so the order reads paid: each report the
+// buyer sent that fits the balance is confirmed (oldest first), and what is
+// left after them lands as one confirmed operator payment. Re-sending the same
+// request after it landed changes nothing. Any seller, their own account only.
+const handleMarkInvoicePaid: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'sell');
+  if ('error' in ctx) return ctx.error;
+  const body = await request.json().catch(() => ({})) as Record<string, unknown>;
+  return settleInvoiceAsPaid(env, ctx, params.id, body);
+};
+
+// The one settle, shared by Manage (above) and the seller's own pay link
+// (pay-access/mark-paid below).
+async function settleInvoiceAsPaid(
+  env: Env, ctx: AccountCtx, invoiceId: string, body: Record<string, unknown>,
+): Promise<Response> {
+  const invoice = await loadLedgerInvoice(env, invoiceId, ctx.accountId);
+  if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  if (String(invoice.status || '') === 'Void') {
+    return restError(409, 'A void order cannot take a payment', 'invoice_void');
+  }
+  if (!(invoice.total_usd > 0)) return restError(409, 'This order has nothing to pay', 'nothing_owed');
+  const requestId = typeof body.request_id === 'string' ? body.request_id.trim() : '';
+  if (!/^[A-Za-z0-9_-]{8,128}$/.test(requestId)) {
+    return restError(400, 'request_id must be 8–128 URL-safe characters', 'invalid_request_id');
+  }
+
+  await reconcileLedgerWithColumn(env, invoice);
+  const totals = (await loadInvoiceLedgerTotals(env, [invoice.id])).get(invoice.id);
+  let owed = roundUsd(invoice.total_usd - (totals?.paid_usd ?? 0) - (totals?.credit_usd ?? 0));
+  let confirmedClaims = 0;
+  let recordedUsd = 0;
+  if (owed > PAYMENT_EPSILON) {
+    const claims = ((await env.DB.prepare(
+      `SELECT id, amount_usd FROM invoice_payments
+        WHERE invoice_id = ? AND account_id = ? AND status = 'claimed'
+        ORDER BY claimed_at ASC, created_at ASC`
+    ).bind(invoice.id, ctx.accountId).all()).results ?? []) as Array<{ id: string; amount_usd: number }>;
+    const now = new Date().toISOString();
+    for (const claim of claims) {
+      const amount = roundUsd(Number(claim.amount_usd || 0));
+      if (!(amount > 0) || amount > owed + PAYMENT_EPSILON) continue;
+      const changed = Number((await env.DB.prepare(
+        `UPDATE invoice_payments SET status = 'confirmed', confirmed_by_user_id = ?, confirmed_at = ?
+          WHERE id = ? AND account_id = ? AND status = 'claimed'`
+      ).bind(ctx.userId, now, claim.id, ctx.accountId).run()).meta?.changes || 0) > 0;
+      if (!changed) continue;
+      confirmedClaims += 1;
+      owed = roundUsd(owed - amount);
+    }
+    if (owed > PAYMENT_EPSILON) {
+      const fields: PaymentInputFields = {
+        amount: owed, amountOriginal: null, currency: 'USD',
+        methodLabel: paymentTextField(body.method_label, PAYMENT_TEXT_LIMITS.method),
+        reference: null, note: 'Marked paid',
+      };
+      try {
+        const payment = await insertInvoicePayment(env, {
+          invoice, fields, amount: owed,
+          claimedBy: 'operator', status: 'confirmed', confirmedByUserId: ctx.userId, requestId,
+        });
+        if (payment.inserted) {
+          recordedUsd = owed;
+          // Two taps with different request ids can both read the same balance
+          // and both insert. Whoever sees the ledger above the total takes
+          // their own row back, so the order is never paid twice.
+          const after = (await loadInvoiceLedgerTotals(env, [invoice.id])).get(invoice.id);
+          // Only the later row steps back (by id), so one of two racing taps stays.
+          const earlier = settledUsd(after) > invoice.total_usd + PAYMENT_EPSILON
+            ? await env.DB.prepare(
+                `SELECT 1 FROM invoice_payments
+                  WHERE invoice_id = ? AND account_id = ? AND status = 'confirmed'
+                    AND claimed_by = 'operator' AND note = 'Marked paid' AND id < ? LIMIT 1`
+              ).bind(invoice.id, ctx.accountId, payment.id).first()
+            : null;
+          if (earlier) {
+            await env.DB.prepare(
+              `UPDATE invoice_payments SET status = 'rejected', confirmed_at = NULL
+                WHERE id = ? AND account_id = ? AND status = 'confirmed'`
+            ).bind(payment.id, ctx.accountId).run();
+            recordedUsd = 0;
+          }
+        }
+      } catch (error) {
+        if (/payment_request_conflict/i.test(String(error))) {
+          // The same tap already landed with a different balance: the order is settled.
+        } else if (/confirmed_payment_on_void_invoice/i.test(String(error))) {
+          return restError(409, 'A cancelled order cannot take payment', 'invoice_void');
+        } else throw error;
+      }
+    }
+  }
+
+  const result = await recomputeInvoicePaymentStatus(env, invoice);
+  await settleHostCredit(env, invoice.id);
+  const stock = result.payment_status === 'paid'
+    ? await applyConfirmedPaymentStock(env, invoice.id, ctx)
+    : { state: 'not_due' as const };
+  if (confirmedClaims > 0 || recordedUsd > 0) {
+    await auditInvoicePayment(
+      env, ctx, invoice, 'INVOICE_MARKED_PAID',
+      `Invoice ${invoice.invoice_number ?? invoice.id} marked paid`,
+      { confirmed_claims: confirmedClaims, recorded_usd: recordedUsd, payment_status: result.payment_status },
+    );
+  }
+  return json({ success: true, changed: confirmedClaims > 0 || recordedUsd > 0, ...result, stock });
+}
+
 /**
  * Confirm or reject one payment row.
  *
@@ -29380,6 +29489,32 @@ const handleSetPayInvoiceDiscount: Handler = async (request, env, params) => {
   return json({ ok: true, percent, discount_usd: written.discount_usd, total_usd: written.total_usd });
 };
 
+// POST /api/public/people/:slug/pay-access/mark-paid { token, request_id }
+// The shop that sent an invoice, signed in on its own pay link, marks it paid
+// in one tap: the same settle as Manage, in the invoice's own account.
+const handleMarkPayInvoicePaid: Handler = async (request, env, params) => {
+  const auth = await requireAuthenticatedUser(request, env);
+  if ('error' in auth) return auth.error;
+  const contributor = await loadPayContributor(env, params.slug);
+  if (!contributor) return json({ error: 'Contributor not found' }, 404);
+  const body = await request.json().catch(() => ({})) as Record<string, unknown>;
+  const token = typeof body.token === 'string' ? body.token : null;
+  const { link } = await resolvePayAccess(env, contributor, auth, token);
+  if (!link?.invoice_id) return json({ error: 'This link has no invoice' }, 404);
+  if (!await sendsInvoice(env, link.account_id, link.invoice_id, auth.userId, contributor.user_id)) {
+    return json({ error: 'Only the shop that sent this invoice can mark it paid' }, 403);
+  }
+  const member = await env.DB.prepare(
+    `SELECT role FROM account_members WHERE account_id = ? AND user_id = ? AND status = 'active'`
+  ).bind(link.account_id, auth.userId).first<{ role: string }>();
+  const ctx: AccountCtx = {
+    accountId: link.account_id, userId: auth.userId, email: auth.email, name: auth.name,
+    role: member?.role === 'owner' || contributor.user_id === auth.userId ? 'owner' : 'staff',
+    bundles: [], isPlatform: false,
+  };
+  return settleInvoiceAsPaid(env, ctx, link.invoice_id, body);
+};
+
 function openPayShareUrl(env: Env, slug: string, token: string): string {
   return withShareToken(buildPayUrl(env, slug, null, 0, null, null), token);
 }
@@ -34297,6 +34432,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/invoices/:id/shipping-notification', handleGetShippingNotification],
   ['GET', '/api/public/shipping-notifications', async (_request, env) => json(await shippingNotificationReadiness(env.DB, env))],
   ['POST', '/api/invoices/:id/payments', handleRecordInvoicePayment],
+  ['POST', '/api/invoices/:id/mark-paid', handleMarkInvoicePaid],
   ['POST','/api/invoices/:id/refunds',handleRecordInvoiceRefund],
   ['POST', '/api/invoice-payments/:id/confirm', handleConfirmInvoicePayment],
   ['POST', '/api/invoice-payments/:id/reject', handleRejectInvoicePayment],
@@ -35059,6 +35195,7 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/public/people/:slug/pay-access/keep', handleKeepPayInvoice],
   ['POST', '/api/public/people/:slug/pay-access/paid', handlePayLinkPaymentClaim],
   ['POST', '/api/public/people/:slug/pay-access/discount', handleSetPayInvoiceDiscount],
+  ['POST', '/api/public/people/:slug/pay-access/mark-paid', handleMarkPayInvoicePaid],
   ['GET', '/api/public/read/publish-state', handleGetReadPublishState],
   ['GET', '/api/read/access', handleReadAccess],
   ['POST', '/api/read/session', handleReadSession],

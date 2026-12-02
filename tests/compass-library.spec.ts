@@ -80,10 +80,10 @@ test.describe('Curate Library account-scoped context resilience', () => {
     });
     await page.getByRole('tab', { name: 'Library', exact: true }).click();
     await openLibraryFilters(page);
-    await expect(page.getByLabel('Journey')).not.toContainText('Old Account Journey');
-    await expect(page.getByLabel('Journey')).toContainText('New Account Journey');
+    await expect(page.getByLabel('Trip')).not.toContainText('Old Account Journey');
+    await expect(page.getByLabel('Trip')).toContainText('New Account Journey');
     await page.waitForTimeout(500);
-    await expect(page.getByLabel('Journey')).not.toContainText('Old Account Journey');
+    await expect(page.getByLabel('Trip')).not.toContainText('Old Account Journey');
   });
 
   test('retains partial context success and retries only after a visible error', async ({ page }) => {
@@ -104,7 +104,7 @@ test.describe('Curate Library account-scoped context resilience', () => {
     await page.getByRole('button', { name: 'Retry' }).click();
     await expect(page.getByText('journeys unavailable', { exact: true }).filter({ visible: true })).toHaveCount(0);
     await openLibraryFilters(page);
-    await expect(page.getByLabel('Journey')).toContainText('Taiwan');
+    await expect(page.getByLabel('Trip')).toContainText('Taiwan');
   });
 });
 
@@ -426,7 +426,7 @@ test.describe('Curate Library decisions and retrieval', () => {
   test('keeps dimensional filters, sorting, and List/Photos as separate controls', async ({ page }) => {
     await showTransferred(page, true);
     await openLibraryFilters(page);
-    for (const label of ['Decision', 'Verdict', 'Possession', 'Journey', 'Vendor', 'Place', 'Date', 'Category', 'Type', 'Origin', 'Year', 'Price', 'Sample state', 'Photos', 'Missing information']) {
+    for (const label of ['Decision', 'Verdict', 'Kept as', 'Trip', 'Vendor', 'Place', 'Date', 'Category', 'Type', 'Origin', 'Year', 'Price', 'Sample state', 'Photos', 'Missing information']) {
       await expect(page.getByLabel(label, { exact: true })).toBeVisible();
     }
     await page.getByLabel('Decision').selectOption('passed_on');
@@ -459,7 +459,7 @@ test.describe('Curate Library decisions and retrieval', () => {
     }
     await search.fill('');
     await openLibraryFilters(page);
-    await page.getByLabel('Journey').selectOption('journey-taiwan');
+    await page.getByLabel('Trip').selectOption('journey-taiwan');
     await page.getByLabel('Place').selectOption('visit-chen');
     await page.getByRole('button', { name: 'Apply filters' }).click();
     await expect(page.getByText('Cloud Peak', { exact: true }).filter({ visible: true })).toBeVisible();
@@ -568,10 +568,10 @@ test.describe('Curate Library decisions and retrieval', () => {
 
   test('groups all fifteen filters without hiding a dimension', async ({ page }) => {
     await openLibraryFilters(page);
-    for (const group of ['Encounter', 'Tea', 'State', 'Samples & Inventory', 'Completeness']) {
+    for (const group of ['Where and when', 'Tea', 'State', 'Samples & Inventory', 'Completeness']) {
       await expect(page.getByRole('heading', { name: group, exact: true })).toBeVisible();
     }
-    for (const label of ['Journey', 'Vendor', 'Place', 'Date', 'Category', 'Type', 'Origin', 'Year', 'Price', 'Decision', 'Verdict', 'Possession', 'Sample state', 'Photos', 'Missing information']) {
+    for (const label of ['Trip', 'Vendor', 'Place', 'Date', 'Category', 'Type', 'Origin', 'Year', 'Price', 'Decision', 'Verdict', 'Kept as', 'Sample state', 'Photos', 'Missing information']) {
       await expect(page.getByLabel(label, { exact: true })).toBeVisible();
     }
   });

@@ -8,6 +8,7 @@ import { relativeTime } from '../../lib/incidentWords';
 import { useAppStore } from '../../lib/store';
 import { useStepParam } from '../../hooks/useStepParam';
 import { Button } from '../shared/Button';
+import { MarkPaidButton } from '../shared/MarkPaidButton';
 import { formatUsd } from '../shared/paymentClaimDomain';
 import {
   openedNote, owedTotal, sentNote, standingNote, waitingInvoicePath,
@@ -64,6 +65,8 @@ export interface InvoicesSectionViewProps {
   onAsk: (id: string | null) => void;
   onConfirm: (invoice: WaitingInvoice, claim: InvoicePaymentRecord) => void;
   onGo: (path: string) => void;
+  /** After Mark paid on a row: the reads that hold the row refresh. */
+  onPaid?: (invoice: WaitingInvoice) => void;
   renderOpen?: (invoice: WaitingInvoice) => React.ReactNode;
 }
 
@@ -75,7 +78,7 @@ export interface InvoicesSectionViewProps {
  */
 export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
   table, opens, claims, openId = '', askingId = null, busyId = null, error = null,
-  inPlace = true, now, onToggle, onAsk, onConfirm, onGo, renderOpen,
+  inPlace = true, now, onToggle, onAsk, onConfirm, onGo, onPaid, renderOpen,
 }) => {
   const { waiting, received } = table;
   const head = owedWords(waiting);
@@ -133,6 +136,12 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
                       <Button variant="secondary" onClick={() => (claim ? onAsk(invoice.id) : onToggle(invoice))} data-testid="table-invoice-confirm">Confirm received</Button>
                     )}
                     {error?.id === invoice.id && <p role="alert" className="basis-full text-ui-12 text-tea-text-sec">{error.message}</p>}
+                  </div>
+                )}
+
+                {!invoice.claimed && !open && (
+                  <div className="flex flex-wrap items-center justify-end gap-2 pb-3 pl-5">
+                    <MarkPaidButton invoiceId={invoice.id} variant="quiet" onPaid={() => onPaid?.(invoice)} />
                   </div>
                 )}
 
@@ -249,6 +258,7 @@ export const InvoicesSection: React.FC<{ table: InvoicesTable; inPlace: boolean;
       onAsk={setAskingId}
       onConfirm={(invoice, claim) => confirm.mutate({ invoice, claim })}
       onGo={go}
+      onPaid={invoice => settle(invoice.id)}
       renderOpen={invoice => (
         <React.Suspense fallback={<p className="pb-4 pl-5 text-ui-12 text-tea-text-sec">Opening…</p>}>
           <InvoiceInPlace invoice={invoice} onChanged={() => settle(invoice.id)} onClose={() => setOpenParam(null)} onGo={go} />

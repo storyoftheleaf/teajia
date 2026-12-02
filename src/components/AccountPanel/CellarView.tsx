@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { Package, Plus, Trash2, MapPin, X, Loader2, Store, ExternalLink, Pencil, Check, Star } from 'lucide-react';
 import { api, type CellarItem, type ChestSourceInput, type ShelfOfferInput } from '../../lib/api';
+import { tasteChestTeaPath } from '../../lib/teaChestTypes';
 import { useAppStore } from '../../lib/store';
 import { firstTableOpen } from '../../lib/firstTable';
 import { favouritesOpen } from '../../lib/favouritesOpen';
@@ -10,6 +11,7 @@ import { MY_FAVOURITES_KEY } from '../../lib/favouritesTypes';
 import { CellarOfferEditor } from './CellarOfferEditor';
 import { TeaChestStockLinks, useTeaChestStockAccount } from './TeaChestStockLinks';
 import { Button } from '../shared/Button';
+import { useStepParam } from '../../hooks/useStepParam';
 import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 
 import { enteredNumber } from '../../admin/productUpdatePayload';
@@ -124,7 +126,11 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
   const [search, setSearch] = useState('');
   const [forSale, setForSale] = useState(false);
   const [offerId, setOfferId] = useState<string | null>(null);
-  const [adding, setAdding] = useState(false);
+  // Adding a tea is a step in the address (?add=1), so Your Table can open the
+  // form straight away and back closes it.
+  const [addStep, setAddStep] = useStepParam('add');
+  const adding = addStep === '1';
+  const setAdding = (open: boolean) => setAddStep(open ? '1' : null);
   const [placingId, setPlacingId] = useState<string | null>(null);
 
   // Inline edit of an existing item (name + grams).
@@ -188,7 +194,7 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
 
   const createMut = useMutation({
     mutationFn: (payload: { name: string; grams: number; label: string; costAmount: number; costCurrency: string } & ChestSourceInput) => api.cellar.create(payload),
-    onSuccess: () => { setName(''); setGrams(''); setLabel(''); setSourceKind(''); setSourceFromName(''); setCostFields(emptyMoneyFields); setAdding(false); invalidate(); },
+    onSuccess: () => { setName(''); setGrams(''); setLabel(''); setSourceKind(''); setSourceFromName(''); setCostFields(emptyMoneyFields); setAddStep(null, { refine: true }); invalidate(); }, // history: refine (a saved tea closes the form in place, so back does not reopen it)
   });
   const removeMut = useMutation({
     mutationFn: (id: string) => api.cellar.remove(id),
@@ -294,7 +300,7 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
                     {favouriteMark(item)}
                     {tableOpen && <button
                       type="button"
-                      onClick={() => navigate(`/account/journal?chest=${encodeURIComponent(item.id)}`)}
+                      onClick={() => navigate(tasteChestTeaPath(item.id))}
                       className="tap-target text-ui-12 text-tea-text-sec transition-colors hover:text-tea-text"
                     >
                       Taste this
@@ -549,7 +555,7 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {tableOpen && <button
                   type="button"
-                  onClick={() => navigate(`/account/journal?chest=${encodeURIComponent(item.id)}`)}
+                  onClick={() => navigate(tasteChestTeaPath(item.id))}
                   className="tap-target text-ui-12 text-tea-text-sec transition-colors hover:text-tea-text"
                 >
                   Taste this

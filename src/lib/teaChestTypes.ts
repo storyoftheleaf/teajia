@@ -92,3 +92,9 @@ export interface PublicShelf {
   contributor_slug?: string | null;
   items: PublicShelfItem[];
 }
+
+/** Where a tea you own is added: the Tea Chest, with its add form open. */
+export const ADD_CHEST_TEA_PATH = '/account/cellar?add=1';
+
+/** A Tea Chest tea written up in the journal. */
+export const tasteChestTeaPath = (id: string) => `/account/journal?chest=${encodeURIComponent(id)}`;

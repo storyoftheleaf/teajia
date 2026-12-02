@@ -300,6 +300,19 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
   const activeTasting = entries.find(entry => entry.id === activeTastingId);
   const scopedEntries = useMemo(() => resolvedEntries.filter(entry => !showTransferred || libraryEntryTransferred(entry, entryPossession)), [resolvedEntries, entryPossession, showTransferred]);
   const visibleScopeEntries = useMemo(() => scopedEntries.filter(entry => !libraryEntryRejected(entry)), [scopedEntries]);
+  // A tea rejected with one tap stays where it is until the view changes, so
+  // its card can still say "Rejected. Undo. Add a reason" (the redesign's Q2).
+  const listedHere = React.useRef({ view: '', ids: new Set<string>() });
+  const listView = `${showStep}|${showTransferred}`;
+  if (listedHere.current.view !== listView) listedHere.current = { view: listView, ids: new Set() };
+  const listScopeEntries = useMemo(() => {
+    if (!redesign?.rejectAtOnce) return visibleScopeEntries;
+    const here = listedHere.current.ids;
+    const list = scopedEntries.filter(entry => !libraryEntryRejected(entry) || here.has(entry.id));
+    for (const entry of list) here.add(entry.id);
+    return list;
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- listView resets what stays
+  }, [scopedEntries, visibleScopeEntries, redesign?.rejectAtOnce, listView]);
   // Waiting for you (Adrian, 2026-11-27): the teas whose next step is his,
   // each once under that step. A Library tab like the others, never a list
   // above them. Until Stock has been read, nothing is counted as waiting.
@@ -607,7 +620,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
   // ─── Apply search + filter ────────────────────────────────────────────────
 
   const baseEntries = useMemo(() => {
-    let result = showRejected ? rejectedEntries : visibleScopeEntries;
+    let result = showRejected ? rejectedEntries : listScopeEntries;
     if (searchResults !== null) result = result.filter((e) => searchResults.has(e.id));
     const f = libraryFilters;
     result = result.filter((e) => {
@@ -651,7 +664,7 @@ const renderEntries = (list: TeaCompassEntry[], opts?: {
       return true;
     });
     return result;
-  }, [visibleScopeEntries, rejectedEntries, showRejected, searchResults, libraryFilters, entryPossession, possessionLoading, possessionError]);
+  }, [listScopeEntries, rejectedEntries, showRejected, searchResults, libraryFilters, entryPossession, possessionLoading, possessionError]);
 
   const filteredForView = useMemo(() => {
     if (showRejected) return baseEntries;

@@ -217,7 +217,7 @@ export const CaptureContextChips: React.FC<CaptureContextChipsProps> = ({
             </Button>
           )}
 
-          <Button type="button" variant="quiet" size="sm" onClick={handleStartNewRun} icon={<RotateCcw size={14} aria-hidden />}>New session</Button>
+          <Button type="button" variant="quiet" size="sm" onClick={handleStartNewRun} icon={<RotateCcw size={14} aria-hidden />}>New sitting</Button>
           </div>
         </section>
         {variant === 'supplier' && React.isValidElement<{ inline?: boolean; onClose?: () => void }>(secondLine)

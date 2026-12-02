@@ -15,7 +15,9 @@ One page grows with what the person does (`src/components/AccountPanel/ledger/Le
 | The site | platform owner | site problems to fix, doors to Today, Tea atlas, Library, Fixes |
 | Your shop | a seller | Invoices (`InvoicesSection`), Waiting on you (Today's `TodayList`, reported payments left to Invoices), Manage rooms |
 | Hosting | someone hosting or setting up | Setting up, Your tables (seats taken, people asking, Answer), Pay requests, Tea credit |
-| Your table | everyone | Your next seat, Your orders, Your sits (`GET /api/me/seats`), Teas you kept, Your journal, Host a table for someone who may host and has nothing waiting, Find your tea until the quiz is taken; foot: Tea Chest, Favourites, Orders, Journey, Your page, All your tables, Settings, Sign out |
+| Your table | everyone | Your next seat, Your orders, Your sits (`GET /api/me/seats`), Your Tea Chest (newest teas, each with Taste, and Add a tea you own), Teas you kept, Your journal, Host a table for someone who may host and has nothing waiting, Find your tea until the quiz is taken; foot: Tea Chest, Favourites, Orders, Journey, Your page, All your tables, Settings, Sign out |
+
+Under the name, one "Add" line puts things on the table in one tap (Adrian, 2026-12-02: "make sure it's really easy for people to put what they need on there"): a tea you own (the Tea Chest form, `/account/cellar?add=1`), a tasting (the newest Tea Chest tea in the journal), a table for someone who may host, and a photo until there is one.
 
 "remember" is Favourites and "sessions" is Journey and Your sits; neither is a door of its own any more.
 
