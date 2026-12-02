@@ -77,8 +77,9 @@ test('an eligible host can open the existing host page from Home and Your Table'
   await page.goBack();
   await expect(plate).toBeVisible();
   const panel = await openLaunchpad(page);
-  // Your Table is the Ledger since PR 809: the host door is a row link.
-  const tile = panel.getByRole('link', { name }).first();
+  // Your Table is the Ledger since PR 809: the host door is a row link
+  // ("Pour for people you know" under Host a table for someone not yet hosting).
+  const tile = panel.locator(`a[href="${hostPath}"]`).filter({ hasText: line }).first();
   await expect(tile.getByText(line, { exact: true })).toBeVisible();
   await noSidewaysScroll(page, panel);
   await tile.click();
