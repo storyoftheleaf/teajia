@@ -521,7 +521,17 @@ function readEventFields(args: any): Record<string, unknown> {
  * left"). Shown only to a confirmed guest, like the address. Undefined when
  * the call does not mention it.
  */
-function wayInSteps(value: unknown): string[] | undefined {
+/**
+ * A list as sent. A client still holding an older copy of this tool's schema
+ * sends a list it does not know about as its JSON text, so that is read too.
+ */
+function listArg(value: unknown): unknown {
+  if (typeof value !== 'string' || !value.trim().startsWith('[')) return value;
+  try { return JSON.parse(value); } catch { return value; }
+}
+
+function wayInSteps(raw: unknown): string[] | undefined {
+  const value = listArg(raw);
   if (value === undefined || value === null) return undefined;
   if (!Array.isArray(value)) throw new Error('way_in_steps must be a list of steps, each a sentence');
   const steps = value.map(step => (typeof step === 'string' ? step.trim() : ''));
@@ -615,6 +625,9 @@ const createEvent: ToolHandler = async (env, auth, args) => {
 };
 
 const updateEvent: ToolHandler = async (env, auth, args) => {
+  // Teas are the lineup's own change: the same handler as add_event_teas, here
+  // too so a client with an older tool list can still set a session's teas.
+  if (args?.teas !== undefined) return addEventTeas(env, auth, args);
   const confirm = enteredText(args?.confirm);
   const key = requiredText('event', args?.event_id ?? args?.slug);
   const current = await loadEvent(env, auth.accountId, key);
@@ -1190,7 +1203,7 @@ const defs: ToolDefinition[] = [
   {
     name: 'update_event',
     scope: 'catalog:write',
-    description: 'Change a session\'s details. Name only the fields you are changing; to blank an optional one, list it in clear_fields rather than passing an empty string. Capacity cannot be set below the seats already held. Status is not settable here — use set_event_lifecycle. Two-step preview/confirm.',
+    description: 'Change a session\'s details, or (with teas, alone) add to its tea lineup as add_event_teas does. Name only the fields you are changing; to blank an optional one, list it in clear_fields rather than passing an empty string. Capacity cannot be set below the seats already held. Status is not settable here — use set_event_lifecycle. Two-step preview/confirm.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1283,7 +1296,8 @@ const addEventTeas: ToolHandler = async (env, auth, args) => {
   if (!current) return { error: 'event_not_found' };
 
   if (!confirm) {
-    const asked = Array.isArray(args?.teas) ? args.teas : [];
+    const listed = listArg(args?.teas);
+    const asked = Array.isArray(listed) ? listed : [];
     if (asked.length === 0 || asked.length > 12) throw new Error('teas takes 1 to 12 teas, each { product_id, note? }');
     const teas: { productId: string | null; name: string; note: string | null }[] = [];
     for (const entry of asked) {
