@@ -1,45 +1,46 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Icons } from '../components/Icons';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
-import { TYPOGRAPHY_CLASSES } from '../designTokens';
 
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '';
 
-/* ── Use cases ─────────────────────────────────────── */
+/* ── What we bring (Tea for your business, Adrian 2026-12-02): any one on its own ── */
 const USE_CASES = [
   {
-    id: 'events',
-    label: 'Private Events & Ceremonies',
-    desc: 'A tea ceremony for a dinner, retreat, or gathering. We bring the tea, the setup, and the knowledge, you bring your people.',
-  },
-  {
     id: 'supply',
-    label: 'Ongoing Supply & Integration',
-    desc: 'A curated tea selection for your hotel, studio, or restaurant, sourced well, presented thoughtfully, with guidance on how to serve it.',
+    label: 'A tea menu, kept in stock',
+    desc: 'A selection chosen for your guests, each tea with a reason to be there, reordered by message and changed with the seasons.',
   },
   {
     id: 'team',
-    label: 'Team & Cultural Experiences',
-    desc: 'A session that slows things down and brings people together. Works for offsites, team days, and cultural programming.',
+    label: 'Your team, trained',
+    desc: 'How to brew each tea gongfu style, how to serve it and how to talk about it. Then training your team to train the new people who join.',
+  },
+  {
+    id: 'events',
+    label: 'Sessions at your place',
+    desc: 'A ceremony for a retreat, tea alongside a dinner, a slower afternoon for a team day.',
   },
 ] as const;
 
-/* ── What to expect bullets ─────────────────────────── */
+/* ── How it starts ─────────────────────────── */
 const PROCESS_STEPS = [
-  "Initial conversation, you tell us what you're building, we listen",
-  'A curated tea selection matched to your space and guests',
-  'Basics on preparation, service, and how to talk about the tea',
-  'Ongoing support if you want it, re-orders, seasonal updates, questions',
+  'A conversation: your guests, how many a day, how tea is served now.',
+  'A tasting with you and your team, so the menu is chosen by the people who will pour it.',
+  'The first order and the first training.',
+  'Reorders by message whenever you need them, and a visit when the menu changes.',
 ];
 
-/* ── Inquiry types ───────────────────────────────────── */
+/* ── Kind of place ───────────────────────────────────── */
 const INQUIRY_TYPES = [
-  { value: 'Private Event', label: 'Private Event' },
-  { value: 'Ongoing Supply', label: 'Ongoing Supply' },
-  { value: 'Team Experience', label: 'Team Experience' },
+  { value: 'Hotel or resort', label: 'Hotel or resort' },
+  { value: 'Retreat', label: 'Retreat' },
+  { value: 'Studio', label: 'Studio' },
+  { value: 'Restaurant or cafe', label: 'Restaurant or cafe' },
+  { value: 'Office or team', label: 'Office or team' },
   { value: 'Other', label: 'Other' },
 ] as const;
 
@@ -147,9 +148,8 @@ export const ForYourSpacePage: React.FC = () => {
   const validate = () => {
     const e: typeof errors = {};
     if (!form.name.trim()) e.name = 'Name is required';
-    if (!form.organization.trim()) e.organization = 'Organization is required';
-    if (!form.inquiryType) e.inquiryType = 'Please choose a type';
-    if (!form.description.trim()) e.description = 'A brief description helps us respond better';
+    if (!form.organization.trim()) e.organization = 'The name of the place is required';
+    if (!form.inquiryType) e.inquiryType = 'Choose the kind of place';
     if (!form.contactValue.trim()) e.contactValue = form.contactMethod === 'email' ? 'Email is required' : 'WhatsApp number is required';
     return e;
   };
@@ -165,13 +165,13 @@ export const ForYourSpacePage: React.FC = () => {
 
     // Build a pre-filled WhatsApp message
     const lines = [
-      `*Business Inquiry · Teajia*`,
+      `*Tea for your business · Teajia*`,
       ``,
       `*Name:* ${form.name}`,
-      `*Organization:* ${form.organization}`,
-      `*Type:* ${form.inquiryType}`,
-      `*Description:* ${form.description}`,
+      `*Place:* ${form.organization}`,
+      `*Kind of place:* ${form.inquiryType}`,
     ];
+    if (form.description.trim()) lines.push(`*Note:* ${form.description.trim()}`);
     if (form.contactMethod === 'email') {
       lines.push(`*Contact email:* ${form.contactValue}`);
     } else {
@@ -186,22 +186,22 @@ export const ForYourSpacePage: React.FC = () => {
   return (
     <div className="w-full animate-[fadeIn_0.6s_ease-out]">
       <Helmet>
-        <title>For Your Space · Teajia</title>
+        <title>Tea for your business · Teajia</title>
         <meta
           name="description"
-          content="Bring tea to your hotel, studio, or team. Events, ongoing supply, and cultural experiences, curated and guided."
+          content="Good tea for your hotel, retreat, studio, restaurant or office, kept in stock, and a team that knows how to serve it."
         />
       </Helmet>
 
       {/* Back nav */}
       <div className="pt-6 pb-2">
         <button
-          onClick={() => navigate('/advise')}
+          onClick={() => navigate('/start?way=open-a-space')}
           className="flex items-center gap-2 text-tea-text-sec hover:text-tea-text transition-colors duration-200 min-h-tap"
           style={{ fontFamily: 'var(--font-sans)' }}
         >
           <Icons.ChevronLeft className="w-4 h-4" />
-          <span className="text-ui-13">Advise</span>
+          <span className="text-ui-13">Your tea space</span>
         </button>
       </div>
 
@@ -216,7 +216,7 @@ export const ForYourSpacePage: React.FC = () => {
             className="text-[2.2rem] md:text-ui-48 lg:text-[3.5rem] font-normal text-tea-text leading-[1.1] tracking-[-0.02em] mb-6"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            Bring tea to your space.
+            Tea for your business
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -225,7 +225,7 @@ export const ForYourSpacePage: React.FC = () => {
             className="text-ui-15 text-tea-text-sec leading-[1.9]"
             style={{ fontFamily: 'var(--font-body)' }}
           >
-            For boutique hotels, yoga studios, retreat centers, and teams who want something more considered than a kettle in the corner. We work with the space, not against it.
+            Good tea, kept in stock, and a team that knows how to serve it. For hotels, retreats, studios, restaurants and offices. Take any one of these on its own.
           </motion.p>
         </div>
 
@@ -275,7 +275,7 @@ export const ForYourSpacePage: React.FC = () => {
             className="text-ui-11 uppercase tracking-[0.14em] text-tea-text-sec mb-8"
             style={{ fontFamily: 'var(--font-sans)' }}
           >
-            What to expect
+            How it starts
           </p>
           <ul className="space-y-5">
             {PROCESS_STEPS.map((step, i) => (
@@ -295,43 +295,6 @@ export const ForYourSpacePage: React.FC = () => {
               </li>
             ))}
           </ul>
-        </motion.section>
-
-        {/* ── Divider ── */}
-        <div className="divider-warm my-4 md:my-8" />
-
-        {/* ── Store operator playbook ── */}
-        <motion.section
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="py-16 md:py-20 max-w-[640px]"
-        >
-          <p
-            className="text-ui-11 uppercase tracking-[0.14em] text-tea-text-sec mb-5"
-            style={{ fontFamily: 'var(--font-sans)' }}
-          >
-            Becoming a store
-          </p>
-          <h2
-            className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text mb-4`}
-          >
-            Work through the launch playbook before your account is opened.
-          </h2>
-          <p
-            className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec mb-7`}
-          >
-            The playbook shows the exact fields, people, stock, storefront checks, and first-sale rehearsal every new store needs. Once your account exists, the same path appears inside admin with links to save each part.
-          </p>
-          <Link
-            to="/store-launch-playbook"
-            className="inline-flex min-h-tap items-center gap-2 border border-tea-border px-4 py-2 text-ui-12 uppercase tracking-[0.12em] text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text transition-colors"
-            style={{ fontFamily: 'var(--font-sans)' }}
-          >
-            Open store launch playbook
-            <span aria-hidden="true">&rarr;</span>
-          </Link>
         </motion.section>
 
         {/* ── Divider ── */}
@@ -381,7 +344,7 @@ export const ForYourSpacePage: React.FC = () => {
                 className="font-serif text-lg text-tea-text mb-10"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
-                Tell us what you're building.
+                Ask for a tasting
               </p>
 
               <form onSubmit={handleSubmit} noValidate>
@@ -394,7 +357,7 @@ export const ForYourSpacePage: React.FC = () => {
                   error={errors.name}
                 />
                 <FloatingField
-                  label="Organization or venue"
+                  label="Name of the place"
                   value={form.organization}
                   onChange={set('organization')}
                   required
@@ -409,7 +372,7 @@ export const ForYourSpacePage: React.FC = () => {
                       form.inquiryType ? 'text-tea-gold' : 'text-tea-text/40'
                     }`}
                   >
-                    Type of inquiry<span className="ml-0.5 text-tea-gold">*</span>
+                    Kind of place<span className="ml-0.5 text-tea-gold">*</span>
                   </label>
                   <select
                     value={form.inquiryType}
@@ -418,7 +381,7 @@ export const ForYourSpacePage: React.FC = () => {
                                outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1
                                focus-visible:ring-offset-tea-bg transition-colors duration-200 text-tea-text
                                appearance-none cursor-pointer"
-                    aria-label="Type of inquiry"
+                    aria-label="Kind of place"
                     required
                   >
                     <option value="" disabled className="bg-tea-bg text-tea-text-sec">
@@ -437,12 +400,9 @@ export const ForYourSpacePage: React.FC = () => {
                 </div>
 
                 <FloatingField
-                  label="Brief description, a few sentences is plenty"
-                  type="textarea"
+                  label="Anything else (optional)"
                   value={form.description}
                   onChange={set('description')}
-                  required
-                  error={errors.description}
                 />
 
                 {/* Contact method */}
@@ -493,12 +453,6 @@ export const ForYourSpacePage: React.FC = () => {
                   </button>
                 </div>
 
-                <p
-                  className="text-ui-11 text-tea-text-sec mt-4 text-center leading-relaxed"
-                  style={{ fontFamily: 'var(--font-sans)' }}
-                >
-                  This opens a pre-filled WhatsApp message. No account needed.
-                </p>
               </form>
             </>
           )}

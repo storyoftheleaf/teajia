@@ -62,7 +62,7 @@ export default function TeaHousePortfolioPage() {
       {view.state === 'closed' && (
         <div className="py-12">
           <p className={`${T.body} text-tea-text-sec`}>This house has no page here.</p>
-          <Link to="/tea-houses/visit" className={`${T.link} tap-target inline-flex items-center mt-3`}>Find a tea house to visit</Link>
+          <Link to="/tea-houses/visit" className={`${T.link} tap-target inline-flex items-center mt-3`}>Visit a tea space</Link>
         </div>
       )}
       {query.data && (

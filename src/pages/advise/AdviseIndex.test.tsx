@@ -16,7 +16,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import AdviseIndex, { ADVISE_ROW_KEYS } from './AdviseIndex';
+import AdviseIndex, { ADVISE_ROW_KEYS, ADVISE_STEPS } from './AdviseIndex';
 import { ADVISE_STATE } from './adviseLive';
 import { adviseTestimonials } from '../../data/adviseTestimonials';
 
@@ -93,49 +93,44 @@ function withoutInjectedStyle(html: string): string {
   return html.replace(/<style>[\s\S]*?<\/style>/, '');
 }
 
-const SERVICE_TITLES = ['Tea House Design & Curation', 'Tea Curation & Sourcing', 'Sessions & Guidance'];
-
-const LEDGER_TITLES = [
-  'For Your Space', 'Selected Projects',
-  'For a Collection', 'For a Space', 'Sourcing Journeys',
-  'Open Sit', 'Guided Practice Setup', 'Group Ceremonial', 'Private & Events', 'Upcoming Sessions',
+const ROW_TITLES = [
+  'A resort tea house', 'A home tea room', 'A conversation studio', 'A ceremonial room', 'A studio that is also a shop',
+  'Tea for your business', 'Open a tea shop', 'Visit a tea space',
 ];
 
 describe('AdviseIndex, visitor', () => {
   const html = (() => { signOut(); return render(); })();
 
-  it('shows the three service titles', () => {
-    for (const title of SERVICE_TITLES) {
-      expect(html, `expected to find "${title}"`).toContain(htmlText(title));
+  it('is titled Open a tea space', () => {
+    expect(html).toContain('Open a');
+    expect(html).toContain('tea space');
+    expect(html).toContain('How a space comes together');
+  });
+
+  it('walks through the five steps in order', () => {
+    let at = 0;
+    for (const step of ADVISE_STEPS) {
+      const next = html.indexOf(step.title, at);
+      expect(next, `expected step "${step.title}" after the one before`).toBeGreaterThan(-1);
+      at = next;
     }
+    expect(html).toContain('In person or online.');
+    expect(html).toContain('a mixed-use tea house');
   });
 
-  it('explains who each service suits, the work, the outcome, and a first step', () => {
-    expect(html.split('Who it suits.').length - 1).toBe(3);
-    expect(html.split('What Teajia does.').length - 1).toBe(3);
-    expect(html.split('What you leave with.').length - 1).toBe(3);
-    expect(html.split('A place to begin.').length - 1).toBe(3);
-    expect(html).toContain('You can leave regions and tea names undecided.');
+  it('shows every row', () => {
+    for (const title of ROW_TITLES) expect(html, `expected to find "${title}"`).toContain(htmlText(title));
   });
 
-  it('shows all ten ledger titles', () => {
-    for (const title of LEDGER_TITLES) {
-      expect(html, `expected to find "${title}"`).toContain(htmlText(title));
-    }
-  });
-
-  it('says "coming soon" exactly three times, once per soon row', () => {
-    const visible = withoutInjectedStyle(html);
-    expect(visible.split('coming soon').length - 1).toBe(3);
-  });
-
-  it('never links the owner-only soon destinations', () => {
-    expect(html).not.toContain('href="/advise?v=projects"');
-    expect(html).not.toContain('href="/events"');
-  });
-
-  it('links "For Your Space" to /for-your-space', () => {
+  it('links the other ways inside Your tea space', () => {
     expect(html).toContain('href="/for-your-space"');
+    expect(html).toContain('href="/store-launch-playbook"');
+  });
+
+  it('keeps sourcing and sessions off this page', () => {
+    for (const gone of ['Tea Curation &amp; Sourcing', 'Sessions &amp; Guidance', 'Open Sit', 'Upcoming Sessions']) {
+      expect(html).not.toContain(gone);
+    }
   });
 
   it('carries the fixed accessible name for the lead cover', () => {
@@ -149,17 +144,10 @@ describe('AdviseIndex, visitor', () => {
   it('never shows a price', () => {
     expect(html.includes('$')).toBe(false);
   });
-});
 
-describe('AdviseIndex, the owner', () => {
-  const html = (() => { signInAsOwner(); return render(); })();
-
-  it('reaches both owner-only soon destinations', () => {
-    expect(html).toContain('href="/advise?v=projects"');
-    expect(html).toContain('href="/events"');
+  it('never says "only what it needs"', () => {
+    expect(withoutInjectedStyle(html)).not.toContain('only what it needs');
   });
-
-  signOut();
 });
 
 describe('AdviseIndex, the state map names exactly the rows the ledger carries', () => {

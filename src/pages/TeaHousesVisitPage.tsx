@@ -11,7 +11,10 @@ import { useTeaHouseWork } from '../lib/teaHousesApi';
 import { teaHousePagePath } from '../lib/teaHousesContract';
 
 /**
- * Visit: the tea houses a person can sit down at. One list from the network
+ * Visit a tea space (one of the four ways inside "Your tea space", Adrian
+ * 2026-12-02): the spaces a person can sit down at, then the ways to sit
+ * (the sessions that used to sit on Open a tea space), then Take a seat.
+ * The list is One list from the network
  * directory (GET /api/network/stores), which alone decides who is listed: a
  * public account that chose to be shown. Each house opens its own page at
  * /store/:slug. No map, no distance, no "near you": a list of places, in the
@@ -75,6 +78,33 @@ function HouseRow({ house, hasPortfolio }: { house: Account; hasPortfolio: boole
   );
 }
 
+export const WAYS_TO_SIT = [
+  { title: 'An open sit', line: 'Come on a set date and share tea with whoever is at the table.' },
+  { title: 'A private session', line: 'Book a time for yourself or a few friends.' },
+  { title: 'Practice setup', line: 'Two hours or more, and you leave with what you need to brew at home.' },
+  { title: 'A private gathering', line: 'Your occasion, up to twenty-four people across two rooms.' },
+];
+
+function WaysToSit() {
+  return (
+    <section className="mt-14" aria-labelledby="ways-to-sit">
+      <h2 id="ways-to-sit" className={`${T.h2} text-tea-text mb-4`}>Ways to sit</h2>
+      <ul className="border-t border-tea-border">
+        {WAYS_TO_SIT.map(way => (
+          <li key={way.title} className="border-b border-tea-border py-4">
+            <p className={`${T.h3} text-tea-text`}>{way.title}</p>
+            <p className={`${T.bodyLight} text-tea-text-sec mt-1`}>{way.line}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <Link to="/find-a-table" className="btn-primary btn-primary-lg" data-testid="visit-take-a-seat">Take a seat</Link>
+        <Link to="/events" className={`${T.link} tap-target inline-flex items-center`}>Every date at the table</Link>
+      </div>
+    </section>
+  );
+}
+
 export default function TeaHousesVisitPage() {
   const { data: houses = [], isLoading, isError, refetch } = useQuery<Account[]>({
     queryKey: ['network', 'stores'],
@@ -87,41 +117,40 @@ export default function TeaHousesVisitPage() {
   return (
     <div className="w-full max-w-3xl mx-auto pt-12 pb-16" data-testid="tea-houses-visit">
       <Helmet>
-        <title>Find a tea house · Teajia</title>
+        <title>Visit a tea space · Teajia</title>
         <meta
           name="description"
-          content="Tea houses in the Teajia network, each independent, each with its own character. Choose one to visit."
+          content="Places to sit for tea, each kept by its own host. Open sits, private sessions, practice setup and gatherings."
         />
       </Helmet>
 
       <header className="text-center mb-8">
-        <p className={`${T.label} text-tea-text-dim mb-3`}>Visit</p>
-        <h1 className={`${T.h1} mb-4`}>Find a tea house</h1>
+        <p className={`${T.label} text-tea-text-dim mb-3`}>Your tea space</p>
+        <h1 className={`${T.h1} mb-4`}>Visit a tea space</h1>
         <p className={T.subtitle}>
-          Each house is independent, with its own voice and its own table. Choose one to visit.
+          Places to sit for tea, each kept by its own host.
         </p>
       </header>
 
       {isLoading && <SectionSkeleton variant="grid" />}
 
       {isError && (
-        <LoadFailed className="justify-center py-12" sentence="The tea houses could not be loaded just now." onRetry={() => void refetch()} />
+        <LoadFailed className="justify-center py-12" sentence="The tea spaces could not be loaded just now." onRetry={() => void refetch()} />
       )}
 
       {!isLoading && !isError && houses.length === 0 && (
         <div className="text-center py-12" data-testid="visit-empty">
-          <p className={`${T.body} text-tea-text-sec`}>No tea houses are open to visitors yet.</p>
-          <Link to="/events" className={`${T.link} inline-flex items-center tap-target mt-3`}>
-            See the sessions
-          </Link>
+          <p className={`${T.body} text-tea-text-sec`}>No tea spaces are listed yet. The ways to sit below are open now.</p>
         </div>
       )}
 
       {houses.length > 0 && (
-        <ul className="flex flex-col gap-4" aria-label="Tea houses">
+        <ul className="flex flex-col gap-4" aria-label="Tea spaces">
           {houses.map(house => <HouseRow key={house.id} house={house} hasPortfolio={withPortfolio.has(house.slug)} />)}
         </ul>
       )}
+
+      <WaysToSit />
     </div>
   );
 }

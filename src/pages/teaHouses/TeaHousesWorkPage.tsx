@@ -54,7 +54,7 @@ export default function TeaHousesWorkPage() {
       {query.isSuccess && houses.length === 0 && (
         <div className="text-center py-12" data-testid="work-empty">
           <p className={`${T.body} text-tea-text-sec`}>Nothing is shown here yet.</p>
-          <Link to="/tea-houses/visit" className={`${T.link} tap-target inline-flex items-center mt-3`}>Find a tea house to visit</Link>
+          <Link to="/tea-houses/visit" className={`${T.link} tap-target inline-flex items-center mt-3`}>Visit a tea space</Link>
         </div>
       )}
       {houses.length > 0 && (
