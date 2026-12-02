@@ -339,12 +339,11 @@ const AppContent = () => {
   // frame (AdviseIndex), for the same reason: its own sticky nav, its own
   // document scroll. A bare /advise?v= is the owner's unbuilt portfolio
   // sub-view, still the app shell, so the same no-?v= check applies.
-  // The Lessons landing (/read/lessons) is immersive like the rest of Read;
-  // a lesson itself (/read/lessons?v=course etc.) keeps the app shell's
-  // PageHeader, padding and pull-to-refresh, as Craft's sub-views did.
-  const isLessonView = location.pathname === '/read/lessons' && new URLSearchParams(location.search).has('v');
+  // The Lessons landing (/read/lessons) and every lesson on it
+  // (/read/lessons?v=course etc.) are immersive like the rest of Read: each
+  // lesson is a Read page in Read's own frame (src/pages/lessons/lessonFrame.tsx).
   const isImmersiveReadRoute =
-    ((location.pathname === '/read' || location.pathname.startsWith('/read/')) && !isLessonView) || location.pathname === '/wisdom' || location.pathname.startsWith('/wisdom/') ||
+    location.pathname === '/read' || location.pathname.startsWith('/read/') || location.pathname === '/wisdom' || location.pathname.startsWith('/wisdom/') ||
     (location.pathname === '/advise' && !new URLSearchParams(location.search).has('v'));
   // Pull-to-refresh: re-fetch inventory + invalidate active server queries so
   // public pages (Shop, Magazine, Events) reflect any updates made elsewhere.
@@ -1123,7 +1122,7 @@ const AppContent = () => {
                     piece went (src/pages/CraftMoved.tsx). */}
                 <Route path="/read/lessons" element={
                   <ErrorBoundary><Suspense fallback={<EmblemLoader />}>
-                    <LessonsHub onStoryClick={handleCardClick} watchedStories={watchedStoryIds} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} cartItemCount={cart.length} onNavigateToAdvise={() => setActiveSection('OFFERINGS')} />
+                    <LessonsHub />
                   </Suspense></ErrorBoundary>
                 } />
                 <Route path="/craft" element={<Suspense fallback={<EmblemLoader />}><CraftMoved /></Suspense>} />

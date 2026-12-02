@@ -77,7 +77,7 @@ const DRAFT_TITLES: string[] = [];
 const MOVED_TITLES = ['Seven Steeps', 'Porcelain and Tea', 'The Vocabulary of Taste', 'The Tea Reference', 'The Glossary', 'Water Before Leaf', 'The Pot That Remembers', 'Playlists', 'Six Tea Spaces', 'Shared Wisdom'];
 
 const LIVE_HREFS = ['/discover'];
-const SOON_HREFS = ['/read/lessons?v=course', '/read/lessons?v=journeys', '/read/lessons?v=reading'];
+const SOON_HREFS = ['/read/lessons?v=course', '/read/lessons?v=brewing', '/read/lessons?v=journeys', '/read/lessons?v=reading'];
 
 describe('LessonsIndex, visitor', () => {
   const html = (() => { signOut(); return render(); })();

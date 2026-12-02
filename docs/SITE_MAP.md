@@ -216,8 +216,8 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 - **Status:** WIRED
 
 ### /read/lessons (Lessons, once Craft)
-- Read's second shelf. Begin, Practise and Go further groups; guided curricula (Six Foundations), Three Journeys, Reading and Listening
-- Module completion tracking (future: localStorage progress)
+- Read's second shelf. Begin, Practise and Go further groups: Discover Your Tea (live), and four lessons built as Read pages (`src/pages/lessons/`), each open only to Teajia's editors until its row in `lessonsLive.ts` is live: Six Foundations (`?v=course`), Brewing by Tea Type (`?v=brewing`), Three Journeys (`?v=journeys`), Reading and Listening (`?v=reading`). A visitor at a lesson's address sees its name and "coming soon"
+- Every tea fact in a lesson is a quoted Wisdom passage (`wisdomPassage.tsx`); the teas Adrian links to a foundation in Content Links (modules m1 to m6) show at its end
 - **Status:** WIRED (future: contextual content surfacing from knowledge graph)
 
 ### /advise (Consultation)

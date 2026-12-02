@@ -16,6 +16,10 @@
  * slow reveal on scroll (useReveals: photographs develop, words fade; at rest
  * from the start for a reader who asked for less motion).
  *
+ * The Tea spaces front page (/tea-houses) adds `BandDoors`, a band's doors
+ * as picture cards, and `BandRows`, a list of short records between
+ * hairlines.
+ *
  * Styles: teaSpace.css; sizes: the --fs-band-* and --band-* tokens in
  * src/styles/tokens.css; colours: the --tj-read-* reader palette, so the
  * bands repaint with the theme.
@@ -31,12 +35,14 @@ export const TeaSpaceRoot: React.FC<{
   /** Re-arms the reveal when the page's rows change (an owner signing in). */
   revealDeps?: React.DependencyList;
   testId?: string;
-}> = ({ children, revealDeps = [], testId }) => {
+  /** Clears the mobile bottom bar after the last band. */
+  padNav?: boolean;
+}> = ({ children, revealDeps = [], testId, padNav }) => {
   useImmersiveChrome(ACCENTS[0]);
   const rootRef = useReveals(revealDeps);
   return (
     <ImmersiveRoot rootRef={rootRef}>
-      <div className="tsb" data-testid={testId}>{children}</div>
+      <div className={`tsb${padNav ? ' pb-nav-gap' : ''}`} data-testid={testId}>{children}</div>
     </ImmersiveRoot>
   );
 };
@@ -55,9 +61,10 @@ const Titled: React.FC<{ title: string; italic?: string }> = ({ title, italic })
 );
 
 /** A photograph at the bands' one grade. */
-export const BandImage: React.FC<{ src: string; position?: string; alt?: string; eager?: boolean }> = ({ src, position, alt = '', eager }) => (
+export const BandImage: React.FC<{ src: string; position?: string; alt?: string; eager?: boolean; testId?: string }> = ({ src, position, alt = '', eager, testId }) => (
   <img
     src={src}
+    data-testid={testId}
     alt={alt}
     loading={eager ? 'eager' : 'lazy'}
     decoding="async"
@@ -109,8 +116,9 @@ export const Band: React.FC<{
   heading?: React.ReactNode;
   headingId?: string;
   label?: string;
-}> = ({ children, drawn, centered, kicker, heading, headingId, label }) => (
-  <section className={`tsb-band${drawn ? ' tsb-drawn' : ''}${centered ? ' tsb-centered' : ''}`} aria-labelledby={headingId} aria-label={label}>
+  testId?: string;
+}> = ({ children, drawn, centered, kicker, heading, headingId, label, testId }) => (
+  <section className={`tsb-band${drawn ? ' tsb-drawn' : ''}${centered ? ' tsb-centered' : ''}`} aria-labelledby={headingId} aria-label={label} data-testid={testId}>
     <div className="tsb-wrap tsb-band-in" data-reveal="text">
       {kicker && <BandKicker>{kicker}</BandKicker>}
       {heading && <h2 id={headingId} className="tsb-heading">{heading}</h2>}
@@ -242,3 +250,40 @@ export const ActionBand: React.FC<{
     </section>
   );
 };
+
+/** A door's picture: a photograph, or a line drawing on the drawn ground. */
+export type BandDoorPicture = { photo: string; position?: string } | { drawing: React.ReactNode };
+
+/**
+ * A band's doors as picture cards: each a photograph or a line drawing over
+ * its name, the whole card the link. One column on a phone, up to three on
+ * desktop; a lone door runs the band's width.
+ */
+export const BandDoors: React.FC<{
+  doors: readonly { to: string; label: string; picture: BandDoorPicture }[];
+  label?: string;
+}> = ({ doors, label }) => (
+  <ul className="tsb-doors" aria-label={label}>
+    {doors.map((door) => (
+      <li key={door.to}>
+        <Link to={door.to} className="tsb-door">
+          {'photo' in door.picture ? (
+            <span className="tsb-door-pic" aria-hidden="true">
+              <BandImage src={door.picture.photo} position={door.picture.position} />
+            </span>
+          ) : (
+            <span className="tsb-door-pic tsb-door-drawn" aria-hidden="true">
+              <span className="tsb-door-drawing">{door.picture.drawing}</span>
+            </span>
+          )}
+          <span className="tsb-door-title">{door.label}</span>
+        </Link>
+      </li>
+    ))}
+  </ul>
+);
+
+/** Short records between hairlines: a house and its spaces, a host's space. */
+export const BandRows: React.FC<{ children: React.ReactNode; label?: string }> = ({ children, label }) => (
+  <ul className="tsb-rows" aria-label={label}>{children}</ul>
+);

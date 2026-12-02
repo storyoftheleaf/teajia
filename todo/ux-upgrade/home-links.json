@@ -394,13 +394,13 @@
       },
       {
        "t": "Words for \"Make your own\"",
-       "who": "you",
+       "who": "draft",
        "id": "create-3",
-       "today": "\"Make your own\" has no words.",
+       "today": "\"Make your own\" opens a drafted page with placeholder words for a corner of one's own home.",
        "after": "A short page of your ideas for a corner of one's own home.",
        "head": "Words for \"Make your own\"",
-       "detail": "The idea of helping someone make a corner of their own home has no words yet. A few of your sentences become its page.",
-       "whoText": "This needs you: the ideas are yours. Talk them and I shape them."
+       "detail": "The idea of helping someone make a corner of their own home is drafted at /tea-houses/ideas with placeholder words. A few of your sentences replace them.",
+       "whoText": "Drafted, waiting on your words. Talk them and I put them in place of the draft."
       },
       {
        "t": "Three place lists (/tea-houses/visit, /spaces, /find-a-table) as one",
@@ -563,11 +563,11 @@
        "t": "Any ideas for making your own space (the words for \"Make your own\" do not exist)",
        "who": "draft",
        "id": "spaces-0",
-       "today": "\"Ideas for your own space\" opens the six tea space ideas that sat unlisted in Lessons.",
+       "today": "\"Ideas for your own space\" is drafted in the tea space bands with placeholder words: five things that matter first (a table at the right height, a kettle, a few cups, light, quiet), what to leave out, and gongfu for brewing. It waits on your words.",
        "after": "The ideas page carries your own words and photos for \"Make your own\".",
        "head": "Ideas for making a tea space at home",
-       "detail": "\"Ideas for your own space\" now opens the six tea space ideas (moved out of Lessons on 2026-12-02). They are the old Craft words; your own words and photos for making a tea space at home would replace them.",
-       "whoText": "This needs your words and photos. I draft the page from them."
+       "detail": "The old Craft \"Six Tea Spaces\" piece is gone. The page is drafted at /tea-houses/ideas in the band look with placeholder words and line drawings, marked as placeholders in the code. Your own words and photos for making a tea space at home replace them.",
+       "whoText": "Drafted, waiting on your words. Talk them and I put them in place of the draft."
       },
       {
        "t": "The WhatsApp button has no number",

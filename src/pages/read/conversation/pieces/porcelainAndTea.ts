@@ -43,6 +43,7 @@
  * was never Adrian's ("this didn't happen"). It is gone; do not restore it.
  */
 import type { ConversationSpec } from '../spec';
+import { SHOP_TEAWARE_PATH } from '../../../../lib/publicProductNavigation';
 import { shots, story } from './porcelainAndTea.story.ts';
 
 export const porcelainAndTea: ConversationSpec = {
@@ -65,6 +66,12 @@ export const porcelainAndTea: ConversationSpec = {
       { label: 'Portfolio', href: 'https://adrianrasmussen.com' },
     ],
   },
+  // The story names old cups, teapots, a gaiwan and a kettle, but none of
+  // them is a piece the shop sells: the shop listed no teaware on 2026-12-02
+  // (Teaware is paused, Shop.tsx) and the story names no tea by name. So the
+  // link goes to the shop's teaware section; when a mended cup or a teapot
+  // from his studio is listed, link it here by its own page instead.
+  shop: [{ label: 'Old tea ware in the shop', to: SHOP_TEAWARE_PATH }],
   share: { line: 'p4-l1', photo: shots.goldBowl },
   credit: [
     'His words were spoken in Mandarin in Wuyi, translated into English and lightly trimmed.',

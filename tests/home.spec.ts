@@ -23,11 +23,12 @@ const TEA = {
   quantity_units: null, tasting: {}, tasting_source: null, piece_weight_g: null, cultivar: null,
 };
 
-async function open(page: Page, consoleErrors: string[]) {
+async function open(page: Page, consoleErrors: string[], articles: unknown[] = []) {
   page.on('console', msg => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
   page.on('pageerror', err => consoleErrors.push(err.message));
   await page.route('**/api/products/public**', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([TEA]) }));
   await page.route('**/api/story-content/**', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await page.route(/\/api\/articles\?/, route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(articles) }));
   await page.route('**/api/rates**', route => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
   await page.goto('/');
   await page.waitForLoadState('domcontentloaded');
@@ -73,6 +74,17 @@ test('home carries its three movements and the tea on the table', async ({ page 
   for (const zi of ['佳', '家', '嘉']) await expect(page.getByText(zi, { exact: true })).toBeVisible();
   for (const title of ['Excellence', 'Home', 'Celebration']) await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
   await expect(page.getByLabel('Email address')).toBeVisible();
+});
+
+test('the magazine plate shows the newest published story, and Porcelain and Tea until there is one', async ({ page }) => {
+  await open(page, [], [
+    { slug: 'older-story', title: 'An Older Story', subtitle: 'From last spring.', status: 'published', cover_image_url: null, published_at: '2026-10-01T00:00:00Z' },
+    { slug: 'first-flush', title: 'The First Flush', subtitle: 'A spring picking in Wuyi.', status: 'published', cover_image_url: null, published_at: '2026-11-30T00:00:00Z' },
+  ]);
+  const plate = page.getByRole('link', { name: /The First Flush/ }).first();
+  await expect(plate).toHaveAttribute('href', '/article/first-flush');
+  await expect(page.getByText('A spring picking in Wuyi.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Porcelain and Tea' })).toHaveCount(0);
 });
 
 test('home does not hijack a manual scroll', async ({ page }) => {

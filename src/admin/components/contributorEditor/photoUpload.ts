@@ -63,6 +63,15 @@ export async function preparePhoto(file: File): Promise<File> {
 export type PhotoUploader = (file: File, onProgress: (fraction: number) => void) => Promise<string>;
 const staffUpload: PhotoUploader = (file, onProgress) => api.uploadImageProgress(file, onProgress, { filename: file.name || 'photo.jpg' });
 export const PhotoUploadContext = createContext<PhotoUploader>(staffUpload);
+
+/**
+ * The staff upload for one person's page: their portrait, face and gallery are
+ * kept under that person (`people/<id>/`), not among the shop's product photos.
+ * `personId` is null for a page not saved yet.
+ */
+export function personPhotoUploader(personId: string | null): PhotoUploader {
+  return (file, onProgress) => api.uploadImageProgress(file, onProgress, { filename: file.name || 'photo.jpg', person: { id: personId } });
+}
 export function usePhotoUploader(): PhotoUploader { return useContext(PhotoUploadContext); }
 
 export type UploadState =

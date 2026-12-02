@@ -99,3 +99,13 @@ export function teaHousePlace(city: string | null | undefined, country: string |
 export function teaHousePagePath(slug: string): string {
   return `/tea-houses/work/${encodeURIComponent(slug)}`;
 }
+
+/**
+ * Where a place on the Visit list opens: its own house page (the place, its
+ * photographs) when Adrian has shown one, otherwise the host's page at
+ * /store/:slug. A shop's page is not a page about a place, so it is only the
+ * fallback (create-5, 2026-12-02).
+ */
+export function visitPlacePath(slug: string, hasHousePage: boolean): string {
+  return hasHousePage ? teaHousePagePath(slug) : `/store/${encodeURIComponent(slug)}`;
+}

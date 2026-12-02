@@ -211,7 +211,7 @@
 }
 .tj-conv-credit p { margin: 0; text-wrap: balance; }
 .tj-conv-credit p + p { font-style: italic; color: var(--tj-read-dim); margin-top: 6px; }
-.tj-conv-credit p.tj-conv-credit-links { font-style: normal; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 22px; margin-top: 10px; font-size: 15px; }
+.tj-conv-credit .tj-conv-credit-links { font-style: normal; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 22px; margin-top: 10px; font-size: 15px; }
 .tj-conv-credit-links a { color: var(--tj-read-taupe); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; transition: color 200ms; }
 .tj-conv-credit-links a:hover, .tj-conv-credit-links a:focus-visible { color: var(--tj-gold-lt, var(--tj-read-gold-lt-default)); }
 

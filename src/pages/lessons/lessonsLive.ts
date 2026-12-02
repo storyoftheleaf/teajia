@@ -1,7 +1,9 @@
 /**
  * The one state map for Read's Lessons shelf (/read/lessons), keyed by each
- * row's own key (not its href, since Brewing by Tea Type has no href yet: it
- * is a promise, not a place).
+ * row's own key (not its href, so a row keeps its state if its address moves).
+ * The same map gates each lesson's own page in LessonsHub: a lesson that is
+ * not live opens only for Teajia's editors (Adrian reviews it there), and a
+ * visitor at its address sees its name and "coming soon".
  *
  * Lessons is what Craft became when Craft left the bar (Adrian, 2026-11-27,
  * "Read: Stories, Lessons, Wisdom"). Craft's essays stayed on Stories (they

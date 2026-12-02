@@ -261,11 +261,6 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/components/LearnCurriculum.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
     "src/components/LeftSidebar.tsx": {
       "colors": 2,
       "sizes": 1,
@@ -805,16 +800,6 @@
       "colors": 0,
       "sizes": 17,
       "fonts": 27
-    },
-    "src/pages/lessons/LessonsHub.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
-    "src/pages/lessons/LessonsIndex.tsx": {
-      "colors": 0,
-      "sizes": 4,
-      "fonts": 8
     },
     "src/pages/read/AtlasMapOfMountains.tsx": {
       "colors": 12,

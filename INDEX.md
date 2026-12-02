@@ -172,8 +172,7 @@ src/  (1430 files, 294,046 lines)
 │   │   │   └── sections.tsx  → Reveal, CoverSection, TextEffect, FxText, ProseSection +22 more
 │   │   ├── learn/  (3 files, 391 lines)
 │   │   │   ├── CommunityWisdomView.tsx  → CommunityWisdomView
-│   │   │   ├── JourneysView.tsx  → JourneysView
-│   │   │   └── TeaSpacesView.tsx  → TeaSpacesView
+│   │   │   └── JourneysView.tsx  → JourneysView
 │   │   ├── library/  (2 files, 109 lines)
 │   │   │   ├── Glossary.tsx  → Glossary
 │   │   │   └── TeaMap.tsx  → TeaMap
