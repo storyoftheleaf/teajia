@@ -12,6 +12,7 @@ import { api, type HostedTableSummary } from '../../../lib/api';
 import { MY_SEATS_KEY, type MySeat } from '../../../lib/mySeatsTypes';
 import { fetchMySeats } from '../../../lib/mySeatsApi';
 import { MY_FAVOURITES_KEY } from '../../../lib/favouritesTypes';
+import type { CellarItem } from '../../../lib/teaChestTypes';
 import type { AttentionItem } from '../../../lib/api';
 import type { CustomerTasting } from '../../../types';
 import type { TeaMasterReadiness } from '../../readiness/teaMasterReadiness';
@@ -62,6 +63,17 @@ export interface LedgerViewProps {
   dispositionName: string | null;
   onOpenLocationSwitcher: () => void;
   onSignOut: () => void;
+}
+
+/** Where a tea you own is added: the Tea Chest, with its add form open. */
+export const ADD_CHEST_TEA_PATH = '/account/cellar?add=1';
+
+/** A tea in the Tea Chest, written up in the journal. */
+export const tasteChestTeaPath = (id: string) => `/account/journal?chest=${encodeURIComponent(id)}`;
+
+/** A Tea Chest tea in a few words: its kind, year and what is left. */
+function chestMeta(item: CellarItem): string {
+  return [item.type, item.year ? String(item.year) : null, item.grams > 0 ? `${item.grams} g left` : 'None left'].filter(Boolean).join(' · ');
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -140,11 +152,16 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
     staleTime: 60_000,
     retry: false,
   });
+  const chest = useQuery({ queryKey: ['cellar'], queryFn: () => api.cellar.list(), enabled: signedIn, staleTime: 60_000, retry: false });
   const { data: rates } = useRates();
 
   const nextSeats = seats.data?.next ?? [];
   const pastSeats = seats.data?.past ?? [];
   const keptTeas = favourites.data?.shop_teas ?? [];
+  // Newest first, the teas with some left before the ones drunk up.
+  const chestTeas = [...(chest.data?.items ?? [])]
+    .sort((a, b) => Number(b.grams > 0) - Number(a.grams > 0) || (a.createdAt < b.createdAt ? 1 : -1))
+    .slice(0, 4);
   const openOrders = (orders.data?.orders ?? []).filter(order => {
     const journey = normalizeJourney(order.journey);
     return journey ? journey.stage !== 'closed' : !['Cancelled', 'Void', 'Voided'].includes(order.status);
@@ -340,6 +357,29 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
           </ul>
         </LedgerBlock>
       )}
+      <LedgerBlock id="tea-chest" label="Your Tea Chest" line={chestTeas.length > 0 ? 'Taste one, and write what you thought.' : null}>
+        <ul className="m-0 list-none p-0">
+          {chestTeas.map(item => (
+            <LedgerRow
+              key={item.id}
+              testId="ledger-chest-tea"
+              tile={<LedgerTile photo={item.imageUrl} mark={[item.name.charAt(0).toUpperCase()]} />}
+              title={item.name}
+              meta={chestMeta(item)}
+              to="/account/cellar"
+              end={<LedgerGo to={tasteChestTeaPath(item.id)} gold>Taste</LedgerGo>}
+            />
+          ))}
+          <LedgerRow
+            testId="ledger-add-chest-tea"
+            tile={<LedgerTile mark={['+']} />}
+            title="Add a tea you own"
+            meta="Bought, given or brought home: put it here to taste it and keep notes."
+            to={ADD_CHEST_TEA_PATH}
+            end={<LedgerGo to={ADD_CHEST_TEA_PATH} gold>Add</LedgerGo>}
+          />
+        </ul>
+      </LedgerBlock>
       {keptTeas.length > 0 && (
         <LedgerBlock id="teas-kept" label="Teas you kept">
           <LedgerTeas wide={needs.length === 0} teas={keptTeas.slice(0, 8).map(tea => ({ id: tea.id, name: tea.name, meta: tea.type, photo: tea.image_url, to: tea.path }))} />
@@ -356,7 +396,13 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
               end={<LedgerGo to="/account/journal" gold>Write</LedgerGo>}
             />
           ) : (
-            <LedgerRow tile={<LedgerTile mark={['·']} />} title="Begin your journal" meta="What you tasted, and what you thought of it." to="/account/journal" end={<LedgerGo to="/account/journal" gold>Write</LedgerGo>} />
+            <LedgerRow
+              tile={<LedgerTile mark={['·']} />}
+              title="Begin your journal"
+              meta={chestTeas[0] ? `Start with ${chestTeas[0].name}: what you tasted, and what you thought of it.` : 'What you tasted, and what you thought of it.'}
+              to={chestTeas[0] ? tasteChestTeaPath(chestTeas[0].id) : '/account/journal'}
+              end={<LedgerGo to={chestTeas[0] ? tasteChestTeaPath(chestTeas[0].id) : '/account/journal'} gold>Write</LedgerGo>}
+            />
           )}
         </ul>
       </LedgerBlock>
@@ -392,6 +438,16 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
     </footer>
   );
 
+  // The few things a person puts on their table themselves, one tap each,
+  // above everything else so nobody hunts for them.
+  const firstChestTea = chestTeas.find(item => item.grams > 0) ?? chestTeas[0] ?? null;
+  const addDoors = [
+    { label: 'A tea you own', to: ADD_CHEST_TEA_PATH },
+    { label: 'A tasting', to: firstChestTea ? tasteChestTeaPath(firstChestTea.id) : '/account/journal' },
+    ...(mayHost ? [{ label: 'A table', to: HOST_TABLE_PATH }] : []),
+    ...(!avatarDataUrl ? [{ label: 'Your photo', onClick: onAvatarClick }] : []),
+  ];
+
   // A short list of things waiting takes the narrow column, so neither side stands empty.
   const heavy = isSeller || (isPlatformOwner && siteProblemCount > 0);
 
@@ -413,6 +469,10 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
           {lead && <p className="m-0 font-display text-ui-22 italic leading-tight text-tea-gold-lt" data-testid="ledger-lead">{lead}</p>}
         </div>
       </header>
+
+      <nav className="border-b border-tea-border px-4 lg:px-0" aria-label="Add to your table" data-block="add">
+        <LedgerDoors label="Add" doors={addDoors} />
+      </nav>
 
       {needs.length > 0 ? (
         <div className="lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-10">
