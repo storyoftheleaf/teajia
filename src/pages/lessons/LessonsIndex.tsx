@@ -12,10 +12,8 @@
  *   Lessons (here): Discover Your Tea, Six Foundations, Brewing by Tea Type,
  *     Three Journeys, Reading and Listening.
  *   Wisdom (/wisdom): The Tea Reference, and the Glossary at /wisdom/glossary.
- *   Room pieces, waiting for their sections: Six Tea Spaces and Playlists go
- *     to Tea house, Shared Wisdom (renamed) to Tea table. Until those pages
- *     take them, Tea Spaces and Shared Wisdom stay reachable to the owner at
- *     /read/lessons?v=spaces and ?v=wisdom, and Playlists was never built.
+ *   Room pieces: Six Tea Spaces moved to Tea spaces at /tea-houses/ideas,
+ *     Shared Wisdom was deleted (2026-12-02), and Playlists was never built.
  *
  * Built in the exact frame `ReadIndex.tsx` established (ImmersiveRoot, the
  * masthead, the two-column contents + sticky cover rail, the same reveal and
