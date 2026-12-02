@@ -100,6 +100,7 @@ import {
   type ReservePartySeatsInput,
   type ReservePartySeatsResult,
 } from '../eventDomain';
+import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from '../sessionHost';
 import type { ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { INVALID_TICKET as expiredTicket, consumeTicket as consumeShared, issueTicket, previewEnvelope } from './tickets';
 
@@ -1320,9 +1321,10 @@ const setEventHost: ToolHandler = async (env, auth, args) => {
     const contributorId = requiredText('contributor_id', args?.contributor_id);
     const person = await env.DB.prepare(
       `SELECT c.id, c.display_name FROM contributor_accounts ca JOIN contributors c ON c.id = ca.contributor_id
-        WHERE ca.account_id = ? AND c.id = ?`
+        WHERE ca.account_id = ? AND c.id = ? AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}`
     ).bind(auth.accountId, contributorId).first<{ id: string; display_name: string }>();
-    if (!person) return { error: 'person_not_found', message: `No person of this shop has the id ${contributorId}. Find it with list_contributors.` };
+    // Only a published page is named on the invitation (sessionHost.ts), so only one can host.
+    if (!person) return { error: 'person_not_found', message: `No person of this shop with a published page has the id ${contributorId}. Find it with list_contributors.` };
     const token = await issueTicket(env, {
       kind: 'set_event_host', accountId: auth.accountId, userEmail: auth.userEmail,
       eventId: current.id, title: current.title, contributorId: person.id, name: String(person.display_name),
