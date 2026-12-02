@@ -77,7 +77,8 @@ test('an eligible host can open the existing host page from Home and Your Table'
   await page.goBack();
   await expect(plate).toBeVisible();
   const panel = await openLaunchpad(page);
-  const tile = panel.getByRole('button', { name });
+  // Your Table is the Ledger since PR 809: the host door is a row link.
+  const tile = panel.getByRole('link', { name }).first();
   await expect(tile.getByText(line, { exact: true })).toBeVisible();
   await noSidewaysScroll(page, panel);
   await tile.click();
@@ -93,7 +94,7 @@ test('a stopped host sees neither door', async ({ page }) => {
   expect(await (await hosting).json()).toMatchObject({ stopped: true, doors: null });
   const panel = await openLaunchpad(page);
   await expect(page.getByRole('link', { name })).toHaveCount(0);
-  await expect(panel.getByRole('button', { name })).toHaveCount(0);
+  await expect(panel.getByRole('link', { name })).toHaveCount(0);
   await noSidewaysScroll(page, panel);
 });
 
@@ -106,7 +107,7 @@ for (const [flag, flags] of [['Launch 2', { few: false }], ['Launch 3', { anyone
     await expect(page.getByRole('region', { name: 'On the table' }).getByRole('link')).toHaveCount(4);
     await expect(page.getByRole('link', { name })).toHaveCount(0);
     const panel = await openLaunchpad(page);
-    await expect(panel.getByRole('button', { name })).toHaveCount(0);
+    await expect(panel.getByRole('link', { name })).toHaveCount(0);
     await expect(page.getByText(line, { exact: true })).toHaveCount(0);
     expect(hostingRequests).toEqual([]);
     await noSidewaysScroll(page, panel);
