@@ -51,6 +51,13 @@ describe('add_event_teas', () => {
     ]);
   });
 
+  it('keeps a tea the shop does not list to its name', async () => {
+    const db = makeDb();
+    await confirmed('add_event_teas', db, { slug: 'bonsai', teas: [{ name: '2007 Ginseng Pu\'er Cake' }] });
+    expect(db.sqlite.prepare(`SELECT product_id, custom_name FROM event_tea_menu WHERE event_id = 'e1'`).all())
+      .toEqual([{ product_id: null, custom_name: "2007 Ginseng Pu'er Cake" }]);
+  });
+
   it('refuses another shop\'s tea', async () => {
     const db = makeDb();
     insertProduct(db, 'theirs', 'other-acct', 'Not ours');

@@ -159,7 +159,7 @@ type EventMutation =
     }
   | {
       kind: 'add_event_teas'; accountId: string; userEmail: string; eventId: string; title: string;
-      teas: { productId: string; name: string; note: string | null }[];
+      teas: { productId: string | null; name: string; note: string | null }[];
     };
 
 
@@ -1255,14 +1255,14 @@ const defs: ToolDefinition[] = [
   {
     name: 'add_event_teas',
     scope: 'catalog:write',
-    description: "Add teas of this shop to a session's lineup, poured after the teas already on it. Each is { product_id, note? }: find ids with search_tea. Guests see them on the session page and their own page, each opening the tea's shop page. Two-step preview/confirm.",
+    description: "Add teas of this shop to a session's lineup, poured after the teas already on it. Each is { product_id, note? } (find ids with search_tea), or { name, note? } for a tea the shop does not list. Guests see them on the session page and their own page, each opening the tea's shop page. Two-step preview/confirm.",
     inputSchema: {
       type: 'object',
       properties: {
         ...EVENT_REF,
         teas: {
           type: 'array',
-          items: { type: 'object', properties: { product_id: { type: 'string' }, note: { type: 'string', description: 'A line about this tea for the guests. Optional.' } }, required: ['product_id'] },
+          items: { type: 'object', properties: { product_id: { type: 'string' }, name: { type: 'string', description: 'Instead of product_id, for a tea the shop does not list: shown by its name.' }, note: { type: 'string', description: 'A line about this tea for the guests. Optional.' } } },
         },
         confirm: { type: 'string', description: 'Confirmation token from the preview.' },
       },
@@ -1285,8 +1285,16 @@ const addEventTeas: ToolHandler = async (env, auth, args) => {
   if (!confirm) {
     const asked = Array.isArray(args?.teas) ? args.teas : [];
     if (asked.length === 0 || asked.length > 12) throw new Error('teas takes 1 to 12 teas, each { product_id, note? }');
-    const teas: { productId: string; name: string; note: string | null }[] = [];
+    const teas: { productId: string | null; name: string; note: string | null }[] = [];
     for (const entry of asked) {
+      // A tea the shop does not list (a sample, a tea a guest brings) keeps to its name.
+      const typed = enteredText(entry?.name);
+      if (!entry?.product_id && typed) {
+        if (typed.length > 200) throw new Error('A tea name is up to 200 characters');
+        const typedNote = enteredText(entry?.note);
+        teas.push({ productId: null, name: typed, note: typedNote ?? null });
+        continue;
+      }
       const productId = requiredText('product_id', entry?.product_id);
       const product = await env.DB.prepare(
         'SELECT id, COALESCE(NULLIF(given_name, \'\'), product_name) AS name FROM products WHERE id = ? AND account_id = ?'
@@ -1316,8 +1324,9 @@ const addEventTeas: ToolHandler = async (env, auth, args) => {
   await env.DB.batch([
     ...pending.teas.map((tea, i) => env.DB.prepare(
       `INSERT INTO event_tea_menu (id, account_id, event_id, product_id, custom_name, custom_description, reveal_date, brew_order)
-       VALUES (?, ?, ?, ?, NULL, ?, NULL, ?)`
-    ).bind(crypto.randomUUID(), pending.accountId, pending.eventId, tea.productId, tea.note, start + i + 1)),
+       VALUES (?, ?, ?, ?, ?, ?, NULL, ?)`
+    ).bind(crypto.randomUUID(), pending.accountId, pending.eventId, tea.productId,
+      tea.productId ? null : tea.name, tea.note, start + i + 1)),
     activityLog(env, 'event_teas_added', `Added ${pending.teas.map(t => t.name).join(', ')} to "${pending.title}" via MCP`,
       pending.userEmail, 'event', pending.eventId, pending.accountId),
   ]);
