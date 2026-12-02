@@ -59,7 +59,7 @@ export function chestTeaSql(product: string): string {
   return `(COALESCE(${product}.type, '') NOT IN ('Teaware', 'Misc') AND COALESCE(${product}.status, '') NOT IN ('Archived', 'Deleted'))`;
 }
 
-const teaName = (product: string) =>
+export const teaName = (product: string) =>
   `COALESCE(NULLIF(trim(${product}.given_name), ''), NULLIF(trim(${product}.product_name), ''))`;
 
 /**

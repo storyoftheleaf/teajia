@@ -6,6 +6,7 @@ import EventCountdown from '../EventCountdown';
 import CalendarDownload from '../CalendarDownload';
 import CopyInviteLink from './CopyInviteLink';
 import CancelConfirmModal from './CancelConfirmModal';
+import { AskForATea } from '../AskForATea';
 import TastingDoor from './TastingDoor';
 import { anyoneHostsOpen } from '../../../lib/anyoneHosts';
 import { wayEndsAt } from '../../../lib/keptWay';
@@ -131,6 +132,13 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
         {/* A tasting only: one button on the day, nothing otherwise (J8). */}
         {status === 'confirmed' && data.tasting && anyoneHostsOpen() && (
           <TastingDoor magicToken={attendee.magicToken} eventDate={event.eventDate} timezone={event.timezone} />
+        )}
+
+        {/* A tea the guest would like poured (Adrian, 2026-12-02); gone once the sit is over. */}
+        {planning && (
+          <div className="mb-10">
+            <AskForATea token={attendee.magicToken} hostName={event.host?.name} />
+          </div>
         )}
 
         {/* Calendar download */}
