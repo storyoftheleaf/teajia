@@ -10,6 +10,7 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api, type HostedTableSummary } from '../../../lib/api';
 import { MY_SEATS_KEY, type MySeat } from '../../../lib/mySeatsTypes';
+import { fetchMySeats } from '../../../lib/mySeatsApi';
 import { MY_FAVOURITES_KEY } from '../../../lib/favouritesTypes';
 import type { AttentionItem } from '../../../lib/api';
 import type { CustomerTasting } from '../../../types';
@@ -129,7 +130,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   const tablesOpen = hostedTablesOpen();
   const signedIn = Boolean(user);
 
-  const seats = useQuery({ queryKey: MY_SEATS_KEY, queryFn: () => api.me.seats(), enabled: signedIn, staleTime: 60_000, retry: false });
+  const seats = useQuery({ queryKey: MY_SEATS_KEY, queryFn: fetchMySeats, enabled: signedIn, staleTime: 60_000, retry: false });
   const favourites = useQuery({ queryKey: MY_FAVOURITES_KEY, queryFn: () => api.favourites.list(), enabled: signedIn, staleTime: 60_000, retry: false });
   const orders = useQuery({ queryKey: ['me', 'orders'], queryFn: () => api.me.orders(), enabled: signedIn, staleTime: 60_000, retry: false });
   const tables = useQuery({

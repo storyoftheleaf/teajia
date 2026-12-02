@@ -2,8 +2,6 @@ import type { CellarItem, CellarPlacementRequest, PublicShelf, ShelfOfferInput, 
 export type { CellarItem, CellarPlacementRequest, PublicShelf, PublicShelfItem, ShelfOfferInput, ShelfSettings, TeaChestAccount } from './teaChestTypes';
 import type { ShippingPaymentNotification } from './shippingNotification';
 export type { FavouriteArticle, FavouriteChestTea, FavouriteShopTea, MyFavourites } from './favouritesTypes';
-export type { MySeat } from './mySeatsTypes';
-import type { MySeat } from './mySeatsTypes';
 import type { CustomerOrderDetail, TrackedOrder } from './orderTrackingTypes';
 import { createArticleApi } from './articlesApi';
 import { createHostingApi, createPlatformHostingApi, createTablesApi, type HostReach } from './hostingApi';
@@ -4633,8 +4631,6 @@ export const api = {
     journey: async () => {
       return authedFetch(`${API_URL}/api/me/journey`);
     },
-    /** The person's own seats at every table: the next ones and the sits they were at (worker/src/mySeats.ts). */
-    seats: async (): Promise<{ next: MySeat[]; past: MySeat[] }> => authedFetch(`${API_URL}/api/me/seats`),
     orders: async (): Promise<{
       orders: Array<{
         id: string;
