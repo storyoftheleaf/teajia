@@ -225,9 +225,10 @@ Off, with no provider, is today's Curate exactly. The admin Curate (`/admin/comp
 
 | Need | Use | Lives in |
 |---|---|---|
-| The redesign's answers, one flag per question; `null` is today's Curate. The slider's weights are the ones the ruler sheet offered for the form | `CurateRedesignProvider`, `useCurateRedesign()`, `NEW_CURATE`, `quoteWeightsFor()` | `src/components/curate/curateRedesign.tsx` |
+| The redesign's answers, one flag per question; `null` is today's Curate. The slider's marks are the standard weights for the form (loose 50 g to 1 kg with both jin, cakes at their pressed sizes); `weightWord()` reads 1000 as 1 kg | `CurateRedesignProvider`, `useCurateRedesign()`, `NEW_CURATE`, `quoteWeightsFor()`, `weightWord()` | `src/components/curate/curateRedesign.tsx` |
 | One Reject and Want pair on a tea: one tap; the line under it says Rejected or Wanted, with Undo and "Add a reason"; looks 1 to 3. `pairAnswerOf()` and `pairPatch()` turn it to and from the card's decision | `DecisionPair`, `PAIR_WORDS`, `pairAnswerOf()`, `pairPatch()`, `rejectReasonNotes()` | `src/components/curate/DecisionControl.tsx` |
-| The "Reject tea" sheet with its optional reason, used by the card, the capture card, Waiting and the tea panel | `RejectReasonSheet` | `src/components/curate/RejectReasonSheet.tsx` |
+| The "Reject tea" sheet: five reasons to tap (`REJECT_REASONS`) and an optional note, saved as one line (`rejectReasonText()`), used by the card, the capture card, Waiting and the tea panel | `RejectReasonSheet` | `src/components/curate/RejectReasonSheet.tsx` |
+| A sheet of QR labels to print (Avery 5160): pick which, and with `copies` how many of each; `qrUrlFor` says where a QR opens. Sample batches print with it, and Orders' "Print tea tags" (`TeaTagSheet`, scan opens the tea in Curate's Library) | `SampleLabelSheet`, `labelsToPrint()` | `src/samples/SampleLabelSheet.tsx` |
 | A sample's two ways in: "Ask for one" (onto the Sample list, with its gram chips) or "It is here" (received, weighing optional) | `SampleChoice` | `src/components/curate/SampleChoice.tsx` |
 | The tasting's one added row after Save: "Do you want it?" (Want to purchase lights Want). Passed to `TastingSession` as `endQuestion` | `TastingEndQuestion` | `src/components/curate/TastingEndQuestion.tsx` |
 

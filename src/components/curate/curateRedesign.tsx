@@ -38,12 +38,33 @@ export const NEW_CURATE: CurateRedesign = {
 };
 
 /**
- * The weights the slider's marks carry (Q6): exactly the ones the ruler's
- * "Quoted weight" sheet offered for the tea's form, so none is further away.
- * Any other weight is typed in Grams, as "Other weight" was.
+ * The standard weights a supplier quotes, one list per form (Adrian,
+ * 2026-12-02: "marks at standard measurement values... per kilo, 600 gram,
+ * 500 grams. Cakes have different markings. 150, 75"). Loose leaf is sold by
+ * the 50 g to the kilo and the jin (600 g in Taiwan, 500 g in China); cakes
+ * come in their pressed sizes, 357 g the usual one.
+ */
+const STANDARD_WEIGHTS: Record<TeaForm, readonly number[]> = {
+  Loose: [50, 100, 150, 250, 500, 600, 1000],
+  Rolled: [50, 100, 150, 250, 500, 600, 1000],
+  Cake: [75, 100, 150, 200, 250, 357, 400],
+  Brick: [100, 250, 500, 1000],
+  Tuo: [100, 250, 500],
+  Ball: [50, 100, 250],
+  Bag: [50, 100, 150, 250, 500],
+};
+
+/**
+ * The weights the slider's marks carry (Q6), every one a tap, and the chips
+ * on a wanted tea's next order. Any other weight is typed in Grams.
  */
 export function quoteWeightsFor(form: TeaForm | undefined): readonly number[] {
-  return GRAM_PRESETS[form || 'Loose'] ?? GRAM_PRESETS.Loose;
+  return STANDARD_WEIGHTS[form || 'Loose'] ?? GRAM_PRESETS.Loose;
+}
+
+/** A weight as a mark reads it: 1000 is "1 kg". */
+export function weightWord(grams: number): string {
+  return grams >= 1000 && grams % 1000 === 0 ? `${grams / 1000} kg` : String(grams);
 }
 
 const CurateRedesignContext = createContext<CurateRedesign | null>(null);

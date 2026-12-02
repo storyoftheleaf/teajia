@@ -41,7 +41,7 @@ test('Source has one context door and preserves capture and sourcing association
     await expect(name).toHaveValue('');
     await header.getByRole('button', { name: 'Source context', exact: true }).click();
     await expect(context.getByRole('button', { name: 'Source context tea', exact: true })).toBeVisible();
-    await context.getByRole('button', { name: 'New session', exact: true }).click();
+    await context.getByRole('button', { name: 'New sitting', exact: true }).click();
     await expect(context).toHaveCount(0);
     await expect(name).toHaveValue('');
     await page.screenshot({ path: info.outputPath(`header-${width}.png`), animations: 'disabled', fullPage: true });
