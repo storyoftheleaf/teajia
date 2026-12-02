@@ -38,6 +38,7 @@ cropper or a photo picker that skips the editor.
 | Open on the face | automatic for fixed shapes; the `centreFace` option | `src/components/shared/usePhotoEditor.tsx`, finder in `src/lib/faceFrame.ts` |
 | A photo shown at its own shape (events, posts, teaware, shop photos) | `editPhoto(file, { freeShape: true })` | same hook |
 | A person's photograph: thumbnail, zoom, shape choice, Crop | `PhotographThumb`, `PhotographZoom`, `PhotographShapeChoice`, `PhotographCrop` | `src/components/shared/Photographs.tsx` |
+| Where a staff-placed photo is uploaded to: a tea's photo goes under the shop's products; a person's portrait, face or gallery picture (Manage) goes under that person, handed to the editor by `PhotoUploadContext` | `personPhotoUploader(personId)`, `PhotoUploadContext`, `usePhotoUploader`; server side `uploadImageKey` | `src/admin/components/contributorEditor/photoUpload.ts`, `worker/src/uploadImageKey.ts` |
 | Crop maths, framed output size | `cropToSquareBlob`, `framedOutputSize` | `src/lib/cropImage.ts` |
 | Any stored image URL | `mediaUrl(url)` | `src/lib/mediaUrl.ts` |
 | Shrinking before upload | `compressImage` | `src/lib/imageCompressor.ts` |
