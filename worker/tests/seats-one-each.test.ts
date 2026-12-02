@@ -138,10 +138,10 @@ describe('a table knows when it is on', () => {
     vi.stubEnv('TZ', 'America/New_York');
     try {
       expect(sessionClock('2099-03-05T15:30:00Z', 'Asia/Makassar')).toMatchObject({
-        day: 'Thursday', date: 'March 5, 2099', hour: '11:30 PM', time: '11:30 PM, Makassar time',
+        day: 'Thursday', date: 'March 5, 2099', hour: '11:30 PM', time: '11:30 PM, Bali time',
       });
       // A wall time with no offset is read in the table's zone, not the phone's.
-      expect(sessionClock(session.event_date, session.timezone)?.time).toBe('11:30 PM, Makassar time');
+      expect(sessionClock(session.event_date, session.timezone)?.time).toBe('11:30 PM, Bali time');
       expect(sessionClock('2099-03-05T15:30:00Z', 'UTC')?.time).toBe('3:30 PM, UTC');
       expect(sessionClock('not a date', 'UTC')).toBeNull();
     } finally { vi.unstubAllEnvs(); }

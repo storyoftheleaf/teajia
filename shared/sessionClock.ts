@@ -17,9 +17,9 @@ export type SessionClock = {
   longDate: string;
   /** "11:30 PM" */
   hour: string;
-  /** "Makassar time", "UTC" or "GMT+8" */
+  /** "Bali time", "Taipei time", "UTC" or "GMT+8" */
   zone: string;
-  /** "11:30 PM, Makassar time" */
+  /** "11:30 PM, Bali time" */
   time: string;
 };
 
@@ -41,9 +41,16 @@ function viewerZone(): string {
   }
 }
 
+/** Zones whose city is not the name the people there use for their time. */
+const SPOKEN_ZONE: Readonly<Record<string, string>> = {
+  // Bali keeps Makassar's clock (WITA); guests there say "Bali time".
+  'Asia/Makassar': 'Bali time',
+};
+
 /** The zone said in words: the city of an IANA name, else its short name. */
 export function zoneName(timeZone: string, at = Date.now()): string {
   if (/^(Etc\/)?(UTC|GMT|Universal|Zulu)$/i.test(timeZone)) return 'UTC';
+  if (SPOKEN_ZONE[timeZone]) return SPOKEN_ZONE[timeZone];
   const city = /^[A-Za-z]+\/(?:[A-Za-z_-]+\/)?([A-Za-z_-]+)$/.exec(timeZone)?.[1];
   if (city && !timeZone.startsWith('Etc/')) return `${city.replace(/_/g, ' ')} time`;
   try {
