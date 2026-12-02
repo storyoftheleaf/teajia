@@ -45,7 +45,7 @@ const DOOR_PICTURE: Record<string, { src: string; position: string; zoom?: numbe
   Discover: { src: '/photos/home/door-discover.webp', position: '50% 50%' },
   Source: { src: '/photos/home/door-source.webp', position: '50% 50%' },
   Deepen: { src: '/photos/home/door-deepen.webp', position: '50% 50%' },
-  Create: { src: '/photos/home/door-create.webp', position: '45% 55%' },
+  Create: { src: '/photos/home/door-create.webp', position: '50% 50%' },
 };
 
 /**
