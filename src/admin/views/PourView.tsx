@@ -15,6 +15,7 @@
 // and order refine in place.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Delete, Share2 } from 'lucide-react';
+import { moveKey } from '../../components/shared/useDragReorder';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { API_URL, ApiError, authedFetch } from '../../lib/api';
@@ -78,7 +79,7 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
   const [kind, setKind] = useStepParam('kind');
   // The first screen by the shop's types or by supplier; a named kind (Liu Bao) is chosen inside a type.
   const [byParam, setBy] = useStepParam('by', 'type');
-  const by: PourGrouping = byParam === 'supplier' ? 'supplier' : 'type';
+  const by: PourGrouping = byParam === 'supplier' && !tableId ? 'supplier' : 'type';
   const [within, setWithin] = useStepParam('within');
   const [query, setQuery] = useStepParam('q');
   const { theme } = useTheme();
@@ -215,8 +216,9 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
     const ids = sit.teas.map(one => one.id);
     const target = index + step;
     if (target < 0 || target >= ids.length) return;
-    [ids[index], ids[target]] = [ids[target], ids[index]];
-    void guard(async () => keep((await send('PUT', `/sits/${encodeURIComponent(sit.id)}`, { order: ids })).sit));
+    // moveKey places before the slot named, so one later is two slots on.
+    const order = moveKey(ids, ids[index], step === 1 ? index + 2 : target);
+    void guard(async () => keep((await send('PUT', `/sits/${encodeURIComponent(sit.id)}`, { order })).sit));
   };
   const takeBack = (poured: PouredTea) => {
     if (pending) return;
@@ -329,7 +331,7 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
         </div>
 
         {teas === null && !failed && <p role="status" className={TYPOGRAPHY_CLASSES.bodyLight}>Reading the shelf…</p>}
-        {!inside && (
+        {!inside && !tableId && (
           <div className="flex flex-wrap gap-1" role="group" aria-label="Open the shelf by">
             <Button type="button" variant="chip" className="tap-target" aria-pressed={by === 'type'} onClick={() => setBy('type', { refine: true })}>Type</Button>
             <Button type="button" variant="chip" className="tap-target" aria-pressed={by === 'supplier'} onClick={() => setBy('supplier', { refine: true })}>Supplier</Button>

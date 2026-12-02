@@ -28,7 +28,7 @@ export type PhoneStockGroup = {
   unchecked: number;
 };
 
-const NO_SUPPLIER = 'Unknown supplier';
+export const NO_SUPPLIER = 'Unknown supplier';
 const NO_KIND = 'No kind recorded';
 
 export function isTeaware(product: Product): boolean {
@@ -71,9 +71,14 @@ export function needsCount(product: Product): boolean {
 
 type IncomingMap = Readonly<Record<string, IncomingInventorySummary>>;
 
+/** A supplier's name with its spaces tidied, or the no-supplier label. Shared with the pour page's shelf. */
+export function supplierLabel(vendor: string | null | undefined): string {
+  return (vendor || '').trim().replace(/\s+/g, ' ') || NO_SUPPLIER;
+}
+
 function rawLabel(product: Product, by: PhoneGroupBy, incoming?: IncomingMap): string {
   if (by === 'stage') return INVENTORY_STAGE_LABELS[deriveInventoryStage(product, incoming?.[product.id])];
-  if (by === 'vendor') return (product.vendor || '').trim().replace(/\s+/g, ' ') || NO_SUPPLIER;
+  if (by === 'vendor') return supplierLabel(product.vendor);
   if (by === 'type') return (product.type || '').trim().replace(/\s+/g, ' ') || NO_KIND;
   return 'All';
 }

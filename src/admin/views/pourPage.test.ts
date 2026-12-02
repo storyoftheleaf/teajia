@@ -63,7 +63,7 @@ describe('the kinds of tea', () => {
   });
   it('opens by supplier, the most teas first and no supplier last', () => {
     const bySupplier = [tea({ id: '1', vendor: 'Lao Zhang' }), tea({ id: '2', vendor: ' Lao  Zhang ' }), tea({ id: '3', vendor: 'Edward' }), tea({ id: '4' })];
-    expect(groupCounts(bySupplier, 'supplier')).toEqual([{ kind: 'Lao Zhang', count: 2 }, { kind: 'Edward', count: 1 }, { kind: 'No supplier', count: 1 }]);
+    expect(groupCounts(bySupplier, 'supplier')).toEqual([{ kind: 'Lao Zhang', count: 2 }, { kind: 'Edward', count: 1 }, { kind: 'Unknown supplier', count: 1 }]);
     expect(bySupplier.filter(one => matchesTea(one, { by: 'supplier', group: 'Lao Zhang' }, '')).map(one => one.id)).toEqual(['1', '2']);
   });
 });

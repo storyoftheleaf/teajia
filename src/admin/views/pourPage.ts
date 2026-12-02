@@ -1,6 +1,7 @@
 // The small rules of the pour page (PourView.tsx), kept apart so they can be
 // checked without a browser.
 
+import { NO_SUPPLIER, supplierLabel } from '../components/inventory/phone/groupStock';
 import { normalizeTeaType, TEA_TYPES, type TeaType } from '../../wisdom/vocabulary';
 
 export type PourTea = {
@@ -72,14 +73,13 @@ const namesOf = (tea: PourTea) => fold([tea.name, tea.product_name, tea.chinese_
 /** How the shelf opens: by the shop's tea types, or by who supplied the tea. */
 export type PourGrouping = 'type' | 'supplier';
 export const NO_TYPE = 'No type';
-export const NO_SUPPLIER = 'No supplier';
 
 /** A tea's type in the shop's own words (Sheng Puer is Sheng), or No type. */
 export function typeOf(tea: PourTea): string {
   return normalizeTeaType(tea.type) ?? NO_TYPE;
 }
 
-const supplierOf = (tea: PourTea) => tea.vendor?.trim().replace(/\s+/g, ' ') || NO_SUPPLIER;
+const supplierOf = (tea: PourTea) => supplierLabel(tea.vendor);
 
 /** The group a tea sits in under one grouping. */
 export function groupOf(tea: PourTea, by: PourGrouping): string {
