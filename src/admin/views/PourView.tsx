@@ -83,6 +83,8 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
   const [sheet, setSheet] = useStepParam('sit');
   // Opened from a tea space: the sit made or poured into here is placed there, unless it already has a place.
   const [placeId] = useStepParam('place');
+  // Opened from a session's own page: pours go into that session until another sit is chosen.
+  const [sessionId] = useStepParam('session');
   const back = useAdminBack(tablePath ? `${tablePath}?pour=1` : '/admin/pour');
 
   const [teas, setTeas] = useState<PourTea[] | null>(null);
@@ -130,7 +132,7 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
   }, [day, api, tableId]);
 
   const daySits = sits.filter(sit => sit.date.slice(0, 10) === day);
-  const sit = tableId ? sits[0] ?? null : daySits.find(one => one.id === chosenSit) ?? sitForDay(sits, day);
+  const sit = tableId ? sits[0] ?? null : daySits.find(one => one.id === (chosenSit ?? sessionId)) ?? sitForDay(sits, day);
   const keep = (next: PourSit | null) => {
     // The table's own page lists these teas: it reads them again when it is next opened.
     if (tableId) void queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) });

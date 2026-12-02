@@ -11,6 +11,11 @@ describe('the way to the pour page', () => {
     expect(pourPath({})).toBe('/admin/pour');
   });
 
+  it('opens the shop\'s pour page on one session, on its own day', () => {
+    expect(pourPath({ sessionId: 'ev 1', day: '2026-12-05' })).toBe('/admin/pour?day=2026-12-05&session=ev+1');
+    expect(pourPath({ sessionId: 'ev 1' })).toBe('/admin/pour?session=ev+1');
+  });
+
   it('finds the table that sits at a tea space today, on the table\'s own clock', () => {
     const table = (id: string, date: string, space: string, status = 'published') =>
       ({ id, event_date: date, timezone: 'Asia/Makassar', space_id: space, lifecycle_status: status }) as never;
