@@ -157,6 +157,7 @@ Never write `/signin?returnTo=...` by hand.
 | A Read room (Stories, Lessons, Wisdom): the top bar, the Stories · Lessons · Wisdom row and the masthead with the faint 茶 | `ReadRoomBar`, `ReadShelves`, `ReadRoomMasthead` (`flush` for a column that already has the gutter); every /wisdom page sits in `WisdomRoom` | `src/pages/read/immersive.tsx`, `src/components/shared/ReadShelves.tsx`, `src/pages/wisdom/WisdomRoom.tsx` |
 | Moving between a shop's Stock and your own Tea Chest (the Stock header's Stock · Tea chest toggle; Open Stock and Open Sales on the Tea Chest page) | `TeaChestStockSwitch`, `TeaChestStockLinks`, `useTeaChestStockAccount` | `src/components/AccountPanel/TeaChestStockLinks.tsx` |
 | A tab, screen or open panel in the address | `useStepParam` | `src/hooks/useStepParam.ts` |
+| A typed search asked once the person pauses | `useSettled` | `src/hooks/useSettled.ts` |
 | Back in admin | `useAdminBack(fallback)`, `AdminHistoryBar` | `src/admin/hooks/useAdminBack.ts`, `src/admin/components/AdminHistoryBar.tsx` |
 | Page header | `PageHeader`, `PageHeaderActions`, `PageHeaderTabs` | `src/components/shared/` |
 | Tabs | `TabList`, `TabPanel` | `src/components/shared/Tabs.tsx` |

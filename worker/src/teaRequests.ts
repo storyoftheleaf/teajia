@@ -4,7 +4,7 @@
 // accepted request becomes an ordinary event_tea_menu row; the request keeps
 // who asked and the answer. Nothing is sent to anyone: the host sees the
 // requests on the session, the guest sees the answer on their own pass.
-import { crossShopTeaSql } from './hostTableTeas';
+import { crossShopTeaSql, teaName } from './hostTableTeas';
 
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
 type Authorization<E, Scope> = (request: Request, env: E) => Promise<Scope | { error: Response }>;
@@ -29,8 +29,6 @@ const privateJson = (value: unknown, status = 200) => {
   response.headers.set('Referrer-Policy', 'no-referrer');
   return response;
 };
-
-const teaName = (p: string) => `COALESCE(NULLIF(trim(${p}.given_name), ''), ${p}.product_name)`;
 
 /** A tea the guest may ask for: one the host's own shop shows, or Teajia's shop. */
 const askableTeaSql = (p: string) => `(COALESCE(${p}.type, '') NOT IN ('Teaware', 'Misc') AND (

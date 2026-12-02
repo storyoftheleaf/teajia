@@ -2,6 +2,7 @@
 // the shop, or one they name. The host accepts it if there is time and space
 // (Adrian, 2026-12-02). Shown on the guest's own pass and seat page only.
 import { useEffect, useState } from 'react';
+import { useSettled } from '../../hooks/useSettled';
 import { Button } from '../shared/Button';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import {
@@ -34,15 +35,13 @@ export function AskForATea({ token, hostName }: { token: string; hostName?: stri
     return () => { live = false; };
   }, [token]);
 
+  const words = useSettled(query.trim());
   useEffect(() => {
-    const words = query.trim();
     if (!open || words.length < 2) { setMatches([]); return; }
     let live = true;
-    const timer = window.setTimeout(() => {
-      searchAskableTeas(token, words).then(teas => { if (live) setMatches(teas); }, () => { if (live) setMatches([]); });
-    }, 250);
-    return () => { live = false; window.clearTimeout(timer); };
-  }, [open, query, token]);
+    searchAskableTeas(token, words).then(teas => { if (live) setMatches(teas); }, () => { if (live) setMatches([]); });
+    return () => { live = false; };
+  }, [open, words, token]);
 
   // A seat that cannot ask (turned down, or the sit is over) shows nothing.
   if (requests === null) return null;
