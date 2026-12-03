@@ -54,8 +54,8 @@ const LOT_NAMES = new Map<string, readonly LotName[]>([
   }]],
   ['4643e7ef-c25c-4941-aea4-a85ef4e66c44', [{
     word: 'Tuan Cha',
-    note: 'Tuan Cha means round pressed tea; this one is pressed into a puck.',
-    source: 'Adrian, 2026-12-03 ("This is a puck shape")',
+    note: 'Tuan Cha means round pressed tea; this one is a flat 100 g puck with no hollow.',
+    source: 'Adrian, 2026-12-03 ("This is a puck shape", 100 g, "no hole")',
   }]],
   ['ebdcf8c9-57e9-4e4b-bab0-683f1776792f', [{ word: 'Sheng Cha Essence', source: 'Not found in research; Adrian does not know, 2026-11-30' }]],
 ]);
