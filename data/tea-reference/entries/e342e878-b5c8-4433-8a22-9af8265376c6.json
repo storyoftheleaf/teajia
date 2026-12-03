@@ -1,17 +1,17 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-29T12:13:08.562Z",
+  "composedAt": "2026-12-03T11:23:07.779Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
     "id": "e342e878-b5c8-4433-8a22-9af8265376c6",
-    "name": "Wuliangshan Gushu Shou",
-    "chineseName": "无量山古树熟茶",
+    "name": "Wuliangshan Gushu Sticky Rice Shou",
+    "chineseName": "无量山古树糯米香熟茶",
     "type": "Shou Puer",
     "form": "Cake",
     "year": 2019,
     "origin": "Wuliang Mountain, Jingdong County, Pu'er City, Yunnan, China",
-    "stockGrams": 1428,
+    "stockGrams": 700,
     "pricePerGramUsd": 0.25,
     "tags": []
   },
@@ -19,22 +19,22 @@
     "productId": "e342e878-b5c8-4433-8a22-9af8265376c6",
     "paragraphs": [
       {
-        "layer": "grade",
-        "text": "A cake of old-tree leaf, dated 2019. [Gushu](gushu:definition) means old tree, and on a [ripe pu’er](gushu:on-ripe-and-red) it says the leaf that went into the pile came from old trees rather than [plantation bushes](gushu:age-and-plantation), the low clipped rows planted for yield. The line most often drawn is a hundred years. Old trees give little leaf, so there is far less of it, which is [why the trade values it](gushu:why-valued)."
+        "layer": "lot",
+        "text": "This cake of [ripe pu’er](shou:definition) was pressed in 2019 from leaf grown on Wuliang Mountain in Jingdong County. The name tells you two things about what went into it. [Gushu](gushu:definition) means old tree. On a ripe pu’er it says the leaf that went into the [fermenting pile](shou:wet-piling) came from old tea trees rather than low plantation bushes. Old trees give very little leaf, and that scarcity is a large part of [why the trade values it](gushu:why-valued). Sticky rice means the dried leaf of [nuo mi xiang](sticky-rice:definition), sticky rice scent, was mixed in with the tea. It is a herb of the forest around Mengla in southern Yunnan, and once dried its leaf smells of cooked glutinous rice, so the cup carries that scent with no rice in the cake at all. The [Dai people](sticky-rice:the-herb) have long put it in their tea, and only a small share goes in."
       },
       {
         "layer": "place",
-        "text": "The leaf comes from Jingdong County, toward the north of [Wuliang Mountain](wuliang-mountain:where), a long range in west-central Yunnan that runs beside the Ailao Mountains with the Lancang River on its west. [Wuliang](wuliang-mountain:name) means “without measure,” which the trade reads as a mountain too tall and wide to measure. [A label with the range's name](wuliang-mountain:on-a-label) usually stops there; this one names the county too. Much of the range is still [forest](wuliang-mountain:land-and-climate), and Jingdong is one of the two counties most named for its [old tea trees](wuliang-mountain:trees), wild ones in the forest and older planted ones in village gardens."
+        "text": "[Wuliang](wuliang-mountain:name) means without measure, and the trade reads it as a name for a mountain too tall and wide to measure. It is a [long range in west-central Yunnan](wuliang-mountain:where) rather than a single peak, running south from Nanjian through Jingdong and on toward the old tea mountains of Xishuangbanna. The range is [known for its old tea trees](wuliang-mountain:trees), wild ones standing in the forest and older planted ones in village gardens, and Jingdong is one of the two counties most often named for them."
       },
       {
         "layer": "type",
-        "text": "The leaf was made into [ripe pu’er](shou:definition), a style developed to give in weeks what Hong Kong and Guangdong drinkers knew from raw pu’er aged for years. In [wet piling](shou:wet-piling), the leaf is wetted and heaped so that heat, moisture and microbes can work on it. Dated 2019, this cake is past the age when [the smell of the pile](shou:age-settling) has usually aired away."
+        "text": "The pile was developed so that drinkers in Hong Kong and Guangdong could have, within weeks, the dark cup they knew from raw pu’er kept for years. The leaf is wetted and heaped so heat, moisture and microbes can work on it, then turned about once a week to spread the heat and let air in. That is why a ripe cake is ready to drink soon after it is made. Dated 2019, this one is past the point where the [smell of the pile](shou:age-settling) has usually aired away."
       }
     ],
     "notice": {
       "layer": "notice",
-      "styleName": "ripe pu’er",
-      "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps."
+      "styleName": "sticky rice ripe pu’er",
+      "text": "Almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that it fades early or covers the tea."
     },
     "missing": [
       "A voice note from you on this lot",
@@ -43,43 +43,11 @@
   },
   "claimUses": [
     {
-      "claimId": "gushu:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "gushu:on-ripe-and-red",
-      "rev": 3
-    },
-    {
-      "claimId": "gushu:age-and-plantation",
-      "rev": 1
-    },
-    {
-      "claimId": "gushu:why-valued",
-      "rev": 1
-    },
-    {
-      "claimId": "wuliang-mountain:where",
-      "rev": 1
-    },
-    {
-      "claimId": "wuliang-mountain:name",
-      "rev": 1
-    },
-    {
-      "claimId": "wuliang-mountain:on-a-label",
-      "rev": 1
-    },
-    {
-      "claimId": "wuliang-mountain:land-and-climate",
-      "rev": 1
-    },
-    {
-      "claimId": "wuliang-mountain:trees",
-      "rev": 1
-    },
-    {
       "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:definition",
       "rev": 1
     },
     {
@@ -87,15 +55,39 @@
       "rev": 2
     },
     {
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
+    {
+      "claimId": "sticky-rice:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "sticky-rice:the-herb",
+      "rev": 1
+    },
+    {
+      "claimId": "wuliang-mountain:name",
+      "rev": 1
+    },
+    {
+      "claimId": "wuliang-mountain:where",
+      "rev": 1
+    },
+    {
+      "claimId": "wuliang-mountain:trees",
+      "rev": 1
+    },
+    {
       "claimId": "shou:age-settling",
       "rev": 1
     },
     {
-      "claimId": "shou:common-impressions",
+      "claimId": "sticky-rice:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-29T12:25:06.410Z"
+  "approvedAt": "2026-12-03T11:24:17.575Z"
 }
