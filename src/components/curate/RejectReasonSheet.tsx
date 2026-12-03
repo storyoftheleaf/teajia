@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BottomSheet } from '../shared/BottomSheet';
+import { REJECT_REASON_GROUPS, RejectReasonLook, rejectLookFromAddress } from './RejectReasonLooks';
 
 /** The reasons a tea is turned down most, one tap each (Adrian, 2026-12-02:
  *  "a few preset button options and room for notes if needed"). */
@@ -7,7 +8,8 @@ export const REJECT_REASONS = ['Too expensive', 'Not to my taste', 'Quality not 
 
 /** The words saved to the notes: the tapped reasons, then the typed note. */
 export function rejectReasonText(picked: readonly string[], note: string): string {
-  const chosen = REJECT_REASONS.filter(reason => picked.includes(reason)).join(', ');
+  const every = [...new Set<string>([...REJECT_REASONS, ...REJECT_REASON_GROUPS.flatMap(group => group.reasons.map(reason => reason.word))])];
+  const chosen = every.filter(reason => picked.includes(reason)).join(', ');
   const typed = note.trim();
   return chosen && typed ? `${chosen}. ${typed}` : chosen || typed;
 }
@@ -28,14 +30,16 @@ export function RejectReasonSheet({ open, onOpenChange, onSubmit, submitLabel = 
   // Each opening starts clear, so one tea's reason never carries to the next.
   useEffect(() => { if (open) { setPicked([]); setReason(''); } }, [open]);
   const toggle = (word: string) => setPicked(now => now.includes(word) ? now.filter(item => item !== word) : [...now, word]);
+  // Design pass: ?rejectLook=1, 2 or 3 shows a proposed sheet while developing.
+  const look = rejectLookFromAddress();
   return (
     <BottomSheet open={open} onOpenChange={onOpenChange} title="Reject tea" description="Keep this tea in Rejected, where you can find and restore it.">
-      <div className="flex flex-wrap gap-2 pb-3" role="group" aria-label="Reasons">
+      {look ? <RejectReasonLook look={look} picked={picked} onToggle={toggle} /> : <div className="flex flex-wrap gap-2 pb-3" role="group" aria-label="Reasons">
         {REJECT_REASONS.map(word => (
           <button key={word} type="button" aria-pressed={picked.includes(word)} onClick={() => toggle(word)}
             className={`tap-target ${picked.includes(word) ? 'pill-active' : 'pill'}`}>{word}</button>
         ))}
-      </div>
+      </div>}
       <label className="block text-ui-13 text-tea-text">Note (optional)
         <textarea className="w-full rounded border border-tea-border bg-tea-surface text-tea-text p-3" rows={2} value={reason} onChange={event => setReason(event.target.value)} />
       </label>
