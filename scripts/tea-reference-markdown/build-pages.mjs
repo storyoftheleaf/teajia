@@ -58,6 +58,7 @@ const outputs = [
   [path.join(REPO_ROOT, 'worker/src/articleWisdomClaimIndex.json'), JSON.stringify(articleClaims, null, 2) + '\n'],
   ['generatedEntries.ts', renderGeneratedEntries(entries)],
   [path.join(REPO_ROOT, 'worker/src/wisdomWordingEntries.json'), JSON.stringify(reviewedWording, null, 2) + '\n'],
+  [path.join(REPO_ROOT, 'shared/needsYou/wisdomEntryIds.json'), JSON.stringify(Object.keys(entries).sort(), null, 2) + '\n'],
 ];
 
 for (const [fileName, output] of outputs) {

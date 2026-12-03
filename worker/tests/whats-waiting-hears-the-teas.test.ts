@@ -10,6 +10,7 @@ import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
  */
 
 const ACCOUNT = 'account-w';
+const WITH_ENTRY = 'eafe9534-659a-47d5-bf71-8ab5cf9312d0';
 const OWNER = 'owner-w';
 const TOKEN = 'waiting-token-00000000000000000000001';
 const SALES_ONLY = 'waiting-token-00000000000000000000002';
@@ -54,6 +55,10 @@ async function seed() {
   db.sqlite.prepare(`UPDATE tea_compass_entries SET status = 'pass', decision = 'passed_on' WHERE id = 'rejected'`).run();
   // A Stock tea with no Library card and no cost.
   db.sqlite.prepare(`INSERT INTO products (id, account_id, product_name, given_name, type, status, stock_grams, cost_amount, quantity_purchased, inventory_purpose) VALUES ('bulk', ?, 'Bulk Oolong', 'Bulk Oolong', 'Oolong', 'Draft', 500, NULL, 0, 'working')`).run(ACCOUNT);
+  // A tea on the site with no Tea Wisdom entry, and one that has its entry.
+  const onSite = db.sqlite.prepare(`INSERT INTO products (id, account_id, product_name, given_name, type, status, is_public, shown_in_shop, stock_grams, cost_amount, cost_currency, quantity_purchased, inventory_purpose, description) VALUES (?, ?, ?, ?, 'Oolong', 'Active', 1, 1, 500, 10, 'Yuan', 500, 'working', 'Written')`);
+  onSite.run('new-on-site', ACCOUNT, 'New Oolong', 'New Oolong');
+  onSite.run(WITH_ENTRY, ACCOUNT, 'Shuixian Dancong', 'Shuixian Dancong');
   return db;
 }
 
@@ -105,6 +110,8 @@ describe('whats_waiting hears the teas', () => {
     expect(taste).toEqual({ id: 'taste', title: 'Samples to taste', names: ['Sample 1', 'Sample 2', 'Sample 3'], more: true });
     expect(owner.teas.find((row: any) => row.id === 'cost')).toMatchObject({ names: ['Bulk Oolong'], more: false });
     expect(JSON.stringify(owner.teas)).not.toContain('Rejected one');
+    // Adrian, 2026-12-03: a tea added to the site without its entry waits on Today.
+    expect(owner.teas.find((row: any) => row.id === 'entry')).toMatchObject({ names: ['New Oolong'] });
 
     seedIdentity(db, { userId: 'staff-w', accountId: ACCOUNT, role: 'staff', bundles: ['sell'] });
     expect((await today('staff-w')).teas).toBeNull();

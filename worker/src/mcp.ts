@@ -50,6 +50,7 @@ import { writingToolModule } from './mcpTools/writing';
 import { costCurrencyTools } from './mcpTools/costCurrency';
 import { curateIntakeTools, curateManagerAccess } from './mcpTools/curateIntake';
 import { readTeaNeeds, type TeaNeeds } from './needsYouRead';
+import { wisdomEntryPrompt } from './wisdomEntryPrompt';
 import { readCurateHoldings, MAX_CURATE_HOLDINGS_PAGE } from './curateHoldings';
 import { withD1ReadBudget, resolveD1Budget, settleD1Budget, classifyD1Failure } from './d1Budget';
 import { budgetRefusal } from './d1BudgetResponse';
@@ -1232,6 +1233,7 @@ async function commitCreateTea(env: Env, m: Extract<PendingMutation, { kind: 'cr
     action: 'create_tea',
     is_public: Boolean(publicFlag),
     product: row ? productSummary(row) : { id, product_name: m.product.productName },
+    ...wisdomEntryPrompt(id, row?.type ?? m.product.type),
   };
 }
 
