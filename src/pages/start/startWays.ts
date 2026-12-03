@@ -149,7 +149,7 @@ export const START_WAYS: StartWay[] = [
     lede: 'Your host gave you a short code at the table. It opens that table again: the teas poured, the photographs, the thank-you.',
     action: 'Enter the code',
     to: '/join',
-    photo: row('discover', 3),
+    photo: cover('came-to-a-table'),
     position: '50% 50%',
     things: [
       { title: 'Enter the code', line: 'the six digits your host read out', to: '/join', photo: row('discover', 3) },

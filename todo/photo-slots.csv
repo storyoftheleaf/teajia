@@ -1,19 +1,47 @@
-file,photos_uuid,album,description,object_position
-home/door-discover.webp,10207AB4-60BD-41CB-801F-059647670649,Wuyi Repair ,A craftsman at his bench repairing metal teaware (Wuyi Repair),50% 50%
-home/door-source.webp,C94F8758-B9F5-4F13-BB8B-91CD5249BC58,Teapots,Hammered silver kettle with jade knob on driftwood,50% 50%
-home/door-deepen.webp,0A029D02-A22E-4070-BBD3-E107618C28E9,Spaces and People; Tea,"Writing tasting notes at the tea table, cups poured",50% 50%
-home/door-create.webp,6EBB60D6-C7E7-4482-8681-551AE7505C59,Spaces and People,"Tea room with stone wall, low tables and cushions",45% 55%
-home/featured-fallback.webp,E822EE04-A2DA-4E63-829C-58BEEA57EA77,Tea,A single cup of pale tea on a saucer on old wood,50% 55%
-lessons/cover-discover.webp,E69726DB-C1BB-4D76-AAA1-922B078E366A,Tea,Pouring a first brew from a pitcher into small cups,50% 50%
-lessons/soon-brew.webp,9F67EF1F-E1E0-4F1F-A35F-9BE9B6975358,China; Misc Tea; Tea,Three cups of different liquors around a pot on blue cloth,50% 60%
-lessons/soon-journeys.webp,1CDBAAE5-1A7A-4950-8BAB-CF9E21761CC3,China; Me; Spaces and People,"A guided tasting on a terrace, guests raising their cups",50% 36%
-advise/cover-conversation.webp,2254C906-729B-470A-A557-A9D35B97454D,Me; Spaces and People,"Adrian in conversation over tea with a guest, flowers on the table",50% 50%
-advise/cover-design.webp,70D98CCA-99B4-412E-BB59-77D3A5E4C9CB,China; Everyday; Japan; Shenzhen ,A designed tea space: lit niches of teaware along a quiet corridor,50% 50%
-advise/cover-sourcing.webp,54392A58-2600-47BF-B696-001941564332,China; Nature; Project Indigo,"Farm fields below the mountains near Dali, Yunnan",50% 60%
-advise/soon-projects.webp,76BA59D9-5325-44CA-A268-CF0965B31604,Bali; Misc Tea; Spaces and People,A private tatami tea room,50% 55%
-advise/soon-journeys.webp,F689F30C-B89E-4FC9-A8B0-6909B5329100,China; Nature; Travel (AI sorted),Sunrise over misty tea mountains and a river,50% 50%
-about/hero.webp,57491D46-D78C-4A14-A7F6-0B34DBB26559,Spaces and People; Tea,Tea table on a balcony above the rice terraces,50% 60%
-about/pair-sourcing.webp,EF2098E3-F0BA-41B8-A154-1B751E1FA8A6,China; Nature,Tea bushes between rock cliffs in the Wuyi mountains,50% 62%
-about/pair-session.webp,AED64FBD-728F-4987-92B7-4912DCF6B1FC,Ceremony; Spaces and People,"An evening session by candlelight, Adrian with guests",50% 55%
-about/founder.webp,D646B656-169C-4BFB-9D33-7B8073B312D7,Spaces and People; Tea,Adrian offering a cup to the camera,50% 45%
-about/practice-wide.webp,315F8A8E-5BA0-4FA6-BFF9-F26AA68B6B22,Spaces and People; Tea,Tea table set out before a jungle valley,50% 60%
+file,photos_uuid8,album,rating,place,date,focus_x,focus_y
+start/discover-cover.webp,CE4F88EA,2 Tea in the cup,,"Pulau Bali, Bali, Indonesia",2025-07-08,0.5,0.5
+start/discover-row-1.webp,851091F2,1 Dry leaf,8,"Gongguan Township, Taiwan",2020-01-19,0.5,0.5
+start/discover-row-2.webp,8A00B42A,2 Tea in the cup,,"New Taipei City Yingge Elementary School, Yingge District, Taiwan",2025-01-02,0.5,0.5
+start/discover-row-3.webp,6BC31CF0,6 Tea sits,8,"Dali Bai, Yunnan, China",2025-08-29,0.5,0.5
+start/came-to-a-table-cover.webp,E413FFD3,6 Tea sits,8,"Boulder Creek, California, United States",2025-12-11,0.5,0.5
+start/new-to-tea-cover.webp,99905F12,"4 Cups, gaiwans, pitchers",9,"Pulau Bali, Bali, Indonesia",2020-01-12,0.5,0.6
+start/new-to-tea-row-1.webp,51788563,2 Tea in the cup,,"Pulau Bali, Bali, Indonesia",2020-02-05,0.5,0.5
+start/new-to-tea-row-2.webp,2F77F5FF,1 Dry leaf,8,"Anhui, China",2025-09-17,0.5,0.5
+start/new-to-tea-row-3.webp,664C8987,"4 Cups, gaiwans, pitchers",,"Kamakura, Kanagawa, Japan",2023-12-20,0.5,0.5
+start/new-to-tea-row-4.webp,9FD26B34,7 People and portraits,8,"Pulau Bali, Bali, Indonesia",2026-02-03,0.5,0.5
+start/practice-cover.webp,60968C85,3 Teapots,9,"Pulau Bali, Bali, Indonesia",2025-07-08,0.5,0.6
+start/practice-row-1.webp,08E74FA4,3 Teapots,,"Xindian District, Taiwan",2024-01-09,0.5,0.5
+start/practice-row-2.webp,8FACFDD0,8 Hands,9,"Pulau Bali, Bali, Indonesia",2024-03-19,0.5,0.4
+start/practice-row-3.webp,738B5B27,1 Dry leaf,,"Yingge District, Taiwan",2024-03-03,0.5,0.5
+start/practice-row-4.webp,6F878108,6 Tea sits,7,"Pulau Bali, Bali, Indonesia",2024-11-18,0.5,0.5
+start/open-a-space-cover.webp,322A4D46,9 Rooms and tea spaces,,,2021-05-10,0.5,0.5
+start/open-a-space-row-1.webp,2FD372F1,9 Rooms and tea spaces,9,"Pulau Bali, Bali, Indonesia",2024-07-15,0.5,0.6
+start/open-a-space-row-2.webp,C9891162,11 Places and origins,,"Yingge District, Taiwan",2024-10-27,0.5,0.5
+start/open-a-space-row-3.webp,15FD923F,9 Rooms and tea spaces,9,"Pulau Bali, Bali, Indonesia",2025-07-05,0.5,0.6
+start/business-cover.webp,541852FC,9 Rooms and tea spaces,,,2021-05-10,0.5,0.5
+start/business-row-1.webp,B491FCC7,9 Rooms and tea spaces,,"Pulau Bali, Bali, Indonesia",2020-03-31,0.5,0.5
+start/business-row-2.webp,195AC9C2,9 Rooms and tea spaces,,"Pulau Bali, Bali, Indonesia",2018-12-28,0.5,0.6
+start/hosts-cover.webp,F7708558,5 Kettles and steam,,"Fujian, China",2024-12-23,0.5,0.5
+start/hosts-row-1.webp,BE8A6743,7 People and portraits,8,"Pulau Bali, Bali, Indonesia",2022-09-27,0.5,0.4
+start/hosts-row-2.webp,5DE08089,5 Kettles and steam,,"Fujian, China",2024-12-23,0.5,0.5
+start/magazine-cover.webp,608FC9FD,8 Hands,8,"Pulau Bali, Bali, Indonesia",2024-03-19,0.5,0.5
+start/magazine-row-1.webp,5ECEAC96,8 Hands,,"Pulau Bali, Bali, Indonesia",2024-03-19,0.5,0.5
+start/magazine-row-2.webp,082D374E,7 People and portraits,9,,2025-11-15,0.5,0.4
+photos/home/door-discover.webp,B513248A,2 Tea in the cup,,"Daan District, Taiwan",2024-01-09,0.5,0.4
+photos/home/door-source.webp,390C8680,1 Dry leaf,7,"Anhui, China",2025-09-15,0.5,0.5
+photos/home/door-deepen.webp,04B8FBAF,8 Hands,,"Dali Bai, Yunnan, China",2025-09-02,0.5,0.5
+photos/home/door-create.webp,4EE9E686,9 Rooms and tea spaces,,,2021-05-10,0.5,0.45
+photos/home/featured-fallback.webp,FDFD5640,3 Teapots,9,"Daan District, Taiwan",2025-12-06,0.5,0.55
+photos/lessons/cover-discover.webp,D5ADD4BC,8 Hands,,"Hubei, China",2025-06-08,0.5,0.45
+photos/lessons/soon-brew.webp,55C3E6D7,5 Kettles and steam,,"龍陣一號公園, Daan District, Taiwan",2025-12-07,0.5,0.5
+photos/lessons/soon-journeys.webp,EADC510A,11 Places and origins,8,"Daan District, Taiwan",2024-03-10,0.5,0.5
+photos/advise/cover-conversation.webp,6571A149,9 Rooms and tea spaces,,,2020-12-03,0.5,0.5
+photos/advise/cover-design.webp,2B616C6F,9 Rooms and tea spaces,,,2021-05-10,0.5,0.55
+photos/advise/cover-sourcing.webp,1810982F,11 Places and origins,,"Yingge District, Taiwan",2024-03-03,0.5,0.5
+photos/advise/soon-projects.webp,641A8AAF,5 Kettles and steam,,"龍陣一號公園, Daan District, Taiwan",2026-04-01,0.5,0.5
+photos/advise/soon-journeys.webp,A4489811,11 Places and origins,,"Daan District, Taiwan",2024-03-10,0.5,0.5
+photos/about/hero.webp,06E66A9F,9 Rooms and tea spaces,,"Pulau Bali, Bali, Indonesia",2020-03-31,0.5,0.55
+photos/about/pair-sourcing.webp,219C1A2F,11 Places and origins,8,"Anhui, China",2025-09-17,0.5,0.5
+photos/about/pair-session.webp,87CEF8ED,6 Tea sits,,"Pulau Bali, Bali, Indonesia",2019-02-03,0.5,0.5
+photos/about/founder.webp,22DBCBBA,7 People and portraits,8,,2023-06-09,0.5,0.4
+photos/about/practice-wide.webp,4D893995,6 Tea sits,,"Pulau Bali, Bali, Indonesia",2019-02-03,0.5,0.5
