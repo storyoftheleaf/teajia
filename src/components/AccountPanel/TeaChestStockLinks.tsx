@@ -34,6 +34,22 @@ async function openTeaChest(account: TeaChestAccount | null | undefined, destina
   await openAccount(target.id, destination);
 }
 
+/**
+ * Stock on its Tea chest side, the toggle's own move, for a door elsewhere
+ * (Your Table's Tea Chest heading, for someone who keeps stock).
+ */
+export function useOpenTeaChestStock(enabled = true) {
+  const chest = useTeaChestStockAccount(enabled);
+  // Read before opening, so a tap before the read lands never makes a second chest.
+  return useMutation({
+    mutationFn: async () => {
+      const read = chest.isSuccess ? chest : await chest.refetch();
+      if (!read.isSuccess) throw read.error ?? new Error('Your Tea Chest could not be read. Try again.');
+      await openTeaChest(read.data.account, '/admin/stock');
+    },
+  });
+}
+
 export function TeaChestStockLinks({ account, loading, error }: TeaChestStockLinksProps) {
   const open = useMutation({
     mutationFn: (destination: '/admin/stock' | '/admin/orders') => openTeaChest(account, destination),

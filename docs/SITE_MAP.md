@@ -8,7 +8,7 @@ The Manage rooms come from one list, `src/components/manageNav.ts`, read by the 
 
 | Room | Route | Shows for | Children |
 |---|---|---|---|
-| Dashboard | `/admin/dashboard` | owner tier | |
+| Today | `/account` (Your Table's "Your shop"; `/admin/dashboard` redirects there) | owner tier | |
 | Stock | `/admin/stock` | catalog or stock | Tea Glossary, Capture, Curate, Carry from network (catalog) |
 | Collections | `/admin/collections` | publish | |
 | Orders | `/admin/activity` | sell | |
@@ -157,7 +157,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/admin/stock` | InventoryView | catalog or stock |
 | `/admin/inventory` |  | redirect to `/admin/stock` |
 | `/admin/intake` | IntakeWorkspace | catalog or stock |
-| `/admin/dashboard` | DashboardView | owner tier |
+| `/admin/dashboard` |  | redirect to `/account` (Today is part of Your Table) |
 | `/admin/vendors/:vendorId` | VendorProfileView | catalog or stock |
 | `/admin/products/:id/story` | ProductStoryView | catalog |
 | `/admin/purchase-orders` |  | redirect to `/admin/people?tab=purchase-orders` |

@@ -525,7 +525,6 @@ src/admin/components/CurateSamplesView.tsx → CurateSamplesView
 src/admin/components/CustomerNotesReview.tsx → CustomerTastingNote, CustomerNotesReview
 src/admin/components/CustomerProfilePage.tsx → CustomerProfilePage
 src/admin/components/CustomersView.tsx → CustomerDetail, CustomersView
-src/admin/components/DashboardView.tsx → DashboardView
 src/admin/components/DraftsView.tsx → DraftsView
 src/admin/components/EditOrderModal.tsx → EditOrderModal
 src/admin/components/ErrorBoundary.tsx → ErrorBoundary

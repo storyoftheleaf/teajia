@@ -1,4 +1,8 @@
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
+import { LedgerBlock } from './ledgerParts';
 import { ledgerLead } from './LedgerView';
 import type { MySeat } from '../../../lib/mySeatsTypes';
 
@@ -24,5 +28,25 @@ describe('the line under the name', () => {
     expect(ledgerLead({ siteProblems: 0, waiting: null, asking: 0, nextSeat: seat('confirmed', 0) })).toBe('your seat is kept for today.');
     expect(ledgerLead({ siteProblems: 0, waiting: null, asking: 0, nextSeat: seat('waitlist', 3) })).toMatch(/^you are on the waitlist for [A-Z][a-z]+day\.$/);
     expect(ledgerLead({ siteProblems: 0, waiting: null, asking: 0, nextSeat: seat('requested', 3) })).toMatch(/^your seat for [A-Z][a-z]+day is asked for\.$/);
+  });
+});
+
+describe('a block whose contents have a page', () => {
+  const block = (props: Record<string, unknown>) => renderToStaticMarkup(
+    React.createElement(MemoryRouter, null, React.createElement(LedgerBlock, { id: 'orders', label: 'Your orders', children: React.createElement('ul'), ...props })),
+  );
+
+  it('makes its heading the door', () => {
+    const html = block({ to: '/account/orders' });
+    expect(html).toContain('href="/account/orders"');
+    expect(html).toContain('data-testid="ledger-door-orders"');
+  });
+
+  it('keeps a plain heading when there is no page', () => {
+    expect(block({})).not.toContain('ledger-door-orders');
+  });
+
+  it('takes a door that does something first, as a button', () => {
+    expect(block({ onOpen: () => {} })).toMatch(/<button[^>]*data-testid="ledger-door-orders"/);
   });
 });

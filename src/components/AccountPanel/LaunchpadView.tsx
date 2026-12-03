@@ -14,6 +14,7 @@ import { HOST_TABLE_PATH, hostedTablesOpen, useMayHost } from '../../hooks/useMa
 import { Button } from '../shared/Button';
 import { InvoicesSection } from './InvoicesSection';
 import type { InvoicesTable } from './invoicesWaiting';
+import { TODAY_PATH } from '../manageNav';
 
 interface LaunchpadTile {
   id: string;
@@ -364,7 +365,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
   // The list itself lives on Today in Manage (2026-09-29). Here it is one
   // line, so the shop's work is counted in one place and Your Table stays the
   // person's own room. Someone whose Manage does not open on Today goes to Sales.
-  const waitingDoor = manageEntryPath === '/admin/dashboard' ? manageEntryPath : '/admin/activity';
+  const waitingDoor = manageEntryPath === TODAY_PATH ? TODAY_PATH : '/admin/activity';
 
   // The frontispiece speaks the queue when it knows it, and stays on the old
   // voice when it does not, so it never claims a calm it has not measured.
@@ -563,7 +564,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
             aria-label="What needs you, in Manage"
             style={{ WebkitTapHighlightColor: 'transparent' }}
           >
-            {waitingDoor === '/admin/dashboard' ? 'open them in today.' : 'open them in sales.'}
+            {waitingDoor === TODAY_PATH ? 'open them on your table.' : 'open them in sales.'}
           </button>
         )}
         {/* Site problems: for the platform owner only, and only while there is

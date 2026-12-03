@@ -6,7 +6,7 @@ import type { Product } from './types';
 export function adminShellNeedsProducts(pathname: string, overlays: {
   registry?: boolean; commandPalette?: boolean; createProduct?: boolean; importProducts?: boolean;
 } = {}): boolean {
-  return /^\/admin\/(stock|inventory|capture|activity|dashboard)\/?$/.test(pathname)
+  return /^\/admin\/(stock|inventory|capture|activity)\/?$/.test(pathname)
     || Object.values(overlays).some(Boolean);
 }
 

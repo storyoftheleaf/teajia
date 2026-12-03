@@ -1005,7 +1005,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                 avatarDataUrl={avatarDataUrl}
                 onAvatarClick={handleAvatarClick}
                 hasManageRoom={isTokenScopedToAccount(activeAccountId) && manageNav.hasTableRoom}
-                manageEntryPath={manageNav.today?.path ?? manageNav.tableItems[0]?.path ?? '/admin/collections'}
+                manageEntryPath={manageNav.tableItems[0]?.path ?? '/admin/collections'}
                 manageRooms={manageNav.tableItems.filter(item => item.id !== 'settings')}
                 isPlatformOwner={auth.isAdmin}
                 siteProblemCount={siteProblemCount}
