@@ -11,11 +11,11 @@ source_ids:
 
 ## What sticky rice pu’er is {#definition}
 
-Sticky rice pu’er is ripe pu’er with the dried leaf of a southern Yunnan herb mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf. It is sold pressed into cakes and small tuo, and loose.
+Sticky rice pu’er is sold as ripe pu’er with the dried leaf of a southern Yunnan herb mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf. It is sold pressed into cakes and small tuo, and loose.
 
 ## The herb {#the-herb}
 
-Nuo mi xiang is a small plant of the acanthus family that grows in the tropical forest of Xishuangbanna, around Mengla, near the border with Laos. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people of the region have put its leaf in their tea for a long time, and the pu’er trade took the habit from them. A small share of herb leaf goes into the ripe tea, enough for the scent to sit on top of the tea’s own character.
+Nuo mi xiang is a small plant of the acanthus family that grows in the tropical forest of Xishuangbanna, around Mengla, near the border with Laos. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people of the region have long put its leaf in their tea. Only a small share of herb leaf goes into the ripe tea.
 
 ## What people often notice {#common-impressions}
 

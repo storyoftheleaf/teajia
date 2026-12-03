@@ -28,7 +28,7 @@
       },
       {
         "layer": "type",
-        "text": "The mountain's old tea was first called bird-beak tea and later [Shuixian](dancong:history). Dancong means [single bush](dancong:name), which is the leaf of one bush picked and made on its own. The bushes are chosen from the mountain's old Phoenix Shuixian plants. Today most named Dancong grows from cuttings or grafts of one chosen bush, so the name stands for that bush's line rather than for a single tree. The tea is an [oolong](oolong:definition), which means it is partly oxidised and sits between green tea and red tea."
+        "text": "The mountain's old tea was first called bird-beak tea and later [Shuixian](dancong:history). Dancong means [single bush](dancong:name), which is the leaf of one bush picked and made on its own. The bushes are chosen from the mountain's old Phoenix Shuixian plants. Today most named Dancong grows from cuttings or grafts of one chosen bush, so the name stands for that bush's line rather than for a single tree."
       }
     ],
     "notice": {
@@ -65,10 +65,6 @@
     },
     {
       "claimId": "dancong:name",
-      "rev": 1
-    },
-    {
-      "claimId": "oolong:definition",
       "rev": 1
     },
     {

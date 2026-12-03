@@ -46,14 +46,16 @@ describe('composeInputs for any kit', () => {
     expect(inputs.fixed.claimIds).toEqual(['liu-bao:notice-aged']);
   });
 
-  it('brings the family section a name word points to, and leaves it off teas without the word', () => {
+  it('explains Wild in the name from its own page, on any kind of tea, and leaves it off teas without the word', () => {
     const shai = { id: 'shai', product_name: 'Ancient Wild Shai Hong', type: 'Red', form: 'Loose', year: null, origin_region: 'Yunnan', origin_country: 'China' };
-    const type = ids(composeInputs(shai, claims, { thisYear: 2026, pages }).layers.type);
-    expect(type[0]).toBe('shai-hong:definition');
-    expect(type).toContain('red:wild');
-    expect(type).not.toContain('red:making');
+    const inputs = composeInputs(shai, claims, { thisYear: 2026, pages });
+    expect(ids(inputs.layers.type)[0]).toBe('shai-hong:definition');
+    expect(ids(inputs.layers.type)).not.toContain('red:making');
+    expect(ids(inputs.layers.grade)).toContain('wild:definition');
+    const anCha = { id: 'an', product_name: '2024 Wild An Cha (Huangye)', type: 'Dark', form: 'Bamboo basket', year: 2024, origin_region: 'Qimen County, Anhui', origin_country: 'China' };
+    expect(ids(composeInputs(anCha, claims, { thisYear: 2026, pages }).layers.grade)).toContain('wild:definition');
     const plain = { ...shai, id: 'plain', product_name: 'Shai Hong' };
-    expect(ids(composeInputs(plain, claims, { thisYear: 2026, pages }).layers.type)).not.toContain('red:wild');
+    expect(ids(composeInputs(plain, claims, { thisYear: 2026, pages }).layers.grade)).not.toContain('wild:definition');
   });
 
   it('gives an aged raw pu’er the general ageing section and the aged style line', () => {

@@ -27,11 +27,11 @@
       },
       {
         "layer": "age",
-        "text": "This tea was made in 1960, so it is now sixty-six years old. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten years, and it holds that the way a tea was stored matters as much as how long it was kept."
+        "text": "This tea was made in 1960. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten years, and it holds that the way a tea was stored matters as much as how long it was kept."
       },
       {
         "layer": "type",
-        "text": "Nineteen sixty was a lean time for Liu Bao. War and blockade had cut its [river trade](liu-bao:history) from the late 1930s. In the decades that followed, the planned economy changed who could buy and sell tea, and production kept falling. It was also only a couple of years after the Wuzhou tea factory worked out [cold-water piling](liu-bao:making-factory) around 1958. In that method the leaf is wetted and heaped at a modest warmth until it darkens, which gave the factory a steadier route than the old farmhouse steaming."
+        "text": "Nineteen sixty was a lean time for Liu Bao. War and blockade had cut its [river trade](liu-bao:history) from the late 1930s. In the decades that followed, the planned economy changed who could buy and sell tea, and production kept falling."
       }
     ],
     "notice": {
@@ -67,10 +67,6 @@
     },
     {
       "claimId": "liu-bao:history",
-      "rev": 1
-    },
-    {
-      "claimId": "liu-bao:making-factory",
       "rev": 1
     },
     {

@@ -3177,8 +3177,8 @@
   },
   {
     "id": "red:wild",
-    "public": true,
-    "withdrawn": false,
+    "public": false,
+    "withdrawn": true,
     "revisions": [
       {
         "rev": 1,

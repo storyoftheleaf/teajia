@@ -12912,50 +12912,6 @@
       "withdrawn": null
     },
     {
-      "claim_id": "gongjian:common-impressions",
-      "basis": "trade_knowledge",
-      "axis": "sensory_observation",
-      "listing_eligible": false,
-      "applies_when": {
-        "grade": "gongjian",
-        "origin_includes": [
-          "anhua"
-        ]
-      },
-      "attribution": null,
-      "terms": [],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
-      "withdrawn": null
-    },
-    {
-      "claim_id": "gongjian:other-names",
-      "basis": "trade_knowledge",
-      "axis": "terminology",
-      "listing_eligible": false,
-      "applies_when": {
-        "grade": "gongjian"
-      },
-      "attribution": null,
-      "terms": [
-        {
-          "original": "贡尖",
-          "pinyin": "gòngjiān",
-          "gloss": "tribute tip; the middle grade of the three Anhua tips"
-        },
-        {
-          "original": "湘尖",
-          "pinyin": "xiāngjiān",
-          "gloss": "Hunan tip; the family name of the three tips"
-        }
-      ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
-      "withdrawn": null
-    },
-    {
       "claim_id": "guangdong:where-it-is",
       "basis": "trade_knowledge",
       "axis": "place",
@@ -16953,7 +16909,7 @@
           "gloss": "wild-grown; a planted garden left untended"
         }
       ],
-      "status": "approved",
+      "status": "withdrawn",
       "current_rev": 1,
       "revisions": [
         {
@@ -16966,7 +16922,10 @@
           "evidence_ids": []
         }
       ],
-      "withdrawn": null
+      "withdrawn": {
+        "at": "2026-12-03",
+        "reason": "Moved to its own Wild page (wild:definition): a growing word used on every kind of tea, not only red (Adrian's every-name-word rule, 2026-12-03)"
+      }
     },
     {
       "claim_id": "yancha:zhuangyuan-hong",
@@ -17068,6 +17027,32 @@
       },
       "attribution": null,
       "terms": [],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "wild:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "wild"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "野生",
+          "pinyin": "yěshēng",
+          "gloss": "wild"
+        },
+        {
+          "original": "荒野",
+          "pinyin": "huāngyě",
+          "gloss": "wild-grown; a planted garden left untended"
+        }
+      ],
       "status": "draft",
       "current_rev": null,
       "revisions": [],

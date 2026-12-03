@@ -80,7 +80,7 @@ describe('wisdomNeeds', () => {
 
   it('keeps every claim that matches a process in the name on a page the one word list knows', () => {
     const processPages = new Set(TEA_PROCESSES.map(process => process.pageId));
-    const claimPages = new Set(drafts.claims.filter(claim => claim.appliesWhen.process_in_name).map(claim => claim.pageId));
+    const claimPages = new Set(drafts.claims.filter(claim => claim.appliesWhen.process_in_name && claim.reviewState !== 'withdrawn').map(claim => claim.pageId));
     expect([...claimPages].filter(id => !processPages.has(id))).toEqual([]);
   });
 });

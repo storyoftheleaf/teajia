@@ -1,6 +1,6 @@
 {
   "status": "draft",
-  "composedAt": "2026-12-03T04:45:25.865Z",
+  "composedAt": "2026-12-03T04:59:02.888Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -19,16 +19,16 @@
     "productId": "c2eb57e0-b65a-43e8-be29-e7bfac3859bd",
     "paragraphs": [
       {
+        "layer": "grade",
+        "text": "This is [An tea](liu-an:definition), one of the names sellers use for Liu An basket tea, and the seller calls it [wild](wild:definition). That word is used loosely on tea. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it ever reaches the market. More often the word means a garden that was planted and then left alone for years, which the trade calls huang ye, wild grown tea. The label on its own does not tell you which of the two you are holding."
+      },
+      {
         "layer": "place",
-        "text": "An tea, also sold as [Liu An basket tea](liu-an:definition), is made in [Qimen County](anhui:places-inside) in the south of Anhui, around Luxi and Rongkou. It comes from the local Qimen bush with its small leaf, the same plant that gives [Keemun](anhui:keemun) red tea. Mist and cloud lie on these hills for much of the year, over acidic, well drained mountain soil, and the trade links that cover to leaf that grows slowly. The name is easy to mix up: this tea has nothing to do with [Lu'an Guapian](anhui:lu-an-names), the green tea from the city of Lu'an in the west. It takes its name from the old Liu An way of making and trading, not from that city."
+        "text": "The leaf grew in Qimen County, in the south of Anhui, on the same small leaf Qimen bush that gives [Keemun](anhui:keemun) red tea. Despite its name, this basket tea is made here and not in the city of Lu'an. The name is said to come from the old Liu An way of making and trading the tea, and it has nothing to do with [Lu'an Guapian](anhui:lu-an-names), a green tea from the west of the province. Mist and cloud lie on these hills for much of the year over acidic, well drained mountain soil, and [the trade ties that cover](anhui:land-and-climate) to leaf that grows slowly."
       },
       {
         "layer": "type",
-        "text": "An tea is a [dark tea](dark:definition), which means the leaf keeps changing after it is made, as warmth, moisture and microbes slowly darken it. Spring leaf is first made much like a green tea, rests through the summer, and is fired over charcoal in the autumn. Then comes the step most accounts single out: the fired tea is spread outdoors on bamboo mats for one night to [take the dew](liu-an:making), and it is gathered again before sunrise. After that it is steamed soft, packed into small bamboo baskets lined with bamboo leaf, and fired one last time over charcoal."
-      },
-      {
-        "layer": "age",
-        "text": "This basket dates from 2024, so it is two years old. Basket tea is usually rested for some years before it is sold, commonly three, and it is said to keep [changing in its basket](liu-an:ageing) for many years after that. If you keep it, keep it dry and clean, away from smells and direct sun, in wrapping that breathes rather than anything airtight."
+        "text": "As a [dark tea](dark:definition), it is made to keep changing after the leaf is finished, darkening slowly in warmth and moisture. The spring leaf is first made much like a green tea and rests through the summer. In autumn it is fired over charcoal, then spread outdoors on bamboo mats for one night to [take the dew](liu-an:making) and gathered before sunrise. After that it is steamed soft, packed into [baskets lined with bamboo leaf](liu-an:basket) and fired over charcoal one last time. This basket was made in 2024, so it is two years into its keeping, and Liu An is [said to improve](liu-an:ageing) the longer it stays in its basket, as long as it is kept dry and in wrapping that breathes."
       }
     ],
     "notice": {
@@ -47,8 +47,8 @@
       "rev": 1
     },
     {
-      "claimId": "anhui:places-inside",
-      "rev": 1
+      "claimId": "wild:definition",
+      "rev": null
     },
     {
       "claimId": "anhui:keemun",
@@ -59,11 +59,19 @@
       "rev": 1
     },
     {
+      "claimId": "anhui:land-and-climate",
+      "rev": 1
+    },
+    {
       "claimId": "dark:definition",
       "rev": 1
     },
     {
       "claimId": "liu-an:making",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:basket",
       "rev": 1
     },
     {

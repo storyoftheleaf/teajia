@@ -164,6 +164,23 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "wild",
+    "slug": "wild",
+    "kind": "leaf_grade",
+    "label": "Wild",
+    "visibility": "draft",
+    "nativeName": "野生",
+    "classOf": "any",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What wild means on a tea",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "wuliang-mountain",
     "slug": "wuliang-mountain",
     "kind": "tea_area",
