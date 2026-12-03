@@ -16,12 +16,14 @@ Capture a new observation here with the affected tea, person or step and the evi
 - [ ] Reconcile the Family photograph-storage reading and the requested legal review of “How we use photographs” before expanding that collection. _(band: you-required)_ _(effort: moderate)_ [Original acceptance request](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/TODO.md#L12)
 
 - [ ] Name the list of everything sent (Orders › Sent, `/admin/sent`, a working name) and say whether it should become its own tab in Activity. _(band: you-required)_ _(effort: quick)_
+- [ ] Print one sheet of tea tags on the shop printer and scan five tags with an iPhone and an Android phone; then say whether a merged vendor's V number may be handed out again (retire it, keep a record of retired codes so old tags follow their tea, or reprint after a merge). _(band: you-required)_ _(effort: quick)_ [Tea tags system, section 6](/mnt/project-files/ux-upgrade/tea-tags/system.md)
 - [ ] Confirm the three placeholder lines for the email box: on joining "Teajia and the hosts I choose may email me about teas and tables.", in settings "Teajia may email me about new teas and tables." and "Hosts who may email me" (the order line is Adrian's). _(band: you-required)_ _(effort: quick)_ [The words](src/lib/emailConsent.ts)
 
 ## Requests with a trigger
 
 - [ ] When any email other than an order email is built (Teajia letters or a host writing to guests), it sends only to people `mayEmailAboutTea` allows, for Teajia or for that host. _(band: agent-runnable)_ _(effort: quick)_ [Email answers](worker/src/emailConsent.ts)
 
+- [ ] When tea tags are picked on one device and printed on another, move Tags to print to the account (a new `curate_tag_list` table: account, tea, count; no rows rewritten) in place of the device copy in `src/components/curate/teaTagList.ts`. _(band: agent-runnable)_ _(effort: moderate)_
 - [ ] When automatic US postage is proposed, obtain the outbound rate, currency, packed-weight allowance, minimum and covered destinations. _(band: you-required)_ _(effort: quick)_
 - [ ] When a real set or teaware range is ready to offer, confirm each member’s identity, availability, material, capacity and orderability before reopening its Shop tab. _(band: you-required)_ _(effort: moderate)_
 - [ ] When Adrian selects a portfolio case or Tea Spaces service for publication, confirm its actual stages, offering, permissions and photographs. _(band: you-required)_ _(effort: moderate)_ [Advise portfolio and photo brief](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/TODO.md#L37-L44)

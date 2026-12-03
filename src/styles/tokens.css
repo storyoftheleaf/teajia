@@ -1024,3 +1024,39 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
   .bottom-nav-menu { padding-left: calc(var(--space-3) + var(--space-1) / 2); }
   .bottom-nav-account { padding-right: calc(var(--space-3) + var(--space-1) / 2); }
 }
+
+/* ═══ Tea tags (print measures) ═══
+   Curate's printed tea tag, Clean 2, Side (Adrian, 2026-12-03): 38 x 17 mm,
+   80 to an A4 sheet. Every length is a real millimetre and every type size a
+   real point, so the screen preview is what the printer lays down. The tag
+   prints black on white whatever the site's theme. Read by
+   src/samples/teaTags.css and by FitText in SampleLabelSheet.tsx. */
+:root {
+  --tag-wide: 38mm;
+  --tag-tall: 17mm;
+  --tag-qr: 12.5mm;            /* 25 squares of 0.5 mm */
+  --tag-edge: 2.25mm;          /* the QR's quiet zone, the tag's one margin */
+  --tag-code-gap: 0.9mm;       /* between the name and the code */
+  --tag-ink: black;
+  --tag-paper: white;
+  --tag-lead-name: 1.14;
+  --tag-lead-code: 1;
+  /* Type sizes in points. The whole name always prints: it shrinks a quarter
+     point at a time until it fits, never cut. The code is the tag's handle
+     ("this is how I refer to it", Adrian, 2026-12-03): large and heavy so it
+     reads at arm's length, smaller only when a long code needs the width. */
+  --tag-name-largest: 7.5;
+  --tag-name-smallest: 3.5;
+  --tag-code-largest: 10;
+  --tag-code-smallest: 7;
+  --tag-weight-name: 600;
+  --tag-weight-code: 800;
+  /* The A4 sheet: 5 across, 16 down, cut marks in the margin only. */
+  --tag-page-wide: 210mm;
+  --tag-page-tall: 297mm;
+  --tag-page-left: 10mm;
+  --tag-page-top: 12.5mm;
+  --tag-cut-long: 3mm;
+  --tag-cut-thin: 0.1mm;
+  --tag-cut-off: 2mm;          /* from the tag edge to the mark */
+}

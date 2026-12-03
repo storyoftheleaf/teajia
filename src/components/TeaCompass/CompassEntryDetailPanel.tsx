@@ -20,7 +20,8 @@ import { PhotoCapture } from './PhotoCapture';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { useNavigate } from 'react-router-dom';
 import { CollectionPill } from '../../admin/components/collections/CollectionPill';
-import { Share2, Star, Trash2, X } from 'lucide-react';
+import { Share2, Star, Tag, Trash2, X } from 'lucide-react';
+import { TAG_LIST_HREF, useTeaTagList } from '../curate/teaTagList';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { useNotesStore } from '../../lib/notesStore';
@@ -79,6 +80,11 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const accountScopeRevision = useTeaCompassStore(s => s.accountScopeRevision);
   const userId = useAppStore(s => s.activeUserId);
   const canTrackOrder = useAppStore(s => selectIsOwnerTier(s) || selectHasBundle(s, 'stock'));
+  const tagAccount = useAppStore(s => s.activeAccountId) || 'guest';
+  const tagCount = useTeaTagList(s => s.lists[tagAccount]?.find(row => row.id === entryId)?.count ?? 0);
+  // Tea tags (Adrian, 2026-12-03): add this tea to the tags to print; once on the list, open it.
+  const onTags = () => tagCount ? navigate(TAG_LIST_HREF) : useTeaTagList.getState().add(tagAccount, [entryId]);
+  const tagWords = tagCount ? `On tags to print · ${tagCount}` : 'Add to tags';
   // Collections sit behind Publish, like their own room (/admin/collections).
   const canCollect = useAppStore(s => selectIsOwnerTier(s) || selectHasBundle(s, 'publish'));
   const updateEntry = (id: string, patch: Parameters<ReturnType<typeof useTeaCompassStore.getState>['updateEntry']>[1]) => {
@@ -258,6 +264,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             </>}
           />
         </div>
+        {!previewEntry && <Button variant="icon" type="button" className={`tap-target shrink-0${tagCount ? ' text-tea-gold' : ''}`} aria-label={tagWords} title={tagWords} onClick={onTags}><Tag size={16} aria-hidden="true" /></Button>}
         {onShare && <Button variant="icon" type="button" className="tap-target shrink-0" aria-label="Share" onClick={() => onShare(entryId)}><Share2 size={16} /></Button>}
       </div>
       {!previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions} /> : null}
@@ -516,6 +523,10 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
           />
         )}
 
+        <Button variant="plain" type="button" onClick={onTags}
+          className="tap-target min-h-tap rounded-md px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text">
+          <Tag size={14} className="inline mr-1.5" aria-hidden="true" />{tagWords}
+        </Button>
         {onShare && <button type="button" onClick={() => onShare(entryId)} className="tap-target min-h-tap rounded-md px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text" aria-label="Share"><Share2 size={14} className="inline mr-1.5" />Share</button>}
         {confirmDelete ? (
           <button

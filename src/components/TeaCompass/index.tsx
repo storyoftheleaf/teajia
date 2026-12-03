@@ -5,6 +5,7 @@ import { ArrivalReview } from '../curate/ArrivalReview';
 import { ArTranscriptHandoff } from './ArTranscriptHandoff';
 import { ArCreatePairing } from './ArTeaSources';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useStepParam } from '../../hooks/useStepParam';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Check, FlaskConical, Loader2, Mic, Plus, Search, Square, X } from 'lucide-react';
@@ -137,6 +138,8 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   // Mode: sourcing (editing an entry), library (browse past captures), or buying (ledger).
   // Tasting (the Tasting Journal) is its own surface at /account/journal, not a Compass mode.
   const [mode, setMode] = useState<CompassMode>(initialMode || 'sourcing');
+  // Tags to print, a step of the Library (`?tab=library&tags=1`).
+  const [tagsStep] = useStepParam('tags');
   const [libraryAddOpen, setLibraryAddOpen] = useState(!!initialBringIn);
   // Bring in's "Sample, or bought?" answer, opened on the new capture once it is drawn.
   const pendingCaptureAction = useRef<BringInKind | null>(null);
@@ -1534,6 +1537,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
           ) : null;
         })()}
       </AnimatePresence>
+      {mode === 'library' && tagsStep === '1' && <React.Suspense fallback={null}><LazyTeaTagList /></React.Suspense>}
       {importOpen && (
         <ImportPanel
           key={importPanelVersion}
@@ -1548,5 +1552,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
     </div>
   );
 };
+
+const LazyTeaTagList = React.lazy(() => import('../curate/TeaTagList'));
 
 export default TeaCompass;

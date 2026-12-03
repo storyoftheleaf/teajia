@@ -34,6 +34,7 @@ import { useLedgerStore } from '../../lib/ledgerStore';
 import type { LedgerTransaction, LedgerLineItem } from '../../lib/ledgerStore';
 import type { Currency } from '../../admin/types';
 import { selectHasBundle, useAppStore } from '../../lib/store';
+import { orderTagIds, TAG_LIST_HREF, useTeaTagList } from '../curate/teaTagList';
 import { api } from '../../lib/api';
 import { compressImage } from '../../lib/imageCompressor';
 import { useRates } from '../../admin/hooks/useAdminData';
@@ -502,7 +503,7 @@ const TransactionCard: React.FC<{
   const removeTransaction = useLedgerStore((s) => s.removeTransaction);
   const [justConfirmed, setJustConfirmed] = useState(false);
   const [pdfLoading, setPdfLoading] = useState(false);
-  const [showTagSheet, setShowTagSheet] = useState(false);
+  const navigate = useNavigate();
   const [showPurchaseActions, setShowPurchaseActions] = useState(false);
 
   const handleSharePdf = useCallback(async () => {
@@ -782,8 +783,10 @@ const TransactionCard: React.FC<{
         {showPurchaseActions && <>
           <TransactionPhotos txId={tx.id} photos={tx.photos || []} inOrderActions />
           {tx.items.some(item => item.compassEntryId) && <SheetOption label="Print tea tags" leading={<Tag size={17} aria-hidden="true" />} onSelect={() => {
+            // The order's teas join the one list of tags to print, and it opens.
             setShowPurchaseActions(false);
-            setShowTagSheet(true);
+            useTeaTagList.getState().add(useAppStore.getState().activeAccountId || 'guest', orderTagIds(tx));
+            navigate(TAG_LIST_HREF);
           }} />}
           {tx.items.length > 0 && <SheetOption label="Share as PDF" leading={<Share2 size={17} aria-hidden="true" />} onSelect={() => {
             setShowPurchaseActions(false);
@@ -795,18 +798,9 @@ const TransactionCard: React.FC<{
           }} />
         </>}
       </BottomSheet>
-
-      {/* Tag sheet overlay */}
-      {showTagSheet && (
-        <React.Suspense fallback={null}>
-          <LazyTeaTagSheet transaction={tx} onClose={() => setShowTagSheet(false)} />
-        </React.Suspense>
-      )}
     </div>
   );
 };
-
-const LazyTeaTagSheet = React.lazy(() => import('./TeaTagSheet'));
 
 // ─── Filter Tabs ────────────────────────────────────────────────────────────
 

@@ -70,7 +70,6 @@ const TEA_COMPASS_FILES = [
     'src/components/TeaCompass/TeaRecordAssistant.tsx',
     'src/components/TeaCompass/TeaRecordFields.tsx',
     'src/components/TeaCompass/TeaReviewDialog.tsx',
-    'src/components/TeaCompass/TeaTagSheet.tsx',
     'src/components/TeaCompass/TeawarePhotos.tsx',
     'src/components/TeaCompass/TypeGrid.tsx',
     'src/components/TeaCompass/VendorHistory.tsx',
