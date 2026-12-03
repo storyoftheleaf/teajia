@@ -2471,6 +2471,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "熟普洱",
       "parentId": "puer",
       "sourceIds": [
+        "pu-erh-pile-microbiome-2025",
         "white2tea-ripe-puer"
       ],
       "sections": [
@@ -2523,6 +2524,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Ten years and more",
           "text": "After ten years or more, a well-kept ripe pu’er grows smooth and deep, with woody, date-like or medicinal notes the trade calls aged aroma. The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as age: dry, clean storage keeps it bright, and damp storage leaves it musty.",
           "sourceIds": []
+        },
+        {
+          "key": "rice-scent",
+          "label": "A sticky rice scent",
+          "text": "A ripe pu’er can smell of cooked sticky rice with nothing added to it. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the rice smell can come from the pile itself.",
+          "sourceIds": [
+            "pu-erh-pile-microbiome-2025"
+          ]
         },
         {
           "key": "brewing",
@@ -3748,6 +3757,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/748abf88616c408a9790ed760bfca3dd"
+    },
+    {
+      "sourceId": "pu-erh-pile-microbiome-2025",
+      "publisher": "Microorganisms (MDPI)",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Integrated Microbiome–Metabolome Analysis and Functional Strain Validation Reveal Key Biochemical Transformations During Pu-erh Tea Pile Fermentation",
+      "author": "",
+      "publishedDate": "2025",
+      "url": "https://www.mdpi.com/2076-2607/13/8/1857"
     },
     {
       "sourceId": "puer-magazine-export-cartons",

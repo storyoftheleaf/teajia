@@ -1151,6 +1151,29 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "pu-erh-pile-microbiome-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Microorganisms (MDPI)",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Integrated Microbiome–Metabolome Analysis and Functional Strain Validation Reveal Key Biochemical Transformations During Pu-erh Tea Pile Fermentation",
+        "url": "https://www.mdpi.com/2076-2607/13/8/1857",
+        "published_date": "2025"
+      },
+      "original_title": "Integrated Microbiome–Metabolome Analysis and Functional Strain Validation Reveal Key Biochemical Transformations During Pu-erh Tea Pile Fermentation",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
+          "locator": { "heading": "Abstract", "section": "Abstract", "page": null, "start": null, "end": null },
+          "excerpt_sha256": "3da57a2c2653c90abe0400a3fd2ab8ac648138dce2dc940388d95ed11d39a680",
+          "uses": [
+            { "page_id": "shou", "section_key": "rice-scent" }
+          ]
+        }
+      ]
     }
   ],
   "translations": [

@@ -17115,6 +17115,39 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "shou:rice-scent",
+      "basis": "sourced",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Shou"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "糯米香",
+          "pinyin": "nuòmǐ xiāng",
+          "gloss": "sticky rice scent"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Shou (ripe pu’er)",
+          "text": "A ripe pu’er can smell of cooked sticky rice with nothing added to it. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the rice smell can come from the pile itself.",
+          "approved_at": "2026-12-03",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every specific is in the research note: 2-AP as the scent of fragrant rice and pandan (agreed 4 of 4), its popcorn-like description from the 2-AP reviews, and the 2025 30-day pile study seeing it build up late as a main source of popcorn and roasted notes. The closing line only says the rice smell 'can' come from the pile, which is as far as the research goes, and 'with nothing added' keeps it apart from herb-scented sticky rice pu'er.",
+          "evidence_ids": [
+            "EVIDENCE-E9ADAA567C30C6A67C96FD7C"
+          ]
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }

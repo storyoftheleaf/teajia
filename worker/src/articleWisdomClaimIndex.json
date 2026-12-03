@@ -3599,6 +3599,17 @@
     ]
   },
   {
+    "id": "shou:rice-scent",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A ripe pu’er can smell of cooked sticky rice with nothing added to it. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the rice smell can come from the pile itself."
+      }
+    ]
+  },
+  {
     "id": "shou:wet-piling",
     "public": true,
     "withdrawn": false,

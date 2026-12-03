@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "This cake of [ripe pu’er](shou:definition) was pressed in 2019 from leaf grown on Wuliang Mountain in Jingdong County. [Gushu](gushu:definition) means old tree. On a ripe pu’er it says the leaf that went into the [fermenting pile](shou:wet-piling) came from old tea trees rather than low plantation bushes. Old trees give very little leaf, and that scarcity is a large part of [why the trade values it](gushu:why-valued). It is 100% pu’er, with nothing added, and it carries a scent of cooked sticky rice of its own."
+        "text": "This cake of [ripe pu’er](shou:definition) was pressed in 2019 from leaf grown on Wuliang Mountain in Jingdong County. [Gushu](gushu:definition) means old tree. On a ripe pu’er it says the leaf that went into the [fermenting pile](shou:wet-piling) came from old tea trees rather than low plantation bushes. Old trees give very little leaf, and that scarcity is a large part of [why the trade values it](gushu:why-valued). It is 100% pu’er, with nothing added, and it carries a scent of cooked sticky rice of its own, one that [can come from the fermenting pile itself](shou:rice-scent)."
       },
       {
         "layer": "place",
@@ -59,6 +59,10 @@
       "rev": 1
     },
     {
+      "claimId": "shou:rice-scent",
+      "rev": 1
+    },
+    {
       "claimId": "wuliang-mountain:name",
       "rev": 1
     },
@@ -81,5 +85,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T11:39:25.656Z"
+  "approvedAt": "2026-12-03T11:47:21.090Z"
 }
