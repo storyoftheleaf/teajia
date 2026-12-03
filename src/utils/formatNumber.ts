@@ -47,7 +47,7 @@
  * reaches for a name that reads like the default way to print a total is not
  * making the decision the rename exists to force, and a deprecation comment is
  * not a guard any more than the original comment was. Round ten moved the six
- * (four in admin/DashboardView, one each in the two admin-overlay files) and
+ * (four in admin/components/today/ShopToday, one each in the two admin-overlay files) and
  * deleted the alias.
  *
  * If you are writing a price a customer will read, use `useShopPrice` from

@@ -4,17 +4,38 @@
 // the row; LedgerView decides who sees which block.
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES } from '../../../designTokens';
 import { mediaUrl } from '../../../lib/mediaUrl';
 
 export const LEDGER_LABEL = `${TYPOGRAPHY_CLASSES.label} text-tea-gold`;
 
-/** A block: its gold label, an optional italic line beside it, then its rows. */
-export function LedgerBlock({ id, label, line, children }: { id: string; label: string; line?: string | null; children: React.ReactNode }) {
+const LABEL_DOOR = 'tap-target inline-flex min-h-tap items-center gap-1.5 hover:text-tea-gold-lt focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold';
+
+/**
+ * A block: its gold label, an optional italic line beside it, then its rows.
+ * When the block's contents have a full page, the label is the door to it:
+ * `to` for an address, `onOpen` for a door that has to do something first.
+ */
+export function LedgerBlock({ id, label, line, to, onOpen, children }: {
+  id: string;
+  label: string;
+  line?: string | null;
+  to?: string;
+  onOpen?: () => void;
+  children: React.ReactNode;
+}) {
+  const arrow = <ArrowRight size={12} aria-hidden="true" className="text-tea-text-sec" />;
   return (
     <section className="mt-6" data-block={id} aria-label={label}>
       <div className="flex flex-wrap items-baseline gap-x-3 border-b border-tea-border pb-2">
-        <h3 className={`${LEDGER_LABEL} m-0`}>{label}</h3>
+        <h3 className={`${LEDGER_LABEL} m-0`}>
+          {to
+            ? <Link to={to} className={LABEL_DOOR} data-testid={`ledger-door-${id}`}>{label}{arrow}</Link>
+            : onOpen
+              ? <button type="button" onClick={onOpen} className={`${LABEL_DOOR} uppercase`} data-testid={`ledger-door-${id}`}>{label}{arrow}</button>
+              : label}
+        </h3>
         {line && <p className="m-0 font-body text-ui-13 italic text-tea-text-sec">{line}</p>}
       </div>
       {children}

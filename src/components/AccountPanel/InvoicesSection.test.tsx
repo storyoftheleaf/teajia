@@ -50,3 +50,14 @@ describe('Invoices in Your Table', () => {
     expect(overlay).not.toContain('<div>open</div>');
   });
 });
+
+describe('Invoices on the Ledger', () => {
+  it('shows only what is still open, and leaves the rest to Sales Sent', () => {
+    const html = render({ openOnly: true });
+    expect(html).toContain('Ana');
+    expect(html).toContain('Tiya');
+    expect(html).not.toContain('Marco · received');
+    expect(html).not.toContain('Paid invoices');
+    expect(html).not.toContain('All invoices');
+  });
+});

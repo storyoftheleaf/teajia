@@ -35,7 +35,7 @@ const render = (tier: { hasManageRoom?: boolean; isPlatformOwner?: boolean } = {
     {React.createElement(LaunchpadView, {
       ...baseProps,
       hasManageRoom: tier.hasManageRoom ?? false,
-      manageEntryPath: '/admin/dashboard',
+      manageEntryPath: '/account',
       isPlatformOwner: tier.isPlatformOwner ?? false,
     } as never)}
   </MemoryRouter></QueryClientProvider>,
@@ -134,7 +134,7 @@ const renderWaiting = (
     {React.createElement(LaunchpadView, {
       ...baseProps,
       hasManageRoom: tier.isOwner ?? false,
-      manageEntryPath: '/admin/dashboard',
+      manageEntryPath: '/account',
       isPlatformOwner: false,
       attentionItems,
     } as never)}
@@ -150,9 +150,9 @@ describe('Launchpad: what needs you', () => {
     expect(html).not.toContain('nobody has answered');
   });
 
-  it('counts the shop once: one line to Today, not a second copy of its list', () => {
+  it('counts the shop once: one line to Your Table, not a second copy of its list', () => {
     const html = renderWaiting(waitingFixture, { isOwner: true, canSell: true });
-    expect(html).toContain('open them in today.');
+    expect(html).toContain('open them on your table.');
     expect(html).not.toContain('Yusuf asked about the Dancong');
     expect(html).not.toContain('nobody has answered');
   });
@@ -196,7 +196,7 @@ const renderSetup = (readiness: unknown) => renderToStaticMarkup(
     {React.createElement(LaunchpadView, {
       ...baseProps,
       hasManageRoom: true,
-      manageEntryPath: '/admin/dashboard',
+      manageEntryPath: '/account',
       isPlatformOwner: false,
       readiness,
     } as never)}

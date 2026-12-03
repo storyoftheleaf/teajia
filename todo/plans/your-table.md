@@ -12,18 +12,19 @@ One page grows with what the person does (`src/components/AccountPanel/ledger/Le
 
 | Group (placeholder name) | Who | Blocks |
 |---|---|---|
-| The site | platform owner | site problems to fix, doors to Today, Tea atlas, Library, Fixes |
-| Your shop | a seller | Invoices (`InvoicesSection`), Waiting on you (Today's `TodayList`, reported payments left to Invoices), Manage rooms |
-| Hosting | someone hosting or setting up | Setting up, Your tables (seats taken, people asking, Answer), Pay requests, Tea credit |
-| Your table | everyone | Your next seat, Your orders, Your sits (`GET /api/me/seats`), Your Tea Chest (newest teas, each with Taste, and Add a tea you own), Teas you kept, Your journal, Host a table for someone who may host and has nothing waiting, Find your tea until the quiz is taken; foot: Tea Chest, Favourites, Orders, Journey, Your page, All your tables, Settings, Sign out |
+| The site | platform owner | site problems to fix (To fix, opening `/account/fixes`), doors to Tea atlas and Library, and Fixes only while no problem waits |
+| Your shop | a seller | Invoices (`InvoicesSection`, only the ones still open; the heading opens Sales Sent), Waiting on you (Today's `TodayList`, reported payments left to Invoices; for the owner tier also the teas to count and running low, and "Nothing is waiting on you"), The shop for the owner tier (Today's folds: the business at a glance, people to reconnect with, worth revisiting, where the stock value sits; `/admin/dashboard` redirects here), Manage rooms |
+| Hosting | someone hosting or setting up | Setting up, Your tables (seats taken, people asking, Answer; a row opens the session in the Sessions room for someone with the gather bundle standing in their own Tea Chest account, where the table lives, else `/account/host/:id`; "Host a table" only while there are no tables), Pay requests, Tea credit |
+| Your table | everyone | Your next seat, Your orders (heading opens `/account/orders`), Your sits (`GET /api/me/seats`), Your Tea Chest (heading opens `/account/cellar`, or Stock on its Tea chest side for someone with the stock bundle or owner tier; newest teas, each with Taste, and Add a tea you own), Teas you kept (heading opens Favourites), Your journal (the newest entry only, heading opens `/account/journal`), Find your tea until the quiz is taken; foot: All your tables, Settings, Sign out |
 
-Under the name, one "Add" line puts things on the table in one tap (Adrian, 2026-12-02: "make sure it's really easy for people to put what they need on there"): a tea you own (the Tea Chest form, `/account/cellar?add=1`), a tasting (the newest Tea Chest tea in the journal), a table for someone who may host, and a photo until there is one.
+Under the name, one "Add" line puts things on the table in one tap (Adrian, 2026-12-02: "make sure it's really easy for people to put what they need on there"): a tea you own (the Tea Chest form, `/account/cellar?add=1`), a tasting (the newest Tea Chest tea in the journal), a table for someone who may host, and a photo until there is one. It is the one door for each: the journal has no begin row and there is no separate Host a table block.
 
 "remember" is Favourites and "sessions" is Journey and Your sits; neither is a door of its own any more.
 
 Still open:
 - The group and block names are placeholders; Adrian names them.
-- Not built, no read behind them yet: After a table (thank-you to send, guest book words, photos offered) as one list, low stock on Your Table, hosts waiting for approval and reports, Tea table holds for Adrian, and blocks for staff in another shop, a tea space owner and a writer.
+- Your sits has no heading door: each row opens its own session, and the page of where you have been (Journey) is being folded elsewhere.
+- Not built, no read behind them yet: After a table (thank-you to send, guest book words, photos offered) as one list, low stock on Your Table for a seller below the owner tier, hosts waiting for approval and reports, Tea table holds for Adrian, and blocks for staff in another shop, a tea space owner and a writer.
 - Real use: a guest with a kept seat, a seller and Adrian each open `/account` on a phone and find what they came for.
 
 > **Revised 2026-11-25, second pass.** Your Table also gains two doors from [guests-and-tea-masters.md](guests-and-tea-masters.md): "Host a table" and "add your table" (private, area only), and favourites in three kinds (articles, shop teas, Tea Chest teas).
