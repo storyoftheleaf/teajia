@@ -279,14 +279,15 @@ test.describe('Account Panel — mobile audit', () => {
     await expect(page.locator('.fixed.top-0.right-0')).toHaveCount(0);
   });
 
-  test('the manage door is absent without a Manage room, and the person\'s orders are not', async ({ page }) => {
+  test('the manage door is absent without a Manage room, and Settings is not', async ({ page }) => {
     await injectNoSellAuth(page);
     await goto(page, '/');
     await openPanel(page);
 
     await expect(page.locator('[data-block="manage"]')).toHaveCount(0);
-    await page.locator('[data-block="foot"]').getByRole('link', { name: 'Orders', exact: true }).click();
-    await expect(page).toHaveURL(/\/account\/orders/);
+    // The foot keeps only what no block above opens (2026-12-02): orders open from their own heading.
+    await page.locator('[data-block="foot"]').getByRole('link', { name: 'Settings', exact: true }).click();
+    await expect(page).toHaveURL(/\/account\/settings/);
   });
 
   test('the manage door follows the JWT-confirmed active account across a switch', async ({ page }) => {
@@ -410,8 +411,8 @@ const PUBLIC_ROUTES = [
   ['/account/orders',     'Order History'],
   ['/account/samples',    'Samples'],
   ['/account/collections','Shared Collections'],
-  ['/account/journey',    'Account Journey'],
-  ['/account/settings',   'Profile'],
+  ['/account/sits',       'Your sits'],
+  ['/account/settings',   'Settings'],
   ['/shop',               'Shop'],
   ['/read',               'Read'],
   ['/community',          'Community'],
@@ -496,18 +497,20 @@ test.describe('Tea Master profile routes — mobile', () => {
     }));
 
     await goto(page, '/account/profile');
-    await expect(page.getByRole('heading', { name: 'Your public profile' })).toBeVisible();
+    // Your page lives in Settings now, in the You step.
+    await expect(page).toHaveURL(/\/account\/settings#your-page$/);
+    await expect(page.getByRole('heading', { name: 'How others see you' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Published', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Save for review' })).toBeVisible();
     await expect(page.getByText('Changes remain private until approved.')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Public favorites' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Payment methods' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Name, sign-in and appearance' })).toHaveAttribute('href', '/account/settings');
+    await expect(page.getByRole('heading', { name: 'Your details', exact: true })).toBeVisible();
     await shot(page, 'profile_management');
     await assertPageHealthy(page, 'Tea Master profile management', []);
   });
 
-  test('the profile page links to the public profile only for someone who has one', async ({ page }) => {
+  test('Settings shows Your page only to someone who has one or may start one', async ({ page }) => {
     await injectAuth(page);
     let hasProfile = true;
     await page.route('**/api/me/public-profile', route => route.fulfill({
@@ -516,14 +519,14 @@ test.describe('Tea Master profile routes — mobile', () => {
       body: JSON.stringify(hasProfile ? { profile: { id: 'mei-lin', slug: 'mei-lin', display_name: 'Mei Lin', associations: [], links: [], languages: [] } } : { profile: null, can_create: false }),
     }));
     await goto(page, '/account/settings');
-    await expect(page.getByRole('heading', { name: 'Profile', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Public profile and payment' })).toHaveAttribute('href', '/account/profile');
+    await expect(page.getByRole('heading', { name: 'Your details', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'How others see you' })).toBeVisible();
 
-    // A customer with no Tea Master identity is not sent to a page that refuses them.
+    // A customer with no Tea Master identity is not shown a page they cannot make.
     hasProfile = false;
     await page.reload();
-    await expect(page.getByRole('heading', { name: 'Profile', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Public profile and payment' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Your details', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'How others see you' })).toHaveCount(0);
   });
 
   test('profile management reports favorites and payment failures instead of false empty states', async ({ page }) => {

@@ -69,6 +69,11 @@ export interface InvoicesSectionViewProps {
   /** After Mark paid on a row: the reads that hold the row refresh. */
   onPaid?: (invoice: WaitingInvoice) => void;
   renderOpen?: (invoice: WaitingInvoice) => React.ReactNode;
+  /**
+   * Your Table's Ledger: only the invoices still open (unpaid or waiting on a
+   * yes), under the Ledger's own heading, which opens Sales Sent for the rest.
+   */
+  openOnly?: boolean;
 }
 
 /**
@@ -79,15 +84,15 @@ export interface InvoicesSectionViewProps {
  */
 export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
   table, opens, claims, openId = '', askingId = null, busyId = null, error = null,
-  inPlace = true, now, onToggle, onAsk, onConfirm, onGo, onPaid, renderOpen,
+  inPlace = true, now, onToggle, onAsk, onConfirm, onGo, onPaid, renderOpen, openOnly = false,
 }) => {
   const { waiting, received } = table;
   const head = owedWords(waiting);
   const shown = waiting.slice(0, SHOWN);
   return (
-    <section className="mb-10" aria-label="Invoices" data-testid="table-invoices">
-      <div className={`${EYEBROW} mb-2`}>Invoices</div>
-      <p className="mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+    <section className={openOnly ? '' : 'mb-10'} aria-label="Invoices" data-testid="table-invoices">
+      {!openOnly && <div className={`${EYEBROW} mb-2`}>Invoices</div>}
+      <p className={`${openOnly ? 'mt-3 ' : ''}mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5`}>
         {head.amount && <span className="num font-display text-ui-28 leading-none text-tea-text" data-testid="table-invoices-owed">{head.amount}</span>}
         <span className="font-body text-ui-13 italic text-tea-text-sec">{head.line}</span>
       </p>
@@ -156,7 +161,7 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
         </ul>
       )}
 
-      {received.length > 0 && (
+      {!openOnly && received.length > 0 && (
         <ul className="border-t border-tea-border" aria-label="Received" data-testid="table-invoices-received">
           {received.map(invoice => (
             <li key={invoice.id} className="animate-in fade-in duration-700">
@@ -175,6 +180,7 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
         </ul>
       )}
 
+      {!openOnly && <>
       <button
         type="button"
         onClick={() => onGo(SENT_PAID_PATH)}
@@ -193,6 +199,7 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
       >
         {waiting.length > SHOWN ? `All invoices, ${waiting.length} waiting` : 'All invoices'}
       </button>
+      </>}
     </section>
   );
 };
@@ -202,7 +209,7 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
  * where an open invoice is a step in the address (`?invoice=<id>`); over
  * another page a row goes to Sales as before.
  */
-export const InvoicesSection: React.FC<{ table: InvoicesTable; inPlace: boolean; onLeave: () => void }> = ({ table, inPlace, onLeave }) => {
+export const InvoicesSection: React.FC<{ table: InvoicesTable; inPlace: boolean; onLeave: () => void; openOnly?: boolean }> = ({ table, inPlace, onLeave, openOnly = false }) => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const accountId = useAppStore(state => state.activeAccountId);
@@ -263,6 +270,7 @@ export const InvoicesSection: React.FC<{ table: InvoicesTable; inPlace: boolean;
       busyId={confirm.isPending ? confirm.variables?.invoice.id ?? null : null}
       error={error}
       inPlace={inPlace}
+      openOnly={openOnly}
       onToggle={invoice => {
         if (!inPlace) { go(waitingInvoicePath(invoice.id)); return; }
         setAskingId(null);

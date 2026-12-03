@@ -16,7 +16,7 @@ const props = {
   accountName: null,
   locationLabel: null,
   hasManageRoom: false,
-  manageEntryPath: '/admin/dashboard',
+  manageEntryPath: '/account',
   isPlatformOwner: false,
   membershipsCount: 1,
   pendingInvoiceCount: 0,

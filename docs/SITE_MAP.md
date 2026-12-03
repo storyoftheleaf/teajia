@@ -8,7 +8,7 @@ The Manage rooms come from one list, `src/components/manageNav.ts`, read by the 
 
 | Room | Route | Shows for | Children |
 |---|---|---|---|
-| Dashboard | `/admin/dashboard` | owner tier | |
+| Today | `/account` (Your Table's "Your shop"; `/admin/dashboard` redirects there) | owner tier | |
 | Stock | `/admin/stock` | catalog or stock | Tea Glossary, Capture, Curate, Carry from network (catalog) |
 | Collections | `/admin/collections` | publish | |
 | Orders | `/admin/activity` | sell | |
@@ -87,11 +87,12 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/account/collection` | CollectionPage |  |
 | `/account/cellar` | CellarPage |  |
 | `/account/collections` | SharedCollectionsPage |  |
-| `/account/journey` | AccountJourneyPage |  |
+| `/account/sits` | YourSitsPage | Where you sat; `/account/sits/:id` a private sit, `/account/sits/invite` its invitation |
+| `/account/journey` | redirect | To `/account/sits`, query and hash kept (also `/account/journey/sits/:id`, `/account/journey/sit-invite`) |
 | `/signin` | SignInPage |  |
 | `/signup` | SignUpPage |  |
-| `/account/settings` | AccountSettingsPage |  |
-| `/account/profile` | AccountProfilePage |  |
+| `/account/settings` | AccountSettingsPage | Steps You and, for the owner tier, Your shop (`?step=shop`) |
+| `/account/profile` | redirect | To `/account/settings#your-page`, query kept |
 | `/account/orders` | OrderHistoryPage |  |
 | `/account/orders/:id` | OrderDetailPage |  |
 | `/account/samples` | SampleHistoryPage |  |
@@ -157,7 +158,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/admin/stock` | InventoryView | catalog or stock |
 | `/admin/inventory` |  | redirect to `/admin/stock` |
 | `/admin/intake` | IntakeWorkspace | catalog or stock |
-| `/admin/dashboard` | DashboardView | owner tier |
+| `/admin/dashboard` |  | redirect to `/account` (Today is part of Your Table) |
 | `/admin/vendors/:vendorId` | VendorProfileView | catalog or stock |
 | `/admin/products/:id/story` | ProductStoryView | catalog |
 | `/admin/purchase-orders` |  | redirect to `/admin/people?tab=purchase-orders` |
@@ -313,6 +314,7 @@ Member records require sign-in. Your Table itself can show a visitor view.
 - **Status:** WIRED (per project_tasting_model: one CustomerTasting per user × product)
 
 ### /account/profile
+- Moved into `/account/settings` (the You step, `#your-page`); the old address sends there
 - Tea Master public-profile draft, readiness, portrait, Public favorites, and external payment destinations
 - Draft publication remains owner/platform reviewed; Request changes carries a reviewer note
 - Profile, favorites, and payment share links are directly copyable
@@ -323,10 +325,9 @@ Member records require sign-in. Your Table itself can show a visitor view.
 - Owned teas live at `/account/cellar`. The independently flagged Favourites page has its own address.
 - **Status:** WIRED (favorites)
 
-### /account/journey
-- My Journey card expanded view
-- Sessions attended, teas tasted, seals earned, milestones
-- Passport stamps, event history
+### /account/sits (was /account/journey)
+- Where you sat (`GET /api/me/seats`), private sits and hosted tables, saved setups, private reflections
+- Your words at the table, teas you marked there, the kinds and places of tea you have met (no counts, no marks)
 - **Status:** WIRED
 
 ### /account/orders
@@ -340,10 +341,8 @@ Member records require sign-in. Your Table itself can show a visitor view.
 - **Status:** WIRED (sample history)
 
 ### /account/settings
-- Change password (old + new, validation)
-- Edit profile (name, email, username)
-- Upload avatar (canvas crop, localStorage persistence)
-- Delete account
+- The one Settings page. You: your details (name, email, username, phone), sign-in and password, appearance, email answers, Your page, delete account
+- Your shop (owner tier, `?step=shop`): one door to the shop's settings at `/admin/account-settings`
 - **Status:** WIRED (profile edit: API handler in progress)
 
 ---
@@ -440,7 +439,7 @@ All public (no auth required).
 | `/c/:slug` | Public collection by slug | WIRED |
 | `/session/:id` | Gathering detail by ID | WIRED |
 | `/t/:token` | Location/account card by token | WIRED |
-| `/journey` | Public journey view (deprecated; see /account/journey) | WIRED |
+| `/journey` | Public journey view (deprecated; see /account/sits) | WIRED |
 | `/compass` | Tea preference quiz (member-gated) | WIRED (sync: PARTIAL) |
 
 ---

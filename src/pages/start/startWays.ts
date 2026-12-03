@@ -39,7 +39,7 @@ const cover = (way: string) => `/start/${way}-cover.webp`;
 const row = (way: string, n: number) => `/start/${way}-row-${n}.webp`;
 
 /** Offer an article, where the shared offer form lives. */
-export const OFFER_A_PIECE_PATH = '/account/profile?articleOffer=write';
+export const OFFER_A_PIECE_PATH = '/account/settings?articleOffer=write';
 
 /** The ways in, in Adrian's order and under his names; the eighth's words are a placeholder. */
 export const START_WAYS: StartWay[] = [

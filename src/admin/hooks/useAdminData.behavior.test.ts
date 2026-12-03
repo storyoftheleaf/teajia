@@ -20,7 +20,7 @@ async function open() {
 }
 const calls = () => page.evaluate(() => (window as any).productDemandTest.calls());
 describe('inventory demand and refresh behavior', () => {
-  it('does not load settings; opens the command palette on demand and shares one list with Stock and Dashboard', async () => {
+  it('does not load settings; opens the command palette on demand and shares one list with Stock and Sales', async () => {
     await open(); expect((await calls()).lists).toBe(0);
     await page.evaluate(() => (window as any).productDemandTest.overlay(true));
     await expect.poll(() => page.getByTestId('rows').textContent()).toBe('a:10,b:10');
@@ -28,7 +28,7 @@ describe('inventory demand and refresh behavior', () => {
     await expect.poll(() => page.locator('[cmdk-item]').filter({ has: page.getByText('a', { exact: true }) }).count()).toBe(1);
     await page.evaluate(() => { (window as any).productDemandTest.overlay(false); (window as any).productDemandTest.navigate('/admin/stock'); });
     await page.evaluate(() => (window as any).productDemandTest.ensure());
-    await page.evaluate(() => (window as any).productDemandTest.navigate('/admin/dashboard'));
+    await page.evaluate(() => (window as any).productDemandTest.navigate('/admin/activity'));
     expect((await calls()).lists).toBe(1);
   });
   it('keeps independently mounted consumers working when the shell does not need products', async () => {

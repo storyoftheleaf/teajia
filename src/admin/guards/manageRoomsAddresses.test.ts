@@ -45,10 +45,11 @@ describe('every Manage room opens a real route', () => {
     });
   }
 
-  it('Today opens a real route too', () => {
-    const { leaves, unmatched } = screensOf(TODAY_PATH);
-    expect(unmatched).toBe(false);
-    expect(leaves.some(l => l.screens.length > 0)).toBe(true);
+  it('Today is Your Table, and its old Manage address leads there', () => {
+    expect(TODAY_PATH).toBe('/account');
+    const old = resolveAddress(routes, '/admin/dashboard');
+    expect(old.unmatched).toBe(false);
+    expect(old.via).toContain('/account');
   });
 });
 

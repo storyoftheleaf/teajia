@@ -504,7 +504,7 @@ const LaunchReadinessPanel: React.FC<{
           ? 'Preview the public page and fix missing stock or contact before sharing.'
           : 'The shop cannot open until customers have somewhere to send payment.',
       action: canBePaid ? 'Open storefront' : 'Set up payment',
-      href: canBePaid ? storefrontUrl : '/account/profile',
+      href: canBePaid ? storefrontUrl : '/account/settings#your-page',
       external: canBePaid,
       checks: [
         { label: 'Public page enabled', done: !!account.public_enabled },
@@ -1114,7 +1114,7 @@ export const OrderContactsSection: React.FC<OrderContactsSectionProps> = ({
       <a href="/admin/activity?tab=waiting" className={`${TYPOGRAPHY_CLASSES.link} tap-target text-tea-text underline underline-offset-4 hover:text-tea-gold-lt`}>
         Open order requests <ArrowRight size={14} aria-hidden="true" />
       </a>
-      <a href="/account/profile" className={`${TYPOGRAPHY_CLASSES.link} tap-target text-tea-text underline underline-offset-4 hover:text-tea-gold-lt`}>
+      <a href="/account/settings#your-page" className={`${TYPOGRAPHY_CLASSES.link} tap-target text-tea-text underline underline-offset-4 hover:text-tea-gold-lt`}>
         Set up payment methods <ArrowRight size={14} aria-hidden="true" />
       </a>
     </div>

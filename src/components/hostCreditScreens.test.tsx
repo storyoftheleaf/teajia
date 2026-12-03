@@ -89,7 +89,7 @@ describe("the host's own view", () => {
 describe('the tile in Your Table', () => {
   const props = {
     user: { name: 'Rayi', email: 'rayi@example.test' }, avatarDataUrl: null, onAvatarClick: () => undefined,
-    roleBadgeLabel: null, accountName: 'Rayi', locationLabel: null, hasManageRoom: false, manageEntryPath: '/admin/dashboard',
+    roleBadgeLabel: null, accountName: 'Rayi', locationLabel: null, hasManageRoom: false, manageEntryPath: '/account',
     isPlatformOwner: false, membershipsCount: 1, pendingInvoiceCount: 0, todayEventCount: 0, inboundUnreadCount: 0,
     journalLastAt: null, journalLastTea: null, collectionCount: 0, dispositionName: null, nextEvent: null,
     onClose: () => undefined, onOpenJournal: () => undefined, onOpenEvents: () => undefined, onOpenCellar: () => undefined,

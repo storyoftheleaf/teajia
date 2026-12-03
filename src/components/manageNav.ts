@@ -39,8 +39,9 @@ export interface ManageNav {
   /** Every room the signed-in person may open, Settings included. */
   items: ManageItem[];
   /**
-   * Today, the owner's overview (the old Dashboard). It is not a room: the word
-   * Manage at the top of the column opens it. Null for anyone its route refuses.
+   * Today, the owner's overview (the old Dashboard), now part of Your Table
+   * (Adrian, 2026-12-02). It is not a room: the word Manage at the top of the
+   * column opens it. Null for anyone but the owner tier, who alone sees it.
    */
   today: { label: string; path: string } | null;
   /** True when there is at least one room to show. */
@@ -72,7 +73,8 @@ export interface ManageListFlags {
   hasStock?: boolean;
 }
 
-export const TODAY_PATH = '/admin/dashboard';
+/** Today lives on Your Table since 2026-12-02; /admin/dashboard redirects here. */
+export const TODAY_PATH = '/account';
 
 /**
  * Every Manage room before the gates, as a pure function so the one-word guard
@@ -181,7 +183,7 @@ export function useManageNav(): ManageNav {
 
   return {
     items,
-    // The dashboard route admits the owner tier and nobody else.
+    // Today's part of Your Table shows to the owner tier and nobody else.
     today: isOwnerTier ? { label: 'Today', path: TODAY_PATH } : null,
     hasManageRoom: auth.isAuthenticated && (items.length > 0 || canCreateCollections),
     hasSettingsRoute: items.some(item => item.id === 'settings'),

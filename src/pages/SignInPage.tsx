@@ -30,7 +30,7 @@ export default function SignInPage() {
       : returnPath.startsWith('/account/orders')
         ? 'After signing in, you’ll return to your orders.'
         : returnPath.startsWith('/account/settings')
-          ? 'After signing in, you’ll return to account settings.'
+          ? 'After signing in, you’ll return to Settings.'
           : null;
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');

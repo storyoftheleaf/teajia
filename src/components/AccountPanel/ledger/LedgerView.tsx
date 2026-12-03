@@ -29,12 +29,18 @@ import { OrderJourneyStatus } from '../../shared/OrderJourneyStatus';
 import { formatOrderAmount } from '../../../lib/orderMoney';
 import { useRates } from '../../../admin/hooks/useAdminData';
 import { InvoicesSection } from '../InvoicesSection';
+import { useOpenTeaChestStock, useTeaChestStockAccount } from '../TeaChestStockLinks';
+import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../../lib/store';
+import { SENT_PATH } from '../../../lib/sentPaths';
 import type { InvoicesTable } from '../invoicesWaiting';
 import { buildWaitingLine } from '../LaunchpadView';
 import { daysWord } from '../primitives';
 import { LedgerBlock, LedgerDoors, LedgerGo, LedgerGroup, LedgerRow, LedgerTeas, LedgerTile, dayMark, dayWords } from './ledgerParts';
 
 const TodayList = React.lazy(() => import('../../../admin/components/today/TodayList').then(m => ({ default: m.TodayList })));
+// The owner's Today (what /admin/dashboard was): its own chunk, the chart in a further one.
+const ShopWaiting = React.lazy(() => import('../../../admin/components/today/ShopToday').then(m => ({ default: m.ShopWaiting })));
+const ShopFolds = React.lazy(() => import('../../../admin/components/today/ShopToday').then(m => ({ default: m.ShopFolds })));
 const ToastProvider = React.lazy(() => import('../../../admin/components/Toast').then(m => ({ default: m.ToastProvider })));
 
 /** Group names, placeholders until Adrian names them (2026-12-02). */
@@ -135,6 +141,15 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   const { mayHost } = useMayHost();
   const tablesOpen = hostedTablesOpen();
   const signedIn = Boolean(user);
+  // Today's gate (the dashboard route admitted the owner tier and nobody else).
+  const isOwnerTier = useAppStore(selectIsOwnerTier);
+  const hasStock = useAppStore(s => selectHasBundle(s, 'stock'));
+  const hasGather = useAppStore(s => selectHasBundle(s, 'gather'));
+  const activeAccountId = useAppStore(s => s.activeAccountId);
+  // Someone who keeps stock has the Tea Chest as Stock's other side.
+  const chestIsStock = signedIn && (hasStock || isOwnerTier);
+  const chestAccount = useTeaChestStockAccount(chestIsStock || (signedIn && hasGather));
+  const openChestStock = useOpenTeaChestStock(chestIsStock);
 
   const seats = useQuery({ queryKey: MY_SEATS_KEY, queryFn: fetchMySeats, enabled: signedIn, staleTime: 60_000, retry: false });
   const favourites = useQuery({ queryKey: MY_FAVOURITES_KEY, queryFn: () => api.favourites.list(), enabled: signedIn, staleTime: 60_000, retry: false });
@@ -161,6 +176,12 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
     return journey ? journey.stage !== 'closed' : !['Cancelled', 'Void', 'Voided'].includes(order.status);
   }).slice(0, 3);
   const myTables = upcomingTables(tables.data?.tables ?? []).slice(0, 3);
+  // A hosted table lives in the host's own Tea Chest account. Someone who runs
+  // sessions and is standing in that account opens it in the Sessions room;
+  // anywhere else the room could not read it, so it opens as the host's table.
+  const inRoom = hasGather && Boolean(chestAccount.data?.account?.id) && chestAccount.data?.account?.id === activeAccountId;
+  const tablePath = (id: string) => (inRoom ? `/admin/events/${encodeURIComponent(id)}` : `${HOST_TABLE_PATH}/${encodeURIComponent(id)}`);
+  const guestsPath = (id: string) => (inRoom ? `${tablePath(id)}?tab=requests` : `${tablePath(id)}?part=guests`);
   const asking = myTables.reduce((sum, table) => sum + table.guests.requested, 0);
 
   // The shop's own queue. Reported payments are confirmed on their invoice row
@@ -168,7 +189,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   const [openRow, setOpenRow] = useStepParam('row');
   const shopWaiting = (attentionItems ?? []).filter(item => item.kind !== 'claim');
   // Anyone with a Manage room keeps its door here, whatever has loaded.
-  const isSeller = hasManageRoom || Boolean(invoicesTable) || attentionItems !== null;
+  const isSeller = hasManageRoom || Boolean(invoicesTable) || attentionItems !== null || isOwnerTier;
   const setupNext = readiness && !readiness.isComplete ? readiness.nextStep : null;
   const pendingPay = payAccess?.pending ?? [];
   // Someone who may host but has nothing waiting keeps "Host a table" among their own things,
@@ -190,10 +211,10 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       )}
       <LedgerBlock id="site-doors" label="Doors">
         <LedgerDoors doors={[
-          ...(hasManageRoom ? [{ label: 'Today', to: manageEntryPath }] : []),
           ...(canReadAtlas ? [{ label: 'Tea atlas', to: ATLAS_ROOT }] : []),
           { label: 'Library', to: '/account/docs' },
-          { label: 'Fixes', to: '/account/fixes' },
+          // While a problem waits, "To fix" above is the door.
+          ...(siteProblemCount === 0 ? [{ label: 'Fixes', to: '/account/fixes' }] : []),
         ]} />
       </LedgerBlock>
     </LedgerGroup>
@@ -202,16 +223,25 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   const shop = isSeller ? (
     <LedgerGroup name={LEDGER_GROUPS.shop} key="shop">
       {invoicesTable && (
-        <div className="mt-4" data-block="money">
-          <InvoicesSection table={invoicesTable} inPlace onLeave={() => {}} />
-        </div>
+        <LedgerBlock id="money" label="Invoices" to={`${SENT_PATH}?kind=invoice`}>
+          <InvoicesSection table={invoicesTable} inPlace openOnly onLeave={() => {}} />
+        </LedgerBlock>
       )}
-      {shopWaiting.length > 0 && (
+      {(isOwnerTier || shopWaiting.length > 0) && (
         <LedgerBlock id="asked-for" label="Waiting on you">
           <React.Suspense fallback={<p className="py-3 font-body text-ui-13 italic text-tea-text-sec">Opening…</p>}>
             <ToastProvider>
-              <TodayList items={shopWaiting} toCount={[]} stock={[]} products={[]} open={openRow} setOpen={setOpenRow} />
+              {isOwnerTier
+                ? <ShopWaiting items={shopWaiting} open={openRow} setOpen={setOpenRow} />
+                : <TodayList items={shopWaiting} toCount={[]} stock={[]} products={[]} open={openRow} setOpen={setOpenRow} />}
             </ToastProvider>
+          </React.Suspense>
+        </LedgerBlock>
+      )}
+      {isOwnerTier && (
+        <LedgerBlock id="the-shop" label="The shop">
+          <React.Suspense fallback={<p className="py-3 font-body text-ui-13 italic text-tea-text-sec">Opening…</p>}>
+            <ShopFolds />
           </React.Suspense>
         </LedgerBlock>
       )}
@@ -236,7 +266,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         <LedgerBlock id="your-tables" label="Your tables">
           <ul className="m-0 list-none p-0">
             {myTables.map(table => {
-              const path = `${HOST_TABLE_PATH}/${encodeURIComponent(table.id)}`;
+              const path = tablePath(table.id);
               return (
                 <React.Fragment key={table.id}>
                   <LedgerRow
@@ -252,14 +282,14 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
                       under
                       tile={<LedgerTile small mark={[String(table.guests.requested)]} />}
                       title={table.guests.requested === 1 ? 'One person asks for a seat' : cap(`${daysWord(table.guests.requested)} people ask for a seat`)}
-                      to={`${path}?part=guests`}
-                      end={<LedgerGo to={`${path}?part=guests`} gold>Answer</LedgerGo>}
+                      to={guestsPath(table.id)}
+                      end={<LedgerGo to={guestsPath(table.id)} gold>Answer</LedgerGo>}
                     />
                   )}
                 </React.Fragment>
               );
             })}
-            {mayHost && (
+            {mayHost && myTables.length === 0 && (
               <LedgerRow tile={<LedgerTile mark={['+']} />} title="Host a table" meta="Free to host, and your record is yours." to={HOST_TABLE_PATH} end={<LedgerGo to={HOST_TABLE_PATH}>Begin</LedgerGo>} />
             )}
           </ul>
@@ -315,7 +345,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         </LedgerBlock>
       )}
       {openOrders.length > 0 && (
-        <LedgerBlock id="orders" label="Your orders">
+        <LedgerBlock id="orders" label="Your orders" to="/account/orders">
           <ul className="m-0 list-none p-0">
             {openOrders.map(order => {
               const path = `/account/orders/${encodeURIComponent(order.id)}`;
@@ -336,7 +366,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         </LedgerBlock>
       )}
       {pastSeats.length > 0 && (
-        <LedgerBlock id="your-sits" label="Your sits">
+        <LedgerBlock id="your-sits" label="Your sits" to="/account/sits">
           <ul className="m-0 list-none p-0">
             {pastSeats.slice(0, 4).map(seat => (
               <LedgerRow
@@ -351,7 +381,8 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
           </ul>
         </LedgerBlock>
       )}
-      <LedgerBlock id="tea-chest" label="Your Tea Chest" line={chestTeas.length > 0 ? 'Taste one, and write what you thought.' : null}>
+      <LedgerBlock id="tea-chest" label="Your Tea Chest" {...(chestIsStock ? { onOpen: () => openChestStock.mutate() } : { to: '/account/cellar' })} line={chestTeas.length > 0 ? 'Taste one, and write what you thought.' : null}>
+        {openChestStock.error && <p role="alert" className="m-0 py-2 font-body text-ui-13 text-tea-text-sec">{openChestStock.error.message}</p>}
         <ul className="m-0 list-none p-0">
           {chestTeas.map(item => (
             <LedgerRow
@@ -375,13 +406,13 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         </ul>
       </LedgerBlock>
       {keptTeas.length > 0 && (
-        <LedgerBlock id="teas-kept" label="Teas you kept">
+        <LedgerBlock id="teas-kept" label="Teas you kept" to={favouritesPath()}>
           <LedgerTeas wide={needs.length === 0} teas={keptTeas.slice(0, 8).map(tea => ({ id: tea.id, name: tea.name, meta: tea.type, photo: tea.image_url, to: tea.path }))} />
         </LedgerBlock>
       )}
-      <LedgerBlock id="journal" label="Your journal">
-        <ul className="m-0 list-none p-0">
-          {lastTasting ? (
+      {lastTasting && (
+        <LedgerBlock id="journal" label="Your journal" to="/account/journal">
+          <ul className="m-0 list-none p-0">
             <LedgerRow
               tile={<LedgerTile photo={lastTasting.productImage} mark={dayMark(lastTasting.createdAt)} />}
               title={lastTasting.productName}
@@ -389,21 +420,6 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
               to="/account/journal"
               end={<LedgerGo to="/account/journal" gold>Write</LedgerGo>}
             />
-          ) : (
-            <LedgerRow
-              tile={<LedgerTile mark={['·']} />}
-              title="Begin your journal"
-              meta={chestTeas[0] ? `Start with ${chestTeas[0].name}: what you tasted, and what you thought of it.` : 'What you tasted, and what you thought of it.'}
-              to={chestTeas[0] ? tasteChestTeaPath(chestTeas[0].id) : '/account/journal'}
-              end={<LedgerGo to={chestTeas[0] ? tasteChestTeaPath(chestTeas[0].id) : '/account/journal'} gold>Write</LedgerGo>}
-            />
-          )}
-        </ul>
-      </LedgerBlock>
-      {mayHost && !isHost && (
-        <LedgerBlock id="host-a-table" label="Host a table">
-          <ul className="m-0 list-none p-0">
-            <LedgerRow tile={<LedgerTile mark={['+']} />} title="Pour for people you know" meta="Free to host, and your record is yours." to={HOST_TABLE_PATH} end={<LedgerGo to={HOST_TABLE_PATH}>Begin</LedgerGo>} />
           </ul>
         </LedgerBlock>
       )}
@@ -420,11 +436,6 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   const foot = (
     <footer className="mt-8 border-t border-tea-border pt-2" data-block="foot">
       <LedgerDoors doors={[
-        { label: 'Tea Chest', to: '/account/cellar' },
-        { label: 'Favourites', to: favouritesPath() },
-        { label: 'Orders', to: '/account/orders' },
-        { label: 'Journey', to: '/account/journey' },
-        { label: 'Your page', to: '/account/profile' },
         ...(membershipsCount > 1 ? [{ label: 'All your tables', onClick: onOpenLocationSwitcher }] : []),
         { label: 'Settings', to: '/account/settings' },
         { label: 'Sign out', onClick: onSignOut },

@@ -47,7 +47,6 @@ import { CartPanel } from '../components/shared/CartPanel';
 import { ToastProvider, useToast } from './components/Toast';
 import { CommandPalette } from './components/CommandPalette';
 import { ErrorBoundary } from './components/ErrorBoundary';
-const DashboardView = lazyPreload(() => import('./components/DashboardView').then((m) => ({ default: m.DashboardView })));
 import { NoMembershipGate } from './components/NoMembershipGate';
 import { shouldShowNoMembershipGate } from './membershipGate';
 const AccountSettingsView = lazyPreload(() => import('./views/AccountSettingsView').then((m) => ({ default: m.AccountSettingsView })));
@@ -175,7 +174,7 @@ const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
   ['/admin/tasting-events', TastingEventsList], ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
   ['/admin/collections', CollectionsView], ['/admin/collections/', CollectionEditView], ['/admin/tasting-notes', CustomerNotesView],
   ['/admin/wisdom', WisdomView], ['/admin/contributors', ContributorsView], ['/admin/account-settings', AccountSettingsView],
-  ['/admin/access', AccessView], ['/admin/audit', PeopleAuditView], ['/admin/dashboard', DashboardView],
+  ['/admin/access', AccessView], ['/admin/audit', PeopleAuditView],
   ['/admin/purchase-orders', PurchaseOrdersPage], ['/admin/intake', IntakeWorkspace], ['/admin/network', NetworkLanding],
   ['/admin/vendors', VendorProfileView], ['/admin/catalog', CatalogView], ['/admin/mcp-tokens', MCPTokensView],
 ];
@@ -614,7 +613,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               } />
               <Route path="inventory" element={<Navigate to={carryQuery("/admin/stock", location.search)} replace />} />
               <Route path="intake" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><IntakeWorkspace onRefresh={refetchProducts} rates={rates} /></AdminPage></ProtectedRoute>} />
-              <Route path="dashboard" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><DashboardView products={products} isLoading={loading} /></AdminPage></ProtectedRoute>} />
+              {/* Today folded into Your Table (Adrian, 2026-12-02). */}
+              <Route path="dashboard" element={<Navigate to={carryQuery("/account", location.search)} replace />} />
               <Route path="vendors/:vendorId" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><VendorProfileView /></AdminPage></ProtectedRoute>} />
               <Route path="products/:id/story" element={<ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}><AdminPage><ProductStoryView /></AdminPage></ProtectedRoute>} />
               {/* Purchases live in Curate (bringing tea in) and the audit in Settings

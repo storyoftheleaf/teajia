@@ -107,7 +107,7 @@ function KeptSetupAction({ accountId, userId, token, setupId, teas, afterSit }: 
         <p role="status" className={status ? 'text-ui-13 text-tea-text-sec' : 'sr-only'}>{status}</p>
         {saved ? (
           <>
-            {canOpenJourney && <Link className="btn-secondary tap-target" to="/account/journey#saved-setups">View saved setup</Link>}
+            {canOpenJourney && <Link className="btn-secondary tap-target" to="/account/sits#saved-setups">View saved setup</Link>}
             <Button type="button" variant="quiet" className="tap-target" disabled={change.isPending}
               onClick={() => change.mutate('DELETE')}>Undo</Button>
           </>

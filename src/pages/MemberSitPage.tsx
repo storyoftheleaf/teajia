@@ -12,14 +12,14 @@ import { Button } from '../components/shared/Button';
 import { Modal } from '../components/shared/Modal';
 import { MemberSitTasting } from '../components/account/MemberSitTasting';
 
-const journey = '/account/journey';
+const yourSits = '/account/sits';
 const pendingInviteStorageKey = 'teajia_pending_private_sit_invite';
 
 function SitFrame({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-tea-bg">
       <div className="max-w-3xl mx-auto px-4 pt-6 pb-nav-gap">
-        <Link to={journey} className="btn-quiet btn-sm">Back to Journey</Link>
+        <Link to={yourSits} className="btn-quiet btn-sm">Back to Your sits</Link>
         {children}
       </div>
     </div>
@@ -37,7 +37,7 @@ export function MemberSitPage(extras: SitExtras) {
   return (
     <SitFrame>
       {!token ? (
-        <div className="mt-4"><Link to={authPagePath('signin', id ? memberSitPath(id) : journey)} className="btn-primary">Sign in to open this sit</Link></div>
+        <div className="mt-4"><Link to={authPagePath('signin', id ? memberSitPath(id) : yourSits)} className="btn-primary">Sign in to open this sit</Link></div>
       ) : scope && id ? (
         <SitDetail key={JSON.stringify([scope.userId, scope.accountId, id])} id={id} scope={scope} {...extras} />
       ) : (
@@ -235,7 +235,7 @@ export function MemberSitInvitePage() {
         <p className="text-ui-14 text-tea-text-sec mt-2">Open the invitation link you received.</p>
       ) : !signedIn ? (
         <>
-          <p className="text-ui-14 text-tea-text-sec my-2">Sign in to accept and keep this private sit in Journey.</p>
+          <p className="text-ui-14 text-tea-text-sec my-2">Sign in to accept and keep this private sit in Your sits.</p>
           <Link to={authPagePath('signin', memberSitInvitePath)} className="btn-primary" onClick={() => {
             try { sessionStorage.setItem(pendingInviteStorageKey, token); } catch { /* The original link can be opened again. */ }
           }}>Sign in to join</Link>
@@ -263,7 +263,7 @@ function AcceptSitInvite({ token, scope }: { token: string; scope: MemberSitScop
   });
   return (
     <>
-      <p className="text-ui-14 text-tea-text-sec my-2">Join to see this sit and save it to your Journey.</p>
+      <p className="text-ui-14 text-tea-text-sec my-2">Join to see this sit and save it to Your sits.</p>
       <Button type="button" variant="primary" disabled={accept.isPending} onClick={() => accept.mutate()}>
         {accept.isPending ? 'Joining…' : 'Join this sit'}
       </Button>

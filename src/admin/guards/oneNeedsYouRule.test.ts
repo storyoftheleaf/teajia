@@ -20,7 +20,7 @@ describe('one needs-you rule', () => {
   });
 
   it('Today keeps no tea rule of its own (Curate\'s Waiting stays in Curate)', () => {
-    const today = read('src/admin/components/DashboardView.tsx');
+    const today = read('src/admin/components/today/ShopToday.tsx') + read('src/admin/components/today/TodayList.tsx');
     expect(today).not.toMatch(/teaQuestions|Teas waiting on an answer/);
     expect(read('src/admin/lib/dashboardSignals.ts')).not.toMatch(/costAmount|quantityPurchased/);
   });

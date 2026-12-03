@@ -13,7 +13,7 @@ Follow one tea. Adrian can keep the supplier’s words, photographs and quote to
 | **Tea spaces** | Discover where people sit, learn about Adrian’s work with tea houses, or arrange a visit. One house can hold several spaces. A person can host in a space without operating a shop. |
 | **Shop** | Explore teas, teaware and collections, open a tea’s own page, and order from the person or shop offering it. An invoice, invitation or collection can lead back to the same tea with its original context. |
 
-**Your Table** is the person’s private side of the site. **Manage** is where authorized operators and staff work for a selected shop. Each shop keeps its own holdings, prices, buyers and invoices. A public profile, a place to sit and permission to sell are separate choices.
+**Your Table** is the person’s private side of the site, and for anyone who works a shop or hosts it is also the door to **Manage**, where authorized operators and staff work for a selected shop. On a phone, Your Table and every Manage room show that person's rooms in the bar; the logo always leads home. Each shop keeps its own holdings, prices, buyers and invoices. A public profile, a place to sit and permission to sell are separate choices.
 
 ## From a supplier to the shelf
 
@@ -35,7 +35,7 @@ A casual sit can travel by one link. A scheduled private sit keeps its approval 
 
 ## What a signed-in person gets
 
-A guest can follow the teas from their thank-you, keep one, write privately, or choose a contribution to the Guest Book. The Journal holds what a person tasted and thought. Tea Chest holds what they own. Journey remembers where they sat. Favourites gathers what they kept. Signing in from a shared link should return them to the tea, invitation or edition they opened. Joining asks once whether Teajia and the hosts they choose may email them about teas and tables; the box opens empty for EU, EEA, UK and Swiss visitors. Order emails always come. The answer, with its time, lives in their account settings, host by host. [Email answers](../worker/src/emailConsent.ts)
+A guest can follow the teas from their thank-you, keep one, write privately, or choose a contribution to the Guest Book. The Journal holds what a person tasted and thought. Tea Chest holds what they own. Your sits (`/account/sits`, once Journey) remembers where they sat. Favourites gathers what they kept. Signing in from a shared link should return them to the tea, invitation or edition they opened. Joining asks once whether Teajia and the hosts they choose may email them about teas and tables; the box opens empty for EU, EEA, UK and Swiss visitors. Order emails always come. The answer, with its time, lives in their account settings, host by host. [Email answers](../worker/src/emailConsent.ts)
 
 Private directions, guest contacts, tasting scores and unpublished words each have a limited audience. Publishing a recap, naming a contributor or placing a tasting excerpt on a tea page takes its own permission. A guest can withdraw a shared contribution and keep the private original. A host’s record remains theirs after they stop hosting. A thank-you, a byline or a photo credit acknowledges a person without ranking them or prompting more activity.
 

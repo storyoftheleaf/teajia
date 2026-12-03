@@ -70,7 +70,7 @@ function PublicationControls({ sit, scope }: Props) {
       ) : <p role="status" className="text-ui-13 text-tea-text-sec">Loading recap settings…</p>)}
       {status && !status.profile && (
         <p className="text-ui-13 text-tea-text-sec">
-          Publish your <Link to="/account/profile" className="text-tea-gold hover:underline">People profile</Link> to share this recap.
+          Publish your <Link to="/account/settings#your-page" className="text-tea-gold hover:underline">People profile</Link> to share this recap.
         </p>
       )}
       {publication && (

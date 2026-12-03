@@ -14,8 +14,8 @@ for (const theme of ['dark', 'light']) {
   test(`account settings is compact, truthful and usable in ${theme}`, async ({ page }, testInfo) => {
     await setup(page, theme);
     await page.goto('/account/settings');
-    await expect(page.getByRole('heading', { name: 'Account settings' })).toBeVisible();
-    await expect(page.getByLabel('WhatsApp / Phone')).toHaveValue(member.phone);
+    await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
+    await expect(page.getByLabel('WhatsApp / Phone')).toHaveValue(member.phone.replace('+886', ''));
     await expect(page.getByRole('heading', { name: 'Sign-in & security' })).toBeVisible();
     const security = page.getByRole('region', { name: 'Sign-in & security' });
     await expect(security.getByText('Connected', { exact: true })).toBeVisible();
@@ -41,7 +41,7 @@ test('late profile hydration fills missing details and preserves a name being ed
   await page.goto('/account/settings');
   await page.getByLabel('Name', { exact: true }).fill('My new name');
   release();
-  await expect(page.getByLabel('WhatsApp / Phone')).toHaveValue(member.phone);
+  await expect(page.getByLabel('WhatsApp / Phone')).toHaveValue(member.phone.replace('+886', ''));
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('My new name');
   let saved: unknown;
   await page.route('**/api/auth/profile', async route => { saved = route.request().postDataJSON(); await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) }); });

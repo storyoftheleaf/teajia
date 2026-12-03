@@ -44,7 +44,7 @@ const PAGES: Spec[] = [
   { id: 'home', path: '/', main: /\/api\/(tea-table(\?.*)?|tea-houses\/work)$/, empty: { json: { held: [], items: [], earlier: null, houses: [] } }, who: 'guest' },
   { id: 'host-a-table', path: '/account/host', main: /\/api\/me\/hosting$/, empty: { json: { approved: false, account_id: null, doors: null } }, who: 'host', wrong: 'guest' },
   { id: 'hosted-table', path: () => `/account/host/${tableId}`, main: /\/api\/me\/tables\/[^/]+$/, empty: { status: 404, json: { error: 'Not found' } }, who: 'host', wrong: 'guest' },
-  { id: 'journey-hosted', path: '/account/journey', main: /\/api\/me\/journey$/, empty: { json: {} }, who: 'guest' },
+  { id: 'journey-hosted', path: '/account/sits', main: /\/api\/me\/journey$/, empty: { json: {} }, who: 'guest' },
   { id: 'after-sit', path: '/after-sit#' + 'a'.repeat(64), main: /\/api\/after-sit\/recap$/, empty: { status: 404, json: { error: 'Not found' } }, who: 'guest' },
   { id: 'journey', path: '/journey', main: /\/api\/journey/, empty: { json: {} }, who: 'guest' },
   { id: 'session-card', path: () => `/admin/events/${eventSlug}/card`, main: /\/api\/events\/[^/]+\/(public|tea-menu)|\/api\/events\/public\//, empty: { json: {} }, who: 'owner', wrong: 'guest' },
