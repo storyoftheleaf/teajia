@@ -42,7 +42,7 @@ const SITE_LINKS: SiteLink[] = [
  * with "advise" (docs/SECTIONS.md, "Phone menu").
  */
 const LAUNCH_FOUR_LINKS: SiteLink[] = [
-  { id: 'work-with-adrian', label: 'Work with Adrian', path: '/advise' },
+  { id: 'work-with-adrian', label: 'Work with Teajia', path: '/advise' },
 ];
 
 const ROW_CLASS = 'flex items-center justify-between w-full min-h-tap px-5 font-display text-ui-17 lowercase tracking-[0.03em] transition-colors duration-200';
