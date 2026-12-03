@@ -1,6 +1,6 @@
 // One printed tea tag in one of three looks (design pass, 2026-12-03). The
 // QR holds the tea's short address (tagUrl.ts); the name sits under or beside
-// it in the shop's serif and the code is printed in two parts, "V1 T10".
+// it in Plus Jakarta Sans, the face the shop already serves that stays readable small, and the code is printed in two parts, "V1 T10".
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { printedCode, tagName, teaTagShortUrl } from './tagUrl';
@@ -14,9 +14,9 @@ export type TagLook = 1 | 2 | 3;
 // don't have dot dot dot"): it wraps and shrinks a quarter point at a time
 // until it fits its box, and is never cut.
 const NAME_FIT: Record<TagLook, { largest: number; smallest: number }> = {
-  1: { largest: 7.5, smallest: 3.5 },
-  2: { largest: 9.5, smallest: 4 },
-  3: { largest: 8.5, smallest: 3.5 },
+  1: { largest: 6.5, smallest: 3.5 },
+  2: { largest: 8, smallest: 4 },
+  3: { largest: 7.5, smallest: 3.5 },
 };
 
 /** The whole name at the largest size that fits its box. */

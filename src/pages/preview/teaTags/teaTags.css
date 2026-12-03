@@ -14,7 +14,7 @@
   --tag-type-year-3: 5.5pt;
   --tag-type-han: 6.5pt;
   --tag-type-word: 7pt;
-  --tag-lead-name: 1.08;
+  --tag-lead-name: 1.14;
   --tag-lead-han: 1.1;
   --tag-tall-26: 26mm;
   --tag-pad-stack: 2mm 1mm 0.8mm;
@@ -43,7 +43,7 @@
   text-align: left;
 }
 .tea-tag svg { display: block; width: var(--tag-qr); height: var(--tag-qr); flex: none; shape-rendering: crispEdges; }
-.tea-tag-name { font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif; font-weight: 600; line-height: var(--tag-lead-name); overflow-wrap: break-word; }
+.tea-tag-name { font-family: 'Plus Jakarta Sans', 'Noto Serif SC', system-ui, sans-serif; font-weight: 600; letter-spacing: 0.015em; line-height: var(--tag-lead-name); overflow-wrap: break-word; }
 .tea-tag-han { font-family: 'Noto Serif SC', serif; font-weight: 600; line-height: var(--tag-lead-han); white-space: nowrap; overflow: hidden; }
 .tea-tag-code { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0.04em; white-space: nowrap; }
 .tea-tag-code i { font-style: normal; font-weight: 500; }
