@@ -674,6 +674,33 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "sticky-rice",
+    "slug": "sticky-rice",
+    "kind": "leaf_grade",
+    "label": "Sticky rice",
+    "visibility": "public",
+    "nativeName": "糯米香",
+    "classOf": "any",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What sticky rice means on a tea",
+        "sourceIds": []
+      },
+      {
+        "key": "the-herb",
+        "label": "The herb",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "suan-gan-cha",
     "slug": "suan-gan-cha",
     "kind": "leaf_grade",
@@ -896,73 +923,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "reading-the-label",
         "label": "What the mark tells a buyer, and what it does not",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tieguanyin",
-    "slug": "tieguanyin",
-    "kind": "tea_type",
-    "label": "Tieguanyin",
-    "visibility": "public",
-    "nativeName": "铁观音",
-    "parentId": "oolong",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Tieguanyin is",
-        "sourceIds": []
-      },
-      {
-        "key": "guanyin-rhyme",
-        "label": "Guanyin rhyme",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Tieguanyin is made",
-        "sourceIds": []
-      },
-      {
-        "key": "styles",
-        "label": "Light, roasted and aged",
-        "sourceIds": []
-      },
-      {
-        "key": "grades",
-        "label": "Grades",
-        "sourceIds": []
-      },
-      {
-        "key": "osmanthus",
-        "label": "Osmanthus Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Tieguanyin began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Tieguanyin",
         "sourceIds": []
       }
     ]

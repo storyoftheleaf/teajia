@@ -600,7 +600,8 @@ export const PART: readonly DraftClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],
@@ -637,7 +638,8 @@ export const PART: readonly DraftClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [
@@ -690,7 +692,8 @@ export const PART: readonly DraftClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],
@@ -736,7 +739,8 @@ export const PART: readonly DraftClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],
@@ -773,7 +777,8 @@ export const PART: readonly DraftClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [
@@ -831,7 +836,8 @@ export const PART: readonly DraftClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [
@@ -874,7 +880,8 @@ export const PART: readonly DraftClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],
@@ -911,7 +918,8 @@ export const PART: readonly DraftClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],
@@ -948,7 +956,8 @@ export const PART: readonly DraftClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],

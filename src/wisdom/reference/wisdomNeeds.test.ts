@@ -80,7 +80,7 @@ describe('wisdomNeeds', () => {
 
   it('keeps every claim that matches a process in the name on a page the one word list knows', () => {
     const processPages = new Set(TEA_PROCESSES.map(process => process.pageId));
-    const claimPages = new Set(drafts.claims.filter(claim => claim.appliesWhen.process_in_name).map(claim => claim.pageId));
+    const claimPages = new Set(drafts.claims.filter(claim => claim.appliesWhen.process_in_name && claim.reviewState !== 'withdrawn').map(claim => claim.pageId));
     expect([...claimPages].filter(id => !processPages.has(id))).toEqual([]);
   });
 });
@@ -99,7 +99,7 @@ describe('words in the name the Wisdom Base does not explain', () => {
   const pages = GENERATED_DRAFT_PAGES;
   it('reports a word nothing names, as the name writes it', () => {
     expect(unexplainedNameWords({ product_name: 'Yiwu Guogai', origin_region: 'Yiwu, Yunnan' }, pages)).toEqual(['Guogai']);
-    expect(unexplainedNameWords({ product_name: 'Wulongshan Sticky Rice Pu-erh', origin_region: 'Yunnan' }, pages)).toEqual(['Wulongshan', 'Sticky', 'Rice']);
+    expect(unexplainedNameWords({ product_name: 'Wulongshan Sticky Rice Pu-erh', origin_region: 'Yunnan' }, pages)).toEqual(['Wulongshan']);
   });
 
   it('counts a name the maker gave one lot as explained, on that lot only', () => {

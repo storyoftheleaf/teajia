@@ -43,8 +43,6 @@ export const TEA_PROCESSES: readonly TeaProcess[] = [
   { id: 'tea-heads', name: 'Tea heads', altNames: ['Tea head', 'Lao cha tou', 'Laochatou', '老茶头', '老茶頭', '茶头', '茶頭'], pageId: 'tea-heads' },
   { id: 'wet-piling', name: 'Wet piling', altNames: ['Wet piled', 'Wo dui', 'Wodui', '渥堆'], pageId: 'shou', sectionKey: 'wet-piling' },
   { id: 'bamboo-tube', name: 'Bamboo tube', altNames: ['Zhu tong', 'Zhutong', '竹筒'], pageId: 'bamboo-tube' },
-  // A growing word, not a way of making, kept here because sellers put it in the name the same way.
-  { id: 'wild', name: 'Wild', altNames: ['Ye sheng', 'Yesheng', '野生', 'Huang ye', 'Huangye', '荒野'], pageId: 'red', sectionKey: 'wild' },
 ];
 
 /** Categories that are not tea but share the same records. */

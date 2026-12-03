@@ -52,10 +52,9 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "gongjian",
     "kind": "leaf_grade",
     "label": "Gongjian",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "贡尖",
-    "parentId": "anhua-dark",
-    "classOf": "anhua-dark",
+    "classOf": "any",
     "sourceIds": [],
     "sections": [
       {
@@ -69,13 +68,8 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "other-names",
-        "label": "Other names and other teas",
+        "key": "on-an-cha",
+        "label": "Gongjian on An Cha",
         "sourceIds": []
       }
     ]

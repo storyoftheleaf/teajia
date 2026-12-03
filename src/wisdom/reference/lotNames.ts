@@ -47,6 +47,12 @@ const LOT_NAMES = new Map<string, readonly LotName[]>([
       source: 'The tea\u2019s Chinese name, 2026-11-30',
     },
   ]],
+  ['41aaf817-d053-4b97-a911-3a4bc9ad45b5', [{
+    word: 'Wulongshan',
+    note: 'Wulongshan in the name is the mountain this tea comes from.',
+    source: 'Adrian (TODO intake, before 2026-12-03); no published source found for a Yunnan Wulongshan, 2026-12-03',
+  }]],
+  ['4643e7ef-c25c-4941-aea4-a85ef4e66c44', [{ word: 'Tuan Cha', source: 'Not settled in research for Liu Bao, 2026-12-03; asked Adrian' }]],
   ['ebdcf8c9-57e9-4e4b-bab0-683f1776792f', [{ word: 'Sheng Cha Essence', source: 'Not found in research; Adrian does not know, 2026-11-30' }]],
 ]);
 

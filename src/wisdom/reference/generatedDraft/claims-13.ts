@@ -630,7 +630,7 @@ export const PART: readonly DraftClaim[] = [
     "scope": "Red tea with wild in its name",
     "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
     "sourceIds": [],
-    "reviewState": "approved",
+    "reviewState": "withdrawn",
     "previousRevisions": [
       {
         "rev": 1,
@@ -642,6 +642,10 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": []
       }
     ],
+    "withdrawn": {
+      "at": "2026-12-03",
+      "reason": "Moved to its own Wild page (wild:definition): a growing word used on every kind of tea, not only red (Adrian's every-name-word rule, 2026-12-03)"
+    },
     "pageVisibility": "public"
   },
   {

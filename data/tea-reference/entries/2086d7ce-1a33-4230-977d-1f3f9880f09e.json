@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-30T05:20:07.126Z",
+  "composedAt": "2026-12-03T05:01:59.941Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -17,7 +17,7 @@
     "nameNotes": [
       "Thousand-Year in the name follows the Chinese name; it is the seller’s own description, not a measured age."
     ],
-    "stockGrams": null,
+    "stockGrams": 0,
     "pricePerGramUsd": null,
     "tags": []
   },
@@ -26,11 +26,15 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "This loose leaf comes from Yunnan and was made in 2024. The thousand years in its Chinese name is the seller's own description, not an age anyone has measured. The word [wild](red:wild) is also the seller's. Truly wild tea grows on trees that came up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold under the word comes from gardens that were planted and then left alone for years, which the trade calls huang ye. On its own, the label does not tell you which of the two you have."
+        "text": "This is a [red tea](red:definition) from Yunnan, made in 2024. The thousand years in its name come straight from its Chinese name. They are the seller's own description, not an age anyone has measured."
+      },
+      {
+        "layer": "grade",
+        "text": "Wild is the seller's word too, and the trade uses it loosely. [Truly wild tea](wild:definition) comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The label on its own doesn't tell you which of the two you are holding."
       },
       {
         "layer": "type",
-        "text": "It is a [red tea](red:definition), the tea English speakers call black tea. The Chinese name comes from the red colour of the brewed cup. Red tea is fully oxidised. The leaf is [withered and rolled](red:making) so that its own enzymes can turn it from green to reddish brown, and then it is dried with hot air to stop the change and keep the tea stable. Red tea has [no tradition of ageing](red:ageing), so you drink it fresh. Sealed, it keeps its quality for about a year and a half to three years."
+        "text": "Red tea is what English calls black tea, and the Chinese name follows the red colour of the brewed cup. It is fully oxidised, and [each step of the making](red:making) has its reason. The leaf is withered until it goes soft enough to work, then rolled and bruised so its juices and enzymes meet. It rests in warm, damp air until it turns reddish brown, and hot air dries it to stop the change. Red tea has [no tradition of ageing](red:ageing), so this is a tea to drink fresh. Sealed, it keeps its quality for about a year and a half to three years."
       }
     ],
     "notice": {
@@ -46,11 +50,11 @@
   },
   "claimUses": [
     {
-      "claimId": "red:wild",
+      "claimId": "red:definition",
       "rev": 1
     },
     {
-      "claimId": "red:definition",
+      "claimId": "wild:definition",
       "rev": 1
     },
     {
@@ -68,5 +72,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-30T05:22:31.268Z"
+  "approvedAt": "2026-12-03T05:29:41.011Z"
 }

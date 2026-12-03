@@ -1,0 +1,81 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-03T05:00:33.752Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "0aaf39e0-874e-45ce-a530-d9ee8bde3b7f",
+    "name": "2023 Wild An Cha",
+    "chineseName": "野生安茶",
+    "type": "Dark",
+    "form": "Bamboo basket",
+    "year": 2023,
+    "origin": "Qimen County, Anhui, China",
+    "stockGrams": 1,
+    "pricePerGramUsd": null,
+    "tags": []
+  },
+  "entry": {
+    "productId": "0aaf39e0-874e-45ce-a530-d9ee8bde3b7f",
+    "paragraphs": [
+      {
+        "layer": "type",
+        "text": "An cha is one of the names sellers use for [Liu An basket tea](liu-an:definition), a [dark tea](dark:definition), which means its leaf is left to change slowly in warmth and moisture after it is made. The name sounds like the city of Lu'an, but this tea is made in Qimen County in southern Anhui. It comes from the same local Qimen bush as [Keemun](anhui:keemun) red tea. The name is said to come from the old Liu An way of making and trading the tea, not from the city. Spring leaf is picked around Grain Rain and first made much like a green tea. In autumn it is fired over charcoal and left outdoors on bamboo mats for one night to [take the dew](liu-an:making). Then it is steamed soft, packed into baskets [lined with bamboo leaf](liu-an:basket) and fired once more."
+      },
+      {
+        "layer": "grade",
+        "text": "When a seller calls a tea [wild](wild:definition), the word can mean two things. It can mean trees that grew up in the forest and were never planted or tended, or a planted garden that was left alone for years. The trade calls the second kind huang ye. The word on the label is the seller's, so on its own it does not tell you which kind of garden this leaf came from."
+      },
+      {
+        "layer": "age",
+        "text": "This basket was made in 2023. Basket tea is usually rested for some years before it is sold, commonly three. The trade holds that Liu An keeps [improving with years in its basket](liu-an:ageing) as long as it is kept dry, clean and away from strong smells and direct sun."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "Liu An",
+      "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red."
+    },
+    "missing": [
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "liu-an:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:keemun",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:making",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:basket",
+      "rev": 1
+    },
+    {
+      "claimId": "wild:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-03T05:29:40.755Z"
+}

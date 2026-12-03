@@ -3198,7 +3198,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3230,7 +3231,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3278,7 +3280,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3319,7 +3322,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3351,7 +3355,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3404,7 +3409,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3442,7 +3448,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3474,7 +3481,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3506,7 +3514,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -12831,12 +12840,22 @@
         {
           "original": "贡尖",
           "pinyin": "gòngjiān",
-          "gloss": "tribute tip; the middle grade of the three Anhua tips"
+          "gloss": "tribute tip, a grade of basket dark tea"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Gongjian",
+          "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it turns up in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
+          "approved_at": "2026-12-03",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is in the research note's agreed list or is common trade knowledge: Gongjian means tribute tip, it is a tenderness grade on both Anhua and Qimen An Cha basket teas, and its rank differs between the two. Type, place and grade stay separate, the section matches class: any, and it follows the house voice with no em dashes.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -12845,7 +12864,10 @@
       "axis": "grade",
       "listing_eligible": true,
       "applies_when": {
-        "grade": "gongjian"
+        "grade": "gongjian",
+        "origin_includes": [
+          "anhua"
+        ]
       },
       "attribution": null,
       "terms": [
@@ -12865,50 +12887,58 @@
           "gloss": "the coarsest of the three tips"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Gongjian",
+          "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
+          "approved_at": "2026-12-03",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim (Gongjian as the middle of Anhua's three tips, made mainly from second grade leaf, with Tianjian more tender and Shengjian coarser) is in the research note's agreed list (point 3, 3 of 3 sources) and is common trade knowledge; it ties the grade to Anhua tea rather than mixing it with An Cha, and it contains no em-dashes or hype.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
-      "claim_id": "gongjian:common-impressions",
+      "claim_id": "gongjian:on-an-cha",
       "basis": "trade_knowledge",
-      "axis": "sensory_observation",
-      "listing_eligible": false,
+      "axis": "grade",
+      "listing_eligible": true,
       "applies_when": {
-        "grade": "gongjian"
-      },
-      "attribution": null,
-      "terms": [],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
-      "withdrawn": null
-    },
-    {
-      "claim_id": "gongjian:other-names",
-      "basis": "trade_knowledge",
-      "axis": "terminology",
-      "listing_eligible": false,
-      "applies_when": {
-        "grade": "gongjian"
+        "grade": "gongjian",
+        "origin_includes": [
+          "qimen"
+        ]
       },
       "attribution": null,
       "terms": [
         {
-          "original": "贡尖",
-          "pinyin": "gòngjiān",
-          "gloss": "tribute tip; the middle grade of the three Anhua tips"
+          "original": "特贡",
+          "pinyin": "tègòng",
+          "gloss": "special tribute, the grade above Gongjian on An Cha"
         },
         {
-          "original": "湘尖",
-          "pinyin": "xiāngjiān",
-          "gloss": "Hunan tip; the family name of the three tips"
+          "original": "毛尖",
+          "pinyin": "máojiān",
+          "gloss": "the plain grade below Gongjian on An Cha"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Gongjian",
+          "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
+          "approved_at": "2026-12-03",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is in the research note's agreed list: Gongjian is a grade on Qimen An Cha (3 of 3 full reads), it sits above Maojian (Chawang full read plus one educator snippet) and below Tegong, special tribute, which is made from more tender leaf (white2tea and Weee full reads), and the closing line honestly matches the note's finding that the order of the lower grades is unsettled; it keeps An Cha's ranking apart from Anhua's and follows the page rules and house voice.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -16909,7 +16939,7 @@
           "gloss": "wild-grown; a planted garden left untended"
         }
       ],
-      "status": "approved",
+      "status": "withdrawn",
       "current_rev": 1,
       "revisions": [
         {
@@ -16922,7 +16952,10 @@
           "evidence_ids": []
         }
       ],
-      "withdrawn": null
+      "withdrawn": {
+        "at": "2026-12-03",
+        "reason": "Moved to its own Wild page (wild:definition): a growing word used on every kind of tea, not only red (Adrian's every-name-word rule, 2026-12-03)"
+      }
     },
     {
       "claim_id": "yancha:zhuangyuan-hong",
@@ -16961,6 +16994,123 @@
           "text": "Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.",
           "approved_at": "2026-11-30",
           "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sticky-rice:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "sticky-rice"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "糯米香",
+          "pinyin": "nuò mǐ xiāng",
+          "gloss": "sticky rice scent, the herb"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Sticky rice",
+          "text": "Sticky rice on a tea’s name means the dried leaf of a southern Yunnan herb has been mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf.",
+          "approved_at": "2026-12-03",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Each claim is in the research note's agreed list: the scent comes from a herb leaf and not from rice (6 of 8 sources), the herb grows in southern Yunnan (5 of 8), it smells of sticky rice when dried (5 of 8), and it is blended into the tea (5 of 8). The section also does not tie the word to ripe pu'er, which matches the research's finding that it is used across types (class: any).",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sticky-rice:the-herb",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "sticky-rice"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Sticky rice",
+          "text": "Nuo mi xiang is a plant of the acanthus family that grows in the forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea, and only a small share of herb goes in.",
+          "approved_at": "2026-12-03",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim in the section is in the research note's agreed list: the acanthus family, the forest around Mengla in Xishuangbanna, the seller name Semnostachya menglaensis filed by Kew under Strobilanthes tonkinensis, the Dai habit of adding the leaf to tea, and the small share of herb in the blend. It also never ties the herb to one type of tea, which fits the research placing it as class any.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sticky-rice:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "sticky-rice"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Sticky rice",
+          "text": "In sticky rice ripe pu’er, almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
+          "approved_at": "2026-12-03",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Each claim matches the research note's drinking list: the cooked sticky rice smell (8 of 8), soft and sweet (5 of 8), creamy with coconut milk, pandan or vanilla (4 of 8), and the split on staying power (4 for, 3 against, 3 that it covers the tea). The wording says how many people notice each one without overclaiming. It talks only about ripe pu'er, so it gives no ripe taste to the green or raw teas the research says also carry the herb. It has no em dashes or superlatives and follows the house voice.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "wild:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "wild"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "野生",
+          "pinyin": "yěshēng",
+          "gloss": "wild"
+        },
+        {
+          "original": "荒野",
+          "pinyin": "huāngyě",
+          "gloss": "wild-grown; a planted garden left untended"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Wild",
+          "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. A good deal of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye: abandoned gardens, which is about being left alone rather than being wild. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+          "approved_at": "2026-12-03",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is backed by the research: huang ye means planted gardens later abandoned and is not truly wild tea (agreed by 4 of 5 and 3 of 5 sources), true wild tea is rarely sold, and sellers use the two words loosely. The text keeps the grade apart from type and place, adds no family or style, uses no em dashes, and opens on a real fact in plain, direct words.",
           "evidence_ids": []
         }
       ],

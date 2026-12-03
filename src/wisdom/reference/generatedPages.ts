@@ -960,6 +960,35 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "gongjian",
+      "slug": "gongjian",
+      "kind": "leaf_grade",
+      "label": "Gongjian",
+      "nativeName": "贡尖",
+      "classOf": "any",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Gongjian means",
+          "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it turns up in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
+          "sourceIds": []
+        },
+        {
+          "key": "among-three-tips",
+          "label": "Where it sits among the three tips",
+          "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-an-cha",
+          "label": "Gongjian on An Cha",
+          "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "greater-yiwu",
       "slug": "greater-yiwu",
       "kind": "tea_area",
@@ -2226,12 +2255,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
-          "key": "wild",
-          "label": "What wild means on a tea",
-          "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
-          "sourceIds": []
-        },
-        {
           "key": "ageing",
           "label": "Keeping red tea",
           "text": "Red tea has no tradition of ageing. It is a tea to drink fresh: sealed, it keeps its quality for about a year and a half to three years, and after that it turns flatter.",
@@ -2594,6 +2617,35 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "notice-aged",
           "label": "What people often notice in Sichuan border tea kept for years",
           "text": "A redder, browner liquor, a rounder body and a medicinal edge, often with wood and a dark sweetness.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "sticky-rice",
+      "slug": "sticky-rice",
+      "kind": "leaf_grade",
+      "label": "Sticky rice",
+      "nativeName": "糯米香",
+      "classOf": "any",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What sticky rice means on a tea",
+          "text": "Sticky rice on a tea’s name means the dried leaf of a southern Yunnan herb has been mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf.",
+          "sourceIds": []
+        },
+        {
+          "key": "the-herb",
+          "label": "The herb",
+          "text": "Nuo mi xiang is a plant of the acanthus family that grows in the forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea, and only a small share of herb goes in.",
+          "sourceIds": []
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "In sticky rice ripe pu’er, almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
           "sourceIds": []
         }
       ]
@@ -2993,6 +3045,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "notice-aged",
           "label": "What people often notice in aged white tea",
           "text": "Honey, dried fruit or jujube, something herbal and woody, a rounder, thicker body and a darker, redder liquor, with less lift in the aroma than a young tea.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "wild",
+      "slug": "wild",
+      "kind": "leaf_grade",
+      "label": "Wild",
+      "nativeName": "野生",
+      "classOf": "any",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What wild means on a tea",
+          "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. A good deal of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye: abandoned gardens, which is about being left alone rather than being wild. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
           "sourceIds": []
         }
       ]

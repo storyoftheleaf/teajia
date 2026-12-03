@@ -1,0 +1,85 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-03T04:59:35.862Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "ed8818d4-e4d3-49a5-b27d-1d09d13c9601",
+    "name": "2024 An Cha Gongjian",
+    "chineseName": "安茶 贡尖",
+    "type": "Dark",
+    "form": "Bamboo basket",
+    "year": 2024,
+    "origin": "Qimen County, Anhui, China",
+    "stockGrams": 1,
+    "pricePerGramUsd": null,
+    "tags": []
+  },
+  "entry": {
+    "productId": "ed8818d4-e4d3-49a5-b27d-1d09d13c9601",
+    "paragraphs": [
+      {
+        "layer": "grade",
+        "text": "Gongjian, usually sold in English as tribute tip, is a [grade word for basket teas](gongjian:definition) that tells you how tender the leaf was when it was picked. The same word also appears on the basket teas of Anhua in Hunan, but it does not mark the same rank there. On this tea, it should be read as An Cha's own grade."
+      },
+      {
+        "layer": "type",
+        "text": "An Cha, or An tea, is one of the names sellers use for [Liu An basket tea](liu-an:definition). It is a [dark tea](dark:definition), which means the leaf is left to change slowly after it has been made. It is grown and made in [Qimen County](anhui:keemun) in southern Anhui, from the same local Qimen bush that gives Keemun its red tea. The name is said to come from the old Liu An way of making and trading, and the tea is not [Lu'an Guapian](anhui:lu-an-names), the green tea of Lu'an. The leaf is picked in spring and first made much like a green tea. In autumn it is sorted and fired over charcoal. Then it is spread outdoors on bamboo mats for one night to [take the dew](liu-an:making), steamed soft, packed into [baskets lined with bamboo leaf](liu-an:basket) and fired once more."
+      },
+      {
+        "layer": "age",
+        "text": "This basket dates from 2024. Basket tea is traditionally rested for a few years before it is sold, commonly three, and drinkers [keep it in its basket](liu-an:ageing) for many years beyond that so it can keep changing. If you keep it, store it dry and clean, away from smells and direct sun, in wrapping that breathes rather than anything airtight."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "Liu An",
+      "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red."
+    },
+    "missing": [
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "gongjian:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:keemun",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:lu-an-names",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:making",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:basket",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-03T05:29:43.691Z"
+}

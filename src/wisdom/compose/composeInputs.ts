@@ -32,6 +32,8 @@ export interface ComposeProduct {
   year?: number | string | null;
   origin_region?: string | null;
   origin_country?: string | null;
+  /** The lot's own words in the shop (Adrian's or the seller's facts about this lot). */
+  description?: string | null;
   lore?: string | null;
   terroir?: string | null;
   processing_notes?: string | null;
@@ -153,7 +155,7 @@ export function composeInputs(
     if (band) layers.age = [band];
   } else if (mainKit) missing.push('The year it was made: unlocks the age paragraph');
   // Story sections: every kit section that is not a slot, the specific page first, then the family's definition.
-  // A family section that applies only because of a word in the name (wild) comes too, so that word is explained.
+  // A family section that applies only because of a word in the name (wet piling) comes too, so that word is explained.
   // Each page's definition leads its own sections, whatever order the ledger keeps them in.
   const type = kitPages.flatMap((page, index) => kitClaims.filter(claim => (
     claim.pageId === page.id && !SLOT_KEYS.has(claim.sectionKey) && claim.axis !== 'sensory_observation'
@@ -194,7 +196,10 @@ export function composeInputs(
       ...(unknownNameWords(product.id).length ? { leftOutNameWords: unknownNameWords(product.id) } : {}),
       ...(lotNameNotes(product.id).length ? { nameNotes: lotNameNotes(product.id) } : {}),
       // Reviewed lot prose only: on a named tea, prose the review superseded is replaced or dropped, never fed in.
+      // The description is the lot's own facts (Adrian, 2026-12-03: a tea's page carries what is
+      // specific to it, and the type knowledge comes from Wisdom), so the entry keeps them.
       notes: [
+        product.description,
         reviewedLotProse(product.id, 'lore', product.lore),
         reviewedLotProse(product.id, 'terroir', product.terroir),
         reviewedLotProse(product.id, 'processingNotes', product.processing_notes),

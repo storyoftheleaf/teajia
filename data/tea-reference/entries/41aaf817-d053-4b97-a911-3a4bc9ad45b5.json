@@ -1,0 +1,74 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-03T05:10:45.779Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "41aaf817-d053-4b97-a911-3a4bc9ad45b5",
+    "name": "Wulongshan Sticky Rice Pu-erh",
+    "chineseName": "乌龙山糯米香普洱",
+    "type": "Shou",
+    "form": "Cake",
+    "year": null,
+    "origin": "Yunnan, China",
+    "nameNotes": [
+      "Wulongshan in the name is the mountain this tea comes from."
+    ],
+    "stockGrams": 340,
+    "pricePerGramUsd": 0.36,
+    "tags": []
+  },
+  "entry": {
+    "productId": "41aaf817-d053-4b97-a911-3a4bc9ad45b5",
+    "paragraphs": [
+      {
+        "layer": "lot",
+        "text": "Wulongshan, the mountain in this tea's name, is where the leaf for this cake was grown, in Yunnan."
+      },
+      {
+        "layer": "grade",
+        "text": "The words sticky rice tell you that the dried leaf of a small herb from southern Yunnan has been mixed in with the tea. The herb is called [nuo mi xiang](sticky-rice:definition), which means sticky rice scent, and there is no rice in the cake at all: the name belongs to the herb's own leaf. It is a plant of the acanthus family that grows in the shady, damp forest around Mengla in Xishuangbanna, and the Dai people have long put it in their tea. Its leaf is [dried in the shade](sticky-rice:the-herb) and kept with the tea for a while before pressing, and only a small share of it goes in. The custom began with Yunnan's green tea and has since spread to pu'er, ripe as well as raw."
+      },
+      {
+        "layer": "type",
+        "text": "The tea itself is [ripe pu'er](shou:definition). Before ripe pu'er is pressed, the leaf is wetted and heaped in a [fermenting pile](shou:wet-piling), where heat, moisture and microbes work on it for one to two months. The pile is covered to hold in the heat the microbes make, and it is turned about once a week to spread that heat and let air in. The method was developed to give in weeks what raw pu'er only reaches after years of keeping, so this cake is ready to drink now rather than after a long wait."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "ripe pu’er",
+      "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps."
+    },
+    "missing": [
+      "A Wisdom entry for its place, or a more specific origin",
+      "The year it was made: unlocks the age paragraph",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "sticky-rice:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "sticky-rice:the-herb",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:wet-piling",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-03T05:29:41.735Z"
+}
