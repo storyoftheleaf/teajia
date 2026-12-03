@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "approved",
   "composedAt": "2026-12-03T04:48:24.324Z",
   "writer": "claude opus",
   "checker": "claude opus",
@@ -73,5 +73,6 @@
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-12-03T05:29:43.460Z"
 }

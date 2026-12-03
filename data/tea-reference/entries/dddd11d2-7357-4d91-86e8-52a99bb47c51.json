@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "approved",
   "composedAt": "2026-12-03T04:48:38.549Z",
   "writer": "claude opus",
   "checker": "claude opus",
@@ -26,7 +26,7 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "Naka is a village in [Mengsong](menghai-county:mengsong-naka), one of Menghai County’s tea-growing areas in Xishuangbanna. Most of Mengsong’s old gardens were [planted by Lahu villagers](menghai-county:peoples), and that matters: who planted a mountain and who picks it shape its tea, so a mountain name tells you more than the county name does."
+        "text": "Naka is a village in [Mengsong](menghai-county:mengsong-naka), one of Menghai County’s tea-growing areas in Xishuangbanna."
       },
       {
         "layer": "grade",
@@ -51,10 +51,6 @@
   "claimUses": [
     {
       "claimId": "menghai-county:mengsong-naka",
-      "rev": 1
-    },
-    {
-      "claimId": "menghai-county:peoples",
       "rev": 1
     },
     {
@@ -91,5 +87,6 @@
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-12-03T05:29:42.987Z"
 }

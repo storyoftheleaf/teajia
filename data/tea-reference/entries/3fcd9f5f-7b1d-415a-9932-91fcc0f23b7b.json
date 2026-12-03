@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "approved",
   "composedAt": "2026-12-03T05:01:11.967Z",
   "writer": "claude opus",
   "checker": "claude opus",
@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "Huangye (荒野) is the trade's word for [wild-grown](wild:definition) tea, which means a garden that people planted once and then left alone for years. That is different from truly wild tea, which comes from trees that grew up by themselves in forest, and very little of that ever reaches the market. On its own, the word wild on a label doesn't tell you which of the two you're buying. This tea’s name says huangye, the word sellers use for a garden planted once and then left alone."
+        "text": "Huangye (荒野) is the trade's word for [wild-grown](wild:definition) tea, which means a garden that people planted once and then left alone for years. That is different from truly wild tea, which comes from trees that grew up by themselves in forest, and very little of that ever reaches the market. On its own, the word wild on a label doesn't tell you which of the two you're buying."
       },
       {
         "layer": "type",
@@ -44,7 +44,7 @@
   "claimUses": [
     {
       "claimId": "wild:definition",
-      "rev": null
+      "rev": 1
     },
     {
       "claimId": "liu-an:definition",
@@ -80,5 +80,6 @@
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-12-03T05:29:41.497Z"
 }

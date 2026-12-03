@@ -678,7 +678,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "sticky-rice",
     "kind": "leaf_grade",
     "label": "Sticky rice",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "糯米香",
     "classOf": "any",
     "sourceIds": [],

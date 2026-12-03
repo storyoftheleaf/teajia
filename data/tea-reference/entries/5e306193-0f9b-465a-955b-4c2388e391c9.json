@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "approved",
   "composedAt": "2026-12-03T05:02:27.983Z",
   "writer": "claude opus",
   "checker": "claude opus",
@@ -54,7 +54,7 @@
     },
     {
       "claimId": "wild:definition",
-      "rev": null
+      "rev": 1
     },
     {
       "claimId": "gushu:selling-word",
@@ -78,5 +78,6 @@
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-12-03T05:29:42.241Z"
 }

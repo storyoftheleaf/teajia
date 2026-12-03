@@ -168,7 +168,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "wild",
     "kind": "leaf_grade",
     "label": "Wild",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "野生",
     "classOf": "any",
     "sourceIds": [],

@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "approved",
   "composedAt": "2026-12-03T04:48:10.756Z",
   "writer": "claude opus",
   "checker": "claude opus",
@@ -28,7 +28,7 @@
       },
       {
         "layer": "age",
-        "text": "At thirty-six years old, it sits well past the ten-year mark the trade uses for [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as the years: clean, dry keeping is what lets a ripe pu’er age well."
+        "text": "It sits well past the ten-year mark the trade uses for [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as the years: clean, dry keeping is what lets a ripe pu’er age well."
       },
       {
         "layer": "type",
@@ -69,5 +69,6 @@
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-12-03T05:29:41.261Z"
 }

@@ -1,0 +1,18 @@
+{
+  "id": "wild",
+  "name": "Wild",
+  "chineseName": "野生",
+  "altNames": [
+    "Ye sheng",
+    "Yesheng",
+    "Huang ye",
+    "Huangye",
+    "荒野",
+    "Wild-grown"
+  ],
+  "appliesToTypes": [],
+  "description": "A growing word: leaf from trees that grew up by themselves, or, far more often, from planted gardens left untended for years (huang ye). Used on every kind of tea.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

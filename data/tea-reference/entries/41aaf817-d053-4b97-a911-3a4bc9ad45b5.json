@@ -1,6 +1,6 @@
 {
-  "status": "draft",
-  "composedAt": "2026-12-03T05:01:39.023Z",
+  "status": "approved",
+  "composedAt": "2026-12-03T05:10:45.779Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -22,18 +22,22 @@
     "productId": "41aaf817-d053-4b97-a911-3a4bc9ad45b5",
     "paragraphs": [
       {
-        "layer": "place",
-        "text": "Wulongshan is the mountain in Yunnan where the leaf for this cake grew. The leaf was made into [ripe pu’er](shou:definition), which means it was fermented in a warm, damp pile before it was pressed. That pile was developed so the tea would be ready to drink soon after it is made, while raw pu’er skips the pile and is usually kept for years."
+        "layer": "lot",
+        "text": "Wulongshan, the mountain in this tea's name, is where the leaf for this cake was grown, in Yunnan."
+      },
+      {
+        "layer": "grade",
+        "text": "The words sticky rice tell you that the dried leaf of a small herb from southern Yunnan has been mixed in with the tea. The herb is called [nuo mi xiang](sticky-rice:definition), which means sticky rice scent, and there is no rice in the cake at all: the name belongs to the herb's own leaf. It is a plant of the acanthus family that grows in the shady, damp forest around Mengla in Xishuangbanna, and the Dai people have long put it in their tea. Its leaf is [dried in the shade](sticky-rice:the-herb) and kept with the tea for a while before pressing, and only a small share of it goes in. The custom began with Yunnan's green tea and has since spread to pu'er, ripe as well as raw."
       },
       {
         "layer": "type",
-        "text": "A second leaf is mixed in with the tea, and that is what makes it [sticky rice pu’er](sticky-rice:definition). It comes from a small herb called nuo mi xiang (糯米香), or sticky rice scent, named for the cooked glutinous rice its dried leaf calls to mind. There is no rice in the cake at all, because the name comes from the herb. [The plant](sticky-rice:the-herb) grows in the tropical forest around Mengla in Xishuangbanna, near the border with Laos, and the Dai people there have long put its leaf in their tea. Only a small share of herb leaf goes in with the ripe tea."
+        "text": "The tea itself is [ripe pu'er](shou:definition). Before ripe pu'er is pressed, the leaf is wetted and heaped in a [fermenting pile](shou:wet-piling), where heat, moisture and microbes work on it for one to two months. The pile is covered to hold in the heat the microbes make, and it is turned about once a week to spread that heat and let air in. The method was developed to give in weeks what raw pu'er only reaches after years of keeping, so this cake is ready to drink now rather than after a long wait."
       }
     ],
     "notice": {
       "layer": "notice",
-      "styleName": "sticky rice pu’er",
-      "text": "Almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. The earthy ripe pu’er base sits underneath in a red-brown liquor. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea."
+      "styleName": "ripe pu’er",
+      "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
@@ -44,22 +48,27 @@
   },
   "claimUses": [
     {
+      "claimId": "sticky-rice:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "sticky-rice:the-herb",
+      "rev": 1
+    },
+    {
       "claimId": "shou:definition",
       "rev": 1
     },
     {
-      "claimId": "sticky-rice:definition",
-      "rev": null
+      "claimId": "shou:wet-piling",
+      "rev": 2
     },
     {
-      "claimId": "sticky-rice:the-herb",
-      "rev": null
-    },
-    {
-      "claimId": "sticky-rice:common-impressions",
-      "rev": null
+      "claimId": "shou:common-impressions",
+      "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-12-03T05:29:41.735Z"
 }

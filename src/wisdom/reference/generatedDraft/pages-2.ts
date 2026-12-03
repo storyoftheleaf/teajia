@@ -52,7 +52,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "gongjian",
     "kind": "leaf_grade",
     "label": "Gongjian",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "贡尖",
     "classOf": "any",
     "sourceIds": [],

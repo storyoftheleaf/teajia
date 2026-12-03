@@ -6,7 +6,7 @@ label: Gongjian
 native_name: 贡尖
 parent: none
 class: any
-visibility: draft
+visibility: public
 source_ids:
 ---
 
@@ -20,4 +20,4 @@ On Anhua tea, Gongjian is the middle one of the three traditional teas known tog
 
 ## Gongjian on An Cha {#on-an-cha}
 
-On An Cha, Gongjian is a selected grade of tender buds and young leaves with few stalks, finer than the plainer baskets sold as Maojian or first grade. Tegong, special tribute, sits above it and is made from more tender leaf still. How the plainer grades below it are ordered is not settled between sellers.
+On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.
