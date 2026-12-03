@@ -11,9 +11,7 @@
     "form": "Tuan Cha",
     "year": 1960,
     "origin": "Guangxi, China",
-    "leftOutNameWords": [
-      "Tuan Cha"
-    ],
+    "leftOutNameWords": [],
     "stockGrams": 368,
     "pricePerGramUsd": 7.19,
     "tags": []
@@ -27,7 +25,7 @@
       },
       {
         "layer": "age",
-        "text": "This tea was made in 1960. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten years, and it holds that the way a tea was stored matters as much as how long it was kept."
+        "text": "This tea was made in 1960 and pressed as Tuan Cha (團茶), round pressed tea, here a flat 100 g puck with no hollow underneath. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten years, and it holds that the way a tea was stored matters as much as how long it was kept."
       }
     ],
     "notice": {
