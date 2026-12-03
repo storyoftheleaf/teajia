@@ -14,7 +14,7 @@ for (const theme of ['dark', 'light']) {
   test(`account settings is compact, truthful and usable in ${theme}`, async ({ page }, testInfo) => {
     await setup(page, theme);
     await page.goto('/account/settings');
-    await expect(page.getByRole('heading', { name: 'Account settings' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
     await expect(page.getByLabel('WhatsApp / Phone')).toHaveValue(member.phone);
     await expect(page.getByRole('heading', { name: 'Sign-in & security' })).toBeVisible();
     const security = page.getByRole('region', { name: 'Sign-in & security' });

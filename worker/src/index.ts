@@ -26746,7 +26746,6 @@ const handleGetMyJourney: Handler = async (request, env) => {
     regionMap: {} as Record<string, number>,
     favorites: [] as string[],
     impressions: [] as Array<{ text: string; teaName: string; eventTitle: string; date: string }>,
-    milestones: [] as string[],
     seals: [] as Array<{ eventId: string; title: string; date: string; flyerUrl: string | null }>,
     samples: [] as Array<Record<string, any>>,
     compass: [] as Array<Record<string, any>>,
@@ -26869,11 +26868,6 @@ const handleGetMyJourney: Handler = async (request, env) => {
     if (s.type) teaTypeMap[s.type] = (teaTypeMap[s.type] || 0) + 1;
   }
 
-  const milestoneMarks: Record<number, string> = { 1: '初', 3: '三', 5: '五', 7: '七', 10: '十', 20: '廿', 50: '半百' };
-  const milestones = Object.entries(milestoneMarks)
-    .filter(([count]) => sessionsAttended >= parseInt(count))
-    .map(([, mark]) => mark);
-
   // Portrait — deterministic summary sentence
   const topTypes = Object.entries(teaTypeMap).sort(([, a], [, b]) => b - a).slice(0, 2).map(([t]) => t.toLowerCase());
   const topRegions = Object.entries(regionMap).sort(([, a], [, b]) => b - a).slice(0, 2).map(([r]) => r);
@@ -26896,7 +26890,6 @@ const handleGetMyJourney: Handler = async (request, env) => {
     regionMap,
     favorites,
     impressions,
-    milestones,
     seals,
     samples,
     compass,

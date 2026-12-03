@@ -19,7 +19,11 @@ One page grows with what the person does (`src/components/AccountPanel/ledger/Le
 
 Under the name, one "Add" line puts things on the table in one tap (Adrian, 2026-12-02: "make sure it's really easy for people to put what they need on there"): a tea you own (the Tea Chest form, `/account/cellar?add=1`), a tasting (the newest Tea Chest tea in the journal), a table for someone who may host, and a photo until there is one.
 
-"remember" is Favourites and "sessions" is Journey and Your sits; neither is a door of its own any more.
+"remember" is Favourites and "sessions" is Your sits (Journey folded into it); neither is a door of its own any more.
+
+On 2026-12-02 Adrian approved folding the account pages together:
+- Journey folded into Your sits at `/account/sits` (`src/pages/YourSitsPage.tsx`); `/account/journey` sends there. It keeps only what nothing else shows: the tables you sat at, private sits and hosted tables, saved setups, private reflections, your words at the table, teas you marked there and the kinds and places of tea you have met. The Marks ("Earned through practice"), the session seals and the counts are gone; samples stay at `/account/samples` (which now holds the WhatsApp sample request) and the Curate compass list is not shown.
+- Settings is one page at `/account/settings`: the You step holds your details, sign-in, appearance, email answers and Your page (the profile editor, once `/account/profile`, which now sends to `#your-page`); the owner tier also gets a Your shop step (`?step=shop`), one door to the shop's settings, which stay at `/admin/account-settings` because the Manage Settings room (Members and Audit beside it) is built there.
 
 Still open:
 - The group and block names are placeholders; Adrian names them.
@@ -39,8 +43,8 @@ Your Table is everything that is yours on Teajia: what you tasted, what you phot
 - The person glyph on the phone bar and in the rail's foot, labelled "Your Table".
 - An overlay panel (`src/components/AccountPanel/`), opened by the glyph or by `/account`. Signed out it shows a reader view with Discover, Read, Shop and Find a Table. Signed in it shows a launchpad of tiles: journal, sessions, remember, Tea Chest, discover, profile, orders, journey, and for some people switch, manage, tea atlas, library and fixes.
 - Panel views inside the overlay: journal, Tea Chest, sessions, the table switcher ("Your Tea Houses").
-- Full pages beside it: `/account/journal`, `/account/collection`, `/account/cellar`, `/account/collections`, `/account/journey`, `/account/settings`, `/account/profile`, `/account/orders`, `/account/samples`.
-- The rule from the pillar that the four personal records stay separate: Journal is what you tasted and thought, Favourites is what you want, Tea Chest is what you own, Journey is where you have been.
+- Full pages beside it: `/account/journal`, `/account/collection`, `/account/cellar`, `/account/collections`, `/account/sits` (once `/account/journey`), `/account/settings` (with Your page, once `/account/profile`), `/account/orders`, `/account/samples`.
+- The rule from the pillar that the four personal records stay separate: Journal is what you tasted and thought, Favourites is what you want, Tea Chest is what you own, Your sits (once Journey) is where you have been.
 
 ## What is wrong with it today
 
@@ -65,7 +69,7 @@ Your Table is everything that is yours on Teajia: what you tasted, what you phot
 
    Tea atlas, library and fixes stay for the few people who have them, under a last quiet group.
 4. **One plain line of share state on each tasting in the journal:** private, on your page and the Tea Table, or offered to Teajia. Tapping it opens the existing Share step. No counts.
-5. **The four records stay separate.** Journal, Favourites, Tea Chest and Journey do not merge. Grouping tiles is not merging records.
+5. **The four records stay separate.** Journal, Favourites, Tea Chest and Your sits (once Journey) do not merge. Grouping tiles is not merging records.
 6. **Signed out, `/account` is the reader view it is today,** with its explore links updated to the new sections once the bar changes.
 7. **The Tea Chest keeps its address** until Adrian makes a route decision, as the closeout plan says.
 

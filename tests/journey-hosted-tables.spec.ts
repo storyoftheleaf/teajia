@@ -8,7 +8,7 @@ import { expect, test, type Page } from './fixtures';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-const journey = '/account/journey';
+const journey = '/account/sits';
 const oldSit = { id: 'old-sit', role: 'host', date: '2026-11-20', title: 'Morning by the window', description: null,
   tea: { id: null, name: 'Rock tea' }, note: null, invitePending: false };
 const hostedTable = {
@@ -90,7 +90,7 @@ test('while anyone may host, the sit door makes a table by request and Journey l
 
   // The old sit opens where it always did, unchanged.
   await list.getByRole('link', { name: /Morning by the window/ }).click();
-  await expect(page).toHaveURL(/\/account\/journey\/sits\/old-sit$/);
+  await expect(page).toHaveURL(/\/account\/sits\/old-sit$/);
   await expect(page.getByRole('heading', { name: 'Morning by the window' })).toBeVisible();
   await page.goBack();
 

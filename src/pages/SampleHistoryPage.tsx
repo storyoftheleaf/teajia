@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, hasToken } from '../lib/api';
 import { Icons } from '../components/Icons';
+import { useAppStore } from '../lib/store';
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -117,6 +118,36 @@ export function SampleHistorySection({ embedded = false }: { embedded?: boolean 
   );
 }
 
+/**
+ * Ask the shop for a sample in your own words, as a WhatsApp message (once on
+ * Journey). Shown only when the shop has a WhatsApp number.
+ */
+function SampleRequest() {
+  const number = useAppStore(state => (state.activeAccount as { whatsapp_number?: string } | null)?.whatsapp_number?.replace(/\D/g, '') ?? '');
+  const [note, setNote] = useState('');
+  if (!number) return null;
+  const send = () => {
+    const text = `Hi! I'd love to try a sample.\n\n${note.trim() ? `What I'm curious about: ${note.trim()}` : 'Could you suggest something for me?'}`;
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, '_blank');
+  };
+  return (
+    <section aria-labelledby="sample-request-heading" className="mt-10 rounded-md border border-tea-border bg-tea-surface p-5">
+      <label id="sample-request-heading" htmlFor="sample-request-note" className="block text-ui-13 text-tea-text-sec mb-3">What are you curious to try?</label>
+      <textarea
+        id="sample-request-note"
+        value={note}
+        onChange={e => setNote(e.target.value)}
+        placeholder="A tea type, region, or just a mood…"
+        rows={2}
+        className="w-full bg-tea-bg border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text placeholder:text-tea-text-dim resize-none focus:outline-none focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 transition-colors"
+      />
+      <div className="mt-3 flex justify-end">
+        <button type="button" onClick={send} className="btn-primary tap-target">Ask on WhatsApp</button>
+      </div>
+    </section>
+  );
+}
+
 export default function SampleHistoryPage() {
   const navigate = useNavigate();
   const authed = hasToken();
@@ -147,6 +178,7 @@ export default function SampleHistoryPage() {
       </header>
 
       <SampleHistorySection />
+      <SampleRequest />
     </div>
   );
 }

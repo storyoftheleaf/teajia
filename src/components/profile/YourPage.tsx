@@ -1,32 +1,36 @@
-import { authPagePath } from '../lib/authNavigation';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CheckCircle, Circle } from '@phosphor-icons/react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { ProfileEditor } from '../components/profile/ProfileEditor';
-import { MyHostArticleOffers } from '../components/article/MyHostArticleOffers';
-import { ProfileFavoritesEditor } from '../components/profile/ProfileFavoritesEditor';
-import { PaymentMethodsEditor } from '../components/profile/PaymentMethodsEditor';
-import { PayAccessPanel } from '../components/profile/PayAccessPanel';
-import { PracticeLines } from '../components/people/PracticeLines';
-import { ProfileShareLinks } from '../components/profile/ProfileShareLinks';
-import { canManageHostedMasterSelection, canStartProfileDraft, primaryTeaMasterAccount, profileReadiness } from '../components/profile/profileDomain';
-import type { FavoriteWrite, PaymentMethodWrite, SelfProfileUpdate } from '../components/profile/types';
-import { TYPOGRAPHY_CLASSES } from '../designTokens';
-import { familyPageAllowsPay, familyPageNeedsReview } from '../lib/familyContract';
-import { useAuth } from '../hooks/useAuth';
-import { useStepParam } from '../hooks/useStepParam';
-import { api } from '../lib/api';
-import { hostArticlesOpen } from '../lib/hostArticles';
-import { selectHasBundle, useAppStore } from '../lib/store';
+import { CheckCircle, Circle } from '@phosphor-icons/react';
+import { ProfileEditor } from './ProfileEditor';
+import { MyHostArticleOffers } from '../article/MyHostArticleOffers';
+import { ProfileFavoritesEditor } from './ProfileFavoritesEditor';
+import { PaymentMethodsEditor } from './PaymentMethodsEditor';
+import { PayAccessPanel } from './PayAccessPanel';
+import { PracticeLines } from '../people/PracticeLines';
+import { ProfileShareLinks } from './ProfileShareLinks';
+import { canManageHostedMasterSelection, canStartProfileDraft, primaryTeaMasterAccount, profileReadiness } from './profileDomain';
+import type { FavoriteWrite, PaymentMethodWrite, SelfProfileUpdate } from './types';
+import { TYPOGRAPHY_CLASSES } from '../../designTokens';
+import { familyPageAllowsPay, familyPageNeedsReview } from '../../lib/familyContract';
+import { useAuth } from '../../hooks/useAuth';
+import { useStepParam } from '../../hooks/useStepParam';
+import { api } from '../../lib/api';
+import { hostArticlesOpen } from '../../lib/hostArticles';
+import { selectHasBundle, useAppStore } from '../../lib/store';
 
-export default function AccountProfilePage() {
+/** The step key for writing a piece to offer (Offer a piece, `?articleOffer=write`). */
+export const ARTICLE_OFFER_STEP = 'articleOffer';
+
+/**
+ * Your page: how other people see you (the public profile, its favourites,
+ * payment destinations and who may see them). It lives inside Settings, in
+ * the You step (`/account/settings#your-page`); `/account/profile` sends
+ * there. Writing a piece to offer is its own step, drawn by Settings alone.
+ */
+export function YourPage() {
   const auth = useAuth();
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [articleOfferStep, setArticleOfferStep] = useStepParam('articleOffer');
-  // Signing in comes back to the same step, such as Offer a piece.
-  const { search } = useLocation();
+  const [, setArticleOfferStep] = useStepParam(ARTICLE_OFFER_STEP);
   const memberships = useAppStore(state => state.memberships);
   const activeAccountId = useAppStore(state => state.activeAccountId);
   const platformRole = useAppStore(state => state.platformRole);
@@ -43,43 +47,26 @@ export default function AccountProfilePage() {
   const refreshProfile = () => queryClient.invalidateQueries({ queryKey: ['profile'] });
   const updateProfile = useMutation({ mutationFn: (value: SelfProfileUpdate & { id?: string }) => api.profile.updateSelf(value), onSuccess: refreshProfile });
 
-  if (!auth.isAuthenticated && auth.isSessionReady) {
-    return (
-      <main className="mx-auto w-full max-w-4xl px-4 py-12 pb-nav-gap md:px-6">
-        <p className={`${TYPOGRAPHY_CLASSES.subtitle} text-tea-text-sec`}>Sign in to prepare your host profile.</p>
-        <button type="button" onClick={() => navigate(authPagePath('signin', `/account/profile${search}`))} className="btn-primary tap-target mt-5">Sign in</button>
-      </main>
-    );
-  }
-
-  if (hostArticlesOpen() && auth.isAuthenticated && auth.isSessionReady && articleOfferStep === 'write') {
-    return (
-      <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-nav-gap-lg md:px-6 md:pt-10">
-        <MyHostArticleOffers writing onStep={setArticleOfferStep} />
-      </main>
-    );
-  }
-
   if (profileQuery.isLoading || !auth.isSessionReady) return <ProfileLoading />;
   if (profileQuery.isError) return <ProfileError message={profileQuery.error instanceof Error ? profileQuery.error.message : 'The profile could not be loaded.'} onRetry={() => profileQuery.refetch()} />;
 
   const profile = profileQuery.data?.profile ?? null;
+  // Someone who has no page and may not start one sees only the pieces they offer.
+  const hasPage = Boolean(profile || profileQuery.data?.can_create);
   const publicFavoriteCount = favoritesQuery.data?.favorites.filter(item => item.is_public && item.tea.is_public).length ?? 0;
   const publicPaymentCount = paymentsQuery.data?.methods.filter(item => item.is_published).length ?? 0;
   const readiness = profile ? profileReadiness(profile, { publicFavorites: publicFavoriteCount, paymentMethods: publicPaymentCount }) : [];
   const primaryAccount = profile ? primaryTeaMasterAccount(profile.associations) : null;
   const canManagePrimaryStock = canManageHostedMasterSelection(primaryAccount, activeAccountId, canManageStock);
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 pt-6 pb-nav-gap-lg md:px-6 md:pt-10">
-      <button type="button" onClick={() => navigate(-1)} className="tap-target inline-flex items-center gap-2 text-ui-12 text-tea-text-sec transition-colors hover:text-tea-text">
-        <ArrowLeft size={16} aria-hidden="true" /> Back
-      </button>
-      <header className="mt-8 max-w-3xl">
-        <p className={`${TYPOGRAPHY_CLASSES.label} text-tea-gold`}>{isFamily ? 'Your page' : 'Host identity'}</p>
-        <h1 className={`${TYPOGRAPHY_CLASSES.h1} mt-3 text-tea-text`}>Your public profile</h1>
-        <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-4 max-w-[62ch] text-tea-text-sec`}>{isFamily ? 'The tastings you share, a face if you want one, and where people can find you.' : 'One identity for your tea selections, writing, favorites, and payment destinations across every associated store.'}</p>
-        <a href="/account/settings" className="tap-target mt-4 inline-flex text-ui-13 text-tea-gold transition-colors hover:text-tea-gold-lt">Name, sign-in and appearance</a>
-      </header>
+    <section id="your-page" aria-labelledby={hasPage ? 'your-page-heading' : undefined} aria-label={hasPage ? undefined : 'Your page'} className="scroll-mt-6 mt-12 border-t border-tea-border pt-10">
+      {hasPage && (
+        <header className="max-w-3xl">
+          <p className={`${TYPOGRAPHY_CLASSES.label} text-tea-gold`}>{isFamily ? 'Your page' : 'Host identity'}</p>
+          <h2 id="your-page-heading" className={`${TYPOGRAPHY_CLASSES.h2} mt-3 text-tea-text`}>How others see you</h2>
+          <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-4 max-w-[62ch] text-tea-text-sec`}>{isFamily ? 'The tastings you share, a face if you want one, and where people can find you.' : 'One identity for your tea selections, writing, favorites, and payment destinations across every associated store.'}</p>
+        </header>
+      )}
 
       {profile && <PracticeLines slug={profile.id} tone="profile" />}
       {hostArticlesOpen() && <MyHostArticleOffers writing={false} onStep={setArticleOfferStep} />}
@@ -87,7 +74,7 @@ export default function AccountProfilePage() {
       {!profile ? (
         canStartProfileDraft(Boolean(profileQuery.data?.can_create), activeAccountId)
           ? <NewProfileForm name={auth.user?.name ?? ''} onCreate={value => updateProfile.mutateAsync(value)} />
-          : <section className="mt-14 max-w-2xl rounded-md border border-tea-border bg-tea-surface px-5 py-6"><h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>Profile setup unavailable</h2><p className="mt-2 text-ui-13 text-tea-text-sec">Your account cannot create a host profile yet. Nothing has been published.</p></section>
+          : null
       ) : (
         <div className="mt-14 space-y-20">
           <section aria-labelledby="profile-readiness-heading" className="space-y-5">
@@ -172,7 +159,7 @@ export default function AccountProfilePage() {
           </section>}
         </div>
       )}
-    </main>
+    </section>
   );
 }
 
@@ -203,11 +190,11 @@ function NewProfileForm({ name, onCreate }: { name: string; onCreate: (value: Se
 }
 
 function ProfileLoading() {
-  return <main aria-label="Loading profile" className="mx-auto w-full max-w-5xl animate-pulse px-4 pt-12 pb-nav-gap-lg md:px-6"><div className="h-4 w-28 rounded-md bg-tea-surface" /><div className="mt-6 h-12 w-72 max-w-full rounded-md bg-tea-surface" /><div className="mt-14 h-64 rounded-md border border-tea-border bg-tea-surface" /></main>;
+  return <section id="your-page" aria-label="Loading your page" className="scroll-mt-6 mt-12 animate-pulse border-t border-tea-border pt-10"><div className="h-4 w-28 rounded-md bg-tea-surface" /><div className="mt-6 h-12 w-72 max-w-full rounded-md bg-tea-surface" /><div className="mt-14 h-64 rounded-md border border-tea-border bg-tea-surface" /></section>;
 }
 
 function ProfileError({ message, onRetry }: { message: string; onRetry: () => void }) {
-  return <main className="mx-auto w-full max-w-3xl px-4 py-20 pb-nav-gap-lg md:px-6"><h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Profile unavailable</h1><p role="alert" className="mt-4 text-ui-13 text-tea-text-sec">{message}</p><button type="button" onClick={onRetry} className="tap-target mt-5 text-ui-13 text-tea-gold hover:text-tea-gold-lt">Retry</button></main>;
+  return <section id="your-page" className="scroll-mt-6 mt-12 border-t border-tea-border pt-10"><h2 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Your page could not be opened</h2><p role="alert" className="mt-4 text-ui-13 text-tea-text-sec">{message}</p><button type="button" onClick={onRetry} className="tap-target mt-5 text-ui-13 text-tea-gold hover:text-tea-gold-lt">Retry</button></section>;
 }
 
 function ProfileSectionState({ title, loading = false, message, onRetry }: { title: string; loading?: boolean; message?: string; onRetry?: () => void }) {

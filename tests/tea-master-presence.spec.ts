@@ -185,7 +185,7 @@ test.describe('the tea master\'s own page', () => {
     await signIn(page);
     const puts = await mock(page);
     await page.goto('/account/profile');
-    await expect(page.getByRole('heading', { name: 'Your public profile' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'How others see you' })).toBeVisible();
 
     // The last line lives in Your story. Who taught me is no longer asked,
     // but whatever was written there is kept and sent back untouched.

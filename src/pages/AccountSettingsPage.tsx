@@ -1,6 +1,6 @@
 import { authPagePath } from '../lib/authNavigation';
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../hooks/useAuth';
 import { api, setToken } from '../lib/api';
@@ -11,6 +11,28 @@ import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { anyoneHostsOpen } from '../lib/anyoneHosts';
 import { EmailConsentSettings } from '../components/account/EmailConsentSettings';
 import { PhoneNumberInput } from '../components/shared/PhoneNumberInput';
+import { CapsTabs } from '../components/shared/CapsTabs';
+import { MyHostArticleOffers } from '../components/article/MyHostArticleOffers';
+import { ARTICLE_OFFER_STEP, YourPage } from '../components/profile/YourPage';
+import { useStepParam } from '../hooks/useStepParam';
+import { useAdminBack } from '../admin/hooks/useAdminBack';
+import { hostArticlesOpen } from '../lib/hostArticles';
+import { selectIsOwnerTier, useAppStore } from '../lib/store';
+
+/**
+ * The one Settings page (Adrian, 2026-12-02). "You" is for everyone: your
+ * details, sign-in, appearance, email answers, and Your page (how others see
+ * you, once /account/profile). "Your shop" is for the owner tier: a single
+ * door to the shop's settings, which stay in Manage at /admin/account-settings
+ * because the Manage Settings room (with Members and Audit beside it) is
+ * built there. The step is in the address (`?step=shop`), so back walks it.
+ */
+const SETTINGS_STEPS = [
+  { id: 'you', label: 'You' },
+  { id: 'shop', label: 'Your shop' },
+] as const;
+type SettingsStep = typeof SETTINGS_STEPS[number]['id'];
+const SHOP_SETTINGS_PATH = '/admin/account-settings';
 
 const inputClass = "w-full bg-tea-surface border border-tea-border rounded-md px-3 min-h-tap py-2 text-ui-16 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors";
 const labelClass = "block label-caps text-tea-text-sec mb-1.5";
@@ -41,11 +63,26 @@ function PrimarySubmit({ label, loading, disabled = false }: { label: string; lo
 
 export default function AccountSettingsPage() {
   const navigate = useNavigate();
+  const back = useAdminBack('/account');
+  const { pathname, search, hash } = useLocation();
   const auth = useAuth();
-  // The public Tea Master identity is one link inside, shown only to someone
-  // who has one or may start one; for anyone else that page would refuse them.
+  const isOwnerTier = useAppStore(selectIsOwnerTier) || auth.isAdmin;
+  const activeAccountName = useAppStore(state => state.activeAccount?.name ?? null);
+  const [stepParam, setStep] = useStepParam('step', 'you');
+  const step: SettingsStep = isOwnerTier && stepParam === 'shop' ? 'shop' : 'you';
+  const [articleOfferStep, setArticleOfferStep] = useStepParam(ARTICLE_OFFER_STEP);
+  // Your page shows to someone who has a public page or may start one, and to
+  // a writer while pieces can be offered; for anyone else it would be empty.
   const profileQuery = useQuery({ queryKey: ['profile', 'self'], queryFn: api.profile.getSelf, enabled: auth.isAuthenticated });
-  const hasPublicIdentity = Boolean(profileQuery.data?.profile || profileQuery.data?.can_create);
+  const showsYourPage = Boolean(profileQuery.data?.profile || profileQuery.data?.can_create) || hostArticlesOpen();
+  // An address that names a part of Your page (#your-page, #pay-access) opens
+  // on it once that part is drawn.
+  const yourPageReady = step === 'you' && showsYourPage && profileQuery.isSuccess;
+  useEffect(() => {
+    if (!hash || !yourPageReady) return;
+    const frame = window.requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash, yourPageReady]);
   const { theme, toggleTheme } = useTheme();
 
   const [editName, setEditName] = useState(auth.user?.name || '');
@@ -171,7 +208,7 @@ export default function AccountSettingsPage() {
         <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
           <p className="text-ui-13 text-tea-text-sec mb-4">You need to be signed in to access account settings.</p>
           <button
-            onClick={() => navigate(authPagePath('signin', '/account/settings'))}
+            onClick={() => navigate(authPagePath('signin', pathname + search + hash))}
             className="btn-primary tap-target"
           >
             Sign in
@@ -181,22 +218,39 @@ export default function AccountSettingsPage() {
     );
   }
 
+  if (hostArticlesOpen() && articleOfferStep === 'write') {
+    return (
+      <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-nav-gap-lg md:px-6 md:pt-10">
+        <MyHostArticleOffers writing onStep={setArticleOfferStep} />
+      </main>
+    );
+  }
+
   return (
     <div className="max-w-5xl mx-auto px-4 md:px-6 pt-4 pb-nav-gap">
-      <button onClick={() => navigate(-1)} className="tap-target inline-flex min-h-tap items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors" aria-label="Back">
+      <button onClick={back} className="tap-target inline-flex min-h-tap items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors" aria-label="Back">
         <ArrowLeft size={14} /> Back
       </button>
-      <header className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <div>
-          <h1 className={TYPOGRAPHY_CLASSES.h2}>Account settings</h1>
-          <p className="mt-1 text-ui-13 text-tea-text-dim">Your details, sign-in methods and preferences.</p>
-        </div>
-        {hasPublicIdentity && <a href="/account/profile" className="tap-target inline-flex min-h-tap items-center text-ui-13 text-tea-gold hover:text-tea-gold-lt">Public profile and payment ↗</a>}
+      <header className="mb-5">
+        <h1 className={TYPOGRAPHY_CLASSES.h2}>Settings</h1>
+        {isOwnerTier && (
+          <div className="mt-2 border-b border-tea-border">
+            <CapsTabs ariaLabel="Settings" tabs={SETTINGS_STEPS} active={step} onChange={id => setStep(id === 'you' ? null : id)} />
+          </div>
+        )}
       </header>
 
+      {step === 'shop' ? (
+        <section aria-labelledby="shop-settings-heading" className="max-w-2xl border border-tea-border rounded-md bg-tea-surface p-4 md:p-5">
+          <h2 id="shop-settings-heading" className={TYPOGRAPHY_CLASSES.h3}>{activeAccountName ?? 'Your shop'}</h2>
+          <p className="mt-2 text-ui-13 text-tea-text-sec">The storefront, contacts for orders, shipping, Drive and the people who help run it.</p>
+          <Link to={SHOP_SETTINGS_PATH} className="btn-primary tap-target mt-4">Open shop settings</Link>
+        </section>
+      ) : (
+      <>
       <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <section aria-labelledby="profile-heading" className="min-w-0 border border-tea-border rounded-md bg-tea-surface p-4 md:p-5">
-          <h2 id="profile-heading" className={TYPOGRAPHY_CLASSES.h3}>Profile</h2>
+          <h2 id="profile-heading" className={TYPOGRAPHY_CLASSES.h3}>Your details</h2>
           <form onSubmit={handleEditProfile} className="mt-4 space-y-3">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 xl:grid-cols-2">
               <div>
@@ -262,7 +316,9 @@ export default function AccountSettingsPage() {
         </div>
       </div>
 
-      <details className="mt-5 border-t border-tea-border">
+      {showsYourPage && <YourPage />}
+
+      <details className="mt-12 border-t border-tea-border">
         <summary className="min-h-tap cursor-pointer py-3 text-ui-13 text-tea-text-dim hover:text-tea-text focus-visible:outline-tea-gold">Delete account</summary>
         <form onSubmit={handleDeleteAccount} className="max-w-md space-y-3 pb-4">
           <p className="text-ui-13 text-tea-text-sec">Permanently remove your profile, order history and tasting journal.{anyoneHostsOpen() && ' Any seat you hold at a table still to come is given up, and the next guest waiting is offered it.'} This cannot be undone.</p>
@@ -273,6 +329,8 @@ export default function AccountSettingsPage() {
           <button type="submit" disabled={deleteLoading || deleteConfirmText !== 'DELETE' || hasPassword !== true} className="min-h-tap inline-flex items-center gap-2 rounded-md border border-tea-border px-4 py-2 text-ui-13 text-tea-text hover:bg-tea-accent-sub disabled:opacity-40 disabled:cursor-not-allowed">{deleteLoading && <Loader2 size={14} className="animate-spin" />}Permanently delete account</button>
         </form>
       </details>
+      </>
+      )}
     </div>
   );
 }

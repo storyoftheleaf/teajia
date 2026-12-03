@@ -463,9 +463,9 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
     {
       id: 'journey',
       verb: 'journey',
-      hint: 'sessions, teas met, seals',
+      hint: 'the tables you sat at',
       icon: <Footprints {...ICON_PROPS} />,
-      onClick: () => { onClose(); navigate('/account/journey'); },
+      onClick: () => { onClose(); navigate('/account/sits'); },
     },
     ...(canReadAtlas ? [{
       id: 'atlas',
@@ -634,7 +634,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
           <div className="border-t border-tea-border">
             <button
               type="button"
-              onClick={() => { onClose(); navigate('/account/profile#pay-access'); }}
+              onClick={() => { onClose(); navigate('/account/settings#pay-access'); }}
               className="flex min-h-[52px] w-full items-center justify-between border-b border-tea-border text-left"
               style={{ WebkitTapHighlightColor: 'transparent' }}
             >
@@ -642,7 +642,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => { onClose(); navigate('/account/profile#pay-access'); }}
+              onClick={() => { onClose(); navigate('/account/settings#pay-access'); }}
               className="flex min-h-[52px] w-full items-center justify-between border-b border-tea-border text-left"
               style={{ WebkitTapHighlightColor: 'transparent' }}
             >

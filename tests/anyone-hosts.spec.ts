@@ -706,7 +706,7 @@ for (const size of SIZES) {
         });
         await signIn(host.page, stranger!.email, PASSWORD);
         await check(host, 'the host sees nothing of it', `6-${tag}`, async () => {
-          for (const path of [`/account/host/${plain!.id}`, `/account/host/${plain!.id}?part=after`, '/account/host', '/account/journey']) {
+          for (const path of [`/account/host/${plain!.id}`, `/account/host/${plain!.id}?part=after`, '/account/host', '/account/sits']) {
             await host.page.goto(path);
             await host.page.waitForLoadState('networkidle');
             const body = await host.page.locator('body').innerText();
@@ -866,7 +866,7 @@ for (const size of SIZES) {
         let sitPath = '';
         await check(old, 'set up: an old private sit on the old door', `9-${tag}`, async () => {
           await signIn(old.page, stranger!.email, PASSWORD, OFF_URL);
-          await old.page.goto(`${OFF_URL}/account/journey`);
+          await old.page.goto(`${OFF_URL}/account/sits`);
           await old.page.getByRole('button', { name: 'Start a sit' }).click();
           await expect(old.page.getByRole('heading', { name: 'Tea sit' })).toBeVisible();
           sitPath = new URL(old.page.url()).pathname;
@@ -898,7 +898,7 @@ for (const size of SIZES) {
         try {
           await signIn(now.page, stranger!.email, PASSWORD);
           await check(now, 'Journey lists the old sit beside the new tables', `9-${tag}`, async () => {
-            await now.page.goto('/account/journey');
+            await now.page.goto('/account/sits');
             const section = now.page.locator('section[aria-labelledby="member-sits-title"]');
             await expect(section.getByRole('heading', { name: 'Sits and tables' })).toBeVisible();
             const list = section.getByTestId('journey-sits-and-tables');
@@ -910,9 +910,9 @@ for (const size of SIZES) {
           });
           await check(now, 'the old sit opens where it always did, unchanged', `9-${tag}`, async () => {
             const { oldSit } = readShared(w);
-            await now.page.goto('/account/journey');
+            await now.page.goto('/account/sits');
             await now.page.locator(`a[href$="/sits/${oldSit!.id}"]`).click();
-            await expect(now.page).toHaveURL(new RegExp(`/account/journey/sits/${oldSit!.id}$`));
+            await expect(now.page).toHaveURL(new RegExp(`/account/sits/${oldSit!.id}$`));
             await expect(now.page.getByRole('link', { name: 'View public recap' })).toBeVisible();
             await assertNoOverflow(now.page, 'the old sit');
           });
@@ -965,7 +965,7 @@ for (const size of SIZES) {
           expect(made.status, `making a table with Launch 3 closed: ${made.text}`).toBeGreaterThanOrEqual(400);
         });
         await check(person, 'Journey is the old Journey: private sits and Start a sit', `10-${tag}`, async () => {
-          await person.page.goto(`${OFF_URL}/account/journey`);
+          await person.page.goto(`${OFF_URL}/account/sits`);
           const section = person.page.locator('section[aria-labelledby="member-sits-title"]');
           await expect(section.getByRole('heading', { name: 'Private sits' })).toBeVisible();
           await expect(section.getByRole('button', { name: 'Start a sit' })).toBeVisible();
