@@ -121,9 +121,9 @@ export default function TeaSpaceIdeasPage() {
         </SplitBand>
       </BandRun>
 
-      <Band drawn centered kicker="What Teajia brings" heading="The eye, and the piece you were looking for">
+      <Band drawn centered kicker="What Teajia brings" heading="The eye, and the feeling you were looking for">
         <BandLine>
-          Teaware, antiques and old furniture are everywhere in Asia, in markets, workshops and private collections. Most of it is not what you want. What Teajia brings is the eye: an aesthetic that holds a room together, the knowledge of what each piece is and where it came from, and the ability to find exactly the one you are looking for.
+          Teaware, antiques and old furniture are everywhere in Asia, in markets, workshops and private collections. What you are looking for is rarely a piece. It is a feeling: how a room holds you when you sit down to pour, often one you could not have described before you felt it. What Teajia brings is the eye for that: an aesthetic that holds a space together, the knowledge of what each piece is and where it came from, and the ability to find the ones that make the room feel the way it should.
         </BandLine>
         <BandLine>
           Teajia designs the space with you, chooses its pieces and its teas, and stays with you after, for reordering, deepening your knowledge and growing the practice.
