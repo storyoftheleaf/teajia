@@ -366,7 +366,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         </LedgerBlock>
       )}
       {pastSeats.length > 0 && (
-        <LedgerBlock id="your-sits" label="Your sits">
+        <LedgerBlock id="your-sits" label="Your sits" to="/account/sits">
           <ul className="m-0 list-none p-0">
             {pastSeats.slice(0, 4).map(seat => (
               <LedgerRow

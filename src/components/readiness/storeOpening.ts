@@ -17,7 +17,7 @@ export type StoreOpeningRefusal = {
   route: string;
 };
 
-const PROFILE_ROUTE = '/account/profile';
+const PROFILE_ROUTE = '/account/settings#your-page';
 
 const FIXES: Record<string, { fix: string; route: string }> = {
   // Nobody to pay almost always means no Tea Master profile exists yet, not that

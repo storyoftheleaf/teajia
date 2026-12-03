@@ -311,7 +311,7 @@ describe.each([false, true])('older sessions with switches open = %s', open => {
     } finally { sqlite.close(); }
   });
 
-  it('opens and edits an old private sit from Journey while preserving its tea and private note', async () => {
+  it('opens and edits an old private sit from Your sits while preserving its tea and private note', async () => {
     const { db, sqlite } = oldShop();
     try {
       const path = '/api/me/private-sits';
@@ -330,7 +330,7 @@ describe.each([false, true])('older sessions with switches open = %s', open => {
       const archiveRows = await (await call(path)).json();
       const tableRows = open ? await tables.json() : { tables: [] };
       const links = await renderSitArchive(open, archiveRows, tableRows);
-      expect(links).toContain('href="/account/journey/sits/legacy-sit"');
+      expect(links).toContain('href="/account/sits/legacy-sit"');
       if (open) {
         const table = await newTable.json() as { id: string };
         expect(tableRows).toMatchObject({ tables: [{ id: table.id, seats: 1, door: 'request' }] });

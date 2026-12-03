@@ -82,7 +82,7 @@ const GuestManagement = lazyWithRetry(() => import('./components/events/GuestMan
 const ResetPasswordPage = lazyWithRetry(() => import('./pages/ResetPasswordPage'));
 const OrderStatusPage = lazyWithRetry(() => import('./pages/OrderStatusPage'));
 const JourneyPage = lazyWithRetry(() => import('./pages/JourneyPage'));
-const AccountJourneyPage = lazyWithRetry(() => import('./pages/AccountJourneyPage'));
+const YourSitsPage = lazyWithRetry(() => import('./pages/YourSitsPage'));
 const PassportPage = lazyWithRetry(() => import('./pages/PassportPage'));
 const GuestInviteClaimPage = lazyWithRetry(() => import('./pages/GuestInviteClaimPage'));
 const SamplePage = lazyWithRetry(() => import('./pages/SamplePage'));
@@ -161,7 +161,6 @@ const CraftRenewalPorcelain = lazyWithRetry(() => import('./pages/read/CraftRene
 const ReadNotFound = lazyWithRetry(() => import('./pages/read/ReadNotFound'));
 const PublicCollectionPage = lazyWithRetry(() => import('./pages/PublicCollectionPage'));
 const ContributorProfilePage = lazyWithRetry(() => import('./pages/ContributorProfilePage'));
-const AccountProfilePage = lazyWithRetry(() => import('./pages/AccountProfilePage'));
 const ProfileFavoritesPage = lazyWithRetry(() => import('./pages/ProfileFavoritesPage'));
 const ProfilePaymentPage = lazyWithRetry(() => import('./pages/ProfilePaymentPage'));
 const ContributorsIndexPage = lazyWithRetry(() => import('./pages/ContributorsIndexPage'));
@@ -269,6 +268,7 @@ import OldAtlasRedirect from './atlas/OldAtlasRedirect';
 import { usePullToRefresh } from './hooks/usePullToRefresh';
 import { hostCreditOpen } from './lib/hostCredit';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, sectionTitle } from './lib/siteMeta';
+import { MovedTo } from './components/shared/MovedTo';
 
 // View Transitions API feature detection (#46)
 const supportsViewTransitions = typeof document !== 'undefined' && 'startViewTransition' in document;
@@ -1271,16 +1271,21 @@ const AppContent = () => {
                 <Route path="/account/cellar" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><CellarPage /></Suspense></ErrorBoundary>} />
                 {favouritesOpen() && <Route path="/account/favourites" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><FavouritesPage /></Suspense></ErrorBoundary>} />}
                 <Route path="/account/collections" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SharedCollectionsPage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/journey/sits/:id" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}>
+                <Route path="/account/sits" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><YourSitsPage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/sits/invite" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><MemberSitInvitePage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/sits/:id" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}>
                   <MemberSitPage renderPhotos={sit => <PrivateSubjectPhotos subject="member-sit" subjectId={sit.id} />} />
                 </Suspense></ErrorBoundary>} />
-                <Route path="/account/journey/sit-invite" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><MemberSitInvitePage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/journey" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><AccountJourneyPage /></Suspense></ErrorBoundary>} />
+                {/* Journey became Your sits (Adrian, 2026-12-02). */}
+                <Route path="/account/journey" element={<MovedTo to="/account/sits" />} />
+                <Route path="/account/journey/sit-invite" element={<MovedTo to="/account/sits/invite" />} />
+                <Route path="/account/journey/sits/:id" element={<MovedTo to={({ id }) => `/account/sits/${encodeURIComponent(id ?? '')}`} />} />
                 <Route path="/dev/library-preview/authorize" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><LibraryPreviewAuthorize /></Suspense></ErrorBoundary>} />
                 <Route path="/signin" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SignInPage /></Suspense></ErrorBoundary>} />
                 <Route path="/signup" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SignUpPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/settings" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><AccountSettingsPage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/profile" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><AccountProfilePage /></Suspense></ErrorBoundary>} />
+                {/* Your page lives in Settings, in the You step. */}
+                <Route path="/account/profile" element={<MovedTo to="/account/settings" hash="#your-page" />} />
                 <Route path="/account/orders" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><OrderHistoryPage /></Suspense></ErrorBoundary>} />
                 {hostCreditOpen() && <Route path="/account/tea-credit" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><TeaCreditPage /></Suspense></ErrorBoundary>} />}
                 <Route path="/account/orders/:id" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><OrderDetailPage /></Suspense></ErrorBoundary>} />
