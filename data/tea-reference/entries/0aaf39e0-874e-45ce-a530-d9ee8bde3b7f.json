@@ -1,6 +1,6 @@
 {
   "status": "draft",
-  "composedAt": "2026-12-03T04:46:16.073Z",
+  "composedAt": "2026-12-03T05:00:33.752Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -20,15 +20,15 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "An tea is one of the names sellers use today for [Liu An basket tea](liu-an:definition), a [dark tea](dark:definition) packed into small bamboo baskets and kept for years. Despite the Liu An name, it is made in Qimen County in southern Anhui, from the same small-leaf Qimen bush that gives [Keemun](anhui:keemun) its red tea. It is a different tea from the green tea of Lu'an city in the west, and [the two names](anhui:lu-an-names) are easy to mix up."
+        "text": "An cha is one of the names sellers use for [Liu An basket tea](liu-an:definition), a [dark tea](dark:definition), which means its leaf is left to change slowly in warmth and moisture after it is made. The name sounds like the city of Lu'an, but this tea is made in Qimen County in southern Anhui. It comes from the same local Qimen bush as [Keemun](anhui:keemun) red tea. The name is said to come from the old Liu An way of making and trading the tea, not from the city. Spring leaf is picked around Grain Rain and first made much like a green tea. In autumn it is fired over charcoal and left outdoors on bamboo mats for one night to [take the dew](liu-an:making). Then it is steamed soft, packed into baskets [lined with bamboo leaf](liu-an:basket) and fired once more."
       },
       {
-        "layer": "type",
-        "text": "Basket tea starts as spring leaf made much like a green tea, then rests through the summer and is fired over charcoal in autumn. The step that sets it apart comes next: the fired tea is spread outdoors on bamboo mats for a single night to [take the dew](liu-an:making), gathered before sunrise, steamed soft and packed into [baskets lined with bamboo leaf](liu-an:basket). Makers commonly let it rest for about three years before selling it, so this 2023 basket has now had that rest."
+        "layer": "grade",
+        "text": "When a seller calls a tea [wild](wild:definition), the word can mean two things. It can mean trees that grew up in the forest and were never planted or tended, or a planted garden that was left alone for years. The trade calls the second kind huang ye. The word on the label is the seller's, so on its own it does not tell you which kind of garden this leaf came from."
       },
       {
         "layer": "age",
-        "text": "From here the tea can keep going. Liu An is said to [grow mellower with years](liu-an:ageing) in its basket, which is why it wants a dry, clean place away from smells and sun, in wrapping that breathes rather than a sealed bag."
+        "text": "This basket was made in 2023. Basket tea is usually rested for some years before it is sold, commonly three. The trade holds that Liu An keeps [improving with years in its basket](liu-an:ageing) as long as it is kept dry, clean and away from strong smells and direct sun."
       }
     ],
     "notice": {
@@ -55,16 +55,16 @@
       "rev": 1
     },
     {
-      "claimId": "anhui:lu-an-names",
-      "rev": 1
-    },
-    {
       "claimId": "liu-an:making",
       "rev": 1
     },
     {
       "claimId": "liu-an:basket",
       "rev": 1
+    },
+    {
+      "claimId": "wild:definition",
+      "rev": null
     },
     {
       "claimId": "liu-an:ageing",

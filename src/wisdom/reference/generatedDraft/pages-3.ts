@@ -676,16 +676,16 @@ export const PART: readonly DraftReferencePage[] = [
   {
     "id": "sticky-rice",
     "slug": "sticky-rice",
-    "kind": "tea_type",
-    "label": "Sticky rice pu’er",
+    "kind": "leaf_grade",
+    "label": "Sticky rice",
     "visibility": "draft",
-    "nativeName": "糯米香普洱",
-    "parentId": "puer",
+    "nativeName": "糯米香",
+    "classOf": "any",
     "sourceIds": [],
     "sections": [
       {
         "key": "definition",
-        "label": "What sticky rice pu’er is",
+        "label": "What sticky rice means on a tea",
         "sourceIds": []
       },
       {

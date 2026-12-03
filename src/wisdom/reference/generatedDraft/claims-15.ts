@@ -368,19 +368,15 @@ export const PART: readonly DraftClaim[] = [
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "sticky",
-        "rice"
-      ]
+      "grade": "sticky-rice"
     },
     "terms": [],
     "rev": null,
     "scope": "",
-    "text": "Almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. The earthy ripe pu’er base sits underneath in a red-brown liquor. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
+    "text": "Almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
     "sourceIds": [],
     "reviewState": "draft",
-    "pendingText": "Almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. The earthy ripe pu’er base sits underneath in a red-brown liquor. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
+    "pendingText": "Almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
     "previousRevisions": [],
     "pageVisibility": "draft"
   },
@@ -388,16 +384,12 @@ export const PART: readonly DraftClaim[] = [
     "claimId": "sticky-rice:definition",
     "pageId": "sticky-rice",
     "sectionKey": "definition",
-    "label": "What sticky rice pu’er is",
-    "axis": "type",
+    "label": "What sticky rice means on a tea",
+    "axis": "grade",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "sticky",
-        "rice"
-      ]
+      "grade": "sticky-rice"
     },
     "terms": [
       {
@@ -408,10 +400,10 @@ export const PART: readonly DraftClaim[] = [
     ],
     "rev": null,
     "scope": "",
-    "text": "Sticky rice pu’er is sold as ripe pu’er with the dried leaf of a southern Yunnan herb mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf. It is sold pressed into cakes and small tuo, and loose.",
+    "text": "Sticky rice on a tea’s name means the dried leaf of a southern Yunnan herb has been mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf. The herb goes with more than one kind of tea. It began with the green tea of Yunnan, and it is now mixed into raw and ripe pu’er too, often pressed into small tuo.",
     "sourceIds": [],
     "reviewState": "draft",
-    "pendingText": "Sticky rice pu’er is sold as ripe pu’er with the dried leaf of a southern Yunnan herb mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf. It is sold pressed into cakes and small tuo, and loose.",
+    "pendingText": "Sticky rice on a tea’s name means the dried leaf of a southern Yunnan herb has been mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf. The herb goes with more than one kind of tea. It began with the green tea of Yunnan, and it is now mixed into raw and ripe pu’er too, often pressed into small tuo.",
     "previousRevisions": [],
     "pageVisibility": "draft"
   },
@@ -420,23 +412,19 @@ export const PART: readonly DraftClaim[] = [
     "pageId": "sticky-rice",
     "sectionKey": "the-herb",
     "label": "The herb",
-    "axis": "process",
+    "axis": "grade",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "sticky",
-        "rice"
-      ]
+      "grade": "sticky-rice"
     },
     "terms": [],
     "rev": null,
     "scope": "",
-    "text": "Nuo mi xiang is a small plant of the acanthus family that grows in the tropical forest of Xishuangbanna, around Mengla, near the border with Laos. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people of the region have long put its leaf in their tea. Only a small share of herb leaf goes into the ripe tea.",
+    "text": "Nuo mi xiang is a small plant of the acanthus family that grows in the shady, damp forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea. The leaf is dried in the shade and kept with the tea for a while before it is pressed, and only a small share of herb goes in.",
     "sourceIds": [],
     "reviewState": "draft",
-    "pendingText": "Nuo mi xiang is a small plant of the acanthus family that grows in the tropical forest of Xishuangbanna, around Mengla, near the border with Laos. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people of the region have long put its leaf in their tea. Only a small share of herb leaf goes into the ripe tea.",
+    "pendingText": "Nuo mi xiang is a small plant of the acanthus family that grows in the shady, damp forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea. The leaf is dried in the shade and kept with the tea for a while before it is pressed, and only a small share of herb goes in.",
     "previousRevisions": [],
     "pageVisibility": "draft"
   },
@@ -943,6 +931,46 @@ export const PART: readonly DraftClaim[] = [
         "text": "Oolong came to Taiwan with settlers from Fujian and was grown for sale in the nineteenth century. In the 1860s the Scottish merchant John Dodd, working with the Taipei merchant Li Chunsheng, sold it abroad as Formosa Oolong, and tea became one of the island’s leading exports, which it stayed under Japanese rule. In the late twentieth century the market turned inward: more Taiwan tea was drunk at home than sold abroad, and high mountain oolong became one of the island’s most prized teas.",
         "approvedAt": "2026-11-24",
         "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "taiwan-oolong:muzha",
+    "pageId": "taiwan-oolong",
+    "sectionKey": "muzha",
+    "label": "Muzha Tieguanyin",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "muzha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "木柵鐵觀音",
+        "pinyin": "mùzhà tiěguānyīn",
+        "gloss": "Muzha Tieguanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from Muzha, Taiwan",
+    "text": "Muzha, in southern Taipei, is the home of Taiwan’s traditional Tieguanyin. The tea master Zhang Naimiao is credited with bringing the cultivar there from Anxi, with a clansman, during the years of Japanese rule in Taiwan; the year is told differently. The traditional Muzha style is a more oxidised, charcoal-roasted tea, its leaf wrapped in cloth and rolled again and again.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oolong from Muzha, Taiwan",
+        "text": "Muzha, in southern Taipei, is the home of Taiwan’s traditional Tieguanyin. The tea master Zhang Naimiao is credited with bringing the cultivar there from Anxi, with a clansman, during the years of Japanese rule in Taiwan; the year is told differently. The traditional Muzha style is a more oxidised, charcoal-roasted tea, its leaf wrapped in cloth and rolled again and again.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
         "evidenceIds": []
       }
     ],

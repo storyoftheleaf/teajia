@@ -1,6 +1,6 @@
 {
   "status": "draft",
-  "composedAt": "2026-12-03T04:47:48.434Z",
+  "composedAt": "2026-12-03T05:01:11.967Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -19,16 +19,16 @@
     "productId": "3fcd9f5f-7b1d-415a-9932-91fcc0f23b7b",
     "paragraphs": [
       {
-        "layer": "place",
-        "text": "This basket comes from [Qimen County](anhui:keemun) in southern Anhui, the same county where Keemun red tea began in the late nineteenth century. The tea hills there are humid, with plenty of rain and mist that lies on the mountains for much of the year. People in the trade link that cover, together with the acidic, well drained mountain soil, to [slow growing leaf](anhui:land-and-climate), and the cold winters let the bushes rest so the spring leaf comes on strong."
+        "layer": "grade",
+        "text": "Huangye (荒野) is the trade's word for [wild-grown](wild:definition) tea, which means a garden that people planted once and then left alone for years. That is different from truly wild tea, which comes from trees that grew up by themselves in forest, and very little of that ever reaches the market. On its own, the word wild on a label doesn't tell you which of the two you're buying. This tea’s name says huangye, the word sellers use for a garden planted once and then left alone."
       },
       {
         "layer": "type",
-        "text": "An Cha, or [An tea](liu-an:definition), is one of the names sellers use for Liu An basket tea. It is made around Luxi and Rongkou in Qimen, from the same local small leaf bush that gives Keemun. The name is said to come from the old Liu An way of making and trading, so the tea is not made in the city of Lu'an. It is a [dark tea](dark:definition), which means the leaf keeps changing in warmth and moisture after it is made, and that is why the trade calls it post fermented. The leaf is picked in spring, made much like a green tea and fired over charcoal in autumn. Then it is spread on bamboo mats outdoors for one night to [take the dew](liu-an:making), steamed soft, packed into [baskets lined with bamboo leaf](liu-an:basket) and fired over charcoal once more."
+        "text": "An Cha (安茶) is one of the names sellers use for [Liu An basket tea](liu-an:definition). It's a [dark tea](dark:definition), so after the leaf is made it is left to change slowly in warmth and moisture. The name can mislead you, because it has nothing to do with the green tea from the city of Lu'an. It is made in Qimen County in southern Anhui, from the same small-leaf local bush that gives [Keemun](anhui:keemun) red tea. The [Qimen hills](anhui:land-and-climate) are humid, and mist lies on them for much of the year over acidic, well-drained soil. The cold winters let the bushes rest, so the spring leaf comes on strong. Spring leaf is first made much like a green tea and fired over charcoal in autumn. Then it is spread outdoors for one night to take the [night dew](liu-an:making), steamed soft, and packed into bamboo baskets lined with [bamboo leaf](liu-an:basket)."
       },
       {
         "layer": "age",
-        "text": "This basket was made in 2024, so it is two years old. Makers usually let Liu An rest for some years before they sell it, commonly three, and people go on keeping it long after that, because it is said to [improve with years in its basket](liu-an:ageing)."
+        "text": "This basket was made in 2024. Liu An is [said to improve](liu-an:ageing) with years kept in its basket."
       }
     ],
     "notice": {
@@ -43,12 +43,8 @@
   },
   "claimUses": [
     {
-      "claimId": "anhui:keemun",
-      "rev": 1
-    },
-    {
-      "claimId": "anhui:land-and-climate",
-      "rev": 1
+      "claimId": "wild:definition",
+      "rev": null
     },
     {
       "claimId": "liu-an:definition",
@@ -56,6 +52,14 @@
     },
     {
       "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:keemun",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:land-and-climate",
       "rev": 1
     },
     {

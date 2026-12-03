@@ -1,6 +1,6 @@
 {
   "status": "draft",
-  "composedAt": "2026-12-03T04:47:13.840Z",
+  "composedAt": "2026-12-03T04:59:35.862Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -20,15 +20,15 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "An Cha is a [dark tea](dark:definition) from southern Anhui, packed loose into small bamboo baskets and meant to be kept for years. Gongjian, often translated as \"tribute tip\", is a [grade word](gongjian:definition) for basket dark teas, and it tells you how tender the leaf is. The same word also appears on the basket teas of Anhua in Hunan, where it marks a different rank, so here it should be read as a grade of An Cha alone."
-      },
-      {
-        "layer": "place",
-        "text": "You may also see this tea sold as [Liu An basket tea](liu-an:definition), but it is made in Qimen County, not in the city of Lu'an. The name comes from the old Liu An way of making and trading the tea, and it has nothing to do with the [green tea from Lu'an](anhui:lu-an-names). The leaf comes from the local small-leaf Qimen bush, the same plant behind [Keemun](anhui:keemun), the red tea that put Qimen on the map in the late nineteenth century."
+        "text": "Gongjian, usually sold in English as tribute tip, is a [grade word for basket teas](gongjian:definition) that tells you how tender the leaf was when it was picked. The same word also appears on the basket teas of Anhua in Hunan, but it does not mark the same rank there. On this tea, it should be read as An Cha's own grade."
       },
       {
         "layer": "type",
-        "text": "The leaf is picked in spring and first made much like a green tea. In autumn it is fired over charcoal and then [spread outdoors for one night to take the dew](liu-an:making), and it is gathered again before sunrise. It is then steamed soft, packed into baskets lined with [bamboo leaf](liu-an:basket) and fired once more. At two years old this basket is still young. People keep [Liu An](liu-an:ageing) for years in its basket so it can change, and they store it somewhere dry and clean, away from sun and smells, in wrapping that lets it breathe."
+        "text": "An Cha, or An tea, is one of the names sellers use for [Liu An basket tea](liu-an:definition). It is a [dark tea](dark:definition), which means the leaf is left to change slowly after it has been made. It is grown and made in [Qimen County](anhui:keemun) in southern Anhui, from the same local Qimen bush that gives Keemun its red tea. The name is easy to confuse with something else: it has nothing to do with the city of Lu'an or its green tea, [Lu'an Guapian](anhui:lu-an-names). It is said to come from the old Liu An way of making and trading. The leaf is picked in spring and first made much like a green tea. In autumn it is sorted and fired over charcoal. Then it is spread outdoors on bamboo mats for one night to [take the dew](liu-an:making), steamed soft, packed into [baskets lined with bamboo leaf](liu-an:basket) and fired once more."
+      },
+      {
+        "layer": "age",
+        "text": "This basket dates from 2024, so it is two years old. Basket tea is traditionally rested for a few years before it is sold, commonly three, and drinkers [keep it in its basket](liu-an:ageing) for many years beyond that so it can keep changing. If you keep it, store it dry and clean, away from smells and direct sun, in wrapping that breathes rather than anything airtight."
       }
     ],
     "notice": {
@@ -43,10 +43,6 @@
   },
   "claimUses": [
     {
-      "claimId": "dark:definition",
-      "rev": 1
-    },
-    {
       "claimId": "gongjian:definition",
       "rev": null
     },
@@ -55,11 +51,15 @@
       "rev": 1
     },
     {
-      "claimId": "anhui:lu-an-names",
+      "claimId": "dark:definition",
       "rev": 1
     },
     {
       "claimId": "anhui:keemun",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:lu-an-names",
       "rev": 1
     },
     {

@@ -1,6 +1,6 @@
 {
   "status": "draft",
-  "composedAt": "2026-12-03T04:51:49.969Z",
+  "composedAt": "2026-12-03T05:01:39.023Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -22,12 +22,12 @@
     "productId": "41aaf817-d053-4b97-a911-3a4bc9ad45b5",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "Wulongshan is the mountain in Yunnan where this leaf grew, and it gives the tea the first word of its name. The leaf was made into a pressed cake."
+        "layer": "place",
+        "text": "Wulongshan is the mountain in Yunnan where the leaf for this cake grew. The leaf was made into [ripe pu’er](shou:definition), which means it was fermented in a warm, damp pile before it was pressed. That pile was developed so the tea would be ready to drink soon after it is made, while raw pu’er skips the pile and is usually kept for years."
       },
       {
         "layer": "type",
-        "text": "The words sticky rice do not mean there is rice in the cake. This is [ripe pu’er](shou:definition), leaf fermented in a warm, damp pile so that it is ready to drink soon after it is made, with a small share of dried leaf from a southern Yunnan herb mixed in. The herb is [nuo mi xiang](sticky-rice:definition), which means sticky rice scent. It gets that name because its leaf, once dried, smells of cooked glutinous rice.\n\nIt is a small plant that grows in the tropical forest of [Xishuangbanna](sticky-rice:the-herb), around Mengla near the border with Laos. The Dai people there have put its leaf in their tea for a long time, and the pu’er trade took the habit from them."
+        "text": "A second leaf is mixed in with the tea, and that is what makes it [sticky rice pu’er](sticky-rice:definition). It comes from a small herb called nuo mi xiang (糯米香), or sticky rice scent, named for the cooked glutinous rice its dried leaf calls to mind. There is no rice in the cake at all, because the name comes from the herb. [The plant](sticky-rice:the-herb) grows in the tropical forest around Mengla in Xishuangbanna, near the border with Laos, and the Dai people there have long put its leaf in their tea. Only a small share of herb leaf goes in with the ripe tea."
       }
     ],
     "notice": {

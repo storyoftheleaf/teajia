@@ -28,10 +28,6 @@
       {
         "layer": "age",
         "text": "This tea was made in 1960. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten years, and it holds that the way a tea was stored matters as much as how long it was kept."
-      },
-      {
-        "layer": "type",
-        "text": "Nineteen sixty was a lean time for Liu Bao. War and blockade had cut its [river trade](liu-bao:history) from the late 1930s. In the decades that followed, the planned economy changed who could buy and sell tea, and production kept falling."
       }
     ],
     "notice": {
@@ -63,10 +59,6 @@
     },
     {
       "claimId": "liu-bao:age-aged",
-      "rev": 1
-    },
-    {
-      "claimId": "liu-bao:history",
       "rev": 1
     },
     {

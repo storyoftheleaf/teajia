@@ -16972,14 +16972,10 @@
     {
       "claim_id": "sticky-rice:definition",
       "basis": "trade_knowledge",
-      "axis": "type",
+      "axis": "grade",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Shou",
-        "process_in_name": [
-          "sticky",
-          "rice"
-        ]
+        "grade": "sticky-rice"
       },
       "attribution": null,
       "terms": [
@@ -16997,14 +16993,10 @@
     {
       "claim_id": "sticky-rice:the-herb",
       "basis": "trade_knowledge",
-      "axis": "process",
+      "axis": "grade",
       "listing_eligible": true,
       "applies_when": {
-        "type": "Shou",
-        "process_in_name": [
-          "sticky",
-          "rice"
-        ]
+        "grade": "sticky-rice"
       },
       "attribution": null,
       "terms": [],
@@ -17019,11 +17011,7 @@
       "axis": "sensory_observation",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Shou",
-        "process_in_name": [
-          "sticky",
-          "rice"
-        ]
+        "grade": "sticky-rice"
       },
       "attribution": null,
       "terms": [],

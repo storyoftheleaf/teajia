@@ -42,7 +42,6 @@ export const TEA_PROCESSES: readonly TeaProcess[] = [
   { id: 'gaba', name: 'GABA', altNames: ['Jiayelong', '佳葉龍', '佳叶龙'], pageId: 'gaba' },
   { id: 'tea-heads', name: 'Tea heads', altNames: ['Tea head', 'Lao cha tou', 'Laochatou', '老茶头', '老茶頭', '茶头', '茶頭'], pageId: 'tea-heads' },
   { id: 'wet-piling', name: 'Wet piling', altNames: ['Wet piled', 'Wo dui', 'Wodui', '渥堆'], pageId: 'shou', sectionKey: 'wet-piling' },
-  { id: 'sticky-rice', name: 'Sticky rice', altNames: ['Nuo mi xiang', 'Nuomixiang', '糯米香'], pageId: 'sticky-rice' },
   { id: 'bamboo-tube', name: 'Bamboo tube', altNames: ['Zhu tong', 'Zhutong', '竹筒'], pageId: 'bamboo-tube' },
 ];
 

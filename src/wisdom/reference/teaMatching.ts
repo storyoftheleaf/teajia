@@ -3,7 +3,7 @@
 // composer (composeInputs.ts) and by the needs check (wisdomNeeds.ts), so the
 // check reports exactly what composing would find.
 import type { DraftReferencePage, ListingFacts, PublicClaim } from './claims';
-import { appliesTo, conditionCount } from './listingPassages';
+import { appliesTo } from './listingPassages';
 import { matchMarks, matchNamedIn } from '../producers';
 import { TEA_PROCESSES, type TeaProcess } from '../vocabulary';
 
@@ -16,16 +16,11 @@ export const KIT_KINDS: readonly DraftReferencePage['kind'][] = ['tea_type', 'te
 /** The tea's kit pages, most specific first: a type within a family (Liu Bao, Shou) before the family (Dark, Pu'er). */
 export function kitPagesFor<P extends WisdomPageRef>(facts: ListingFacts, claims: readonly PublicClaim[], pages: readonly P[]): P[] {
   const kinds = new Map(pages.map(page => [page.id, page]));
-  const matching = claims.filter(claim => KIT_KINDS.includes(kinds.get(claim.pageId)?.kind as DraftReferencePage['kind']) && appliesTo(claim.appliesWhen, facts));
-  // Within one kind, the page whose sections ask more of the tea is the more specific one:
-  // sticky rice pu’er (ripe, and the words in the name) before ripe pu’er itself (Adrian, 2026-12-03:
-  // what people notice is said of the tea's own type).
-  const weight = new Map<string, number>();
-  for (const claim of matching) weight.set(claim.pageId, Math.max(weight.get(claim.pageId) ?? 0, conditionCount(claim.appliesWhen)));
-  return [...new Set(matching.map(claim => claim.pageId))]
+  return [...new Set(claims
+    .filter(claim => KIT_KINDS.includes(kinds.get(claim.pageId)?.kind as DraftReferencePage['kind']) && appliesTo(claim.appliesWhen, facts))
+    .map(claim => claim.pageId))]
     .map(id => kinds.get(id)!)
-    .sort((left, right) => (KIT_KINDS.indexOf(left.kind) - KIT_KINDS.indexOf(right.kind))
-      || ((weight.get(right.id) ?? 0) - (weight.get(left.id) ?? 0)));
+    .sort((left, right) => KIT_KINDS.indexOf(left.kind) - KIT_KINDS.indexOf(right.kind));
 }
 
 /** The names a tea is known by, in the order they are trusted. */
