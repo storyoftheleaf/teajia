@@ -1,0 +1,76 @@
+/* Notes from voice: the three options' own styles. Colours are the safe
+   tokens only; sizes are the master style file's. */
+body { margin: 0; background: var(--tea-bg); color: var(--tea-text); }
+.nv-screen { display: flex; flex-direction: column; height: 100dvh; max-width: 36rem; margin-inline: auto; }
+.nv-top { flex: none; border-bottom: var(--border-w) solid var(--tea-border); }
+.nv-rooms { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); padding-inline: var(--space-4); font-size: var(--fs-ui-14); color: var(--tea-text); }
+.nv-rooms b { color: var(--tea-gold-lt); font-weight: 600; }
+.nv-versions { display: flex; margin-inline-start: auto; }
+.nv-versions button { min-width: var(--tap-min); min-height: var(--tap-min); color: var(--tea-text-sec); font-size: var(--fs-ui-14); }
+.nv-versions button[aria-pressed='true'] { color: var(--tea-gold-lt); font-weight: 600; }
+.nv-line { margin: 0; padding: 0 var(--space-4) var(--space-2); font-size: var(--fs-ui-12); color: var(--tea-text-sec); }
+.nv-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-3) var(--space-4) var(--space-8); }
+
+/* Shared pieces */
+.nv-label { font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tea-text-sec); }
+.nv-meta { font-family: var(--font-sans); font-size: var(--fs-ui-12); font-variant-numeric: tabular-nums; color: var(--tea-text-sec); }
+.nv-words { margin: 0; font-family: var(--font-serif); font-size: var(--fs-ui-16); line-height: 1.5; color: var(--tea-text); overflow-wrap: anywhere; }
+.nv-words.is-italic, .nv-words i { font-style: italic; color: var(--tea-text-sec); }
+.nv-words.is-one-line { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-ui-15); }
+.nv-score { font-family: var(--font-display); font-size: var(--fs-ui-22, 22px); line-height: 1; color: var(--tea-gold-lt); font-variant-numeric: lining-nums tabular-nums; }
+.nv-score small { font-family: var(--font-sans); font-size: var(--fs-ui-11); color: var(--tea-text-sec); }
+.nv-score.is-inline { font-size: var(--fs-ui-17); }
+
+.nv-quiet { display: inline-flex; flex: none; align-items: center; gap: var(--space-1); min-height: var(--tap-min); padding-inline: var(--space-2); font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
+.nv-quiet:hover, .nv-quiet:focus-visible { color: var(--tea-text); }
+.nv-quiet.is-flush { padding-inline: 0; }
+
+/* Record: the one filled control in the notes. One tap starts, the same tap stops. */
+.nv-record { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap-min); padding-inline: var(--space-4); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--tea-accent-sub); font-family: var(--font-sans); font-size: var(--fs-ui-15); font-weight: 500; color: var(--tea-text); }
+.nv-record svg { color: var(--tea-gold-lt); }
+.nv-record.is-wide { flex: 1; min-width: 0; justify-content: flex-start; }
+.nv-record:hover, .nv-record:focus-visible, .nv-record[aria-pressed='true'] { border-color: var(--tea-gold); }
+.nv-record[aria-pressed='true'] { color: var(--tea-gold-lt); }
+
+.nv-type { display: flex; flex: 1 1 100%; align-items: flex-end; gap: var(--space-2); }
+.nv-type textarea { flex: 1; min-width: 0; padding: var(--space-2) 0; border: 0; border-bottom: var(--border-w) solid var(--tea-border); background: transparent; font-family: var(--font-serif); font-size: var(--fs-ui-16); color: var(--tea-text); resize: none; }
+.nv-type textarea:focus { outline: none; border-bottom-color: var(--tea-gold); }
+
+.nv-photo { flex: none; overflow: hidden; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--tea-elevated); }
+.nv-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nv-photo.is-small { width: var(--tap-min); height: var(--tap-min); }
+.nv-photo.is-large { width: 5.5rem; height: 5.5rem; }
+
+.nv-notes { border-bottom: var(--border-w) solid var(--tea-border); }
+.nv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); }
+.nv-row.is-flush { padding-inline: 0; padding-bottom: 0; }
+
+/* The reading card under the decision */
+[data-form-layout='flow'] .nv-record-card { display: block; padding: 0; }
+.nv-block { padding: var(--space-3) var(--space-3) var(--space-1); }
+.nv-block + .nv-block { border-top: var(--border-w) solid var(--tea-border); }
+.nv-block > header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
+.nv-block > footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.nv-block > footer > :only-child { margin-inline-start: auto; }
+.nv-block > .nv-words + .nv-words { margin-top: var(--space-1); }
+.nv-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.nv-list li { display: grid; gap: 2px; }
+.nv-list.is-inset { padding-top: var(--space-3); border-top: var(--border-w) solid var(--tea-border); margin-top: var(--space-3); }
+
+/* 2. Photo and Record as one pair, then one journal with the day in a gutter */
+.nv-pair { display: grid; grid-template-columns: 1fr 1.4fr; }
+.nv-half { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--space-12, 48px); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+.nv-pair .nv-record { min-height: var(--space-12, 48px); border-width: 0 0 0 var(--border-w); border-radius: 0; }
+.nv-journal { margin: 0; padding: 0; list-style: none; }
+.nv-entry { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); }
+.nv-entry + .nv-entry { border-top: var(--border-w) solid var(--tea-border); }
+.nv-entry:first-child { padding-top: 0; }
+.nv-when { display: grid; align-content: start; gap: 2px; padding-top: 3px; font-family: var(--font-sans); font-size: var(--fs-ui-12); font-variant-numeric: tabular-nums; color: var(--tea-text-sec); }
+.nv-when b { font-weight: 500; font-size: var(--fs-ui-11); letter-spacing: 0.1em; text-transform: uppercase; color: var(--tea-gold-lt); }
+[data-option='2'] .nv-block > footer { border-top: var(--border-w) solid var(--tea-border); }
+
+/* 3. The newest words as the photo's caption; the tasting as one line */
+.nv-caption { padding: var(--space-3) var(--space-3) 0; }
+.nv-caption-top { display: flex; align-items: flex-start; gap: var(--space-3); }
+.nv-caption-top .nv-words { margin-top: 2px; }
+.nv-tasting-line { display: flex; align-items: center; gap: var(--space-2); width: calc(100% + var(--space-3) * 2); min-height: var(--tap-min); margin: var(--space-2) calc(var(--space-3) * -1) 0; padding-inline: var(--space-3); border-top: var(--border-w) solid var(--tea-border); text-align: left; color: var(--tea-text-sec); }
