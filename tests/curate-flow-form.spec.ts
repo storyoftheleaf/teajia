@@ -44,15 +44,15 @@ test.describe('Curate Source form, default layout', () => {
     await expect(page.getByRole('button', { name: 'Save tea', exact: true }).filter({ visible: true }).first()).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole('button', { name: /photo/i }).filter({ visible: true }).first()).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole('button', { name: /^Taste/ }).filter({ visible: true }).first()).toBeInViewport({ ratio: 1 });
-    await expect(page.getByPlaceholder('Impressions or vendor story…').filter({ visible: true })).toBeInViewport({ ratio: 1 });
+    await expect(button(page, 'Record a note')).toBeInViewport({ ratio: 1 });
   });
 
-  test('the decision comes after the tea and its notes box, with Save tea last', async ({ page }) => {
+  test('the decision comes after the tea and its notes, with Save tea last', async ({ page }) => {
     await fill(page);
     const y = async (locator: import('@playwright/test').Locator) => (await locator.boundingBox())!.y;
     const x = async (locator: import('@playwright/test').Locator) => (await locator.boundingBox())!.x;
     const name = await y(page.getByPlaceholder('Tea name').filter({ visible: true }));
-    const notes = await y(page.getByPlaceholder('Impressions or vendor story…').filter({ visible: true }));
+    const notes = await y(button(page, 'Record a note'));
     const decision = await y(pair(page));
     const buy = button(page, 'Draft supplier order');
     const done = page.getByRole('button', { name: 'Save tea', exact: true }).filter({ visible: true }).first();

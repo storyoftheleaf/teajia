@@ -35,6 +35,7 @@ import { api } from '../../lib/api';
 import { VendorStrip } from './VendorStrip';
 import { PricingRow } from './PricingRow';
 import { NoteThread, type NoteThreadVoiceRecorder } from '../shared/NoteThread';
+import { SourceNotes } from '../curate/SourceNotes';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
 import { TastingSession } from '../tasting/TastingSession';
@@ -1278,12 +1279,9 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
           keepDraftRef={panelOn && part === 'composer' ? keepNoteRef : undefined}
         />
   );
-  const notesThread = (
-    <>
-        <FieldLabel>Notes</FieldLabel>
-        {noteThread('all')}
-    </>
-  );
+  // The redesign's panel: one place for notes, the newest words beside the photo.
+  const sourceNotes = panelOn ? <SourceNotes compassEntryId={entry.id} teaKey={entry.teaKey ?? undefined} photo={photoCapture} voiceRecorder={voiceRecorder} keepDraftRef={keepNoteRef} /> : undefined;
+  const notesThread = <><FieldLabel>Notes</FieldLabel>{noteThread('all')}</>;
   const intentBar = (
           <IntentBar entry={entry} onApply={(updates) => update(updates as Record<string, unknown>)} />
   );
@@ -1514,7 +1512,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
           band={<>{teawareCategoryButton}{teawareMaterialButton}{teawareEraButton}</>}
           subBand={<>{teawareOriginField}{teawareCapacityField}</>} subBandTestId="curate-teaware-provenance-row"
           purchase={teawarePurchaseInner} sheets={teawareSheets}
-          photo={photoCapture} composer={noteThread('composer')} list={noteThread('list')} intent={intentBar}
+          photo={photoCapture} composer={noteThread('composer')} list={noteThread('list')} intent={intentBar} sourceNotes={sourceNotes}
           decision={decisionControl} actions={panelOn ? panelActions(false) : teawareActionFooter(true)} buyPanel={<>{teawareReceiptError}{renderTeawarePurchaseSection()}</>} panel={panelOn} save={panelSave} details={panelOn ? <span /> : undefined}
         />
       );
@@ -2146,7 +2144,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
         backToLibrary={backToLibrary} supplierHeader={supplierHeader} vendorStrip={vendorStripBlock} nameInput={teaNameInput}
         band={<>{originField}{typeButton}{yearField}</>}
         purchase={teaPurchaseInner} sheets={typeSheet} afterIdentity={<>{duplicateNudge}{extractionConfirmation}</>}
-        photo={photoCapture} taste={tasteButton(true)} tastingSummary={qualityRow && <>{qualityRow}{tastingLine}</>} composer={noteThread('composer')} list={noteThread('list')} intent={intentBar}
+        photo={photoCapture} taste={tasteButton(true)} tastingSummary={qualityRow && <>{qualityRow}{tastingLine}</>} composer={noteThread('composer')} list={noteThread('list')} intent={intentBar} sourceNotes={sourceNotes}
         details={<>{teaDetailsWith(<div className="flex">{chineseNameField}</div>, true)}{storageSection}</>}
         decision={decisionControl} actions={panelOn ? panelActions(true) : teaActionFooter(true)} buyPanel={teaBuySection} share={<CaptureShareButton onShare={onShare} />}
         outside={<>{teaReceiptError}{tastingOverlay}</>} panel={panelOn} save={panelSave}

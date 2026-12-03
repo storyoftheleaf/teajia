@@ -3,7 +3,7 @@ import { rejectReasonText } from './RejectReasonSheet';
 
 describe('the words a Reject reason saves', () => {
   it('keeps the tapped reasons in their own order, then the note', () => {
-    expect(rejectReasonText(['Quality not there', 'Too expensive'], ' thin finish ')).toBe('Too expensive, Quality not there. thin finish');
+    expect(rejectReasonText(['Too expensive', 'Not clean'], ' thin finish ')).toBe('Not clean, Too expensive. thin finish');
   });
   it('saves a tapped reason alone, or a note alone', () => {
     expect(rejectReasonText(['Have one like it'], '')).toBe('Have one like it');

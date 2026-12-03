@@ -311,6 +311,33 @@ interface NoteThreadProps {
   /** Optional: set to a function that keeps what is typed in the box as a
    *  note, so a Save elsewhere on the form can keep it (the redesign's Source). */
   keepDraftRef?: React.MutableRefObject<(() => void) | null>;
+  /** Leave the newest note out of the list, for a page that shows it on its own (Source's words beside the photo). */
+  skipLatest?: boolean;
+  /** Put the cursor in the writing box when it appears (opened by a "Type" tap). */
+  autoFocus?: boolean;
+}
+
+/** The notes of one tea's thread: notes anchored to the entry and to the tea
+ *  merge into one, oldest first. NoteThread draws them; a page that shows the
+ *  newest beside a photo reads them here so both agree. */
+export function useThreadNotes({ teaKey, compassEntryId, hideTastingArtifacts = false }: { teaKey?: string; compassEntryId?: string; hideTastingArtifacts?: boolean }): Note[] {
+  const allNotes = useNotesStore(state => state.notes);
+  return useMemo(() => {
+    const seen = new Set<string>();
+    return allNotes.filter(n => {
+      if (n.deleted) return false;
+      if (hideTastingArtifacts && n.sourceType === 'tasting') return false;
+      const match = (teaKey && n.teaKey === teaKey) || (compassEntryId && n.compassEntryId === compassEntryId);
+      if (!match || seen.has(n.id)) return false;
+      seen.add(n.id);
+      return true;
+    });
+  }, [allNotes, teaKey, compassEntryId, hideTastingArtifacts]);
+}
+
+/** The newest note of a thread, by when it was written. */
+export function latestNote(notes: readonly Note[]): Note | undefined {
+  return notes.reduce<Note | undefined>((newest, note) => !newest || note.createdAt >= newest.createdAt ? note : newest, undefined);
 }
 
 type RecState = 'idle' | 'recording' | 'transcribing';
@@ -327,6 +354,8 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
   sans = false,
   part = 'all',
   keepDraftRef,
+  skipLatest = false,
+  autoFocus = false,
 }) => {
   const noteFont = sans ? 'var(--font-sans)' : 'var(--font-body)';
   const textareaRows = larger ? 3 : compact ? 1 : 2;
@@ -334,7 +363,7 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
   const inputText = 'text-ui-16';
   const micIconSize = larger ? 20 : 14;
   const micBtnExtra = larger ? 'tasting-voice-btn-large' : '';
-  const { addNote, notes: allNotes } = useNotesStore();
+  const { addNote } = useNotesStore();
   const { activeAccountId, activeUserId, activeAccount } = useAppStore();
 
   const scopeKey = `${activeUserId ?? 'guest'}:${activeAccountId ?? 'guest'}`;
@@ -374,18 +403,8 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
   const accountId = activeAccountId ?? 'guest';
   const authorName = activeAccount?.name ?? 'You';
 
-  // Notes for this anchor: OR logic so compassEntryId notes + teaKey notes merge into one thread
-  const notes = useMemo(() => {
-    const seen = new Set<string>();
-    return allNotes.filter(n => {
-      if (n.deleted) return false;
-      if (hideTastingArtifacts && n.sourceType === 'tasting') return false;
-      const match = (teaKey && n.teaKey === teaKey) || (compassEntryId && n.compassEntryId === compassEntryId);
-      if (!match || seen.has(n.id)) return false;
-      seen.add(n.id);
-      return true;
-    });
-  }, [allNotes, teaKey, compassEntryId, hideTastingArtifacts]);
+  const threadNotes = useThreadNotes({ teaKey, compassEntryId, hideTastingArtifacts });
+  const notes = useMemo(() => skipLatest ? threadNotes.filter(n => n.id !== latestNote(threadNotes)?.id) : threadNotes, [threadNotes, skipLatest]);
 
   // Show attribution only when multiple unique authors exist
   const multipleAuthors = useMemo(() => {
@@ -512,6 +531,7 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
         {recState !== 'recording' ? (
           <textarea
             ref={draftTextareaRef}
+            autoFocus={autoFocus}
             aria-label="Notes"
             value={draft}
             onChange={e => setDraft(e.target.value)}
