@@ -57,7 +57,7 @@ describe('Wisdom in the shared product page', () => {
   it('shows the approved Naka wording and keeps the link to Menghai', () => {
     const markup = renderPage(PILOT_FIXTURES.naka.item);
     expect(markup).toContain('data-composed-entry="' + PILOT_FIXTURES.naka.item.id + '"');
-    expect(markup).toContain('one of Menghai County’s tea-growing areas. This tea is a ripe pu’er pressed into a cake.');
+    expect(markup).toContain('one of Menghai County’s tea-growing areas in Xishuangbanna.');
     expect(markup).toContain('href="/wisdom/region/menghai-county"');
     expect(markup).not.toMatch(/Huazhu Liangzi|Liusha River/);
   });

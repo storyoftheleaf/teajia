@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-23T12:57:37.821Z",
+  "composedAt": "2026-12-03T04:49:18.353Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2008,
     "origin": "Yiwu, Yunnan, China",
     "stockGrams": 1071,
-    "pricePerGramUsd": 0.24,
+    "pricePerGramUsd": 0.22,
     "tags": [
       "evolving honey",
       "camphor",
@@ -26,17 +26,70 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "This ripe pu’er cake comes from the Yiwu tea area of Yunnan. Its recorded year is 2008."
+        "text": "This cake is [ripe pu’er](shou:definition), and it dates to 2008. Ripe pu’er is made by [wet piling](shou:wet-piling): leaf dried in the sun is wetted and heaped so that heat, moisture and microbes can ferment it, and that makes the tea ready to drink soon after it is made instead of after years of waiting. At eighteen years it is well past the tenth year, and from there a ripe pu’er keeps changing slowly with the air and moisture around it, which is why [storage matters as much as age](shou:age-aged)."
+      },
+      {
+        "layer": "grade",
+        "text": "[Gushu](gushu:definition) means old tree. On a ripe pu’er it tells you the leaf that went into the pile was picked from old tea trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) set in rows on terraces from about the 1970s. Old trees give little leaf, so [there is far less of it](gushu:why-valued) than plantation tea, and that scarcity is much of why people look for the word. A tree’s age is [hard to prove](gushu:selling-word), though: villagers tell it or it is guessed from the trunk, so the word is the seller’s description."
+      },
+      {
+        "layer": "place",
+        "text": "Yiwu lies in the north of Mengla County, the eastern county of Xishuangbanna in southern Yunnan, and it is one of the old [Six Famous Tea Mountains](greater-yiwu:where-it-is). Its town has long been the place where tea from the surrounding villages is gathered and processed. On a label, the name covers a whole area rather than one village: [the word is used](greater-yiwu:on-a-label) for the town, the mountain and the wider region around them."
       }
     ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "aged ripe pu’er",
+      "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
+    },
     "missing": [
-      "A Wisdom entry for its place, or a more specific origin",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
-  "claimUses": [],
+  "claimUses": [
+    {
+      "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:wet-piling",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:age-aged",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:selling-word",
+      "rev": 1
+    },
+    {
+      "claimId": "greater-yiwu:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "greater-yiwu:on-a-label",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:notice-aged",
+      "rev": 1
+    }
+  ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-24T06:28:55.532Z"
+  "approvedAt": "2026-12-03T05:29:43.232Z"
 }
