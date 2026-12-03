@@ -195,7 +195,7 @@ test.describe('the tea master\'s own page', () => {
     await expect(page.getByText('44/200')).toBeVisible();
     await last.fill('Stay for the second steep.');
     await page.getByRole('button', { name: 'Done' }).click();
-    await page.getByRole('button', { name: /^Save/ }).first().click();
+    await page.locator('#your-page').getByRole('button', { name: /^Save/ }).first().click();
     await expect.poll(() => puts.find(put => put.path === '/api/me/public-profile')).toBeTruthy();
     const saved = puts.find(put => put.path === '/api/me/public-profile')!.body as Record<string, unknown>;
     expect(saved.closing).toBe('Stay for the second steep.');

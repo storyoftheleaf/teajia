@@ -76,7 +76,7 @@ test('a person with no shop membership can start one private sit and open it aga
   await page.getByRole('button', { name: 'Start a sit' }).click();
   await expect(page.getByRole('heading', { name: 'Tea sit' })).toBeVisible();
   await page.getByRole('button', { name: 'Invite someone' }).click();
-  await expect(page.getByRole('textbox', { name: 'Invitation link' })).toHaveValue(new RegExp(`sit-invite#${invite}$`));
+  await expect(page.getByRole('textbox', { name: 'Invitation link' })).toHaveValue(new RegExp(`sits/invite#${invite}$`));
   await page.getByRole('textbox', { name: 'Your private note' }).fill('Steam against the window.');
   await page.getByRole('button', { name: 'Save private note' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Note saved' })).toBeVisible();

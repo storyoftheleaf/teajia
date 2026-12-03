@@ -279,14 +279,15 @@ test.describe('Account Panel — mobile audit', () => {
     await expect(page.locator('.fixed.top-0.right-0')).toHaveCount(0);
   });
 
-  test('the manage door is absent without a Manage room, and the person\'s orders are not', async ({ page }) => {
+  test('the manage door is absent without a Manage room, and Settings is not', async ({ page }) => {
     await injectNoSellAuth(page);
     await goto(page, '/');
     await openPanel(page);
 
     await expect(page.locator('[data-block="manage"]')).toHaveCount(0);
-    await page.locator('[data-block="foot"]').getByRole('link', { name: 'Orders', exact: true }).click();
-    await expect(page).toHaveURL(/\/account\/orders/);
+    // The foot keeps only what no block above opens (2026-12-02): orders open from their own heading.
+    await page.locator('[data-block="foot"]').getByRole('link', { name: 'Settings', exact: true }).click();
+    await expect(page).toHaveURL(/\/account\/settings/);
   });
 
   test('the manage door follows the JWT-confirmed active account across a switch', async ({ page }) => {
