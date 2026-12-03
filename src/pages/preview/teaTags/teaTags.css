@@ -3,7 +3,7 @@
    preview draws is what the printer lays down. Tags print black on white.
    The print measures are named once here; the real build moves this block
    into src/styles/tokens.css as the tag's own section. */
-.tea-tag, .tag-sheet, .tag-paper, .tag-scan {
+.tea-tag, .tag-sheet, .tag-paper, .tag-bare, .tag-scan {
   --tag-qr: 12.5mm;            /* 25 squares of 0.5 mm */
   --tag-ink: black;
   --tag-paper: white;
@@ -14,6 +14,11 @@
   --tag-type-year-3: 5.5pt;
   --tag-type-han: 6.5pt;
   --tag-type-word: 7pt;
+  --tag-type-clean-code: 5pt;
+  --tag-lead-clean: 1.16;
+  --tag-sheet-pad-clean-tall: 9mm 11.5mm;
+  --tag-sheet-pad-clean-side: 12.5mm 10mm;
+  --tag-edge: 2.25mm;          /* the QR's quiet zone, used as the tag's margin on every side */
   --tag-lead-name: 1.14;
   --tag-lead-han: 1.1;
   --tag-tall-26: 26mm;
@@ -83,3 +88,25 @@
 .tag-ruler { margin-top: 3mm; width: 50mm; height: var(--tag-tall-ruler); background: repeating-linear-gradient(90deg, currentColor 0 0.2mm, transparent 0.2mm 1mm); border-bottom: 0.2mm solid currentColor; }
 .tag-ruler-word { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: var(--tag-type-word); }
 .tag-scan { display: inline-block; background: var(--tag-paper); padding: var(--tag-pad-scan); }
+
+/* ═══ Clean pass: the QR, the whole name, the code. One face, one weight, one
+   margin (the QR's quiet zone) on every side, no rules and no borders. ═══ */
+.tea-clean { padding: var(--tag-edge); display: flex; gap: 1.6mm; font-family: 'Plus Jakarta Sans', 'Noto Serif SC', system-ui, sans-serif; font-weight: 600; }
+.tea-clean .tea-clean-words { min-inline-size: 0; min-block-size: 0; display: flex; flex-direction: column; flex: 1; }
+.tea-clean .tea-tag-name { flex: 1; min-block-size: 0; line-height: var(--tag-lead-clean); letter-spacing: 0.015em; }
+.tea-clean .tea-clean-code { font-size: var(--tag-type-clean-code); line-height: var(--tag-lead-clean); letter-spacing: 0.06em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; margin-block-start: 0.8mm; }
+/* Clean 1, Centre: one centre axis. 17 x 31 mm. */
+.tea-clean-1 { inline-size: 17mm; block-size: 31mm; flex-direction: column; align-items: center; text-align: center; }
+/* Clean 2, Side: the words share the QR's top and bottom edge. 38 x 17 mm. */
+.tea-clean-2 { inline-size: 38mm; block-size: 17mm; gap: var(--tag-edge); }
+/* Clean 3, Edge: everything on the QR's left edge. 17 x 31 mm. */
+.tea-clean-3 { inline-size: 17mm; block-size: 31mm; flex-direction: column; }
+.tea-clean-1 .tea-clean-words, .tea-clean-3 .tea-clean-words { inline-size: var(--tag-qr); }
+
+/* Clean sheets: no lines between tags; short cut marks in the margin only. */
+.tag-sheet-clean { position: relative; }
+.tag-sheet-clean .tea-tag { outline: none; }
+.tag-sheet-4, .tag-sheet-6 { padding: var(--tag-sheet-pad-clean-tall); grid-template-columns: repeat(11, 17mm); }
+.tag-sheet-5 { padding: var(--tag-sheet-pad-clean-side); grid-template-columns: repeat(5, 38mm); }
+.tag-cut { position: absolute; background: var(--tag-ink); }
+.tag-bare { display: inline-flex; flex-wrap: wrap; gap: 5mm; align-items: flex-start; }

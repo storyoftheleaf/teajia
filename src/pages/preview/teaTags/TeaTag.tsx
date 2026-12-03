@@ -7,7 +7,8 @@ import { printedCode, tagName, teaTagShortUrl } from './tagUrl';
 import './teaTags.css';
 
 export interface TagTea { code: string; name: string; chineseName?: string }
-export type TagLook = 1 | 2 | 3;
+/** 1 to 3 are the first pass; 4 to 6 are the clean pass (QR, whole name, code and nothing else). */
+export type TagLook = 1 | 2 | 3 | 4 | 5 | 6;
 
 // The name's largest and smallest type size in points. The whole name always
 // prints (Adrian, 2026-12-03: "I would rather have it be smaller so that you
@@ -17,6 +18,9 @@ const NAME_FIT: Record<TagLook, { largest: number; smallest: number }> = {
   1: { largest: 6.5, smallest: 3.5 },
   2: { largest: 8, smallest: 4 },
   3: { largest: 7.5, smallest: 3.5 },
+  4: { largest: 6.5, smallest: 3.5 },
+  5: { largest: 7.5, smallest: 3.5 },
+  6: { largest: 6.5, smallest: 3.5 },
 };
 
 /** The whole name at the largest size that fits its box. */
@@ -50,6 +54,19 @@ export function TeaTag({ tea, look, qrMm }: { tea: TagTea; look: TagLook; qrMm?:
   const qr = <QRCodeSVG value={url} level="M" size={100} bgColor="white" fgColor="black" />;
   const style = qrMm ? ({ '--tag-qr': `${qrMm}mm` } as React.CSSProperties) : undefined;
   const key = `${look}:${name}`;
+  if (look >= 4) {
+    // Clean pass (Adrian, 2026-12-03: "how can this design be 10x cleaner"):
+    // three things only, one face, one weight, the name exactly as Curate has it.
+    return (
+      <div className={`tea-tag tea-clean tea-clean-${look - 3}`} style={style} data-tag-code={tea.code}>
+        {qr}
+        <div className="tea-clean-words">
+          <FitName key={`${look}:${tea.name}`} text={tea.name} look={look} />
+          <div className="tea-clean-code">{vendor} {piece}</div>
+        </div>
+      </div>
+    );
+  }
   if (look === 2) {
     return (
       <div className="tea-tag tea-tag-2" style={style} data-tag-code={tea.code}>

@@ -29,9 +29,38 @@ const LOOKS: Record<TagLook, { name: string; size: string; perSheet: number }> =
   1: { name: 'Stack', size: '17 × 26 mm', perSheet: 110 },
   2: { name: 'Label', size: '38 × 21 mm', perSheet: 65 },
   3: { name: 'Spine', size: '26 × 26 mm', perSheet: 70 },
+  4: { name: 'Clean 1, Centre', size: '17 × 31 mm', perSheet: 99 },
+  5: { name: 'Clean 2, Side', size: '38 × 17 mm', perSheet: 80 },
+  6: { name: 'Clean 3, Edge', size: '17 × 31 mm', perSheet: 99 },
 };
 
-const lookOf = (raw: string): TagLook => (raw === '2' ? 2 : raw === '3' ? 3 : 1);
+const lookOf = (raw: string): TagLook => (['2', '3', '4', '5', '6'].includes(raw) ? Number(raw) as TagLook : 1);
+
+// A clean sheet's grid in millimetres: where the tags start, their size and how many across and down.
+const CLEAN_GRID: Partial<Record<TagLook, { left: number; top: number; wide: number; tall: number; across: number; down: number }>> = {
+  4: { left: 11.5, top: 9, wide: 17, tall: 31, across: 11, down: 9 },
+  5: { left: 10, top: 12.5, wide: 38, tall: 17, across: 5, down: 16 },
+  6: { left: 11.5, top: 9, wide: 17, tall: 31, across: 11, down: 9 },
+};
+
+/** Short cut marks in the sheet's margin, one at the end of every cut, none between the tags. */
+function CutMarks({ look }: { look: TagLook }) {
+  const grid = CLEAN_GRID[look];
+  if (!grid) return null;
+  const right = grid.left + grid.wide * grid.across;
+  const bottom = grid.top + grid.tall * grid.down;
+  const mm = (value: number) => `${value}mm`;
+  const marks: React.CSSProperties[] = [];
+  for (let column = 0; column <= grid.across; column += 1) {
+    const left = mm(grid.left + column * grid.wide - 0.05);
+    marks.push({ left, top: mm(grid.top - 5), width: '0.1mm', blockSize: '3mm' }, { left, top: mm(bottom + 2), width: '0.1mm', blockSize: '3mm' });
+  }
+  for (let row = 0; row <= grid.down; row += 1) {
+    const top = mm(grid.top + row * grid.tall - 0.05);
+    marks.push({ top, left: mm(grid.left - 5), width: '3mm', blockSize: '0.1mm' }, { top, left: mm(right + 2), width: '3mm', blockSize: '0.1mm' });
+  }
+  return <>{marks.map((style, index) => <span key={index} className="tag-cut" style={style} />)}</>;
+}
 
 export default function TeaTagsPreview() {
   const [view] = useStepParam('view', 'tags');
@@ -51,13 +80,13 @@ function Tags({ look }: { look: TagLook }) {
       <h1 className="type-page-title">{look}. {meta.name}</h1>
       <p className="text-ui-13 text-tea-text-sec">{meta.size} · QR 12.5 mm · {meta.perSheet} to an A4 sheet</p>
       <h2 className="mb-3 mt-6 text-ui-12 uppercase tracking-widest text-tea-text-sec">Printed size</h2>
-      <div className="tag-paper">
+      <div className={look >= 4 ? 'tag-bare' : 'tag-paper'}>
         {TEAS.map(tea => <TeaTag key={tea.id} tea={tea} look={look} />)}
         <div className="basis-full"><div className="tag-ruler" /><span className="tag-ruler-word">50 mm</span></div>
       </div>
       <h2 className="mb-3 mt-6 text-ui-12 uppercase tracking-widest text-tea-text-sec">Three times larger</h2>
-      <div className="tag-paper" style={{ zoom: 3 }}>
-        {TEAS.slice(0, look === 2 ? 2 : 4).map(tea => <TeaTag key={tea.id} tea={tea} look={look} />)}
+      <div className={look >= 4 ? 'tag-bare' : 'tag-paper'} style={{ zoom: 3 }}>
+        {(look >= 4 ? [TEAS[0], TEAS[3], TEAS[4]] : TEAS.slice(0, look === 2 ? 2 : 4)).map(tea => <TeaTag key={tea.id} tea={tea} look={look} />)}
       </div>
     </div>
   );
@@ -68,7 +97,8 @@ function Sheet({ look }: { look: TagLook }) {
   const once = labelsToPrint(TEAS, new Set(TEAS.map(tea => tea.id)), Object.fromEntries(TEAS.map(tea => [tea.id, tea.count])));
   const places = Array.from({ length: LOOKS[look].perSheet }, (_, place) => once[place % once.length]);
   return (
-    <div className={`tag-sheet tag-sheet-${look}`} data-testid="tag-sheet">
+    <div className={`tag-sheet tag-sheet-${look}${look >= 4 ? ' tag-sheet-clean' : ''}`} data-testid="tag-sheet">
+      <CutMarks look={look} />
       {places.map(({ key, item }, place) => <TeaTag key={`${key}:${place}`} tea={item} look={look} />)}
     </div>
   );
