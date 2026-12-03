@@ -64,11 +64,16 @@ export function ShopWaiting({ items, open, setOpen }: { items: AttentionItem[]; 
   const signals = useMemo(() => dashboardStockSignals(products), [products]);
   const stock = useMemo<StockRow[]>(() => signals.low.map(product => ({ product, word: 'Low', note: `${product.stockGrams} g on hand` })), [signals]);
   const toCount = signals.recheck;
-  if (items.length === 0 && stock.length === 0 && toCount.length === 0) {
+  // Curate's Waiting rides on the same read as the panel's waiting list.
+  const activeAccountId = useAppStore(s => s.activeAccountId);
+  const attention = useQuery({ queryKey: ['panel-attention', activeAccountId], queryFn: () => api.attention.list(), staleTime: 60_000, retry: false });
+  const curate = attention.data?.teas ?? null;
+  const curateWaits = (curate ?? []).some(row => ['taste', 'arrival', 'decide'].includes(row.id) && (row.count ?? 0) > 0);
+  if (items.length === 0 && stock.length === 0 && toCount.length === 0 && !curateWaits) {
     if (!productsQuery.isSuccess) return null;
     return <p className={`${T.bodyLight} py-6 text-tea-text-sec`}>Nothing is waiting on you.</p>;
   }
-  return <TodayList items={items} toCount={toCount} stock={stock} products={products} open={open} setOpen={setOpen} />;
+  return <TodayList items={items} toCount={toCount} curate={curate} stock={stock} products={products} open={open} setOpen={setOpen} />;
 }
 
 /** The numbers, the people and the stock value, folded one line each. */

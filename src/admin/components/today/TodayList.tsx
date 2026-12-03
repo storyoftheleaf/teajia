@@ -2,6 +2,7 @@ import React from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import type { AttentionItem } from '../../../lib/attentionTypes';
+import type { WaitingSummaryRow } from '../../../../shared/needsYou/kinds';
 import type { Product } from '../../types';
 import { api } from '../../../lib/api';
 import { buildWhatsAppUrl } from '../../../lib/whatsapp';
@@ -58,8 +59,19 @@ const TODAY_GROUPS: Array<{ id: string; label: string; kinds: AttentionItem['kin
   { id: 'orders', label: 'Orders to finish', kinds: ['unpriced'] },
   { id: 'refunds', label: 'Refunds', kinds: ['refund'] },
   { id: 'count', label: 'To count', kinds: [] },
+  { id: 'curate', label: 'Curate', kinds: [] },
   { id: 'stock', label: 'Running low', kinds: [] },
 ];
+
+/**
+ * Curate on Today is one line, never a row a tea (Adrian, 2026-12-03): what to
+ * taste, what has arrived, what was tasted and waits on a yes. Write-ups and
+ * the rest stay in Curate's Waiting, where each word below opens its group.
+ */
+const CURATE_WORDS: Array<{ id: 'taste' | 'arrival' | 'decide'; word: string }> = [
+  { id: 'taste', word: 'to taste' }, { id: 'arrival', word: 'arrivals' }, { id: 'decide', word: 'to decide' },
+];
+const waitingGroup = (id: string) => `/admin/compass?tab=library&show=waiting&group=${id}`;
 
 /** How the teas to count are sorted out: who they came from, or their kind. */
 type CountBy = 'vendor' | 'type';
@@ -86,11 +98,13 @@ export const TodayList: React.FC<{
   items: AttentionItem[];
   /** Teas that want counting (`needsCount`), sorted out by supplier or kind. */
   toCount: Product[];
+  /** Curate's Waiting, one row a group, when this person manages Curate. */
+  curate?: WaitingSummaryRow[] | null;
   stock: StockRow[];
   products: Product[];
   open: string;
   setOpen: (value: string | null) => void;
-}> = ({ items, toCount, stock, products, open, setOpen }) => {
+}> = ({ items, toCount, curate, stock, products, open, setOpen }) => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { showToast } = useToast();
@@ -267,9 +281,27 @@ export const TodayList: React.FC<{
     );
   };
 
+  const curateParts = CURATE_WORDS
+    .map(({ id, word }) => ({ id, word, count: curate?.find(row => row.id === id)?.count ?? 0 }))
+    .filter(part => part.count > 0);
+  const curateLine = (
+    <IndexRow key="curate" testId="today-curate" word="Curate" caption="" ground="Green" name="Teas waiting on you"
+      note={curateParts.map(part => `${part.count} ${part.word}`).join(' · ')}
+      open={open === 'curate'} onToggle={() => setOpen(open === 'curate' ? null : 'curate')}
+      press={<Button variant="secondary" size="sm" onClick={() => navigate(waitingGroup(curateParts[0]?.id ?? 'taste'))}>Open</Button>}>
+      {open === 'curate' && (
+        <div className="flex flex-wrap gap-x-5 gap-y-1 bg-tea-surface px-3 pb-3 pt-1" data-testid="today-open-curate">
+          {curateParts.map(part => <ActionWord key={part.id} onClick={() => navigate(waitingGroup(part.id))}>{part.count} {part.word}</ActionWord>)}
+        </div>
+      )}
+    </IndexRow>
+  );
+
   const groups = TODAY_GROUPS.map(group => ({
     ...group,
-    rows: group.id === 'count'
+    rows: group.id === 'curate'
+      ? (curateParts.length ? [{ node: curateLine, opens: ['curate'] }] : [])
+      : group.id === 'count'
       ? countGroups.map(row => ({ node: renderCountGroup(row), opens: [`count-by-${row.key}`, ...row.products.map(product => `count-${product.id}`)] }))
       : group.id === 'stock'
       ? stock.map(row => ({ node: renderStock(row), opens: [`count-${row.product.id}`] }))

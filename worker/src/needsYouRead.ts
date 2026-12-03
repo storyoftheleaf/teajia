@@ -139,7 +139,7 @@ const FIRST_NAMES = 3;
 
 export function teaNeedsRows(needs: TeaNeeds): TeaNeedsRow[] {
   const row = (id: TeaNeedsRow['id'], title: string, names: string[]): TeaNeedsRow =>
-    ({ id, title, names: names.slice(0, FIRST_NAMES), more: names.length > FIRST_NAMES });
+    ({ id, title, names: names.slice(0, FIRST_NAMES), more: names.length > FIRST_NAMES, count: names.length });
   const tea = (group: NeedsYouGroup<NeedsYouTeaRow>) => row(group.id, group.title, group.items.map(item => item.name));
   const arrival = needs.groups.filter(group => group.id === 'arrival').map(tea);
   const rest = needs.groups.filter(group => group.id !== 'arrival').map(tea);
