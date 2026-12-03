@@ -1,0 +1,53 @@
+/* Notes by voice: the shared Record button (src/components/shared/RecordNoteButton.tsx),
+   the Reject sheet's boxed reasons and note (src/components/curate/RejectReasonSheet.tsx)
+   and Curate Source's notes beside the photo (src/components/curate/SourceNotes.tsx). */
+
+/* Record: the one filled control among the notes. */
+.record-note-btn { flex: none; gap: var(--space-2); background: var(--tea-accent-sub); color: var(--tea-text); font-size: var(--fs-ui-15); font-weight: 500; }
+.record-note-btn svg { flex: none; color: var(--tea-gold-lt); }
+.record-note-btn.is-wide { flex: 1 1 10rem; min-width: 0; justify-content: flex-start; }
+.record-note-btn[aria-pressed='true'] { border-color: var(--tea-gold); color: var(--tea-gold-lt); }
+
+/* Reject reasons: two groups of joined cells, two to a row; a picked cell takes a gold edge. */
+.reject-cells { padding-bottom: var(--space-3); }
+.reject-cells-group + .reject-cells-group { margin-top: var(--space-3); }
+.reject-cells-name {
+  font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--tea-text-sec); padding-bottom: var(--space-2);
+}
+.reject-cells-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--border-w);
+  background: var(--tea-border); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); overflow: hidden;
+}
+.reject-cell {
+  display: flex; align-items: center; justify-content: center; min-height: var(--tap-min); min-width: 0;
+  padding: var(--space-2); background: var(--tea-surface); text-align: center;
+  font-family: var(--font-sans); font-size: var(--fs-ui-13); line-height: var(--lh-card-title); color: var(--tea-text); cursor: pointer;
+}
+.reject-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.reject-cell[aria-pressed='true'] { background: var(--tea-elevated); box-shadow: inset 0 0 0 var(--border-w) var(--tea-gold); color: var(--tea-gold-lt); }
+.reject-cell:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--tea-gold); }
+
+.reject-note { display: grid; gap: var(--space-2); }
+.reject-note-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+
+/* The small typed field both places open from "Type". */
+.reject-note-field {
+  width: 100%; min-height: var(--tap-min); padding: var(--space-2); border: 0; border-bottom: var(--border-w) solid var(--tea-border);
+  background: transparent; font-family: var(--font-serif); font-size: var(--fs-ui-16); line-height: var(--lh-subtitle); color: var(--tea-text); resize: none;
+}
+.reject-note-field:focus { outline: none; border-bottom-color: var(--tea-gold); }
+
+/* Source: the newest note's words beside the photo, Record under them. */
+.source-notes { display: grid; gap: var(--space-2); width: 100%; min-width: 0; padding-inline: var(--space-3) var(--space-2); }
+.source-notes-top { display: flex; align-items: flex-start; gap: var(--space-3); min-width: 0; }
+.source-notes-latest { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.source-notes-meta { font-family: var(--font-sans); font-size: var(--fs-ui-12); font-variant-numeric: tabular-nums; color: var(--tea-text-sec); }
+.source-notes-words { margin: 0; font-family: var(--font-serif); font-size: var(--fs-ui-16); line-height: var(--lh-subtitle); color: var(--tea-text); overflow-wrap: anywhere; white-space: pre-wrap; }
+.source-notes-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.source-notes-earlier { padding-top: var(--space-2); border-top: var(--border-w) solid var(--tea-border); }
+/* With a photo taken, the photo button shows it large, the words as its caption. */
+.source-notes-top [data-testid='curate-photo-slot']:has(img) { inline-size: 5.5rem; block-size: 5.5rem; padding: 0; overflow: hidden; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
+.source-notes-top [data-testid='curate-photo-slot']:has(img) > span { display: block; inline-size: 100%; block-size: 100%; }
+.source-notes-top [data-testid='curate-photo-slot'] img { display: block; inline-size: 100%; block-size: 100%; max-width: none; object-fit: cover; }
+.source-notes-top [data-testid='curate-photo-slot'] > span > span { inline-size: 100% !important; block-size: 100%; border: 0; border-radius: 0; }

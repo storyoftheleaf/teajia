@@ -98,7 +98,7 @@ test.describe('Source recorder with paused periodic sync', () => {
     });
     await openCompass(page, 'flow');
     await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Browser microphone status test');
-    await page.getByRole('button', { name: 'Tap to record a note', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Record a note', exact: true }).filter({ visible: true }).click();
     const stop = page.getByTestId('curate-notes-band').filter({ visible: true }).getByRole('button', { name: 'Stop recording', exact: true });
     await expect(stop).toBeVisible();
     // Native MediaRecorder needs an audio chunk before Stop.

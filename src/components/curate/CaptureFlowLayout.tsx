@@ -11,7 +11,8 @@ import { getStockTypeFinish } from '../../admin/themeUtils';
  *
  *   tea card      name with Scan at its right;
  *                 the band; the price
- *   capture card  Photo and Taste, the photos, the note box
+ *   capture card  Photo and Taste, the photos, the note box (the redesign's
+ *                 panel: the photo with the newest note's words beside it)
  *   decide card   status, then order draft, received sample and save tea; the order panel under it
  *   growing card  quality, tasting words and saved notes: everything that grows
  *                 sits below the decision, so it never pushes it down
@@ -67,6 +68,10 @@ export interface CaptureFlowLayoutProps {
   panel?: boolean;
   /** With `panel`: the Save button, at the right of the last row. */
   save?: React.ReactNode;
+  /** With `panel`: the one place for notes (curate/SourceNotes.tsx), the photo
+   *  inside it; it takes the photo and composer's row and the saved notes'
+   *  place lower down, so notes are written and read in one place. */
+  sourceNotes?: React.ReactNode;
 }
 
 // The Library card clips its corners; the form's suggestion lists must not be clipped.
@@ -114,8 +119,10 @@ export function CaptureFlowLayout(props: CaptureFlowLayoutProps) {
           {props.panel ? <>
           <article className={CARD} style={cardStyle} data-testid="curate-cluster-capture" data-zone="capture" data-arrangement="panel">
             <div className={`${ROW} curate-flow-notes curate-panel-note-row`} data-testid="curate-notes-band" data-zone="notes">
-              <div className="shrink-0">{props.photo}</div>
-              <div className="min-w-0 flex-1">{props.composer}</div>
+              {props.sourceNotes ?? <>
+                <div className="shrink-0">{props.photo}</div>
+                <div className="min-w-0 flex-1">{props.composer}</div>
+              </>}
             </div>
             <div ref={props.setStripSlot} className={`${ROW} curate-flow-strip empty:hidden`} />
             <div className="curate-intent-inline empty:hidden">{props.intent}</div>
@@ -126,7 +133,7 @@ export function CaptureFlowLayout(props: CaptureFlowLayoutProps) {
           {props.recordTools}
           <article className={`${CARD} curate-flow-record empty:hidden`} style={cardStyle} data-testid="curate-cluster-record" data-zone="record">
             {props.tastingSummary && <div className="curate-flow-tasting-summary lg:hidden">{props.tastingSummary}</div>}
-            {props.list}
+            {!props.sourceNotes && props.list}
           </article>
           <div className="curate-flow-details" data-testid="curate-details-row">
             <div className="min-w-0 flex-1">{props.details}</div>

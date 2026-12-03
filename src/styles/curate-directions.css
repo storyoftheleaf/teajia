@@ -125,6 +125,8 @@ html[data-curate-dir='B'] [data-form-layout='flow'] .capture-mobile-weight-tools
 html[data-curate-dir='B'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding: var(--space-2) var(--space-1) var(--space-2) var(--space-1); border-top: 0; border-bottom: var(--border-w) solid var(--tea-border); gap: 0; }
 html[data-curate-dir='B'] [data-form-layout='flow'] .curate-panel-note-row .tasting-voice-field { border-inline-start: 2px solid var(--tea-gold); padding-inline-start: var(--space-3); }
 html[data-curate-dir='B'] [data-form-layout='flow'] .curate-panel-note-row .tasting-voice-field textarea { font-family: var(--font-serif) !important; font-style: italic; font-size: var(--fs-ui-17); }
+/* The tasting's own row under the decision keeps the card's gutter. */
+html[data-curate-dir='B'] [data-form-layout='flow'] .curate-flow-record > .curate-flow-tasting-summary { padding-inline: var(--cd-gutter); }
 /* Reject and Want, then Taste, Sample and Order: two rows of words, hairlines only. */
 html[data-curate-dir='B'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-flow-buttons { padding: 0; border-top: 0; border-bottom: var(--border-w) solid var(--tea-border); }
 html[data-curate-dir='B'] [data-form-layout='flow'] .decision-pair-line { padding-inline: var(--cd-gutter); border-top: var(--border-w) solid var(--tea-border); }
