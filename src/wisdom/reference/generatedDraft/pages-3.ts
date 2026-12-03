@@ -544,6 +544,7 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "熟普洱",
     "parentId": "puer",
     "sourceIds": [
+      "pu-erh-pile-microbiome-2025",
       "white2tea-ripe-puer"
     ],
     "sections": [
@@ -588,6 +589,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "age-aged",
         "label": "Ten years and more",
         "sourceIds": []
+      },
+      {
+        "key": "rice-scent",
+        "label": "A sticky rice scent",
+        "sourceIds": [
+          "pu-erh-pile-microbiome-2025"
+        ]
       },
       {
         "key": "brewing",

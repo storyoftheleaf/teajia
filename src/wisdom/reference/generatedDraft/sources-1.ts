@@ -140,6 +140,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/748abf88616c408a9790ed760bfca3dd"
   },
   {
+    "sourceId": "pu-erh-pile-microbiome-2025",
+    "publisher": "Microorganisms (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Integrated Microbiome–Metabolome Analysis and Functional Strain Validation Reveal Key Biochemical Transformations During Pu-erh Tea Pile Fermentation",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://www.mdpi.com/2076-2607/13/8/1857"
+  },
+  {
     "sourceId": "puer-magazine-export-cartons",
     "publisher": "Pu’er magazine",
     "publisherRoleLabel": "Trade history and package photographs",

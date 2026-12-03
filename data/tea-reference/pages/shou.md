@@ -7,6 +7,7 @@ native_name: 熟普洱
 parent: puer
 visibility: public
 source_ids:
+  - pu-erh-pile-microbiome-2025
   - white2tea-ripe-puer
 ---
 
@@ -41,6 +42,10 @@ Between about five and ten years the pile note has usually aired away. With it g
 ## Ten years and more {#age-aged}
 
 After ten years or more, a well-kept ripe pu’er grows smooth and deep, with woody, date-like or medicinal notes the trade calls aged aroma. The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as age: dry, clean storage keeps it bright, and damp storage leaves it musty.
+
+## A sticky rice scent {#rice-scent}
+
+A ripe pu’er can smell of cooked sticky rice with nothing added to it. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. [cite:pu-erh-pile-microbiome-2025] So the rice smell can come from the pile itself.
 
 ## Brewing ripe pu’er {#brewing}
 
