@@ -13,7 +13,6 @@ export const TAG_URL_BASE = 'HTTPS://TEAJIA.COM/Q/';
 
 /** Version 2 holds 38 alphanumeric characters at level M, 29 at level Q. */
 export const TAG_URL_MAX = 38;
-export const TAG_QR_MODULES = 25;
 
 /** The characters a QR's alphanumeric mode can hold. */
 const ALPHANUMERIC = /^[0-9A-Z $%*+\-./:]*$/;

@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { QRCodeSVG } from 'qrcode.react';
-import { Check, Minus, Plus, Printer } from 'lucide-react';
+import { Check, Printer } from 'lucide-react';
 import { printedCode, teaTagShortUrl } from '../lib/teaTagUrl';
 import './teaTags.css';
 
@@ -20,12 +20,6 @@ interface SampleLabelSheetProps {
   labelSize?: 'small' | 'medium';
   showSetName?: string;
   qrBaseUrl?: string;
-  /** Optional: where each label's QR opens, in place of `qrBaseUrl` + id (tea tags open the tea in Curate). */
-  qrUrlFor?: (item: LabelItem) => string;
-  /** Optional: how many of each label to print, each with a minus and plus (tea tags for an order). */
-  copies?: boolean;
-  /** Optional: what the QR opens, said in the info row. */
-  qrSays?: string;
 }
 
 /** Each picked label as many times as asked, in the list's order. */
@@ -181,12 +175,7 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
   labelSize: initialSize = 'medium',
   showSetName,
   qrBaseUrl = `${typeof window !== 'undefined' ? window.location.origin : 'https://teajia.com'}/s/`,
-  qrUrlFor,
-  copies = false,
-  qrSays,
 }) => {
-  const [counts, setCounts] = useState<Record<string, number>>({}); // history: in-page
-  const setCount = (id: string, next: number) => setCounts(now => ({ ...now, [id]: Math.min(99, Math.max(1, next)) }));
   const [columns, setColumns] = useState<2 | 3>(initialColumns ?? 3);
   const [labelSize, setLabelSize] = useState(initialSize);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(
@@ -194,8 +183,8 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
   );
 
   const selected = useMemo(
-    () => labelsToPrint(samples, selectedIds, copies ? counts : {}),
-    [samples, selectedIds, counts, copies]
+    () => labelsToPrint(samples, selectedIds, {}),
+    [samples, selectedIds]
   );
 
   const hasSelection = selected.length > 0;
@@ -434,7 +423,7 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
           )}
           <div className="flex items-center gap-2 flex-wrap">
             <span className={`text-sm ${!hasSelection ? 'text-tea-gold/70' : 'text-tea-text'}`}>
-              {copies ? `${selected.length} label${selected.length !== 1 ? 's' : ''}` : `${selected.length} of ${samples.length} label${samples.length !== 1 ? 's' : ''} selected`}
+              {`${selected.length} of ${samples.length} label${samples.length !== 1 ? 's' : ''} selected`}
             </span>
             {hasSelection ? (
               <span className="text-xs text-tea-text-dim">
@@ -445,7 +434,7 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
             )}
           </div>
           <p className="text-ui-10 text-tea-text-dim mt-1 leading-relaxed">
-            {qrSays ?? <>QR links to <span className="font-mono text-tea-text-sec">teajia.com/s/</span></>}
+            QR links to <span className="font-mono text-tea-text-sec">teajia.com/s/</span>
             {' · '}Format: <span className="text-tea-text-sec">Avery 5160</span> · 8.5 × 11in, 30 per sheet
           </p>
         </div>
@@ -571,13 +560,6 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
               {s.type && (
                 <span className="text-ui-10 text-tea-text-dim shrink-0">{s.type}</span>
               )}
-              {copies && selectedIds.has(s.id) && (
-                <span className="flex shrink-0 items-center gap-1" onClick={event => event.preventDefault()}>
-                  <button type="button" className="btn-icon btn-sm tap-target" aria-label={`One fewer ${s.name || 'label'}`} disabled={(counts[s.id] ?? 1) <= 1} onClick={() => setCount(s.id, (counts[s.id] ?? 1) - 1)}><Minus size={12} aria-hidden="true" /></button>
-                  <span className="w-6 text-center text-ui-12 text-tea-text tabular-nums" aria-label={`${counts[s.id] ?? 1} of ${s.name || 'this label'}`}>{counts[s.id] ?? 1}</span>
-                  <button type="button" className="btn-icon btn-sm tap-target" aria-label={`One more ${s.name || 'label'}`} onClick={() => setCount(s.id, (counts[s.id] ?? 1) + 1)}><Plus size={12} aria-hidden="true" /></button>
-                </span>
-              )}
             </label>
           ))}
         </div>
@@ -605,7 +587,7 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
                     <LabelCell
                       key={key}
                       sample={item}
-                      qrUrl={qrUrlFor ? qrUrlFor(item) : `${qrBaseUrl}${item.id}`}
+                      qrUrl={`${qrBaseUrl}${item.id}`}
                       qrSize={qrSize}
                     />
                   ))}
