@@ -5,8 +5,8 @@
   "checker": "claude opus",
   "record": {
     "id": "e342e878-b5c8-4433-8a22-9af8265376c6",
-    "name": "Wuliangshan Gushu Shou",
-    "chineseName": "无量山古树熟茶",
+    "name": "Wuliangshan Sticky Rice Shou",
+    "chineseName": "无量山糯米香熟茶",
     "type": "Shou Puer",
     "form": "Cake",
     "year": 2019,
@@ -20,11 +20,11 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "This cake of [ripe pu’er](shou:definition) was pressed in 2019 from leaf grown on Wuliang Mountain in Jingdong County. [Gushu](gushu:definition) means old tree. On a ripe pu’er it says the leaf that went into the [fermenting pile](shou:wet-piling) came from old tea trees rather than low plantation bushes. Old trees give very little leaf, and that scarcity is a large part of [why the trade values it](gushu:why-valued). It is 100% pu’er, with nothing added, and it carries a scent of cooked sticky rice of its own, one that [can come from the fermenting pile itself](shou:rice-scent)."
+        "text": "This cake of [ripe pu’er](shou:definition) was pressed in 2019 from leaf grown on Wuliang Mountain in Jingdong County and fermented in a [warm, damp pile](shou:wet-piling). It is 100% pu’er, with nothing added. Sticky Rice in its name is for the scent of cooked sticky rice it carries of its own, one that [can come from the fermenting pile itself](shou:rice-scent)."
       },
       {
         "layer": "place",
-        "text": "[Wuliang](wuliang-mountain:name) means without measure, and the trade reads it as a name for a mountain too tall and wide to measure. It is a [long range in west-central Yunnan](wuliang-mountain:where) rather than a single peak, running south from Nanjian through Jingdong and on toward the old tea mountains of Xishuangbanna. The range is [known for its old tea trees](wuliang-mountain:trees), wild ones standing in the forest and older planted ones in village gardens, and Jingdong is one of the two counties most often named for them."
+        "text": "[Wuliang](wuliang-mountain:name) means without measure, and the trade reads it as a name for a mountain too tall and wide to measure. It is a [long range in west-central Yunnan](wuliang-mountain:where) rather than a single peak, running south from Nanjian through Jingdong and on toward the old tea mountains of Xishuangbanna."
       },
       {
         "layer": "type",
@@ -47,16 +47,8 @@
       "rev": 1
     },
     {
-      "claimId": "gushu:definition",
-      "rev": 1
-    },
-    {
       "claimId": "shou:wet-piling",
       "rev": 2
-    },
-    {
-      "claimId": "gushu:why-valued",
-      "rev": 1
     },
     {
       "claimId": "shou:rice-scent",
@@ -71,10 +63,6 @@
       "rev": 1
     },
     {
-      "claimId": "wuliang-mountain:trees",
-      "rev": 1
-    },
-    {
       "claimId": "shou:age-settling",
       "rev": 1
     },
@@ -85,5 +73,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T11:47:21.090Z"
+  "approvedAt": "2026-12-03T14:21:15.890Z"
 }
