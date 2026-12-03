@@ -100,9 +100,9 @@ test.describe('Curate Source form, default layout', () => {
     await expect(page.getByRole('radiogroup', { name: 'Quality rating' }).filter({ visible: true })).toHaveCount(0);
     await expect(button(page, 'Save tea')).toBeInViewport();
     // A weight is one tap on the slider's marks.
-    await button(page, '300 grams').click();
+    await button(page, '500 grams').click();
     // The typed weight, not the slider beside it that shares its name.
-    await expect(page.getByRole('spinbutton', { name: 'Grams', exact: true }).filter({ visible: true })).toHaveValue('300');
+    await expect(page.getByRole('spinbutton', { name: 'Grams', exact: true }).filter({ visible: true })).toHaveValue('500');
     await page.screenshot({ path: info.outputPath('desktop-source.png') });
   });
 
