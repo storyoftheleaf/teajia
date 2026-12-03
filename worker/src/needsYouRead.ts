@@ -112,7 +112,7 @@ export async function readTeaNeeds(env: { DB: D1Database }, accountId: string): 
   for (const row of products) {
     if (row.status === 'Archived' || row.inventory_purpose === 'sample') continue;
     if (linked.has(row.id) || (row.source_compass_entry_id && cardIds.has(row.source_compass_entry_id))) continue;
-    teas.push(stockOnlyTea({ id: row.id, name: row.given_name || row.product_name || 'Unnamed tea' }, stockFacts(row), row.type === 'Teaware' ? undefined : hasWisdomEntry(row.id)));
+    teas.push(stockOnlyTea({ id: row.id, name: row.given_name || row.product_name || 'Unnamed tea' }, stockFacts(row), hasWisdomEntry(row.id)));
   }
 
   const supplierFacts: SupplierReach[] = (supplierRows.results ?? []).map(row => ({

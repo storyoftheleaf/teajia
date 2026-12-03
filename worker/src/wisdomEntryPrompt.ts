@@ -1,4 +1,4 @@
-import ids from './wisdomEntryIds.json';
+import ids from '../../shared/needsYou/wisdomEntryIds.json';
 
 // Which shop teas already have an approved Tea Wisdom entry, keyed by product
 // id. Built by scripts/tea-reference-markdown/build-pages.mjs from
