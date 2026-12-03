@@ -132,6 +132,7 @@ const HostedTablePage = lazyWithRetry(() => import('./pages/HostedTablePage'));
 const SessionPage = lazyWithRetry(() => import('./pages/SessionPage'));
 const JoinPage = lazyWithRetry(() => import('./pages/JoinPage'));
 const TableCardPage = lazyWithRetry(() => import('./pages/TableCardPage'));
+const TeaTagScanPage = lazyWithRetry(() => import('./pages/TeaTagScanPage'));
 const ShelfPage = lazyWithRetry(() => import('./pages/ShelfPage'));
 const EventsPage = lazyWithRetry(() => import('./pages/EventsPage'));
 const ForYourSpacePage = lazyWithRetry(() => import('./pages/ForYourSpacePage'));
@@ -1330,15 +1331,11 @@ const AppContent = () => {
                 <Route path="/join" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><JoinPage /></Suspense></ErrorBoundary>} />
                 <Route path="/join/:code" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><JoinPage /></Suspense></ErrorBoundary>} />
                 <Route path="/t/:token" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><TableCardPage /></Suspense></ErrorBoundary>} />
+                {/* A printed tea tag's QR (HTTPS://TEAJIA.COM/Q/V1T10): opens the tea in Curate. */}
+                <Route path="/q/:code" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><TeaTagScanPage /></Suspense></ErrorBoundary>} />
                 {/* Stock spine step 5: standalone public shelf. /u/ avoids the /t/:token collision. */}
                 <Route path="/u/:slug" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><ShelfPage /></Suspense></ErrorBoundary>} />
-                <Route path="/find-a-table" element={
-                  <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
-                      <FindATable />
-                    </Suspense>
-                  </ErrorBoundary>
-                } />
+                <Route path="/find-a-table" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><FindATable /></Suspense></ErrorBoundary>} />
                 {teaHouseRoutes()}
                 {/* Legacy community URL now points to the network directory. */}
                 <Route path="/community" element={<Navigate to="/find-a-table" replace />} />

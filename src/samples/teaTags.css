@@ -1,0 +1,56 @@
+/* Curate's printed tea tag, Clean 2, Side (Adrian, 2026-12-03): the QR on
+   the left, the whole name beside it starting level with the QR's top, the
+   code level with its bottom. One face, one margin, no lines or borders.
+   Measures live in src/styles/tokens.css ("Tea tags"). */
+.tea-tag {
+  box-sizing: border-box;
+  inline-size: var(--tag-wide);
+  block-size: var(--tag-tall);
+  padding: var(--tag-edge);
+  display: flex;
+  gap: var(--tag-edge);
+  overflow: hidden;
+  flex: none;
+  text-align: left;
+  background: var(--tag-paper);
+  color: var(--tag-ink);
+  font-family: 'Plus Jakarta Sans', 'Noto Serif SC', system-ui, sans-serif;
+}
+.tea-tag svg { display: block; inline-size: var(--tag-qr); block-size: var(--tag-qr); flex: none; shape-rendering: crispEdges; }
+.tea-tag-words { min-inline-size: 0; min-block-size: 0; flex: 1; display: flex; flex-direction: column; }
+/* Trimmed to the capitals, so the name's first line starts at the QR's top
+   edge and the code's baseline sits on its bottom edge. */
+.tea-tag-name {
+  flex: 1; min-block-size: 0; overflow: hidden;
+  font-weight: var(--tag-weight-name); line-height: var(--tag-lead-name); letter-spacing: 0.015em;
+  overflow-wrap: break-word; text-box: trim-start cap alphabetic;
+}
+.tea-tag-code {
+  flex: none; margin-block-start: var(--tag-code-gap); overflow: hidden; white-space: nowrap;
+  font-weight: var(--tag-weight-code); line-height: var(--tag-lead-code); letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums lining-nums; text-box: trim-both cap alphabetic;
+}
+
+/* The A4 sheet: 5 across, 16 down, short cut marks in the margin only. */
+.tea-tag-page {
+  position: relative; box-sizing: border-box;
+  inline-size: var(--tag-page-wide); block-size: var(--tag-page-tall);
+  padding-block-start: var(--tag-page-top); padding-inline-start: var(--tag-page-left);
+  display: grid; grid-template-columns: repeat(5, var(--tag-wide)); grid-auto-rows: var(--tag-tall);
+  align-content: start; justify-content: start;
+  background: var(--tag-paper); overflow: hidden;
+}
+.tea-tag-cut { position: absolute; background: var(--tag-ink); }
+.tea-tag-cut-v { inline-size: var(--tag-cut-thin); block-size: var(--tag-cut-long); }
+.tea-tag-cut-h { inline-size: var(--tag-cut-long); block-size: var(--tag-cut-thin); }
+
+/* Printing: only the sheets, one A4 page each. On screen they are laid out
+   off to the side, unseen, so each name is already fitted when Print opens. */
+#tea-tag-print-root { position: fixed; inset-block-start: 0; inset-inline-start: calc(var(--tag-page-wide) * -2); visibility: hidden; pointer-events: none; }
+@media print {
+  @page { size: A4; margin: 0; }
+  body:has(#tea-tag-print-root) > *:not(#tea-tag-print-root) { display: none !important; }
+  #tea-tag-print-root { position: static; visibility: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #tea-tag-print-root .tea-tag-page { break-after: page; }
+  #tea-tag-print-root .tea-tag-page:last-child { break-after: auto; }
+}
