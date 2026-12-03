@@ -25,17 +25,17 @@ import { RoomPlan, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaS
 const FIRST_THINGS: { title: string; line: string; media: React.ReactNode }[] = [
   {
     title: 'A table at the right height',
-    line: 'Sit where you will sit, then look at your hands. The table should meet them without you reaching up or bending down, so you can pour with your elbows at rest. A low table and a cushion on the floor works, and so does an ordinary table and a chair. When the table is the centre of the room, Adrian can design it with you or find an old one that fits.',
+    line: 'Sit where you will sit, then look at your hands. The table should meet them without you reaching up or bending down, so you can pour with your elbows at rest. A low table and a cushion on the floor works, and so does an ordinary table and a chair. When the table is the centre of the room, Teajia can design it with you or find an old one that fits.',
     media: <BandDrawing wide><TeaTableDrawing /></BandDrawing>,
   },
   {
     title: 'A kettle',
-    line: 'Any kettle that boils clean water is enough to begin with. Keep it within reach of where you sit, so you are not getting up between pours. Later you will want one that pours slowly and stops exactly where you want it to. Old iron and clay kettles from Japan and Taiwan do this beautifully, and the good ones are hard to find. Adrian finds them.',
+    line: 'Any kettle that boils clean water is enough to begin with. Keep it within reach of where you sit, so you are not getting up between pours. Later you will want one that pours slowly and stops exactly where you want it to. Old iron and clay kettles from Japan and Taiwan do this beautifully, and the good ones are hard to find. Teajia finds them.',
     media: <BandPhoto src="/read/porcelain-and-tea/kettle-over-charcoal.jpg" position="40% 62%" />,
   },
   {
     title: 'A few cups',
-    line: 'Two or three small cups are plenty, the kind with no handle that sits in your fingers. Small cups mean small pours, and many of them. Keep one more cup than the number of people you usually sit with. Antique cups from China, Japan and Korea turn up all over Asia, and few are worth having. Choosing the ones that belong together is the part Adrian does.',
+    line: 'Two or three small cups are plenty, the kind with no handle that sits in your fingers. Small cups mean small pours, and many of them. Keep one more cup than the number of people you usually sit with. Antique cups from China, Japan and Korea turn up all over Asia, and few are worth having. Choosing the ones that belong together is what Teajia does.',
     media: <BandDrawing small><TwoCupsDrawing /></BandDrawing>,
   },
   {
@@ -89,7 +89,7 @@ export default function TeaSpaceIdeasPage() {
       />
 
       <Band drawn centered kicker="What matters first" heading="Five things, then sit down">
-        <BandLine>Start with these. Everything else can wait until you have made tea there a few times and know what you miss. When you are ready for the space to become yours, that is where Adrian comes in.</BandLine>
+        <BandLine>Start with these. Everything else can wait until you have made tea there a few times and know what you miss. When you are ready for the space to become yours, that is where Teajia comes in.</BandLine>
       </Band>
 
       <BandRun>
@@ -121,19 +121,19 @@ export default function TeaSpaceIdeasPage() {
         </SplitBand>
       </BandRun>
 
-      <Band drawn centered kicker="What Adrian brings" heading="The eye, and the piece you were looking for">
+      <Band drawn centered kicker="What Teajia brings" heading="The eye, and the piece you were looking for">
         <BandLine>
-          Teaware, antiques and old furniture are everywhere in Asia, in markets, workshops and private collections. Most of it is not what you want. What Adrian brings is the eye: an aesthetic that holds a room together, the knowledge of what each piece is and where it came from, and the ability to find exactly the one you are looking for.
+          Teaware, antiques and old furniture are everywhere in Asia, in markets, workshops and private collections. Most of it is not what you want. What Teajia brings is the eye: an aesthetic that holds a room together, the knowledge of what each piece is and where it came from, and the ability to find exactly the one you are looking for.
         </BandLine>
         <BandLine>
-          He designs the space with you, chooses its pieces and its teas, and stays with you after, for reordering, deepening your knowledge and growing the practice.
+          Teajia designs the space with you, chooses its pieces and its teas, and stays with you after, for reordering, deepening your knowledge and growing the practice.
         </BandLine>
       </Band>
 
       <ActionBand
         src="/start/open-a-space-row-1.webp"
         position="50% 55%"
-        kicker="Design it with Adrian"
+        kicker="Design it with Teajia"
         title="Open a"
         italic="tea space"
         line="From a corner of a home to a space for many people, start with a conversation, in person or online."
