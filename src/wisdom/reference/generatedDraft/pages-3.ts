@@ -5,6 +5,36 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "nanqiao-ruigong-brick",
+    "slug": "nanqiao-ruigong-brick",
+    "kind": "named_tea",
+    "label": "Nanqiao Ruigong Brick",
+    "visibility": "public",
+    "nativeName": "南峤瑞贡金砖",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [
+      "ctma-nanqiao-company",
+      "dahonghua-ruigong-brick"
+    ],
+    "sections": [
+      {
+        "key": "malaysian-tea-fair",
+        "label": "A brick on the Malaysian tea market",
+        "sourceIds": [
+          "dahonghua-ruigong-brick"
+        ]
+      },
+      {
+        "key": "nanqiao-name",
+        "label": "Where the Nanqiao name comes from",
+        "sourceIds": [
+          "ctma-nanqiao-company"
+        ]
+      }
+    ]
+  },
+  {
     "id": "nantou",
     "slug": "nantou",
     "kind": "major_region",
@@ -674,6 +704,33 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "sticky-rice",
+    "slug": "sticky-rice",
+    "kind": "tea_type",
+    "label": "Sticky rice pu’er",
+    "visibility": "draft",
+    "nativeName": "糯米香普洱",
+    "parentId": "puer",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What sticky rice pu’er is",
+        "sourceIds": []
+      },
+      {
+        "key": "the-herb",
+        "label": "The herb",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "suan-gan-cha",
     "slug": "suan-gan-cha",
     "kind": "leaf_grade",
@@ -896,73 +953,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "reading-the-label",
         "label": "What the mark tells a buyer, and what it does not",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tieguanyin",
-    "slug": "tieguanyin",
-    "kind": "tea_type",
-    "label": "Tieguanyin",
-    "visibility": "public",
-    "nativeName": "铁观音",
-    "parentId": "oolong",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Tieguanyin is",
-        "sourceIds": []
-      },
-      {
-        "key": "guanyin-rhyme",
-        "label": "Guanyin rhyme",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Tieguanyin is made",
-        "sourceIds": []
-      },
-      {
-        "key": "styles",
-        "label": "Light, roasted and aged",
-        "sourceIds": []
-      },
-      {
-        "key": "grades",
-        "label": "Grades",
-        "sourceIds": []
-      },
-      {
-        "key": "osmanthus",
-        "label": "Osmanthus Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Tieguanyin began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Tieguanyin",
         "sourceIds": []
       }
     ]

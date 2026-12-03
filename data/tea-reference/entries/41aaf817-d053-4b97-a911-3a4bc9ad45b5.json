@@ -1,0 +1,65 @@
+{
+  "status": "draft",
+  "composedAt": "2026-12-03T04:51:49.969Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "41aaf817-d053-4b97-a911-3a4bc9ad45b5",
+    "name": "Wulongshan Sticky Rice Pu-erh",
+    "chineseName": "乌龙山糯米香普洱",
+    "type": "Shou",
+    "form": "Cake",
+    "year": null,
+    "origin": "Yunnan, China",
+    "nameNotes": [
+      "Wulongshan in the name is the mountain this tea comes from."
+    ],
+    "stockGrams": 340,
+    "pricePerGramUsd": 0.36,
+    "tags": []
+  },
+  "entry": {
+    "productId": "41aaf817-d053-4b97-a911-3a4bc9ad45b5",
+    "paragraphs": [
+      {
+        "layer": "lot",
+        "text": "Wulongshan is the mountain in Yunnan where this leaf grew, and it gives the tea the first word of its name. The leaf was made into a pressed cake."
+      },
+      {
+        "layer": "type",
+        "text": "The words sticky rice do not mean there is rice in the cake. This is [ripe pu’er](shou:definition), leaf fermented in a warm, damp pile so that it is ready to drink soon after it is made, with a small share of dried leaf from a southern Yunnan herb mixed in. The herb is [nuo mi xiang](sticky-rice:definition), which means sticky rice scent. It gets that name because its leaf, once dried, smells of cooked glutinous rice.\n\nIt is a small plant that grows in the tropical forest of [Xishuangbanna](sticky-rice:the-herb), around Mengla near the border with Laos. The Dai people there have put its leaf in their tea for a long time, and the pu’er trade took the habit from them."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "sticky rice pu’er",
+      "text": "Almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. The earthy ripe pu’er base sits underneath in a red-brown liquor. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea."
+    },
+    "missing": [
+      "A Wisdom entry for its place, or a more specific origin",
+      "The year it was made: unlocks the age paragraph",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "sticky-rice:definition",
+      "rev": null
+    },
+    {
+      "claimId": "sticky-rice:the-herb",
+      "rev": null
+    },
+    {
+      "claimId": "sticky-rice:common-impressions",
+      "rev": null
+    }
+  ],
+  "problems": [],
+  "unsupported": []
+}

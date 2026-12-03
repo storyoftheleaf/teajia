@@ -1,0 +1,80 @@
+{
+  "status": "draft",
+  "composedAt": "2026-12-03T04:45:25.865Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "c2eb57e0-b65a-43e8-be29-e7bfac3859bd",
+    "name": "2024 Wild An Cha",
+    "chineseName": "野生安茶",
+    "type": "Dark",
+    "form": "Bamboo basket",
+    "year": 2024,
+    "origin": "Qimen County, Anhui, China",
+    "stockGrams": 1,
+    "pricePerGramUsd": null,
+    "tags": []
+  },
+  "entry": {
+    "productId": "c2eb57e0-b65a-43e8-be29-e7bfac3859bd",
+    "paragraphs": [
+      {
+        "layer": "place",
+        "text": "An tea, also sold as [Liu An basket tea](liu-an:definition), is made in [Qimen County](anhui:places-inside) in the south of Anhui, around Luxi and Rongkou. It comes from the local Qimen bush with its small leaf, the same plant that gives [Keemun](anhui:keemun) red tea. Mist and cloud lie on these hills for much of the year, over acidic, well drained mountain soil, and the trade links that cover to leaf that grows slowly. The name is easy to mix up: this tea has nothing to do with [Lu'an Guapian](anhui:lu-an-names), the green tea from the city of Lu'an in the west. It takes its name from the old Liu An way of making and trading, not from that city."
+      },
+      {
+        "layer": "type",
+        "text": "An tea is a [dark tea](dark:definition), which means the leaf keeps changing after it is made, as warmth, moisture and microbes slowly darken it. Spring leaf is first made much like a green tea, rests through the summer, and is fired over charcoal in the autumn. Then comes the step most accounts single out: the fired tea is spread outdoors on bamboo mats for one night to [take the dew](liu-an:making), and it is gathered again before sunrise. After that it is steamed soft, packed into small bamboo baskets lined with bamboo leaf, and fired one last time over charcoal."
+      },
+      {
+        "layer": "age",
+        "text": "This basket dates from 2024, so it is two years old. Basket tea is usually rested for some years before it is sold, commonly three, and it is said to keep [changing in its basket](liu-an:ageing) for many years after that. If you keep it, keep it dry and clean, away from smells and direct sun, in wrapping that breathes rather than anything airtight."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "Liu An",
+      "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red."
+    },
+    "missing": [
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "liu-an:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:places-inside",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:keemun",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:lu-an-names",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:making",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": []
+}

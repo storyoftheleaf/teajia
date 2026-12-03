@@ -21,6 +21,18 @@ describe('composeInputs for any kit', () => {
     expect(styleName('Oolong (wulong)')).toBe('oolong');
   });
 
+  it('hands the writer the lot’s own description as a fact about this lot', () => {
+    const shuixian = { id: 'sx', product_name: 'Shuixian Dancong', type: 'Oolong', origin_region: 'Phoenix Mountain, Chaozhou', description: 'Stored about 9 years, roasted three times.' };
+    const inputs = composeInputs(shuixian, claims, { thisYear: 2026, pages });
+    expect(inputs.record.notes[0]).toBe('Stored about 9 years, roasted three times.');
+  });
+
+  it('gives An Cha from Qimen the Liu An basket tea kit', () => {
+    const anCha = { id: 'an', product_name: '2020 An Cha', type: 'Dark', form: 'Bamboo basket', year: 2020, origin_region: 'Qimen County, Anhui', origin_country: 'China' };
+    const inputs = composeInputs(anCha, claims, { thisYear: 2026, pages });
+    expect(ids(inputs.layers.type)[0]).toBe('liu-an:definition');
+  });
+
   it('gives a 1990 Liu Bao its own kit first and the dark tea family behind it', () => {
     const inputs = composeInputs(liuBao, claims, { thisYear: 2026, pages });
     const type = ids(inputs.layers.type);

@@ -1,0 +1,81 @@
+{
+  "status": "draft",
+  "composedAt": "2026-12-03T04:48:24.324Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "eafe9534-659a-47d5-bf71-8ab5cf9312d0",
+    "name": "Shuixian Dancong",
+    "chineseName": null,
+    "type": "Oolong",
+    "form": null,
+    "year": null,
+    "origin": "Phoenix Mountain, Chaozhou",
+    "stockGrams": 4850,
+    "pricePerGramUsd": null,
+    "tags": []
+  },
+  "entry": {
+    "productId": "eafe9534-659a-47d5-bf71-8ab5cf9312d0",
+    "paragraphs": [
+      {
+        "layer": "lot",
+        "text": "This [Phoenix Dancong](dancong:definition) grew at over four hundred metres on Phoenix Mountain. It was [roasted](dancong:making) three times and kept for about nine years. Every Dancong is roasted once while it is first made and then again as it is refined, traditionally over charcoal. How heavily it is roasted is one of the main things that sets one Dancong apart from another."
+      },
+      {
+        "layer": "place",
+        "text": "[Phoenix Mountain](phoenix-mountain:where-it-is), or Fenghuang Shan, is a mountain range in Chaozhou, in eastern Guangdong, and tea grows on its slopes from the low foothills up to about 1,100 metres. People value it for its weather. [Cloud and mist](phoenix-mountain:mist-and-climate) sit on the upper slopes for much of the year, the light is soft and the nights are cool, so the bushes grow slowly. The higher a garden sits, the cooler it is."
+      },
+      {
+        "layer": "type",
+        "text": "The mountain's old tea was first called bird-beak tea and later [Shuixian](dancong:history). Dancong means [single bush](dancong:name), which is the leaf of one bush picked and made on its own. The bushes are chosen from the mountain's old Phoenix Shuixian plants. Today most named Dancong grows from cuttings or grafts of one chosen bush, so the name stands for that bush's line rather than for a single tree. The tea is an [oolong](oolong:definition), which means it is partly oxidised and sits between green tea and red tea."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "Phoenix Dancong",
+      "text": "Flowers above all, a sweetness that comes back after swallowing, a high scent that lasts, honey, often ripe fruit such as peach, and what the trade calls mountain rhyme, shan yun; a liquor from golden to orange-red or amber."
+    },
+    "missing": [
+      "The year it was made: unlocks the age paragraph",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "dancong:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:making",
+      "rev": 1
+    },
+    {
+      "claimId": "phoenix-mountain:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "phoenix-mountain:mist-and-climate",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:history",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:name",
+      "rev": 1
+    },
+    {
+      "claimId": "oolong:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": []
+}

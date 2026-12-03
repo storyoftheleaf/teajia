@@ -1,0 +1,80 @@
+{
+  "status": "draft",
+  "composedAt": "2026-12-03T04:46:16.073Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "0aaf39e0-874e-45ce-a530-d9ee8bde3b7f",
+    "name": "2023 Wild An Cha",
+    "chineseName": "野生安茶",
+    "type": "Dark",
+    "form": "Bamboo basket",
+    "year": 2023,
+    "origin": "Qimen County, Anhui, China",
+    "stockGrams": 1,
+    "pricePerGramUsd": null,
+    "tags": []
+  },
+  "entry": {
+    "productId": "0aaf39e0-874e-45ce-a530-d9ee8bde3b7f",
+    "paragraphs": [
+      {
+        "layer": "type",
+        "text": "An tea is one of the names sellers use today for [Liu An basket tea](liu-an:definition), a [dark tea](dark:definition) packed into small bamboo baskets and kept for years. Despite the Liu An name, it is made in Qimen County in southern Anhui, from the same small-leaf Qimen bush that gives [Keemun](anhui:keemun) its red tea. It is a different tea from the green tea of Lu'an city in the west, and [the two names](anhui:lu-an-names) are easy to mix up."
+      },
+      {
+        "layer": "type",
+        "text": "Basket tea starts as spring leaf made much like a green tea, then rests through the summer and is fired over charcoal in autumn. The step that sets it apart comes next: the fired tea is spread outdoors on bamboo mats for a single night to [take the dew](liu-an:making), gathered before sunrise, steamed soft and packed into [baskets lined with bamboo leaf](liu-an:basket). Makers commonly let it rest for about three years before selling it, so this 2023 basket has now had that rest."
+      },
+      {
+        "layer": "age",
+        "text": "From here the tea can keep going. Liu An is said to [grow mellower with years](liu-an:ageing) in its basket, which is why it wants a dry, clean place away from smells and sun, in wrapping that breathes rather than a sealed bag."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "Liu An",
+      "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red."
+    },
+    "missing": [
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "liu-an:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:keemun",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:lu-an-names",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:making",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:basket",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": []
+}

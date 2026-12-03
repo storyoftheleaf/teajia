@@ -787,7 +787,10 @@ export const PART: readonly DraftClaim[] = [
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "gongjian"
+      "grade": "gongjian",
+      "origin_includes": [
+        "anhua"
+      ]
     },
     "terms": [
       {
@@ -808,10 +811,10 @@ export const PART: readonly DraftClaim[] = [
     ],
     "rev": null,
     "scope": "",
-    "text": "The three tips are sorted by the leaf they are made from. Tianjian takes the most tender leaf, Shengjian the coarsest with the most stalk, and Gongjian the leaf in between, usually described as second grade. For a buyer that places it as the plainer, sturdier step up from Shengjian and the lighter, less tender step down from Tianjian. A grade says how the leaf was sorted, not how well the tea was made or kept, so a careful, well aged Gongjian can drink better than a careless Tianjian.",
+    "text": "On Anhua tea, Gongjian is the middle one of the three traditional loose teas, known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest with the most stalk, and Gongjian the leaf in between, usually described as second grade. A grade says how the leaf was sorted, not how well the tea was made or kept, so a careful, well aged Gongjian can drink better than a careless Tianjian.",
     "sourceIds": [],
     "reviewState": "draft",
-    "pendingText": "The three tips are sorted by the leaf they are made from. Tianjian takes the most tender leaf, Shengjian the coarsest with the most stalk, and Gongjian the leaf in between, usually described as second grade. For a buyer that places it as the plainer, sturdier step up from Shengjian and the lighter, less tender step down from Tianjian. A grade says how the leaf was sorted, not how well the tea was made or kept, so a careful, well aged Gongjian can drink better than a careless Tianjian.",
+    "pendingText": "On Anhua tea, Gongjian is the middle one of the three traditional loose teas, known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest with the most stalk, and Gongjian the leaf in between, usually described as second grade. A grade says how the leaf was sorted, not how well the tea was made or kept, so a careful, well aged Gongjian can drink better than a careless Tianjian.",
     "previousRevisions": [],
     "pageVisibility": "draft"
   },
@@ -824,7 +827,10 @@ export const PART: readonly DraftClaim[] = [
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "gongjian"
+      "grade": "gongjian",
+      "origin_includes": [
+        "anhua"
+      ]
     },
     "terms": [],
     "rev": null,
@@ -851,15 +857,50 @@ export const PART: readonly DraftClaim[] = [
       {
         "original": "贡尖",
         "pinyin": "gòngjiān",
-        "gloss": "tribute tip; the middle grade of the three Anhua tips"
+        "gloss": "tribute tip, a grade of basket dark tea"
       }
     ],
     "rev": null,
     "scope": "",
-    "text": "Gongjian is the middle one of the three traditional loose Anhua teas, known together as the three tips. The name is usually rendered \"tribute tip\". It is a loose, lightly pressed tea made from Anhua raw dark tea, and it sits between the finer Tianjian and the coarser Shengjian.",
+    "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose dark teas packed in baskets. It names how tender the leaf is, and it turns up in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on.",
     "sourceIds": [],
     "reviewState": "draft",
-    "pendingText": "Gongjian is the middle one of the three traditional loose Anhua teas, known together as the three tips. The name is usually rendered \"tribute tip\". It is a loose, lightly pressed tea made from Anhua raw dark tea, and it sits between the finer Tianjian and the coarser Shengjian.",
+    "pendingText": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose dark teas packed in baskets. It names how tender the leaf is, and it turns up in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "gongjian:on-an-cha",
+    "pageId": "gongjian",
+    "sectionKey": "on-an-cha",
+    "label": "Gongjian on An Cha",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gongjian",
+      "origin_includes": [
+        "qimen"
+      ]
+    },
+    "terms": [
+      {
+        "original": "特贡",
+        "pinyin": "tègòng",
+        "gloss": "special tribute, the grade above Gongjian on An Cha"
+      },
+      {
+        "original": "毛尖",
+        "pinyin": "máojiān",
+        "gloss": "the plain grade below Gongjian on An Cha"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "On An Cha, sellers use Gongjian for a basket made from more tender leaf than the plain Maojian grade, and below the finer Tegong, special tribute, at the top. The full list of An Cha grades and their order is not settled between sellers, so the word places a basket among its neighbours rather than on a fixed ladder.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "On An Cha, sellers use Gongjian for a basket made from more tender leaf than the plain Maojian grade, and below the finer Tegong, special tribute, at the top. The full list of An Cha grades and their order is not settled between sellers, so the word places a basket among its neighbours rather than on a fixed ladder.",
     "previousRevisions": [],
     "pageVisibility": "draft"
   },
@@ -888,10 +929,10 @@ export const PART: readonly DraftClaim[] = [
     ],
     "rev": null,
     "scope": "",
-    "text": "Gongjian is also written Gong Jian and sold in English as Tribute Tip. Its three sisters are together called the three tips, and the same family is also named Xiangjian, the Hunan tip. Tianjian and Shengjian are separate grades with their own leaf. Why the tea is called \"tribute\" is not established here, so the name should not be read as proof that this grade was ever sent as tribute.",
+    "text": "Gongjian is also written Gong Jian and sold in English as Tribute Tip. On Anhua tea its two sisters are Tianjian and Shengjian, and the family is also named Xiangjian, the Hunan tip. Why the grade is called \"tribute\" is not established, so the name should not be read as proof that a tea was ever sent as tribute.",
     "sourceIds": [],
     "reviewState": "draft",
-    "pendingText": "Gongjian is also written Gong Jian and sold in English as Tribute Tip. Its three sisters are together called the three tips, and the same family is also named Xiangjian, the Hunan tip. Tianjian and Shengjian are separate grades with their own leaf. Why the tea is called \"tribute\" is not established here, so the name should not be read as proof that this grade was ever sent as tribute.",
+    "pendingText": "Gongjian is also written Gong Jian and sold in English as Tribute Tip. On Anhua tea its two sisters are Tianjian and Shengjian, and the family is also named Xiangjian, the Hunan tip. Why the grade is called \"tribute\" is not established, so the name should not be read as proof that a tea was ever sent as tribute.",
     "previousRevisions": [],
     "pageVisibility": "draft"
   },
@@ -927,38 +968,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Backfilled from pages",
         "evidenceIds": [
           "EVIDENCE-063C59A9C3026FEBF80765F1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "greater-yiwu:history",
-    "pageId": "greater-yiwu",
-    "sectionKey": "history",
-    "label": "Trade history",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Greater Yiwu",
-    "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
-    "sourceIds": [
-      "teadb-greater-yiwu"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Greater Yiwu",
-        "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-A856667D478345A121C24FD6"
         ]
       }
     ],

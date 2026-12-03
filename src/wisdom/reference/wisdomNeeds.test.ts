@@ -99,7 +99,7 @@ describe('words in the name the Wisdom Base does not explain', () => {
   const pages = GENERATED_DRAFT_PAGES;
   it('reports a word nothing names, as the name writes it', () => {
     expect(unexplainedNameWords({ product_name: 'Yiwu Guogai', origin_region: 'Yiwu, Yunnan' }, pages)).toEqual(['Guogai']);
-    expect(unexplainedNameWords({ product_name: 'Wulongshan Sticky Rice Pu-erh', origin_region: 'Yunnan' }, pages)).toEqual(['Wulongshan', 'Sticky', 'Rice']);
+    expect(unexplainedNameWords({ product_name: 'Wulongshan Sticky Rice Pu-erh', origin_region: 'Yunnan' }, pages)).toEqual(['Wulongshan']);
   });
 
   it('counts a name the maker gave one lot as explained, on that lot only', () => {

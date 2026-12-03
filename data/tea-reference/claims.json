@@ -3198,7 +3198,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3230,7 +3231,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3278,7 +3280,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3319,7 +3322,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3351,7 +3355,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3404,7 +3409,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3442,7 +3448,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3474,7 +3481,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -3506,7 +3514,8 @@
         "type": "Dark",
         "name_any": [
           "liu",
-          "luan"
+          "luan",
+          "an"
         ]
       },
       "attribution": null,
@@ -12831,7 +12840,7 @@
         {
           "original": "贡尖",
           "pinyin": "gòngjiān",
-          "gloss": "tribute tip; the middle grade of the three Anhua tips"
+          "gloss": "tribute tip, a grade of basket dark tea"
         }
       ],
       "status": "draft",
@@ -12845,7 +12854,10 @@
       "axis": "grade",
       "listing_eligible": true,
       "applies_when": {
-        "grade": "gongjian"
+        "grade": "gongjian",
+        "origin_includes": [
+          "anhua"
+        ]
       },
       "attribution": null,
       "terms": [
@@ -12871,12 +12883,44 @@
       "withdrawn": null
     },
     {
+      "claim_id": "gongjian:on-an-cha",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "gongjian",
+        "origin_includes": [
+          "qimen"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "特贡",
+          "pinyin": "tègòng",
+          "gloss": "special tribute, the grade above Gongjian on An Cha"
+        },
+        {
+          "original": "毛尖",
+          "pinyin": "máojiān",
+          "gloss": "the plain grade below Gongjian on An Cha"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
       "claim_id": "gongjian:common-impressions",
       "basis": "trade_knowledge",
       "axis": "sensory_observation",
       "listing_eligible": false,
       "applies_when": {
-        "grade": "gongjian"
+        "grade": "gongjian",
+        "origin_includes": [
+          "anhua"
+        ]
       },
       "attribution": null,
       "terms": [],
@@ -16964,6 +17008,69 @@
           "evidence_ids": []
         }
       ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sticky-rice:definition",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Shou",
+        "process_in_name": [
+          "sticky",
+          "rice"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "糯米香",
+          "pinyin": "nuò mǐ xiāng",
+          "gloss": "sticky rice scent, the herb"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sticky-rice:the-herb",
+      "basis": "trade_knowledge",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Shou",
+        "process_in_name": [
+          "sticky",
+          "rice"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sticky-rice:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Shou",
+        "process_in_name": [
+          "sticky",
+          "rice"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
       "withdrawn": null
     }
   ]

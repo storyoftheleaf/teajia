@@ -54,8 +54,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Gongjian",
     "visibility": "draft",
     "nativeName": "贡尖",
-    "parentId": "anhua-dark",
-    "classOf": "anhua-dark",
+    "classOf": "any",
     "sourceIds": [],
     "sections": [
       {
@@ -66,6 +65,11 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "among-three-tips",
         "label": "Where it sits among the three tips",
+        "sourceIds": []
+      },
+      {
+        "key": "on-an-cha",
+        "label": "Gongjian on An Cha",
         "sourceIds": []
       },
       {
@@ -944,36 +948,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Muzha on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "nanqiao-ruigong-brick",
-    "slug": "nanqiao-ruigong-brick",
-    "kind": "named_tea",
-    "label": "Nanqiao Ruigong Brick",
-    "visibility": "public",
-    "nativeName": "南峤瑞贡金砖",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [
-      "ctma-nanqiao-company",
-      "dahonghua-ruigong-brick"
-    ],
-    "sections": [
-      {
-        "key": "malaysian-tea-fair",
-        "label": "A brick on the Malaysian tea market",
-        "sourceIds": [
-          "dahonghua-ruigong-brick"
-        ]
-      },
-      {
-        "key": "nanqiao-name",
-        "label": "Where the Nanqiao name comes from",
-        "sourceIds": [
-          "ctma-nanqiao-company"
-        ]
       }
     ]
   }

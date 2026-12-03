@@ -267,7 +267,8 @@ export const PART: readonly PublicClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],
@@ -292,7 +293,8 @@ export const PART: readonly PublicClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [
@@ -333,7 +335,8 @@ export const PART: readonly PublicClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],
@@ -358,7 +361,8 @@ export const PART: readonly PublicClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],
@@ -383,7 +387,8 @@ export const PART: readonly PublicClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [
@@ -429,7 +434,8 @@ export const PART: readonly PublicClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [
@@ -460,7 +466,8 @@ export const PART: readonly PublicClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],
@@ -485,7 +492,8 @@ export const PART: readonly PublicClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],
@@ -510,7 +518,8 @@ export const PART: readonly PublicClaim[] = [
       "type": "Dark",
       "name_any": [
         "liu",
-        "luan"
+        "luan",
+        "an"
       ]
     },
     "terms": [],
@@ -927,37 +936,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "The locally told account of how Fujian tea bushes reached Lugu; dates and details vary by source",
     "text": "The story told locally is that tea bushes were brought to Lugu from the Wuyi Mountains in Fujian in the middle of the nineteenth century. In the most repeated version, a local man named Lin Fengchi returned from the mainland with a small number of seedlings, said to be 36, and some were planted on the slopes of Dong Ding. Places differ on the year, giving 1851 in some and 1855 in others, and on who planted what, so the details are told, not settled. What is agreed is that the bushes came from Fujian, that tea has been grown here since the nineteenth century, and that it grew into the township's main cash crop.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lugu:known-for",
-    "pageId": "lugu",
-    "sectionKey": "known-for",
-    "label": "Why people value Lugu tea",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "lugu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu"
-      },
-      {
-        "original": "凍頂烏龍",
-        "pinyin": "Dòngdǐng wūlóng",
-        "gloss": "Dong Ding oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why Lugu matters to tea buyers: its link to Dong Ding oolong, its mist and mountain setting, and bamboo; place only, not the tea's making",
-    "text": "Lugu is known as the home of Dong Ding oolong, and for most buyers that is the whole reason the name matters. The place is cool and often under cloud and mist, with sunny mornings and foggy afternoons, and the trade ties the character of its tea to that weather and to the mountain setting. Tea shares the township with bamboo, and the bamboo shoots and bamboo goods of Lugu are as well known in Taiwan as its tea. This page covers the place only. For what Dong Ding oolong is and how it is made, see the Taiwan oolong page.",
     "sourceIds": [],
     "reviewState": "approved"
   }

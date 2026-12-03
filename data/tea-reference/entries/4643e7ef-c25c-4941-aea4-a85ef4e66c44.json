@@ -1,0 +1,83 @@
+{
+  "status": "draft",
+  "composedAt": "2026-12-03T04:49:33.503Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "4643e7ef-c25c-4941-aea4-a85ef4e66c44",
+    "name": "1960 Liu Bao Tuan Cha",
+    "chineseName": "1960 六堡團茶",
+    "type": "Dark",
+    "form": "Tuan Cha",
+    "year": 1960,
+    "origin": "Guangxi, China",
+    "leftOutNameWords": [
+      "Tuan Cha"
+    ],
+    "stockGrams": 368,
+    "pricePerGramUsd": 7.19,
+    "tags": []
+  },
+  "entry": {
+    "productId": "4643e7ef-c25c-4941-aea4-a85ef4e66c44",
+    "paragraphs": [
+      {
+        "layer": "place",
+        "text": "This is [Liu Bao](liu-bao:definition), a [dark tea](dark:definition) from Guangxi, in the south of China. Like every dark tea, its leaf is heaped warm and damp after it is made so that microbes can slowly darken and change it, and then it is packed away to age. The tea takes its name from the town of Liubao in [Cangwu](guangxi:wuzhou-and-cangwu), a county under the city of Wuzhou. The area has a warm, wet [monsoon climate](guangxi:land-and-climate), and the trade links that steady damp warmth to the way Liu Bao ages slowly in cool storehouses. That is part of why the tea is made there and not just anywhere."
+      },
+      {
+        "layer": "age",
+        "text": "This tea was made in 1960, so it is now sixty-six years old. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten years, and it holds that the way a tea was stored matters as much as how long it was kept."
+      },
+      {
+        "layer": "type",
+        "text": "Nineteen sixty was a lean time for Liu Bao. War and blockade had cut its [river trade](liu-bao:history) from the late 1930s. In the decades that followed, the planned economy changed who could buy and sell tea, and production kept falling. It was also only a couple of years after the Wuzhou tea factory worked out [cold-water piling](liu-bao:making-factory) around 1958. In that method the leaf is wetted and heaped at a modest warmth until it darkens, which gave the factory a steadier route than the old farmhouse steaming."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "aged Liu Bao",
+      "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor."
+    },
+    "missing": [
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "liu-bao:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "guangxi:wuzhou-and-cangwu",
+      "rev": 1
+    },
+    {
+      "claimId": "guangxi:land-and-climate",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:age-aged",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:history",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:notice-aged",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": []
+}
