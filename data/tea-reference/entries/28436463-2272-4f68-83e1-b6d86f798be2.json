@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-03T04:48:10.756Z",
+  "composedAt": "2026-11-23T12:52:06.366Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 1990,
     "origin": "Yunnan, China",
     "stockGrams": 500,
-    "pricePerGramUsd": 0.82,
+    "pricePerGramUsd": 0.84,
     "tags": [
       "mineral",
       "woody",
@@ -24,22 +24,9 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "This brick was made in 1990 from Yunnan leaf."
-      },
-      {
-        "layer": "age",
-        "text": "It sits well past the ten-year mark the trade uses for [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as the years: clean, dry keeping is what lets a ripe pu’er age well."
-      },
-      {
-        "layer": "type",
-        "text": "[Ripe pu’er](shou:definition) is fermented in a warm, damp pile before it is pressed, so it is ready to drink soon after it is made, while raw pu’er is usually aged for years. In [wet piling](shou:wet-piling), sun-dried leaf is wetted and heaped so heat, moisture and microbes can work on it, and the pile is turned about once a week to spread the heat and let air in. Yunnan’s state factories only brought the method into production in 1973, after a [team from Kunming, Menghai and Xiaguan](shou:piling-1973) went to the Guangzhou tea factory to learn it."
+        "text": "This ripe pu’er brick is from Yunnan and dates to 1990. Ripe pu’er gets its character from [wet piling](shou:wet-piling), a process in which damp tea leaves ferment before the tea is dried."
       }
     ],
-    "notice": {
-      "layer": "notice",
-      "styleName": "aged ripe pu’er",
-      "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
-    },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "A voice note from you on this lot",
@@ -48,27 +35,11 @@
   },
   "claimUses": [
     {
-      "claimId": "shou:age-aged",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:definition",
-      "rev": 1
-    },
-    {
       "claimId": "shou:wet-piling",
       "rev": 2
-    },
-    {
-      "claimId": "shou:piling-1973",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:notice-aged",
-      "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:41.261Z"
+  "approvedAt": "2026-11-24T06:28:55.643Z"
 }
