@@ -15,8 +15,9 @@ import { RoomPlan, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaS
  * numbered bands alternating drawing and photograph, what to leave out, how
  * to brew there, then Open a tea space for someone who wants more.
  *
- * PLACEHOLDER WORDS: every line on this page is a draft written for Adrian
- * to replace with his own (todo/ux-upgrade/home-links.json, spaces-0 and
+ * Words drafted from Adrian's brief (2026-12-03: give real value, but lead
+ * people to design the space with him: the eye, the aesthetic, finding the
+ * exact piece among the antiques found all over Asia), for him to correct (todo/ux-upgrade/home-links.json, spaces-0 and
  * create-3). They replaced the old Craft "Six Tea Spaces" piece. The old
  * /read/lessons?v=spaces address forwards here.
  */
@@ -24,17 +25,17 @@ import { RoomPlan, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaS
 const FIRST_THINGS: { title: string; line: string; media: React.ReactNode }[] = [
   {
     title: 'A table at the right height',
-    line: 'Sit where you will sit, then look at your hands. The table should meet them without you reaching up or bending down, so you can pour with your elbows at rest. A low table and a cushion on the floor works, and so does an ordinary table and a chair.',
+    line: 'Sit where you will sit, then look at your hands. The table should meet them without you reaching up or bending down, so you can pour with your elbows at rest. A low table and a cushion on the floor works, and so does an ordinary table and a chair. When the table is the centre of the room, Adrian can design it with you or find an old one that fits.',
     media: <BandDrawing wide><TeaTableDrawing /></BandDrawing>,
   },
   {
     title: 'A kettle',
-    line: 'Any kettle that boils clean water is enough to begin with. Keep it within reach of where you sit, so you are not getting up between pours. Later you may want one that pours slowly and stops exactly where you want it to.',
+    line: 'Any kettle that boils clean water is enough to begin with. Keep it within reach of where you sit, so you are not getting up between pours. Later you will want one that pours slowly and stops exactly where you want it to. Old iron and clay kettles from Japan and Taiwan do this beautifully, and the good ones are hard to find. Adrian finds them.',
     media: <BandPhoto src="/read/porcelain-and-tea/kettle-over-charcoal.jpg" position="40% 62%" />,
   },
   {
     title: 'A few cups',
-    line: 'Two or three small cups are plenty, the kind with no handle that sits in your fingers. Small cups mean small pours, and many of them. Keep one more cup than the number of people you usually sit with.',
+    line: 'Two or three small cups are plenty, the kind with no handle that sits in your fingers. Small cups mean small pours, and many of them. Keep one more cup than the number of people you usually sit with. Antique cups from China, Japan and Korea turn up all over Asia, and few are worth having. Choosing the ones that belong together is the part Adrian does.',
     media: <BandDrawing small><TwoCupsDrawing /></BandDrawing>,
   },
   {
@@ -84,11 +85,11 @@ export default function TeaSpaceIdeasPage() {
         kicker="Make your own"
         title="Ideas for your"
         italic="own space"
-        lede="A tea space at home can be one corner of one room. It needs less than you think, and it gets better the more you sit in it."
+        lede="A tea space at home can be one corner of one room. Here is what matters, and where an eye for the right pieces makes all the difference."
       />
 
       <Band drawn centered kicker="What matters first" heading="Five things, then sit down">
-        <BandLine>Start with these. Everything else can wait until you have made tea there a few times and know what you miss.</BandLine>
+        <BandLine>Start with these. Everything else can wait until you have made tea there a few times and know what you miss. When you are ready for the space to become yours, that is where Adrian comes in.</BandLine>
       </Band>
 
       <BandRun>
@@ -120,13 +121,22 @@ export default function TeaSpaceIdeasPage() {
         </SplitBand>
       </BandRun>
 
+      <Band drawn centered kicker="What Adrian brings" heading="The eye, and the piece you were looking for">
+        <BandLine>
+          Teaware, antiques and old furniture are everywhere in Asia, in markets, workshops and private collections. Most of it is not what you want. What Adrian brings is the eye: an aesthetic that holds a room together, the knowledge of what each piece is and where it came from, and the ability to find exactly the one you are looking for.
+        </BandLine>
+        <BandLine>
+          He designs the space with you, chooses its pieces and its teas, and stays with you after, for reordering, deepening your knowledge and growing the practice.
+        </BandLine>
+      </Band>
+
       <ActionBand
         src="/start/open-a-space-row-1.webp"
         position="50% 55%"
-        kicker="When you want more"
+        kicker="Design it with Adrian"
         title="Open a"
         italic="tea space"
-        line="For a room made for tea, from a corner of a home to a space for many people, Adrian designs it with you."
+        line="From a corner of a home to a space for many people, start with a conversation, in person or online."
         to="/advise"
         testId="ideas-open-a-tea-space"
       />
