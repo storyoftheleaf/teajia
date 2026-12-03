@@ -1,6 +1,7 @@
 import { needsYou, stockOnlyTea, type NeedsYouGroup, type NeedsYouTea } from '../../shared/needsYou/needsYou';
 import { suppliersToReach, type SupplierReach } from '../../shared/needsYou/suppliersToReach';
 import type { StockFacts, TeaPurchaseStatus } from '../../shared/needsYou/teaPath';
+import { hasWisdomEntry } from './wisdomEntryPrompt';
 import { OTHER_GROUP_TITLES, type WaitingSummaryRow } from '../../shared/needsYou/kinds';
 
 // The tea half of "what needs you", read from the shop's own rows and put
@@ -8,8 +9,9 @@ import { OTHER_GROUP_TITLES, type WaitingSummaryRow } from '../../shared/needsYo
 // honest differences from the Library, said here and in the tool:
 //  - An order still being drafted on the phone is not in the database, so
 //    such a tea reads as "Chosen, not in Stock yet".
-//  - The Tea Wisdom entries are not read here, so the "no Tea Wisdom entry
-//    yet" group is left out.
+//  - The Tea Wisdom entries come from the committed list of approved entries
+//    (wisdomEntryIds.json), so a tea on the site with none shows here as
+//    "no Tea Wisdom entry yet" (Adrian, 2026-12-03).
 
 export interface NeedsYouTeaRow { id: string; name: string }
 
@@ -104,12 +106,13 @@ export async function readTeaNeeds(env: { DB: D1Database }, accountId: string): 
       stock: stock ? stockFacts(stock) : null,
       purchaseStatus: purchaseStatus(entry.status),
       arrivalWaiting: arrivals.has(entry.id),
+      wisdomEntry: stock ? hasWisdomEntry(stock.id) : undefined,
     });
   }
   for (const row of products) {
     if (row.status === 'Archived' || row.inventory_purpose === 'sample') continue;
     if (linked.has(row.id) || (row.source_compass_entry_id && cardIds.has(row.source_compass_entry_id))) continue;
-    teas.push(stockOnlyTea({ id: row.id, name: row.given_name || row.product_name || 'Unnamed tea' }, stockFacts(row)));
+    teas.push(stockOnlyTea({ id: row.id, name: row.given_name || row.product_name || 'Unnamed tea' }, stockFacts(row), row.type === 'Teaware' ? undefined : hasWisdomEntry(row.id)));
   }
 
   const supplierFacts: SupplierReach[] = (supplierRows.results ?? []).map(row => ({
@@ -121,7 +124,7 @@ export async function readTeaNeeds(env: { DB: D1Database }, accountId: string): 
   })));
 
   return {
-    groups: needsYou(teas).filter(group => group.id !== 'entry'),
+    groups: needsYou(teas),
     finds: Number(findRows?.n ?? 0),
     todos: Number(todoRows?.n ?? 0),
     suppliers: reach.map(({ id, name }) => ({ id, name })),
