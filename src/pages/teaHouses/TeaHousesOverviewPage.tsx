@@ -18,7 +18,7 @@ import { useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
  * Until his own house is shown, it stands first as a placeholder, one house
  * with two spaces, plainly marked for him to replace (his words: placeholders
  * never hold a build). Below it, every Tea spaces page in three rows: Visit,
- * Make your own, Work with Adrian.
+ * Make your own, Work with Teajia.
  *
  * Built from the tea space bands (src/components/teaSpace/, 2026-12-02): the
  * cover photograph full-bleed with the title over it, the houses beside a
@@ -76,7 +76,7 @@ export default function TeaHousesOverviewPage() {
       doors: [{ to: '/tea-houses/ideas', label: 'Ideas for your own space' }],
     },
     {
-      label: 'Work with Adrian',
+      label: 'Work with Teajia',
       doors: [
         // The design offer, reachable from Create (home board, create-1).
         { to: '/advise', label: 'Open a tea space' },

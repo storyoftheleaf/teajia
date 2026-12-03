@@ -2,8 +2,7 @@
 // The bottom bar has two doors. The left end is a three-line glyph that raises
 // the site panel; the right end raises Your Table. The panel lists the places
 // the bar has no slot for (search, sessions, people, places, tea wisdom, cart)
-// and, for anyone with a Manage room, the same rooms the desktop column shows.
-// A customer never sees that second band. Phone width only: the desktop rail
+// Since PR 822 the Manage rooms live on Your Table, so owners see the same band. Phone width only: the desktop rail
 // already carries every one of these.
 import { test, expect, type Page } from './fixtures';
 
@@ -59,7 +58,7 @@ test.describe('the site panel', () => {
     await expect(menu).toBeVisible();
     await expect(menu.getByRole('button', { name: 'Search' })).toBeVisible();
     // With the new bar, sessions, people, places and Tea Wisdom live under its words (docs/SECTIONS.md, "Phone menu").
-    await expect(menu.getByRole('link')).toHaveText(['Work with Adrian', 'About']);
+    await expect(menu.getByRole('link')).toHaveText(['Work with Teajia', 'About']);
     await expect(menu.getByText('Manage', { exact: true })).toHaveCount(0);
     // The panel sits above the bar, never over it.
     const menuBox = await menu.boundingBox();
@@ -73,26 +72,18 @@ test.describe('the site panel', () => {
   test('a row navigates and closes the panel', async ({ page }) => {
     await page.goto('/shop');
     await page.getByTestId('bottom-tab-bar').getByRole('button', { name: 'Menu' }).click();
-    await page.getByTestId('site-menu').getByRole('link', { name: 'Work with Adrian' }).click();
+    await page.getByTestId('site-menu').getByRole('link', { name: 'Work with Teajia' }).click();
     await expect(page).toHaveURL(/\/advise$/);
     await expect(page.getByTestId('site-menu')).toHaveCount(0);
   });
 
-  test('an owner gets Today and the seven rooms, and a room opens its own screens', async ({ page }) => {
+  test('an owner gets the same site band, with no Manage list (PR 822: the rooms live on Your Table)', async ({ page }) => {
     await signInAsOwner(page);
     await page.goto('/shop');
     await page.getByTestId('bottom-tab-bar').getByRole('button', { name: 'Menu' }).click();
     const menu = page.getByTestId('site-menu');
-    await expect(menu.getByText('Manage', { exact: true })).toBeVisible();
-    const rows = (await menu.getByRole('link').allInnerTexts()).map(r => r.toLowerCase());
-    const band = rows.slice(rows.indexOf('today'));
-    expect(band).toEqual(['today', 'curate', 'stock', 'sales', 'people', 'sessions', 'publish', 'settings']);
-    // A room's screens stay folded until you are in that room.
-    expect(rows).not.toContain('members');
-    await menu.getByRole('link', { name: 'Settings' }).click();
-    await expect(page).toHaveURL(/\/admin\/account-settings$/);
-    await page.getByTestId('bottom-tab-bar').getByRole('button', { name: 'Menu' }).click();
-    await page.getByTestId('site-menu').getByRole('link', { name: 'Members' }).click();
-    await expect(page).toHaveURL(/\/admin\/access$/);
+    await expect(menu).toBeVisible();
+    await expect(menu.getByText('Manage', { exact: true })).toHaveCount(0);
+    await expect(menu.getByRole('link')).toHaveText(['Work with Teajia', 'About']);
   });
 });

@@ -100,7 +100,7 @@ describe('with the new bar off, today less Craft', () => {
       <MemoryRouter><SiteMenu isOpen onClose={() => {}} onSearchClick={() => {}} onCartClick={() => {}} /></MemoryRouter>,
     );
     for (const href of ['/events', '/people', '/spaces', '/wisdom', '/about']) expect(html).toContain(`href="${href}"`);
-    expect(html).not.toContain('Work with Adrian');
+    expect(html).not.toContain('Work with Teajia');
   });
 
   it('the definition is today, with Craft gone', () => {
@@ -156,7 +156,7 @@ describe('with the new bar on', () => {
       <MemoryRouter><SiteMenu isOpen onClose={() => {}} onSearchClick={() => {}} onCartClick={() => {}} /></MemoryRouter>,
     );
     expect(html).toContain('href="/advise"');
-    expect(html).toContain('Work with Adrian');
+    expect(html).toContain('Work with Teajia');
     expect(html).toContain('href="/about"');
     for (const href of ['/events', '/people', '/spaces', '/wisdom']) expect(html).not.toContain(`href="${href}"`);
   });

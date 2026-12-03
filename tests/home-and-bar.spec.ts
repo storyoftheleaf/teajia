@@ -129,7 +129,7 @@ test('the phone menu: today\'s rows, or the short list with the new bar', async 
   await page.getByTestId('bottom-tab-bar').getByRole('button', { name: 'Menu' }).click();
   const menu = page.getByTestId('site-menu');
   await expect(menu).toBeVisible();
-  const rows = barOn() ? ['Work with Adrian', 'Cart', 'About'] : ['Sessions', 'People', 'Places', 'Tea Wisdom', 'Cart', 'About'];
+  const rows = barOn() ? ['Work with Teajia', 'Cart', 'About'] : ['Sessions', 'People', 'Places', 'Tea Wisdom', 'Cart', 'About'];
   for (const row of rows) await expect(menu.getByText(row, { exact: true })).toBeVisible();
   if (barOn()) for (const gone of ['Sessions', 'People', 'Places', 'Tea Wisdom']) await expect(menu.getByText(gone, { exact: true })).toHaveCount(0);
   await noHorizontalOverflow(page, 'menu');
