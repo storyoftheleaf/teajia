@@ -5,8 +5,8 @@
   "checker": "claude opus",
   "record": {
     "id": "e342e878-b5c8-4433-8a22-9af8265376c6",
-    "name": "Wuliangshan Gushu Sticky Rice Shou",
-    "chineseName": "无量山古树糯米香熟茶",
+    "name": "Wuliangshan Gushu Shou",
+    "chineseName": "无量山古树熟茶",
     "type": "Shou Puer",
     "form": "Cake",
     "year": 2019,
@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "This cake of [ripe pu’er](shou:definition) was pressed in 2019 from leaf grown on Wuliang Mountain in Jingdong County. The name tells you two things about what went into it. [Gushu](gushu:definition) means old tree. On a ripe pu’er it says the leaf that went into the [fermenting pile](shou:wet-piling) came from old tea trees rather than low plantation bushes. Old trees give very little leaf, and that scarcity is a large part of [why the trade values it](gushu:why-valued). Sticky rice means the dried leaf of [nuo mi xiang](sticky-rice:definition), sticky rice scent, was mixed in with the tea. It is a herb of the forest around Mengla in southern Yunnan, and once dried its leaf smells of cooked glutinous rice, so the cup carries that scent with no rice in the cake at all. The [Dai people](sticky-rice:the-herb) have long put it in their tea, and only a small share goes in."
+        "text": "This cake of [ripe pu’er](shou:definition) was pressed in 2019 from leaf grown on Wuliang Mountain in Jingdong County. [Gushu](gushu:definition) means old tree. On a ripe pu’er it says the leaf that went into the [fermenting pile](shou:wet-piling) came from old tea trees rather than low plantation bushes. Old trees give very little leaf, and that scarcity is a large part of [why the trade values it](gushu:why-valued). It is 100% pu’er, with nothing added, and it carries a scent of cooked sticky rice of its own."
       },
       {
         "layer": "place",
@@ -33,8 +33,8 @@
     ],
     "notice": {
       "layer": "notice",
-      "styleName": "sticky rice ripe pu’er",
-      "text": "Almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that it fades early or covers the tea."
+      "styleName": "ripe pu’er",
+      "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps."
     },
     "missing": [
       "A voice note from you on this lot",
@@ -59,14 +59,6 @@
       "rev": 1
     },
     {
-      "claimId": "sticky-rice:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "sticky-rice:the-herb",
-      "rev": 1
-    },
-    {
       "claimId": "wuliang-mountain:name",
       "rev": 1
     },
@@ -83,11 +75,11 @@
       "rev": 1
     },
     {
-      "claimId": "sticky-rice:common-impressions",
+      "claimId": "shou:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T11:24:17.575Z"
+  "approvedAt": "2026-12-03T11:39:25.656Z"
 }
