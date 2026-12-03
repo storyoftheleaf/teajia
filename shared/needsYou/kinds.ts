@@ -28,11 +28,13 @@ export const OTHER_GROUP_TITLES: Record<OtherGroupId, string> = {
   drive: 'Google Drive needs connecting again',
 };
 
-/** One Waiting group as Today shows it: its title, the first few names, and
- *  whether there are more. Never a count (nothing is counted at you). */
+/** One Waiting group as Today shows it: its title, the first few names,
+ *  whether there are more, and how many (Today's Curate line says "14 to
+ *  taste", Adrian, 2026-12-03). */
 export interface WaitingSummaryRow {
   id: WaitingGroupId | OtherGroupId;
   title: string;
   names: string[];
   more: boolean;
+  count?: number;
 }

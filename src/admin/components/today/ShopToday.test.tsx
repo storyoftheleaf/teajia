@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const state = vi.hoisted(() => ({ failed: false, alerts: [] as unknown[], products: [] as unknown[], productsLoaded: true }));
+const state = vi.hoisted(() => ({ failed: false, alerts: [] as unknown[], products: [] as unknown[], productsLoaded: true, teas: null as unknown }));
 vi.mock('../../../lib/store', () => ({ useAppStore: () => 'account-test' }));
 vi.mock('../../../lib/api', () => ({ getTokenClaims: () => ({ sub: 'owner-test' }), api: { analytics: { revenue: vi.fn(), rfm: vi.fn() } } }));
 vi.mock('../../hooks/useAdminData', () => ({
@@ -14,6 +14,7 @@ vi.mock('../Toast', () => ({ useToast: () => ({ showToast: vi.fn() }) }));
 vi.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ invalidateQueries: vi.fn() }),
   useQuery: ({ queryKey }: { queryKey: string[] }) => {
+    if (queryKey[0] === 'panel-attention') return { isSuccess: true, data: { items: [], teas: state.teas } };
     expect(queryKey.slice(1)).toEqual(['account-test', 'owner-test']);
     return { isError: state.failed, isPending: false, isFetching: false, isSuccess: !state.failed, refetch: vi.fn(), data: queryKey[0] === 'shop-revenue' ? { weekly_revenue: [], inventory_age_alerts: state.alerts } : { lapsed: [], new_this_month: [], top10: [] } };
   },
@@ -23,7 +24,7 @@ import { ShopFolds, ShopWaiting } from './ShopToday';
 const folds = (path = '/account') => renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><ShopFolds /></MemoryRouter>);
 const waiting = (items: unknown[] = [], path = '/account') => renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><ShopWaiting items={items as never[]} open="" setOpen={() => {}} /></MemoryRouter>);
 
-beforeEach(() => { state.failed = false; state.alerts = []; state.products = []; state.productsLoaded = true; });
+beforeEach(() => { state.failed = false; state.alerts = []; state.products = []; state.productsLoaded = true; state.teas = null; });
 
 describe("The owner's Today on Your Table", () => {
   it('says once that nothing waits, and keeps the shop folded', () => {
@@ -32,6 +33,18 @@ describe("The owner's Today on Your Table", () => {
     expect(html).toContain('The business at a glance');
     expect(html).toContain('People to reconnect with');
     expect(html).toContain('Where the stock value sits');
+  });
+
+  it('gives Curate one line: what to taste, what arrived, what waits on a yes', () => {
+    state.teas = [
+      { id: 'arrival', title: 'Arrivals to approve', names: ['A'], more: true, count: 12 },
+      { id: 'taste', title: 'Samples to taste', names: ['B'], more: true, count: 14 },
+      { id: 'writeup', title: 'To write up', names: ['C'], more: true, count: 259 },
+    ];
+    const html = waiting();
+    expect(html).toContain('14 to taste · 12 arrivals');
+    expect(html).not.toContain('259');
+    expect(html).not.toContain('Nothing is waiting on you.');
   });
 
   it('does not claim an empty day before the stock has been read', () => {
