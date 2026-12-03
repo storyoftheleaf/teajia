@@ -17,8 +17,8 @@ describe('the address on a tea tag', () => {
   it('prints the code in two parts', () => {
     expect(printedCode('V36T104')).toEqual(['V36', 'T104']);
   });
-  it('moves the year out of a long name', () => {
-    expect(tagName('2019 Lao Ban Zhang Ancient Tree Sheng (spring)')).toEqual({ name: 'Lao Ban Zhang Ancient Tree Sheng', year: '2019' });
+  it('moves the year beside the code and keeps every other word', () => {
+    expect(tagName('2019 Lao Ban Zhang Ancient Tree Sheng (spring)')).toEqual({ name: 'Lao Ban Zhang Ancient Tree Sheng (spring)', year: '2019' });
     expect(tagName('Da Hong Pao')).toEqual({ name: 'Da Hong Pao', year: null });
   });
 });

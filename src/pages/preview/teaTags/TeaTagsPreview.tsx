@@ -21,6 +21,7 @@ const TEAS: ListedTea[] = [
   { id: 't3', code: 'V4T3', name: 'Da Hong Pao', chineseName: '大红袍', vendor: 'Rui Quan', count: 8 },
   { id: 't4', code: 'V17T41', name: 'Mengsong Old Tree White Moonlight, Autumn Harvest', chineseName: '勐宋月光白', vendor: 'Jingpintang', count: 2 },
   { id: 't5', code: 'V36T104', name: 'Tie Guan Yin, traditional roast', chineseName: '传统铁观音', vendor: 'Lao Tong Zhi', count: 3 },
+  { id: 't7', code: 'V22T7', name: "Bulang Mountain Ancient Arbor Raw Pu'er, First Flush Spring Harvest, Stone Pressed 2016", chineseName: '布朗山古树生普', vendor: 'Bulang Cooperative', count: 2 },
   { id: 't6', code: 'V13O2', name: 'Jianshui Purple Clay Gaiwan', chineseName: '建水紫陶盖碗', vendor: 'Jianshui Studio', count: 1 },
 ];
 

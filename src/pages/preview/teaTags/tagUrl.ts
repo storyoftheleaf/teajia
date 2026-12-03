@@ -32,10 +32,10 @@ export function printedCode(code: string): [vendor: string, tea: string] {
   return match ? [match[1], match[2]] : [code, ''];
 }
 
-/** A tea's name as a tag has room for it: the year and anything in brackets
- *  leave the name (the year is printed beside the code instead). */
+/** A tea's name as the tag prints it: every word stays, and only the year
+ *  leaves the name, to be printed beside the code. */
 export function tagName(name: string): { name: string; year: string | null } {
   const year = /\b(19|20)\d{2}\b/.exec(name)?.[0] ?? null;
-  const short = name.replace(/\s*\([^)]*\)/g, '').replace(/\b(19|20)\d{2}\b/, '').replace(/\s*,\s*$/, '').replace(/\s{2,}/g, ' ').trim();
-  return { name: short || name, year };
+  const rest = name.replace(/\b(19|20)\d{2}\b/, '').replace(/\s{2,}/g, ' ').replace(/\s+([,)])/g, '$1').trim();
+  return { name: rest || name, year };
 }

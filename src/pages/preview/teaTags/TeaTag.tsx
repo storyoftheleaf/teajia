@@ -9,33 +9,35 @@ import './teaTags.css';
 export interface TagTea { code: string; name: string; chineseName?: string }
 export type TagLook = 1 | 2 | 3;
 
-// Type sizes in points, largest first, and how many lines the smallest may take.
-const NAME_FIT: Record<TagLook, { sizes: number[]; lines: number }> = {
-  1: { sizes: [7.5, 7, 6.5], lines: 2 },
-  2: { sizes: [9.5, 8.5, 7.5], lines: 3 },
-  3: { sizes: [8.5, 7.5, 7], lines: 2 },
+// The name's largest and smallest type size in points. The whole name always
+// prints (Adrian, 2026-12-03: "I would rather have it be smaller so that you
+// don't have dot dot dot"): it wraps and shrinks a quarter point at a time
+// until it fits its box, and is never cut.
+const NAME_FIT: Record<TagLook, { largest: number; smallest: number }> = {
+  1: { largest: 7.5, smallest: 3.5 },
+  2: { largest: 9.5, smallest: 4 },
+  3: { largest: 8.5, smallest: 3.5 },
 };
 
-/** The name at the largest size that fits its box; past the smallest, it ends in an ellipsis. */
+/** The whole name at the largest size that fits its box. */
 function FitName({ text, look }: { text: string; look: TagLook }) {
-  const { sizes, lines } = NAME_FIT[look];
+  const { largest, smallest } = NAME_FIT[look];
   const ref = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState(0);
-  const [clamped, setClamped] = useState(false);
   const [fonts, setFonts] = useState(false);
   useEffect(() => { void document.fonts.ready.then(() => setFonts(true)); }, []);
   useLayoutEffect(() => {
     const box = ref.current;
-    if (!box || clamped || box.scrollHeight <= box.clientHeight + 1) return;
-    if (step < sizes.length - 1) setStep(step + 1);
-    else setClamped(true);
-  }, [step, clamped, fonts, sizes.length]);
-  return (
-    <div ref={ref} className="tea-tag-name" data-clamped={clamped || undefined}
-      style={{ fontSize: `${sizes[step]}pt`, WebkitLineClamp: clamped ? lines : undefined, ...(clamped ? { height: 'auto' } : {}) }}>
-      {text}
-    </div>
-  );
+    if (!box) return;
+    let size = largest;
+    box.style.fontSize = `${size}pt`;
+    while (size > smallest && (box.scrollHeight > box.clientHeight || box.scrollWidth > box.clientWidth)) {
+      size -= 0.25;
+      box.style.fontSize = `${size}pt`;
+    }
+    box.dataset.namePt = String(size);
+    box.dataset.nameFits = String(box.scrollHeight <= box.clientHeight && box.scrollWidth <= box.clientWidth);
+  }, [text, fonts, largest, smallest]);
+  return <div ref={ref} className="tea-tag-name">{text}</div>;
 }
 
 export function TeaTag({ tea, look, qrMm }: { tea: TagTea; look: TagLook; qrMm?: number }) {
