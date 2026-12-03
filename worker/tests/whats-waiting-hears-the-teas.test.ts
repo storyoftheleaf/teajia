@@ -95,7 +95,7 @@ describe('whats_waiting hears the teas', () => {
     expect((await ask(db, SALES_ONLY, { kind: 'teas' })).spoken).toContain('only for someone who manages Curate');
   });
 
-  it('Today gets the same groups from /api/attention, one line a group, names and no counts; staff without Curate get none', async () => {
+  it('Today gets the same groups from /api/attention, one line a group, names and how many (Adrian, 2026-12-03: "14 to taste"); staff without Curate get none', async () => {
     const db = await seed();
     const today = async (user: string) => {
       const token = await signedToken('secret', { sub: user, email: `${user}@test.dev`, name: user, active_account_id: ACCOUNT, platform_role: null });
@@ -107,7 +107,7 @@ describe('whats_waiting hears the teas', () => {
     };
     const owner = await today(OWNER);
     const taste = owner.teas.find((row: any) => row.id === 'taste');
-    expect(taste).toEqual({ id: 'taste', title: 'Samples to taste', names: ['Sample 1', 'Sample 2', 'Sample 3'], more: true });
+    expect(taste).toEqual({ id: 'taste', title: 'Samples to taste', names: ['Sample 1', 'Sample 2', 'Sample 3'], more: true, count: 10 });
     expect(owner.teas.find((row: any) => row.id === 'cost')).toMatchObject({ names: ['Bulk Oolong'], more: false });
     expect(JSON.stringify(owner.teas)).not.toContain('Rejected one');
     // Adrian, 2026-12-03: a tea added to the site without its entry waits on Today.
