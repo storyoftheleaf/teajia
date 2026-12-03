@@ -155,7 +155,7 @@ export function composeInputs(
     if (band) layers.age = [band];
   } else if (mainKit) missing.push('The year it was made: unlocks the age paragraph');
   // Story sections: every kit section that is not a slot, the specific page first, then the family's definition.
-  // A family section that applies only because of a word in the name (wild) comes too, so that word is explained.
+  // A family section that applies only because of a word in the name (wet piling) comes too, so that word is explained.
   // Each page's definition leads its own sections, whatever order the ledger keeps them in.
   const type = kitPages.flatMap((page, index) => kitClaims.filter(claim => (
     claim.pageId === page.id && !SLOT_KEYS.has(claim.sectionKey) && claim.axis !== 'sensory_observation'
