@@ -1,0 +1,86 @@
+/* Tea tags, three looks at printed size (design pass, 2026-12-03). Every
+   length is a real millimetre and every type size a real point, so what the
+   preview draws is what the printer lays down. Tags print black on white.
+   The print measures are named once here; the real build moves this block
+   into src/styles/tokens.css as the tag's own section. */
+.tea-tag, .tag-sheet, .tag-paper, .tag-scan {
+  --tag-qr: 12.5mm;            /* 25 squares of 0.5 mm */
+  --tag-ink: black;
+  --tag-paper: white;
+  --tag-cut: silver;
+  --tag-type-code-1: 5.5pt;
+  --tag-type-code-2: 7pt;
+  --tag-type-code-3: 9.5pt;
+  --tag-type-year-3: 5.5pt;
+  --tag-type-han: 6.5pt;
+  --tag-type-word: 7pt;
+  --tag-lead-name: 1.05;
+  --tag-lead-han: 1.1;
+  --tag-tall-26: 26mm;
+  --tag-pad-stack: 2mm 1mm 0.8mm;
+  --tag-name-stack: 5.6mm;
+  --tag-lead-code: 1.2;
+  --tag-tall-label: 21.2mm;
+  --tag-pad-label: 2.2mm 2mm 2.2mm 2.5mm;
+  --tag-name-label: 9mm;
+  --tag-pad-spine: 2mm;
+  --tag-lead-code-spine: 1.12;
+  --tag-name-spine: 6.8mm;
+  --tag-tall-a4: 297mm;
+  --tag-sheet-pad-stack: 18.5mm 11.5mm;
+  --tag-sheet-pad-label: 10.7mm 4.75mm;
+  --tag-sheet-pad-spine: 18.5mm 14mm;
+  --tag-pad-paper: 6mm;
+  --tag-tall-ruler: 3mm;
+  --tag-pad-scan: 4mm;
+}
+.tea-tag {
+  box-sizing: border-box;
+  background: var(--tag-paper);
+  color: var(--tag-ink);
+  overflow: hidden;
+  flex: none;
+  text-align: left;
+}
+.tea-tag svg { display: block; width: var(--tag-qr); height: var(--tag-qr); flex: none; shape-rendering: crispEdges; }
+.tea-tag-name { font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif; font-weight: 600; line-height: var(--tag-lead-name); overflow: hidden; overflow-wrap: break-word; }
+.tea-tag-name[data-clamped] { display: -webkit-box; -webkit-box-orient: vertical; }
+.tea-tag-han { font-family: 'Noto Serif SC', serif; font-weight: 600; line-height: var(--tag-lead-han); white-space: nowrap; overflow: hidden; }
+.tea-tag-code { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0.04em; white-space: nowrap; }
+.tea-tag-code i { font-style: normal; font-weight: 500; }
+
+/* 1. Stack: the QR, the name under it, the code under the name. 17 x 26 mm. */
+.tea-tag-1 { width: 17mm; height: var(--tag-tall-26); padding: var(--tag-pad-stack); display: flex; flex-direction: column; align-items: center; }
+.tea-tag-1 .tea-tag-name { width: 15mm; height: var(--tag-name-stack); margin-top: 1.8mm; text-align: center; }
+.tea-tag-1 .tea-tag-code { margin-top: auto; font-size: var(--tag-type-code-1); line-height: var(--tag-lead-code); text-align: center; }
+
+/* 2. Label: the QR on the left, name and code beside it. 38.1 x 21.2 mm,
+      the Avery L7651 mini label (65 to an A4 sheet). */
+.tea-tag-2 { width: 38.1mm; height: var(--tag-tall-label); padding: var(--tag-pad-label); display: flex; align-items: center; gap: 2.2mm; }
+.tea-tag-2 .tea-tag-words { min-width: 0; flex: 1; align-self: stretch; display: flex; flex-direction: column; }
+.tea-tag-2 .tea-tag-name { max-height: var(--tag-name-label); }
+.tea-tag-2 .tea-tag-han { font-size: var(--tag-type-han); margin-top: 0.5mm; }
+.tea-tag-2 .tea-tag-code { margin-top: auto; font-size: var(--tag-type-code-2); line-height: var(--tag-lead-code); }
+
+/* 3. Spine: the code stands beside the QR, large, and the name runs under
+      both below one rule. 26 x 26 mm. */
+.tea-tag-3 { width: 26mm; height: var(--tag-tall-26); padding: var(--tag-pad-spine); display: flex; flex-direction: column; }
+.tea-tag-3 .tea-tag-top { display: flex; gap: 1.6mm; align-items: stretch; }
+.tea-tag-3 .tea-tag-code { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; font-size: var(--tag-type-code-3); line-height: var(--tag-lead-code-spine); letter-spacing: 0; }
+.tea-tag-3 .tea-tag-code i { font-size: var(--tag-type-year-3); font-weight: 600; margin-top: 0.6mm; }
+.tea-tag-3 .tea-tag-rule { height: 0; border-top: 0.25mm solid var(--tea-gold-solid); margin: 1.5mm 0 0.9mm; }
+.tea-tag-3 .tea-tag-name { height: var(--tag-name-spine); }
+
+/* The sheets: A4, cut lines as hairlines between tags. */
+.tag-sheet { box-sizing: border-box; width: 210mm; height: var(--tag-tall-a4); background: var(--tag-paper); display: grid; align-content: start; justify-content: start; }
+.tag-sheet .tea-tag { outline: 0.1mm dashed var(--tag-cut); outline-offset: -0.05mm; }
+.tag-sheet-1 { padding: var(--tag-sheet-pad-stack); grid-template-columns: repeat(11, 17mm); }
+.tag-sheet-2 { padding: var(--tag-sheet-pad-label); grid-template-columns: repeat(5, 38.1mm); column-gap: 2.5mm; }
+.tag-sheet-3 { padding: var(--tag-sheet-pad-spine); grid-template-columns: repeat(7, 26mm); }
+
+/* The preview's own paper, ruler and scan bench. */
+.tag-paper { background: var(--tag-paper); color: var(--tag-ink); padding: var(--tag-pad-paper); display: inline-flex; flex-wrap: wrap; gap: 5mm; align-items: flex-start; }
+.tag-paper .tea-tag { outline: 0.1mm dashed var(--tag-cut); }
+.tag-ruler { margin-top: 3mm; width: 50mm; height: var(--tag-tall-ruler); background: repeating-linear-gradient(90deg, currentColor 0 0.2mm, transparent 0.2mm 1mm); border-bottom: 0.2mm solid currentColor; }
+.tag-ruler-word { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: var(--tag-type-word); }
+.tag-scan { display: inline-block; background: var(--tag-paper); padding: var(--tag-pad-scan); }

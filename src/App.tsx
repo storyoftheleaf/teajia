@@ -114,6 +114,7 @@ const WisdomPilotPreview = import.meta.env.DEV
 const CurateStockPreview = import.meta.env.DEV
   ? lazyWithRetry(() => import('./pages/preview/uxCurateStock/CurateStockPreview'))
   : null;
+const TeaTagsPreview = import.meta.env.DEV ? lazyWithRetry(() => import('./pages/preview/teaTags/TeaTagsPreview')) : null; // tea tag design preview, development only
 // Repository docs can contain historical external URLs and are a development
 // tool, so do not ship their raw contents in the public production bundle.
 const DeveloperDocsPage = import.meta.env.DEV
@@ -1300,6 +1301,7 @@ const AppContent = () => {
                 <Route path="/account/host/:id" element={<ErrorBoundary><Suspense fallback={null}><HostedTablePage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/briefing"element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><BriefingPage /></Suspense></ErrorBoundary>} />
                 {CurateStockPreview && <Route path="/ux-preview/curate-stock/*" element={<ErrorBoundary><Suspense fallback={null}><CurateStockPreview /></Suspense></ErrorBoundary>} />}
+                {TeaTagsPreview && <Route path="/ux-preview/tea-tags" element={<ErrorBoundary><Suspense fallback={null}><TeaTagsPreview /></Suspense></ErrorBoundary>} />}
                 {/* Design harnesses: reachable while developing (and by the browser
                     suite, which runs the dev server), never on the live site. */}
                 {import.meta.env.DEV && (<>
