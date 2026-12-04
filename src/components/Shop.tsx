@@ -10,6 +10,7 @@ import { InventoryItem, Account } from '../types';
 import { CollectionTab } from './shop/CollectionTab';
 import { CurrencySelect } from './shop/CurrencySelect';
 import { TeaInventory } from './TeaInventory';
+import { ShopBar, ShopBarHeadContext, readShopBarVariant, type ShopBarHead } from './shop/ShopBar';
 import { TeawareCatalog } from './TeawareCatalog';
 import { PageHeader } from './shared/PageHeader';
 import { PageHeaderTabs } from './shared/PageHeaderTabs';
@@ -423,15 +424,38 @@ export const Shop: React.FC<ShopProps> = ({
     </div>
   );
 
+  /* The top-bar preview: `?bar=1|2|3` draws one of the three candidate bars in
+     place of the header and the toolbar; with no `bar` the page is today's.
+     `&owner=1` (dev server only) shows the owner's Published / Unpublished
+     control without signing in, for screenshots; it changes nothing else. */
+  const barVariant = readShopBarVariant(searchParams);
+  const barReview = canReview || (import.meta.env.DEV && searchParams.get('owner') === '1');
+  const barHead: ShopBarHead | null = barVariant && !selectedDraft ? {
+    variant: barVariant,
+    tabs,
+    activeTab: browseTab,
+    onTab: tabId => setActiveTab(tabId as ShopTab),
+    review: barReview ? { unpublished: showUnpublished, set: setReviewMode } : undefined,
+    cart: showUnpublished || !onCartClick ? undefined : { count: cartItemCount ?? 0, open: onCartClick },
+    stores: networkStores.length > 1 ? {
+      options: networkStores.map(store => ({ id: store.slug, label: store.location_city || store.name })),
+      active: shopStoreSlug || 'teajia-bali',
+      label: activeStoreLabel,
+      pick: slug => setShopStoreSlug(slug === 'teajia-bali' ? null : slug),
+    } : undefined,
+  } : null;
+  const teaShelfShown = !browseError && !(browseLoading && browseTea.length === 0) && browseTab === 'tea';
+
   // No fade in: after the loader, a page rising from nothing read as the
   // section loading again (Adrian, 2026-11-29).
   return (
+    <ShopBarHeadContext.Provider value={barHead}>
     <div className="flex flex-col flex-1 bg-tea-bg">
       <Helmet>
         <title>Shop · Teajia</title>
         <meta name="description" content="Browse curated fine teas and teaware. Oolongs, pu-erh, greens, whites, and handmade vessels, sourced directly from farmers and artisans." />
       </Helmet>
-      {!selectedDraft && <PageHeader
+      {!selectedDraft && !barHead && <PageHeader
         title="Shop"
         subtitle="Sourced by hand, one lot at a time."
         gutter="mx-3 md:mx-4"
@@ -514,7 +538,7 @@ export const Shop: React.FC<ShopProps> = ({
           hairlines={false}
           gutter="mx-3 md:mx-4"
         />
-        {canReview && (
+        {barReview && (
           <div role="group" aria-label="Shop visibility" className="mx-3 flex flex-wrap gap-1 px-4 py-2 md:mx-4 md:px-6 lg:px-10">
             <Button type="button" variant="chip" size="sm" aria-pressed={!showUnpublished} onClick={() => setReviewMode(false)}>Published</Button>
             <Button type="button" variant="chip" size="sm" aria-pressed={showUnpublished} onClick={() => setReviewMode(true)}>Unpublished</Button>
@@ -543,6 +567,8 @@ export const Shop: React.FC<ShopProps> = ({
       <div className={selectedDraft ? 'hidden' : 'flex-1 max-w-[1400px] mx-auto w-full'}
         role={showUnpublished ? 'region' : undefined}
         aria-label={showUnpublished ? 'Unpublished shop preview' : undefined}>
+        {/* Off the tea shelf there are no filters, so the page draws the bar itself. */}
+        {barHead && !teaShelfShown && <div className="md:px-4"><ShopBar head={barHead} /></div>}
         {browseLoading && !browseError && (
           (browseTab === 'tea' && browseTea.length === 0) ||
           (browseTab === 'teaware' && browseTeaware.length === 0)
@@ -676,5 +702,6 @@ export const Shop: React.FC<ShopProps> = ({
         </ToastProvider>
       )}
     </div>
+    </ShopBarHeadContext.Provider>
   );
 };

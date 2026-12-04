@@ -1,5 +1,5 @@
 
-import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useCallback, useEffect, useRef, useContext } from 'react';
 import { flushSync } from 'react-dom';
 import { useLocation, useSearchParams, type Location } from 'react-router-dom';
 import { Icons } from './Icons';
@@ -11,6 +11,7 @@ import { PageHeader } from './shared/PageHeader';
 import { Button } from './shared/Button';
 import { PageHeaderTabs } from './shared/PageHeaderTabs';
 import { useShopPrice } from './shop/shopPrice';
+import { ShopBar, ShopBarHeadContext, type ShopBarFilters } from './shop/ShopBar';
 import { InventoryItem } from '../types';
 import { TEA_TYPES as WISDOM_TEA_TYPES, findRegion, normalizeTeaType } from '../wisdom';
 import { SALE_ITEM_IDS } from '../data/curatedCollections';
@@ -486,6 +487,54 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
     setActiveFlavorTags([]);
   };
 
+  /* The top-bar preview (`?bar=1|2|3`, see shop/ShopBar.tsx). When Shop.tsx
+     provides a head, the one bar is drawn here with this list's own controls,
+     in place of the toolbar below. `&crowd=1` on the dev server adds a Feeling
+     and Bought control so the fullest bar can be looked at. */
+  const barHead = useContext(ShopBarHeadContext);
+  const barCrowd = import.meta.env.DEV && boughtParams.get('crowd') === '1';
+  const barFeelings = barCrowd && availableFeelings.length === 0 ? FEELING_TERMS.slice(0, 6) : availableFeelings;
+  const barFilters: ShopBarFilters | null = barHead ? {
+    type: {
+      name: 'Type', rest: 'All tea',
+      current: activeType === 'All' ? '' : activeType,
+      currentLabel: activeType,
+      changed: activeType !== 'All',
+      options: [{ id: '', label: 'All' }, ...teaTypes.map(type => ({ id: type, label: type }))],
+      pick: id => setActiveType(id || 'All'),
+    },
+    place: (availableRegions.length > 1 || activeRegion) ? {
+      name: 'Place', rest: 'Everywhere',
+      current: activeRegion ?? '',
+      currentLabel: activeRegion ? regionLabel(activeRegion) : 'All',
+      changed: Boolean(activeRegion),
+      options: [{ id: '', label: 'All' }, ...availableRegions.map(region => ({ id: region.key, label: region.label }))],
+      pick: id => setActiveRegion(id || null),
+    } : undefined,
+    feeling: barFeelings.length > 0 ? {
+      name: 'Feeling', rest: 'Any feeling',
+      current: activeFeeling ?? '',
+      currentLabel: activeFeeling ? (FEELING_TERMS.find(f => f.id === activeFeeling)?.label || activeFeeling) : 'Any',
+      changed: Boolean(activeFeeling),
+      options: [{ id: '', label: 'Any' }, ...barFeelings],
+      pick: id => setActiveFeeling(id || null),
+    } : undefined,
+    sort: {
+      name: 'Sort', rest: 'Featured',
+      current: shopSort,
+      currentLabel: SORT_OPTIONS.find(o => o.id === shopSort)?.label || 'Featured',
+      changed: shopSort !== 'featured',
+      options: SORT_OPTIONS,
+      pick: id => setShopSort(id as typeof shopSort),
+    },
+    saved: openPreview ? undefined : { on: shopSavedOnly, set: setShopSavedOnly },
+    bought: !openPreview && (boughtTeas.length > 0 || barCrowd) ? { on: boughtOnly, set: setBoughtOnly } : undefined,
+    search: { text: searchText, set: setSearchText },
+    weight: { value: shopPriceWeight === 100 ? 100 : 50, set: setShopPriceWeight },
+    count: filteredInventory.length,
+    clear: () => { clearFilters(); setShopSort('featured'); setShopSavedOnly(false); if (boughtOnly) setBoughtOnly(false); },
+  } : null;
+
   const handleTeaViewChange = (view: TeaShopView) => {
     setTeaView(view);
     setShowPast(false);
@@ -574,8 +623,10 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              Featured. The header publishes its own measured height as
              --page-header-h, and the fallback is 0 for any page that has no
              header to sit under. */}
+         {barHead && barFilters && <ShopBar head={barHead} filters={barFilters} />}
          <div
            data-testid="shop-toolbar"
+           hidden={Boolean(barHead)}
            className="sticky z-dropdown -mx-4 px-4 bg-tea-bg/95 backdrop-blur-sm border-b border-tea-border md:-mx-10 md:px-6 lg:-mx-4 lg:px-4"
            style={{ top: 'calc(var(--page-header-h, 0px) + env(safe-area-inset-top, 0px))' }}
          >

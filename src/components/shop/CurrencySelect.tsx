@@ -8,7 +8,7 @@ import { Icons } from '../Icons';
  * Currencies the shop can display a price in. Mirrors the cart/account
  * selector so every surface agrees on the codes and symbols.
  */
-const CURRENCY_OPTIONS: { code: Currency; label: string; symbol: string }[] = [
+export const CURRENCY_OPTIONS: { code: Currency; label: string; symbol: string }[] = [
   { code: 'USD', label: 'US Dollar', symbol: '$' },
   { code: 'Yuan', label: 'Chinese Yuan', symbol: 'CN¥' },
   { code: 'IDR', label: 'Indonesian Rupiah', symbol: 'Rp' },
@@ -24,7 +24,11 @@ const CURRENCY_OPTIONS: { code: Currency; label: string; symbol: string }[] = [
  * useShopPrice consumer read), so choosing here re-prices the whole shop.
  * Defaults to USD. Ads a check to the active code.
  */
-export const CurrencySelect: React.FC = () => {
+export const CurrencySelect: React.FC<{
+  /** 'box' is the keylined control (the default, unchanged). 'word' is the same
+   *  menu behind the code set as small capitals, for a bar that has one line. */
+  look?: 'box' | 'word';
+}> = ({ look = 'box' }) => {
   const currency = useAppStore(s => s.currency);
   const setCurrency = useAppStore(s => s.setCurrency);
   const active = CURRENCY_OPTIONS.find(o => o.code === currency) ?? CURRENCY_OPTIONS[0];
@@ -46,11 +50,22 @@ export const CurrencySelect: React.FC = () => {
              re-prices the whole shop was the quietest thing on it. A keyline,
              a faint wash and full-strength type: the same grammar the amount
              picker on a product page uses, for the same job. */
-          className="tap-target inline-flex items-center gap-1.5 rounded-[3px] border border-tea-border bg-tea-gold/6 px-2.5 py-1.5 text-ui-12 text-tea-text transition-colors hover:border-tea-gold hover:bg-tea-gold/8"
+          className={look === 'word'
+            ? 'inline-flex min-h-tap shrink-0 items-center gap-1 text-ui-10 uppercase tracking-[0.15em] text-tea-text-sec transition-colors hover:text-tea-text'
+            : 'tap-target inline-flex items-center gap-1.5 rounded-[3px] border border-tea-border bg-tea-gold/6 px-2.5 py-1.5 text-ui-12 text-tea-text transition-colors hover:border-tea-gold hover:bg-tea-gold/8'}
         >
-          <span className="font-mono tracking-wide text-tea-text-sec">{active.symbol}</span>
-          <span className="tracking-[0.06em]">{active.code}</span>
-          <Icons.ChevronDown className="w-3.5 h-3.5 text-tea-text-sec" />
+          {look === 'word' ? (
+            <>
+              <span>{active.code}</span>
+              <Icons.ChevronDown className="h-3 w-3" aria-hidden="true" />
+            </>
+          ) : (
+            <>
+              <span className="font-mono tracking-wide text-tea-text-sec">{active.symbol}</span>
+              <span className="tracking-[0.06em]">{active.code}</span>
+              <Icons.ChevronDown className="w-3.5 h-3.5 text-tea-text-sec" />
+            </>
+          )}
         </button>
       )}
     >
