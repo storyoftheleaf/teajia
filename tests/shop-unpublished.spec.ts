@@ -64,28 +64,36 @@ test('the owner can switch to unpublished items and open a private pot preview',
   await injectAuth(page);
   await page.goto('/shop');
 
-  const visibility = page.getByRole('group', { name: 'Shop visibility' });
-  const publishedButton = visibility.getByRole('button', { name: 'Published', exact: true });
-  const unpublishedButton = visibility.getByRole('button', { name: 'Unpublished', exact: true });
-  await expect(publishedButton).toHaveAttribute('aria-pressed', 'true');
+  // The owner's view is a cell in the bar's filter drawer. The bar belongs to
+  // the shelf that is showing, so the drawer is opened again on a new shelf.
+  const unpublished = page.getByRole('button', { name: 'Show unpublished', exact: true });
+  const openFilters = () => page.getByRole('button', { name: /^Filters/ }).click();
+  await openFilters();
+  await expect(unpublished).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByText('Private pear-shaped pot')).toHaveCount(0);
-  await unpublishedButton.click();
+  await unpublished.click();
 
-  await expect(unpublishedButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/visibility=unpublished/);
   const browse = page.getByLabel('Unpublished shop preview');
   await expect(browse.locator('[data-tea-ledger-row]').filter({ hasText: 'Hidden red tea' })).toBeVisible();
   await expect(page.getByText('Archived pot')).toHaveCount(0);
   await expect(page.getByText('Public white tea')).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Teaware', exact: true }).click();
+  await page.getByRole('tab', { name: 'Teaware', exact: true }).click();
   const potRow = page.getByRole('button', { name: 'View Private pear-shaped pot' });
   await expect(potRow).toBeVisible();
-  await expect(browse.getByRole('button', { name: 'Pots & Kettles', exact: true })).toBeVisible();
-  await browse.getByRole('button', { name: 'Grid View', exact: true }).click();
+  await openFilters();
+  await expect(unpublished).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Category: All', exact: true }).click();
+  await expect(page.getByRole('option', { name: 'Pots & Kettles', exact: true })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'View: List', exact: true }).click();
+  await page.getByRole('option', { name: 'Grid', exact: true }).click();
   const cover = browse.getByRole('img', { name: 'Private pear-shaped pot' }).first();
   await expect(cover).toHaveAttribute('src', /^blob:/);
   await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  await browse.getByRole('button', { name: 'List View', exact: true }).click();
+  await page.getByRole('button', { name: 'View: Grid', exact: true }).click();
+  await page.getByRole('option', { name: 'List', exact: true }).click();
   await potRow.click();
   await expect(page.getByRole('heading', { name: 'Private pear-shaped pot' })).toBeVisible();
   await expect(page.getByTestId('tea-facts').getByText('Private pot description.')).toBeVisible();
@@ -114,8 +122,9 @@ test('the owner can switch to unpublished items and open a private pot preview',
   await expect(page.getByText('Incised test mark', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Back to unpublished' }).click();
   await expect(potRow).toBeVisible();
-  await publishedButton.click();
-  await expect(publishedButton).toHaveAttribute('aria-pressed', 'true');
+  await openFilters();
+  await unpublished.click();
+  await expect(page).not.toHaveURL(/visibility=unpublished/);
   await expect(page.getByText('Private pear-shaped pot')).toHaveCount(0);
 });
 
@@ -123,7 +132,9 @@ test('a signed-out visitor cannot open the private shop view or request Stock', 
   const { privateReads, galleryReads } = await mockShop(page);
   await page.goto('/shop?visibility=unpublished&draft=pot-draft');
   await expect(page.getByText('Public white tea', { exact: true }).first()).toBeVisible();
-  await expect(page.getByRole('group', { name: 'Shop visibility' })).toHaveCount(0);
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  await expect(page.getByRole('button', { name: 'Only saved', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Show unpublished', exact: true })).toHaveCount(0);
   await expect(page.getByText('Private pear-shaped pot')).toHaveCount(0);
   expect(privateReads()).toBe(0);
   expect(galleryReads()).toBe(0);
@@ -134,6 +145,8 @@ test('the owner cannot review Bali drafts while browsing another shop', async ({
   await injectAuth(page);
   await page.goto('/shop?store=other-shop&visibility=unpublished&draft=pot-draft');
   await expect(page.getByText('Public white tea', { exact: true }).first()).toBeVisible();
-  await expect(page.getByRole('group', { name: 'Shop visibility' })).toHaveCount(0);
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  await expect(page.getByRole('button', { name: 'Only saved', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Show unpublished', exact: true })).toHaveCount(0);
   await expect(page.getByText('Private pear-shaped pot')).toHaveCount(0);
 });

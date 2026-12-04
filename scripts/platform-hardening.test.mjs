@@ -8,8 +8,8 @@ test('Playwright is pinned and uses the clean test server', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.match(pkg.devDependencies?.['@playwright/test'] ?? '', /^\^?\d+\.\d+\.\d+$/);
   // The test server points VITE_API_URL at itself so every API call lands on a
-  // Playwright mock. VITE_SHOP_SHOW_PAUSED_TABS=1 keeps the paused Teaware and
-  // Sets shop tabs visible so their specs keep running (see Shop.tsx).
+  // Playwright mock. VITE_SHOP_SHOW_PAUSED_TABS=1 keeps the paused Sets
+  // shop tab visible so its specs keep running (see Shop.tsx).
   assert.match(
     pkg.scripts['dev:test'],
     /^VITE_API_URL=http:\/\/localhost:7777 (VITE_SHOP_SHOW_PAUSED_TABS=1 )?vite$/,
