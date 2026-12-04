@@ -1,6 +1,6 @@
 /* Notes by voice: the shared Record button (src/components/shared/RecordNoteButton.tsx),
    the Reject sheet's boxed reasons and note (src/components/curate/RejectReasonSheet.tsx)
-   and Curate Source's notes beside the photo (src/components/curate/SourceNotes.tsx). */
+   and Curate Source's notes (src/components/curate/SourceNotes.tsx), with its photo tile. */
 
 /* Record: the one filled control among the notes. */
 .record-note-btn { flex: none; gap: var(--space-2); background: var(--tea-accent-sub); color: var(--tea-text); font-size: var(--fs-ui-15); font-weight: 500; }
@@ -38,16 +38,36 @@
 }
 .reject-note-field:focus { outline: none; border-bottom-color: var(--tea-gold); }
 
-/* Source: the newest note's words beside the photo, Record under them. */
-.source-notes { display: grid; gap: var(--space-2); width: 100%; min-width: 0; padding-inline: var(--space-3) var(--space-2); }
-.source-notes-top { display: flex; align-items: flex-start; gap: var(--space-3); min-width: 0; }
-.source-notes-latest { display: grid; gap: 2px; min-width: 0; flex: 1; }
-.source-notes-meta { font-family: var(--font-sans); font-size: var(--fs-ui-12); font-variant-numeric: tabular-nums; color: var(--tea-text-sec); }
-.source-notes-words { margin: 0; font-family: var(--font-serif); font-size: var(--fs-ui-16); line-height: var(--lh-subtitle); color: var(--tea-text); overflow-wrap: anywhere; white-space: pre-wrap; }
-.source-notes-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
-.source-notes-earlier { padding-top: var(--space-2); border-top: var(--border-w) solid var(--tea-border); }
-/* With a photo taken, the photo button shows it large, the words as its caption. */
-.source-notes-top [data-testid='curate-photo-slot']:has(img) { inline-size: 5.5rem; block-size: 5.5rem; padding: 0; overflow: hidden; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
-.source-notes-top [data-testid='curate-photo-slot']:has(img) > span { display: block; inline-size: 100%; block-size: 100%; }
-.source-notes-top [data-testid='curate-photo-slot'] img { display: block; inline-size: 100%; block-size: 100%; max-width: none; object-fit: cover; }
-.source-notes-top [data-testid='curate-photo-slot'] > span > span { inline-size: 100% !important; block-size: 100%; border: 0; border-radius: 0; }
+/* Source: notes are written high (the photo, Record a note and Type on one row)
+   and read low (the foot of the card). One scale for every word you tap here:
+   the small sans of Taste, Sample and Order, each in a slim outline inside its
+   full tap height. */
+.source-notes { display: grid; gap: var(--space-2); width: 100%; min-width: 0; padding-inline: var(--space-3); }
+.source-notes-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
+.source-notes-row { display: flex; flex: 1 1 12rem; align-items: center; gap: var(--space-2); min-width: 0; }
+.source-notes .record-note-btn {
+  position: relative; flex: 1 1 auto; min-width: 0; height: calc(var(--space-8) - var(--space-1) / 2); min-height: 0; margin-block: calc((var(--tap-min) - var(--space-8) + var(--space-1) / 2) / 2);
+  padding-inline: var(--space-3); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: transparent;
+  font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tea-text);
+}
+.source-notes .record-note-btn::after { content: ''; position: absolute; inset: calc((var(--tap-min) - var(--space-8) + var(--space-1) / 2) / -2) 0; }
+.source-notes .record-note-btn svg { width: var(--space-4); height: var(--space-4); }
+.source-notes-link.btn-quiet { padding-inline: var(--space-2); font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tea-text-sec); }
+.source-notes-link.btn-quiet:hover { color: var(--tea-text); }
+
+/* The photos on the photo spot: each framed on a tap, its X at the corner, then the camera. */
+.capture-photo-tiles { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); flex: none; min-width: 0; }
+.capture-photo-add.btn-icon { inline-size: var(--tap-min); block-size: var(--capture-photo-height); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
+
+/* The notes, read at the foot: newest first, each two small lines and an
+   ellipsis under its time and Voice or Typed; a tap opens one in full. */
+.source-note-list { display: grid; gap: var(--space-2); padding: var(--space-3); }
+.source-note-list-name { margin: 0; font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tea-text-sec); }
+.source-note-list > .source-notes-link { justify-self: start; margin-inline-start: calc(var(--space-2) * -1); }
+.note-brief-meta { margin-bottom: 2px; font-family: var(--font-sans); font-size: var(--fs-ui-11); font-variant-numeric: tabular-nums; color: var(--tea-text-dim); }
+.note-brief-words {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; inline-size: 100%; padding: 0; border: 0; background: transparent;
+  text-align: start; font-size: var(--fs-ui-12); line-height: var(--lh-normal); color: var(--tea-text); overflow-wrap: anywhere; cursor: pointer;
+}
+.note-brief-full { margin: 0; font-size: var(--fs-ui-12); line-height: var(--lh-normal); overflow-wrap: anywhere; }
+.note-brief-words:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--tea-gold); }

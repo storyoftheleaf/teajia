@@ -12,7 +12,8 @@ import { getStockTypeFinish } from '../../admin/themeUtils';
  *   tea card      name with Scan at its right;
  *                 the band; the price
  *   capture card  Photo and Taste, the photos, the note box (the redesign's
- *                 panel: the photo with the newest note's words beside it)
+ *                 panel: the photo, its photos on it, with Record a note and
+ *                 Type beside it; the notes are read at the foot, under Save)
  *   decide card   status, then order draft, received sample and save tea; the order panel under it
  *   growing card  quality, tasting words and saved notes: everything that grows
  *                 sits below the decision, so it never pushes it down
@@ -61,17 +62,19 @@ export interface CaptureFlowLayoutProps {
   outside?: React.ReactNode;
   /**
    * Optional: the redesign's one control panel (todo/ux-upgrade/curate-redesign.md,
-   * Source). Under the same top card: the camera, the note box and its mic on
+   * Source). Under the same top card: the photo with Record a note and Type on
    * one row; the Reject and Want pair; Taste, Sample and Order (`actions`);
-   * then the details fold, Share and `save` on the last row.
+   * the quality; the details fold, Share and `save`; then the notes.
    */
   panel?: boolean;
   /** With `panel`: the Save button, at the right of the last row. */
   save?: React.ReactNode;
-  /** With `panel`: the one place for notes (curate/SourceNotes.tsx), the photo
-   *  inside it; it takes the photo and composer's row and the saved notes'
-   *  place lower down, so notes are written and read in one place. */
+  /** With `panel`: where notes are written (curate/SourceNotes.tsx), the photo
+   *  inside it, in the photo and composer's row. */
   sourceNotes?: React.ReactNode;
+  /** With `panel`: where notes are read, at the very foot under Save, so a
+   *  long list never pushes the form down (SourceNoteList). */
+  sourceNoteList?: React.ReactNode;
 }
 
 // The Library card clips its corners; the form's suggestion lists must not be clipped.
@@ -124,7 +127,6 @@ export function CaptureFlowLayout(props: CaptureFlowLayoutProps) {
                 <div className="min-w-0 flex-1">{props.composer}</div>
               </>}
             </div>
-            <div ref={props.setStripSlot} className={`${ROW} curate-flow-strip empty:hidden`} />
             <div className="curate-intent-inline empty:hidden">{props.intent}</div>
             <div className={`${ROW} curate-flow-buttons`} data-zone="decide">{props.decision}</div>
             <div className={`${ROW} curate-flow-buttons`} data-testid="curate-cluster-decide">{props.actions}</div>
@@ -140,6 +142,11 @@ export function CaptureFlowLayout(props: CaptureFlowLayoutProps) {
             {props.share}
             {props.save}
           </div>
+          {props.sourceNoteList && (
+            <article className={`${CARD} curate-flow-notes-list empty:hidden`} style={cardStyle} data-zone="notes-read">
+              {props.sourceNoteList}
+            </article>
+          )}
           </> : <>
           <article className={CARD} style={cardStyle} data-testid="curate-cluster-capture" data-zone="capture">
             <div className={`${ROW} curate-flow-buttons grid gap-2 ${props.taste ? 'grid-cols-2' : 'grid-cols-1'}`}>

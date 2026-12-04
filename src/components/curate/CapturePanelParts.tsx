@@ -7,13 +7,17 @@ import { DecisionPair, pairAnswerOf, pairPatch, rejectReasonNotes } from './Deci
 import { RejectReasonSheet } from './RejectReasonSheet';
 import { SampleChoice } from './SampleChoice';
 import { useCurateRedesign, type CurateRedesign } from './curateRedesign';
+import { useAutosaveOnLeave } from './useAutosaveOnLeave';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 
-/** Whether CaptureCard draws the panel (the redesign on, in the flow layout), and the note Save keeps. */
-export function useCapturePanel(flowLayout: boolean) {
+/** Whether CaptureCard draws the panel (the redesign on, in the flow layout), and the note Save keeps.
+ *  The panel saves its tea as the person leaves it (useAutosaveOnLeave); Save stays for anyone who taps it. */
+export function useCapturePanel(flowLayout: boolean, entryId: string) {
   const redesign = useCurateRedesign();
   const keepNoteRef = useRef<(() => void) | null>(null);
-  return { redesign, panelOn: !!redesign && flowLayout, keepNoteRef };
+  const panelOn = !!redesign && flowLayout;
+  useAutosaveOnLeave(entryId, panelOn, () => keepNoteRef.current?.());
+  return { redesign, panelOn, keepNoteRef };
 }
 
 /** Row 7: the pair, full width. Reject is one tap; the reason is optional after. */

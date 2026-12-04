@@ -29,6 +29,8 @@ interface CaptureContextChipsProps {
   onShare?: () => void;
   /** Optional: runs before the small Save (the redesign keeps the note box's text). */
   beforeSave?: () => void;
+  /** Optional: the card saves itself on leaving (the redesign's Source), so no Save here, only Retry after a failure. */
+  autosaves?: boolean;
   /** 'row' (default): one line of chips. 'supplier' (the 'flow' form): one
    *  line, the vendor as the heading holding Run and `secondLine` beside it,
    *  the plus at the end. Share is not drawn there: the form puts
@@ -49,6 +51,7 @@ export const CaptureContextChips: React.FC<CaptureContextChipsProps> = ({
   variant = 'row',
   secondLine,
   beforeSave,
+  autosaves,
 }) => {
   const [runSheetOpen, setRunSheetOpen] = React.useState(false);
   const redesign = useCurateRedesign();
@@ -151,7 +154,7 @@ export const CaptureContextChips: React.FC<CaptureContextChipsProps> = ({
 
   const syncIndicator = (
       <div className="shrink-0 pl-1 md:ml-auto">
-        <SyncIndicator entryId={entryId} beforeSave={beforeSave} />
+        <SyncIndicator entryId={entryId} beforeSave={beforeSave} autosaves={autosaves} />
       </div>
   );
 
