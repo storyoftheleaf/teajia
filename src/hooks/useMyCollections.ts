@@ -1,24 +1,44 @@
+import React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { api } from '../lib/api';
-import { useAppStore } from '../lib/store';
+import { api, AUTH_TOKEN_CHANGED_EVENT, getTokenClaims } from '../lib/api';
 import type { SavedCollectionRow } from '../types';
 
 export const MY_COLLECTIONS_KEY = ['my-collections'] as const;
 
+function subscribeToSession(onChange: () => void) {
+  window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, onChange);
+  return () => window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, onChange);
+}
+
+function getCollectionOwner() {
+  return getTokenClaims()?.sub ?? null;
+}
+
+/** Who the collection shelf belongs to: the signed-in person, or null for a guest. */
+export const useCollectionOwner = (): string | null =>
+  React.useSyncExternalStore(subscribeToSession, getCollectionOwner, () => null);
+
 /**
- * The signed-in person's collection shelf (made, saved and received), newest
- * first. A guest has none, and nothing is asked of the server for them.
+ * The one read of a person's collection shelf (made, saved and received),
+ * newest first. The shop's Saved drawer and the Shared with you page both use
+ * it, so they share one cache; `MY_COLLECTIONS_KEY` invalidates every owner.
  */
+export const myCollectionsQuery = (owner: string | null) => ({
+  queryKey: [...MY_COLLECTIONS_KEY, owner] as const,
+  enabled: owner !== null,
+  networkMode: 'always' as const,
+  queryFn: async (): Promise<SavedCollectionRow[]> => {
+    const result = await api.collections.listMine();
+    if (!Array.isArray(result?.collections)) throw new Error('Invalid collections response');
+    return result.collections;
+  },
+});
+
+/** The signed-in person's collections. A guest has none, and nothing is asked of the server for them. */
 export const useMyCollections = (): SavedCollectionRow[] => {
-  const signedIn = useAppStore(state => Boolean(state.authUser));
-  const { data } = useQuery({
-    queryKey: MY_COLLECTIONS_KEY,
-    queryFn: async () => (await api.collections.listMine()).collections ?? [],
-    enabled: signedIn,
-    staleTime: 1000 * 60 * 5,
-    retry: 1,
-  });
-  return signedIn ? data ?? [] : [];
+  const owner = useCollectionOwner();
+  const { data } = useQuery({ ...myCollectionsQuery(owner), staleTime: 1000 * 60 * 5, retry: 1 });
+  return owner ? data ?? [] : [];
 };
 
 /** The product ids one collection holds, read through its public link. Null until known. */

@@ -3,19 +3,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Icons } from '../components/Icons';
 import { BookOpen, X as XIcon } from 'lucide-react';
-import { api, ApiError, AUTH_TOKEN_CHANGED_EVENT, getTokenClaims } from '../lib/api';
+import { api, ApiError } from '../lib/api';
+import { myCollectionsQuery, useCollectionOwner } from '../hooks/useMyCollections';
 import { Button } from '../components/shared/Button';
 import type { SavedCollectionRow } from '../types';
 import { authPagePath } from '../lib/authNavigation';
-
-function subscribeToSession(onChange: () => void) {
-  window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, onChange);
-  return () => window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, onChange);
-}
-
-function getCollectionOwner() {
-  return getTokenClaims()?.sub ?? null;
-}
 
 // The logged-in user's shelf of collections, ones sent to them via a shared
 // link ('received') or that they explicitly saved ('saved'). Cross-account:
@@ -31,19 +23,10 @@ export function SharedCollectionsSection({ embedded = false }: { embedded?: bool
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  const owner = React.useSyncExternalStore(subscribeToSession, getCollectionOwner, () => null);
   // The shelf belongs to the person, across the curators and stores they visit.
-  const queryKey = ['my-collections', owner];
-  const { data, error, isPending, isError, isFetching, refetch } = useQuery({
-    queryKey,
-    enabled: owner !== null,
-    networkMode: 'always',
-    queryFn: async () => {
-      const result = await api.collections.listMine();
-      if (!Array.isArray(result?.collections)) throw new Error('Invalid collections response');
-      return result.collections;
-    },
-  });
+  const owner = useCollectionOwner();
+  const { queryKey, ...shelfQuery } = myCollectionsQuery(owner);
+  const { data, error, isPending, isError, isFetching, refetch } = useQuery({ queryKey, ...shelfQuery });
 
   const rows = data ?? [];
 
