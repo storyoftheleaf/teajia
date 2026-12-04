@@ -9,8 +9,9 @@ test('Source controls fit, currency keeps the quote, and any quoted weight can b
     await openCompass(page);
     const visible = <T extends import('@playwright/test').Locator>(locator: T) => locator.filter({ visible: true }).first();
     await visible(page.getByPlaceholder('Tea name')).fill('Spacing verification tea');
-    const save = visible(page.getByRole('button', { name: 'Save changes to this tea', exact: true }));
-    await expect(save).toHaveText('Save');
+    // One Save, at the foot of the card; the card saves itself on leaving, so the header has none.
+    await expect(visible(page.getByRole('button', { name: 'Save tea', exact: true }))).toHaveText('Save');
+    await expect(page.getByRole('button', { name: 'Save changes to this tea', exact: true }).filter({ visible: true })).toHaveCount(0);
     const currency = visible(page.getByRole('button', { name: 'Currency', exact: true }));
     const price = visible(page.getByRole('spinbutton', { name: 'Price', exact: true }));
     await price.fill('1250');

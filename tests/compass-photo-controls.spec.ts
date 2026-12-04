@@ -48,6 +48,16 @@ async function uploadWidePhoto(page: Page, portrait = false) {
   await page.locator('input[type="file"][accept="image/*"]').first().setInputFiles({ name: 'tea.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(data, 'base64') });
 }
 
+/** Source saves itself as the app goes to the background; the tea stays open. */
+async function saveInPlace(page: Page) {
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  await expect.poll(() => page.evaluate(async () => {
+    const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
+    const state = useTeaCompassStore.getState();
+    return state.getEntry(state.activeEntryId!)?.synced === true;
+  })).toBe(true);
+}
+
 const frameButton = (page: Page, number = 1) => page.getByRole('button', { name: `Frame photo ${number}`, exact: true }).filter({ visible: true }).first();
 
 test('clicking a photo opens reversible square framing; a small corner X removes the photo', async ({ page }, testInfo) => {
@@ -72,8 +82,7 @@ test('clicking a photo opens reversible square framing; a small corner X removes
   await page.screenshot({ path: testInfo.outputPath('small-corner-remove.png') });
   const [path, original] = [...server.photos.entries()][0];
   const originalBytes = Buffer.from(original.original);
-  await page.getByRole('button', { name: 'Save changes to this tea' }).filter({ visible: true }).click();
-  await expect(page.getByRole('status').filter({ hasText: /^Saved$/, visible: true })).toBeVisible();
+  await saveInPlace(page);
   await expect(page.getByRole('region', { name: 'Files and change history', exact: true })).toHaveCount(0);
   await expect(page.getByText('1 photo saved', { exact: true })).toHaveCount(0);
   await photo.click();
@@ -143,8 +152,7 @@ test('square, portrait and landscape choices reopen after reload without changin
   await expect(frameButton(page)).toBeVisible();
   const [path, photo] = [...server.photos.entries()][0];
   const original = Buffer.from(photo.original);
-  await page.getByRole('button', { name: 'Save changes to this tea' }).filter({ visible: true }).click();
-  await expect(page.getByRole('status').filter({ hasText: /^Saved$/, visible: true })).toBeVisible();
+  await saveInPlace(page);
   await page.getByRole('tab', { name: 'Library', exact: true }).filter({ visible: true }).click();
   const open = page.getByRole('button', { name: 'Photos for Aspect presets tea', exact: true });
   for (const preset of [
@@ -213,8 +221,7 @@ test('new portrait uploads start square and mixed thumbnail shapes keep one heig
   expect(Math.max(...boxes.map(box => box.y)) - Math.min(...boxes.map(box => box.y))).toBeLessThan(0.5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('mixed-same-height-thumbnails.png'), fullPage: true });
-  await page.getByRole('button', { name: 'Save changes to this tea' }).filter({ visible: true }).click();
-  await expect(page.getByRole('status').filter({ hasText: /^Saved$/, visible: true })).toBeVisible();
+  await saveInPlace(page);
   await page.reload();
   await page.getByRole('tab', { name: 'Library', exact: true }).filter({ visible: true }).click();
   const mini = page.getByRole('button', { name: 'Photos for Mixed thumbnail frames', exact: true }).getByTestId('library-photo-thumb');

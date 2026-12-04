@@ -58,8 +58,9 @@ interface PhotoCaptureProps {
    *  phone's photo screen (library, camera or scan, several at once) opens at
    *  once. Only a line saying the photos are saving is drawn. */
   pickerRef?: React.MutableRefObject<(() => void) | null>;
-  /** Strip variant, split only: the Photo button is a camera icon that shows
-   *  the first photo and the count once there are any (the redesign's Source). */
+  /** Strip variant, split only (the redesign's Source): the photos are drawn on
+   *  the photo spot itself, each with its frame tap and corner X, then the
+   *  camera to add another. Pass no `stripTarget`. */
   iconButton?: boolean;
 }
 
@@ -1139,20 +1140,28 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
         </div>
   );
 
+  // The redesign's Source: the photos sit on the photo spot itself, each
+  // framed on a tap with its corner X to delete it, then the camera to add
+  // another (before the first photo, the camera alone). No second strip.
   const photoButton = iconButton ? (
-    <button type="button" onClick={() => fileInputRef.current?.click()} className="btn-icon tap-target relative shrink-0" aria-label={addPhotoLabel} title={addPhotoLabel} data-testid="curate-photo-slot">
-      {validPhotos[0] ? <span className="relative inline-block align-middle">
-        <CapturePhotoThumbnail src={validPhotos[0]} alt="" small />
-        {validPhotos.length > 1 && <span className="absolute bottom-0.5 right-0.5 rounded-md bg-tea-bg px-1 text-ui-10 tabular-nums leading-tight text-tea-text">{validPhotos.length}</span>}
-      </span> : <Camera size={btnIcon} strokeWidth={1.5} />}
-    </button>
+    <span className="capture-photo-tiles" data-testid="curate-photo-strip">
+      {renderThumbs(null, null)}
+      <button type="button" onClick={() => fileInputRef.current?.click()} className="btn-icon tap-target capture-photo-add" aria-label={addPhotoLabel} title={addPhotoLabel} data-testid="curate-photo-slot">
+        <Camera size={btnIcon} strokeWidth={1.5} />
+      </button>
+    </span>
   ) : addPhotoButton(true);
+  const tileFailed = pendingPreviews.filter(photo => photo.failed).length;
+  const tileFailedNote = iconButton && tileFailed > 0 ? <button type="button" className="tap-target text-ui-12 text-tea-text-sec" onClick={() => setPendingPreviews(prev => prev.filter(photo => !photo.failed))}>
+    {tileFailed === 1 ? 'A photo' : `${tileFailed} photos`} did not save. Dismiss
+  </button> : null;
 
   // ── Inline row ─────────────────────────────────────────────────────────────
   const stripRow = split ? (
     <>
       {scanTarget ? createPortal(<>{scanFeedback}{scanButton}</>, scanTarget) : null}
       {photoButton}
+      {tileFailedNote}
       {stripTarget && (validPhotos.length > 0 || pendingPreviews.length > 0)
         ? createPortal(<div className="flex flex-wrap items-center gap-2" data-testid="curate-photo-strip">
           {renderThumbs(null, null)}

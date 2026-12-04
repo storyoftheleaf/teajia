@@ -3,7 +3,7 @@ import { installCompassHarness, openCompass, expectNoUnhandledCompassApi } from 
 
 test.use({ launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] }, permissions: ['microphone'] });
 
-test('Source status ignores other teas and Retry saves the current tea through foreground admission', async ({ page }) => {
+test('Source status ignores other teas, saves on leaving, and Retry saves the current tea through foreground admission', async ({ page }) => {
   await installCompassHarness(page);
   await page.route('**/api/compass/sync', route => route.fulfill({ status: 503, json: { reason: 'background_paused' } }));
   let refuse = true;
@@ -21,8 +21,10 @@ test('Source status ignores other teas and Retry saves the current tea through f
   await expect(page.getByText('Not saved. Retry', { exact: true })).toHaveCount(0);
   const name = page.getByPlaceholder('Tea name').filter({ visible: true });
   await name.fill('Current tea with a working retry');
-  await page.getByRole('button', { name: 'Save changes to this tea', exact: true }).filter({ visible: true }).click();
-  await expect(page.getByRole('alert').filter({ visible: true })).toContainText('Connection interrupted');
+  // No Save at the top: the card saves itself as the app goes to the background.
+  await expect(page.getByRole('button', { name: 'Save changes to this tea', exact: true }).filter({ visible: true })).toHaveCount(0);
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  await expect.poll(() => savedIds.length).toBe(1);
   refuse = false;
   await page.getByRole('button', { name: 'Retry saving this tea', exact: true }).filter({ visible: true }).click();
   await expect(page.getByRole('status').filter({ hasText: /^Saved$/, visible: true })).toHaveText('Saved');

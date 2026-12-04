@@ -6,8 +6,10 @@ import { ensureCompassEncounterSaved } from '../../lib/teaCompassSync';
 
 /** Capture status and explicit retries belong to this tea. Background failures
  * for other records must never label a saved recording or empty capture as lost. */
-/** `beforeSave`, optional: runs first, so the form can keep what is still typed (the redesign's Source). */
-export const SyncIndicator: React.FC<{ entryId?: string; beforeSave?: () => void }> = ({ entryId, beforeSave }) => {
+/** `beforeSave`, optional: runs first, so the form can keep what is still typed (the redesign's Source).
+ *  `autosaves`, optional: the form saves itself on leaving and has its own Save, so this
+ *  shows no Save of its own, only Retry once a save has failed. */
+export const SyncIndicator: React.FC<{ entryId?: string; beforeSave?: () => void; autosaves?: boolean }> = ({ entryId, beforeSave, autosaves = false }) => {
   const activeEntryId = useTeaCompassStore(s => s.activeEntryId);
   const id = entryId ?? activeEntryId;
   const entry = useTeaCompassStore(s => s.entries.find(e => e.id === id) ?? s.pendingEntries.find(e => e.id === id));
@@ -18,6 +20,7 @@ export const SyncIndicator: React.FC<{ entryId?: string; beforeSave?: () => void
   const busy = useRef(false);
   const isPending = Boolean(entry && ((!entry.synced && entryHasDeliberateInput(entry)) || pendingNotes));
   const current = attempt.id === id ? attempt : undefined;
+  const syncError = useTeaCompassStore(s => s.syncError);
 
   const handleSave = useCallback(async () => {
     if (!id || busy.current) return;
@@ -38,11 +41,12 @@ export const SyncIndicator: React.FC<{ entryId?: string; beforeSave?: () => void
   if (!isPending) return current?.saved
     ? <span className="inline-flex items-center gap-1.5 text-ui-11 text-tea-text-sec" role="status"><Cloud size={12} />Saved</span>
     : null;
+  if (autosaves && !current?.error && !syncError) return null;
 
   return <span className="inline-flex flex-wrap items-center gap-1.5">
     <button type="button" onClick={() => void handleSave()} className="btn-quiet btn-sm tap-target"
-      aria-label={current?.error ? 'Retry saving this tea' : 'Save changes to this tea'}>
-      {current?.error ? 'Retry' : 'Save'}
+      aria-label={current?.error || autosaves ? 'Retry saving this tea' : 'Save changes to this tea'}>
+      {current?.error || autosaves ? 'Retry' : 'Save'}
     </button>
     {current?.error && <span role="alert" className="text-ui-11 text-tea-text-sec">{current.error}</span>}
   </span>;

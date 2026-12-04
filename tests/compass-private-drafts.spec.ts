@@ -43,8 +43,10 @@ test('a shared shop renders each person’s unfinished work privately', async ({
   }, COMPASS_TOKEN);
   await page.getByRole('tab', { name: 'Source', exact: true }).click();
   await expect(page.getByPlaceholder('Tea name').filter({ visible: true })).toHaveValue('A unfinished capture');
+  // Leaving the page saves the tea (Source saves itself on leaving), so after a reload it is in the Library.
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(page.getByPlaceholder('Tea name').filter({ visible: true })).toHaveValue('A unfinished capture');
+  await page.getByRole('tab', { name: 'Library', exact: true }).filter({ visible: true }).click();
+  await expect(page.getByRole('button', { name: 'Edit tea name: A unfinished capture', exact: true }).filter({ visible: true })).toBeVisible();
 });
 
 test('platform owner can explicitly export unidentified local work without assigning it', async ({ page }) => {
