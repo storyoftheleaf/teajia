@@ -1505,7 +1505,7 @@ export interface SavedCollectionRow {
   hero_image_url?: string | null;
   curator_display_name?: string | null;
   item_count: number;
-  thumbnails: string[];
+  thumbnails: string[]; product_ids?: string[]; // product_ids: the teas it holds, in order
 }
 
 export interface CollectionItem {

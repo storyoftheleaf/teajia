@@ -26,8 +26,8 @@ function seed() {
   return db;
 }
 
-async function call(db: SqliteD1, method: string, path: string, body?: unknown) {
-  const token = await signedToken(SECRET, { sub: 'daniel', email: 'daniel@test.dev', name: 'Daniel Ruiz', platform_role: null });
+async function call(db: SqliteD1, method: string, path: string, body?: unknown, as = 'daniel') {
+  const token = await signedToken(SECRET, { sub: as, email: `${as}@test.dev`, name: as === 'daniel' ? 'Daniel Ruiz' : as, platform_role: null });
   return worker.fetch(new Request(`https://app.test${path}`, {
     method,
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
@@ -85,5 +85,72 @@ describe('anyone can send a collection', () => {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: 'x', product_ids: ['liu-bao'] }),
     }), { DB: db, JWT_SECRET: SECRET } as never, {} as never);
     expect(response.status).toBe(401);
+  });
+
+  // The Save tile's picker: the maker puts one more tea in, or takes one out.
+  describe('the maker changes what a collection holds', () => {
+    const items = (db: SqliteD1) => (db.sqlite.prepare('SELECT product_id, position, recommended_price_usd FROM collection_items ORDER BY position').all() as Array<{ product_id: string; position: number; recommended_price_usd: number | null }>);
+    async function made(db: SqliteD1) {
+      return (await (await call(db, 'POST', '/api/me/collections/make', { title: 'For Mia', product_ids: ['liu-bao'] })).json() as { id: string; slug: string });
+    }
+
+    it('adds a tea at the end with no price of its own, and takes it out again', async () => {
+      const db = seed();
+      const { id } = await made(db);
+      const added = await call(db, 'POST', `/api/me/collections/${id}/items`, { product_id: 'dan-cong' });
+      expect(added.status).toBe(201);
+      expect(await added.json()).toEqual({ ok: true, added: true, item_count: 2 });
+      expect(items(db)).toEqual([
+        { product_id: 'liu-bao', position: 1, recommended_price_usd: null },
+        { product_id: 'dan-cong', position: 2, recommended_price_usd: null },
+      ]);
+      const shelf = await (await call(db, 'GET', '/api/me/collections')).json() as { collections: Array<{ product_ids: string[] }> };
+      expect(shelf.collections[0].product_ids).toEqual(['liu-bao', 'dan-cong']);
+
+      expect((await call(db, 'DELETE', `/api/me/collections/${id}/items/liu-bao`)).status).toBe(200);
+      expect(items(db).map(row => row.product_id)).toEqual(['dan-cong']);
+    });
+
+    it('adding a tea twice leaves one', async () => {
+      const db = seed();
+      const { id } = await made(db);
+      await call(db, 'POST', `/api/me/collections/${id}/items`, { product_id: 'dan-cong' });
+      const again = await call(db, 'POST', `/api/me/collections/${id}/items`, { product_id: 'dan-cong' });
+      expect(again.status).toBe(200);
+      expect(await again.json()).toEqual({ ok: true, added: false, item_count: 2 });
+      expect(items(db)).toHaveLength(2);
+    });
+
+    it('refuses anyone but the maker, even the shop owner and someone who saved the link', async () => {
+      const db = seed();
+      const { id, slug } = await made(db);
+      db.sqlite.exec(`INSERT INTO users (id, email, name, password_hash, role, session_version) VALUES ('mia', 'mia@test.dev', 'Mia', 'test', 'user', 0)`);
+      await call(db, 'POST', '/api/me/collections/save', { slug }, 'mia');
+      for (const who of ['mia', 'owner']) {
+        expect((await call(db, 'POST', `/api/me/collections/${id}/items`, { product_id: 'dan-cong' }, who)).status).toBe(403);
+        expect((await call(db, 'DELETE', `/api/me/collections/${id}/items/liu-bao`, undefined, who)).status).toBe(403);
+      }
+      expect(items(db).map(row => row.product_id)).toEqual(['liu-bao']);
+    });
+
+    it('refuses a tea the shop does not sell, a tea from another shop, and a collection that is not there', async () => {
+      const db = seed();
+      const { id } = await made(db);
+      expect((await call(db, 'POST', `/api/me/collections/${id}/items`, { product_id: 'no-such-tea' })).status).toBe(404);
+      expect((await call(db, 'POST', `/api/me/collections/${id}/items`, { product_id: 'hidden' })).status).toBe(404);
+      expect((await call(db, 'POST', `/api/me/collections/${id}/items`, { product_id: 'elsewhere' })).status).toBe(400);
+      expect((await call(db, 'POST', `/api/me/collections/${id}/items`, {})).status).toBe(400);
+      expect((await call(db, 'POST', '/api/me/collections/no-such/items', { product_id: 'dan-cong' })).status).toBe(404);
+      expect(items(db).map(row => row.product_id)).toEqual(['liu-bao']);
+    });
+
+    it('needs a signed-in person', async () => {
+      const db = seed();
+      const { id } = await made(db);
+      const response = await worker.fetch(new Request(`https://app.test/api/me/collections/${id}/items`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product_id: 'dan-cong' }),
+      }), { DB: db, JWT_SECRET: SECRET } as never, {} as never);
+      expect(response.status).toBe(401);
+    });
   });
 });
