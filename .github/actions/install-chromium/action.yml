@@ -1,0 +1,53 @@
+name: Install Chromium for Playwright
+description: >-
+  Chromium and the system packages it needs, from a cache when one exists.
+
+# Every browser lane in playwright.yml installs Chromium through this one step.
+# `--with-deps` asks apt for about 30 MB of fonts and libraries, and on
+# 2026-12-04 the Ubuntu mirror served them at 30 KB/s: mobile-1 on PR 840
+# spent its whole 15 minutes on that download and was cut off before a test
+# ran. So the .deb files and the browser are kept in the Actions cache, which
+# is fast, and apt installs from them; only a package the mirror has updated
+# since is downloaded. The key changes with the runner image and the
+# Playwright version; restore-keys keep last week's debs when either moves,
+# so a new key never starts from nothing. Caches saved on main (every merge
+# that runs, and the nightly run) are the ones pull requests read.
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "playwright=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+        echo "image=${ImageOS:-image}-${ImageVersion:-unknown}" >> "$GITHUB_OUTPUT"
+
+    - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+      with:
+        path: |
+          ~/.cache/ms-playwright
+          ~/.cache/playwright-apt
+        key: chromium-${{ runner.os }}-${{ runner.arch }}-${{ steps.key.outputs.playwright }}-${{ steps.key.outputs.image }}
+        restore-keys: |
+          chromium-${{ runner.os }}-${{ runner.arch }}-${{ steps.key.outputs.playwright }}-
+          chromium-${{ runner.os }}-${{ runner.arch }}-
+
+    - shell: bash
+      run: |
+        set -euo pipefail
+        debs="$HOME/.cache/playwright-apt"
+        mkdir -p "$debs"
+        # apt keeps what it downloads, so the cache can carry it to the next run.
+        sudo rm -f /etc/apt/apt.conf.d/docker-clean
+        echo 'APT::Keep-Downloaded-Packages "true"; Binary::apt::APT::Keep-Downloaded-Packages "true";' \
+          | sudo tee /etc/apt/apt.conf.d/99-keep-downloaded-packages >/dev/null
+        if compgen -G "$debs/*.deb" >/dev/null; then
+          echo "Restored $(ls "$debs"/*.deb | wc -l) cached packages"
+          sudo cp "$debs"/*.deb /var/cache/apt/archives/
+        fi
+        npx playwright install --with-deps chromium
+        # Keep only what apt holds now, so superseded versions drop out.
+        rm -f "$debs"/*.deb
+        if compgen -G "/var/cache/apt/archives/*.deb" >/dev/null; then
+          cp /var/cache/apt/archives/*.deb "$debs"/
+        fi

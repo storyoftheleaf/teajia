@@ -286,7 +286,7 @@ jobs:
       # The admin journeys are vitest, but they launch Chromium themselves
       # (src/admin/components/*.behavior.test.ts), so every lane installs it.
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
 
       - name: Mobile regression suite (half ${{ matrix.lane == 'mobile-1' && '1' || '2' }} of 2)
         if: matrix.lane != 'admin-behavior'
@@ -379,7 +379,7 @@ jobs:
         run: npm ci
 
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
 
       - name: Build
         run: npm run build
@@ -463,7 +463,7 @@ jobs:
 
       - name: Install Chromium
         if: steps.select.outputs.total != '0'
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
 
       - name: Build
         if: steps.select.outputs.total != '0'
@@ -574,7 +574,7 @@ jobs:
         run: npm ci
 
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
 
       - name: Build
         run: npm run build

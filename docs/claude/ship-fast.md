@@ -70,7 +70,11 @@ work that takes seconds rides in a job that already exists.
 check names. A prose-only PR (`*.md`, `docs/`, `todo/`) still starts the
 workflow, and the gate skips every lane in seconds, so the required checks
 report instead of hanging. When a lane nears the long pole, split it rather
-than raise its timeout. A flaky test is fixed or deleted the day it is seen, never retried
+than raise its timeout. Every browser lane installs Chromium through
+`.github/actions/install-chromium`, which keeps the browser and apt's .deb
+files in the Actions cache: on 2026-12-04 the Ubuntu mirror served them at
+30 KB/s and a mobile half spent its whole 15 minutes downloading fonts. Never
+call `playwright install` in a workflow directly. A flaky test is fixed or deleted the day it is seen, never retried
 by hand and never skipped: a rerun costs the same five minutes as a fix.
 
 Deploys: a worker deploy skips the suite when Playwright already proved the
