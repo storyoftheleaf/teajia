@@ -81,6 +81,11 @@ export function typeOf(tea: PourTea): string {
 
 const supplierOf = (tea: PourTea) => supplierLabel(tea.vendor);
 
+/** The dry-leaf picture behind a type's tile (public/photos/pour-leaves, porcelain grade); none for No type. */
+export function leafPhotoOf(kind: string): string | null {
+  return (TEA_TYPES as readonly string[]).includes(kind) ? `/photos/pour-leaves/${kind.toLowerCase()}.jpg` : null;
+}
+
 /** The group a tea sits in under one grouping. */
 export function groupOf(tea: PourTea, by: PourGrouping): string {
   return by === 'supplier' ? supplierOf(tea) : typeOf(tea);
