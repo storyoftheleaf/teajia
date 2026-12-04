@@ -3246,6 +3246,7 @@ ALTER TABLE inventory_receipt_lines ADD COLUMN source_movement_id TEXT REFERENCE
 CREATE UNIQUE INDEX IF NOT EXISTS idx_receipt_source_movement_once ON inventory_receipt_lines(account_id,source_movement_id) WHERE source_movement_id IS NOT NULL;
 
 ALTER TABLE invoice_line_items ADD COLUMN quantity_unit TEXT CHECK(quantity_unit IN ('g','unit'));
+ALTER TABLE invoice_line_items ADD COLUMN stock_place_id TEXT; -- 0172: the storage place the line's tea is taken from
 
 ALTER TABLE products ADD COLUMN clay_type TEXT;
 ALTER TABLE products ADD COLUMN material_note TEXT;

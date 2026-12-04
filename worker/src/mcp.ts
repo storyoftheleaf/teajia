@@ -2961,7 +2961,7 @@ async function toolVoidInvoice(env: Env, auth: McpAuth, args: any) {
   }
 
   const items = await env.DB.prepare(
-    `SELECT ili.product_id, ili.quantity, p.given_name, p.product_name
+    `SELECT ili.product_id, ili.quantity, ili.stock_place_id, p.given_name, p.product_name
        FROM invoice_line_items ili
        LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ?
       WHERE ili.invoice_id = ? AND ili.account_id = ?`
@@ -3036,7 +3036,7 @@ async function commitVoidInvoice(
       const restored = voidStockReturnStatements<D1PreparedStatement>(env.DB, {
         accountId: m.accountId, product, quantity: qty,
         invoiceId: m.invoiceId, invoiceNumber: invoice.invoice_number, userEmail: m.userEmail,
-        note: `MCP void_invoice${m.reason ? ': ' + m.reason : ''}`,
+        note: `MCP void_invoice${m.reason ? ': ' + m.reason : ''}`, placeId: item.stock_place_id ?? null,
       });
       const newBalance = restored.balanceAfter;
       stmts.push(...restored.statements);

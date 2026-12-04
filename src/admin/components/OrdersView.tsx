@@ -28,6 +28,7 @@ import { CapsTabs } from '../../components/shared/CapsTabs';
 import { Book, Figure, IndexFrame, IndexRow, Settled, SheetSlot, SubHead, useIsWide, useSheetHost } from './IndexRow';
 import { ActionWord, BoxAction, Sheet, SheetFoot, SheetLine, SheetSection } from './Sheet';
 import { CAPS, Dot, MICRO, NOTE, Waits } from './sendType';
+import { InvoiceStockPlaces } from './inventory/InvoiceStockPlaces';
 
 // The tile takes one of the shop's liquor grounds by the order's status, so the kinds differ at a glance; the word says which.
 const ORDER_GROUND: Record<string, string> = { Draft: 'White', Pending: 'Oolong', Filled: 'Green', Void: 'Dark' };
@@ -628,6 +629,7 @@ export const OrdersView = () => {
               />
             ))}
           </ul>
+          {viewingInvoice.status !== 'Void' && <InvoiceStockPlaces invoiceId={viewingInvoice.id} className="mt-3 border-t border-tea-border pt-3" />}
           <p className="flex flex-wrap items-baseline justify-end gap-x-3 pt-3">
             <span className={`${CAPS} text-tea-text-sec`}>Total (Shipping included)</span>
             <span className="num text-ui-20 font-medium tabular-nums text-tea-text">

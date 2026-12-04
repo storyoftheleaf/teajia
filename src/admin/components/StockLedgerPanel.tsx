@@ -26,6 +26,7 @@ const REASON_LABELS: Record<string, string> = {
   TRANSFER: 'Transfer',
   RECEIPT: 'Received',
   PERSONAL: 'Personal',
+  UNDO: 'Undo',
 };
 
 export const StockLedgerPanel: React.FC<StockLedgerPanelProps> = ({

@@ -9,6 +9,7 @@ import { TYPOGRAPHY_CLASSES } from '../../../designTokens';
 import type { Product } from '../../types';
 import { StockLedgerPanel } from '../StockLedgerPanel';
 import { StockPlacesSection, stockPlacesKey } from './StockPlacesSection';
+import { StockUndoLine } from './StockUndoLine';
 import { countAtPlace, isRefusal } from '../../../../shared/stockSplit';
 
 type MovementType = 'receipt' | 'sample_use' | 'gift' | 'waste' | 'return' | 'recount' | 'transfer';
@@ -170,6 +171,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
       // the shelf, so the full shelf is not read again; its dependents still are.
       await refreshCommerceQueries(queryClient, accountId, { shelfRowsReconciled: true });
       await queryClient.invalidateQueries({ queryKey: stockPlacesKey(product.id) });
+      await queryClient.invalidateQueries({ queryKey: ['stock_ledger', product.id] });
       setQuantity('');
       setNote('');
       setReference('');
@@ -195,6 +197,16 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
   };
 
   const unit = product.type === 'Teaware' ? ' units' : 'g';
+
+  const undone = async (afterBalance: number) => {
+    onRecorded(afterBalance, movementUnit);
+    setCurrentBalance(afterBalance);
+    setBalance(String(afterBalance));
+    setIdempotencyKey(crypto.randomUUID());
+    await refreshCommerceQueries(queryClient, accountId, { shelfRowsReconciled: true });
+    await queryClient.invalidateQueries({ queryKey: stockPlacesKey(product.id) });
+    await queryClient.invalidateQueries({ queryKey: ['stock_ledger', product.id] });
+  };
 
   return (
     <div className="fixed inset-0 z-modal flex items-center justify-center bg-tea-bg/70 p-3 sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
@@ -317,6 +329,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
               </button>
             </div>
 
+            {!pending && <StockUndoLine productId={product.id} unit={movementUnit} onUndone={undone} />}
             {error && <div role="alert" className="rounded-md border border-tea-border bg-tea-surface px-3 py-2 text-ui-12 text-tea-error">{error}</div>}
             <div className="flex justify-between items-center border-t border-tea-border pt-3">
               <button type="button" onClick={onClose} className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text">Cancel</button>

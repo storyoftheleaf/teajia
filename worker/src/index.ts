@@ -292,6 +292,8 @@ import { articleWisdomClaimUseRoutes, moveClaimUsesWithBlocks, publicArticleClai
 import { applyFamilyProfileWrite, familyPageAllowsPay, familyPageRoutes, familyPageTierOf, pageWord } from './familyPages'; import { FAMILY_LAST_ACTIVE_COLUMN, FAMILY_PAGE_NOT_HIDDEN_SQL, QUOTE_TASTING_NOT_HIDDEN, personTastings } from './familyPersonTastings'; import { PEOPLE_LIST_COLUMNS, arrangePeopleList } from './peopleList'; import { familyMediaVerdict } from './familyMedia'; import { acknowledgementOpen } from './photographCredit';
 import { normalizeShelfWhatsApp } from '../../shared/shelfContact';
 import { invoiceShortPath, parseInvoiceShortCode, shortLinkOrigin } from '../../shared/invoiceShortLink';
+import { UNDO_MESSAGES, UNDO_REASON, undoMovement, undoRefusal } from '../../shared/stockUndo';
+import { chooseInvoiceLinePlace, readInvoiceStockPlaces } from './invoiceStockPlaces';
 import { readPersonalTeaMoney } from '../../src/lib/personalTeaMoney';
 import { approvedShelfOfferSql, getOrderableShelfSlug, getPublicShelf, personalInventoryAccessSql, readOfferInput, recordedChestCostSql, shelfContactSql } from './personalShelf';
 import { decideSampleTastingRepeat, sampleTastingEditKey, type StoredSampleTasting } from './sampleTastingRepeat';
@@ -1211,10 +1213,10 @@ function buildStockMovementLedgerInsert(env: Env, args: {
   movementType: string; idempotencyKey: string; userEmail?: string | null; note?: string | null;
   batchId?: string | null; accountId: string; fingerprint: string; guard?: string | null;
   sourceInvoiceId?: string | null; sourceInvoiceNumber?: string | null; sourceCompassEntryId?: string | null;
-  inventoryReceiptLineId?: string | null;
+  inventoryReceiptLineId?: string | null; reason?: string | null;
 }) {
   const values = [args.id, args.productId, args.delta, args.balanceAfter, args.unit === 'g' ? 'gram' : 'unit',
-    args.movementType.toUpperCase(), args.movementType, args.idempotencyKey, args.sourceInvoiceId || null,
+    args.reason || args.movementType.toUpperCase(), args.movementType, args.idempotencyKey, args.sourceInvoiceId || null,
     args.sourceInvoiceNumber || null, args.userEmail || null, args.note || null, args.batchId || null, args.accountId,
     args.sourceCompassEntryId || null, args.inventoryReceiptLineId || null, args.fingerprint];
   if (args.guard) {
@@ -6532,6 +6534,17 @@ const handleFindCreatedInvoice: Handler = async (request, env, params) => {
   return row ? json(row) : restError(404, 'Invoice request not found', 'invoice_request_not_found');
 };
 
+// Which storage place each tea line comes from (worker/src/invoiceStockPlaces.ts).
+const handleGetInvoiceStockPlaces: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'sell'); if ('error' in ctx) return ctx.error;
+  return readInvoiceStockPlaces(env.DB, ctx.accountId, params.id, json);
+};
+const handleChooseInvoiceLinePlace: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'sell'); if ('error' in ctx) return ctx.error;
+  let body: unknown = {}; try { body = await request.json(); } catch { return json({ error: 'Send place_id' }, 400); }
+  return chooseInvoiceLinePlace(env.DB, ctx.accountId, params.id, params.lineId, body, json);
+};
+
 const handleGetInvoiceItems: Handler = async (request, env, params) => {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
@@ -7582,7 +7595,7 @@ const handleVoidInvoice: Handler = async (request, env) => {
       // Grams for tea, whole pieces for teaware (worker/src/voidStockReturn.ts).
       const restored = voidStockReturnStatements<D1PreparedStatement>(env.DB, {
         accountId, product: product ?? { id: item.product_id }, quantity: qty,
-        invoiceId: invoice_id, invoiceNumber: invoice.invoice_number as string, userEmail, note: null,
+        invoiceId: invoice_id, invoiceNumber: invoice.invoice_number as string, userEmail, note: null, placeId: item.stock_place_id ?? null,
       });
       const newBalance = restored.balanceAfter;
       stmts.push(...restored.statements);
@@ -8304,7 +8317,7 @@ const handleGetStockLedger: Handler = async (request, env) => {
          LEFT JOIN products p ON sl.product_id = p.id
          LEFT JOIN batches b ON sl.batch_id = b.id
          WHERE sl.product_id = ? AND sl.account_id = ?
-         ORDER BY sl.created_at DESC LIMIT ? OFFSET ?`
+         ORDER BY sl.created_at DESC, sl.rowid DESC LIMIT ? OFFSET ?`
       ).bind(productId, accountId, limit, offset).all(),
       env.DB.prepare(
         `SELECT COUNT(*) as total FROM stock_ledger WHERE product_id = ? AND account_id = ?`
@@ -19747,7 +19760,7 @@ const handleAcceptReceiptProposal: Handler = async (request, env, params) => {
 const RECEIPT_STATES = new Set(['planned', 'ordered', 'in_transit', 'partially_received', 'received', 'cancelled']);
 
 type MovementContext = { accountId: string; userId: string; email?: string | null };
-type MovementExtras = { statements?: D1PreparedStatement[]; statementFactory?: (guard: string) => D1PreparedStatement[]; inventoryReceiptLineId?: string | null; allowNewBatchId?: boolean };
+type MovementExtras = { statements?: D1PreparedStatement[]; statementFactory?: (guard: string) => D1PreparedStatement[]; inventoryReceiptLineId?: string | null; allowNewBatchId?: boolean; /** Ledger reason when it is not the movement type (an undo: shared/stockUndo.ts). */ reason?: string };
 
 async function replayStockMovement(env:Env,ctx:MovementContext,row:any,input:StockMovementInput){
  let destinationBalance:number|null=null;
@@ -19830,7 +19843,7 @@ async function applyStockMovement(env: Env, ctx: MovementContext, productId: str
     idempotencyKey: input.idempotency_key, sourceInvoiceId: input.source_invoice_id,
     sourceInvoiceNumber: input.source_invoice_number, userEmail: ctx.email, note: input.note,
     batchId: input.batch_id, accountId: ctx.accountId, sourceCompassEntryId: input.source_compass_entry_id,
-    inventoryReceiptLineId: extras.inventoryReceiptLineId, fingerprint, guard: movementGuard,
+    inventoryReceiptLineId: extras.inventoryReceiptLineId, fingerprint, guard: movementGuard, reason: extras.reason,
   }));
   if (placeBefore && placeAfter) statements.push(...writeSplitStatements(env.DB,
     { accountId: ctx.accountId, productId, email: ctx.email, note: input.note, ledgerId: id },
@@ -19866,6 +19879,36 @@ const handleCreateStockMovement: Handler = async (request, env, params) => {
   catch (error) { return json({ error: (error as Error).message }, 400); }
   try { const result = await applyStockMovement(env, ctx, params.id, input); return json(result.value, result.status); }
   catch (error) { console.error('Stock movement failed', error); return json({ error: 'Stock movement failed' }, 500); }
+};
+
+// Undo a stock change for a short while after it (shared/stockUndo.ts): the
+// same amount the other way, at the same place, through the one stock path.
+const handleUndoStockMovement: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'stock'); if ('error' in ctx) return ctx.error;
+  const row = await env.DB.prepare('SELECT * FROM stock_ledger WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first() as any;
+  if (!row) return json({ error: 'Stock change not found' }, 404);
+  const idempotencyKey = `undo:${row.id}`;
+  const done = await env.DB.prepare('SELECT * FROM stock_ledger WHERE account_id = ? AND idempotency_key = ?').bind(ctx.accountId, idempotencyKey).first() as any;
+  if (done) return json({ id: done.id, undone_id: row.id, product_id: row.product_id, after_balance: Number(done.balance_after), already_applied: true });
+  const latest = await env.DB.prepare('SELECT id FROM stock_ledger WHERE account_id = ? AND product_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1').bind(ctx.accountId, row.product_id).first() as any;
+  const refusal = undoRefusal(row, Date.now(), latest?.id === row.id);
+  if (refusal) return json({ error: UNDO_MESSAGES[refusal], code: refusal }, 409);
+  const moved = await env.DB.prepare('SELECT DISTINCT from_place_id, to_place_id FROM stock_place_moves WHERE account_id = ? AND ledger_id = ?').bind(ctx.accountId, row.id).all();
+  const placeIds = [...new Set((moved.results || []).flatMap((move: any) => [move.from_place_id, move.to_place_id]).filter(Boolean))] as string[];
+  if (placeIds.length > 1) return json({ error: UNDO_MESSAGES.not_undoable, code: 'not_undoable' }, 409);
+  const back = undoMovement(row);
+  let input: StockMovementInput;
+  try {
+    input = decodeStockMovement({
+      ...back, unit: row.movement_unit === 'unit' ? 'unit' : 'g', expected_balance: Number(row.balance_after),
+      idempotency_key: idempotencyKey, note: `Undo of ${String(row.reason).toLowerCase().replace('_', ' ')} ${Number(row.delta) > 0 ? '+' : ''}${Number(row.delta)}`,
+      ...(placeIds[0] ? { place_id: placeIds[0] } : {}),
+    });
+  } catch (error) { return json({ error: (error as Error).message }, 400); }
+  try {
+    const result = await applyStockMovement(env, ctx, row.product_id, input, { reason: UNDO_REASON });
+    return json(result.status < 300 ? { ...result.value, undone_id: row.id } : result.value, result.status);
+  } catch (error) { console.error('Stock undo failed', error); return json({ error: 'Stock undo failed' }, 500); }
 };
 
 const handleListInventoryReceipts: Handler = async (request, env) => {
@@ -34412,6 +34455,8 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/invoices', handleCreateInvoice],
   ['GET', '/api/invoices/create-requests/:key', handleFindCreatedInvoice],
   ['GET', '/api/invoices/:id/items', handleGetInvoiceItems],
+  ['GET', '/api/invoices/:id/stock-places', handleGetInvoiceStockPlaces],
+  ['PUT', '/api/invoices/:id/items/:lineId/stock-place', handleChooseInvoiceLinePlace],
   ['GET', '/api/invoices/:id/payments', handleGetInvoicePayments],
   ['GET', '/api/invoices/:id/shipping-notification', handleGetShippingNotification],
   ['GET', '/api/public/shipping-notifications', async (_request, env) => json(await shippingNotificationReadiness(env.DB, env))],
@@ -35001,6 +35046,7 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/inventory/receipt-lines/:id/receive', handleReceiveInventoryLine],
   ['POST', '/api/inventory/receipt-lines/:id/cancel-remaining', handleCancelInventoryLine],
   ['POST', '/api/products/:id/movements', handleCreateStockMovement],
+  ['POST', '/api/stock-movements/:id/undo', handleUndoStockMovement],
 
   // Notes — unified thread
   ['GET',  '/api/notes',              handleGetNotes],
