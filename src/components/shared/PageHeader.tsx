@@ -105,7 +105,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
        to be above. */
     <div
       ref={barRef}
-      className={`sticky top-[var(--safe-top,env(safe-area-inset-top))] z-sticky -mx-4 md:-mx-6 lg:-mx-10 transition-all duration-500 ease-out bg-tea-bg/90 backdrop-blur-md rounded-none ${className}`}
+      className={`sticky top-[env(safe-area-inset-top)] z-sticky -mx-4 md:-mx-6 lg:-mx-10 transition-all duration-500 ease-out bg-tea-bg/90 backdrop-blur-md rounded-none ${className}`}
     >
       <div className="w-full">
         {/* Back navigation, inside the glass */}

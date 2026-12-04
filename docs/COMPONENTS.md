@@ -104,7 +104,8 @@ there, so the shop page keeps being the one place the tea is drawn.
 | The cart panel (shop, owner order, buying basket, in process) | `CartPanel` with `mode` | `src/components/shared/CartPanel.tsx` (`PublicCart`, `AdminCart`, `BuyingBasket`, `InProcess` sit behind it) |
 | One cart line | `CartItemRow` | `src/components/shared/CartItem.tsx` |
 | The cart pill and the "added" moment | `CartIndicator`, `CartToast`, `CartFlyAnimation` | `src/components/shared/` |
-| Send saved teas as a collection | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
+| Send saved teas as a collection, or make one from the Saved shelf's "New" (`startOpen`, `onMade`, `onClose`) | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
+| The signed-in person's own collections, and the teas in one of them | `useMyCollections`, `useCollectionProductIds` | `src/hooks/useMyCollections.ts` |
 | Returning a voided invoice's stock to the shelf (grams for tea, pieces for teaware) | `voidStockReturnStatements` | `worker/src/voidStockReturn.ts`; both void doors use it |
 | Back and Forward return to the reader's place on a page (any route, keyed by the history entry; waits for late-loading words and photos) | `restoreWindowScroll`; `useRouteScroll` (every route, from `App.tsx`); `useScrollRestoration` for a page's own saved place | `src/lib/restoreWindowScroll.ts` |
 | Collection cart prices (server) | `collectionCart.ts` | `worker/src/collectionCart.ts` |
@@ -179,6 +180,7 @@ Never write `/signin?returnTo=...` by hand.
 | A typed search asked once the person pauses | `useSettled` | `src/hooks/useSettled.ts` |
 | Back in admin | `useAdminBack(fallback)`, `AdminHistoryBar` | `src/admin/hooks/useAdminBack.ts`, `src/admin/components/AdminHistoryBar.tsx` |
 | Page header | `PageHeader`, `PageHeaderActions`, `PageHeaderTabs` | `src/components/shared/` |
+| The shop's one top bar: shelves (Tea, Teaware, Saved), search, filters, currency and price weight, store, cart, each behind a mark that opens a drawer. Shop.tsx gives the `head` through `ShopBarHeadContext`; the shelf that is showing draws it with its own `filters` or `ware`. A storefront draws it with no head | `ShopBar`, `ShopBarHeadContext` | `src/components/shop/ShopBar.tsx` |
 | Tabs | `TabList`, `TabPanel` | `src/components/shared/Tabs.tsx` |
 | A row of choices in spaced capitals with a gold hairline under the chosen one (the shop's views, the kinds on Everything sent, the tabs of Sales); `count` sets a figure after a word | `CapsTabs` | `src/components/shared/CapsTabs.tsx` |
 
