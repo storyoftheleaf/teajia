@@ -30,8 +30,15 @@ test('maintained Tea Reference receiving suite exercises default and preview mod
 test('Playwright browser installation and CI execution are documented', () => {
   assert.match(read('README.md'), /npx playwright install chromium/);
   const workflow = read('.github/workflows/playwright.yml');
-  assert.match(workflow, /npx playwright install --with-deps chromium/);
   assert.match(workflow, /npm run test:mobile/);
+  // Every lane installs Chromium through the one cached step, never apt directly:
+  // a slow Ubuntu mirror cut mobile-1 off at its 15 minutes (2026-12-04).
+  assert.match(workflow, /uses: \.\/\.github\/actions\/install-chromium/);
+  assert.doesNotMatch(workflow, /playwright install/);
+  const install = read('.github/actions/install-chromium/action.yml');
+  assert.match(install, /npx playwright install --with-deps chromium/);
+  assert.match(install, /actions\/cache@[0-9a-f]{40}\s+#\s+v\d/);
+  assert.match(install, /~\/\.cache\/playwright-apt/);
 });
 
 test('action pills are removed and lint Rule 9 blocks regressions', () => {
@@ -69,6 +76,13 @@ test('external GitHub Actions are pinned to immutable commits with version comme
         /@[0-9a-f]{40}\s+#\s+v\d+(?:\.\d+(?:\.\d+)?)?\s*$/,
         `${filename}: external action must use a full commit SHA and version comment`,
       );
+    }
+  }
+  const actionsDir = new URL('../.github/actions/', import.meta.url);
+  for (const name of existsSync(actionsDir) ? readdirSync(actionsDir) : []) {
+    for (const line of read(`.github/actions/${name}/action.yml`).split('\n')) {
+      if (!/^\s*-?\s*uses:\s*[^.\/][^\s]*@/.test(line)) continue;
+      assert.match(line, /@[0-9a-f]{40}\s+#\s+v\d+(?:\.\d+(?:\.\d+)?)?\s*$/, `${name}: external action must be pinned`);
     }
   }
 });
