@@ -357,6 +357,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
                         mark={!item.year && vessel ? <TeawareGlyph vessel={vessel} className="h-[30px] w-[36px] text-tea-text-sec" /> : undefined}
                         saved={isFavorite}
                         onToggleSave={openPreview ? undefined : () => toggleFavoriteTea(item.id)}
+                        collectId={openPreview ? undefined : item.id}
                         onOpen={() => openItem(item)}
                         trailing={
                           <div className="flex items-center gap-2">

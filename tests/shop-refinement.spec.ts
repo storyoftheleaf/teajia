@@ -115,6 +115,77 @@ test('puts the signed-in owner’s name and Edit in the top bar and the tea acti
   await expect(page.getByRole('textbox', { name: 'Tea name', exact: true })).toHaveValue('Moonlight White');
 });
 
+test('a tap on Save saves at once; holding it offers the collections the person made', async ({ page }) => {
+  await mockPublicShop(page);
+  await injectAuth(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
+  let held = ['tea-2'];
+  const writes: string[] = [];
+  await page.route('**/api/me/collections**', route => {
+    const request = route.request();
+    const path = new URL(request.url()).pathname;
+    if (request.method() === 'GET') {
+      return route.fulfill({ json: { collections: [
+        { id: 'col-made', slug: 'evening', source: 'made', title: 'Evening teas', item_count: held.length, thumbnails: [], product_ids: held },
+        { id: 'col-got', slug: 'from-adrian', source: 'received', title: 'From Adrian', item_count: 1, thumbnails: [], product_ids: ['tea-1'] },
+      ] } });
+    }
+    writes.push(`${request.method()} ${path} ${request.postData() ?? ''}`);
+    if (path.endsWith('/items')) held = [...held, 'tea-1'];
+    return route.fulfill({ status: 201, json: { ok: true, added: true, item_count: held.length } });
+  });
+  await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+
+  // A tap is only a save.
+  const other = page.getByRole('button', { name: 'Save Grounded Shou', exact: true });
+  await other.click();
+  await expect(page.getByRole('button', { name: 'Unsave Grounded Shou', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('menu')).toHaveCount(0);
+
+  // Holding opens the picker and does not save by itself.
+  const tile = page.getByRole('button', { name: 'Save Moonlight White', exact: true });
+  const box = (await tile.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  const menu = page.getByRole('menu');
+  await expect(menu).toBeVisible();
+  await page.mouse.up();
+  await expect(tile).toHaveAttribute('aria-pressed', 'false');
+  // Only a collection the person made can be added to.
+  await expect(menu.getByRole('menuitemcheckbox')).toHaveText(['Evening teas']);
+  await expect(menu.getByRole('menuitem', { name: 'New collection' })).toBeVisible();
+  const evening = menu.getByRole('menuitemcheckbox', { name: 'Evening teas' });
+  await expect(evening).toHaveAttribute('aria-checked', 'false');
+
+  // Choosing a collection puts the tea in it and saves it too.
+  await evening.click();
+  await expect(evening).toHaveAttribute('aria-checked', 'true');
+  expect(writes).toEqual(['POST /api/me/collections/col-made/items {"product_id":"tea-1"}']);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Unsave Moonlight White', exact: true })).toHaveAttribute('aria-pressed', 'true');
+
+  // The same picker by right-click and by Shift+Enter.
+  await page.getByRole('button', { name: 'Unsave Moonlight White', exact: true }).click({ button: 'right' });
+  await expect(page.getByRole('menu')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Unsave Moonlight White', exact: true }).focus();
+  await page.keyboard.press('Shift+Enter');
+  await expect(page.getByRole('menu')).toBeVisible();
+});
+
+test('a guest who holds Save gets what a tap gives: the tea is saved and no picker opens', async ({ page }) => {
+  await mockPublicShop(page);
+  await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+  const tile = page.getByRole('button', { name: 'Save Moonlight White', exact: true });
+  const box = (await tile.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(700);
+  await page.mouse.up();
+  await expect(page.getByRole('button', { name: 'Unsave Moonlight White', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('menu')).toHaveCount(0);
+});
+
 test('loads stored product photos in the gallery and enlarged viewer', async ({ page }) => {
   const galleryImages: Record<string, { image_url: string; additional_images?: string[] }> = {
     'tea-1': {

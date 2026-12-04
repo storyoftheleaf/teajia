@@ -8,6 +8,7 @@ import { authPagePath } from '../../lib/authNavigation';
 import { useAppStore } from '../../lib/store';
 import { Icons } from '../Icons';
 import { Button } from '../shared/Button';
+import { SaveCollectionPicker } from './SaveCollectionPicker';
 import type { Fact } from '../wisdom/FactGrid';
 import { TeaFactsBox } from './TeaFactsBox';
 import { AlcoveGallery } from './alcove/AlcoveGallery';
@@ -236,12 +237,17 @@ function ProductDetailActions({
   return (
     <div className="tea-product-ribbon" role="group" aria-label={label}>
       {onTaste && <Button variant="quiet" onClick={onTaste}>Add your tasting</Button>}
-      <Button variant="quiet" aria-pressed={isAuthenticated ? collected : undefined} onClick={() => {
-        if (isAuthenticated) toggleFavorite(productId);
-        else navigate(authPagePath('signin', pathname + search));
-      }}>
-        {collected && isAuthenticated ? 'In your collection' : 'Add to collection'}
-      </Button>
+      <SaveCollectionPicker productId={productId}>
+        {hold => (
+          <Button {...hold.props} variant="quiet" aria-pressed={isAuthenticated ? collected : undefined} onClick={() => {
+            if (hold.swallowClick()) return;
+            if (isAuthenticated) toggleFavorite(productId);
+            else navigate(authPagePath('signin', pathname + search));
+          }}>
+            {collected && isAuthenticated ? 'In your collection' : 'Add to collection'}
+          </Button>
+        )}
+      </SaveCollectionPicker>
     </div>
   );
 }
