@@ -117,9 +117,9 @@ test('a curator who owns their own shop is a visitor here, not an owner', async 
   await expect(page.getByText('Chén Wǔ', { exact: false })).toHaveCount(0);
 });
 
-// The four pieces ARTICLE_LIVE marks live, plus the flagship that sits outside
+// The piece ARTICLE_LIVE marks live, plus the flagship that sits outside
 // the curated index. Every one of these is a page a stranger can open.
-const LIVE_PAGES = ['/read/ritual', '/read/atlas', '/read/tasting', '/read/porcelain-and-tea', '/read/leaf-to-liquor'];
+const LIVE_PAGES = ['/read/porcelain-and-tea', '/read/leaf-to-liquor'];
 
 for (const pagePath of LIVE_PAGES) {
   test(`every Read link on ${pagePath} goes somewhere a visitor can open`, async ({ page }) => {
@@ -151,11 +151,10 @@ test('the filter leaves a real rail standing, it does not empty every page', asy
   // The check above is satisfied by a page that offers nothing at all, which
   // would be a silent regression. These pages keep cards, so this pins that the
   // fix filtered rather than deleted. Porcelain and Tea is here since
-  // 2026-09-29: a conversation always ends on at least one live piece.
+  // 2026-09-29: a conversation always ends on at least one live piece, and
+  // since 2026-12-04, when it became the only live one, that is Lessons.
   for (const [pagePath, expected] of [
-    ['/read/atlas', ['/read/ritual', '/read/leaf-to-liquor']],
-    ['/read/tasting', ['/read/ritual', '/read/atlas']],
-    ['/read/porcelain-and-tea', ['/read/ritual', '/read/tasting']],
+    ['/read/porcelain-and-tea', ['/read/lessons']],
   ] as const) {
     await page.goto(pagePath, { waitUntil: 'domcontentloaded' });
     // Wait for the rail itself rather than a fixed pause: under load the cards
