@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useId, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Icons } from '../Icons';
 import { AnchoredMenu } from '../shared/AnchoredMenu';
@@ -8,6 +8,8 @@ import { addToMadeCollection, makeCollection, removeFromMadeCollection } from '.
 import { MY_COLLECTIONS_KEY, useCollectionOwner, useMyCollections } from '../../hooks/useMyCollections';
 import type { SavedCollectionRow } from '../../types';
 import { createHold } from './holdPress';
+import { afterSaveTap, clearSaveNote, useSaveNote } from './saveNote';
+import { ToastContainer } from '../shared/Toast';
 
 /**
  * Save and collections in one place (Adrian, 2026-12-04: "when you hit save,
@@ -15,17 +17,20 @@ import { createHold } from './holdPress';
  * A tap on the button still saves at once. Holding it (or a right-click, or
  * Shift+Enter) opens this picker: the collections the person made, ticked
  * where the tea is already in, and a way to start a new one with this tea.
- * Choosing a collection saves the tea too. A guest gets no picker: holding
- * does what a tap does.
+ * Choosing a collection saves the tea too. After a tap that saves, a short
+ * note says "Saved" and offers the same picker (saveNote.ts). A guest gets no
+ * picker and no note: holding does what a tap does.
  */
 export interface HoldTrigger {
   /** Spread onto the button. Empty when there is no picker (a guest, or nothing to collect). */
   props: React.ComponentPropsWithRef<'button'>;
   /** Call first in the button's onClick: true means this click ended a hold, so do nothing. */
   swallowClick: () => boolean;
+  /** Call after a tap on the button toggled Save, with whether the tea was saved before it. */
+  afterTap: (wasSaved: boolean) => void;
 }
 
-const NO_HOLD: HoldTrigger = { props: {}, swallowClick: () => false };
+const NO_HOLD: HoldTrigger = { props: {}, swallowClick: () => false, afterTap: () => {} };
 const ROW = 'flex min-h-tap w-full shrink-0 items-center justify-between gap-3 px-3 text-left text-ui-13 text-tea-text transition-colors hover:bg-tea-accent-sub disabled:opacity-60';
 
 export const SaveCollectionPicker: React.FC<{ productId?: string; children: (hold: HoldTrigger) => React.ReactNode }> = ({ productId, children }) => {
@@ -41,8 +46,19 @@ const Picker: React.FC<{ productId: string; children: (hold: HoldTrigger) => Rea
     setOpen(true);
   }), []);
   useEffect(() => hold.cancel, [hold]);
+  // The note after a tap on Save belongs to this button while its key is the one showing.
+  const noteKey = useId();
+  const noted = useSaveNote() === noteKey;
+  useEffect(() => { if (open) clearSaveNote(); }, [open]);
 
   return (
+    <>
+    {noted && !open && (
+      <ToastContainer
+        toasts={[{ id: noteKey, message: 'Saved', type: 'note', action: { label: 'Add to a collection', onClick: () => setOpen(true) } }]}
+        onDismiss={clearSaveNote}
+      />
+    )}
     <AnchoredMenu
       align="left"
       width={232}
@@ -51,6 +67,7 @@ const Picker: React.FC<{ productId: string; children: (hold: HoldTrigger) => Rea
       onOpenChange={setOpen}
       trigger={menu => children({
         swallowClick: hold.swallowClick,
+        afterTap: wasSaved => afterSaveTap(noteKey, wasSaved),
         props: {
           ref: menu.ref,
           'aria-haspopup': 'menu',
@@ -82,6 +99,7 @@ const Picker: React.FC<{ productId: string; children: (hold: HoldTrigger) => Rea
     >
       {close => <PickerRows productId={productId} close={close} />}
     </AnchoredMenu>
+    </>
   );
 };
 

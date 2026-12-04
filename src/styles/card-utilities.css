@@ -3944,6 +3944,10 @@ body:has(.commerce-dock) .cart-toast {
   }
 }
 
+/* A short message (ToastContainer) shares the cart confirmation's corner. While
+   both are up it stands one band higher, so neither covers the other. */
+body:has(.cart-toast) .toast-stack { transform: translateY(-76px); }
+
 /* The navigation squares its top only while something is docked to it.
    `:has()` keeps this in CSS rather than threading a flag through the app,
    and the bar and the nav stay components that know nothing of each other. */

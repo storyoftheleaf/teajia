@@ -241,7 +241,7 @@ function ProductDetailActions({
         {hold => (
           <Button {...hold.props} variant="quiet" aria-pressed={isAuthenticated ? collected : undefined} onClick={() => {
             if (hold.swallowClick()) return;
-            if (isAuthenticated) toggleFavorite(productId);
+            if (isAuthenticated) { toggleFavorite(productId); hold.afterTap(collected); }
             else navigate(authPagePath('signin', pathname + search));
           }}>
             {collected && isAuthenticated ? 'In your collection' : 'Add to collection'}

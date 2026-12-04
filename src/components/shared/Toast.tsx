@@ -10,13 +10,14 @@ interface ToastProps {
 }
 
 const ToastItem: React.FC<ToastProps> = ({ toast, onDismiss }) => {
-  const { id, message, type } = toast;
+  const { id, message, type, action } = toast;
 
   const bgColor = {
     success: 'bg-tea-leaf dark:bg-tea-leaf',
     error: 'bg-tea-error dark:bg-tea-error',
     warning: 'bg-tea-gold dark:bg-tea-gold',
     info: 'bg-tea-elevated dark:bg-tea-elevated',
+    note: 'border border-tea-border bg-tea-elevated !text-tea-text',
   }[type];
 
   const icon = {
@@ -24,6 +25,7 @@ const ToastItem: React.FC<ToastProps> = ({ toast, onDismiss }) => {
     error: <Icons.Close className="w-5 h-5" />,
     warning: <span className="text-lg">⚠️</span>,
     info: <span className="text-lg">ℹ️</span>,
+    note: <Icons.Check className="h-4 w-4 text-tea-gold" />,
   }[type];
 
   return (
@@ -38,6 +40,11 @@ const ToastItem: React.FC<ToastProps> = ({ toast, onDismiss }) => {
     >
       <div className="shrink-0">{icon}</div>
       <div className="flex-1 text-sm font-medium">{message}</div>
+      {action && (
+        <button type="button" onClick={action.onClick} className="tap-target shrink-0 text-ui-13 font-medium text-tea-gold underline-offset-4 hover:underline">
+          {action.label}
+        </button>
+      )}
       <button
         onClick={() => onDismiss(id)}
         className="shrink-0 hover:bg-tea-elevated/20 p-1 rounded-md transition-colors"
@@ -57,10 +64,13 @@ interface ToastContainerProps {
 export const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, onDismiss }) => {
   return createPortal(
     <div
-      className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-toast flex flex-col gap-2"
+      className="toast-stack fixed bottom-nav-gap right-4 z-toast flex flex-col gap-2 md:right-6"
       aria-live="polite"
       aria-atomic="true"
       role="status"
+      // A press here is for the message alone. Through the portal it would
+      // otherwise reach whatever drew it (a shop row, which opens its tea).
+      onClick={event => event.stopPropagation()}
     >
       <AnimatePresence mode="popLayout">
         {toasts.map(toast => (

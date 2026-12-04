@@ -204,13 +204,13 @@ Never write `/signin?returnTo=...` by hand.
 | A supplier's card (page, V code, face) found for a tea group by its link or, for shelf teas that carry only the name, by a name that belongs to one card | `useSupplierCards` | `src/admin/components/inventory/useSupplierCards.ts` |
 | Are you sure | `ConfirmDialog` | `src/components/shared/ConfirmDialog.tsx` |
 | A menu that opens from a button | `AnchoredMenu` | `src/components/shared/AnchoredMenu.tsx` |
-| Save and collections together: a tap on Save saves; holding it (450ms), a right-click or Shift+Enter opens the person's own collections, ticked where the tea is in, with "New collection". Wrap any Save button in it (`TeaSaveTile` does through `collectId`, the product page's ribbon does); a guest gets no picker | `SaveCollectionPicker`, `createHold` | `src/components/shop/SaveCollectionPicker.tsx`, `src/components/shop/holdPress.ts` |
+| Save and collections together: a tap on Save saves; holding it (450ms), a right-click or Shift+Enter opens the person's own collections, ticked where the tea is in, with "New collection". Wrap any Save button in it (`TeaSaveTile` does through `collectId`, the product page's ribbon does); a guest gets no picker. After a tap that saves, one note says "Saved" for four seconds and offers the same picker (`hold.afterTap`); unsaving and guests get none | `SaveCollectionPicker`, `createHold`, `afterSaveTap` | `src/components/shop/SaveCollectionPicker.tsx`, `src/components/shop/holdPress.ts`, `src/components/shop/saveNote.ts` |
 | Nothing here yet | `EmptyState` | `src/components/shared/EmptyState.tsx` |
 | Something didn't load | `LoadFailed` | `src/components/shared/LoadFailed.tsx` |
 | Loading | `EmblemLoader` (every page-level wait: one emblem at the centre of the screen on one breath, so waits in a row read as one), `LoadingSpinner`, `SkeletonLoader`, `SectionSkeleton` | `src/components/shared/` |
 | A page's code loaded on demand, fetched ahead of the tap | `lazyPreload` (a lazy page with `.preload()`), `preloadWhenIdle` (fetch only what is always in view, while idle) | `src/lib/lazyWithRetry.ts` |
 | A page's code loaded the moment someone reaches for its link (touch, press, focus, 65 ms hover) | `registerRoutePreloads`, `installIntentPreload`, `preloadRoute`; a button that navigates carries `data-preload="/path"` | `src/lib/routePreload.ts` |
-| A short message | `useToast`, `ToastContainer` | `src/hooks/useToast.ts`, `src/components/shared/Toast.tsx` |
+| A short message, with one `action` to press where it needs one; the `note` type is the quiet one. It stands above the cart's confirmation when both are up | `useToast`, `ToastContainer` | `src/hooks/useToast.ts`, `src/components/shared/Toast.tsx` |
 | A tooltip | `Tooltip` | `src/components/shared/Tooltip.tsx` |
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |
 | Every other icon | `Icons` or `lucide-react` | `src/components/Icons.tsx` |

@@ -59,6 +59,7 @@ export function TeaSaveTile({ year, name, saved, background, savedColor, onToggl
             if (hold.swallowClick()) return;
             if (!actionLabel) setAnimateSave(!saved);
             onToggle(event);
+            if (!actionLabel) hold.afterTap(saved);
           }}
           onAnimationEnd={event => {
             if (event.target === event.currentTarget) setAnimateSave(false);
