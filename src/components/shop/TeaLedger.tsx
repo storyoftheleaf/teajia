@@ -321,6 +321,8 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           {trailing}
         </div>
       </div>
+      {/* Design preview, option 1: the Saved line and the collections open here, inside the row. */}
+      {collectId && <div data-save-slot />}
     </div>
   );
 }
