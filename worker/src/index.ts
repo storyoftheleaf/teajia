@@ -18851,9 +18851,13 @@ const handleYourTeaSpacePage: Handler = async (request, env, params) => {
   if (!account) return restError(404, 'That is not one of your tea spaces.', 'tea_space_place');
   const current = await readSpacePage(env.DB, account.id, params.id);
   if ('refused' in current) return restError(current.refused.status, current.refused.error, current.refused.code);
+  // The space's own name and area ride along, so its page can be edited where it is read.
+  const place = await env.DB.prepare('SELECT name, area_hint, shown_on_spaces FROM saved_locations WHERE id = ? AND account_id = ?')
+    .bind(params.id, account.id).first<{ name: string | null; area_hint: string | null; shown_on_spaces: number | null }>();
+  const about = { name: place?.name ?? '', area: place?.area_hint || null };
   const isShown = async () => Number((await env.DB.prepare('SELECT shown_on_spaces FROM saved_locations WHERE id = ? AND account_id = ?')
     .bind(params.id, account.id).first<{ shown_on_spaces: number | null }>())?.shown_on_spaces) === 1;
-  if (request.method === 'GET') return hostTableJson({ page: current, shown: await isShown() });
+  if (request.method === 'GET') return hostTableJson({ page: current, shown: Number(place?.shown_on_spaces) === 1, ...about });
   if (request.method === 'POST') {
     if (current.photos.length >= SPACE_PHOTOS_MAX) return restError(400, `Up to ${SPACE_PHOTOS_MAX} photographs.`, 'tea_space_photos');
     const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${account.id}:${host.userId}:upload-flyer`);
@@ -18869,7 +18873,7 @@ const handleYourTeaSpacePage: Handler = async (request, env, params) => {
     const key = spacePhotoKey(account.id, safeUploadExtension(file.type));
     await env.MEDIA_BUCKET.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
     const page = await saveSpacePage(env.DB, account.id, params.id, { ...current, photos: [...current.photos, `https://media.teajia.co/${key}`] });
-    return hostTableJson({ page, shown: await isShown() }, 201);
+    return hostTableJson({ page, shown: await isShown(), ...about }, 201);
   }
   const body = await request.json().catch(() => null) as Record<string, unknown> | null;
   const next = readSpacePageInput(body, account.id, current);
@@ -18880,7 +18884,7 @@ const handleYourTeaSpacePage: Handler = async (request, env, params) => {
     const set = await setTeaSpaceShown(env.DB, account.id, params.id, body.shown);
     if ('refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
   }
-  return hostTableJson({ page, shown: await isShown() });
+  return hostTableJson({ page, shown: await isShown(), ...about });
 };
 
 // PUT /api/me/tables/:id/space {place_id | null}: which of the host's tea

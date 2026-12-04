@@ -376,6 +376,44 @@
   list-style: none;
 }
 .tsp-gallery li { aspect-ratio: 4 / 5; overflow: hidden; background: transparent; }
+
+/* The owner writes on the page itself (TeaSpacePage): the same type, a faint
+   hairline under each line so it reads as writable, nothing boxed. */
+.tsp-edit, .tsp-edit-lede {
+  display: block;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0 0 0.2em;
+  border: 0;
+  border-block-end: 1px dashed currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  overflow: hidden;
+}
+.tsp-edit:focus, .tsp-edit-lede:focus { outline: none; border-block-end-style: solid; border-block-end-color: var(--tea-gold); }
+.tsp-edit::placeholder, .tsp-edit-lede::placeholder { color: inherit; opacity: 0.55; }
+.tsp-owner-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--tea-border);
+}
+.tsp-edit-photo { position: relative; }
+.tsp-edit-photo-tools {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--tea-bg);
+}
 .tsp-gallery .tsb-img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 
 /* ── Desktop: each split band halves, sides swap band by band ─────────── */

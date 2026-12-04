@@ -1,6 +1,11 @@
+## 2026-12-04: A tea space is written on its own page
+
+Adrian: "It should look basically how it's gonna look for the public." A space's owner now edits it on its own page, `/tea-houses/space/:id`. The line and the three answers are written where they show and saved on leaving them. Photographs can be dropped onto the page or picked several at once, each opened in the one photo editor (crop, centre, zoom, straighten) and saved at 1600 pixels on the long edge. A bar over the page shows it on Tea spaces or takes it off, and "See it as a guest" shows the plain page. The hosting page shows each space as a small card that opens it. `WayStepPhoto` takes drops everywhere and several photographs with `many`. The owner's answer (`GET /api/me/your-table/:id/page`) now carries the space's name and area.
+
 ## 2026-12-04: Tea spaces are rooms with their own pages, never where they are
 
 Adrian: "This will never show the location, just how beautiful the place is. A little bit around the design aesthetic, the concept, and it can link to whose space it is." `/tea-houses` is now a walk through rooms: one band per shown space with its cover photograph, name, one line on its look and "A space of" its owner, each opening the space's own page at `/tea-houses/space/:id` (cover, the room, the table, how tea is poured here, more photographs, whose it is, "Ask for a seat"). The placeholder house is gone, and the page ends on "Make a space of your own" before the three rows of doors. An owner writes the page under Your tea space on `/account/host`: photographs through the one photo editor, the line and three answers, and "Show it on Tea spaces". The public answer (`GET /api/tea-spaces`, `GET /api/tea-spaces/:id`) carries its area (Adrian: "It's the area, not the point") and never an address or map link. The Tea Table has a cover, the spaces where tables are set, and closes on "Take a seat"; its show chips wait until there are twelve pieces. Migration `0173_tea_space_pages.sql` is schema only. Agent tool: `set_my_tea_space_page`. Guards: `worker/tests/tea-spaces-page.test.ts`, `tests/tea-house-portfolio.spec.ts`, `tests/your-table-place.spec.ts`.
+
 
 ## 2026-11-29: Sales is a book and a sheet, like Everything sent
 
