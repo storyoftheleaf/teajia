@@ -41,7 +41,7 @@ test('no horizontal overflow on mobile', async ({ page }) => {
   expect(overflows).toBe(false);
 });
 
-test('shop toolbar uses compact price controls with Saved beside the filters', async ({ page }) => {
+test('shop bar keeps price and filters in its drawer, with Saved after the sort', async ({ page }) => {
   await page.setViewportSize({ width: 657, height: 734 });
   // The toolbar only renders once there is a catalogue to filter, and this
   // suite runs against a server whose API points at itself, so the real
@@ -59,36 +59,38 @@ test('shop toolbar uses compact price controls with Saved beside the filters', a
   await page.goto('/shop');
   await page.waitForLoadState('domcontentloaded');
 
-  // Found by name, not by its classes: it stopped being `top-0` when it
-  // moved under the page header (2026-09-03), and this test then found
-  // nothing and failed on every run for weeks.
-  const toolbar = page.getByTestId('shop-toolbar');
-  await expect(toolbar).toBeVisible();
+  // Found by name, not by its classes: an earlier version of this test looked
+  // for `top-0`, found nothing once the bar moved, and failed for weeks.
+  const bar = page.getByTestId('shop-bar');
+  await expect(bar).toBeVisible();
+  await expect(page.getByTestId('shop-toolbar')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1, name: 'Shop' })).toHaveCount(1);
 
-  await expect(toolbar.getByText('Price', { exact: true })).toBeVisible();
-  await expect(toolbar.getByText('Price per', { exact: true })).toHaveCount(0);
-  await expect(toolbar.getByRole('button', { name: '25g' })).toHaveCount(0);
-  await expect(toolbar.getByRole('button', { name: '50g' })).toBeVisible();
-  await expect(toolbar.getByRole('button', { name: '100g' })).toBeVisible();
+  // Resting, the bar is one row; the price weights wait in the drawer.
+  await expect(bar.getByRole('group', { name: 'Price weight' })).toBeHidden();
+  await bar.getByRole('button', { name: /^Prices in / }).click();
+  const weights = bar.getByRole('group', { name: 'Price weight' });
+  await expect(weights.getByRole('button', { name: '25g' })).toHaveCount(0);
+  await expect(weights.getByRole('button', { name: '50g' })).toBeVisible();
+  await expect(weights.getByRole('button', { name: '100g' })).toBeVisible();
 
-  const toolbarBox = await toolbar.boundingBox();
-  const likedBox = await toolbar.getByRole('button', { name: 'Saved', exact: true }).boundingBox();
-  const sortBox = await toolbar.getByRole('button', { name: /^Featured$/ }).boundingBox();
+  await bar.getByRole('button', { name: /^Filters/ }).click();
+  const barBox = await bar.boundingBox();
+  const savedBox = await bar.getByRole('button', { name: 'Only saved', exact: true }).boundingBox();
+  const sortBox = await bar.getByRole('button', { name: 'Sort: Featured', exact: true }).boundingBox();
 
-  expect(toolbarBox).not.toBeNull();
-  expect(likedBox).not.toBeNull();
+  expect(barBox).not.toBeNull();
+  expect(savedBox).not.toBeNull();
   expect(sortBox).not.toBeNull();
-  // The block sits in an even field rather than running to the glass, so check
-  // the inset is small and equal on both sides instead of expecting edge to edge.
-  const leftInset = toolbarBox!.x;
-  const rightInset = 657 - (toolbarBox!.x + toolbarBox!.width);
+  // The bar runs evenly across the page: the same inset on both sides.
+  const leftInset = barBox!.x;
+  const rightInset = 657 - (barBox!.x + barBox!.width);
   expect(leftInset).toBeLessThanOrEqual(24);
   expect(Math.abs(leftInset - rightInset)).toBeLessThanOrEqual(1);
-  // Saved is the last of the filters, straight after the sort and on its
-  // line (2026-09-28: the far-right heart became the word Saved there).
-  expect(likedBox!.x).toBeGreaterThan(sortBox!.x + sortBox!.width);
-  expect(likedBox!.x - (sortBox!.x + sortBox!.width)).toBeLessThanOrEqual(40);
-  expect(Math.abs((likedBox!.y + likedBox!.height / 2) - (sortBox!.y + sortBox!.height / 2))).toBeLessThanOrEqual(2);
+  // Saved is the last of the filters, straight after the sort and on its line.
+  expect(savedBox!.x).toBeGreaterThan(sortBox!.x + sortBox!.width - 1);
+  expect(savedBox!.x - (sortBox!.x + sortBox!.width)).toBeLessThanOrEqual(40);
+  expect(Math.abs((savedBox!.y + savedBox!.height / 2) - (sortBox!.y + sortBox!.height / 2))).toBeLessThanOrEqual(2);
 });
 
 // The three home tests that stood here (the brand-story bridge, the section

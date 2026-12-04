@@ -177,11 +177,19 @@ test.describe('refined public shop', () => {
     await expect(page.getByRole('button', { name: 'Search teas' })).toBeVisible();
   });
 
-  test('keeps one tab row and a compact search trigger without horizontal overflow', async ({ page }) => {
+  test('keeps one bar row and a compact search trigger without horizontal overflow', async ({ page }) => {
     await expect(page.getByRole('group', { name: 'Tea shop views' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Find a tea', exact: true })).toHaveCount(0);
-    for (const name of ['Tea', 'Liked', 'Search teas']) {
-      const control = page.getByRole('button', { name, exact: true });
+    await expect(page.getByTestId('shop-bar')).toHaveCount(1);
+    const controls = [
+      page.getByRole('tab', { name: 'Tea', exact: true }),
+      page.getByRole('tab', { name: 'Teaware', exact: true }),
+      page.getByRole('tab', { name: 'Saved', exact: true }),
+      page.getByRole('button', { name: 'Search teas', exact: true }),
+      page.getByRole('button', { name: 'Filters', exact: true }),
+      page.getByRole('button', { name: /^Prices in / }),
+    ];
+    for (const control of controls) {
       await expect(control).toBeVisible();
       const box = await control.boundingBox();
       expect(box).not.toBeNull();
@@ -192,28 +200,32 @@ test.describe('refined public shop', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   });
 
-  test('expands the search prompt before focusing and filters the existing menu', async ({ page }) => {
+  test('opens the search drawer ready to type and filters the existing menu', async ({ page }) => {
     const status = page.locator('p[role="status"][aria-live="polite"]');
     await status.evaluate(element => element.setAttribute('data-regression-probe', 'same-node'));
     await page.getByRole('button', { name: 'Search teas', exact: true }).click();
-    const field = page.getByTestId('tea-shop-search');
-    const prompt = field.getByText('Search teas', { exact: true });
-    const input = field.getByRole('searchbox', { name: 'Search teas' });
-    await expect(prompt).toBeVisible();
-    await expect(input).not.toBeFocused();
-
-    await input.click();
+    const input = page.getByTestId('tea-shop-search').getByRole('searchbox', { name: 'Search teas' });
     await expect(input).toBeFocused();
-    await expect(prompt).toBeHidden();
     await input.fill('Moonlight');
     await expect(page.getByRole('button', { name: 'View Grounded Shou' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'View Moonlight White' })).toBeVisible();
     await expect(status).toHaveAttribute('data-regression-probe', 'same-node');
     await expect(status).toHaveText('1 tea shown');
 
-    await field.getByRole('button', { name: 'Close tea search' }).click();
-    await expect(page.getByRole('button', { name: 'Search teas', exact: true })).toBeFocused();
+    await page.getByRole('button', { name: 'Close tea search' }).click();
+    await expect(page.getByRole('searchbox', { name: 'Search teas' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Search teas', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'View Grounded Shou' })).toBeVisible();
+  });
+
+  test('the Saved shelf opens its drawer on All saved, and a guest is offered no collections', async ({ page }) => {
+    await page.getByRole('tab', { name: 'Saved', exact: true }).click();
+    const bar = page.getByTestId('shop-bar');
+    await expect(bar).toHaveCount(1);
+    const collections = bar.getByRole('group', { name: 'Collections' });
+    await expect(collections.getByRole('button')).toHaveCount(1);
+    await expect(collections.getByRole('button', { name: 'All saved', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(bar.getByRole('button', { name: 'New collection' })).toHaveCount(0);
   });
 
   test('opens a tea into the product page, with one rendering per address', async ({ page }) => {
@@ -278,7 +290,7 @@ test.describe('refined public shop', () => {
   });
 
   test('opens teaware into the product page and returns with browser Back', async ({ page }) => {
-    await page.getByRole('button', { name: 'Teaware', exact: true }).click();
+    await page.getByRole('tab', { name: 'Teaware', exact: true }).click();
     await page.getByRole('heading', { name: 'Field Gaiwan', exact: true }).click();
 
     await expect(page).toHaveURL(/\/shop\/product\/ware-1$/);

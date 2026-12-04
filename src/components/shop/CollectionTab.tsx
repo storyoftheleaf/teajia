@@ -10,11 +10,18 @@ import { useShopPrice } from './shopPrice';
 import { quoteForDisplay } from '../../lib/teaPricing';
 import { AddToSampleButton } from '../samples/AddToSampleButton';
 import { BODY, HEADING, LABEL, NUMERAL } from '../shared/typeRoles';
+import { SendAsCollection } from './SendAsCollection';
 
 interface CollectionTabProps {
   inventory: InventoryItem[];
   onAddToCart: (item: InventoryItem, qty: number, total: number) => void;
   modalLocation?: Location;
+  /** One of the person's collections, picked in the shop bar: Saved shows its teas. `productIds` is null while they load. */
+  collection?: { title: string; productIds: string[] | null };
+  /** The shop bar's "New" was pressed: the saved teas to make a collection from. */
+  newCollectionFrom?: string[];
+  onCollectionMade?: () => void;
+  onNewCollectionClosed?: () => void;
 }
 
 /**
@@ -195,7 +202,7 @@ const ItemCard: React.FC<{
   );
 };
 
-export const CollectionTab: React.FC<CollectionTabProps> = ({ inventory, onAddToCart, modalLocation }) => {
+export const CollectionTab: React.FC<CollectionTabProps> = ({ inventory, onAddToCart, modalLocation, collection, newCollectionFrom, onCollectionMade, onNewCollectionClosed }) => {
   const { openProduct } = useProductModalRoute(inventory, modalLocation);
 
   const favoriteTeas = useAppStore(state => state.favoriteTeas);
@@ -203,10 +210,10 @@ export const CollectionTab: React.FC<CollectionTabProps> = ({ inventory, onAddTo
 
   // Saved items, resolved from favorite IDs
   const savedItems = useMemo(
-    () => favoriteTeas
+    () => (collection ? collection.productIds ?? [] : favoriteTeas)
       .map(id => inventory.find(item => item.id === id))
       .filter((item): item is InventoryItem => item !== undefined),
-    [favoriteTeas, inventory]
+    [collection, favoriteTeas, inventory]
   );
 
   /**
@@ -223,8 +230,8 @@ export const CollectionTab: React.FC<CollectionTabProps> = ({ inventory, onAddTo
    * unchanged. The name and the copy now say what it is.
    */
   const shelfItems = useMemo(
-    () => inventory.filter(item => item.isFeatured && !favoriteTeas.includes(item.id)),
-    [inventory, favoriteTeas]
+    () => (collection ? [] : inventory.filter(item => item.isFeatured && !favoriteTeas.includes(item.id))),
+    [collection, inventory, favoriteTeas]
   );
 
   const hasSaved = savedItems.length > 0;
@@ -236,19 +243,15 @@ export const CollectionTab: React.FC<CollectionTabProps> = ({ inventory, onAddTo
       {/* The swipe-between-teas card used to open here. Tapping a tea is a real
           navigation to the product page now, one address with one rendering, so
           this never received an item again. Removed rather than left dark. */}
-      {/* Page intro */}
-      <div className="mb-8">
-        <div className="w-12 h-[1px] bg-tea-gold mb-4" />
-        <h2 className={`${HEADING} mb-2 text-tea-text`}>
-          Liked
-        </h2>
-        <p className={`${BODY} max-w-lg text-tea-text-sec`}>
-          Teas you've set aside, and the shelf we're pouring from this season. Tap the heart on any tea across the shop to add it here. Your own shortlist for when you're ready to order.
-        </p>
-      </div>
+      {newCollectionFrom && (
+        <SendAsCollection productIds={newCollectionFrom} startOpen onMade={onCollectionMade} onClose={onNewCollectionClosed} />
+      )}
 
       {/* Empty state */}
-      {isEmpty && (
+      {isEmpty && collection && collection.productIds !== null && (
+        <p className={`${BODY} py-24 text-center italic text-tea-text-sec`}>None of these teas are in the shop now.</p>
+      )}
+      {isEmpty && !collection && (
         <div className="flex flex-col items-center justify-center py-24">
           <div className="w-16 h-16 border border-tea-border rounded-full flex items-center justify-center mb-4">
             <Icons.Heart className="w-6 h-6 text-tea-text-dim" />
@@ -256,8 +259,8 @@ export const CollectionTab: React.FC<CollectionTabProps> = ({ inventory, onAddTo
           <p className={`${BODY} mb-1 text-center italic text-tea-text-sec`}>
             Nothing saved yet.
           </p>
-          <p className={`${BODY} max-w-xs text-center text-tea-text-dim`}>
-            Browse the Tea or Teaware tabs and tap the heart icon on anything that catches your eye.
+          <p className={`${BODY} max-w-xs text-center text-tea-text-sec`}>
+            Press Save on a tea and it is kept here.
           </p>
         </div>
       )}
@@ -265,7 +268,7 @@ export const CollectionTab: React.FC<CollectionTabProps> = ({ inventory, onAddTo
       {/* Saved items section */}
       {hasSaved && (
         <>
-          <SectionDivider label="Liked" subtitle={`${savedItems.length} ${savedItems.length === 1 ? 'item' : 'items'} you've set aside.`} />
+          <SectionDivider label={collection ? collection.title : 'Saved'} subtitle={`${savedItems.length} ${savedItems.length === 1 ? 'item' : 'items'}`} />
           <div className="flex flex-col gap-6 md:gap-8">
             {savedItems.map(item => (
               <ItemCard
@@ -273,7 +276,7 @@ export const CollectionTab: React.FC<CollectionTabProps> = ({ inventory, onAddTo
                 item={item}
                 onView={openProduct}
                 onAddToCart={onAddToCart}
-                isSaved={true}
+                isSaved={favoriteTeas.includes(item.id)}
                 onToggleSave={toggleFavoriteTea}
               />
             ))}

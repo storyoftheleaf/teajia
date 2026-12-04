@@ -10,10 +10,17 @@ import { useAppStore } from '../../lib/store';
  * what to buy (Adrian, 2026-11-27). The shop's own price applies on the link.
  * The words "Send as a collection" are a placeholder until Adrian names it.
  */
-export function SendAsCollection({ productIds }: { productIds: string[] }) {
+export function SendAsCollection({ productIds, startOpen = false, onMade, onClose }: {
+  productIds: string[];
+  /** Opens on the name and note, for a caller whose own button already asked for it. */
+  startOpen?: boolean;
+  onMade?: () => void;
+  /** Cancel was pressed. */
+  onClose?: () => void;
+}) {
   const authUser = useAppStore(s => s.authUser);
   const location = useLocation();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startOpen);
   const firstName = authUser?.name?.trim().split(/\s+/)[0] || '';
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
@@ -44,6 +51,7 @@ export function SendAsCollection({ productIds }: { productIds: string[] }) {
       const result = await makeCollection({ title: name, note: note.trim() || undefined, product_ids: productIds });
       setMade({ url: `${window.location.origin}/c/${result.slug}`, title: name, leftOut: result.left_out });
       setOpen(false);
+      onMade?.();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'That did not work. Try again.');
     } finally {
@@ -113,7 +121,7 @@ export function SendAsCollection({ productIds }: { productIds: string[] }) {
           </label>
           {error && <p className="font-body text-ui-12 text-tea-error" role="alert">{error}</p>}
           <div className="flex items-center justify-between gap-3">
-            <button type="button" onClick={() => setOpen(false)} className="btn-quiet tap-target">Cancel</button>
+            <button type="button" onClick={() => { setOpen(false); onClose?.(); }} className="btn-quiet tap-target">Cancel</button>
             <button type="button" onClick={make} disabled={busy} className="btn-primary tap-target">
               <Send size={13} /> {busy ? 'Making the link' : `Make the link for ${count}`}
             </button>

@@ -8,7 +8,7 @@ import { Icons } from '../Icons';
  * Currencies the shop can display a price in. Mirrors the cart/account
  * selector so every surface agrees on the codes and symbols.
  */
-const CURRENCY_OPTIONS: { code: Currency; label: string; symbol: string }[] = [
+export const CURRENCY_OPTIONS: { code: Currency; label: string; symbol: string }[] = [
   { code: 'USD', label: 'US Dollar', symbol: '$' },
   { code: 'Yuan', label: 'Chinese Yuan', symbol: 'CN¥' },
   { code: 'IDR', label: 'Indonesian Rupiah', symbol: 'Rp' },

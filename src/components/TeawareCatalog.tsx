@@ -1,5 +1,6 @@
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useContext } from 'react';
+import { ShopBar, ShopBarHeadContext, type ShopWareFilters } from './shop/ShopBar';
 import type { Location } from 'react-router-dom';
 import type { InventoryItem } from '../types';
 import { Icons } from './Icons';
@@ -138,6 +139,28 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
 
   const clearFilters = () => setActiveCategory('All');
 
+  /* Embedded as a shelf, this draws the shop's one top bar (shop/ShopBar.tsx)
+     with its own two controls, category and view. */
+  const barHead = useContext(ShopBarHeadContext);
+  const barWare: ShopWareFilters = {
+    category: {
+      name: 'Category',
+      current: activeCategory === 'All' ? '' : activeCategory,
+      currentLabel: CATEGORIES_META.find(c => c.id === activeCategory)?.label ?? 'All',
+      changed: activeCategory !== 'All',
+      options: [{ id: '', label: 'All' }, ...categories],
+      pick: id => setActiveCategory(id || 'All'),
+    },
+    view: {
+      name: 'View',
+      current: viewMode,
+      currentLabel: viewMode === 'GRID' ? 'Grid' : 'List',
+      changed: false,
+      options: [{ id: 'LIST', label: 'List' }, { id: 'GRID', label: 'Grid' }],
+      pick: id => setViewMode(id === 'GRID' ? 'GRID' : 'LIST'),
+    },
+  };
+
   return (
     <div className="w-full pb-32">
 
@@ -159,16 +182,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
           }
         />
       ) : (
-        /* Compact toolbar when embedded as a tab (hideHeader) */
-        <div className="flex items-center justify-between py-2 md:px-4">
-          <PageHeaderActions
-            viewMode={viewMode}
-            onViewModeChange={setViewMode}
-            onReset={clearFilters}
-            showReset={activeCategory !== 'All'}
-            activeType={activeCategory}
-          />
-        </div>
+        <ShopBar head={barHead} ware={barWare} />
       )}
 
       {/* --- Inline Filter Chips + Content --- */}
@@ -178,24 +192,26 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
 
         {/* Category filter chips, matching tea's type chips */}
         <div className="mb-4 space-y-3">
-          <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
-            <span className="text-ui-10 uppercase tracking-[0.15em] text-tea-text-dim shrink-0 mr-1">Category</span>
-            <button
-              onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveCategory('All'); }}
-              className={`shrink-0 pill ${activeCategory === 'All' ? 'pill-active' : ''}`}
-            >
-              All
-            </button>
-            {categories.map(c => (
+          {!hideHeader && (
+            <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
+              <span className="text-ui-10 uppercase tracking-[0.15em] text-tea-text-dim shrink-0 mr-1">Category</span>
               <button
-                key={c.id}
-                onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveCategory(prev => prev === c.id ? 'All' : c.id); }}
-                className={`shrink-0 pill ${activeCategory === c.id ? 'pill-active' : ''}`}
+                onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveCategory('All'); }}
+                className={`shrink-0 pill ${activeCategory === 'All' ? 'pill-active' : ''}`}
               >
-                {c.label}
+                All
               </button>
-            ))}
-          </div>
+              {categories.map(c => (
+                <button
+                  key={c.id}
+                  onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveCategory(prev => prev === c.id ? 'All' : c.id); }}
+                  className={`shrink-0 pill ${activeCategory === c.id ? 'pill-active' : ''}`}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Item count + clear */}
           <div className="flex items-center justify-between">
