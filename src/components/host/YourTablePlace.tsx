@@ -17,7 +17,7 @@ import { LoadFailed } from '../shared/LoadFailed';
 import type { YourTableAnswer, YourTablePlace } from '../../lib/hostingApi';
 import { hostSmallText, hostText } from './hostTableParts';
 import { SpacePourLink } from './PourLink';
-import { TeaSpacePageEditor } from './TeaSpacePageEditor';
+import { TeaSpaceCard } from './TeaSpacePageEditor';
 
 const AREA_MAX = 80;
 const fieldClass = 'btn-field block min-h-tap w-full min-w-0';
@@ -58,8 +58,8 @@ export function YourTablePlaceSection() {
                   <p className={hostSmallText}>
                     People looking at your sessions there see only “{space.area_hint ?? 'your tea space'}”. The address and the way in stay with guests you say yes to.
                   </p>
-                  {/* Its public page (2026-12-04): its look, what it is for, its area and whose it is; never the address. */}
-                  <TeaSpacePageEditor placeId={space.id} name={space.name} />
+                  {/* Its public page is written where it is read (2026-12-04): this opens it. */}
+                  <TeaSpaceCard placeId={space.id} name={space.name} />
                   <div className="flex flex-wrap items-center gap-2">
                     <SpacePourLink placeId={space.id} tables={tables.data?.tables} />
                     <Button type="button" variant="quiet" className="tap-target" disabled={undo.isPending} onClick={() => undo.mutate(space.id)}>

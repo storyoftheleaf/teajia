@@ -68,7 +68,9 @@ async function openHostPage(page: Page, places: Place[]) {
         current.page = { ...current.page, ...words } as typeof current.page;
       }
       state.pages[id] = current;
-      return route.fulfill({ status: method === 'POST' ? 201 : 200, json: current });
+      const place = state.places.find(one => one.id === id);
+      if (!place) return route.fulfill({ status: 404, json: { error: 'That is not one of your tea spaces.' } });
+      return route.fulfill({ status: method === 'POST' ? 201 : 200, json: { ...current, name: place.name, area: place.area_hint } });
     }
     if (pathname === '/api/me/tables' && method === 'POST') {
       state.made.push(request.postDataJSON() as Record<string, unknown>);
@@ -151,13 +153,10 @@ test('a host with no saved place adds a tea space by its name and area', async (
   await expect(section.getByTestId('your-table-chosen').getByText('The garden room is your tea space.')).toBeVisible();
   await expect(page).not.toHaveURL(/your-table=/);
 
-  // Off the tea spaces page until the host turns it on.
-  const shownBox = section.getByTestId('tea-space').getByTestId('tea-space-shown');
-  await expect(section.getByTestId('tea-space-page-editor').getByText('the address never does', { exact: false })).toBeVisible();
-  await expect(shownBox).not.toBeChecked();
-  await shownBox.click();
-  await expect(shownBox).toBeChecked();
-  expect(state.shows).toEqual([{ id: 'p-new-1', shown: true }]);
+  // Off the tea spaces page until the host turns it on, on its own page.
+  const card = section.getByTestId('tea-space').getByTestId('tea-space-card');
+  await expect(card).toContainText('Not shown yet');
+  await expect(card).toHaveAttribute('href', '/tea-houses/space/p-new-1');
 
   // A second space sits beside the first.
   await section.getByTestId('tea-space-add').click();
@@ -172,26 +171,11 @@ test('a host with no saved place adds a tea space by its name and area', async (
   await expect(section.getByText('The garden room is your tea space.')).toBeVisible();
 });
 
-test('each tea space takes photographs through the photo editor and its own words, and a new table is made in the space picked', async ({ page }) => {
+test('a new table is made in the tea space picked', async ({ page }) => {
   const state = await openHostPage(page, [
     { id: 'p-garden', name: 'The garden room', area_hint: 'Ubud, near the market', is_table: true },
     { id: 'p-studio', name: 'The studio', area_hint: 'Ubud, by the river', is_table: true },
   ]);
-  const garden = page.getByTestId('your-table').getByTestId('tea-space').filter({ hasText: 'The garden room' });
-  await garden.getByTestId('way-step-photo-picker-1').setInputFiles({ name: 'room.png', mimeType: 'image/png', buffer: picture });
-  const editor = page.getByRole('dialog', { name: 'Photograph for The garden room' });
-  await expect(editor).toBeVisible();
-  await editor.getByRole('button', { name: 'Use photograph' }).click();
-  await expect(editor).toHaveCount(0);
-  await expect(garden.getByRole('img', { name: 'The cover of The garden room' })).toHaveAttribute('src', /tea-space-pages\/p-garden-1\.jpg/);
-  expect(state.photos).toEqual(['POST p-garden']);
-  await garden.getByLabel('One line on its look').fill('A low table by a window onto the garden.');
-  await garden.getByRole('button', { name: 'Save its page' }).click();
-  await expect.poll(() => state.pages['p-garden']?.page.line).toBe('A low table by a window onto the garden.');
-  await garden.getByRole('button', { name: 'Take out photograph 1' }).click();
-  await expect(garden.getByRole('img', { name: 'The cover of The garden room' })).toHaveCount(0);
-  await noSideScroll(page);
-
   // Two spaces: the host picks one, and the area follows the space.
   const pick = page.getByTestId('table-tea-space');
   await expect(pick).toHaveValue('p-garden');
@@ -214,4 +198,38 @@ test('with one tea space, the table is made there without asking', async ({ page
   await page.getByRole('button', { name: 'Make the table' }).click();
   await expect.poll(() => state.made.length).toBe(1);
   expect(state.made[0]).toMatchObject({ place_id: 'p-garden' });
+});
+
+test('a tea space is written on its own page, as people will see it: words in place, photographs through the photo editor, shown from there', async ({ page }) => {
+  const state = await openHostPage(page, [{ id: 'p-garden', name: 'The garden room', area_hint: 'Ubud, near the market', is_table: true }]);
+  await page.getByTestId('tea-space-card').click();
+  await expect(page).toHaveURL(/\/tea-houses\/space\/p-garden$/);
+  const bar = page.getByTestId('tea-space-owner-bar');
+  await expect(bar).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The garden room', level: 1 })).toBeVisible();
+  await expect(page.getByText('A tea space · Ubud, near the market')).toBeVisible();
+
+  // Words where they show, saved on leaving them.
+  await page.getByTestId('tea-space-edit-line').fill('A low table by a window onto the garden.');
+  await page.getByTestId('tea-space-edit-room').click();
+  await expect.poll(() => state.pages['p-garden']?.page.line).toBe('A low table by a window onto the garden.');
+
+  // Two photographs at once, each framed in the editor, then uploaded.
+  await page.getByTestId('tea-space-edit-photos').getByTestId('way-step-photo-picker-1').setInputFiles([
+    { name: 'room.png', mimeType: 'image/png', buffer: picture },
+    { name: 'table.png', mimeType: 'image/png', buffer: picture },
+  ]);
+  for (const n of [1, 2]) {
+    const editor = page.getByRole('dialog', { name: `Photograph for The garden room (${n} of 2)` });
+    await expect(editor).toBeVisible();
+    await editor.getByRole('button', { name: 'Use photograph' }).click();
+  }
+  await expect.poll(() => state.photos).toEqual(['POST p-garden', 'POST p-garden']);
+  await expect(page.getByRole('img', { name: 'The cover of The garden room' })).toHaveAttribute('src', /p-garden-1\.jpg/);
+
+  await bar.getByTestId('tea-space-shown').click();
+  await expect.poll(() => state.shows).toEqual([{ id: 'p-garden', shown: true }]);
+  await page.getByRole('button', { name: 'Take out photograph 1' }).click();
+  await expect.poll(() => state.pages['p-garden']?.page.photos.length).toBe(1);
+  await noSideScroll(page);
 });

@@ -18,6 +18,8 @@ Adrian, 2026-12-04: "Tea spaces are places inside of people's houses or places i
 
 His three spaces (named 2026-12-04): Hidden Treasure (southern Ubud, up to 10), Heart of the Bonsai (Penestanan, 2 to 12) and Tatami Circle (Penestanan, beside Heart of the Bonsai, about 12). He chose way 2 for their words: his own words placed into the line and the three answers. Still open: two unclear phrases in his Heart of the Bonsai words, and which photographs show which room; then they are filled through the connector.
 
+Adrian, 2026-12-04 16:51: "It should look basically how it's gonna look for the public... these spaces to be displayed instead of tucked away." So a space is edited on its own page (in place: words, photographs dropped in, shown from a bar over it), and the hosting page shows a card that opens it. His three spaces are shown.
+
 ## The model
 
 - A **tea space** is the unit: one room or one table where tea is served, with its own name, look and photographs.

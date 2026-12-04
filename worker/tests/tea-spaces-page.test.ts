@@ -87,13 +87,13 @@ describe('the tea spaces page', () => {
     expect(closed.status).toBe(404);
   });
 
-  it('a space’s own page: words and photographs by its owner, shown only once turned on, never its area', async () => {
+  it('a space’s own page: words and photographs by its owner, shown only once turned on, its area but never the point', async () => {
     const write = await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: {
       line: 'A low table by a window onto the garden.', room: 'Plaster walls, one scroll.', table: 'Old elm.', pour: 'Gongfu, slowly.',
       photos: ['/photos/tea-spaces/hall-arch.webp'], shown: true,
     } });
     expect(write.status, await write.clone().text()).toBe(200);
-    expect(await write.json()).toMatchObject({ shown: true, page: { line: 'A low table by a window onto the garden.', photos: ['/photos/tea-spaces/hall-arch.webp'] } });
+    expect(await write.json()).toMatchObject({ shown: true, name: 'The garden room', area: 'Ubud, near the market', page: { line: 'A low table by a window onto the garden.', photos: ['/photos/tea-spaces/hall-arch.webp'] } });
 
     const one = await send('/api/tea-spaces/garden');
     const text = await one.clone().text();

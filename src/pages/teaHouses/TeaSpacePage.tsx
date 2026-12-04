@@ -1,15 +1,17 @@
 import { Helmet } from 'react-helmet-async';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BAR_WORDS } from '../../components/navSections';
 import { Icons } from '../../components/Icons';
 import {
   ActionBand, Band, BandDrawing, BandLine, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../../components/teaSpace/TeaSpaceBands';
 import { KettleDrawing, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
+import { SpaceOwnerBar, SpacePhotos, SpaceWords, useTeaSpaceOwner } from '../../components/host/TeaSpacePageEditor';
 import { LoadFailed } from '../../components/shared/LoadFailed';
 import { EmblemLoader } from '../../components/shared/EmblemLoader';
+import { useSignedIn } from '../../hooks/useMayHost';
 import { mediaUrl } from '../../lib/mediaUrl';
-import { useTeaSpace } from '../../lib/teaHousesApi';
+import { useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
 
 /**
  * One tea space's own page, /tea-houses/space/:id (Adrian, 2026-12-04): "This
@@ -17,23 +19,37 @@ import { useTeaSpace } from '../../lib/teaHousesApi';
  * around the design aesthetic, the concept, and it can link to whose space it
  * is." The cover photograph with its name and one line on its look; then the
  * owner's three answers, each beside one of their photographs (the room, the
- * table, how tea is poured there); the rest of the photographs; whose space it
+ * table, how tea is poured here); the rest of the photographs; whose space it
  * is; and a seat. Its area shows ("It's the area, not the point"); never an
  * address or a map, which stay with guests the host says yes to.
  *
- * The worker answers only a space its owner has shown (worker/src/teaSpacePages.ts).
+ * Its owner edits it here, on the page as people will see it (Adrian,
+ * 2026-12-04: "It should look basically how it's gonna look for the public"):
+ * the line and the answers are written in place, photographs dropped in, and
+ * shown or not from the bar over it. `?as=guest` shows the owner the plain page.
+ *
+ * The worker answers the public only for a space its owner has shown
+ * (worker/src/teaSpacePages.ts); the owner's own answer comes from /api/me.
  */
 
 const ANSWERS = [
-  { key: 'room', kicker: 'The room', drawing: <TeaTableDrawing /> },
-  { key: 'table', kicker: 'The table', drawing: <TwoCupsDrawing /> },
-  { key: 'pour', kicker: 'How tea is poured here', drawing: <KettleDrawing /> },
+  { key: 'room', kicker: 'The room', drawing: <TeaTableDrawing />, hint: 'What it is made of, the light, what you see from where you sit.' },
+  { key: 'table', kicker: 'The table', drawing: <TwoCupsDrawing />, hint: 'The table itself, and what is always on it.' },
+  { key: 'pour', kicker: 'How tea is poured here', drawing: <KettleDrawing />, hint: 'The way a sit goes in this room.' },
 ] as const;
 
 export default function TeaSpacePage() {
   const { id = '' } = useParams();
+  const [params] = useSearchParams();
   const query = useTeaSpace(id);
-  const space = query.data?.space;
+  const signedIn = useSignedIn();
+  const owner = useTeaSpaceOwner(id, signedIn);
+  const editing = owner.owned && params.get('as') !== 'guest';
+  const own = editing ? owner.answer.data : undefined;
+  // The owner sees their own words as they stand, shown or not; as a guest, only what the public sees.
+  const space: PublicTeaSpace | undefined = own
+    ? { ...(query.data?.space ?? { id, served_by: null }), id, name: own.name, area: own.area, ...own.page }
+    : query.data?.space;
   const back = (
     <Link to="/tea-houses" className="tap-target flex items-center gap-2 px-3 font-sans text-ui-13 text-tea-text-sec transition-colors duration-200 hover:text-tea-text">
       <Icons.ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -41,7 +57,7 @@ export default function TeaSpacePage() {
     </Link>
   );
 
-  if (query.isPending) return <EmblemLoader />;
+  if (query.isPending || (signedIn && owner.answer.isPending)) return <EmblemLoader />;
   if (!space) {
     return (
       <TeaSpaceRoot testId="tea-space-page" padNav>
@@ -55,26 +71,37 @@ export default function TeaSpacePage() {
   }
 
   const [cover, ...rest] = space.photos;
-  const answered = ANSWERS.filter(answer => space[answer.key]);
+  const answered = editing ? ANSWERS : ANSWERS.filter(answer => space[answer.key]);
   // Each answer takes the next photograph; what is left shows after them.
   const beside = rest.slice(0, answered.length);
   const more = rest.slice(answered.length);
-  const owner = space.served_by;
+  const served = space.served_by;
 
   return (
-    <TeaSpaceRoot testId="tea-space-page" revealDeps={[space.id]} padNav>
+    <TeaSpaceRoot testId="tea-space-page" revealDeps={[space.id, editing]} padNav>
       <Helmet>
         <title>{`${space.name} · ${BAR_WORDS.houses} · Teajia`}</title>
         {space.line && <meta name="description" content={space.line} />}
       </Helmet>
 
+      {editing && <SpaceOwnerBar owner={owner} placeId={id} />}
+
       <CoverBand
         src={cover ? mediaUrl(cover) : '/photos/tea-houses/cover.webp'}
         kicker={space.area ? `A tea space · ${space.area}` : 'A tea space'}
         title={space.name}
-        lede={space.line ?? undefined}
+        lede={editing
+          ? <SpaceWords owner={owner} field="line" value={space.line} label="One line on its look" max={160}
+              placeholder="One line on its look." className="tsp-edit-lede" testId="tea-space-edit-line" />
+          : space.line ?? undefined}
         back={back}
       />
+
+      {editing && (
+        <Band kicker="Photographs" heading="The first is the cover" testId="tea-space-edit-photos">
+          <SpacePhotos owner={owner} name={space.name} />
+        </Band>
+      )}
 
       {answered.length > 0 && (
         <BandRun>
@@ -84,7 +111,10 @@ export default function TeaSpacePage() {
               title={answer.kicker}
               media={beside[i] ? <BandPhoto src={mediaUrl(beside[i])} /> : <BandDrawing>{answer.drawing}</BandDrawing>}
             >
-              <BandLine>{space[answer.key]}</BandLine>
+              {editing
+                ? <SpaceWords owner={owner} field={answer.key} value={space[answer.key]} label={answer.kicker} max={600}
+                    placeholder={answer.hint} className="tsb-line" testId={`tea-space-edit-${answer.key}`} />
+                : <BandLine>{space[answer.key]}</BandLine>}
             </SplitBand>
           ))}
         </BandRun>
@@ -100,10 +130,10 @@ export default function TeaSpacePage() {
         </Band>
       )}
 
-      {owner && (
-        <Band kicker="Whose space it is" heading={owner.name} testId="tea-space-owner">
+      {served && (
+        <Band kicker="Whose space it is" heading={served.name} testId="tea-space-owner">
           <p className="tsb-meta">
-            <Link to={`/people/${encodeURIComponent(owner.slug)}`} className="tap-target inline-flex items-center underline underline-offset-4">
+            <Link to={`/people/${encodeURIComponent(served.slug)}`} className="tap-target inline-flex items-center underline underline-offset-4">
               Their page, and the tables they pour
             </Link>
           </p>
