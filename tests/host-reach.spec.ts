@@ -14,6 +14,7 @@
  */
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
+import { openDoors } from './helpers/tableCard';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
@@ -141,17 +142,17 @@ test('a host offered the open door sees it as a third way, still saying yes to e
     return route.fulfill({ json: [], headers: cors });
   });
   await page.goto('/account/host', { waitUntil: 'domcontentloaded' });
-  const ways = page.getByRole('group', { name: 'How guests get a seat' });
+  await page.locator('input[name="date"]').fill(new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10));
+  await page.locator('input[name="time"]').fill('16:00');
+  const ways = await openDoors(page);
   await expect(ways.getByRole('radio', { name: 'I say yes to each guest', exact: true })).toBeChecked();
   await expect(ways.getByRole('radio', { name: 'Anyone with the link has a seat' })).toHaveCount(0);
   const open = ways.getByRole('radio', { name: 'People on Teajia can find it, and I say yes to each guest' });
   await expect(open).toBeVisible();
   // The table form never names the host's reach; the assistant section below it uses "reach" in its own sense.
-  await expect(page.locator('form').filter({ has: ways }).getByText(/listed|reach|invitation/i)).toHaveCount(0);
+  await expect(page.getByTestId('table-card').getByText(/listed|reach|invitation/i)).toHaveCount(0);
 
-  await page.locator('input[name="date"]').fill(new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10));
-  await page.locator('input[name="time"]').fill('16:00');
-  await open.check();
+  await open.click();
   await page.getByRole('button', { name: 'Make the table' }).click();
   await expect.poll(() => made.length).toBe(1);
   expect(made[0]).toMatchObject({ door: 'open', seats: 6, time: '16:00' });

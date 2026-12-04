@@ -7,7 +7,8 @@
  */
 import React from 'react';
 
-const CUP = 'M0 0 H20 M1 0 Q2 9 7 11 H13 Q18 9 19 0 M7.5 11 V13 H12.5 V11';
+/** The small handleless cup, in line. Shared with the table card's seats. */
+export const CUP = 'M0 0 H20 M1 0 Q2 9 7 11 H13 Q18 9 19 0 M7.5 11 V13 H12.5 V11';
 
 const Svg: React.FC<{ viewBox: string; className?: string; children: React.ReactNode }> = ({ viewBox, className, children }) => (
   <svg className={`tsb-dr${className ? ` ${className}` : ''}`} viewBox={viewBox} aria-hidden="true" focusable="false">
@@ -76,6 +77,32 @@ export const TeaTableDrawing: React.FC = () => (
     <Cup x={206} y={51} /><Cup x={232} y={51} /><Cup x={258} y={51} />
     <path d="M84 64 V52 q0 -4 4 -4 h3 q4 0 4 4 V64 M89.5 48 C88 34 96 28 103 20 M91 38 C86 34 84 30 81 27 M95 30 C99 30 102 28 105 27" />
     <path d="M142 38 q-3 -4 0 -8 q3 -4 0 -8" />
+  </Svg>
+);
+
+/** One seat: the cup on its line, with steam that rises only inside a `.steaming` row. */
+export const SeatCup: React.FC<{ className?: string; delay?: number }> = ({ className, delay = 0 }) => (
+  <Svg viewBox="-5 -16 30 30" className={className}>
+    <path d={CUP} /><path d="M-5 13.5 H25" />
+    <path className="tsb-steam" style={{ animationDelay: `${delay}ms` }} d="M10 -3 q-2.5 -3 0 -6 q2.5 -3 0 -6" />
+  </Svg>
+);
+
+export type DoorDrawingKind = 'request' | 'link' | 'open';
+
+/** How a guest gets a seat, drawn: a closed door, an open door with a cup inside, a door with a lantern outside. */
+export const DoorDrawing: React.FC<{ kind: DoorDrawingKind; className?: string }> = ({ kind, className }) => (
+  <Svg viewBox="0 0 64 60" className={className}>
+    {kind === 'request' && <><path d="M8 54 H56 M18 54 V8 H46 V54 M23 54 V13 H41 V54" /><circle cx="37" cy="34" r="1.6" /></>}
+    {kind === 'link' && <>
+      <path d="M6 54 H58 M16 54 V8 H44 V54 M44 8 L55 14 V58 L44 54" />
+      <path transform="translate(22.5 40) scale(0.75)" d={CUP} /><path d="M30 35 q-2 -2.5 0 -5 q2 -2.5 0 -5" />
+    </>}
+    {kind === 'open' && <>
+      <path d="M6 54 H58 M11 54 V8 H39 V54 M16 54 V13 H34 V54" /><circle cx="30" cy="34" r="1.6" />
+      <path d="M39 12 H50 V17" /><rect x="45" y="17" width="10" height="13" rx="4" />
+      <path d="M50 33 V36 M58 23.5 H61 M56.5 30.5 L58.5 32.5 M43.5 30.5 L41.5 32.5" />
+    </>}
   </Svg>
 );
 

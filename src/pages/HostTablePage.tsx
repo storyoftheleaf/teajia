@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../components/shared/Button';
@@ -15,15 +15,19 @@ import { circlesOpen } from '../lib/circles';
 import { HostAssistantSection } from '../components/host/HostAssistant';
 import { HostRecordDownload } from '../components/host/HostRecordDownload';
 import { hostTokensOpen } from '../lib/hostTokens';
-import { TABLE_AREA_HINT } from '../components/host/hostTableParts';
+import { doorOf } from '../components/host/hostTableParts';
+import { ShareLinkRow } from '../components/shared/ShareLinkRow';
+import { TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
+import {
+  TableCardEditor, TableCardSealed, type TableCardSpace, type TableCardTray, type TableCardValue,
+} from '../components/host/tableCard/TableCard';
+import { dayWords } from '../lib/tableWords';
 import { tableFormDefaults } from '../lib/tableDefaults';
 import { SiteNotFound } from '../components/SiteNotFound';
 import { LoadFailed } from '../components/shared/LoadFailed';
 import { PART_QUERY, partView } from '../lib/closedPart';
 
 const textClass = `${TYPOGRAPHY_CLASSES.body} text-tea-text-sec`;
-const fieldClass = 'btn-field block min-h-tap w-full min-w-0';
-const labelClass = `${TYPOGRAPHY_CLASSES.label} grid min-w-0 gap-1 text-tea-text-sec`;
 /** The one action under the signed-out welcome. Placeholder, Adrian to name. */
 const HOST_WELCOME_ACTION = 'Sign in or create an account';
 
@@ -82,16 +86,19 @@ function HostingAccess() {
     );
   }
 
+  // The tea space look: the same ground and type as a space's own page.
   return (
-    <main className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav">
-      {content}
-      {view.state === 'ready' && isSessionReady && (Boolean(view.data.doors?.length) || view.data.record_only) && (
-        <section className="mt-8 space-y-2 border-t border-tea-border pt-4" data-testid="host-record">
-          <p className={textClass}>Free to host, and your record is yours.</p>
-          <HostRecordDownload key={user?.email} />
-        </section>
-      )}
-    </main>
+    <TeaSpaceRoot padNav>
+      <main className="htc-page">
+        {content}
+        {view.state === 'ready' && isSessionReady && (Boolean(view.data.doors?.length) || view.data.record_only) && (
+          <section className="mt-8 space-y-2 border-t border-tea-border pt-4" data-testid="host-record">
+            <p className={textClass}>Free to host, and your record is yours.</p>
+            <HostRecordDownload key={user?.email} />
+          </section>
+        )}
+      </main>
+    </TeaSpaceRoot>
   );
 }
 
@@ -120,22 +127,23 @@ function HostingWelcome({ returnTo }: { returnTo: string }) {
   );
 }
 
+/**
+ * Make a table by writing its card (Adrian, 2026-12-04: "I don't want it to
+ * look like a form"). What the site already knows is written in already: the
+ * last table's seats and door, the tea space and its area. Usually only the
+ * day and the hour are left to choose.
+ */
 function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
   const [tableId, setTableId] = useStepParam('made');
   const queryClient = useQueryClient();
   const saving = useRef(false);
   const { user } = useAuth();
-  // What the site already knows: the last table's seats and door, and the area of "your table".
   const tables = useQuery({ queryKey: ['host-tables-last', user?.email], queryFn: () => api.tables.list(), retry: false, staleTime: 0 });
   const places = useQuery({
     queryKey: ['your-table', user?.email], queryFn: () => api.hosting.yourTable(), retry: false,
     enabled: yourTablePlaceOpen(),
   });
-  // "Make another" starts a fresh form: the day and the time empty, the rest as the last table had it.
-  const [round, setRound] = useState(0);
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const timezoneLabel = new Intl.DateTimeFormat(undefined, { timeZone: timezone, timeZoneName: 'longGeneric' })
-    .formatToParts().find(part => part.type === 'timeZoneName')?.value ?? timezone.replace(/_/g, ' ');
   const create = useMutation({
     mutationFn: api.tables.create,
     retry: false,
@@ -146,122 +154,83 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
       void queryClient.invalidateQueries({ queryKey: ['host-circles'] });
     },
   });
-  // The table just made is the last table; before any this visit, the newest on the host's list.
   const lastSent = create.variables;
   const known = tableFormDefaults(doors,
     lastSent ? { seats: lastSent.seats ?? 6, door: lastSent.door ?? 'request', area_hint: lastSent.area ?? null } : tables.data?.tables?.[0],
     places.data?.places);
-  // Which tea space the table is in (tea spaces, step 2): the last table's, else the first; with one, that one.
-  const spaces = (places.data?.places ?? []).filter(place => place.is_table);
+  // The host's tea spaces; the table starts in the last table's, else the first.
+  const spaces: TableCardSpace[] = (places.data?.places ?? []).filter(place => place.is_table);
   const lastSpaceId = lastSent ? lastSent.place_id ?? null : tables.data?.tables?.[0]?.space_id ?? null;
-  const defaultSpaceId = spaces.find(space => space.id === lastSpaceId)?.id ?? spaces[0]?.id ?? '';
-  const [pickedSpace, setPickedSpace] = useState<string | undefined>(undefined);
-  const spaceId = pickedSpace !== undefined && (pickedSpace === '' || spaces.some(space => space.id === pickedSpace)) ? pickedSpace : defaultSpaceId;
-  const spaceArea = spaces.find(space => space.id === spaceId)?.area_hint?.trim();
-  const area = spaceArea || known.area;
-  const justMade = create.data?.id === tableId && create.variables
-    ? { link: create.data.link, day: formatDay(create.variables.date, 'UTC') }
-    : undefined;
+  const defaultSpace = spaces.find(space => space.id === lastSpaceId) ?? spaces[0];
+  // What the host has changed on the card; the rest is what the site knows.
+  const [edits, setEdits] = useState<Partial<TableCardValue>>({});
+  const [open, setOpen] = useState<TableCardTray | null>('day');
+  const value: TableCardValue = {
+    spaceId: defaultSpace?.id ?? '',
+    area: defaultSpace?.area_hint?.trim() || known.area,
+    name: '', date: '', time: '',
+    seats: known.seats,
+    door: known.door,
+    ...edits,
+  };
+  const space = spaces.find(s => s.id === value.spaceId);
+  const justMade = create.data?.id === tableId && lastSent ? { link: create.data.link, value, space } : undefined;
 
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function make() {
+    if (!value.date) { setOpen('day'); return; }
+    if (!value.time) { setOpen('time'); return; }
     if (saving.current) return;
-    const fields = new FormData(event.currentTarget);
     saving.current = true;
     create.mutate({
-      date: String(fields.get('date')),
-      time: String(fields.get('time')),
+      date: value.date,
+      time: value.time,
       timezone,
-      seats: Number(fields.get('seats')),
-      door: fields.get('door') === 'link' || fields.get('door') === 'open' ? fields.get('door') as 'link' | 'open' : 'request',
-      name: String(fields.get('name')).trim() || null,
-      area: String(fields.get('area') ?? '').trim() || null,
-      place_id: spaceId || null,
+      seats: value.seats,
+      door: value.door,
+      name: value.name.trim() || null,
+      area: value.area.trim() || null,
+      place_id: value.spaceId || null,
     }, { onSettled: () => { saving.current = false; } });
   }
 
+  if (tableId) {
+    return (
+      <TableMade key={tableId} id={tableId} justMade={justMade} spaces={spaces}
+        onAnother={() => { setEdits({}); setOpen('day'); create.reset(); setTableId(null); }} />
+    );
+  }
+  const ready = Boolean(value.date && value.time);
   return (
-    <div className="space-y-4">
-      <h1 className={TYPOGRAPHY_CLASSES.h1}>{tableId ? 'Your table is ready' : 'Host a table'}</h1>
-      {tableId && <TableLink key={tableId} id={tableId} justMade={justMade} onAnother={() => { setRound(n => n + 1); setPickedSpace(undefined); setTableId(null); }} />}
-      <form key={round} hidden={Boolean(tableId)} className="space-y-3" onSubmit={submit}>
-        <div className="flex flex-wrap gap-3">
-          <label className={`${labelClass} flex-1`}>
-            Day
-            <input type="date" name="date" className={fieldClass} required />
-          </label>
-          <label className={`${labelClass} flex-1`}>
-            Time
-            <input type="time" name="time" className={fieldClass} required aria-describedby="table-timezone" />
-          </label>
-        </div>
-        <p id="table-timezone" className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec`}>Time zone: {timezoneLabel}</p>
-        <div className="grid grid-cols-3 gap-3">
-          <label className={labelClass}>
-            Seats
-            <input type="number" name="seats" key={`seats-${known.seats}`} className={fieldClass} defaultValue={known.seats} min={1} max={40} step={1} required />
-          </label>
-          <label className={`${labelClass} col-span-2`}>
-            Name (optional)
-            <input type="text" name="name" className={fieldClass} maxLength={120} />
-          </label>
-        </div>
-        {spaces.length > 1 && (
-          <label className={labelClass}>
-            Tea space
-            <select className={fieldClass} value={spaceId} data-testid="table-tea-space"
-              onChange={event => setPickedSpace(event.target.value)}>
-              {spaces.map(space => <option key={space.id} value={space.id}>{space.name}</option>)}
-              <option value="">None of them</option>
-            </select>
-          </label>
-        )}
-        {spaces.length === 1 && spaceId && (
-          <p className={textClass} data-testid="table-tea-space-one">At {spaces[0].name}</p>
-        )}
-        <label className={labelClass}>
-          Area (optional)
-          <input type="text" name="area" key={`area-${spaceId}-${area}`} defaultValue={area} className={fieldClass} maxLength={80} aria-describedby="table-area-hint" />
-        </label>
-        <p id="table-area-hint" className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec`}>{TABLE_AREA_HINT}</p>
-        <fieldset>
-          <legend className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>How guests get a seat</legend>
-          {doors.includes('request') && (
-            <label className={`${textClass} flex min-h-tap items-center gap-2`}>
-              <input type="radio" name="door" value="request" key={`request-${known.door}`} defaultChecked={known.door === 'request'} className="accent-tea-gold" />
-              I say yes to each guest
-            </label>
-          )}
-          {doors.includes('link') && (
-            <label className={`${textClass} flex min-h-tap items-center gap-2`}>
-              <input type="radio" name="door" value="link" key={`link-${known.door}`} defaultChecked={known.door === 'link'} className="accent-tea-gold" />
-              Anyone with the link has a seat
-            </label>
-          )}
-          {doors.includes('open') && (
-            <label className={`${textClass} flex min-h-tap items-center gap-2`}>
-              <input type="radio" name="door" value="open" key={`open-${known.door}`} defaultChecked={known.door === 'open'} className="accent-tea-gold" />
-              People on Teajia can find it, and I say yes to each guest
-            </label>
-          )}
-        </fieldset>
-        {create.isError && <p className={textClass} role="alert">{create.error.message}</p>}
-        <div className="flex justify-end">
-          <Button type="submit" className="tap-target" disabled={create.isPending}>
-            {create.isPending ? 'Making the table…' : 'Make the table'}
-          </Button>
-        </div>
-      </form>
+    <div data-testid="make-table">
+      <h1 className="sr-only">Host a table</h1>
+      <TableCardEditor value={value} onChange={next => setEdits(current => ({ ...current, ...next }))}
+        spaces={spaces} doors={doors} open={open} onOpen={setOpen} />
+      {create.isError && <p className={`${textClass} mt-3`} role="alert">{create.error.message}</p>}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <Link to="/account" className="btn-quiet tap-target">Cancel</Link>
+        <Button type="button" className={`tap-target${ready ? '' : ' htc-waiting'}`} disabled={create.isPending} onClick={make}>
+          {create.isPending ? 'Making the table…' : 'Make the table'}
+        </Button>
+      </div>
     </div>
   );
 }
 
-function formatDay(date: string, timezone?: string) {
-  return new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeZone: timezone }).format(new Date(date));
+/** A table's day and hour on its own clock, as the card writes them. */
+function tableClock(eventDate: string, timezone: string | null): { date: string; time: string } {
+  const format = (zone?: string) => new Intl.DateTimeFormat('en-CA', {
+    timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date(eventDate));
+  let parts: Intl.DateTimeFormatPart[];
+  try { parts = format(timezone ?? undefined); } catch { parts = format(); }
+  const part = (type: string) => parts.find(p => p.type === type)?.value ?? '';
+  return { date: `${part('year')}-${part('month')}-${part('day')}`, time: `${part('hour')}:${part('minute')}` };
 }
 
-function TableLink({ id, justMade, onAnother }: { id: string; justMade?: { link: string; day: string }; onAnother: () => void }) {
-  const [feedback, setFeedback] = useState('');
+/** The ending: the card sealed, the link, and the ways to send it. */
+function TableMade({ id, justMade, spaces, onAnother }: {
+  id: string; justMade?: { link: string; value: TableCardValue; space?: TableCardSpace }; spaces: TableCardSpace[]; onAnother: () => void;
+}) {
   const { user } = useAuth();
   const { data, isError, refetch } = useQuery({
     queryKey: ['host-table-link', user?.email, id],
@@ -270,37 +239,36 @@ function TableLink({ id, justMade, onAnother }: { id: string; justMade?: { link:
     retry: false,
   });
   const table = data?.table;
-  const details = justMade ?? (table && { link: table.link, day: formatDay(table.event_date, table.timezone ?? undefined) });
-  if (!details) {
+  const made = justMade ?? (table && {
+    link: table.link,
+    space: spaces.find(space => space.id === table.space_id),
+    value: {
+      ...tableClock(table.event_date, table.timezone),
+      spaceId: table.space_id ?? '', area: table.area_hint ?? '', seats: table.seats, door: doorOf(table.door),
+      // A table made without a name is called by its space, which the card already says.
+      name: spaces.some(space => space.name === table.title) ? '' : table.title,
+    } satisfies TableCardValue,
+  });
+  if (!made) {
     return isError
       ? <LoadFailed sentence="Could not open the table link just now." onRetry={() => void refetch()} />
       : <p className={textClass} role="status">Opening the table link…</p>;
   }
-
-  const { day, link } = details;
-  const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Join my tea table on ${day}. ${link}`)}`;
-
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(link);
-      setFeedback('Link copied.');
-    } catch {
-      setFeedback('Select the link above to copy it.');
-    }
-  }
-
+  const { link, value, space } = made;
   return (
-    <div className="space-y-3">
-      <p className={textClass}>{day}</p>
-      <input className={fieldClass} type="text" aria-label="Table link" value={link} readOnly
-        onFocus={event => event.target.select()} />
-      <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="secondary" className="tap-target" onClick={() => void copyLink()}>Copy link</Button>
-        <a className="btn-secondary tap-target" href={whatsapp} target="_blank" rel="noreferrer">Send in WhatsApp</a>
+    <div data-testid="table-made">
+      <h1 className="htc-title htc-rise">The table <span className="htc-gi">is set.</span></h1>
+      <div className="htc-rise" style={{ '--htc-i': 1 } as CSSProperties}>
+        <TableCardSealed value={value} space={space} />
       </div>
-      {feedback && <p className={textClass} role="status">{feedback}</p>}
-      <Link className="btn-quiet tap-target" to={`/account/host/${encodeURIComponent(id)}`}>Open the table’s page</Link>
-      <Button type="button" variant="quiet" className="tap-target" onClick={onAnother}>Make another table</Button>
+      <div className="htc-rise" style={{ '--htc-i': 3 } as CSSProperties}>
+        <input className="htc-link" type="text" aria-label="Table link" value={link} readOnly onFocus={event => event.target.select()} />
+        <ShareLinkRow className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />
+      </div>
+      <div className="htc-rise mt-4 flex flex-wrap items-center justify-between gap-2" style={{ '--htc-i': 4 } as CSSProperties}>
+        <Link className="btn-quiet tap-target" to={`/account/host/${encodeURIComponent(id)}`}>Open the table’s page</Link>
+        <Button type="button" variant="quiet" className="tap-target" onClick={onAnother}>Make another table</Button>
+      </div>
     </div>
   );
 }

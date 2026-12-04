@@ -35,6 +35,8 @@ Capture a new observation here with the affected tea, person or step and the evi
 
 ## New observations
 
+- [ ] Carry the table card onto a table's own page (`/account/host/:id`): the sealed card at the top in place of `HostTableHeader`'s lines, and `CupSeats` and `DoorChoice` in place of its seats box and door select, once Adrian has picked a Host a table look (three looks sent 2026-12-04, card built as option 1). _(band: agent-runnable)_ _(effort: moderate)_
+
 - [ ] Show each tea's T code (VxTy) on Stock and on the stock count page, and make tapping it open that tea's details as it now does on Curate's Library cards; the rest of the row stays plain selectable text (Adrian, 2026-11-28). _(band: agent-runnable)_ _(effort: moderate)_
 
 - [ ] `curate_promote_tea` confirm answered "Database unavailable" every time on the live shop while making TJB-00008 (2026-11-29) and passes against the migrations in tests, so the failure is D1-specific; reproduce it on the live connector with one throwaway Curate tea before trusting `make_invoice` on a Curate tea with nothing on its way (it uses the arrival path whenever an arrival is pending). _(band: agent-runnable)_ _(effort: moderate)_
