@@ -120,7 +120,7 @@ export const SpacesPage: React.FC = () => {
         <title>Our Spaces · Teajia</title>
         <meta
           name="description"
-          content="Tea spaces connected to the Teajia network. Private rooms, studios, and spaces for sessions in Ubud, Bali."
+          content="Tea spaces connected to the Teajia network: private rooms, studios, and spaces for sessions."
         />
       </Helmet>
 
@@ -200,17 +200,7 @@ export const SpacesPage: React.FC = () => {
                   <StatusBadge status={space.status} />
                 </div>
 
-                {/* Location */}
-                <div className="flex items-center gap-1.5 mb-4">
-                  <Icons.Location className="w-3 h-3 text-tea-gold shrink-0" />
-                  <span
-                    className="text-ui-11 uppercase tracking-[0.18em] text-tea-text-dim"
-                    style={{ fontFamily: 'var(--font-sans)' }}
-                  >
-                    {space.location}
-                  </span>
-                </div>
-
+                {/* Never where it is (Adrian, 2026-12-04): the area stays with guests the host says yes to. */}
                 {/* Description */}
                 <p
                   className="text-ui-14 text-tea-text-sec leading-[1.85] mb-5 max-w-[520px]"

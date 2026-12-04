@@ -47,7 +47,6 @@ function ComingSession({ session }: { session: NetworkNextSession }) {
 }
 
 function HouseRow({ house, hasPortfolio }: { house: Account; hasPortfolio: boolean }) {
-  const place = [house.location_city, house.location_country].filter(Boolean).join(', ');
   return (
     <li className="flex flex-col gap-1 border-b border-tea-border pb-4">
       <Link
@@ -64,7 +63,6 @@ function HouseRow({ house, hasPortfolio }: { house: Account; hasPortfolio: boole
         )}
         <div className="min-w-0 flex-1">
           <h2 className="tsb-way-title break-words group-hover:text-tea-gold transition-colors">{house.name}</h2>
-          {place && <p className={`${T.bodyLight} text-tea-text-dim mt-1`}>{place}</p>}
           {house.tagline && <p className={`${T.body} text-tea-text-sec mt-2 break-words`}>{house.tagline}</p>}
           {house.next_session && <ComingSession session={house.next_session} />}
         </div>

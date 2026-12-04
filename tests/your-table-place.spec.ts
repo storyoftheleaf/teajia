@@ -35,7 +35,8 @@ async function noSideScroll(page: Page) {
 }
 
 async function openHostPage(page: Page, places: Place[]) {
-  const state = { places, puts: [] as unknown[], adds: [] as unknown[], shows: [] as unknown[], deletes: 0, photos: [] as string[], made: [] as Record<string, unknown>[] };
+  const state = { places, puts: [] as unknown[], adds: [] as unknown[], shows: [] as unknown[], deletes: 0, photos: [] as string[], made: [] as Record<string, unknown>[],
+    pages: {} as Record<string, { page: { line: string | null; room: string | null; table: string | null; pour: string | null; photos: string[] }; shown: boolean }> };
   await page.addInitScript(jwt => localStorage.setItem('teajia_token', jwt), token);
   await page.route('**/api/**', async route => {
     const request = route.request();
@@ -52,20 +53,22 @@ async function openHostPage(page: Page, places: Place[]) {
         : place);
       return route.fulfill({ json: { places: state.places } });
     }
-    const shown = pathname.match(/^\/api\/me\/your-table\/([^/]+)\/shown$/);
-    if (shown && method === 'PUT') {
-      const body = request.postDataJSON() as { shown: boolean };
-      state.shows.push({ id: decodeURIComponent(shown[1]), ...body });
-      state.places = state.places.map(place => place.id === decodeURIComponent(shown[1]) ? { ...place, shown: body.shown } : place);
-      return route.fulfill({ json: { places: state.places } });
-    }
-    const photo = pathname.match(/^\/api\/me\/your-table\/([^/]+)\/photo$/);
-    if (photo) {
-      const id = decodeURIComponent(photo[1]);
-      state.photos.push(`${method} ${id}`);
-      const url = method === 'POST' ? `https://media.teajia.co/accounts/ana-personal/venue-guide/${id}.png?exp=1&for=host&sig=ab` : null;
-      state.places = state.places.map(place => place.id === id ? { ...place, photo_url: url } : place);
-      return route.fulfill({ status: method === 'POST' ? 201 : 200, json: { places: state.places } });
+    // Each space's public page (2026-12-04): words, photographs and whether it is shown.
+    const pageRoute = pathname.match(/^\/api\/me\/your-table\/([^/]+)\/page(\/photos)?$/);
+    if (pageRoute) {
+      const id = decodeURIComponent(pageRoute[1]);
+      const current = state.pages[id] ?? { page: { line: null, room: null, table: null, pour: null, photos: [] as string[] }, shown: false };
+      if (pageRoute[2] && method === 'POST') {
+        state.photos.push(`POST ${id}`);
+        current.page = { ...current.page, photos: [...current.page.photos, `https://media.teajia.co/accounts/ana-personal/tea-space-pages/${id}-${current.page.photos.length + 1}.jpg`] };
+      } else if (method === 'PUT') {
+        const body = request.postDataJSON() as Record<string, unknown>;
+        if (typeof body.shown === 'boolean') { state.shows.push({ id, shown: body.shown }); current.shown = body.shown; }
+        const { shown: _shown, ...words } = body;
+        current.page = { ...current.page, ...words } as typeof current.page;
+      }
+      state.pages[id] = current;
+      return route.fulfill({ status: method === 'POST' ? 201 : 200, json: current });
     }
     if (pathname === '/api/me/tables' && method === 'POST') {
       state.made.push(request.postDataJSON() as Record<string, unknown>);
@@ -150,6 +153,7 @@ test('a host with no saved place adds a tea space by its name and area', async (
 
   // Off the tea spaces page until the host turns it on.
   const shownBox = section.getByTestId('tea-space').getByTestId('tea-space-shown');
+  await expect(section.getByTestId('tea-space-page-editor').getByText('Never where it is.', { exact: false })).toBeVisible();
   await expect(shownBox).not.toBeChecked();
   await shownBox.click();
   await expect(shownBox).toBeChecked();
@@ -168,7 +172,7 @@ test('a host with no saved place adds a tea space by its name and area', async (
   await expect(section.getByText('The garden room is your tea space.')).toBeVisible();
 });
 
-test('each tea space takes one photograph through the photo editor, and a new table is made in the space picked', async ({ page }) => {
+test('each tea space takes photographs through the photo editor and its own words, and a new table is made in the space picked', async ({ page }) => {
   const state = await openHostPage(page, [
     { id: 'p-garden', name: 'The garden room', area_hint: 'Ubud, near the market', is_table: true },
     { id: 'p-studio', name: 'The studio', area_hint: 'Ubud, by the river', is_table: true },
@@ -179,11 +183,14 @@ test('each tea space takes one photograph through the photo editor, and a new ta
   await expect(editor).toBeVisible();
   await editor.getByRole('button', { name: 'Use photograph' }).click();
   await expect(editor).toHaveCount(0);
-  await expect(garden.locator('img')).toHaveAttribute('src', /venue-guide\/p-garden\.png/);
+  await expect(garden.getByRole('img', { name: 'The cover of The garden room' })).toHaveAttribute('src', /tea-space-pages\/p-garden-1\.jpg/);
   expect(state.photos).toEqual(['POST p-garden']);
-  await garden.getByRole('button', { name: 'Take out the photograph for The garden room' }).click();
-  await expect(garden.locator('img')).toHaveCount(0);
-  expect(state.photos).toEqual(['POST p-garden', 'DELETE p-garden']);
+  await garden.getByLabel('One line on its look').fill('A low table by a window onto the garden.');
+  await garden.getByRole('button', { name: 'Save its page' }).click();
+  await expect.poll(() => state.pages['p-garden']?.page.line).toBe('A low table by a window onto the garden.');
+  await garden.getByRole('button', { name: 'Take out photograph 1' }).click();
+  await expect(garden.getByRole('img', { name: 'The cover of The garden room' })).toHaveCount(0);
+  await noSideScroll(page);
 
   // Two spaces: the host picks one, and the area follows the space.
   const pick = page.getByTestId('table-tea-space');

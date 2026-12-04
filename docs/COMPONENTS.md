@@ -183,6 +183,7 @@ Never write `/signin?returnTo=...` by hand.
 | Back in admin | `useAdminBack(fallback)`, `AdminHistoryBar` | `src/admin/hooks/useAdminBack.ts`, `src/admin/components/AdminHistoryBar.tsx` |
 | Page header | `PageHeader`, `PageHeaderActions`, `PageHeaderTabs` | `src/components/shared/` |
 | Tabs | `TabList`, `TabPanel` | `src/components/shared/Tabs.tsx` |
+| A tea space's public page: the owner writes one line on its look, the room, the table and how tea is poured there, adds photographs through the photo editor (the first is the cover) and shows it on Tea spaces; the public page reads it back by its name, never its area (`/tea-houses/space/:id`) | `TeaSpacePageEditor`; `TeaSpacePage` and `teaSpacePath`; `useTeaSpace`, `PublicTeaSpace` | `src/components/host/TeaSpacePageEditor.tsx`, `src/pages/teaHouses/TeaSpacePage.tsx`, `src/pages/teaHouses/teaSpacePath.ts`, `src/lib/teaHousesApi.ts` |
 | A row of choices in spaced capitals with a gold hairline under the chosen one (the shop's views, the kinds on Everything sent, the tabs of Sales); `count` sets a figure after a word | `CapsTabs` | `src/components/shared/CapsTabs.tsx` |
 
 ## Building blocks

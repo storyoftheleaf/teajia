@@ -333,6 +333,37 @@ const addMyTeaSpace = writeTool({
   result: body => ({ ok: true, ...spacesOf(body) }),
 });
 
+// A tea space's own public page (Adrian, 2026-12-04): its look, what it is
+// for and whose it is, never where it is. Photographs are the space's own
+// uploads, or the site's own tea space photographs (/photos/tea-spaces/...).
+const setMyTeaSpacePage = writeTool({
+  name: 'set_my_tea_space_page', scope: 'catalog:write', available: yourTable,
+  description: 'Write the public page of one of your tea spaces (place_id from list_my_tea_spaces): one line on its look, three short answers (the room, the table, how tea is poured there), its photographs in order (the first is the cover; your own uploads or /photos/tea-spaces/<name>.webp), and whether it shows on the Tea spaces page. Never an area or address. Fields left out stay as they are.',
+  properties: {
+    place_id: string,
+    line: { type: ['string', 'null'], maxLength: 160 },
+    room: { type: ['string', 'null'], maxLength: 600 },
+    table: { type: ['string', 'null'], maxLength: 600 },
+    pour: { type: ['string', 'null'], maxLength: 600 },
+    photos: { type: 'array', items: { type: 'string' }, maxItems: 8 },
+    shown: { type: 'boolean' },
+  },
+  required: ['place_id'],
+  plan: async (env, auth, args) => {
+    const placeId = text(args.place_id);
+    const current = await run(env, auth, { method: 'GET', path: `/api/me/your-table/${seg(placeId)}/page` });
+    if (!current.ok) return refusalOf(current, 'tea_space_place');
+    const body: Body = {};
+    for (const field of ['line', 'room', 'table', 'pour', 'photos', 'shown']) if (args[field] !== undefined) body[field] = args[field];
+    if (!Object.keys(body).length) return { error: 'tea_space_words', message: 'Give at least one thing to change.' };
+    return {
+      step: { method: 'PUT', path: `/api/me/your-table/${seg(placeId)}/page`, body },
+      preview: { place_id: placeId, before: current.body.page, change: body, effect: 'Change this tea space’s public page. It never shows where the space is.' },
+    };
+  },
+  result: body => ({ ok: true, page: body.page, shown: body.shown }),
+});
+
 const setTableTeaSpace = writeTool({
   name: 'set_table_tea_space', scope: 'catalog:write', available: yourTable,
   description: 'Say which of your tea spaces one of your tables is in (place_id from list_my_tea_spaces), or none (place_id null). The table\'s address and way in stay as they are.',
@@ -494,7 +525,7 @@ const listTeaTable = readTool({
 
 const tools = [
   changeMyTable, markWhoCame, guestThanksLink, reviewGuestBook, setTableWay, setYourTable, askGuestBack, offerArticle,
-  listMyTeaSpaces, addMyTeaSpace, setTableTeaSpace,
+  listMyTeaSpaces, addMyTeaSpace, setMyTeaSpacePage, setTableTeaSpace,
   setHostReach, listReports, resolveReport, reviewArticleOffer, listTeaTable,
 ];
 

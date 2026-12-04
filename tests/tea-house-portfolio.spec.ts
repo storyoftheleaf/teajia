@@ -142,35 +142,52 @@ test.describe('the tea spaces page', () => {
   test.beforeEach(async ({ page }) => { if (!open) await openTeaHouses(page); });
   test.skip(!open, 'Tea houses are closed on this site');
 
-  test('until Adrian’s house is shown it stands first as a marked placeholder', async ({ page }) => {
+  test('with no space shown, there is no placeholder: the way to make your own, and the rows', async ({ page }) => {
     await prepare(page);
     await page.route(/\/api\/tea-spaces$/, route => route.fulfill({ headers: CORS, json: { houses: [], spaces: [] } }));
     await page.goto('/tea-houses');
     await expect(page.getByRole('heading', { level: 1, name: 'Tea spaces' })).toBeVisible();
-    const placeholder = page.getByTestId('tea-spaces-placeholder');
-    await expect(placeholder.getByRole('heading')).toContainText('(placeholder)');
-    await expect(placeholder.getByRole('listitem')).toHaveCount(2);
-    await expect(page.getByTestId('tea-spaces-own')).toHaveCount(0);
+    await expect(page.getByTestId('tea-houses-overview')).not.toContainText(/placeholder/i);
+    await expect(page.getByTestId('tea-spaces-space')).toHaveCount(0);
+    await expect(page.getByTestId('tea-spaces-make-own')).toHaveAttribute('href', '/account/host');
     await expect(page.getByRole('link', { name: 'Visit a tea space' })).toHaveAttribute('href', '/tea-houses/visit');
     await noHorizontalOverflow(page);
   });
 
-  test('a shown house sits with its spaces, then a host’s spaces by area with who serves there, nothing counted', async ({ page }) => {
+  test('each shown space is a room: its photograph, name, line and whose it is, never where it is, opening its own page', async ({ page }) => {
     await prepare(page);
+    const garden = {
+      id: 's1', name: 'The garden room', line: 'A low table by a window onto the garden.', room: 'Plaster walls and one scroll.',
+      table: 'Old elm, oiled.', pour: null, photos: ['/photos/tea-spaces/hall-arch.webp', '/photos/tea-spaces/hall-table.webp'],
+      served_by: { name: 'Mei Lin', slug: 'mei-lin' },
+    };
     await page.route(/\/api\/tea-spaces$/, route => route.fulfill({ headers: CORS, json: {
       houses: [{ name: 'Ubud House', slug: 'ubud-house', spaces: ['The long table', 'The quiet room'] }],
-      spaces: [{ id: 's1', area: 'Ubud, near the market', served_by: { name: 'Mei Lin', slug: 'mei-lin' } }],
+      spaces: [garden],
     } }));
+    await page.route(/\/api\/tea-spaces\/s1$/, route => route.fulfill({ headers: CORS, json: { space: garden } }));
     await page.goto('/tea-houses');
-    await expect(page.getByTestId('tea-spaces-placeholder')).toHaveCount(0);
     const house = page.getByTestId('tea-spaces-house');
     await expect(house.getByRole('link', { name: 'Ubud House' })).toHaveAttribute('href', '/tea-houses/work/ubud-house');
     await expect(house).toContainText('The quiet room');
     const space = page.getByTestId('tea-spaces-space');
-    await expect(space).toContainText('Ubud, near the market');
+    await expect(space).toContainText('A low table by a window onto the garden.');
     await expect(space.getByRole('link', { name: 'Mei Lin' })).toHaveAttribute('href', '/people/mei-lin');
     expect(await page.getByTestId('tea-houses-overview').innerText()).not.toMatch(NOTHING_COUNTED);
     await noHorizontalOverflow(page);
+
+    await page.getByRole('link', { name: 'The garden room' }).click();
+    await expect(page).toHaveURL(/\/tea-houses\/space\/s1$/);
+    const own = page.getByTestId('tea-space-page');
+    await expect(own.getByRole('heading', { level: 1, name: 'The garden room' })).toBeVisible();
+    await expect(own.getByRole('heading', { name: 'The room' })).toBeVisible();
+    await expect(own.getByRole('heading', { name: 'The table' })).toBeVisible();
+    await expect(own.getByRole('heading', { name: 'How tea is poured here' })).toHaveCount(0);
+    await expect(own.getByTestId('tea-space-owner').getByRole('link')).toHaveAttribute('href', '/people/mei-lin');
+    await expect(own.getByTestId('tea-space-seat')).toHaveAttribute('href', '/events');
+    await noHorizontalOverflow(page);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/tea-houses$/);
   });
 
   test('every door in the three rows opens its page', async ({ page }) => {

@@ -25,6 +25,10 @@ import { TeaCard, TeaCardMeta, TeaCardTitle } from '../components/tea/TeaCard';
 import { AskAboutATea, AskForm, QuestionPage, QuestionPiece } from '../components/teaTable/KnowThisTea';
 import { useHeldTitle } from '../hooks/useHeldTitle';
 import { HOST_TABLE_PATH, hostedTablesOpen } from '../hooks/useMayHost';
+import { ActionBand, BandDoors, CoverBand, TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
+import { SpaceGlyph } from '../components/teaSpace/drawings';
+import { useTeaSpaces } from '../lib/teaHousesApi';
+import { teaSpacePath } from './teaHouses/teaSpacePath';
 
 // The Tea Table (todo/plans/tea-table.md; the rule is "The Tea Table" in
 // CLAUDE.md). What people chose to put on the table, newest first, grouped by
@@ -38,12 +42,37 @@ import { HOST_TABLE_PATH, hostedTablesOpen } from '../hooks/useMayHost';
 // are no likes, replies, follows, counts or scores anywhere on this page, and
 // "Earlier" is a step in the address, never an endless scroll.
 //
+// Dressed as a table that is set (2026-12-04, option 1 "The table, set"): a
+// cover, the pieces as today, the tea spaces where tables are set, each
+// opening its own page, and a closing "Take a seat" to the sessions. The
+// show chips wait until there is enough on the table to sort.
+//
 // While "Does anyone know this tea?" is open (src/lib/knowThisTea.ts), a
 // question sits in the same time order, asking is a step (?ask=1) and each
 // question has its own page as a step (?question=<id>). What people tell the
 // asker shows on that page to the asker alone.
 
 const SHOW_LABEL: Record<TeaTableShow, string> = { all: 'All', tastings: 'Tastings', sessions: 'Sessions' };
+/** Below this many pieces there is nothing to sort, so the show chips wait. */
+const SORT_FROM = 12;
+
+/** The tea spaces where tables are set, each opening its own page. */
+function WhereTablesAreSet() {
+  const spaces = useTeaSpaces();
+  const shown = spaces.data?.spaces ?? [];
+  if (shown.length === 0) return null;
+  return (
+    <section aria-labelledby="tea-table-spaces-heading" className="mt-10" data-testid="tea-table-spaces">
+      <DayRule label="Where tables are set" />
+      <h2 id="tea-table-spaces-heading" className="sr-only">Where tables are set</h2>
+      <BandDoors doors={shown.map(space => ({
+        to: teaSpacePath(space.id),
+        label: space.name,
+        picture: space.photos[0] ? { photo: mediaUrl(space.photos[0]) } : { drawing: <SpaceGlyph kind="home" /> },
+      }))} />
+    </section>
+  );
+}
 const CHINESE_FONT_STACK = "'Noto Serif SC','Cormorant Garamond',serif";
 const quietLink = 'tap-target text-tea-text underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt';
 
@@ -254,16 +283,24 @@ export default function TeaTablePage() {
   const mine = useMemo(() => new Set(mineQuery.data?.mine ?? []), [mineQuery.data]);
   const data = page.data;
   const empty = !!data && data.held.length === 0 && data.items.length === 0;
+  const pieces = (data?.held.length ?? 0) + (data?.items.length ?? 0);
+  const sorting = show !== 'all' || !!before || !!data?.earlier || pieces >= SORT_FROM;
 
   // Open on the site, not yet on the worker: the address is what it was before
   // the Tea Table, the site's not-found page (A10-3).
   if (view.state === 'closed') return <SiteNotFound />;
 
   return (
-    <main className="min-h-screen bg-tea-bg pb-nav-gap" data-testid="tea-table-page">
-      <div className="mx-auto max-w-3xl px-4 pt-6 md:px-6">
-        <h1 className={`${TYPOGRAPHY_CLASSES.h1} text-tea-text`}>The Tea Table</h1>
-        <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2 text-tea-text-sec`}>What people have put on the table: tastings in their own words, and sessions poured. Newest first. Your own tastings live in <Link to="/account/journal" className={quietLink}>your journal</Link>.</p>
+    <TeaSpaceRoot testId="tea-table-page" revealDeps={[pieces]} padNav>
+      <CoverBand
+        src="/photos/tea-spaces/shadow-pot.webp"
+        position="50% 55%"
+        title="The Tea"
+        italic="Table"
+        lede="What people shared after they sat: tastings in their own words, and sessions poured. Newest first."
+      />
+      <div className="mx-auto max-w-3xl px-4 pt-2 md:px-6">
+        <p className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec`}>Your own tastings live in <Link to="/account/journal" className={quietLink}>your journal</Link>.</p>
 
         <div role="group" aria-label="The Tea Table and around it" className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-tea-border" data-testid="tea-table-views">
           <span aria-current="page" className="btn-tab">On the table</span>
@@ -277,7 +314,7 @@ export default function TeaTablePage() {
           <AskForm onCancel={() => setAsking(null)} onAsked={question => setQuestion(question.id, { only: true })} />
         ) : <>
 
-        <div role="group" aria-label="Show" className="mt-4 flex flex-wrap items-center gap-2" data-testid="tea-table-show">
+        {sorting && <div role="group" aria-label="Show" className="mt-4 flex flex-wrap items-center gap-2" data-testid="tea-table-show">
           {TEA_TABLE_SHOWS.map(option => (
             <button key={option} type="button" className="btn-chip tap-target" aria-pressed={show === option}
               // history: refine
@@ -285,7 +322,7 @@ export default function TeaTablePage() {
               {SHOW_LABEL[option]}
             </button>
           ))}
-        </div>
+        </div>}
         {questions && <div className="mt-3 flex flex-wrap items-center gap-2"><AskAboutATea onAsk={() => setAsking('1')} /></div>}
 
         {page.isPending && <p role="status" className="mt-8 text-ui-14 text-tea-text-sec">Opening the table…</p>}
@@ -317,8 +354,20 @@ export default function TeaTablePage() {
             {data.earlier && <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => setBefore(data.earlier)} data-testid="tea-table-earlier">Earlier</Button>}
           </div>
         )}
+        {!before && <WhereTablesAreSet />}
         </>}
       </div>
-    </main>
+      <div className="mt-12">
+        <ActionBand
+          src="/photos/tea-spaces/hands-cup.webp"
+          position="50% 50%"
+          title="Take a"
+          italic="seat"
+          line="The next sits, and how to ask for one."
+          to="/events"
+          testId="tea-table-take-a-seat"
+        />
+      </div>
+    </TeaSpaceRoot>
   );
 }

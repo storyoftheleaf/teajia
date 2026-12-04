@@ -4,7 +4,8 @@ import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
 // Tea spaces, step 3: one page of spaces. A shown tea house by its name, with
 // its spaces; a host's own space only once they turn it on, and then by its
-// area alone, with who serves there.
+// name, words and photographs, with whose it is: never where it is
+// (Adrian, 2026-12-04).
 
 const SECRET = 'tea-spaces-page-secret';
 let db: SqliteD1;
@@ -60,9 +61,9 @@ describe('the tea spaces page', () => {
     const page = await send('/api/tea-spaces');
     const text = await page.clone().text();
     expect((await page.json()).spaces).toEqual([
-      { id: 'garden', area: 'Ubud, near the market', served_by: { name: 'Mei Lin', slug: 'mei-lin' } },
+      { id: 'garden', name: 'The garden room', line: null, room: null, table: null, pour: null, photos: [], served_by: { name: 'Mei Lin', slug: 'mei-lin' } },
     ]);
-    for (const secret of ['The garden room', 'Jalan', 'maps.example', 'by the river', 'Not Yet House']) {
+    for (const secret of ['Ubud', 'near the market', 'Jalan', 'maps.example', 'by the river', 'The tea room', 'Not Yet House']) {
       expect(text).not.toContain(secret);
     }
   });
@@ -84,5 +85,32 @@ describe('the tea spaces page', () => {
     const closed = await worker.fetch(new Request('https://worker.test/api/tea-spaces'),
       { DB: db, TEA_HOUSES_OPEN: 'false' } as never, { waitUntil() {} } as never);
     expect(closed.status).toBe(404);
+  });
+
+  it('a space’s own page: words and photographs by its owner, shown only once turned on, never its area', async () => {
+    const write = await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: {
+      line: 'A low table by a window onto the garden.', room: 'Plaster walls, one scroll.', table: 'Old elm.', pour: 'Gongfu, slowly.',
+      photos: ['/photos/tea-spaces/hall-arch.webp'], shown: true,
+    } });
+    expect(write.status, await write.clone().text()).toBe(200);
+    expect(await write.json()).toMatchObject({ shown: true, page: { line: 'A low table by a window onto the garden.', photos: ['/photos/tea-spaces/hall-arch.webp'] } });
+
+    const one = await send('/api/tea-spaces/garden');
+    const text = await one.clone().text();
+    expect((await one.json()).space).toEqual({
+      id: 'garden', name: 'The garden room', line: 'A low table by a window onto the garden.', room: 'Plaster walls, one scroll.',
+      table: 'Old elm.', pour: 'Gongfu, slowly.', photos: ['/photos/tea-spaces/hall-arch.webp'], served_by: { name: 'Mei Lin', slug: 'mei-lin' },
+    });
+    for (const secret of ['Ubud', 'Jalan', 'maps.example']) expect(text).not.toContain(secret);
+    expect((await send('/api/tea-spaces/tearoom')).status).toBe(404);
+  });
+
+  it('refuses another account’s photograph, a link in the words, and anyone but the owner', async () => {
+    expect((await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: { photos: ['https://media.teajia.co/accounts/house/tea-space-pages/x.jpg'] } })).status).toBe(400);
+    expect((await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: { photos: ['https://evil.example/x.jpg'] } })).status).toBe(400);
+    expect((await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: { line: 'see https://x.example' } })).status).toBe(400);
+    expect((await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'owner', body: { line: 'Mine now' } })).status).toBeGreaterThanOrEqual(400);
+    expect((await send('/api/me/your-table/garden/page', { method: 'PUT', body: { line: 'Mine now' } })).status).toBe(401);
+    expect((await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: { photos: ['https://media.teajia.co/accounts/mei-home/tea-space-pages/a.jpg'] } })).status).toBe(200);
   });
 });
