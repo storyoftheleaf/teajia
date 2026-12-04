@@ -53,6 +53,17 @@ type IndexGroup = { label: string; glyph: string; items: IndexItem[] };
 
 const INDEX_GROUPS: IndexGroup[] = [
   {
+    label: 'Conversations over tea',
+    glyph: '¶',
+    items: [
+      // The featured article leads the contents (Adrian, 2026-12-04).
+      { rubric: 'The Craft',    title: 'Porcelain and Tea',  dek: 'The world is tattered, but we are still mending it.', href: '/read/porcelain-and-tea' },
+      { rubric: 'Conversation', title: 'The Rock Remembers', dek: 'A Wuyi roaster on fire, patience and lineage.',               href: '/read/rock-remembers' },
+      { rubric: 'Conversation', title: 'Earth, Water, Fire', dek: 'A Jingdezhen potter on the vessels that hold tea.',           href: '/read/earth-water-fire' },
+      { rubric: 'A Tea House',  title: 'Quiet Hours',        dek: 'Building a Melbourne tea house, told in two voices.',         href: '/read/tea-house' },
+    ],
+  },
+  {
     label: 'The interactive issue',
     glyph: '◇',
     items: [
@@ -61,16 +72,6 @@ const INDEX_GROUPS: IndexGroup[] = [
       { rubric: 'Geography', title: 'A Map of Mountains',     dek: 'An interactive atlas of China’s tea terroir.',             href: '/read/atlas' },
       { rubric: 'History',   title: 'Ten Thousand Mornings',  dek: 'Five thousand years of tea, along one moving line.',           href: '/read/history' },
       { rubric: 'Tasting',   title: 'The Vocabulary of Taste',dek: 'A turning flavour wheel and a tasting radar.',                 href: '/read/tasting' },
-    ],
-  },
-  {
-    label: 'Conversations over tea',
-    glyph: '¶',
-    items: [
-      { rubric: 'Conversation', title: 'The Rock Remembers', dek: 'A Wuyi roaster on fire, patience and lineage.',               href: '/read/rock-remembers' },
-      { rubric: 'Conversation', title: 'Earth, Water, Fire', dek: 'A Jingdezhen potter on the vessels that hold tea.',           href: '/read/earth-water-fire' },
-      { rubric: 'A Tea House',  title: 'Quiet Hours',        dek: 'Building a Melbourne tea house, told in two voices.',         href: '/read/tea-house' },
-      { rubric: 'The Craft',    title: 'Porcelain and Tea',  dek: 'The world is tattered, but we are still mending it.', href: '/read/porcelain-and-tea' },
     ],
   },
   {
