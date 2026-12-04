@@ -5,8 +5,7 @@ import { AnchoredMenu } from '../shared/AnchoredMenu';
 import { Button } from '../shared/Button';
 import { useAppStore } from '../../lib/store';
 import { CURRENCY_OPTIONS } from './CurrencySelect';
-import { PickerRows } from './SaveCollectionPicker';
-import { useBarMoment } from './saveNote';
+import { ShareCollectionButton } from './ShareCollection';
 
 /**
  * The shop's one top bar (Adrian, 2026-12-04: "half as big or less without
@@ -156,8 +155,6 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
   const setCurrency = useAppStore(s => s.setCurrency);
   const saved = head?.activeTab === 'collection' ? head.saved : undefined;
   const [drawer, setDrawer] = useState<DrawerId | null>(saved ? 'saved' : null);
-  // Design preview, option 3 (?savenote=3): the tea just saved takes the drawer.
-  const moment = useBarMoment();
   // What the drawer last held, so it keeps its content while it closes.
   const [shown, setShown] = useState<DrawerId>(drawer ?? 'filter');
   const toggle = (id: DrawerId) => {
@@ -269,6 +266,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
               <Button type="button" variant="chip" size="sm" className="max-w-full truncate" aria-pressed={saved.active === option.id} onClick={() => saved.pick(option.id)}>
                 {option.label}
               </Button>
+              {option.id && <ShareCollectionButton slug={option.id} title={option.label} />}
             </span>
           ))}
         </div>
@@ -353,33 +351,16 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
       </div>
       <div
         data-testid="shop-bar-drawer"
-        data-open={drawer !== null || moment !== null}
-        inert={drawer === null && moment === null}
+        data-open={drawer !== null}
+        inert={drawer === null}
         className={`${saved ? '-mx-4 md:-mx-6 lg:-mx-4' : 'absolute inset-x-0 top-full'} grid overflow-hidden bg-tea-bg px-4 transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none md:px-6 lg:px-4 ${
-          drawer || moment ? 'grid-rows-[1fr] border-b border-t border-tea-border opacity-100 shadow-lg' : 'pointer-events-none grid-rows-[0fr] opacity-0'
+          drawer ? 'grid-rows-[1fr] border-b border-t border-tea-border opacity-100 shadow-lg' : 'pointer-events-none grid-rows-[0fr] opacity-0'
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          {moment ? (
-            <div key={`${moment.key}${moment.picking}`} className="flex min-h-11 flex-wrap items-center gap-x-4 pt-2 animate-[fadeIn_0.18s_ease-out] motion-reduce:animate-none">
-              <span className="flex min-w-0 flex-1 items-baseline gap-2.5">
-                <span className={`${CAPS} shrink-0 text-tea-gold`}>Saved</span>
-                <span className="min-w-0 truncate font-display text-ui-17 text-tea-text">{moment.name}</span>
-              </span>
-              {moment.picking ? (
-                <button type="button" onClick={() => moment.pick(false)} className={`min-h-tap shrink-0 ${CAPS} text-tea-text-sec hover:text-tea-text`}>Done</button>
-              ) : (
-                <button type="button" onClick={() => moment.pick(true)} className={`inline-flex min-h-tap shrink-0 items-center gap-1 ${CAPS} text-tea-text-sec hover:text-tea-text`}>
-                  Collections<Icons.Next className="h-3 w-3" aria-hidden="true" />
-                </button>
-              )}
-              {moment.picking && <div className="flex w-full pt-1"><PickerRows productId={moment.productId} close={() => moment.pick(false)} look="cells" /></div>}
-            </div>
-          ) : (
           <div key={shown} className="flex min-h-11 items-center pt-2 animate-[fadeIn_0.18s_ease-out] motion-reduce:animate-none">
             {drawer !== null || shown !== 'search' ? body[shown] : null}
           </div>
-          )}
           <div className="h-2" />
         </div>
       </div>

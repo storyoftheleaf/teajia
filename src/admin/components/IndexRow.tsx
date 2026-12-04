@@ -210,20 +210,7 @@ export const Book: React.FC<{ children: React.ReactNode; sheet: React.ReactNode 
 );
 export const SheetUnder: React.FC<{ children: React.ReactNode }> = ({ children }) => <div className="mx-3 mb-4 mt-1 lg:hidden">{children}</div>;
 
-/** Whether the sheet has room beside the index. A sheet that must exist once is placed by this, not by hiding a copy. */
-export function useIsWide(): boolean {
-  const query = '(min-width: 1024px)';
-  const [wide, setWide] = React.useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches);
-  React.useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return undefined;
-    const media = window.matchMedia(query);
-    const update = () => setWide(media.matches);
-    update();
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, []);
-  return wide;
-}
+export { useIsWide } from '../../hooks/useIsWide';
 
 /**
  * One sheet that keeps what is typed in it while its place changes: the sheet

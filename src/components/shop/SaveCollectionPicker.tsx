@@ -1,26 +1,33 @@
-import React, { useEffect, useId, useMemo, useState } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { Icons } from '../Icons';
 import { AnchoredMenu } from '../shared/AnchoredMenu';
-import { Button } from '../shared/Button';
 import { useAppStore } from '../../lib/store';
 import { addToMadeCollection, makeCollection, removeFromMadeCollection } from '../../lib/madeCollectionsApi';
 import { MY_COLLECTIONS_KEY, useCollectionOwner, useMyCollections } from '../../hooks/useMyCollections';
 import type { SavedCollectionRow } from '../../types';
 import { createHold } from './holdPress';
-import { afterSaveTap, clearSaveNote, SAVE_NOTE_VARIANT, useSaveNote } from './saveNote';
-import { SaveMomentPreview } from './SaveMomentPreview';
+import { afterSaveTap, clearSaveNote, useSaveNote } from './saveNote';
+import { BottomSheet } from '../shared/BottomSheet';
+import { useIsWide } from '../../hooks/useIsWide';
+import { ShareCollectionButton } from './ShareCollection';
 import { ToastContainer } from '../shared/Toast';
 
 /**
  * Save and collections in one place (Adrian, 2026-12-04: "when you hit save,
  * it should save. But you should also be able to put them in the collection").
- * A tap on the button still saves at once. Holding it (or a right-click, or
- * Shift+Enter) opens this picker: the collections the person made, ticked
- * where the tea is already in, and a way to start a new one with this tea.
- * Choosing a collection saves the tea too. After a tap that saves, a short
- * note says "Saved" and offers the same picker (saveNote.ts). A guest gets no
- * picker and no note: holding does what a tap does.
+ *
+ * A tap on the button still saves at once. For a signed-in person a line then
+ * opens in the tea's own row for four seconds: "Saved", and "Add to a
+ * collection". That line, holding the button, a right-click or Shift+Enter
+ * all open the same list, titled with the tea: Likes first (where every save
+ * goes), then the collections the person made, each with a tick and a quiet
+ * Share, then "New collection" and the way to their collections. On a phone
+ * it is the shared bottom sheet, with the tea brought into view above it; on
+ * a desk it is a panel on the button. A guest gets none of it: holding does
+ * what a tap does.
  */
 export interface HoldTrigger {
   /** Spread onto the button. Empty when there is no picker (a guest, or nothing to collect). */
@@ -32,7 +39,7 @@ export interface HoldTrigger {
 }
 
 const NO_HOLD: HoldTrigger = { props: {}, swallowClick: () => false, afterTap: () => {} };
-const ROW = 'flex min-h-tap w-full shrink-0 items-center justify-between gap-3 px-3 text-left text-ui-13 text-tea-text transition-colors hover:bg-tea-accent-sub disabled:opacity-60';
+const CAPS = 'text-ui-10 uppercase tracking-[0.18em]';
 
 export const SaveCollectionPicker: React.FC<{ productId?: string; name?: string; children: (hold: HoldTrigger) => React.ReactNode }> = ({ productId, name = '', children }) => {
   const owner = useCollectionOwner();
@@ -52,11 +59,29 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
   const noted = useSaveNote() === noteKey;
   useEffect(() => { if (open) clearSaveNote(); }, [open]);
 
-  const trigger = (ref: React.Ref<HTMLButtonElement>) => children({
+  const button = useRef<HTMLButtonElement | null>(null);
+  const wide = useIsWide();
+  const row = () => button.current?.closest('[data-tea-ledger-row]') ?? null;
+  // The "Saved" line opens inside the tea's own row; a Save button outside a row gets the short message instead.
+  const [slot, setSlot] = useState<Element | null>(null);
+  useLayoutEffect(() => { setSlot(noted ? row()?.querySelector('[data-save-slot]') ?? null : null); }, [noted]);
+  // On a phone the collections rise as a sheet: bring the tea up into the space above it first, so it stays in view.
+  useLayoutEffect(() => {
+    if (!open || wide) return;
+    const top = row()?.getBoundingClientRect().top;
+    if (top !== undefined && top > window.innerHeight * 0.25) window.scrollBy({ top: top - 72 });
+  }, [open, wide]);
+  const close = () => setOpen(false);
+
+  const trigger = (menuRef: React.Ref<HTMLButtonElement>) => children({
         swallowClick: hold.swallowClick,
         afterTap: wasSaved => afterSaveTap(noteKey, wasSaved),
         props: {
-          ref,
+          // One element, two holders: the desk panel anchors to it, and the row's slot is found from it.
+          ref: element => {
+            button.current = element;
+            if (menuRef && typeof menuRef === 'object') (menuRef as React.MutableRefObject<HTMLButtonElement | null>).current = element;
+          },
           'aria-haspopup': 'menu',
           'aria-expanded': open,
           'aria-keyshortcuts': 'Shift+Enter',
@@ -84,38 +109,51 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
         },
       });
 
-  if (SAVE_NOTE_VARIANT !== 0) {
-    return <SaveMomentPreview variant={SAVE_NOTE_VARIANT} noteKey={noteKey} productId={productId} name={name} noted={noted} open={open} setOpen={setOpen} trigger={trigger} />;
-  }
 
+  const list = <PickerRows productId={productId} close={close} />;
   return (
     <>
-    {noted && !open && (
-      <ToastContainer
-        toasts={[{ id: noteKey, message: 'Saved', type: 'note', action: { label: 'Add to a collection', onClick: () => setOpen(true) } }]}
-        onDismiss={clearSaveNote}
-      />
-    )}
-    <AnchoredMenu
-      align="left"
-      width={232}
-      className="max-h-[60vh] overflow-y-auto !bg-tea-elevated"
-      open={open}
-      onOpenChange={setOpen}
-      trigger={menu => trigger(menu.ref)}
-    >
-      {close => <PickerRows productId={productId} close={close} />}
-    </AnchoredMenu>
+      {noted && !open && (slot ? createPortal(
+        <div
+          role="status"
+          className="-mt-2 flex animate-[fadeIn_0.2s_ease-out] cursor-default items-center gap-3 pb-1.5 pl-16 motion-reduce:animate-none"
+          onClick={event => event.stopPropagation()}
+        >
+          <span aria-hidden="true" className="h-px w-5 bg-tea-gold" />
+          <span className={`${CAPS} text-tea-gold`}>Saved</span>
+          <button type="button" onClick={() => setOpen(true)} className={`inline-flex min-h-tap items-center gap-1 ${CAPS} text-tea-text-sec transition-colors hover:text-tea-text`}>
+            Add to a collection
+            <Icons.Next className="h-3 w-3" aria-hidden="true" />
+          </button>
+        </div>,
+        slot,
+      ) : (
+        <ToastContainer
+          toasts={[{ id: noteKey, message: 'Saved', type: 'note', action: { label: 'Add to a collection', onClick: () => setOpen(true) } }]}
+          onDismiss={clearSaveNote}
+        />
+      ))}
+      <AnchoredMenu align="left" width={320} className="max-h-[70vh] overflow-y-auto !bg-tea-elevated px-4 pb-1 pt-3" open={wide && open} onOpenChange={setOpen} trigger={menu => trigger(menu.ref)}>
+        {() => (
+          <>
+            <p className="truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
+            {list}
+          </>
+        )}
+      </AnchoredMenu>
+      <BottomSheet quiet open={!wide && open} onOpenChange={setOpen} title={name || 'Collections'} className="save-sheet">
+        <div className="px-3" onClick={event => event.stopPropagation()}>{list}</div>
+      </BottomSheet>
     </>
   );
 };
 
-/** How the list is dressed: today's menu, or one of the preview's looks. */
-export type PickerLook = 'menu' | 'ledger' | 'cells';
-
-export const PickerRows: React.FC<{ productId: string; close: () => void; look?: PickerLook }> = ({ productId, close, look = 'menu' }) => {
+/** The list itself: Likes, the person's own collections, a new one, and where they live. */
+const PickerRows: React.FC<{ productId: string; close: () => void }> = ({ productId, close }) => {
   const queryClient = useQueryClient();
   const made = useMyCollections().filter(row => row.source === 'made');
+  const liked = useAppStore(state => state.favoriteTeas.includes(productId));
+  const toggleLike = useAppStore(state => state.toggleFavoriteTea);
   const [busy, setBusy] = useState<string | null>(null);
   const [naming, setNaming] = useState(false);
   const [title, setTitle] = useState('');
@@ -150,85 +188,60 @@ export const PickerRows: React.FC<{ productId: string; close: () => void; look?:
     const name = title.trim();
     if (!name) return;
     keep();
-    if (await run('new', () => makeCollection({ title: name, product_ids: [productId] }))) close();
+    if (await run('new', () => makeCollection({ title: name, product_ids: [productId] }))) { setNaming(false); setTitle(''); }
   };
 
-  if (look !== 'menu') {
-    const cells = look === 'cells';
-    const row = cells
-      ? 'flex h-11 max-w-full flex-[1_0_auto] flex-col items-center justify-center gap-1 bg-tea-bg px-3 disabled:opacity-60 lg:flex-none lg:px-6'
-      : 'flex min-h-12 w-full items-center justify-between gap-3 border-t border-tea-border text-left disabled:opacity-60';
-    const caps = 'text-ui-9 uppercase leading-none tracking-[0.14em]';
-    return (
-      <div className={cells ? 'flex w-full flex-wrap gap-px bg-tea-border lg:w-auto' : 'flex w-full flex-col'}>
-        {made.map(item => {
-          const inIt = item.product_ids?.includes(productId) ?? false;
-          return (
-            <button key={item.id} type="button" role="menuitemcheckbox" aria-checked={inIt} disabled={busy !== null} onClick={() => toggle(item)} className={row}>
-              {cells ? (
-                <>
-                  <span className={`${caps} ${inIt ? 'text-tea-gold' : 'text-tea-text-sec'}`}>{inIt ? 'In' : 'Add to'}</span>
-                  <span className={`max-w-full truncate whitespace-nowrap font-display text-ui-15 leading-none ${inIt ? 'text-tea-gold' : 'text-tea-text'}`}>{item.title}</span>
-                </>
-              ) : (
-                <>
-                  <span className={`min-w-0 truncate font-display text-ui-18 ${inIt ? 'text-tea-gold' : 'text-tea-text'}`}>{item.title}</span>
-                  {inIt
-                    ? <Icons.Check className="h-4 w-4 shrink-0 text-tea-gold" aria-hidden="true" />
-                    : <span className={`${caps} shrink-0 text-tea-text-sec`}>Add</span>}
-                </>
-              )}
-            </button>
-          );
-        })}
-        {naming ? (
-          <form onSubmit={makeNew} className={cells ? 'flex h-11 flex-[1_0_100%] items-center gap-2 bg-tea-bg px-2' : 'flex min-h-12 items-center gap-2 border-t border-tea-border py-1'}>
-            <input autoFocus value={title} onChange={event => setTitle(event.target.value)} maxLength={120} placeholder="Name the collection" aria-label="Collection name"
-              className="h-9 min-w-0 flex-1 border-0 border-b border-tea-border bg-transparent font-display text-ui-18 text-tea-text outline-none placeholder:text-tea-text-sec focus:border-tea-gold" />
-            <button type="submit" disabled={busy !== null || !title.trim()} className="min-h-tap shrink-0 px-2 text-ui-10 uppercase tracking-[0.15em] text-tea-gold disabled:opacity-50">Make</button>
-          </form>
-        ) : (
-          <button type="button" role="menuitem" onClick={() => setNaming(true)} className={cells ? `${row} !flex-row !gap-1.5 text-tea-text-sec hover:text-tea-gold` : `${row} text-tea-text-sec hover:text-tea-gold`}>
-            <span className="text-ui-10 uppercase tracking-[0.15em]">New collection</span>
-            <Icons.Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          </button>
-        )}
-        {error && <p role="alert" className="w-full bg-tea-bg py-2 text-ui-12 text-tea-error">{error}</p>}
-      </div>
-    );
-  }
+  const line = 'flex min-h-12 items-center gap-2 border-t border-tea-border';
+  const pick = 'flex min-h-12 min-w-0 flex-1 items-center justify-between gap-3 text-left disabled:opacity-60';
+  const name = (on: boolean) => `min-w-0 truncate font-display text-ui-18 ${on ? 'text-tea-gold' : 'text-tea-text'}`;
+  const mark = (on: boolean) => (on
+    ? <Icons.Check className="h-4 w-4 shrink-0 text-tea-gold" aria-hidden="true" />
+    : <span className="text-ui-9 uppercase leading-none tracking-[0.14em] text-tea-text-sec">Add</span>);
 
   return (
-    <>
+    <div data-testid="save-picker" className="flex w-full flex-col">
+      <div className={line}>
+        <button type="button" role="menuitemcheckbox" aria-checked={liked} onClick={() => toggleLike(productId)} className={pick}>
+          <span className={name(liked)}>Likes</span>
+          {mark(liked)}
+        </button>
+      </div>
       {made.map(row => {
         const inIt = row.product_ids?.includes(productId) ?? false;
         return (
-          <button key={row.id} type="button" role="menuitemcheckbox" aria-checked={inIt} disabled={busy !== null} onClick={() => toggle(row)} className={ROW}>
-            <span className="min-w-0 truncate">{row.title}</span>
-            {inIt && <Icons.Check className="h-3.5 w-3.5 shrink-0 text-tea-gold" aria-hidden="true" />}
-          </button>
+          <div key={row.id} className={line}>
+            <button type="button" role="menuitemcheckbox" aria-checked={inIt} disabled={busy !== null} onClick={() => toggle(row)} className={pick}>
+              <span className={name(inIt)}>{row.title}</span>
+              {mark(inIt)}
+            </button>
+            {row.slug && <ShareCollectionButton slug={row.slug} title={row.title} className="border-l border-tea-border pl-3" />}
+          </div>
         );
       })}
       {naming ? (
-        <form onSubmit={makeNew} className={`flex items-center gap-2 px-3 py-2 ${made.length ? 'border-t border-tea-border' : ''}`}>
+        <form onSubmit={makeNew} className={`${line} py-1`}>
           <input
             autoFocus
             value={title}
             onChange={event => setTitle(event.target.value)}
             maxLength={120}
-            placeholder="Name"
+            placeholder="Name the collection"
             aria-label="Collection name"
-            className="input-field min-h-tap min-w-0 flex-1 px-3 py-2 text-ui-16"
+            className="h-9 min-w-0 flex-1 !border-0 !border-b !border-tea-border bg-transparent font-display text-ui-18 text-tea-text outline-none placeholder:text-tea-text-sec focus:!border-tea-gold focus:!shadow-none"
           />
-          <Button type="submit" variant="primary" size="sm" disabled={busy !== null || !title.trim()}>Make</Button>
+          <button type="submit" disabled={busy !== null || !title.trim()} className={`min-h-tap shrink-0 px-2 ${CAPS} text-tea-gold disabled:opacity-50`}>Make</button>
         </form>
       ) : (
-        <button type="button" role="menuitem" onClick={() => setNaming(true)} className={`${ROW} ${made.length ? 'border-t border-tea-border' : ''}`}>
-          <span>New collection</span>
-          <Icons.Plus className="h-3.5 w-3.5 shrink-0 text-tea-text-sec" aria-hidden="true" />
+        <button type="button" role="menuitem" onClick={() => setNaming(true)} className={`${line} justify-between text-tea-text-sec transition-colors hover:text-tea-gold`}>
+          <span className={CAPS}>New collection</span>
+          <Icons.Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </button>
       )}
-      {error && <p role="alert" className="px-3 py-2 text-ui-12 text-tea-error">{error}</p>}
-    </>
+      {error && <p role="alert" className="py-2 text-ui-12 text-tea-error">{error}</p>}
+      <Link to="/shop?tab=collection" onClick={close} className={`${line} justify-between ${CAPS} text-tea-text-sec transition-colors hover:text-tea-text`}>
+        Your collections
+        <Icons.Next className="h-3 w-3 shrink-0" aria-hidden="true" />
+      </Link>
+    </div>
   );
 };

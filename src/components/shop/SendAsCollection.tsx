@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Check, Copy, ExternalLink, Send, Share2 } from 'lucide-react';
 import { makeCollection } from '../../lib/madeCollectionsApi';
 import { useAppStore } from '../../lib/store';
+import { collectionLink, useShareLink } from './ShareCollection';
 
 /**
  * Saved teas sent as a collection: anyone signed in names it, adds a note if
@@ -27,7 +28,7 @@ export function SendAsCollection({ productIds, startOpen = false, onMade, onClos
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [made, setMade] = useState<{ url: string; title: string; leftOut: number } | null>(null);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy, share } = useShareLink();
 
   if (!productIds.length) return null;
   const count = `${productIds.length} ${productIds.length === 1 ? 'tea' : 'teas'}`;
@@ -49,7 +50,7 @@ export function SendAsCollection({ productIds, startOpen = false, onMade, onClos
     setError(null);
     try {
       const result = await makeCollection({ title: name, note: note.trim() || undefined, product_ids: productIds });
-      setMade({ url: `${window.location.origin}/c/${result.slug}`, title: name, leftOut: result.left_out });
+      setMade({ url: collectionLink(result.slug), title: name, leftOut: result.left_out });
       setOpen(false);
       onMade?.();
     } catch (err) {
@@ -57,18 +58,6 @@ export function SendAsCollection({ productIds, startOpen = false, onMade, onClos
     } finally {
       setBusy(false);
     }
-  };
-
-  const share = async () => {
-    if (!made) return;
-    if (navigator.share) {
-      try { await navigator.share({ title: made.title, url: made.url }); return; } catch { /* closed the sheet */ return; }
-    }
-    await copy();
-  };
-  const copy = async () => {
-    if (!made) return;
-    try { await navigator.clipboard.writeText(made.url); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* no clipboard */ }
   };
 
   return (
@@ -88,10 +77,10 @@ export function SendAsCollection({ productIds, startOpen = false, onMade, onClos
             <a href={made.url} target="_blank" rel="noopener noreferrer" className="btn-quiet tap-target">
               <ExternalLink size={13} /> Open
             </a>
-            <button type="button" onClick={copy} className="btn-secondary tap-target">
+            <button type="button" onClick={() => void copy(made.url)} className="btn-secondary tap-target">
               {copied ? <><Check size={13} /> Copied</> : <><Copy size={13} /> Copy link</>}
             </button>
-            <button type="button" onClick={share} className="btn-primary tap-target">
+            <button type="button" onClick={() => void share(made.title, made.url)} className="btn-primary tap-target">
               <Share2 size={13} /> Share
             </button>
           </div>

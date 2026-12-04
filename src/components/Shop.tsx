@@ -124,6 +124,12 @@ export const Shop: React.FC<ShopProps> = ({
       return next;
     }, { replace: true });
   }, [setSearchParams]);
+  // A link to a shelf from inside the shop ("Your collections" in the Save
+  // picker) changes the address without remounting: follow it.
+  const urlTab = searchParams.get('tab');
+  useEffect(() => {
+    if (urlTab === 'collection') setActiveTabState('collection');
+  }, [urlTab]);
   const urlStore = searchParams.get('store');
   useEffect(() => {
     if (urlStore && urlStore !== shopStoreSlug) {
