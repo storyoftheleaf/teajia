@@ -86,4 +86,11 @@ describe('undo a stock change', () => {
     const row = { reason: 'PAYMENT_CONFIRMED', movement_type: 'sale', delta: -50, created_at: new Date().toISOString() };
     expect(undoRefusal(row, Date.now(), true)).toBe('not_undoable');
   });
+
+  it('leaves an incoming-line receipt and a Curate-sourced change to their own way back', () => {
+    const base = { reason: 'RECEIPT', movement_type: 'receipt', delta: 100, created_at: new Date().toISOString() };
+    expect(undoRefusal({ ...base, inventory_receipt_line_id: 'line-1' }, Date.now(), true)).toBe('not_undoable');
+    expect(undoRefusal({ ...base, source_compass_entry_id: 'entry-1' }, Date.now(), true)).toBe('not_undoable');
+    expect(undoRefusal(base, Date.now(), true)).toBe(null);
+  });
 });

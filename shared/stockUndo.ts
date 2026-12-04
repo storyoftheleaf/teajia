@@ -29,6 +29,9 @@ export interface UndoableRow {
   delta: number | string;
   created_at: string | null;
   source_invoice_id?: string | null;
+  /** Set on a receipt received against an incoming line, or tied to a Curate field note: those have their own way back. */
+  inventory_receipt_line_id?: string | null;
+  source_compass_entry_id?: string | null;
 }
 
 /** D1's datetime('now') is "YYYY-MM-DD HH:MM:SS" in UTC; ISO strings pass through. */
@@ -42,7 +45,7 @@ export function ledgerTime(value: string | null | undefined): number {
 export function undoEndsAt(row: UndoableRow): number | null {
   if (!row.movement_type || !UNDOABLE_TYPES.has(row.movement_type)) return null;
   if (row.reason !== row.movement_type.toUpperCase()) return null;
-  if (row.source_invoice_id) return null;
+  if (row.source_invoice_id || row.inventory_receipt_line_id || row.source_compass_entry_id) return null;
   if (!Number(row.delta)) return null;
   const at = ledgerTime(row.created_at);
   if (!Number.isFinite(at)) return null;
