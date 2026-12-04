@@ -4,6 +4,14 @@ import { Link } from 'react-router-dom';
 import { Icons } from './components/Icons';
 import { VideoEmbed } from './components/shared/VideoEmbed';
 import { tableDoor } from './components/navSections';
+import EditablePhoto from './pages/read/EditablePhoto';
+import StoryEditorBar from './pages/read/StoryEditorBar';
+import { StoryEditProvider, useLiveStoryEdit } from './pages/read/storyEdit';
+
+/** One of the page's photographs, droppable and framed in the shared editor while Adrian edits the page. */
+const AboutPhoto: React.FC<{ name: string; y: number }> = ({ name, y }) => (
+  <EditablePhoto slot={name} alt="" fill placeholderBg="var(--tea-elevated)" defaultPhoto={{ url: `/photos/about/${name}.webp`, y }} />
+);
 
 /** Adrian's own page on Teajia, and his studio for his own work. */
 const ADRIAN_PAGE = '/people/adrian-rasmussen';
@@ -16,6 +24,13 @@ const ADRIAN_FILMS = [
 ] as const;
 
 export default function AboutPage() {
+  return <StoryEditProvider slug="about"><AboutContent /><StoryEditorBar corner /></StoryEditProvider>;
+}
+
+function AboutContent() {
+  // While Adrian edits the photos, his card is a plain box, so a tap on the photo edits it instead of leaving.
+  const editingPhotos = useLiveStoryEdit();
+  const Card = editingPhotos ? 'div' : Link;
   /** What people do here, each a real page on the site (Adrian, 2026-11-30: "the function of it"). */
   const ways = [
     { title: 'Learn deeper', line: 'Stories, lessons, and every tea, place and word explained.', to: '/read' },
@@ -35,8 +50,8 @@ export default function AboutPage() {
         <p className="subtitle">A space for people who love tea to learn deeper and share what they find.</p>
       </header>
 
-      <div className="aspect-[3/2] md:aspect-[16/7] bg-tea-elevated rounded-xl mb-12 md:mb-16 overflow-hidden border border-tea-border">
-        <img src="/photos/about/hero.webp" alt="" className="h-full w-full object-cover object-[50%_60%]" />
+      <div className="relative aspect-[3/2] md:aspect-[16/7] bg-tea-elevated rounded-xl mb-12 md:mb-16 overflow-hidden border border-tea-border">
+        <AboutPhoto name="hero" y={0.6} />
       </div>
 
       <section className="mb-16 md:mb-20 space-y-6">
@@ -58,11 +73,11 @@ export default function AboutPage() {
       </section>
 
       <div className="mb-16 md:mb-20 grid grid-cols-2 gap-3 md:gap-4">
-        <div className="aspect-[4/3] bg-tea-elevated rounded-xl overflow-hidden border border-tea-border">
-          <img src="/photos/about/pair-sourcing.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_62%]" />
+        <div className="relative aspect-[4/3] bg-tea-elevated rounded-xl overflow-hidden border border-tea-border">
+          <AboutPhoto name="pair-sourcing" y={0.62} />
         </div>
-        <div className="aspect-[4/3] bg-tea-elevated rounded-xl overflow-hidden border border-tea-border">
-          <img src="/photos/about/pair-session.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_55%]" />
+        <div className="relative aspect-[4/3] bg-tea-elevated rounded-xl overflow-hidden border border-tea-border">
+          <AboutPhoto name="pair-session" y={0.55} />
         </div>
       </div>
 
@@ -70,16 +85,16 @@ export default function AboutPage() {
       <section className="mb-16 md:mb-20 border-t border-tea-border pt-12 md:pt-16">
         <p className="label-caps mb-3">Who keeps it</p>
         <div className="flex flex-col md:flex-row gap-8 md:gap-12">
-          <Link
+          <Card
             to={ADRIAN_PAGE}
             className="relative isolate w-full md:w-[240px] aspect-[3/2] md:aspect-[4/5] overflow-hidden bg-tea-elevated rounded-xl border border-tea-border shrink-0 flex flex-col justify-end p-6 hover:border-tea-gold focus-visible:outline-tea-gold"
             aria-label="Adrian Rasmussen"
           >
-            <img src="/photos/about/founder.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_45%]" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-tea-bg" aria-hidden="true" />
+            <span className={editingPhotos ? "absolute inset-0 z-10" : "absolute inset-0 -z-20"}><AboutPhoto name="founder" y={0.45} /></span>
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-tea-bg" aria-hidden="true" />
             <p className="font-display text-ui-28 leading-tight text-tea-text">Adrian</p>
             <p className="font-display text-ui-20 leading-tight text-tea-text-sec">Rasmussen</p>
-          </Link>
+          </Card>
           <div className="flex flex-col justify-center space-y-4">
             <p className="body-prose">Adrian keeps this space, between Bali and California.</p>
             <div className="flex flex-wrap gap-x-6 gap-y-2">

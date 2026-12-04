@@ -7520,7 +7520,7 @@ body.cart-panel-open .commerce-dock {
 .crop-bar__save { color:var(--tea-gold-lt); }
 /* The adjust tools under the bar: two round values and one ruler, as a phone's own photo editor has them. */
 .crop-tools { display:flex; flex-direction:column; gap:var(--space-2); padding-block:var(--space-3); border-top:var(--border-w) solid var(--tea-border); }
-.crop-values { display:flex; justify-content:center; gap:var(--space-4); }
+.crop-values { display:flex; justify-content:center; gap:var(--space-2); flex-wrap:wrap; }
 .crop-value { border-radius:50%; border-color:var(--tea-border); font-size:var(--fs-ui-11); font-variant-numeric:tabular-nums; }
 .crop-value[aria-pressed="true"] { border-color:var(--tea-gold-lt); color:var(--tea-gold-lt); }
 .crop-reset { color:var(--tea-gold-lt); }

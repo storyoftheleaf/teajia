@@ -12,6 +12,8 @@ import { useTeaHouseWork } from '../../lib/teaHousesApi';
 import { teaHousePagePath } from '../../lib/teaHousesContract';
 import { housesDoor } from '../../components/navSections';
 import { homeDoorsLaunchFour } from './homeDoors';
+import EditablePhoto from '../read/EditablePhoto';
+import { useLiveStoryEdit } from '../read/storyEdit';
 
 /**
  * Home's Launch 4 parts (slice K7 of
@@ -41,11 +43,11 @@ export const HOME_PHOTO = {
 } as const;
 
 /** The small picture beside each door, by its word: Adrian's own photographs, one a door (2026-11-29). */
-const DOOR_PICTURE: Record<string, { src: string; position: string; zoom?: number } | undefined> = {
-  Discover: { src: '/photos/home/door-discover.webp', position: '50% 50%' },
-  Source: { src: '/photos/home/door-source.webp', position: '50% 50%' },
-  Deepen: { src: '/photos/home/door-deepen.webp', position: '50% 50%' },
-  Create: { src: '/photos/home/door-create.webp', position: '50% 50%' },
+const DOOR_PICTURE: Record<string, { url: string; x?: number; y?: number } | undefined> = {
+  Discover: { url: '/photos/home/door-discover.webp' },
+  Source: { url: '/photos/home/door-source.webp' },
+  Deepen: { url: '/photos/home/door-deepen.webp' },
+  Create: { url: '/photos/home/door-create.webp' },
 };
 
 /**
@@ -54,12 +56,16 @@ const DOOR_PICTURE: Record<string, { src: string; position: string; zoom?: numbe
  * words and a small picture. One column on a phone, two from lg. The number
  * is drawn by a counter, so a door's text stays its word and its words.
  */
-export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = '' }) => (
+export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = '' }) => {
+  // While Adrian edits the page's photos, a door is a plain row, so a tap on its picture edits it instead of leaving.
+  const editingPhotos = useLiveStoryEdit();
+  return (
   <nav aria-label="Homepage destinations" data-testid="home-four-doors" className={`grid grid-cols-1 lg:grid-cols-2 lg:gap-x-14 [counter-reset:door] ${className}`}>
     {homeDoorsLaunchFour().map(door => {
       const picture = DOOR_PICTURE[door.accent];
+      const Row = editingPhotos ? 'div' : Link;
       return (
-        <Link
+        <Row
           key={door.accent}
           to={door.to}
           className="group grid grid-cols-[1.75rem_minmax(0,1fr)_5.25rem] lg:grid-cols-[2.25rem_minmax(0,1fr)_7.5rem] items-center gap-x-3 border-b border-tea-border py-5 lg:py-7 [counter-increment:door] before:content-[counter(door,lower-roman)] before:font-display before:italic before:text-ui-18 before:text-tea-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg"
@@ -69,25 +75,19 @@ export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = ''
             <span className="type-door-words mt-1 block break-words text-tea-text-sec">{door.words}</span>
           </span>
           <span
-            aria-hidden="true"
+            aria-hidden={editingPhotos ? undefined : true}
             className={`relative aspect-square w-full overflow-hidden bg-tea-surface ${picture ? 'block' : "type-door-mark flex items-center justify-center text-tea-gold"}`}
           >
             {picture && (
-              <img
-                src={picture.src}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover saturate-[.85]"
-                style={{ objectPosition: picture.position, transform: picture.zoom ? `scale(${picture.zoom})` : undefined, transformOrigin: picture.position }}
-              />
+              <EditablePhoto slot={`door-${door.accent.toLowerCase()}`} alt={`${door.accent} door`} fill compact placeholderBg="var(--tea-surface)" defaultPhoto={picture} imgClassName="saturate-[.85]" />
             )}
           </span>
-        </Link>
+        </Row>
       );
     })}
   </nav>
-);
+  );
+};
 
 /** Where the consult plate leads with the new bar: Tea Houses once its pages are open, otherwise the consult as today. */
 export function consultPlatePath(): string {

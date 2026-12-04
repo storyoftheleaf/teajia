@@ -5,19 +5,6 @@ import { shrinkImage } from '../../../pages/read/imageUtils';
 /** What the upload endpoint accepts (worker validateUpload). Anything else is re-encoded first. */
 const SENDABLE = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
-/** A focal point as the page applies it: CSS object-position, two percentages. */
-export type Focus = { x: number; y: number };
-
-export function focusToCss(focus: Focus): string {
-  return `${Math.round(focus.x * 10) / 10}% ${Math.round(focus.y * 10) / 10}%`;
-}
-
-export function cssToFocus(value: string | null | undefined): Focus {
-  const match = (value ?? '').match(/^(\d{1,3}(?:\.\d+)?)% (\d{1,3}(?:\.\d+)?)%$/);
-  if (!match) return { x: 50, y: 50 };
-  return { x: Math.min(100, Number(match[1])), y: Math.min(100, Number(match[2])) };
-}
-
 /** The first image in a drop or a paste, or every image when `all` is set. */
 export function imagesFrom(list: DataTransferItemList | FileList | null | undefined, all = false): File[] {
   if (!list) return [];
