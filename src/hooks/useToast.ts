@@ -1,13 +1,16 @@
 import { useState, useCallback } from 'react';
 import { TIMING } from '../constants/admin';
 
-export type ToastType = 'success' | 'error' | 'warning' | 'info';
+/** `note` is the quiet one: the page's own surface, for a word after something the person just did. */
+export type ToastType = 'success' | 'error' | 'warning' | 'info' | 'note';
 
 export interface Toast {
   id: string;
   message: string;
   type: ToastType;
   duration?: number;
+  /** One thing the person may do about it, as words to press. */
+  action?: { label: string; onClick: () => void };
 }
 
 export const useToast = () => {

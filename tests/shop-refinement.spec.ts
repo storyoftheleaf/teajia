@@ -142,6 +142,25 @@ test('a tap on Save saves at once; holding it offers the collections the person 
   await expect(page.getByRole('button', { name: 'Unsave Grounded Shou', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('menu')).toHaveCount(0);
 
+  // The tap is answered with one short note, which leads on to the same picker.
+  const note = page.getByRole('alert').filter({ hasText: 'Saved' });
+  await expect(note).toHaveCount(1);
+  await note.getByRole('button', { name: 'Add to a collection', exact: true }).click();
+  await expect(page).toHaveURL(/\/shop$/);
+  await expect(page.getByRole('menu').getByRole('menuitemcheckbox', { name: 'Evening teas' })).toHaveAttribute('aria-checked', 'true');
+  await expect(note).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('menu')).toHaveCount(0);
+  // Unsaving says nothing, and a second save shows one note, not two.
+  await page.getByRole('button', { name: 'Unsave Grounded Shou', exact: true }).click();
+  await expect(note).toHaveCount(0);
+  await page.getByRole('button', { name: 'Save Grounded Shou', exact: true }).click();
+  await page.getByRole('button', { name: 'Save Moonlight White', exact: true }).click();
+  await expect(note).toHaveCount(1);
+  await note.getByRole('button', { name: 'Dismiss notification' }).click();
+  await expect(note).toHaveCount(0);
+  await page.getByRole('button', { name: 'Unsave Moonlight White', exact: true }).click();
+
   // Holding opens the picker and does not save by itself.
   const tile = page.getByRole('button', { name: 'Save Moonlight White', exact: true });
   const box = (await tile.boundingBox())!;
@@ -184,6 +203,10 @@ test('a guest who holds Save gets what a tap gives: the tea is saved and no pick
   await page.mouse.up();
   await expect(page.getByRole('button', { name: 'Unsave Moonlight White', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('menu')).toHaveCount(0);
+  // A tap by a guest saves and says nothing more.
+  await page.getByRole('button', { name: 'Save Grounded Shou', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Unsave Grounded Shou', exact: true })).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
 test('loads stored product photos in the gallery and enlarged viewer', async ({ page }) => {
