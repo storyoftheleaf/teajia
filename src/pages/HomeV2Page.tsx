@@ -20,7 +20,7 @@ import { homeBarOpen } from '../lib/homeBar';
 import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
 import { HomeFind } from './home/HomeFind';
 import { HomeYourTeas, type AddToOrder } from './home/HomeWelcomeBack';
-import { PORCELAIN_PIECE, useMagazinePiece } from './home/magazinePiece';
+import { PORCELAIN_PIECE } from './home/magazinePiece';
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
 
 /**
@@ -78,7 +78,6 @@ const CONSULT_PHOTO = HOME_PHOTO.pour;
  *  and public/, because a customer in China cannot load one. See
  *  public/home/README.md; they go when the real photographs arrive. */
 const TEMPLATE = {
-  piece: '/home/standin-piece.webp',
   tea: '/photos/home/featured-fallback.webp',
 };
 
@@ -156,23 +155,18 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
     : null;
   const shopPrice = useShopPrice();
 
-  // The plate's piece: the newest story published from Manage, and
-  // Porcelain and Tea until there is one (magazinePiece.ts).
-  const piece = useMagazinePiece();
+  // The plate's piece: Porcelain and Tea, the featured article (magazinePiece.ts).
+  const piece = PORCELAIN_PIECE;
   // Porcelain and Tea's own cover portrait, the one Adrian drops onto the
   // story page and publishes there. The moment it is live there it is live here.
   const { data: pieceContent } = useQuery({
     queryKey: ['story-content', PORCELAIN_PIECE.slug, 'published'],
     queryFn: () => api.storyContent.get(PORCELAIN_PIECE.slug) as Promise<{ photos?: Record<string, PhotoVal> }>,
     staleTime: 5 * 60 * 1000,
-    enabled: piece.slug === PORCELAIN_PIECE.slug,
   });
   // A portrait dropped onto the story page and published still wins; until
-  // then the plate shows the portrait the story itself was built with. A
-  // published story brings its own cover, or the stand-in when it has none.
-  const portrait: PhotoVal = piece.slug === PORCELAIN_PIECE.slug
-    ? pieceContent?.photos?.portrait ?? PIECE_PORTRAIT
-    : { url: piece.cover ?? TEMPLATE.piece, crop: { scale: 1, x: 0.5, y: 0.5 } };
+  // then the plate shows the portrait the story itself was built with.
+  const portrait: PhotoVal = pieceContent?.photos?.portrait ?? PIECE_PORTRAIT;
 
 
   // The page breaks out of the main column's gutter, and on desktop out of the
@@ -261,7 +255,7 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
         <Plate
           label="From the magazine"
           to={piece.to}
-          title={piece.slug === PORCELAIN_PIECE.slug ? <>Porcelain <span className="italic text-tea-gold">and Tea</span></> : piece.title}
+          title={<>Porcelain <span className="italic text-tea-gold">and Tea</span></>}
           body={piece.dek}
           src={portrait.url}
           crop={portrait.crop}
