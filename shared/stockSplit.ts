@@ -109,3 +109,34 @@ export function countAtPlace(split: StockSplit, placeId: string, counted: number
   const places = split.places.map(row => (row.place_id === placeId ? { ...row, amount: clean(counted) } : row));
   return { total: clean(split.total + gain - drawn), places, not_placed: clean(split.not_placed - drawn) };
 }
+
+/**
+ * The place an invoice line takes from when nobody chose one: the place that
+ * holds the most of the tea, the shop's first place on a tie (Adrian,
+ * 2026-12-04, "Yes, it can take stock away like that"). Null when the shop
+ * has no places, or none holds any of it.
+ */
+export function placeHoldingMost(split: StockSplit): string | null {
+  let best: PlacedAmount | null = null;
+  for (const row of split.places) if (row.amount > 0 && (!best || row.amount > best.amount)) best = row;
+  return best?.place_id ?? null;
+}
+
+/**
+ * A sale taken from one place. The place gives what it holds; anything more
+ * comes from what is not placed yet, then from the other places in the shop's
+ * order, so a short place never stops a paid order. The total falls by
+ * `amount` (never below 0).
+ */
+export function takeForSale(split: StockSplit, placeId: string | null, amount: number): StockSplit {
+  let left = clean(Math.min(Math.max(0, amount), split.total));
+  const places = split.places.map(row => ({ ...row }));
+  const takeFrom = (row: PlacedAmount) => { const take = Math.min(row.amount, left); row.amount = clean(row.amount - take); left = clean(left - take); };
+  const chosen = placeId ? places.find(row => row.place_id === placeId) : undefined;
+  if (chosen) takeFrom(chosen);
+  const fromUnplaced = Math.min(split.not_placed, left);
+  left = clean(left - fromUnplaced);
+  for (const row of places) if (left > 0 && row !== chosen) takeFrom(row);
+  const total = clean(split.total - Math.min(Math.max(0, amount), split.total));
+  return { total, places, not_placed: clean(split.not_placed - fromUnplaced) };
+}

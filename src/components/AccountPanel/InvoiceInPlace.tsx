@@ -3,6 +3,7 @@ import { Button } from '../shared/Button';
 import { OrderPayLink } from '../../admin/components/OrderPayLink';
 import { OrderPaymentsPanel } from '../../admin/components/OrderPayments';
 import { SendRecordPanel } from '../../admin/components/SendRecordPanel';
+import { InvoiceStockPlaces } from '../../admin/components/inventory/InvoiceStockPlaces';
 import { ToastProvider } from '../../admin/components/Toast';
 import { editInvoicePath, waitingInvoicePath, type WaitingInvoice } from './invoicesWaiting';
 
@@ -31,6 +32,7 @@ const InvoiceInPlace: React.FC<{
         />
       )}
       <SendRecordPanel kind="invoice" id={invoice.id} />
+      <InvoiceStockPlaces invoiceId={invoice.id} />
       <OrderPaymentsPanel
         readOnly={invoice.draft}
         invoiceId={invoice.id}

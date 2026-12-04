@@ -66,8 +66,8 @@ describe('reading the stored states', () => {
     // /read/history is a draft in the map, /read/porcelain-and-tea is live there.
     expect(access('/read/history')).toBe('true');
     expect(access('/read/porcelain-and-tea')).toBe('false');
-    // A path with no stored state is the map's: /read/ritual live, /read/legend a draft.
-    expect(access('/read/ritual')).toBe('true');
+    // A path with no stored state is the map's: /read/leaf-to-liquor public, /read/legend a draft.
+    expect(access('/read/leaf-to-liquor')).toBe('true');
     expect(access('/read/legend')).toBe('false');
   });
 

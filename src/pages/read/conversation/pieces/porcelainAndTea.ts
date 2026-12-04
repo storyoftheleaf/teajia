@@ -81,5 +81,6 @@ export const porcelainAndTea: ConversationSpec = {
     { to: '/read/rock-remembers', kicker: 'Conversation', title: 'The Rock Remembers', blurb: 'A Wuyi roaster on fire, patience and lineage.' },
     { to: '/read/ritual', kicker: 'Ritual', title: 'Seven Steeps', blurb: 'The same leaves, brewed seven ways, scroll to pour.' },
     { to: '/read/tasting', kicker: 'Tasting', title: 'The Vocabulary of Taste', blurb: 'A turning flavour wheel and a tasting radar.' },
+    { to: '/read/lessons', kicker: 'Lessons', title: 'The practice', blurb: 'Discover your tea, then the practice, one step at a time.' },
   ],
 };

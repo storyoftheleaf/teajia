@@ -47,7 +47,7 @@ function signIn(claims: Record<string, unknown> | null) {
 }
 
 const RAIL: MoreLink[] = [
-  { to: '/read/ritual', kicker: 'The Ritual', title: 'Seven Steeps', blurb: 'The same leaves, brewed seven ways.' },
+  { to: '/read/porcelain-and-tea', kicker: 'Conversation', title: 'Porcelain and Tea', blurb: 'Old tea ware, lacquer, and a restorer.' },
   { to: '/read/history', kicker: 'History', title: 'Ten Thousand Mornings', blurb: 'Five thousand years of tea.' },
   { to: '/read/rock-remembers', kicker: 'Conversation', title: 'The Rock Remembers', blurb: 'A Wuyi roaster on fire.' },
 ];
@@ -64,8 +64,8 @@ describe('MoreFooter', () => {
   it('names no draft to a visitor, and links to none', () => {
     signIn(null);
     const html = render(RAIL);
-    expect(html).toContain('/read/ritual');
-    expect(html).toContain('Seven Steeps');
+    expect(html).toContain('/read/porcelain-and-tea');
+    expect(html).toContain('Porcelain and Tea');
     // Both the href and the title: a card that leaked either one told a visitor
     // an unpublished piece exists.
     expect(html).not.toContain('/read/history');
