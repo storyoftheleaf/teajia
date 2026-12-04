@@ -8317,7 +8317,7 @@ const handleGetStockLedger: Handler = async (request, env) => {
          LEFT JOIN products p ON sl.product_id = p.id
          LEFT JOIN batches b ON sl.batch_id = b.id
          WHERE sl.product_id = ? AND sl.account_id = ?
-         ORDER BY sl.created_at DESC LIMIT ? OFFSET ?`
+         ORDER BY sl.created_at DESC, sl.rowid DESC LIMIT ? OFFSET ?`
       ).bind(productId, accountId, limit, offset).all(),
       env.DB.prepare(
         `SELECT COUNT(*) as total FROM stock_ledger WHERE product_id = ? AND account_id = ?`
