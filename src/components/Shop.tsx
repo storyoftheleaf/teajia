@@ -435,7 +435,8 @@ export const Shop: React.FC<ShopProps> = ({
   const barReview = canReview || (import.meta.env.DEV && searchParams.get('owner') === '1');
   const barHead: ShopBarHead | null = barVariant && !selectedDraft ? {
     variant: barVariant,
-    tabs,
+    // Bar 7 calls the Liked shelf Saved, after the Save on each tile that fills it.
+    tabs: barVariant === 7 ? tabs.map(tab => (tab.id === 'collection' ? { ...tab, label: 'Saved' } : tab)) : tabs,
     activeTab: browseTab,
     onTab: tabId => setActiveTab(tabId as ShopTab),
     review: barReview ? { unpublished: showUnpublished, set: setReviewMode } : undefined,

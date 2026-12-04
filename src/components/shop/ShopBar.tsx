@@ -28,13 +28,18 @@ import { CurrencySelect, CURRENCY_OPTIONS } from './CurrencySelect';
  *   4  The Console     a row of small readouts, label over value, one tap each
  *   5  The Index       the tea types themselves are the second row, one tap
  *   6  The Counter     boxed shelves, an always-open search field, icon controls
+ *
+ * Round three merges 4 and 6 (Adrian: "ideally this bar is dynamic, so if I
+ * click the search button, it opens up, but it's collapsed before that"):
+ *
+ *   7  The Drawer      one resting row; each mark opens its own drawer under it
  */
 
-export type ShopBarVariant = 1 | 2 | 3 | 4 | 5 | 6;
+export type ShopBarVariant = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export function readShopBarVariant(params: URLSearchParams): ShopBarVariant | null {
   const n = Number(params.get('bar'));
-  return n >= 1 && n <= 6 && Number.isInteger(n) ? (n as ShopBarVariant) : null;
+  return n >= 1 && n <= 7 && Number.isInteger(n) ? (n as ShopBarVariant) : null;
 }
 
 interface Option { id: string; label: string }
@@ -998,6 +1003,211 @@ const TheCounter: React.FC<BarProps> = ({ head, filters, ware }) => {
   );
 };
 
+/* ───────────────────────── 7 · The Drawer ───────────────────────── */
+
+type DrawerId = 'search' | 'filter' | 'price' | 'saved';
+
+/* A look preview only: the person's named collections are not wired to anything yet. */
+const DEMO_COLLECTIONS = import.meta.env.DEV ? ['Morning oolongs', 'For gifts', 'Aged'] : [];
+
+/** A mark on the resting row. Open, it is gold and reads as the way to close its drawer. */
+const DrawerMark: React.FC<{
+  label: string; open: boolean; lit?: boolean; count?: number; onClick: () => void; children: React.ReactNode;
+}> = ({ label, open, lit = false, count = 0, onClick, children }) => (
+  <button
+    type="button"
+    aria-label={open ? `Close ${label.toLowerCase()}` : label}
+    aria-expanded={open}
+    onClick={onClick}
+    className={`relative flex h-12 w-8 shrink-0 items-center justify-center transition-colors sm:w-10 ${tone(open || lit)}`}
+  >
+    {open ? <X className="h-4 w-4" aria-hidden="true" /> : children}
+    {!open && count > 0 && (
+      <span className="cta-solid absolute right-0 top-2 flex h-4 w-4 items-center justify-center rounded-full text-ui-9 font-bold">{count}</span>
+    )}
+  </button>
+);
+
+const TheDrawer: React.FC<BarProps> = ({ head, filters, ware }) => {
+  const currency = useAppStore(s => s.currency);
+  const setCurrency = useAppStore(s => s.setCurrency);
+  const onSaved = head.activeTab === 'collection';
+  const [drawer, setDrawer] = useState<DrawerId | null>(onSaved ? 'saved' : null);
+  // What the drawer last held, so it keeps its content while it closes.
+  const [shown, setShown] = useState<DrawerId>(drawer ?? 'filter');
+  const [collection, setCollection] = useState('');
+  const open = (id: DrawerId) => { setShown(id); setDrawer(id); };
+  const toggle = (id: DrawerId) => (drawer === id ? setDrawer(null) : open(id));
+
+  // Moving down the list puts the drawer away; the gold count on the mark stays.
+  useEffect(() => {
+    if (!drawer) return undefined;
+    const from = window.scrollY;
+    const onScroll = () => { if (window.scrollY > from + 24) setDrawer(null); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [drawer]);
+
+  const narrowed = activeWords(head, filters, ware).length;
+  const searchText = filters?.search.text ?? '';
+
+  const cells: { node: React.ReactNode; wide?: boolean }[] = [
+    ...(filters ? [
+      { node: <ReadoutMenu choice={filters.type} /> },
+      ...(filters.place ? [{ node: <ReadoutMenu choice={filters.place} /> }] : []),
+      ...(filters.feeling ? [{ node: <ReadoutMenu choice={filters.feeling} /> }] : []),
+      { node: <ReadoutMenu choice={filters.sort} align="right" /> },
+      ...(filters.saved ? [{ node: <ReadoutToggle label="Saved" toggle={filters.saved} /> }] : []),
+      ...(filters.bought ? [{ node: <ReadoutToggle label="Bought" toggle={filters.bought} testId="shop-bought-toggle" /> }] : []),
+    ] : []),
+    ...(ware ? [{ node: <ReadoutMenu choice={ware.category} /> }, { node: <ReadoutMenu choice={ware.view} /> }] : []),
+    ...(head.review ? [{
+      wide: true,
+      node: (
+        <button type="button" aria-pressed={head.review.unpublished} onClick={() => head.review?.set(!head.review.unpublished)} className={CELL}>
+          <span className={CELL_LABEL}>Show</span>
+          <span className={`max-w-full truncate font-display text-ui-14 leading-none transition-colors min-[390px]:text-ui-15 ${head.review.unpublished ? 'text-tea-gold' : 'text-tea-text-sec'}`}>Unpublished</span>
+        </button>
+      ),
+    }] : []),
+  ];
+
+  const body: Record<DrawerId, React.ReactNode> = {
+    search: filters && (
+      <label className="flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-tea-border bg-tea-surface px-2.5 focus-within:border-tea-gold lg:max-w-xl" data-testid="tea-shop-search">
+        <Icons.Search className="h-4 w-4 shrink-0 text-tea-text-sec" aria-hidden="true" />
+        <input
+          type="search"
+          autoFocus={drawer === 'search'}
+          value={searchText}
+          onChange={event => filters.search.set(event.target.value)}
+          onKeyDown={event => { if (event.key === 'Escape') { filters.search.set(''); setDrawer(null); } }}
+          placeholder="Search teas"
+          aria-label="Search teas"
+          className="h-full w-full min-w-0 flex-1 appearance-none !border-0 bg-transparent text-ui-16 text-tea-text outline-none placeholder:text-tea-text-sec focus:!shadow-none focus:!outline-none [&::-webkit-search-cancel-button]:appearance-none"
+          style={{ fontFamily: 'var(--font-body)' }}
+        />
+        {searchText !== '' && (
+          <button type="button" aria-label="Clear search" onClick={() => filters.search.set('')} className="tap-target -mr-2.5 shrink-0 text-tea-text-sec hover:text-tea-text">
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        )}
+      </label>
+    ),
+    filter: (
+      <div className="grid w-full auto-cols-fr grid-flow-col lg:flex lg:w-auto">
+        {cells.map((cell, index) => (
+          <div key={index} className={`min-w-0 ${cell.wide ? 'col-span-2' : ''} ${index > 0 ? 'border-l border-tea-border' : ''}`}>{cell.node}</div>
+        ))}
+      </div>
+    ),
+    price: (
+      <div className="flex w-full items-center gap-x-3 lg:gap-x-5">
+        <div role="group" aria-label="Currency" className="flex h-11 min-w-0 flex-1 flex-wrap gap-x-2.5 overflow-hidden min-[390px]:gap-x-3 lg:gap-x-5">
+          {CURRENCY_OPTIONS.map(option => (
+            <button
+              key={option.code}
+              type="button"
+              aria-pressed={option.code === currency}
+              onClick={() => setCurrency(option.code)}
+              className={`relative inline-flex h-11 shrink-0 items-center text-ui-10 uppercase tracking-[0.12em] transition-colors ${option.code === currency ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}
+            >
+              {option.code}
+              {option.code === currency && <span aria-hidden="true" className="absolute inset-x-0 bottom-2 h-px bg-tea-gold" />}
+            </button>
+          ))}
+        </div>
+        {head.stores && <StoreMenu stores={head.stores} />}
+        {filters && <PriceSeg weight={filters.weight} />}
+      </div>
+    ),
+    saved: (
+      <div className="flex w-full items-center gap-x-2">
+        <div className="flex h-11 min-w-0 flex-1 flex-wrap items-center gap-x-1.5 overflow-hidden">
+        {[{ id: '', label: 'All saved' }, ...DEMO_COLLECTIONS.map(name => ({ id: name, label: name }))].map(chip => (
+          <span key={chip.id || 'all'} className="flex h-11 shrink-0 items-center">
+            <Button type="button" variant="chip" size="sm" aria-pressed={collection === chip.id} onClick={() => setCollection(chip.id)}>{chip.label}</Button>
+          </span>
+        ))}
+        </div>
+        <button type="button" aria-label="New collection" className={`inline-flex min-h-tap shrink-0 items-center gap-1 border-l border-tea-border pl-3 ${CAPS} text-tea-text-sec transition-colors hover:text-tea-gold`}>
+          <Icons.Plus className="h-3.5 w-3.5" aria-hidden="true" />New<span className="hidden sm:inline">&nbsp;collection</span>
+        </button>
+      </div>
+    ),
+  };
+
+  return (
+    <div data-testid="shop-bar" className={`${BAR2} relative`}>
+      <div className="flex h-12 items-center gap-x-1">
+        <div role="tablist" aria-label="Shop shelves" className="mr-auto flex h-9 min-w-0 overflow-hidden rounded-md border border-tea-border">
+          {head.tabs.map((tab, index) => {
+            const on = tab.id === head.activeTab;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => head.onTab(tab.id)}
+                className={`min-w-0 shrink-0 px-1 text-ui-9 uppercase tracking-[0.06em] transition-colors min-[360px]:px-1.5 min-[390px]:text-ui-10 min-[390px]:tracking-[0.08em] sm:px-4 lg:px-6 ${index > 0 ? 'border-l border-tea-border' : ''} ${
+                  on ? 'bg-tea-gold/10 text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+        {filters && (
+          <DrawerMark label="Search teas" open={drawer === 'search'} lit={searchText !== ''} onClick={() => toggle('search')}>
+            <Icons.Search className="h-4 w-4" aria-hidden="true" />
+          </DrawerMark>
+        )}
+        {onSaved ? (
+          <DrawerMark label="Collections" open={drawer === 'saved'} lit={collection !== ''} onClick={() => toggle('saved')}>
+            <Icons.Bookmark className="h-4 w-4" aria-hidden="true" />
+          </DrawerMark>
+        ) : cells.length > 0 && (
+          <DrawerMark label="Filters" open={drawer === 'filter'} lit={narrowed > 0} count={narrowed} onClick={() => toggle('filter')}>
+            <Icons.Filter className="h-4 w-4" aria-hidden="true" />
+          </DrawerMark>
+        )}
+        {/* A keylined chip with a chevron, so it reads as something to press. */}
+        <button
+          type="button"
+          aria-label={`Prices in ${currency}${filters ? `, for ${filters.weight.value} grams` : ''}`}
+          aria-expanded={drawer === 'price'}
+          onClick={() => toggle('price')}
+          className={`num ml-0.5 inline-flex h-8 shrink-0 items-center gap-1 rounded-md border px-1.5 text-ui-10 uppercase tracking-[0.04em] sm:px-2.5 transition-colors ${
+            drawer === 'price' ? 'border-tea-gold bg-tea-gold/10 text-tea-gold' : 'border-tea-border text-tea-text hover:border-tea-gold'
+          }`}
+        >
+          <span>{currency}{filters ? <span className="hidden min-[360px]:inline">{` · ${filters.weight.value}g`}</span> : null}</span>
+          <Icons.ChevronDown className={`h-3 w-3 transition-transform duration-200 motion-reduce:transition-none ${drawer === 'price' ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+        {head.cart && <IconCart cart={head.cart} />}
+      </div>
+      {/* The drawer lies over the top of the list, so opening it never moves the page. */}
+      <div
+        data-testid="shop-bar-drawer"
+        data-open={drawer !== null}
+        inert={drawer === null}
+        className={`absolute inset-x-0 top-full grid overflow-hidden bg-tea-bg px-4 transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none md:px-6 lg:px-4 ${
+          drawer ? 'grid-rows-[1fr] border-b border-t border-tea-border opacity-100 shadow-lg' : 'pointer-events-none grid-rows-[0fr] opacity-0'
+        }`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div key={shown} className="flex h-11 items-center animate-[fadeIn_0.18s_ease-out] motion-reduce:animate-none">
+            {body[shown]}
+          </div>
+          <div className="h-2" />
+        </div>
+      </div>
+    </div>
+  );
+};
+
 /**
  * Dev only (`&notch=1`): an iPhone 15/16 Pro status bar drawn over the page, so
  * a screenshot shows how a bar sits under the clock and the Dynamic Island.
@@ -1029,6 +1239,7 @@ export const ShopBar: React.FC<BarProps> = props => (
       : props.head.variant === 3 ? <TheCapsule {...props} />
       : props.head.variant === 4 ? <TheConsole {...props} />
       : props.head.variant === 5 ? <TheIndex {...props} />
-      : <TheCounter {...props} />}
+      : props.head.variant === 6 ? <TheCounter {...props} />
+      : <TheDrawer {...props} />}
   </>
 );
