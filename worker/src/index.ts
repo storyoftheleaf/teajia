@@ -31282,10 +31282,12 @@ const handleListMyCollections: Handler = async (request, env) => {
   const list = (rows.results ?? []) as any[];
   const ids = list.map(r => r.id);
   const thumbMap = new Map<string, string[]>();
+  // What each one holds, so the Save picker can tick the collections a tea is already in.
+  const productMap = new Map<string, string[]>();
   if (ids.length) {
     const placeholders = ids.map(() => '?').join(',');
     const thumbRows = await env.DB.prepare(
-      `SELECT ci.collection_id, p.image_url
+      `SELECT ci.collection_id, ci.product_id, p.image_url
          FROM collection_items ci JOIN products p ON p.id = ci.product_id
         WHERE ci.collection_id IN (${placeholders})
         ORDER BY ci.collection_id, ci.position`
@@ -31293,6 +31295,7 @@ const handleListMyCollections: Handler = async (request, env) => {
     for (const r of (thumbRows.results ?? []) as any[]) {
       const arr = thumbMap.get(r.collection_id) ?? [];
       if (arr.length < 3 && r.image_url) { arr.push(r.image_url); thumbMap.set(r.collection_id, arr); }
+      productMap.set(r.collection_id, [...(productMap.get(r.collection_id) ?? []), r.product_id]);
     }
   }
 
@@ -31309,6 +31312,7 @@ const handleListMyCollections: Handler = async (request, env) => {
         ? (r.curator_display_name || r.curator_user_name || null) : null,
       item_count: r.item_count,
       thumbnails: thumbMap.get(r.id) ?? [],
+      product_ids: productMap.get(r.id) ?? [],
     })),
   });
 };
@@ -31441,6 +31445,67 @@ const handleMakeCollection: Handler = async (request, env) => {
     ).bind(newId('sc'), claims.sub, id, slug, now, now),
   ]);
   return json({ id, slug, item_count: teas.length, left_out: wanted.length - teas.length }, 201);
+};
+
+// A collection its maker may still change: one they made, on their shelf, not taken down.
+async function loadMadeCollection(request: Request, env: Env, collectionId: string): Promise<{ error: Response } | { userId: string; accountId: string }> {
+  const authErr = await requireAuth(request, env);
+  if (authErr) return { error: authErr };
+  const claims = parseToken(isAuthed(request)!);
+  if (!claims) return { error: json({ error: 'Invalid token' }, 401) };
+  const row = await env.DB.prepare(
+    `SELECT c.account_id, c.curator_user_id,
+            EXISTS (SELECT 1 FROM saved_collections sc WHERE sc.collection_id = c.id AND sc.user_id = ? AND sc.source = 'made') AS made
+       FROM collections c WHERE c.id = ? AND c.status != 'archived'`
+  ).bind(claims.sub, collectionId).first() as { account_id: string; curator_user_id: string | null; made: number } | null;
+  if (!row) return { error: json({ error: 'Collection not found' }, 404) };
+  if (row.curator_user_id !== claims.sub || !row.made) return { error: json({ error: 'Only the person who made this collection can change it' }, 403) };
+  return { userId: claims.sub, accountId: row.account_id };
+}
+
+// POST /api/me/collections/:id/items { product_id } — the maker puts one more shop
+// tea in a collection they made (the Save tile's picker). Adding a tea that is
+// already there changes nothing. The price stays blank, so the shop's own applies.
+const handleAddMadeCollectionItem: Handler = async (request, env, params) => {
+  const made = await loadMadeCollection(request, env, params.id);
+  if ('error' in made) return made.error;
+  const body = await request.json().catch(() => ({})) as { product_id?: unknown };
+  const productId = typeof body.product_id === 'string' ? body.product_id : '';
+  if (!productId) return json({ error: 'product_id required' }, 400);
+
+  const product = await env.DB.prepare(
+    `SELECT p.account_id FROM products p WHERE p.id = ? AND ${PUBLIC_REQUEST_PRODUCT}`
+  ).bind(productId).first() as { account_id: string } | null;
+  if (!product) return json({ error: 'This tea is not in the shop now' }, 404);
+  if (product.account_id !== made.accountId) return json({ error: 'Make a collection from one shop at a time' }, 400);
+
+  const held = await env.DB.prepare(
+    `SELECT COUNT(*) AS n, COALESCE(MAX(position), 0) AS last, COALESCE(SUM(product_id = ?), 0) AS has
+       FROM collection_items WHERE collection_id = ?`
+  ).bind(productId, params.id).first() as { n: number; last: number; has: number };
+  if (held.has) return json({ ok: true, added: false, item_count: held.n });
+  if (held.n >= MADE_COLLECTION_MAX_TEAS) return json({ error: `A collection holds up to ${MADE_COLLECTION_MAX_TEAS} teas` }, 400);
+
+  const now = new Date().toISOString();
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT OR IGNORE INTO collection_items (id, collection_id, product_id, position, recommended_quantity, recommended_price_usd)
+       VALUES (?, ?, ?, ?, NULL, NULL)`
+    ).bind(newId('ci'), params.id, productId, held.last + 1),
+    env.DB.prepare(`UPDATE collections SET updated_at = ? WHERE id = ?`).bind(now, params.id),
+  ]);
+  return json({ ok: true, added: true, item_count: held.n + 1 }, 201);
+};
+
+// DELETE /api/me/collections/:id/items/:productId — the maker takes a tea out again.
+const handleRemoveMadeCollectionItem: Handler = async (request, env, params) => {
+  const made = await loadMadeCollection(request, env, params.id);
+  if ('error' in made) return made.error;
+  await env.DB.batch([
+    env.DB.prepare(`DELETE FROM collection_items WHERE collection_id = ? AND product_id = ?`).bind(params.id, params.productId),
+    env.DB.prepare(`UPDATE collections SET updated_at = ? WHERE id = ?`).bind(new Date().toISOString(), params.id),
+  ]);
+  return json({ ok: true });
 };
 
 // Public — recipient confirms their picks from a collection. No auth; link-gated
@@ -34603,6 +34668,8 @@ const routes: [string, string, Handler][] = [
   ['POST',   '/api/me/collections/save', handleSaveCollection],
   ['POST',   '/api/me/collections/received', handleReceiveCollection],
   ['POST',   '/api/me/collections/make', handleMakeCollection],
+  ['POST',   '/api/me/collections/:id/items', handleAddMadeCollectionItem],
+  ['DELETE', '/api/me/collections/:id/items/:productId', handleRemoveMadeCollectionItem],
   ['DELETE', '/api/me/collections/:id', handleUnsaveCollection],
 
   // Invoices — edit items

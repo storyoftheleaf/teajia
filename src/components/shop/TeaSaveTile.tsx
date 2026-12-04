@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Check } from '@phosphor-icons/react';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
+import { SaveCollectionPicker } from './SaveCollectionPicker';
 
 interface TeaSaveTileProps {
   year?: string | number | null;
@@ -17,6 +18,8 @@ interface TeaSaveTileProps {
   caption?: string;
   /** The strip's word in place of Save, for a tile that does something else (an invoice line's "Remove"). */
   actionLabel?: string;
+  /** The shop tea this tile saves. With it, holding the tile opens the person's collections (SaveCollectionPicker). */
+  collectId?: string;
 }
 
 /** "Shou Puer" and "Dark Tea" are "Shou" and "Dark" in the tile: one word, so the box keeps its width. */
@@ -26,7 +29,7 @@ function tileTypeWord(type?: string | null): string {
 }
 
 /** The date and action share a single compact tile and a single tap target. */
-export function TeaSaveTile({ year, name, saved, background, savedColor, onToggle, mark, type, caption, actionLabel }: TeaSaveTileProps) {
+export function TeaSaveTile({ year, name, saved, background, savedColor, onToggle, mark, type, caption, actionLabel, collectId }: TeaSaveTileProps) {
   const [animateSave, setAnimateSave] = useState(false);
   // A mark given as a word is set as the kind is: small, on one line.
   const word = year ? '' : typeof mark === 'string' ? mark : mark ? '' : tileTypeWord(type);
@@ -41,34 +44,41 @@ export function TeaSaveTile({ year, name, saved, background, savedColor, onToggl
     );
   }
   return (
-    <button
-      type="button"
-      className={`tea-save-tile${saved && animateSave ? ' tea-save-tile-confirm' : ''}`}
-      style={{ backgroundColor: background, '--tea-save-color': savedColor } as CSSProperties}
-      aria-pressed={actionLabel ? undefined : saved}
-      aria-label={actionLabel ? `${actionLabel} ${name}` : `${saved ? 'Unsave' : 'Save'} ${name}`}
-      title={actionLabel ?? (saved ? 'Saved. Click to unsave' : 'Save tea')}
-      onClick={event => {
-        event.stopPropagation();
-        if (!actionLabel) setAnimateSave(!saved);
-        onToggle(event);
-      }}
-      onAnimationEnd={event => {
-        if (event.target === event.currentTarget) setAnimateSave(false);
-      }}
-      onKeyDown={event => {
-        if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
-      }}
-    >
-      {date}
-      <span className={`tea-save-tile-action ${TYPOGRAPHY_CLASSES.label}`}>
-        {actionLabel ?? (
-          <>
-            {saved && <Check size={10} weight="bold" aria-hidden="true" />}
-            {saved ? 'Saved' : 'Save'}
-          </>
-        )}
-      </span>
-    </button>
+    <SaveCollectionPicker productId={actionLabel ? undefined : collectId}>
+      {hold => (
+        <button
+          {...hold.props}
+          type="button"
+          className={`tea-save-tile${saved && animateSave ? ' tea-save-tile-confirm' : ''}`}
+          style={{ backgroundColor: background, '--tea-save-color': savedColor } as CSSProperties}
+          aria-pressed={actionLabel ? undefined : saved}
+          aria-label={actionLabel ? `${actionLabel} ${name}` : `${saved ? 'Unsave' : 'Save'} ${name}`}
+          title={actionLabel ?? (saved ? 'Saved. Click to unsave' : 'Save tea')}
+          onClick={event => {
+            event.stopPropagation();
+            if (hold.swallowClick()) return;
+            if (!actionLabel) setAnimateSave(!saved);
+            onToggle(event);
+          }}
+          onAnimationEnd={event => {
+            if (event.target === event.currentTarget) setAnimateSave(false);
+          }}
+          onKeyDown={event => {
+            hold.props.onKeyDown?.(event);
+            if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+          }}
+        >
+          {date}
+          <span className={`tea-save-tile-action ${TYPOGRAPHY_CLASSES.label}`}>
+            {actionLabel ?? (
+              <>
+                {saved && <Check size={10} weight="bold" aria-hidden="true" />}
+                {saved ? 'Saved' : 'Save'}
+              </>
+            )}
+          </span>
+        </button>
+      )}
+    </SaveCollectionPicker>
   );
 }

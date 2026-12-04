@@ -157,6 +157,7 @@ export function TeaLedger({
                   showType={showType}
                   saved={isFavorite}
                   onToggleSave={onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
+                  collectId={onToggleFavorite ? item.id : undefined}
                   onOpen={() => onOpenProduct(item)}
                   tastingCount={tastingCount}
                   bought={boughtFor?.(item)}
@@ -203,12 +204,14 @@ interface TeaLedgerRowProps {
   bought?: string | null;
   /** The tile's word in place of Save (an invoice line's "Remove"). */
   tileAction?: string;
+  /** The shop tea this row saves, so holding Save offers the person's collections. */
+  collectId?: string;
   /** A last line under the identity, for a caller's own words (an invoice line's price). */
   below?: ReactNode;
 }
 
 /** The shop's tea row, shared verbatim with Library; actions belong to the caller. */
-export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, tileAction, below }: TeaLedgerRowProps) {
+export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, tileAction, below, collectId }: TeaLedgerRowProps) {
   const { theme } = useTheme();
   const rowTones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
@@ -250,6 +253,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           mark={mark}
           type={item.type}
           actionLabel={tileAction}
+          collectId={collectId}
         />
 
         <div className="tea-ledger-identity min-w-0 flex-1">

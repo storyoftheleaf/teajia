@@ -204,6 +204,7 @@ Never write `/signin?returnTo=...` by hand.
 | A supplier's card (page, V code, face) found for a tea group by its link or, for shelf teas that carry only the name, by a name that belongs to one card | `useSupplierCards` | `src/admin/components/inventory/useSupplierCards.ts` |
 | Are you sure | `ConfirmDialog` | `src/components/shared/ConfirmDialog.tsx` |
 | A menu that opens from a button | `AnchoredMenu` | `src/components/shared/AnchoredMenu.tsx` |
+| Save and collections together: a tap on Save saves; holding it (450ms), a right-click or Shift+Enter opens the person's own collections, ticked where the tea is in, with "New collection". Wrap any Save button in it (`TeaSaveTile` does through `collectId`, the product page's ribbon does); a guest gets no picker | `SaveCollectionPicker`, `createHold` | `src/components/shop/SaveCollectionPicker.tsx`, `src/components/shop/holdPress.ts` |
 | Nothing here yet | `EmptyState` | `src/components/shared/EmptyState.tsx` |
 | Something didn't load | `LoadFailed` | `src/components/shared/LoadFailed.tsx` |
 | Loading | `EmblemLoader` (every page-level wait: one emblem at the centre of the screen on one breath, so waits in a row read as one), `LoadingSpinner`, `SkeletonLoader`, `SectionSkeleton` | `src/components/shared/` |

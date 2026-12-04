@@ -4662,6 +4662,10 @@ body.cart-panel-open .commerce-dock {
   border-radius: 2px;
   color: var(--tea-text);
   transition: border-color 160ms ease, transform 160ms ease;
+  /* Holding the tile opens the person's collections: no text selection or callout meanwhile. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .tea-save-tile:hover,
 .tea-save-tile[aria-pressed="true"] {
