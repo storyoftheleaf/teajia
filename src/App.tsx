@@ -942,6 +942,8 @@ const AppContent = () => {
   // The Tea spaces front page and each space's own page too (2026-12-04).
   const isTeaSpaceBandRoute = location.pathname === '/for-your-space' || location.pathname === '/tea-houses/visit' ||
     location.pathname === '/tea-houses' || location.pathname.startsWith('/tea-houses/space/') || location.pathname === '/tea-table' ||
+    // Host a table writes its card on the same ground (2026-12-04).
+    location.pathname === '/account/host' ||
     (location.pathname === '/store-launch-playbook' && new URLSearchParams(location.search).get('v') !== 'steps');
 
   // The sidebar sets --teajia-sidebar-w while it is mounted, and it now mounts

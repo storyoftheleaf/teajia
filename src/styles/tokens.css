@@ -267,6 +267,12 @@
    UI audit 2026-11-18). */
 :root {
   --tap-min: 44px;
+  /* The table card on Host a table (src/components/host/tableCard). */
+  --table-card-photo-h: 212px;
+  --table-card-line-h: 58px;
+  --table-card-day-h: 62px;
+  --table-card-door-h: 68px;
+  --table-card-tile-h: 104px;
   --control-h-sm: 28px;
   --control-h: 32px;
   --control-h-lg: 36px;
