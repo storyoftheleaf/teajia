@@ -48,29 +48,37 @@ export function numberWord(n: number): string {
 // meta the Pages function writes. A visitor sees only a piece marked live; the
 // owner sees every piece (drafts dimmed and tagged). Flip a piece live there,
 // and it publishes everywhere in one edit.
-type IndexItem = { rubric: string; title: string; dek: string; href: string };
+// `listed: false` keeps a row off a visitor's contents while its route stays
+// open: From Leaf to Liquor sits outside the publish map (articleLive.ts), so
+// this is how it waits until it is written (Adrian, 2026-12-04).
+type IndexItem = { rubric: string; title: string; dek: string; href: string; listed?: false };
+
+// May this audience see this row in the contents.
+const rowVisible = (item: IndexItem, isAdmin: boolean, states?: ReadPublishOverrides): boolean =>
+  (isAdmin || item.listed !== false) && isArticleVisible(item.href, isAdmin, states);
 type IndexGroup = { label: string; glyph: string; items: IndexItem[] };
 
 const INDEX_GROUPS: IndexGroup[] = [
   {
+    label: 'Conversations over tea',
+    glyph: '¶',
+    items: [
+      // The featured article leads the contents (Adrian, 2026-12-04).
+      { rubric: 'The Craft',    title: 'Porcelain and Tea',  dek: 'The world is tattered, but we are still mending it.', href: '/read/porcelain-and-tea' },
+      { rubric: 'Conversation', title: 'The Rock Remembers', dek: 'A Wuyi roaster on fire, patience and lineage.',               href: '/read/rock-remembers' },
+      { rubric: 'Conversation', title: 'Earth, Water, Fire', dek: 'A Jingdezhen potter on the vessels that hold tea.',           href: '/read/earth-water-fire' },
+      { rubric: 'A Tea House',  title: 'Quiet Hours',        dek: 'Building a Melbourne tea house, told in two voices.',         href: '/read/tea-house' },
+    ],
+  },
+  {
     label: 'The interactive issue',
     glyph: '◇',
     items: [
-      { rubric: 'The Art of Tea', title: 'From Leaf to Liquor', dek: 'How a single leaf becomes the six colours of tea.',            href: '/read/leaf-to-liquor' },
+      { rubric: 'The Art of Tea', title: 'From Leaf to Liquor', dek: 'How a single leaf becomes the six colours of tea.',            href: '/read/leaf-to-liquor', listed: false },
       { rubric: 'Ritual',    title: 'Seven Steeps',           dek: 'The same leaves, brewed seven ways, scroll to pour.',          href: '/read/ritual' },
       { rubric: 'Geography', title: 'A Map of Mountains',     dek: 'An interactive atlas of China’s tea terroir.',             href: '/read/atlas' },
       { rubric: 'History',   title: 'Ten Thousand Mornings',  dek: 'Five thousand years of tea, along one moving line.',           href: '/read/history' },
       { rubric: 'Tasting',   title: 'The Vocabulary of Taste',dek: 'A turning flavour wheel and a tasting radar.',                 href: '/read/tasting' },
-    ],
-  },
-  {
-    label: 'Conversations over tea',
-    glyph: '¶',
-    items: [
-      { rubric: 'Conversation', title: 'The Rock Remembers', dek: 'A Wuyi roaster on fire, patience and lineage.',               href: '/read/rock-remembers' },
-      { rubric: 'Conversation', title: 'Earth, Water, Fire', dek: 'A Jingdezhen potter on the vessels that hold tea.',           href: '/read/earth-water-fire' },
-      { rubric: 'A Tea House',  title: 'Quiet Hours',        dek: 'Building a Melbourne tea house, told in two voices.',         href: '/read/tea-house' },
-      { rubric: 'The Craft',    title: 'Porcelain and Tea',  dek: 'The world is tattered, but we are still mending it.', href: '/read/porcelain-and-tea' },
     ],
   },
   {
@@ -146,7 +154,7 @@ const IndexRow: React.FC<{ item: IndexItem; draft?: boolean }> = ({ item, draft 
 // (Publish / Unpublish), which overrides the map; a draft is whatever a
 // visitor would not be shown under it.
 const GroupBlock: React.FC<{ group: IndexGroup; isAdmin: boolean; states: ReadPublishOverrides }> = ({ group, isAdmin, states }) => {
-  const visible = group.items.filter((it) => isArticleVisible(it.href, isAdmin, states));
+  const visible = group.items.filter((it) => rowVisible(it, isAdmin, states));
   if (visible.length === 0) return null;
   return (
     <div style={{ marginTop: 38 }}>
@@ -163,7 +171,7 @@ const GroupBlock: React.FC<{ group: IndexGroup; isAdmin: boolean; states: ReadPu
         </span>
       </div>
       {visible.map((item) => (
-        <IndexRow key={item.href} item={item} draft={isAdmin && !isArticleVisible(item.href, false, states)} />
+        <IndexRow key={item.href} item={item} draft={isAdmin && !rowVisible(item, false, states)} />
       ))}
     </div>
   );
@@ -315,7 +323,7 @@ const ReadIndex: React.FC = () => {
   const { states, settled } = useReadPublishState();
   const ready = isAdmin || settled;
   const allItems = INDEX_GROUPS.flatMap((g) => g.items);
-  const liveCount = allItems.filter((it) => isArticleVisible(it.href, false, states)).length;
+  const liveCount = allItems.filter((it) => rowVisible(it, false, states)).length;
   const shownCount = isAdmin ? allItems.length : liveCount;
   const piecesLabel = `${numberWord(shownCount)} ${shownCount === 1 ? 'piece' : 'pieces'}`;
   // May the current audience see the piece at this route. Used to gate the

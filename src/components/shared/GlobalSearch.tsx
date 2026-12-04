@@ -4,6 +4,7 @@ import Fuse from 'fuse.js';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Icons } from '../Icons';
+import { PORCELAIN_PIECE } from '../../pages/home/magazinePiece';
 import { useStories } from '../../context/StoryContext';
 import { useInventory } from '../../context/InventoryContext';
 import { ContentType } from '../../types';
@@ -30,7 +31,19 @@ interface DbArticleLite {
   excerpt?: string;
   hero_image?: string;
   published_at?: string;
+  /** Where the hit opens, when it is not a /article/:slug story. */
+  to?: string;
 }
+
+/** The featured article is a /read piece, not a stored story, so search lists it by hand. */
+const FEATURED_ARTICLE: DbArticleLite = {
+  id: PORCELAIN_PIECE.slug,
+  slug: PORCELAIN_PIECE.slug,
+  title: PORCELAIN_PIECE.title,
+  subtitle: PORCELAIN_PIECE.dek,
+  excerpt: 'Yan Jinwen, porcelain restorer, lacquer, gold mending, old tea ware',
+  to: PORCELAIN_PIECE.to,
+};
 
 interface PublicEventLite {
   id: string;
@@ -104,9 +117,8 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
   });
   const dbArticles: DbArticleLite[] = useMemo(() => {
     const d: any = dbArticlesRaw;
-    if (!d) return [];
-    if (Array.isArray(d)) return d;
-    return (d.articles || []) as DbArticleLite[];
+    const stored: DbArticleLite[] = !d ? [] : Array.isArray(d) ? d : (d.articles || []);
+    return [FEATURED_ARTICLE, ...stored];
   }, [dbArticlesRaw]);
 
   const { data: publicEventsRaw } = useQuery({
@@ -246,7 +258,7 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
         subtitle: a.subtitle || a.excerpt?.slice(0, 80) || '',
         category: 'Article',
         image: a.hero_image,
-        action: () => navigateAndClose(`/article/${encodeURIComponent(a.slug)}`),
+        action: () => navigateAndClose(a.to ?? `/article/${encodeURIComponent(a.slug)}`),
       };
     });
 

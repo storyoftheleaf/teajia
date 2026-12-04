@@ -20,9 +20,9 @@ test('navigation is present on a Read long-read', async ({ page }) => {
   // /read/rock-remembers is one of the ten drafts publishGate.ts now gates
   // (JOBC-2): a visitor with empty storage lands on ReadNotFound there, not
   // the long-read, so this test was passing while checking navigation on a
-  // not-found page instead of an actual article. /read/ritual is live for a
-  // visitor (see src/pages/read/publishGate.ts, ARTICLE_LIVE), so this now
-  // exercises the case the test's own name describes.
-  await page.goto('/read/ritual');
+  // not-found page instead of an actual article. /read/porcelain-and-tea is
+  // live for a visitor (see src/pages/read/articleLive.ts, ARTICLE_LIVE), so
+  // this exercises the case the test's own name describes.
+  await page.goto('/read/porcelain-and-tea');
   await expectNavigation(page);
 });
