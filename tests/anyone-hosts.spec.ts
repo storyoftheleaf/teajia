@@ -35,6 +35,7 @@ import { join } from 'node:path';
 import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { expect, stubBrowserServices, test } from './fixtures';
 import { endTheTable, ensureEditorialSteward, publishPeopleProfile } from './helpers/anyoneHostsSetup';
+import { expectTableSet, openDoors, writeTableCard } from './helpers/tableCard';
 
 const ON_URL = process.env.ANYONE_ON_URL ?? 'http://127.0.0.1:7861';
 const OFF_URL = process.env.ANYONE_OFF_URL ?? 'http://127.0.0.1:7862';
@@ -170,13 +171,9 @@ function tableDay(offset: number) {
 async function makeTable(page: Page, date: string, options: { time?: string; seats?: number; name?: string; door?: RegExp } = {}) {
   await page.goto('/account/host');
   await expect(page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
-  await page.locator('input[name=date]').fill(date);
-  await page.locator('input[name=time]').fill(options.time ?? '19:00');
-  if (options.seats) await page.locator('input[name=seats]').fill(String(options.seats));
-  if (options.name) await page.locator('input[name=name]').fill(options.name);
-  if (options.door) await page.getByRole('radio', { name: options.door }).check();
+  await writeTableCard(page, { date, time: options.time, seats: options.seats, name: options.name, door: options.door });
   await page.getByRole('button', { name: 'Make the table' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Your table is ready' })).toBeVisible();
+  await expectTableSet(page);
   const link = await page.getByLabel('Table link').inputValue();
   const href = await page.getByRole('link', { name: 'Open the table’s page' }).getAttribute('href');
   const id = decodeURIComponent((href ?? '').split('/').pop() ?? '');
@@ -319,11 +316,12 @@ for (const size of SIZES) {
         await check(host, 'only the by-request door', `1-${tag}`, async () => {
           await host.page.goto('/account/host');
           await expect(host.page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
-          const doors = await host.page.locator('input[name=door]').evaluateAll(nodes => nodes.map(node => (node as HTMLInputElement).value));
+          const ways = await openDoors(host.page);
+          const doors = await ways.locator('[data-door]').evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.door));
           expect(doors, 'the doors offered').toEqual(['request']);
-          await expect(host.page.getByLabel('Anyone with the link has a seat')).toHaveCount(0);
+          await expect(host.page.getByRole('radio', { name: 'Anyone with the link has a seat' })).toHaveCount(0);
           await expect(host.page.getByText('People on Teajia can find it')).toHaveCount(0);
-          await expect(host.page.getByRole('radio', { name: 'I say yes to each guest' })).toBeChecked();
+          await expect(ways.getByRole('radio', { name: 'I say yes to each guest' })).toBeChecked();
         });
 
         let t1: Table | undefined;

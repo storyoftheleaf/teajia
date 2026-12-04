@@ -108,7 +108,7 @@ export function ComingDays({ value, onChange }: { value: string; onChange: (date
       </div>
       <label className="htc-another">
         another day
-        <input type="date" min={today} value={value} aria-label="Another day" onChange={event => event.target.value && onChange(event.target.value)} />
+        <input type="date" name="date" min={today} value={value} aria-label="Another day" onChange={event => event.target.value && onChange(event.target.value)} />
       </label>
     </div>
   );
@@ -127,7 +127,7 @@ export function WarmHours({ value, onChange }: { value: string; onChange: (time:
       </div>
       <label className="htc-another">
         another time
-        <input type="time" value={value} aria-label="Another time" onChange={event => event.target.value && onChange(event.target.value)} />
+        <input type="time" name="time" value={value} aria-label="Another time" onChange={event => event.target.value && onChange(event.target.value)} />
       </label>
     </div>
   );
@@ -161,7 +161,8 @@ export function DoorChoice({ value, doors, onChange }: { value: HostedTableDoor;
   return (
     <div className="htc-doors" role="group" aria-label="How guests get a seat">
       {shown.map(door => (
-        <button key={door} type="button" className="htc-door" aria-pressed={value === door} onClick={() => onChange(door)}>
+        <button key={door} type="button" role="radio" aria-checked={value === door} className="htc-door" data-door={door}
+          onClick={() => onChange(door)}>
           <DoorDrawing kind={door} />
           <span>{DOOR_WORDS[door]}</span>
         </button>
@@ -196,7 +197,7 @@ function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch }: {
       <span className="htc-shade" />
       {editing ? (
         <>
-          <input className="htc-area" value={value.area} placeholder="Add the area" maxLength={80} aria-label="Area"
+          <input className="htc-area" name="area" value={value.area} placeholder="Add the area" maxLength={80} aria-label="Area"
             onChange={event => onChange?.({ area: event.target.value })} />
           {canSwitch && (
             <button type="button" className="htc-other" aria-expanded={open === 'space'} onClick={() => onOpen?.(open === 'space' ? null : 'space')}>
@@ -204,7 +205,7 @@ function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch }: {
             </button>
           )}
           <span className="htc-words">
-            <input className="htc-name" value={value.name} placeholder="Name the table" maxLength={120} aria-label="Name"
+            <input className="htc-name" name="name" value={value.name} placeholder="Name the table" maxLength={120} aria-label="Name"
               onChange={event => onChange?.({ name: event.target.value })} />
             {space && <span className="htc-at">at {space.name}</span>}
           </span>

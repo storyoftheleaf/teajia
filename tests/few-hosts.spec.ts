@@ -29,6 +29,7 @@ import { join } from 'node:path';
 import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { expect, stubBrowserServices, test } from './fixtures';
 import { endTheTable } from './helpers/fewHostsClock';
+import { expectTableSet, writeTableCard } from './helpers/tableCard';
 
 test.skip(!process.env.FEW_HOSTS_STATE, 'Needs the offline fixture sandbox: set FEW_HOSTS_STATE and the rest (see the header).');
 
@@ -127,12 +128,9 @@ function dayWords(date: string) {
 async function makeTable(page: Page, date: string, options: { door?: 'link'; seats?: number } = {}) {
   await page.goto('/account/host');
   await expect(page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
-  await page.locator('input[name=date]').fill(date);
-  await page.locator('input[name=time]').fill('19:00');
-  if (options.seats) await page.locator('input[name=seats]').fill(String(options.seats));
-  if (options.door === 'link') await page.getByLabel('Anyone with the link has a seat').check();
+  await writeTableCard(page, { date, seats: options.seats, door: options.door === 'link' ? 'Anyone with the link has a seat' : undefined });
   await page.getByRole('button', { name: 'Make the table' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Your table is ready' })).toBeVisible();
+  await expectTableSet(page);
   const link = await page.getByLabel('Table link').inputValue();
   const href = await page.getByRole('link', { name: 'Open the table’s page' }).getAttribute('href');
   const id = decodeURIComponent((href ?? '').split('/').pop() ?? '');

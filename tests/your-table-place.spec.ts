@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
+import { writeTableCard } from './helpers/tableCard';
 
 test.skip(
   process.env.VITE_FEW_HOSTS_OPEN === 'false' || process.env.VITE_YOUR_TABLE_PLACE_OPEN === 'false',
@@ -177,12 +178,12 @@ test('a new table is made in the tea space picked', async ({ page }) => {
     { id: 'p-studio', name: 'The studio', area_hint: 'Ubud, by the river', is_table: true },
   ]);
   // Two spaces: the host picks one, and the area follows the space.
-  const pick = page.getByTestId('table-tea-space');
-  await expect(pick).toHaveValue('p-garden');
-  await pick.selectOption('p-studio');
-  await expect(page.getByLabel('Area (optional)')).toHaveValue('Ubud, by the river');
-  await page.getByLabel('Day').fill(new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10));
-  await page.getByLabel('Time', { exact: true }).fill('16:00');
+  const card = page.getByTestId('table-card');
+  await expect(card.getByText('at The garden room')).toBeVisible();
+  await page.getByRole('button', { name: 'Other spaces' }).click();
+  await card.getByRole('button', { name: 'The studio' }).click();
+  await expect(page.getByLabel('Area', { exact: true })).toHaveValue('Ubud, by the river');
+  await writeTableCard(page, { date: new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10), time: '16:00' });
   await noSideScroll(page);
   await page.getByRole('button', { name: 'Make the table' }).click();
   await expect.poll(() => state.made.length).toBe(1);
@@ -191,10 +192,8 @@ test('a new table is made in the tea space picked', async ({ page }) => {
 
 test('with one tea space, the table is made there without asking', async ({ page }) => {
   const state = await openHostPage(page, [{ id: 'p-garden', name: 'The garden room', area_hint: 'Ubud, near the market', is_table: true }]);
-  await expect(page.getByTestId('table-tea-space')).toHaveCount(0);
-  await expect(page.getByTestId('table-tea-space-one')).toHaveText('At The garden room');
-  await page.getByLabel('Day').fill(new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10));
-  await page.getByLabel('Time', { exact: true }).fill('16:00');
+  await expect(page.getByTestId('table-card').getByText('at The garden room')).toBeVisible();
+  await writeTableCard(page, { date: new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10), time: '16:00' });
   await page.getByRole('button', { name: 'Make the table' }).click();
   await expect.poll(() => state.made.length).toBe(1);
   expect(state.made[0]).toMatchObject({ place_id: 'p-garden' });

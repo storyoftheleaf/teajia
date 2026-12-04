@@ -231,7 +231,6 @@ function tableClock(eventDate: string, timezone: string | null): { date: string;
 function TableMade({ id, justMade, spaces, onAnother }: {
   id: string; justMade?: { link: string; value: TableCardValue; space?: TableCardSpace }; spaces: TableCardSpace[]; onAnother: () => void;
 }) {
-  const [copied, setCopied] = useState(false);
   const { user } = useAuth();
   const { data, isError, refetch } = useQuery({
     queryKey: ['host-table-link', user?.email, id],
@@ -256,9 +255,6 @@ function TableMade({ id, justMade, spaces, onAnother }: {
       : <p className={textClass} role="status">Opening the table link…</p>;
   }
   const { link, value, space } = made;
-  const copy = () => {
-    navigator.clipboard?.writeText(link).then(() => setCopied(true)).catch(() => undefined);
-  };
   return (
     <div data-testid="table-made">
       <h1 className="htc-title htc-rise">The table <span className="htc-gi">is set.</span></h1>
@@ -266,8 +262,7 @@ function TableMade({ id, justMade, spaces, onAnother }: {
         <TableCardSealed value={value} space={space} />
       </div>
       <div className="htc-rise" style={{ '--htc-i': 3 } as CSSProperties}>
-        <button type="button" className="htc-link" aria-label="Copy the table link" onClick={copy}>{link.replace(/^https?:\/\//, '')}</button>
-        {copied && <p className={`${textClass} mt-1`} role="status">Link copied</p>}
+        <input className="htc-link" type="text" aria-label="Table link" value={link} readOnly onFocus={event => event.target.select()} />
         <ShareLinkRow className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />
       </div>
       <div className="htc-rise mt-4 flex flex-wrap items-center justify-between gap-2" style={{ '--htc-i': 4 } as CSSProperties}>
