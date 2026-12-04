@@ -98,7 +98,7 @@ test('a draft article renders for a signed-in owner', async ({ page }) => {
 });
 
 test('a live article stays public for a visitor with empty storage', async ({ page }) => {
-  await page.goto('/read/ritual', { waitUntil: 'domcontentloaded' });
+  await page.goto('/read/porcelain-and-tea', { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(600);
 
   await expect(page.getByText('Page not found', { exact: true })).toHaveCount(0);
