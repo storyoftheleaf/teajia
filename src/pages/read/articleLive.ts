@@ -25,10 +25,10 @@
  * pieces the index curates.
  */
 export const ARTICLE_LIVE: Record<string, boolean> = {
-  '/read/ritual': true,
-  '/read/atlas': true,
+  '/read/ritual': false,
+  '/read/atlas': false,
   '/read/history': false,
-  '/read/tasting': true,
+  '/read/tasting': false,
   '/read/rock-remembers': false,
   '/read/earth-water-fire': false,
   '/read/tea-house': false,

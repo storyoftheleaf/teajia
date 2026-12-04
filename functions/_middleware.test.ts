@@ -67,8 +67,8 @@ describe('draft /read/ meta stays out of crawler-facing head', () => {
   });
 
   it('keeps a live article route\'s real meta', () => {
-    const meta = resolveStaticReadMeta('/read/ritual');
-    expect(meta?.title).toBe(STATIC_META['/read/ritual'].title);
+    const meta = resolveStaticReadMeta('/read/porcelain-and-tea');
+    expect(meta?.title).toBe(STATIC_META['/read/porcelain-and-tea'].title);
   });
 
   it('leaves /read/leaf-to-liquor alone: not in ARTICLE_LIVE, never gated', () => {
@@ -140,8 +140,8 @@ describe('a draft does not claim its own URL as canonical', () => {
   });
 
   it('leaves a live page pointing at itself', () => {
-    const meta = resolveStaticReadMeta('/read/ritual');
-    expect(canonicalUrlFor(meta!, '/read/ritual')).toBe('https://www.teajia.com/read/ritual');
+    const meta = resolveStaticReadMeta('/read/porcelain-and-tea');
+    expect(canonicalUrlFor(meta!, '/read/porcelain-and-tea')).toBe('https://www.teajia.com/read/porcelain-and-tea');
   });
 
   it('leaves the homepage as the bare origin', () => {
