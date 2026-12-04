@@ -14,16 +14,33 @@
  * For the owner in edit mode: drag a photo file onto the frame (or paste from
  * clipboard, or pick) to upload it, then "edit" opens the one shared photo
  * editor (the same one Curate uses) to straighten, turn, enlarge and frame it
- * to this frame's shape. Changes flow into the draft and save automatically.
+ * to this frame's shape, light and colour. "focus" puts a dot on the whole
+ * photo where it must stay in view, so a frame that changes shape with the
+ * screen keeps that point. Changes flow into the draft and save automatically.
+ *
+ * Every site photo frame uses this one part (Adrian, 2026-12-04: drop a photo
+ * from Photos into any area, set where the focus dot is, rotate and adjust).
+ * A frame inside a link passes `readOnly` while the page is being edited, or
+ * the page swaps the link for a plain box (see `useLiveStoryEdit`).
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../../lib/api';
-import { useStoryEdit, type PhotoVal } from './storyEdit';
+import { useStoryEditOptional, type PhotoVal } from './storyEdit';
 import { shrinkImage, isTouch } from './imageUtils';
+import * as Dialog from '@radix-ui/react-dialog';
 import { SquareCropModal } from '../../components/shared/SquareCropModal';
+import { FocusPicker, cssToFocus, focusToCss } from '../../components/shared/FocusPicker';
+import { Button } from '../../components/shared/Button';
 import type { SquarePhotoFrame } from '../../lib/cropImage';
 
 const DEFAULT_CROP = { scale: 1, x: 0.5, y: 0.5 };
+const noop = () => {};
+/** Outside a story (a test, a page not yet wrapped) the frame simply shows its photo. */
+const SHOW_ONLY = {
+  isOwner: false, editing: false, previewVisitor: false, photos: {} as Record<string, PhotoVal>,
+  setPhoto: noop, text: (_field: string, dflt: string) => dflt, setText: noop, registerFrame: noop, usedImages: [] as string[],
+  setPhotoOpen: noop as (open: boolean) => void,
+};
 const TOUCH = isTouch();
 
 /** "4/5" as a number. A frame that fills its parent has no shape of its own. */
@@ -54,15 +71,21 @@ interface Props {
   defaultPhoto?: { url: string; x?: number; y?: number };
   /** No hairline around the frame once it holds a photo. */
   bare?: boolean;
+  /** A small frame (a row's thumbnail): no hint over the photo, the controls laid over its foot. */
+  compact?: boolean;
+  /** Show the photo only, never its edit controls: the same picture edited in another frame on the page. */
+  readOnly?: boolean;
+  /** Extra classes on the picture itself, such as a hover zoom. */
+  imgClassName?: string;
 }
 
 const EditablePhoto: React.FC<Props> = ({
   slot, alt, label, caption, captionField, aspect = '4/5', fill = false,
   placeholderBg = 'linear-gradient(160deg,var(--tj-read-empty-from),var(--tj-read-plate-to))', placeholder,
-  defaultPhoto, bare = false,
+  defaultPhoto, bare = false, compact = false, readOnly = false, imgClassName,
 }) => {
-  const { isOwner, editing, previewVisitor, photos, setPhoto, text, setText, registerFrame, usedImages } = useStoryEdit();
-  const liveEdit = isOwner && editing && !previewVisitor;
+  const { isOwner, editing, previewVisitor, photos, setPhoto, text, setText, registerFrame, usedImages, setPhotoOpen } = useStoryEditOptional() ?? SHOW_ONLY;
+  const liveEdit = !readOnly && isOwner && editing && !previewVisitor;
   const photo: PhotoVal | undefined = photos[slot] ?? (defaultPhoto
     ? { url: defaultPhoto.url, crop: { scale: 1, x: defaultPhoto.x ?? 0.5, y: defaultPhoto.y ?? 0.5 } }
     : undefined);
@@ -74,12 +97,22 @@ const EditablePhoto: React.FC<Props> = ({
   const [framing, setFraming] = useState(false);
   const [openShape, setOpenShape] = useState(1);
   const [showLibrary, setShowLibrary] = useState(false);
+  const [focusing, setFocusing] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
 
   // Register this frame so the editor bar's "what needs a photo" list knows it.
+  // A frame that already shows a site photo does not need one.
+  const hasDefault = !!defaultPhoto;
   useEffect(() => {
-    if (isOwner) registerFrame(slot, label || alt || slot);
-  }, [isOwner, slot, label, alt, registerFrame]);
+    if (isOwner && !readOnly && !hasDefault) registerFrame(slot, label || alt || slot);
+  }, [isOwner, readOnly, hasDefault, slot, label, alt, registerFrame]);
+
+  // The owner bar steps aside while this frame's editor or focus is open.
+  useEffect(() => {
+    if (!framing && !focusing) return;
+    setPhotoOpen(true);
+    return () => setPhotoOpen(false);
+  }, [framing, focusing, setPhotoOpen]);
 
   const objPos = (c: { x: number; y: number }) => `${(c.x * 100).toFixed(1)}% ${(c.y * 100).toFixed(1)}%`;
 
@@ -171,11 +204,12 @@ const EditablePhoto: React.FC<Props> = ({
             alt={alt}
             loading="lazy"
             draggable={false}
+            className={imgClassName}
             style={{
               position: 'absolute', inset: 0, width: '100%', height: '100%',
               objectFit: 'cover',
               objectPosition: objPos(photo.crop),
-              transform: `scale(${photo.crop.scale})`,
+              transform: photo.crop.scale !== 1 ? `scale(${photo.crop.scale})` : undefined,
               transformOrigin: objPos(photo.crop),
               userSelect: 'none',
             }}
@@ -204,7 +238,7 @@ const EditablePhoto: React.FC<Props> = ({
         )}
 
         {/* Owner hint / dropzone label */}
-        {liveEdit && !busy && !uploadError && (
+        {liveEdit && !compact && !busy && !uploadError && (
           <div style={{ position: 'absolute', top: 8, right: 8, fontFamily: 'var(--font-sans)', fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--tj-read-taupe)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', padding: '4px 8px', borderRadius: 2, pointerEvents: 'none' }}>
             {photo ? (TOUCH ? 'edit below' : 'drop or paste to replace') : (TOUCH ? 'add a photo' : 'drop / paste / pick')}
           </div>
@@ -250,12 +284,18 @@ const EditablePhoto: React.FC<Props> = ({
 
       {/* Edit + remove under the frame, owner editing only */}
       {liveEdit && photo && (
-        <div style={fill
+        <div style={compact
+          ? { position: 'absolute', insetInline: 0, bottom: 0, zIndex: 5, background: 'rgb(var(--tj-read-bg-rgb) / 0.92)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-around' }
+          : fill
           ? { position: 'absolute', left: 16, bottom: 16, zIndex: 5, padding: '0 12px', border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.3)', borderRadius: 4, background: 'rgb(var(--tj-read-bg-rgb) / 0.92)', display: 'flex', alignItems: 'center', gap: 18 }
           : { marginTop: 4, display: 'flex', alignItems: 'center', gap: 18 }}>
           <button type="button" data-testid="story-photo-edit" onClick={openEditor}
             style={{ ...QUIET_BUTTON, color: 'var(--tj-gold, var(--tj-read-gold-default))' }}>
             edit
+          </button>
+          <button type="button" data-testid="story-photo-focus" onClick={() => setFocusing(true)}
+            style={{ ...QUIET_BUTTON, color: 'var(--tj-gold, var(--tj-read-gold-default))' }}>
+            focus
           </button>
           <button type="button" onClick={() => setPhoto(slot, null)}
             style={{ ...QUIET_BUTTON, color: 'var(--tj-read-dim)' }}>
@@ -275,6 +315,28 @@ const EditablePhoto: React.FC<Props> = ({
           onClose={() => setFraming(false)}
           onConfirm={saveFramed}
         />
+      )}
+
+      {liveEdit && photo && focusing && (
+        <Dialog.Root open onOpenChange={open => { if (!open) setFocusing(false); }}>
+          <Dialog.Portal>
+            <Dialog.Content aria-describedby={undefined} className="fixed inset-0 z-takeover flex items-center justify-center bg-black/85 p-4 backdrop-blur-md">
+              <div className="flex max-h-[90vh] w-full max-w-lg flex-col gap-3 overflow-y-auto rounded-xl border border-tea-border bg-tea-bg p-4">
+                <Dialog.Title className="font-serif text-base text-tea-text">Focus</Dialog.Title>
+                <p className="text-ui-12 text-tea-text-sec">Tap what must stay in view. The frame keeps it as the screen changes shape.</p>
+                <FocusPicker
+                  url={photo.url}
+                  alt={alt}
+                  focus={focusToCss({ x: photo.crop.x * 100, y: photo.crop.y * 100 })}
+                  onFocus={css => { const point = cssToFocus(css); setPhoto(slot, { ...photo, crop: { ...photo.crop, x: point.x / 100, y: point.y / 100 } }); }}
+                />
+                <div className="flex justify-end">
+                  <Button type="button" variant="primary" onClick={() => setFocusing(false)}>Done</Button>
+                </div>
+              </div>
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
       )}
 
       {captionText && !liveEdit && (

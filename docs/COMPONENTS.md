@@ -31,12 +31,15 @@ cropper or a photo picker that skips the editor.
 
 | Need | Use | Lives in |
 |---|---|---|
-| Anyone adds a photo: crop, drag, zoom, straighten | `usePhotoEditor()`: `editPhoto(file)` / `editPhotos(files)` and render `{photoEditor}` | `src/components/shared/usePhotoEditor.tsx` |
+| Anyone adds a photo: crop, drag, zoom, straighten, turn, light and colour | `usePhotoEditor()`: `editPhoto(file)` / `editPhotos(files)` and render `{photoEditor}` | `src/components/shared/usePhotoEditor.tsx` |
 | Hold a line and drag it up or down to set the order | `useDragReorder(keys, onReorder)`: spread `itemProps(key)` on each line; `inSavedOrder` and `moveKey` apply and move a saved order | `src/components/shared/useDragReorder.ts` |
 | A link a person passes on themselves: Send on WhatsApp (the link written in, they pick who) and Copy link | `ShareLinkRow` | `src/components/shared/ShareLinkRow.tsx`, on a session's invitation and its seat sheet |
 | The editor itself (only reach for it when the hook can't do it, such as reframing a photo already saved) | `SquareCropModal` | `src/components/shared/SquareCropModal.tsx` |
 | Open on the face | automatic for fixed shapes; the `centreFace` option | `src/components/shared/usePhotoEditor.tsx`, finder in `src/lib/faceFrame.ts` |
 | A photo shown at its own shape (events, posts, teaware, shop photos) | `editPhoto(file, { freeShape: true })` | same hook |
+| Any photo area on a page (home doors, Start here, About, Lessons, Advise, Read stories): Adrian drops a photo from Photos onto it, sets its focus dot, and edits it; the site file shows until he does | `EditablePhoto` (`slot`, `defaultPhoto`, `fill`, `compact` for a small thumbnail, `readOnly` inside a link) in a `StoryEditProvider` with `StoryEditorBar`; a row that is a link becomes a plain box while editing (`useLiveStoryEdit()`) | `src/pages/read/EditablePhoto.tsx`, `src/pages/read/storyEdit.tsx` |
+| The point that must stay in view: a ring on the whole photo, tap, drag or arrow keys | `FocusPicker`, `focusToCss`, `cssToFocus` | `src/components/shared/FocusPicker.tsx` |
+| Light, Contrast, Warmth and Colour in the editor (one colour matrix for preview and saved picture) | `PhotoAdjust`, `adjustMatrix`, `applyAdjust`; saved on the frame as `adjust` | `src/lib/photoAdjust.ts` |
 | A person's photograph: thumbnail, zoom, shape choice, Crop | `PhotographThumb`, `PhotographZoom`, `PhotographShapeChoice`, `PhotographCrop` | `src/components/shared/Photographs.tsx` |
 | Where a staff-placed photo is uploaded to: a tea's photo goes under the shop's products; a person's portrait, face or gallery picture (Manage) goes under that person, handed to the editor by `PhotoUploadContext` | `personPhotoUploader(personId)`, `PhotoUploadContext`, `usePhotoUploader`; server side `uploadImageKey` | `src/admin/components/contributorEditor/photoUpload.ts`, `worker/src/uploadImageKey.ts` |
 | Crop maths, framed output size | `cropToSquareBlob`, `framedOutputSize` | `src/lib/cropImage.ts` |

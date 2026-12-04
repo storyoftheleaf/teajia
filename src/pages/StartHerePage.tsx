@@ -6,6 +6,17 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { LogoEmblem } from '../components/Logos/LogoEmblem';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { ROMAN_LOWER, START_WAYS, type StartWay } from './start/startWays';
+import EditablePhoto from './read/EditablePhoto';
+import StoryEditorBar from './read/StoryEditorBar';
+import { StoryEditProvider, useLiveStoryEdit } from './read/storyEdit';
+
+/** One slot per photo file, so a photo dropped on a cover changes it wherever the page shows it. */
+const slotOf = (photo: string) => photo.replace(/^\//, '').replace(/\.[a-z]+$/, '');
+/** "50% 30%" as the frame's focal point. */
+const pointOf = (position?: string) => {
+  const [x, y] = (position ?? '').match(/[\d.]+(?=%)/g)?.map(Number) ?? [];
+  return { x: (x ?? 50) / 100, y: (y ?? 50) / 100 };
+};
 
 /**
  * Start Here (Adrian chose this from a clickable sketch, 2026-11-29): his
@@ -21,9 +32,11 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 /** The page breaks out of the main column's gutter so photographs reach the window's edges. */
 const BLEED = '-mx-4 md:-mx-6 lg:-mx-10';
 
-const Photo: React.FC<{ way: StartWay; className: string; imgClassName?: string }> = ({ way, className, imgClassName = '' }) => (
+/** A way's photograph. Editable on the way's own cover; on the gathering's cards (links) it only shows. */
+const Photo: React.FC<{ way: StartWay; className: string; imgClassName?: string; editable?: boolean }> = ({ way, className, imgClassName = '', editable = false }) => (
   <motion.span layoutId={`start-photo-${way.id}`} className={`block overflow-hidden bg-tea-surface ${className}`} transition={{ duration: 0.85, ease: EASE }}>
-    <img src={way.photo} alt="" className={`h-full w-full object-cover saturate-[.85] ${imgClassName}`} style={{ objectPosition: way.position }} />
+    <EditablePhoto slot={slotOf(way.photo)} alt={way.title} fill readOnly={!editable} placeholderBg="var(--tea-surface)"
+      defaultPhoto={{ url: way.photo, ...pointOf(way.position) }} imgClassName={`saturate-[.85] ${imgClassName}`} />
   </motion.span>
 );
 
@@ -67,6 +80,9 @@ const Gathering: React.FC<{ still: boolean }> = ({ still }) => (
 );
 
 const Space: React.FC<{ way: StartWay; still: boolean }> = ({ way, still }) => {
+  // While Adrian edits the photos, a row is a plain box, so a tap on its picture edits it instead of leaving.
+  const editingPhotos = useLiveStoryEdit();
+  const Row = editingPhotos ? 'div' : Link;
   const index = START_WAYS.indexOf(way);
   const next = START_WAYS[(index + 1) % START_WAYS.length];
   const rise = (step: number) => ({
@@ -77,7 +93,7 @@ const Space: React.FC<{ way: StartWay; still: boolean }> = ({ way, still }) => {
   return (
     <div className={BLEED}>
       <section aria-labelledby="start-space-title" className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-        <Photo way={way} className="h-[52vh] min-h-[18rem] lg:order-2 lg:h-[86vh]" />
+        <Photo way={way} editable className="relative h-[52vh] min-h-[18rem] lg:order-2 lg:h-[86vh]" />
         <div className="flex flex-col justify-center px-6 py-8 sm:px-10 lg:px-16 lg:py-10">
           <motion.div {...rise(0)}>
             <Link to="/start" className={`label-caps tap-target !justify-start inline-flex items-center gap-3 text-tea-text-sec transition-colors duration-300 before:h-px before:w-6 before:bg-current before:transition-all before:duration-500 hover:text-tea-gold hover:before:w-10 ${FOCUS}`}>All ways in</Link>
@@ -94,16 +110,17 @@ const Space: React.FC<{ way: StartWay; still: boolean }> = ({ way, still }) => {
       <nav aria-label={way.title} className="mx-auto max-w-[1180px] px-6 pb-10 pt-6 sm:px-10">
         {way.things.filter(thing => thing.open?.() ?? true).map((thing, step) => (
           <motion.div key={thing.title} {...rise(5 + step)}>
-            <Link to={thing.to} className={`group grid grid-cols-[1.75rem_minmax(0,1fr)_6rem] items-center gap-x-3 border-b border-tea-border py-5 lg:grid-cols-[2.5rem_minmax(0,1fr)_9.5rem] lg:py-6 ${FOCUS}`}>
+            <Row to={thing.to} className={`group grid grid-cols-[1.75rem_minmax(0,1fr)_6rem] items-center gap-x-3 border-b border-tea-border py-5 lg:grid-cols-[2.5rem_minmax(0,1fr)_9.5rem] lg:py-6 ${FOCUS}`}>
               <span aria-hidden="true" className="font-display text-ui-18 italic text-tea-gold">{ROMAN_LOWER[step]}</span>
               <span className="min-w-0">
                 <span className="type-door-title block text-tea-text transition-colors duration-300 group-hover:text-tea-gold">{thing.title}</span>
                 <span className="type-door-words mt-1 block break-words text-tea-text-sec">{thing.line}</span>
               </span>
-              <span aria-hidden="true" className="block aspect-square w-full overflow-hidden bg-tea-surface lg:aspect-[4/3]">
-                <img src={thing.photo} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover saturate-[.85] transition-transform duration-1000 ease-out group-hover:scale-110 motion-reduce:transform-none" />
+              <span aria-hidden={editingPhotos ? undefined : true} className="relative block aspect-square w-full overflow-hidden bg-tea-surface lg:aspect-[4/3]">
+                <EditablePhoto slot={slotOf(thing.photo)} alt={thing.title} fill compact placeholderBg="var(--tea-surface)" defaultPhoto={{ url: thing.photo }}
+                  imgClassName="saturate-[.85] transition-transform duration-1000 ease-out group-hover:scale-110 motion-reduce:transform-none" />
               </span>
-            </Link>
+            </Row>
           </motion.div>
         ))}
       </nav>
@@ -127,6 +144,7 @@ export const StartHerePage: React.FC = () => {
   React.useLayoutEffect(() => { window.scrollTo(0, 0); }, [way]);
 
   return (
+    <StoryEditProvider slug="start">
     <div className="min-h-screen pb-nav-gap-lg">
       <Helmet>
         <title>{way ? `${way.title} · Start Here · Teajia` : 'Start Here · Teajia'}</title>
@@ -134,6 +152,8 @@ export const StartHerePage: React.FC = () => {
       </Helmet>
       {way ? <Space key={way.id} way={way} still={still} /> : <Gathering key="gathering" still={still} />}
     </div>
+    <StoryEditorBar corner />
+    </StoryEditProvider>
   );
 };
 
