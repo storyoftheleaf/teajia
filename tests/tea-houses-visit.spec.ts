@@ -55,19 +55,18 @@ test('three houses: name, place, photograph when there is one, the coming sessio
 
   const bamboo = rows.nth(0);
   await expect(bamboo.getByRole('heading', { name: 'Bamboo House' })).toBeVisible();
-  // Never where it is (Adrian, 2026-12-04): a tea house shows no city or country.
-  await expect(page.getByText('Ubud, Indonesia')).toHaveCount(0);
+  await expect(bamboo.getByText('Ubud, Indonesia')).toBeVisible();
   await expect(bamboo.locator('img')).toHaveCount(1);
   await expect(bamboo.getByTestId('house-next-session')).toContainText('Morning oolongs');
   await expect(bamboo.getByRole('link')).toHaveAttribute('href', '/store/bamboo-house');
 
   const cedar = rows.nth(1);
-  await expect(cedar.getByText('Taipei, Taiwan')).toHaveCount(0);
+  await expect(cedar.getByText('Taipei, Taiwan')).toBeVisible();
   await expect(cedar.locator('img')).toHaveCount(0);
   await expect(cedar.getByTestId('house-next-session')).toHaveCount(0);
   await expect(cedar.getByRole('link')).toHaveAttribute('href', '/store/cedar-room');
 
-  await expect(rows.nth(2).getByText('Japan', { exact: true })).toHaveCount(0);
+  await expect(rows.nth(2).getByText('Japan', { exact: true })).toBeVisible();
   await expect(rows.nth(2).getByRole('link')).toHaveAttribute('href', '/store/stone-table');
 
   // Houses, not tables; and nothing that looks like a store locator.

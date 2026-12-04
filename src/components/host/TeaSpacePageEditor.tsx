@@ -2,8 +2,8 @@
 // (Adrian, 2026-12-04): "just how beautiful the place is. A little bit around
 // the design aesthetic, the concept, and it can link to whose space it is."
 // One line on its look, three short answers, photographs in order (the first
-// is the cover), and whether it shows on the Tea spaces page. Never an area or
-// an address. Each photograph opens in the shared photo editor first
+// is the cover), and whether it shows on the Tea spaces page. Its area shows ("It's the
+// area, not the point"); never an address. Each photograph opens in the shared photo editor first
 // (WayStepPhoto, freeShape), and is public once the space is shown.
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
@@ -60,7 +60,7 @@ export function TeaSpacePageEditor({ placeId, name }: { placeId: string; name: s
   return (
     <div className="space-y-3 border-l border-tea-border pl-3" data-testid="tea-space-page-editor">
       <p className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Its page on Tea spaces</p>
-      <p className={hostSmallText}>Show how it looks, what it is for, and that it is yours. Never where it is.</p>
+      <p className={hostSmallText}>Show how it looks, what it is for, and that it is yours. Its area shows; the address never does.</p>
 
       {photos.length > 0 && (
         <ul className="flex flex-wrap gap-2" aria-label={`Photographs of ${name}`}>

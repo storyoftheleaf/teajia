@@ -110,9 +110,9 @@ describe('a tea space’s photograph', () => {
     await call('/api/me/your-table/garden/photo', { who: 'ana', method: 'POST', form: photo() });
     await call('/api/me/your-table/garden/shown', { who: 'ana', method: 'PUT', body: { shown: true } });
     const page = await (await call('/api/tea-spaces')).text();
-    // By its name, never where it is (Adrian, 2026-12-04); the private photograph never goes there.
+    // By its name and area, never the point (Adrian, 2026-12-04); the private photograph never goes there.
     expect(page).toContain('The garden room');
-    expect(page).not.toContain('Ubud');
+    expect(page).toContain('Ubud, near the market');
     expect(page).not.toContain('venue-guide');
   });
 });

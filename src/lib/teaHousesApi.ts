@@ -40,10 +40,12 @@ export const teaHousesApi = {
 
 export const TEA_HOUSES_WORK_KEY = ['tea-houses', 'work'] as const;
 
-/** A tea space as the public sees it: its look, what it is for and whose it is, never where it is. */
+/** A tea space as the public sees it: its look, what it is for, whose it is and its area, never the point. */
 export type PublicTeaSpace = {
   id: string;
   name: string;
+  /** The general vicinity its owner writes ("Penestanan"), never the address. */
+  area: string | null;
   line: string | null;
   room: string | null;
   table: string | null;

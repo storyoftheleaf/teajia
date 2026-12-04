@@ -19,7 +19,8 @@ import { HOST_TABLE_PATH } from '../../hooks/useMayHost';
  * Adrian, 2026-12-04: "Tea spaces are places inside of people's houses or
  * places inside of tea houses... This will never show the location, just how
  * beautiful the place is. A little bit around the design aesthetic, the
- * concept, and it can link to whose space it is." So the page is a walk
+ * concept, and it can link to whose space it is." Its area shows, never the
+ * point ("It's the area, not the point"). So the page is a walk
  * through rooms (option 1, "The rooms"): one band per shown space, its
  * photograph, its name, one line on its look and whose it is, each opening
  * the space's own page (TeaSpacePage). Then making a space of your own, then
@@ -120,6 +121,7 @@ export default function TeaHousesOverviewPage() {
           {ownSpaces.map(space => (
             <SplitBand
               key={space.id}
+              kicker={space.area ?? undefined}
               title={<Link to={teaSpacePath(space.id)} className="tap-target">{space.name}</Link>}
               level={2}
               media={space.photos[0]

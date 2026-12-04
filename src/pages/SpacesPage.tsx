@@ -17,6 +17,7 @@ interface Space {
   name: string;
   description: string | null;
   type: string;
+  location: string | null;
   host?: string | null;
   status: SpaceStatus;
   isPrivate: boolean;
@@ -28,6 +29,7 @@ const FALLBACK_SPACES: Space[] = [
     name: 'The Tea Room',
     description: 'A dedicated gongfu space for private sessions and small gatherings.',
     type: 'Private Tea Room',
+    location: 'Ubud, Bali',
     host: 'Teajia',
     status: 'active',
     isPrivate: true,
@@ -37,6 +39,7 @@ const FALLBACK_SPACES: Space[] = [
     name: 'The Second Room',
     description: 'A second tea space at home, used for more intimate one-on-one sessions.',
     type: 'Private Tea Room',
+    location: 'Ubud, Bali',
     host: 'Teajia',
     status: 'by-appointment',
     isPrivate: true,
@@ -46,6 +49,7 @@ const FALLBACK_SPACES: Space[] = [
     name: 'The Studio Tea Room',
     description: "Tea space within the Teajia art studio, where tea and creative practice meet.",
     type: 'Studio',
+    location: 'Ubud, Bali',
     host: 'Teajia',
     status: 'by-appointment',
     isPrivate: false,
@@ -116,7 +120,7 @@ export const SpacesPage: React.FC = () => {
         <title>Our Spaces · Teajia</title>
         <meta
           name="description"
-          content="Tea spaces connected to the Teajia network: private rooms, studios, and spaces for sessions."
+          content="Tea spaces connected to the Teajia network. Private rooms, studios, and spaces for sessions in Ubud, Bali."
         />
       </Helmet>
 
@@ -196,7 +200,17 @@ export const SpacesPage: React.FC = () => {
                   <StatusBadge status={space.status} />
                 </div>
 
-                {/* Never where it is (Adrian, 2026-12-04): the area stays with guests the host says yes to. */}
+                {/* Location */}
+                <div className="flex items-center gap-1.5 mb-4">
+                  <Icons.Location className="w-3 h-3 text-tea-gold shrink-0" />
+                  <span
+                    className="text-ui-11 uppercase tracking-[0.18em] text-tea-text-dim"
+                    style={{ fontFamily: 'var(--font-sans)' }}
+                  >
+                    {space.location}
+                  </span>
+                </div>
+
                 {/* Description */}
                 <p
                   className="text-ui-14 text-tea-text-sec leading-[1.85] mb-5 max-w-[520px]"

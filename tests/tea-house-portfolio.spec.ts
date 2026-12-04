@@ -154,10 +154,10 @@ test.describe('the tea spaces page', () => {
     await noHorizontalOverflow(page);
   });
 
-  test('each shown space is a room: its photograph, name, line and whose it is, never where it is, opening its own page', async ({ page }) => {
+  test('each shown space is a room: its photograph, name, line and whose it is, its area but never the point, opening its own page', async ({ page }) => {
     await prepare(page);
     const garden = {
-      id: 's1', name: 'The garden room', line: 'A low table by a window onto the garden.', room: 'Plaster walls and one scroll.',
+      id: 's1', name: 'The garden room', area: 'Penestanan', line: 'A low table by a window onto the garden.', room: 'Plaster walls and one scroll.',
       table: 'Old elm, oiled.', pour: null, photos: ['/photos/tea-spaces/hall-arch.webp', '/photos/tea-spaces/hall-table.webp'],
       served_by: { name: 'Mei Lin', slug: 'mei-lin' },
     };
@@ -172,6 +172,7 @@ test.describe('the tea spaces page', () => {
     await expect(house).toContainText('The quiet room');
     const space = page.getByTestId('tea-spaces-space');
     await expect(space).toContainText('A low table by a window onto the garden.');
+    await expect(page.getByTestId('tea-houses-overview')).toContainText('Penestanan');
     await expect(space.getByRole('link', { name: 'Mei Lin' })).toHaveAttribute('href', '/people/mei-lin');
     expect(await page.getByTestId('tea-houses-overview').innerText()).not.toMatch(NOTHING_COUNTED);
     await noHorizontalOverflow(page);

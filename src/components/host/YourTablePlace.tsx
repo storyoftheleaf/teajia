@@ -58,7 +58,7 @@ export function YourTablePlaceSection() {
                   <p className={hostSmallText}>
                     People looking at your sessions there see only “{space.area_hint ?? 'your tea space'}”. The address and the way in stay with guests you say yes to.
                   </p>
-                  {/* Its public page (2026-12-04): its look, what it is for, whose it is; never where it is. */}
+                  {/* Its public page (2026-12-04): its look, what it is for, its area and whose it is; never the address. */}
                   <TeaSpacePageEditor placeId={space.id} name={space.name} />
                   <div className="flex flex-wrap items-center gap-2">
                     <SpacePourLink placeId={space.id} tables={tables.data?.tables} />

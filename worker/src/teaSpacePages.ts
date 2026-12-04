@@ -3,11 +3,13 @@
 // the location, just how beautiful the place is. A little bit around the
 // design aesthetic, the concept, and it can link to whose space it is."
 //
-// The words and photographs live in tea_space_pages (migration 0172), one row
+// The words and photographs live in tea_space_pages (migration 0173), one row
 // per tea space (saved_locations.is_host_table = 1). The public sees a space
 // only once its owner shows it (saved_locations.shown_on_spaces), and then
-// its name, its line, its three answers, its photographs and whose it is.
-// Never the area, the address, the map link or the way in.
+// its name, its area, its line, its three answers, its photographs and whose
+// it is. Adrian, 2026-12-04, a moment later: "I like people to know the general
+// vicinity so they know where they're going. It's the area, not the point."
+// So the area the owner writes shows; never the address, the map link or the way in.
 //
 // Photographs are public: uploaded under accounts/<id>/tea-space-pages/ (served
 // by /api/media like any public photo), or one of the site's own photographs
@@ -26,7 +28,7 @@ const SITE_PHOTO = /^\/photos\/tea-spaces\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/;
 export type TeaSpaceWords = { line: string | null; room: string | null; table: string | null; pour: string | null };
 export type TeaSpacePage = TeaSpaceWords & { photos: string[] };
 export type TeaSpaceOwner = { name: string; slug: string };
-export type PublicTeaSpace = TeaSpacePage & { id: string; name: string; served_by: TeaSpaceOwner | null };
+export type PublicTeaSpace = TeaSpacePage & { id: string; name: string; area: string | null; served_by: TeaSpaceOwner | null };
 
 type Refused = { refused: { status: number; code: string; error: string } };
 const refuse = (code: string, error: string, status = 400): Refused => ({ refused: { status, code, error } });
@@ -113,7 +115,7 @@ export async function saveSpacePage(db: D1Database, accountId: string, placeId: 
 }
 
 const PUBLIC_SPACES_SQL = `
-  SELECT sl.id, sl.name, p.line, p.room, p.table_words, p.pour, p.photos,
+  SELECT sl.id, sl.name, sl.area_hint, p.line, p.room, p.table_words, p.pour, p.photos,
          (SELECT c.display_name FROM contributors c WHERE c.user_id = a.personal_inventory_user_id
              AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL} ORDER BY c.id LIMIT 1) AS host_name,
          (SELECT c.id FROM contributors c WHERE c.user_id = a.personal_inventory_user_id
@@ -123,13 +125,14 @@ const PUBLIC_SPACES_SQL = `
     LEFT JOIN tea_space_pages p ON p.place_id = sl.id AND p.account_id = sl.account_id
    WHERE sl.is_host_table = 1 AND sl.shown_on_spaces = 1 AND a.personal_inventory_user_id IS NOT NULL`;
 
-type PublicRow = Row & { id: string; name: string | null; host_name: string | null; host_slug: string | null };
+type PublicRow = Row & { id: string; name: string | null; area_hint: string | null; host_name: string | null; host_slug: string | null };
 function publicOf(row: PublicRow): PublicTeaSpace | null {
   const name = clean(row.name);
   if (!name) return null;
   return {
     id: String(row.id),
     name,
+    area: clean(row.area_hint) || null,
     ...pageOf(row),
     served_by: clean(row.host_name) && clean(row.host_slug) ? { name: clean(row.host_name), slug: clean(row.host_slug) } : null,
   };

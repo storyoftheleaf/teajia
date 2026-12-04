@@ -4,9 +4,9 @@
 // public, so it is named, with the spaces inside it by name. A host's own tea
 // space is a saved place in their own account: it appears only once its owner
 // has turned it on (saved_locations.shown_on_spaces), and then by its name,
-// its words and photographs and whose it is (teaSpacePages.ts). Never the area,
-// the address, the map link or the way in (Adrian, 2026-12-04: "This will
-// never show the location"). Nothing ranks spaces.
+// its area, its words and photographs and whose it is (teaSpacePages.ts).
+// Never the address, the map link or the way in (Adrian, 2026-12-04: "It's
+// the area, not the point"). Nothing ranks spaces.
 //
 // Guard: worker/tests/tea-spaces-page.test.ts.
 

@@ -4,8 +4,8 @@ import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
 // Tea spaces, step 3: one page of spaces. A shown tea house by its name, with
 // its spaces; a host's own space only once they turn it on, and then by its
-// name, words and photographs, with whose it is: never where it is
-// (Adrian, 2026-12-04).
+// name, area, words and photographs, with whose it is: the area, never the
+// point (Adrian, 2026-12-04).
 
 const SECRET = 'tea-spaces-page-secret';
 let db: SqliteD1;
@@ -61,9 +61,9 @@ describe('the tea spaces page', () => {
     const page = await send('/api/tea-spaces');
     const text = await page.clone().text();
     expect((await page.json()).spaces).toEqual([
-      { id: 'garden', name: 'The garden room', line: null, room: null, table: null, pour: null, photos: [], served_by: { name: 'Mei Lin', slug: 'mei-lin' } },
+      { id: 'garden', name: 'The garden room', area: 'Ubud, near the market', line: null, room: null, table: null, pour: null, photos: [], served_by: { name: 'Mei Lin', slug: 'mei-lin' } },
     ]);
-    for (const secret of ['Ubud', 'near the market', 'Jalan', 'maps.example', 'by the river', 'The tea room', 'Not Yet House']) {
+    for (const secret of ['Jalan', 'maps.example', 'by the river', 'The tea room', 'Not Yet House']) {
       expect(text).not.toContain(secret);
     }
   });
@@ -98,10 +98,10 @@ describe('the tea spaces page', () => {
     const one = await send('/api/tea-spaces/garden');
     const text = await one.clone().text();
     expect((await one.json()).space).toEqual({
-      id: 'garden', name: 'The garden room', line: 'A low table by a window onto the garden.', room: 'Plaster walls, one scroll.',
+      id: 'garden', name: 'The garden room', area: 'Ubud, near the market', line: 'A low table by a window onto the garden.', room: 'Plaster walls, one scroll.',
       table: 'Old elm.', pour: 'Gongfu, slowly.', photos: ['/photos/tea-spaces/hall-arch.webp'], served_by: { name: 'Mei Lin', slug: 'mei-lin' },
     });
-    for (const secret of ['Ubud', 'Jalan', 'maps.example']) expect(text).not.toContain(secret);
+    for (const secret of ['Jalan', 'maps.example']) expect(text).not.toContain(secret);
     expect((await send('/api/tea-spaces/tearoom')).status).toBe(404);
   });
 

@@ -18,8 +18,8 @@ import { useTeaSpace } from '../../lib/teaHousesApi';
  * is." The cover photograph with its name and one line on its look; then the
  * owner's three answers, each beside one of their photographs (the room, the
  * table, how tea is poured there); the rest of the photographs; whose space it
- * is; and a seat. Never an area, an address or a map: those stay with guests
- * the host says yes to.
+ * is; and a seat. Its area shows ("It's the area, not the point"); never an
+ * address or a map, which stay with guests the host says yes to.
  *
  * The worker answers only a space its owner has shown (worker/src/teaSpacePages.ts).
  */
@@ -70,7 +70,7 @@ export default function TeaSpacePage() {
 
       <CoverBand
         src={cover ? mediaUrl(cover) : '/photos/tea-houses/cover.webp'}
-        kicker="A tea space"
+        kicker={space.area ? `A tea space · ${space.area}` : 'A tea space'}
         title={space.name}
         lede={space.line ?? undefined}
         back={back}

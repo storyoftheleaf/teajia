@@ -153,7 +153,7 @@ test('a host with no saved place adds a tea space by its name and area', async (
 
   // Off the tea spaces page until the host turns it on.
   const shownBox = section.getByTestId('tea-space').getByTestId('tea-space-shown');
-  await expect(section.getByTestId('tea-space-page-editor').getByText('Never where it is.', { exact: false })).toBeVisible();
+  await expect(section.getByTestId('tea-space-page-editor').getByText('the address never does', { exact: false })).toBeVisible();
   await expect(shownBox).not.toBeChecked();
   await shownBox.click();
   await expect(shownBox).toBeChecked();
