@@ -30,7 +30,7 @@ import { PourersSheet } from '../components/PourersSheet';
 import { hostTableQueryKey } from '../../components/host/hostTableParts';
 import { BottomSheet } from '../../components/shared/BottomSheet';
 import { Button } from '../../components/shared/Button';
-import { addKey, byPrice, gramsOf, groupCounts, localDay, pricePerGram, matchesTea, namedKindsFrom, namedWithin, sitForDay, type NamedKind, type PouredTea, type PourGrouping, type PourSit, type PourTea } from './pourPage';
+import { addKey, byPrice, gramsOf, groupCounts, leafPhotoOf, localDay, pricePerGram, matchesTea, namedKindsFrom, namedWithin, sitForDay, type NamedKind, type PouredTea, type PourGrouping, type PourSit, type PourTea } from './pourPage';
 
 type Place = { id: string; name: string; space: boolean; sat: boolean };
 type PendingAction = {
@@ -159,6 +159,15 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
     try { await work(); } catch (reason) { setFailed(reason instanceof Error ? reason.message : 'That did not save. Try again.'); } finally { saving.current = false; setBusy(false); }
   };
 
+  // A type's tile wears its dry leaf; other tiles keep the type's colour wash.
+  const tileLook = (type: string | null): React.CSSProperties | undefined => {
+    if (!type) return undefined;
+    const photo = leafPhotoOf(type);
+    const wash = getTeaLedgerTones(type, theme).wash;
+    return photo
+      ? { backgroundImage: `url(${photo})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+      : { backgroundImage: `linear-gradient(to bottom right, ${wash}, transparent 70%)` };
+  };
   const pouredTotal = Math.round((sit?.teas ?? []).reduce((sum, one) => sum + (one.grams ?? 0), 0) * 10) / 10;
   const kinds = useMemo(() => groupCounts(teas ?? [], by), [teas, by]);
   // The groups are the first screen; a group, or words in the search, opens the teas.
@@ -342,10 +351,13 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
             {kinds.map(one => (
               <li key={one.kind} className="min-w-0 bg-tea-bg">
                 <Button type="button" variant="plain" onClick={() => setKind(one.kind)}
-                  style={by === 'type' ? { backgroundImage: `linear-gradient(to bottom right, ${getTeaLedgerTones(one.kind, theme).wash}, transparent 70%)` } : undefined}
-                  className="flex h-28 w-full flex-col justify-between p-3 text-left transition-colors active:bg-tea-elevated">
-                  <span className="break-words font-display text-ui-24 leading-tight text-tea-text">{one.kind}</span>
-                  <span className="text-ui-11 uppercase tracking-widest text-tea-text-sec">{one.count} {one.count === 1 ? 'tea' : 'teas'}</span>
+                  style={tileLook(by === 'type' ? one.kind : null)}
+                  className="group flex h-40 w-full items-center justify-center p-3 transition-transform active:scale-[0.98]">
+                  {/* The name sits in a small centred plate over the leaf, so it reads in either theme. */}
+                  <span className="flex max-w-full flex-col items-center gap-1 rounded-xl border border-tea-border bg-tea-bg/80 px-4 py-2 text-center backdrop-blur-sm transition-colors group-hover:border-tea-gold">
+                    <span className="break-words font-display text-ui-30 leading-tight text-tea-text">{one.kind}</span>
+                    <span className="text-ui-11 uppercase tracking-widest text-tea-text-sec">{one.count} {one.count === 1 ? 'tea' : 'teas'}</span>
+                  </span>
                 </Button>
               </li>
             ))}
