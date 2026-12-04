@@ -81,10 +81,14 @@ export function AlcoveAboutSection({
             ))}
             {section.links?.length ? (
               <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                {section.links.map(link => <li key={link.name}>
-                  {link.href?.startsWith('https://') ? <a className={`${QUIET_LINK} tap-target`} href={link.href}>{link.name} →</a>
-                    : link.href ? <Link className={`${QUIET_LINK} tap-target inline-flex items-center`} to={link.href}>{link.name} →</Link> : link.name}
-                </li>)}
+                {section.links.map(link => {
+                  const className = link.appearance === 'button' ? 'btn-secondary btn-sm tap-target' : `${QUIET_LINK} tap-target inline-flex items-center`;
+                  const text = link.appearance === 'button' ? link.name : link.name + ' →';
+                  return <li key={link.name}>
+                    {link.href?.startsWith('https://') ? <a className={className} href={link.href}>{text}</a>
+                      : link.href ? <Link className={className} to={link.href}>{text}</Link> : link.name}
+                  </li>;
+                })}
               </ul>
             ) : null}
           </div>
