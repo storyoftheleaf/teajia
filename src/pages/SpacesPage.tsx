@@ -17,7 +17,6 @@ interface Space {
   name: string;
   description: string | null;
   type: string;
-  location: string | null;
   host?: string | null;
   status: SpaceStatus;
   isPrivate: boolean;
@@ -29,7 +28,6 @@ const FALLBACK_SPACES: Space[] = [
     name: 'The Tea Room',
     description: 'A dedicated gongfu space for private sessions and small gatherings.',
     type: 'Private Tea Room',
-    location: 'Ubud, Bali',
     host: 'Teajia',
     status: 'active',
     isPrivate: true,
@@ -39,7 +37,6 @@ const FALLBACK_SPACES: Space[] = [
     name: 'The Second Room',
     description: 'A second tea space at home, used for more intimate one-on-one sessions.',
     type: 'Private Tea Room',
-    location: 'Ubud, Bali',
     host: 'Teajia',
     status: 'by-appointment',
     isPrivate: true,
@@ -49,7 +46,6 @@ const FALLBACK_SPACES: Space[] = [
     name: 'The Studio Tea Room',
     description: "Tea space within the Teajia art studio, where tea and creative practice meet.",
     type: 'Studio',
-    location: 'Ubud, Bali',
     host: 'Teajia',
     status: 'by-appointment',
     isPrivate: false,
