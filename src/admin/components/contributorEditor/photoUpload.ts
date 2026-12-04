@@ -5,8 +5,6 @@ import { shrinkImage } from '../../../pages/read/imageUtils';
 /** What the upload endpoint accepts (worker validateUpload). Anything else is re-encoded first. */
 const SENDABLE = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
-export { cssToFocus, focusToCss, type Focus } from '../../../components/shared/FocusPicker';
-
 /** The first image in a drop or a paste, or every image when `all` is set. */
 export function imagesFrom(list: DataTransferItemList | FileList | null | undefined, all = false): File[] {
   if (!list) return [];
