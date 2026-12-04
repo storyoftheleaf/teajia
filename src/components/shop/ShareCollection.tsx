@@ -31,7 +31,7 @@ export function ShareCollectionButton({ slug, title, className = '' }: { slug: s
       type="button"
       aria-label={`Share ${title}`}
       onClick={event => { event.stopPropagation(); void share(title, collectionLink(slug)); }}
-      className={`inline-flex min-h-tap shrink-0 items-center justify-center gap-1.5 px-2 text-ui-10 uppercase tracking-[0.15em] text-tea-text-sec transition-colors hover:text-tea-gold ${className}`}
+      className={`inline-flex min-h-tap min-w-tap shrink-0 items-center justify-center gap-1.5 px-2 text-ui-10 uppercase tracking-[0.15em] text-tea-text-sec transition-colors hover:text-tea-gold ${className}`}
     >
       {copied
         ? <><Check size={13} className="text-tea-gold" aria-hidden="true" /><span role="status">Link copied</span></>
