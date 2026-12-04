@@ -20,10 +20,21 @@ export interface StockMovementBody {
   place_id?: string; place_balance?: number;
 }
 
+export interface InvoiceStockPlaces {
+  invoice_id: string;
+  /** The paid invoice has taken its stock; the places are then a record. */
+  taken: boolean;
+  places: Array<{ id: string; name: string }>;
+  lines: Array<{ line_id: string; product_id: string; name: string; quantity: number; unit: 'g' | 'unit'; place_id: string | null; chosen: boolean; at: Array<{ place_id: string; amount: number }> }>;
+}
+
 export function createStockMovementsApi({ apiUrl, authedFetch }: StockPlacesApiDependencies) {
   return {
     create: (productId: string, body: StockMovementBody, options: { callerRefreshesCommerce?: boolean } = {}) =>
       authedFetch(`${apiUrl}/api/products/${productId}/movements`, { method: 'POST', body: JSON.stringify(body), retryTimeouts: true, ...options }),
+    /** Take a change back for a short while after it (shared/stockUndo.ts). */
+    undo: (ledgerId: string): Promise<{ id: string; after_balance: number; undone_id: string }> =>
+      authedFetch(`${apiUrl}/api/stock-movements/${encodeURIComponent(ledgerId)}/undo`, { method: 'POST', body: '{}', callerRefreshesCommerce: true }),
   };
 }
 
@@ -36,6 +47,11 @@ export function createStockPlacesApi({ apiUrl, authedFetch }: StockPlacesApiDepe
       authedFetch(`${apiUrl}/api/stock-places/${encodeURIComponent(id)}`, json('PUT', patch)),
     forProduct: (productId: string): Promise<{ product_id: string; stock_places: StockPlacesSplit }> =>
       authedFetch(`${apiUrl}/api/products/${encodeURIComponent(productId)}/stock-places`),
+    /** Which place each tea line of an invoice comes from (worker/src/invoiceStockPlaces.ts). */
+    forInvoice: (invoiceId: string): Promise<InvoiceStockPlaces> =>
+      authedFetch(`${apiUrl}/api/invoices/${encodeURIComponent(invoiceId)}/stock-places`),
+    chooseForLine: (invoiceId: string, lineId: string, placeId: string | null): Promise<InvoiceStockPlaces> =>
+      authedFetch(`${apiUrl}/api/invoices/${encodeURIComponent(invoiceId)}/items/${encodeURIComponent(lineId)}/stock-place`, json('PUT', { place_id: placeId })),
     setForProduct: (productId: string, body: { amounts: Array<{ place_id: string; amount: number }>; expected_total: number; note?: string }): Promise<{ product_id: string; stock_places: StockPlacesSplit }> =>
       authedFetch(`${apiUrl}/api/products/${encodeURIComponent(productId)}/stock-places`, json('PUT', body)),
   };

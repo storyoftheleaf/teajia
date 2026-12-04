@@ -1,6 +1,7 @@
 import { authorizeInvoiceLines, buildSettlementStatements, resolvePaymentRecipientUserId,
   type InvoiceSaleLineInput } from './teaMasterSales';
 import { loadInvoiceLedgerTotals, loadLedgerInvoice, PAYMENT_EPSILON, settledUsd } from './invoiceDomain';
+import { listStockPlaces, placeHoldingMost, readStockSplit, takeForSale, totalGuardFor, writeSplitStatements, type StockSplit } from './stockPlaces';
 
 export type PaidStockResult = { state: 'not_due' | 'already_deducted' | 'deducted' | 'blocked'; reason?: string };
 
@@ -48,7 +49,7 @@ export async function deductStockForPaidInvoice(
     }
     const lineResult = await env.DB.prepare(
       `SELECT id,product_id,custom_name,quantity,price_at_sale,quantity_unit,stock_owner_user_id,
-              sales_grant_id,owner_share_type,owner_share_value
+              sales_grant_id,owner_share_type,owner_share_value,stock_place_id
        FROM invoice_line_items WHERE invoice_id=? AND account_id=?`
     ).bind(invoiceId, accountId).all();
     const lines = (lineResult.results ?? []) as Array<Record<string, any>>;
@@ -95,7 +96,32 @@ export async function deductStockForPaidInvoice(
       products.set(productId, product);
     }
 
+    // Where each line's tea is taken from (worker/src/stockPlaces.ts): the place
+    // chosen on the invoice, else the place holding the most of it. The line
+    // keeps the place it was taken from, so a void puts it back there.
+    const places = await listStockPlaces(env.DB, accountId);
+    const chosenPlace = new Map(lines.map(line => [String(line.id), line.stock_place_id ? String(line.stock_place_id) : null]));
+    const splits = new Map<string, { before: StockSplit; after: StockSplit }>();
+    const takenFrom = new Map<string, string | null>();
+    if (places.length) for (const line of authorized) {
+      if (!line.product_id || !products.has(line.product_id)) continue;
+      const product = products.get(line.product_id)!;
+      const column = product.type === 'Teaware' ? 'quantity_units' : 'stock_grams';
+      if (!splits.has(line.product_id)) {
+        const before = await readStockSplit(env.DB, accountId, line.product_id, Number(product[column] || 0), places);
+        splits.set(line.product_id, { before, after: before });
+      }
+      const split = splits.get(line.product_id)!;
+      const asked = chosenPlace.get(String(line.id));
+      const placeId = asked && places.some(place => place.id === asked) ? asked : placeHoldingMost(split.after);
+      split.after = takeForSale(split.after, placeId, Number(line.quantity));
+      takenFrom.set(String(line.id), placeId);
+    }
+
     const stmts: D1PreparedStatement[] = [];
+    for (const [lineId, placeId] of takenFrom) stmts.push(env.DB.prepare(
+      `UPDATE invoice_line_items SET stock_place_id=? WHERE id=? AND account_id=?`
+    ).bind(placeId, lineId, accountId));
     for (const line of authorized) stmts.push(env.DB.prepare(
       `UPDATE invoice_line_items SET stock_owner_user_id=?,sales_grant_id=?,owner_share_type=?,owner_share_value=?,quantity_unit=?
        WHERE id=? AND account_id=?`
@@ -114,13 +140,18 @@ export async function deductStockForPaidInvoice(
         `UPDATE product_listings SET stock_grams=MAX(0,COALESCE(stock_grams,0)-?),updated_at=datetime('now')
          WHERE id=? AND EXISTS (SELECT 1 FROM invoices WHERE id=? AND account_id=? AND fulfillment_claim_token=?)`
       ).bind(quantity, `list_${productId}`, invoiceId, accountId, token));
+      const ledgerId = crypto.randomUUID();
       stmts.push(env.DB.prepare(
         `INSERT INTO stock_ledger (id,product_id,delta,balance_after,movement_unit,reason,source_invoice_id,source_invoice_number,user_email,note,account_id)
          SELECT ?,?,-?,p.${column},'${product.type === 'Teaware' ? 'unit' : 'gram'}','PAYMENT_CONFIRMED',?,?,?,'Reserved for paid order',?
          FROM products p WHERE p.id=? AND p.account_id=?
          AND EXISTS (SELECT 1 FROM invoices WHERE id=? AND account_id=? AND fulfillment_claim_token=?)`
-      ).bind(crypto.randomUUID(), productId, quantity, invoiceId, invoice.invoice_number, input.actorEmail, accountId,
+      ).bind(ledgerId, productId, quantity, invoiceId, invoice.invoice_number, input.actorEmail, accountId,
         productId, accountId, invoiceId, accountId, token));
+      const split = splits.get(productId);
+      if (split) stmts.push(...writeSplitStatements(env.DB,
+        { accountId, productId, email: input.actorEmail, note: `Invoice ${invoice.invoice_number ?? invoiceId}`, ledgerId },
+        split.before, split.after, totalGuardFor(accountId, productId, column, split.after.total)));
       if (Number(product[column]) - quantity <= 0 && product.status !== 'Sold Out') {
         stmts.push(env.DB.prepare("UPDATE products SET status='Sold Out',sold_out_at=datetime('now') WHERE id=? AND account_id=?")
           .bind(productId, accountId));

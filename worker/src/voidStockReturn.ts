@@ -25,9 +25,11 @@ export function voidStockReturnStatements<S>(
     invoiceNumber: string | null;
     userEmail: string | null;
     note: string | null;
+    /** The storage place the line was taken from (invoice_line_items.stock_place_id); it comes back there. */
+    placeId?: string | null;
   },
 ): { statements: S[]; balanceAfter: number } {
-  const { accountId, product, quantity, invoiceId, invoiceNumber, userEmail, note } = args;
+  const { accountId, product, quantity, invoiceId, invoiceNumber, userEmail, note, placeId } = args;
   const pieces = product.type === 'Teaware';
   const column = pieces ? 'quantity_units' : 'stock_grams';
   const balanceAfter = Number((pieces ? product.quantity_units : product.stock_grams) ?? 0) + quantity;
@@ -40,11 +42,27 @@ export function voidStockReturnStatements<S>(
     stmts.push(db.prepare(`UPDATE product_listings SET stock_grams = stock_grams + ?, updated_at = datetime('now') WHERE id = ?`)
       .bind(quantity, `list_${product.id}`));
   }
+  const ledgerId = crypto.randomUUID();
   stmts.push(db.prepare(
     `INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
      VALUES (?, ?, ?, ?, ?, 'VOID', ?, ?, ?, ?, ?)`
-  ).bind(crypto.randomUUID(), product.id, quantity, balanceAfter, pieces ? 'unit' : 'gram',
+  ).bind(ledgerId, product.id, quantity, balanceAfter, pieces ? 'unit' : 'gram',
     invoiceId, invoiceNumber, userEmail, note, accountId));
+
+  // Back at the place it left (worker/src/stockPlaces.ts). The total grows by
+  // the same amount, so the split still adds up; a place since archived keeps
+  // the row and every read counts it as not placed.
+  if (placeId && quantity > 0) {
+    stmts.push(db.prepare(
+      `INSERT INTO product_stock_places (account_id, product_id, place_id, amount, updated_at)
+       SELECT ?, ?, ?, ?, datetime('now') WHERE EXISTS (SELECT 1 FROM stock_places WHERE id = ? AND account_id = ?)
+       ON CONFLICT(product_id, place_id) DO UPDATE SET amount = amount + excluded.amount, updated_at = excluded.updated_at`
+    ).bind(accountId, product.id, placeId, quantity, placeId, accountId));
+    stmts.push(db.prepare(
+      `INSERT INTO stock_place_moves (id, account_id, product_id, from_place_id, to_place_id, amount, ledger_id, note, user_email)
+       SELECT ?, ?, ?, NULL, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM stock_places WHERE id = ? AND account_id = ?)`
+    ).bind(crypto.randomUUID(), accountId, product.id, placeId, quantity, ledgerId, note ?? `Void ${invoiceNumber ?? invoiceId}`, userEmail, placeId, accountId));
+  }
 
   return { statements: stmts as S[], balanceAfter };
 }
