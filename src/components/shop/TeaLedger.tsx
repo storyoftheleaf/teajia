@@ -321,6 +321,8 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           {trailing}
         </div>
       </div>
+      {/* After a tap on Save, the "Saved" line opens here, inside the tea's own row (SaveCollectionPicker). */}
+      {collectId && <div data-save-slot />}
     </div>
   );
 }

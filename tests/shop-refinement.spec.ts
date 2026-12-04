@@ -115,7 +115,7 @@ test('puts the signed-in owner’s name and Edit in the top bar and the tea acti
   await expect(page.getByRole('textbox', { name: 'Tea name', exact: true })).toHaveValue('Moonlight White');
 });
 
-test('a tap on Save saves at once; holding it offers the collections the person made', async ({ page }) => {
+test('a tap on Save saves and says so in the row; the picker holds Likes, the person’s collections and Share', async ({ page }) => {
   await mockPublicShop(page);
   await injectAuth(page);
   await page.route('**/api/auth/me', route => route.fulfill({ json: { id: 'test-admin-uid', name: 'Mia', role: 'user' } }));
@@ -134,62 +134,84 @@ test('a tap on Save saves at once; holding it offers the collections the person 
     if (path.endsWith('/items')) held = [...held, 'tea-1'];
     return route.fulfill({ status: 201, json: { ok: true, added: true, item_count: held.length } });
   });
+  // No share sheet here, so Share copies the link.
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }));
   await page.goto('/shop', { waitUntil: 'domcontentloaded' });
 
   // A tap is only a save.
-  const other = page.getByRole('button', { name: 'Save Grounded Shou', exact: true });
-  await other.click();
+  const picker = page.getByTestId('save-picker');
+  await page.getByRole('button', { name: 'Save Grounded Shou', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Unsave Grounded Shou', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('menu')).toHaveCount(0);
+  await expect(picker).toHaveCount(0);
 
-  // The tap is answered with one short note, which leads on to the same picker.
-  const note = page.getByRole('alert').filter({ hasText: 'Saved' });
+  // The tap is answered with one line in the tea's own row, which leads on to the picker.
+  const note = page.getByRole('status').filter({ hasText: 'Add to a collection' });
   await expect(note).toHaveCount(1);
-  await note.getByRole('button', { name: 'Add to a collection', exact: true }).click();
+  await expect(note).toContainText('Saved');
+  await page.locator('[data-tea-ledger-row]').filter({ hasText: 'Grounded Shou' }).getByRole('button', { name: 'Add to a collection', exact: true }).click();
   await expect(page).toHaveURL(/\/shop$/);
-  await expect(page.getByRole('menu').getByRole('menuitemcheckbox', { name: 'Evening teas' })).toHaveAttribute('aria-checked', 'true');
+  await expect(picker).toBeVisible();
   await expect(note).toHaveCount(0);
+  // Likes first, then only the collections the person made.
+  const likes = picker.getByRole('menuitemcheckbox', { name: 'Likes' });
+  const evening = picker.getByRole('menuitemcheckbox', { name: 'Evening teas' });
+  await expect(picker.getByRole('menuitemcheckbox')).toHaveCount(2);
+  await expect(likes).toHaveAttribute('aria-checked', 'true');
+  await expect(evening).toHaveAttribute('aria-checked', 'true');
+  await expect(picker.getByRole('menuitem', { name: 'New collection' })).toBeVisible();
+  // Share gives the collection's own link.
+  await picker.getByRole('button', { name: 'Share Evening teas', exact: true }).click();
+  await expect(picker.getByText('Link copied')).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/c\/evening$/);
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('menu')).toHaveCount(0);
-  // Unsaving says nothing, and a second save shows one note, not two.
+  await expect(picker).toHaveCount(0);
+
+  // Unsaving says nothing, and a second save shows one line, not two.
   await page.getByRole('button', { name: 'Unsave Grounded Shou', exact: true }).click();
   await expect(note).toHaveCount(0);
   await page.getByRole('button', { name: 'Save Grounded Shou', exact: true }).click();
   await page.getByRole('button', { name: 'Save Moonlight White', exact: true }).click();
   await expect(note).toHaveCount(1);
-  await note.getByRole('button', { name: 'Dismiss notification' }).click();
-  await expect(note).toHaveCount(0);
   await page.getByRole('button', { name: 'Unsave Moonlight White', exact: true }).click();
+  await expect(note).toHaveCount(0);
 
   // Holding opens the picker and does not save by itself.
-  const tile = page.getByRole('button', { name: 'Save Moonlight White', exact: true });
+  // By class, not role: while the sheet is open on a phone the page behind it is hidden from the accessibility tree.
+  const tile = page.locator('button.tea-save-tile[aria-label$="Moonlight White"]');
   const box = (await tile.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
-  const menu = page.getByRole('menu');
-  await expect(menu).toBeVisible();
+  await expect(picker).toBeVisible();
   await page.mouse.up();
   await expect(tile).toHaveAttribute('aria-pressed', 'false');
-  // Only a collection the person made can be added to.
-  await expect(menu.getByRole('menuitemcheckbox')).toHaveText(['Evening teas']);
-  await expect(menu.getByRole('menuitem', { name: 'New collection' })).toBeVisible();
-  const evening = menu.getByRole('menuitemcheckbox', { name: 'Evening teas' });
+  await expect(likes).toHaveAttribute('aria-checked', 'false');
   await expect(evening).toHaveAttribute('aria-checked', 'false');
 
   // Choosing a collection puts the tea in it and saves it too.
   await evening.click();
   await expect(evening).toHaveAttribute('aria-checked', 'true');
+  await expect(likes).toHaveAttribute('aria-checked', 'true');
   expect(writes).toEqual(['POST /api/me/collections/col-made/items {"product_id":"tea-1"}']);
+  await expect(tile).toHaveAttribute('aria-pressed', 'true');
+  // Likes is the save itself: taking the tick off unsaves.
+  await likes.click();
+  await expect(tile).toHaveAttribute('aria-pressed', 'false');
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: 'Unsave Moonlight White', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(picker).toHaveCount(0);
 
-  // The same picker by right-click and by Shift+Enter.
-  await page.getByRole('button', { name: 'Unsave Moonlight White', exact: true }).click({ button: 'right' });
-  await expect(page.getByRole('menu')).toBeVisible();
+  // The same picker by right-click and by Shift+Enter, and from it the way to the collections.
+  await tile.click({ button: 'right' });
+  await expect(picker).toBeVisible();
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Unsave Moonlight White', exact: true }).focus();
+  await expect(picker).toHaveCount(0);
+  await tile.focus();
   await page.keyboard.press('Shift+Enter');
-  await expect(page.getByRole('menu')).toBeVisible();
+  await expect(picker).toBeVisible();
+  await picker.getByRole('link', { name: 'Your collections' }).click();
+  await expect(page).toHaveURL(/tab=collection/);
+  // After the fact: the Saved drawer offers the same Share on each collection.
+  await expect(page.getByTestId('shop-bar').getByRole('button', { name: 'Share Evening teas', exact: true })).toBeVisible();
 });
 
 test('a guest who holds Save gets what a tap gives: the tea is saved and no picker opens', async ({ page }) => {
@@ -202,10 +224,11 @@ test('a guest who holds Save gets what a tap gives: the tea is saved and no pick
   await page.waitForTimeout(700);
   await page.mouse.up();
   await expect(page.getByRole('button', { name: 'Unsave Moonlight White', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('menu')).toHaveCount(0);
+  await expect(page.getByTestId('save-picker')).toHaveCount(0);
   // A tap by a guest saves and says nothing more.
   await page.getByRole('button', { name: 'Save Grounded Shou', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Unsave Grounded Shou', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Add to a collection' })).toHaveCount(0);
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 

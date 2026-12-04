@@ -44,7 +44,7 @@ export function TeaSaveTile({ year, name, saved, background, savedColor, onToggl
     );
   }
   return (
-    <SaveCollectionPicker productId={actionLabel ? undefined : collectId}>
+    <SaveCollectionPicker productId={actionLabel ? undefined : collectId} name={name}>
       {hold => (
         <button
           {...hold.props}

@@ -5,6 +5,7 @@ import { AnchoredMenu } from '../shared/AnchoredMenu';
 import { Button } from '../shared/Button';
 import { useAppStore } from '../../lib/store';
 import { CURRENCY_OPTIONS } from './CurrencySelect';
+import { ShareCollectionButton } from './ShareCollection';
 
 /**
  * The shop's one top bar (Adrian, 2026-12-04: "half as big or less without
@@ -265,6 +266,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
               <Button type="button" variant="chip" size="sm" className="max-w-full truncate" aria-pressed={saved.active === option.id} onClick={() => saved.pick(option.id)}>
                 {option.label}
               </Button>
+              {option.id && <ShareCollectionButton slug={option.id} title={option.label} />}
             </span>
           ))}
         </div>

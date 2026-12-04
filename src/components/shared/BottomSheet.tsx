@@ -26,19 +26,21 @@ interface BottomSheetProps {
   /** Extra class on the sheet itself. A surface that dresses its sheets differently
    *  (Curate) passes its own scope here; with none, the sheet is exactly as before. */
   className?: string;
+  /** Leaves the page behind as it is: no blur, no dimming, no scaling. For a sheet about something still in view. */
+  quiet?: boolean;
   children: React.ReactNode;
 }
 
 export const BottomSheet: React.FC<BottomSheetProps> = ({
-  open, onOpenChange, title, description, large = false, className, children,
+  open, onOpenChange, title, description, large = false, className, quiet = false, children,
 }) => {
   const maxHeight = large ? '92vh' : '78vh';
 
   return (
-    <Drawer.Root open={open} onOpenChange={onOpenChange} shouldScaleBackground>
+    <Drawer.Root open={open} onOpenChange={onOpenChange} shouldScaleBackground={!quiet}>
       <Drawer.Portal>
         <Drawer.Overlay
-          className="fixed inset-0 z-modal bg-black/55 backdrop-blur-sm"
+          className={`fixed inset-0 z-modal ${quiet ? '' : 'bg-black/55 backdrop-blur-sm'}`}
           onClick={event => {
             if (event.target === event.currentTarget) onOpenChange(false);
           }}
