@@ -628,7 +628,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
            data-testid="shop-toolbar"
            hidden={Boolean(barHead)}
            className="sticky z-dropdown -mx-4 px-4 bg-tea-bg/95 backdrop-blur-sm border-b border-tea-border md:-mx-10 md:px-6 lg:-mx-4 lg:px-4"
-           style={{ top: 'calc(var(--page-header-h, 0px) + env(safe-area-inset-top, 0px))' }}
+           style={{ top: 'calc(var(--page-header-h, 0px) + var(--safe-top, env(safe-area-inset-top, 0px)))' }}
          >
            {/*
              One control band, not three. Search, price weight and the filters

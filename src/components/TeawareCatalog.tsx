@@ -1,5 +1,6 @@
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useContext } from 'react';
+import { ShopBar, ShopBarHeadContext, type ShopWareFilters } from './shop/ShopBar';
 import type { Location } from 'react-router-dom';
 import type { InventoryItem } from '../types';
 import { Icons } from './Icons';
@@ -138,6 +139,30 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
 
   const clearFilters = () => setActiveCategory('All');
 
+  /* The top-bar preview (`?bar=4|5|6`, see shop/ShopBar.tsx): the one bar is
+     drawn here with this shelf's own controls, category and view. */
+  const barHead = useContext(ShopBarHeadContext);
+  const barWare: ShopWareFilters | null = barHead ? {
+    category: {
+      name: 'Category', rest: 'All teaware',
+      current: activeCategory === 'All' ? '' : activeCategory,
+      currentLabel: CATEGORIES_META.find(c => c.id === activeCategory)?.label ?? 'All',
+      changed: activeCategory !== 'All',
+      options: [{ id: '', label: 'All' }, ...categories],
+      pick: id => setActiveCategory(id || 'All'),
+    },
+    view: {
+      name: 'View', rest: 'List',
+      current: viewMode,
+      currentLabel: viewMode === 'GRID' ? 'Grid' : 'List',
+      changed: false,
+      options: [{ id: 'LIST', label: 'List' }, { id: 'GRID', label: 'Grid' }],
+      pick: id => setViewMode(id === 'GRID' ? 'GRID' : 'LIST'),
+    },
+    count: filteredItems.length,
+    clear: clearFilters,
+  } : null;
+
   return (
     <div className="w-full pb-32">
 
@@ -145,7 +170,9 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
           navigation to the product page now, one address with one rendering, so
           this never received an item again. Removed rather than left dark. */}
       {/* --- HEADER --- */}
-      {!hideHeader ? (
+      {barHead && barWare ? (
+        <ShopBar head={barHead} ware={barWare} />
+      ) : !hideHeader ? (
         <PageHeader
           title="Teaware"
           rightContent={
@@ -178,7 +205,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
 
         {/* Category filter chips, matching tea's type chips */}
         <div className="mb-4 space-y-3">
-          <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
+          <div hidden={Boolean(barHead)} className={barHead ? '' : 'flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1'}>
             <span className="text-ui-10 uppercase tracking-[0.15em] text-tea-text-dim shrink-0 mr-1">Category</span>
             <button
               onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveCategory('All'); }}

@@ -3991,7 +3991,8 @@ body:has(.commerce-dock) [data-testid='bottom-tab-bar'] {
   position: fixed;
   inset-inline: 0;
   top: 0;
-  height: env(safe-area-inset-top, 0px);
+  /* --safe-top is only ever set by the shop top-bar preview (`&notch=1`, dev). */
+  height: var(--safe-top, env(safe-area-inset-top, 0px));
   background: var(--tea-bg);
   z-index: 30;
   pointer-events: none;

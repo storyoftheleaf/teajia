@@ -10,7 +10,7 @@ import { InventoryItem, Account } from '../types';
 import { CollectionTab } from './shop/CollectionTab';
 import { CurrencySelect } from './shop/CurrencySelect';
 import { TeaInventory } from './TeaInventory';
-import { ShopBar, ShopBarHeadContext, readShopBarVariant, type ShopBarHead } from './shop/ShopBar';
+import { NotchPreview, ShopBar, ShopBarHeadContext, readShopBarVariant, type ShopBarHead } from './shop/ShopBar';
 import { TeawareCatalog } from './TeawareCatalog';
 import { PageHeader } from './shared/PageHeader';
 import { PageHeaderTabs } from './shared/PageHeaderTabs';
@@ -75,6 +75,9 @@ const PAUSED_TABS = new Set(['teaware', 'sets']);
 const SHOW_PAUSED_TABS = import.meta.env.VITE_SHOP_SHOW_PAUSED_TABS === '1';
 const TABS = SHOW_PAUSED_TABS ? ALL_TABS : ALL_TABS.filter(tab => !PAUSED_TABS.has(tab.id));
 const PREVIEW_TABS = ALL_TABS.filter(tab => tab.id === 'tea' || tab.id === 'teaware');
+/* Round two of the top-bar preview (`?bar=4|5|6`) shows Teaware beside Tea and Liked. */
+const BAR_TABS = ALL_TABS.filter(tab => tab.id !== 'sets');
+const barShowsTeaware = (params: URLSearchParams) => (readShopBarVariant(params) ?? 0) >= 4;
 const EMPTY_PRODUCTS: Product[] = [];
 
 export const Shop: React.FC<ShopProps> = ({
@@ -100,7 +103,7 @@ export const Shop: React.FC<ShopProps> = ({
     const params = new URLSearchParams(window.location.search);
     const fromUrl = params.get('tab');
     const known = fromUrl === 'teaware' || fromUrl === 'sets' || fromUrl === 'collection';
-    const tabs = params.get('visibility') === 'unpublished' ? PREVIEW_TABS : TABS;
+    const tabs = params.get('visibility') === 'unpublished' ? PREVIEW_TABS : barShowsTeaware(params) ? BAR_TABS : TABS;
     return known && tabs.some(tab => tab.id === fromUrl) ? fromUrl : 'tea';
   });
   const [isAddingToCart, setIsAddingToCart] = useState<Record<string, boolean>>({});
@@ -228,7 +231,7 @@ export const Shop: React.FC<ShopProps> = ({
   const showUnpublished = canReview && searchParams.get('visibility') === 'unpublished';
   const unpublishedStock = useProducts({ enabled: showUnpublished });
   const selectedDraft = showUnpublished ? searchParams.get('draft') : null;
-  const tabs = showUnpublished ? PREVIEW_TABS : TABS;
+  const tabs = showUnpublished ? PREVIEW_TABS : barShowsTeaware(searchParams) ? BAR_TABS : TABS;
   const browseTab = tabs.some(tab => tab.id === activeTab) ? activeTab : 'tea';
   const unpublishedProducts = useMemo(() => (unpublishedStock.data ?? EMPTY_PRODUCTS).filter(product =>
     product.status !== 'Archived' && (product.status === 'Draft' || !product.isPublic || !product.shownInShop)),
@@ -445,11 +448,13 @@ export const Shop: React.FC<ShopProps> = ({
     } : undefined,
   } : null;
   const teaShelfShown = !browseError && !(browseLoading && browseTea.length === 0) && browseTab === 'tea';
+  const wareShelfShown = !browseError && !(browseLoading && browseTeaware.length === 0) && browseTab === 'teaware';
 
   // No fade in: after the loader, a page rising from nothing read as the
   // section loading again (Adrian, 2026-11-29).
   return (
     <ShopBarHeadContext.Provider value={barHead}>
+      {import.meta.env.DEV && searchParams.get('notch') === '1' && <NotchPreview />}
     <div className="flex flex-col flex-1 bg-tea-bg">
       <Helmet>
         <title>Shop · Teajia</title>
@@ -568,7 +573,7 @@ export const Shop: React.FC<ShopProps> = ({
         role={showUnpublished ? 'region' : undefined}
         aria-label={showUnpublished ? 'Unpublished shop preview' : undefined}>
         {/* Off the tea shelf there are no filters, so the page draws the bar itself. */}
-        {barHead && !teaShelfShown && <div className="md:px-4"><ShopBar head={barHead} /></div>}
+        {barHead && !teaShelfShown && !wareShelfShown && <ShopBar head={barHead} />}
         {browseLoading && !browseError && (
           (browseTab === 'tea' && browseTea.length === 0) ||
           (browseTab === 'teaware' && browseTeaware.length === 0)

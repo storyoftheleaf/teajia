@@ -20,13 +20,21 @@ import { CurrencySelect, CURRENCY_OPTIONS } from './CurrencySelect';
  *   1  Two Hairlines   every control a visible word on two thin rows
  *   2  The Sentence    the title is the filter, written out; a fold tucks away
  *   3  The Capsule     one floating pill; the rest in one control panel
+ *
+ * Round two (Adrian: "make all 2 rows, think of notch on iphone, also teaware
+ * needs to be shown"). Each is exactly two rows on a phone and never wraps,
+ * shows Teaware beside Tea and Liked, and sticks under the iPhone status strip:
+ *
+ *   4  The Console     a row of small readouts, label over value, one tap each
+ *   5  The Index       the tea types themselves are the second row, one tap
+ *   6  The Counter     boxed shelves, an always-open search field, icon controls
  */
 
-export type ShopBarVariant = 1 | 2 | 3;
+export type ShopBarVariant = 1 | 2 | 3 | 4 | 5 | 6;
 
 export function readShopBarVariant(params: URLSearchParams): ShopBarVariant | null {
   const n = Number(params.get('bar'));
-  return n === 1 || n === 2 || n === 3 ? n : null;
+  return n >= 1 && n <= 6 && Number.isInteger(n) ? (n as ShopBarVariant) : null;
 }
 
 interface Option { id: string; label: string }
@@ -61,6 +69,14 @@ export interface ShopBarFilters {
   clear: () => void;
 }
 
+/** What the Teaware shelf offers the bar in place of the tea filters. */
+export interface ShopWareFilters {
+  category: ShopBarChoice;
+  view: ShopBarChoice;
+  count: number;
+  clear: () => void;
+}
+
 export interface ShopBarHead {
   variant: ShopBarVariant;
   tabs: Option[];
@@ -79,7 +95,7 @@ const CAPS = 'text-ui-10 uppercase tracking-[0.15em]';
 const tone = (on: boolean, open = false) =>
   on ? 'text-tea-gold' : open ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text';
 const BLEED = '-mx-4 px-4 md:-mx-10 md:px-6 lg:-mx-4 lg:px-4';
-const STICKY = 'sticky top-[env(safe-area-inset-top)] z-sticky';
+const STICKY = 'sticky top-[var(--safe-top,env(safe-area-inset-top))] z-sticky';
 
 /* ───────────────────────── shared small parts ───────────────────────── */
 
@@ -160,8 +176,8 @@ const ToggleWord: React.FC<{ label: string; toggle: ShopBarToggle; testId?: stri
 );
 
 /** Tea / Liked. Serif when the tabs stand in for the page title, capitals otherwise. */
-const Tabs: React.FC<{ head: ShopBarHead; look: 'serif' | 'caps' }> = ({ head, look }) => (
-  <div role="tablist" aria-label="Shop shelves" className={`flex shrink-0 items-center ${look === 'serif' ? 'gap-4' : 'gap-3.5'}`}>
+const Tabs: React.FC<{ head: ShopBarHead; look: 'serif' | 'caps'; small?: boolean }> = ({ head, look, small = false }) => (
+  <div role="tablist" aria-label="Shop shelves" className={`flex shrink-0 items-center ${small ? 'gap-3 min-[360px]:gap-3.5' : look === 'serif' ? 'gap-4' : 'gap-3.5'}`}>
     {head.tabs.map(tab => {
       const on = tab.id === head.activeTab;
       return (
@@ -173,7 +189,7 @@ const Tabs: React.FC<{ head: ShopBarHead; look: 'serif' | 'caps' }> = ({ head, l
           onClick={() => head.onTab(tab.id)}
           className={`relative inline-flex min-h-tap items-center transition-colors ${
             look === 'serif'
-              ? `font-display text-ui-22 leading-none tracking-[0.02em] ${on ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text'}`
+              ? `font-display ${small ? 'text-ui-18 min-[360px]:text-ui-20 lg:text-ui-22' : 'text-ui-22'} leading-none tracking-[0.02em] ${on ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text'}`
               : `${CAPS} ${on ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`
           }`}
         >
@@ -226,7 +242,7 @@ const PriceSeg: React.FC<{ weight: ShopBarFilters['weight'] }> = ({ weight }) =>
 );
 
 /** Currency and price weight as one word that shows both: "IDR · 50G". */
-const PriceMenu: React.FC<{ weight?: ShopBarFilters['weight'] }> = ({ weight }) => {
+const PriceMenu: React.FC<{ weight?: ShopBarFilters['weight']; stores?: ShopBarHead['stores']; chevron?: boolean }> = ({ weight, stores, chevron = true }) => {
   const currency = useAppStore(s => s.currency);
   const setCurrency = useAppStore(s => s.setCurrency);
   const [open, setOpen] = useState(false);
@@ -244,8 +260,8 @@ const PriceMenu: React.FC<{ weight?: ShopBarFilters['weight'] }> = ({ weight }) 
           aria-label={`Prices in ${currency}${weight ? `, for ${weight.value} grams` : ''}`}
           className={`inline-flex min-h-tap shrink-0 items-center gap-1 ${CAPS} transition-colors ${tone(false, open)}`}
         >
-          <span className="num">{currency}{weight ? ` · ${weight.value}g` : ''}</span>
-          <Icons.ChevronDown className={`h-3 w-3 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+          <span className="num">{currency}{weight ? <span className={chevron ? '' : 'hidden min-[360px]:inline'}>{` · ${weight.value}g`}</span> : null}</span>
+          {chevron && <Icons.ChevronDown className={`h-3 w-3 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />}
         </button>
       )}
     >
@@ -270,6 +286,13 @@ const PriceMenu: React.FC<{ weight?: ShopBarFilters['weight'] }> = ({ weight }) 
             pick={id => setCurrency(id as typeof currency)}
             close={close}
           />
+          {stores && (
+            <>
+              <div className="mx-3 my-1 h-px shrink-0 bg-tea-border" />
+              <p className={`shrink-0 px-3 pb-1 pt-2 ${CAPS} text-tea-gold`}>Store</p>
+              <MenuRows options={stores.options} current={stores.active} pick={stores.pick} close={close} />
+            </>
+          )}
         </>
       )}
     </AnchoredMenu>
@@ -373,7 +396,7 @@ function useReadingDown(): boolean {
   return down;
 }
 
-interface BarProps { head: ShopBarHead; filters?: ShopBarFilters }
+interface BarProps { head: ShopBarHead; filters?: ShopBarFilters; ware?: ShopWareFilters }
 
 /* ───────────────────────── 1 · Two Hairlines ───────────────────────── */
 
@@ -504,7 +527,7 @@ const ChoicePills: React.FC<{ choice: ShopBarChoice }> = ({ choice }) => (
 );
 
 /** Everything the bar does not show, on one panel: a sheet on a phone, a menu on a desk. */
-const ControlPanel: React.FC<BarProps & { anyActive: boolean }> = ({ head, filters, anyActive }) => {
+const ControlPanel: React.FC<BarProps & { anyActive: boolean }> = ({ head, filters, ware, anyActive }) => {
   const currency = useAppStore(s => s.currency);
   const setCurrency = useAppStore(s => s.setCurrency);
   return (
@@ -533,6 +556,12 @@ const ControlPanel: React.FC<BarProps & { anyActive: boolean }> = ({ head, filte
           </PanelSection>
         </>
       )}
+      {ware && (
+        <>
+          <ChoicePills choice={ware.category} />
+          <ChoicePills choice={ware.view} />
+        </>
+      )}
       <PanelSection title="Currency">
         {CURRENCY_OPTIONS.map(option => (
           <Pill key={option.code} on={option.code === currency} onClick={() => setCurrency(option.code)}>{option.code}</Pill>
@@ -545,9 +574,9 @@ const ControlPanel: React.FC<BarProps & { anyActive: boolean }> = ({ head, filte
           ))}
         </PanelSection>
       )}
-      {filters && anyActive && (
+      {(filters || ware) && anyActive && (
         <div className="flex justify-start py-2">
-          <Button type="button" variant="quiet" size="sm" onClick={filters.clear}>Clear filters</Button>
+          <Button type="button" variant="quiet" size="sm" onClick={() => { filters?.clear(); ware?.clear(); }}>Clear filters</Button>
         </div>
       )}
     </div>
@@ -646,9 +675,360 @@ const TheCapsule: React.FC<BarProps> = ({ head, filters }) => {
   );
 };
 
+/* ═════════════ Round two: two rows, Teaware, the iPhone status strip ═════════════ */
+
+const ICON = 'relative flex h-11 w-9 shrink-0 items-center justify-center rounded-md transition-colors';
+
+/** The owner's Unpublished view as one mark: gold while the unpublished shelf is showing. */
+const ReviewEye: React.FC<{ review: NonNullable<ShopBarHead['review']> }> = ({ review }) => (
+  <button
+    type="button"
+    aria-label="Unpublished"
+    title={review.unpublished ? 'Showing unpublished. Show published' : 'Show unpublished'}
+    aria-pressed={review.unpublished}
+    onClick={() => review.set(!review.unpublished)}
+    className={`${ICON} ${tone(review.unpublished)}`}
+  >
+    <Icons.EyeSlash className="h-4 w-4" aria-hidden="true" />
+  </button>
+);
+
+const IconSearch: React.FC<{ onOpen: () => void; active: boolean }> = ({ onOpen, active }) => (
+  <button type="button" aria-label="Search teas" onClick={onOpen} className={`${ICON} ${tone(active)}`}>
+    <Icons.Search className="h-4 w-4" aria-hidden="true" />
+  </button>
+);
+
+const IconCart: React.FC<{ cart: NonNullable<ShopBarHead['cart']> }> = ({ cart }) => (
+  <button type="button" onClick={cart.open} aria-label="Open shopping cart" className={`${ICON} -mr-2 text-tea-text-sec hover:text-tea-text lg:hidden`}>
+    <Icons.Bag className="h-5 w-5" aria-hidden="true" />
+    {cart.count > 0 && (
+      <span className="cta-solid absolute right-0 top-1.5 flex h-4 w-4 items-center justify-center rounded-full text-ui-9 font-bold">
+        {cart.count > 9 ? '9+' : cart.count}
+      </span>
+    )}
+  </button>
+);
+
+const BAR2 = `${STICKY} ${BLEED} border-b border-tea-border bg-tea-bg`;
+const activeWords = (head: ShopBarHead, filters?: ShopBarFilters, ware?: ShopWareFilters): string[] => [
+  head.review?.unpublished ? 'Unpublished' : null,
+  filters?.type.changed ? filters.type.currentLabel : null,
+  filters?.place?.changed ? filters.place.currentLabel : null,
+  filters?.feeling?.changed ? filters.feeling.currentLabel : null,
+  filters?.sort.changed ? filters.sort.currentLabel : null,
+  filters?.saved?.on ? 'Saved' : null,
+  filters?.bought?.on ? 'Bought' : null,
+  ware?.category.changed ? ware.category.currentLabel : null,
+].filter((word): word is string => Boolean(word));
+
+/* ───────────────────────── 4 · The Console ───────────────────────── */
+
+const CELL = 'flex h-11 w-full min-w-0 flex-col items-center justify-center gap-1 px-0.5 lg:w-auto lg:min-w-24 lg:px-5';
+const CELL_LABEL = 'max-w-full truncate text-ui-9 uppercase leading-none tracking-[0.14em] text-tea-text-sec';
+const cellValue = (on: boolean) => `max-w-full truncate font-display text-ui-14 leading-none transition-colors min-[390px]:text-ui-15 ${on ? 'text-tea-gold' : 'text-tea-text'}`;
+
+const ReadoutMenu: React.FC<{ choice: ShopBarChoice; align?: 'left' | 'right' }> = ({ choice, align = 'left' }) => (
+  <AnchoredMenu
+    align={align}
+    width={208}
+    className="max-h-[60vh] overflow-y-auto !bg-tea-elevated"
+    role="listbox"
+    trigger={props => (
+      <button {...props} type="button" aria-label={`${choice.name}: ${choice.currentLabel}`} className={CELL}>
+        <span className={CELL_LABEL}>{choice.name}</span>
+        <span className={cellValue(choice.changed)}>{choice.currentLabel}</span>
+      </button>
+    )}
+  >
+    {close => <MenuRows options={choice.options} current={choice.current} pick={choice.pick} close={close} />}
+  </AnchoredMenu>
+);
+
+const ReadoutToggle: React.FC<{ label: string; toggle: ShopBarToggle; testId?: string }> = ({ label, toggle, testId }) => (
+  <button type="button" aria-pressed={toggle.on} aria-label={`Only ${label.toLowerCase()}`} onClick={() => toggle.set(!toggle.on)} data-testid={testId} className={CELL}>
+    <span className={CELL_LABEL}>Only</span>
+    <span className={`max-w-full truncate font-display text-ui-14 leading-none transition-colors min-[390px]:text-ui-15 ${toggle.on ? 'text-tea-gold' : 'text-tea-text-sec'}`}>{label}</span>
+  </button>
+);
+
+const TheConsole: React.FC<BarProps> = ({ head, filters, ware }) => {
+  const [searching, setSearching] = useState(false);
+  const cells: React.ReactNode[] = filters ? [
+    <ReadoutMenu key="type" choice={filters.type} />,
+    filters.place && <ReadoutMenu key="place" choice={filters.place} />,
+    filters.feeling && <ReadoutMenu key="feeling" choice={filters.feeling} />,
+    <ReadoutMenu key="sort" choice={filters.sort} align="right" />,
+    filters.saved && <ReadoutToggle key="saved" label="Saved" toggle={filters.saved} />,
+    filters.bought && <ReadoutToggle key="bought" label="Bought" toggle={filters.bought} testId="shop-bought-toggle" />,
+  ].filter(Boolean) : ware ? [
+    <ReadoutMenu key="category" choice={ware.category} />,
+    <ReadoutMenu key="view" choice={ware.view} />,
+  ] : [];
+  return (
+    <div data-testid="shop-bar" className={`${BAR2} lg:flex lg:items-center lg:gap-x-6`}>
+      <div className="relative flex h-11 items-center lg:contents">
+        <div className="lg:order-1"><Tabs head={head} look="caps" /></div>
+        <div className="ml-auto flex items-center lg:order-3 lg:gap-x-2">
+          {filters && <IconSearch onOpen={() => setSearching(true)} active={filters.search.text !== ''} />}
+          {head.review && <ReviewEye review={head.review} />}
+          <span className="pl-1.5"><PriceMenu weight={filters?.weight} stores={head.stores} chevron={false} /></span>
+          {head.cart && <IconCart cart={head.cart} />}
+        </div>
+        {searching && filters && <SearchOver search={filters.search} onClose={() => setSearching(false)} />}
+      </div>
+      {cells.length > 0 && (
+        <div data-testid="shop-bar-row2" className="grid auto-cols-fr grid-flow-col border-t border-tea-border lg:order-2 lg:flex lg:border-t-0">
+          {cells.map((cell, index) => (
+            <div key={index} className={`min-w-0 ${index > 0 ? 'border-l border-tea-border' : 'lg:border-l lg:border-tea-border'}`}>{cell}</div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* ───────────────────────── 5 · The Index ───────────────────────── */
+
+const TheIndex: React.FC<BarProps> = ({ head, filters, ware }) => {
+  const [searching, setSearching] = useState(false);
+  const [panel, setPanel] = useState(false);
+  const wide = useIsWide();
+  const strip = filters?.type ?? ware?.category;
+  const active = activeWords(head, filters, ware);
+  // The strip states its own choice, so the mark counts only what the panel holds.
+  const hidden = active.length - (strip?.changed ? 1 : 0);
+  const filterClass = `relative flex h-11 shrink-0 items-center gap-1.5 border-l border-tea-border pl-3 ${CAPS} transition-colors ${tone(hidden > 0, panel)}`;
+  const filterMark = (
+    <>
+      <Icons.Filter className="h-4 w-4" aria-hidden="true" />
+      <span className="hidden sm:inline">Filters</span>
+      {hidden > 0 && <span className="cta-solid flex h-4 w-4 items-center justify-center rounded-full text-ui-9 font-bold">{hidden}</span>}
+    </>
+  );
+  const panelBody = <ControlPanel head={head} filters={filters} ware={ware} anyActive={active.length > 0} />;
+  return (
+    <div data-testid="shop-bar" className={`${BAR2} lg:flex lg:h-14 lg:items-center lg:gap-x-8`}>
+      <div className="relative flex h-11 items-center lg:contents">
+        <div className="lg:order-1"><Tabs head={head} look="serif" small /></div>
+        <div className="ml-auto flex items-center lg:order-3 lg:ml-0">
+          {filters && <IconSearch onOpen={() => setSearching(true)} active={filters.search.text !== ''} />}
+          {head.review && <ReviewEye review={head.review} />}
+          <span className="hidden pl-1.5 min-[360px]:block"><CurrencySelect look="word" /></span>
+          {head.cart && <IconCart cart={head.cart} />}
+        </div>
+        {searching && filters && <SearchOver search={filters.search} onClose={() => setSearching(false)} />}
+      </div>
+      <div data-testid="shop-bar-row2" className="flex h-11 min-w-0 items-center gap-x-3 border-t border-tea-border lg:order-2 lg:flex-1 lg:border-t-0">
+        {/* One line of whole words: a type that does not fit is clipped, never wrapped, and is in Filters. */}
+        <div className="flex h-11 min-w-0 flex-1 flex-wrap gap-x-3 overflow-hidden min-[390px]:gap-x-3.5 lg:gap-x-6">
+          {strip?.options.map(option => {
+            const on = option.id === strip.current;
+            return (
+              <button
+                key={option.id || 'rest'}
+                type="button"
+                aria-pressed={on}
+                onClick={() => strip.pick(on ? '' : option.id)}
+                className={`relative h-11 shrink-0 items-center text-ui-10 uppercase tracking-[0.12em] transition-colors ${option.id ? 'inline-flex' : 'hidden min-[480px]:inline-flex'} ${on ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}
+              >
+                {/* "Pots & Kettles" reads "Pots" here; a phone has no All, tapping the gold word clears it. */}
+                {option.label.split(' & ')[0]}
+                {on && <span aria-hidden="true" className="absolute inset-x-0 bottom-2 h-px bg-tea-gold" />}
+              </button>
+            );
+          })}
+        </div>
+        {wide ? (
+          <AnchoredMenu
+            align="right"
+            width={440}
+            className="max-h-[76vh] overflow-y-auto !bg-tea-elevated"
+            open={panel}
+            onOpenChange={setPanel}
+            trigger={props => <button {...props} type="button" aria-label="Filters" className={filterClass}>{filterMark}</button>}
+          >
+            {() => panelBody}
+          </AnchoredMenu>
+        ) : (
+          <button type="button" aria-label="Filters" aria-expanded={panel} onClick={() => setPanel(true)} className={filterClass}>{filterMark}</button>
+        )}
+      </div>
+      {!wide && (
+        <BottomSheet
+          open={panel}
+          onOpenChange={setPanel}
+          title="Filters"
+          description={filters ? `${filters.count} ${filters.count === 1 ? 'tea' : 'teas'}` : ware ? `${ware.count} ${ware.count === 1 ? 'piece' : 'pieces'}` : undefined}
+          large
+        >
+          {panelBody}
+        </BottomSheet>
+      )}
+    </div>
+  );
+};
+
+/* ───────────────────────── 6 · The Counter ───────────────────────── */
+
+const BoxTabs: React.FC<{ head: ShopBarHead }> = ({ head }) => (
+  <div role="tablist" aria-label="Shop shelves" className="flex h-9 min-w-0 flex-1 overflow-hidden rounded-md border border-tea-border lg:w-80 lg:flex-none">
+    {head.tabs.map((tab, index) => {
+      const on = tab.id === head.activeTab;
+      return (
+        <button
+          key={tab.id}
+          type="button"
+          role="tab"
+          aria-selected={on}
+          onClick={() => head.onTab(tab.id)}
+          className={`min-w-0 flex-1 truncate px-1 text-ui-10 uppercase tracking-[0.12em] transition-colors ${index > 0 ? 'border-l border-tea-border' : ''} ${
+            on ? 'bg-tea-gold/10 text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
+          }`}
+        >
+          {tab.label}
+        </button>
+      );
+    })}
+  </div>
+);
+
+const TheCounter: React.FC<BarProps> = ({ head, filters, ware }) => {
+  const narrowing = [filters?.type, filters?.place, filters?.feeling].filter((choice): choice is ShopBarChoice => Boolean(choice));
+  const narrowed = narrowing.filter(choice => choice.changed).length;
+  return (
+    <div data-testid="shop-bar" className={`${BAR2} lg:flex lg:items-center lg:gap-x-4`}>
+      <div className="flex h-11 items-center gap-x-2 lg:contents">
+        <div className="flex min-w-0 flex-1 lg:order-1 lg:flex-none"><BoxTabs head={head} /></div>
+        <div className="flex shrink-0 items-center lg:order-3">
+          <span className="pl-1"><PriceMenu weight={filters?.weight} stores={head.stores} chevron={false} /></span>
+          {!filters && !ware && head.review && <ReviewEye review={head.review} />}
+          {head.cart && <IconCart cart={head.cart} />}
+        </div>
+      </div>
+      <div data-testid="shop-bar-row2" className={`h-11 min-w-0 items-center gap-x-0.5 lg:order-2 lg:flex-1 ${filters || ware ? 'flex' : 'hidden lg:flex'}`}>
+        {filters && (
+          <>
+            <label className="mr-1 flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-tea-border bg-tea-surface px-2.5 focus-within:border-tea-gold lg:max-w-sm" data-testid="tea-shop-search">
+              <Icons.Search className={`h-4 w-4 shrink-0 ${filters.search.text ? 'text-tea-gold' : 'text-tea-text-sec'}`} aria-hidden="true" />
+              <input
+                type="search"
+                value={filters.search.text}
+                onChange={event => filters.search.set(event.target.value)}
+                placeholder="Search teas"
+                aria-label="Search teas"
+                className="h-full w-full min-w-0 flex-1 appearance-none !border-0 bg-transparent text-ui-16 text-tea-text outline-none placeholder:text-tea-text-sec focus:!shadow-none focus:!outline-none [&::-webkit-search-cancel-button]:appearance-none"
+                style={{ fontFamily: 'var(--font-body)' }}
+              />
+              {filters.search.text !== '' && (
+                <button type="button" aria-label="Clear search" onClick={() => filters.search.set('')} className="tap-target -mr-2.5 shrink-0 text-tea-text-sec hover:text-tea-text">
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </label>
+            <AnchoredMenu
+              align="right"
+              width={320}
+              className="max-h-[70vh] overflow-y-auto !bg-tea-elevated"
+              trigger={props => (
+                <button {...props} type="button" aria-label="Filter by type, place or feeling" className={`${ICON} ${tone(narrowed > 0)}`}>
+                  <Icons.Filter className="h-4 w-4" aria-hidden="true" />
+                  {narrowed > 0 && <span className="cta-solid absolute right-0 top-1.5 flex h-4 w-4 items-center justify-center rounded-full text-ui-9 font-bold">{narrowed}</span>}
+                </button>
+              )}
+            >
+              {() => (
+                <div className="px-2" data-testid="shop-bar-panel">
+                  {narrowing.map(choice => <ChoicePills key={choice.name} choice={choice} />)}
+                </div>
+              )}
+            </AnchoredMenu>
+            <AnchoredMenu
+              align="right"
+              width={208}
+              className="!bg-tea-elevated"
+              role="listbox"
+              trigger={props => (
+                <button {...props} type="button" aria-label={`Sort: ${filters.sort.currentLabel}`} className={`${ICON} ${tone(filters.sort.changed)}`}>
+                  <Icons.ArrowUpDown className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            >
+              {close => <MenuRows options={filters.sort.options} current={filters.sort.current} pick={filters.sort.pick} close={close} />}
+            </AnchoredMenu>
+            {filters.saved && (
+              <button type="button" aria-label="Saved" title="Show saved teas only" aria-pressed={filters.saved.on} onClick={() => filters.saved?.set(!filters.saved.on)} className={`${ICON} ${tone(filters.saved.on)}`}>
+                <Icons.Bookmark className="h-4 w-4" fill={filters.saved.on ? 'currentColor' : 'none'} aria-hidden="true" />
+              </button>
+            )}
+            {filters.bought && (
+              <button type="button" aria-label="Bought" title="Show the teas you bought" aria-pressed={filters.bought.on} onClick={() => filters.bought?.set(!filters.bought.on)} data-testid="shop-bought-toggle" className={`${ICON} ${tone(filters.bought.on)}`}>
+                <Icons.Box className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </>
+        )}
+        {ware && (
+          <>
+            <AnchoredMenu
+              align="left"
+              width={240}
+              className="!bg-tea-elevated"
+              role="listbox"
+              trigger={props => (
+                <button {...props} type="button" aria-label={`Category: ${ware.category.currentLabel}`} className="mr-1 flex h-9 min-w-0 flex-1 items-center justify-between gap-2 rounded-md border border-tea-border bg-tea-surface px-2.5 lg:max-w-sm">
+                  <span className={`${CAPS} text-tea-text-sec`}>Category</span>
+                  <span className={`min-w-0 flex-1 truncate text-left font-display text-ui-16 ${ware.category.changed ? 'text-tea-gold' : 'text-tea-text'}`}>{ware.category.currentLabel}</span>
+                  <Icons.ChevronDown className="h-3.5 w-3.5 shrink-0 text-tea-text-sec" aria-hidden="true" />
+                </button>
+              )}
+            >
+              {close => <MenuRows options={ware.category.options} current={ware.category.current} pick={ware.category.pick} close={close} />}
+            </AnchoredMenu>
+            {ware.view.options.map(option => (
+              <button key={option.id} type="button" aria-label={`${option.label} view`} aria-pressed={ware.view.current === option.id} onClick={() => ware.view.pick(option.id)} className={`${ICON} ${tone(ware.view.current === option.id)}`}>
+                {option.id === 'GRID' ? <Icons.Grid className="h-4 w-4" aria-hidden="true" /> : <Icons.List className="h-4 w-4" aria-hidden="true" />}
+              </button>
+            ))}
+          </>
+        )}
+        {(filters || ware) && head.review && <ReviewEye review={head.review} />}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Dev only (`&notch=1`): an iPhone 15/16 Pro status bar drawn over the page, so
+ * a screenshot shows how a bar sits under the clock and the Dynamic Island.
+ * It sets `--safe-top`, which stands in for env(safe-area-inset-top) here.
+ */
+export const NotchPreview: React.FC = () => {
+  useEffect(() => {
+    document.documentElement.style.setProperty('--safe-top', '59px');
+    return () => { document.documentElement.style.removeProperty('--safe-top'); };
+  }, []);
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-priority h-[59px] text-tea-text" style={{ fontFamily: '-apple-system, "SF Pro Text", system-ui, sans-serif' }}>
+      <span className="absolute left-[52px] top-[19px] text-ui-17 font-semibold leading-none">9:41</span>
+      <span className="absolute left-1/2 top-[11px] h-[37px] w-[126px] -translate-x-1/2 rounded-full bg-black" />
+      <span className="absolute right-[30px] top-[21px] flex items-center gap-[6px]">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.7" /><rect x="5" y="5.5" width="3" height="6.5" rx="0.7" /><rect x="10" y="3" width="3" height="9" rx="0.7" /><rect x="15" y="0" width="3" height="12" rx="0.7" /></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M1.2 4.2a10 10 0 0 1 13.6 0" /><path d="M3.6 6.8a6.4 6.4 0 0 1 8.8 0" /><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none" /></svg>
+        <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" stroke="currentColor" opacity="0.4" /><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor" /><path d="M25 4.5v4c.8-.3 1.5-1 1.5-2s-.7-1.700-1.500-2z" fill="currentColor" opacity="0.4" /></svg>
+      </span>
+    </div>
+  );
+};
+
 export const ShopBar: React.FC<BarProps> = props => (
   <>
     <h1 className="sr-only">Shop</h1>
-    {props.head.variant === 1 ? <TwoHairlines {...props} /> : props.head.variant === 2 ? <TheSentence {...props} /> : <TheCapsule {...props} />}
+    {props.head.variant === 1 ? <TwoHairlines {...props} />
+      : props.head.variant === 2 ? <TheSentence {...props} />
+      : props.head.variant === 3 ? <TheCapsule {...props} />
+      : props.head.variant === 4 ? <TheConsole {...props} />
+      : props.head.variant === 5 ? <TheIndex {...props} />
+      : <TheCounter {...props} />}
   </>
 );
