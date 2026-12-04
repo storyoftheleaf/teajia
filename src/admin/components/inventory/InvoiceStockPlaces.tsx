@@ -18,7 +18,7 @@ export const InvoiceStockPlaces: React.FC<{ invoiceId: string; className?: strin
   const [saving, setSaving] = useState<string | null>(null);
   const query = useQuery({ queryKey: invoiceStockPlacesKey(invoiceId), queryFn: () => api.stockPlaces.forInvoice(invoiceId) });
   const data = query.data;
-  if (!data || data.places.length < 2 || data.lines.length === 0) return null;
+  if (!data || !Array.isArray(data.places) || data.places.length < 2 || !Array.isArray(data.lines) || data.lines.length === 0) return null;
 
   const choose = async (lineId: string, placeId: string) => {
     setSaving(lineId); setError('');
