@@ -45,8 +45,8 @@ export default function TeaSpacePage() {
   const signedIn = useSignedIn();
   const owner = useTeaSpaceOwner(id, signedIn);
   const editing = owner.owned && params.get('as') !== 'guest';
-  const own = owner.answer.data;
-  // The owner sees their own words as they stand, shown or not.
+  const own = editing ? owner.answer.data : undefined;
+  // The owner sees their own words as they stand, shown or not; as a guest, only what the public sees.
   const space: PublicTeaSpace | undefined = own
     ? { ...(query.data?.space ?? { id, served_by: null }), id, name: own.name, area: own.area, ...own.page }
     : query.data?.space;
