@@ -31,6 +31,7 @@ import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentSt
 import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
+import { readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { teaTableRoutes } from './teaTable';
 import { knowThisTeaRoutes } from './knowThisTea';
@@ -18837,6 +18838,51 @@ const handleYourTeaSpaceShown: Handler = async (request, env, params) => {
   return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)));
 };
 
+// GET and PUT /api/me/your-table/:id/page {line, room, table, pour, photos}:
+// the public page of one of the host's tea spaces, its words and photographs
+// in order, the first the cover (teaSpacePages.ts). POST
+// /api/me/your-table/:id/page/photos (multipart, one photograph already framed
+// in the shared photo editor) adds one to the end. Never the area or address.
+const handleYourTeaSpacePage: Handler = async (request, env, params) => {
+  if (!yourTableShown(env)) return fewHostsClosed();
+  const host = await requireFewHostsHost(request, env);
+  if ('error' in host) return host.error;
+  const account = await personalInventoryAccount(env.DB, host.userId);
+  if (!account) return restError(404, 'That is not one of your tea spaces.', 'tea_space_place');
+  const current = await readSpacePage(env.DB, account.id, params.id);
+  if ('refused' in current) return restError(current.refused.status, current.refused.error, current.refused.code);
+  const isShown = async () => Number((await env.DB.prepare('SELECT shown_on_spaces FROM saved_locations WHERE id = ? AND account_id = ?')
+    .bind(params.id, account.id).first<{ shown_on_spaces: number | null }>())?.shown_on_spaces) === 1;
+  if (request.method === 'GET') return hostTableJson({ page: current, shown: await isShown() });
+  if (request.method === 'POST') {
+    if (current.photos.length >= SPACE_PHOTOS_MAX) return restError(400, `Up to ${SPACE_PHOTOS_MAX} photographs.`, 'tea_space_photos');
+    const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${account.id}:${host.userId}:upload-flyer`);
+    if (limited) return limited;
+    if (!env.MEDIA_BUCKET) return json({ error: 'R2 media bucket not configured' }, 503);
+    if (!(request.headers.get('Content-Type') || '').includes('multipart/form-data')) return json({ error: 'Expected multipart/form-data' }, 400);
+    const preReadError = validateContentLength(request, MAX_IMAGE_BYTES);
+    if (preReadError) return preReadError;
+    const file = (await request.formData()).get('file') as File | null;
+    if (!file) return json({ error: 'No file provided' }, 400);
+    const fileError = await validateUpload(file, 'image', MAX_IMAGE_BYTES);
+    if (fileError) return fileError;
+    const key = spacePhotoKey(account.id, safeUploadExtension(file.type));
+    await env.MEDIA_BUCKET.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
+    const page = await saveSpacePage(env.DB, account.id, params.id, { ...current, photos: [...current.photos, `https://media.teajia.co/${key}`] });
+    return hostTableJson({ page, shown: await isShown() }, 201);
+  }
+  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+  const next = readSpacePageInput(body, account.id, current);
+  if ('refused' in next) return restError(next.refused.status, next.refused.error, next.refused.code);
+  const page = await saveSpacePage(env.DB, account.id, params.id, next);
+  // Shown on the Tea spaces page, or taken off, in the same save.
+  if (body?.shown !== undefined) {
+    const set = await setTeaSpaceShown(env.DB, account.id, params.id, body.shown);
+    if ('refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
+  }
+  return hostTableJson({ page, shown: await isShown() });
+};
+
 // PUT /api/me/tables/:id/space {place_id | null}: which of the host's tea
 // spaces this table is in (tea spaces, step 2). The table's host alone.
 const handleHostedTableSpace: Handler = async (request, env, params) => {
@@ -34951,6 +34997,9 @@ const routes: [string, string, Handler][] = [
   ['DELETE', '/api/me/your-table', handleYourTable],
   ['POST',   '/api/me/your-table', handleYourTable],
   ['PUT',    '/api/me/your-table/:id/shown', handleYourTeaSpaceShown],
+  ['GET',    '/api/me/your-table/:id/page', handleYourTeaSpacePage],
+  ['PUT',    '/api/me/your-table/:id/page', handleYourTeaSpacePage],
+  ['POST',   '/api/me/your-table/:id/page/photos', handleYourTeaSpacePage],
   ['POST',   '/api/me/your-table/:id/photo', handleYourTeaSpacePhoto],
   ['DELETE', '/api/me/your-table/:id/photo', handleYourTeaSpacePhoto],
   ['GET',    '/api/me/shelf', handleGetMyShelf],

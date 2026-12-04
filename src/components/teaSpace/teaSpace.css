@@ -366,6 +366,18 @@
 }
 .tsb-action-more { position: relative; z-index: 1; padding-bottom: var(--band-pad); }
 
+/* A tea space's other photographs (TeaSpacePage): two across on a phone, three on desktop. */
+.tsp-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tsp-gallery li { aspect-ratio: 4 / 5; overflow: hidden; background: transparent; }
+.tsp-gallery .tsb-img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
 /* ── Desktop: each split band halves, sides swap band by band ─────────── */
 @media (min-width: 900px) {
   .tsb-split { grid-template-columns: 1fr 1fr; min-height: var(--band-split-h); }
@@ -379,6 +391,7 @@
   }
   .tsb-words-in { max-width: 30rem; }
   .tsb-action-corner { width: 110px; }
+  .tsp-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

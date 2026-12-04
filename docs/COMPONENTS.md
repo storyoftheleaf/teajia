@@ -187,6 +187,7 @@ Never write `/signin?returnTo=...` by hand.
 | Page header | `PageHeader`, `PageHeaderActions`, `PageHeaderTabs` | `src/components/shared/` |
 | The shop's one top bar: shelves (Tea, Teaware, Saved), search, filters, currency and price weight, store, cart, each behind a mark that opens a drawer. Shop.tsx gives the `head` through `ShopBarHeadContext`; the shelf that is showing draws it with its own `filters` or `ware`. A storefront draws it with no head | `ShopBar`, `ShopBarHeadContext` | `src/components/shop/ShopBar.tsx` |
 | Tabs | `TabList`, `TabPanel` | `src/components/shared/Tabs.tsx` |
+| A tea space's public page: the owner writes one line on its look, the room, the table and how tea is poured there, adds photographs through the photo editor (the first is the cover) and shows it on Tea spaces; the public page reads it back by its name, never its area (`/tea-houses/space/:id`) | `TeaSpacePageEditor`; `TeaSpacePage` and `teaSpacePath`; `useTeaSpace`, `PublicTeaSpace` | `src/components/host/TeaSpacePageEditor.tsx`, `src/pages/teaHouses/TeaSpacePage.tsx`, `src/pages/teaHouses/teaSpacePath.ts`, `src/lib/teaHousesApi.ts` |
 | A row of choices in spaced capitals with a gold hairline under the chosen one (the shop's views, the kinds on Everything sent, the tabs of Sales); `count` sets a figure after a word | `CapsTabs` | `src/components/shared/CapsTabs.tsx` |
 
 ## Building blocks

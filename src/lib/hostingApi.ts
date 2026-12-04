@@ -177,17 +177,16 @@ export function createHostingApi({ apiUrl, authedFetch }: HostingApiDependencies
     // Tea spaces, step 2: a new tea space by name and area.
     addTeaSpace: (space: { name: string; area_hint: string }): Promise<YourTableAnswer> =>
       authedFetch(`${apiUrl}/api/me/your-table`, { method: 'POST', body: JSON.stringify(space) }),
-    // Tea spaces, step 3: on or off the tea spaces page, by its area only.
-    showTeaSpace: (placeId: string, shown: boolean): Promise<YourTableAnswer> =>
-      authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/shown`, { method: 'PUT', body: JSON.stringify({ shown }) }),
-    /** A tea space's photograph, already framed in the shared photo editor. Kept private. */
-    uploadTeaSpacePhoto: (placeId: string, file: File | Blob): Promise<YourTableAnswer> => {
+    // A tea space's public page: its line, three answers and photographs (worker/src/teaSpacePages.ts).
+    teaSpacePage: (placeId: string): Promise<TeaSpacePageAnswer> =>
+      authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/page`),
+    saveTeaSpacePage: (placeId: string, change: Partial<TeaSpacePageWords> & { photos?: string[]; shown?: boolean }): Promise<TeaSpacePageAnswer> =>
+      authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/page`, { method: 'PUT', body: JSON.stringify(change) }),
+    addTeaSpacePagePhoto: (placeId: string, file: File | Blob): Promise<TeaSpacePageAnswer> => {
       const form = new FormData();
       form.append('file', file);
-      return authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/photo`, { method: 'POST', body: form });
+      return authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/page/photos`, { method: 'POST', body: form });
     },
-    removeTeaSpacePhoto: (placeId: string): Promise<YourTableAnswer> =>
-      authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/photo`, { method: 'DELETE' }),
   };
 }
 
@@ -278,3 +277,7 @@ export function createPlatformHostingApi({ apiUrl, authedFetch }: { apiUrl: stri
     },
   };
 }
+
+/** The words of a tea space's public page. */
+export type TeaSpacePageWords = { line: string | null; room: string | null; table: string | null; pour: string | null };
+export type TeaSpacePageAnswer = { page: TeaSpacePageWords & { photos: string[] }; shown: boolean };

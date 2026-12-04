@@ -178,7 +178,7 @@ export const HOST_TOOL_GROUP: ToolGroup = {
     'make_circle', 'put_table_in_circle', 'list_my_circles', 'list_my_favourites',
     'change_my_table', 'mark_who_came', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
     'set_your_table', 'ask_guest_back', 'offer_article',
-    'list_my_tea_spaces', 'add_my_tea_space', 'set_table_tea_space',
+    'list_my_tea_spaces', 'add_my_tea_space', 'set_table_tea_space', 'set_my_tea_space_page',
   ],
 };
 

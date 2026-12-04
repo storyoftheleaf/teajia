@@ -17,7 +17,7 @@ import { LoadFailed } from '../shared/LoadFailed';
 import type { YourTableAnswer, YourTablePlace } from '../../lib/hostingApi';
 import { hostSmallText, hostText } from './hostTableParts';
 import { SpacePourLink } from './PourLink';
-import { WayStepPhoto } from '../events/WayStepPhoto';
+import { TeaSpacePageEditor } from './TeaSpacePageEditor';
 
 const AREA_MAX = 80;
 const fieldClass = 'btn-field block min-h-tap w-full min-w-0';
@@ -33,16 +33,6 @@ export function YourTablePlaceSection() {
   const view = partView(answer);
   const settle = (next: YourTableAnswer) => queryClient.setQueryData(key, next);
   const undo = useMutation({ mutationFn: (placeId: string) => api.hosting.undoYourTable(placeId), retry: false, onSuccess: settle });
-  const show = useMutation({
-    mutationFn: ({ placeId, shown }: { placeId: string; shown: boolean }) => api.hosting.showTeaSpace(placeId, shown),
-    retry: false, onSuccess: settle,
-  });
-  const removePhoto = useMutation({ mutationFn: (placeId: string) => api.hosting.removeTeaSpacePhoto(placeId), retry: false, onSuccess: settle });
-  async function uploadPhoto(placeId: string, file: File) {
-    const next = await api.hosting.uploadTeaSpacePhoto(placeId, file);
-    settle(next);
-    return next.places.find(place => place.id === placeId)?.photo_url ?? '';
-  }
 
   const places = answer.data?.places ?? [];
   // A host may have several tea spaces (tea spaces, step 2, 2026-11-27).
@@ -62,23 +52,14 @@ export function YourTablePlaceSection() {
         <div className="space-y-3">
           {spaces.length > 0 ? (
             <ul className="space-y-2" data-testid="your-table-chosen">
-              {spaces.map((space, index) => (
+              {spaces.map(space => (
                 <li key={space.id} className="space-y-1" data-testid="tea-space">
                   <p className={hostText}>{space.name} is your tea space.</p>
-                  {/* One photograph, framed in the shared photo editor, seen by the host alone. */}
-                  <WayStepPhoto step={index + 1} of={space.name} imageUrl={space.photo_url ?? undefined} compact
-                    upload={file => uploadPhoto(space.id, file)}
-                    onChange={url => { if (!url) removePhoto.mutate(space.id); }} />
                   <p className={hostSmallText}>
                     People looking at your sessions there see only “{space.area_hint ?? 'your tea space'}”. The address and the way in stay with guests you say yes to.
                   </p>
-                  {/* Tea spaces, step 3: off the tea spaces page until the host turns it on, and then by its area only. */}
-                  <label className={`${hostSmallText} flex min-h-tap items-center gap-2`}>
-                    <input type="checkbox" className="accent-tea-gold" checked={space.shown === true}
-                      disabled={show.isPending} data-testid="tea-space-shown"
-                      onChange={event => show.mutate({ placeId: space.id, shown: event.target.checked })} />
-                    Show it on the tea spaces page, by its area only
-                  </label>
+                  {/* Its public page (2026-12-04): its look, what it is for, its area and whose it is; never the address. */}
+                  <TeaSpacePageEditor placeId={space.id} name={space.name} />
                   <div className="flex flex-wrap items-center gap-2">
                     <SpacePourLink placeId={space.id} tables={tables.data?.tables} />
                     <Button type="button" variant="quiet" className="tap-target" disabled={undo.isPending} onClick={() => undo.mutate(space.id)}>
@@ -96,8 +77,6 @@ export function YourTablePlaceSection() {
             </p>
           )}
           {undo.isError && <p className={hostSmallText} role="alert">Could not undo. Try again in a moment.</p>}
-          {removePhoto.isError && <p className={hostSmallText} role="alert">Could not take the photograph out. Try again in a moment.</p>}
-          {show.isError && <p className={hostSmallText} role="alert">Could not change the tea spaces page. Try again in a moment.</p>}
           <div className="flex flex-wrap items-center gap-2">
             {others.length > 0 && (
               <Button type="button" variant="secondary" className="tap-target" onClick={() => setStep('choose')}>

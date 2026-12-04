@@ -12,6 +12,12 @@ He then chose "Yes, right after the switch-on" on the card "Focus on spaces: cha
 
 The same morning he also settled: the line under a name on the people list is "Serves at tables", not "Pours at tables", and it may be tapped; he is the first host and one is enough; missing words and photographs get placeholders and never hold a build.
 
+## 2026-12-04: the area, never the point; a space has its own page
+
+Adrian, 2026-12-04: "Tea spaces are places inside of people's houses or places inside of tea houses. They are areas you can create your own as well. This will never show the location, just how beautiful the place is. A little bit around the design aesthetic, the concept, and it can link to whose space it is." A moment later: "I like people to know the general vicinity so they know where they're going. It's the area, not the point." So on the Tea spaces page and a space's own page (`/tea-houses/space/:id`) a space shows its name, one line on its look, three short answers (the room, the table, how tea is poured here), its photographs, its area and whose it is, never the address, map link or way in. Built: `worker/src/teaSpacePages.ts` (migration 0173, schema only), the owner writes it under Your tea space on `/account/host` (`TeaSpacePageEditor`), agents through `set_my_tea_space_page`. He was shown three ways for the front page and the Tea Table and option 1 of each was built while he chose ("The rooms": one band per space, each opening its own page; "The table, set": a cover, the pieces as before, the spaces where tables are set, and "Take a seat").
+
+His three spaces (named 2026-12-04): Hidden Treasure (southern Ubud, up to 10), Heart of the Bonsai (Penestanan, 2 to 12) and Tatami Circle (Penestanan, beside Heart of the Bonsai, about 12). He chose way 2 for their words: his own words placed into the line and the three answers. Still open: two unclear phrases in his Heart of the Bonsai words, and which photographs show which room; then they are filled through the connector.
+
 ## The model
 
 - A **tea space** is the unit: one room or one table where tea is served, with its own name, look and photographs.

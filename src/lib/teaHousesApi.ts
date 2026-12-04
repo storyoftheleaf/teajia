@@ -18,6 +18,9 @@ export const teaHousesApi = {
   // Tea spaces, step 3: the one page of spaces (worker/src/teaSpacesPage.ts).
   spaces: async (): Promise<TeaSpacesAnswer> =>
     handleResponse(await fetchWithTimeout(`${API_URL}/api/tea-spaces`, { cache: 'no-store' })),
+  // One shown tea space's own page (worker/src/teaSpacePages.ts).
+  space: async (id: string): Promise<{ space: PublicTeaSpace }> =>
+    handleResponse(await fetchWithTimeout(`${API_URL}/api/tea-spaces/${encodeURIComponent(id)}`, { cache: 'no-store' })),
   build: async (): Promise<TeaHouseBuild> =>
     handleResponse(await fetchWithTimeout(`${API_URL}/api/tea-houses/build`, { cache: 'no-store' })),
   manage: {
@@ -37,12 +40,37 @@ export const teaHousesApi = {
 
 export const TEA_HOUSES_WORK_KEY = ['tea-houses', 'work'] as const;
 
-export type TeaSpacesAnswer = {
-  houses: { name: string; slug: string; spaces: string[] }[];
-  spaces: { id: string; area: string; served_by: { name: string; slug: string } | null }[];
+/** A tea space as the public sees it: its look, what it is for, whose it is and its area, never the point. */
+export type PublicTeaSpace = {
+  id: string;
+  name: string;
+  /** The general vicinity its owner writes ("Penestanan"), never the address. */
+  area: string | null;
+  line: string | null;
+  room: string | null;
+  table: string | null;
+  pour: string | null;
+  /** In order, the first the cover. */
+  photos: string[];
+  served_by: { name: string; slug: string } | null;
 };
 
-/** The tea spaces page: shown houses with their spaces, then hosts' spaces by area. */
+export type TeaSpacesAnswer = {
+  houses: { name: string; slug: string; spaces: string[] }[];
+  spaces: PublicTeaSpace[];
+};
+
+/** One shown tea space, read again on every open: its owner can take it off at any moment. */
+export function useTeaSpace(id: string | undefined) {
+  return useQuery({
+    queryKey: ['tea-space', id],
+    queryFn: () => teaHousesApi.space(id ?? ''),
+    enabled: teaHousesOpen() && Boolean(id),
+    ...TEA_HOUSE_READ,
+  });
+}
+
+/** The tea spaces page: shown houses with their spaces, then every shown tea space. */
 export function useTeaSpaces() {
   return useQuery({
     queryKey: ['tea-spaces'],
