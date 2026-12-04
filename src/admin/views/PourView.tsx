@@ -159,13 +159,13 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
     try { await work(); } catch (reason) { setFailed(reason instanceof Error ? reason.message : 'That did not save. Try again.'); } finally { saving.current = false; setBusy(false); }
   };
 
-  // A type's tile wears its dry leaf; other tiles keep the type's colour wash.
+  // A type's tile wears its dry leaf under a light veil of the page; other tiles keep the type's colour wash.
   const tileLook = (type: string | null): React.CSSProperties | undefined => {
     if (!type) return undefined;
     const photo = leafPhotoOf(type);
     const wash = getTeaLedgerTones(type, theme).wash;
     return photo
-      ? { backgroundImage: `url(${photo})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+      ? { backgroundImage: `linear-gradient(rgb(var(--tea-bg-rgb) / 0.22), rgb(var(--tea-bg-rgb) / 0.22)), url(${photo})`, backgroundSize: 'cover', backgroundPosition: 'center' }
       : { backgroundImage: `linear-gradient(to bottom right, ${wash}, transparent 70%)` };
   };
   const pouredTotal = Math.round((sit?.teas ?? []).reduce((sum, one) => sum + (one.grams ?? 0), 0) * 10) / 10;
@@ -347,15 +347,15 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
           </div>
         )}
         {!inside && (
-          <ul className="-mx-3 grid grid-cols-2 gap-px border-y border-tea-border bg-tea-border sm:mx-0 sm:grid-cols-3 sm:border-x" aria-label={by === 'supplier' ? 'Supplier' : 'Kind of tea'}>
+          <ul className="-mx-3 grid grid-cols-3 gap-px border-y border-tea-border bg-tea-border sm:mx-0 sm:border-x" aria-label={by === 'supplier' ? 'Supplier' : 'Kind of tea'}>
             {kinds.map(one => (
               <li key={one.kind} className="min-w-0 bg-tea-bg">
                 <Button type="button" variant="plain" onClick={() => setKind(one.kind)}
                   style={tileLook(by === 'type' ? one.kind : null)}
-                  className="group flex h-40 w-full items-center justify-center p-3 transition-transform active:scale-[0.98]">
+                  className="group relative flex h-32 w-full items-center justify-center overflow-hidden p-1.5 transition-transform active:scale-[0.98] sm:h-40 sm:p-3">
                   {/* The name sits in a small centred plate over the leaf, so it reads in either theme. */}
-                  <span className="flex max-w-full flex-col items-center gap-1 rounded-xl border border-tea-border bg-tea-bg/80 px-4 py-2 text-center backdrop-blur-sm transition-colors group-hover:border-tea-gold">
-                    <span className="break-words font-display text-ui-30 leading-tight text-tea-text">{one.kind}</span>
+                  <span className="relative flex max-w-full flex-col items-center gap-0.5 rounded-xl border border-tea-border bg-tea-bg/80 px-2.5 py-1.5 text-center backdrop-blur-sm transition-colors group-hover:border-tea-gold sm:gap-1 sm:px-4 sm:py-2">
+                    <span className="break-words font-display text-ui-20 leading-tight text-tea-text sm:text-ui-30">{one.kind}</span>
                     <span className="text-ui-11 uppercase tracking-widest text-tea-text-sec">{one.count} {one.count === 1 ? 'tea' : 'teas'}</span>
                   </span>
                 </Button>
