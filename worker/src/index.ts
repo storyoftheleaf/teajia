@@ -13203,7 +13203,7 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
     // The tea space it is held in, when that space is shown on Tea spaces:
     // its own page carries the room's words and photographs, never where it is.
     // A table at someone else's space carries no place of its own: the space whose owner said yes (teaSpaceAsks.ts).
-    tea_space: await shownTeaSpaceOf(env.DB, locationId ? String(locationId) : await spaceSaidYes(env.DB, String(eventId))),
+    tea_space: await shownTeaSpaceOf(env.DB, locationId ? String(locationId) : await spaceSaidYes(env.DB, String(eventId)).catch(() => null)),
     // Its circle or series by name, and a series' other sessions anyone may find (Launch 5, M4).
     // Only while circles are open; never an address, never a count.
     ...(await seriesAnswer(env, event)),
