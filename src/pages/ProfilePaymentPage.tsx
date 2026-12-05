@@ -261,6 +261,8 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     // Who it is to and the day it was written (Adrian, 2026-11-27).
     const invoiceTo = firstName(access.invoice?.customer_name ?? '') || null;
     const invoiceDate = invoiceDay(access.invoice?.date);
+    // Paid in full, the same link is the buyer's receipt: it says so and asks for nothing.
+    const receipt = access.invoice?.settled === true && !access.invoice?.yours_to_send;
     return (
       <main className="mx-auto w-full max-w-6xl px-4 pb-nav-gap-lg pt-3 text-tea-text md:px-6 md:pt-6 lg:px-10" data-testid="pay-sheet">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
@@ -297,8 +299,10 @@ export default function ProfilePaymentPage({ onAddToCart }: {
               </span>
             ))}
           </div>
-          <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text">{heading}</h1>
-          {visibleCount > 0 && <p className="mt-1.5 font-body text-ui-14 italic leading-[1.5] text-tea-text-sec">{waysLine}</p>}
+          <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
+            {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : heading}
+          </h1>
+          {visibleCount > 0 && !receipt && <p className="mt-1.5 font-body text-ui-14 italic leading-[1.5] text-tea-text-sec">{waysLine}</p>}
           <PayInvoiceGift from={firstName(access.contributor.display_name)} discount={access.invoice?.discount} />
         </header>
         <div className="mt-2">
@@ -312,14 +316,14 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             ) : undefined}
             discount={access.invoice?.discount ?? null} />
           <PayInvoiceAfter kept={access.invoice?.kept === true} collection={access.invoice?.collection ?? null} />
-          <section aria-label="Pay" className="mt-4 max-w-2xl">
+          {!receipt && <section aria-label="Pay" className="mt-4 max-w-2xl">
             {accountLinks}
             <div className={associationRows.length > 0 ? 'mt-4' : ''}>{chooser}</div>
             {shareToken && !access.invoice?.yours_to_send && !access.invoice?.settled && visibleCount > 0 && (
               <PayInvoicePaid slug={slug} token={shareToken} seller={firstName(access.contributor.display_name) || access.contributor.display_name}
                 amountLabel={access.invoice?.outstanding_usd ? formatUsd(access.invoice.outstanding_usd) : null} />
             )}
-          </section>
+          </section>}
         </div>
       </main>
     );
