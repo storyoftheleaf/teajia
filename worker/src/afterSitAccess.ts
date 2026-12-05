@@ -164,6 +164,24 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
     return privateResponse(await issuePartyLink(env.DB, host.accountId, eventId, attendeeId, body));
   };
 
+  // The guest's own seat link (/m/<token>) after the sit: the seat's secret
+  // proves the guest, so it opens the same after-sit page a host's thank-you
+  // link does, for a seat the host marked as come to a finished sit. Anything
+  // else answers as unavailable and the seat page shows its own ending.
+  const fromSeat: Handler<E> = async (request, env, { token }) => {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const ipLimited = await deps.limit(request, env, `ip:${ip}`);
+    if (ipLimited) return privateResponse(ipLimited);
+    if (typeof token !== 'string' || token.length < 8 || token.length > 200) return unavailable();
+    const seat = await env.DB.prepare(
+      `SELECT a.id, a.event_id, a.account_id FROM event_attendees a ${eventJoins}
+        WHERE a.magic_token = ? AND ${guestSeat}`,
+    ).bind(token).first<{ id: string; event_id: string; account_id: string }>();
+    if (!seat) return unavailable();
+    const issued = await issueAfterSitLink(env.DB, { attendeeId: seat.id, eventId: seat.event_id, accountId: seat.account_id });
+    return issued ? json(issued) : unavailable();
+  };
+
   const recap = withLink(async (request, env, hash) => {
     const seat = await findEligibleSeat(env.DB, hash) ?? await findPartyRecap(env.DB, hash);
     if (!seat) return unavailable();
@@ -311,6 +329,7 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
     ['DELETE', '/api/admin/events/:eventId/after-sit/:attendeeId', manage],
     ['POST', '/api/admin/events/:eventId/after-sit/:attendeeId/party', partyLink],
     ['POST', '/api/after-sit/recap', recap],
+    ['POST', '/api/rsvp/:token/after-sit', fromSeat],
     ['POST', '/api/after-sit/keep-tea', keepTea],
     ['POST', '/api/after-sit/setup', setup],
     ['POST', '/api/after-sit/guest-book', guestBook],

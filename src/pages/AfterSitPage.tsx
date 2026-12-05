@@ -24,7 +24,8 @@ export default function AfterSitPage() {
   return <AfterSitContent key={revision} credential={credential} />;
 }
 
-function AfterSitContent({ credential }: { credential: string }) {
+/** The after-sit page for one link, also shown on the guest's own seat link once the sit is over. */
+export function AfterSitContent({ credential }: { credential: string }) {
   const [state, setState] = useState<RecapState>({ status: credential ? 'loading' : 'missing' });
   const [attempt, setAttempt] = useState(0);
 
