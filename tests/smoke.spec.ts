@@ -41,7 +41,7 @@ test('no horizontal overflow on mobile', async ({ page }) => {
   expect(overflows).toBe(false);
 });
 
-test('shop bar keeps price and filters in its drawer, with Saved after the sort', async ({ page }) => {
+test('shop bar keeps price and filters in its drawer, with Likes after the sort', async ({ page }) => {
   await page.setViewportSize({ width: 657, height: 734 });
   // The toolbar only renders once there is a catalogue to filter, and this
   // suite runs against a server whose API points at itself, so the real
@@ -76,7 +76,7 @@ test('shop bar keeps price and filters in its drawer, with Saved after the sort'
 
   await bar.getByRole('button', { name: /^Filters/ }).click();
   const barBox = await bar.boundingBox();
-  const savedBox = await bar.getByRole('button', { name: 'Only saved', exact: true }).boundingBox();
+  const savedBox = await bar.getByRole('button', { name: 'Only likes', exact: true }).boundingBox();
   const sortBox = await bar.getByRole('button', { name: 'Sort: Featured', exact: true }).boundingBox();
 
   expect(barBox).not.toBeNull();
@@ -87,7 +87,7 @@ test('shop bar keeps price and filters in its drawer, with Saved after the sort'
   const rightInset = 657 - (barBox!.x + barBox!.width);
   expect(leftInset).toBeLessThanOrEqual(24);
   expect(Math.abs(leftInset - rightInset)).toBeLessThanOrEqual(1);
-  // Saved is the last of the filters, straight after the sort and on its line.
+  // Likes is the last of the filters, straight after the sort and on its line.
   expect(savedBox!.x).toBeGreaterThan(sortBox!.x + sortBox!.width - 1);
   expect(savedBox!.x - (sortBox!.x + sortBox!.width)).toBeLessThanOrEqual(40);
   expect(Math.abs((savedBox!.y + savedBox!.height / 2) - (sortBox!.y + sortBox!.height / 2))).toBeLessThanOrEqual(2);

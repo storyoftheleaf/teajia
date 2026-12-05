@@ -30,6 +30,9 @@ import { ShareCollectionButton } from './ShareCollection';
 interface Option { id: string; label: string }
 
 /** One pick-one control. `''` is its resting choice where it has one. */
+
+/** Keys that move the page; any other key (Escape closing a menu) is not the person scrolling. */
+const SCROLL_KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End']);
 export interface ShopBarChoice {
   /** What the control is called: Type, Place. */
   name: string;
@@ -69,7 +72,7 @@ export interface ShopBarHead {
   review?: { unpublished: boolean; set: (unpublished: boolean) => void };
   cart?: { count: number; open: () => void };
   stores?: { options: Option[]; active: string; label: string; pick: (id: string) => void };
-  /** The Saved shelf's drawer: "All saved" (id `''`) and the person's collections. */
+  /** The Saved shelf's drawer: "All likes" (id `''`) and the person's collections. */
   saved?: { options: Option[]; active: string; pick: (id: string) => void; make?: () => void };
 }
 
@@ -164,12 +167,28 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
   };
 
   // Moving down the list puts the drawer away; the gold count on the mark stays.
+  // Only a scroll the person makes counts: a list that grows or shrinks under a
+  // choice made in the drawer (Grid, a filter) moves the page by itself, and
+  // that must not shut the drawer while they are still using it.
   useEffect(() => {
     if (!drawer) return undefined;
     const from = window.scrollY;
-    const onScroll = () => { if (window.scrollY > from + 24) setDrawer(null); };
+    let movedAt = 0;
+    const onMove = () => { movedAt = Date.now(); };
+    const onKey = (event: KeyboardEvent) => { if (SCROLL_KEYS.has(event.key)) onMove(); };
+    const onScroll = () => {
+      if (Date.now() - movedAt < 800 && window.scrollY > from + 24) setDrawer(null);
+    };
+    window.addEventListener('wheel', onMove, { passive: true });
+    window.addEventListener('touchmove', onMove, { passive: true });
+    window.addEventListener('keydown', onKey);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('wheel', onMove);
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [drawer]);
 
   const review = head?.review;
@@ -201,7 +220,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
     filter: (
       <div className="flex w-full flex-wrap gap-px bg-tea-border lg:w-auto">
         {choices.map(choice => <ReadoutMenu key={choice.name} choice={choice} />)}
-        {filters?.saved && <ReadoutToggle label="Only" value="Saved" toggle={filters.saved} />}
+        {filters?.saved && <ReadoutToggle label="Only" value="Likes" toggle={filters.saved} />}
         {filters?.bought && <ReadoutToggle label="Only" value="Bought" toggle={filters.bought} testId="shop-bought-toggle" />}
         {review && <ReadoutToggle label="Show" value="Unpublished" toggle={{ on: review.unpublished, set: review.set }} />}
       </div>

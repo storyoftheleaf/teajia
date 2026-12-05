@@ -268,7 +268,7 @@ export const CollectionTab: React.FC<CollectionTabProps> = ({ inventory, onAddTo
       {/* Saved items section */}
       {hasSaved && (
         <>
-          <SectionDivider label={collection ? collection.title : 'Saved'} subtitle={`${savedItems.length} ${savedItems.length === 1 ? 'item' : 'items'}`} />
+          <SectionDivider label={collection ? collection.title : 'Likes'} subtitle={`${savedItems.length} ${savedItems.length === 1 ? 'item' : 'items'}`} />
           <div className="flex flex-col gap-6 md:gap-8">
             {savedItems.map(item => (
               <ItemCard
