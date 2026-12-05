@@ -30,6 +30,9 @@ import { ShareCollectionButton } from './ShareCollection';
 interface Option { id: string; label: string }
 
 /** One pick-one control. `''` is its resting choice where it has one. */
+
+/** Keys that move the page; any other key (Escape closing a menu) is not the person scrolling. */
+const SCROLL_KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End']);
 export interface ShopBarChoice {
   /** What the control is called: Type, Place. */
   name: string;
@@ -164,12 +167,28 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
   };
 
   // Moving down the list puts the drawer away; the gold count on the mark stays.
+  // Only a scroll the person makes counts: a list that grows or shrinks under a
+  // choice made in the drawer (Grid, a filter) moves the page by itself, and
+  // that must not shut the drawer while they are still using it.
   useEffect(() => {
     if (!drawer) return undefined;
     const from = window.scrollY;
-    const onScroll = () => { if (window.scrollY > from + 24) setDrawer(null); };
+    let movedAt = 0;
+    const onMove = () => { movedAt = Date.now(); };
+    const onKey = (event: KeyboardEvent) => { if (SCROLL_KEYS.has(event.key)) onMove(); };
+    const onScroll = () => {
+      if (Date.now() - movedAt < 800 && window.scrollY > from + 24) setDrawer(null);
+    };
+    window.addEventListener('wheel', onMove, { passive: true });
+    window.addEventListener('touchmove', onMove, { passive: true });
+    window.addEventListener('keydown', onKey);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('wheel', onMove);
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [drawer]);
 
   const review = head?.review;
