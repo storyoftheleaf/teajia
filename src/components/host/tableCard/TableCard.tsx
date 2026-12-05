@@ -11,7 +11,7 @@ import { DoorDrawing, SeatCup, TeaTableDrawing } from '../../teaSpace/drawings';
 import { mediaUrl } from '../../../lib/mediaUrl';
 import type { HostedTableDoor } from '../../../lib/hostingApi';
 import {
-  WARM_HOURS, WEEK_INITIALS, clockWords, dayValue, dayWords, hourWords, monthWeeks, monthWords, moonEvent, moonPhase, moonWord, readDay, seatWords,
+  WARM_HOURS, WEEKDAY_WORDS, clockWords, dayValue, dayWords, hourWords, monthWeeks, monthWords, moonEvent, moonPhase, moonWord, readDay, seatWords,
 } from '../../../lib/tableWords';
 import { DOOR_WORDS } from '../hostTableParts';
 import { useTeaSpaceOwner } from '../TeaSpacePageEditor';
@@ -97,7 +97,7 @@ export function CupRow({ seats, steaming, freshLast }: { seats: number; steaming
  */
 export function MoonCalendar({ value, onChange }: { value: string; onChange: (date: string) => void }) {
   const today = dayValue(new Date());
-  const shown = readDay(value || today);
+  const shown = readDay(value && value >= today ? value : today);
   const [month, setMonth] = useState({ year: shown.getFullYear(), month: shown.getMonth() });
   const now = readDay(today);
   const atStart = month.year === now.getFullYear() && month.month === now.getMonth();
@@ -117,7 +117,7 @@ export function MoonCalendar({ value, onChange }: { value: string; onChange: (da
         </button>
       </div>
       <div className="htc-days" role="group" aria-label={monthWords(month.year, month.month)}>
-        {WEEK_INITIALS.map(word => <span key={word} className="htc-day-w" aria-hidden="true">{word}</span>)}
+        {WEEKDAY_WORDS.map(word => <span key={word} className="htc-day-w" aria-hidden="true">{word}</span>)}
         {monthWeeks(month.year, month.month).flat().map((day, i) => {
           if (!day) return <span key={`gap-${i}`} aria-hidden="true" />;
           const v = dayValue(day);

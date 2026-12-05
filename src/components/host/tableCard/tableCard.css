@@ -110,7 +110,7 @@ input.htc-name:focus { outline: none; }
 .htc-door span { font-family: var(--font-display); font-size: var(--fs-ui-20); line-height: var(--lh-snug); color: var(--tj-read-ink); }
 
 /* The moon calendar: the month, its arrows, the new and full moon marked. */
-.htc-cal-head { display: grid; grid-template-columns: var(--tap-min) minmax(0, 1fr) var(--tap-min); align-items: center; margin-bottom: 6px; }
+.htc-cal-head { display: grid; grid-template-columns: var(--tap-min) minmax(0, 1fr) var(--tap-min); align-items: center; margin-bottom: var(--space-2); }
 .htc-cal-month { text-align: center; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-20); color: var(--tj-read-cream); }
 .htc-cal-step { display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; }
 .htc-card .htc-cal-step { text-align: center; }
