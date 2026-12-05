@@ -32,14 +32,10 @@ export async function readOtherSpace(db: D1Database, hostAccountId: string, raw:
   return { id: space.id, account_id: owner.account_id, name: space.name, area: space.area, owner: space.served_by?.name ?? null };
 }
 
-/** Hold a new table shut and ask the space's owner. */
+/** Record the ask for a table made held (draft, see createHostedTable's `held`). */
 export async function askForSpace(db: D1Database, space: OtherSpace, table: { id: string; account_id: string }, hostUserId: string): Promise<SpaceAskForHost> {
-  await db.batch([
-    db.prepare(`UPDATE events SET status = 'draft', lifecycle_status = 'draft', updated_at = datetime('now') WHERE id = ? AND account_id = ?`)
-      .bind(table.id, table.account_id),
-    db.prepare(`INSERT INTO tea_space_asks (id, space_id, space_account_id, event_id, event_account_id, host_user_id)
-      VALUES (?, ?, ?, ?, ?, ?)`).bind(crypto.randomUUID(), space.id, space.account_id, table.id, table.account_id, hostUserId),
-  ]);
+  await db.prepare(`INSERT INTO tea_space_asks (id, space_id, space_account_id, event_id, event_account_id, host_user_id)
+      VALUES (?, ?, ?, ?, ?, ?)`).bind(crypto.randomUUID(), space.id, space.account_id, table.id, table.account_id, hostUserId).run();
   return { status: 'asked', space: space.name, owner: space.owner };
 }
 
