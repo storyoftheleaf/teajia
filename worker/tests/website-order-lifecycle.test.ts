@@ -1093,6 +1093,40 @@ describe('website order lifecycle', () => {
     expect(stock(db)).toBe(50);
   });
 
+  it('settles a paid order whose stock was already taken out by hand, without taking it again', async () => {
+    const db = seed();
+    const id = (await create(db)).result.invoice_id;
+    expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT')).status).toBe(200);
+    // The seller counted the tea out by hand before the money came (Max, TJB-00008).
+    db.sqlite.prepare('UPDATE products SET stock_grams = 10 WHERE id = ?').run('tea-a');
+    expect((await admin(db, 'shop-a', `/api/invoices/${id}/payments`, { amount_usd: 14, method_label: 'Wise tag' })).status).toBe(201);
+    expect(invoice(db, id)).toMatchObject({ inventory_deducted: 0 });
+    expect((await admin(db, 'shop-a', '/api/rpc/ship-invoice', { invoice_id: id })).status).toBe(409);
+
+    const settled = await admin(db, 'shop-a', '/api/rpc/stock-taken-by-hand', { invoice_id: id });
+    expect(settled.status).toBe(200);
+    expect(invoice(db, id)).toMatchObject({ inventory_deducted: 1, status: 'Pending', stock_exception: null });
+    expect(stock(db)).toBe(10);
+    expect(db.sqlite.prepare("SELECT COUNT(*) AS n FROM stock_ledger WHERE source_invoice_id = ?").get(id)).toMatchObject({ n: 0 });
+    expect(db.sqlite.prepare("SELECT COUNT(*) AS n FROM activity_logs WHERE entity_id = ? AND action = 'INVOICE_STOCK_TAKEN_BY_HAND'").get(id)).toMatchObject({ n: 1 });
+
+    const again = await admin(db, 'shop-a', '/api/rpc/stock-taken-by-hand', { invoice_id: id });
+    expect(await again.json()).toMatchObject({ stock: { state: 'already_deducted' } });
+    expect(stock(db)).toBe(10);
+    db.sqlite.prepare("UPDATE invoices SET shipping_quote_status = 'confirmed' WHERE id = ?").run(id);
+    expect((await admin(db, 'shop-a', '/api/rpc/ship-invoice', { invoice_id: id })).status).toBe(200);
+    expect(invoice(db, id)).toMatchObject({ status: 'Filled' });
+    expect(stock(db)).toBe(10);
+  });
+
+  it('refuses to settle an unpaid order as taken by hand', async () => {
+    const db = seed();
+    const id = (await create(db)).result.invoice_id;
+    expect((await admin(db, 'shop-a', '/api/rpc/stock-taken-by-hand', { invoice_id: id })).status).toBe(409);
+    expect((await admin(db, 'shop-b', '/api/rpc/stock-taken-by-hand', { invoice_id: id })).status).not.toBe(200);
+    expect(invoice(db, id)).toMatchObject({ inventory_deducted: 0 });
+  });
+
   it('keeps repeated concurrent payment, shipment, and cancellation actions to one stock movement', async () => {
     const db = seed();
     const { body, result } = await create(db);

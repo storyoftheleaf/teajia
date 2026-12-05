@@ -5,10 +5,18 @@ import { listStockPlaces, placeHoldingMost, readStockSplit, takeForSale, totalGu
 
 export type PaidStockResult = { state: 'not_due' | 'already_deducted' | 'deducted' | 'blocked'; reason?: string };
 
-/** The confirmed ledger, never a customer claim or a stale status word, authorizes this transition. */
+/**
+ * The confirmed ledger, never a customer claim or a stale status word, authorizes this transition.
+ *
+ * `takenByHand` is the seller's word that the order's tea and pieces already
+ * left the shelf outside the invoice (a hand-over counted off in Stock before
+ * the money came, as with Max's TJB-00008). The order is settled exactly as a
+ * paid order is, ready to mark handed over, but no stock moves a second time.
+ * A later cancel still returns the goods, because they come back physically.
+ */
 export async function deductStockForPaidInvoice(
   env: { DB: D1Database },
-  input: { accountId: string; invoiceId: string; actorUserId: string; actorRole: string; actorEmail: string | null; allowZeroTotal?: boolean },
+  input: { accountId: string; invoiceId: string; actorUserId: string; actorRole: string; actorEmail: string | null; allowZeroTotal?: boolean; takenByHand?: boolean },
 ): Promise<PaidStockResult> {
   const { accountId, invoiceId } = input;
   const invoice = await env.DB.prepare(
@@ -80,6 +88,7 @@ export async function deductStockForPaidInvoice(
       quantities.set(line.product_id, (quantities.get(line.product_id) ?? 0) + Number(line.quantity));
     }
     const products = new Map<string, Record<string, any>>();
+    if (input.takenByHand) quantities.clear();
     for (const [productId, quantity] of quantities) {
       const product = await env.DB.prepare(
         `SELECT id,type,quantity_units,stock_grams,status,source_compass_entry_id FROM products WHERE id=? AND account_id=?`
@@ -103,7 +112,7 @@ export async function deductStockForPaidInvoice(
     const chosenPlace = new Map(lines.map(line => [String(line.id), line.stock_place_id ? String(line.stock_place_id) : null]));
     const splits = new Map<string, { before: StockSplit; after: StockSplit }>();
     const takenFrom = new Map<string, string | null>();
-    if (places.length) for (const line of authorized) {
+    if (places.length && !input.takenByHand) for (const line of authorized) {
       if (!line.product_id || !products.has(line.product_id)) continue;
       const product = products.get(line.product_id)!;
       const column = product.type === 'Teaware' ? 'quantity_units' : 'stock_grams';
@@ -163,6 +172,12 @@ export async function deductStockForPaidInvoice(
       }
     }
     stmts.push(env.DB.prepare('DELETE FROM stock_holds WHERE invoice_id=? AND account_id=?').bind(invoiceId, accountId));
+    if (input.takenByHand) stmts.push(env.DB.prepare(
+      `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
+       SELECT ?, 'INVOICE_STOCK_TAKEN_BY_HAND', ?, ?, 'invoice', ?, ?
+       WHERE EXISTS (SELECT 1 FROM invoices WHERE id=? AND account_id=? AND fulfillment_claim_token=?)`
+    ).bind(crypto.randomUUID(), `Invoice ${invoice.invoice_number ?? invoiceId}: stock already taken out by hand, none taken again`,
+      input.actorEmail, invoiceId, accountId, invoiceId, accountId, token));
     stmts.push(...buildSettlementStatements(env, {
       accountId,
       invoice: { ...invoice, sold_by_user_id: sellerUserId },
