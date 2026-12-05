@@ -69,7 +69,7 @@ export interface ShopBarHead {
   review?: { unpublished: boolean; set: (unpublished: boolean) => void };
   cart?: { count: number; open: () => void };
   stores?: { options: Option[]; active: string; label: string; pick: (id: string) => void };
-  /** The Saved shelf's drawer: "All saved" (id `''`) and the person's collections. */
+  /** The Saved shelf's drawer: "All likes" (id `''`) and the person's collections. */
   saved?: { options: Option[]; active: string; pick: (id: string) => void; make?: () => void };
 }
 
@@ -201,7 +201,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
     filter: (
       <div className="flex w-full flex-wrap gap-px bg-tea-border lg:w-auto">
         {choices.map(choice => <ReadoutMenu key={choice.name} choice={choice} />)}
-        {filters?.saved && <ReadoutToggle label="Only" value="Saved" toggle={filters.saved} />}
+        {filters?.saved && <ReadoutToggle label="Only" value="Likes" toggle={filters.saved} />}
         {filters?.bought && <ReadoutToggle label="Only" value="Bought" toggle={filters.bought} testId="shop-bought-toggle" />}
         {review && <ReadoutToggle label="Show" value="Unpublished" toggle={{ on: review.unpublished, set: review.set }} />}
       </div>
