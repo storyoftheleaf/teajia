@@ -132,6 +132,9 @@ input.htc-name:focus { outline: none; }
 .htc-tile[aria-pressed="true"] { border-color: var(--htc-gold-lt); }
 .htc-tile-drawing { position: absolute; inset: 14px 20px 34px; display: flex; align-items: center; }
 .htc-tile-name { position: relative; z-index: 1; padding: 0 var(--space-2) var(--space-2); font-family: var(--font-display); font-size: var(--fs-ui-19); line-height: var(--lh-tight); color: var(--tj-read-cream); }
+.htc-tile-owner { display: block; font-style: italic; font-size: var(--fs-ui-13); color: var(--tj-read-taupe); }
+.htc-tray-head { padding-top: var(--space-4); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-15); color: var(--tj-read-taupe); }
+.htc-asks { padding: var(--space-2) var(--space-4) 0; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-15); color: var(--htc-gold-lt); }
 
 /* ── The seats ────────────────────────────────────────────────────────── */
 .htc-seats { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 10px; }
