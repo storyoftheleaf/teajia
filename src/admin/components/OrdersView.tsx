@@ -98,7 +98,7 @@ function orderStatusLabel(order: DbOrder): string {
   if (order.status === 'Void') return refundProgress(order) || 'Cancelled';
   if (order.status === 'Draft' && order.source_inquiry_id) return 'Pending request';
   if (canShipNoChargeOrder(order)) return 'No charge, ready to ship';
-  if (order.status === 'Pending' && order.payment_status === 'paid' && order.stock_exception) return 'Paid, stock needs attention';
+  if ((order.status === 'Pending' || order.status === 'Draft') && order.payment_status === 'paid' && order.stock_exception) return 'Paid, stock needs attention';
   if (order.status === 'Pending' && order.payment_status === 'paid' && order.shipping_quote_status === 'requested') return 'Tea paid, shipping quote needed';
   if (order.status === 'Pending' && Number(order.payment?.outstanding_usd || 0) > 0 && order.inventory_deducted) return 'Shipping balance due';
   if (order.status === 'Pending' && order.payment_status === 'paid') return 'Paid, awaiting shipment';
@@ -177,7 +177,7 @@ export const OrdersView = () => {
 
   // Confirm modal state
   const [confirmState, setConfirmState] = useState<{
-    type: 'ship' | 'no-charge-ship' | 'void' | 'delete' | 'accept-unpriced';
+    type: 'ship' | 'no-charge-ship' | 'void' | 'delete' | 'accept-unpriced' | 'taken-by-hand';
     invoice: DbOrder;
     stockImpact?: { name: string; current: number; after: number; unit: string }[];
     /** Lines still at no price, named, when the server refused to send. */
@@ -405,6 +405,10 @@ export const OrdersView = () => {
       } else if (confirmState.type === 'ship') {
         await api.rpc.shipInvoice(confirmState.invoice.id);
         showToast('Order marked shipped.', 'success');
+      } else if (confirmState.type === 'taken-by-hand') {
+        await api.rpc.stockTakenByHand(confirmState.invoice.id);
+        showToast('Settled. No stock taken again.', 'success');
+        await refreshViewedInvoice();
       } else if (confirmState.type === 'no-charge-ship') {
         await api.rpc.shipInvoice(confirmState.invoice.id);
         showToast('No-charge order shipped. Stock deducted.', 'success');
@@ -542,7 +546,10 @@ export const OrdersView = () => {
         <div role="alert" className="mt-5 space-y-2 rounded-md bg-tea-bg px-4 py-3">
           <p className="text-ui-14 text-tea-text">Payment is recorded, but stock deduction needs attention. Do not ship yet.</p>
           <p className="text-ui-12 text-tea-text-sec">{viewingInvoice.stock_exception}</p>
-          <BoxAction disabled={retryingStock} onClick={() => { void retryStock(viewingInvoice); }}>{retryingStock ? 'Retrying stock…' : 'Retry stock deduction'}</BoxAction>
+          <div className="flex flex-wrap gap-2">
+            <BoxAction disabled={retryingStock} onClick={() => { void retryStock(viewingInvoice); }}>{retryingStock ? 'Retrying stock…' : 'Retry stock deduction'}</BoxAction>
+            <BoxAction onClick={() => setConfirmState({ type: 'taken-by-hand', invoice: viewingInvoice })}>Already taken out by hand</BoxAction>
+          </div>
         </div>
       )}
 
@@ -900,6 +907,7 @@ export const OrdersView = () => {
           : confirmState?.type === 'no-charge-ship' ? `Fulfill no-charge order ${confirmState.invoice?.invoice_number}?`
           : confirmState?.type === 'void' ? `Cancel ${confirmState?.invoice?.invoice_number}?`
           : confirmState?.type === 'accept-unpriced' ? `Send ${confirmState.invoice?.invoice_number} with nothing charged?`
+          : confirmState?.type === 'taken-by-hand' ? `${confirmState.invoice?.invoice_number}: stock already taken out?`
           : `Delete ${confirmState?.invoice?.invoice_number}?`
         }
         description={
@@ -908,6 +916,8 @@ export const OrdersView = () => {
           : confirmState?.type === 'void' ? (confirmState.invoice.payment_status === 'paid' || confirmState.invoice.payment_status === 'partial' ? 'This cancels the unshipped order, restores deducted stock and records the refund due. Confirmed payments stay in the history.' : 'This cancels the unpaid order and releases its stock hold.')
           : confirmState?.type === 'accept-unpriced'
             ? 'The customer will be asked for nothing for these. Price them first if that is not what you meant.'
+          : confirmState?.type === 'taken-by-hand'
+            ? 'You already counted these teas and pieces out of Stock yourself. The order is settled as paid and ready to mark handed over, and no stock is taken again.'
           : 'This will soft-delete this voided invoice. It can be recovered later.'
         }
         confirmLabel={
@@ -915,9 +925,10 @@ export const OrdersView = () => {
           : confirmState?.type === 'no-charge-ship' ? 'Fulfill & Deduct Stock'
           : confirmState?.type === 'void' ? 'Cancel Order'
           : confirmState?.type === 'accept-unpriced' ? 'Send anyway'
+          : confirmState?.type === 'taken-by-hand' ? 'Settle without taking stock'
           : 'Delete'
         }
-        variant={confirmState?.type === 'ship' || confirmState?.type === 'no-charge-ship' || confirmState?.type === 'accept-unpriced' ? 'default' : 'destructive'}
+        variant={confirmState?.type === 'ship' || confirmState?.type === 'no-charge-ship' || confirmState?.type === 'accept-unpriced' || confirmState?.type === 'taken-by-hand' ? 'default' : 'destructive'}
       >
         {/* The lines that carry no price, by name */}
         {confirmState?.type === 'accept-unpriced' && !!confirmState.unpricedLines?.length && (
