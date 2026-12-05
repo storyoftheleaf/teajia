@@ -87,4 +87,3 @@ export async function spaceSaidYes(db: D1Database, eventId: string): Promise<str
      WHERE a.event_id = ? AND a.status = 'yes'`).bind(eventId).first<{ space_id: string }>();
   return row?.space_id ?? null;
 }
-

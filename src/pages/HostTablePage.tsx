@@ -236,7 +236,6 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
   );
 }
 
-
 /** The ending: the card sealed, the link, and the ways to send it. */
 type SpaceAskWords = { status: SpaceAskState; space: string; owner: string | null };
 
