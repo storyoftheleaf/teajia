@@ -109,6 +109,22 @@ input.htc-name:focus { outline: none; }
 .htc-door[aria-checked="true"] .tsb-dr { opacity: 1; }
 .htc-door span { font-family: var(--font-display); font-size: var(--fs-ui-20); line-height: var(--lh-snug); color: var(--tj-read-ink); }
 
+/* The moon calendar: the month, its arrows, the new and full moon marked. */
+.htc-cal-head { display: grid; grid-template-columns: var(--tap-min) minmax(0, 1fr) var(--tap-min); align-items: center; margin-bottom: 6px; }
+.htc-cal-month { text-align: center; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-20); color: var(--tj-read-cream); }
+.htc-cal-step { display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; }
+.htc-card .htc-cal-step { text-align: center; }
+.htc-cal-step svg { inline-size: 12px; block-size: 12px; fill: none; stroke: var(--htc-gold-lt); stroke-width: 1.2; }
+.htc-cal-step:disabled { opacity: 0.3; }
+.htc-cal .htc-day-w { text-align: center; padding-bottom: var(--space-1); }
+.htc-cal .htc-day { min-height: var(--table-card-cal-day-h); }
+.htc-day:disabled { opacity: 0.35; }
+.htc-day-full .htc-day-n, .htc-day-new .htc-day-n { color: var(--htc-gold-lt); }
+.htc-day-full .htc-moon { inline-size: 13px; block-size: 13px; filter: drop-shadow(0 0 3px rgb(var(--tj-read-gold-rgb) / 0.7)); }
+.htc-day-new .htc-moon { inline-size: 13px; block-size: 13px; }
+.htc-day-new .htc-moon-rim { opacity: 1; stroke: var(--htc-gold-lt); }
+.htc-day-event { font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-12); line-height: var(--lh-tight); color: var(--htc-gold-lt); }
+
 /* ── The spaces ───────────────────────────────────────────────────────── */
 .htc-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: var(--space-3); }
 .htc-tile { position: relative; height: var(--table-card-tile-h); overflow: hidden; border: 1px solid var(--htc-hair); display: flex; align-items: flex-end; background: none; }

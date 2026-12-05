@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { comingDays, dayValue, dayWords, hourWords, moonWord, seatWords } from './tableWords';
+import { dayWords, hourWords, monthWeeks, moonEvent, moonWord, seatWords } from './tableWords';
 
 describe('the words a table is written in', () => {
   it('writes days, hours and seats plainly', () => {
@@ -13,11 +13,18 @@ describe('the words a table is written in', () => {
     expect(seatWords(14)).toBe('14 seats');
   });
 
-  it('counts the coming days from today on this device, across a month', () => {
-    const days = comingDays(14, new Date(2026, 11, 25, 23, 30));
-    expect(days).toHaveLength(14);
-    expect(dayValue(days[0])).toBe('2026-12-25');
-    expect(dayValue(days[13])).toBe('2027-01-07');
+  it('lays a month out in weeks, Monday first', () => {
+    const weeks = monthWeeks(2026, 11);
+    expect(weeks[0].map(d => d?.getDate() ?? null)).toEqual([null, 1, 2, 3, 4, 5, 6]);
+    expect(weeks.flat().filter(Boolean)).toHaveLength(31);
+    expect(weeks.every(w => w.length === 7)).toBe(true);
+  });
+
+  it('marks the one day of each new and full moon', () => {
+    const days = monthWeeks(2026, 0).flat().filter((d): d is Date => Boolean(d));
+    const events = days.map(d => [d.getDate(), moonEvent(d)]).filter(([, e]) => e);
+    expect(events.length).toBeGreaterThanOrEqual(2);
+    expect(events.filter(([, e]) => e === 'full').length).toBeGreaterThanOrEqual(1);
   });
 
   it('knows the moon', () => {

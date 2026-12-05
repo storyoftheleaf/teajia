@@ -5,7 +5,7 @@
 // The place stays private. Guests looking at a session there see the area the
 // host writes here, never the address or the way in. Choosing is a step in the
 // address (?your-table=choose), so back closes the chooser.
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../shared/Button';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
@@ -40,11 +40,13 @@ export function YourTablePlaceSection() {
   const others = places.filter(place => !place.is_table);
   const choosing = step === 'choose' && others.length > 0;
   const adding = step === 'add';
+  // Opened from the table card's "Add your own space": bring the form into view.
+  useEffect(() => { if (adding) document.getElementById('your-tea-space')?.scrollIntoView({ block: 'start' }); }, [adding]);
   // Not open on the worker yet: the part is not offered (A10-3).
   if (view.state === 'closed') return null;
 
   return (
-    <section aria-labelledby="your-table-heading" className="mt-8 space-y-3 border-t border-tea-border pt-4" data-testid="your-table">
+    <section id="your-tea-space" aria-labelledby="your-table-heading" className="mt-8 space-y-3 border-t border-tea-border pt-4" data-testid="your-table">
       <h2 id="your-table-heading" className={TYPOGRAPHY_CLASSES.h2}>Your tea space</h2>
       {answer.isPending && <p className={hostSmallText} role="status">Opening your places…</p>}
       {view.state === 'failed' && <LoadFailed sentence="Could not open your places just now." onRetry={view.retry} />}

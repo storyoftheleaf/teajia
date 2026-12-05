@@ -6,11 +6,12 @@
 // Design: Fable's option 1, "The card writes itself"
 // (project files host-table-facelift/options.md).
 import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { DoorDrawing, SeatCup, TeaTableDrawing } from '../../teaSpace/drawings';
 import { mediaUrl } from '../../../lib/mediaUrl';
 import type { HostedTableDoor } from '../../../lib/hostingApi';
 import {
-  WARM_HOURS, clockWords, comingDays, dayValue, dayWords, hourWords, moonPhase, moonWord, readDay, seatWords, weekdayShort,
+  WARM_HOURS, WEEK_INITIALS, clockWords, dayValue, dayWords, hourWords, monthWeeks, monthWords, moonEvent, moonPhase, moonWord, readDay, seatWords,
 } from '../../../lib/tableWords';
 import { DOOR_WORDS } from '../hostTableParts';
 import { useTeaSpaceOwner } from '../TeaSpacePageEditor';
@@ -44,6 +45,7 @@ const Chevron = () => (
 );
 
 function Moon({ day, size = 5 }: { day: Date; size?: number }) {
+  const event = moonEvent(day);
   const p = moonPhase(day);
   const k = Math.cos(2 * Math.PI * p);
   const rx = (Math.abs(k) * size).toFixed(2);
@@ -51,7 +53,8 @@ function Moon({ day, size = 5 }: { day: Date; size?: number }) {
   return (
     <svg className="htc-moon" viewBox={`${-size - 1} ${-size - 1} ${size * 2 + 2} ${size * 2 + 2}`} aria-hidden="true">
       <circle className="htc-moon-rim" r={size} />
-      <path className="htc-moon-lit" d={lit} transform={p < 0.5 ? undefined : 'scale(-1 1)'} />
+      {event === 'full' && <circle className="htc-moon-lit" r={size} />}
+      {!event && <path className="htc-moon-lit" d={lit} transform={p < 0.5 ? undefined : 'scale(-1 1)'} />}
     </svg>
   );
 }
@@ -87,28 +90,51 @@ export function CupRow({ seats, steaming, freshLast }: { seats: number; steaming
   );
 }
 
-/** The coming fourteen days, each with its moon, and "another day" for the device's own picker. */
-export function ComingDays({ value, onChange }: { value: string; onChange: (date: string) => void }) {
-  const days = comingDays(14);
-  const today = dayValue(days[0]);
+/**
+ * The moon calendar: a whole month, Monday first, with each day's moon and the
+ * new and full moon marked; the arrows walk the months. Days gone are quiet.
+ * A typed date reaches any day too, for a keyboard.
+ */
+export function MoonCalendar({ value, onChange }: { value: string; onChange: (date: string) => void }) {
+  const today = dayValue(new Date());
+  const shown = readDay(value || today);
+  const [month, setMonth] = useState({ year: shown.getFullYear(), month: shown.getMonth() });
+  const now = readDay(today);
+  const atStart = month.year === now.getFullYear() && month.month === now.getMonth();
+  const step = (by: number) => setMonth(current => {
+    const next = new Date(current.year, current.month + by, 1);
+    return { year: next.getFullYear(), month: next.getMonth() };
+  });
   return (
-    <div>
-      <div className="htc-days" role="group" aria-label="The coming days">
-        {days.map(day => {
+    <div className="htc-cal">
+      <div className="htc-cal-head">
+        <button type="button" className="htc-cal-step tap-target" aria-label="The month before" disabled={atStart} onClick={() => step(-1)}>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2 L4 6 L8 10" /></svg>
+        </button>
+        <span className="htc-cal-month" aria-live="polite">{monthWords(month.year, month.month)}</span>
+        <button type="button" className="htc-cal-step tap-target" aria-label="The month after" onClick={() => step(1)}>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2 L8 6 L4 10" /></svg>
+        </button>
+      </div>
+      <div className="htc-days" role="group" aria-label={monthWords(month.year, month.month)}>
+        {WEEK_INITIALS.map(word => <span key={word} className="htc-day-w" aria-hidden="true">{word}</span>)}
+        {monthWeeks(month.year, month.month).flat().map((day, i) => {
+          if (!day) return <span key={`gap-${i}`} aria-hidden="true" />;
           const v = dayValue(day);
+          const event = moonEvent(day);
           return (
-            <button key={v} type="button" className="htc-day" aria-pressed={value === v} onClick={() => onChange(v)}
-              aria-label={`${dayWords(v)}, ${moonWord(day)}`}>
-              <span className="htc-day-w">{weekdayShort(day)}</span>
+            <button key={v} type="button" className={`htc-day${event ? ` htc-day-${event}` : ''}`} aria-pressed={value === v}
+              disabled={v < today} onClick={() => onChange(v)} aria-label={`${dayWords(v)}, ${moonWord(day)}`}>
               <span className="htc-day-n">{day.getDate()}</span>
               <Moon day={day} />
+              {event && <span className="htc-day-event">{event}</span>}
             </button>
           );
         })}
       </div>
-      <label className="htc-another">
-        another day
-        <input type="date" name="date" min={today} value={value} aria-label="Another day" onChange={event => event.target.value && onChange(event.target.value)} />
+      <label className="sr-only">
+        Type a date
+        <input type="date" name="date" min={today} value={value} onChange={event => event.target.value && onChange(event.target.value)} />
       </label>
     </div>
   );
@@ -231,10 +257,12 @@ function Tray({ children }: { children: ReactNode }) {
  * The card while the host writes it. One tray is open at a time; choosing
  * closes it, and choosing a day opens the hour when none is set yet.
  */
-export function TableCardEditor({ value, onChange, spaces, doors, open, onOpen }: {
+export function TableCardEditor({ value, onChange, spaces, doors, open, onOpen, addSpaceTo }: {
   value: TableCardValue; onChange: (next: Partial<TableCardValue>) => void;
   spaces: TableCardSpace[]; doors: HostedTableDoor[];
   open: TableCardTray | null; onOpen: (tray: TableCardTray | null) => void;
+  /** Where a host writes a tea space of their own, shown among the spaces. */
+  addSpaceTo?: string;
 }) {
   const space = spaces.find(s => s.id === value.spaceId);
   // The line just written writes itself in once.
@@ -254,7 +282,7 @@ export function TableCardEditor({ value, onChange, spaces, doors, open, onOpen }
   );
   return (
     <div className="htc-card" data-testid="table-card">
-      <CardTop value={value} space={space} editing onChange={onChange} open={open} onOpen={onOpen} canSwitch={spaces.length > 0} />
+      <CardTop value={value} space={space} editing onChange={onChange} open={open} onOpen={onOpen} canSwitch={spaces.length > 0 || Boolean(addSpaceTo)} />
       {open === 'space' && (
         <Tray>
           <div className="htc-tiles">
@@ -263,11 +291,17 @@ export function TableCardEditor({ value, onChange, spaces, doors, open, onOpen }
                 onPick={() => choose('space', { spaceId: s.id, area: s.area_hint?.trim() || value.area })} />
             ))}
             <SpaceTile space={null} picked={value.spaceId === ''} onPick={() => choose('space', { spaceId: '' })} />
+            {addSpaceTo && (
+              <Link to={addSpaceTo} className="htc-tile htc-drawn htc-tile-add" data-testid="table-card-add-space">
+                <span className="htc-tile-drawing"><TeaTableDrawing /></span>
+                <span className="htc-tile-name">Add your own space</span>
+              </Link>
+            )}
           </div>
         </Tray>
       )}
       {line('day', <DayGlyph date={value.date} />, value.date ? dayWords(value.date) : '', 'Which day?')}
-      {open === 'day' && <Tray><ComingDays value={value.date} onChange={date => choose('day', { date }, value.time ? null : 'time')} /></Tray>}
+      {open === 'day' && <Tray><MoonCalendar value={value.date} onChange={date => choose('day', { date }, value.time ? null : 'time')} /></Tray>}
       {line('time', <SunGlyph time={value.time} />, value.time ? hourWords(value.time) : '', 'What hour?')}
       {open === 'time' && <Tray><WarmHours value={value.time} onChange={time => choose('time', { time })} /></Tray>}
       <div className="htc-line htc-line-seats"><CupSeats value={value.seats} onChange={seats => onChange({ seats })} /></div>
