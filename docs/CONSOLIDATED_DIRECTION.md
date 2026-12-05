@@ -4,7 +4,7 @@
 
 ## 1. One flagship sale
 
-The real sale is Max's invoice TJB-00008 (Adrian, 2026-12-02); what it still owes is in [Launch Validation](LAUNCH_VALIDATION.md#flagship-journeys).
+Done 2026-12-05: Max's invoice TJB-00008, paid, delivered and opening as his receipt (Adrian: "We have a flagship sale"). The evidence is in [Launch Validation](LAUNCH_VALIDATION.md#flagship-journeys). The checks below still apply to the next sale that uses a path not yet exercised.
 
 Choose one physically counted lot and one buyer. Start at its supplier's Library record or its existing holding. Carry the quote, purchase, counted amount and outstanding quantity into Stock. Follow the same offer through Shop, invoice, payment, dispatch and the buyer's receipt.
 
