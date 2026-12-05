@@ -22,6 +22,7 @@ type ByHandTicket = {
   agent: string;
 };
 
+// Mirrors OWNER_TIERS in mcp.ts, which this folder cannot import (mcp.ts imports it).
 const OWNER_TIERS = new Set(['platform_owner', 'account_owner']);
 
 const settleStockTakenByHand: ToolHandler = async (env, auth, args) => {
