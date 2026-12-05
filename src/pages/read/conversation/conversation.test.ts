@@ -75,6 +75,11 @@ describe.each(PIECES.map((p) => [p.slug, p] as const))('conversation %s', (_slug
     expect(rows.every((n) => n <= 2)).toBe(true);
   });
 
+  it('plays the cover\'s film somewhere in the story', () => {
+    if (!spec.coverFilm) return;
+    expect(allBlocks(spec).some((b) => b.kind === 'film' && b.video === spec.coverFilm!.video)).toBe(true);
+  });
+
   it('gives every editable passage its own key', () => {
     const ids: string[] = ['title-1', 'title-2', 'dek-2', 'hook', 'intro-2', 'closing', spec.ending.saying.id];
     allBlocks(spec).forEach((b) => {

@@ -34,6 +34,7 @@ import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { InvitationPass, SeatDots, seatsTakenWords } from './InvitationPass';
 import { YourPass } from './YourPass';
 import { AskForATea } from './AskForATea';
+import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
 
 type PublicEvent = TeaEvent & {
   reading?: { slug: string; title: string } | null;
@@ -477,6 +478,8 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   const eventDate: string = ev.eventDate ?? ev.event_date;
   const flyerImageUrl: string | undefined = ev.flyerImageUrl ?? ev.flyer_image_url;
   const locationName: string | undefined = ev.locationName ?? ev.location_name;
+  // The tea space it is held in opens that space's own page (its room, table and pour).
+  const teaSpace: { id: string; name: string; photos?: string[] } | null = ev.tea_space ?? null;
   // Launch 4, K4: a session at the host's own table is described by its area only.
   const tableLine = yourTableLine(ev.your_table, ev.host?.name);
   const areaHint: string | undefined = tableLine ?? ev.areaHint ?? ev.area_hint;
@@ -537,8 +540,8 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     const myToken: string | null = myAttendee ? (myAttendee.magic_token || myAttendee.magicToken || null) : null;
     // A person's table shows the card its host wrote (Adrian, 2026-12-05).
     const clock = tableClock(eventDate, ev.timezone ?? null);
-    const teaSpace = ev.tea_space && typeof ev.tea_space.id === 'string'
-      ? { id: ev.tea_space.id as string, name: String(ev.tea_space.name ?? ''), cover: Array.isArray(ev.tea_space.photos) && ev.tea_space.photos[0] ? mediaUrl(String(ev.tea_space.photos[0])) : photo }
+    const cardSpace = teaSpace
+      ? { id: teaSpace.id, name: teaSpace.name, cover: ev.tea_space?.photos?.[0] ? mediaUrl(String(ev.tea_space.photos[0])) : photo }
       : null;
     const hostWhatsapp: string | null = typeof myAttendee?.host_whatsapp === 'string' ? myAttendee.host_whatsapp : seatWhatsapp;
     const flow: Array<{ title: string; description?: string; duration_minutes?: number }> = (() => {
@@ -557,7 +560,9 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
       { label: 'When', value: formattedTime, note: `${formattedDay}, ${formattedDate}` },
       ...((locationName || areaHint) ? [{
         label: 'Where',
-        value: locationName || <span data-testid="session-area">{areaHint}</span>,
+        value: teaSpace
+          ? <Link to={teaSpacePath(teaSpace.id)} className="tap-target underline underline-offset-4" data-testid="session-tea-space">{locationName || teaSpace.name}</Link>
+          : locationName || <span data-testid="session-area">{areaHint}</span>,
         note: locationName && areaHint && locationName !== areaHint ? <span data-testid="session-area">{areaHint}</span> : undefined,
       }] : []),
       ...(hostName ? [{
@@ -592,7 +597,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
           {privateHost && door ? (
             <>
-              <TableGuestCard title={event.title} area={areaHint ?? ''} space={teaSpace} date={clock.date} time={clock.time}
+              <TableGuestCard title={event.title} area={areaHint ?? ''} space={cardSpace} date={clock.date} time={clock.time}
                 seats={capacity ?? 0} taken={Math.max(0, (capacity ?? 0) - seatsRemaining)} door={door}>
                 {(canRSVP || showWaitlist) && !myAttendee && (
                   <a href="#table-join" className="btn-primary tap-target">{showWaitlist ? 'Join the waiting list' : 'Join'}</a>
@@ -602,7 +607,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                     data-testid="table-whatsapp-host">WhatsApp the host</a>
                 )}
                 {teaSpace && (
-                  <Link to={`/tea-houses/space/${encodeURIComponent(teaSpace.id)}`} className="btn-quiet tap-target" data-testid="table-see-space">See the space</Link>
+                  <Link to={teaSpacePath(teaSpace.id)} className="btn-quiet tap-target" data-testid="table-see-space">See the space</Link>
                 )}
               </TableGuestCard>
               <p className="mt-3 text-center text-ui-13 text-tea-text-sec">

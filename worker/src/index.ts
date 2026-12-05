@@ -31,8 +31,8 @@ import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentSt
 import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
-import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, tableTeaSpace } from './teaSpaceAsks';
-import { readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
+import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes } from './teaSpaceAsks';
+import { readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { teaTableRoutes } from './teaTable';
 import { knowThisTeaRoutes } from './knowThisTea';
@@ -13082,6 +13082,18 @@ const PUBLIC_EVENT_DIRECT = "e.public_visibility IN ('public', 'unlisted')";
 const PUBLIC_EVENT_STORE = "e.public_visibility = 'public'";
 const PUBLIC_EVENT_DISCOVERY = "e.public_visibility = 'public' AND e.network_discovery = 1";
 
+/**
+ * A session's place when it is a tea space shown on Tea spaces: its id and
+ * name, never where it is. The space may be the host's own, in their personal
+ * account, while the session is the shop's; a shown space is public already.
+ */
+async function shownTeaSpaceOf(db: D1Database, locationId: string | null) {
+  if (!locationId) return null;
+  const space = await readShownSpace(db, locationId).catch(() => null);
+  // Its photographs are public with it; the table's card opens on the first.
+  return space ? { id: space.id, name: space.name, photos: space.photos } : null;
+}
+
 // The public answer names the place (location_name, area_hint) and never the
 // way to it: the address, the map link and the photographed way in are read
 // only by a confirmed guest, on their own page (handleGetRSVP's
@@ -13091,12 +13103,12 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
     `SELECT e.id, e.account_id, e.slug, e.title, e.subtitle, e.description, e.flyer_image_url, e.event_date, e.event_end_date,
             e.location_name, e.guidelines_text, e.total_capacity, e.timezone, e.status,
             e.session_flow, e.playlist_url, e.event_format, e.gathering_type, e.area_hint, e.mood_hints, e.created_at,
-            e.requires_approval, ${hostDoorSql('a', 'e', { anyoneHosts: fewHostsAnyoneHosts(env) })} AS door, e.venue_id, e.reading_article_id, e.host_user_id, e.contribution_kind, e.contribution_note,
+            e.requires_approval, ${hostDoorSql('a', 'e', { anyoneHosts: fewHostsAnyoneHosts(env) })} AS door, e.venue_id, e.location_id, e.reading_article_id, e.host_user_id, e.contribution_kind, e.contribution_note,
             ${yourTableAreaSql(yourTableShown(env))},
             v.photos AS venue_photos,
             a.name AS account_name,
             a.location_country AS account_location_country,
-            ${personalAccountSql('a')} AS private_host, e.is_tasting, e.location_id AS space_place_id
+            ${personalAccountSql('a')} AS private_host, e.is_tasting
      FROM events e
      JOIN accounts a ON a.id = e.account_id
      LEFT JOIN venues v ON v.id = e.venue_id AND v.account_id = e.account_id
@@ -13148,7 +13160,8 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   const {
     account_id: _accountId, reading_article_id: readingId, host_user_id: hostUserId,
     private_host: privateHostFlag, venue_id: _venueId, id: eventId, is_tasting: tastingFlag,
-    contribution_kind: contributionKind, contribution_note: contributionNote, space_place_id: spacePlaceId, ...publicEvent
+    contribution_kind: contributionKind, contribution_note: contributionNote,
+    location_id: locationId, ...publicEvent
   } = withYourTable(event);
   // The contribution line opens with Launch 3; while it is closed the page answers as main does.
   const contribution = anyoneMayHost(env) ? { contribution_kind: contributionKind ?? null, contribution_note: contributionNote ?? null } : {};
@@ -13184,13 +13197,13 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
     hosts,
     host,
     pouring,
-    // The tea space the table is set in, when its owner shows it: its name and photographs, never where it is.
-    ...(privateHost && yourTableShown(env)
-      ? { tea_space: await tableTeaSpace(env.DB, { id: String(eventId), account_id: String(event.account_id), location_id: spacePlaceId ? String(spacePlaceId) : null }) }
-      : {}),
     // Photographs of the house or table may be shown (Adrian, 2026-11-26); the
     // address, map link and the way-in steps stay with a confirmed guest.
     venue_photos: venuePhotos,
+    // The tea space it is held in, when that space is shown on Tea spaces:
+    // its own page carries the room's words and photographs, never where it is.
+    // A table at someone else's space carries no place of its own: the space whose owner said yes (teaSpaceAsks.ts).
+    tea_space: await shownTeaSpaceOf(env.DB, locationId ? String(locationId) : await spaceSaidYes(env.DB, String(eventId))),
     // Its circle or series by name, and a series' other sessions anyone may find (Launch 5, M4).
     // Only while circles are open; never an address, never a count.
     ...(await seriesAnswer(env, event)),
@@ -29438,7 +29451,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
   const { decision, link, grant, refusal } = await resolvePayAccess(env, contributor, viewer, url.searchParams.get(PAY_LINK_PARAM));
   if (refusal) return json(refusal, 409);
 
-  let invoice: { invoice_number: string | null; customer_name: string | null; date: string | null; outstanding_usd: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
+  let invoice: { invoice_number: string | null; customer_name: string | null; date: string | null; outstanding_usd: number; paid: boolean; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
     discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean; id?: string; deletable?: boolean } | null = null;
   if (link) {
     await env.DB.prepare(
@@ -29494,7 +29507,8 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           invoice_number: ledgerInvoice.invoice_number,
           // Who it is to (first name only) and the day it was written; only this invoice's own link reaches here.
           customer_name: (ledgerInvoice.customer_name ?? '').trim().split(/\s+/)[0] || null, date: written?.created_at ?? null,
-          outstanding_usd: money.outstanding_usd, lines, kept, yours_to_send: yoursToSend,
+          // Paid means money came and nothing is owed: a $0 invoice is not "paid".
+          outstanding_usd: money.outstanding_usd, paid: money.paid_usd > 0 && money.outstanding_usd <= 0, lines, kept, yours_to_send: yoursToSend,
           collection: collection ? { title: collection.title, path: `/c/${collection.slug}` } : null,
           // A discount the shop offered, and for the shop itself whether it can still change it.
           discount: discount?.percent ? { percent: discount.percent, amount_usd: discount.discount_usd, subtotal_usd: discount.subtotal_usd } : null,

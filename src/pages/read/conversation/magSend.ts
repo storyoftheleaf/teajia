@@ -35,6 +35,8 @@
  *   %%pull: xl|l|m [follow]%% then > "…"         a sentence set large; `follow` takes the next paragraph as its continuation
  *   %%side: FILE · ALT · [flip] [bleed]%% … %%/side%%   words beside a photograph
  *   %%glyph: 缘分%% … %%/glyph%%                 a large Chinese word beside the words
+ *   %%film: YOUTUBE_ID · FILM NAME · [length=1:13]%% then > "…"
+ *                                                 one of their films and its caption
  *   %%ending%%                                    the last stretch, after the parts
  *   %%on-photo: FILE · ALT · aspect=… ink=#… accent=#…%% then > "…"
  *   %%saying: FILE · ALT · aspect=…%% then > "…"  their closing saying, then the closing photograph
@@ -240,6 +242,14 @@ export function parseDraft(body: string, prev: Ids = { byText: new Map(), slots:
       if (words.includes('follow')) pendingFollow = b;
       continue;
     }
+    if ((n = note(c, 'film')) !== undefined) {
+      const p = photoNote(n);
+      if (!p.file || !p.alt) throw new DraftError(`A film needs its YouTube id and its name: %%film: ${n}%%`);
+      const b: Extract<Block, { kind: 'film' }> = { kind: 'film', id: '', text: pullQuote(c), video: p.file, name: p.alt };
+      if (p.opts.length) b.length = p.opts.length;
+      push(b);
+      continue;
+    }
     if ((n = note(c, 'on-photo')) !== undefined) {
       const p = photoNote(n);
       if (!p.opts.ink || !p.opts.accent || !p.opts.aspect) throw new DraftError(`An on-photo line needs aspect=, ink= and accent= (measured on that photo): ${p.file}`);
@@ -341,7 +351,7 @@ function assignIds(story: Story, prevByText: Map<string, string>): void {
   const all = new Set(prev.map(([id]) => id));
   const pending: { set: (id: string) => void; text: string; scope: string; letter: string }[] = [];
   const walk = (bs: Block[], scope: string) => bs.forEach((b) => {
-    const letter = b.kind === 'line' ? 'l' : b.kind === 'on-photo' ? 'on' : b.kind;
+    const letter = b.kind === 'line' ? 'l' : b.kind === 'on-photo' ? 'on' : b.kind === 'film' ? 'f' : b.kind;
     if ('id' in b && 'text' in b) pending.push({ set: (id) => { (b as { id: string }).id = id; }, text: b.text, scope, letter });
     if (b.kind === 'line' && b.follow) { const f = b.follow; pending.push({ set: (id) => { f.id = id; }, text: f.text, scope, letter: 'a' }); }
     if (b.kind === 'side' || b.kind === 'glyph') walk(b.blocks, scope);
@@ -379,6 +389,7 @@ export function storyToDraft(s: Story): string {
       case 'on-photo': out.push(`%%on-photo: ${noteText(b.shot, [`aspect=${b.aspect}`, `ink=${b.ink}`, `accent=${b.accent}`])}%%\n> ${quote(b.text)}`); break;
       case 'wide': out.push(`%%photo: ${noteText(b.shot, ['wide', ...(b.aspect ? [`aspect=${b.aspect}`] : []), ...(b.narrow ? ['narrow'] : []), ...(b.offset ? [b.offset] : [])])}%%`); break;
       case 'bleed': out.push(`%%photo: ${noteText(b.shot, ['bleed'])}%%`); break;
+      case 'film': out.push(`%%film: ${[b.video, b.name, ...(b.length ? [`length=${b.length}`] : [])].join(SEP)}%%\n> ${quote(b.text)}`); break;
       case 'photos': {
         if (b.caption) throw new DraftError('Photo captions are not in the draft markup yet.');
         const layout = [...(b.stagger ? ['stagger'] : []), ...(b.narrow ? ['narrow'] : []), ...(b.aspect ? [`aspect=${b.aspect}`] : [])];

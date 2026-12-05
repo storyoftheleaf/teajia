@@ -1,6 +1,8 @@
 // The one YouTube / Instagram player: a thumbnail with a play button that
-// loads the embed only when tapped. Used by the reader pages and About.
-import React, { useRef, useState } from 'react';
+// loads the embed only when tapped. Used by the reader pages, About and the
+// films inside a Read story. YouTube plays from its privacy-enhanced domain
+// (youtube-nocookie.com), so nothing of YouTube's is set until a reader plays.
+import React, { useEffect, useRef, useState } from 'react';
 import { Icons } from '../Icons';
 
 // Supports YouTube (videoId) and Instagram Reels (instagramId)
@@ -12,12 +14,14 @@ interface VideoEmbedProps {
   onPlay?: () => void;
   /** What the film is, read out for the thumbnail and the player. */
   title?: string;
+  /** Starts the film when it turns true, for a Watch button elsewhere on the page. */
+  play?: boolean;
 }
 
 // Global registry of video players for pause-on-swipe
 export const videoPlayerRegistry: Map<string, { pause: () => void }> = new Map();
 
-export const VideoEmbed: React.FC<VideoEmbedProps> = ({ videoId, instagramId, isVertical = false, className = "", onPlay, title }) => {
+export const VideoEmbed: React.FC<VideoEmbedProps> = ({ videoId, instagramId, isVertical = false, className = "", onPlay, title, play }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [thumbnailLoaded, setThumbnailLoaded] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -56,6 +60,7 @@ export const VideoEmbed: React.FC<VideoEmbedProps> = ({ videoId, instagramId, is
     setIsPlaying(true);
     onPlay?.();
   };
+  useEffect(() => { if (play) setIsPlaying(true); }, [play]);
 
   // Build embed URLs
   const origin = typeof window !== 'undefined' && window.location.origin !== 'null' ? window.location.origin : undefined;
@@ -63,7 +68,7 @@ export const VideoEmbed: React.FC<VideoEmbedProps> = ({ videoId, instagramId, is
 
   // YouTube embed URL
   const youtubeEmbedUrl = videoId
-    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1${originParam}`
+    ? `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1${originParam}`
     : '';
 
   // Instagram Reel embed URL
