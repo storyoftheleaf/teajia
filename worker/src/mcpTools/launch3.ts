@@ -3,6 +3,7 @@ import { fewHostsOpen } from '../../../src/lib/fewHosts';
 import { enteredTastingFlag } from '../sessionTasting';
 import { fileReport, previewReport } from '../sessionReports';
 import { cancelGuestSeat } from '../waitingList';
+import { changeOnGiveBack } from '../hostSeatEmail';
 import type { Launch3Services, ToolAuth, ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
 
@@ -89,16 +90,20 @@ const report: Action = async (env, auth, services, args, preview) => {
     : { received: true };
 };
 
-const releaseMySeat: Action = async (env, auth, _services, args, preview) => {
+const releaseMySeat: Action = async (env, auth, services, args, preview) => {
   const seat = await env.DB.prepare(
-    'SELECT id, event_id, account_id FROM event_attendees WHERE id = ? AND user_id = ?',
-  ).bind(id(args.attendee_id), auth.userId).first<{ id: string; event_id: string; account_id: string }>();
+    'SELECT id, event_id, account_id, status FROM event_attendees WHERE id = ? AND user_id = ?',
+  ).bind(id(args.attendee_id), auth.userId).first<{ id: string; event_id: string; account_id: string; status: string }>();
   if (!seat) return { error: 'guest_not_found' };
   if (preview) return { table_id: seat.event_id, attendee_id: seat.id, effect: 'Give back your seat.' };
   const result = await cancelGuestSeat(env.DB, {
     accountId: seat.account_id, eventId: seat.event_id, attendeeId: seat.id, userId: auth.userId,
   });
-  return result ?? { error: 'state_conflict' };
+  if (!result) return { error: 'state_conflict' };
+  // The host hears of a give-back over MCP as from the guest's own page (Adrian, 2026-12-05).
+  const change = changeOnGiveBack(seat.status);
+  if (change) await services.tellHostAboutSeat({ eventId: seat.event_id, accountId: seat.account_id, attendeeId: seat.id, change });
+  return result;
 };
 
 type TableAction = (access: NonNullable<Awaited<ReturnType<Launch3Services['ownTable']>>>,
