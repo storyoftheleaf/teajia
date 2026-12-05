@@ -1,5 +1,5 @@
 /**
- * Adrian Rasmussen: The Long Way to the Cup (working title, Adrian names it).
+ * Adrian Rasmussen: Just Leaf and Water (title Adrian's, 2026-12-05).
  *
  * Built from two short films Andrei Topli made at Adrian's tea table
  * (Adrian, 2026-12-05: "an article about tea that I can use the transcripts
@@ -40,8 +40,8 @@ export const longWayToTheCup: ConversationSpec = {
   path: '/read/essay',
   images: '/read/essay/',
   source: 'Films - Adrian Rasmussen (HR_BSDiCcqU, kcvLGj0TDgM).md',
-  pageTitle: 'Adrian Rasmussen · The Long Way to the Cup · Teajia',
-  title: ['The Long Way', 'to the Cup'],
+  pageTitle: 'Adrian Rasmussen · Just Leaf and Water · Teajia',
+  title: ['Just Leaf', 'and Water'],
   dek: 'What tea teaches, from a father’s morning pu’er to a stained tea table.',
   hook: 'Tea is so much more than the ==physical leaf and water.==',
   subject: { name: 'Adrian Rasmussen', role: 'Tea curator', href: '/people/adrian-rasmussen' },

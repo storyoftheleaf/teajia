@@ -17,7 +17,7 @@ import {
 } from './immersive';
 
 const moreLinks = [
-  { to: '/read/essay', kicker: 'First Person', title: 'The Long Way to the Cup', blurb: 'What tea teaches, from a father’s morning pu’er to a stained tea table.' },
+  { to: '/read/essay', kicker: 'First Person', title: 'Just Leaf and Water', blurb: 'What tea teaches, from a father’s morning pu’er to a stained tea table.' },
   { to: '/read/field-notes', kicker: 'Field Notes', title: 'Two Rooms in Bali', blurb: 'Jackfruit wood, charcoal, and slow bonsai light.' },
   { to: '/read/ritual', kicker: 'The Ritual', title: 'Seven Steeps', blurb: 'The same leaves, brewed seven ways.' },
 ];
