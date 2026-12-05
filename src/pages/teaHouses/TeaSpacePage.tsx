@@ -11,6 +11,7 @@ import { LoadFailed } from '../../components/shared/LoadFailed';
 import { EmblemLoader } from '../../components/shared/EmblemLoader';
 import { useSignedIn } from '../../hooks/useMayHost';
 import { mediaUrl } from '../../lib/mediaUrl';
+import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
 import { useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
 
 /**
@@ -137,6 +138,17 @@ export default function TeaSpacePage() {
               Their page, and the tables they pour
             </Link>
           </p>
+        </Band>
+      )}
+
+      {!owner.owned && yourTablePlaceOpen() && (
+        <Band kicker="Host here" heading="Pour at this space" testId="tea-space-host-here">
+          <p className="tsb-meta">
+            <Link to={`/account/host?space=${encodeURIComponent(id)}`} className="tap-target inline-flex items-center underline underline-offset-4">
+              Host a table here
+            </Link>
+          </p>
+          <p className="tsb-meta">It opens once {served?.name ?? 'its owner'} says yes.</p>
         </Band>
       )}
 

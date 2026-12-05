@@ -11,7 +11,7 @@ import { createCirclesApi } from './circlesApi';
 import { createHostTokensApi } from './hostTokensApi';
 import { fewHostsOpen } from './fewHosts';
 import { anyoneHostsOpen } from './anyoneHosts';
-export type { HostedTableCreated, HostedTableDetail, HostedTableDoor, HostedTableInput, HostedTableSummary, HostingStatus, HostReach } from './hostingApi';
+export type { HostedTableCreated, HostedTableDetail, HostedTableDoor, HostedTableInput, HostedTableSummary, HostingStatus, HostReach, SpaceAsk, SpaceAskState } from './hostingApi';
 import { createMemberRecordsApi, createCompassInviteApi } from './memberRecordsApi';
 export type { ReceivedTeaCard, PrivateSessionReflection } from './memberRecordsApi';
 import type { VendorProductSale } from './vendorSalesTypes';
@@ -2262,6 +2262,7 @@ export const api = {
         body: JSON.stringify({ invoice_id: invoiceId }),
       });
     },
+    stockTakenByHand: (invoiceId: string): Promise<{ success: true; stock: { state: string } }> => authedFetch(`${API_URL}/api/rpc/stock-taken-by-hand`, { method: 'POST', body: JSON.stringify({ invoice_id: invoiceId }) }),
     cancelInvoice: async (invoiceId: string): Promise<{ success: true; refund_required: boolean }> => {
       return authedFetch(`${API_URL}/api/rpc/cancel-invoice`, {
         method: 'POST',

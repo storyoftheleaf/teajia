@@ -109,7 +109,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | The cart panel (shop, owner order, buying basket, in process) | `CartPanel` with `mode` | `src/components/shared/CartPanel.tsx` (`PublicCart`, `AdminCart`, `BuyingBasket`, `InProcess` sit behind it) |
 | One cart line | `CartItemRow` | `src/components/shared/CartItem.tsx` |
 | The cart pill and the "added" moment | `CartIndicator`, `CartToast`, `CartFlyAnimation` | `src/components/shared/` |
-| Send saved teas as a collection, or make one from the Saved shelf's "New" (`startOpen`, `onMade`, `onClose`) | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
+| Send saved teas as a collection, or make one from the Likes shelf's "New" (`startOpen`, `onMade`, `onClose`) | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
 | The signed-in person's own collections, and the teas in one of them | `useMyCollections`, `useCollectionProductIds` | `src/hooks/useMyCollections.ts` |
 | Returning a voided invoice's stock to the shelf (grams for tea, pieces for teaware) | `voidStockReturnStatements` | `worker/src/voidStockReturn.ts`; both void doors use it |
 | Back and Forward return to the reader's place on a page (any route, keyed by the history entry; waits for late-loading words and photos) | `restoreWindowScroll`; `useRouteScroll` (every route, from `App.tsx`); `useScrollRestoration` for a page's own saved place | `src/lib/restoreWindowScroll.ts` |
@@ -149,6 +149,7 @@ There is one cart. A collection's or invoice's Add goes into it.
 | A phone number a person types (country picker, then the number; value is the whole number) | `PhoneNumberInput` | `src/components/shared/PhoneNumberInput.tsx` |
 | Country calling codes for a phone field (list, the browser's region) | `DIAL_COUNTRIES`, `guessDialCountry`, `dialCountryFor` | `src/lib/dialCodes.ts` |
 | The guest's own pass once asked: seat state, bring someone, keep it in the account | `YourPass` | `src/components/events/YourPass.tsx` |
+| After the sit: the teas to keep, a note, the Guest Book and photos, opened by a host's thank-you link (`/after-sit`) and by the guest's own seat link (`/m/<token>`) once the host marked them as come to a finished sit | `AfterSitContent`; `afterSitFromSeat` | `src/pages/AfterSitPage.tsx`, `src/lib/afterSitAccess.ts`, `worker/src/afterSitAccess.ts` |
 | The host answers guests' tea requests (Manage > Events > Tea menu) | `GuestTeaRequests` | `src/admin/components/GuestTeaRequests.tsx` |
 
 The interactive reference for cards, panels and tasting is `/preview/tea-ui/`

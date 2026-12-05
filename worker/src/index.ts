@@ -31,6 +31,7 @@ import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentSt
 import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
+import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks } from './teaSpaceAsks';
 import { readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { teaTableRoutes } from './teaTable';
@@ -7543,6 +7544,23 @@ const handleRetryPaidStock: Handler = async (request, env) => {
   const invoiceId = String(body.invoice_id || '').trim();
   if (!invoiceId) return restError(400, 'invoice_id is required', 'invalid_invoice_id');
   const stock = await applyConfirmedPaymentStock(env, invoiceId, ctx);
+  if (stock.state === 'blocked') return json({ success: false, stock }, 409);
+  return json({ success: true, stock });
+};
+
+// The seller's word that a paid order's goods already left the shelf by hand.
+// Settles it like a paid order (ready to mark handed over) without taking stock twice.
+const handleStockTakenByHand: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'stock');
+  if ('error' in ctx) return ctx.error;
+  const body = await request.json().catch(() => ({})) as { invoice_id?: string };
+  const invoiceId = String(body.invoice_id || '').trim();
+  if (!invoiceId) return restError(400, 'invoice_id is required', 'invalid_invoice_id');
+  const stock = await deductStockForPaidInvoice(env, {
+    accountId: ctx.accountId, invoiceId, actorUserId: ctx.userId,
+    actorRole: ctx.role, actorEmail: ctx.email ?? null, takenByHand: true,
+  });
+  if (stock.state === 'not_due') return restError(409, 'Only a fully paid order still waiting on its stock can be settled this way', 'not_due');
   if (stock.state === 'blocked') return json({ success: false, stock }, 409);
   return json({ success: true, stock });
 };
@@ -18322,21 +18340,50 @@ const handleCreateHostedTable: Handler = async (request, env) => {
   }
   // Which of the host's tea spaces it is in (tea spaces, step 2), checked before the table is made.
   const space = yourTableShown(env) ? await readNewTableSpace(env.DB, account.id, body?.place_id) : { place_id: null };
-  if ('refused' in space) return restError(space.refused.status, space.refused.error, space.refused.code);
+  // Someone else's shown space (Adrian, 2026-12-05): the table waits for its owner's yes.
+  const otherSpace = 'refused' in space && space.refused.status === 404 ? await readOtherSpace(env.DB, account.id, body?.place_id) : null;
+  if ('refused' in space && !otherSpace) return restError(space.refused.status, space.refused.error, space.refused.code);
   const table = await createHostedTable(env.DB, {
-    ...input, area: area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),
+    ...input, area: otherSpace ? otherSpace.area : area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),
   });
   // The stub (hostTable.ts) returns null until slice H3 builds it.
   if (!table) return json({ error: 'Not built yet' }, 501);
   // A refusal from the table writer (a day already past, for one) is the
   // caller's to fix, never a server fault.
   if ('refused' in table) return restError(400, table.refused.error, table.refused.code);
-  if (space.place_id) await setTableTeaSpace(env.DB, { id: table.id, account_id: account.id }, { place_id: space.place_id });
+  if (otherSpace) {
+    const ask = await askForSpace(env.DB, otherSpace, { id: table.id, account_id: account.id }, host.userId);
+    return json({ ...table, space_ask: ask }, 201);
+  }
+  if (!('refused' in space) && space.place_id) await setTableTeaSpace(env.DB, { id: table.id, account_id: account.id }, { place_id: space.place_id });
   return json(table, 201);
 };
 
 // The caller's own hosted tables: their personal account, and they are its host.
 const OWN_HOSTED_TABLE_SQL = 'e.account_id = ? AND e.host_user_id = ?';
+
+// GET /api/me/space-asks: the tables other hosts asked to hold at the
+// caller's tea spaces, waiting on their yes. POST /api/me/space-asks/:id
+// {answer: 'yes' | 'no'}: yes opens the table, no keeps it shut.
+const handleSpaceAsks: Handler = async (request, env) => {
+  if (!yourTableShown(env)) return json({ error: 'Not found' }, 404);
+  const ctx = await requireAuthenticatedUser(request, env);
+  if ('error' in ctx) return ctx.error;
+  const account = await personalInventoryAccount(env.DB, ctx.userId);
+  return json({ asks: account ? await readOwnerAsks(env.DB, account.id) : [] });
+};
+
+const handleAnswerSpaceAsk: Handler = async (request, env, params) => {
+  if (!yourTableShown(env)) return json({ error: 'Not found' }, 404);
+  const ctx = await requireAuthenticatedUser(request, env);
+  if ('error' in ctx) return ctx.error;
+  const account = await personalInventoryAccount(env.DB, ctx.userId);
+  if (!account) return restError(404, 'That ask is not waiting on you.', 'tea_space_ask');
+  const body = await request.json().catch(() => null) as { answer?: unknown } | null;
+  const answered = await answerAsk(env.DB, account.id, params.id, body?.answer);
+  if ('refused' in answered) return restError(answered.refused.status, answered.refused.error, answered.refused.code);
+  return json({ ...answered, asks: await readOwnerAsks(env.DB, account.id) });
+};
 
 // GET /api/me/tables. The host's own tables, newest first.
 const handleListHostedTables: Handler = async (request, env) => {
@@ -18346,6 +18393,7 @@ const handleListHostedTables: Handler = async (request, env) => {
   if (!account) return json({ tables: [] });
   const { results } = await env.DB.prepare(`
     SELECT e.id, e.slug, e.title, e.event_date, e.timezone, e.door, e.total_capacity AS seats, e.lifecycle_status, e.area_hint, e.location_id AS space_id,
+           ${HOST_ASK_SQL},
            (SELECT COUNT(*) FROM event_attendees ea WHERE ea.event_id = e.id AND ea.account_id = e.account_id AND ea.status = 'confirmed') AS confirmed,
            (SELECT COUNT(*) FROM event_attendees ea WHERE ea.event_id = e.id AND ea.account_id = e.account_id AND ea.status = 'requested') AS requested,
            (SELECT COUNT(*) FROM event_attendees ea WHERE ea.event_id = e.id AND ea.account_id = e.account_id AND ea.status = 'waitlist') AS waitlist
@@ -18371,7 +18419,7 @@ const handleGetHostedTable: Handler = async (request, env, params) => {
   if (!account) return json({ error: 'Table not found' }, 404);
   const table = await env.DB.prepare(`
     SELECT e.id, e.slug, e.title, e.event_date, e.event_end_date, e.timezone, e.door, e.total_capacity AS seats, e.lifecycle_status,
-           e.requires_approval, e.public_visibility, e.area_hint, e.is_tasting
+           e.requires_approval, e.public_visibility, e.area_hint, e.is_tasting, ${HOST_ASK_SQL}
       FROM events e
      WHERE e.id = ? AND ${OWN_HOSTED_TABLE_SQL}
   `).bind(params.id, account.id, host.userId).first<Record<string, unknown>>();
@@ -34699,6 +34747,7 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/rpc/fulfill-invoice', handleFulfillInvoice],
   ['POST', '/api/rpc/ship-invoice', handleShipInvoice],
   ['POST', '/api/rpc/retry-paid-stock', handleRetryPaidStock],
+  ['POST', '/api/rpc/stock-taken-by-hand', handleStockTakenByHand],
   ['POST', '/api/rpc/cancel-invoice', handleCancelInvoice],
   ['POST', '/api/rpc/void-invoice', handleVoidInvoice],
   ['POST', '/api/rpc/split-invoice', handleSplitInvoice],
@@ -35050,6 +35099,8 @@ const routes: [string, string, Handler][] = [
   // Launch 2, a few hosts: closed (404) until src/lib/fewHosts.ts opens.
   ['GET',    '/api/me/hosting', handleGetHosting],
   ['GET',    '/api/me/record', handleHostRecord],
+  ['GET',    '/api/me/space-asks', handleSpaceAsks],
+  ['POST',   '/api/me/space-asks/:id', handleAnswerSpaceAsk],
   ['GET',    '/api/me/tables', handleListHostedTables],
   ['POST',   '/api/me/tables', handleCreateHostedTable],
   ['GET',    '/api/me/tables/:id', handleGetHostedTable],

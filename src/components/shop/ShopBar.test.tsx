@@ -21,7 +21,7 @@ const filters = (over: Partial<ShopBarFilters> = {}): ShopBarFilters => ({
 });
 
 const head = (over: Partial<ShopBarHead> = {}): ShopBarHead => ({
-  tabs: [{ id: 'tea', label: 'Tea' }, { id: 'teaware', label: 'Teaware' }, { id: 'collection', label: 'Saved' }],
+  tabs: [{ id: 'tea', label: 'Tea' }, { id: 'teaware', label: 'Teaware' }, { id: 'collection', label: 'Likes' }],
   activeTab: 'tea',
   onTab: noop,
   cart: { count: 2, open: noop },
@@ -33,7 +33,7 @@ describe('ShopBar', () => {
     const html = renderToStaticMarkup(<ShopBar head={head()} filters={filters()} />);
 
     expect(html.indexOf('>Tea<')).toBeLessThan(html.indexOf('>Teaware<'));
-    expect(html.indexOf('>Teaware<')).toBeLessThan(html.indexOf('>Saved<'));
+    expect(html.indexOf('>Teaware<')).toBeLessThan(html.indexOf('>Likes<'));
     expect(html).toContain('aria-label="Search teas"');
     expect(html).toContain('aria-label="Filters"');
     expect(html).toContain('aria-label="Open shopping cart"');
@@ -57,11 +57,11 @@ describe('ShopBar', () => {
     expect(renderToStaticMarkup(<ShopBar head={head()} filters={filters()} />)).not.toContain('Unpublished');
   });
 
-  it('opens the Saved shelf on its collections, with New only when one can be made', () => {
-    const saved = { options: [{ id: '', label: 'All saved' }, { id: 'evening', label: 'Evening teas' }], active: 'evening', pick: noop };
+  it('opens the Likes shelf on its collections, with New only when one can be made', () => {
+    const saved = { options: [{ id: '', label: 'All likes' }, { id: 'evening', label: 'Evening teas' }], active: 'evening', pick: noop };
     const guest = renderToStaticMarkup(<ShopBar head={head({ activeTab: 'collection', saved: { ...saved, options: saved.options.slice(0, 1), active: '' } })} />);
     expect(guest).toContain('data-open="true"');
-    expect(guest).toContain('All saved');
+    expect(guest).toContain('All likes');
     expect(guest).not.toContain('aria-label="New collection"');
     // No list is showing, so there is nothing to search or filter.
     expect(guest).not.toContain('aria-label="Search teas"');

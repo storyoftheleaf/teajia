@@ -210,7 +210,7 @@ test('a tap on Save saves and says so in the row; the picker holds Likes, the pe
   await expect(picker).toBeVisible();
   await picker.getByRole('link', { name: 'Your collections' }).click();
   await expect(page).toHaveURL(/tab=collection/);
-  // After the fact: the Saved drawer offers the same Share on each collection.
+  // After the fact: the Likes drawer offers the same Share on each collection.
   await expect(page.getByTestId('shop-bar').getByRole('button', { name: 'Share Evening teas', exact: true })).toBeVisible();
 });
 
@@ -301,7 +301,7 @@ test.describe('refined public shop', () => {
     const controls = [
       page.getByRole('tab', { name: 'Tea', exact: true }),
       page.getByRole('tab', { name: 'Teaware', exact: true }),
-      page.getByRole('tab', { name: 'Saved', exact: true }),
+      page.getByRole('tab', { name: 'Likes', exact: true }),
       page.getByRole('button', { name: 'Search teas', exact: true }),
       page.getByRole('button', { name: 'Filters', exact: true }),
       page.getByRole('button', { name: /^Prices in / }),
@@ -335,13 +335,13 @@ test.describe('refined public shop', () => {
     await expect(page.getByRole('button', { name: 'View Grounded Shou' })).toBeVisible();
   });
 
-  test('the Saved shelf opens its drawer on All saved, and a guest is offered no collections', async ({ page }) => {
-    await page.getByRole('tab', { name: 'Saved', exact: true }).click();
+  test('the Saved shelf opens its drawer on All likes, and a guest is offered no collections', async ({ page }) => {
+    await page.getByRole('tab', { name: 'Likes', exact: true }).click();
     const bar = page.getByTestId('shop-bar');
     await expect(bar).toHaveCount(1);
     const collections = bar.getByRole('group', { name: 'Collections' });
     await expect(collections.getByRole('button')).toHaveCount(1);
-    await expect(collections.getByRole('button', { name: 'All saved', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(collections.getByRole('button', { name: 'All likes', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(bar.getByRole('button', { name: 'New collection' })).toHaveCount(0);
   });
 

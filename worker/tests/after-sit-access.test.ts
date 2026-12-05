@@ -132,6 +132,20 @@ describe('after-sit access', () => {
     expect((await issue()).status).toBe(200);
   });
 
+  it("opens the after-sit page from the guest's own seat link only for a seat that came to a finished sit", async () => {
+    const fromSeat = (token: string) => call('POST', '/api/rsvp/:token/after-sit', {}, undefined, { token });
+    const response = await fromSeat('legacy-token');
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Cache-Control')).toBe('private, no-store');
+    const { credential } = await response.json() as { credential: string };
+    expect(credential).toMatch(/^[a-f0-9]{64}$/);
+    expect(await (await recap(credential)).json()).toMatchObject({ event: { id: 'event-a' } });
+    // Reopening the seat link again still works, and the first link keeps working.
+    expect((await fromSeat('legacy-token')).status).toBe(200);
+    expect((await recap(credential)).status).toBe(200);
+    for (const token of ['no-show-token', 'future-token', 'not-a-seat-token']) expect((await fromSeat(token)).status).toBe(404);
+  });
+
   it('keeps every copied link working until expiry, explicit revocation or attendance correction', async () => {
     const expired = await newCredential();
     db.exec('UPDATE after_sit_access SET expires_at = unixepoch() - 1');

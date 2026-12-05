@@ -59,8 +59,8 @@ const ALL_TABS = [
   { id: 'tea', label: 'Tea' },
   { id: 'teaware', label: 'Teaware' },
   { id: 'sets', label: 'Sets' },
-  // "Saved", after the Save on each tile that fills it (Adrian, 2026-12-04).
-  { id: 'collection', label: 'Saved' },
+  // "Likes", the same word as the first row of the Save sheet (Adrian, 2026-12-05).
+  { id: 'collection', label: 'Likes' },
 ];
 
 // Sets is paused until there is something to put in it (Adrian, 2026-09-28;
@@ -459,7 +459,7 @@ export const Shop: React.FC<ShopProps> = ({
       pick: slug => setShopStoreSlug(slug === 'teajia-bali' ? null : slug),
     } : undefined,
     saved: {
-      options: [{ id: '', label: 'All saved' }, ...linkedCollections.map(row => ({ id: row.slug, label: row.title }))],
+      options: [{ id: '', label: 'All likes' }, ...linkedCollections.map(row => ({ id: row.slug, label: row.title }))],
       active: savedCollection?.slug ?? '',
       pick: slug => { setSavedCollectionSlug(slug || null); setMakingCollection(false); },
       make: signedIn && savedTeaIds.length > 0 ? () => { setSavedCollectionSlug(null); setMakingCollection(true); } : undefined,

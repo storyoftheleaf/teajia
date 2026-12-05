@@ -46,7 +46,14 @@ export interface HostRecordFile {
   host: { name: string };
   tables: unknown[];
 }
-export interface HostedTableCreated { id: string; slug: string; link: string }
+/** A table at someone else's tea space waits on its owner's yes (worker/src/teaSpaceAsks.ts). */
+export type SpaceAskState = 'asked' | 'yes' | 'no' | 'withdrawn';
+export interface HostedTableCreated {
+  id: string; slug: string; link: string;
+  space_ask?: { status: SpaceAskState; space: string; owner: string | null };
+}
+/** A table another host asked to hold at one of the caller's tea spaces. */
+export interface SpaceAsk { id: string; space: string; table: string; date: string; timezone: string | null; seats: number; host: string }
 export interface HostedTableSummary {
   id: string;
   slug: string;
@@ -63,6 +70,9 @@ export interface HostedTableSummary {
   area_hint?: string | null;
   /** The saved place the table sits at (a tea space, when it is one), in the list answer. */
   space_id?: string | null;
+  /** At someone else's tea space: whether its owner has said yes, and the space's name. */
+  space_ask?: SpaceAskState | null;
+  space_ask_name?: string | null;
   guests: { confirmed: number; requested: number; waitlist: number };
   link: string;
 }
@@ -177,6 +187,10 @@ export function createHostingApi({ apiUrl, authedFetch }: HostingApiDependencies
     // Tea spaces, step 2: a new tea space by name and area.
     addTeaSpace: (space: { name: string; area_hint: string }): Promise<YourTableAnswer> =>
       authedFetch(`${apiUrl}/api/me/your-table`, { method: 'POST', body: JSON.stringify(space) }),
+    // Tables other hosts asked to hold at the caller's tea spaces; yes opens one, no keeps it shut.
+    spaceAsks: (): Promise<{ asks: SpaceAsk[] }> => authedFetch(`${apiUrl}/api/me/space-asks`),
+    answerSpaceAsk: (id: string, answer: 'yes' | 'no'): Promise<{ ok: true; status: 'yes' | 'no'; asks: SpaceAsk[] }> =>
+      authedFetch(`${apiUrl}/api/me/space-asks/${encodeURIComponent(id)}`, { method: 'POST', body: JSON.stringify({ answer }) }),
     // A tea space's public page: its line, three answers and photographs (worker/src/teaSpacePages.ts).
     teaSpacePage: (placeId: string): Promise<TeaSpacePageAnswer> =>
       authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/page`),
