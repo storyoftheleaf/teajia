@@ -332,6 +332,17 @@ describe('update_event', () => {
     await expect(call('update_event', db, { event_id: 'e1', clear_fields: ['title'] }))
       .rejects.toThrow(/title cannot be cleared/);
   });
+
+  it('holds the session in one of the account\'s own tea spaces, and no other account\'s', async () => {
+    const db = makeDb();
+    insertEvent(db, { id: 'e1', slug: 'e1' });
+    db.sqlite.exec(`INSERT INTO saved_locations (id, account_id, name, address) VALUES
+      ('own-space', 'acct', 'Heart of the Bonsai', ''), ('rival-space', 'other-acct', 'Elsewhere', '')`);
+    await expect(call('update_event', db, { event_id: 'e1', tea_space_id: 'rival-space' }))
+      .rejects.toThrow(/not one of this account's tea spaces/);
+    await previewThenConfirm('update_event', db, { event_id: 'e1', tea_space_id: 'own-space' });
+    expect((db.sqlite.prepare('SELECT location_id FROM events WHERE id = ?').get('e1') as any).location_id).toBe('own-space');
+  });
 });
 
 describe('set_event_lifecycle', () => {

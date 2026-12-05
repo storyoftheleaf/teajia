@@ -13064,6 +13064,15 @@ const PUBLIC_EVENT_DIRECT = "e.public_visibility IN ('public', 'unlisted')";
 const PUBLIC_EVENT_STORE = "e.public_visibility = 'public'";
 const PUBLIC_EVENT_DISCOVERY = "e.public_visibility = 'public' AND e.network_discovery = 1";
 
+/** A session's place when it is a tea space shown on Tea spaces: its id and name, never where it is. */
+async function shownTeaSpaceOf(db: D1Database, accountId: string, locationId: string | null) {
+  if (!locationId) return null;
+  const space = await db.prepare(
+    'SELECT id, name FROM saved_locations WHERE id = ? AND account_id = ? AND shown_on_spaces = 1',
+  ).bind(locationId, accountId).first<{ id: string; name: string }>().catch(() => null);
+  return space ? { id: space.id, name: space.name } : null;
+}
+
 // The public answer names the place (location_name, area_hint) and never the
 // way to it: the address, the map link and the photographed way in are read
 // only by a confirmed guest, on their own page (handleGetRSVP's
@@ -13073,7 +13082,7 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
     `SELECT e.id, e.account_id, e.slug, e.title, e.subtitle, e.description, e.flyer_image_url, e.event_date, e.event_end_date,
             e.location_name, e.guidelines_text, e.total_capacity, e.timezone, e.status,
             e.session_flow, e.playlist_url, e.event_format, e.gathering_type, e.area_hint, e.mood_hints, e.created_at,
-            e.requires_approval, ${hostDoorSql('a', 'e', { anyoneHosts: fewHostsAnyoneHosts(env) })} AS door, e.venue_id, e.reading_article_id, e.host_user_id, e.contribution_kind, e.contribution_note,
+            e.requires_approval, ${hostDoorSql('a', 'e', { anyoneHosts: fewHostsAnyoneHosts(env) })} AS door, e.venue_id, e.location_id, e.reading_article_id, e.host_user_id, e.contribution_kind, e.contribution_note,
             ${yourTableAreaSql(yourTableShown(env))},
             v.photos AS venue_photos,
             a.name AS account_name,
@@ -13130,7 +13139,8 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   const {
     account_id: _accountId, reading_article_id: readingId, host_user_id: hostUserId,
     private_host: privateHostFlag, venue_id: _venueId, id: eventId, is_tasting: tastingFlag,
-    contribution_kind: contributionKind, contribution_note: contributionNote, ...publicEvent
+    contribution_kind: contributionKind, contribution_note: contributionNote,
+    location_id: locationId, ...publicEvent
   } = withYourTable(event);
   // The contribution line opens with Launch 3; while it is closed the page answers as main does.
   const contribution = anyoneMayHost(env) ? { contribution_kind: contributionKind ?? null, contribution_note: contributionNote ?? null } : {};
@@ -13169,6 +13179,9 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
     // Photographs of the house or table may be shown (Adrian, 2026-11-26); the
     // address, map link and the way-in steps stay with a confirmed guest.
     venue_photos: venuePhotos,
+    // The tea space it is held in, when that space is shown on Tea spaces:
+    // its own page carries the room's words and photographs, never where it is.
+    tea_space: await shownTeaSpaceOf(env.DB, String(event.account_id), locationId ? String(locationId) : null),
     // Its circle or series by name, and a series' other sessions anyone may find (Launch 5, M4).
     // Only while circles are open; never an address, never a count.
     ...(await seriesAnswer(env, event)),

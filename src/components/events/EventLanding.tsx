@@ -30,6 +30,7 @@ import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { InvitationPass, SeatDots, seatsTakenWords } from './InvitationPass';
 import { YourPass } from './YourPass';
 import { AskForATea } from './AskForATea';
+import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
 
 type PublicEvent = TeaEvent & {
   reading?: { slug: string; title: string } | null;
@@ -462,6 +463,8 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   const eventDate: string = ev.eventDate ?? ev.event_date;
   const flyerImageUrl: string | undefined = ev.flyerImageUrl ?? ev.flyer_image_url;
   const locationName: string | undefined = ev.locationName ?? ev.location_name;
+  // The tea space it is held in opens that space's own page (its room, table and pour).
+  const teaSpace: { id: string; name: string } | null = ev.tea_space ?? null;
   // Launch 4, K4: a session at the host's own table is described by its area only.
   const tableLine = yourTableLine(ev.your_table, ev.host?.name);
   const areaHint: string | undefined = tableLine ?? ev.areaHint ?? ev.area_hint;
@@ -536,7 +539,9 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
       { label: 'When', value: formattedTime, note: `${formattedDay}, ${formattedDate}` },
       ...((locationName || areaHint) ? [{
         label: 'Where',
-        value: locationName || <span data-testid="session-area">{areaHint}</span>,
+        value: teaSpace
+          ? <Link to={teaSpacePath(teaSpace.id)} className="tap-target underline underline-offset-4" data-testid="session-tea-space">{locationName || teaSpace.name}</Link>
+          : locationName || <span data-testid="session-area">{areaHint}</span>,
         note: locationName && areaHint && locationName !== areaHint ? <span data-testid="session-area">{areaHint}</span> : undefined,
       }] : []),
       ...(hostName ? [{

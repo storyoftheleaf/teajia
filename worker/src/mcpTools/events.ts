@@ -659,6 +659,16 @@ const updateEvent: ToolHandler = async (env, auth, args) => {
       fields[field] = null;
     }
 
+    // The tea space it is held in: one of this account's own (list_my_tea_spaces).
+    // The invitation then opens that space's page; its address is never shown.
+    if (args?.tea_space_id !== undefined) {
+      const spaceId = requiredText('tea_space_id', args.tea_space_id, 64);
+      const space = await env.DB.prepare('SELECT id FROM saved_locations WHERE id = ? AND account_id = ?')
+        .bind(spaceId, auth.accountId).first<{ id: string }>();
+      if (!space) throw new Error('tea_space_id is not one of this account\'s tea spaces (see list_my_tea_spaces)');
+      fields.location_id = space.id;
+    }
+
     if (Object.keys(fields).length === 0) throw new Error('Nothing to change — name at least one field, or list one in clear_fields');
     if (typeof fields.venue_guide === 'string') {
       const way = await env.DB.prepare('SELECT venue_guide FROM events WHERE id = ? AND account_id = ?')
@@ -1226,6 +1236,7 @@ const defs: ToolDefinition[] = [
         ...EVENT_REF,
         ...EDITABLE_PROPERTIES,
         host_contributor_id: { type: 'string', description: 'Sent alone: names who hosts the session, as set_event_host does (ids from list_contributors).' },
+        tea_space_id: { type: 'string', description: 'The tea space it is held in (ids from list_my_tea_spaces). The session page then links to that space\'s own page.' },
         clear_fields: {
           type: 'array', items: { type: 'string' },
           description: `Optional fields to blank: ${[...CLEARABLE].join(', ')}.`,

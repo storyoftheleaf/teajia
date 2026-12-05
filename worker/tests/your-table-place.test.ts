@@ -191,6 +191,16 @@ describe('the public is told the area only', () => {
     expectNoSecrets(page.text);
   });
 
+  it('names the tea space it is held in only once that space is shown on Tea spaces, never where it is', async () => {
+    session('space-night', ana.accountId, 'place-studio', { hostUserId: 'ana' });
+    const hidden = await text('/api/events/space-night-k3x9q2m7wz/public');
+    expect(JSON.parse(hidden.text).tea_space).toBeNull();
+    db.sqlite.prepare('UPDATE saved_locations SET shown_on_spaces = 1 WHERE id = ?').run('place-studio');
+    const shown = await text('/api/events/space-night-k3x9q2m7wz/public');
+    expect(JSON.parse(shown.text).tea_space).toEqual({ id: 'place-studio', name: 'Studio' });
+    expectNoSecrets(shown.text);
+  });
+
   it('says nothing for a session at a place that is not the table', async () => {
     session('studio-night', ana.accountId, 'place-studio', { hostUserId: 'ana' });
     const page = await text('/api/events/studio-night-k3x9q2m7wz/public');
