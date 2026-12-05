@@ -208,10 +208,11 @@ export function DoorChoice({ value, doors, onChange }: { value: HostedTableDoor;
   return (
     <div className="htc-doors" role="group" aria-label="How guests get a seat">
       {shown.map(door => (
-        <button key={door} type="button" role="radio" aria-checked={value === door} aria-describedby={`${id}-${door}`}
+        <button key={door} type="button" role="radio" aria-checked={value === door}
+          aria-labelledby={`${id}-${door}-name`} aria-describedby={`${id}-${door}`}
           className="htc-door" data-door={door} onClick={() => onChange(door)}>
           <DoorDrawing kind={door} />
-          <span>{DOOR_WORDS[door]}<i id={`${id}-${door}`}>{DOOR_HAPPENS[door]}</i></span>
+          <span><span id={`${id}-${door}-name`}>{DOOR_WORDS[door]}</span><i id={`${id}-${door}`}>{DOOR_HAPPENS[door]}</i></span>
         </button>
       ))}
       {linkLater && (
