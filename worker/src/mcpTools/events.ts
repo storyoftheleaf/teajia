@@ -659,13 +659,18 @@ const updateEvent: ToolHandler = async (env, auth, args) => {
       fields[field] = null;
     }
 
-    // The tea space it is held in: one of this account's own (list_my_tea_spaces).
-    // The invitation then opens that space's page; its address is never shown.
+    // The tea space it is held in: one of this account's places, or one of the
+    // caller's own tea spaces, which live in their personal account
+    // (list_my_tea_spaces). The invitation then opens that space's page; its
+    // address is never shown.
     if (args?.tea_space_id !== undefined) {
       const spaceId = requiredText('tea_space_id', args.tea_space_id, 64);
-      const space = await env.DB.prepare('SELECT id FROM saved_locations WHERE id = ? AND account_id = ?')
-        .bind(spaceId, auth.accountId).first<{ id: string }>();
-      if (!space) throw new Error('tea_space_id is not one of this account\'s tea spaces (see list_my_tea_spaces)');
+      const space = await env.DB.prepare(
+        `SELECT sl.id FROM saved_locations sl
+          WHERE sl.id = ? AND (sl.account_id = ? OR sl.account_id IN (
+            SELECT a.id FROM accounts a WHERE a.personal_inventory_user_id = ?))`,
+      ).bind(spaceId, auth.accountId, auth.userId).first<{ id: string }>();
+      if (!space) throw new Error('tea_space_id is not one of your tea spaces (see list_my_tea_spaces)');
       fields.location_id = space.id;
     }
 

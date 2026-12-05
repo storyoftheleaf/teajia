@@ -339,9 +339,14 @@ describe('update_event', () => {
     db.sqlite.exec(`INSERT INTO saved_locations (id, account_id, name, address) VALUES
       ('own-space', 'acct', 'Heart of the Bonsai', ''), ('rival-space', 'other-acct', 'Elsewhere', '')`);
     await expect(call('update_event', db, { event_id: 'e1', tea_space_id: 'rival-space' }))
-      .rejects.toThrow(/not one of this account's tea spaces/);
+      .rejects.toThrow(/not one of your tea spaces/);
     await previewThenConfirm('update_event', db, { event_id: 'e1', tea_space_id: 'own-space' });
     expect((db.sqlite.prepare('SELECT location_id FROM events WHERE id = ?').get('e1') as any).location_id).toBe('own-space');
+    // The caller's own tea space lives in their personal account, apart from the shop.
+    db.sqlite.exec(`INSERT INTO accounts (id, slug, name, kind, status, personal_inventory_user_id) VALUES ('host-chest', 'host-chest', 'Tea Chest', 'master', 'active', 'host');
+      INSERT INTO saved_locations (id, account_id, name, address) VALUES ('chest-space', 'host-chest', 'Tatami Circle', '')`);
+    await previewThenConfirm('update_event', db, { event_id: 'e1', tea_space_id: 'chest-space' });
+    expect((db.sqlite.prepare('SELECT location_id FROM events WHERE id = ?').get('e1') as any).location_id).toBe('chest-space');
   });
 });
 

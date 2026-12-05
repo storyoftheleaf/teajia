@@ -31,7 +31,7 @@ import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentSt
 import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
-import { readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
+import { readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { teaTableRoutes } from './teaTable';
 import { knowThisTeaRoutes } from './knowThisTea';
@@ -13064,12 +13064,14 @@ const PUBLIC_EVENT_DIRECT = "e.public_visibility IN ('public', 'unlisted')";
 const PUBLIC_EVENT_STORE = "e.public_visibility = 'public'";
 const PUBLIC_EVENT_DISCOVERY = "e.public_visibility = 'public' AND e.network_discovery = 1";
 
-/** A session's place when it is a tea space shown on Tea spaces: its id and name, never where it is. */
-async function shownTeaSpaceOf(db: D1Database, accountId: string, locationId: string | null) {
+/**
+ * A session's place when it is a tea space shown on Tea spaces: its id and
+ * name, never where it is. The space may be the host's own, in their personal
+ * account, while the session is the shop's; a shown space is public already.
+ */
+async function shownTeaSpaceOf(db: D1Database, locationId: string | null) {
   if (!locationId) return null;
-  const space = await db.prepare(
-    'SELECT id, name FROM saved_locations WHERE id = ? AND account_id = ? AND shown_on_spaces = 1',
-  ).bind(locationId, accountId).first<{ id: string; name: string }>().catch(() => null);
+  const space = await readShownSpace(db, locationId).catch(() => null);
   return space ? { id: space.id, name: space.name } : null;
 }
 
@@ -13181,7 +13183,7 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
     venue_photos: venuePhotos,
     // The tea space it is held in, when that space is shown on Tea spaces:
     // its own page carries the room's words and photographs, never where it is.
-    tea_space: await shownTeaSpaceOf(env.DB, String(event.account_id), locationId ? String(locationId) : null),
+    tea_space: await shownTeaSpaceOf(env.DB, locationId ? String(locationId) : null),
     // Its circle or series by name, and a series' other sessions anyone may find (Launch 5, M4).
     // Only while circles are open; never an address, never a count.
     ...(await seriesAnswer(env, event)),
