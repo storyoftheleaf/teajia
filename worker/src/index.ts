@@ -7547,6 +7547,23 @@ const handleRetryPaidStock: Handler = async (request, env) => {
   return json({ success: true, stock });
 };
 
+// The seller's word that a paid order's goods already left the shelf by hand.
+// Settles it like a paid order (ready to mark handed over) without taking stock twice.
+const handleStockTakenByHand: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'stock');
+  if ('error' in ctx) return ctx.error;
+  const body = await request.json().catch(() => ({})) as { invoice_id?: string };
+  const invoiceId = String(body.invoice_id || '').trim();
+  if (!invoiceId) return restError(400, 'invoice_id is required', 'invalid_invoice_id');
+  const stock = await deductStockForPaidInvoice(env, {
+    accountId: ctx.accountId, invoiceId, actorUserId: ctx.userId,
+    actorRole: ctx.role, actorEmail: ctx.email ?? null, takenByHand: true,
+  });
+  if (stock.state === 'not_due') return restError(409, 'Only a fully paid order still waiting on its stock can be settled this way', 'not_due');
+  if (stock.state === 'blocked') return json({ success: false, stock }, 409);
+  return json({ success: true, stock });
+};
+
 const handleVoidInvoice: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
@@ -34684,6 +34701,7 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/rpc/fulfill-invoice', handleFulfillInvoice],
   ['POST', '/api/rpc/ship-invoice', handleShipInvoice],
   ['POST', '/api/rpc/retry-paid-stock', handleRetryPaidStock],
+  ['POST', '/api/rpc/stock-taken-by-hand', handleStockTakenByHand],
   ['POST', '/api/rpc/cancel-invoice', handleCancelInvoice],
   ['POST', '/api/rpc/void-invoice', handleVoidInvoice],
   ['POST', '/api/rpc/split-invoice', handleSplitInvoice],

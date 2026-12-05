@@ -2262,6 +2262,7 @@ export const api = {
         body: JSON.stringify({ invoice_id: invoiceId }),
       });
     },
+    stockTakenByHand: (invoiceId: string): Promise<{ success: true; stock: { state: string } }> => authedFetch(`${API_URL}/api/rpc/stock-taken-by-hand`, { method: 'POST', body: JSON.stringify({ invoice_id: invoiceId }) }),
     cancelInvoice: async (invoiceId: string): Promise<{ success: true; refund_required: boolean }> => {
       return authedFetch(`${API_URL}/api/rpc/cancel-invoice`, {
         method: 'POST',
