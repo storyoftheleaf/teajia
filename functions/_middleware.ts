@@ -91,7 +91,7 @@ export const STATIC_META: Record<string, Meta> = {
     description: 'A Yixing zisha teapot essay: the clay, the seasoning, and the patina of years.',
   },
   '/read/essay': {
-    title: 'The Long Way to the Cup · Teajia',
+    title: 'Just Leaf and Water · Teajia',
     description: 'Adrian Rasmussen on what tea teaches, from his father’s morning pu’er to a stained tea table.',
   },
   '/read/field-notes': {
