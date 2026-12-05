@@ -5,7 +5,7 @@
 // open their choices in place. Sealed, the same card is the table as made.
 // Design: Fable's option 1, "The card writes itself"
 // (project files host-table-facelift/options.md).
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { DoorDrawing, SeatCup, TeaTableDrawing } from '../../teaSpace/drawings';
 import { mediaUrl } from '../../../lib/mediaUrl';
@@ -13,7 +13,7 @@ import type { HostedTableDoor } from '../../../lib/hostingApi';
 import {
   WARM_HOURS, WEEKDAY_WORDS, clockWords, dayValue, dayWords, hourWords, monthWeeks, monthWords, moonEvent, moonPhase, moonWord, readDay, seatWords,
 } from '../../../lib/tableWords';
-import { DOOR_WORDS } from '../hostTableParts';
+import { DOOR_HAPPENS, DOOR_LATER, DOOR_WORDS } from '../hostTableParts';
 import { useTeaSpaceOwner } from '../TeaSpacePageEditor';
 import '../../teaSpace/teaSpace.css';
 import './tableCard.css';
@@ -33,7 +33,7 @@ export interface TableCardSpace {
   theirs?: boolean;
   owner?: string | null;
 }
-export type TableCardTray = 'space' | 'day' | 'time' | 'door';
+export type TableCardTray = 'space' | 'day' | 'time';
 
 const SEATS_MIN = 1;
 const SEATS_MAX = 40;
@@ -204,31 +204,25 @@ export function DoorChoice({ value, doors, onChange }: { value: HostedTableDoor;
   const shown = (['request', 'link', 'open'] as const).filter(door => doors.includes(door) || door === value);
   // The by-link way, until Teajia approves the host: named, so the choice is plain, but not yet a choice.
   const linkLater = !shown.includes('link');
+  const id = useId();
   return (
     <div className="htc-doors" role="group" aria-label="How guests get a seat">
       {shown.map(door => (
-        <button key={door} type="button" role="radio" aria-checked={value === door} aria-label={DOOR_WORDS[door]}
+        <button key={door} type="button" role="radio" aria-checked={value === door} aria-describedby={`${id}-${door}`}
           className="htc-door" data-door={door} onClick={() => onChange(door)}>
           <DoorDrawing kind={door} />
-          <span>{DOOR_WORDS[door]}<i>{DOOR_HAPPENS[door]}</i></span>
+          <span>{DOOR_WORDS[door]}<i id={`${id}-${door}`}>{DOOR_HAPPENS[door]}</i></span>
         </button>
       ))}
       {linkLater && (
         <p className="htc-door htc-door-later" data-door="link">
           <DoorDrawing kind="link" />
-          <span>{DOOR_WORDS.link}<i>Opens once Teajia approves you as a host.</i></span>
+          <span>{DOOR_WORDS.link}<i>{DOOR_LATER}</i></span>
         </p>
       )}
     </div>
   );
 }
-
-/** What each way means for a guest, said once under it. */
-const DOOR_HAPPENS: Record<HostedTableDoor, string> = {
-  request: 'Guests ask for a seat. You say yes or no to each.',
-  link: 'Whoever has the link writes their name and is seated.',
-  open: 'People on Teajia can find the table and ask. You say yes to each.',
-};
 
 function SpaceTile({ space, picked, onPick }: { space: TableCardSpace | null; picked: boolean; onPick: () => void }) {
   const cover = useSpaceCover(space ?? undefined);

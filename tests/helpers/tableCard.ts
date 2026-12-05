@@ -3,10 +3,9 @@
 // device's own pickers, the seats with the cups, the door from its drawn choices.
 import { expect, type Page } from '@playwright/test';
 
+/** The three ways a guest gets a seat, always open on the card. */
 export async function openDoors(page: Page) {
-  const ways = page.getByRole('group', { name: 'How guests get a seat' });
-  if (!(await ways.isVisible())) await page.getByTestId('table-card-door').click();
-  return ways;
+  return page.getByRole('group', { name: 'How guests get a seat' });
 }
 
 export async function setSeats(page: Page, seats: number) {
