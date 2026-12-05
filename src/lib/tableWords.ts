@@ -17,11 +17,26 @@ export function readDay(value: string): Date {
   return new Date(y, (m || 1) - 1, d || 1, 12);
 }
 
-/** Today and the days after it, `count` in all. */
-export function comingDays(count = 14, from = new Date()): Date[] {
-  const start = new Date(from.getFullYear(), from.getMonth(), from.getDate(), 12);
-  return Array.from({ length: count }, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i, 12));
+/** "December 2026" */
+export const monthWords = (year: number, month: number): string => `${MONTHS[month]} ${year}`;
+
+/**
+ * One month as calendar weeks, Monday first: each cell a day at noon, or null
+ * before the first and after the last.
+ */
+export function monthWeeks(year: number, month: number): (Date | null)[][] {
+  const first = new Date(year, month, 1, 12);
+  const lead = (first.getDay() + 6) % 7;
+  const length = new Date(year, month + 1, 0).getDate();
+  const cells: (Date | null)[] = [
+    ...Array.from({ length: lead }, () => null),
+    ...Array.from({ length }, (_, i) => new Date(year, month, i + 1, 12)),
+  ];
+  while (cells.length % 7) cells.push(null);
+  return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
 }
+
+export const WEEKDAY_WORDS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 /** "Saturday, 12 December" */
 export function dayWords(value: string): string {
@@ -29,7 +44,6 @@ export function dayWords(value: string): string {
   return `${WEEKDAYS[day.getDay()]}, ${day.getDate()} ${MONTHS[day.getMonth()]}`;
 }
 
-export const weekdayShort = (day: Date): string => WEEKDAYS[day.getDay()].slice(0, 3);
 
 /** "16:00" as "4:00". */
 export function clockWords(time: string): string {
@@ -64,9 +78,49 @@ export function moonPhase(day: Date): number {
   return phase < 0 ? phase + 1 : phase;
 }
 
+/**
+ * The moment of a new moon (`k` whole) or a full moon (`k` and a half), counted
+ * in lunations from January 2000: Meeus, Astronomical Algorithms, chapter 49,
+ * main terms, good to a few minutes.
+ */
+export function lunationTime(k: number): Date {
+  const T = k / 1236.85;
+  const rad = Math.PI / 180;
+  const jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T * T;
+  const E = 1 - 0.002516 * T;
+  const M = (2.5534 + 29.1053567 * k) * rad;
+  const Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T * T) * rad;
+  const F = (160.7108 + 390.67050284 * k) * rad;
+  const O = (124.7746 - 1.56375588 * k) * rad;
+  const full = Math.abs(k % 1) > 0.25;
+  const c = full
+    ? -0.40614 * Math.sin(Mp) + 0.17302 * E * Math.sin(M) + 0.01614 * Math.sin(2 * Mp) + 0.01043 * Math.sin(2 * F)
+      + 0.00734 * E * Math.sin(Mp - M) - 0.00515 * E * Math.sin(Mp + M) + 0.00209 * E * E * Math.sin(2 * M)
+      - 0.00111 * Math.sin(Mp - 2 * F) - 0.00057 * Math.sin(Mp + 2 * F) + 0.00056 * E * Math.sin(2 * Mp + M)
+      - 0.00042 * Math.sin(3 * Mp) + 0.00042 * E * Math.sin(M + 2 * F) + 0.00038 * E * Math.sin(M - 2 * F)
+      - 0.00024 * E * Math.sin(2 * Mp - M) - 0.00017 * Math.sin(O)
+    : -0.4072 * Math.sin(Mp) + 0.17241 * E * Math.sin(M) + 0.01608 * Math.sin(2 * Mp) + 0.01039 * Math.sin(2 * F)
+      + 0.00739 * E * Math.sin(Mp - M) - 0.00514 * E * Math.sin(Mp + M) + 0.00208 * E * E * Math.sin(2 * M)
+      - 0.00111 * Math.sin(Mp - 2 * F) - 0.00057 * Math.sin(Mp + 2 * F) + 0.00056 * E * Math.sin(2 * Mp + M)
+      - 0.00042 * Math.sin(3 * Mp) + 0.00042 * E * Math.sin(M + 2 * F) + 0.00038 * E * Math.sin(M - 2 * F)
+      - 0.00024 * E * Math.sin(2 * Mp - M) - 0.00017 * Math.sin(O);
+  return new Date((jde + c - 2440587.5) * 86_400_000);
+}
+
+/** Whether the new or the full moon falls on this calendar day, on this device's clock. */
+export function moonEvent(day: Date): 'new' | 'full' | null {
+  const start = new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
+  const end = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1).getTime();
+  const near = Math.round(((start - Date.UTC(2000, 0, 6, 18, 14)) / 86_400_000 / 29.530588853) * 2) / 2;
+  for (const k of [near - 0.5, near, near + 0.5]) {
+    const at = lunationTime(k).getTime();
+    if (at >= start && at < end) return Math.abs(k % 1) > 0.25 ? 'full' : 'new';
+  }
+  return null;
+}
+
 export function moonWord(day: Date): string {
-  const p = moonPhase(day);
-  if (p < 0.035 || p > 0.965) return 'new moon';
-  if (Math.abs(p - 0.5) < 0.035) return 'full moon';
-  return p < 0.5 ? 'waxing moon' : 'waning moon';
+  const event = moonEvent(day);
+  if (event) return `${event} moon`;
+  return moonPhase(day) < 0.5 ? 'waxing moon' : 'waning moon';
 }

@@ -204,7 +204,8 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
     <div data-testid="make-table">
       <h1 className="sr-only">Host a table</h1>
       <TableCardEditor value={value} onChange={next => setEdits(current => ({ ...current, ...next }))}
-        spaces={spaces} doors={doors} open={open} onOpen={setOpen} />
+        spaces={spaces} doors={doors} open={open} onOpen={setOpen}
+        addSpaceTo={yourTablePlaceOpen() ? '/account/host?your-table=add#your-tea-space' : undefined} />
       {create.isError && <p className={`${textClass} mt-3`} role="alert">{create.error.message}</p>}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <Link to="/account" className="btn-quiet tap-target">Cancel</Link>
