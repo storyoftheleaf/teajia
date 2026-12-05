@@ -83,5 +83,6 @@ describe('the words', () => {
     expect(changeOnGiveBack('waitlist')).toBe('withdrew');
     expect(changeOnGiveBack('denied')).toBeNull();
     expect(hostSeatEmail('gave_back', { guest: ' ', table: null, table_id: 't 1' }, 'https://x.test/').subject).toBe('A guest gave back a seat at your table');
+    expect(hostSeatEmail('asked', { guest: 'Mei\r\nBcc: x', table: 'Dusk', table_id: 't' }, 'https://x.test').subject).toBe('Mei Bcc: x asks for a seat at Dusk');
   });
 });

@@ -10,10 +10,14 @@
 import { hostDoorSql } from './hostApproval';
 
 export type SeatChange = 'asked' | 'waiting' | 'gave_back' | 'withdrew';
+export type HostSeatChange = { eventId: string; accountId: string; attendeeId: string; change: SeatChange };
 type Send = (to: string, subject: string, html: string) => Promise<boolean>;
 
 const escape = (text: string) => text.replace(/[&<>"']/g, ch => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] as string));
+
+// A typed name can carry line breaks; the subject line takes none.
+const oneLine = (text: string | null) => (text ?? '').replace(/\s+/g, ' ').trim();
 
 const WORDS: Record<SeatChange, (guest: string, table: string) => { subject: string; line: string }> = {
   asked: (guest, table) => ({ subject: `${guest} asks for a seat at ${table}`, line: `${guest} asks for a seat at ${table}.` }),
@@ -33,8 +37,8 @@ export function changeOnGiveBack(status: unknown): SeatChange | null {
 
 /** The subject and body of the email for one seat change. */
 export function hostSeatEmail(change: SeatChange, row: { guest: string | null; table: string | null; table_id: string }, appUrl: string) {
-  const guest = row.guest?.trim() || 'A guest';
-  const table = row.table?.trim() || 'your table';
+  const guest = oneLine(row.guest) || 'A guest';
+  const table = oneLine(row.table) || 'your table';
   const words = WORDS[change](guest, table);
   const link = `${appUrl.replace(/\/$/, '')}/account/host/${encodeURIComponent(row.table_id)}`;
   const button = change === 'asked' || change === 'waiting' ? 'Say yes or no' : 'See your table';
@@ -51,7 +55,7 @@ export function hostSeatEmail(change: SeatChange, row: { guest: string | null; t
  * table in the host's own account whose door is not "anyone with the link".
  */
 export async function emailHostAboutSeat(db: D1Database, send: Send, appUrl: string,
-  seat: { eventId: string; accountId: string; attendeeId: string; change: SeatChange }, options: { anyoneHosts?: boolean } = {}) {
+  seat: HostSeatChange, options: { anyoneHosts?: boolean } = {}) {
   try {
     const row = await db.prepare(`
       SELECT e.id AS table_id, e.title AS tbl, u.email AS host_email, ea.full_name AS guest,
