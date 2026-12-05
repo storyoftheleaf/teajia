@@ -31,6 +31,16 @@ export const DOOR_WORDS: Record<HostedTableDoor, string> = {
   open: 'People on Teajia can find it, and I say yes to each guest',
 };
 
+/** What each way means for a guest, said once under it on the table's card. */
+export const DOOR_HAPPENS: Record<HostedTableDoor, string> = {
+  request: 'Guests ask for a seat. You say yes or no to each.',
+  link: 'Whoever has the link writes their name and is seated.',
+  open: 'People on Teajia can find the table and ask. You say yes to each.',
+};
+
+/** Under the by-link way, until Teajia approves the host. */
+export const DOOR_LATER = 'Opens once Teajia approves you as a host.';
+
 export function doorWords(door: HostedTableDetail['table']['door']): string {
   return door === 'link' || door === 'open' ? DOOR_WORDS[door] : DOOR_WORDS.request;
 }
