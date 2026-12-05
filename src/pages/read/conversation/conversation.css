@@ -402,3 +402,25 @@
   .tj-conv[data-form="story"] .tj-conv-intro-text,
   .tj-conv[data-form="story"] .tj-conv-intro-told { line-height: 1.65; }
 }
+
+/* ── Films: their own films, played where their moment falls ──────────────
+   Watch, on the cover, takes the reader to the film in the story and plays it there. */
+.tj-conv-cover-watch {
+  align-self: flex-start; margin-top: clamp(20px, 3vw, 32px);
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3); border-radius: 999px;
+  font-family: var(--font-body); font-size: var(--fs-small); letter-spacing: 0.02em;
+  color: var(--tj-read-cream);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--tj-read-cream) 28%, transparent);
+  cursor: pointer;
+}
+.tj-conv-cover-watch:hover, .tj-conv-cover-watch:focus-visible { border-color: var(--tj-gold, var(--tj-read-gold-default)); }
+.tj-conv-cover-watch-mark { font-size: var(--fs-label); color: var(--tj-gold, var(--tj-read-gold-default)); }
+.tj-conv-film { scroll-margin-top: 80px; }
+.tj-conv-film > div:first-child { border-radius: 2px; }
+.tj-conv-film-caption { display: flex; flex-direction: column; gap: 6px; }
+.tj-conv-film-name {
+  font-style: normal; font-size: var(--fs-meta); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--tj-read-dim);
+}

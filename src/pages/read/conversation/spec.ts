@@ -59,7 +59,16 @@ export type Block =
   /** Words set on the photograph's empty space. `ink` and `accent` are measured against that one photo. */
   | { kind: 'on-photo'; id: string; shot: Shot; text: string; ink: string; accent: string; aspect: string }
   /** A large vertical Chinese word hung beside the words that explain it. */
-  | { kind: 'glyph'; glyph: string; blocks: Block[] };
+  | { kind: 'glyph'; glyph: string; blocks: Block[] }
+  /**
+   * One of the subject's films, played where its moment falls in the story.
+   * `video` is the YouTube id, `name` the film's title; YouTube's own still
+   * shows until it is played.
+   * `text` is the caption: a sentence of theirs from the film, in quotation
+   * marks, or a line of the film's maker from its own description. Never
+   * words written for it.
+   */
+  | { kind: 'film'; id: string; text: string; video: string; name: string; length?: string };
 
 /** `opener` opens the part as a spread: the photograph on one side, the part and its title on the other. */
 export type Part = { title: string; opener?: Shot; blocks: Block[] };
@@ -100,6 +109,8 @@ export interface ConversationSpec {
    * Read covers are. Add the photograph later and send the draft again.
    */
   portrait?: Shot;
+  /** A Watch button on the cover that plays one of the piece's films (a `film` block) where it sits in the story. */
+  coverFilm?: { video: string; label: string };
   /** Adrian's own opening, before the conversation starts. */
   intro: string;
   /** Adrian's own close, after the subject's closing saying; his words, from his context note. */
@@ -160,7 +171,7 @@ export function plain(text: string): string {
 export function wordCount(spec: ConversationSpec): number {
   const texts = [spec.intro, spec.ending.saying.text, spec.closing ?? ''];
   allBlocks(spec).forEach((b) => {
-    if (b.kind === 'q' || b.kind === 'a' || b.kind === 'n' || b.kind === 'line' || b.kind === 'on-photo') texts.push(b.text);
+    if (b.kind === 'q' || b.kind === 'a' || b.kind === 'n' || b.kind === 'line' || b.kind === 'on-photo' || b.kind === 'film') texts.push(b.text);
     if (b.kind === 'line' && b.follow) texts.push(b.follow.text);
   });
   return texts.map(plain).join(' ').split(/\s+/).filter(Boolean).length;

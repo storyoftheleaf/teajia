@@ -14,6 +14,10 @@
  * repeats. The telling lines (`n`), the intro and the close are Andrei's own
  * words from the films' descriptions. Nothing here was written for him.
  *
+ * Films: both play inside the story, from YouTube, where their moment falls;
+ * the cover's Watch button plays the longer one. The first film's caption is Adrian's, from the film; the second's is
+ * Andrei's, from its description.
+ *
  * Photographs: Adrian's own keepers (teajia-photos/site-pool), given the one
  * porcelain grade (todo/photo-grade-porcelain.py). Proposed for his yes.
  */
@@ -51,6 +55,7 @@ export const longWayToTheCup: ConversationSpec = {
     ],
   },
   portrait: shots.portrait,
+  coverFilm: { video: 'HR_BSDiCcqU', label: 'Watch the film' },
   intro: 'A lovely morning. As the sun rose, light spilled across the table, revealing the stains of tea on the wooden table. Years of pouring and living, each stain a different story. Adrian brewed a strong 1970s pu’er, and for the first few pours, we sat in silence.',
   opening: [],
   parts: [
@@ -60,6 +65,7 @@ export const longWayToTheCup: ConversationSpec = {
       blocks: [
         { kind: 'a', id: 'p1-a1', text: 'When I was six years old, my dad would wake up every morning and brew the thickest cup of pu’er. Every morning I would wake up and smell this thick, rich pu’er. Those are some of my earliest childhood memories.' },
         { kind: 'a', id: 'p1-a2', text: 'But when I tried the tea, it was far too bitter for a six-year-old. It was this thick, rich, intense, deep, dark, over-brewed, over-steeped pu’er. Now, I love to make pu’er that way. But when I was six, it wasn’t my thing.' },
+        { kind: 'film', id: 'p1-f1', video: 'kcvLGj0TDgM', name: 'My First Tea Memory', length: '1:13', text: '“From a very early age, I have these memories of this in my life.”' },
         { kind: 'n', id: 'p1-n1', text: 'Decades later, we shared a tea table with him and his father.' },
         {
           kind: 'side',
@@ -74,6 +80,7 @@ export const longWayToTheCup: ConversationSpec = {
       title: 'A community of one',
       opener: shots.sharing,
       blocks: [
+        { kind: 'film', id: 'p2-f1', video: 'HR_BSDiCcqU', name: 'What Tea Teaches Us', length: '3:44', text: 'Honest traces of time, and of the people that sat around this table.' },
         { kind: 'line', id: 'p2-l1', size: 'm', text: 'It’s actually the full ==community experience==, whether it’s a community of one, finding moments of silence, or your loved one, a group of friends, or a larger community.' },
         { kind: 'a', id: 'p2-a1', text: 'With tea, you really have time to sit and go deep, and connect to something that usually gets dominated by productivity and action.' },
         { kind: 'a', id: 'p2-a2', text: 'We find a way through action, through brewing, to commune with nature, and to take the time in our life to slow down. Get off the cell phone for a minute. Stop thinking about work, progress, our bank account, what we want to do in life. And we can start thinking about how we feel right now.' },
