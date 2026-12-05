@@ -86,7 +86,7 @@ const INDEX_GROUPS: IndexGroup[] = [
     glyph: '∞',
     items: [
       { rubric: 'Field Notes', title: 'Before the Mist',          dek: 'A photo essay from a Yunnan spring dawn.',              href: '/read/before-the-mist' },
-      { rubric: 'First Person', title: 'The Long Way to the Cup',  dek: 'From Hong Kong to Bali, learning to taste.',           href: '/read/essay' },
+      { rubric: 'First Person', title: 'The Long Way to the Cup',  dek: 'What tea teaches, from a father’s morning pu’er to a stained tea table.', href: '/read/essay' },
       { rubric: 'Field Notes', title: 'Two Rooms in Bali',         dek: 'Jackfruit wood, charcoal and bonsai light.',            href: '/read/field-notes' },
     ],
   },

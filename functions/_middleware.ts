@@ -92,7 +92,7 @@ export const STATIC_META: Record<string, Meta> = {
   },
   '/read/essay': {
     title: 'The Long Way to the Cup · Teajia',
-    description: 'A personal essay on growing up surrounded by tea without tasting it, and the journey that brought it home.',
+    description: 'Adrian Rasmussen on what tea teaches, from his father’s morning pu’er to a stained tea table.',
   },
   '/read/field-notes': {
     title: 'Two Rooms in Bali · Teajia',
