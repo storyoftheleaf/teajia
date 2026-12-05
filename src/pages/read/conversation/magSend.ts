@@ -351,7 +351,7 @@ function assignIds(story: Story, prevByText: Map<string, string>): void {
   const all = new Set(prev.map(([id]) => id));
   const pending: { set: (id: string) => void; text: string; scope: string; letter: string }[] = [];
   const walk = (bs: Block[], scope: string) => bs.forEach((b) => {
-    const letter = b.kind === 'line' ? 'l' : b.kind === 'on-photo' ? 'on' : b.kind;
+    const letter = b.kind === 'line' ? 'l' : b.kind === 'on-photo' ? 'on' : b.kind === 'film' ? 'f' : b.kind;
     if ('id' in b && 'text' in b) pending.push({ set: (id) => { (b as { id: string }).id = id; }, text: b.text, scope, letter });
     if (b.kind === 'line' && b.follow) { const f = b.follow; pending.push({ set: (id) => { f.id = id; }, text: f.text, scope, letter: 'a' }); }
     if (b.kind === 'side' || b.kind === 'glyph') walk(b.blocks, scope);

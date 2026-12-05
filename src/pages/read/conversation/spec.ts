@@ -171,7 +171,7 @@ export function plain(text: string): string {
 export function wordCount(spec: ConversationSpec): number {
   const texts = [spec.intro, spec.ending.saying.text, spec.closing ?? ''];
   allBlocks(spec).forEach((b) => {
-    if (b.kind === 'q' || b.kind === 'a' || b.kind === 'n' || b.kind === 'line' || b.kind === 'on-photo') texts.push(b.text);
+    if (b.kind === 'q' || b.kind === 'a' || b.kind === 'n' || b.kind === 'line' || b.kind === 'on-photo' || b.kind === 'film') texts.push(b.text);
     if (b.kind === 'line' && b.follow) texts.push(b.follow.text);
   });
   return texts.map(plain).join(' ').split(/\s+/).filter(Boolean).length;
