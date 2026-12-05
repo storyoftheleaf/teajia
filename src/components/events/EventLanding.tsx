@@ -544,6 +544,41 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
       ? { id: teaSpace.id, name: teaSpace.name, cover: ev.tea_space?.photos?.[0] ? mediaUrl(String(ev.tea_space.photos[0])) : photo }
       : null;
     const hostWhatsapp: string | null = typeof myAttendee?.host_whatsapp === 'string' ? myAttendee.host_whatsapp : seatWhatsapp;
+    // The seat: the pass once held, the form while a place is open, or the full line; shared by both cards.
+    const seatBlock = (
+      <>
+            {myAttendee ? (
+              <YourPass status={myAttendee.status} name={myAttendee.full_name ?? myAttendee.fullName}
+                token={myToken} inviteUrl={inviteUrl} title={event.title} signedIn={hasToken()}
+                ownLink={door === 'link' ? (myAttendee.link ?? null) : null}>
+                {myToken && <AskForATea token={myToken} hostName={hostFirst} />}
+              </YourPass>
+            ) : (canRSVP || showWaitlist) && slug ? (
+              <>
+                {showWaitlist && <p className="subtitle mb-4">The table is full. Ask for a place on the waiting list.</p>}
+                <Suspense fallback={null}>
+                  <RSVPFormSheet slug={slug} onClose={() => undefined}
+                    accountLocationCountry={(event as any).account_location_country}
+                    requiresApproval={!isInstantConfirm} door={door} title={ev.title}
+                    inline={{
+                      waitlist: showWaitlist,
+                      hostName: hostFirst,
+                      onAsked: answer => {
+                        setMyAttendee({ ...answer, status: answer.status ?? (isInstantConfirm ? 'confirmed' : 'requested') });
+                        setSeatLookups(n => n + 1);
+                      },
+                    }} />
+                </Suspense>
+                <p className="mt-4 text-center text-ui-13 text-tea-text-sec">
+                  Asked already?{' '}
+                  <button onClick={() => setShowFindRSVP(true)} className="tap-target font-semibold text-tea-readgold hover:text-tea-gold-lt">Find my seat</button>
+                </p>
+              </>
+            ) : (
+              <p className="subtitle" data-testid="table-full">This table is full.</p>
+            )}
+      </>
+    );
     const flow: Array<{ title: string; description?: string; duration_minutes?: number }> = (() => {
       const raw = ev.sessionFlow ?? ev.session_flow;
       try {
@@ -623,36 +658,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
               </p>
               {contribution && <p className="mt-1 text-center text-ui-13 text-tea-text-sec" data-testid="session-contribution">{contribution}</p>}
               <section id="table-join" className="mt-6 scroll-mt-20" aria-label="Your seat">
-            {myAttendee ? (
-              <YourPass status={myAttendee.status} name={myAttendee.full_name ?? myAttendee.fullName}
-                token={myToken} inviteUrl={inviteUrl} title={event.title} signedIn={hasToken()}
-                ownLink={door === 'link' ? (myAttendee.link ?? null) : null}>
-                {myToken && <AskForATea token={myToken} hostName={hostFirst} />}
-              </YourPass>
-            ) : (canRSVP || showWaitlist) && slug ? (
-              <>
-                {showWaitlist && <p className="subtitle mb-4">The table is full. Ask for a place on the waiting list.</p>}
-                <Suspense fallback={null}>
-                  <RSVPFormSheet slug={slug} onClose={() => undefined}
-                    accountLocationCountry={(event as any).account_location_country}
-                    requiresApproval={!isInstantConfirm} door={door} title={ev.title}
-                    inline={{
-                      waitlist: showWaitlist,
-                      hostName: hostFirst,
-                      onAsked: answer => {
-                        setMyAttendee({ ...answer, status: answer.status ?? (isInstantConfirm ? 'confirmed' : 'requested') });
-                        setSeatLookups(n => n + 1);
-                      },
-                    }} />
-                </Suspense>
-                <p className="mt-4 text-center text-ui-13 text-tea-text-sec">
-                  Asked already?{' '}
-                  <button onClick={() => setShowFindRSVP(true)} className="tap-target font-semibold text-tea-readgold hover:text-tea-gold-lt">Find my seat</button>
-                </p>
-              </>
-            ) : (
-              <p className="subtitle" data-testid="table-full">This table is full.</p>
-            )}
+                {seatBlock}
               </section>
             </>
           ) : (
@@ -665,36 +671,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
             line={contribution ? <span data-testid="session-contribution">{contribution}</span> : null}
             facts={facts}
           >
-            {myAttendee ? (
-              <YourPass status={myAttendee.status} name={myAttendee.full_name ?? myAttendee.fullName}
-                token={myToken} inviteUrl={inviteUrl} title={event.title} signedIn={hasToken()}
-                ownLink={door === 'link' ? (myAttendee.link ?? null) : null}>
-                {myToken && <AskForATea token={myToken} hostName={hostFirst} />}
-              </YourPass>
-            ) : (canRSVP || showWaitlist) && slug ? (
-              <>
-                {showWaitlist && <p className="subtitle mb-4">The table is full. Ask for a place on the waiting list.</p>}
-                <Suspense fallback={null}>
-                  <RSVPFormSheet slug={slug} onClose={() => undefined}
-                    accountLocationCountry={(event as any).account_location_country}
-                    requiresApproval={!isInstantConfirm} door={door} title={ev.title}
-                    inline={{
-                      waitlist: showWaitlist,
-                      hostName: hostFirst,
-                      onAsked: answer => {
-                        setMyAttendee({ ...answer, status: answer.status ?? (isInstantConfirm ? 'confirmed' : 'requested') });
-                        setSeatLookups(n => n + 1);
-                      },
-                    }} />
-                </Suspense>
-                <p className="mt-4 text-center text-ui-13 text-tea-text-sec">
-                  Asked already?{' '}
-                  <button onClick={() => setShowFindRSVP(true)} className="tap-target font-semibold text-tea-readgold hover:text-tea-gold-lt">Find my seat</button>
-                </p>
-              </>
-            ) : (
-              <p className="subtitle" data-testid="table-full">This table is full.</p>
-            )}
+            {seatBlock}
           </InvitationPass>
           )}
 
