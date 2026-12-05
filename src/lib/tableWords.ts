@@ -124,3 +124,14 @@ export function moonWord(day: Date): string {
   if (event) return `${event} moon`;
   return moonPhase(day) < 0.5 ? 'waxing moon' : 'waning moon';
 }
+
+/** A table's day and hour on its own clock, as the card writes them. */
+export function tableClock(eventDate: string, timezone: string | null): { date: string; time: string } {
+  const format = (zone?: string) => new Intl.DateTimeFormat('en-CA', {
+    timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date(eventDate));
+  let parts: Intl.DateTimeFormatPart[];
+  try { parts = format(timezone ?? undefined); } catch { parts = format(); }
+  const part = (type: string) => parts.find(p => p.type === type)?.value ?? '';
+  return { date: `${part('year')}-${part('month')}-${part('day')}`, time: `${part('hour')}:${part('minute')}` };
+}

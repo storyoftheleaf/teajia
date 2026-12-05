@@ -72,6 +72,8 @@ describe('hosting at someone else’s tea space', () => {
     const page = await open.text();
     expect(page).not.toContain('Jalan Secret');
     expect(page).not.toContain('maps.example');
+    // Its card: the space by name and photographs, never where it is.
+    expect(JSON.parse(page).tea_space).toEqual({ id: 'garden', name: 'The garden room', photos: [] });
   });
 
   it('not this time keeps the table shut, and an answer is given once', async () => {
@@ -94,5 +96,24 @@ describe('hosting at someone else’s tea space', () => {
     const made = await (await call('/api/me/tables', { who: 'ana', method: 'POST', body: { ...when(), place_id: 'garden' } })).json();
     expect(made.space_ask).toBeUndefined();
     expect(event(made.id)).toMatchObject({ status: 'active', location_id: 'garden' });
+    const shown = await (await call(`/api/events/${made.slug}/public`)).json();
+    expect(shown.tea_space).toEqual({ id: 'garden', name: 'The garden room', photos: [] });
+    expect(shown.location_id).toBeUndefined();
+    expect(shown.space_place_id).toBeUndefined();
+    // Hidden from the spaces page, the space leaves no trace on the table's page.
+    db.sqlite.exec("UPDATE saved_locations SET shown_on_spaces = 0 WHERE id = 'garden'");
+    expect((await (await call(`/api/events/${made.slug}/public`)).json()).tea_space).toBeNull();
+  });
+
+  it('a guest with a seat may write to the host on WhatsApp, on the number the host keeps', async () => {
+    db.sqlite.exec("UPDATE accounts SET whatsapp_number = '+62 811 000 111' WHERE id = 'ana-home'");
+    const made = await (await call('/api/me/tables', { who: 'ana', method: 'POST', body: { ...when(), door: 'request' } })).json();
+    const eventId = made.id;
+    db.sqlite.prepare(`INSERT INTO event_attendees (id, event_id, account_id, full_name, status, magic_token, created_at)
+      VALUES ('seat-1', ?, 'ana-home', 'Guest', 'requested', 'tok-1', datetime('now'))`).run(eventId);
+    const asked = await (await call('/api/rsvp/tok-1')).json();
+    expect(asked.attendee.host_whatsapp).toBeNull();
+    db.sqlite.exec("UPDATE event_attendees SET status = 'confirmed' WHERE id = 'seat-1'");
+    expect((await (await call('/api/rsvp/tok-1')).json()).attendee.host_whatsapp).toBe('+62 811 000 111');
   });
 });

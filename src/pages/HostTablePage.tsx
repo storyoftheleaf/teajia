@@ -21,7 +21,7 @@ import { TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
 import {
   TableCardEditor, TableCardSealed, type TableCardSpace, type TableCardTray, type TableCardValue,
 } from '../components/host/tableCard/TableCard';
-import { dayWords } from '../lib/tableWords';
+import { dayWords, tableClock } from '../lib/tableWords';
 import { tableFormDefaults } from '../lib/tableDefaults';
 import { SiteNotFound } from '../components/SiteNotFound';
 import { LoadFailed } from '../components/shared/LoadFailed';
@@ -236,16 +236,6 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
   );
 }
 
-/** A table's day and hour on its own clock, as the card writes them. */
-function tableClock(eventDate: string, timezone: string | null): { date: string; time: string } {
-  const format = (zone?: string) => new Intl.DateTimeFormat('en-CA', {
-    timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).formatToParts(new Date(eventDate));
-  let parts: Intl.DateTimeFormatPart[];
-  try { parts = format(timezone ?? undefined); } catch { parts = format(); }
-  const part = (type: string) => parts.find(p => p.type === type)?.value ?? '';
-  return { date: `${part('year')}-${part('month')}-${part('day')}`, time: `${part('hour')}:${part('minute')}` };
-}
 
 /** The ending: the card sealed, the link, and the ways to send it. */
 type SpaceAskWords = { status: SpaceAskState; space: string; owner: string | null };

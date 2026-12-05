@@ -91,3 +91,21 @@ export async function spaceSaidYes(db: D1Database, eventId: string): Promise<str
      WHERE a.event_id = ? AND a.status = 'yes'`).bind(eventId).first<{ space_id: string }>();
   return row?.space_id ?? null;
 }
+
+/**
+ * The shown tea space a table is set in, for the table's public card: the
+ * host's own space (the table's place), or one whose owner said yes. Its name
+ * and photographs only, and only while its owner shows it.
+ */
+export async function tableTeaSpace(db: D1Database, table: { id: string; account_id: string; location_id: string | null }):
+  Promise<{ id: string; name: string; photos: string[] } | null> {
+  let placeId: string | null = null;
+  if (table.location_id) {
+    const own = await db.prepare('SELECT id FROM saved_locations WHERE id = ? AND account_id = ? AND is_host_table = 1 AND shown_on_spaces = 1')
+      .bind(table.location_id, table.account_id).first<{ id: string }>();
+    placeId = own?.id ?? null;
+  }
+  placeId ??= await spaceSaidYes(db, table.id);
+  const space = placeId ? await readShownSpace(db, placeId) : null;
+  return space ? { id: space.id, name: space.name, photos: space.photos } : null;
+}

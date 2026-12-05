@@ -161,6 +161,10 @@ input.htc-name:focus { outline: none; }
 .htc-sealed-lines p:first-child { border-top: 0; }
 .htc-sealed-seats .htc-cups { justify-content: flex-start; flex: 0 1 auto; }
 .htc-sealed-seats span:last-child { font-style: italic; color: var(--tj-read-taupe); white-space: nowrap; }
+.htc-moon-word { margin-left: auto; white-space: nowrap; font-style: italic; font-size: var(--fs-ui-15); color: var(--htc-gold-lt); }
+.htc-cup-free { opacity: 0.35; }
+.steaming .htc-cup-free .tsb-steam { animation: none; }
+.htc-guest-doors { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0 var(--space-4) var(--space-4); position: relative; z-index: 1; }
 .htc-key { position: absolute; inset: 6px; inline-size: calc(100% - 12px); block-size: calc(100% - 12px); pointer-events: none; fill: none; stroke: var(--htc-gold-lt); stroke-width: 1; }
 .htc-key rect { vector-effect: non-scaling-stroke; }
 

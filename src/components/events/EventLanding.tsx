@@ -1,6 +1,10 @@
 import React, { useState, lazy, Suspense, useEffect, useMemo } from 'react';
 import { usableSeat } from '../../lib/mySeat';
 import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
+import { TableGuestCard } from '../host/tableCard/TableCard';
+import { tableClock } from '../../lib/tableWords';
+import { buildWhatsAppUrl } from '../../lib/whatsapp';
+import { mediaUrl } from '../../lib/mediaUrl';
 import { useQuery } from '@tanstack/react-query';
 import { MapPin, ChevronDown, Users, BookOpen, Edit3, UserCheck } from 'lucide-react';
 import { api, hasToken } from '../../lib/api';
@@ -301,6 +305,17 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     return () => clearTimeout(t);
   }, [isLoading]);
   const [myAttendee, setMyAttendee] = useState<any>(null);
+  // A guest with a seat at a person's table may write to its host; a seat found by the account carries no number, so its own page is read once.
+  const seatToken: string | null = myAttendee && !('host_whatsapp' in myAttendee) && myAttendee.status === 'confirmed'
+    ? (myAttendee.magic_token || myAttendee.magicToken || null) : null;
+  const seatPage = useQuery({
+    queryKey: ['seat-host-whatsapp', seatToken],
+    queryFn: () => api.rsvp.get(seatToken!),
+    enabled: Boolean(seatToken),
+    retry: false,
+    staleTime: 60_000,
+  });
+  const seatWhatsapp: string | null = typeof (seatPage.data as any)?.attendee?.host_whatsapp === 'string' ? (seatPage.data as any).attendee.host_whatsapp : null;
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [cancelFeedback, setCancelFeedback] = useState('');
@@ -520,6 +535,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     const photo = flyerImageUrl || venuePhotos[0] || null;
     const inviteUrl = `${window.location.origin}/event/${encodeURIComponent(slug ?? '')}`;
     const myToken: string | null = myAttendee ? (myAttendee.magic_token || myAttendee.magicToken || null) : null;
+    // A person's table shows the card its host wrote (Adrian, 2026-12-05).
+    const clock = tableClock(eventDate, ev.timezone ?? null);
+    const teaSpace = ev.tea_space && typeof ev.tea_space.id === 'string'
+      ? { id: ev.tea_space.id as string, name: String(ev.tea_space.name ?? ''), cover: Array.isArray(ev.tea_space.photos) && ev.tea_space.photos[0] ? mediaUrl(String(ev.tea_space.photos[0])) : photo }
+      : null;
+    const hostWhatsapp: string | null = typeof myAttendee?.host_whatsapp === 'string' ? myAttendee.host_whatsapp : seatWhatsapp;
     const flow: Array<{ title: string; description?: string; duration_minutes?: number }> = (() => {
       const raw = ev.sessionFlow ?? ev.session_flow;
       try {
@@ -569,6 +590,67 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
             </button>
           )}
 
+          {privateHost && door ? (
+            <>
+              <TableGuestCard title={event.title} area={areaHint ?? ''} space={teaSpace} date={clock.date} time={clock.time}
+                seats={capacity ?? 0} taken={Math.max(0, (capacity ?? 0) - seatsRemaining)} door={door}>
+                {(canRSVP || showWaitlist) && !myAttendee && (
+                  <a href="#table-join" className="btn-primary tap-target">{showWaitlist ? 'Join the waiting list' : 'Join'}</a>
+                )}
+                {hostWhatsapp && (
+                  <a href={buildWhatsAppUrl(hostWhatsapp, `About ${event.title}`)} target="_blank" rel="noreferrer" className="btn-secondary tap-target"
+                    data-testid="table-whatsapp-host">WhatsApp the host</a>
+                )}
+                {teaSpace && (
+                  <Link to={`/tea-houses/space/${encodeURIComponent(teaSpace.id)}`} className="btn-quiet tap-target" data-testid="table-see-space">See the space</Link>
+                )}
+              </TableGuestCard>
+              <p className="mt-3 text-center text-ui-13 text-tea-text-sec">
+                {hostName && <span data-testid="session-host">Hosted by {sessionHost ? <PersonName person={sessionHost} /> : hostName}</span>}
+                {pouring.length > 0 && (
+                  <span data-testid="session-pouring">
+                    {' · '}Pouring:{' '}
+                    {pouring.map((person, index) => (
+                      <React.Fragment key={`${person.name}-${index}`}>{index > 0 && ', '}<PersonName person={person} /></React.Fragment>
+                    ))}
+                  </span>
+                )}
+              </p>
+              {contribution && <p className="mt-1 text-center text-ui-13 text-tea-text-sec" data-testid="session-contribution">{contribution}</p>}
+              <section id="table-join" className="mt-6 scroll-mt-20" aria-label="Your seat">
+            {myAttendee ? (
+              <YourPass status={myAttendee.status} name={myAttendee.full_name ?? myAttendee.fullName}
+                token={myToken} inviteUrl={inviteUrl} title={event.title} signedIn={hasToken()}
+                ownLink={door === 'link' ? (myAttendee.link ?? null) : null}>
+                {myToken && <AskForATea token={myToken} hostName={hostFirst} />}
+              </YourPass>
+            ) : (canRSVP || showWaitlist) && slug ? (
+              <>
+                {showWaitlist && <p className="subtitle mb-4">The table is full. Ask for a place on the waiting list.</p>}
+                <Suspense fallback={null}>
+                  <RSVPFormSheet slug={slug} onClose={() => undefined}
+                    accountLocationCountry={(event as any).account_location_country}
+                    requiresApproval={!isInstantConfirm} door={door} title={ev.title}
+                    inline={{
+                      waitlist: showWaitlist,
+                      hostName: hostFirst,
+                      onAsked: answer => {
+                        setMyAttendee({ ...answer, status: answer.status ?? (isInstantConfirm ? 'confirmed' : 'requested') });
+                        setSeatLookups(n => n + 1);
+                      },
+                    }} />
+                </Suspense>
+                <p className="mt-4 text-center text-ui-13 text-tea-text-sec">
+                  Asked already?{' '}
+                  <button onClick={() => setShowFindRSVP(true)} className="tap-target font-semibold text-tea-readgold hover:text-tea-gold-lt">Find my seat</button>
+                </p>
+              </>
+            ) : (
+              <p className="subtitle" data-testid="table-full">This table is full.</p>
+            )}
+              </section>
+            </>
+          ) : (
           <InvitationPass
             photoUrl={photo}
             photoAlt={locationName || event.title}
@@ -609,6 +691,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
               <p className="subtitle" data-testid="table-full">This table is full.</p>
             )}
           </InvitationPass>
+          )}
 
           {goodToKnow.length > 0 && (
             <section className="mt-10" aria-labelledby="good-to-know" data-testid="good-to-know">

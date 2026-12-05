@@ -31,7 +31,7 @@ import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentSt
 import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
-import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks } from './teaSpaceAsks';
+import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, tableTeaSpace } from './teaSpaceAsks';
 import { readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { teaTableRoutes } from './teaTable';
@@ -13079,7 +13079,7 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
             v.photos AS venue_photos,
             a.name AS account_name,
             a.location_country AS account_location_country,
-            ${personalAccountSql('a')} AS private_host, e.is_tasting
+            ${personalAccountSql('a')} AS private_host, e.is_tasting, e.location_id AS space_place_id
      FROM events e
      JOIN accounts a ON a.id = e.account_id
      LEFT JOIN venues v ON v.id = e.venue_id AND v.account_id = e.account_id
@@ -13131,7 +13131,7 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   const {
     account_id: _accountId, reading_article_id: readingId, host_user_id: hostUserId,
     private_host: privateHostFlag, venue_id: _venueId, id: eventId, is_tasting: tastingFlag,
-    contribution_kind: contributionKind, contribution_note: contributionNote, ...publicEvent
+    contribution_kind: contributionKind, contribution_note: contributionNote, space_place_id: spacePlaceId, ...publicEvent
   } = withYourTable(event);
   // The contribution line opens with Launch 3; while it is closed the page answers as main does.
   const contribution = anyoneMayHost(env) ? { contribution_kind: contributionKind ?? null, contribution_note: contributionNote ?? null } : {};
@@ -13167,6 +13167,10 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
     hosts,
     host,
     pouring,
+    // The tea space the table is set in, when its owner shows it: its name and photographs, never where it is.
+    ...(privateHost && yourTableShown(env)
+      ? { tea_space: await tableTeaSpace(env.DB, { id: String(eventId), account_id: String(event.account_id), location_id: spacePlaceId ? String(spacePlaceId) : null }) }
+      : {}),
     // Photographs of the house or table may be shown (Adrian, 2026-11-26); the
     // address, map link and the way-in steps stay with a confirmed guest.
     venue_photos: venuePhotos,
@@ -13787,7 +13791,7 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
             v.photos AS venue_photos,
             ${privateHostDoorSql(env)} AS door_open,
             ${personalAccountSql('a')} AS private_host,
-            (a.public_enabled = 1 AND a.status = 'active') AS account_public
+            (a.public_enabled = 1 AND a.status = 'active') AS account_public, a.whatsapp_number AS host_whatsapp
      FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id
      JOIN accounts a ON a.id = e.account_id
@@ -13880,8 +13884,14 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
      FROM guest_invites WHERE parent_attendee_id = ?`
   ).bind(attendee.id).all();
 
+  // A person's table: a guest with a seat may write to the host on WhatsApp,
+  // on the number the host keeps on their own account, while the way is theirs.
+  const hostWhatsapp = showWay && Number(attendee.private_host) === 1 && typeof attendee.host_whatsapp === 'string'
+    ? attendee.host_whatsapp.trim() || null : null;
+
   return guestPageResponse({
     attendee: {
+      host_whatsapp: hostWhatsapp,
       id: attendee.id,
       full_name: attendee.full_name,
       phone_number: attendee.phone_number,
