@@ -173,6 +173,9 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
     const ipLimited = await deps.limit(request, env, `ip:${ip}`);
     if (ipLimited) return privateResponse(ipLimited);
     if (typeof token !== 'string' || token.length < 8 || token.length > 200) return unavailable();
+    // Each call adds a link beside the seat's others, so one seat link is limited on its own too.
+    const seatLimited = await deps.limit(request, env, `seat:${await hashAfterSitCredential(token)}`);
+    if (seatLimited) return privateResponse(seatLimited);
     const seat = await env.DB.prepare(
       `SELECT a.id, a.event_id, a.account_id FROM event_attendees a ${eventJoins}
         WHERE a.magic_token = ? AND ${guestSeat}`,
