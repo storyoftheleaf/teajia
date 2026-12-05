@@ -107,7 +107,16 @@ input.htc-name:focus { outline: none; }
 }
 .htc-door .tsb-dr { inline-size: 54px; block-size: 50px; opacity: 0.75; }
 .htc-door[aria-checked="true"] .tsb-dr { opacity: 1; }
-.htc-door span { font-family: var(--font-display); font-size: var(--fs-ui-20); line-height: var(--lh-snug); color: var(--tj-read-ink); }
+.htc-door span { font-family: var(--font-display); font-size: var(--fs-ui-20); line-height: var(--lh-snug); color: var(--tj-read-ink); text-align: left; }
+.htc-door span i { display: block; margin-top: var(--space-1); font-size: var(--fs-ui-15); line-height: var(--lh-snug); color: var(--tj-read-taupe); }
+.htc-door-later { margin: 0; opacity: 0.5; }
+.htc-line-doors { display: block; padding-block: var(--space-3); }
+.htc-line-head { margin: 0 0 var(--space-2); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-16); color: var(--tj-read-taupe); }
+.htc-seat-count { display: block; margin-top: var(--space-2); font-family: var(--font-display); font-size: var(--fs-ui-20); color: var(--tj-read-cream); }
+.htc-seat-count b { font-weight: 500; font-size: var(--fs-ui-28); color: var(--htc-gold-lt); }
+.htc-host-cup { display: inline-flex; align-items: flex-end; padding-right: var(--space-2); margin-right: var(--space-1); border-right: 1px solid var(--htc-hair); }
+.htc-cups .htc-cup-host { inline-size: 28px; block-size: 28px; }
+.htc-cup-host path:first-child { fill: rgb(var(--tj-read-gold-rgb) / 0.35); }
 
 /* The moon calendar: the month, its arrows, the new and full moon marked. */
 .htc-cal-head { display: grid; grid-template-columns: var(--tap-min) minmax(0, 1fr) var(--tap-min); align-items: center; margin-bottom: var(--space-2); }
@@ -139,9 +148,10 @@ input.htc-name:focus { outline: none; }
 /* ── The seats ────────────────────────────────────────────────────────── */
 .htc-seats { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 10px; }
 .htc-seats-mid { text-align: center; min-width: 0; }
+.htc-seats-cups { grid-column: 1 / -1; }
 .htc-cups { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; row-gap: 12px; }
 .htc-cups .tsb-dr { inline-size: 22px; block-size: 22px; flex: none; }
-.htc-sub { display: block; margin-top: 6px; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-16); color: var(--tj-read-taupe); }
+.htc-sub { display: block; margin-top: var(--space-1); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-16); color: var(--tj-read-taupe); }
 .htc-round {
   width: var(--space-12); height: var(--space-12); border-radius: 50%; border: 1px solid var(--htc-keyline); background: none;
   display: inline-flex; align-items: center; justify-content: center; transition: background-color 200ms ease, opacity 200ms ease;

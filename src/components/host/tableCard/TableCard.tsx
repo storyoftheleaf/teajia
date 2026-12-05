@@ -86,10 +86,12 @@ function DayGlyph({ date }: { date: string }) {
 }
 
 /** The cups on their line, one per seat, wrapping past a row. */
-export function CupRow({ seats, steaming, freshLast, taken }: {
+export function CupRow({ seats, steaming, freshLast, taken, host = true }: {
   seats: number; steaming?: boolean; freshLast?: boolean;
   /** On a table's own page: this many cups are poured (taken seats, steaming); the rest wait, faint. */
   taken?: number;
+  /** The host's own cup, set apart at the head of the row (Adrian, 2026-12-05). */
+  host?: boolean;
 }) {
   const cupClass = (i: number) => [
     freshLast && i === seats - 1 ? 'htc-cup-new' : '',
@@ -97,6 +99,7 @@ export function CupRow({ seats, steaming, freshLast, taken }: {
   ].filter(Boolean).join(' ') || undefined;
   return (
     <span className={`htc-cups${steaming ? ' steaming' : ''}`} aria-hidden="true">
+      {host && <span className="htc-host-cup"><SeatCup className="htc-cup-host" /></span>}
       {Array.from({ length: seats }, (_, i) => (
         <SeatCup key={i} delay={(i * 260) % 2600} className={cupClass(i)} />
       ))}
@@ -179,13 +182,14 @@ export function CupSeats({ value, onChange, least = SEATS_MIN }: { value: number
   const floor = Math.max(SEATS_MIN, least);
   return (
     <div className="htc-seats">
+      <span className="htc-seats-cups"><CupRow seats={value} freshLast={grew} /></span>
       <button type="button" className="htc-round tap-target" aria-label="One seat fewer" disabled={value <= floor}
         onClick={() => { setGrew(false); onChange(Math.max(floor, value - 1)); }}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13" /></svg>
       </button>
       <span className="htc-seats-mid">
-        <CupRow seats={value} freshLast={grew} />
-        <span className="htc-sub" aria-live="polite">{seatWords(value)}</span>
+        <span className="htc-seat-count" aria-live="polite"><b>{value}</b> {value === 1 ? 'seat' : 'seats'} for guests</span>
+        <span className="htc-sub">and your own cup, the first</span>
       </span>
       <button type="button" className="htc-round tap-target" aria-label="One seat more" disabled={value >= SEATS_MAX}
         onClick={() => { setGrew(true); onChange(Math.min(SEATS_MAX, value + 1)); }}>
@@ -198,18 +202,33 @@ export function CupSeats({ value, onChange, least = SEATS_MIN }: { value: number
 /** How guests get a seat, as three drawn doors. */
 export function DoorChoice({ value, doors, onChange }: { value: HostedTableDoor; doors: HostedTableDoor[]; onChange: (door: HostedTableDoor) => void }) {
   const shown = (['request', 'link', 'open'] as const).filter(door => doors.includes(door) || door === value);
+  // The by-link way, until Teajia approves the host: named, so the choice is plain, but not yet a choice.
+  const linkLater = !shown.includes('link');
   return (
     <div className="htc-doors" role="group" aria-label="How guests get a seat">
       {shown.map(door => (
-        <button key={door} type="button" role="radio" aria-checked={value === door} className="htc-door" data-door={door}
-          onClick={() => onChange(door)}>
+        <button key={door} type="button" role="radio" aria-checked={value === door} aria-label={DOOR_WORDS[door]}
+          className="htc-door" data-door={door} onClick={() => onChange(door)}>
           <DoorDrawing kind={door} />
-          <span>{DOOR_WORDS[door]}</span>
+          <span>{DOOR_WORDS[door]}<i>{DOOR_HAPPENS[door]}</i></span>
         </button>
       ))}
+      {linkLater && (
+        <p className="htc-door htc-door-later" data-door="link">
+          <DoorDrawing kind="link" />
+          <span>{DOOR_WORDS.link}<i>Opens once Teajia approves you as a host.</i></span>
+        </p>
+      )}
     </div>
   );
 }
+
+/** What each way means for a guest, said once under it. */
+const DOOR_HAPPENS: Record<HostedTableDoor, string> = {
+  request: 'Guests ask for a seat. You say yes or no to each.',
+  link: 'Whoever has the link writes their name and is seated.',
+  open: 'People on Teajia can find the table and ask. You say yes to each.',
+};
 
 function SpaceTile({ space, picked, onPick }: { space: TableCardSpace | null; picked: boolean; onPick: () => void }) {
   const cover = useSpaceCover(space ?? undefined);
@@ -335,8 +354,10 @@ export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doo
       {line('time', <SunGlyph time={value.time} />, value.time ? hourWords(value.time) : '', 'What hour?')}
       {open === 'time' && <Tray><WarmHours value={value.time} onChange={time => choose('time', { time })} /></Tray>}
       <div className="htc-line htc-line-seats"><CupSeats value={value.seats} onChange={seats => onChange({ seats })} /></div>
-      {line('door', <DoorDrawing kind={value.door} className="htc-glyph htc-glyph-door" />, DOOR_WORDS[value.door], '')}
-      {open === 'door' && <Tray><DoorChoice value={value.door} doors={doors} onChange={door => choose('door', { door })} /></Tray>}
+      <div className="htc-line htc-line-doors" data-testid="table-card-door">
+        <p className="htc-line-head">Who gets a seat</p>
+        <DoorChoice value={value.door} doors={doors} onChange={door => onChange({ door })} />
+      </div>
     </div>
   );
 }
