@@ -10,7 +10,7 @@ Follow one tea. Adrian can keep the supplier’s words, photographs and quote to
 |---|---|
 | **Read** | Open a story, learn a practice in Lessons, or look up a tea, mark, producer or place in Wisdom. Teajia has one Wisdom Base. A published tea can draw on the same knowledge as a reader studying it. |
 | **Tea table** | Revisit what people have chosen to share after a sit. Tastings and recaps are ordered by time. A host or Adrian can hold a piece at the top by hand. A contributor can withdraw their piece. |
-| **Tea spaces** | Discover where people sit, learn about Adrian’s work with tea houses, or arrange a visit. One house can hold several spaces. A person can host in a space without operating a shop. |
+| **Tea spaces** | Discover where people sit, learn about Adrian’s work with tea houses, or arrange a visit. One house can hold several spaces. A person can host in a space without operating a shop, their own or someone else's shown space; a table at someone else's space opens only once its owner says yes, each time. |
 | **Shop** | Explore teas, teaware and collections, open a tea’s own page, and order from the person or shop offering it. An invoice, invitation or collection can lead back to the same tea with its original context. |
 
 **Your Table** is the person’s private side of the site, and for anyone who works a shop or hosts it is also the door to **Manage**, where authorized operators and staff work for a selected shop. On a phone, Your Table and every Manage room show that person's rooms in the bar; the logo always leads home. Each shop keeps its own holdings, prices, buyers and invoices. A public profile, a place to sit and permission to sell are separate choices.
