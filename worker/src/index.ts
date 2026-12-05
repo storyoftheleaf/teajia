@@ -70,6 +70,7 @@ import { serveGuestBookReview } from './sessionGuestBook';
 import { attachPublicTeawareDetails, TEAWARE_TEXT_LIMIT } from './teawareDetails';
 import { refreshShippingWhatsAppApproval } from './shippingWhatsAppApproval';
 import { readOrderUpdateEmail } from './orderUpdateEmail';
+import { changeOnGiveBack, emailHostAboutSeat } from './hostSeatEmail';
 import { isPersonalOffer, profileIsPersonalOfferSql } from './personalOfferNetwork';
 import { PERSONAL_OFFER_TAKEN, personalOfferTaken } from './personalOfferTaken';
 import { shippingNotificationReadiness, prepareShippingNotificationTarget, buildShippingQuoteNotificationInsert, getShippingQuoteNotificationStatus, processPendingShippingQuoteNotifications, type ShippingNotificationEnv } from './shippingQuoteNotifications';
@@ -13473,7 +13474,7 @@ const handleListSignedInSessions: Handler = async (request, env) => {
   return response;
 };
 
-const handleRSVP: Handler = async (request, env, params) => {
+const handleRSVP: Handler = async (request, env, params, ctx) => {
   const rsvpIp = request.headers.get('CF-Connecting-IP') || 'unknown';
   const limited = await enforceDurableLimit(env.RSVP_LIMITER, 'RSVP_LIMITER', `${rsvpIp}:create`);
   if (limited) return limited;
@@ -13754,6 +13755,13 @@ const handleRSVP: Handler = async (request, env, params) => {
   }
 
   await buildActivityLog(env, 'rsvp_requested', `${full_name} ${answeredStatus === 'waitlist' ? 'asked to wait for a seat' : 'requested a seat'}`, null, 'event_attendee', attendeeId, accountId).run();
+  // The host hears by email each time a guest asks (Adrian, 2026-12-05).
+  if (answeredStatus === 'requested' || answeredStatus === 'waitlist') {
+    const told = emailHostAboutSeat(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
+      { eventId: String(event.id), accountId, attendeeId, change: answeredStatus === 'waitlist' ? 'waiting' : 'asked' },
+      { anyoneHosts: fewHostsAnyoneHosts(env) });
+    if (ctx?.waitUntil) ctx.waitUntil(told); else await told;
+  }
 
   // If the user is authenticated and submitted a phone number they don't have
   // saved yet, persist it to their profile so future RSVPs pre-fill correctly.
@@ -13997,7 +14005,7 @@ function guestPageResponse(data: unknown, status = 200): Response {
   return response;
 }
 
-const handleUpdateRSVP: Handler = async (request, env, params) => {
+const handleUpdateRSVP: Handler = async (request, env, params, ctx) => {
   const attendee = await env.DB.prepare(
     `SELECT ea.*, e.total_capacity, e.claim_window_minutes, e.id as eid
      FROM event_attendees ea
@@ -14028,6 +14036,14 @@ const handleUpdateRSVP: Handler = async (request, env, params) => {
       keepInvitations: !anyoneHostsOpen(env),
     });
     if (!result) return restError(409, 'This seat can no longer be changed here.', 'state_conflict');
+    // The host hears by email when a guest gives a seat back (Adrian, 2026-12-05).
+    const change = changeOnGiveBack(attendee.status);
+    if (change) {
+      const told = emailHostAboutSeat(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
+        { eventId: attendee.eid as string, accountId: attendee.account_id as string, attendeeId: attendee.id as string, change },
+        { anyoneHosts: fewHostsAnyoneHosts(env) });
+      if (ctx?.waitUntil) ctx.waitUntil(told); else await told;
+    }
     // Main answered a repeated cancel the same way, note and all.
     if (!anyoneHostsOpen(env) && update.cancellationNote !== undefined) return json({ ...result, cancellation_note: update.cancellationNote });
     return json(result);
