@@ -262,7 +262,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     const invoiceTo = firstName(access.invoice?.customer_name ?? '') || null;
     const invoiceDate = invoiceDay(access.invoice?.date);
     // Paid in full, the same link is the buyer's receipt: it says so and asks for nothing.
-    const receipt = access.invoice?.settled === true && !access.invoice?.yours_to_send;
+    const receipt = access.invoice?.paid === true && !access.invoice?.yours_to_send;
     return (
       <main className="mx-auto w-full max-w-6xl px-4 pb-nav-gap-lg pt-3 text-tea-text md:px-6 md:pt-6 lg:px-10" data-testid="pay-sheet">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
