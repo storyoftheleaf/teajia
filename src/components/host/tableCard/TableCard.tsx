@@ -26,7 +26,12 @@ export interface TableCardValue {
   seats: number;
   door: HostedTableDoor;
 }
-export interface TableCardSpace { id: string; name: string; area_hint?: string | null; photo_url?: string | null }
+export interface TableCardSpace {
+  id: string; name: string; area_hint?: string | null; photo_url?: string | null;
+  /** Someone else's shown space: the table there opens on its owner's yes. */
+  theirs?: boolean;
+  owner?: string | null;
+}
 export type TableCardTray = 'space' | 'day' | 'time' | 'door';
 
 const SEATS_MIN = 1;
@@ -34,7 +39,7 @@ const SEATS_MAX = 40;
 
 /** The space's cover: the first photograph on its page, else the one kept with the place. */
 function useSpaceCover(space: TableCardSpace | undefined): string | null {
-  const { answer } = useTeaSpaceOwner(space?.id ?? '', Boolean(space));
+  const { answer } = useTeaSpaceOwner(space?.id ?? '', Boolean(space) && !space?.theirs);
   const first = answer.data?.page.photos[0];
   if (first) return mediaUrl(first);
   return space?.photo_url ?? null;
@@ -202,7 +207,10 @@ function SpaceTile({ space, picked, onPick }: { space: TableCardSpace | null; pi
   return (
     <button type="button" className={`htc-tile${cover ? '' : ' htc-drawn'}`} aria-pressed={picked} onClick={onPick}>
       {cover ? <img src={cover} alt="" className="htc-ph" loading="lazy" /> : <span className="htc-tile-drawing"><TeaTableDrawing /></span>}
-      <span className="htc-tile-name">{space ? space.name : 'Somewhere else'}</span>
+      <span className="htc-tile-name">
+        {space ? space.name : 'Somewhere else'}
+        {space?.theirs && space.owner && <span className="htc-tile-owner">{space.owner}’s</span>}
+      </span>
     </button>
   );
 }
@@ -224,7 +232,7 @@ function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch }: {
       {editing ? (
         <>
           <input className="htc-area" name="area" value={value.area} placeholder="Add the area" maxLength={80} aria-label="Area"
-            onChange={event => onChange?.({ area: event.target.value })} />
+            readOnly={space?.theirs} onChange={event => onChange?.({ area: event.target.value })} />
           {canSwitch && (
             <button type="button" className="htc-other" aria-expanded={open === 'space'} onClick={() => onOpen?.(open === 'space' ? null : 'space')}>
               {space ? 'Other spaces' : 'A space'}<Chevron />
@@ -257,14 +265,20 @@ function Tray({ children }: { children: ReactNode }) {
  * The card while the host writes it. One tray is open at a time; choosing
  * closes it, and choosing a day opens the hour when none is set yet.
  */
-export function TableCardEditor({ value, onChange, spaces, doors, open, onOpen, addSpaceTo }: {
+export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doors, open, onOpen, addSpaceTo }: {
   value: TableCardValue; onChange: (next: Partial<TableCardValue>) => void;
   spaces: TableCardSpace[]; doors: HostedTableDoor[];
+  /** Other people's shown spaces; a table at one waits on its owner's yes. */
+  otherSpaces?: TableCardSpace[];
   open: TableCardTray | null; onOpen: (tray: TableCardTray | null) => void;
   /** Where a host writes a tea space of their own, shown among the spaces. */
   addSpaceTo?: string;
 }) {
-  const space = spaces.find(s => s.id === value.spaceId);
+  const space = [...spaces, ...otherSpaces].find(s => s.id === value.spaceId);
+  const pick = (s: TableCardSpace) => (
+    <SpaceTile key={s.id} space={s} picked={value.spaceId === s.id}
+      onPick={() => choose('space', { spaceId: s.id, area: s.area_hint?.trim() || (s.theirs ? '' : value.area) })} />
+  );
   // The line just written writes itself in once.
   const [written, setWritten] = useState<TableCardTray | null>(null);
   const choose = (tray: TableCardTray, next: Partial<TableCardValue>, then: TableCardTray | null = null) => {
@@ -282,14 +296,15 @@ export function TableCardEditor({ value, onChange, spaces, doors, open, onOpen, 
   );
   return (
     <div className="htc-card" data-testid="table-card">
-      <CardTop value={value} space={space} editing onChange={onChange} open={open} onOpen={onOpen} canSwitch={spaces.length > 0 || Boolean(addSpaceTo)} />
+      <CardTop value={value} space={space} editing onChange={onChange} open={open} onOpen={onOpen}
+        canSwitch={spaces.length > 0 || otherSpaces.length > 0 || Boolean(addSpaceTo)} />
+      {space?.theirs && (
+        <p className="htc-asks" data-testid="table-card-asks">Opens once {space.owner || 'the space’s owner'} says yes.</p>
+      )}
       {open === 'space' && (
         <Tray>
           <div className="htc-tiles">
-            {spaces.map(s => (
-              <SpaceTile key={s.id} space={s} picked={value.spaceId === s.id}
-                onPick={() => choose('space', { spaceId: s.id, area: s.area_hint?.trim() || value.area })} />
-            ))}
+            {spaces.map(pick)}
             <SpaceTile space={null} picked={value.spaceId === ''} onPick={() => choose('space', { spaceId: '' })} />
             {addSpaceTo && (
               <Link to={addSpaceTo} className="htc-tile htc-drawn htc-tile-add" data-testid="table-card-add-space">
@@ -298,6 +313,12 @@ export function TableCardEditor({ value, onChange, spaces, doors, open, onOpen, 
               </Link>
             )}
           </div>
+          {otherSpaces.length > 0 && (
+            <>
+              <p className="htc-tray-head">Other spaces on Teajia</p>
+              <div className="htc-tiles" data-testid="table-card-other-spaces">{otherSpaces.map(pick)}</div>
+            </>
+          )}
         </Tray>
       )}
       {line('day', <DayGlyph date={value.date} />, value.date ? dayWords(value.date) : '', 'Which day?')}
