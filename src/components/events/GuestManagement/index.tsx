@@ -19,10 +19,12 @@ import WaitlistView from './WaitlistView';
 import CancelledView from './CancelledView';
 import PostEventView from './PostEventView';
 import ConfirmedView from './ConfirmedView';
+import { afterSitFromSeat } from '../../../lib/afterSitAccess';
 import { forgetWay, readKeptWay, sweepEndedWays, type KeptWay } from '../../../lib/keptWay';
 import { sessionCancelled, sessionMoment, type SessionMoment } from '../../../../shared/sessionEnd';
 
 const VenueGuide = lazy(() => import('../VenueGuide'));
+const AfterSitContent = lazy(() => import('../../../pages/AfterSitPage').then(page => ({ default: page.AfterSitContent })));
 
 // ----------------------------------------------------------------
 // GuestManagement - thin status router.
@@ -57,6 +59,15 @@ const GuestManagement: React.FC = () => {
     },
     enabled: !!magicToken && isCompleted,
     staleTime: 60_000,
+  });
+
+  // After the sit, a guest the host marked as come opens the same after-sit
+  // page as a thank-you link: the teas to keep, a note, the Guest Book.
+  const { data: afterSitCredential, isPending: afterSitPending } = useQuery({
+    queryKey: ['guest-after-sit', magicToken],
+    queryFn: () => afterSitFromSeat(magicToken!).catch(() => null),
+    enabled: !!magicToken && isCompleted,
+    staleTime: 10 * 60_000,
   });
 
   // The way in kept on this phone (H8). Opening any guest page removes what
@@ -221,6 +232,16 @@ const GuestManagement: React.FC = () => {
   }
 
   // ---- POST-EVENT ----
+  if (isCompleted && afterSitPending) {
+    return <div className="min-h-screen bg-tea-bg" aria-busy="true" />;
+  }
+  if (isCompleted && afterSitCredential) {
+    return (
+      <main className="min-h-screen bg-tea-bg px-6 pb-nav">
+        <Suspense fallback={null}><AfterSitContent credential={afterSitCredential} /></Suspense>
+      </main>
+    );
+  }
   if (isCompleted) {
     return (
       <PostEventView

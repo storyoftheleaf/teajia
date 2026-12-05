@@ -15,7 +15,7 @@ import {
 } from './immersive';
 
 const moreLinks = [
-  { to: '/read/essay',   kicker: 'Essay',    title: 'The Long Way to the Cup', blurb: 'The woman this room woke, in her own words.' },
+  { to: '/read/essay',   kicker: 'First Person', title: 'The Long Way to the Cup', blurb: 'What tea teaches, from a father’s morning pu’er to a stained tea table.' },
   { to: '/read/tea-house', kicker: 'A Tea House', title: 'Quiet Hours',         blurb: 'The Melbourne tea house these rooms inspired.' },
   { to: '/read/ritual',  kicker: 'The Ritual', title: 'Seven Steeps',           blurb: 'The slow brewing those rooms are built around.' },
 ];

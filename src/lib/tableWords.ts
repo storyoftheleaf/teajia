@@ -36,7 +36,7 @@ export function monthWeeks(year: number, month: number): (Date | null)[][] {
   return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
 }
 
-export const WEEK_INITIALS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+export const WEEKDAY_WORDS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 /** "Saturday, 12 December" */
 export function dayWords(value: string): string {
@@ -44,7 +44,6 @@ export function dayWords(value: string): string {
   return `${WEEKDAYS[day.getDay()]}, ${day.getDate()} ${MONTHS[day.getMonth()]}`;
 }
 
-export const weekdayShort = (day: Date): string => WEEKDAYS[day.getDay()].slice(0, 3);
 
 /** "16:00" as "4:00". */
 export function clockWords(time: string): string {
