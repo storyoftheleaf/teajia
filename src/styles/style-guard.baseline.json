@@ -816,11 +816,6 @@
       "sizes": 10,
       "fonts": 8
     },
-    "src/pages/read/EssayLongWayToCup.tsx": {
-      "colors": 5,
-      "sizes": 16,
-      "fonts": 9
-    },
     "src/pages/read/FieldNotesTwoRoomsBali.tsx": {
       "colors": 13,
       "sizes": 29,
