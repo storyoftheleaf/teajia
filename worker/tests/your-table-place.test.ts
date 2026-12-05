@@ -197,11 +197,11 @@ describe('the public is told the area only', () => {
     expect(JSON.parse(hidden.text).tea_space).toBeNull();
     db.sqlite.prepare('UPDATE saved_locations SET is_host_table = 1, shown_on_spaces = 1 WHERE id = ?').run('place-studio');
     const shown = await text('/api/events/space-night-k3x9q2m7wz/public');
-    expect(JSON.parse(shown.text).tea_space).toEqual({ id: 'place-studio', name: 'Studio' });
+    expect(JSON.parse(shown.text).tea_space).toEqual({ id: 'place-studio', name: 'Studio', photos: [] });
     expectNoSecrets(shown.text);
     // A shop's session held in its host's own tea space, kept in their personal account.
     session('shop-space', adrian.accountId, 'place-studio', { visibility: 'unlisted' });
-    expect(JSON.parse((await text('/api/events/shop-space-k3x9q2m7wz/public')).text).tea_space).toEqual({ id: 'place-studio', name: 'Studio' });
+    expect(JSON.parse((await text('/api/events/shop-space-k3x9q2m7wz/public')).text).tea_space).toEqual({ id: 'place-studio', name: 'Studio', photos: [] });
   });
 
   it('says nothing for a session at a place that is not the table', async () => {

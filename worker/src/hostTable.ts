@@ -16,6 +16,8 @@ export type HostedTableInput = {
   name?: string | null;
   /** The public line naming where the table is, already read by hostTableArea.ts. */
   area?: string | null;
+  /** Made unseen (draft), for a table that waits on a space owner's yes (teaSpaceAsks.ts). */
+  held?: boolean;
   appOrigin: string;
 };
 
@@ -125,9 +127,9 @@ export async function createHostedTable(db: D1Database, input: HostedTableInput)
       id, account_id, host_user_id, title, slug, event_date, timezone, total_capacity, door,
       requires_approval, area_hint, public_visibility, network_discovery, status, lifecycle_status,
       claim_window_minutes, event_format, gathering_type, recap_status, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unlisted', 0, 'active', 'published',
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unlisted', 0, ?, ?,
       60, 'private_tasting', 'private', 'draft', datetime('now'), datetime('now'))
   `).bind(id, accountId, hostUserId, title, slug, instant.toISOString(), timezone, seats, door, door === 'link' ? 0 : 1,
-    input.area ?? null).run();
+    input.area ?? null, ...(input.held ? ['draft', 'draft'] : ['active', 'published'])).run();
   return { id, slug, link: `${appOrigin}/event/${slug}` };
 }

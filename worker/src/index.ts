@@ -31,7 +31,7 @@ import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentSt
 import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
-import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks } from './teaSpaceAsks';
+import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes } from './teaSpaceAsks';
 import { readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { teaTableRoutes } from './teaTable';
@@ -13090,7 +13090,8 @@ const PUBLIC_EVENT_DISCOVERY = "e.public_visibility = 'public' AND e.network_dis
 async function shownTeaSpaceOf(db: D1Database, locationId: string | null) {
   if (!locationId) return null;
   const space = await readShownSpace(db, locationId).catch(() => null);
-  return space ? { id: space.id, name: space.name } : null;
+  // Its photographs are public with it; the table's card opens on the first.
+  return space ? { id: space.id, name: space.name, photos: space.photos } : null;
 }
 
 // The public answer names the place (location_name, area_hint) and never the
@@ -13201,7 +13202,8 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
     venue_photos: venuePhotos,
     // The tea space it is held in, when that space is shown on Tea spaces:
     // its own page carries the room's words and photographs, never where it is.
-    tea_space: await shownTeaSpaceOf(env.DB, locationId ? String(locationId) : null),
+    // A table at someone else's space carries no place of its own: the space whose owner said yes (teaSpaceAsks.ts).
+    tea_space: await shownTeaSpaceOf(env.DB, locationId ? String(locationId) : await spaceSaidYes(env.DB, String(eventId)).catch(() => null)),
     // Its circle or series by name, and a series' other sessions anyone may find (Launch 5, M4).
     // Only while circles are open; never an address, never a count.
     ...(await seriesAnswer(env, event)),
@@ -13819,7 +13821,7 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
             v.photos AS venue_photos,
             ${privateHostDoorSql(env)} AS door_open,
             ${personalAccountSql('a')} AS private_host,
-            (a.public_enabled = 1 AND a.status = 'active') AS account_public
+            (a.public_enabled = 1 AND a.status = 'active') AS account_public, a.whatsapp_number AS host_whatsapp
      FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id
      JOIN accounts a ON a.id = e.account_id
@@ -13912,8 +13914,14 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
      FROM guest_invites WHERE parent_attendee_id = ?`
   ).bind(attendee.id).all();
 
+  // A person's table: a guest with a seat may write to the host on WhatsApp,
+  // on the number the host keeps on their own account, while the way is theirs.
+  const hostWhatsapp = showWay && Number(attendee.private_host) === 1 && typeof attendee.host_whatsapp === 'string'
+    ? attendee.host_whatsapp.trim() || null : null;
+
   return guestPageResponse({
     attendee: {
+      host_whatsapp: hostWhatsapp,
       id: attendee.id,
       full_name: attendee.full_name,
       phone_number: attendee.phone_number,
@@ -18345,6 +18353,7 @@ const handleCreateHostedTable: Handler = async (request, env) => {
   if ('refused' in space && !otherSpace) return restError(space.refused.status, space.refused.error, space.refused.code);
   const table = await createHostedTable(env.DB, {
     ...input, area: otherSpace ? otherSpace.area : area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),
+    held: Boolean(otherSpace),
   });
   // The stub (hostTable.ts) returns null until slice H3 builds it.
   if (!table) return json({ error: 'Not built yet' }, 501);

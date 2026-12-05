@@ -15,6 +15,7 @@ import {
 } from '../../../lib/tableWords';
 import { DOOR_WORDS } from '../hostTableParts';
 import { useTeaSpaceOwner } from '../TeaSpacePageEditor';
+import '../../teaSpace/teaSpace.css';
 import './tableCard.css';
 
 export interface TableCardValue {
@@ -85,11 +86,19 @@ function DayGlyph({ date }: { date: string }) {
 }
 
 /** The cups on their line, one per seat, wrapping past a row. */
-export function CupRow({ seats, steaming, freshLast }: { seats: number; steaming?: boolean; freshLast?: boolean }) {
+export function CupRow({ seats, steaming, freshLast, taken }: {
+  seats: number; steaming?: boolean; freshLast?: boolean;
+  /** On a table's own page: this many cups are poured (taken seats, steaming); the rest wait, faint. */
+  taken?: number;
+}) {
+  const cupClass = (i: number) => [
+    freshLast && i === seats - 1 ? 'htc-cup-new' : '',
+    taken === undefined ? '' : i < taken ? 'htc-cup-taken' : 'htc-cup-free',
+  ].filter(Boolean).join(' ') || undefined;
   return (
     <span className={`htc-cups${steaming ? ' steaming' : ''}`} aria-hidden="true">
       {Array.from({ length: seats }, (_, i) => (
-        <SeatCup key={i} delay={(i * 260) % 2600} className={freshLast && i === seats - 1 ? 'htc-cup-new' : undefined} />
+        <SeatCup key={i} delay={(i * 260) % 2600} className={cupClass(i)} />
       ))}
     </span>
   );
@@ -216,10 +225,10 @@ function SpaceTile({ space, picked, onPick }: { space: TableCardSpace | null; pi
 }
 
 /** The photograph and the words over it: area, name, and which space. */
-function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch }: {
+function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch, areaTestId }: {
   value: TableCardValue; space: TableCardSpace | undefined; editing: boolean;
   onChange?: (next: Partial<TableCardValue>) => void; onOpen?: (tray: TableCardTray | null) => void; open?: TableCardTray | null;
-  canSwitch?: boolean;
+  canSwitch?: boolean; areaTestId?: string;
 }) {
   const cover = useSpaceCover(space);
   const title = value.name.trim() || space?.name || 'A tea table';
@@ -246,7 +255,7 @@ function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch }: {
         </>
       ) : (
         <>
-          {value.area.trim() && <span className="htc-area">{value.area.trim()}</span>}
+          {value.area.trim() && <span className="htc-area" data-testid={areaTestId}>{value.area.trim()}</span>}
           <span className="htc-words">
             <span className="htc-name">{title}</span>
             {space && value.name.trim() && <span className="htc-at">at {space.name}</span>}
@@ -347,3 +356,46 @@ export function TableCardSealed({ value, space }: { value: TableCardValue; space
     </div>
   );
 }
+
+/**
+ * A table's own page shows the card the host wrote (Adrian, 2026-12-05): the
+ * space's photograph, the day with its moon, the hour, a cup for each seat
+ * that fills as guests join, and the doors. Nothing to edit.
+ */
+export function TableGuestCard({ title, area, space, date, time, seats, taken, door, children }: {
+  title: string; area: string;
+  /** The shown tea space it is set in, with its cover; never where it is. */
+  space: { id: string; name: string; cover: string | null } | null;
+  date: string; time: string; seats: number; taken: number; door: HostedTableDoor;
+  /** The doors under the card: join, write to the host, see the space. */
+  children?: ReactNode;
+}) {
+  const value: TableCardValue = { spaceId: space?.id ?? '', area, name: title, date, time, seats, door };
+  const shownSpace: TableCardSpace | undefined = space ? { id: space.id, name: space.name, photo_url: space.cover, theirs: true } : undefined;
+  const free = Math.max(0, seats - taken);
+  const moon = date ? moonEvent(readDay(date)) : null;
+  return (
+    // Its own ground, so the card reads the same off a tea space page.
+    <div className="tsb htc-guest-ground"><div className="htc-card htc-sealed htc-guest" data-testid="table-guest-card">
+      <CardTop value={value} space={shownSpace} editing={false} areaTestId="session-area" />
+      <div className="htc-sealed-lines">
+        {date && <p><DayGlyph date={date} />{dayWords(date)}{moon && <span className="htc-moon-word">{moon} moon</span>}</p>}
+        {time && <p><SunGlyph time={time} />{hourWords(time)}</p>}
+        <p className="htc-sealed-seats" data-testid="table-guest-seats">
+          <CupRow seats={seats} taken={taken} steaming />
+          <span>{free === 0 ? 'The table is full' : free === seats ? seatWords(seats) : `${seatWords(free)} left`}</span>
+        </p>
+        <p><DoorDrawing kind={door} className="htc-glyph htc-glyph-door" />{GUEST_DOOR_WORDS[door]}</p>
+      </div>
+      {children && <div className="htc-guest-doors">{children}</div>}
+      <svg className="htc-key" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" pathLength={1} /></svg>
+    </div></div>
+  );
+}
+
+/** How a guest gets a seat, said to the guest. */
+const GUEST_DOOR_WORDS: Record<HostedTableDoor, string> = {
+  request: 'The host says yes to each guest',
+  link: 'Your name keeps a seat',
+  open: 'Ask, and the host says yes',
+};
