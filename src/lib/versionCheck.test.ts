@@ -62,6 +62,25 @@ describe('reloadIntoNewerBuild', () => {
 
   it('does not reload twice inside the cooldown, so it cannot loop', async () => {
     serverBuild('a-newer-build');
+    sessionStorage.setItem('versionReloadAt', `${Date.now()}:${__BUILD_ID__}`);
+    const { reloadIntoNewerBuild } = await load();
+    expect(await reloadIntoNewerBuild()).toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('reloads again when the last reload came from an older build and another deploy landed', async () => {
+    // 2026-12-06: the app reloaded into a new build, the next deploy landed
+    // seconds later, and tapping Read showed "Importing a module script failed".
+    serverBuild('the-deploy-after-that');
+    sessionStorage.setItem('versionReloadAt', `${Date.now()}:an-older-build`);
+    const { reloadIntoNewerBuild } = await load();
+    expect(await reloadIntoNewerBuild()).toBe(true);
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(sessionStorage.getItem('versionReloadAt')).toMatch(new RegExp(`:${__BUILD_ID__}$`));
+  });
+
+  it('treats an old-format marker as this build', async () => {
+    serverBuild('a-newer-build');
     sessionStorage.setItem('versionReloadAt', String(Date.now()));
     const { reloadIntoNewerBuild } = await load();
     expect(await reloadIntoNewerBuild()).toBe(false);

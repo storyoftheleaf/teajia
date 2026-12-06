@@ -8,9 +8,28 @@ import { clearStaleAppCaches } from './recoverFromChunkError';
 // Cap version-triggered reloads so a genuinely wedged browser (one where even a
 // purge + reload can't reach the new build) settles on the old-but-working
 // shell instead of reloading in a tight loop. Survives the reload via
-// sessionStorage.
+// sessionStorage as "<time>:<build reloaded from>".
+//
+// Only a reload made FROM THIS SAME BUILD counts. A reload that worked lands on
+// a newer build, so a second deploy minutes later (auto-merge ships several a
+// morning) may reload again. Counting every reload is what left Read on
+// "Importing a module script failed" in the iPhone app on 2026-12-06: the app
+// had reloaded into one build, the next deploy landed inside 30 seconds, and
+// the tap on Read was refused its reload.
 const RELOAD_KEY = 'versionReloadAt';
 const RELOAD_COOLDOWN = 30_000;
+
+/** True when this very build already reloaded a moment ago and is still here. */
+function reloadedFromThisBuildJustNow(now: number): boolean {
+  const [at, from] = (sessionStorage.getItem(RELOAD_KEY) || '').split(':');
+  if (now - Number(at || '0') >= RELOAD_COOLDOWN) return false;
+  // An entry without a build (the old format) is treated as this build.
+  return !from || from === __BUILD_ID__;
+}
+
+function markReload(now: number) {
+  sessionStorage.setItem(RELOAD_KEY, `${now}:${__BUILD_ID__}`);
+}
 
 let lastCheck = 0;
 let reloading = false;
@@ -28,9 +47,8 @@ async function check() {
       // Already reloaded for a version mismatch a moment ago and still stale?
       // Stop, don't loop; the shipped chunk-error recovery + next real visit
       // will converge.
-      const lastReload = Number(sessionStorage.getItem(RELOAD_KEY) || '0');
-      if (now - lastReload < RELOAD_COOLDOWN) return;
-      sessionStorage.setItem(RELOAD_KEY, String(now));
+      if (reloadedFromThisBuildJustNow(now)) return;
+      markReload(now);
       reloading = true;
       await clearStaleAppCaches();
       window.location.reload();
@@ -52,8 +70,8 @@ export function isChunkLoadError(error: unknown): boolean {
  * instead of showing the error screen: the visitor sees a moment of loading,
  * not "Something went wrong" (2026-10-07, /read/porcelain-and-tea).
  *
- * Shares the version reload's cooldown, so it can reload at most once per 30
- * seconds per tab. That is what keeps it from the rapid-flashing loop the
+ * Shares the version reload's cooldown, so one build reloads at most once per
+ * 30 seconds per tab. That is what keeps it from the rapid-flashing loop the
  * lazy-import retry warns about: a second failure inside the window, or a
  * server still on this build, answers false and the caller shows its screen.
  */
@@ -61,13 +79,12 @@ export async function reloadIntoNewerBuild(): Promise<boolean> {
   if (reloading) return true;
   try {
     const now = Date.now();
-    const lastReload = Number(sessionStorage.getItem(RELOAD_KEY) || '0');
-    if (now - lastReload < RELOAD_COOLDOWN) return false;
+    if (reloadedFromThisBuildJustNow(now)) return false;
     const res = await fetch(`/version.json?ts=${now}`, { cache: 'no-store' });
     if (!res.ok) return false;
     const data = (await res.json()) as { buildId?: string };
     if (!data.buildId || data.buildId === __BUILD_ID__) return false;
-    sessionStorage.setItem(RELOAD_KEY, String(now));
+    markReload(now);
     reloading = true;
     await clearStaleAppCaches();
     window.location.reload();
