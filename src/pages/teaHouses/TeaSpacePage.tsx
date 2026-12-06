@@ -87,10 +87,9 @@ export default function TeaSpacePage() {
   const served = space.served_by;
   // A space that is a house of its own (Adrian, 2026-12-06: the Intaaya
   // retreat's tea temple) is that house's, with its own links, not the
-  // account's person.
+  // account's person; and no one else hosts at it from here.
   const keeper = space.keeper ?? null;
   const keeperLinks = space.keeper_links ?? [];
-  // A house of its own keeps its own door: no one else hosts at it from here.
   const hostHere = !owner.owned && !keeper && yourTablePlaceOpen();
 
   return (
@@ -154,7 +153,7 @@ export default function TeaSpacePage() {
           <ul className="tsp-gallery" aria-label={`Photographs of ${space.name}`}>
             {more.map(url => (
               <li key={url} className="tsp-gallery-photo">
-                <img src={mediaUrl(url)} alt="" loading="lazy" decoding="async" className="tsb-img" />
+                <BandImage src={mediaUrl(url)} />
                 {editing && <SpacePhotoEditButton editor={photoEdit} url={url} label="this photograph" />}
               </li>
             ))}

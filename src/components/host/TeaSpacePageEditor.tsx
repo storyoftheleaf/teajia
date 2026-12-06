@@ -21,6 +21,7 @@ import type { TeaSpacePageAnswer, TeaSpacePageWords } from '../../lib/hostingApi
 import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
 import { WayStepPhoto } from '../events/WayStepPhoto';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
+import { BandImage, isBandFilm } from '../teaSpace/TeaSpaceBands';
 import { hostSmallText } from './hostTableParts';
 
 export const SPACE_PHOTOS_MAX = 8;
@@ -128,6 +129,7 @@ export type SpacePhotoEdit = ReturnType<typeof useSpacePhotoEdit>;
 
 /** The Edit photo button laid over one of the page's photographs. */
 export function SpacePhotoEditButton({ editor, url, label }: { editor: SpacePhotoEdit; url: string; label: string }) {
+  if (isBandFilm(url)) return null;
   return (
     <span className="tsp-photo-edit">
       <Button type="button" variant="secondary" size="sm" className="tap-target" loading={editor.busy === url} disabled={editor.busy !== null}
@@ -149,10 +151,12 @@ export function SpacePhotos({ owner, name, editor }: { owner: TeaSpaceOwner; nam
         <ul className="tsp-gallery" aria-label={`Photographs of ${name}`}>
           {photos.map((url, index) => (
             <li key={url} className="tsp-edit-photo">
-              <img src={mediaUrl(url)} alt={index === 0 ? `The cover of ${name}` : `A photograph of ${name}`} className="tsb-img" loading="lazy" />
+              <BandImage src={mediaUrl(url)} alt={index === 0 ? `The cover of ${name}` : `A photograph of ${name}`} />
               <div className="tsp-edit-photo-tools">
-                <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={editor.busy !== null}
-                  loading={editor.busy === url} aria-label={`Edit photograph ${index + 1}`} onClick={() => { void editor.edit(url); }}>Edit</Button>
+                {!isBandFilm(url) && (
+                  <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={editor.busy !== null}
+                    loading={editor.busy === url} aria-label={`Edit photograph ${index + 1}`} onClick={() => { void editor.edit(url); }}>Edit</Button>
+                )}
                 {index === 0
                   ? <span className="tsb-meta">Cover</span>
                   : <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={owner.save.isPending}
@@ -180,7 +184,7 @@ export function TeaSpaceCard({ placeId, name }: { placeId: string; name: string 
   return (
     <Link to={teaSpacePath(placeId)} className="tap-target flex min-w-0 items-center gap-3 rounded-md border border-tea-border p-2 hover:border-tea-gold"
       data-testid="tea-space-card">
-      {cover
+      {cover && !isBandFilm(cover)
         ? <img src={mediaUrl(cover)} alt="" className="h-16 w-20 shrink-0 rounded object-cover" loading="lazy" />
         : <span className="flex h-16 w-20 shrink-0 items-center justify-center rounded border border-tea-border text-tea-text-sec type-small">No photo</span>}
       <span className="min-w-0">
