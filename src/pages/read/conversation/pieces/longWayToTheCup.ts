@@ -24,7 +24,8 @@
 import type { ConversationSpec, Shot } from '../spec';
 
 const shots = {
-  portrait: { slot: 'portrait', file: 'adrian-pouring.jpg', alt: 'Adrian at the tea table, holding a cup out across it', y: 0.35 },
+  // The cover Adrian chose for this piece (2026-12-06), graded with the rest.
+  portrait: { slot: 'cover', file: 'adrian-pouring-light.jpg', alt: 'Adrian pouring tea at a low wooden table, morning light on the wall behind him', x: 0.45, y: 0.65 },
   puerhCake: { slot: 'puerh-cake', file: 'puerh-cake.jpg', alt: 'An old pu’er cake on a tray, its paper wrapper opened beside it', y: 0.6 },
   darkCup: { slot: 'dark-cup', file: 'dark-cup.jpg', alt: 'A cup of dark tea on a saucer, on worn wood' },
   sharing: { slot: 'sharing', file: 'sharing.jpg', alt: 'A guest lifting a cup at the tea table' },
