@@ -52,8 +52,23 @@ export type PublicTeaSpace = {
   pour: string | null;
   /** In order, the first the cover. */
   photos: string[];
+  /** The house the space belongs to, when it is a house of its own ("Intaaya"), and its own links. */
+  keeper?: string | null;
+  keeper_links?: string[];
+  /** What Teajia brought to the space; only ever on the site's own people's spaces. */
+  teajia?: string | null;
   served_by: { name: string; slug: string } | null;
 };
+
+/** How an outside link of a space's keeper reads: "On Instagram", or the site's own name. */
+export function keeperLinkLabel(url: string): string {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return host === 'instagram.com' ? 'On Instagram' : host;
+  } catch {
+    return url;
+  }
+}
 
 export type TeaSpacesAnswer = {
   houses: { name: string; slug: string; spaces: string[] }[];

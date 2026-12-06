@@ -32,7 +32,7 @@ import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
 import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes } from './teaSpaceAsks';
-import { readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
+import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { teaTableRoutes } from './teaTable';
 import { knowThisTeaRoutes } from './knowThisTea';
@@ -18910,7 +18910,8 @@ const handleYourTeaSpaceShown: Handler = async (request, env, params) => {
   return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)));
 };
 
-// GET and PUT /api/me/your-table/:id/page {line, room, table, pour, photos}:
+// GET and PUT /api/me/your-table/:id/page {line, room, table, pour, photos,
+// keeper, keeper_links, teajia (the site's own people only)}:
 // the public page of one of the host's tea spaces, its words and photographs
 // in order, the first the cover (teaSpacePages.ts). POST
 // /api/me/your-table/:id/page/photos (multipart, one photograph already framed
@@ -18948,7 +18949,10 @@ const handleYourTeaSpacePage: Handler = async (request, env, params) => {
     return hostTableJson({ page, shown: await isShown(), ...about }, 201);
   }
   const body = await request.json().catch(() => null) as Record<string, unknown> | null;
-  const next = readSpacePageInput(body, account.id, current);
+  const role = body?.teajia !== undefined
+    ? (await env.DB.prepare('SELECT platform_role FROM users WHERE id = ?').bind(host.userId).first<{ platform_role: string | null }>())?.platform_role
+    : null;
+  const next = readSpacePageInput(body, account.id, current, isSiteOwn(role));
   if ('refused' in next) return restError(next.refused.status, next.refused.error, next.refused.code);
   const page = await saveSpacePage(env.DB, account.id, params.id, next);
   // Shown on the Tea spaces page, or taken off, in the same save.

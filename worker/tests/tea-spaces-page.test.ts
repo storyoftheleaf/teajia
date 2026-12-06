@@ -61,7 +61,8 @@ describe('the tea spaces page', () => {
     const page = await send('/api/tea-spaces');
     const text = await page.clone().text();
     expect((await page.json()).spaces).toEqual([
-      { id: 'garden', name: 'The garden room', area: 'Ubud, near the market', line: null, room: null, table: null, pour: null, photos: [], served_by: { name: 'Mei Lin', slug: 'mei-lin' } },
+      { id: 'garden', name: 'The garden room', area: 'Ubud, near the market', line: null, room: null, table: null, pour: null, photos: [],
+        keeper: null, keeper_links: [], teajia: null, served_by: { name: 'Mei Lin', slug: 'mei-lin' } },
     ]);
     for (const secret of ['Jalan', 'maps.example', 'by the river', 'The tea room', 'Not Yet House']) {
       expect(text).not.toContain(secret);
@@ -99,7 +100,8 @@ describe('the tea spaces page', () => {
     const text = await one.clone().text();
     expect((await one.json()).space).toEqual({
       id: 'garden', name: 'The garden room', area: 'Ubud, near the market', line: 'A low table by a window onto the garden.', room: 'Plaster walls, one scroll.',
-      table: 'Old elm.', pour: 'Gongfu, slowly.', photos: ['/photos/tea-spaces/hall-arch.webp'], served_by: { name: 'Mei Lin', slug: 'mei-lin' },
+      table: 'Old elm.', pour: 'Gongfu, slowly.', photos: ['/photos/tea-spaces/hall-arch.webp'],
+      keeper: null, keeper_links: [], teajia: null, served_by: { name: 'Mei Lin', slug: 'mei-lin' },
     });
     for (const secret of ['Jalan', 'maps.example']) expect(text).not.toContain(secret);
     expect((await send('/api/tea-spaces/tearoom')).status).toBe(404);
@@ -112,5 +114,27 @@ describe('the tea spaces page', () => {
     expect((await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'owner', body: { line: 'Mine now' } })).status).toBeGreaterThanOrEqual(400);
     expect((await send('/api/me/your-table/garden/page', { method: 'PUT', body: { line: 'Mine now' } })).status).toBe(401);
     expect((await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: { photos: ['https://media.teajia.co/accounts/mei-home/tea-space-pages/a.jpg'] } })).status).toBe(200);
+  });
+
+  it('a space that is a house of its own names its keeper and links; only Teajia’s own people say what Teajia brought', async () => {
+    const keeper = await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: {
+      keeper: 'The Cliff House', keeper_links: ['https://cliff.example/', 'https://www.instagram.com/cliffhouse'], shown: true,
+    } });
+    expect(keeper.status, await keeper.clone().text()).toBe(200);
+    expect((await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: { keeper_links: ['javascript:alert(1)'] } })).status).toBe(400);
+    expect((await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: { keeper_links: ['http://cliff.example/'] } })).status).toBe(400);
+    expect((await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: { teajia: 'Teajia set it up.' } })).status).toBe(403);
+    expect((await (await send('/api/tea-spaces/garden')).json()).space).toMatchObject({
+      keeper: 'The Cliff House', keeper_links: ['https://cliff.example/', 'https://www.instagram.com/cliffhouse'], teajia: null,
+    });
+
+    // Written straight into the row, it still shows only on the site's own people's spaces.
+    db.exec("UPDATE tea_space_pages SET teajia = 'Teajia set it up.' WHERE place_id = 'garden'");
+    expect((await (await send('/api/tea-spaces/garden')).json()).space.teajia).toBeNull();
+    db.exec("UPDATE users SET platform_role = 'platform_owner' WHERE id = 'mei'");
+    expect((await (await send('/api/tea-spaces/garden')).json()).space.teajia).toBe('Teajia set it up.');
+    const own = await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: { teajia: 'Teajia trained the staff.' } });
+    expect(own.status, await own.clone().text()).toBe(200);
+    expect((await (await send('/api/tea-spaces/garden')).json()).space.teajia).toBe('Teajia trained the staff.');
   });
 });
