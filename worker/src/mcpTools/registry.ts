@@ -2,6 +2,7 @@ import type { CurateFinalizeMovement } from '../curateImports';
 import type { StockMovementInput } from '../inventoryDomain';
 import type { ReservePartySeatsInput } from '../eventDomain';
 import type { OwnHostedTable } from '../hostTableGuests';
+import type { HostSeatChange } from '../hostSeatEmail';
 
 export interface Launch3Services {
   ownTable: (auth: ToolAuth, tableId: string) => Promise<{ table: OwnHostedTable; stopped: boolean } | null>;
@@ -9,6 +10,8 @@ export interface Launch3Services {
   setTasting: (table: OwnHostedTable, userId: string, isTasting: boolean) => Promise<Response>;
   releaseGuest: (table: OwnHostedTable, attendeeId: string, email: string, preview: boolean) => Promise<Response>;
   setHostingStopped: (auth: ToolAuth, userId: string, stopped: boolean) => Promise<Response>;
+  /** Email the table's host that a guest gave a seat back, as the guest's own page does (worker/src/hostSeatEmail.ts). */
+  tellHostAboutSeat: (seat: HostSeatChange) => Promise<void>;
   limitReport: () => Promise<Response | null>;
   /** A session's id from its public link, on the rule the report route reads it by (A11-9). */
   sessionBySlug: (slug: string) => Promise<string | null>;
