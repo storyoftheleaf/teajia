@@ -332,8 +332,9 @@
      glare can't lift it past the text; muted tokens raised well above AA.
 
      This ground is #22201c and stays there. It looks grey whenever the paper
-     and grain layers above it blend against nothing, and the fix for that is
-     in .paper-ground, not here: warming these tokens to compensate makes the
+     and grain blend against nothing (Safari does that to a fixed layer on the
+     root background), and the fix for that is in .paper-ground, which now
+     paints this colour itself: warming these tokens to compensate makes the
      ground wrong everywhere else in the app. */
   --tea-bg: #22201c;
   --tea-bg-rgb: 34 32 28;
