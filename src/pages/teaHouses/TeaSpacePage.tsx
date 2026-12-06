@@ -73,9 +73,14 @@ export default function TeaSpacePage() {
 
   const [cover, ...rest] = space.photos;
   const answered = editing ? ANSWERS : ANSWERS.filter(answer => space[answer.key]);
-  // Each answer takes the next photograph; what is left shows after them.
+  // Each answer takes the next photograph; the closing seat takes the last one
+  // left after them (or the cover again, far from it, when none is left), and
+  // whatever remains between shows as the gallery: no photograph shows twice
+  // in a row.
   const beside = rest.slice(0, answered.length);
-  const more = rest.slice(answered.length);
+  const after = rest.slice(answered.length);
+  const closing = after[after.length - 1] ?? cover ?? '/photos/tea-houses/cover.webp';
+  const more = after.slice(0, -1);
   const served = space.served_by;
 
   return (
@@ -153,7 +158,7 @@ export default function TeaSpacePage() {
       )}
 
       <ActionBand
-        src={mediaUrl(rest[rest.length - 1] ?? cover ?? '/photos/tea-houses/cover.webp')}
+        src={mediaUrl(closing)}
         title="Ask for a"
         italic="seat"
         line="The next sits, and how to ask for one."

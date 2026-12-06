@@ -376,6 +376,10 @@
   list-style: none;
 }
 .tsp-gallery li { aspect-ratio: 4 / 5; overflow: hidden; background: transparent; }
+/* Two across on a phone: an odd count opens with one wide photograph, so no cell is left empty. */
+@media (max-width: 899px) {
+  .tsp-gallery li:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+}
 
 /* The owner writes on the page itself (TeaSpacePage): the same type, a faint
    hairline under each line so it reads as writable, nothing boxed. */
@@ -430,6 +434,7 @@
   .tsb-words-in { max-width: 30rem; }
   .tsb-action-corner { width: 110px; }
   .tsp-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tsp-gallery li:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 }
 
 @media (prefers-reduced-motion: reduce) {
