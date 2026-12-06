@@ -2215,52 +2215,38 @@ input[type="number"]::-webkit-outer-spin-button {
    already carry rather than introducing a second texture system, and it
    blends with overlay so it moves lightness only. Screen or lighten would
    lift the warm espresso toward flat grey and pull the colour out of it. */
-/* The two texture layers below blend with mix-blend-mode: overlay, and overlay
-   only works when there is something under it to modulate. That is the whole
-   reason this page kept coming out grey.
+/* Why the ground paints its own colour, and blends inside one element.
 
-   `isolation: isolate` here made this element a stacking context, so the layers
-   blended against ITS backdrop instead of the page's. The element is inset by
-   the main column's padding, so outside its box the backdrop was empty, overlay
-   had nothing to work on, and the layers fell back to painting grey paper flat.
-   That is why the gutters read as grey stripes beside a brown page, and why
-   warming the token never reached them.
+   It used to be two fixed layers with mix-blend-mode: overlay, blending against
+   the page's background. Chrome does that; Safari, and so every browser on an
+   iPhone, does not blend a fixed layer with the root background. The layers fell
+   back to painting the grey paper and grey noise flat, and the tea page came out
+   mid-grey with a coarse grain on every phone.
 
-   Without the isolation the layers sit in the root stacking context, one step
-   below the content and one step above the page ground, and blend against the
-   real background. Overlay against it resolves to a per-channel scale, which is
-   hue-preserving, so the ground stays brown edge to edge. Nothing else paints
-   at this depth, which is what made the isolation safe to remove. Do not give
-   this element a background of its own: at z-index -1 the layers paint BELOW an
-   element background, so an opaque one would hide them completely. */
+   So the ground is one fixed layer that holds its own colour and both textures,
+   joined with background-blend-mode, which blends only within the element and
+   works the same everywhere. background-blend-mode has no per-layer opacity, so
+   the strengths are baked into the images: label-paper-ground.jpg is the paper
+   greyed and pulled toward mid-grey by 0.22, and --alcove-grain-ground is the
+   grain at its 0.28. Overlay against mid-grey changes nothing, so this is the
+   same picture the two layers drew in Chrome, to within a level.
+
+   It sits at z-index -1 below the content, so do not give .paper-ground a
+   background of its own: an opaque one would hide it. */
 .paper-ground {
   position: relative;
   min-height: 100vh;
 }
-/* Two layers, at the artboard's own settings: the paper stock at 400px and
-   0.22, then the fine grain at 200px and 0.28, both overlay so they move
-   lightness and leave the hue. The paper is what gives the ground its body;
-   grain alone read as noise over a flat colour, which is why the page looked
-   thinner than the board. Both fixed to the viewport so neither has an edge. */
-.paper-ground::before,
-.paper-ground::after {
+.paper-ground::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  mix-blend-mode: overlay;
-}
-.paper-ground::before {
-  background-image: url('/textures/label-paper.jpg');
-  background-size: 400px 400px;
-  filter: grayscale(1);
-  opacity: 0.22;
-}
-.paper-ground::after {
-  background-image: var(--alcove-grain);
-  background-size: 200px 200px;
-  opacity: 0.28;
+  background-color: rgb(var(--tea-bg-rgb));
+  background-image: var(--alcove-grain-ground), url('/textures/label-paper-ground.jpg');
+  background-size: 200px 200px, 400px 400px;
+  background-blend-mode: overlay, overlay;
 }
 
 /* The label plate: the tea's name on a field of the label stock, with a
@@ -4652,8 +4638,7 @@ body.cart-panel-open .commerce-dock {
   .link-tea-page { left: var(--teajia-sidebar-w, 0px); }
   /* The tea page's paper is laid over the whole window; here it stops at the
      sidebar too, or it greys the sidebar out. */
-  .link-tea-page .paper-ground::before,
-  .link-tea-page .paper-ground::after { left: var(--teajia-sidebar-w, 0px); }
+  .link-tea-page .paper-ground::before { left: var(--teajia-sidebar-w, 0px); }
 }
 
 /* Date and saving share an uninterrupted tea-coloured ground. */

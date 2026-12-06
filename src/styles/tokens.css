@@ -308,6 +308,11 @@
      as TEXTURES.alcoveGrain in designTokens, held here so CSS can reach it. */
   --alcove-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
+  /* The same grain pre-softened for the page's paper ground, which paints it
+     with background-blend-mode instead of a blended layer: flattened toward
+     mid-grey and made opaque, it is what the grain at 0.28 overlay looks like. */
+  --alcove-grain-ground: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.1' intercept='0.2'/%3E%3CfeFuncG type='linear' slope='0.1' intercept='0.2'/%3E%3CfeFuncB type='linear' slope='0.1' intercept='0.2'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
   /* The plaque's keyline: how far in it sits, its colour, and the ink of the
      tea's class, which is set into the line and so is the line's own colour,
      only strong enough to read. The desk plaque sets the inset wider. */
@@ -327,8 +332,9 @@
      glare can't lift it past the text; muted tokens raised well above AA.
 
      This ground is #22201c and stays there. It looks grey whenever the paper
-     and grain layers above it blend against nothing, and the fix for that is
-     in .paper-ground, not here: warming these tokens to compensate makes the
+     and grain blend against nothing (Safari does that to a fixed layer on the
+     root background), and the fix for that is in .paper-ground, which now
+     paints this colour itself: warming these tokens to compensate makes the
      ground wrong everywhere else in the app. */
   --tea-bg: #22201c;
   --tea-bg-rgb: 34 32 28;
