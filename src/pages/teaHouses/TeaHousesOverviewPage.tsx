@@ -130,7 +130,9 @@ export default function TeaHousesOverviewPage() {
             >
               <div data-testid="tea-spaces-space">
                 {space.line && <BandLine>{space.line}</BandLine>}
-                {space.served_by && (
+                {space.keeper ? (
+                  <p className="tsb-meta">A space of {space.keeper}</p>
+                ) : space.served_by && (
                   <p className="tsb-meta">
                     A space of{' '}
                     <Link to={`/people/${encodeURIComponent(space.served_by.slug)}`} className="tap-target inline-flex items-center underline underline-offset-4">
