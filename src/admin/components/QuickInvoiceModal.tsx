@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useLayoutEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { X, FileDown, Loader2, RotateCcw, Phone, Mail, MessageCircle, AtSign, Send, Lock, Hash, MessagesSquare, ChevronDown } from 'lucide-react';
 import Fuse from 'fuse.js';
@@ -249,6 +249,8 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const [customerInfo, setCustomerInfo] = useState<any | null>(null);
   const [customerPickerOpen, setCustomerPickerOpen] = useState(false);
   const customerRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const linesRef = useRef<HTMLElement>(null);
 
   const [lineItems, setLineItems] = useState<QuickLineItem[]>([newItem()]);
   const [currency, setCurrency] = useState<Currency>('USD');
@@ -448,6 +450,18 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       latestAddedItemId.current = null;
     }
   });
+
+  // A line added while the page is scrolled down a shelf lands above what he
+  // is looking at. The page moves by the line's height, so the tea under his
+  // thumb stays under it for the next tap.
+  const lineSpace = useRef({ count: lineItems.length, height: 0 });
+  useLayoutEffect(() => {
+    const height = linesRef.current?.offsetHeight ?? 0;
+    const body = bodyRef.current;
+    const before = lineSpace.current;
+    if (body && body.scrollTop > 0 && lineItems.length !== before.count) body.scrollTop += height - before.height;
+    lineSpace.current = { count: lineItems.length, height };
+  }, [lineItems.length, openLine]);
 
   if (!isOpen) return null;
 
@@ -793,7 +807,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     }
   };
 
-  const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const firstNameFor = customerQuery.trim().split(/\s+/)[0] || '';
   const linesSaid = lineItems.filter(item => item.name.trim()).map(item => (item.unit === 'pcs'
     ? `${item.quantity > 1 ? `${item.quantity} × ` : ''}${item.name.trim()}`
@@ -934,7 +948,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
         </header>
 
         {/* Body */}
-        <div className="overflow-y-auto overscroll-contain custom-scrollbar flex-1 min-h-0 px-4 pb-4">
+        <div ref={bodyRef} className="overflow-y-auto overscroll-contain custom-scrollbar flex-1 min-h-0 px-4 pb-4 [overflow-anchor:none]">
 
           {(customerInfo || (customerQuery.trim() && !hasWhatsapp && !opened) || customerId) && (
             <div className="pt-2 space-y-1.5">
@@ -972,7 +986,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
           )}
 
           {lineItems.length > 0 && (
-            <section data-testid="invoice-lines">
+            <section ref={linesRef} data-testid="invoice-lines">
               <p className={`${CAPS} pb-1 pt-3 text-tea-text-sec`}>On the invoice</p>
               <div className="-mx-4 h-px bg-tea-gold/20" aria-hidden />
               {lineItems.map(item => (
@@ -1007,7 +1021,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
             </div>
           )}
           {scopedEligibilityStatus === 'ready' && (
-            <InvoiceTeaGrid teas={eligibleSuggestions} amountOn={amountOn} onAdd={addFromField} compact={lineItems.length > 0} />
+            <InvoiceTeaGrid teas={eligibleSuggestions} amountOn={amountOn} onAdd={addFromField} />
           )}
 
           {/* Currency, shipping, notes and the message, folded until wanted */}

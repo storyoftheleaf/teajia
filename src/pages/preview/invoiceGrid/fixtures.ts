@@ -60,8 +60,8 @@ function product([seller, number, name, type, year, price, stock, origin, form, 
   } as unknown as Product;
 }
 
-const PRODUCTS = ROWS.map(product);
-const ELIGIBLE: EligibleSalesProduct[] = ROWS.map(([seller, number, name, type, , , stock]) => ({
+export const PRODUCTS = ROWS.map(product);
+export const ELIGIBLE: EligibleSalesProduct[] = ROWS.map(([seller, number, name, type, , , stock]) => ({
   quantity_unit: type === 'Teaware' ? 'unit' : 'g', product_id: `p-${seller}-${number}`, product_name: name,
   owner_id: null, owner_name: null, physical_quantity: stock, held_quantity: 0, available_quantity: stock,
   price_floor: null, grant_id: null, permission_reason: 'account_owner',
