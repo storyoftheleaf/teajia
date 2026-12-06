@@ -142,7 +142,7 @@ export function teawareFacts(item: InventoryItem): Fact[] {
 interface ReadingSection {
   label: string;
   paragraphs?: string[];
-  links?: { name: string; href?: string }[];
+  links?: { name: string; href?: string; appearance?: 'button' }[];
 }
 
 export interface ProductReading {
