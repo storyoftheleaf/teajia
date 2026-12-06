@@ -32,7 +32,7 @@ import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
 import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes } from './teaSpaceAsks';
-import { readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
+import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { teaTableRoutes } from './teaTable';
 import { knowThisTeaRoutes } from './knowThisTea';
@@ -280,7 +280,7 @@ import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutati
 import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
 import { RouteRefusal, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
 import { serveCatalogTeaReading } from './catalogTeaReading';
-import { applyReviewedWordingFallback, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
+import { applyReviewedWordingFallback, hideUnconfirmedProvenance, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
 import { serveStockGalleryProposal } from './stockGalleryProposal';
 import { serveYixingOwnerReview } from './yixingOwnerReview';
 import { handleLibraryPreview, LIBRARY_PREVIEW_ORIGIN } from './libraryPreview';
@@ -4177,6 +4177,7 @@ const handleGetCatalog: Handler = async (request, env) => {
       piece_weight_g: p.piece_weight_g,
       is_available: (p.stock_grams || 0) > 0,
     };
+    hideUnconfirmedProvenance(out);
     if (trust_tier === 'verified' || trust_tier === 'partner') {
       out.wholesale_price = p.wholesale_price;
     }
@@ -6336,6 +6337,20 @@ const handleGetAttention: Handler = async (request, env) => {
 };
 
 // ── Invoices ──
+/**
+ * The number the next invoice will carry, for the New Invoice sheet to show
+ * before it is saved (Adrian, 2026-12-06: "There'd be an invoice number so I
+ * could just reference it"). Read only: the number is still taken when the
+ * invoice is created, so another invoice saved first takes it.
+ */
+const handleNextInvoiceNumber: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'sell');
+  if ('error' in ctx) return ctx.error;
+  const row = await env.DB.prepare('SELECT invoice_seq, invoice_prefix FROM accounts WHERE id = ?')
+    .bind(ctx.accountId).first<{ invoice_seq: number | null; invoice_prefix: string | null }>();
+  return json({ number: formatInvoiceNumber(row?.invoice_prefix ?? null, (Number(row?.invoice_seq) || 0) + 1) });
+};
+
 const handleGetInvoices: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
@@ -18910,7 +18925,8 @@ const handleYourTeaSpaceShown: Handler = async (request, env, params) => {
   return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)));
 };
 
-// GET and PUT /api/me/your-table/:id/page {line, room, table, pour, photos}:
+// GET and PUT /api/me/your-table/:id/page {line, room, table, pour, photos,
+// keeper, keeper_links, teajia (the site's own people only)}:
 // the public page of one of the host's tea spaces, its words and photographs
 // in order, the first the cover (teaSpacePages.ts). POST
 // /api/me/your-table/:id/page/photos (multipart, one photograph already framed
@@ -18948,7 +18964,10 @@ const handleYourTeaSpacePage: Handler = async (request, env, params) => {
     return hostTableJson({ page, shown: await isShown(), ...about }, 201);
   }
   const body = await request.json().catch(() => null) as Record<string, unknown> | null;
-  const next = readSpacePageInput(body, account.id, current);
+  const role = body?.teajia !== undefined
+    ? (await env.DB.prepare('SELECT platform_role FROM users WHERE id = ?').bind(host.userId).first<{ platform_role: string | null }>())?.platform_role
+    : null;
+  const next = readSpacePageInput(body, account.id, current, isSiteOwn(role));
   if ('refused' in next) return restError(next.refused.status, next.refused.error, next.refused.code);
   const page = await saveSpacePage(env.DB, account.id, params.id, next);
   // Shown on the Tea spaces page, or taken off, in the same save.
@@ -34642,6 +34661,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/invoices', handleGetInvoices],
   ['POST', '/api/invoices', handleCreateInvoice],
   ['GET', '/api/invoices/create-requests/:key', handleFindCreatedInvoice],
+  ['GET', '/api/invoices/next-number', handleNextInvoiceNumber],
   ['GET', '/api/invoices/:id/items', handleGetInvoiceItems],
   ['GET', '/api/invoices/:id/stock-places', handleGetInvoiceStockPlaces],
   ['PUT', '/api/invoices/:id/items/:lineId/stock-place', handleChooseInvoiceLinePlace],

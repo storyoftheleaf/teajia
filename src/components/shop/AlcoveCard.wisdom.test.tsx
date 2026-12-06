@@ -54,6 +54,21 @@ describe('Wisdom in the shared product page', () => {
     expect(GENERATED_CLAIMS.every(claim => claim.reviewState === 'approved' && !claim.withdrawn)).toBe(true);
   });
 
+  it('shows Inward’s recorded opening without the retired lot history', () => {
+    const id = '82124f03-a6a6-4a40-8a5b-cf1fc715ce8c';
+    const opening = 'The handwritten label reads “Liu Pao”, another spelling of Liu Bao.';
+    const markup = renderPage({
+      id, slug: 'inward', category: 'tea', type: 'Liu Bao', form: 'Loose',
+      name: 'Inward', variant: 'Liu Bao', year: '', origin: '',
+      description: opening, tags: [], image: '', cost_price: '', stock_g: 0, ordersPaused: true,
+    });
+    expect(markup).toContain(opening);
+    expect(markup).not.toContain('data-composed-entry="' + id + '"');
+    expect(markup).not.toMatch(/Cangwu|1980/);
+    expect(markup).toContain('Ordering is paused while we count this tea.');
+    expect(markup).not.toContain('data-page-order');
+  });
+
   it('shows the approved Naka wording and keeps the link to Menghai', () => {
     const markup = renderPage(PILOT_FIXTURES.naka.item);
     expect(markup).toContain('data-composed-entry="' + PILOT_FIXTURES.naka.item.id + '"');

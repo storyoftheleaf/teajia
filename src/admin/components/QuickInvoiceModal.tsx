@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { X, Search, FileDown, Loader2, RotateCcw, Phone, Mail, MessageCircle, AtSign, Send, Lock, Hash, MessagesSquare } from 'lucide-react';
+import React, { useState, useEffect, useMemo, useRef, useLayoutEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { X, FileDown, Loader2, RotateCcw, Phone, Mail, MessageCircle, AtSign, Send, Lock, Hash, MessagesSquare, ChevronDown } from 'lucide-react';
 import Fuse from 'fuse.js';
 import { api, ApiError, AUTH_TOKEN_CHANGED_EVENT, isTokenScopedToAccount } from '../../lib/api';
 import type { EligibleSalesProduct } from '../../lib/api';
@@ -14,8 +15,14 @@ import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { payLinkWhatsAppHref } from './OrderPayLink';
 import { Button } from '../../components/shared/Button';
 import { parseShortCode } from '../../lib/shortCodes';
-import { InvoiceAddField } from './InvoiceAddField';
-import { InvoiceLineRow } from './InvoiceLineRow';
+import { useStepParam } from '../../hooks/useStepParam';
+import { InvoiceTeaGrid } from './InvoiceTeaGrid';
+import { InvoiceLineStrip } from './InvoiceLineStrip';
+import { InvoiceWordsLine } from './InvoiceWordsLine';
+import { OpenInvoiceSheet, loadOpenableInvoices, type OpenableInvoice } from './OpenInvoiceSheet';
+import { invoicePrefixOf } from './invoiceWords';
+import { nextInvoiceNumber } from '../../lib/invoiceEditApi';
+import { discountLinePercent } from '../../../shared/invoiceDiscountLine';
 
 interface QuickLineItem {
   localId: string;
@@ -30,6 +37,8 @@ interface QuickLineItem {
    * typed by hand or carried over from an old invoice stay amount times price.
    */
   curve?: boolean;
+  /** Already on an opened invoice before this visit. */
+  saved?: boolean;
 }
 
 /** What one line costs, in USD: the shop's curve for a tea from stock, else amount times price. */
@@ -241,6 +250,8 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const [customerInfo, setCustomerInfo] = useState<any | null>(null);
   const [customerPickerOpen, setCustomerPickerOpen] = useState(false);
   const customerRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const linesRef = useRef<HTMLElement>(null);
 
   const [lineItems, setLineItems] = useState<QuickLineItem[]>([newItem()]);
   const [currency, setCurrency] = useState<Currency>('USD');
@@ -259,7 +270,14 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const [shareError, setShareError] = useState<string | null>(null);
   const [readyToSend, setReadyToSend] = useState<{ number: string; to: string; url: string | null; whatsapp: string | null; totalUsd: number | null; error: string | null } | null>(null);
   const [linkCopied, setLinkCopied] = useState(false);
-  const [addFieldFocused, setAddFieldFocused] = useState(false);
+  // The invoice's number: the next one for a new invoice, or the opened invoice's own.
+  const [nextNumber, setNextNumber] = useState<string | null>(null);
+  const [opened, setOpened] = useState<OpenableInvoice | null>(null);
+  const [openingInvoice, setOpeningInvoice] = useState(false);
+  const [openLine, setOpenLine] = useState<string | null>(null);
+  const [openSheet, setOpenSheet] = useStepParam('invoice_open');
+  const [more, setMore] = useStepParam('invoice_more');
+  const [, setSearchParams] = useSearchParams();
   const [typedWhatsapp, setTypedWhatsapp] = useState('');
   const [loadingRepeat, setLoadingRepeat] = useState(false);
   const [eligibleProducts, setEligibleProducts] = useState<EligibleSalesProduct[]>([]);
@@ -345,7 +363,11 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     setCustomerId(undefined);
     setCustomerInfo(null);
     setSalesValidationError(null);
+    setOpened(null);
+    setOpenLine(null);
+    setNextNumber(null);
     api.customers.list('customer').then(setCustomers).catch(() => {});
+    nextInvoiceNumber().then(found => setNextNumber(found.number)).catch(() => {});
   }, [isOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -430,6 +452,18 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     }
   });
 
+  // A line added while the page is scrolled down a shelf lands above what he
+  // is looking at. The page moves by the line's height, so the tea under his
+  // thumb stays under it for the next tap.
+  const lineSpace = useRef({ count: lineItems.length, height: 0 });
+  useLayoutEffect(() => {
+    const height = linesRef.current?.offsetHeight ?? 0;
+    const body = bodyRef.current;
+    const before = lineSpace.current;
+    if (body && body.scrollTop > 0 && lineItems.length !== before.count) body.scrollTop += height - before.height;
+    lineSpace.current = { count: lineItems.length, height };
+  }, [lineItems.length, openLine]);
+
   if (!isOpen) return null;
 
   const subtotal = lineItems.reduce<number | null>((sum, item) => {
@@ -447,20 +481,86 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
         setLineItems(prev => prev.filter(i => i.localId !== localId));
   };
 
-  // The add field puts a whole line on at once.
+  // The grid and the words line put a whole line on at once; the same tea at
+  // the same price grows its line rather than starting another.
   const addFromField = (suggestion: EligibleQuickInvoiceSuggestion, quantity?: number) => {
     const left = suggestion.eligibility.available_quantity;
-    const grams = quantity ?? (suggestion.unit === 'pcs' ? 1 : Math.min(50, left));
+    const amount = quantity ?? (suggestion.unit === 'pcs' ? 1 : Math.min(50, left));
     setSalesValidationError(null);
-    setLineItems(prev => [...prev, {
-      localId: crypto.randomUUID(), name: suggestion.name, productId: suggestion.productId,
-      unit: suggestion.unit, price: suggestion.price, quantity: grams, curve: true,
-    }]);
+    setLineItems(prev => {
+      const same = prev.find(item => item.productId === suggestion.productId && item.price === suggestion.price && item.curve && !item.saved);
+      if (same) return prev.map(item => item === same ? { ...item, quantity: item.quantity + amount } : item);
+      return [...prev, {
+        localId: crypto.randomUUID(), name: suggestion.name, productId: suggestion.productId,
+        unit: suggestion.unit, price: suggestion.price, quantity: amount, curve: true,
+      }];
+    });
   };
-  const addByHand = (name: string) => {
-    const item: QuickLineItem = { ...newItem(), name, unit: 'pcs', price: null };
-    latestAddedItemId.current = item.localId;
+  const addByHand = (name: string, quantity = 1, price: number | null = null) => {
+    const item: QuickLineItem = { ...newItem(), name, unit: 'pcs', quantity, price };
+    if (!name) { latestAddedItemId.current = item.localId; setOpenLine(item.localId); }
     setLineItems(prev => [...prev, item]);
+  };
+  const amountOn = (productId: string) => lineItems.reduce((sum, item) => item.productId === productId ? sum + item.quantity : sum, 0);
+
+  // Opening an unpaid invoice by its number: its lines come in as they are,
+  // and what is added now goes onto it, keeping its number and its pay link.
+  const openInvoice = async (invoice: OpenableInvoice) => {
+    setOpeningInvoice(true);
+    try {
+      const rows = await api.invoices.getItems(invoice.id) as any[];
+      setOpened(invoice);
+      setCustomerQuery(invoice.customer_name);
+      setCustomerId(invoice.customer_id ?? undefined);
+      setCustomerInfo(null);
+      if (invoice.display_currency && (CURRENCIES as string[]).includes(invoice.display_currency)) setCurrency(invoice.display_currency as Currency);
+      setShipping(invoice.shipping_cost_usd ?? 0);
+      setNotes(invoice.notes ?? '');
+      setOpenLine(null);
+      setSalesValidationError(null);
+      setLineItems(rows.filter(row => discountLinePercent(row) === null).map(row => ({
+        localId: crypto.randomUUID(),
+        name: row.product_id ? (row.given_name || row.product_name || row.custom_name || '') : (row.custom_name || ''),
+        productId: row.product_id ?? undefined,
+        quantity: Number(row.quantity),
+        unit: row.quantity_unit === 'unit' ? 'pcs' as const : 'g' as const,
+        price: row.price_at_sale == null ? null : Number(row.price_at_sale),
+        saved: true,
+      })));
+    } catch {
+      showToast(`Invoice ${invoice.invoice_number} could not be opened`, 'error');
+    } finally {
+      setOpeningInvoice(false);
+    }
+  };
+  const openInvoiceByNumber = async (number: string) => {
+    try {
+      const found = (await loadOpenableInvoices()).find(invoice => invoice.invoice_number.toUpperCase() === number.toUpperCase());
+      if (found) await openInvoice(found);
+      else showToast(`${number} is not an unpaid invoice that can be added to`, 'error');
+    } catch {
+      showToast('The invoices could not load', 'error');
+    }
+  };
+  const startNew = () => {
+    setOpened(null);
+    setLineItems([]);
+    setCustomerQuery('');
+    setCustomerId(undefined);
+    setCustomerInfo(null);
+    setShipping(0);
+    setNotes('');
+    setOpenLine(null);
+  };
+  // Closing the sheet takes its places out of the address too.
+  const close = () => {
+    setSearchParams(current => {
+      const out = new URLSearchParams(current);
+      ['invoice_by', 'invoice_shelf', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
+      return out;
+    // history: refine
+    }, { replace: true });
+    onClose();
   };
 
   const pickCustomer = (customer: any) => {
@@ -519,7 +619,44 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
 
   const buildPayload = () => buildInvoiceCreatePayload({ customerQuery, customerId, currency, shipping, notes, lineItems, productById });
 
+  // Adding to an opened invoice: every line goes back in one replace, so the
+  // invoice keeps its number and its pay link, and the edit lands on its timeline.
+  const saveToOpened = async (thenSend: boolean, sendTab: Window | null) => {
+    if (!opened || saving) return;
+    if (lineItems.some(item => !item.name.trim())) { sendTab?.close(); showToast('All items need a name', 'error'); return; }
+    if (lineItems.some(item => !Number.isFinite(item.quantity) || item.quantity <= 0 || item.price === null || !Number.isFinite(item.price) || item.price < 0)) {
+      sendTab?.close(); showToast('Enter a positive quantity and a valid price for each item.', 'error'); return;
+    }
+    const linkedValidation = validateQuickInvoiceLinkedItems(lineItems.filter(item => !item.saved), scopedEligibilityStatus, verifiedEligibleProducts);
+    if (linkedValidation) { sendTab?.close(); setSalesValidationError(linkedValidation); showToast(linkedValidation, 'error'); return; }
+    setSaving(true);
+    try {
+      const payload = buildPayload();
+      await api.invoices.updateItems(opened.id, {
+        lineItems: payload.lineItems, shipping_cost_usd: shipping, notes,
+        ...(customerQuery.trim() && customerQuery.trim() !== opened.customer_name ? { customer_name: customerQuery.trim() } : {}),
+      });
+      onSuccess();
+      const share = await api.invoices.mintPayLink(opened.id).catch(() => null);
+      if (thenSend && share) {
+        const href = `https://wa.me/${(share.customer_whatsapp || typedWhatsapp || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(invoiceMessage(share.url))}`;
+        if (sendTab) sendTab.location.href = href; else window.location.href = href;
+        close();
+        return;
+      }
+      sendTab?.close();
+      showToast(`Invoice ${opened.invoice_number} saved.`, 'success');
+      setReadyToSend({ number: opened.invoice_number, to: customerQuery.trim() || opened.customer_name, url: share?.url ?? null, whatsapp: share?.customer_whatsapp ?? null, totalUsd: total, error: share ? null : 'The pay link could not be made.' });
+    } catch (err) {
+      sendTab?.close();
+      showToast(`Invoice ${opened.invoice_number} could not be saved: ${err instanceof Error ? err.message : 'unknown error'}`, 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleSave = async (withPdf = false, thenSend = false, sendTab: Window | null = null) => {
+    if (opened) return saveToOpened(thenSend, sendTab);
     if (saving || recoveringCreate || savedInvoiceRef.current) return;
     const retry = creationUnconfirmed && pendingPayloadRef.current && pendingCreateKey;
     if (creationUnconfirmed && !retry) return;
@@ -600,7 +737,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
         const href = `https://wa.me/${(share.customer_whatsapp || typedWhatsapp || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(invoiceMessage(share.url))}`;
         if (sendTab) sendTab.location.href = href; else window.location.href = href;
         setSaving(false);
-        onClose();
+        close();
       } catch (err) {
         sendTab?.close();
         setReadyToSend({ number: created.invoice_number, to, url: null, whatsapp: null, totalUsd: null, error: err instanceof Error ? err.message : 'The pay link could not be made.' });
@@ -611,12 +748,12 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     showToast(`Invoice ${created.invoice_number} created.`, 'success');
     if (!withPdf) {
       setSaving(false);
-      onClose();
+      close();
       return;
     }
     try {
       await saved.share?.();
-      onClose();
+      close();
     } catch (err: any) {
       const message = err?.name === 'AbortError'
         ? 'Sharing was cancelled.'
@@ -635,7 +772,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     setShareError(null);
     try {
       await saved.share();
-      onClose();
+      close();
     } catch (err: any) {
       const message = err?.name === 'AbortError'
         ? 'Sharing was cancelled.'
@@ -671,7 +808,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     }
   };
 
-  const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const firstNameFor = customerQuery.trim().split(/\s+/)[0] || '';
   const linesSaid = lineItems.filter(item => item.name.trim()).map(item => (item.unit === 'pcs'
     ? `${item.quantity > 1 ? `${item.quantity} × ` : ''}${item.name.trim()}`
@@ -707,7 +844,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
           <p role="alert" className="mt-3 text-ui-14 text-tea-text-sec">{readyToSend.error} The invoice is saved in Orders.</p>
         )}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <Button variant="quiet" type="button" onClick={() => { setReadyToSend(null); onClose(); }}>Done</Button>
+          <Button variant="quiet" type="button" onClick={() => { setReadyToSend(null); close(); }}>Done</Button>
           {readyToSend.url && (
             <Button variant="quiet" type="button" onClick={() => {
               void navigator.clipboard?.writeText(readyToSend.url ?? '').then(() => setLinkCopied(true)).catch(() => undefined);
@@ -724,149 +861,76 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
         <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>Invoice {savedInvoice.invoiceNumber} was saved</h2>
         <p role={shareError ? 'alert' : 'status'} className="mt-3 text-ui-14 text-tea-text-sec">{shareError || (savedInvoice.share ? 'Ready to share. Retrying will share this invoice without creating another.' : 'Recovered after the page reloaded. You can find it in Orders.')}</p>
         <div className="mt-5 flex flex-wrap justify-end gap-3">
-          <button type="button" onClick={onClose} className="min-h-tap px-4 text-ui-14 text-tea-text-sec hover:text-tea-text">Done</button>
+          <button type="button" onClick={close} className="min-h-tap px-4 text-ui-14 text-tea-text-sec hover:text-tea-text">Done</button>
           {savedInvoice.share && <button type="button" onClick={() => void retryShare()} disabled={saving} className="btn-primary btn-primary-lg">{saving ? 'Sharing…' : 'Retry sharing'}</button>}
         </div>
       </div>
     </div>
   );
 
+  const number = opened?.invoice_number ?? nextNumber;
+  const prefix = invoicePrefixOf(number);
+  const freshCount = lineItems.filter(item => !item.saved).length;
+  const contacts: ContactEntry[] = !customerInfo ? [] : customerInfo.contacts?.length > 0
+    ? customerInfo.contacts
+    : [
+        ...(customerInfo.phone    ? [{ channel: 'phone'    as ContactChannel, handle: customerInfo.phone    }] : []),
+        ...(customerInfo.whatsapp ? [{ channel: 'whatsapp' as ContactChannel, handle: customerInfo.whatsapp }] : []),
+        ...(customerInfo.email    ? [{ channel: 'email'    as ContactChannel, handle: customerInfo.email    }] : []),
+      ];
+  const stockLineFor = (item: QuickLineItem): string | undefined => {
+    if (!item.productId || item.saved) return undefined;
+    if (scopedEligibilityStatus === 'loading') return 'Checking stock';
+    if (scopedEligibilityStatus === 'error') return 'Stock unavailable until teas load again';
+    return eligibleById.has(item.productId) ? undefined : 'Not available from stock. Remove this line or add it by hand.';
+  };
+  const CAPS = 'text-ui-10 uppercase tracking-[0.2em]';
+
+  // One page (Adrian picked Fable's option 3, 2026-12-06): who it is for and
+  // the invoice's number on top, then what is on the invoice, then the grid of
+  // teas by type or seller; the words line, the total and Send stay pinned
+  // under the thumb.
   return (
     <div
       className="fixed inset-0 z-modal flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md animate-in fade-in duration-300"
-      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+      onClick={e => { if (e.target === e.currentTarget) close(); }}
     >
-      <div className="bg-tea-bg w-full max-w-xl shadow-2xl relative flex flex-col max-h-[96vh] sm:max-h-[88vh] rounded-t-3xl sm:rounded-xl animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-0 duration-300">
+      <div role="dialog" aria-modal="true" aria-label={opened ? `Invoice ${opened.invoice_number}` : 'New invoice'}
+        className="bg-tea-bg w-full max-w-xl shadow-2xl relative flex flex-col h-[100dvh] sm:h-auto sm:max-h-[88vh] sm:rounded-xl animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-0 duration-300">
 
-        {/* Header */}
-        <div className="px-6 pt-5 pb-0 shrink-0">
-          <div className="flex items-center justify-between">
-            <button
-              onClick={onClose}
-              className="text-tea-text-sec hover:text-tea-text transition-colors"
-              aria-label="Close"
-            >
-              <X size={18} />
-            </button>
-            <p className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-dim">{today}</p>
-          </div>
-
-          <div className="mt-4 mb-5">
-            <h2 className="font-serif text-ui-26 leading-tight text-tea-text">New Invoice</h2>
-            <p className="text-xs text-tea-text-sec mt-1 tracking-wide">Teajia · Draft</p>
-          </div>
-
-          {/* Gold hairline */}
-          <div className="h-px bg-tea-gold/20" />
-        </div>
-
-        {/* Body */}
-        <div className="overflow-y-auto overscroll-contain custom-scrollbar flex-1">
-          <div className="px-6 py-5 space-y-7">
-
-            {/* Customer, labeled "For" */}
-            <div ref={customerRef} className="relative">
-              <label className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec mb-2 block">For</label>
-              <div className="relative">
-                <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-sec pointer-events-none" />
-                <input
-                  type="text"
-                  value={customerQuery}
-                  onChange={e => {
-                    setCustomerQuery(e.target.value);
-                    setCustomerId(undefined);
-                    setCustomerInfo(null);
-                    setCustomerPickerOpen(true);
-                  }}
-                  onFocus={() => setCustomerPickerOpen(true)}
-                  placeholder="Name or search existing customer…"
-                  className="w-full bg-tea-surface border border-tea-border rounded-xl pl-9 pr-3 py-2.5 text-sm text-tea-text outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus:border-tea-gold/50 transition-colors placeholder:text-tea-text-dim"
-                />
-              </div>
-
-              {customerQuery.trim() && !hasWhatsapp && (
-                <input
-                  type="tel"
-                  value={typedWhatsapp}
-                  onChange={e => setTypedWhatsapp(e.target.value)}
-                  placeholder="WhatsApp number (optional)"
-                  aria-label="WhatsApp number"
-                  className="mt-2 w-full bg-tea-surface border border-tea-border rounded-xl px-3 py-2.5 text-sm text-tea-text outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 placeholder:text-tea-text-dim"
-                />
-              )}
-
-              {/* Linked customer confirmation */}
-              {customerInfo && (
-                <div className="mt-2 space-y-1.5">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-serif text-sm text-tea-text">{customerInfo.name}</span>
-                    {customerInfo.company && (
-                      <span className="text-xs text-tea-text-sec">· {customerInfo.company}</span>
-                    )}
-                    {customerInfo.preferredCurrency && customerInfo.preferredCurrency !== 'UNK' && (
-                      <span className="text-ui-10 text-tea-gold bg-tea-gold/10 px-2 py-0.5 rounded-full">
-                        prefers {customerInfo.preferredCurrency}
-                      </span>
-                    )}
-                  </div>
-                  {/* Contact chips */}
-                  {(() => {
-                    const contacts: ContactEntry[] = customerInfo.contacts?.length > 0
-                      ? customerInfo.contacts
-                      : [
-                          ...(customerInfo.phone    ? [{ channel: 'phone'    as ContactChannel, handle: customerInfo.phone    }] : []),
-                          ...(customerInfo.whatsapp ? [{ channel: 'whatsapp' as ContactChannel, handle: customerInfo.whatsapp }] : []),
-                          ...(customerInfo.email    ? [{ channel: 'email'    as ContactChannel, handle: customerInfo.email    }] : []),
-                        ];
-                    if (contacts.length === 0) return null;
-                    return (
-                      <div className="flex flex-wrap gap-1.5">
-                        {contacts.map((c, i) => {
-                          const Icon = CONTACT_ICONS[c.channel] ?? Hash;
-                          const label = CONTACT_LABELS[c.channel] ?? 'Other';
-                          return (
-                            <span key={i} className="flex items-center gap-1 text-ui-10 text-tea-text-sec bg-tea-surface border border-tea-border rounded-full px-2 py-0.5">
-                              <Icon size={10} className="shrink-0" />
-                              <span className="text-tea-text-dim">{label}</span>
-                              <span className="text-tea-text">{c.handle}</span>
-                            </span>
-                          );
-                        })}
-                      </div>
-                    );
-                  })()}
-                </div>
-              )}
-
-              {customerId && (
-                <button
-                  onClick={handleRepeatLastOrder}
-                  disabled={loadingRepeat}
-                  className="mt-2.5 flex items-center gap-1.5 text-xs text-tea-text-sec hover:text-tea-text transition-colors disabled:opacity-40"
-                >
-                  {loadingRepeat ? (
-                    <Loader2 size={11} className="animate-spin" />
-                  ) : (
-                    <RotateCcw size={11} />
-                  )}
-                  Repeat last order
-                </button>
-              )}
-
+        {/* Head: who it is for, and the number, which opens another invoice */}
+        <header className="shrink-0 border-b border-tea-border px-4 pb-2.5 pt-2.5" data-testid="invoice-head">
+          <div className="flex items-center gap-1.5">
+            <Button variant="icon" aria-label="Close" className="-ml-2.5 shrink-0" onClick={close}><X size={18} /></Button>
+            <div ref={customerRef} className="relative min-w-0 flex-1">
+              <p className={`${CAPS} text-tea-gold`}>{opened ? 'Adding to an unpaid invoice' : `New invoice · ${today}`}</p>
+              <input
+                type="text"
+                value={customerQuery}
+                onChange={e => {
+                  setCustomerQuery(e.target.value);
+                  setCustomerId(undefined);
+                  setCustomerInfo(null);
+                  setCustomerPickerOpen(true);
+                }}
+                onFocus={() => setCustomerPickerOpen(true)}
+                placeholder="For whom?"
+                aria-label="Customer name"
+                className="w-full min-h-tap border-0 bg-transparent p-0 font-display text-ui-24 font-medium leading-tight text-tea-text outline-none focus:ring-0 focus:!shadow-none focus:!outline-none placeholder:text-tea-text-dim"
+              />
               {customerPickerOpen && customerSuggestions.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-1 bg-tea-elevated border border-tea-border rounded-xl shadow-2xl z-20 max-h-44 overflow-y-auto custom-scrollbar">
+                <div className="absolute top-full left-0 right-0 mt-1 bg-tea-elevated border border-tea-border rounded-md shadow-2xl z-20 max-h-56 overflow-y-auto custom-scrollbar">
                   {customerSuggestions.map(c => (
                     <button
                       key={c.id}
+                      type="button"
                       onMouseDown={() => pickCustomer(c)}
-                      className="w-full text-left px-4 py-2.5 hover:bg-tea-surface transition-colors flex justify-between items-center gap-3"
+                      className="w-full min-h-tap text-left px-4 py-2.5 hover:bg-tea-surface transition-colors flex justify-between items-center gap-3"
                     >
-                      <div className="min-w-0">
-                        <span className="text-sm text-tea-text">{c.name}</span>
-                        {c.company && (
-                          <span className="text-xs text-tea-text-sec ml-2">{c.company}</span>
-                        )}
-                      </div>
+                      <span className="min-w-0">
+                        <span className="text-ui-14 text-tea-text">{c.name}</span>
+                        {c.company && <span className="text-ui-12 text-tea-text-sec ml-2">{c.company}</span>}
+                      </span>
                       {c.preferredCurrency && c.preferredCurrency !== 'UNK' && (
                         <span className="text-ui-10 text-tea-text-dim shrink-0">{c.preferredCurrency}</span>
                       )}
@@ -875,266 +939,217 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
                 </div>
               )}
             </div>
-
-            {/* Currency: pill tabs, no dropdown */}
-            <div>
-              <label className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec mb-2.5 block">Currency</label>
-              <div className="flex flex-wrap gap-1.5">
-                {CURRENCIES.map(c => (
-                  <button
-                    key={c}
-                    onClick={() => setCurrency(c)}
-                    className={`px-3 py-1 rounded-full text-xs font-medium transition-all duration-150 ${
-                      currency === c
-                        ? 'cta-solid'
-                        : 'bg-tea-surface text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated border border-tea-border'
-                    }`}
-                  >
-                    {c}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-              <div data-testid="invoice-lines">
-                <div className="mb-1 flex items-baseline justify-between border-b border-tea-border pb-2">
-                  <p className="font-display text-ui-24 font-medium text-tea-text">Items</p>
-                  <span className="num text-ui-12 tabular-nums text-tea-text-dim">{String(lineItems.length).padStart(2, '0')}</span>
-                </div>
-                {lineItems.map(item => {
-                  const linked = item.productId ? suggestionById.get(item.productId) : undefined;
-                  const left = linked?.eligibility.available_quantity ?? Infinity;
-                  const total = item.price === null ? null : item.quantity * item.price;
-                  if (linked) return (
-                    <InvoiceLineRow
-                      key={item.localId}
-                      linked={linked}
-                      quantity={item.quantity}
-                      price={item.price}
-                      curve={Boolean(item.curve)}
-                      stockLine={scopedEligibilityStatus === 'ready' && !eligibleById.has(item.productId!)
-                        ? 'Not available from stock'
-                        : `${Number(left.toFixed(2))}${item.unit === 'pcs' ? ' left' : ' g left'}`}
-                      onQuantity={quantity => updateItem(item.localId, { quantity })}
-                      onPrice={price => updateItem(item.localId, { price })}
-                      onRemove={() => removeItem(item.localId)}
-                    />
-                  );
-                  return (
-                    <div key={item.localId} className="py-3 border-t border-tea-border first:border-t-0" data-testid="invoice-line">
-                      <div className="flex items-baseline gap-2">
-                        {item.productId
-                          ? <span className="min-w-0 flex-1 truncate font-serif text-ui-15 text-tea-text">{item.name}</span>
-                          : <input
-                              ref={el => { nameInputRefs.current[item.localId] = el; }}
-                              value={item.name}
-                              onChange={e => updateItem(item.localId, { name: e.target.value })}
-                              placeholder="What is it?"
-                              aria-label="Line name"
-                              className="min-w-0 flex-1 bg-transparent border-0 border-b border-tea-border pb-1 font-serif text-ui-16 sm:text-ui-15 text-tea-text outline-none focus:border-tea-gold placeholder:text-tea-text-dim"
-                            />}
-                        <Button variant="icon" size="sm" aria-label={`Remove ${item.name || 'line'}`} onClick={() => removeItem(item.localId)}><X size={14} /></Button>
-                      </div>
-                      {item.productId && (
-                        <p className="mt-0.5 text-ui-12 text-tea-text-sec">
-                          {scopedEligibilityStatus === 'loading' ? 'Checking stock'
-                            : scopedEligibilityStatus === 'error' ? 'Stock unavailable until teas load again'
-                            : eligibleById.has(item.productId) ? quickInvoiceStockLabel(eligibleById.get(item.productId)!)
-                            : 'Not available from stock. Remove this line or add it by hand.'}
-                        </p>
-                      )}
-                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-                        <div className="flex flex-wrap items-center gap-2">
-                          {item.unit === 'g' && item.productId && [25, 50, 100].map(g => (
-                            <Button key={g} variant="chip" size="sm" aria-pressed={item.quantity === g} disabled={g > left}
-                              className={item.quantity === g ? 'border-tea-gold text-tea-text' : ''}
-                              onClick={() => updateItem(item.localId, { quantity: g })}>{g}</Button>
-                          ))}
-                          {item.unit === 'pcs' && item.productId && (
-                            <Button variant="icon" size="sm" aria-label="One fewer" disabled={item.quantity <= 1}
-                              onClick={() => updateItem(item.localId, { quantity: Math.max(1, item.quantity - 1) })}>−</Button>
-                          )}
-                          <input
-                            type="number" min={0} step={item.unit === 'pcs' ? 1 : 'any'} inputMode="decimal"
-                            aria-label={item.unit === 'pcs' ? 'How many pieces' : 'How many grams'}
-                            value={item.quantity}
-                            onChange={e => updateItem(item.localId, { quantity: Number(e.target.value) || 0 })}
-                            className="w-20 min-h-tap rounded-xl border border-tea-border bg-tea-surface px-2 text-center num text-ui-16 sm:text-ui-14 text-tea-text outline-none focus:border-tea-gold"
-                          />
-                          {item.unit === 'pcs' && item.productId && (
-                            <Button variant="icon" size="sm" aria-label="One more" disabled={item.quantity + 1 > left}
-                              onClick={() => updateItem(item.localId, { quantity: item.quantity + 1 })}>+</Button>
-                          )}
-                          {item.productId
-                            ? <span className="text-ui-12 text-tea-text-sec">{item.unit === 'pcs' ? (item.quantity === 1 ? 'piece' : 'pieces') : 'g'}</span>
-                            : <select value={item.unit} aria-label="Line unit"
-                                onChange={e => updateItem(item.localId, { unit: e.target.value as 'g' | 'pcs' })}
-                                className="min-h-tap rounded-xl border border-tea-border bg-tea-surface px-2 text-ui-14 text-tea-text outline-none focus:border-tea-gold">
-                                <option value="g">g</option>
-                                <option value="pcs">pieces</option>
-                              </select>}
-                        </div>
-                        <div className="flex flex-1 basis-full sm:basis-auto items-center gap-2">
-                          <span className="text-ui-13 text-tea-text-dim select-none">×</span>
-                          <div className="relative w-24">
-                            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-ui-13 text-tea-text-dim pointer-events-none">$</span>
-                            <input
-                              type="number" min={0} step={0.01} inputMode="decimal"
-                              aria-label={item.unit === 'pcs' ? 'Price per piece (USD)' : 'Price per gram (USD)'}
-                              value={item.price ?? ''}
-                              onChange={e => updateItem(item.localId, { price: enteredNumber(e.target.value) })}
-                              placeholder="0.00"
-                              className="w-full min-h-tap rounded-xl border border-tea-border bg-tea-surface pl-5 pr-2 num text-ui-16 sm:text-ui-14 text-tea-text outline-none focus:border-tea-gold"
-                            />
-                          </div>
-                          <span className="text-ui-12 text-tea-text-sec">{item.unit === 'pcs' ? 'each' : '/g'}</span>
-                          <span className="ml-auto num text-ui-15 text-tea-text">{formatCurrency(total, 'USD', rates)}</span>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-                <div className={lineItems.length ? 'mt-3' : ''}>
-                  <InvoiceAddField
-                    suggestions={eligibleSuggestions}
-                    status={scopedEligibilityStatus}
-                    onRetry={() => void loadEligibleProducts(activeAccountId)}
-                    onInvoice={onInvoiceIds}
-                    onPick={addFromField}
-                    onAddByHand={addByHand}
-                    onFocusChange={setAddFieldFocused}
-                  />
-                </div>
-                {salesValidationError && <p role="alert" className="mt-3 text-ui-12 text-tea-text-sec">{salesValidationError}</p>}
-              </div>
-
-            {/* Notes, minimal underline style */}
-            <div>
-              <label className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec mb-2 block">Notes</label>
-              <textarea
-                value={notes}
-                onChange={e => setNotes(e.target.value)}
-                rows={2}
-                placeholder="Optional notes for this invoice…"
-                className="w-full bg-transparent border-0 border-b border-tea-border pb-2 text-sm text-tea-text outline-none focus:border-tea-gold/50 transition-colors resize-none placeholder:italic placeholder:text-tea-text-dim/50"
-              />
-            </div>
-
-            <div className="rounded-xl border border-tea-border bg-tea-surface px-4 py-3" data-testid="invoice-live-message">
-                <p className="label-caps text-tea-text-sec">{firstNameFor ? `What ${firstNameFor} gets` : 'Who is it for?'}</p>
-                {firstNameFor && (
-                  <p className="mt-1 text-ui-14 text-tea-text">
-                    {invoiceMessage('')}<span className="text-tea-gold">teajia.com/i/…</span>
-                  </p>
-                )}
-              </div>
-
-            <div className="h-1" />
+            <Button variant="plain" onClick={() => setOpenSheet('1')} disabled={openingInvoice}
+              aria-label={number ? `Invoice ${number}. Add to another invoice` : 'Add to another invoice'} data-testid="invoice-number"
+              className="tap-target shrink-0 gap-1.5 rounded-md border border-tea-border px-2.5 text-tea-text-sec hover:border-tea-gold">
+              {openingInvoice ? <Loader2 size={14} className="animate-spin" /> : <span className="num text-ui-13 font-medium tabular-nums text-tea-text">{number ?? 'Number'}</span>}
+              <ChevronDown size={12} aria-hidden />
+            </Button>
           </div>
-        </div>
+        </header>
 
-        {/* Footer: sticky, with large total display */}
-        {/* While a tea is being added on a phone, the footer steps aside so the list has room. */}
-        <div className={`px-6 pt-4 pb-nav-gap border-t border-tea-border shrink-0 ${addFieldFocused ? 'max-sm:hidden' : ''}`}>
+        {/* Body */}
+        <div ref={bodyRef} className="overflow-y-auto overscroll-contain custom-scrollbar flex-1 min-h-0 px-4 pb-4 [overflow-anchor:none]">
 
-          {/* Shipping */}
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs text-tea-text-sec">Shipping (USD)</span>
-            <div className="relative w-24">
-              <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-tea-text-dim text-xs pointer-events-none">$</span>
-              <input
-                type="number" min={0} step={0.01}
-                value={shipping}
-                onChange={e => setShipping(Number(e.target.value) || 0)}
-                className="w-full bg-tea-surface border border-tea-border rounded-xl pl-6 pr-2 py-1.5 text-xs text-tea-text outline-none focus:border-tea-gold/50 transition-colors num text-right"
-              />
-            </div>
-          </div>
-
-          {/* Subtotal row, only shown when shipping > 0 */}
-          {shipping > 0 && (
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-tea-text-dim">Subtotal</span>
-              <span className="text-xs text-tea-text-sec tabular-nums">{formatCurrency(subtotal, 'USD', rates)}</span>
+          {(customerInfo || (customerQuery.trim() && !hasWhatsapp && !opened) || customerId) && (
+            <div className="pt-2 space-y-1.5">
+              {customerInfo && contacts.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {contacts.map((c, i) => {
+                    const Icon = CONTACT_ICONS[c.channel] ?? Hash;
+                    return (
+                      <span key={i} className="flex items-center gap-1 text-ui-10 text-tea-text-sec bg-tea-surface border border-tea-border rounded-full px-2 py-0.5">
+                        <Icon size={10} className="shrink-0" />
+                        <span className="text-tea-text-dim">{CONTACT_LABELS[c.channel] ?? 'Other'}</span>
+                        <span className="text-tea-text">{c.handle}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
+              {customerQuery.trim() && !hasWhatsapp && !opened && (
+                <input
+                  type="tel"
+                  value={typedWhatsapp}
+                  onChange={e => setTypedWhatsapp(e.target.value)}
+                  placeholder="WhatsApp number (optional)"
+                  aria-label="WhatsApp number"
+                  className="w-full min-h-tap border-0 border-b border-tea-border bg-transparent px-0 text-ui-16 sm:text-ui-14 text-tea-text outline-none focus:border-tea-gold focus:ring-0 placeholder:text-tea-text-dim"
+                />
+              )}
+              {customerId && !opened && (
+                <Button variant="quiet" size="sm" onClick={handleRepeatLastOrder} disabled={loadingRepeat}
+                  icon={loadingRepeat ? <Loader2 size={12} className="animate-spin" /> : <RotateCcw size={12} />}>
+                  Repeat last order
+                </Button>
+              )}
             </div>
           )}
 
-          {/* Total, large editorial display */}
-          <div className="flex items-baseline justify-between py-3.5 border-t border-tea-border">
-            <span className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec">Total</span>
-            <div className="text-right">
-              <span className="font-serif text-ui-22 leading-none text-tea-text tabular-nums">
-                {formatCurrency(total, currency, rates)}
-              </span>
-              <span className="text-xs text-tea-text-sec ml-1.5">{currency}</span>
-              {currency !== 'USD' && (
-                <p className="text-ui-10 text-tea-text-dim tabular-nums mt-1">{total === null ? '—' : `$${total.toFixed(2)} USD`}</p>
-              )}
-            </div>
-          </div>
+          {lineItems.length > 0 && (
+            <section ref={linesRef} data-testid="invoice-lines">
+              <p className={`${CAPS} pb-1 pt-3 text-tea-text-sec`}>On the invoice</p>
+              <div className="-mx-4 h-px bg-tea-gold/20" aria-hidden />
+              {lineItems.map(item => (
+                <InvoiceLineStrip
+                  key={item.localId}
+                  name={item.name}
+                  quantity={item.quantity}
+                  unit={item.unit}
+                  price={item.price}
+                  total={lineTotalUsd(item, productById.get(item.productId ?? ''))}
+                  linked={item.productId && !item.saved ? suggestionById.get(item.productId) : undefined}
+                  curve={Boolean(item.curve)}
+                  stockLine={stockLineFor(item)}
+                  isNew={Boolean(opened) && !item.saved}
+                  open={openLine === item.localId}
+                  onToggle={() => setOpenLine(openLine === item.localId ? null : item.localId)}
+                  onName={item.productId ? undefined : name => updateItem(item.localId, { name })}
+                  onQuantity={quantity => updateItem(item.localId, { quantity })}
+                  onPrice={price => updateItem(item.localId, { price })}
+                  onRemove={() => { removeItem(item.localId); setOpenLine(null); }}
+                />
+              ))}
+              {salesValidationError && <p role="alert" className="mt-2 text-ui-12 text-tea-text-sec">{salesValidationError}</p>}
+            </section>
+          )}
 
-          {/* Actions */}
+          {scopedEligibilityStatus === 'loading' && <p role="status" className="pt-3 font-body text-ui-13 italic text-tea-text-sec">Loading teas</p>}
+          {scopedEligibilityStatus === 'error' && (
+            <div className="flex items-center justify-between gap-2 pt-3">
+              <p role="alert" className="font-body text-ui-13 italic text-tea-text-sec">Teas could not load</p>
+              <Button variant="quiet" size="sm" onClick={() => void loadEligibleProducts(activeAccountId)}>Retry</Button>
+            </div>
+          )}
+          {scopedEligibilityStatus === 'ready' && (
+            <InvoiceTeaGrid teas={eligibleSuggestions} amountOn={amountOn} onAdd={addFromField} />
+          )}
+
+          {/* Currency, shipping, notes and the message, folded until wanted */}
+          <div className="mt-5 border-t border-tea-border">
+            <Button variant="plain" aria-expanded={more === '1'} className="flex w-full min-h-tap items-center justify-between text-left"
+              // history: refine
+              onClick={() => setMore(more === '1' ? null : '1', { refine: true })}>
+              <span className={`${CAPS} text-tea-text-sec`}>Currency, shipping, notes</span>
+              <span className="num text-ui-12 text-tea-text-dim">{currency}{shipping > 0 ? ` · $${shipping} shipping` : ''}</span>
+            </Button>
+            {more === '1' && (
+              <div className="space-y-5 pb-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {CURRENCIES.map(c => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => setCurrency(c)}
+                      className={`px-3 py-1 rounded-full text-ui-12 font-medium transition-all duration-150 ${
+                        currency === c
+                          ? 'cta-solid'
+                          : 'bg-tea-surface text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated border border-tea-border'
+                      }`}
+                    >
+                      {c}
+                    </button>
+                  ))}
+                </div>
+                <label className="flex items-center justify-between gap-3">
+                  <span className="text-ui-13 text-tea-text-sec">Shipping (USD)</span>
+                  <span className="relative w-24">
+                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-tea-text-dim text-ui-12 pointer-events-none">$</span>
+                    <input
+                      type="number" min={0} step={0.01} inputMode="decimal"
+                      value={shipping}
+                      onChange={e => setShipping(enteredNumber(e.target.value) ?? 0)}
+                      className="w-full min-h-tap bg-tea-surface border border-tea-border rounded-md pl-6 pr-2 text-ui-16 sm:text-ui-13 text-tea-text outline-none focus:border-tea-gold num text-right"
+                    />
+                  </span>
+                </label>
+                <textarea
+                  value={notes}
+                  onChange={e => setNotes(e.target.value)}
+                  rows={2}
+                  aria-label="Notes"
+                  placeholder="Notes for this invoice"
+                  className="w-full bg-transparent border-0 border-b border-tea-border pb-2 text-ui-16 sm:text-ui-14 text-tea-text outline-none focus:border-tea-gold transition-colors resize-none placeholder:italic placeholder:text-tea-text-dim"
+                />
+                <div className="rounded-md border border-tea-border bg-tea-surface px-4 py-3" data-testid="invoice-live-message">
+                  <p className="label-caps text-tea-text-sec">{firstNameFor ? `What ${firstNameFor} gets` : 'Who is it for?'}</p>
+                  {firstNameFor && (
+                    <p className="mt-1 text-ui-14 text-tea-text">
+                      {invoiceMessage('')}<span className="text-tea-gold">teajia.com/i/…</span>
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Foot: the words line, the total and Send, under the thumb */}
+        <footer className="shrink-0 border-t border-tea-border bg-tea-bg px-4 pt-1 pb-[max(0.625rem,env(safe-area-inset-bottom))]" data-testid="invoice-foot">
+          <InvoiceWordsLine
+            teas={eligibleSuggestions}
+            prefix={prefix}
+            onAddTea={addFromField}
+            onAddByHand={(name, quantity, price) => addByHand(name, quantity, price)}
+            onOpenInvoice={number => void openInvoiceByNumber(number)}
+          />
           {creationUnconfirmed && (
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <p role="alert" className="text-ui-14 text-tea-text-sec">
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <p role="alert" className="text-ui-13 text-tea-text-sec">
                 {pendingPayloadRef.current ? 'The invoice may have saved. Retry this request to recover its original number.' : 'Checking the saved request did not confirm an invoice. Check Orders before starting another.'}
               </p>
-              {!pendingPayloadRef.current && <>
-                <button type="button" className="min-h-tap text-ui-14 text-tea-gold" disabled={recoveringCreate} onClick={() => setRecoveryRevision(revision => revision + 1)}>Check again</button>
-                <button type="button" className="min-h-tap text-ui-14 text-tea-text-sec" disabled={recoveringCreate} onClick={() => {
+              {pendingPayloadRef.current ? (
+                <Button size="sm" onClick={() => handleSave(false)} disabled={saving || recoveringCreate}>Retry save</Button>
+              ) : <>
+                <Button variant="quiet" size="sm" disabled={recoveringCreate} onClick={() => setRecoveryRevision(revision => revision + 1)}>Check again</Button>
+                <Button variant="quiet" size="sm" disabled={recoveringCreate} onClick={() => {
                   if (activeAccountId) writePendingInvoiceKey(activeAccountId, null);
                   setPendingCreateKey(null);
                   setCreationUnconfirmed(false);
-                }}>Start new invoice</button>
+                }}>Start new invoice</Button>
               </>}
             </div>
           )}
-          {!creationUnconfirmed ? (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3">
-              <Button variant="quiet" size="sm" onClick={() => handleSave(false)} disabled={saving || recoveringCreate} className="shrink-0">
-                Save draft
-              </Button>
-              <Button variant="quiet" size="sm" onClick={() => handleSave(true)} disabled={saving || recoveringCreate} className="shrink-0" icon={<FileDown size={14} />}>
-                PDF
-              </Button>
-              <Button size="lg" disabled={recoveringCreate || !firstNameFor} loading={saving}
-                onClick={() => {
-                  // Open the tab inside the tap, so a pop-up blocker allows it.
-                  const tab = window.open('', '_blank');
-                  void handleSave(false, true, tab);
-                }}
-                data-testid="invoice-save-and-send" className="order-first w-full" icon={<MessageCircle size={14} />}>
-                {firstNameFor ? `Send to ${firstNameFor} on WhatsApp${totalSaid ? ` · ${totalSaid}` : ''}` : 'Send on WhatsApp'}
-              </Button>
-            </div>
-          ) : (
-          <div className="flex items-center gap-4 mt-3">
-            <button
-              onClick={() => handleSave(false)}
-              disabled={saving || recoveringCreate || (creationUnconfirmed && !pendingPayloadRef.current)}
-              className="text-xs text-tea-text-sec hover:text-tea-text transition-colors disabled:opacity-40 shrink-0"
-            >
-              {creationUnconfirmed ? 'Retry save' : 'Save draft'}
-            </button>
-            <button
-              onClick={() => handleSave(true)}
-              disabled={saving || recoveringCreate || (creationUnconfirmed && !pendingPayloadRef.current)}
-              className="btn-primary btn-primary-lg flex-1 active:scale-[0.98] flex"
-            >
-              {saving ? (
-                <Loader2 size={14} className="animate-spin" />
-              ) : (
-                <>
-                  <FileDown size={14} />
-                  {creationUnconfirmed ? 'Retry + Share' : 'Save + Share'}
-                </>
-              )}
-            </button>
+          <div className="flex items-center gap-3 pt-2">
+            <span className="shrink-0">
+              <span className={`block ${CAPS} text-tea-text-sec`}>{lineItems.length} {lineItems.length === 1 ? 'line' : 'lines'}</span>
+              <span className="block font-display text-ui-24 leading-none tabular-nums text-tea-text" data-testid="invoice-total">
+                {formatCurrency(total, currency, rates)}
+              </span>
+            </span>
+            <Button className="min-w-0 flex-1" disabled={recoveringCreate || creationUnconfirmed || !firstNameFor || (opened ? freshCount === 0 && lineItems.length === 0 : lineItems.length === 0)} loading={saving}
+              onClick={() => {
+                // Open the tab inside the tap, so a pop-up blocker allows it.
+                const tab = window.open('', '_blank');
+                void handleSave(false, true, tab);
+              }}
+              data-testid="invoice-save-and-send" icon={<MessageCircle size={14} />}>
+              {firstNameFor ? `Send to ${firstNameFor}` : 'Send on WhatsApp'}
+            </Button>
           </div>
+          {!creationUnconfirmed && (
+            <div className="flex flex-wrap items-center gap-x-4">
+              <Button variant="quiet" size="sm" onClick={() => opened ? void saveToOpened(false, null) : void handleSave(false)} disabled={saving || recoveringCreate}>
+                {opened ? `Save to ${opened.invoice_number}` : 'Save draft'}
+              </Button>
+              {!opened && (
+                <Button variant="quiet" size="sm" onClick={() => handleSave(true)} disabled={saving || recoveringCreate} icon={<FileDown size={14} />}>
+                  PDF
+                </Button>
+              )}
+            </div>
           )}
-        </div>
-
+        </footer>
       </div>
+
+      <OpenInvoiceSheet
+        isOpen={openSheet === '1'}
+        onClose={() => setOpenSheet(null)}
+        prefix={prefix}
+        openNumber={opened?.invoice_number ?? null}
+        onOpen={invoice => void openInvoice(invoice)}
+        onStartNew={startNew}
+      />
     </div>
   );
 };

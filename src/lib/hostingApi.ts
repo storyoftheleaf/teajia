@@ -294,4 +294,7 @@ export function createPlatformHostingApi({ apiUrl, authedFetch }: { apiUrl: stri
 
 /** The words of a tea space's public page. */
 export type TeaSpacePageWords = { line: string | null; room: string | null; table: string | null; pour: string | null };
-export type TeaSpacePageAnswer = { page: TeaSpacePageWords & { photos: string[] }; shown: boolean; name: string; area: string | null };
+export type TeaSpacePageAnswer = {
+  page: TeaSpacePageWords & { photos: string[]; keeper?: string | null; keeper_links?: string[]; teajia?: string | null };
+  shown: boolean; name: string; area: string | null;
+};

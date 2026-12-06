@@ -42,7 +42,7 @@ async function fixture() {
     [root + 'connections/' + holdKey + '.json', { version: 1, finding: { text: privateFinding, resolved: false } }],
   ]);
   const env = {
-    DB: db, JWT_SECRET: secret, INQUIRY_LIMITER: { limit: async () => ({ success: true }) },
+    DB: db, JWT_SECRET: secret, PUBLIC_MCP_LIMITER: { limit: async () => ({ success: true }) }, INQUIRY_LIMITER: { limit: async () => ({ success: true }) },
     ATLAS_BUCKET: { get: async (key: string) => objects.has(key) ? Response.json(objects.get(key)) : null },
   } as unknown as Parameters<typeof worker.fetch>[1];
   const tokens = {
@@ -72,6 +72,7 @@ async function fixture() {
 
 it('keeps the exact pending Bali tea viewable only after the existing owner action and blocks purchases and samples', async () => {
   const { db, request, order, findingPath } = await fixture();
+  db.sqlite.prepare("UPDATE products SET year = 1980, origin_country = 'China', origin_region = 'Cangwu, Guangxi' WHERE id = ?").run(id);
   const shown = '/api/products/' + id + '/shown';
   expect((await request(shop + '/inward')).status).toBe(404);
   expect((await request(shown, 'PUT', { shown_in_shop: true }, 'staff')).status).toBe(403);
@@ -85,6 +86,7 @@ it('keeps the exact pending Bali tea viewable only after the existing owner acti
 
   const publicShape = {
     id, description: opening, image_url: '/fixture/wide.jpg', additional_images: ['/fixture/detail.jpg'],
+    year: null, origin_country: null, origin_region: null,
     stock_grams: null, retail_price_per_gram_usd: null, fixed_retail_price_usd: null, orders_paused: true,
   };
   for (const path of [shop + '/inward', '/api/products/public/' + id]) {
@@ -94,6 +96,18 @@ it('keeps the exact pending Bali tea viewable only after the existing owner acti
     expect(publicRow).not.toHaveProperty('stock_verified_at');
   }
   expect(await (await request(shop)).json()).toEqual([expect.objectContaining(publicShape)]);
+  const publicTool = async (name: string, args: Record<string, string>) => {
+    const response = await request('/mcp/public?account=' + slug, 'POST', {
+      jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args },
+    });
+    const body = await response.json() as { result: { content: { text: string }[] } };
+    return JSON.parse(body.result.content[0].text);
+  };
+  expect(await publicTool('get_tea', { id })).toMatchObject({ year: null, origin: null, orders_paused: true });
+  expect(await publicTool('search_tea', { query: 'Cangwu' })).toMatchObject({ matches: [] });
+  const ownerRow = await (await request('/api/products/' + id, 'GET', undefined, 'owner')).json();
+  expect(ownerRow).toMatchObject({ year: 1980, origin_country: 'China', origin_region: 'Cangwu, Guangxi' });
+
   expect(await (await request(findingPath, 'GET', undefined, 'owner')).json()).toMatchObject({ finding: { text: privateFinding, resolved: false } });
   expect((await request(findingPath)).status).toBe(401);
   expect((await request(findingPath, 'GET', undefined, 'staff')).status).toBe(403);
