@@ -162,6 +162,9 @@ jobs:
       - name: Read build confidentiality
         run: npm run test:read-delivery
 
+      - name: Open pages survive a deploy
+        run: node --test scripts/carry-previous-assets.test.mjs
+
       - name: Color rules
         run: npm run lint:colors
 
