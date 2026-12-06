@@ -43,7 +43,8 @@ export const longWayToTheCup: ConversationSpec = {
   pageTitle: 'Adrian Rasmussen · Just Leaf and Water · Teajia',
   title: ['Just Leaf', 'and Water'],
   dek: 'What tea teaches, from a father’s morning pu’er to a stained tea table.',
-  hook: 'Tea is so much more than the ==physical leaf and water.==',
+  // The cover's words are Adrian's own, given for the opening (2026-12-06).
+  hook: 'Something so simple ==can be so much.==',
   subject: { name: 'Adrian Rasmussen', role: 'Tea curator', href: '/people/adrian-rasmussen' },
   speakers: { author: 'Andrei', subject: 'Adrian' },
   form: 'story',
@@ -81,6 +82,7 @@ export const longWayToTheCup: ConversationSpec = {
       opener: shots.sharing,
       blocks: [
         { kind: 'film', id: 'p2-f1', video: 'HR_BSDiCcqU', name: 'What Tea Teaches Us', length: '3:44', text: 'Honest traces of time, and of the people that sat around this table.' },
+        { kind: 'line', id: 'p2-l0', size: 'l', text: 'Tea is so much more than the ==physical leaf and water.==' },
         { kind: 'line', id: 'p2-l1', size: 'm', text: 'It’s actually the full ==community experience==, whether it’s a community of one, finding moments of silence, or your loved one, a group of friends, or a larger community.' },
         { kind: 'a', id: 'p2-a1', text: 'With tea, you really have time to sit and go deep, and connect to something that usually gets dominated by productivity and action.' },
         { kind: 'a', id: 'p2-a2', text: 'We find a way through action, through brewing, to commune with nature, and to take the time in our life to slow down. Get off the cell phone for a minute. Stop thinking about work, progress, our bank account, what we want to do in life. And we can start thinking about how we feel right now.' },
