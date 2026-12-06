@@ -35,6 +35,7 @@ import { InvitationPass, SeatDots, seatsTakenWords } from './InvitationPass';
 import { YourPass } from './YourPass';
 import { AskForATea } from './AskForATea';
 import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
+import { isBandFilm } from '../teaSpace/TeaSpaceBands';
 
 type PublicEvent = TeaEvent & {
   reading?: { slug: string; title: string } | null;
@@ -540,8 +541,9 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     const myToken: string | null = myAttendee ? (myAttendee.magic_token || myAttendee.magicToken || null) : null;
     // A person's table shows the card its host wrote (Adrian, 2026-12-05).
     const clock = tableClock(eventDate, ev.timezone ?? null);
+    const spaceStill = (ev.tea_space?.photos as unknown[] | undefined)?.map(String).find(url => !isBandFilm(url));
     const cardSpace = teaSpace
-      ? { id: teaSpace.id, name: teaSpace.name, cover: ev.tea_space?.photos?.[0] ? mediaUrl(String(ev.tea_space.photos[0])) : photo }
+      ? { id: teaSpace.id, name: teaSpace.name, cover: spaceStill ? mediaUrl(spaceStill) : photo }
       : null;
     const hostWhatsapp: string | null = typeof myAttendee?.host_whatsapp === 'string' ? myAttendee.host_whatsapp : seatWhatsapp;
     // The seat: the pass once held, the form while a place is open, or the full line; shared by both cards.
