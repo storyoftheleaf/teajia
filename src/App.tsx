@@ -114,11 +114,6 @@ const WisdomPilotPreview = import.meta.env.DEV
 const CurateStockPreview = import.meta.env.DEV
   ? lazyWithRetry(() => import('./pages/preview/uxCurateStock/CurateStockPreview'))
   : null;
-// UX preview of the invoice grid: made-up teas, nothing saved or sent.
-// Reachable while developing, never on the live site.
-const InvoiceGridPreview = import.meta.env.DEV
-  ? lazyWithRetry(() => import('./pages/preview/invoiceGrid/InvoiceGridPreview'))
-  : null;
 // Repository docs can contain historical external URLs and are a development
 // tool, so do not ship their raw contents in the public production bundle.
 const DeveloperDocsPage = import.meta.env.DEV
@@ -913,7 +908,7 @@ const AppContent = () => {
   // them: it is part of the shop and carries the shop's rail and bottom bar
   // (Adrian, 2026-11-27: "It's not a separate thing. It's integrated into
   // everything."). It owns its gutter, as the creator pages do.
-  const isFocusedShareRoute = location.pathname.startsWith('/share/') || location.pathname.startsWith('/ux-preview/') || location.pathname === '/preview/invoice-grid';
+  const isFocusedShareRoute = location.pathname.startsWith('/share/') || location.pathname.startsWith('/ux-preview/');
   const isCollectionLink = location.pathname.startsWith('/c/');
   // The hand-built Read long-reads (/read and /read/*) and the Advise landing
   // (/advise), built in the same frame,
@@ -1317,7 +1312,6 @@ const AppContent = () => {
                   <Route path="/design/palette-preview" element={<ErrorBoundary><Suspense fallback={null}><PalettePreviewPage /></Suspense></ErrorBoundary>} />
                   <Route path="/design/article-editor" element={<ErrorBoundary><Suspense fallback={null}><ArticleEditorHarness /></Suspense></ErrorBoundary>} />
                   <Route path="/design/system" element={<ErrorBoundary><Suspense fallback={null}><DesignSystemShowcase /></Suspense></ErrorBoundary>} />
-                  {InvoiceGridPreview && <Route path="/preview/invoice-grid" element={<ErrorBoundary><Suspense fallback={null}><InvoiceGridPreview /></Suspense></ErrorBoundary>} />}
                   {WisdomPilotPreview && <Route path="/preview/wisdom-pilot/*" element={<ErrorBoundary><Suspense fallback={null}><WisdomPilotPreview /></Suspense></ErrorBoundary>} />}
                 </>)}
                 <Route path="/events" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><EventsPage /></Suspense></ErrorBoundary>} />

@@ -14,8 +14,7 @@ export interface PreviewCall { method: string; url: string; answered: boolean }
 /** An answer the preview page registers once its data is loaded. */
 export type PreviewAnswer = (method: string, url: URL, body: Record<string, unknown>) => unknown | undefined;
 
-// The invoice grid preview (/preview/invoice-grid) is answered here too.
-const PREVIEW_PATH = /^\/(?:ux-preview|preview\/invoice-grid)(?:\/|$)/;
+const PREVIEW_PATH = /^\/ux-preview(?:\/|$)/;
 const calls: PreviewCall[] = [];
 const answers: PreviewAnswer[] = [];
 let installed = false;

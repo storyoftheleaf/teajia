@@ -21,6 +21,7 @@ import { InvoiceLineStrip } from './InvoiceLineStrip';
 import { InvoiceWordsLine } from './InvoiceWordsLine';
 import { OpenInvoiceSheet, loadOpenableInvoices, type OpenableInvoice } from './OpenInvoiceSheet';
 import { invoicePrefixOf } from './invoiceWords';
+import { nextInvoiceNumber } from '../../lib/invoiceEditApi';
 import { discountLinePercent } from '../../../shared/invoiceDiscountLine';
 
 interface QuickLineItem {
@@ -366,7 +367,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     setOpenLine(null);
     setNextNumber(null);
     api.customers.list('customer').then(setCustomers).catch(() => {});
-    api.invoices.nextNumber().then(found => setNextNumber(found.number)).catch(() => {});
+    nextInvoiceNumber().then(found => setNextNumber(found.number)).catch(() => {});
   }, [isOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
