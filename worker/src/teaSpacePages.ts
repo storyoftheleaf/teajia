@@ -23,7 +23,7 @@ export const SPACE_LINE_MAX = 160;
 export const SPACE_ANSWER_MAX = 600;
 export const SPACE_PHOTOS_MAX = 8;
 const MEDIA_ORIGIN = 'https://media.teajia.co/';
-const SITE_PHOTO = /^\/photos\/tea-spaces\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/;
+const SITE_PHOTO = /^\/photos\/tea-spaces\/[a-z0-9-]+\.(webp|jpg|jpeg|png|mp4|webm)$/;
 
 export type TeaSpaceWords = { line: string | null; room: string | null; table: string | null; pour: string | null };
 export type TeaSpacePage = TeaSpaceWords & { photos: string[] };

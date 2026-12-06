@@ -60,9 +60,30 @@ const Titled: React.FC<{ title: string; italic?: string }> = ({ title, italic })
   </>
 );
 
-/** A photograph at the bands' one grade. */
+/** A short silent film (.mp4 or .webm) in place of a photograph. */
+export const isBandFilm = (src: string) => /\.(mp4|webm)(\?.*)?$/i.test(src);
+
+/**
+ * A photograph at the bands' one grade, or a short film when `src` is one
+ * (Adrian, 2026-12-06: the Hidden Treasure walk-in): silent and looping like a
+ * moving photograph, held on its first frame for people who ask for less motion.
+ */
 export const BandImage: React.FC<{ src: string; position?: string; alt?: string; eager?: boolean; testId?: string }> = ({ src, position, alt = '', eager, testId }) => (
-  <img
+  isBandFilm(src) ? (
+    <video
+      src={src}
+      data-testid={testId}
+      aria-label={alt || undefined}
+      aria-hidden={alt ? undefined : true}
+      autoPlay={!(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)}
+      muted
+      loop
+      playsInline
+      preload={eager ? 'auto' : 'metadata'}
+      className="tsb-img"
+      style={position ? { objectPosition: position } : undefined}
+    />
+  ) : <img
     src={src}
     data-testid={testId}
     alt={alt}

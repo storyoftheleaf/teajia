@@ -147,7 +147,7 @@ export default function TeaSpacePage() {
           <ul className="tsp-gallery" aria-label={`Photographs of ${space.name}`}>
             {more.map(url => (
               <li key={url} className="tsp-gallery-photo">
-                <img src={mediaUrl(url)} alt="" loading="lazy" decoding="async" className="tsb-img" />
+                <BandImage src={mediaUrl(url)} />
                 {editing && <SpacePhotoEditButton editor={photoEdit} url={url} label="this photograph" />}
               </li>
             ))}

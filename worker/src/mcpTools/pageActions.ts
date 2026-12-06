@@ -338,7 +338,7 @@ const addMyTeaSpace = writeTool({
 // uploads, or the site's own tea space photographs (/photos/tea-spaces/...).
 const setMyTeaSpacePage = writeTool({
   name: 'set_my_tea_space_page', scope: 'catalog:write', available: yourTable,
-  description: 'Write the public page of one of your tea spaces (place_id from list_my_tea_spaces): one line on its look, three short answers (the room, the table, how tea is poured there), its photographs in order (the first is the cover; your own uploads or /photos/tea-spaces/<name>.webp), and whether it shows on the Tea spaces page. Never an area or address. Fields left out stay as they are.',
+  description: 'Write the public page of one of your tea spaces (place_id from list_my_tea_spaces): one line on its look, three short answers (the room, the table, how tea is poured there), its photographs in order (the first is the cover; your own uploads or /photos/tea-spaces/<name>.webp, or a short silent film /photos/tea-spaces/<name>.mp4 that plays in place of a photograph), and whether it shows on the Tea spaces page. Never an area or address. Fields left out stay as they are.',
   properties: {
     place_id: string,
     line: { type: ['string', 'null'], maxLength: 160 },

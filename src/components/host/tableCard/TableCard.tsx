@@ -15,6 +15,7 @@ import {
 } from '../../../lib/tableWords';
 import { DOOR_HAPPENS, DOOR_LATER, DOOR_WORDS } from '../hostTableParts';
 import { useTeaSpaceOwner } from '../TeaSpacePageEditor';
+import { isBandFilm } from '../../teaSpace/TeaSpaceBands';
 import '../../teaSpace/teaSpace.css';
 import './tableCard.css';
 
@@ -41,7 +42,7 @@ const SEATS_MAX = 40;
 /** The space's cover: the first photograph on its page, else the one kept with the place. */
 function useSpaceCover(space: TableCardSpace | undefined): string | null {
   const { answer } = useTeaSpaceOwner(space?.id ?? '', Boolean(space) && !space?.theirs);
-  const first = answer.data?.page.photos[0];
+  const first = answer.data?.page.photos.find(url => !isBandFilm(url));
   if (first) return mediaUrl(first);
   return space?.photo_url ?? null;
 }
