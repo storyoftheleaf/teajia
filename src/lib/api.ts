@@ -2040,6 +2040,8 @@ export const api = {
         retryTimeouts: true,
       });
     },
+    /** The number the next invoice will carry; taken only when one is created. */
+    nextNumber: (): Promise<{ number: string }> => authedFetch(`${API_URL}/api/invoices/next-number`),
     findCreateRequest: async (idempotencyKey: string): Promise<{ id: string; invoice_number: string }> =>
       authedFetch(`${API_URL}/api/invoices/create-requests/${encodeURIComponent(idempotencyKey)}`),
     // Share pay link, from an invoice. The link already exists once the order
