@@ -22,6 +22,7 @@ import { pathToFileURL } from 'node:url';
 export const KEEP_MS = 3 * 24 * 60 * 60 * 1000;
 export const MAX_BUILDS = 40;
 export const MAX_CARRIED_FILES = 12_000; // Pages allows 20,000 files per deploy.
+const FETCH_MS = 20_000; // a stalled live site must never stall the production build
 const CARRIED = /^assets\/[A-Za-z0-9_.-]+\.(?:js|mjs|css)$/;
 
 /** The files of the build in `dist` that an older page could ask for. */
@@ -65,7 +66,7 @@ export function historyFromManifest(manifest, buildId, at) {
 }
 
 async function getJson(origin, path) {
-  const res = await fetch(`${origin}/${path}?ts=${Date.now()}`, { cache: 'no-store' });
+  const res = await fetch(`${origin}/${path}?ts=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(FETCH_MS) });
   if (!res.ok) return null;
   return res.json();
 }
@@ -82,7 +83,7 @@ async function liveHistory(origin, now) {
 }
 
 async function download(origin, path, dist) {
-  const res = await fetch(`${origin}/${path}`);
+  const res = await fetch(`${origin}/${path}`, { signal: AbortSignal.timeout(FETCH_MS) });
   const type = res.headers.get('content-type') || '';
   // A missing file answered with the site's page is not a script.
   if (!res.ok || type.includes('text/html')) return false;
@@ -135,6 +136,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   } else if (!existsSync(join(dist, 'version.json'))) {
     console.log('carry-previous-assets: no version.json in the build, nothing carried');
   } else {
-    await carryPreviousAssets({ dist, origin: process.env.PREVIOUS_ASSETS_ORIGIN || 'https://www.teajia.com' });
+    // Nothing here may fail the production build.
+    await carryPreviousAssets({ dist, origin: process.env.PREVIOUS_ASSETS_ORIGIN || 'https://www.teajia.com' })
+      .catch(err => console.log(`carry-previous-assets: skipped (${err instanceof Error ? err.message : err})`));
   }
 }

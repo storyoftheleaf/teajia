@@ -20,11 +20,14 @@ const RELOAD_KEY = 'versionReloadAt';
 const RELOAD_COOLDOWN = 30_000;
 
 /** True when this very build already reloaded a moment ago and is still here. */
-function reloadedFromThisBuildJustNow(now: number): boolean {
+function reloadedFromThisBuildJustNow(now: number, serverBuild?: string): boolean {
   const [at, from] = (sessionStorage.getItem(RELOAD_KEY) || '').split(':');
   if (now - Number(at || '0') >= RELOAD_COOLDOWN) return false;
   // An entry without a build (the old format) is treated as this build.
-  return !from || from === __BUILD_ID__;
+  if (!from || from === __BUILD_ID__) return true;
+  // Going back to the build we just left (an edge still serving the old
+  // version while a deploy spreads) would bounce between two builds.
+  return serverBuild !== undefined && from === serverBuild;
 }
 
 function markReload(now: number) {
@@ -47,7 +50,7 @@ async function check() {
       // Already reloaded for a version mismatch a moment ago and still stale?
       // Stop, don't loop; the shipped chunk-error recovery + next real visit
       // will converge.
-      if (reloadedFromThisBuildJustNow(now)) return;
+      if (reloadedFromThisBuildJustNow(now, data.buildId)) return;
       markReload(now);
       reloading = true;
       await clearStaleAppCaches();
@@ -84,6 +87,7 @@ export async function reloadIntoNewerBuild(): Promise<boolean> {
     if (!res.ok) return false;
     const data = (await res.json()) as { buildId?: string };
     if (!data.buildId || data.buildId === __BUILD_ID__) return false;
+    if (reloadedFromThisBuildJustNow(now, data.buildId)) return false;
     markReload(now);
     reloading = true;
     await clearStaleAppCaches();

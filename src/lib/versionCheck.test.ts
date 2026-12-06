@@ -79,6 +79,14 @@ describe('reloadIntoNewerBuild', () => {
     expect(sessionStorage.getItem('versionReloadAt')).toMatch(new RegExp(`:${__BUILD_ID__}$`));
   });
 
+  it('does not bounce back to the build it just reloaded from', async () => {
+    serverBuild('an-older-build');
+    sessionStorage.setItem('versionReloadAt', `${Date.now()}:an-older-build`);
+    const { reloadIntoNewerBuild } = await load();
+    expect(await reloadIntoNewerBuild()).toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+  });
+
   it('treats an old-format marker as this build', async () => {
     serverBuild('a-newer-build');
     sessionStorage.setItem('versionReloadAt', String(Date.now()));
