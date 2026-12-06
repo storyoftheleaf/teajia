@@ -350,11 +350,18 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
         {error && <p role="alert" className="text-ui-13 text-tea-text px-1.5">{error}</p>}
       </section>
 
-      {withPhoto.length > 0 && <ul className={grid}>{withPhoto.map(tile)}</ul>}
+      {/* The people still needing a face come first, right under the tray,
+          so a batch of photos lands next to who it is for (Adrian, 2026-12-06). */}
       {withoutPhoto.length > 0 && (
-        <section className="space-y-2">
+        <section className="space-y-2" data-testid="faces-needed">
           {withPhoto.length > 0 && <h3 className="type-label text-tea-text-sec px-1.5">No photo yet</h3>}
           <ul className={grid}>{withoutPhoto.map(tile)}</ul>
+        </section>
+      )}
+      {withPhoto.length > 0 && (
+        <section className="space-y-2" data-testid="faces-placed">
+          {withoutPhoto.length > 0 && <h3 className="type-label text-tea-text-sec px-1.5">With a face</h3>}
+          <ul className={grid}>{withPhoto.map(tile)}</ul>
         </section>
       )}
     </div>
