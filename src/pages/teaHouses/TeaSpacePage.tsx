@@ -3,10 +3,12 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BAR_WORDS } from '../../components/navSections';
 import { Icons } from '../../components/Icons';
 import {
-  ActionBand, Band, BandDrawing, BandLine, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
+  ActionBand, Band, BandDrawing, BandImage, BandKicker, BandLine, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../../components/teaSpace/TeaSpaceBands';
 import { KettleDrawing, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
-import { SpaceOwnerBar, SpacePhotos, SpaceWords, useTeaSpaceOwner } from '../../components/host/TeaSpacePageEditor';
+import {
+  SpaceOwnerBar, SpacePhotoEditButton, SpacePhotos, SpaceWords, useSpacePhotoEdit, useTeaSpaceOwner,
+} from '../../components/host/TeaSpacePageEditor';
 import { LoadFailed } from '../../components/shared/LoadFailed';
 import { EmblemLoader } from '../../components/shared/EmblemLoader';
 import { useSignedIn } from '../../hooks/useMayHost';
@@ -46,6 +48,7 @@ export default function TeaSpacePage() {
   const signedIn = useSignedIn();
   const owner = useTeaSpaceOwner(id, signedIn);
   const editing = owner.owned && params.get('as') !== 'guest';
+  const photoEdit = useSpacePhotoEdit(owner);
   const own = editing ? owner.answer.data : undefined;
   // The owner sees their own words as they stand, shown or not; as a guest, only what the public sees.
   const space: PublicTeaSpace | undefined = own
@@ -94,6 +97,12 @@ export default function TeaSpacePage() {
 
       <CoverBand
         src={cover ? mediaUrl(cover) : '/photos/tea-houses/cover.webp'}
+        media={editing && cover ? (
+          <>
+            <BandImage src={mediaUrl(cover)} eager />
+            <SpacePhotoEditButton editor={photoEdit} url={cover} label="the cover photograph" />
+          </>
+        ) : undefined}
         kicker={space.area ? `A tea space · ${space.area}` : 'A tea space'}
         title={space.name}
         lede={editing
@@ -105,7 +114,7 @@ export default function TeaSpacePage() {
 
       {editing && (
         <Band kicker="Photographs" heading="The first is the cover" testId="tea-space-edit-photos">
-          <SpacePhotos owner={owner} name={space.name} />
+          <SpacePhotos owner={owner} name={space.name} editor={photoEdit} />
         </Band>
       )}
 
@@ -115,7 +124,14 @@ export default function TeaSpacePage() {
             <SplitBand
               key={answer.key}
               title={answer.kicker}
-              media={beside[i] ? <BandPhoto src={mediaUrl(beside[i])} /> : <BandDrawing>{answer.drawing}</BandDrawing>}
+              media={beside[i]
+                ? <BandPhoto src={mediaUrl(beside[i])} media={editing ? (
+                    <>
+                      <BandImage src={mediaUrl(beside[i])} />
+                      <SpacePhotoEditButton editor={photoEdit} url={beside[i]} label={`the photograph beside ${answer.kicker.toLowerCase()}`} />
+                    </>
+                  ) : undefined} />
+                : <BandDrawing>{answer.drawing}</BandDrawing>}
             >
               {editing
                 ? <SpaceWords owner={owner} field={answer.key} value={space[answer.key]} label={answer.kicker} max={600}
@@ -130,30 +146,42 @@ export default function TeaSpacePage() {
         <Band label={`More of ${space.name}`} testId="tea-space-more">
           <ul className="tsp-gallery" aria-label={`Photographs of ${space.name}`}>
             {more.map(url => (
-              <li key={url}><img src={mediaUrl(url)} alt="" loading="lazy" decoding="async" className="tsb-img" /></li>
+              <li key={url} className="tsp-gallery-photo">
+                <img src={mediaUrl(url)} alt="" loading="lazy" decoding="async" className="tsb-img" />
+                {editing && <SpacePhotoEditButton editor={photoEdit} url={url} label="this photograph" />}
+              </li>
             ))}
           </ul>
         </Band>
       )}
 
-      {served && (
-        <Band kicker="Whose space it is" heading={served.name} testId="tea-space-owner">
-          <p className="tsb-meta">
-            <Link to={`/people/${encodeURIComponent(served.slug)}`} className="tap-target inline-flex items-center underline underline-offset-4">
-              Their page, and the tables they pour
-            </Link>
-          </p>
-        </Band>
-      )}
-
-      {!owner.owned && yourTablePlaceOpen() && (
-        <Band kicker="Host here" heading="Pour at this space" testId="tea-space-host-here">
-          <p className="tsb-meta">
-            <Link to={`/account/host?space=${encodeURIComponent(id)}`} className="tap-target inline-flex items-center underline underline-offset-4">
-              Host a table here
-            </Link>
-          </p>
-          <p className="tsb-meta">It opens once {served?.name ?? 'its owner'} says yes.</p>
+      {(served || (!owner.owned && yourTablePlaceOpen())) && (
+        <Band label={`Whose space ${space.name} is`} testId="tea-space-people">
+          <div className="tsp-people">
+            {served && (
+              <div data-testid="tea-space-owner">
+                <BandKicker>Whose space it is</BandKicker>
+                <h2 className="tsb-heading">{served.name}</h2>
+                <p className="tsb-meta">
+                  <Link to={`/people/${encodeURIComponent(served.slug)}`} className="tap-target inline-flex items-center underline underline-offset-4">
+                    Their page, and the tables they pour
+                  </Link>
+                </p>
+              </div>
+            )}
+            {!owner.owned && yourTablePlaceOpen() && (
+              <div data-testid="tea-space-host-here">
+                <BandKicker>Host here</BandKicker>
+                <h2 className="tsb-heading">Pour at this space</h2>
+                <p className="tsb-meta">
+                  <Link to={`/account/host?space=${encodeURIComponent(id)}`} className="tap-target inline-flex items-center underline underline-offset-4">
+                    Host a table here
+                  </Link>
+                </p>
+                <p className="tsb-meta">It opens once {served?.name ?? 'its owner'} says yes.</p>
+              </div>
+            )}
+          </div>
         </Band>
       )}
 
@@ -165,6 +193,7 @@ export default function TeaSpacePage() {
         to="/events"
         testId="tea-space-seat"
       />
+      {photoEdit.photoEditor}
     </TeaSpaceRoot>
   );
 }
