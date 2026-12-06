@@ -61,7 +61,7 @@ async function openHostPage(page: Page, places: Place[]) {
       const current = state.pages[id] ?? { page: { line: null, room: null, table: null, pour: null, photos: [] as string[] }, shown: false };
       if (pageRoute[2] && method === 'POST') {
         state.photos.push(`POST ${id}`);
-        current.page = { ...current.page, photos: [...current.page.photos, `https://media.teajia.co/accounts/ana-personal/tea-space-pages/${id}-${current.page.photos.length + 1}.jpg`] };
+        current.page = { ...current.page, photos: [...current.page.photos, `https://media.teajia.co/accounts/ana-personal/tea-space-pages/${id}-${state.photos.length}.jpg`] };
       } else if (method === 'PUT') {
         const body = request.postDataJSON() as Record<string, unknown>;
         if (typeof body.shown === 'boolean') { state.shows.push({ id, shown: body.shown }); current.shown = body.shown; }
@@ -90,6 +90,7 @@ async function openHostPage(page: Page, places: Place[]) {
       state.places = state.places.map(place => (!placeId || place.id === placeId) ? { ...place, is_table: false } : place);
       return route.fulfill({ json: { places: state.places } });
     }
+    if (pathname.startsWith('/api/media/')) return route.fulfill({ contentType: 'image/png', body: picture });
     return route.fulfill({ json: {} });
   });
   await page.goto('/account/host');
@@ -230,5 +231,13 @@ test('a tea space is written on its own page, as people will see it: words in pl
   await expect.poll(() => state.shows).toEqual([{ id: 'p-garden', shown: true }]);
   await page.getByRole('button', { name: 'Take out photograph 1' }).click();
   await expect.poll(() => state.pages['p-garden']?.page.photos.length).toBe(1);
+
+  // A photograph already on the page opens in the same editor again, and the edited one takes its place.
+  await page.getByRole('button', { name: 'Edit photograph 1' }).click();
+  const again = page.getByRole('dialog', { name: 'Edit photograph' });
+  await expect(again).toBeVisible();
+  await again.getByRole('button', { name: 'Use this' }).click();
+  await expect.poll(() => state.pages['p-garden']?.page.photos).toEqual([expect.stringMatching(/p-garden-3\.jpg$/)]);
+  await expect(page.getByTestId('tea-space-edit-photo').first()).toBeVisible();
   await noSideScroll(page);
 });
