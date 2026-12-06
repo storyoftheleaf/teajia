@@ -6,10 +6,9 @@ import { Button } from '../../components/shared/Button';
 import { fmtShopPrice } from '../../utils/formatNumber';
 import type { EligibleQuickInvoiceSuggestion } from './QuickInvoiceModal';
 import { readInvoiceWords } from './invoiceWords';
-import { invoiceAmountTotal, invoiceStartAmount } from './invoiceLineAmounts';
+import { amountWords, invoiceAmountTotal, invoiceStartAmount } from './invoiceLineAmounts';
 
 const FIELD = 'border-0 border-b border-tea-border bg-transparent p-0 text-tea-text outline-none focus:border-tea-gold focus:ring-0 focus:!shadow-none focus:!outline-none';
-const amountWords = (quantity: number, unit: 'g' | 'pcs') => unit === 'pcs' ? `${quantity} ${quantity === 1 ? 'piece' : 'pieces'}` : `${quantity} g`;
 
 interface Props {
   teas: EligibleQuickInvoiceSuggestion[];

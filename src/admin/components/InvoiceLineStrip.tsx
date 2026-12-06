@@ -7,13 +7,12 @@ import { Button } from '../../components/shared/Button';
 import { enteredNumber } from '../productUpdatePayload';
 import { fmtShopPrice } from '../../utils/formatNumber';
 import type { EligibleQuickInvoiceSuggestion } from './QuickInvoiceModal';
-import { invoiceAmountOptions } from './invoiceLineAmounts';
+import { amountWords, invoiceAmountOptions } from './invoiceLineAmounts';
 
 const CAPS = 'text-ui-10 uppercase tracking-[0.2em]';
 const FIELD = 'border-0 border-b border-tea-border bg-transparent p-0 text-center text-tea-text outline-none focus:border-tea-gold focus:ring-0 focus:!shadow-none focus:!outline-none';
 const CHIP = 'flex min-h-tap min-w-0 flex-col items-center justify-center rounded-md border px-1 transition-colors';
 
-const amountWords = (quantity: number, unit: 'g' | 'pcs') => unit === 'pcs' ? `${quantity} ${quantity === 1 ? 'piece' : 'pieces'}` : `${Number(quantity.toFixed(2))} g`;
 
 interface Props {
   name: string;

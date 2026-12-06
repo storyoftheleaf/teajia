@@ -9,6 +9,9 @@ import type { WeighOption } from '../../components/shop/TeaWeighControl';
 import { teaAmountTotalUsd } from '../../lib/shopPurchase';
 import type { EligibleQuickInvoiceSuggestion } from './QuickInvoiceModal';
 
+/** An amount in words: "3 pieces" or "50 g". */
+export const amountWords = (quantity: number, unit: 'g' | 'pcs') => unit === 'pcs' ? `${quantity} ${quantity === 1 ? 'piece' : 'pieces'}` : `${Number(quantity.toFixed(2))} g`;
+
 const pieceLabel = (n: number) => `${n} ${n === 1 ? 'piece' : 'pieces'}`;
 
 /** The shop's own tea at this line's rate and the seller's stock. */

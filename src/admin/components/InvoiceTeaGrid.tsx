@@ -28,7 +28,7 @@ import { TEA_TYPES, inventoryTeaType } from '../../wisdom/vocabulary';
 import { useAdminBack } from '../hooks/useAdminBack';
 import { getThemeTextColor } from '../themeUtils';
 import type { EligibleQuickInvoiceSuggestion } from './QuickInvoiceModal';
-import { invoiceAmountOptions, invoiceShopItem } from './invoiceLineAmounts';
+import { amountWords, invoiceAmountOptions, invoiceShopItem } from './invoiceLineAmounts';
 
 type Tea = EligibleQuickInvoiceSuggestion;
 export type InvoiceGridBy = 'type' | 'seller';
@@ -63,7 +63,6 @@ export function invoiceTeaGroups(teas: Tea[], by: InvoiceGridBy): InvoiceTeaGrou
 }
 
 const left = (tea: Tea) => tea.eligibility.available_quantity;
-const amountWords = (quantity: number, unit: 'g' | 'pcs') => unit === 'pcs' ? `${quantity} ${quantity === 1 ? 'piece' : 'pieces'}` : `${Number(quantity.toFixed(2))} g`;
 const teaCount = (count: number) => `${count} ${count === 1 ? 'tea' : 'teas'}`;
 const pieceCount = (count: number) => `${count} ${count === 1 ? 'piece' : 'pieces'}`;
 /** Stock's row: the name, then two figures that read straight down. */
