@@ -1,4 +1,5 @@
 import { isDiscountLine } from './invoiceDiscount';
+import { boughtLineQuantityUnit } from './chestKeep';
 import { tastingJsonWithoutScores } from './publicScores';
 
 // What a private link (a /c/ collection, an invoice's pay page) may show about
@@ -99,7 +100,7 @@ export async function loadPayLinkTeaLines(
     // A line counted in pieces reads as pieces: teaware, and a piece written
     // by name with no stock record (a tray sold once), which keeps its unit
     // on the line, not on a product.
-    const byPiece = row.quantity_unit === 'unit' || row.type === 'Teaware';
+    const byPiece = boughtLineQuantityUnit(row) === 'unit';
     return {
       ...linkTeaDetail(row),
       description: typeof row.description === 'string' ? row.description : null,
