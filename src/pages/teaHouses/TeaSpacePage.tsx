@@ -14,7 +14,7 @@ import { EmblemLoader } from '../../components/shared/EmblemLoader';
 import { useSignedIn } from '../../hooks/useMayHost';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
-import { useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
+import { keeperLinkLabel, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
 
 /**
  * One tea space's own page, /tea-houses/space/:id (Adrian, 2026-12-04): "This
@@ -85,6 +85,12 @@ export default function TeaSpacePage() {
   const closing = after[after.length - 1] ?? cover ?? '/photos/tea-houses/cover.webp';
   const more = after.slice(0, -1);
   const served = space.served_by;
+  // A space that is a house of its own (Adrian, 2026-12-06: the Intaaya
+  // retreat's tea temple) is that house's, with its own links, not the
+  // account's person; and no one else hosts at it from here.
+  const keeper = space.keeper ?? null;
+  const keeperLinks = space.keeper_links ?? [];
+  const hostHere = !owner.owned && !keeper && yourTablePlaceOpen();
 
   return (
     <TeaSpaceRoot testId="tea-space-page" revealDeps={[space.id, editing]} padNav>
@@ -155,10 +161,28 @@ export default function TeaSpacePage() {
         </Band>
       )}
 
-      {(served || (!owner.owned && yourTablePlaceOpen())) && (
+      {space.teajia && (
+        <Band kicker="With Teajia" testId="tea-space-teajia">
+          <BandLine>{space.teajia}</BandLine>
+        </Band>
+      )}
+
+      {(keeper || served || hostHere) && (
         <Band label={`Whose space ${space.name} is`} testId="tea-space-people">
           <div className="tsp-people">
-            {served && (
+            {keeper ? (
+              <div data-testid="tea-space-owner">
+                <BandKicker>Whose space it is</BandKicker>
+                <h2 className="tsb-heading">{keeper}</h2>
+                {keeperLinks.map(url => (
+                  <p key={url} className="tsb-meta">
+                    <a href={url} target="_blank" rel="noopener noreferrer" className="tap-target inline-flex items-center underline underline-offset-4">
+                      {keeperLinkLabel(url)}
+                    </a>
+                  </p>
+                ))}
+              </div>
+            ) : served && (
               <div data-testid="tea-space-owner">
                 <BandKicker>Whose space it is</BandKicker>
                 <h2 className="tsb-heading">{served.name}</h2>
@@ -169,7 +193,7 @@ export default function TeaSpacePage() {
                 </p>
               </div>
             )}
-            {!owner.owned && yourTablePlaceOpen() && (
+            {hostHere && (
               <div data-testid="tea-space-host-here">
                 <BandKicker>Host here</BandKicker>
                 <h2 className="tsb-heading">Pour at this space</h2>

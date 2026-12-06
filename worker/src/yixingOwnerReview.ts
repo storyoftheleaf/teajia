@@ -22,8 +22,14 @@ type Decisions = Record<string, Decision>;
 interface Board {
   version: number;
   ownerUserId: string;
-  pots: { id: string; photos?: ReviewPhoto[] }[];
-  reference: { entries: { id: string; kind: Kind }[] };
+  pots: {
+    id: string;
+    photos?: ReviewPhoto[];
+    listing?: { description?: string; form?: string; mark?: string };
+    clayLead?: { label: string; note: string };
+    comparisonIds?: string[];
+  }[];
+  reference: { entries: { id: string; kind: Kind; name?: string }[] };
 }
 type Scope = { accountId: string; userId: string };
 type Env = { DB: D1Database; ATLAS_BUCKET?: R2Bucket };
@@ -162,6 +168,46 @@ async function saveShapeVerdict(request: Request, potId: string, bucket: R2Bucke
   return updateDecision(bucket, key, potId, revision, previous => applyShapeChange(previous, change));
 }
 
+async function draftReview(env: Env, bucket: R2Bucket, board: Board, stockId: string, decisionsKey: string) {
+  const links = await bucket.get(PREFIX + 'stock-draft-links.json');
+  const potId = links ? (await links.json<Record<string, string>>())[stockId] : undefined;
+  const pot = potId ? board.pots.find(p => p.id === potId) : undefined;
+  if (!pot) return json(null);
+  const product = await env.DB.prepare(
+    "SELECT 1 FROM products WHERE id = ? AND account_id = ? AND type = 'Teaware' AND status <> 'Archived' AND (status = 'Draft' OR is_public = 0 OR shown_in_shop = 0)"
+  ).bind(stockId, ACCOUNT).first();
+  if (!product) return json(null);
+
+  const decision = (await readDecisions(bucket, decisionsKey)).decisions[pot.id];
+  const entries = board.reference.entries.filter(entry => entry.kind === 'clay' && entry.name);
+  const lead = pot.clayLead?.label.trim().toLowerCase() ?? '';
+  const observation = pot.clayLead?.note ?? '';
+  const candidates = entries.filter(entry => {
+    const family = entry.name!.split(' · ')[0].toLowerCase();
+    return pot.comparisonIds?.includes(entry.id) && lead.startsWith('possible ' + family);
+  }).map(entry => entry.id);
+  if (candidates.includes('clay-hongni') && /\bzhuni\b/i.test(observation)) candidates.push('clay-zhuni');
+  // Only broaden the shortlist when the pot has a recorded visual cue for the alternative.
+  if (candidates.includes('clay-zini') && /\breddish-purple\b/i.test(observation)) candidates.push('clay-hongni');
+  if (/\bduanni is one lead\b|\bspeckled gray underside\b/i.test(observation)) candidates.push('clay-duanni');
+  if (/\bolive-gray body\b|\bcream-buff body\b|\bolive-brown sides\b/i.test(observation)) candidates.push('clay-benshan-luni');
+  if (pot.id === 'pots-23' || (lead.startsWith('dark body') && /\bvery dark brown\b/i.test(observation))) candidates.push('clay-zini');
+  if (decision?.clay) candidates.unshift(decision.clay);
+  const clayChoices = [...new Set(candidates)].filter(id => !decision?.rejectedClays?.includes(id))
+    .map(id => entries.find(entry => entry.id === id)?.name?.split(' · ')[0]).filter(Boolean);
+  const confirmed = decision?.confirmedShape;
+  const savedShape = board.reference.entries.find(entry => entry.kind === 'shape' && entry.id === decision?.shape);
+  return json({
+    description: pot.listing?.description,
+    mark: pot.listing?.mark,
+    form: confirmed?.chinese || savedShape?.name || pot.listing?.form,
+    clayChoices,
+    clayReason: pot.id === 'pots-23'
+      ? 'You described this pot as brownish gray. Zini is a low-confidence lead from that color. The photos give little basis for a narrower identification.'
+      : pot.clayLead?.note,
+  });
+}
+
 export async function serveYixingOwnerReview(
   request: Request, env: Env, getAccount: () => Promise<Scope | { error: Response }>,
 ): Promise<Response> {
@@ -192,6 +238,8 @@ export async function serveYixingOwnerReview(
       return await serveYixingShapeLibrary(request, bucket, path.slice('/shapes'.length), SHAPES_PREFIX, privateResponse);
     }
     const decisionsKey = PREFIX + 'decisions/' + encodeURIComponent(account.userId) + '.json';
+    const draft = /^\/draft\/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.exec(path);
+    if (draft && request.method === 'GET') return await draftReview(env, bucket, board, draft[1], decisionsKey);
     if (!path && head) return privateResponse(null, 200, 'application/json');
     if (!path && request.method === 'GET') {
       const [{ decisions }, { photos }] = await Promise.all([readDecisions(bucket, decisionsKey), readPhotoGallery(bucket, PREFIX)]);

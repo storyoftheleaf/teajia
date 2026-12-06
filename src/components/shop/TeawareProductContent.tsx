@@ -81,6 +81,7 @@ export function TeawareProductContent({
   return (
     <ProductDetailLayout
       identity={{ ...productIdentity(item),
+        ...(privatePreview && item.teawareDetails?.is_yixing === true ? { typeLabel: 'Yixing' } : {}),
         onNavigateSource: () => navigate(`/admin/people?tab=sources&search=${encodeURIComponent(item.supplier ?? '')}`) }}
       gallery={productGallery(item, 'page')}
       actions={{ productId: item.id, label: 'Your teaware actions' }}

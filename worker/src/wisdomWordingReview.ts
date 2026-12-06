@@ -1,3 +1,4 @@
+import { INWARD_BALI_LOT } from '../../shared/catalog/inwardOrders';
 import entries from './wisdomWordingEntries.json';
 import packets from './wisdomWordingReview.json';
 
@@ -5,8 +6,18 @@ const repairLots = new Set(packets.filter(packet => packet.wasLive).map(packet =
 
 const wording: Readonly<Record<string, string>> = entries;
 
+export function hideUnconfirmedProvenance(product: Record<string, unknown>) {
+  // Keep the recorded vintage and origin in Stock until they can be confirmed.
+  if (product.id === INWARD_BALI_LOT.id) {
+    product.year = null;
+    product.origin_country = null;
+    product.origin_region = null;
+  }
+}
+
 /** These exact public lots carry the reviewed story wherever legacy fields would be read. */
 export function applyReviewedWordingFallback(product: Record<string, unknown>) {
+  hideUnconfirmedProvenance(product);
   if (typeof product.id !== 'string' || !repairLots.has(product.id)) return;
   product.description = wording[product.id] ?? null;
   product.lore = null;
