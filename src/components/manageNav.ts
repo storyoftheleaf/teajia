@@ -106,18 +106,19 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
     // The shelf.
     {
       id: 'inventory', label: 'Stock', Icon: Package, path: '/admin/stock',
-      children: f.hasCatalog
-        ? [
-            // Teas still being written up before they go on the shelf (was
-            // "Capture", a second word for the capturing Curate does).
-            { id: 'drafts', path: '/admin/capture', label: 'Drafts' },
-          ]
-        : undefined,
+      children: [
+        ...(f.hasCatalog ? [{ id: 'drafts', path: '/admin/capture', label: 'Drafts' }] : []),
+        ...(!f.hasSell && !f.isAdmin && f.hasStock
+          ? [{ id: 'wholesale', path: '/admin/activity?tab=wholesale', label: 'Wholesale' }]
+          : []),
+      ],
     },
     // Selling. Follows its route's one gate, the sell bundle.
     {
       id: 'orders', label: 'Sales', Icon: Receipt, path: '/admin/activity',
-      children: [{ id: 'wholesale', path: '/admin/activity?tab=wholesale', label: 'Wholesale' }],
+      children: f.hasSell || f.isAdmin
+        ? [{ id: 'wholesale', path: '/admin/activity?tab=wholesale', label: 'Wholesale' }]
+        : [],
     },
     // Who you know. Its own room so a member who gathers or publishes, and so
     // cannot open Sales, still reaches the people they work with.

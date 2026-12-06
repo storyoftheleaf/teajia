@@ -445,6 +445,8 @@ type McpAuth = {
   tokenId: string;
   scopes: McpScope[];
   creatorTier: McpCreatorTier;
+  canReadWholesaleFinances?: boolean;
+  canReadWholesaleShipments?: boolean;
   /**
    * A host's own key (Launch 5, M6): its only scope is `host:self`, on the
    * host's own personal account. It lists and calls HOST_SELF_TOOLS and
@@ -702,6 +704,8 @@ async function authenticateMcp(request: Request, env: Env): Promise<McpAuth | Re
     tokenId: row.id,
     scopes,
     creatorTier,
+    canReadWholesaleFinances: allowedScopes.has('sales:write'),
+    canReadWholesaleShipments: allowedScopes.has('stock:write') || allowedScopes.has('sales:write'),
   };
 }
 

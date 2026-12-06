@@ -21,6 +21,8 @@ Curate’s supplier-grouped Library holds the original name, quote, unit, curren
 
 Ordering creates an expected purchase. A parcel can reach a logistics company, travel onward and arrive in parts. Only a physical count adds the received quantity to the studio shelf. If 100 g of a 250 g order arrives, Stock gains 100 g and Purchases still expects 150 g. The operator and an authorized assistant act on the same purchase. [Tea system map](agents/TEA-SYSTEM-MAP.md) · [Purchases and arrivals](PURCHASE_LOGISTICS.md)
 
+For wholesale orders between shops, the buyer’s Stock team records receipt once. This moves the tea from the supplier’s inventory to the buyer’s. The buyer’s Sell team then confirms invoicing, creating one unpaid invoice for each shop.
+
 ## How a purchase happens
 
 The seller decides which counted holding and pack to offer. A personal seller can offer part of a private holding and receive their own proceeds. Public display and permission to order are separate decisions. Each price carries its unit and currency. The shop applies its markup to the leaf and passes inbound freight through at cost. Customer postage is a separate quote. [Money rules](claude/money.md)

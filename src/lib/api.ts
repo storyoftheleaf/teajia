@@ -4100,7 +4100,7 @@ export const api = {
     transition: async (
       orderId: string,
       transition: import('../types').WholesaleTransitionBody,
-    ): Promise<{ ok: true; status: string }> => {
+    ): Promise<{ ok: true; status: string; invoiced?: boolean }> => {
       return authedFetch(`${API_URL}/api/wholesale/orders/${orderId}/transition`, {
         method: 'POST',
         body: JSON.stringify(transition),
