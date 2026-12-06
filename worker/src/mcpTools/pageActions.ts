@@ -333,6 +333,15 @@ const addMyTeaSpace = writeTool({
   result: body => ({ ok: true, ...spacesOf(body) }),
 });
 
+/** Links given as one string, a JSON list or separated by spaces or commas. */
+function linksOf(given: string): unknown {
+  try {
+    const list = JSON.parse(given);
+    if (Array.isArray(list)) return list;
+  } catch { /* not JSON: split it */ }
+  return given.split(/[\s,]+/).filter(Boolean);
+}
+
 // A tea space's own public page (Adrian, 2026-12-04): its look, what it is
 // for and whose it is, never where it is. Photographs are the space's own
 // uploads, or the site's own tea space photographs (/photos/tea-spaces/...).
@@ -358,6 +367,8 @@ const setMyTeaSpacePage = writeTool({
     if (!current.ok) return refusalOf(current, 'tea_space_place');
     const body: Body = {};
     for (const field of ['line', 'room', 'table', 'pour', 'photos', 'keeper', 'keeper_links', 'teajia', 'shown']) if (args[field] !== undefined) body[field] = args[field];
+    // A client holding an older copy of this tool's schema sends the links as one string: read it as the list it means.
+    if (typeof body.keeper_links === 'string') body.keeper_links = linksOf(body.keeper_links);
     if (!Object.keys(body).length) return { error: 'tea_space_words', message: 'Give at least one thing to change.' };
     return {
       step: { method: 'PUT', path: `/api/me/your-table/${seg(placeId)}/page`, body },
