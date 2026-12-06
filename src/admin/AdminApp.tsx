@@ -97,6 +97,7 @@ const InboundCollectionView = lazyPreload(() => import('./views/InboundCollectio
 const NetworkLanding = lazyPreload(() => import('./views/NetworkLanding').then((m) => ({ default: m.NetworkLanding })));
 const PartnerListingEdit = lazyPreload(() => import('./views/PartnerListingEdit').then((m) => ({ default: m.PartnerListingEdit })));
 const WholesaleOrderDraft = lazyPreload(() => import('./views/WholesaleOrderDraft').then((m) => ({ default: m.WholesaleOrderDraft })));
+const StockWholesaleOrders = lazyPreload(() => import('./views/WholesaleOrdersList').then((m) => ({ default: m.WholesaleOrdersList })));
 const WholesaleOrderTimeline = lazyPreload(() => import('./views/WholesaleOrderTimeline').then((m) => ({ default: m.WholesaleOrderTimeline })));
 
 // Import Modals
@@ -257,6 +258,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   const hasSellBundle = isAdmin || selectHasBundle(bundleState, 'sell');
   const hasMembersBundle = isAdmin || selectHasBundle(bundleState, 'members');
   const isOwnerTier = isAdmin || selectIsOwnerTier(bundleState);
+  const canOpenActivity = hasSellBundle || (hasStockBundle && new URLSearchParams(location.search).get('tab') === 'wholesale');
   const canManageInventory = hasCatalogBundle || hasStockBundle;
   const canUseNetwork = hasCatalogBundle || hasSellBundle || !!platformRole;
   const canUsePeople = hasSellBundle || hasGatherBundle || hasMembersBundle || hasStockBundle || hasPublishBundle;
@@ -577,7 +579,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
 
               {/* Operations: staff, admin, owner */}
               <Route path="sent" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><SentView /></AdminPage></ProtectedRoute>} />
-              <Route path="activity" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><ActivityView products={products} canManageInventory={canManageInventory} /></AdminPage></ProtectedRoute>} />
+              <Route path="activity" element={<ProtectedRoute hasAccess={canOpenActivity} isLoggingIn={!isLoggedIn}><AdminPage>{hasSellBundle ? <ActivityView products={products} canManageInventory={canManageInventory} /> : <StockWholesaleOrders />}</AdminPage></ProtectedRoute>} />
               <Route path="activity-logs" element={<Navigate to={carryQuery("/admin/activity?tab=log", location.search)} replace />} />
               <Route path="people" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><PeopleView userRole={userRole || 'user'} /></AdminPage></ProtectedRoute>} />
               <Route path="people/:customerId" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><CustomerProfilePage /></AdminPage></ProtectedRoute>} />
@@ -648,13 +650,13 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               {/* Legacy destination routes redirect into the hub with their tab */}
               <Route path="network/catalog" element={<Navigate to={carryQuery("/admin/network?tab=catalog", location.search)} replace />} />
               <Route path="network/suggestions" element={<Navigate to={carryQuery("/admin/network?tab=suggestions", location.search)} replace />} />
-              <Route path="network/wholesale" element={<Navigate to={carryQuery("/admin/network?tab=wholesale", location.search)} replace />} />
+              <Route path="network/wholesale" element={<Navigate to={carryQuery("/admin/activity?tab=wholesale", location.search)} replace />} />
               <Route path="network/adoptions" element={<Navigate to={carryQuery("/admin/network?tab=adoptions", location.search)} replace />} />
               {/* Deep sub-pages keep their own URLs */}
               <Route path="network/listings/:listingId" element={<ProtectedRoute hasAccess={canUseNetwork} isLoggingIn={!isLoggedIn}><AdminPage><PartnerListingEdit /></AdminPage></ProtectedRoute>} />
               <Route path="network/wholesale/new" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><WholesaleOrderDraft /></AdminPage></ProtectedRoute>} />
               <Route path="network/wholesale/:orderId" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><WholesaleOrderDraft /></AdminPage></ProtectedRoute>} />
-              <Route path="network/wholesale/:orderId/timeline" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><WholesaleOrderTimeline /></AdminPage></ProtectedRoute>} />
+              <Route path="network/wholesale/:orderId/timeline" element={<ProtectedRoute hasAccess={hasSellBundle || hasStockBundle} isLoggingIn={!isLoggedIn}><AdminPage><WholesaleOrderTimeline /></AdminPage></ProtectedRoute>} />
               <Route path="account-settings" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><AccountSettingsView /></AdminPage></ProtectedRoute>} />
               <Route path="platform" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><PlatformAdminView /></AdminPage></ProtectedRoute>} />
               <Route path="platform/audit-log" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><PlatformAuditLogPage /></AdminPage></ProtectedRoute>} />

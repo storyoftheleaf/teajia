@@ -32801,6 +32801,56 @@ async function loadWholesaleOrder(
   return { order };
 }
 
+function wholesaleIsInvoiced(order: WholesaleOrderRow): boolean {
+  return Boolean(order.invoice_id_supplier && order.invoice_id_buyer);
+}
+
+function wholesaleOrderForReader(order: WholesaleOrderRow & {
+  supplier_name?: string;
+  supplier_slug?: string;
+  buyer_name?: string;
+  buyer_slug?: string;
+  item_count?: number;
+}, canSell: boolean) {
+  const invoiced = wholesaleIsInvoiced(order);
+  if (canSell) return { ...order, invoiced };
+  return {
+    id: order.id,
+    supplier_account_id: order.supplier_account_id,
+    supplier_name: order.supplier_name,
+    supplier_slug: order.supplier_slug,
+    buyer_account_id: order.buyer_account_id,
+    buyer_name: order.buyer_name,
+    buyer_slug: order.buyer_slug,
+    item_count: order.item_count,
+    status: order.status,
+    shipped_at: order.shipped_at,
+    received_at: order.received_at,
+    tracking_number: order.tracking_number,
+    carrier: order.carrier,
+    created_at: order.created_at,
+    updated_at: order.updated_at,
+    invoiced,
+    currency: null,
+    subtotal_amount: null,
+    shipping_amount: null,
+    shipping_address: null,
+    buyer_notes: null,
+    supplier_notes: null,
+    total_amount: null,
+    invoice_id_supplier: null,
+    invoice_id_buyer: null,
+  };
+}
+
+function wholesaleStatusAssertion(env: Env, order: WholesaleOrderRow, condition = '1 = 1') {
+  return env.DB.prepare(
+    `SELECT json(CASE WHEN EXISTS (
+       SELECT 1 FROM wholesale_orders WHERE id = ? AND status = ? AND updated_at = ? AND (${condition})
+     ) THEN 'true' ELSE 'wholesale_order_changed' END)`
+  ).bind(order.id, order.status, order.updated_at);
+}
+
 // POST /api/wholesale/orders
 // Body: {
 //   supplier_account_id: string,
@@ -33051,7 +33101,12 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
 
   if (stmts.length === 0) return json({ ok: true });
 
-  await env.DB.batch(stmts);
+  try {
+    await env.DB.batch([wholesaleStatusAssertion(env, order), ...stmts]);
+  } catch (error) {
+    if (/malformed JSON/i.test(String(error))) return json({ error: 'The wholesale order changed. Refresh and try again.' }, 409);
+    throw error;
+  }
 
   await logPlatformAction(env, 'wholesale.updated', userId, email,
     'wholesale_order', orderId, { items_replaced: itemsReplaced });
@@ -33060,50 +33115,47 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
 };
 
 // POST /api/wholesale/orders/:id/transition
-// Body: { to: 'submitted'|'replied'|'confirmed'|'shipped'|'received'|'cancelled',
-//         shipping_amount?, tracking_number?, carrier?, supplier_notes?,
-//         cancel_reason? }
-// Single dispatch endpoint for every status change. Validates the transition
-// is legal from the current state and that the caller is the right party,
-// then runs the side effects atomically.
+// The browser and the agent both use the same transition and permission checks.
 const handleTransitionWholesaleOrder: Handler = async (request, env, params) => {
-  const ctx = await requireBundle(request, env, 'sell');
+  const ctx = await getActiveAccount(request, env);
   if ('error' in ctx) return ctx.error;
   let body: any;
   try { body = await request.json(); } catch { body = {}; }
-  return transitionWholesaleOrder(env, { accountId: ctx.accountId, userId: ctx.userId, email: ctx.email }, params.id, body);
+  return transitionWholesaleOrder(env, {
+    accountId: ctx.accountId,
+    userId: ctx.userId,
+    email: ctx.email,
+    canReceiveStock: ctx.bundles.includes('stock'),
+    canConfirmInvoicing: ctx.bundles.includes('sell'),
+  }, params.id, body);
 };
 
-/**
- * Move a wholesale order one step (submitted, replied, confirmed, shipped,
- * received, cancelled). The route above and the agent's move_wholesale_order
- * both come here, so a step taken by an agent checks the same party, the same
- * order of steps and moves the same stock.
- */
 async function transitionWholesaleOrder(
   env: Env,
-  ctx: { accountId: string; userId: string; email: string | null | undefined },
+  ctx: { accountId: string; userId: string; email: string | null | undefined; canReceiveStock: boolean; canConfirmInvoicing: boolean },
   orderId: string | undefined,
   body: any,
 ): Promise<Response> {
   const { accountId, userId, email } = ctx;
   if (!orderId) return json({ error: 'Order id required' }, 400);
 
+  const to = typeof body?.to === 'string' ? body.to.trim().toLowerCase() : '';
+  const requiredBundle = to === 'received' ? 'stock' : 'sell';
+  if (!(requiredBundle === 'stock' ? ctx.canReceiveStock : ctx.canConfirmInvoicing)) {
+    return restError(403, 'Insufficient bundle for this action', 'insufficient_bundle', { required_bundle: requiredBundle });
+  }
   const loaded = await loadWholesaleOrder(env, orderId, accountId);
   if ('error' in loaded) return loaded.error;
   const { order } = loaded;
-  body = body && typeof body === 'object' ? body : {};
 
-  const to = typeof body.to === 'string' ? body.to.trim().toLowerCase() : '';
-  const validTargets = new Set(['submitted', 'replied', 'confirmed', 'shipped', 'received', 'cancelled']);
+  const validTargets = new Set(['submitted', 'replied', 'confirmed', 'shipped', 'received', 'invoiced', 'cancelled']);
   if (!validTargets.has(to)) return json({ error: `to must be one of ${[...validTargets].join(', ')}` }, 400);
 
   const isBuyer = order.buyer_account_id === accountId;
   const isSupplier = order.supplier_account_id === accountId;
   const now = new Date().toISOString();
   const stmts: D1PreparedStatement[] = [];
-  let receiveClaim:string|null=null;
-  const releaseReceive=()=>env.DB.prepare('UPDATE wholesale_orders SET receive_claim_token=NULL,receive_claimed_at=NULL WHERE id=? AND receive_claim_token=?').bind(orderId,receiveClaim).run();
+  let assertion = wholesaleStatusAssertion(env, order);
 
   // Old drafts are subject to the same count check when the buyer submits
   // or the supplier confirms. Neither action can turn display into an order.
@@ -33200,24 +33252,32 @@ async function transitionWholesaleOrder(
   }
   else if (to === 'received') {
     if (!isBuyer) return json({ error: 'Only the buyer can mark received.' }, 403);
-    if(order.status==='received')return json({ok:true,status:'received',idempotent:true});
-    if (order.status !== 'shipped') {
-      return json({ error: `Cannot receive from ${order.status}.` }, 400);
+    if (order.status === 'received') {
+      return json({ ok: true, status: 'received', invoiced: wholesaleIsInvoiced(order), idempotent: true });
     }
-    receiveClaim=crypto.randomUUID();
-    const claimed=await env.DB.prepare(`UPDATE wholesale_orders SET receive_claim_token=?,receive_claimed_at=datetime('now') WHERE id=? AND status='shipped' AND (receive_claim_token IS NULL OR receive_claimed_at<datetime('now','-5 minutes')) RETURNING id`).bind(receiveClaim,orderId).first();
-    if(!claimed)return json({error:'This wholesale receipt is being received elsewhere; retry'},409);
-    // Side effects fire — see processReceiveSideEffects below. It refuses when
-    // the order's money cannot be stated in dollars, and nothing has been
-    // written at that point, so the order simply stays shipped.
-    const sideEffects = await processReceiveSideEffects(env, order, userId);
-    if ('error' in sideEffects){await releaseReceive();return sideEffects.error;}
-    stmts.push(...sideEffects.stmts);
+    if (order.status !== 'shipped') return json({ error: `Cannot receive from ${order.status}.` }, 400);
+    assertion = wholesaleStatusAssertion(env, order,
+      "(receive_claim_token IS NULL OR receive_claimed_at < datetime('now', '-5 minutes'))");
+    const receipt = await prepareWholesaleStockReceipt(env, order);
+    if ('error' in receipt) return receipt.error;
+    stmts.push(...receipt.stmts);
     stmts.push(env.DB.prepare(
       `UPDATE wholesale_orders
-       SET status = 'received', received_at = ?, updated_at = ?,receive_claim_token=NULL,receive_claimed_at=NULL
-       WHERE id = ? AND receive_claim_token=?`
-    ).bind(now, now, orderId,receiveClaim));
+       SET status = 'received', received_at = ?, updated_at = ?, receive_claim_token = NULL, receive_claimed_at = NULL
+       WHERE id = ?`
+    ).bind(now, now, orderId));
+  }
+  else if (to === 'invoiced') {
+    if (!isBuyer) return json({ error: 'Only the buyer can confirm invoicing.' }, 403);
+    if (order.status !== 'received') return json({ error: 'Record stock receipt before confirming invoicing.' }, 409);
+    if (wholesaleIsInvoiced(order)) return json({ ok: true, status: 'received', invoiced: true, idempotent: true });
+    if (order.invoice_id_supplier || order.invoice_id_buyer) {
+      return json({ error: 'This wholesale receipt already has an invoice link. Review it before confirming.' }, 409);
+    }
+    assertion = wholesaleStatusAssertion(env, order, 'invoice_id_supplier IS NULL AND invoice_id_buyer IS NULL');
+    const invoicing = await prepareWholesaleInvoices(env, order, now);
+    if ('error' in invoicing) return invoicing.error;
+    stmts.push(...invoicing.stmts);
   }
   else if (to === 'cancelled') {
     // Either party can cancel before ship.
@@ -33234,68 +33294,119 @@ async function transitionWholesaleOrder(
     ).bind(now, accountId, reason, now, orderId));
   }
 
-  try{await env.DB.batch(stmts);}catch(error){if(receiveClaim)await releaseReceive();if(/cannot be negative/i.test(String(error)))return json({error:'Supplier stock is insufficient for this receipt'},409);throw error;}
+  try {
+    await env.DB.batch([assertion, ...stmts]);
+  } catch (error) {
+    if (/malformed JSON|UNIQUE constraint failed: product_listings.account_id, product_listings.profile_id/i.test(String(error))) {
+      const latest = await loadWholesaleOrder(env, orderId, accountId);
+      if ('order' in latest && latest.order.status === 'received'
+        && (to === 'received' || (to === 'invoiced' && wholesaleIsInvoiced(latest.order)))) {
+        return json({ ok: true, status: 'received', invoiced: wholesaleIsInvoiced(latest.order), idempotent: true });
+      }
+      return json({ error: 'The wholesale order or stock changed. Refresh and try again.' }, 409);
+    }
+    if (to === 'received' && /cannot be negative/i.test(String(error))) {
+      return json({ error: 'Supplier stock is insufficient for this receipt' }, 409);
+    }
+    throw error;
+  }
 
   await logPlatformAction(env, `wholesale.${to}`, userId, email ?? '',
     'wholesale_order', orderId,
     { from: order.status, to, by_account: accountId });
 
+  if (to === 'received' || to === 'invoiced') {
+    return json({ ok: true, status: 'received', invoiced: to === 'invoiced' });
+  }
   return json({ ok: true, status: to });
 }
 
-// Receive side effects:
-//   1. Decrement supplier's listing stock for each line item
-//   2. For each line item, find buyer's listing for the same profile
-//      (or create one) and increment its stock
-//   3. Generate two invoice rows (one per account)
-//
-// All in one batch so it commits atomically.
-type ReceiveSideEffects =
+type WholesaleActionStatements =
   | { stmts: D1PreparedStatement[] }
   | { error: Response };
 
-async function processReceiveSideEffects(
-  env: Env, order: WholesaleOrderRow, _actorUserId: string
-): Promise<ReceiveSideEffects> {
+async function prepareWholesaleStockReceipt(
+  env: Env, order: WholesaleOrderRow
+): Promise<WholesaleActionStatements> {
   const items = await env.DB.prepare(
-    `SELECT id, supplier_listing_id, profile_id, grams, unit_price_amount, unit_price_currency, line_total
-     FROM wholesale_order_items WHERE order_id = ?`
-  ).bind(order.id).all();
+    `SELECT supplier_listing_id, profile_id, SUM(grams) AS grams, SUM(line_total) AS line_total,
+            MIN(unit_price_currency) AS unit_price_currency
+       FROM wholesale_order_items WHERE order_id = ?
+      GROUP BY supplier_listing_id, profile_id`
+  ).bind(order.id).all<{
+    supplier_listing_id: string;
+    profile_id: string;
+    grams: number;
+    line_total: number;
+    unit_price_currency: string;
+  }>();
+
+  if (!items.results.length) return { error: json({ error: 'Wholesale order has no stock lines.' }, 409) };
 
   const stmts: D1PreparedStatement[] = [];
 
-  for (const item of items.results as any[]) {
-    const grams = Number(item.grams);
+  for (const item of items.results) {
+    const { grams } = item;
+    const supplierListing = await env.DB.prepare(
+      'SELECT legacy_product_id FROM product_listings WHERE id = ? AND account_id = ? AND profile_id = ?'
+    ).bind(item.supplier_listing_id, order.supplier_account_id, item.profile_id).first<{ legacy_product_id: string | null }>();
+    if (!supplierListing || !Number.isFinite(grams) || grams <= 0) {
+      return { error: json({ error: 'The supplier stock line is no longer valid.' }, 409) };
+    }
 
-    // 1. Decrement supplier listing stock (also mirror to legacy products table
-    //    via the deterministic listing→product id mapping if it exists).
+    // Read the linkage before writing so the Stock ledger follows the listing.
+    const legacyProductId = supplierListing.legacy_product_id
+      ?? (item.supplier_listing_id.startsWith('list_') ? item.supplier_listing_id.slice(5) : null);
+    stmts.push(env.DB.prepare(
+      `SELECT json(CASE WHEN EXISTS (
+         SELECT 1 FROM product_listings WHERE id = ? AND account_id = ? AND profile_id = ? AND legacy_product_id IS ?
+       ) THEN 'true' ELSE 'wholesale_supplier_listing_changed' END)`
+    ).bind(item.supplier_listing_id, order.supplier_account_id, item.profile_id, supplierListing.legacy_product_id));
     stmts.push(env.DB.prepare(
       `UPDATE product_listings
        SET stock_grams = COALESCE(stock_grams, 0) - ?, updated_at = datetime('now')
        WHERE id = ?`
     ).bind(grams, item.supplier_listing_id));
-    // Mirror to legacy products: listing id is 'list_<product_id>' (per migration 048
-    // deterministic shape), so the product id is the suffix after 'list_'. Carry-created
-    // listings (no legacy product) won't match — that's fine, the UPDATE just no-ops.
-    const supplierListing=await env.DB.prepare('SELECT legacy_product_id FROM product_listings WHERE id=? AND account_id=?').bind(item.supplier_listing_id,order.supplier_account_id).first() as any;
-    const legacyProductId=supplierListing?.legacy_product_id??((item.supplier_listing_id as string).startsWith('list_')?(item.supplier_listing_id as string).slice(5):null);
     if (legacyProductId) {
       stmts.push(env.DB.prepare(
         `UPDATE products SET stock_grams = COALESCE(stock_grams, 0) - ?, updated_at = datetime('now')
          WHERE id = ? AND account_id = ?`
       ).bind(grams, legacyProductId, order.supplier_account_id));
+      stmts.push(env.DB.prepare(
+        `INSERT INTO stock_ledger (id, account_id, product_id, delta, balance_after, movement_unit, reason, note)
+         SELECT ?, account_id, id, ?, stock_grams, 'gram', 'WHOLESALE_SALE', ?
+         FROM products WHERE id = ? AND account_id = ?`
+      ).bind(crypto.randomUUID(), -grams, `Wholesale order ${order.id}`, legacyProductId, order.supplier_account_id));
     }
 
-    if(legacyProductId)stmts.push(env.DB.prepare(`INSERT INTO stock_ledger(id,account_id,product_id,delta,balance_after,movement_unit,reason,note) SELECT ?,?,?,?,stock_grams,'gram','WHOLESALE_SALE',? FROM products WHERE id=? AND account_id=?`).bind(crypto.randomUUID(),order.supplier_account_id,legacyProductId,-grams,`Wholesale order ${order.id}`,legacyProductId,order.supplier_account_id));
-
-    // 2. Find buyer's listing for this profile, or create one.
+    // Find the buyer's listing for this profile or create it.
     const buyerListing = await env.DB.prepare(
-      `SELECT * FROM product_listings WHERE account_id = ? AND profile_id = ?`
-    ).bind(order.buyer_account_id, item.profile_id).first() as Record<string,any> | null;
+      `SELECT id, legacy_product_id, stock_grams, fixed_retail_price_usd
+       FROM product_listings WHERE account_id = ? AND profile_id = ?`
+    ).bind(order.buyer_account_id, item.profile_id).first<{
+      id: string;
+      legacy_product_id: string | null;
+      stock_grams: number | null;
+      fixed_retail_price_usd: number | null;
+    }>();
+
+    const holding = buyerListing?.legacy_product_id ? await env.DB.prepare(
+      'SELECT id FROM products WHERE id = ? AND account_id = ?'
+    ).bind(buyerListing.legacy_product_id, order.buyer_account_id).first<{ id: string }>() : null;
 
     let buyerListingId: string;
     if (buyerListing) {
       buyerListingId = buyerListing.id;
+      // A new holding must start with the stock observed on the existing listing.
+      stmts.push(env.DB.prepare(
+        `SELECT json(CASE WHEN EXISTS (
+           SELECT 1 FROM product_listings l
+           WHERE l.id = ? AND l.legacy_product_id IS ? AND (
+             (l.stock_grams IS ? AND ? = 0)
+             OR (? = 1 AND EXISTS (SELECT 1 FROM products p WHERE p.id = l.legacy_product_id AND p.account_id = l.account_id))
+           )
+         ) THEN 'true' ELSE 'wholesale_buyer_listing_changed' END)`
+      ).bind(buyerListingId, buyerListing.legacy_product_id, buyerListing.stock_grams, Number(Boolean(holding)), Number(Boolean(holding))));
       stmts.push(env.DB.prepare(
         `UPDATE product_listings
          SET stock_grams = COALESCE(stock_grams, 0) + ?, updated_at = datetime('now'),
@@ -33303,17 +33414,7 @@ async function processReceiveSideEffects(
          WHERE id = ?`
       ).bind(grams, buyerListingId));
     } else {
-      // Auto-create a new listing for the buyer. Defaults: status=active, is_public=1.
-      // No price set — buyer will refine on the listing edit page.
-      //
-      // "No price set" has to be written down to be true. cost_amount,
-      // shipping_rate_per_kg and markup_multiplier are named NULL, because the
-      // live table answers 0, 0 and 2.5 for a column an INSERT does not
-      // mention: a wholesale receipt would have landed on the buyer's shelf as
-      // a free tea, shipped free, at a markup nobody chose. What the buyer paid
-      // for this line is on the wholesale order; it is not copied here, because
-      // one number in two places is how the shop came to have four freight
-      // rates at once.
+      // Explicit NULLs keep the schema's default prices off the new listing.
       buyerListingId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
       stmts.push(env.DB.prepare(
         `INSERT INTO product_listings
@@ -33322,25 +33423,54 @@ async function processReceiveSideEffects(
          VALUES (?, ?, ?, ?, '[]', 'active', 1, NULL, NULL, NULL)`
       ).bind(buyerListingId, order.buyer_account_id, item.profile_id, grams));
     }
-    // Keep the account-local holding used by normal Stock/Shop attached to the listing.
-    const profile=await env.DB.prepare('SELECT * FROM tea_profiles WHERE id=?').bind(item.profile_id).first() as any;
-    if(!profile)return {error:json({error:'Wholesale tea identity is missing'},409)};
-    const holding=buyerListing?.legacy_product_id?await env.DB.prepare('SELECT id FROM products WHERE id=? AND account_id=?').bind(buyerListing.legacy_product_id,order.buyer_account_id).first() as any:null;
-    const buyerProductId=holding?.id??crypto.randomUUID();
-    if(holding){
-      stmts.push(env.DB.prepare(`UPDATE products SET stock_grams=COALESCE(stock_grams,0)+?,stock_known_at=datetime('now'),status=CASE WHEN status='Sold Out' THEN 'Active' ELSE status END,sold_out_at=CASE WHEN status='Sold Out' THEN NULL ELSE sold_out_at END WHERE id=? AND account_id=?`).bind(grams,buyerProductId,order.buyer_account_id));
-    }else{
-      stmts.push(...networkProductStatements(env,buyerProductId,order.buyer_account_id,profile,Number(buyerListing?.stock_grams||0)+grams,buyerListing?.fixed_retail_price_usd??null,null,!buyerListing||!Number(buyerListing.stock_grams)?{amount:Number(item.line_total),currency:item.unit_price_currency}:undefined));
-      stmts.push(env.DB.prepare('UPDATE product_listings SET legacy_product_id=? WHERE id=? AND account_id=?').bind(buyerProductId,buyerListingId,order.buyer_account_id));
+    // Keep the account-local holding used by Stock and Shop attached to the listing.
+    const buyerProductId = holding?.id ?? crypto.randomUUID();
+    if (holding) {
+      stmts.push(env.DB.prepare(
+        `UPDATE products
+         SET stock_grams = COALESCE(stock_grams, 0) + ?, stock_known_at = datetime('now'),
+             status = CASE WHEN status = 'Sold Out' THEN 'Active' ELSE status END,
+             sold_out_at = CASE WHEN status = 'Sold Out' THEN NULL ELSE sold_out_at END
+         WHERE id = ? AND account_id = ?`
+      ).bind(grams, buyerProductId, order.buyer_account_id));
+    } else {
+      const profile = await env.DB.prepare('SELECT * FROM tea_profiles WHERE id = ?')
+        .bind(item.profile_id).first<Record<string, any>>();
+      if (!profile) return { error: json({ error: 'Wholesale tea identity is missing' }, 409) };
+      const existingGrams = buyerListing?.stock_grams ?? 0;
+      const cost = existingGrams ? undefined : { amount: item.line_total, currency: item.unit_price_currency };
+      stmts.push(...networkProductStatements(
+        env, buyerProductId, order.buyer_account_id, profile, existingGrams + grams,
+        buyerListing?.fixed_retail_price_usd ?? null, null, cost,
+      ));
+      stmts.push(env.DB.prepare(
+        'UPDATE product_listings SET legacy_product_id = ? WHERE id = ? AND account_id = ?'
+      ).bind(buyerProductId, buyerListingId, order.buyer_account_id));
     }
-    stmts.push(env.DB.prepare(`INSERT INTO stock_ledger(id,account_id,product_id,delta,balance_after,movement_unit,reason,note) SELECT ?,?,?,?,stock_grams,'gram','WHOLESALE_RECEIPT',? FROM products WHERE id=? AND account_id=?`).bind(crypto.randomUUID(),order.buyer_account_id,buyerProductId,grams,`Wholesale order ${order.id}`,buyerProductId,order.buyer_account_id));
+    stmts.push(env.DB.prepare(
+      `INSERT INTO stock_ledger (id, account_id, product_id, delta, balance_after, movement_unit, reason, note)
+       SELECT ?, account_id, id, ?, stock_grams, 'gram', 'WHOLESALE_RECEIPT', ?
+       FROM products WHERE id = ? AND account_id = ?`
+    ).bind(crypto.randomUUID(), grams, `Wholesale order ${order.id}`, buyerProductId, order.buyer_account_id));
     // Link the order item to whichever buyer listing now holds the stock
     stmts.push(env.DB.prepare(
-      `UPDATE wholesale_order_items SET buyer_listing_id = ? WHERE id = ?`
-    ).bind(buyerListingId, item.id));
+      `UPDATE wholesale_order_items SET buyer_listing_id = ?
+       WHERE order_id = ? AND supplier_listing_id = ? AND profile_id = ?`
+    ).bind(buyerListingId, order.id, item.supplier_listing_id, item.profile_id));
   }
 
-  // 3. Generate bilateral invoices.
+  return { stmts };
+}
+
+async function prepareWholesaleInvoices(
+  env: Env, order: WholesaleOrderRow, now: string,
+): Promise<WholesaleActionStatements> {
+  const items = await env.DB.prepare(
+    `SELECT profile_id, grams, unit_price_amount, unit_price_currency
+     FROM wholesale_order_items WHERE order_id = ?`
+  ).bind(order.id).all();
+  const stmts: D1PreparedStatement[] = [];
+
   // Supplier's outgoing invoice (account = supplier; customer = buyer account name)
   // Buyer's incoming invoice (account = buyer; customer = supplier account name)
   // Both reference the wholesale_order via `notes` for audit traceability.
@@ -33402,7 +33532,7 @@ async function processReceiveSideEffects(
   // rupiah becomes a bill in dollars. There is no safe way to guess it and no
   // later moment where anyone would notice, because these invoices are created
   // already fulfilled and the attention list rightly leaves sent orders alone.
-  // So the receive is refused while somebody is here to fix it.
+  // Leave the received order available for invoicing once the rate is added.
   const missing = [...new Set([
     ...wholesaleLines.filter(line => !line.rateFound).map(line => line.currency),
     ...(shipping && !shipping.rateFound ? [String(order.currency || '')] : []),
@@ -33411,7 +33541,7 @@ async function processReceiveSideEffects(
     return {
       error: restError(
         409,
-        `No exchange rate for ${missing.join(' or ')}, so this order cannot be priced in dollars. Add the rate in settings, then receive it.`,
+        `No exchange rate for ${missing.join(' or ')}, so this order cannot be priced in dollars. Add the rate in settings, then confirm invoicing.`,
         'wholesale_missing_exchange_rate',
         { currencies: missing },
       ),
@@ -33427,13 +33557,14 @@ async function processReceiveSideEffects(
       `INSERT INTO invoices
          (account_id, id, invoice_number, customer_name, display_currency,
           shipping_cost_usd, status, inventory_deducted, fulfilled_at, payment_status, notes)
-       VALUES (?, ?, ?, ?, ?, ?, 'Filled', 1, datetime('now'), 'unpaid', ?)`
+       VALUES (?, ?, ?, ?, ?, ?, 'Filled', 1, datetime(?), 'unpaid', ?)`
     ).bind(
       accountId, invoiceId,
       `${prefix}-WS-${orderShortId}`,
       counterparty,
       order.currency,
       shippingUsd,
+      order.received_at ?? now,
       `Wholesale order ${order.id}. See wholesale_orders table.`
     ));
     for (const line of wholesaleLines) {
@@ -33449,8 +33580,8 @@ async function processReceiveSideEffects(
 
   // Persist the invoice ids back onto the order
   stmts.push(env.DB.prepare(
-    `UPDATE wholesale_orders SET invoice_id_supplier = ?, invoice_id_buyer = ? WHERE id = ?`
-  ).bind(supplierInvoiceId, buyerInvoiceId, order.id));
+    `UPDATE wholesale_orders SET invoice_id_supplier = ?, invoice_id_buyer = ?, updated_at = ? WHERE id = ?`
+  ).bind(supplierInvoiceId, buyerInvoiceId, now, order.id));
 
   return { stmts };
 }
@@ -33502,9 +33633,13 @@ const handleNudgeWholesaleOrder: Handler = async (request, env, params) => {
 //   status=draft|submitted|... (optional filter)
 // Returns the list of orders with item counts (not full items).
 const handleListWholesaleOrders: Handler = async (request, env) => {
-  const ctx = await requireBundle(request, env, 'sell');
+  const ctx = await getActiveAccount(request, env);
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
+  const canSell = ctx.bundles.includes('sell');
+  if (!canSell && !ctx.bundles.includes('stock')) {
+    return restError(403, 'Wholesale orders require Stock or Sell access', 'insufficient_bundle', { required_bundle: 'sell' });
+  }
 
   const url = new URL(request.url);
   const role = url.searchParams.get('role');
@@ -33512,10 +33647,14 @@ const handleListWholesaleOrders: Handler = async (request, env) => {
 
   let where: string;
   const binds: any[] = [];
-  if (role === 'buyer') { where = 'buyer_account_id = ?'; binds.push(accountId); }
-  else if (role === 'supplier') { where = 'supplier_account_id = ?'; binds.push(accountId); }
-  else { where = '(buyer_account_id = ? OR supplier_account_id = ?)'; binds.push(accountId, accountId); }
-  if (statusFilter) { where += ' AND status = ?'; binds.push(statusFilter); }
+  if (role === 'buyer') { where = 'o.buyer_account_id = ?'; binds.push(accountId); }
+  else if (role === 'supplier') { where = 'o.supplier_account_id = ?'; binds.push(accountId); }
+  else { where = '(o.buyer_account_id = ? OR o.supplier_account_id = ?)'; binds.push(accountId, accountId); }
+  if (!canSell) {
+    where += " AND o.buyer_account_id = ? AND o.status IN ('shipped', 'received')";
+    binds.push(accountId);
+  }
+  if (statusFilter) { where += ' AND o.status = ?'; binds.push(statusFilter); }
 
   const { results } = await env.DB.prepare(`
     SELECT o.*,
@@ -33527,17 +33666,21 @@ const handleListWholesaleOrders: Handler = async (request, env) => {
     LEFT JOIN accounts ba ON ba.id = o.buyer_account_id
     WHERE ${where}
     ORDER BY o.updated_at DESC
-  `).bind(...binds).all();
+  `).bind(...binds).all<WholesaleOrderRow>();
 
-  return json({ orders: results });
+  return json({ orders: results.map(order => wholesaleOrderForReader(order, canSell)) });
 };
 
 // GET /api/wholesale/orders/:id
 // Detail view including all items joined to profile names for display.
 const handleGetWholesaleOrder: Handler = async (request, env, params) => {
-  const ctx = await requireBundle(request, env, 'sell');
+  const ctx = await getActiveAccount(request, env);
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
+  const canSell = ctx.bundles.includes('sell');
+  if (!canSell && !ctx.bundles.includes('stock')) {
+    return restError(403, 'Wholesale orders require Stock or Sell access', 'insufficient_bundle', { required_bundle: 'sell' });
+  }
 
   const orderId = params.id;
   if (!orderId) return json({ error: 'Order id required' }, 400);
@@ -33545,6 +33688,9 @@ const handleGetWholesaleOrder: Handler = async (request, env, params) => {
   const loaded = await loadWholesaleOrder(env, orderId, accountId);
   if ('error' in loaded) return loaded.error;
   const { order } = loaded;
+  if (!canSell && (order.buyer_account_id !== accountId || !['shipped', 'received'].includes(order.status))) {
+    return json({ error: 'This order is outside your receiving queue.' }, 403);
+  }
 
   const [supplierAccount, buyerAccount, itemsResult] = await Promise.all([
     env.DB.prepare('SELECT id, name, slug, currency_default FROM accounts WHERE id = ?').bind(order.supplier_account_id).first(),
@@ -33559,10 +33705,12 @@ const handleGetWholesaleOrder: Handler = async (request, env, params) => {
   ]);
 
   return json({
-    order,
+    order: wholesaleOrderForReader(order, canSell),
     supplier: supplierAccount,
     buyer: buyerAccount,
-    items: (itemsResult as any).results,
+    items: itemsResult.results.map(item => canSell ? item : {
+      ...item, unit_price_amount: null, unit_price_currency: null, line_total: null,
+    }),
   });
 };
 
