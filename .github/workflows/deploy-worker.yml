@@ -299,6 +299,13 @@ jobs:
           WORKER_PROOF_PATH: ${{ runner.temp }}/worker-release-proof.json
         run: node scripts/verify-worker-release.mjs
 
+      # A buyer's invoice link must keep opening after every deploy (Adrian,
+      # 2026-12-06: "I want to be able to count on" it). Opens a real link the
+      # way a buyer's phone does and stops the run red if it does not.
+      - name: Check a real invoice link still opens
+        if: github.event_name != 'push' || steps.push_guard.outputs.action == 'deploy'
+        run: node scripts/smoke-invoice-links.mjs
+
       - name: Save Worker proof
         if: always() && (github.event_name != 'push' || steps.push_guard.outputs.action == 'deploy')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
