@@ -124,8 +124,8 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
   },
   {
     title: 'Between shops',
-    copy: 'Wholesale orders with another Teajia shop, from submitted to received.',
-    tools: ['list_wholesale_orders', 'get_wholesale_order', 'move_wholesale_order'],
+    copy: 'Track wholesale orders between shops. Stock records arrival and Sell confirms invoicing.',
+    tools: ['list_wholesale_orders', 'get_wholesale_order', 'get_incoming_wholesale', 'receive_wholesale_order', 'move_wholesale_order'],
   },
   {
     title: 'People',
