@@ -58,7 +58,7 @@ describe('vendor faces', () => {
     expect(html).toContain('alt="Master Bo"');
   });
 
-  it('lays the gallery out face-first, links each face to its vendor, and offers a camera on every tile', () => {
+  it('puts the vendors still needing a face first, links each face to its vendor, and offers a camera on every tile', () => {
     const html = renderToStaticMarkup(
       <QueryClientProvider client={new QueryClient()}>
         <MemoryRouter>
@@ -69,7 +69,8 @@ describe('vendor faces', () => {
         </MemoryRouter>
       </QueryClientProvider>,
     );
-    expect(html.indexOf('Wu')).toBeLessThan(html.indexOf('Zhang'));
+    expect(html.indexOf('Zhang')).toBeLessThan(html.indexOf('Wu'));
+    expect(html).toContain('With a face');
     expect(html).toContain('href="/admin/vendors/v1"');
     expect(html).toContain('href="/admin/vendors/v2"');
     expect(html).toContain('No photo yet');
