@@ -165,7 +165,7 @@ const GroupTile: React.FC<{ group: InvoiceTeaGroup; onInvoice: number; strip?: b
   );
   return (
     <button type="button" onClick={onOpen} data-testid="invoice-grid-tile" aria-label={`${group.kicker ? `${group.kicker} ` : ''}${group.title}, ${count} in stock`}
-      className={`flex min-w-0 flex-col rounded-md border border-tea-border bg-tea-surface p-2.5 text-left transition-colors hover:border-tea-gold active:bg-tea-elevated ${group.kicker ? 'h-[76px] justify-between' : 'h-[64px] justify-center'}`}>
+      className={`flex min-w-0 flex-col rounded-md border border-tea-border bg-tea-surface p-2.5 text-left transition-colors hover:border-tea-gold active:bg-tea-elevated ${group.kicker ? 'h-20 justify-between' : 'h-16 justify-center'}`}>
       {group.kicker && <span className={`${CAPS} text-tea-gold`}>{group.kicker}</span>}
       <span className="min-w-0">
         <span className="block truncate font-display text-ui-18 font-semibold leading-tight text-tea-text" style={tint}>{group.title}</span>

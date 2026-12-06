@@ -55,7 +55,7 @@ export const InvoiceLineStrip: React.FC<Props> = ({
         </span>
         <span className="num shrink-0 text-ui-13 font-medium tabular-nums text-tea-text">{total === null ? 'set price' : fmtShopPrice(total)}</span>
       </button>
-      {stockLine && <p className="-mt-1 pb-1 pl-[5rem] font-body text-ui-12 italic text-tea-text-sec">{stockLine}</p>}
+      {stockLine && <p className="-mt-1 pb-1 pl-20 font-body text-ui-12 italic text-tea-text-sec">{stockLine}</p>}
       {open && (
         <div className="pb-3" data-testid="invoice-line-edit">
           {onName && (
