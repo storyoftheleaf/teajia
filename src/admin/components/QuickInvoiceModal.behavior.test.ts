@@ -59,8 +59,15 @@ async function open(options: Record<string, unknown> = {}) {
   await expect.poll(() => page.evaluate(() => (window as any).quickInvoiceTest.requestAccounts())).toEqual([options.accountId || 'account-a']);
 }
 
-const addField = () => page.getByRole('textbox', { name: 'Add a tea by code or name' });
-const option = (name: string) => page.getByRole('option').filter({ has: page.getByText(name, { exact: true }) });
+const words = () => page.getByRole('textbox', { name: 'Add a line in words' });
+const says = () => page.getByTestId('invoice-words-says');
+const tile = (name: string) => page.getByTestId('invoice-grid-tile').filter({ hasText: name });
+/** Say a tea's name or code and add what the words line offers. */
+async function addByWords(text: string) {
+  await words().fill(text);
+  await says().getByRole('button', { name: 'Add' }).click();
+}
+const openLine = (index = 0) => page.getByTestId('invoice-line').nth(index).getByRole('button').first().click();
 const saveDraft = () => page.getByRole('button', { name: 'Save draft' });
 const textOf = async (locator: ReturnType<Page['locator']>) => (await locator.allTextContents()).join(' ');
 
@@ -71,7 +78,7 @@ describe('QuickInvoiceModal linked sales behavior', () => {
     await saveDraft().click();
     await page.getByRole('button', { name: 'Retry save' }).waitFor();
     expect(await page.evaluate(() => (window as any).quickInvoiceTest.invoiceCalls().length)).toBe(1);
-    await page.getByPlaceholder('Name or search existing customer…').fill('Edited after timeout');
+    await page.getByRole('textbox', { name: 'Customer name' }).fill('Edited after timeout');
     await page.evaluate(() => (window as any).quickInvoiceTest.restoreInvoiceResponse());
     await page.getByRole('button', { name: 'Retry save' }).click();
     await expect.poll(() => page.evaluate(() => (window as any).quickInvoiceTest.invoiceCalls().length)).toBe(2);
@@ -96,38 +103,45 @@ describe('QuickInvoiceModal linked sales behavior', () => {
     expect(await page.evaluate(() => (window as any).quickInvoiceTest.invoiceCalls().length)).toBe(0);
   }, 15_000);
 
-  it('fetches on open and renders verified active tea and counted teaware suggestions', async () => {
+  it('fetches on open and renders verified active tea and counted teaware suggestions', { timeout: 20_000 }, async () => {
     await open();
-    await addField().focus();
     await expect.poll(() => textOf(page.getByRole('status'))).toContain('Loading teas');
     await page.evaluate(rows => (window as any).quickInvoiceTest.resolveRequest(0, rows), [
       eligible('tea-a', { short_code: 'V1T2', vendor_name: 'Rock Garden' }), eligible('tray',{quantity_unit:'unit',available_quantity:3}), eligible('misc'), eligible('missing'), eligible('draft'), eligible('archived'),
     ]);
-    await expect.poll(() => option('Account A Tea').count()).toBe(1);
-    expect(await option('Tea Tray').count()).toBe(1);
-    expect(await page.getByText('Misc Item', { exact: true }).count()).toBe(0);
-    expect(await page.getByText('Missing Type', { exact: true }).count()).toBe(0);
-    expect(await page.getByText('Draft Tea', { exact: true }).count()).toBe(0);
-    expect(await page.getByText('Archived Tea', { exact: true }).count()).toBe(0);
+    // Only the active tea and the counted teaware reach the grid.
+    await expect.poll(() => page.getByTestId('invoice-grid-tile').count()).toBe(2);
+    await tile('Oolong').click();
+    await expect.poll(() => page.getByTestId('invoice-grid-tea').count()).toBe(1);
+    expect(await page.getByTestId('invoice-grid-tea').innerText()).toContain('Account A Tea');
+    // The other tiles stay above the open shelf, so the next one is one tap.
+    await page.getByTestId('invoice-shelf-tile').filter({ hasText: 'Teaware' }).click();
+    await expect.poll(() => page.getByTestId('invoice-grid-tea').innerText()).toContain('Tea Tray');
+    for (const name of ['Misc Item', 'Missing Type', 'Draft Tea', 'Archived Tea']) {
+      await words().fill(name);
+      await says().waitFor();
+      expect(await says().innerText(), name).not.toContain(name);
+    }
     // A tea's code finds it and Enter puts it on at 50 g.
-    await addField().fill('v1t2');
-    await expect.poll(() => page.getByRole('option').count()).toBe(1);
-    await addField().press('Enter');
+    await words().fill('v1t2');
+    await expect.poll(() => says().innerText()).toContain('Account A Tea');
+    await words().press('Enter');
     await expect.poll(() => page.getByTestId('invoice-line').count()).toBe(1);
     expect(await page.getByTestId('invoice-line').innerText()).toContain('Account A Tea');
+    expect(await page.getByTestId('invoice-line').innerText()).toContain('50 g');
   });
 
   it('sells counted teaware in fixed pieces, refuses fractional pieces, and snapshots the unit',async()=>{
     await open({prefill:{customerName:'Buyer'}});
     await page.setViewportSize({width:390,height:844});
     await page.evaluate(row=>(window as any).quickInvoiceTest.resolveRequest(0,[row]),eligible('tray',{quantity_unit:'unit',physical_quantity:3,available_quantity:3,price_floor:20}));
-    await addField().fill('Tea Tray');
-    await option('Tea Tray').click();
+    await addByWords('Tea Tray');
     const line=page.getByTestId('invoice-line');
     await expect.poll(()=>line.innerText()).toContain('1 piece');
+    await openLine();
     expect(await page.getByRole('spinbutton',{name:'Price each (USD)'}).inputValue()).toBe('25');
-    // Pieces step whole, so a fraction cannot be chosen.
-    await line.getByRole('button',{name:'Weigh more'}).click();
+    // Pieces are chosen whole, so a fraction cannot be chosen.
+    await line.getByRole('button',{name:'2 pieces'}).click();
     await expect.poll(()=>line.innerText()).toContain('2 pieces');
     mkdirSync('outputs/flow-repair-2026-10-28',{recursive:true});
     await page.screenshot({path:'outputs/flow-repair-2026-10-28/invoice-teaware-pieces.png',animations:'disabled'});
@@ -140,13 +154,12 @@ describe('QuickInvoiceModal linked sales behavior', () => {
   it('shows an alert and retries after an eligibility error', async () => {
     await open();
     await page.evaluate(() => (window as any).quickInvoiceTest.rejectRequest(0));
-    await addField().focus();
     await expect.poll(() => textOf(page.getByRole('alert'))).toContain('Teas could not load');
     await page.getByRole('button', { name: 'Retry' }).click();
     await expect.poll(() => page.evaluate(() => (window as any).quickInvoiceTest.requestAccounts())).toEqual(['account-a', 'account-a']);
     await page.evaluate(row => (window as any).quickInvoiceTest.resolveRequest(1, [row]), eligible('tea-a'));
-    await addField().fill('Account A Tea');
-    await expect.poll(() => option('Account A Tea').count()).toBe(1);
+    await words().fill('Account A Tea');
+    await expect.poll(() => says().innerText()).toContain('Account A Tea');
   });
 
   it('keeps stale linked prefill unavailable and blocks invoice creation', async () => {
@@ -171,12 +184,12 @@ describe('QuickInvoiceModal linked sales behavior', () => {
     await open({ unpricedProductIds: ['tea-a'], prefill: { customerName: 'Synthetic Buyer' } });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.evaluate(row => (window as any).quickInvoiceTest.resolveRequest(0, [row]), eligible('tea-a', { price_floor: 0.3 }));
-    await addField().fill('Account A Tea');
-    const suggestion = option('Account A Tea');
-    await expect.poll(() => suggestion.textContent()).toContain('\u2014');
+    await tile('Oolong').click();
+    await expect.poll(() => page.getByTestId('invoice-grid-tea').innerText()).toContain('\u2014');
     mkdirSync('outputs/quick-invoice-eligibility', { recursive: true });
     await page.screenshot({ path: 'outputs/quick-invoice-eligibility/unpriced-picker.png', animations: 'disabled' });
-    await suggestion.click();
+    await page.getByRole('button', { name: 'Add 50 g of Account A Tea' }).click();
+    await openLine();
     const price = page.getByRole('spinbutton', { name: 'Price per gram (USD)', exact: true });
     expect(await price.inputValue()).toBe('');
     expect(await page.getByText(/Not available from stock/).count()).toBe(0);
@@ -199,6 +212,7 @@ describe('QuickInvoiceModal linked sales behavior', () => {
   it('keeps an unpriced linked prefill blank and accepts explicit zero where no floor applies', async () => {
     await open({ unpricedProductIds: ['tea-a'], prefill: { customerName: 'Synthetic Buyer', items: [{ name: 'Account A Tea', productId: 'tea-a', quantity: 5 }] } });
     await page.evaluate(row => (window as any).quickInvoiceTest.resolveRequest(0, [row]), eligible('tea-a'));
+    await openLine();
     const price = page.getByRole('spinbutton', { name: 'Price per gram (USD)', exact: true });
     expect(await price.inputValue()).toBe('');
     await saveDraft().click();
@@ -234,7 +248,6 @@ describe('QuickInvoiceModal linked sales behavior', () => {
   it('allows custom free-text creation during eligibility failure without a product link', async () => {
     await open({ prefill: { customerName: 'Buyer', items: [{ name: 'Tea Tray (custom)', quantity: 1, unit: 'pcs', price: 20 }] } });
     await page.evaluate(() => (window as any).quickInvoiceTest.rejectRequest(0));
-    await addField().focus();
     await expect.poll(() => textOf(page.getByRole('alert'))).toContain('Teas could not load');
     await saveDraft().click();
     await expect.poll(() => page.evaluate(() => (window as any).quickInvoiceTest.invoiceCalls().length)).toBe(1);
@@ -245,7 +258,6 @@ describe('QuickInvoiceModal linked sales behavior', () => {
   it('waits for the switched account token and ignores the late old-account response', async () => {
     await open({ accountId: 'account-a' });
     await page.evaluate(() => (window as any).quickInvoiceTest.setAccount('account-b'));
-    await addField().focus();
     await expect.poll(() => textOf(page.getByRole('status'))).toContain('Loading teas');
     expect(await page.evaluate(() => (window as any).quickInvoiceTest.requestScopes())).toEqual([
       { activeAccountId: 'account-a', headerAccountId: 'account-a' },
@@ -257,9 +269,46 @@ describe('QuickInvoiceModal linked sales behavior', () => {
     ]);
     await page.evaluate(row => (window as any).quickInvoiceTest.resolveRequest(1, [row]), eligible('tea-b'));
     await page.evaluate(row => (window as any).quickInvoiceTest.resolveRequest(0, [row]), eligible('tea-a'));
-    await addField().focus();
-    await expect.poll(() => option('Account B Tea').count()).toBe(1);
+    await tile('Oolong').click();
+    await expect.poll(() => page.getByTestId('invoice-grid-tea').innerText()).toContain('Account B Tea');
     expect(await page.getByText('Account A Tea', { exact: true }).count()).toBe(0);
+  });
+
+  it('shows the next number, adds a piece said in words, and adds to an unpaid invoice opened by its number', async () => {
+    await open({ prefill: { customerName: 'Buyer' } });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => (window as any).quickInvoiceTest.resolveRequest(0, []));
+    await expect.poll(() => page.getByTestId('invoice-number').innerText()).toContain('INV-00009');
+    await addByWords('teapot at $100');
+    await expect.poll(() => page.getByTestId('invoice-line').innerText()).toContain('Teapot');
+    expect(await page.getByTestId('invoice-total').innerText()).toContain('100');
+    // "#7" in the words line opens that unpaid invoice with its lines.
+    await words().fill('#7');
+    await says().getByRole('button', { name: 'Open' }).click();
+    await expect.poll(() => page.getByTestId('invoice-number').innerText()).toContain('INV-00007');
+    await expect.poll(() => page.getByTestId('invoice-line').count()).toBe(1);
+    expect(await page.getByTestId('invoice-line').innerText()).toContain('Gaiwan');
+    await addByWords('2 cups at $15 each');
+    await expect.poll(() => page.getByTestId('invoice-line').count()).toBe(2);
+    await page.getByRole('button', { name: 'Save to INV-00007' }).click();
+    await expect.poll(() => page.evaluate(() => (window as any).quickInvoiceTest.updateCalls().length)).toBe(1);
+    const [call] = await page.evaluate(() => (window as any).quickInvoiceTest.updateCalls());
+    expect(call.id).toBe('open-7');
+    expect(call.data.lineItems).toEqual([
+      expect.objectContaining({ product_id: null, custom_name: 'Gaiwan', quantity: 1, price_at_sale: 30 }),
+      expect.objectContaining({ product_id: null, custom_name: 'Cups', quantity: 2, price_at_sale: 15 }),
+    ]);
+    expect(await page.evaluate(() => (window as any).quickInvoiceTest.invoiceCalls().length)).toBe(0);
+    mkdirSync('test-results', { recursive: true });
+    await page.screenshot({ path: 'test-results/invoice-added-to-open.png', animations: 'disabled' });
+  }, 20_000);
+
+  it('lists only invoices that can still be added to under the number', async () => {
+    await open({ prefill: { customerName: 'Buyer' } });
+    await page.evaluate(() => (window as any).quickInvoiceTest.resolveRequest(0, []));
+    await page.getByTestId('invoice-number').click();
+    await expect.poll(() => page.getByTestId('open-invoice-row').count()).toBe(1);
+    expect(await page.getByTestId('open-invoice-row').innerText()).toContain('Mira');
   });
 
   for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {

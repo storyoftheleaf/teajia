@@ -6337,6 +6337,20 @@ const handleGetAttention: Handler = async (request, env) => {
 };
 
 // ── Invoices ──
+/**
+ * The number the next invoice will carry, for the New Invoice sheet to show
+ * before it is saved (Adrian, 2026-12-06: "There'd be an invoice number so I
+ * could just reference it"). Read only: the number is still taken when the
+ * invoice is created, so another invoice saved first takes it.
+ */
+const handleNextInvoiceNumber: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'sell');
+  if ('error' in ctx) return ctx.error;
+  const row = await env.DB.prepare('SELECT invoice_seq, invoice_prefix FROM accounts WHERE id = ?')
+    .bind(ctx.accountId).first<{ invoice_seq: number | null; invoice_prefix: string | null }>();
+  return json({ number: formatInvoiceNumber(row?.invoice_prefix ?? null, (Number(row?.invoice_seq) || 0) + 1) });
+};
+
 const handleGetInvoices: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
@@ -34647,6 +34661,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/invoices', handleGetInvoices],
   ['POST', '/api/invoices', handleCreateInvoice],
   ['GET', '/api/invoices/create-requests/:key', handleFindCreatedInvoice],
+  ['GET', '/api/invoices/next-number', handleNextInvoiceNumber],
   ['GET', '/api/invoices/:id/items', handleGetInvoiceItems],
   ['GET', '/api/invoices/:id/stock-places', handleGetInvoiceStockPlaces],
   ['PUT', '/api/invoices/:id/items/:lineId/stock-place', handleChooseInvoiceLinePlace],
