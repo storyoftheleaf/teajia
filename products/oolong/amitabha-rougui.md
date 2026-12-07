@@ -28,11 +28,3 @@ Wuyi Mountains, Fujian. Many of Wuyi's finest tea gardens have historical connec
 ## Processing
 
 Traditional Wuyi yancha processing with heavy charcoal roast. The Amitabha designation likely reflects the specific garden origin or the maker's intention for the tea's character: a rougui with contemplative depth rather than pure intensity.
-
-## Mood
-
-contemplative fire
-
-## Experience
-
-Warmer and more inward than typical rougui. The cinnamon is present but tempered, with a honeyed sweetness that softens the spice. It has a settling quality unusual for a cultivar known for boldness. A rougui for sitting still.
