@@ -74,6 +74,8 @@ export interface ShopBarHead {
   stores?: { options: Option[]; active: string; label: string; pick: (id: string) => void };
   /** The Saved shelf's drawer: "All likes" (id `''`) and the person's collections. */
   saved?: { options: Option[]; active: string; pick: (id: string) => void; make?: () => void };
+  /** The site's one search (GlobalSearch), for the phone's shop line on a shelf without its own. */
+  find?: () => void;
 }
 
 /** Shop.tsx provides the head; the shelf that is showing reads it and draws the bar. */
@@ -136,6 +138,27 @@ const ReadoutToggle: React.FC<{ label: string; value: string; toggle: ShopBarTog
 );
 
 type DrawerId = 'search' | 'filter' | 'price' | 'saved';
+
+/** The shop's line on a phone: the upper storey of the bottom bar (`.nav-storey`,
+ *  the same storey a tea page's order bar sits in), so search and filters are
+ *  under the thumb. Search opens the shelf's own search where it has one, and
+ *  the site's search elsewhere; the glyph opens the filters drawer. */
+const ShopStorey: React.FC<{ onSearch?: () => void; onFilter?: () => void; marked: number }> = ({ onSearch, onFilter, marked }) => (
+  <div className="nav-storey commerce-price-surface dark z-nav flex lg:hidden" data-testid="shop-storey">
+    {onSearch ? (
+      <button type="button" onClick={onSearch} className="shop-storey-search flex min-h-tap min-w-0 flex-1 items-center gap-3 text-left text-tea-text-sec">
+        <Icons.Search className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span className="min-w-0 truncate font-display text-ui-17">Search the shop</span>
+      </button>
+    ) : <span className="flex-1" />}
+    {onFilter && (
+      <button type="button" onClick={onFilter} aria-label="Filter the shop" className={`shop-storey-filter relative flex min-h-tap min-w-tap shrink-0 items-center justify-center ${tone(marked > 0)}`}>
+        <Icons.Filter className="h-5 w-5" aria-hidden="true" />
+        {marked > 0 && count(marked)}
+      </button>
+    )}
+  </div>
+);
 
 /** A mark on the resting row. Open, it is gold and reads as the way to close its drawer. */
 const DrawerMark: React.FC<{
@@ -383,6 +406,13 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
           <div className="h-2" />
         </div>
       </div>
+      {head && (
+        <ShopStorey
+          onSearch={filters ? () => { setShown('search'); setDrawer('search'); } : head.find}
+          onFilter={!saved && hasCells ? () => toggle('filter') : undefined}
+          marked={narrowed}
+        />
+      )}
     </div>
   );
 };

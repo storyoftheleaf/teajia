@@ -236,7 +236,6 @@ import { GlobalSearch } from './components/shared/GlobalSearch';
 import { useFindStep } from './hooks/useFindStep';
 import { LeftSidebar } from './components/LeftSidebar';
 import { BottomTabBar } from './components/BottomTabBar';
-import { NavProtoTier } from './components/NavProtoTier';
 import { SiteMenu } from './components/SiteMenu';
 import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
 const AdvisePage = lazyPreload(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })), EmblemLoader);
@@ -1519,8 +1518,6 @@ const AppContent = () => {
       {!isFocusedShareRoute && (
         <BottomTabBar activeSection={activeSection} onNavigate={handleNavSection} hidden={isCartOpen} onAccountClick={() => { setShowSiteMenu(false); handleToggleAccount(); }} onAccountClose={handleCloseAccount} isAccountOpen={tablePage.open ? tablePage.onPage : showAccountModal} onMenuClick={() => { if (showSiteMenu) { setShowSiteMenu(false); return; } window.dispatchEvent(new CustomEvent('dismiss-tasting-overlay')); setShowAccountModal(false); setAccountInitialView(undefined); setShowGlobalSearch(false); setShowSiteMenu(true); }} onMenuClose={() => setShowSiteMenu(false)} isMenuOpen={showSiteMenu} />
       )}
-      {/* PROTOTYPE (?nav=1|2|3), not for merge: the tier above the bar. */}
-      {!isFocusedShareRoute && !isCartOpen && <NavProtoTier onSearch={() => { setShowSiteMenu(false); setShowGlobalSearch(true); }} />}
       {!isFocusedShareRoute && (
         <SiteMenu
           isOpen={showSiteMenu}

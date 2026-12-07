@@ -3574,22 +3574,48 @@ input[type="number"]::-webkit-outer-spin-button {
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
-/* The order bar. On a phone it is a small dark plaque, square-cornered, with
-   one keyline frame drawn by its strip (the tea's name plaque at the top of
-   the page, in miniature), floating a little above the navigation capsule,
-   which is never reshaped for it (Adrian, 2026-12-07). Clipped, so whichever
-   half is on top, the price list or the strip, takes the corner. */
+/* The order bar. On a phone it is the bottom bar's upper storey
+   (.nav-storey, below); on the desk the long bar further down. Clipped, so
+   whichever half is on top, the price list or the strip, takes the corner. */
 .commerce-dock {
   position: fixed;
-  /* The navigation's own insets and resting place (tokens.css). */
-  left: var(--bottom-nav-side);
-  right: var(--bottom-nav-side);
-  bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--order-bar-gap));
-  padding: var(--order-plaque-inset);
-  border: 0;
-  border-radius: var(--radius-sm);
   overflow: hidden;
-  box-shadow: var(--order-bar-shadow);
+}
+
+/* The bottom bar's upper storey on a phone (Adrian, 2026-12-07: "Dark upper
+   storey", with "the add to order of eight"). It sits on the capsule as one
+   object: the capsule's full width, the capsule's round corners at its top,
+   no line of its own along the bottom. It is the price list's dark ground;
+   the capsule keeps its own lighter material, so the two tones meet on the
+   capsule's top keyline, which is the line of the join. A tea page's order
+   bar is one (ProductDetailLayout), the shop's search line another
+   (ShopBar). Pages without one keep the capsule alone, unchanged. */
+@media (max-width: 1023px) {
+  .nav-storey {
+    position: fixed;
+    left: var(--bottom-nav-side);
+    right: var(--bottom-nav-side);
+    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h));
+    padding: 0;
+    border: var(--border-w) solid var(--tea-keyline);
+    border-bottom: 0;
+    border-radius: var(--bottom-nav-cap-r) var(--bottom-nav-cap-r) 0 0;
+    overflow: hidden;
+    background: var(--commerce-price-ground);
+    box-shadow: var(--nav-storey-shadow);
+  }
+  /* A teaware bar keeps its own controls; the storey gives them air off its
+     round corners. */
+  .commerce-dock[data-page-order]:not([data-tea-product-order]) { padding: var(--space-2) var(--space-3); }
+  /* The capsule under a storey: its top corners go square. */
+  body:has(.nav-storey) .bottom-nav-bar {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    box-shadow: var(--nav-storey-pill-shadow);
+  }
+  /* The shop's line: search across, the filter glyph at the end. */
+  .shop-storey-search { padding-inline: var(--space-4) var(--space-2); }
+  .shop-storey-filter { margin-inline-end: var(--space-1); }
 }
 
 
@@ -3812,7 +3838,12 @@ input[type="number"]::-webkit-outer-spin-button {
    plaque and the fade behind it. The footer's padding is inline, hence the
    !important. */
 body:has(.commerce-dock) .site-footer {
-  padding-bottom: calc(clamp(28px, 4vw, 40px) + var(--order-bar-top)) !important;
+  padding-bottom: var(--nav-storey-footer-pad) !important;
+}
+@media (max-width: 1023px) {
+  body:has(.nav-storey) .site-footer {
+    padding-bottom: var(--nav-storey-footer-pad) !important;
+  }
 }
 @media (min-width: 1024px) {
   .commerce-dock {
@@ -3857,7 +3888,7 @@ body:has(.commerce-dock) .site-footer {
    bottom-nav-gap clears a 52px navigation and nothing else, so on a product
    page the toast opened underneath the order bar sitting on top of that
    navigation and the reader saw the top third of it. While a bar is on the
-   page, the toast stands a little above the plaque's top edge. */
+   page, the toast stands a little above the storey's top edge. */
 /* The confirmation's own material. It is deliberately the order bar's, to the
    value: same near-black translucent ground, same blur, same keyline, same
    lift. The two are never on screen together for long, but they occupy the
@@ -3886,8 +3917,10 @@ body:has(.commerce-dock) .site-footer {
     inset 0 1px 0 rgb(var(--tea-gold-rgb) / 0.06);
 }
 
-body:has(.commerce-dock) .cart-toast {
-  bottom: calc(var(--order-bar-top) + var(--space-2));
+@media (max-width: 1023px) {
+  body:has(.nav-storey) .cart-toast {
+    bottom: calc(var(--nav-storey-top) + var(--space-2));
+  }
 }
 @media (min-width: 1024px) {
   body:has(.commerce-dock) .cart-toast {
@@ -3911,13 +3944,6 @@ body:has(.save-sheet) .cart-toast { visibility: hidden; }
     inset 0 1px 0 rgb(var(--tea-gold-rgb) / 0.06);
 }
 
-/* While the order bar floats above it, the navigation's shadow must not reach
-   upward: a 32px blur spreads in every direction and washed across the bar's
-   lower edge. A negative spread pulls the shadow box in before it blurs and
-   the downward offset carries the rest below the capsule. */
-body:has(.commerce-dock) .bottom-nav-bar {
-  box-shadow: 0 14px 26px -10px rgb(0 0 0 / 0.5);
-}
 
 body:has([data-supplier-order-sheet]) .bottom-nav-bar {
   box-shadow: none;
@@ -4516,7 +4542,7 @@ body:has([data-tasting-session-overlay]) [data-testid="bottom-tab-bar"] {
 /* The order panel covers the page, so the page's docked commerce bar stands
    down while it is open. The bar is z-nav (75) and the panel is z-modal (40),
    so without this it draws over the panel. See CartPanel's effect. */
-body.cart-panel-open .commerce-dock {
+body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   display: none;
 }
 
@@ -8027,87 +8053,67 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .tea-panel-section:last-child { border-bottom: 0; }
 .tea-panel-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-/* ── The order bar's cells and its stock line ─────────────────────────────
-   Adrian, 2026-12-07: "Low stock breaks the bar." The stock line is said
-   inside the bar: on the plaque's top keyline on a phone, the way the tea's
-   class sits on the name plaque (the same .label-plate__edge), and as a
-   second line under the amount on the desk. */
+/* ── The order bar's line ───────────────────────────────────────────────── */
 .alcove-dock-amount-text { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; justify-content: center; }
 .alcove-dock-caret { margin-left: auto; }
-/* One short line of spaced capitals with the dot that goes with it. */
-.alcove-dock-note {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 3px;
-  font: var(--fw-medium) var(--fs-ui-9)/1 var(--font-sans);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--tea-gold-lt);
-}
-.alcove-dock-note::before {
-  content: '';
-  flex: 0 0 4px;
-  block-size: 4px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.commerce-dock .label-plate__edge { display: none; }
 
 @media (max-width: 1023px) {
-  /* The frame: one keyline round the strip, the cells parted by hairlines
-     like the facts table. Keep and share, amount, total, Add. */
+  /* In the storey the order is one line set as type, no cells: keep and share
+     as quiet glyphs, the amount and the total in the display serif, and Add
+     the one marked thing, a gold field filling the storey's right end up
+     into its round corner. */
   .commerce-dock[data-page-order] .alcove-dock-strip {
-    --tea-product-frame-inset: calc(-1 * var(--border-w));
-    --tea-product-frame-ink: var(--tea-keyline);
-    position: relative;
     flex-wrap: nowrap;
     height: auto;
     min-height: var(--tap-min);
     gap: 0;
     padding: 0;
-    border: var(--border-w) solid var(--tea-keyline);
   }
   .commerce-dock[data-page-order] .alcove-dock-strip[data-sold-out=true] { flex-wrap: wrap; }
-  /* The stock line draws the top keyline itself, either side of its words. */
-  .commerce-dock[data-page-order] .alcove-dock-strip[data-legend] { border-top-color: transparent; }
-  .commerce-dock[data-page-order] .label-plate__edge { display: flex; color: var(--tea-gold-lt); }
-  .commerce-dock[data-page-order] .alcove-dock-note { display: none; }
-  .commerce-dock[data-page-order] .alcove-dock-icons {
-    align-self: stretch;
-    border-right: var(--border-w) solid var(--tea-keyline);
-  }
+  .commerce-dock[data-page-order] .alcove-dock-icons { align-self: stretch; padding-inline-start: var(--space-2); }
+  .commerce-dock[data-page-order] .alcove-dock-icon { color: var(--tea-text-sec); }
+  .commerce-dock[data-page-order] .alcove-dock-icon[data-active='true'] { color: var(--tea-gold-lt); }
   .commerce-dock[data-page-order] .alcove-dock-decision { align-self: stretch; gap: 0; }
   .commerce-dock[data-page-order] .alcove-dock-amount,
   .commerce-dock[data-page-order] .alcove-dock-decision > .alcove-dock-amount-text {
     align-self: stretch;
-    padding: 0 var(--order-plaque-amount-pad-end) 0 var(--order-plaque-cell-pad);
+    padding: 0 var(--space-2);
     border: 0;
-    border-right: var(--border-w) solid var(--tea-keyline);
     border-radius: 0;
     background: none;
   }
+  .commerce-dock[data-page-order] .alcove-dock-caret { margin-left: 0; }
   .commerce-dock[data-page-order] .alcove-dock-cta-total {
     display: flex;
     align-items: center;
     align-self: stretch;
-    padding: 0 var(--order-plaque-total-pad);
-    border-right: var(--border-w) solid var(--tea-keyline);
+    padding: 0 var(--space-3) 0 var(--space-1);
+    font-family: var(--font-display);
+    font-size: var(--fs-ui-17);
+    font-weight: var(--fw-medium);
+    letter-spacing: 0.01em;
   }
   .commerce-dock[data-page-order] .alcove-dock-add {
     align-self: stretch;
     justify-content: center;
     min-height: var(--tap-min);
-    padding: 0 var(--order-plaque-add-pad);
+    padding: 0 var(--nav-storey-add-pad-end) 0 var(--nav-storey-add-pad);
     border: 0;
     border-radius: 0;
-    background: rgb(var(--tea-gold-rgb) / 0.1);
+    background: rgb(var(--tea-gold-rgb) / 0.12);
     color: var(--tea-gold-lt);
-    letter-spacing: var(--order-plaque-add-ls);
+    letter-spacing: 0.14em;
   }
-  /* The price list opens above the frame and needs air before the stock line. */
-  .commerce-dock[data-page-order] div:not(:empty) + .alcove-dock-strip { margin-top: var(--space-3); }
+  .commerce-dock[data-page-order] .alcove-dock-add[data-state='added'] { color: var(--tea-leaf); }
+}
+/* The narrowest phones: Add says only "Add", and the type closes up, so a
+   total such as IDR 571k is never cut. */
+@media (max-width: 374px) {
+  .alcove-dock-add-rest { display: none; }
+  .commerce-dock[data-page-order] .alcove-dock-icons { padding-inline-start: var(--space-1); }
+  .commerce-dock[data-page-order] .alcove-dock-amount,
+  .commerce-dock[data-page-order] .alcove-dock-decision > .alcove-dock-amount-text { padding-inline: var(--space-1); }
+  .commerce-dock[data-page-order] .alcove-dock-cta-total { padding: 0 var(--space-2) 0 0; font-size: var(--fs-ui-16); }
 }
 /* The desk keeps its bar as it was: the amount first, keep and share last. */
 @media (min-width: 1024px) {
@@ -8119,8 +8125,8 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
    there is one, read through them (Adrian, 2026-12-07). The page's own ground
    rises behind the bars instead: clear from a little above the highest bar,
    nearly solid at its top edge, solid from its middle down. No blur, and it
-   takes no taps. One layer for every page (App.tsx), taller while an order
-   bar is on the page. Under every panel and dialog, which open over it. */
+   takes no taps. One layer for every page (App.tsx), taller while the bar
+   has an upper storey. Under every panel and dialog, which open over it. */
 .edge-fade {
   --edge-fade-rgb: var(--tea-bg-rgb);
   --edge-fade-bar-top: calc(var(--bottom-nav-floor) + var(--bottom-nav-h));
@@ -8136,9 +8142,9 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
     rgb(var(--edge-fade-rgb) / 1) calc(var(--edge-fade-reach) + var(--edge-fade-bar-h) / 2));
 }
 html:has(.tj-immersive) .edge-fade { --edge-fade-rgb: var(--tj-read-bg-rgb); }
-body:has(.commerce-dock) .edge-fade {
-  --edge-fade-bar-top: var(--order-bar-top);
-  --edge-fade-bar-h: var(--order-dock-h, var(--order-plaque-h));
+body:has(.nav-storey) .edge-fade {
+  --edge-fade-bar-top: var(--nav-storey-top);
+  --edge-fade-bar-h: var(--order-dock-h, var(--nav-storey-h));
 }
 @media (min-width: 1024px) {
   .edge-fade { display: none; }
