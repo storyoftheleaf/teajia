@@ -226,6 +226,8 @@ The mobile bottom tab bar (52px + safe-area-inset-bottom) overlaps page content 
 
 On `lg+`, all of these reset to 0/standard — no `lg:` override needed.
 
+Behind the bars on a phone, one fixed layer (`.edge-fade`, in `App.tsx`) brings the page's own ground up from the screen's foot to 24px above the highest bar, so text scrolling under the capsule (and the shop's order bar, where there is one) stops reading through. Never add a second fade or a backdrop of your own to a bottom bar.
+
 ---
 
 ## 5. Page chrome — header pattern

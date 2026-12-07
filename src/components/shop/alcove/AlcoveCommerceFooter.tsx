@@ -7,7 +7,6 @@ import { ORDERS_PAUSED_MESSAGE } from '../../../lib/shopPurchase';
 import { useAppStore } from '../../../lib/store';
 import { AmountCellList, buildTeaAmountCells, TeaAmountList, type TeaAmountCell } from './TeaAmountList';
 import { Button } from '../../shared/Button';
-import { forcedReserve, forcedStockLevel, orderBarOption } from './orderBarPreview';
 
 interface StockStatus {
   label: string;
@@ -152,31 +151,28 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   const isRail = variant === 'rail';
   const isDocked = variant === 'docked';
   const dockedSoldOut = isDocked && !!onChooseAmount && isSoldOut && item.stock_g <= 0;
-  /* TEMPORARY: the three plaque versions a, b, c (orderBarPreview.ts). 0 is today's bar. */
-  const barOption = isDocked && onChooseAmount ? orderBarOption() : 0;
-  const forcedLevel = barOption ? forcedStockLevel() : undefined;
-  const stockLevel = forcedLevel ?? stockStatus.level;
-  const reserveLow = (barOption !== 0 && forcedReserve()) || (
+  /* The page's order bar (docked with onChooseAmount): a dark plaque with one
+     keyline frame, like the tea's name plaque. */
+  const plaque = isDocked && !!onChooseAmount;
+  const reserveLow =
     item.sessionReserveGrams != null &&
     item.sessionReserveGrams > 0 &&
     item.stock_g <= item.sessionReserveGrams &&
-    !isSoldOut);
-  /* What the shop has to say about stock, short enough to live inside the bar.
-     The bar states it in its own place (each option has one) and never as a
-     loose line over the bar's top edge, which is what broke its shape. The
-     whole sentence about the last few grams is said in the price list, where
-     the amount is chosen. */
-  const stockNote = dockedSoldOut
+    !isSoldOut;
+  /* On the order bar the stock line is said inside the bar: on the frame's
+     top keyline on a phone, under the amount on the desk. A loose line over
+     the bar's top edge broke its shape (Adrian, 2026-12-07). The whole
+     sentence about the last few grams goes in the price list, where the
+     amount is chosen. */
+  const stockNote = !plaque || dockedSoldOut
     ? undefined
     : reserveLow
       ? `Last ~${item.stock_g}g`
-      : stockLevel !== 'ok'
-        ? (forcedLevel === 'low' ? 'Low stock' : stockStatus.label)
-        : undefined;
-  const reserveSentence = reserveLow
+      : stockStatus.level !== 'ok' ? stockStatus.label : undefined;
+  const reserveSentence = plaque && reserveLow
     ? `Last ~${item.stock_g}g available. We\u2019ll confirm quantity before dispatching.`
     : undefined;
-  const amountNote = barOption !== 0 && stockNote
+  const amountNote = stockNote
     ? <span className="alcove-dock-note" data-testid="order-bar-stock-note">{stockNote}</span>
     : null;
   /* A whole cake / brick / tuo earns a cell of its own, but only when the tea
@@ -352,7 +348,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
     >
       {/* Stock line, only when it carries a warning. "In stock" is implied by
           an enabled order button, and the pinned bar pays for every row. */}
-      {barOption === 0 && stockStatus.level !== 'ok' && !dockedSoldOut && (
+      {!plaque && stockStatus.level !== 'ok' && (
         <div className="mb-2.5 flex items-center justify-center gap-[7px]">
           <span aria-hidden="true" style={{ ...STOCK_DOT, background: stockStatus.color }} />
           <span
@@ -365,7 +361,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       )}
 
       {/* Session reserve soft warning */}
-      {barOption === 0 && reserveLow && (
+      {!plaque && reserveLow && (
           <p className="m-0 mb-2 text-center font-sans text-ui-10 tracking-[0.04em] text-tea-gold">
             Last ~{item.stock_g}g available. We&rsquo;ll confirm quantity before dispatching.
           </p>
@@ -386,7 +382,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 variant={variant}
                 id={amountsId}
                 inOrderLabel={inOrderGrams > 0 ? inOrderLabel : undefined}
-                stockSentence={barOption !== 0 ? reserveSentence : undefined}
+                stockSentence={reserveSentence}
               />
             ) : (
               <AmountCellList
@@ -396,7 +392,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 id={amountsId}
                 showCurrency={!!formatPlainTotal}
                 inOrderLabel={inOrderGrams > 0 ? inOrderLabel : undefined}
-                stockSentence={barOption !== 0 ? reserveSentence : undefined}
+                stockSentence={reserveSentence}
               />
             )
           )}
@@ -405,17 +401,32 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
 
       {/* The selected quantity, its total and the add action stay together. */}
       {isDocked && onChooseAmount ? (
-        <>
-        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-legend={barOption !== 0 && stockNote ? '' : undefined}>
-          {/* Every plaque version: the stock line sits on the frame's top
-              keyline, the way the tea's class sits on the name plaque (the
-              same shared part). */}
-          {barOption !== 0 && stockNote && (
+        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-legend={stockNote ? '' : undefined}>
+          {/* The stock line sits on the frame's top keyline, the way the
+              tea's class sits on the name plaque (the same shared part). On
+              the desk it is the second line under the amount instead. */}
+          {stockNote && (
             <p className="label-plate__edge label-plate__edge--class">
               <span className="alcove-dock-legend">{stockNote}</span>
               <span className="label-plate__rule" aria-hidden="true" />
             </p>
           )}
+          {/* Keep and share come first on a phone; the desk puts them last. */}
+          {!(dockedSoldOut && isTea) && <div className="alcove-dock-icons flex shrink-0 items-center">
+            <button
+              type="button"
+              className="alcove-dock-icon tap-target"
+              data-active={favorited}
+              onClick={() => toggleFavoriteTea(item.id)}
+              aria-label={favorited ? 'Remove from favorites' : 'Add to favorites'}
+              aria-pressed={favorited}
+            >
+              <Heart size={17} color="currentColor" fill={favorited ? 'currentColor' : 'none'} strokeWidth={1.4} />
+            </button>
+            <button type="button" className="alcove-dock-icon tap-target" onClick={handleShare} aria-label="Share">
+              <Share size={17} strokeWidth={1.4} />
+            </button>
+          </div>}
           {dockedSoldOut && !isTea && (
             <div className="ml-auto flex shrink-0 items-center gap-3 pr-2.5 sm:pr-4">
               <span className="whitespace-nowrap text-ui-12 text-tea-text-sec">Sold out</span>
@@ -447,21 +458,17 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
             </div>
           )}
           {!dockedSoldOut && <div className="alcove-dock-decision" role="group" aria-label="Choose and add a tea amount">
-            {fixedPack ? <span className="alcove-dock-amount-text"><span className="flex min-w-0 items-center gap-2"><span className="font-display text-ui-17 tabular-nums text-tea-text">{grams} g</span>{barOption === 'c' && <span aria-hidden="true" className="alcove-dock-amount-total shrink-0 tabular-nums">{resolvedTotal(addTotalUsd)}</span>}</span>{amountNote}</span> : <Button variant="plain"
+            {fixedPack ? <span className="alcove-dock-amount-text"><span className="font-display text-ui-17 tabular-nums text-tea-text">{grams} g</span>{amountNote}</span> : <Button variant="plain"
               type="button"
               onClick={() => setAmountsOpen(open => !open)}
               aria-expanded={amountsOpen}
               aria-controls={amountsId}
-              aria-label={`Change amount, currently ${activeCell?.label ?? `${grams} g`}${barOption !== 0 && stockNote ? `. ${stockNote}` : ''}`}
+              aria-label={`Change amount, currently ${activeCell?.label ?? `${grams} g`}${stockNote ? `. ${stockNote}` : ''}`}
               className="alcove-dock-amount tap-target"
             >
               <span className="alcove-dock-amount-text">
                 <span className="flex min-w-0 items-center gap-2">
                   <span className="min-w-0 truncate font-display text-ui-17 tabular-nums text-tea-text">{activeCell?.label ?? `${grams} g`}</span>
-                  {/* Version C says the total beside the amount, in the one
-                      cell that opens the price list. The total after the
-                      button is the one read aloud and shown on the desk. */}
-                  {barOption === 'c' && <span aria-hidden="true" className="alcove-dock-amount-total shrink-0 tabular-nums">{resolvedTotal(addTotalUsd)}</span>}
                   <span aria-hidden="true" className="alcove-dock-caret shrink-0 font-sans text-ui-9 text-tea-text-dim">
                     {amountsOpen ? '▴' : '▾'}
                   </span>
@@ -487,27 +494,11 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               {justAdded ? 'Added' : 'Add to order'}
             </Button>
           </div>}
-          {!(dockedSoldOut && isTea) && <div className="alcove-dock-icons flex shrink-0 items-center">
-            <button
-              type="button"
-              className="alcove-dock-icon tap-target"
-              data-active={favorited}
-              onClick={() => toggleFavoriteTea(item.id)}
-              aria-label={favorited ? 'Remove from favorites' : 'Add to favorites'}
-              aria-pressed={favorited}
-            >
-              <Heart size={17} color="currentColor" fill={favorited ? 'currentColor' : 'none'} strokeWidth={1.4} />
-            </button>
-            <button type="button" className="alcove-dock-icon tap-target" onClick={handleShare} aria-label="Share">
-              <Share size={17} strokeWidth={1.4} />
-            </button>
-          </div>}
           {/* No order button here. With something in the order it made a
               fifth thing on the bar, dropped to a second line on a phone and
               fell behind the bottom bar (Adrian, 2026-11-27: "that doesn't
               belong there"). The page's top bar carries View order. */}
         </div>
-        </>
       ) : (
       <div className={isRail ? 'flex flex-col gap-2' : 'flex gap-2'}>
         {isRail ? (

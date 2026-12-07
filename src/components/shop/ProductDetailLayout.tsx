@@ -1,6 +1,5 @@
-import { orderBarOption } from './alcove/orderBarPreview';
 import { ORDERS_PAUSED_MESSAGE } from '../../lib/shopPurchase';
-import { createContext, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addProductPhotograph } from '../../lib/familyApi';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -76,6 +75,19 @@ export function ProductDetailLayout({
   const navigate = useNavigate();
   const { pathname, search, hash } = useLocation();
   const input = useRef<HTMLInputElement>(null);
+  const dock = useRef<HTMLDivElement>(null);
+  const hasOrder = Boolean(order);
+  /* The bar's height, for what clears it: the fade behind the bottom bars
+     and the footer's last line (card-utilities.css). A tea's plaque and a
+     teaware bar differ, and the price list grows it while open. */
+  useEffect(() => {
+    const el = dock.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => root.style.setProperty('--order-dock-h', `${Math.round(el.getBoundingClientRect().height)}px`));
+    observer.observe(el);
+    return () => { observer.disconnect(); root.style.removeProperty('--order-dock-h'); };
+  }, [hasOrder]);
   const queryClient = useQueryClient();
   const upload = useMutation({
     mutationFn: async (files: File[]) => {
@@ -166,7 +178,7 @@ export function ProductDetailLayout({
             {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
             {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
             {tasting}
-            {order && <div inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} data-bar={orderBarOption() || undefined} className="commerce-dock commerce-price-surface paper-surface dark z-nav">{order}</div>}
+            {order && <div ref={dock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock commerce-price-surface paper-surface dark z-nav">{order}</div>}
             {history}
             {journal}
             {reading && <AlcoveAboutSection reading={reading} variant="page" />}
