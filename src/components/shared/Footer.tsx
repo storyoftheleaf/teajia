@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { LogoEmblem } from '../Logos';
 import { PUBLIC_REFERENCE_ROUTES } from '../navigationConnections';
 import { useManageNav } from '../manageNav';
-import { BAR_WORDS, READ_SHELVES, tableDoor } from '../navSections';
+import { BAR_WORDS, READ_SHELVES, tableDoor, teaSpacesDoor } from '../navSections';
 import { OFFERINGS_PATH } from '../../lib/routes';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { INSTAGRAM_URL } from '../../lib/siteMeta';
@@ -30,7 +30,7 @@ function sections(): { name: string; to: string; links: FooterLinkItem[] }[] {
       links: [
         { label: 'Sessions', to: '/events' },
         { label: 'People', to: PUBLIC_REFERENCE_ROUTES.people },
-        { label: 'Tea spaces', to: '/tea-houses' },
+        ...(teaSpacesDoor() ? [{ label: 'Tea spaces', to: teaSpacesDoor() as string }] : []),
         { label: 'Host a table', to: '/account/host' },
       ],
     },
