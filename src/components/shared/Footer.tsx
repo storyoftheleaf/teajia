@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { LogoEmblem } from '../Logos';
 import { PUBLIC_REFERENCE_ROUTES } from '../navigationConnections';
+import { useManageNav } from '../manageNav';
 import { BAR_WORDS, READ_SHELVES, housesDoor, tableDoor } from '../navSections';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { INSTAGRAM_URL } from '../../lib/siteMeta';
@@ -84,6 +85,8 @@ function HouseRow({ className }: { className: string }) {
 }
 
 export default function Footer() {
+  // Manage shows only to someone with a room to manage (Adrian, 2026-12-07).
+  const { hasManageRoom } = useManageNav();
   return (
     <footer className="site-footer border-t border-tea-border bg-[var(--tea-footer-band)] px-6 pb-8 sm:px-10 lg:px-14 lg:pt-20 lg:pb-10">
       <div className="mx-auto max-w-[1160px]">
@@ -127,7 +130,7 @@ export default function Footer() {
             <span className={`${TYPOGRAPHY_CLASSES.label} text-[var(--tea-footer-ink-dim)]`}>&copy; {new Date().getFullYear()} Teajia</span>
             <FooterLink label="Privacy" to="/privacy" className={smallClass} />
           </span>
-          <FooterLink label="Manage" to="/admin" className={smallClass} />
+          {hasManageRoom && <FooterLink label="Manage" to="/admin" className={smallClass} />}
         </div>
       </div>
     </footer>
