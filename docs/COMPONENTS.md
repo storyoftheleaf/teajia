@@ -150,7 +150,8 @@ There is one cart. A collection's or invoice's Add goes into it.
 | A phone number a person types (country picker, then the number; value is the whole number) | `PhoneNumberInput` | `src/components/shared/PhoneNumberInput.tsx` |
 | Country calling codes for a phone field (list, the browser's region) | `DIAL_COUNTRIES`, `guessDialCountry`, `dialCountryFor` | `src/lib/dialCodes.ts` |
 | The guest's own pass once asked: seat state, bring someone, keep it in the account | `YourPass` | `src/components/events/YourPass.tsx` |
-| After the sit: the teas to keep, a note, the Guest Book and photos, opened by a host's thank-you link (`/after-sit`) and by the guest's own seat link (`/m/<token>`) once the host marked them as come to a finished sit | `AfterSitContent`; `afterSitFromSeat` | `src/pages/AfterSitPage.tsx`, `src/lib/afterSitAccess.ts`, `worker/src/afterSitAccess.ts` |
+| The teas of a sit (sit link, after-sit page): each poured tea as the shop's own row (Save box, year, type, place, price), a sold tea opening the shop's own page over the page (read, taste, order), with an optional line under a row | `SessionTeas`; one row `SessionTeaRow` / `SaleTeaRow` | `src/components/sessions/SessionTeas.tsx`, `src/components/sessions/SessionTeaRow.tsx` |
+| After the sit: the teas served as the shop's own rows (`SessionTeas`, from the recap's `served`) with Keep this tea under each, a note, the Guest Book and photos, opened by a host's thank-you link (`/after-sit`) and by the guest's own seat link (`/m/<token>`) once the host marked them as come to a finished sit | `AfterSitContent`; `afterSitFromSeat` | `src/pages/AfterSitPage.tsx`, `src/lib/afterSitAccess.ts`, `worker/src/afterSitAccess.ts` |
 | The host answers guests' tea requests (Manage > Events > Tea menu) | `GuestTeaRequests` | `src/admin/components/GuestTeaRequests.tsx` |
 
 The interactive reference for cards, panels and tasting is `/preview/tea-ui/`

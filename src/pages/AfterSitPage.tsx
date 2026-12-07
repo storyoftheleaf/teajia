@@ -8,6 +8,7 @@ import { SessionGallery } from '../components/events/SessionGallery';
 import { ThanksTeas } from '../components/events/ThanksTeas';
 import { PaperNotesLine } from '../components/events/PaperNotesLine';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
+import type { InventoryItem } from '../types';
 import { anyoneHostsOpen } from '../lib/anyoneHosts';
 import { currentSignInToken } from '../lib/api';
 import { authPagePath } from '../lib/authNavigation';
@@ -19,13 +20,15 @@ type RecapState =
   | { status: 'device-copy'; deviceKey: string }
   | { status: 'ready'; recap: AfterSitRecap; deviceKey: string };
 
-export default function AfterSitPage() {
+type AddToCart = (item: InventoryItem, grams: number, totalUsd: number) => void;
+
+export default function AfterSitPage({ onAddToCart }: { onAddToCart?: AddToCart }) {
   const { credential, revision } = useSyncExternalStore(subscribeAfterSitCredential, getAfterSitCredential);
-  return <AfterSitContent key={revision} credential={credential} />;
+  return <AfterSitContent key={revision} credential={credential} onAddToCart={onAddToCart} />;
 }
 
 /** The after-sit page for one link, also shown on the guest's own seat link once the sit is over. */
-export function AfterSitContent({ credential }: { credential: string }) {
+export function AfterSitContent({ credential, onAddToCart }: { credential: string; onAddToCart?: AddToCart }) {
   const [state, setState] = useState<RecapState>({ status: credential ? 'loading' : 'missing' });
   const [attempt, setAttempt] = useState(0);
 
@@ -71,12 +74,12 @@ export function AfterSitContent({ credential }: { credential: string }) {
           <DeviceSetup key={state.deviceKey} deviceKey={state.deviceKey} onRemoved={() => setState({ status: 'missing' })} />
         </>
       )}
-      {state.status === 'ready' && <SitRecap {...state} credential={credential} />}
+      {state.status === 'ready' && <SitRecap {...state} credential={credential} onAddToCart={onAddToCart} />}
     </article>
   );
 }
 
-function SitRecap({ recap, deviceKey, credential }: { recap: AfterSitRecap; deviceKey: string; credential: string }) {
+function SitRecap({ recap, deviceKey, credential, onAddToCart }: { recap: AfterSitRecap; deviceKey: string; credential: string; onAddToCart?: AddToCart }) {
   const date = new Date(recap.event.event_date);
   const displayDate = Number.isNaN(date.getTime()) ? recap.event.event_date : date.toLocaleDateString(undefined, {
     dateStyle: 'long',
@@ -90,7 +93,7 @@ function SitRecap({ recap, deviceKey, credential }: { recap: AfterSitRecap; devi
         <time dateTime={recap.event.event_date} className={TYPOGRAPHY_CLASSES.bodyLight}>{displayDate}</time>
       </header>
       {recap.host_note && <p className={`${TYPOGRAPHY_CLASSES.body} whitespace-pre-wrap break-words`}>{recap.host_note}</p>}
-      <ThanksTeas teas={recap.teas} thanksRef={recap.thanks_ref} credential={credential} />
+      <ThanksTeas teas={recap.teas} served={recap.served} thanksRef={recap.thanks_ref} credential={credential} onAddToCart={onAddToCart} />
       {recap.reading && (
         <p className={TYPOGRAPHY_CLASSES.body}>
           To read <Link to={`/article/${encodeURIComponent(recap.reading.slug)}`}

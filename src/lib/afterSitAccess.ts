@@ -1,3 +1,4 @@
+import type { PublicSessionTea } from '../../shared/sessionTea';
 import { API_URL, authedBlobFetch, authedFetch, fetchWithTimeout } from './api';
 
 type AfterSitWindow = Window & { __teajiaAfterSit?: string };
@@ -41,6 +42,8 @@ export type AfterSitRecap = {
    * only when the caller is signed in (Launch 1, src/lib/firstTable.ts).
    */
   teas: Array<{ id: string; name: string; path?: string | null; kept?: boolean }>;
+  /** The same teas as the shop's own rows, when the shop's reader resolved them. */
+  served?: PublicSessionTea[];
   playlist_url?: string | null;
   reading?: { slug: string; title: string } | null;
   /** Carried as `via` on the thank-you's tea links; never the seat's secret. */
