@@ -492,7 +492,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               className="alcove-dock-add tap-target inline-flex items-center"
               data-state={justAdded ? 'added' : 'default'}
             >
-              {justAdded ? 'Added' : 'Add to order'}
+              {justAdded ? 'Added' : <>Add<span className="alcove-dock-add-rest whitespace-pre"> to order</span></>}
             </Button>
           </div>}
           {/* No order button here. With something in the order it made a
