@@ -546,8 +546,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   );
 
   // 5. About this tea: story + terroir + craft as one reading chapter
-  // A composed entry speaks for the introduction, lore, terroir and processing;
-  // mood and experience stay Adrian's own.
+  // A composed entry speaks for the introduction, lore, terroir and processing.
   const reading = teaReading(composed ? { ...item, description: '', lore: '', terroir: '', processingNotes: '' } : item, layout);
 
   /**

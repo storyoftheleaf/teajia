@@ -68,6 +68,12 @@ these — not the raw sections and not the internal notes.
   them.** Do not invent them, do not have a model guess them, no "to be
   written" boilerplate.
 - The felt character of a cup belongs to the person who drank it.
+- **The tea page does not show `## Mood` / `## Experience` (Adrian, 2026-12-07).**
+  Every one on file came in with the first inventory sheet (before March 2026),
+  written as catalogue copy, not Adrian's tasting, and it sat at the bottom of
+  the page as if it were his. Adrian's own experience and notes go in his
+  tasting (`tasting_source: owner`, the Edit tasting screen), which the page
+  shows near the top under the facts.
 
 ## Lore / History — real only, never fabricated, and terse
 
