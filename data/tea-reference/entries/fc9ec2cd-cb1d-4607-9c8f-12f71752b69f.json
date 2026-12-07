@@ -1,0 +1,95 @@
+{
+  "status": "draft",
+  "composedAt": "2026-12-07T10:15:00.000Z",
+  "writer": "claude opus",
+  "checker": null,
+  "record": {
+    "id": "fc9ec2cd-cb1d-4607-9c8f-12f71752b69f",
+    "name": "Wild Bulang Mountain 1990",
+    "chineseName": null,
+    "type": "Shou Puer",
+    "form": "Loose Leaf",
+    "year": 1990,
+    "origin": "Bulang Mountain, China",
+    "stockGrams": null,
+    "pricePerGramUsd": null,
+    "tags": []
+  },
+  "entry": {
+    "productId": "fc9ec2cd-cb1d-4607-9c8f-12f71752b69f",
+    "paragraphs": [
+      {
+        "layer": "place",
+        "text": "[Bulang Mountain](bulang-mountain:where-it-is) lies in the south of Menghai County in Xishuangbanna, along Yunnan’s border with Myanmar. It takes its name from the [Bulang people](bulang-mountain:people), who have grown and drunk tea there for a very long time. Its leaf is [known for its force](bulang-mountain:known-for): a strong, bitter start that turns sweet, and thick liquor. [Made into ripe pu’er](bulang-mountain:in-ripe-pu-er), sellers describe it as thick and full, though they disagree on whether any bitterness lasts through the pile. The name points to a [mountain style more than to one place](bulang-mountain:on-a-label), and this tea names no village."
+      },
+      {
+        "layer": "grade",
+        "text": "Wild is the seller’s word, and the trade uses it loosely. [Truly wild tea](wild:definition) comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye. The label on its own doesn’t say which of the two this is."
+      },
+      {
+        "layer": "type",
+        "text": "The leaf was made into [ripe pu’er](shou:definition): wetted and heaped in a warm, damp [pile](shou:wet-piling), turned about once a week to spread the heat and let air in, then dried and sold loose rather than pressed. Dated 1990, it comes from the early years of ripe pu’er. Yunnan’s factories [first learned the pile in 1973](shou:piling-1973), and by 1975 Menghai’s method had settled into the ripe pu’er made today."
+      },
+      {
+        "layer": "age",
+        "text": "At thirty-six years it is well into what the trade counts as [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, so storage matters as much as the years."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "aged ripe pu’er",
+      "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
+    },
+    "missing": [
+      "A voice note from you on this lot"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "bulang-mountain:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "bulang-mountain:people",
+      "rev": 1
+    },
+    {
+      "claimId": "bulang-mountain:known-for",
+      "rev": 1
+    },
+    {
+      "claimId": "bulang-mountain:in-ripe-pu-er",
+      "rev": 1
+    },
+    {
+      "claimId": "bulang-mountain:on-a-label",
+      "rev": 1
+    },
+    {
+      "claimId": "wild:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:wet-piling",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:piling-1973",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:age-aged",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:notice-aged",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": []
+}
