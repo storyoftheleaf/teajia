@@ -2,13 +2,14 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { BAR_WORDS } from '../../components/navSections';
 import {
-  ActionBand, Band, BandDoors, BandDrawing, BandImage, BandLine, BandPhoto, BandRows, BandRun, CoverBand, SplitBand, TeaSpaceRoot, type BandDoorPicture,
+  ActionBand, Band, BandDoors, BandDrawing, isBandFilm, BandImage, BandLine, BandPhoto, BandRows, BandRun, CoverBand, SplitBand, TeaSpaceRoot, type BandDoorPicture,
 } from '../../components/teaSpace/TeaSpaceBands';
 import { KettleDrawing, RoomPlan, ShelfDrawing, SpaceGlyph, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
 import { isTeajiaWork, useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { teaSpacePath } from './teaSpacePath';
 import { HOST_TABLE_PATH } from '../../hooks/useMayHost';
+import { useWwtOption, WWT_NAME } from '../../lib/wwtPreview';
 
 /**
  * The tea spaces page, /tea-houses (tea spaces, step 3, todo/plans/tea-spaces.md).
@@ -99,6 +100,14 @@ export default function TeaHousesOverviewPage() {
     },
   ];
   const title = BAR_WORDS.houses;
+  // Preview (?wwt=1|2, src/lib/wwtPreview.ts): the offer at the top of the page.
+  const wwt = useWwtOption();
+  const workPhoto = workSpaces.find(space => space.photos[0])?.photos[0];
+  // Visit's own door picture is the room at Intaaya too, so the choice shows a room to sit in beside it.
+  const visitPhoto = ownSpaces.find(space => space.photos[0] && !isBandFilm(space.photos[0]))?.photos[0];
+  const workDoorPictures: Record<string, BandDoorPicture> = wwt
+    ? Object.fromEntries(workSpaces.filter(space => space.photos[0]).map(space => [teaSpacePath(space.id), { photo: mediaUrl(space.photos[0]) }]))
+    : {};
 
   return (
     <TeaSpaceRoot testId="tea-houses-overview" revealDeps={[houses.length, ownSpaces.length, hasWork]} padNav>
@@ -118,6 +127,37 @@ export default function TeaHousesOverviewPage() {
         )}
         {...splitTitle(title)}
       />
+
+      {/* Option 1: the offer as the first band under the cover, with the work at Intaaya as its photograph. */}
+      {wwt === 1 && (
+        <BandRun>
+          <SplitBand
+            kicker={WWT_NAME}
+            title={<Link to="/advise" className="tap-target">Open a tea space</Link>}
+            level={2}
+            media={workPhoto ? <BandPhoto src={mediaUrl(workPhoto)} /> : <BandDrawing><RoomPlan kind="quiet" /></BandDrawing>}
+          >
+            <div data-testid="tea-spaces-work-top">
+              <BandLine>Every tea space starts with a conversation about who it is for.</BandLine>
+              <p className="tsb-meta">
+                <Link to="/advise" className="tap-target inline-flex items-center">How a space comes together</Link>
+              </p>
+            </div>
+          </SplitBand>
+        </BandRun>
+      )}
+
+      {/* Option 2: the page opens on a choice of its two halves. */}
+      {wwt === 2 && (
+        <Band label={title} testId="tea-spaces-halves">
+          <BandDoors
+            doors={[
+              { to: '/tea-houses/visit', label: 'Visit', picture: visitPhoto ? { photo: mediaUrl(visitPhoto) } : DOOR_PICTURES['/tea-houses/visit'] },
+              { to: '/advise', label: WWT_NAME, picture: workPhoto ? { photo: mediaUrl(workPhoto) } : DOOR_PICTURES['/advise'] },
+            ]}
+          />
+        </Band>
+      )}
 
       {/* The rooms: one band per shown space, photograph and words swapping sides on desktop. */}
       {ownSpaces.length > 0 && (
@@ -189,7 +229,7 @@ export default function TeaHousesOverviewPage() {
       {rows.map(row => (
         <Band key={row.label} heading={row.label} label={row.label} testId="tea-spaces-row">
           <BandDoors
-            doors={row.doors.map(door => ({ ...door, picture: DOOR_PICTURES[door.to] ?? FALLBACK_PICTURE }))}
+            doors={row.doors.map(door => ({ ...door, picture: DOOR_PICTURES[door.to] ?? workDoorPictures[door.to] ?? FALLBACK_PICTURE }))}
           />
         </Band>
       ))}

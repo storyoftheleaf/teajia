@@ -19,6 +19,9 @@ import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
 import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
 import { HomeFind } from './home/HomeFind';
+import { useWwtOption, WWT_NAME } from '../lib/wwtPreview';
+import { isTeajiaWork, useTeaSpaces } from '../lib/teaHousesApi';
+import { mediaUrl } from '../lib/mediaUrl';
 import { HomeYourTeas, type AddToOrder } from './home/HomeWelcomeBack';
 import { PORCELAIN_PIECE } from './home/magazinePiece';
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
@@ -139,6 +142,10 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
   // Launch 4's Home (HOME_BAR_OPEN): new opening lines, "Come to a table",
   // and the two strips. Closed, the page is exactly as it was.
   const launchFour = homeBarOpen();
+  const wwt = useWwtOption();
+  const workSpaces = useTeaSpaces();
+  const workSpace = wwt === 3 ? (workSpaces.data?.spaces ?? []).find(space => isTeajiaWork(space) && space.photos[0]) : undefined;
+  const consultTo = wwt === 1 || wwt === 3 ? '/advise' : (launchFour ? consultPlatePath() : '/advise');
   // A signed-in person is already connected: no sign-up, sign-in or email ask (W4-1).
   const signedIn = useSignedIn();
   const tea = useMemo(() => pickTea(Array.isArray(products) ? products : []), [products]);
@@ -268,17 +275,22 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           meta={teaQuote ? <>{teaQuote.grams} g · <span className="text-tea-gold">{shopPrice.total(teaQuote.totalUsd)}</span></> : null}
           src={tea ? tea.imageUrl || undefined : TEMPLATE.tea}
         />
+        {/* Preview (?wwt=1|2|3, src/lib/wwtPreview.ts). 1: the plate goes straight
+            to the offer. 2: its link is named as the offer and still opens Tea
+            spaces, whose first band is the choice. 3: the plate is the offer, with
+            the work at Intaaya as its photograph. */}
         <Plate
-          label="Tea house design"
-          to={launchFour ? consultPlatePath() : '/advise'}
+          label={wwt === 3 ? WWT_NAME : 'Tea house design'}
+          to={consultTo}
           title="Twenty years in tea culture."
           body="Taiwan, China, Japan, Bali, and beyond. Tea for your practice, your collection, your space."
+          meta={wwt === 3 && workSpace ? [workSpace.name, workSpace.area].filter(Boolean).join(' · ') : null}
           links={[
-            { to: launchFour ? consultPlatePath() : '/advise', label: 'Work with us' },
+            { to: consultTo, label: wwt ? WWT_NAME : 'Work with us' },
             { to: '/tea-houses/ideas', label: 'Ideas for your own space' },
           ]}
-          src={CONSULT_PHOTO}
-          crop={{ scale: 1, x: 0.62, y: 0.45 }}
+          src={wwt === 3 && workSpace ? mediaUrl(workSpace.photos[0]) : CONSULT_PHOTO}
+          crop={wwt === 3 && workSpace ? undefined : { scale: 1, x: 0.62, y: 0.45 }}
         />
       </section>
 
@@ -479,6 +491,7 @@ const Plate: React.FC<PlateProps> = ({ label, to, title, body, meta, links, src,
         <Link to={to} tabIndex={-1} aria-hidden="true" className="contents">{photo}</Link>
         <div className={column}>
           {words}
+          {meta && <p className={`${META} pt-4 text-tea-text-sec`}>{meta}</p>}
           <nav aria-label={label} className={`${BODY} mt-auto pt-4 flex flex-wrap gap-x-6 gap-y-1`}>
             {links.map(link => (
               <Link key={link.to} to={link.to} className="tap-target !justify-start text-tea-gold hover:text-tea-text transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40">

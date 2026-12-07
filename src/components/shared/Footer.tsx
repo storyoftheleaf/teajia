@@ -4,6 +4,7 @@ import { LogoEmblem } from '../Logos';
 import { PUBLIC_REFERENCE_ROUTES } from '../navigationConnections';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { INSTAGRAM_URL } from '../../lib/siteMeta';
+import { useWwtOption, WWT_NAME } from '../../lib/wwtPreview';
 
 const links: { label: string; to?: string; href?: string }[] = [
   { label: 'Read', to: '/read' },
@@ -36,6 +37,8 @@ function FooterLink({ label, to, href }: { label: string; to?: string; href?: st
 }
 
 export default function Footer() {
+  // Preview (?wwt=1|2|3): the offer keeps Advise's slot under the name its other doors carry.
+  const wwt = useWwtOption();
   return (
     <footer className="site-footer border-t border-tea-border bg-[var(--tea-footer-band)] px-6 pt-14 pb-8 sm:px-10 lg:px-14 lg:pt-20 lg:pb-10">
       <div className="mx-auto max-w-[1160px]">
@@ -47,7 +50,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer" className="mt-10 grid grid-cols-3 gap-x-4 border-t border-tea-border pt-5 sm:mt-12 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-7 sm:gap-y-1 sm:border-0 sm:pt-0">
-          {links.map(link => <FooterLink key={link.label} {...link} />)}
+          {links.map(link => <FooterLink key={link.label} {...link} label={wwt && link.to === '/advise' ? WWT_NAME : link.label} />)}
         </nav>
 
         <div className="pb-nav-gap mt-7 flex items-center justify-between gap-4 border-t border-tea-border pt-5 sm:mt-10">

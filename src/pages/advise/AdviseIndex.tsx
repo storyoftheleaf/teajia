@@ -36,6 +36,10 @@ import {
 import { adviseTestimonials } from '../../data/adviseTestimonials';
 import { teaHousesOpen } from '../../lib/teaHouses';
 import { ADVISE_STATE, type AdviseState } from './adviseLive';
+import { TeajiaWorkBands } from '../../components/teaSpace/TeajiaWorkBands';
+import { BAR_WORDS } from '../../components/navSections';
+import { Icons } from '../../components/Icons';
+import { useWwtOption, WWT_NAME } from '../../lib/wwtPreview';
 
 // ── Data ──────────────────────────────────────────────────────────────────
 // Open a tea space (Adrian, 2026-12-02): how a build goes in five steps, the
@@ -340,6 +344,9 @@ const ADVISE_ROW_STYLE = `
   }
 `;
 
+/** The small word at the right of the page's own bar. */
+const NAV_LABEL: React.CSSProperties = { fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' };
+
 // ── Main component ───────────────────────────────────────────────────────
 const AdviseIndex: React.FC = () => {
   const isOwner = useIsReadOwner();
@@ -354,6 +361,10 @@ const AdviseIndex: React.FC = () => {
 
   const testimonial = adviseTestimonials[0];
   const progress = useReadingProgress();
+  // Preview (?wwt=1|2|3, src/lib/wwtPreview.ts): the page is named as its doors
+  // are, and the work at Intaaya is shown in photographs.
+  const wwt = useWwtOption();
+  const kicker = wwt ? WWT_NAME : 'Your tea space';
 
   return (
     <StoryEditProvider slug="advise">
@@ -367,7 +378,15 @@ const AdviseIndex: React.FC = () => {
 
       <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
         <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
-        <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>Your tea space</span>
+        {wwt === 2 ? (
+          // Option 2: the page is the second half of Tea spaces, so the bar leads back to the front page.
+          <Link to="/tea-houses" className="tap-target" style={{ ...NAV_LABEL, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Icons.ChevronLeft className="h-3 w-3" aria-hidden="true" />
+            {BAR_WORDS.houses}
+          </Link>
+        ) : (
+          <span style={NAV_LABEL}>{kicker}</span>
+        )}
         <ProgressTrack progress={progress} />
       </nav>
 
@@ -375,11 +394,14 @@ const AdviseIndex: React.FC = () => {
         <CoverBand
           underBar
           media={<EditablePhoto slot="cover-conversation" alt="" fill placeholderBg="var(--tj-read-bg)" defaultPhoto={COVER_PHOTO} />}
-          kicker="Your tea space"
+          kicker={kicker}
           title="Open a"
           italic="tea space"
           lede="Every tea space starts with a conversation about who it is for. Bring a sketch, a room you already have, or only the wish."
         />
+
+        {/* Option 3: the work first, straight under the cover. */}
+        {wwt === 3 && <TeajiaWorkBands />}
 
         <Band drawn centered kicker="Five steps" heading="How a space comes together">
           <FiveStepsPath />
@@ -391,6 +413,8 @@ const AdviseIndex: React.FC = () => {
               <BandLine>{step.line}</BandLine>
             </SplitBand>
           ))}
+          {/* Options 1 and 2: the work above the spaces made. */}
+          {(wwt === 1 || wwt === 2) && <TeajiaWorkBands />}
           <SplitBand
             kicker="Made this way"
             title="Spaces made this way"
