@@ -79,7 +79,7 @@ async function mockPublicShop(page: Page, products = PRODUCTS, rates = [
   });
 }
 
-test('puts the signed-in owner’s name and Edit in the top bar and the tea actions in the ribbon', async ({ page, isMobile }) => {
+test('keeps only Edit in the owner’s slim top row and the tea actions in the ribbon', async ({ page, isMobile }) => {
   await mockPublicShop(page);
   await injectAuth(page);
   await page.route('**/api/products', route => route.fulfill({ json: PRODUCTS }));
@@ -93,24 +93,20 @@ test('puts the signed-in owner’s name and Edit in the top bar and the tea acti
   const actions = page.getByRole('group', { name: 'Your tea actions' });
   await expect(actions.getByRole('button')).toHaveText(['Add your tasting', 'Add to collection']);
   const bar = page.locator('.tea-product-nav-end');
-  await expect(bar.getByRole('button', { name: ownerName })).toBeVisible();
+  // The name lives on the bottom bar's person icon; the top row keeps Edit only.
+  await expect(bar.getByRole('button', { name: ownerName })).toHaveCount(0);
   await expect(page.locator('.tea-product-plaque').getByRole('button', { name: /edit/i })).toHaveCount(0);
   const layout = await bar.evaluate(end => {
-    const profile = end.querySelector('.tea-product-profile')!;
-    const icon = profile.querySelector('svg')!.getBoundingClientRect();
-    const name = profile.lastElementChild!.getBoundingClientRect();
     const nav = end.closest('.tea-product-nav')!;
     return {
-      iconLeftOfName: icon.right <= name.left,
-      iconCenterOffset: Math.abs((icon.top + icon.bottom - name.top - name.bottom) / 2),
       overflow: nav.scrollWidth - nav.clientWidth,
+      height: nav.getBoundingClientRect().height,
       ribbonTops: Array.from(document.querySelectorAll('.tea-product-ribbon button')).map(button => button.getBoundingClientRect().top),
     };
   });
-  expect(layout.iconLeftOfName).toBe(true);
-  expect(layout.iconCenterOffset).toBeLessThan(1);
   expect(new Set(layout.ribbonTops).size).toBe(1);
   expect(layout.overflow).toBeLessThanOrEqual(1);
+  expect(layout.height).toBeLessThanOrEqual(40);
   await bar.getByRole('button', { name: 'Edit', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Tea name', exact: true })).toHaveValue('Moonlight White');
 });
@@ -354,13 +350,13 @@ test.describe('refined public shop', () => {
     await expect(page).toHaveURL(/\/shop\/product\/tea-1$/);
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.locator('.label-plate')).toBeVisible();
-    // Signed out: the way in, and the family's door into a tasting (plan decision 15).
-    await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toBeVisible();
+    // Signed out: the way in is the bottom bar's person icon, not the top row; the family's door into a tasting stays (plan decision 15).
+    await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Add your own picture' })).toBeVisible();
     await expect(page.getByRole('group', { name: 'Your tea actions' }).getByRole('button')).toHaveText(['Add your tasting', 'Add to collection']);
     const purchase = page.getByRole('group', { name: 'Choose and add a tea amount' });
     await expect(purchase.getByRole('button', { name: 'Add to order', exact: true })).toBeVisible();
-    await expect(page.getByText('Order empty', { exact: true })).toBeVisible();
+    await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: /Open order/ })).toHaveCount(0);
 
     const amount = page.locator('.alcove-dock-strip button[aria-expanded]:not(.alcove-dock-cta)');
     const selectionTotal = page.locator('.alcove-dock-strip .alcove-dock-cta-total').first();
@@ -389,7 +385,7 @@ test.describe('refined public shop', () => {
     // Add commits once, and the order then carries exactly what the bar showed.
     const shownTotal = ((await selectionTotal.textContent()) ?? '').match(/\$[\d,]+/)?.[0] ?? '';
     await page.locator('.alcove-dock-add').click();
-    // The bar keeps no order button (Adrian, 2026-11-27): the page's top bar carries View order.
+    // The bar keeps no order button (Adrian, 2026-11-27): the page's top row carries the bag and count.
     await expect(page.getByRole('button', { name: /^Added Moonlight White, 50 g\. Open order with 1 item/ })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Open order with 1 item', exact: true })).toBeVisible();
     await expect(page.locator('.alcove-dock-cta')).toHaveCount(0);
@@ -413,7 +409,7 @@ test.describe('refined public shop', () => {
     await expect(page).toHaveURL(/\/shop\/product\/ware-1$/);
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.locator('.label-plate')).toBeVisible();
-    await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toBeVisible();
+    await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Add your own picture' })).toBeVisible();
     await expect(page.getByRole('group', { name: 'Your teaware actions' }).getByRole('button')).toHaveText(['Add to collection']);
 
