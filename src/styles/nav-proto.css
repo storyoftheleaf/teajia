@@ -1,0 +1,211 @@
+/* PROTOTYPE, not for merge: three directions for a two-tier phone bar, behind
+   ?nav=1|2|3 (src/lib/navProto.ts). Phone widths only. The !important lines
+   beat the bar's inline styles; a real build would move those into tokens. */
+@media (max-width: 1023px) {
+  /* ── Shared: the tier's parts ─────────────────────────────────────────── */
+  .nav-tier {
+    position: fixed;
+    left: var(--bottom-nav-side);
+    right: var(--bottom-nav-side);
+    color: var(--tea-text-sec);
+  }
+  .nav-tier-frame { display: flex; align-items: stretch; min-height: var(--tap-min); }
+  .nav-tier-glyph { flex: none; inline-size: 20px; block-size: 20px; }
+  .nav-tier-search {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    gap: var(--space-3);
+    padding-inline: var(--space-3);
+    text-align: left;
+  }
+  .nav-tier-words, .nav-tier-title {
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: var(--fs-ui-17);
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--tea-text-sec);
+  }
+  .nav-tier-title { flex: 1 1 0; align-self: center; padding-inline: var(--space-3); font-style: italic; }
+  .nav-tier-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--tap-min);
+    min-block-size: var(--tap-min);
+  }
+  .nav-tier-back {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-1);
+    min-block-size: var(--tap-min);
+    padding-inline: var(--space-2) var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--fs-ui-11);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--tea-gold-lt);
+  }
+  .nav-tier-progress { display: none; }
+
+  /* ── 1 · Plaque above pill ────────────────────────────────────────────────
+     Today's capsule and today's order plaque, untouched. Other pages get a
+     plaque in the same hand: dark ground, one keyline frame, hairline cells. */
+  html[data-nav-proto='1'] .nav-tier {
+    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--order-bar-gap));
+    padding: var(--order-plaque-inset);
+    border-radius: var(--radius-sm);
+    background: var(--commerce-price-ground);
+    box-shadow: var(--order-bar-shadow);
+  }
+  html[data-nav-proto='1'] .nav-tier-frame { border: var(--border-w) solid var(--tea-keyline); }
+  html[data-nav-proto='1'] .nav-tier-search + .nav-tier-icon,
+  html[data-nav-proto='1'] .nav-tier-title + .nav-tier-icon { border-left: var(--border-w) solid var(--tea-keyline); }
+  html[data-nav-proto='1'] .nav-tier-back { border-right: var(--border-w) solid var(--tea-keyline); }
+  html[data-nav-proto='1'] body:has(.nav-tier) .bottom-nav-bar { box-shadow: 0 14px 26px -10px rgb(0 0 0 / 0.5); }
+  html[data-nav-proto='1'] body:has(.nav-tier) .edge-fade {
+    --edge-fade-bar-top: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--order-bar-gap) + var(--order-plaque-h));
+    --edge-fade-bar-h: var(--order-plaque-h);
+  }
+
+  /* ── 2 · Floating pill, quiet row ─────────────────────────────────────────
+     A rounded pill floats on top; the words lose their capsule and sit on the
+     page's own ground, the section you are in marked by a soft rounded patch. */
+  html[data-nav-proto='2'] {
+    --nav2-row-h: 48px;
+    --nav2-pill-h: 52px;
+    --nav2-pill-floor: calc(var(--bottom-nav-floor) + var(--nav2-row-h) + var(--space-2));
+  }
+  html[data-nav-proto='2'] .bottom-nav-bar {
+    height: var(--nav2-row-h) !important;
+    border-color: transparent !important;
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  html[data-nav-proto='2'] .bottom-nav-bar::before,
+  html[data-nav-proto='2'] .bottom-nav-bar::after { display: none; }
+  html[data-nav-proto='2'] .bottom-nav-label { filter: none !important; }
+  html[data-nav-proto='2'] .bottom-nav-center { isolation: isolate; }
+  html[data-nav-proto='2'] .bottom-nav-word[aria-current='page']::before,
+  html[data-nav-proto='2'] .bottom-nav-center[data-here]::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: 7px;
+    inset-inline: -11px;
+    border-radius: 999px;
+    background: rgb(var(--tea-text-rgb) / 0.09);
+  }
+  html[data-nav-proto='2'] .nav-tier,
+  html[data-nav-proto='2'] .commerce-dock[data-page-order] {
+    bottom: var(--nav2-pill-floor);
+    padding: 0;
+    border: var(--border-w) solid var(--tea-keyline);
+    border-radius: 26px;
+    box-shadow: var(--order-bar-shadow);
+  }
+  html[data-nav-proto='2'] .nav-tier {
+    background: rgb(var(--tea-bg-rgb) / 0.92);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+  html[data-nav-proto='2'] .nav-tier-frame { min-height: calc(var(--nav2-pill-h) - 2 * var(--border-w)); }
+  html[data-nav-proto='2'] .nav-tier-search { padding-inline: var(--space-4) var(--space-3); }
+  html[data-nav-proto='2'] .nav-tier-icon { margin-inline-end: var(--space-1); }
+  html[data-nav-proto='2'] .nav-tier-icon .nav-tier-glyph {
+    box-sizing: content-box;
+    padding: var(--space-2);
+    border-radius: 50%;
+    background: rgb(var(--tea-text-rgb) / 0.08);
+  }
+  html[data-nav-proto='2'] .commerce-dock[data-page-order] .alcove-dock-strip {
+    min-height: calc(var(--nav2-pill-h) - 2 * var(--border-w));
+    border: 0;
+  }
+  html[data-nav-proto='2'] .commerce-dock[data-page-order] .label-plate__edge { display: none; }
+  html[data-nav-proto='2'] .commerce-dock[data-page-order] .alcove-dock-note { display: flex; }
+  html[data-nav-proto='2'] .commerce-dock[data-page-order] .alcove-dock-icons { padding-inline-start: var(--space-2); border-right: 0; }
+  html[data-nav-proto='2'] .commerce-dock[data-page-order] .alcove-dock-amount { border-right: 0; }
+  html[data-nav-proto='2'] .commerce-dock[data-page-order] .alcove-dock-cta-total { border-right: 0; }
+  html[data-nav-proto='2'] .commerce-dock[data-page-order] .alcove-dock-add {
+    align-self: center;
+    min-height: 40px;
+    margin-inline-end: 6px;
+    padding-inline: var(--space-4);
+    border-radius: 999px;
+    background: rgb(var(--tea-gold-rgb) / 0.14);
+  }
+  html[data-nav-proto='2'] body .edge-fade {
+    --edge-fade-bar-top: calc(var(--nav2-pill-floor) + var(--nav2-pill-h));
+    --edge-fade-bar-h: var(--nav2-pill-h);
+  }
+
+  /* ── 3 · One joined bar ───────────────────────────────────────────────────
+     The second tier is an upper storey of the capsule itself: one object, one
+     keyline, a hairline between the storeys. Least height of the three. */
+  html[data-nav-proto='3'] { --nav3-storey-h: 46px; }
+  html[data-nav-proto='3'] .nav-tier,
+  html[data-nav-proto='3'] .commerce-dock[data-page-order] {
+    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h));
+    padding: 0;
+    border: var(--border-w) solid var(--tea-keyline);
+    border-radius: 26px 26px 0 0;
+    background: rgb(var(--tea-bg-rgb) / 0.92);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 -8px 24px -10px rgb(0 0 0 / 0.45);
+  }
+  html[data-nav-proto='3'] body:has(.nav-tier) .bottom-nav-bar,
+  html[data-nav-proto='3'] body:has(.commerce-dock[data-page-order]) .bottom-nav-bar {
+    border-top-width: 0 !important;
+    border-radius: 0 0 26px 26px;
+    box-shadow: 0 14px 26px -10px rgb(0 0 0 / 0.5);
+  }
+  html[data-nav-proto='3'] .nav-tier-search { padding-inline: var(--space-4) var(--space-3); }
+  html[data-nav-proto='3'] .nav-tier-icon { margin-inline-end: var(--space-2); }
+  html[data-nav-proto='3'] .nav-tier-search + .nav-tier-icon { position: relative; }
+  html[data-nav-proto='3'] .nav-tier-search + .nav-tier-icon::before {
+    content: '';
+    position: absolute;
+    inset-block: var(--space-3);
+    left: 0;
+    border-left: var(--border-w) solid var(--tea-keyline);
+  }
+  html[data-nav-proto='3'] .commerce-dock[data-page-order] .alcove-dock-strip { border: 0; }
+  html[data-nav-proto='3'] .commerce-dock[data-page-order] .label-plate__edge { display: none; }
+  html[data-nav-proto='3'] .commerce-dock[data-page-order] .alcove-dock-note { display: flex; }
+  html[data-nav-proto='3'] .commerce-dock[data-page-order] .alcove-dock-icons { padding-inline-start: var(--space-2); }
+  html[data-nav-proto='3'] .commerce-dock[data-page-order] .alcove-dock-add { padding-inline: var(--space-3) var(--space-4); }
+  html[data-nav-proto='3'] body:has(.nav-tier) .edge-fade,
+  html[data-nav-proto='3'] body:has(.commerce-dock) .edge-fade {
+    --edge-fade-bar-top: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav3-storey-h));
+    --edge-fade-bar-h: var(--nav3-storey-h);
+  }
+  /* On a story the capsule stays alone: its top edge fills as you read. */
+  html[data-nav-proto='3'] .nav-tier-progress {
+    position: fixed;
+    display: block;
+    left: calc(var(--bottom-nav-side) + 26px);
+    right: calc(var(--bottom-nav-side) + 26px);
+    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) - 2px);
+    block-size: 2px;
+    pointer-events: none;
+  }
+  html[data-nav-proto='3'] .nav-tier-progress span {
+    display: block;
+    block-size: 100%;
+    border-radius: 1px;
+    background: var(--tea-gold);
+    transform: scaleX(var(--nav-read-progress, 0));
+    transform-origin: left center;
+  }
+}

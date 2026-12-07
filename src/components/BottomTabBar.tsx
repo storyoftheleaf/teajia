@@ -320,6 +320,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             }}
             title="Home"
             aria-label="Home"
+            data-here={!inBack && activeSection === 'HOME' ? '' : undefined}
           >
             {/* Sized, not scaled: a transform shrinks what you see but not
                 the box, which left the logo's layout 6px wider than its ink. */}
