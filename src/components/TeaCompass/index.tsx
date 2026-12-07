@@ -18,6 +18,7 @@ import { LegacyLocalRecovery } from './LegacyLocalRecovery';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { syncCompassEntries } from '../../lib/teaCompassSync';
 import { BottomSheet } from '../shared/BottomSheet';
+import { FairDoor } from '../curate/fair/FairDoor';
 import { BringInSheet, usePendingCaptureAction, type BringInKind } from '../curate/BringInSheet';
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { useSampleStore } from '../../samples/sampleStore';
@@ -847,6 +848,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                 handleSwitchMode('library');
               }}
             />
+            <FairDoor />
           </div>
 
           {mode === 'buying' && (
