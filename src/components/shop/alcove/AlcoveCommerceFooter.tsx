@@ -152,7 +152,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   const isRail = variant === 'rail';
   const isDocked = variant === 'docked';
   const dockedSoldOut = isDocked && !!onChooseAmount && isSoldOut && item.stock_g <= 0;
-  /* TEMPORARY: the three order bar options (orderBarPreview.ts). 0 is today's bar. */
+  /* TEMPORARY: the three plaque versions a, b, c (orderBarPreview.ts). 0 is today's bar. */
   const barOption = isDocked && onChooseAmount ? orderBarOption() : 0;
   const forcedLevel = barOption ? forcedStockLevel() : undefined;
   const stockLevel = forcedLevel ?? stockStatus.level;
@@ -406,14 +406,13 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       {/* The selected quantity, its total and the add action stay together. */}
       {isDocked && onChooseAmount ? (
         <>
-        {/* Option 3: the stock line has a row of its own inside the tray. */}
-        {barOption === 3 && stockNote && <p className="alcove-dock-caption">{stockNote}</p>}
-        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-legend={barOption === 2 && stockNote ? '' : undefined}>
-          {/* Option 2: the stock line sits on the frame's top keyline, the way
-              the tea's class sits on the name plaque (the same shared part). */}
-          {barOption === 2 && stockNote && (
+        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-legend={barOption !== 0 && stockNote ? '' : undefined}>
+          {/* Every plaque version: the stock line sits on the frame's top
+              keyline, the way the tea's class sits on the name plaque (the
+              same shared part). */}
+          {barOption !== 0 && stockNote && (
             <p className="label-plate__edge label-plate__edge--class">
-              {stockNote}
+              <span className="alcove-dock-legend">{stockNote}</span>
               <span className="label-plate__rule" aria-hidden="true" />
             </p>
           )}
@@ -448,7 +447,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
             </div>
           )}
           {!dockedSoldOut && <div className="alcove-dock-decision" role="group" aria-label="Choose and add a tea amount">
-            {fixedPack ? <span className="alcove-dock-amount-text"><span className="font-display text-ui-17 tabular-nums text-tea-text">{grams} g</span>{amountNote}</span> : <Button variant="plain"
+            {fixedPack ? <span className="alcove-dock-amount-text"><span className="flex min-w-0 items-center gap-2"><span className="font-display text-ui-17 tabular-nums text-tea-text">{grams} g</span>{barOption === 'c' && <span aria-hidden="true" className="alcove-dock-amount-total shrink-0 tabular-nums">{resolvedTotal(addTotalUsd)}</span>}</span>{amountNote}</span> : <Button variant="plain"
               type="button"
               onClick={() => setAmountsOpen(open => !open)}
               aria-expanded={amountsOpen}
@@ -459,6 +458,10 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               <span className="alcove-dock-amount-text">
                 <span className="flex min-w-0 items-center gap-2">
                   <span className="min-w-0 truncate font-display text-ui-17 tabular-nums text-tea-text">{activeCell?.label ?? `${grams} g`}</span>
+                  {/* Version C says the total beside the amount, in the one
+                      cell that opens the price list. The total after the
+                      button is the one read aloud and shown on the desk. */}
+                  {barOption === 'c' && <span aria-hidden="true" className="alcove-dock-amount-total shrink-0 tabular-nums">{resolvedTotal(addTotalUsd)}</span>}
                   <span aria-hidden="true" className="alcove-dock-caret shrink-0 font-sans text-ui-9 text-tea-text-dim">
                     {amountsOpen ? '▴' : '▾'}
                   </span>

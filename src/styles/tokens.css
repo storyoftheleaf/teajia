@@ -1025,18 +1025,27 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
      (the shop's order bar) can match them instead of repeating the numbers. */
   --bottom-nav-h: 52px;
   --bottom-nav-radius: 26px;
-  /* Order bar options (temporary, 2026-12-07: keep the chosen one's values).
-     gap: air between a floating order bar and the capsule (options 1 and 2).
-     plaque-inset: from the plaque's edge to its keyline frame (option 2).
-     tray-edge / tray-pad: the tray's distance from the screen edge and the
-     ring it leaves round the capsule (option 3). */
+  /* Order bar plaque versions (temporary, 2026-12-07: keep the chosen one's values).
+     gap: air between a floating plaque and the capsule (A; C keeps less).
+     plaque-inset: from the plaque's edge to its keyline frame (A).
+     plaque-inset-tight: the same, where the plaque stands on the capsule (B),
+     and half the height of the stock line that sits on the frame's top line.
+     plaque-tuck: how far B's plate runs down behind the capsule: half its
+     height, where the capsule is its full width, so the plate's straight
+     sides meet the capsule's round ends without a step. */
   --order-bar-gap: var(--space-2);
+  --order-bar-gap-slim: 6px;
   --order-plaque-inset: var(--space-2);
-  --order-tray-edge: var(--space-1);
-  --order-tray-pad: 6px;
+  --order-plaque-inset-tight: 6px;
+  --order-plaque-tuck: calc(var(--bottom-nav-h) / 2);
+  --order-plaque-cell-pad: 12px;
+  --order-plaque-icon-w: 40px;
   --order-bar-shadow: 0 10px 32px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.25);
+  --order-plaque-join-shadow: 0 -6px 24px rgb(0 0 0 / 0.3);
+  --order-plaque-ground: rgb(9 8 7 / 0.96);
 }
-@media (max-width: 374px) { :root { --order-tray-edge: 2px; --order-tray-pad: var(--space-1); } }
+@media (max-width: 389px) { :root { --order-plaque-cell-pad: 10px; } }
+@media (max-width: 374px) { :root { --order-plaque-cell-pad: var(--space-2); --order-plaque-icon-w: 36px; } }
 @media (max-width: 374px) { :root { --bottom-nav-side: 0.375rem; } }
 @media (max-width: 359px) { :root { --bottom-nav-side: var(--space-1); } }
 @media (min-width: 390px) {

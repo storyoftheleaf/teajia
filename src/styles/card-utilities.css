@@ -8071,18 +8071,21 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .tea-panel-section:last-child { border-bottom: 0; }
 .tea-panel-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-/* ── The phone order bar: three options (TEMPORARY switch, ?bar=1|2|3) ──────
-   Adrian, 2026-12-07: "Low stock breaks the bar." The stock line used to sit
-   loose above the strip, on the bar's top edge. In every option here it has a
-   place of its own inside the bar, and the navigation capsule stays exactly
-   the capsule it is on every other page. Keep the chosen option's rules and
-   delete the other two with orderBarPreview.ts. */
+/* ── The phone order bar: three versions of the small plaque (TEMPORARY
+   switch, ?bar=a|b|c, orderBarPreview.ts) ──────────────────────────────────
+   Adrian, 2026-12-07: "Low stock breaks the bar." He chose the small plaque:
+   a square dark plate with one keyline frame, cells parted by hairlines like
+   the facts table, and the stock line on the frame's top line the way the
+   tea's class sits on the name plaque. Then: "give me 3 different versions...
+   One of them connected to the bottom bar. To minimize vertical space."
+   The navigation capsule stays exactly the capsule it is on every other
+   page in all three. Keep the chosen version's rules and delete the rest
+   with orderBarPreview.ts. */
 
-/* Shared by all three (and harmless on today's bar). */
 .alcove-dock-amount-text { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; justify-content: center; }
 .alcove-dock-caret { margin-left: auto; }
-/* The stock line when it lives under the amount: one short line of spaced
-   capitals with the dot that has always gone with it. */
+/* On the desk the bar keeps its one shape and says the stock line under the
+   amount: one short line of spaced capitals with the dot that goes with it. */
 .alcove-dock-note {
   display: flex;
   align-items: center;
@@ -8101,204 +8104,147 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
   border-radius: 50%;
   background: currentColor;
 }
-/* On the desk the bar keeps its one shape, so options 2 and 3 say it under
-   the amount there, as option 1 does everywhere. */
-.commerce-dock[data-bar='2'] .label-plate__edge,
-.commerce-dock[data-bar='3'] .alcove-dock-caption { display: none; }
+.commerce-dock[data-bar] .label-plate__edge,
+.commerce-dock[data-bar] .alcove-dock-amount-total { display: none; }
 
 @media (max-width: 1023px) {
   /* The capsule is never reshaped for the bar. */
   body:has(.commerce-dock[data-bar]) [data-testid='bottom-tab-bar'] { border-radius: 9999px; }
   .commerce-dock[data-bar]::after { display: none; }
-  .commerce-dock[data-bar] .alcove-dock-strip { flex-wrap: nowrap; }
-  .commerce-dock[data-bar] .alcove-dock-strip[data-sold-out=true] { flex-wrap: wrap; }
 
-  /* ── Option 1, "Two pills": the order bar is a capsule of its own, the same
-     height, corner and material as the navigation, resting just above it.
-     Amount and total on the left, keep and share, then Add at the right end
-     where the primary action goes. Low stock is a second line under the
-     amount and its total, so it costs the bar no height and no width. */
-  .commerce-dock[data-bar='1'] {
-    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--order-bar-gap));
-    border: 1px solid var(--tea-keyline);
-    border-radius: var(--bottom-nav-radius);
-    box-shadow: var(--order-bar-shadow);
-  }
-  .commerce-dock[data-bar='1'] .alcove-dock-strip {
-    --order-note-h: 13px;
-    min-height: calc(var(--bottom-nav-h) - 2px);
-    gap: 0;
-    padding: 0 4px 0 0;
-  }
-  .commerce-dock[data-bar='1'] .alcove-dock-decision { display: contents; }
-  .commerce-dock[data-bar='1'] .alcove-dock-amount,
-  .commerce-dock[data-bar='1'] .alcove-dock-decision > .alcove-dock-amount-text {
-    order: 1;
-    flex: 0 1 auto;
-    align-self: stretch;
-    min-height: calc(var(--bottom-nav-h) - 2px);
-    padding: 0 12px 0 20px;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    overflow: visible;
-  }
-  .commerce-dock[data-bar='1'] .alcove-dock-caret { margin-left: 0; }
-  /* The line runs on under the total, so it is taken out of the amount's own
-     width and the amount and total both step up to make its room. */
-  .commerce-dock[data-bar='1'] .alcove-dock-amount-text { position: relative; flex: 0 1 auto; }
-  .commerce-dock[data-bar='1'] .alcove-dock-amount-text:has(.alcove-dock-note) { padding-bottom: var(--order-note-h); }
-  .commerce-dock[data-bar='1'] .alcove-dock-amount .alcove-dock-amount-text:has(.alcove-dock-note),
-  .commerce-dock[data-bar='1'] .alcove-dock-decision > .alcove-dock-amount-text:has(.alcove-dock-note) { justify-content: center; }
-  .commerce-dock[data-bar='1'] .alcove-dock-note { position: absolute; inset-inline-start: 0; inset-block-end: 1px; margin: 0; }
-  .commerce-dock[data-bar='1'] .alcove-dock-decision > .alcove-dock-amount-text .alcove-dock-note { inset-inline-start: 20px; inset-block-end: 9px; }
-  .commerce-dock[data-bar='1'] .alcove-dock-cta-total {
-    order: 2;
-    padding: 5px 0 5px 12px;
-    border-left: 1px solid var(--tea-keyline);
-  }
-  .commerce-dock[data-bar='1'] .alcove-dock-strip:has(.alcove-dock-note) .alcove-dock-cta-total { margin-bottom: var(--order-note-h); }
-  .commerce-dock[data-bar='1'] .alcove-dock-icons { order: 3; margin-left: auto; }
-  .commerce-dock[data-bar='1'] .alcove-dock-icon { min-width: 40px; }
-  .commerce-dock[data-bar='1'] .alcove-dock-add {
-    order: 4;
-    min-height: calc(var(--bottom-nav-h) - 10px);
-    margin-left: 2px;
-    padding: 0 15px;
-    border-radius: 9999px;
-  }
-  @media (max-width: 374px) {
-    .commerce-dock[data-bar='1'] .alcove-dock-amount,
-    .commerce-dock[data-bar='1'] .alcove-dock-decision > .alcove-dock-amount-text { padding: 0 8px 0 14px; }
-    .commerce-dock[data-bar='1'] .alcove-dock-decision > .alcove-dock-amount-text .alcove-dock-note { inset-inline-start: 14px; }
-    .commerce-dock[data-bar='1'] .alcove-dock-cta-total { padding-left: 8px; }
-    .commerce-dock[data-bar='1'] .alcove-dock-icon { min-width: 36px; }
-    .commerce-dock[data-bar='1'] .alcove-dock-add { margin-left: 0; padding: 0 10px; }
-  }
-
-  /* ── Option 2, "Small plaque": the bar in the name plaque's own language.
-     A square dark plate with one keyline frame inside it, cells parted by
-     hairlines like the facts table, floating above the capsule. Low stock
-     sits on the frame's top line, as the tea's class does on the plaque. */
-  .commerce-dock[data-bar='2'] {
-    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--order-bar-gap));
-    padding: var(--order-plaque-inset);
+  /* ── What all three share: the frame and its cells. ── */
+  .commerce-dock[data-bar] {
     border: 0;
     border-radius: var(--radius-sm);
     box-shadow: var(--order-bar-shadow);
   }
-  .commerce-dock[data-bar='2'] .alcove-dock-strip {
+  .commerce-dock[data-bar] .alcove-dock-strip {
     --tea-product-frame-inset: -1px;
     --tea-product-frame-ink: var(--tea-keyline);
     position: relative;
+    flex-wrap: nowrap;
+    height: auto;
     min-height: var(--tap-min);
     gap: 0;
     padding: 0;
     border: 1px solid var(--tea-keyline);
   }
-  .commerce-dock[data-bar='2'] .alcove-dock-strip[data-legend] { border-top-color: transparent; }
-  .commerce-dock[data-bar='2'] .label-plate__edge { display: flex; color: var(--tea-gold-lt); }
-  .commerce-dock[data-bar='2'] .alcove-dock-note { display: none; }
-  .commerce-dock[data-bar='2'] .alcove-dock-decision { display: contents; }
-  .commerce-dock[data-bar='2'] .alcove-dock-icon { min-width: 40px; }
-  .commerce-dock[data-bar='2'] .alcove-dock-icons {
-    order: -1;
+  .commerce-dock[data-bar] .alcove-dock-strip[data-sold-out=true] { flex-wrap: wrap; }
+  .commerce-dock[data-bar] .alcove-dock-strip[data-legend] { border-top-color: transparent; }
+  .commerce-dock[data-bar] .label-plate__edge { display: flex; color: var(--tea-gold-lt); }
+  .commerce-dock[data-bar] .alcove-dock-note { display: none; }
+  .commerce-dock[data-bar] .alcove-dock-decision { display: contents; }
+  .commerce-dock[data-bar] .alcove-dock-icon { min-width: var(--order-plaque-icon-w); }
+  .commerce-dock[data-bar] .alcove-dock-icons { align-self: stretch; }
+  .commerce-dock[data-bar] .alcove-dock-amount,
+  .commerce-dock[data-bar] .alcove-dock-decision > .alcove-dock-amount-text {
     align-self: stretch;
-    padding-inline: 2px;
-    border-right: 1px solid var(--tea-keyline);
-  }
-  .commerce-dock[data-bar='2'] .alcove-dock-amount {
-    align-self: stretch;
-    padding: 0 10px 0 12px;
+    padding: 0 calc(var(--order-plaque-cell-pad) - 2px) 0 var(--order-plaque-cell-pad);
     border: 0;
     border-right: 1px solid var(--tea-keyline);
     border-radius: 0;
     background: none;
   }
-  .commerce-dock[data-bar='2'] .alcove-dock-cta-total {
+  .commerce-dock[data-bar] .alcove-dock-cta-total {
     display: flex;
     align-items: center;
     align-self: stretch;
-    padding: 0 12px;
+    padding: 0 var(--order-plaque-cell-pad);
     border-right: 1px solid var(--tea-keyline);
   }
-  .commerce-dock[data-bar='2'] .alcove-dock-add {
+  .commerce-dock[data-bar] .alcove-dock-add {
     align-self: stretch;
-    padding: 0 14px;
+    justify-content: center;
+    min-height: var(--tap-min);
+    padding: 0 calc(var(--order-plaque-cell-pad) + 2px);
     border: 0;
     border-radius: 0;
     background: rgb(var(--tea-gold-rgb) / 0.1);
     color: var(--tea-gold-lt);
   }
+  /* The price list opens above the frame and needs air before the stock line. */
+  .commerce-dock[data-bar] div:not(:empty) + .alcove-dock-strip { margin-top: var(--space-3); }
 
-  /* The price list opens above the frame and needs air before the legend. */
-  .commerce-dock[data-bar='2'] div:not(:empty) + .alcove-dock-strip { margin-top: var(--space-3); }
-  @media (max-width: 389px) {
-    .commerce-dock[data-bar='2'] .alcove-dock-amount { padding: 0 8px 0 10px; }
-    .commerce-dock[data-bar='2'] .alcove-dock-cta-total { padding-inline: 10px; }
-    .commerce-dock[data-bar='2'] .alcove-dock-add { padding-inline: 12px; }
+  /* ── A, "Floating plaque": the plaque as chosen. The plate shows all round
+     the frame and floats above the capsule with air between them. Keep and
+     share first, then amount, total, Add. ── */
+  .commerce-dock[data-bar='a'] {
+    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--order-bar-gap));
+    padding: var(--order-plaque-inset);
+  }
+  .commerce-dock[data-bar='a'] .alcove-dock-icons,
+  .commerce-dock[data-bar='b'] .alcove-dock-icons {
+    order: -1;
+    padding-inline: 2px;
+    border-right: 1px solid var(--tea-keyline);
   }
   @media (max-width: 374px) {
-    .commerce-dock[data-bar='2'] { padding: var(--space-1); }
-    .commerce-dock[data-bar='2'] .alcove-dock-icons { padding-inline: 0; }
-    .commerce-dock[data-bar='2'] .alcove-dock-icon { min-width: 36px; }
-    .commerce-dock[data-bar='2'] .alcove-dock-amount { padding: 0 6px 0 8px; }
-    .commerce-dock[data-bar='2'] .alcove-dock-cta-total,
-    .commerce-dock[data-bar='2'] .alcove-dock-add { padding-inline: 8px; }
+    .commerce-dock[data-bar='a'] .alcove-dock-add,
+    .commerce-dock[data-bar='b'] .alcove-dock-add { padding-inline: 6px; letter-spacing: 0.03em; }
+    .commerce-dock[data-bar='a'] .alcove-dock-cta-total,
+    .commerce-dock[data-bar='b'] .alcove-dock-cta-total { padding-inline: 6px; }
+    .commerce-dock[data-bar='a'] { padding: var(--space-1); }
+    .commerce-dock[data-bar='a'] .alcove-dock-icons,
+    .commerce-dock[data-bar='b'] .alcove-dock-icons { padding-inline: 0; }
   }
 
-  /* ── Option 3, "One tray": one rounded tray holds the order row and the
-     capsule together, the capsule resting inside it untouched. The tray's
-     corner is the capsule's corner plus the ring between them, so the two
-     curves run parallel. Low stock is a line of its own at the top of the
-     tray, with room round it. */
-  body:has(.commerce-dock[data-bar='3']) {
-    --bottom-nav-side: calc(var(--order-tray-edge) + var(--order-tray-pad));
+  /* ── B, "Plaque on the bar": the plaque stands on the capsule and the two
+     are one object. The capsule is untouched: same pill, same place, drawn
+     on top. The plate is as wide as the capsule and runs down behind it to
+     its middle, where the capsule is its full width, so the plate's straight
+     sides run into the capsule's round ends without a step and its square
+     base is never seen. The frame has no bottom line of its own: the
+     capsule's top edge closes it, and the cells stand on that edge. ── */
+  .commerce-dock[data-bar='b'] {
+    z-index: 74; /* one under the capsule (z-nav), which rests on it */
+    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) - var(--order-plaque-tuck));
+    padding: var(--order-plaque-inset-tight) var(--order-plaque-inset-tight) var(--order-plaque-tuck);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    /* The capsule casts the shadow for the pair; one here would fall across it. */
+    box-shadow: var(--order-plaque-join-shadow);
   }
-  body:has(.commerce-dock[data-bar='3']) .bottom-nav-bar { box-shadow: none; }
-  .commerce-dock[data-bar='3'] {
-    z-index: 74; /* one under the capsule (z-nav), which rests inside it */
-    left: var(--order-tray-edge);
-    right: var(--order-tray-edge);
-    bottom: calc(var(--bottom-nav-floor) - var(--order-tray-pad));
-    padding: var(--order-tray-pad);
-    padding-bottom: calc(var(--bottom-nav-h) + var(--order-tray-pad) * 2);
+  .commerce-dock[data-bar='b'] .alcove-dock-strip { border-bottom: 0; }
+  /* The frame's sides carry on down until the capsule's shoulders cover them. */
+  .commerce-dock[data-bar='b'] .alcove-dock-strip::before {
+    content: '';
+    position: absolute;
+    inset: 100% -1px auto;
+    block-size: var(--order-plaque-tuck);
+    border-inline: 1px solid var(--tea-keyline);
+    pointer-events: none;
+  }
+
+  /* ── C, "Slim frame": no plate round the frame. The keyline frame is the
+     bar's own edge, one tap target tall, a little air under it. Three cells
+     instead of four: amount and total together (the cell that opens the
+     price list), Add in the middle with the room, keep and share at the
+     right. The stock line rides the top line on a small ground of its own,
+     since there is no plate behind it. ── */
+  .commerce-dock[data-bar='c'] {
+    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--order-bar-gap-slim));
+    padding: 0;
+    overflow: visible;
+  }
+  /* A small plate of its own, framed like the bar it sits on. */
+  .commerce-dock[data-bar='c'] .alcove-dock-legend {
+    margin-inline: calc(-1 * var(--space-1));
+    padding: 3px 6px 2px;
     border: 1px solid var(--tea-keyline);
-    border-radius: calc(var(--bottom-nav-radius) + var(--order-tray-pad));
-    box-shadow: var(--order-bar-shadow);
+    border-radius: var(--radius-sm);
+    background: var(--order-plaque-ground);
   }
-  .commerce-dock[data-bar='3'] .alcove-dock-note { display: none; }
-  .commerce-dock[data-bar='3'] .alcove-dock-caption {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    padding: 7px 16px 3px 21px;
-    font: var(--fw-medium) var(--fs-ui-10)/1.3 var(--font-sans);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+  .commerce-dock[data-bar='c'] .alcove-dock-amount-total {
+    display: inline;
+    font: var(--fs-ui-15)/1 var(--font-sans);
     color: var(--tea-gold-lt);
   }
-  .commerce-dock[data-bar='3'] .alcove-dock-caption::before {
-    content: '';
-    flex: 0 0 5px;
-    block-size: 5px;
-    border-radius: 50%;
-    background: currentColor;
-  }
-  .commerce-dock[data-bar='3'] .alcove-dock-strip {
-    min-height: calc(var(--tap-min) + 4px);
-    padding: 0 2px 0 4px;
-  }
-  .commerce-dock[data-bar='3'] .alcove-dock-amount,
-  .commerce-dock[data-bar='3'] .alcove-dock-add { border-radius: 9999px; }
-  .commerce-dock[data-bar='3'] .alcove-dock-amount { padding-inline: 16px 14px; }
+  .commerce-dock[data-bar='c'] .alcove-dock-cta-total { display: none; }
+  .commerce-dock[data-bar='c'] .alcove-dock-amount,
+  .commerce-dock[data-bar='c'] .alcove-dock-decision > .alcove-dock-amount-text { flex: 0 1 auto; }
+  .commerce-dock[data-bar='c'] .alcove-dock-caret { margin-left: 2px; }
+  .commerce-dock[data-bar='c'] .alcove-dock-add { flex: 1 1 auto; border-right: 1px solid var(--tea-keyline); }
+  .commerce-dock[data-bar='c'] .alcove-dock-icons { padding-inline: 2px; }
   @media (max-width: 374px) {
-    .commerce-dock[data-bar='3'] .alcove-dock-strip { gap: 4px; padding-inline: 0; }
-    .commerce-dock[data-bar='3'] .alcove-dock-decision { gap: 4px; }
-    .commerce-dock[data-bar='3'] .alcove-dock-icon { min-width: 38px; }
-    .commerce-dock[data-bar='3'] .alcove-dock-amount { padding-inline: 12px 8px; }
-    .commerce-dock[data-bar='3'] .alcove-dock-add { padding-inline: 7px; }
-    .commerce-dock[data-bar='3'] .alcove-dock-caption { padding-inline-start: 13px; }
+    .commerce-dock[data-bar='c'] .alcove-dock-icons { padding-inline: 0; }
   }
 }
