@@ -391,7 +391,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
 
       {/* The selected quantity, its total and the add action stay together. */}
       {isDocked && onChooseAmount ? (
-        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined}>
+        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-long-total={resolvedTotal(addTotalUsd).length > 6 || undefined}>
           {/* Keep and share come first on a phone; the desk puts them last. */}
           {!(dockedSoldOut && isTea) && <div className="alcove-dock-icons flex shrink-0 items-center">
             <button
