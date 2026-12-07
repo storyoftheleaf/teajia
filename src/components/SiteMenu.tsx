@@ -36,13 +36,14 @@ const SITE_LINKS: SiteLink[] = [
 ];
 
 /**
- * With the new bar (HOME_BAR_OPEN), sessions and people live under "table",
- * places under "house" and Tea Wisdom under "read", so the menu shrinks to
- * search, the bag, about and working with Adrian, whose page left the bar
- * with "advise" (docs/SECTIONS.md, "Phone menu").
+ * With the new bar (HOME_BAR_OPEN), sessions, people and places live under
+ * "tea table", Tea Wisdom under "read" and the offer under "offerings", which
+ * is on the bar itself (Adrian, 2026-12-07), so the menu shrinks to search,
+ * the bag, about and the one offer people ask for by name
+ * (docs/SECTIONS.md, "Phone menu").
  */
 const LAUNCH_FOUR_LINKS: SiteLink[] = [
-  { id: 'work-with-adrian', label: 'Work with Teajia', path: '/advise' },
+  { id: 'open-a-tea-space', label: 'Open a tea space', path: '/advise' },
 ];
 
 const ROW_CLASS = 'flex items-center justify-between w-full min-h-tap px-5 font-display text-ui-17 lowercase tracking-[0.03em] transition-colors duration-200';

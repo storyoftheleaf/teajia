@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { LogoEmblem } from '../Logos';
 import { PUBLIC_REFERENCE_ROUTES } from '../navigationConnections';
 import { useManageNav } from '../manageNav';
-import { BAR_WORDS, READ_SHELVES, housesDoor, tableDoor } from '../navSections';
+import { BAR_WORDS, READ_SHELVES, tableDoor, teaSpacesDoor } from '../navSections';
+import { OFFERINGS_PATH } from '../../lib/routes';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { INSTAGRAM_URL } from '../../lib/siteMeta';
 
@@ -29,16 +30,17 @@ function sections(): { name: string; to: string; links: FooterLinkItem[] }[] {
       links: [
         { label: 'Sessions', to: '/events' },
         { label: 'People', to: PUBLIC_REFERENCE_ROUTES.people },
+        ...(teaSpacesDoor() ? [{ label: 'Tea spaces', to: teaSpacesDoor() as string }] : []),
         { label: 'Host a table', to: '/account/host' },
       ],
     },
     {
-      name: BAR_WORDS.houses,
-      to: housesDoor(),
+      name: BAR_WORDS.offerings,
+      to: OFFERINGS_PATH,
       links: [
-        { label: 'Visit', to: '/tea-houses/visit' },
-        { label: 'Make your own', to: '/tea-houses/ideas' },
-        { label: 'Work with Teajia', to: '/advise' },
+        { label: 'Open a tea space', to: '/advise' },
+        { label: 'Tea for your business', to: '/for-your-space' },
+        { label: 'Open a tea shop', to: '/store-launch-playbook' },
       ],
     },
     { name: BAR_WORDS.shop, to: '/shop', links: [{ label: 'Tea', to: '/shop' }, { label: 'Your Table', to: '/account' }] },
@@ -47,7 +49,7 @@ function sections(): { name: string; to: string; links: FooterLinkItem[] }[] {
 
 const HOUSE: FooterLinkItem[] = [
   { label: 'About', to: '/about' },
-  { label: 'Start here', to: '/start' },
+  { label: 'Start here', to: OFFERINGS_PATH },
   { label: 'Instagram', href: INSTAGRAM_URL },
   { label: 'Write to us', href: 'mailto:hello@teajia.com' },
 ];

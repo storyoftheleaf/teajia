@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BAR_WORDS } from '../../components/navSections';
+import { TEA_SPACES_TITLE } from '../../lib/teaHouses';
 import { Icons } from '../../components/Icons';
 import {
   ActionBand, Band, BandDrawing, BandImage, BandKicker, BandLine, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
@@ -57,7 +58,7 @@ export default function TeaSpacePage() {
   const back = (
     <Link to="/tea-houses" className="tap-target flex items-center gap-2 px-3 font-sans text-ui-13 text-tea-text-sec transition-colors duration-200 hover:text-tea-text">
       <Icons.ChevronLeft className="h-4 w-4" aria-hidden="true" />
-      {BAR_WORDS.houses}
+      {TEA_SPACES_TITLE}
     </Link>
   );
 
@@ -65,7 +66,7 @@ export default function TeaSpacePage() {
   if (!space) {
     return (
       <TeaSpaceRoot testId="tea-space-page" padNav>
-        <Helmet><title>{`${BAR_WORDS.houses} · Teajia`}</title></Helmet>
+        <Helmet><title>{`${TEA_SPACES_TITLE} · Teajia`}</title></Helmet>
         <Band heading="This space is not shown just now" centered>
           <LoadFailed sentence="Its owner may have taken it off for a while, or it could not be opened just now." onRetry={() => { void query.refetch(); }} />
           <p className="tsb-meta"><Link to="/tea-houses" className="tap-target inline-flex items-center underline underline-offset-4">Every tea space</Link></p>
@@ -96,7 +97,7 @@ export default function TeaSpacePage() {
   return (
     <TeaSpaceRoot testId="tea-space-page" revealDeps={[space.id, editing]} padNav>
       <Helmet>
-        <title>{`${space.name} · ${BAR_WORDS.houses} · Teajia`}</title>
+        <title>{`${space.name} · ${TEA_SPACES_TITLE} · Teajia`}</title>
         {space.line && <meta name="description" content={space.line} />}
       </Helmet>
 
@@ -213,8 +214,9 @@ export default function TeaSpacePage() {
       {work ? (
         <ActionBand
           src={mediaUrl(closing)}
-          title="Work with"
-          italic="Teajia"
+          kicker={<>{BAR_WORDS.offerings}</>}
+          title="Open a"
+          italic="tea space"
           line="A tea space of your own, set up the same way."
           to="/advise"
           testId="tea-space-work"

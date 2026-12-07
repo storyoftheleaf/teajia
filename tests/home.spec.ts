@@ -62,7 +62,7 @@ test('home carries its three movements and the tea on the table', async ({ page 
     await expect(door).toBeVisible();
     if (href) await expect(door).toHaveAttribute('href', href);
   }
-  await expect(page.getByRole('link', { name: 'New to Teajia? Get Started', exact: true })).toHaveAttribute('href', '/start');
+  await expect(page.getByRole('link', { name: 'New to Teajia? Get Started', exact: true })).toHaveAttribute('href', '/offerings');
   // The plates: the piece, the tea from the mocked catalogue with its price for 50 g, the consult.
   await expect(page.getByRole('heading', { name: 'Porcelain and Tea' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Bamboo Leaf Old Tea', exact: true })).toBeVisible();
@@ -76,15 +76,14 @@ test('home carries its three movements and the tea on the table', async ({ page 
   await expect(page.getByLabel('Email address')).toBeVisible();
 });
 
-test('the magazine plate shows the newest published story, and Porcelain and Tea until there is one', async ({ page }) => {
+test('the magazine plate shows Porcelain and Tea, the featured piece, even when newer stories are published', async ({ page }) => {
+  // Adrian, 2026-12-04 (PR 843): Porcelain and Tea is the featured article site-wide.
   await open(page, [], [
     { slug: 'older-story', title: 'An Older Story', subtitle: 'From last spring.', status: 'published', cover_image_url: null, published_at: '2026-10-01T00:00:00Z' },
     { slug: 'first-flush', title: 'The First Flush', subtitle: 'A spring picking in Wuyi.', status: 'published', cover_image_url: null, published_at: '2026-11-30T00:00:00Z' },
   ]);
-  const plate = page.getByRole('link', { name: /The First Flush/ }).first();
-  await expect(plate).toHaveAttribute('href', '/article/first-flush');
-  await expect(page.getByText('A spring picking in Wuyi.')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Porcelain and Tea' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Porcelain and Tea' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /The First Flush/ })).toHaveCount(0);
 });
 
 test('home does not hijack a manual scroll', async ({ page }) => {

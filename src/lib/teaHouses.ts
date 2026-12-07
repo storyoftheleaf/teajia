@@ -23,6 +23,9 @@ export const TEA_HOUSES_OPEN = true;
  */
 export const TEA_HOUSES_TITLE = 'Tea Houses';
 
+/** The name of the tea spaces page and of each space's page (Adrian chose "tea spaces" over "tea house", 2026-11-27). It sits under Tea table since 2026-12-07. */
+export const TEA_SPACES_TITLE = 'Tea spaces';
+
 type Env = { TEA_HOUSES_OPEN?: string } | null | undefined;
 
 /** Whether the tea house portfolio is open, on the site or in the worker. */

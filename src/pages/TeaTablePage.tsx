@@ -25,10 +25,10 @@ import { TeaCard, TeaCardMeta, TeaCardTitle } from '../components/tea/TeaCard';
 import { AskAboutATea, AskForm, QuestionPage, QuestionPiece } from '../components/teaTable/KnowThisTea';
 import { useHeldTitle } from '../hooks/useHeldTitle';
 import { HOST_TABLE_PATH, hostedTablesOpen } from '../hooks/useMayHost';
-import { ActionBand, BandDoors, CoverBand, TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
-import { SpaceGlyph } from '../components/teaSpace/drawings';
-import { isTeajiaWork, useTeaSpaces } from '../lib/teaHousesApi';
-import { teaSpacePath } from './teaHouses/teaSpacePath';
+import { ActionBand, Band, BandLine, CoverBand, TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
+import { TeaSpaceRoomBands, useTeaSpaceRooms } from '../components/teaSpace/TeaSpaceRooms';
+import { teaSpacesDoor } from '../components/navSections';
+import { TEA_SPACES_TITLE } from '../lib/teaHouses';
 
 // The Tea Table (todo/plans/tea-table.md; the rule is "The Tea Table" in
 // CLAUDE.md). What people chose to put on the table, newest first, grouped by
@@ -43,9 +43,16 @@ import { teaSpacePath } from './teaHouses/teaSpacePath';
 // "Earlier" is a step in the address, never an endless scroll.
 //
 // Dressed as a table that is set (2026-12-04, option 1 "The table, set"): a
-// cover, the pieces as today, the tea spaces where tables are set, each
-// opening its own page, and a closing "Take a seat" to the sessions. The
-// show chips wait until there is enough on the table to sort.
+// cover, the pieces as today, the rooms where tables are set, and a closing
+// "Take a seat" to the sessions. The show chips wait until there is enough on
+// the table to sort.
+//
+// The rooms are the tea spaces, in photographs (Adrian, 2026-12-07: "Tea table
+// could be designed in a way where you can see the pictures and the spaces
+// that they're happening"): the shared room bands (TeaSpaceRoomBands), one per
+// shown space, edge to edge under the pieces. Tea spaces left the bar that
+// day and sits here, a word in the row of views. A table with nothing on it
+// yet opens straight onto the rooms, with no empty sentence.
 //
 // While "Does anyone know this tea?" is open (src/lib/knowThisTea.ts), a
 // question sits in the same time order, asking is a step (?ask=1) and each
@@ -56,23 +63,6 @@ const SHOW_LABEL: Record<TeaTableShow, string> = { all: 'All', tastings: 'Tastin
 /** Below this many pieces there is nothing to sort, so the show chips wait. */
 const SORT_FROM = 12;
 
-/** The tea spaces where tables are set, each opening its own page. */
-function WhereTablesAreSet() {
-  const spaces = useTeaSpaces();
-  const shown = (spaces.data?.spaces ?? []).filter(space => !isTeajiaWork(space));
-  if (shown.length === 0) return null;
-  return (
-    <section aria-labelledby="tea-table-spaces-heading" className="mt-10" data-testid="tea-table-spaces">
-      <DayRule label="Where tables are set" />
-      <h2 id="tea-table-spaces-heading" className="sr-only">Where tables are set</h2>
-      <BandDoors doors={shown.map(space => ({
-        to: teaSpacePath(space.id),
-        label: space.name,
-        picture: space.photos[0] ? { photo: mediaUrl(space.photos[0]) } : { drawing: <SpaceGlyph kind="home" /> },
-      }))} />
-    </section>
-  );
-}
 const CHINESE_FONT_STACK = "'Noto Serif SC','Cormorant Garamond',serif";
 const quietLink = 'tap-target text-tea-text underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt';
 
@@ -285,13 +275,17 @@ export default function TeaTablePage() {
   const empty = !!data && data.held.length === 0 && data.items.length === 0;
   const pieces = (data?.held.length ?? 0) + (data?.items.length ?? 0);
   const sorting = show !== 'all' || !!before || !!data?.earlier || pieces >= SORT_FROM;
+  const { rooms } = useTeaSpaceRooms();
+  const spacesPath = teaSpacesDoor();
+  // The rooms show on the table's front: not on an earlier page, a question or the ask form.
+  const showRooms = rooms.length > 0 && !before && !(questions && (questionId || asking));
 
   // Open on the site, not yet on the worker: the address is what it was before
   // the Tea Table, the site's not-found page (A10-3).
   if (view.state === 'closed') return <SiteNotFound />;
 
   return (
-    <TeaSpaceRoot testId="tea-table-page" revealDeps={[pieces]} padNav>
+    <TeaSpaceRoot testId="tea-table-page" revealDeps={[pieces, rooms.length, showRooms]} padNav>
       <CoverBand
         src="/photos/tea-spaces/shadow-pot.webp"
         position="50% 55%"
@@ -302,10 +296,12 @@ export default function TeaTablePage() {
       <div className="mx-auto max-w-3xl px-4 pt-2 md:px-6">
         <p className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec`}>Your own tastings live in <Link to="/account/journal" className={quietLink}>your journal</Link>.</p>
 
-        <div role="group" aria-label="The Tea Table and around it" className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-tea-border" data-testid="tea-table-views">
+        <div role="group" aria-label="The Tea Table and around it" className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-tea-border sm:gap-x-5" data-testid="tea-table-views">
           <span aria-current="page" className="btn-tab">On the table</span>
           <Link to="/events" className="btn-tab">Sessions</Link>
           <Link to="/people" className="btn-tab">People</Link>
+          {/* The rooms' own page sits under Tea table since it left the bar (Adrian, 2026-12-07). */}
+          {spacesPath && <Link to={spacesPath} className="btn-tab" aria-label={TEA_SPACES_TITLE} data-testid="tea-table-spaces-tab">Spaces</Link>}
           {/* Hosting belongs with the table (site map, 2026-12-02); before, only Home led here. */}
           {hostedTablesOpen() && <Link to={HOST_TABLE_PATH} className="btn-tab">Host a table</Link>}
         </div>
@@ -327,7 +323,7 @@ export default function TeaTablePage() {
 
         {page.isPending && <p role="status" className="mt-8 text-ui-14 text-tea-text-sec">Opening the table…</p>}
         {view.state === 'failed' && <LoadFailed className="mt-8" sentence="Could not open the Tea Table." onRetry={view.retry} />}
-        {empty && (
+        {empty && !showRooms && (
           <p className={`${TYPOGRAPHY_CLASSES.body} mt-8 text-tea-text-sec`} data-testid="tea-table-empty">
             {before ? 'Nothing earlier on the table.' : 'Nothing is on the table yet.'} Meet <Link to="/people" className={quietLink}>the people</Link>, or find <Link to="/events" className={quietLink}>a session</Link>.
           </p>
@@ -354,10 +350,17 @@ export default function TeaTablePage() {
             {data.earlier && <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => setBefore(data.earlier)} data-testid="tea-table-earlier">Earlier</Button>}
           </div>
         )}
-        {!before && <WhereTablesAreSet />}
         </>}
       </div>
-      <div className="mt-12">
+      {showRooms && (
+        <section aria-labelledby="tea-table-spaces-heading" className="mt-12" data-testid="tea-table-spaces">
+          <Band centered kicker="Where tables are set" heading={TEA_SPACES_TITLE} headingId="tea-table-spaces-heading">
+            <BandLine>Rooms made for sitting with tea, in homes and in tea houses.</BandLine>
+          </Band>
+          <TeaSpaceRoomBands spaces={rooms} />
+        </section>
+      )}
+      <div className={showRooms ? undefined : 'mt-12'}>
         <ActionBand
           src="/photos/tea-spaces/hands-cup.webp"
           position="50% 50%"

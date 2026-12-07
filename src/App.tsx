@@ -218,7 +218,7 @@ import { useTastingJournalSync } from './hooks/useTastingJournalSync';
 import { useTeaDiscoverySync } from './hooks/useTeaDiscoverySync';
 import { useCompassSync } from './hooks/useCompassSync';
 import { useNotesSync } from './hooks/useNotesSync';
-import { pathToSection, sectionToPath } from './lib/routes';
+import { OFFERINGS_PATH, pathToSection, sectionToPath } from './lib/routes';
 import { useSectionKeys } from './hooks/useSectionKeys';
 const ContributorProfile = lazyWithRetry(() => import('./components/ContributorProfile').then(m => ({ default: m.ContributorProfile })));
 const ShareModal = lazyWithRetry(() => import('./components/ShareModal').then(m => ({ default: m.ShareModal })));
@@ -938,11 +938,10 @@ const AppContent = () => {
   // space bands (src/components/teaSpace/): a full-bleed cover and edge to
   // edge bands, so the shell adds no gutter. The shop's setup steps
   // (/store-launch-playbook?v=steps) keep the shell's padding.
-  // The Tea spaces front page and each space's own page too (2026-12-04).
+  // The Tea spaces front page and each space's own page too, and Host a table's card (2026-12-04); Offerings' cover (2026-12-07).
   const isTeaSpaceBandRoute = location.pathname === '/for-your-space' || location.pathname === '/tea-houses/visit' ||
     location.pathname === '/tea-houses' || location.pathname.startsWith('/tea-houses/space/') || location.pathname === '/tea-table' ||
-    // Host a table writes its card on the same ground (2026-12-04).
-    location.pathname === '/account/host' ||
+    location.pathname === '/account/host' || location.pathname === OFFERINGS_PATH ||
     (location.pathname === '/store-launch-playbook' && new URLSearchParams(location.search).get('v') !== 'steps');
 
   // The sidebar sets --teajia-sidebar-w while it is mounted, and it now mounts
@@ -1175,7 +1174,8 @@ const AppContent = () => {
                     </Suspense>
                   </ErrorBoundary>
                 } />
-                <Route path="/start" element={
+                <Route path="/start" element={<Navigate to={{ pathname: OFFERINGS_PATH, search: location.search }} replace />} />
+                <Route path={OFFERINGS_PATH} element={
                   <ErrorBoundary>
                     <Suspense fallback={<EmblemLoader />}>
                       <StartHerePage />

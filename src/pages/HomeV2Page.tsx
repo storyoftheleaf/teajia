@@ -17,7 +17,11 @@ import EditablePhoto from './read/EditablePhoto';
 import StoryEditorBar from './read/StoryEditorBar';
 import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
-import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip, consultPlatePath } from './home/HomeLaunchFour';
+import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip } from './home/HomeLaunchFour';
+import { useTeaSpaceRooms } from '../components/teaSpace/TeaSpaceRooms';
+import { mediaUrl } from '../lib/mediaUrl';
+import { OFFERINGS_PATH } from '../lib/routes';
+import { BAR_WORDS } from '../components/navSections';
 import { HomeFind } from './home/HomeFind';
 import { HomeYourTeas, type AddToOrder } from './home/HomeWelcomeBack';
 import { PORCELAIN_PIECE } from './home/magazinePiece';
@@ -139,6 +143,7 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
   // Launch 4's Home (HOME_BAR_OPEN): new opening lines, "Come to a table",
   // and the two strips. Closed, the page is exactly as it was.
   const launchFour = homeBarOpen();
+  const workSpace = useTeaSpaceRooms().work.find(space => space.photos[0]);
   // A signed-in person is already connected: no sign-up, sign-in or email ask (W4-1).
   const signedIn = useSignedIn();
   const tea = useMemo(() => pickTea(Array.isArray(products) ? products : []), [products]);
@@ -225,7 +230,7 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
               practice, shown to everyone (Adrian, 2026-11-30: "one of the most
               important things"). */}
           <p className={`${BODY} italic mt-5 text-tea-text-sec`}>
-            <Link to="/start" className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">New to Teajia? Get Started</Link>
+            <Link to={OFFERINGS_PATH} className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">New to Teajia? Get Started</Link>
           </p>
         </div>
         <div className={`relative lg:col-start-3 min-h-[88vw] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>
@@ -268,17 +273,19 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           meta={teaQuote ? <>{teaQuote.grams} g · <span className="text-tea-gold">{shopPrice.total(teaQuote.totalUsd)}</span></> : null}
           src={tea ? tea.imageUrl || undefined : TEMPLATE.tea}
         />
+        {/* The offer, shown by the work: the photograph is a space Teajia set up (Intaaya first), read from its record. */}
         <Plate
           label="Tea house design"
-          to={launchFour ? consultPlatePath() : '/advise'}
+          to={OFFERINGS_PATH}
           title="Twenty years in tea culture."
           body="Taiwan, China, Japan, Bali, and beyond. Tea for your practice, your collection, your space."
+          meta={workSpace ? [workSpace.name, workSpace.area].filter(Boolean).join(' · ') : null}
           links={[
-            { to: launchFour ? consultPlatePath() : '/advise', label: 'Work with us' },
+            { to: OFFERINGS_PATH, label: BAR_WORDS.offerings },
             { to: '/tea-houses/ideas', label: 'Ideas for your own space' },
           ]}
-          src={CONSULT_PHOTO}
-          crop={{ scale: 1, x: 0.62, y: 0.45 }}
+          src={workSpace ? mediaUrl(workSpace.photos[0]) : CONSULT_PHOTO}
+          crop={workSpace ? undefined : { scale: 1, x: 0.62, y: 0.45 }}
         />
       </section>
 
@@ -479,6 +486,7 @@ const Plate: React.FC<PlateProps> = ({ label, to, title, body, meta, links, src,
         <Link to={to} tabIndex={-1} aria-hidden="true" className="contents">{photo}</Link>
         <div className={column}>
           {words}
+          {meta && <p className={`${META} pt-4 text-tea-text-sec`}>{meta}</p>}
           <nav aria-label={label} className={`${BODY} mt-auto pt-4 flex flex-wrap gap-x-6 gap-y-1`}>
             {links.map(link => (
               <Link key={link.to} to={link.to} className="tap-target !justify-start text-tea-gold hover:text-tea-text transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40">

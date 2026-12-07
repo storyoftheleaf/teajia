@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { Icons } from '../../components/Icons';
-import { BAR_WORDS } from '../../components/navSections';
+import { TEA_SPACES_TITLE } from '../../lib/teaHouses';
 import {
   ActionBand, Band, BandDrawing, BandLine, BandList, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../../components/teaSpace/TeaSpaceBands';
@@ -79,7 +79,7 @@ export default function TeaSpaceIdeasPage() {
             className="tap-target flex items-center gap-2 px-3 text-tea-text-sec hover:text-tea-text transition-colors duration-200"
           >
             <Icons.ChevronLeft className="w-4 h-4" />
-            <span className="text-ui-13">{BAR_WORDS.houses}</span>
+            <span className="text-ui-13">{TEA_SPACES_TITLE}</span>
           </button>
         }
         kicker="Make your own"

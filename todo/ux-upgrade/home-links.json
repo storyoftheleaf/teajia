@@ -17,7 +17,7 @@
      "key": "start",
      "title": "Start here",
      "state": "yellow",
-     "now": "Works. Three ways lead to sign-in or to the same pages.",
+     "now": "Works. It is the Offerings front at /offerings since 2026-12-07 (/start leads there, ?way= kept); the bar's third word opens it.",
      "take": "The way in for someone who has not picked a door",
      "purpose": "For a visitor who does not yet know which door is theirs. They pick the way in that sounds like them and land on one real page that answers it.\n\nThe page is the welcome desk: it explains Teajia by the choices it offers.",
      "use": "- Tap a card: its picture grows into the cover (?way=<id>), Back closes it\n- Tap the one button, or a row below it\n- \"Or another way in\" at the foot moves to the next way\n- Nothing to sign up for until a row needs an account",
@@ -357,7 +357,7 @@
      "key": "create",
      "title": "Create",
      "state": "pink",
-     "now": "Placeholders. Three \"(placeholder)\" boxes.",
+     "now": "Opens Offerings (/offerings) since 2026-12-07: the section front with every way in, the help for a space or a business first, under a cover photograph of Intaaya's Tea Temple. The \"Tea house design\" plate below the doors opens Offerings too, with Intaaya's photograph and name; its links are Offerings and Ideas for your own space.",
      "take": "Tea spaces: visit one, see Adrian's houses, make your own",
      "purpose": "For someone who wants a tea space: to visit one, to work with Adrian on one, or to make their own. A tea house holds one or more spaces, and anyone can own a space.",
      "use": "- Browse houses, open one\n- Find a space to visit and sit\n- Start a conversation (inquiry form or WhatsApp)\n- Read ideas for a corner of your own home",
@@ -429,7 +429,7 @@
       "A few lines on each house: place, year, what he did"
      ],
      "board": "https://claude.ai/artifact/8iPCh7VRCkLx7obwivbWby",
-     "live": "https://www.teajia.com/tea-houses"
+     "live": "https://www.teajia.com/offerings"
     },
     {
      "key": "find",
