@@ -99,7 +99,7 @@ export default function Footer() {
 
           <div className="hidden lg:block">
             <div className="opacity-70"><LogoEmblem size={34} color="var(--tea-footer-ink)" /></div>
-            <p className="font-display mt-6 max-w-[20ch] text-4xl italic leading-tight text-[var(--tea-footer-ink-bright)]">{LINE}</p>
+            <p className="font-display mt-6 max-w-[20ch] text-ui-36 italic leading-tight text-[var(--tea-footer-ink-bright)]">{LINE}</p>
             <div className="mt-5"><Invitation /></div>
             <nav aria-label="Footer" className="mt-9 grid grid-cols-4 gap-6 border-t border-tea-border pt-6">
               {sections().map(section => (
