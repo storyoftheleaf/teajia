@@ -27,7 +27,7 @@ export function sessionOfferItem(product: Record<string, unknown>): InventoryIte
 type RowIdentity = Pick<InventoryItem, 'name' | 'year' | 'type' | 'origin'>;
 
 /** "Ask about this tea": WhatsApp to the shop, for a tea with no price on the row. */
-function AskAboutTea({ name, ask }: { name: string; ask: string }) {
+export function AskAboutTea({ name, ask }: { name: string; ask: string }) {
   return (
     <a href={buildWhatsAppUrl(ask, `Hello, I would like to ask about ${name}.`)} target="_blank" rel="noreferrer"
       data-testid="ask-about-tea"

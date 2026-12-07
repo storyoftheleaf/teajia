@@ -93,7 +93,7 @@ function SitRecap({ recap, deviceKey, credential, onAddToCart }: { recap: AfterS
         <time dateTime={recap.event.event_date} className={TYPOGRAPHY_CLASSES.bodyLight}>{displayDate}</time>
       </header>
       {recap.host_note && <p className={`${TYPOGRAPHY_CLASSES.body} whitespace-pre-wrap break-words`}>{recap.host_note}</p>}
-      <ThanksTeas teas={recap.teas} served={recap.served} thanksRef={recap.thanks_ref} credential={credential} onAddToCart={onAddToCart} />
+      <ThanksTeas teas={recap.teas} served={recap.served} thanksRef={recap.thanks_ref} onAddToCart={onAddToCart} />
       {recap.reading && (
         <p className={TYPOGRAPHY_CLASSES.body}>
           To read <Link to={`/article/${encodeURIComponent(recap.reading.slug)}`}

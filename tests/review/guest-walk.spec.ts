@@ -368,16 +368,16 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
     await page.goto(`/after-sit#${MEI_THANKS}`);
     const teas = page.getByRole('region', { name: 'Teas served' });
     await expect(teas).toBeVisible({ timeout: 15_000 });
-    await expect(teas.getByRole('link', { name: 'Old tree white, test' })).toHaveAttribute('href', /\/shop\/product\/ft-old-tree-white/);
+    await expect(teas.getByRole('button', { name: 'Old tree white, test', exact: true })).toBeVisible();
     // W1-5 (S3): the poured teas carry no price; a guest opens each tea to learn it.
     expect.soft(await teas.innerText(), 'W1-5 the teas served show their prices').toMatch(/\$\s?\d/);
     // W1-6 (S4): the Guest Book says "to add a photo, choose a tea or the whole setup above", a third photograph place beside the gallery's.
     await expect.soft(page.getByText(/To add a photo, choose a tea or the whole setup above/), 'W1-6 one place to add a photograph, said once').toHaveCount(0);
     await noSideScroll(page, 'the thank-you');
 
-    await task(page, '5a keep a tea (1)', { clicks: 1 }, async () => {
-      await teas.getByRole('button', { name: 'Keep this tea' }).first().click();
-      await expect(teas.getByText('In your Tea Chest')).toBeVisible();
+    await task(page, '5a save a tea (1)', { clicks: 1 }, async () => {
+      await teas.getByRole('button', { name: 'Save Old tree white, test' }).click();
+      await expect(teas.getByRole('button', { name: 'Unsave Old tree white, test' })).toBeVisible();
     }, info);
 
     // Words, and the choice of being named: one note, one tick, one send.
@@ -417,7 +417,7 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
     let fieldsAsked = 0;
     let knownAsked = 0;
     await task(page, '6 buy a tea from the thank-you (3)', { clicks: 3 }, async () => {
-      await page.getByRole('region', { name: 'Teas served' }).getByRole('button', { name: 'Open Old tree white, test' }).click();
+      await page.getByRole('region', { name: 'Teas served' }).getByRole('button', { name: 'Old tree white, test', exact: true }).click();
       await page.getByRole('button', { name: /add to order/i }).click();
       // From a thank-you the order sheet opens on Add to order, no toast to tap (U1-8, todo/review/fixes/taps.md).
       await expect(page.locator('#checkout-location')).toBeVisible();

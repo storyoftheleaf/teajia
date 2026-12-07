@@ -34,9 +34,11 @@ export function useOpenLinkTea() {
     if (link) sendsApi.teaOpened(link, openId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openId, pathname]);
-  const open = (teaId: string) => {
+  // `taste` opens the tea's page on its tasting (ProductPage reads ?taste=1 and takes it out).
+  const open = (teaId: string, options?: { taste?: boolean }) => {
     const next = new URLSearchParams(params);
     next.set('tea', teaId);
+    if (options?.taste) next.set('taste', '1');
     openedHere.current = true;
     setParams(next);
   };
