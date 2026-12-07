@@ -25,8 +25,8 @@ import { TeaCard, TeaCardMeta, TeaCardTitle } from '../components/tea/TeaCard';
 import { AskAboutATea, AskForm, QuestionPage, QuestionPiece } from '../components/teaTable/KnowThisTea';
 import { useHeldTitle } from '../hooks/useHeldTitle';
 import { HOST_TABLE_PATH, hostedTablesOpen } from '../hooks/useMayHost';
-import { ActionBand, Band, BandLine, CoverBand, TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
-import { TeaSpaceRoomBands, useTeaSpaceRooms } from '../components/teaSpace/TeaSpaceRooms';
+import { ActionBand, CoverBand, TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
+import { TeaSpaceRoomCards, useTeaSpaceRooms } from '../components/teaSpace/TeaSpaceRooms';
 import { teaSpacesDoor } from '../components/navSections';
 import { TEA_SPACES_TITLE } from '../lib/teaHouses';
 
@@ -49,7 +49,7 @@ import { TEA_SPACES_TITLE } from '../lib/teaHouses';
 //
 // The rooms are the tea spaces, in photographs (Adrian, 2026-12-07: "Tea table
 // could be designed in a way where you can see the pictures and the spaces
-// that they're happening"): the shared room bands (TeaSpaceRoomBands), one per
+// that they're happening"): the shared room cards (TeaSpaceRoomCards), one per
 // shown space, edge to edge under the pieces. Tea spaces left the bar that
 // day and sits here, a word in the row of views. A table with nothing on it
 // yet opens straight onto the rooms, with no empty sentence.
@@ -353,11 +353,14 @@ export default function TeaTablePage() {
         </>}
       </div>
       {showRooms && (
-        <section aria-labelledby="tea-table-spaces-heading" className="mt-12" data-testid="tea-table-spaces">
-          <Band centered kicker="Where tables are set" heading={TEA_SPACES_TITLE} headingId="tea-table-spaces-heading">
-            <BandLine>Rooms made for sitting with tea, in homes and in tea houses.</BandLine>
-          </Band>
-          <TeaSpaceRoomBands spaces={rooms} />
+        <section aria-labelledby="tea-table-spaces-heading" className="mt-12 mb-12 lg:mb-16" data-testid="tea-table-spaces">
+          <TeaSpaceRoomCards
+            spaces={rooms}
+            kicker="Where tables are set"
+            heading={TEA_SPACES_TITLE}
+            headingId="tea-table-spaces-heading"
+            line="Rooms made for sitting with tea, in homes and in tea houses."
+          />
         </section>
       )}
       <div className={showRooms ? undefined : 'mt-12'}>

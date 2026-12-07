@@ -123,6 +123,8 @@
   --band-pad: clamp(64px, 9vw, 136px);
   --band-cover-h: clamp(640px, 92vh, 880px);
   --band-cover-short-h: clamp(520px, 72vh, 720px); /* a section front whose doors start on the first screen */
+  --room-card-h: 26rem; /* a tea room as a photograph door (TeaSpaceRoomCards), phone */
+  --room-card-h-lg: 30rem; /* the same, from desktop */
   --band-split-h: clamp(460px, 48vw, 680px);
   --band-photo-h: clamp(320px, 86vw, 420px);    /* a photo half on a phone */
   --band-action-h: clamp(540px, 62vw, 720px);
