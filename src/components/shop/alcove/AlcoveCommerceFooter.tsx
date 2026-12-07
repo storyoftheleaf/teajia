@@ -7,6 +7,7 @@ import { ORDERS_PAUSED_MESSAGE } from '../../../lib/shopPurchase';
 import { useAppStore } from '../../../lib/store';
 import { AmountCellList, buildTeaAmountCells, TeaAmountList, type TeaAmountCell } from './TeaAmountList';
 import { Button } from '../../shared/Button';
+import { forcedReserve, forcedStockLevel, orderBarOption } from './orderBarPreview';
 
 interface StockStatus {
   label: string;
@@ -151,6 +152,33 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   const isRail = variant === 'rail';
   const isDocked = variant === 'docked';
   const dockedSoldOut = isDocked && !!onChooseAmount && isSoldOut && item.stock_g <= 0;
+  /* TEMPORARY: the three order bar options (orderBarPreview.ts). 0 is today's bar. */
+  const barOption = isDocked && onChooseAmount ? orderBarOption() : 0;
+  const forcedLevel = barOption ? forcedStockLevel() : undefined;
+  const stockLevel = forcedLevel ?? stockStatus.level;
+  const reserveLow = (barOption !== 0 && forcedReserve()) || (
+    item.sessionReserveGrams != null &&
+    item.sessionReserveGrams > 0 &&
+    item.stock_g <= item.sessionReserveGrams &&
+    !isSoldOut);
+  /* What the shop has to say about stock, short enough to live inside the bar.
+     The bar states it in its own place (each option has one) and never as a
+     loose line over the bar's top edge, which is what broke its shape. The
+     whole sentence about the last few grams is said in the price list, where
+     the amount is chosen. */
+  const stockNote = dockedSoldOut
+    ? undefined
+    : reserveLow
+      ? `Last ~${item.stock_g}g`
+      : stockLevel !== 'ok'
+        ? (forcedLevel === 'low' ? 'Low stock' : stockStatus.label)
+        : undefined;
+  const reserveSentence = reserveLow
+    ? `Last ~${item.stock_g}g available. We\u2019ll confirm quantity before dispatching.`
+    : undefined;
+  const amountNote = barOption !== 0 && stockNote
+    ? <span className="alcove-dock-note" data-testid="order-bar-stock-note">{stockNote}</span>
+    : null;
   /* A whole cake / brick / tuo earns a cell of its own, but only when the tea
      itself says how heavy one is and one is worth buying whole. A 5 g tuo is
      how the tea is packed, not an amount: nobody orders one, they order 25 g
@@ -324,7 +352,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
     >
       {/* Stock line, only when it carries a warning. "In stock" is implied by
           an enabled order button, and the pinned bar pays for every row. */}
-      {stockStatus.level !== 'ok' && !dockedSoldOut && (
+      {barOption === 0 && stockStatus.level !== 'ok' && !dockedSoldOut && (
         <div className="mb-2.5 flex items-center justify-center gap-[7px]">
           <span aria-hidden="true" style={{ ...STOCK_DOT, background: stockStatus.color }} />
           <span
@@ -337,10 +365,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       )}
 
       {/* Session reserve soft warning */}
-      {item.sessionReserveGrams != null &&
-        item.sessionReserveGrams > 0 &&
-        item.stock_g <= item.sessionReserveGrams &&
-        !isSoldOut && (
+      {barOption === 0 && reserveLow && (
           <p className="m-0 mb-2 text-center font-sans text-ui-10 tracking-[0.04em] text-tea-gold">
             Last ~{item.stock_g}g available. We&rsquo;ll confirm quantity before dispatching.
           </p>
@@ -361,6 +386,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 variant={variant}
                 id={amountsId}
                 inOrderLabel={inOrderGrams > 0 ? inOrderLabel : undefined}
+                stockSentence={barOption !== 0 ? reserveSentence : undefined}
               />
             ) : (
               <AmountCellList
@@ -370,6 +396,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 id={amountsId}
                 showCurrency={!!formatPlainTotal}
                 inOrderLabel={inOrderGrams > 0 ? inOrderLabel : undefined}
+                stockSentence={barOption !== 0 ? reserveSentence : undefined}
               />
             )
           )}
@@ -378,7 +405,18 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
 
       {/* The selected quantity, its total and the add action stay together. */}
       {isDocked && onChooseAmount ? (
-        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined}>
+        <>
+        {/* Option 3: the stock line has a row of its own inside the tray. */}
+        {barOption === 3 && stockNote && <p className="alcove-dock-caption">{stockNote}</p>}
+        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-legend={barOption === 2 && stockNote ? '' : undefined}>
+          {/* Option 2: the stock line sits on the frame's top keyline, the way
+              the tea's class sits on the name plaque (the same shared part). */}
+          {barOption === 2 && stockNote && (
+            <p className="label-plate__edge label-plate__edge--class">
+              {stockNote}
+              <span className="label-plate__rule" aria-hidden="true" />
+            </p>
+          )}
           {dockedSoldOut && !isTea && (
             <div className="ml-auto flex shrink-0 items-center gap-3 pr-2.5 sm:pr-4">
               <span className="whitespace-nowrap text-ui-12 text-tea-text-sec">Sold out</span>
@@ -410,17 +448,22 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
             </div>
           )}
           {!dockedSoldOut && <div className="alcove-dock-decision" role="group" aria-label="Choose and add a tea amount">
-            {fixedPack ? <span className="font-display text-ui-17 tabular-nums text-tea-text">{grams} g</span> : <Button variant="plain"
+            {fixedPack ? <span className="alcove-dock-amount-text"><span className="font-display text-ui-17 tabular-nums text-tea-text">{grams} g</span>{amountNote}</span> : <Button variant="plain"
               type="button"
               onClick={() => setAmountsOpen(open => !open)}
               aria-expanded={amountsOpen}
               aria-controls={amountsId}
-              aria-label={`Change amount, currently ${activeCell?.label ?? `${grams} g`}`}
+              aria-label={`Change amount, currently ${activeCell?.label ?? `${grams} g`}${barOption !== 0 && stockNote ? `. ${stockNote}` : ''}`}
               className="alcove-dock-amount tap-target"
             >
-              <span className="min-w-0 truncate font-display text-ui-17 tabular-nums text-tea-text">{activeCell?.label ?? `${grams} g`}</span>
-              <span aria-hidden="true" className="ml-auto shrink-0 font-sans text-ui-9 text-tea-text-dim">
-                {amountsOpen ? '▴' : '▾'}
+              <span className="alcove-dock-amount-text">
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className="min-w-0 truncate font-display text-ui-17 tabular-nums text-tea-text">{activeCell?.label ?? `${grams} g`}</span>
+                  <span aria-hidden="true" className="alcove-dock-caret shrink-0 font-sans text-ui-9 text-tea-text-dim">
+                    {amountsOpen ? '▴' : '▾'}
+                  </span>
+                </span>
+                {amountNote}
               </span>
             </Button>}
             <span className="alcove-dock-cta-total shrink-0 tabular-nums" data-testid="buyer-selected-total">
@@ -441,7 +484,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               {justAdded ? 'Added' : 'Add to order'}
             </Button>
           </div>}
-          {!(dockedSoldOut && isTea) && <div className="flex shrink-0 items-center">
+          {!(dockedSoldOut && isTea) && <div className="alcove-dock-icons flex shrink-0 items-center">
             <button
               type="button"
               className="alcove-dock-icon tap-target"
@@ -461,6 +504,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               fell behind the bottom bar (Adrian, 2026-11-27: "that doesn't
               belong there"). The page's top bar carries View order. */}
         </div>
+        </>
       ) : (
       <div className={isRail ? 'flex flex-col gap-2' : 'flex gap-2'}>
         {isRail ? (
