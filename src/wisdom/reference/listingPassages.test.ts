@@ -251,3 +251,16 @@ describe('style pages: a place never names a style', () => {
     expect(appliesTo(when, listingFacts({ type: 'Red', originRegion: 'Fengqing, Yunnan, China', name: 'Dian Hong Golden Bud' }))).toBe(true);
   });
 });
+
+describe('a style note for a whole type is only what people often notice in it', () => {
+  // A tea with no entry of its own shows the broadest sensory note that matches.
+  // A narrower point (a sticky rice scent) scoped to the whole type landed on
+  // every ripe pu'er (Adrian, 2026-12-07: "The only time you should talk about
+  // sticky rice is actually when it's sticky rice pu'er"). Scope it to its word.
+  it('keeps every type-only sensory claim to a "what people notice" section', async () => {
+    const { GENERATED_CLAIMS } = await import('./generatedClaims');
+    const typeWide = GENERATED_CLAIMS.filter(claim => claim.axis === 'sensory_observation'
+      && Object.keys(claim.appliesWhen).filter(key => claim.appliesWhen[key as keyof typeof claim.appliesWhen] !== undefined).join() === 'type');
+    expect(typeWide.filter(claim => !['common-impressions', 'notice-aged'].includes(claim.sectionKey)).map(claim => claim.claimId)).toEqual([]);
+  });
+});

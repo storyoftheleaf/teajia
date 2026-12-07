@@ -856,7 +856,8 @@ export const PART: readonly DraftClaim[] = [
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou"
+      "type": "Shou",
+      "grade": "sticky-rice"
     },
     "terms": [
       {

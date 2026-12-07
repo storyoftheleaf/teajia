@@ -47,6 +47,7 @@ import { mergeProductTasting, readStoredTasting, tastingTermLabel, TASTING_TERM_
 import { tastingWithoutScores } from '../publicScores';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { INVALID_TICKET, consumeTicket, issueTicket, previewEnvelope } from './tickets';
+import { wisdomEntryPrompt } from '../wisdomEntryPrompt';
 
 // ── Small readers ─────────────────────────────────────────────────────────────
 
@@ -716,7 +717,10 @@ async function commitTeaWrite(env: ToolEnv, auth: ToolAuth, entryId: string, w: 
     const accepted = await env.curateReceipts.accept({ accountId: auth.accountId, userId: auth.userId, email: auth.userEmail }, arrival.id);
     const result = await accepted.json() as Record<string, unknown>;
     stock = accepted.ok
-      ? { received: true, product_id: result.product_id ?? null, ledger_id: result.ledger_id ?? null }
+      ? { received: true, product_id: result.product_id ?? null, ledger_id: result.ledger_id ?? null,
+          // A received purchase can be the door a new tea enters the shop by,
+          // so it carries the same entry prompt as create_tea and promote.
+          ...(typeof result.product_id === 'string' ? wisdomEntryPrompt(result.product_id, arrival.product_type) : {}) }
       : { received: false, arrival_id: arrival.id, error: result.error ?? 'arrival_acceptance_failed', note: 'The tea is saved and the arrival is waiting. Approve it with curate_approve_arrival.' };
   }
   const row = await entryById(env, auth, entryId);

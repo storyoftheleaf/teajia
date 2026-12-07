@@ -4135,6 +4135,9 @@ async function commitSetTeaVisibility(
   ], assertion);
   if (conflict) return conflict;
   return {
+    // Putting a tea on the shop is the last door before a reader sees it, so
+    // it says when the tea still has no Tea Wisdom entry (Adrian, 2026-12-07).
+    ...(m.shownInShop ? wisdomEntryPrompt(m.productId) : {}),
     committed: true,
     action: 'set_tea_visibility',
     product_id: m.productId,

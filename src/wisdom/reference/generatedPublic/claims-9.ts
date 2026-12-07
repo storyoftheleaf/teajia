@@ -640,7 +640,8 @@ export const PART: readonly PublicClaim[] = [
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou"
+      "type": "Shou",
+      "grade": "sticky-rice"
     },
     "terms": [
       {
