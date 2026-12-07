@@ -8115,6 +8115,14 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
   .commerce-dock[data-page-order] .alcove-dock-decision > .alcove-dock-amount-text { padding-inline: var(--space-1); }
   .commerce-dock[data-page-order] .alcove-dock-cta-total { padding: 0 var(--space-2) 0 0; font-size: var(--fs-ui-16); }
 }
+/* A long total (IDR 571k, not $31) on an ordinary phone: Add says only
+   "Add" so the amount is never cut to "5…". */
+@media (max-width: 429px) {
+  .alcove-dock-strip[data-long-total] .alcove-dock-add-rest { display: none; }
+}
+@media (max-width: 1023px) {
+  .commerce-dock[data-page-order] .alcove-dock-amount { flex: 1 0 auto; }
+}
 /* The desk keeps its bar as it was: the amount first, keep and share last. */
 @media (min-width: 1024px) {
   .commerce-dock .alcove-dock-icons { order: 1; }
