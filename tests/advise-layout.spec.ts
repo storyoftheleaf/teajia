@@ -10,7 +10,7 @@ test('shows the five steps and links the other ways inside Your tea space', asyn
   await expect(page.getByRole('heading', { name: 'How a space comes together' })).toBeVisible();
   await expect(page.getByText('We bring what it needs to reach its goal.')).toBeVisible();
   await expect(page.getByRole('link', { name: /Tea for your business/i }).first()).toHaveAttribute('href', '/for-your-space');
-  await expect(page.getByRole('link', { name: /Open a tea shop/i })).toHaveAttribute('href', '/store-launch-playbook');
+  await expect(page.getByRole('link', { name: /Open a tea shop/i }).first()).toHaveAttribute('href', '/store-launch-playbook');
   await expect(page.getByRole('link', { name: /Visit a tea space/i })).toHaveAttribute('href', '/tea-houses/visit');
 });
 
