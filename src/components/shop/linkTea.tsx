@@ -11,6 +11,7 @@ import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generat
 import { entryClaimUses, entryLinkFor, entrySegments, type ComposedEntry } from '../../wisdom/reference/composedEntry';
 import type { ListingPassages } from '../../wisdom/reference/claims';
 import type { LinkTeaSource } from './linkTeaItem';
+import { styleInGeneral } from '../../wisdom/reference/noticeHeading';
 
 export { linkTeaInventoryItem, type LinkTeaDetailFields, type LinkTeaSource } from './linkTeaItem';
 
@@ -154,7 +155,7 @@ export const LinkTeaEntry: React.FC<{ writing: LinkTeaWriting; className?: strin
           ))}
           {entry.notice && (
             <div>
-              <p className="label-caps text-tea-text-dim mb-2">What people often notice in {entry.notice.styleName}</p>
+              <p className="label-caps text-tea-text-dim mb-2">{styleInGeneral(entry.notice.styleName)}</p>
               <EntryProse text={entry.notice.text} className="text-tea-text-sec" />
             </div>
           )}

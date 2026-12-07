@@ -48,15 +48,15 @@ describe("Curator's notes choice", () => {
     const markup = renderToStaticMarkup(<AlcoveCharacterBand verifiedOnly item={item} legacyNotes={[]} />);
     expect(markup).toContain('data-testid="curator-notes"');
     expect(markup).toContain('Picked from one old tree above the village.');
-    expect(markup).toContain('Tjia, curator');
+    expect(markup).toContain('Teajia, curator');
   });
 
-  it('on the tea page the chosen note opens the page, above the facts', () => {
+  it('on the tea page the chosen note opens the facts box', () => {
     const item = { id: 'lot', tastingSource: 'owner', tasting: setCuratorNote(tasting, 'mine', true) } as never;
-    const markup = renderToStaticMarkup(<AlcoveCharacterBand verifiedOnly opening item={item} legacyNotes={[]} />);
+    const markup = renderToStaticMarkup(<AlcoveCharacterBand part="lot" item={item} legacyNotes={[]} />);
     expect(markup).toContain('data-testid="own-tasting"');
     expect(markup).toContain('Picked from one old tree above the village.');
-    expect(markup).toContain('Tjia, curator');
+    expect(markup).toContain('Teajia, curator');
     expect(markup).not.toContain('data-testid="curator-notes"');
   });
 });

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Fact } from '../wisdom/FactGrid';
 
@@ -12,6 +13,11 @@ import type { Fact } from '../wisdom/FactGrid';
  *
  * Location is left out when the summary line above already says it, so the
  * same place is not printed twice.
+ *
+ * `opening` is the shop's own tasting (Adrian, 2026-12-07). When it renders,
+ * it takes the summary line's place as the box's first words, and on a phone
+ * the bar moves inside the box under it, so his words and the facts read as
+ * one box. A tea without one keeps the box as it was.
  */
 const BAND = ['Vintage', 'Format', 'Region'];
 const GROUPS: string[][] = [
@@ -24,7 +30,7 @@ function FactValue({ fact }: { fact: Fact }) {
   return <>{fact.content ?? fact.value}</>;
 }
 
-export function TeaFactsBox({ facts, summary, title }: { facts: Fact[]; summary?: string; title: string }) {
+export function TeaFactsBox({ facts, summary, title, opening }: { facts: Fact[]; summary?: string; title: string; opening?: ReactNode }) {
   const sayOnce = (fact: Fact) => !(fact.label === 'Location' && summary && fact.value
     && summary.toLowerCase().includes(fact.value.toLowerCase()));
   const band = BAND.map(label => facts.find(fact => fact.label === label)).filter((fact): fact is Fact => Boolean(fact));
@@ -39,6 +45,7 @@ export function TeaFactsBox({ facts, summary, title }: { facts: Fact[]; summary?
   return (
     <section className="tea-facts" aria-label={title} data-testid="tea-facts"
       data-has-summary={summary ? '' : undefined} data-has-ledger={groups.length ? '' : undefined}>
+      {opening}
       {summary && <p className="tea-facts__summary">{summary}</p>}
       {band.length > 0 && (
         <dl className="tea-facts__band">

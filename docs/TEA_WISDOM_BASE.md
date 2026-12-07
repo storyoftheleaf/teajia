@@ -31,7 +31,7 @@ There is one Wisdom Base, at teajia.com/wisdom. It is built from two layers that
 
 **Merging a thin record into a page:** keep every fact the record holds (altitude, Chinese name, aliases, parent region) by carrying it into the page; do not delete the CSV row, it stays the index entry.
 
-**Per-tea entries** (`data/tea-reference/entries/<productId>.json`, composed by `scripts/tea-wisdom-compose/compose.mjs`, approved with `entries-cli.mjs`) are built only from approved page claims plus the tea's own record. They never hold knowledge of their own: if an entry needs a fact, the fact goes in a page first. The tea's own facts come from its record, and its shop description is part of that record: it holds only what is true of this lot (altitude, roast, years kept, Adrian's words), never what the type is, which the entry draws from Wisdom (Adrian, 2026-12-03). Every entry ends with "What people often notice in" its type.
+**Per-tea entries** (`data/tea-reference/entries/<productId>.json`, composed by `scripts/tea-wisdom-compose/compose.mjs`, approved with `entries-cli.mjs`) are built only from approved page claims plus the tea's own record. They never hold knowledge of their own: if an entry needs a fact, the fact goes in a page first. The tea's own facts come from its record, and its shop description is part of that record: it holds only what is true of this lot (altitude, roast, years kept, Adrian's words), never what the type is, which the entry draws from Wisdom (Adrian, 2026-12-03). Every entry ends with what people often notice in its type, headed on the tea page as "<type> in general" (Adrian, 2026-12-07; `src/wisdom/reference/noticeHeading.ts`).
 
 ### When a new tea is posted: what the Wisdom Base needs
 
