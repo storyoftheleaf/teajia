@@ -1120,3 +1120,13 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
   --tag-cut-thin: 0.1mm;
   --tag-cut-off: 2mm;          /* from the tag edge to the mark */
 }
+
+/* ═══ Fair capture ═══
+   The phone screen for samples at a tea fair (src/components/curate/fair/):
+   the bag code written over the camera, the round shutter, the kind chips. */
+:root {
+  --fair-code: 96px;
+  --fair-shutter: 96px;
+  --fair-side-button: 88px;
+  --fair-chip-h: 48px;
+}

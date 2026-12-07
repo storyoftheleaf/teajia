@@ -1,9 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
 import { useCurateRedesign } from './curateRedesign';
 
 /** What the tea is when it comes in. "sample" opens Source's Sample record
  *  (a received sample, never weighed); "bought" opens its Buy record. */
+/** Fair capture: one maker's card and bags at a time (`curate/fair/FairCapture.tsx`). */
+export const FAIR_CAPTURE_PATH = '/admin/compass/fair';
+
 export type BringInKind = 'noted' | 'sample' | 'bought';
 
 const KINDS: { kind: BringInKind; label: string; hint: string }[] = [
@@ -25,6 +29,7 @@ export const BringInSheet: React.FC<{
 }> = ({ open, onOpenChange, onNewTea, onNewTeaware, onImport, children }) => {
   const [kind, setKind] = useState<BringInKind>('noted');
   const redesign = useCurateRedesign();
+  const navigate = useNavigate();
   const close = () => onOpenChange(false);
   return (
     <BottomSheet open={open} onOpenChange={onOpenChange} title="Bring in" description="A tea, a sample or a list" large>
@@ -40,6 +45,7 @@ export const BringInSheet: React.FC<{
       <SheetOption label="Several teas at once" hint="Talk them through, or paste a list; each one waits for you to confirm" onSelect={() => { close(); onImport(); }} />
       {/* The redesign's question 8: "Several teas at once" opens the same panel. */}
       {!redesign?.oneDoor && <SheetOption label="Import files" hint="A WeChat list, an invoice, a sheet or photos" onSelect={() => { close(); onImport(); }} />}
+      <SheetOption label="At a fair" hint="Card, then one tap a bag; read, translated and filed as samples" onSelect={() => { close(); navigate(FAIR_CAPTURE_PATH); }} />
       {children}
     </BottomSheet>
   );

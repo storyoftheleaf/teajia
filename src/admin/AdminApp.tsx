@@ -92,6 +92,7 @@ const IntakeWorkspace = lazyPreload(() => import('./views/IntakeWorkspace').then
 const CatalogView = lazyPreload(() => import('./views/CatalogView').then((m) => ({ default: m.CatalogView })));
 const PurchaseOrdersPage = lazyPreload(() => import('./views/PurchaseOrdersPage').then((m) => ({ default: m.PurchaseOrdersPage })));
 const PeopleAuditView = lazyPreload(() => import('./components/PeopleAuditView'));
+const FairCapture = lazyPreload(() => import('../components/curate/fair/FairCapture'));
 const TeaCompass = lazyPreload(() => import('../components/TeaCompass'), ViewFallback);
 import type { CompassMode } from '../components/TeaCompass';
 import { CurateRedesignProvider, NEW_CURATE } from '../components/curate/curateRedesign';
@@ -510,6 +511,12 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                   <AdminPage>
                     <CompassWithMode onBack={curateBack} />
                   </AdminPage>
+                </ProtectedRoute>
+              } />
+              {/* Fair capture: a maker's card and bags, one tap each, sent to Curate imports. */}
+              <Route path="compass/fair" element={
+                <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
+                  <FairCapture />
                 </ProtectedRoute>
               } />
               {/* Curate version 2 is gone; its old addresses land on the live Curate. */}
