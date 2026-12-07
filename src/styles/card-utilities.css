@@ -8133,3 +8133,11 @@ body:has(.commerce-dock) .edge-fade {
 @media (min-width: 1024px) {
   .edge-fade { display: none; }
 }
+
+/* The footer's photograph (Footer.tsx): full-bleed on a phone with Teajia's
+   line set over its foot, a panel beside the words on the desk. */
+.site-footer-photo { height: var(--footer-photo-h); object-position: 50% 38%; }
+.site-footer-photo-fade { background: var(--footer-photo-fade); }
+@media (min-width: 1024px) {
+  .site-footer-photo { height: var(--footer-photo-h-desk); object-position: 50% 55%; }
+}

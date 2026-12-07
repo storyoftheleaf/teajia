@@ -509,6 +509,11 @@
   --tea-footer-band: #14100b;
   --tea-footer-ink: #cdc0a8;
   --tea-footer-ink-dim: #b3a283;
+  /* The line over the footer's photograph. */
+  --tea-footer-ink-bright: #efe6d4;
+  --footer-photo-h: 340px;
+  --footer-photo-fade: linear-gradient(to bottom, rgb(20 16 11 / 0.15) 0%, rgb(20 16 11 / 0.55) 55%, var(--tea-footer-band) 100%);
+  --footer-photo-h-desk: 460px;
 
   /* The Read section's own palette, 2026-09-20. src/pages/read/immersive.tsx
      used to own these as literal hex in a `C` object, deliberately outside the
