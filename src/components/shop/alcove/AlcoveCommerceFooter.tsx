@@ -5,6 +5,7 @@ import { fmtShopPrice, fmtShopPricePerGram } from '../../../utils/formatNumber';
 import { quoteGrams, sellUnitOf, wholePieceOf } from '../../../lib/teaPricing';
 import { ORDERS_PAUSED_MESSAGE } from '../../../lib/shopPurchase';
 import { useAppStore } from '../../../lib/store';
+import { navProto } from '../../../lib/navProto';
 import { AmountCellList, buildTeaAmountCells, TeaAmountList, type TeaAmountCell } from './TeaAmountList';
 import { Button } from '../../shared/Button';
 
@@ -164,7 +165,9 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
      the bar's top edge broke its shape (Adrian, 2026-12-07). The whole
      sentence about the last few grams goes in the price list, where the
      amount is chosen. */
-  const stockNote = !plaque || dockedSoldOut
+  /* PROTOTYPE, not for merge: ?nav=7..9 take the stock line off the bar
+     (Adrian, 2026-12-07: "You can remove the low stock warning"). */
+  const stockNote = !plaque || dockedSoldOut || navProto() >= 7
     ? undefined
     : reserveLow
       ? `Last ~${item.stock_g}g`

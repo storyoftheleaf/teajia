@@ -5,7 +5,7 @@ import '../styles/nav-proto.css';
 
 /**
  * PROTOTYPE, not for merge: the second tier above the phone bar, for the
- * directions behind ?nav=1..6. A tea page draws nothing here: its own order
+ * directions behind ?nav=1..9. A tea page draws nothing here: its own order
  * bar (.commerce-dock) is the tier, reshaped per direction in nav-proto.css.
  */
 type Tier =
@@ -22,7 +22,7 @@ function tierFor(proto: number, pathname: string): Tier {
   const shop = pathname === '/shop' || pathname.startsWith('/shop/');
   const story = /^\/(read|article)\/[^/]+/.test(pathname) && !pathname.startsWith('/read/lessons');
   const readShelf = pathname === '/read' || pathname === '/read/lessons' || pathname === '/wisdom';
-  /* 4, 5, 6: a tier only where the page has nothing of its own for it. Home
+  /* 4 to 9: a tier only where the page has nothing of its own for it. Home
      has none, and a story's header already holds back, title and share. */
   if (proto >= 4) return shop ? { kind: 'search', words: 'Search the shop', trailing: 'filter' } : null;
   if (proto === 1) {

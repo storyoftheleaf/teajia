@@ -1,5 +1,5 @@
 /* PROTOTYPE, not for merge: directions for a two-tier phone bar, behind
-   ?nav=1..6 (src/lib/navProto.ts). Phone widths only. The !important lines
+   ?nav=1..9 (src/lib/navProto.ts). Phone widths only. The !important lines
    beat the bar's inline styles; a real build would move those into tokens. */
 @media (max-width: 1023px) {
   /* The capsule's corner: half its height. */
@@ -220,23 +220,23 @@
      and the total in the display serif, and Add the one marked thing.
      The capsule keeps its words, links, order, height and look in all three;
      what changes where the tier meets it is said at each. */
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .commerce-dock[data-page-order] {
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] {
     padding: 0;
     overflow: visible;
   }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .commerce-dock[data-page-order] .alcove-dock-strip {
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] .alcove-dock-strip {
     border: 0;
     min-height: var(--tap-min);
   }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .commerce-dock[data-page-order] .alcove-dock-icons { border-right: 0; }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .commerce-dock[data-page-order] .alcove-dock-icon { color: var(--tea-text-sec); }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .commerce-dock[data-page-order] .alcove-dock-icon[data-active='true'] { color: var(--tea-gold-lt); }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .commerce-dock[data-page-order] :is(.alcove-dock-amount, .alcove-dock-decision > .alcove-dock-amount-text) {
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] .alcove-dock-icons { border-right: 0; }
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] .alcove-dock-icon { color: var(--tea-text-sec); }
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] .alcove-dock-icon[data-active='true'] { color: var(--tea-gold-lt); }
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] :is(.alcove-dock-amount, .alcove-dock-decision > .alcove-dock-amount-text) {
     padding-inline: var(--space-2);
     border-right: 0;
   }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .commerce-dock[data-page-order] .alcove-dock-caret { margin-left: 0; }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .commerce-dock[data-page-order] .alcove-dock-cta-total {
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] .alcove-dock-caret { margin-left: 0; }
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] .alcove-dock-cta-total {
     padding-inline: var(--space-1) var(--space-3);
     border-right: 0;
     font-family: var(--font-display);
@@ -244,24 +244,24 @@
     font-weight: var(--fw-medium);
     letter-spacing: 0.01em;
   }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .commerce-dock[data-page-order] .alcove-dock-add {
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] .alcove-dock-add {
     letter-spacing: 0.14em;
   }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .alcove-dock-add-rest { white-space: pre; }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .nav-tier-search { padding-inline: var(--space-4) var(--space-2); }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .nav-tier-icon { margin-inline-end: var(--space-1); }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) body:has(.nav-tier) .bottom-nav-bar {
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .alcove-dock-add-rest { white-space: pre; }
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .nav-tier-search { padding-inline: var(--space-4) var(--space-2); }
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .nav-tier-icon { margin-inline-end: var(--space-1); }
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) body:has(.nav-tier) .bottom-nav-bar {
     box-shadow: 0 14px 26px -10px rgb(var(--tea-shadow-rgb) / 0.5);
   }
-  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) body:has(.nav-tier) .edge-fade {
+  html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) body:has(.nav-tier) .edge-fade {
     --edge-fade-bar-top: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--order-bar-gap) + var(--tap-min));
     --edge-fade-bar-h: var(--tap-min);
   }
   /* The narrowest phones: Add says only "Add", and the type closes up. */
   @media (max-width: 374px) {
-    html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .alcove-dock-add-rest { display: none; }
-    html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .commerce-dock[data-page-order] :is(.alcove-dock-amount, .alcove-dock-decision > .alcove-dock-amount-text) { padding-inline: var(--space-1); }
-    html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6']) .commerce-dock[data-page-order] .alcove-dock-cta-total { padding-inline: 0 var(--space-2); font-size: var(--fs-ui-16); }
+    html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .alcove-dock-add-rest { display: none; }
+    html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] :is(.alcove-dock-amount, .alcove-dock-decision > .alcove-dock-amount-text) { padding-inline: var(--space-1); }
+    html:is([data-nav-proto='4'], [data-nav-proto='5'], [data-nav-proto='6'], [data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] .alcove-dock-cta-total { padding-inline: 0 var(--space-2); font-size: var(--fs-ui-16); }
   }
 
   /* ── 4 · Tucked plaque ────────────────────────────────────────────────────
@@ -415,5 +415,141 @@
   @media (max-width: 374px) {
     html[data-nav-proto='6'] .commerce-dock[data-page-order] .alcove-dock-icons { padding-inline-start: var(--space-1); }
     html[data-nav-proto='6'] .commerce-dock[data-page-order] .alcove-dock-add { padding-inline: var(--space-3); }
+  }
+
+  /* ══ 7 · 8 · 9: 6's shape in 4's colouring ════════════════════════════════
+     Adrian, 2026-12-07: "Let's go with number six for the shape of it. You
+     can remove the low stock warning. And then let's go with number four for
+     the coloring. Give me three different examples that combine these two."
+     All three are 6's one joined bar at the capsule's full width, 97px tall,
+     one line of type, no cells, no stock line (AlcoveCommerceFooter drops it
+     for these). What differs is where 4's dark plate, keyline and gold Add
+     field go. The capsule's words, links, order and height never change. */
+  html:is([data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) { --order-bar-gap: 0px; }
+  html:is([data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .nav-tier,
+  html:is([data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] {
+    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h));
+    border: var(--border-w) solid var(--tea-keyline);
+    border-bottom: 0;
+    border-radius: var(--nav-cap-r) var(--nav-cap-r) 0 0;
+    box-shadow: 0 -8px 24px -10px rgb(var(--tea-shadow-rgb) / 0.45);
+  }
+  html:is([data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) body:has(.nav-tier) .bottom-nav-bar,
+  html:is([data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) body:has(.commerce-dock[data-page-order]) .bottom-nav-bar {
+    border-radius: 0 0 var(--nav-cap-r) var(--nav-cap-r);
+    box-shadow: 0 14px 26px -10px rgb(var(--tea-shadow-rgb) / 0.5);
+  }
+  html:is([data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] div:not(:empty) + .alcove-dock-strip { margin-top: 0; }
+  html:is([data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] .alcove-dock-icons { padding-inline-start: var(--space-2); }
+  @media (max-width: 374px) {
+    html:is([data-nav-proto='7'], [data-nav-proto='8'], [data-nav-proto='9']) .commerce-dock[data-page-order] .alcove-dock-icons { padding-inline-start: var(--space-1); }
+  }
+
+  /* ── 7 · Dark upper storey ────────────────────────────────────────────────
+     The upper storey is 4's dark plate; the capsule below keeps its own
+     lighter material, so the two tones meet on one keyline at the join. Add
+     is 6's small capsule, in 4's gold.
+     Capsule: its top corners go square. Nothing else: its top keyline stays
+     and is the line of the join. */
+  html[data-nav-proto='7'] .nav-tier,
+  html[data-nav-proto='7'] .commerce-dock[data-page-order] { background: var(--commerce-price-ground); }
+  html[data-nav-proto='7'] .commerce-dock[data-page-order] .alcove-dock-add {
+    position: relative;
+    margin-inline-end: 6px;
+    padding-inline: var(--space-4);
+    background: none;
+  }
+  html[data-nav-proto='7'] .commerce-dock[data-page-order] .alcove-dock-add::before {
+    content: '';
+    position: absolute;
+    inset-block: 6px;
+    inset-inline: 0;
+    border-radius: var(--nav-cap-r);
+    background: rgb(var(--tea-gold-rgb) / 0.14);
+    pointer-events: none;
+  }
+  @media (max-width: 374px) {
+    html[data-nav-proto='7'] .commerce-dock[data-page-order] .alcove-dock-add { padding-inline: var(--space-3); }
+  }
+
+  /* ── 8 · One dark bar ─────────────────────────────────────────────────────
+     Both storeys are 4's dark plate with one keyline round the whole object
+     and a short hairline between them. Add is 4's gold field, filling the
+     storey's end right up into the bar's round corner.
+     Capsule: its ground goes to the plate's dark, its top corners go square,
+     and its top keyline becomes a hairline that stops short of both sides. */
+  html[data-nav-proto='8'] .nav-tier,
+  html[data-nav-proto='8'] .commerce-dock[data-page-order] {
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, transparent var(--space-4), var(--tea-keyline) var(--space-12), var(--tea-keyline) calc(100% - var(--space-12)), transparent calc(100% - var(--space-4))) bottom / 100% var(--border-w) no-repeat,
+      var(--commerce-price-ground);
+  }
+  html[data-nav-proto='8'] body:has(.nav-tier) .bottom-nav-bar,
+  html[data-nav-proto='8'] body:has(.commerce-dock[data-page-order]) .bottom-nav-bar {
+    border-top-color: transparent !important;
+    background: var(--commerce-price-ground) !important;
+  }
+  html[data-nav-proto='8'] .commerce-dock[data-page-order] .alcove-dock-add {
+    padding-inline: var(--space-4) calc(var(--space-4) + var(--space-1));
+    background: rgb(var(--tea-gold-rgb) / 0.12);
+  }
+  @media (max-width: 374px) {
+    html[data-nav-proto='8'] .commerce-dock[data-page-order] .alcove-dock-add { padding-inline: var(--space-3) var(--space-4); }
+  }
+
+  /* ── 9 · Plaque set in ────────────────────────────────────────────────────
+     The bar is 6's, in the capsule's own material. Set into its upper storey
+     is 4's plaque itself: the dark square plate inside one thin keyline
+     frame, with Add as the square gold field at its right end.
+     Capsule: its top corners go square and its top keyline becomes a
+     hairline that stops short of both sides (as in 6). */
+  html[data-nav-proto='9'] { --nav9-inlay-x: 14px; --nav9-inlay-y: 5px; }
+  html[data-nav-proto='9'] .nav-tier,
+  html[data-nav-proto='9'] .commerce-dock[data-page-order] {
+    background:
+      linear-gradient(90deg, transparent var(--space-4), var(--tea-keyline) var(--space-12), var(--tea-keyline) calc(100% - var(--space-12)), transparent calc(100% - var(--space-4))) bottom / 100% var(--border-w) no-repeat,
+      rgb(var(--tea-bg-rgb) / 0.92);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+  html[data-nav-proto='9'] body:has(.nav-tier) .bottom-nav-bar,
+  html[data-nav-proto='9'] body:has(.commerce-dock[data-page-order]) .bottom-nav-bar { border-top-color: transparent !important; }
+  html[data-nav-proto='9'] .nav-tier-frame,
+  html[data-nav-proto='9'] .commerce-dock[data-page-order] .alcove-dock-strip {
+    position: relative;
+    isolation: isolate;
+    padding-inline: var(--nav9-inlay-x);
+  }
+  html[data-nav-proto='9'] .nav-tier-frame::before,
+  html[data-nav-proto='9'] .commerce-dock[data-page-order] .alcove-dock-strip::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: var(--nav9-inlay-y) var(--nav9-inlay-x);
+    border: var(--border-w) solid var(--tea-keyline);
+    background: var(--commerce-price-ground);
+    pointer-events: none;
+  }
+  html[data-nav-proto='9'] .commerce-dock[data-page-order] .alcove-dock-icons { padding-inline-start: 0; }
+  html[data-nav-proto='9'] .nav-tier-search { padding-inline: var(--space-3) var(--space-2); }
+  html[data-nav-proto='9'] .nav-tier-icon { margin-inline-end: 0; }
+  html[data-nav-proto='9'] .commerce-dock[data-page-order] .alcove-dock-add {
+    position: relative;
+    padding-inline: var(--space-3);
+    background: none;
+  }
+  html[data-nav-proto='9'] .commerce-dock[data-page-order] .alcove-dock-add::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: calc(var(--nav9-inlay-y) + var(--border-w));
+    inset-inline: 0 var(--border-w);
+    background: rgb(var(--tea-gold-rgb) / 0.12);
+    pointer-events: none;
+  }
+  @media (max-width: 374px) {
+    html[data-nav-proto='9'] { --nav9-inlay-x: var(--space-3); }
+    html[data-nav-proto='9'] .commerce-dock[data-page-order] .alcove-dock-add { padding-inline: var(--space-2); }
   }
 }
