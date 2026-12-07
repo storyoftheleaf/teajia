@@ -28,11 +28,3 @@ Tongmu village, Wuyi Mountains, Fujian. The same origin as the aged versions in 
 ## Processing
 
 Contemporary Tongmu village processing. Modern Lapsang Souchong uses less aggressive smoking than historical versions, allowing the cultivar's natural sweetness and fruit character to come forward. The pine smoke is a backdrop rather than the main event.
-
-## Mood
-
-fresh origin
-
-## Experience
-
-Clean, sweet, and gently smoky. The longan note is bright and the pine is present but restrained. A good example of where Lapsang Souchong is today, and a useful reference alongside the ancient examples in the collection.

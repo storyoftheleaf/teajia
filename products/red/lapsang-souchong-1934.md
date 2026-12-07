@@ -29,11 +29,3 @@ Tongmu village, Wuyi Mountains, Fujian. Pre-war Tongmu production was still cent
 ## Processing
 
 Traditional Republican-era Tongmu processing. Pine-smoked, hand-rolled, and dried over wood fire. Nine decades have integrated the smoke completely. The processing signature has become indistinguishable from the aging signature.
-
-## Mood
-
-quiet endurance
-
-## Experience
-
-Slightly more present than the 1920 — the structure has not fully yielded to age. Dark honey and dried fruit dominate, with a woody depth that lingers. The pine smoke exists only as a ghost, a warmth in the throat that you might attribute to the tea itself rather than its processing.

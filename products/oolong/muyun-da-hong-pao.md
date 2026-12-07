@@ -29,11 +29,3 @@ Wuyi Mountains, Fujian province. The original Da Hong Pao bushes grow on a cliff
 ## Processing
 
 Heavy charcoal roasting in the traditional Wuyi yancha method. The strip-rolled leaf undergoes multiple rounds of roasting over weeks or months. Da Hong Pao processing is considered one of the most labor-intensive and skill-dependent in all of Chinese tea.
-
-## Mood
-
-deep reverence
-
-## Experience
-
-Dark and commanding. The mineral note is immediate, almost geological. Underneath the roast there is a sweetness that surfaces slowly, like water rising through stone. A tea with authority. Best when you have time and attention to give it.

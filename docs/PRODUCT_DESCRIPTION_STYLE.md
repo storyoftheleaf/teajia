@@ -73,7 +73,8 @@ these — not the raw sections and not the internal notes.
   written as catalogue copy, not Adrian's tasting, and it sat at the bottom of
   the page as if it were his. Adrian's own experience and notes go in his
   tasting (`tasting_source: owner`, the Edit tasting screen), which the page
-  shows near the top under the facts.
+  shows at the top of the facts box. The imported text was cleared from the
+  12 public teas that carried it (migration 0176, Adrian, 2026-12-07).
 
 ## Lore / History — real only, never fabricated, and terse
 
