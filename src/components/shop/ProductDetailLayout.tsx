@@ -140,8 +140,8 @@ export function ProductDetailLayout({
             </>
           )}
         </Link>}
-        {actions && !privatePreview && <div className="tea-product-nav-end flex min-w-0 items-center gap-3 max-[383px]:gap-1">
-          {hasProductActions && <ProductAccount onEdit={actions?.onEdit} />}
+        {actions && !privatePreview && <div className="tea-product-nav-end flex min-w-0 items-center gap-4 max-[383px]:gap-2">
+          {hasProductActions && actions?.onEdit && <Button variant="quiet" size="sm" onClick={actions.onEdit}>Edit</Button>}
           <ProductOrderAccess onCartClick={onCartClick} cartItemCount={cartItemCount} />
         </div>}
       </div>}
@@ -208,22 +208,6 @@ export function ProductDetailLayout({
       </article>
     </>
   );
-}
-
-/** Your name (or Log in) and, for the owner, Edit: in the top bar, out of a customer's way. */
-function ProductAccount({ onEdit }: { onEdit?: () => void }) {
-  const { isAuthenticated, user } = useAuth();
-  const navigate = useNavigate();
-  const { pathname, search } = useLocation();
-  if (!isAuthenticated) {
-    return <Button variant="quiet" size="sm" onClick={() => navigate(authPagePath('signin', pathname + search))}>Log in</Button>;
-  }
-  return <>
-    <Button variant="quiet" size="sm" className="tea-product-profile" icon={<Icons.User aria-hidden="true" />} onClick={() => navigate('/account')}>
-      {user?.name?.trim() || 'My account'}
-    </Button>
-    {onEdit && <Button variant="quiet" size="sm" onClick={onEdit}>Edit</Button>}
-  </>;
 }
 
 /**

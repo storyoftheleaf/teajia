@@ -498,7 +498,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
           {/* No order button here. With something in the order it made a
               fifth thing on the bar, dropped to a second line on a phone and
               fell behind the bottom bar (Adrian, 2026-11-27: "that doesn't
-              belong there"). The page's top bar carries View order. */}
+              belong there"). The page's top row carries the order once it holds a tea. */}
         </div>
       ) : (
       <div className={isRail ? 'flex flex-col gap-2' : 'flex gap-2'}>
