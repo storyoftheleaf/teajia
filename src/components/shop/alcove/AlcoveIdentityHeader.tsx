@@ -28,6 +28,8 @@ interface AlcoveIdentityHeaderProps {
   variant?: 'plain' | 'plate';
   /** How the tea is sold, at the foot of the plate. */
   footNote?: string;
+  /** PREVIEW ONLY (dev): the top bar folded into the plaque (?nav=2). */
+  previewEdges?: { classEdge?: React.ReactNode; topEnd?: React.ReactNode; footStart?: React.ReactNode };
 }
 
 /**
@@ -126,6 +128,7 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
   onNavigateSource,
   variant = 'plain',
   footNote,
+  previewEdges,
 }) => {
   const onPlate = variant === 'plate';
   const onProductPlate = onPlate && (item.category === 'tea' || item.category === 'ware');
@@ -208,12 +211,15 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
       )}
       {onProductPlate && plateClass && (
         <p className="label-plate__edge label-plate__edge--class" data-testid="tea-classification">
-          <span>{plateClass}</span>
+          <span>{previewEdges?.classEdge ?? plateClass}</span>
           <span className="label-plate__rule" aria-hidden="true" />
+          {previewEdges?.topEnd && <span className="nav-preview-plate-end">{previewEdges.topEnd}</span>}
         </p>
       )}
+
       {vintage && (
         <p className="label-plate__edge label-plate__edge--vintage" data-testid="tea-vintage">
+          {previewEdges?.footStart && <><span className="nav-preview-foot-lead" aria-hidden="true" />{previewEdges.footStart}</>}
           <span className="label-plate__rule" aria-hidden="true" />
           <span>{vintage}</span>
         </p>
