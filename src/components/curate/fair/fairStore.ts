@@ -8,7 +8,8 @@
  * import) is small and lives in localStorage, keyed by account.
  */
 
-export type FairShotKind = 'card' | 'bag' | 'price';
+/** A note is a line for the analysis, such as "leave out this photo". */
+export type FairShotKind = 'card' | 'bag' | 'price' | 'note';
 
 export interface FairShot {
   id: string;
@@ -24,6 +25,10 @@ export interface FairShot {
   sent: boolean;
   /** The last reason a send failed, kept so the list can say "will retry". */
   error?: string;
+  /** The file name the photo was sent under, so a removal can name it. */
+  fileName?: string;
+  /** Taken out after it was sent: hidden here, and a note tells the analysis to leave it out. */
+  removed?: boolean;
 }
 
 export interface FairMaker {
@@ -32,6 +37,9 @@ export interface FairMaker {
   closed: boolean;
   /** none: not asked; asked: analysis requested; done / failed: its answer. */
   reading: 'none' | 'asked' | 'done' | 'failed';
+  /** The whole maker taken out; its import is set aside once the phone can reach Curate. */
+  removed?: boolean;
+  abandoned?: boolean;
 }
 
 /** The kinds a bag can be marked with, letter first (Fable, 2026-12-07). O, I, L, S, Z,
@@ -188,3 +196,13 @@ export function bagRange(shots: FairShot[]): string {
   }
   return parts.join(', ');
 }
+
+/** What the analysis is told when a shot already sent is taken out. */
+export function removalNote(shot: FairShot): string {
+  if (shot.kind === 'price') return `Ignore the line "Bag ${shot.bag} price: ${shot.text}": Adrian took it out as a mistake.`;
+  return `Leave out the photo ${shot.fileName ?? (shot.kind === 'card' ? 'of the card' : `of bag ${shot.bag}`)}: Adrian took it out as a mistake. It is not evidence for any tea or for the maker.`;
+}
+
+/** The shots still showing: not taken out, nor any shot of a maker taken out. */
+export const shownShots = (shots: FairShot[], day: FairDay) =>
+  shots.filter(s => !s.removed && s.kind !== 'note' && !day.makers[s.maker]?.removed);

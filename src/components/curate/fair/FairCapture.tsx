@@ -6,7 +6,7 @@ import { compressImage } from '../../../lib/imageCompressor';
 import { useStepParam } from '../../../hooks/useStepParam';
 import { useAdminBack } from '../../../admin/hooks/useAdminBack';
 import {
-  FAIR_KINDS, bagRange, fairKindWord, fairShots, loadFairDay, newFairDay, nextCode, nextMaker, saveFairDay, takeCode,
+  FAIR_KINDS, bagRange, fairKindWord, fairShots, removalNote, shownShots, loadFairDay, newFairDay, nextCode, nextMaker, saveFairDay, takeCode,
   type FairDay, type FairShot, type FairShotKind,
 } from './fairStore';
 import { sendFairShots, unsent } from './fairSender';
@@ -39,6 +39,8 @@ export const FairCapture: React.FC = () => {
     setDayState(next);
   }, [accountId, day]);
   useEffect(() => { if (!loadFairDay(accountId)) saveFairDay(accountId, day); }, [accountId, day]);
+  // Ask the phone to keep the waiting photos even when it runs short of space.
+  useEffect(() => { void navigator.storage?.persist?.().catch(() => undefined); }, []);
 
   const refresh = useCallback(async () => {
     const latest = loadFairDay(accountId);
@@ -76,12 +78,13 @@ export const FairCapture: React.FC = () => {
     return () => { window.clearInterval(timer); window.removeEventListener('online', up); window.removeEventListener('offline', down); };
   }, [send]);
 
-  const makerShots = shots.filter(s => s.maker === day.maker);
+  const visible = shownShots(shots, day);
+  const makerShots = visible.filter(s => s.maker === day.maker);
   const lastBag = [...makerShots].reverse().find(s => s.kind === 'bag')?.bag ?? null;
   const waiting = unsent(shots);
-  const bagsToday = new Set(shots.filter(s => s.kind === 'bag').map(s => s.bag)).size;
+  const bagsToday = new Set(visible.filter(s => s.kind === 'bag').map(s => s.bag)).size;
 
-  const keep = useCallback(async (kind: FairShotKind, blob: Blob | null, extra: { bag?: string; text?: string } = {}) => {
+  const keep = useCallback(async (kind: FairShotKind, blob: Blob | null, extra: { bag?: string; text?: string; maker?: number } = {}) => {
     const shot: FairShot = { id: crypto.randomUUID(), accountId, fairId: day.fairId, maker: day.maker, kind, createdAt: Date.now(), sent: false, ...extra, ...(blob ? { blob } : {}) };
     try {
       await fairShots.put(shot);
@@ -162,6 +165,36 @@ export const FairCapture: React.FC = () => {
     }
   }, [giveCode, keep]);
 
+  /** Takes a shot out. Not sent yet: gone from the phone. Already sent: hidden here,
+   *  and a line tells the analysis to leave it out; a maker already read is read again. */
+  const removeShot = useCallback(async (shot: FairShot) => {
+    if (!shot.sent) {
+      await fairShots.delete(shot.id);
+    } else {
+      await fairShots.put({ ...shot, removed: true });
+      await keep('note', null, { maker: shot.maker, text: removalNote(shot) });
+      updateDay(latest => {
+        const m = latest.makers[shot.maker];
+        return m && m.reading !== 'none' ? { ...latest, makers: { ...latest.makers, [shot.maker]: { ...m, reading: 'none' } } } : latest;
+      });
+    }
+    setPeek(null);
+    void refresh();
+  }, [keep, refresh, updateDay]);
+
+  /** Takes a whole maker out: what is still on the phone goes, its import in Curate is set aside. */
+  const removeMaker = useCallback(async (n: number) => {
+    for (const shot of shots.filter(s => s.maker === n && !s.sent)) await fairShots.delete(shot.id);
+    updateDay(latest => {
+      const makers = { ...latest.makers, [n]: { ...(latest.makers[n] ?? { n, closed: true, reading: 'none' as const }), removed: true, closed: true } };
+      if (latest.maker !== n) return { ...latest, makers };
+      const next = n + 1;
+      return { ...latest, maker: next, makers: { ...makers, [next]: { n: next, closed: false, reading: 'none' } } };
+    });
+    void refresh();
+    void send();
+  }, [refresh, send, shots, updateDay]);
+
   const goNextMaker = () => { updateDay(latest => nextMaker(latest, n => shots.some(s => s.maker === n))); void send(); };
   const finishDay = goNextMaker;
 
@@ -189,7 +222,7 @@ export const FairCapture: React.FC = () => {
       <p className="px-4 pb-1 text-ui-11 text-tea-text-sec" role="status" data-testid="fair-status">{phoneError ?? status}</p>
 
       {view === 'today'
-        ? <FairToday day={day} shots={shots} onPeek={setPeek} onFinish={finishDay} onNewFair={() => { updateDay(latest => newFairDay(Date.now(), latest)); setView(null); }} />
+        ? <FairToday day={day} shots={visible} onPeek={setPeek} onRemoveMaker={n => void removeMaker(n)} onFinish={finishDay} onNewFair={() => { updateDay(latest => newFairDay(Date.now(), latest)); setView(null); }} />
         : (
           <>
             <MakerStrip shots={makerShots} onPeek={setPeek} />
@@ -230,7 +263,7 @@ export const FairCapture: React.FC = () => {
           </>
         )}
 
-      {peek && <ShotPeek shot={peek} onClose={() => setPeek(null)} onRemove={async () => { await fairShots.delete(peek.id); setPeek(null); void refresh(); }} />}
+      {peek && <ShotPeek shot={peek} onClose={() => setPeek(null)} onRemove={() => void removeShot(peek)} />}
     </div>,
     document.body,
   );
@@ -290,9 +323,7 @@ const ShotPeek: React.FC<{ shot: FairShot; onClose: () => void; onRemove: () => 
       <div className="min-h-0 flex-1 p-3">{url ? <img src={url} alt="" className="h-full w-full object-contain" /> : <p className="p-4 text-ui-16">{shot.text}</p>}</div>
       <div className="flex justify-between px-4 pb-[max(env(safe-area-inset-bottom),16px)]">
         <button type="button" className="btn btn-secondary" onClick={onClose}>Cancel</button>
-        {shot.sent
-          ? <p className="self-center text-ui-12 text-tea-text-sec">Already in Curate</p>
-          : <button type="button" className="btn btn-secondary btn-danger" onClick={onRemove}>Remove</button>}
+        <button type="button" className="btn btn-secondary btn-danger" onClick={onRemove} data-testid="fair-remove">Remove</button>
       </div>
     </div>
   );
@@ -313,8 +344,9 @@ const KindChips: React.FC<{ chosen: string; onChoose: (letter: string) => void }
 
 const READING_WORD: Record<string, string> = { none: '', asked: 'Reading', done: 'Read', failed: 'Read later' };
 
-const FairToday: React.FC<{ day: FairDay; shots: FairShot[]; onPeek: (s: FairShot) => void; onFinish: () => void; onNewFair: () => void }> = ({ day, shots, onPeek, onFinish, onNewFair }) => {
+const FairToday: React.FC<{ day: FairDay; shots: FairShot[]; onPeek: (s: FairShot) => void; onRemoveMaker: (n: number) => void; onFinish: () => void; onNewFair: () => void }> = ({ day, shots, onPeek, onRemoveMaker, onFinish, onNewFair }) => {
   const makers = [...new Set(shots.map(s => s.maker))].sort((a, b) => b - a);
+  const [asking, setAsking] = useState<number | null>(null); // history: not a step
   return (
     <div className="min-h-0 flex-1 overflow-y-auto pb-[max(env(safe-area-inset-bottom),16px)]" data-testid="fair-today">
       <p className="px-4 pb-2 font-serif text-ui-16 text-tea-text-sec">{day.name}</p>
@@ -325,17 +357,31 @@ const FairToday: React.FC<{ day: FairDay; shots: FairShot[]; onPeek: (s: FairSho
           const left = mine.filter(s => !s.sent).length;
           const maker = day.makers[n];
           const card = mine.some(s => s.kind === 'card');
-          const prices = mine.filter(s => s.kind === 'price').map(s => `${s.bag}: ${s.text}`);
+          const prices = mine.filter(s => s.kind === 'price');
           const state = left ? 'Waiting' : maker?.closed ? READING_WORD[maker.reading] || 'Sent' : 'Sent';
           return (
             <li key={n} className="flex gap-3 border-t border-tea-border px-4 py-3">
               <p className="w-8 shrink-0 font-serif text-ui-24 leading-none">{n}</p>
               <div className="min-w-0 flex-1">
                 <p className="text-ui-13">Maker {n}</p>
-                <p className="text-ui-11 text-tea-text-sec">{bagRange(mine)} · {card ? 'card' : 'no card'}{prices.length ? ` · ${prices.join(', ')}` : ''}</p>
+                <p className="text-ui-11 text-tea-text-sec">{bagRange(mine)} · {card ? 'card' : 'no card'}</p>
+                {prices.length > 0 && (
+                  <div className="flex flex-wrap gap-x-2">{prices.map(p => (
+                    <button key={p.id} type="button" className="text-ui-11 text-tea-text-sec underline decoration-tea-border underline-offset-2" onClick={() => onPeek(p)}>{p.bag}: {p.text}</button>
+                  ))}</div>
+                )}
                 <div className="mt-1.5 flex flex-wrap gap-1">{mine.filter(s => s.kind !== 'price').map(s => <Thumb key={s.id} shot={s} onPeek={onPeek} size={36} />)}</div>
+                {asking === n ? (
+                  <div className="mt-2 flex items-center gap-2">
+                    <button type="button" className="btn btn-secondary btn-sm" onClick={() => setAsking(null)}>Cancel</button>
+                    <button type="button" className="btn btn-secondary btn-danger btn-sm" onClick={() => { setAsking(null); onRemoveMaker(n); }} data-testid="fair-remove-maker-yes">Remove maker {n}</button>
+                  </div>
+                ) : null}
               </div>
-              <p className="shrink-0 text-ui-11 text-tea-text-sec">{left ? `${state} · ${left}` : state}</p>
+              <div className="flex shrink-0 flex-col items-end gap-1">
+                <p className="text-ui-11 text-tea-text-sec">{left ? `${state} · ${left}` : state}</p>
+                {asking !== n && <button type="button" className="btn btn-quiet btn-sm tap-target" onClick={() => setAsking(n)} data-testid="fair-remove-maker">Remove</button>}
+              </div>
             </li>
           );
         })}

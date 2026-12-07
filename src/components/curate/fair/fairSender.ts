@@ -30,22 +30,33 @@ export async function sendFairShots(accountId: string, onProgress: () => void): 
     }
   }
 
+  // A maker taken out: set its import aside, once.
+  for (const maker of Object.values(day.makers)) {
+    if (!maker.removed || maker.abandoned || !maker.importId) continue;
+    await api.curateImports.abandon(maker.importId);
+    const latest = loadFairDay(accountId) ?? day;
+    save({ ...latest, makers: { ...latest.makers, [maker.n]: { ...latest.makers[maker.n], abandoned: true } } });
+  }
+
   const shots = await fairShots.list(accountId, day.fairId);
   const counts = new Map<string, number>();
   for (const shot of shots) {
     // A price line is not a photo: it must not move the numbers in the photos' file names.
     const key = shot.kind === 'bag' ? `bag-${shot.maker}-${shot.bag}` : shot.kind === 'card' ? `card-${shot.maker}` : '';
     if (key) counts.set(key, (counts.get(key) ?? 0) + 1);
-    if (shot.sent) continue;
+    if (shot.sent || (loadFairDay(accountId) ?? day!).makers[shot.maker]?.removed) continue;
     const importId = await ensureImport(accountId, day!, shot.maker, save);
     try {
-      if (shot.kind === 'price') {
-        await api.curateImports.addSource(importId, { kind: 'paste', pasted_text: `Bag ${shot.bag} price: ${shot.text}`, idempotency_key: shot.id });
+      let fileName: string | undefined;
+      if (shot.kind === 'price' || shot.kind === 'note') {
+        const line = shot.kind === 'price' ? `Bag ${shot.bag} price: ${shot.text}` : shot.text ?? '';
+        await api.curateImports.addSource(importId, { kind: 'paste', pasted_text: line, idempotency_key: shot.id });
       } else if (shot.blob) {
-        const file = new File([shot.blob], shotFileName(shot, counts.get(key) ?? 1), { type: shot.blob.type || 'image/jpeg' });
+        fileName = shotFileName(shot, counts.get(key) ?? 1);
+        const file = new File([shot.blob], fileName, { type: shot.blob.type || 'image/jpeg' });
         await api.curateImports.uploadEvidence(importId, file, shot.id);
       }
-      await fairShots.put({ ...shot, sent: true, error: undefined });
+      await fairShots.put({ ...shot, sent: true, error: undefined, ...(fileName ? { fileName } : {}) });
       onProgress();
     } catch (error) {
       await fairShots.put({ ...shot, error: error instanceof Error ? error.message : 'Not sent yet' });
@@ -60,7 +71,7 @@ export async function sendFairShots(accountId: string, onProgress: () => void): 
   const after = await fairShots.list(accountId, day.fairId);
   day = loadFairDay(accountId) ?? day;
   for (const maker of Object.values(day.makers)) {
-    if (!maker.closed || !maker.importId || maker.reading !== 'none') continue;
+    if (!maker.closed || !maker.importId || maker.reading !== 'none' || maker.removed) continue;
     const mine = after.filter(s => s.maker === maker.n);
     if (!mine.length || mine.some(s => !s.sent)) continue;
     save({ ...day!, makers: { ...day!.makers, [maker.n]: { ...maker, reading: 'asked' } } });
