@@ -15,6 +15,8 @@ export interface TeaAmountListProps {
   formatRate?: (usdPerGram: number) => { value: string; unit: string };
   formatPlainTotal?: (usd: number) => string;
   inOrderLabel?: string;
+  /** What the shop has to say about stock before an amount is chosen, as one sentence. */
+  stockSentence?: string;
   onChoose: (grams: number) => void;
   onCustom: () => void;
   variant?: 'rail' | 'docked' | 'pinned' | 'picker';
@@ -177,7 +179,7 @@ export function buildTeaAmountCells({
 
 /** The existing list layout also renders the footer's counted teaware cells. */
 export function AmountCellList({
-  cells, wholePiece, variant = 'pinned', id, showCurrency, inOrderLabel, countedPieces,
+  cells, wholePiece, variant = 'pinned', id, showCurrency, inOrderLabel, stockSentence, countedPieces,
 }: {
   cells: TeaAmountCell[];
   wholePiece?: { label: string };
@@ -185,6 +187,8 @@ export function AmountCellList({
   id?: string;
   showCurrency?: boolean;
   inOrderLabel?: string;
+  /** What the shop has to say about stock before an amount is chosen, as one sentence. */
+  stockSentence?: string;
   countedPieces?: boolean;
 }) {
   const isRail = variant === 'rail';
@@ -237,6 +241,9 @@ export function AmountCellList({
           the weight onto the line already there rather than starting a
           second one, so this is a running total and the reader can
           watch it move when they press Add. */}
+      {stockSentence && (
+        <p className="m-0 px-3.5 pb-2 font-sans text-ui-12 leading-[1.4] text-tea-text-sec">{stockSentence}</p>
+      )}
       {inOrderLabel && (
         <p className="m-0 px-3.5 pb-2 font-sans text-ui-10 tracking-[0.02em] text-tea-gold-lt">
           {inOrderLabel} of this already in your order
@@ -325,5 +332,6 @@ export function TeaAmountList(props: TeaAmountListProps) {
     id={props.id}
     showCurrency={!!props.formatPlainTotal}
     inOrderLabel={props.inOrderLabel}
+    stockSentence={props.stockSentence}
   />;
 }

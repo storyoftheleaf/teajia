@@ -1,9 +1,9 @@
 {
   "master": "src/styles/tokens.css",
   "totals": {
-    "colors": 1536,
-    "sizes": 1564,
-    "fonts": 726
+    "colors": 1530,
+    "sizes": 1546,
+    "fonts": 717
   },
   "files": {
     "index.html": {
@@ -523,7 +523,7 @@
     },
     "src/components/shop/CollectionTab.tsx": {
       "colors": 0,
-      "sizes": 2,
+      "sizes": 1,
       "fonts": 0
     },
     "src/components/shop/SetLedger.tsx": {
@@ -942,8 +942,8 @@
       "fonts": 0
     },
     "src/styles/card-utilities.css": {
-      "colors": 176,
-      "sizes": 629,
+      "colors": 175,
+      "sizes": 628,
       "fonts": 19
     },
     "src/styles/reader-animations.css": {

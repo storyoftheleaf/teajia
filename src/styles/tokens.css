@@ -1021,6 +1021,45 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 :root {
   --bottom-nav-floor: max(12px, calc(env(safe-area-inset-bottom, 0px) - 16px));
   --bottom-nav-side: 0.625rem;
+  /* The capsule's own height, stated once so what sits with it can match it. */
+  --bottom-nav-h: 52px;
+  /* The shop's order bar on a phone: a small dark plaque with one keyline
+     frame, floating above the capsule (Adrian, 2026-12-07).
+     gap: air between plaque and capsule. inset: plaque edge to its frame.
+     h: a tea's plaque at rest (frame one tap target tall, plus its inset).
+     top: from the screen's foot to the bar's top edge. */
+  --order-bar-gap: var(--space-2);
+  --order-plaque-inset: var(--space-2);
+  --order-plaque-cell-pad: var(--space-2);
+  --order-plaque-amount-pad-end: 6px;
+  --order-plaque-total-pad: var(--space-2);
+  --order-plaque-add-pad: 10px;
+  --order-plaque-add-ls: 0.06em;
+  --order-plaque-h: calc(var(--tap-min) + 2 * var(--border-w) + 2 * var(--order-plaque-inset));
+  /* --order-dock-h is the bar's measured height (ProductDetailLayout). */
+  --order-bar-top: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--order-bar-gap) + var(--order-dock-h, var(--order-plaque-h)));
+  --order-bar-shadow: 0 10px 32px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.25);
+  /* The price list's ground, on the bar and in the catalogue popup: solid
+     enough that no line of the page reads through it. */
+  --commerce-price-ground: rgb(9 8 7 / 0.96);
+  /* The fade behind the bottom bars on a phone: how far above the highest
+     bar it starts. */
+  --edge-fade-reach: var(--space-6);
+}
+@media (max-width: 374px) {
+  :root {
+    --order-plaque-inset: var(--space-1);
+    --order-plaque-cell-pad: 6px;
+    --order-plaque-amount-pad-end: var(--space-1);
+    --order-plaque-total-pad: 6px;
+    --order-plaque-add-pad: 6px;
+    --order-plaque-add-ls: 0.03em;
+  }
+}
+/* The narrowest phones in the shop's own currency (IDR 571k): Add gives up
+   the last of its spacing so the amount is never cut. */
+@media (max-width: 359px) {
+  :root { --order-plaque-amount-pad-end: 2px; --order-plaque-add-pad: 5px; --order-plaque-add-ls: 0.01em; }
 }
 @media (max-width: 374px) { :root { --bottom-nav-side: 0.375rem; } }
 @media (max-width: 359px) { :root { --bottom-nav-side: var(--space-1); } }

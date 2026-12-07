@@ -3566,61 +3566,30 @@ input[type="number"]::-webkit-outer-spin-button {
   text-align: center;
 }
 
-/* The seam. With both halves the same material the join needs stating, and
-   one hairline states it without turning the assembly back into two boxes. */
-.commerce-dock::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  height: 1px;
-  background: rgb(var(--tea-gold-rgb) / 0.3);
-}
-
 /* One price-list material for the product bar and the catalogue popup. */
 .commerce-price-surface {
   color-scheme: dark;
-  background: rgb(9 8 7 / 0.9);
+  background: var(--commerce-price-ground);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
+/* The order bar. On a phone it is a small dark plaque, square-cornered, with
+   one keyline frame drawn by its strip (the tea's name plaque at the top of
+   the page, in miniature), floating a little above the navigation capsule,
+   which is never reshaped for it (Adrian, 2026-12-07). Clipped, so whichever
+   half is on top, the price list or the strip, takes the corner. */
 .commerce-dock {
   position: fixed;
   /* The navigation's own insets and resting place (tokens.css). */
   left: var(--bottom-nav-side);
   right: var(--bottom-nav-side);
-  bottom: calc(var(--bottom-nav-floor) + 52px);
-  /* The same material as the navigation it sits on, to the value: same
-     translucent ground, same blur, same keyline. It used to be an opaque slab
-     in a different brown, which is why the two read as two objects stacked
-     rather than one bar with two jobs, however carefully their corners lined
-     up. The base is square because the assembly's rounded base belongs to
-     the navigation below; the top is not, because this is the top of the
-     whole assembly and a square edge there reads as a slab the screen cut
-     off. Clipped, so whichever half is currently on top, the price list or
-     the strip, takes the corner. */
-  /* The assembly's one keyline, defined per theme in tailwind.css. This used
-     to read `rgb(var(--tea-border-rgb) / 0.6)`, and `--tea-border-rgb` is
-     defined nowhere in the app, so the whole declaration was invalid and the
-     bar drew no border at all: `border-style` stayed at its `none` default
-     and the shape's edge was whatever the ground happened to do against the
-     page. */
-  border: 1px solid var(--tea-keyline);
-  border-bottom: 0;
-  border-radius: 16px 16px 0 0;
+  bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--order-bar-gap));
+  padding: var(--order-plaque-inset);
+  border: 0;
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  /* Darker than the page rather than the same value at 92%. This is the one
-     surface that sits over the reading rather than in it, and a ground a shade
-     off the page's own reads as a pane of the page that happens to float.
-     Near-black separates it, and the price list inside it stops competing with
-     the tea behind it. */
-  /* No shadow. The navigation below casts one for the whole assembly, and a
-     second cast from here fell across it and across the order block. */
-  box-shadow: none;
-  padding: 0;
+  box-shadow: var(--order-bar-shadow);
 }
 
 
@@ -3839,10 +3808,11 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 /* The order bar is fixed, and the site footer comes after the page that owns
    it, so the bar sat over the footer's last row (copyright and admin) on every
-   tea page. While a bar is on the page, the footer ends above it. The footer's
-   padding is inline, hence the !important. */
+   tea page. While a bar is on the page, the footer's last line ends above the
+   plaque and the fade behind it. The footer's padding is inline, hence the
+   !important. */
 body:has(.commerce-dock) .site-footer {
-  padding-bottom: calc(clamp(28px, 4vw, 40px) + 96px) !important;
+  padding-bottom: calc(clamp(28px, 4vw, 40px) + var(--order-bar-top)) !important;
 }
 @media (min-width: 1024px) {
   .commerce-dock {
@@ -3862,20 +3832,16 @@ body:has(.commerce-dock) .site-footer {
     margin-inline: auto;
     transform: none;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    padding: 0;
     border: 1px solid var(--tea-keyline);
-    /* Rounded at both ends, the top matching the base. On the phone the top
-       is square because the navigation closes the assembly underneath it; here
-       the bar is the whole object and a square top with a rounded bottom read
-       as half a shape. Not a full pill: 26px is the base's own radius, so the
-       corners are the same corner four times rather than a capsule. */
+    /* Rounded at both ends. Not a full pill: 26px is the capsule's own
+       radius, so the corners are the same corner four times. */
     border-radius: 26px;
     box-shadow:
       0 10px 32px rgb(0 0 0 / 0.45),
       0 2px 8px rgb(0 0 0 / 0.25),
       inset 0 1px 0 rgb(var(--tea-gold-rgb) / 0.06);
   }
-  /* Closed all round, so there is no seam to draw and the ends must follow. */
-  .commerce-dock::after { display: none; }
   .commerce-dock .alcove-dock-strip { border-radius: 26px; }
   .commerce-dock .alcove-dock-cta {
     border-top-right-radius: 26px;
@@ -3890,9 +3856,8 @@ body:has(.commerce-dock) .site-footer {
 /* The confirmation has to clear the order bar as well as the navigation.
    bottom-nav-gap clears a 52px navigation and nothing else, so on a product
    page the toast opened underneath the order bar sitting on top of that
-   navigation and the reader saw the top third of it. The same :has() the
-   navigation uses to square its corners tells the toast there is a bar in the
-   way: 52px of bar plus 12px of air above it. */
+   navigation and the reader saw the top third of it. While a bar is on the
+   page, the toast stands a little above the plaque's top edge. */
 /* The confirmation's own material. It is deliberately the order bar's, to the
    value: same near-black translucent ground, same blur, same keyline, same
    lift. The two are never on screen together for long, but they occupy the
@@ -3922,7 +3887,7 @@ body:has(.commerce-dock) .site-footer {
 }
 
 body:has(.commerce-dock) .cart-toast {
-  bottom: calc(var(--bottom-nav-floor) + 128px);
+  bottom: calc(var(--order-bar-top) + var(--space-2));
 }
 @media (min-width: 1024px) {
   body:has(.commerce-dock) .cart-toast {
@@ -3937,9 +3902,6 @@ body:has(.cart-toast) .toast-stack { transform: translateY(-76px); }
    waits behind it rather than lying across its rows. */
 body:has(.save-sheet) .cart-toast { visibility: hidden; }
 
-/* The navigation squares its top only while something is docked to it.
-   `:has()` keeps this in CSS rather than threading a flag through the app,
-   and the bar and the nav stay components that know nothing of each other. */
 /* The navigation's own shadow. It lived in an inline style, which no rule can
    override, so the docked case below could never take effect. */
 .bottom-nav-bar {
@@ -3949,32 +3911,16 @@ body:has(.save-sheet) .cart-toast { visibility: hidden; }
     inset 0 1px 0 rgb(var(--tea-gold-rgb) / 0.06);
 }
 
-/* While something is docked above it, the navigation's shadow must not reach
-   upward. A 32px blur spreads in every direction, so it was washing across the
-   bar above and gradienting the order block from light at the top to dark at
-   the bottom edge. That gradient was the shadow, not the block. A negative
-   spread pulls the shadow box in before it blurs and the downward offset
-   carries the rest below the bar, so nothing reaches over the top edge. */
+/* While the order bar floats above it, the navigation's shadow must not reach
+   upward: a 32px blur spreads in every direction and washed across the bar's
+   lower edge. A negative spread pulls the shadow box in before it blurs and
+   the downward offset carries the rest below the capsule. */
 body:has(.commerce-dock) .bottom-nav-bar {
   box-shadow: 0 14px 26px -10px rgb(0 0 0 / 0.5);
 }
 
 body:has([data-supplier-order-sheet]) .bottom-nav-bar {
   box-shadow: none;
-}
-
-body:has(.commerce-dock) [data-testid='bottom-tab-bar'] {
-  /* The bottom stays exactly the pill it always was. 9999px only reads as a
-     pill because all four corners compete for the same 52px and the browser
-     scales them together; ask for it on two corners alone and the bottom
-     radius grows to the full height, bowing the corners out and cropping
-     what sits in them. 26px is what the pill resolves to, stated. */
-  border-radius: 0 0 26px 26px;
-}
-@media (min-width: 1024px) {
-  body:has(.commerce-dock) [data-testid='bottom-tab-bar'] {
-    border-radius: 9999px;
-  }
 }
 
 /* The strip behind the clock on an iPhone (App.tsx). Above the sticky page
@@ -8070,3 +8016,120 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .tea-panel-section { padding-block: var(--space-4); border-bottom: var(--border-w) solid var(--tea-border); scroll-margin-top: var(--tap-min); }
 .tea-panel-section:last-child { border-bottom: 0; }
 .tea-panel-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* ── The order bar's cells and its stock line ─────────────────────────────
+   Adrian, 2026-12-07: "Low stock breaks the bar." The stock line is said
+   inside the bar: on the plaque's top keyline on a phone, the way the tea's
+   class sits on the name plaque (the same .label-plate__edge), and as a
+   second line under the amount on the desk. */
+.alcove-dock-amount-text { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; justify-content: center; }
+.alcove-dock-caret { margin-left: auto; }
+/* One short line of spaced capitals with the dot that goes with it. */
+.alcove-dock-note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font: var(--fw-medium) var(--fs-ui-9)/1 var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tea-gold-lt);
+}
+.alcove-dock-note::before {
+  content: '';
+  flex: 0 0 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.commerce-dock .label-plate__edge { display: none; }
+
+@media (max-width: 1023px) {
+  /* The frame: one keyline round the strip, the cells parted by hairlines
+     like the facts table. Keep and share, amount, total, Add. */
+  .commerce-dock[data-page-order] .alcove-dock-strip {
+    --tea-product-frame-inset: calc(-1 * var(--border-w));
+    --tea-product-frame-ink: var(--tea-keyline);
+    position: relative;
+    flex-wrap: nowrap;
+    height: auto;
+    min-height: var(--tap-min);
+    gap: 0;
+    padding: 0;
+    border: var(--border-w) solid var(--tea-keyline);
+  }
+  .commerce-dock[data-page-order] .alcove-dock-strip[data-sold-out=true] { flex-wrap: wrap; }
+  /* The stock line draws the top keyline itself, either side of its words. */
+  .commerce-dock[data-page-order] .alcove-dock-strip[data-legend] { border-top-color: transparent; }
+  .commerce-dock[data-page-order] .label-plate__edge { display: flex; color: var(--tea-gold-lt); }
+  .commerce-dock[data-page-order] .alcove-dock-note { display: none; }
+  .commerce-dock[data-page-order] .alcove-dock-icons {
+    align-self: stretch;
+    border-right: var(--border-w) solid var(--tea-keyline);
+  }
+  .commerce-dock[data-page-order] .alcove-dock-decision { align-self: stretch; gap: 0; }
+  .commerce-dock[data-page-order] .alcove-dock-amount,
+  .commerce-dock[data-page-order] .alcove-dock-decision > .alcove-dock-amount-text {
+    align-self: stretch;
+    padding: 0 var(--order-plaque-amount-pad-end) 0 var(--order-plaque-cell-pad);
+    border: 0;
+    border-right: var(--border-w) solid var(--tea-keyline);
+    border-radius: 0;
+    background: none;
+  }
+  .commerce-dock[data-page-order] .alcove-dock-cta-total {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    padding: 0 var(--order-plaque-total-pad);
+    border-right: var(--border-w) solid var(--tea-keyline);
+  }
+  .commerce-dock[data-page-order] .alcove-dock-add {
+    align-self: stretch;
+    justify-content: center;
+    min-height: var(--tap-min);
+    padding: 0 var(--order-plaque-add-pad);
+    border: 0;
+    border-radius: 0;
+    background: rgb(var(--tea-gold-rgb) / 0.1);
+    color: var(--tea-gold-lt);
+    letter-spacing: var(--order-plaque-add-ls);
+  }
+  /* The price list opens above the frame and needs air before the stock line. */
+  .commerce-dock[data-page-order] div:not(:empty) + .alcove-dock-strip { margin-top: var(--space-3); }
+}
+/* The desk keeps its bar as it was: the amount first, keep and share last. */
+@media (min-width: 1024px) {
+  .commerce-dock .alcove-dock-icons { order: 1; }
+}
+
+/* ── The fade behind the bottom bars on a phone ─────────────────────────────
+   Page text scrolling under the navigation, and under the order bar where
+   there is one, read through them (Adrian, 2026-12-07). The page's own ground
+   rises behind the bars instead: clear from a little above the highest bar,
+   nearly solid at its top edge, solid from its middle down. No blur, and it
+   takes no taps. One layer for every page (App.tsx), taller while an order
+   bar is on the page. Under every panel and dialog, which open over it. */
+.edge-fade {
+  --edge-fade-rgb: var(--tea-bg-rgb);
+  --edge-fade-bar-top: calc(var(--bottom-nav-floor) + var(--bottom-nav-h));
+  --edge-fade-bar-h: var(--bottom-nav-h);
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  block-size: calc(var(--edge-fade-bar-top) + var(--edge-fade-reach));
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgb(var(--edge-fade-rgb) / 0) 0,
+    rgb(var(--edge-fade-rgb) / 0.85) var(--edge-fade-reach),
+    rgb(var(--edge-fade-rgb) / 1) calc(var(--edge-fade-reach) + var(--edge-fade-bar-h) / 2));
+}
+html:has(.tj-immersive) .edge-fade { --edge-fade-rgb: var(--tj-read-bg-rgb); }
+body:has(.commerce-dock) .edge-fade {
+  --edge-fade-bar-top: var(--order-bar-top);
+  --edge-fade-bar-h: var(--order-dock-h, var(--order-plaque-h));
+}
+@media (min-width: 1024px) {
+  .edge-fade { display: none; }
+}
