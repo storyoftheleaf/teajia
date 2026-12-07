@@ -404,9 +404,10 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
         <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-legend={stockNote ? '' : undefined}>
           {/* The stock line sits on the frame's top keyline, the way the
               tea's class sits on the name plaque (the same shared part). On
-              the desk it is the second line under the amount instead. */}
+              the desk it is the second line under the amount instead. The
+              amount button already says it aloud. */}
           {stockNote && (
-            <p className="label-plate__edge label-plate__edge--class">
+            <p className="label-plate__edge label-plate__edge--class" aria-hidden={!fixedPack || undefined}>
               <span className="alcove-dock-legend">{stockNote}</span>
               <span className="label-plate__rule" aria-hidden="true" />
             </p>
