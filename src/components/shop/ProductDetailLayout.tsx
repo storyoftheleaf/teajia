@@ -78,7 +78,7 @@ export function ProductDetailLayout({
   const { pathname, search, hash } = useLocation();
   const input = useRef<HTMLInputElement>(null);
   /* The bar's height, for what clears it: the fade behind the bottom bars
-     and the footer's last line (card-utilities.css). A tea's plaque and a
+     and the footer's last line (card-utilities.css). A tea's order line and a
      teaware bar differ, and the price list grows it while open. */
   const measureDock = useCallback((el: HTMLDivElement | null) => {
     if (!el || typeof ResizeObserver === 'undefined') return;
@@ -177,7 +177,7 @@ export function ProductDetailLayout({
             {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
             {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
             {tasting}
-            {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock commerce-price-surface paper-surface dark z-nav">{order}</div>}
+            {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
             {history}
             {journal}
             {reading && <AlcoveAboutSection reading={reading} variant="page" />}

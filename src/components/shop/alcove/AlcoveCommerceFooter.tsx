@@ -151,30 +151,20 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   const isRail = variant === 'rail';
   const isDocked = variant === 'docked';
   const dockedSoldOut = isDocked && !!onChooseAmount && isSoldOut && item.stock_g <= 0;
-  /* The page's order bar (docked with onChooseAmount): a dark plaque with one
-     keyline frame, like the tea's name plaque. */
-  const plaque = isDocked && !!onChooseAmount;
+  /* The page's order bar (docked with onChooseAmount): on a phone, one line
+     of type in the bottom bar's upper storey. */
+  const orderBar = isDocked && !!onChooseAmount;
   const reserveLow =
     item.sessionReserveGrams != null &&
     item.sessionReserveGrams > 0 &&
     item.stock_g <= item.sessionReserveGrams &&
     !isSoldOut;
-  /* On the order bar the stock line is said inside the bar: on the frame's
-     top keyline on a phone, under the amount on the desk. A loose line over
-     the bar's top edge broke its shape (Adrian, 2026-12-07). The whole
-     sentence about the last few grams goes in the price list, where the
-     amount is chosen. */
-  const stockNote = !plaque || dockedSoldOut
-    ? undefined
-    : reserveLow
-      ? `Last ~${item.stock_g}g`
-      : stockStatus.level !== 'ok' ? stockStatus.label : undefined;
-  const reserveSentence = plaque && reserveLow
+  /* The order bar carries no stock line (Adrian, 2026-12-07: "You can
+     remove the low stock warning"). The whole sentence about the last few
+     grams is in the price list, where the amount is chosen. */
+  const reserveSentence = orderBar && reserveLow
     ? `Last ~${item.stock_g}g available. We\u2019ll confirm quantity before dispatching.`
     : undefined;
-  const amountNote = stockNote
-    ? <span className="alcove-dock-note" data-testid="order-bar-stock-note">{stockNote}</span>
-    : null;
   /* A whole cake / brick / tuo earns a cell of its own, but only when the tea
      itself says how heavy one is and one is worth buying whole. A 5 g tuo is
      how the tea is packed, not an amount: nobody orders one, they order 25 g
@@ -348,7 +338,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
     >
       {/* Stock line, only when it carries a warning. "In stock" is implied by
           an enabled order button, and the pinned bar pays for every row. */}
-      {!plaque && stockStatus.level !== 'ok' && (
+      {!orderBar && stockStatus.level !== 'ok' && (
         <div className="mb-2.5 flex items-center justify-center gap-[7px]">
           <span aria-hidden="true" style={{ ...STOCK_DOT, background: stockStatus.color }} />
           <span
@@ -361,7 +351,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       )}
 
       {/* Session reserve soft warning */}
-      {!plaque && reserveLow && (
+      {!orderBar && reserveLow && (
           <p className="m-0 mb-2 text-center font-sans text-ui-10 tracking-[0.04em] text-tea-gold">
             Last ~{item.stock_g}g available. We&rsquo;ll confirm quantity before dispatching.
           </p>
@@ -401,17 +391,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
 
       {/* The selected quantity, its total and the add action stay together. */}
       {isDocked && onChooseAmount ? (
-        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-legend={stockNote ? '' : undefined}>
-          {/* The stock line sits on the frame's top keyline, the way the
-              tea's class sits on the name plaque (the same shared part). On
-              the desk it is the second line under the amount instead. The
-              amount button already says it aloud. */}
-          {stockNote && (
-            <p className="label-plate__edge label-plate__edge--class" aria-hidden={!fixedPack || undefined}>
-              <span className="alcove-dock-legend">{stockNote}</span>
-              <span className="label-plate__rule" aria-hidden="true" />
-            </p>
-          )}
+        <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined}>
           {/* Keep and share come first on a phone; the desk puts them last. */}
           {!(dockedSoldOut && isTea) && <div className="alcove-dock-icons flex shrink-0 items-center">
             <button
@@ -459,12 +439,12 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
             </div>
           )}
           {!dockedSoldOut && <div className="alcove-dock-decision" role="group" aria-label="Choose and add a tea amount">
-            {fixedPack ? <span className="alcove-dock-amount-text"><span className="font-display text-ui-17 tabular-nums text-tea-text">{grams} g</span>{amountNote}</span> : <Button variant="plain"
+            {fixedPack ? <span className="alcove-dock-amount-text"><span className="font-display text-ui-17 tabular-nums text-tea-text">{grams} g</span></span> : <Button variant="plain"
               type="button"
               onClick={() => setAmountsOpen(open => !open)}
               aria-expanded={amountsOpen}
               aria-controls={amountsId}
-              aria-label={`Change amount, currently ${activeCell?.label ?? `${grams} g`}${stockNote ? `. ${stockNote}` : ''}`}
+              aria-label={`Change amount, currently ${activeCell?.label ?? `${grams} g`}`}
               className="alcove-dock-amount tap-target"
             >
               <span className="alcove-dock-amount-text">
@@ -474,7 +454,6 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                     {amountsOpen ? '▴' : '▾'}
                   </span>
                 </span>
-                {amountNote}
               </span>
             </Button>}
             <span className="alcove-dock-cta-total shrink-0 tabular-nums" data-testid="buyer-selected-total">
@@ -491,8 +470,10 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               disabled={isSoldOut}
               className="alcove-dock-add tap-target inline-flex items-center"
               data-state={justAdded ? 'added' : 'default'}
+              aria-label={justAdded ? undefined : 'Add to order'}
             >
-              {justAdded ? 'Added' : 'Add to order'}
+              {/* The narrowest phones show only "Add", so the total is never cut. */}
+              {justAdded ? 'Added' : <>Add<span aria-hidden="true" className="alcove-dock-add-rest whitespace-pre"> to order</span></>}
             </Button>
           </div>}
           {/* No order button here. With something in the order it made a

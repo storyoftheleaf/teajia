@@ -226,7 +226,9 @@ The mobile bottom tab bar (52px + safe-area-inset-bottom) overlaps page content 
 
 On `lg+`, all of these reset to 0/standard — no `lg:` override needed.
 
-Behind the bars on a phone, one fixed layer (`.edge-fade`, in `App.tsx`) brings the page's own ground up from the screen's foot to 24px above the highest bar, so text scrolling under the capsule (and the shop's order bar, where there is one) stops reading through. Never add a second fade or a backdrop of your own to a bottom bar.
+Behind the bars on a phone, one fixed layer (`.edge-fade`, in `App.tsx`) brings the page's own ground up from the screen's foot to 24px above the highest bar, so text scrolling under the capsule (and the bar's upper storey, where there is one) stops reading through. Never add a second fade or a backdrop of your own to a bottom bar.
+
+The bar's upper storey (`.nav-storey`, Adrian 2026-12-07, "Dark upper storey"): on a tea page the order line (keep, share, amount, total, Add as a gold field in the storey's right end), on the shop "Search the shop" and the filter glyph. It sits on the capsule as one object at its full width, rounded at the top, in the price list's dark ground; the capsule's top corners go square and its top keyline is the join. Every other page has the capsule alone, unchanged. Anything new for that place goes into the one storey; never a second bar above the capsule.
 
 ---
 

@@ -280,9 +280,14 @@ test('shows the product price with lining figures in IDR', async ({ page }) => {
   await page.getByRole('button', { name: /Change amount, currently/ }).click();
   for (const total of [dockTotal, page.getByTestId('amount-total-50')]) {
     await expect(total).toHaveCSS('font-variant-numeric', /lining-nums/);
-    await expect(total).toHaveCSS('font-family', /Plus Jakarta Sans/);
-    await expect(total).toHaveCSS('font-size', '13px');
   }
+  // The price list's totals are set small in the sans; on a phone the bar's
+  // storey sets its total in the display serif, as one line of type with the
+  // amount (Adrian, 2026-12-07).
+  await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-family', /Plus Jakarta Sans/);
+  await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-size', '13px');
+  if ((page.viewportSize()?.width ?? 1280) < 1024) await expect(dockTotal).toHaveCSS('font-family', /Cormorant Garamond/);
+  else await expect(dockTotal).toHaveCSS('font-family', /Plus Jakarta Sans/);
 });
 
 test.describe('refined public shop', () => {

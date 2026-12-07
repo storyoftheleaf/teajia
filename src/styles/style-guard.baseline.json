@@ -1,15 +1,15 @@
 {
   "master": "src/styles/tokens.css",
   "totals": {
-    "colors": 1530,
-    "sizes": 1546,
-    "fonts": 717
+    "colors": 1527,
+    "sizes": 1545,
+    "fonts": 715
   },
   "files": {
     "index.html": {
-      "colors": 10,
+      "colors": 8,
       "sizes": 1,
-      "fonts": 4
+      "fonts": 2
     },
     "src/App.tsx": {
       "colors": 0,
@@ -942,8 +942,8 @@
       "fonts": 0
     },
     "src/styles/card-utilities.css": {
-      "colors": 175,
-      "sizes": 628,
+      "colors": 174,
+      "sizes": 627,
       "fonts": 19
     },
     "src/styles/reader-animations.css": {
