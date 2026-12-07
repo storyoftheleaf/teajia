@@ -30,10 +30,16 @@ export function readDeliveryPlugin({ articles = READ_ARTICLE_MODULES } = {}) {
     if (privateModules) return privateModules;
     const roots = new Map(Object.entries(articles).map(([href, file]) => [clean(path.resolve(root, file)), href]));
     const publicModules = new Set();
-    // Reusable byline markup carries no story prose and is already visible on
-    // the published porcelain conversation. Sharing it must not require all
-    // four conversations to be published together.
-    const publicHelpers = ['src/pages/read/conversation/Byline.tsx', 'src/pages/read/conversation/byline.css'];
+    // The conversation template (everything in src/pages/read/conversation/
+    // outside pieces/) carries no story prose: the words live in pieces/. It
+    // is public, so stories that share it never need each other published.
+    // Until 2026-12-07 only the byline was, and once The Long Way to the Cup
+    // (a draft) used the template too, Porcelain and Tea's layout became a
+    // private file shared by both, refused to every signed-out reader because
+    // the draft was unpublished: the featured story sat on its loading emblem.
+    const template = clean(path.resolve(root, 'src/pages/read/conversation')) + '/';
+    const pieces = template + 'pieces/';
+    const isPublicHelper = id => { const file = clean(id); return file.startsWith(template) && !file.startsWith(pieces); };
     const visitPublic = id => {
       if (roots.has(clean(id)) || publicModules.has(id)) return;
       publicModules.add(id);
@@ -41,7 +47,7 @@ export function readDeliveryPlugin({ articles = READ_ARTICLE_MODULES } = {}) {
       for (const dep of [...(info?.importedIds ?? []), ...(info?.dynamicallyImportedIds ?? [])]) visitPublic(dep);
     };
     for (const id of api.getModuleIds()) {
-      if (api.getModuleInfo(id)?.isEntry || publicHelpers.some(file => clean(id) === clean(path.resolve(root, file)))) visitPublic(id);
+      if (api.getModuleInfo(id)?.isEntry || isPublicHelper(id)) visitPublic(id);
     }
     if ([...publicModules].some(id => clean(id).startsWith(clean(path.resolve(root, 'src/pages/read/conversation/pieces')) + '/'))) {
       throw new Error('Private story data imported by public code. Keep story words behind Read delivery.');
@@ -85,6 +91,10 @@ export function readDeliveryPlugin({ articles = READ_ARTICLE_MODULES } = {}) {
           if (chunk.type !== 'chunk') continue;
           const owners = new Set(Object.keys(chunk.modules).flatMap(id => [...(privateModules?.get(id) ?? [])]));
           if (!owners.size) continue;
+          // One private file for two stories means a reader of either needs
+          // both published, so a draft hides a live story. Shared code goes in
+          // the public template or is split per story.
+          if (owners.size > 1) this.error(`Read content ${fileName} is shared by ${[...owners].sort().join(' and ')}: a reader of one would need every one of them published. Move the shared code into src/pages/read/conversation/ (outside pieces/) or keep it in one story's own files.`);
           if (!fileName.startsWith('read-assets/')) this.error('Private Read modules entered a public chunk.');
           if (Object.keys(chunk.modules).some(id => !privateModules.has(id))) this.error(`Read content shares a chunk with public code: ${fileName}: ${Object.keys(chunk.modules).filter(id => !privateModules.has(id)).join(', ')}`);
           protectedAssets['/' + fileName] = { paths: [...owners].sort(), code: chunk.code };
