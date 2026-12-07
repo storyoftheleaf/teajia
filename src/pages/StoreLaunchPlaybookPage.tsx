@@ -1,3 +1,4 @@
+import { OFFERINGS_PATH } from '../lib/routes';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -39,7 +40,7 @@ const OpenATeaShop: React.FC = () => (
     <CoverBand
       src="/start/practice-row-1.webp"
       back={
-        <Link to="/start?way=open-a-space" className={`${TYPOGRAPHY_CLASSES.label} tap-target inline-flex items-center px-3 text-tea-text-sec hover:text-tea-text`}>
+        <Link to={`${OFFERINGS_PATH}?way=open-a-space`} className={`${TYPOGRAPHY_CLASSES.label} tap-target inline-flex items-center px-3 text-tea-text-sec hover:text-tea-text`}>
           Your tea space
         </Link>
       }

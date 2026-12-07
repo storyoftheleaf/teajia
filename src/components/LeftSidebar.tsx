@@ -35,7 +35,8 @@ import { homeBarOpen } from '../lib/homeBar';
 // away or brings it back. The canvas: outputs/sidebar-directions-2026-11-25.
 
 // 60px rail: "manage", the widest one-line word, sits inside it with room;
-// "tea table" and "tea spaces" go on two close lines (Adrian, 2026-11-27).
+// "tea table" goes on two close lines (Adrian, 2026-11-27); "offerings", one
+// long word, is set a size down (2026-12-07).
 // 56px drawer: a small glyph over each room's word, "sessions" and
 // "settings" the widest (Adrian, 2026-11-27, flush, slim).
 const RAIL_WIDTH_REM = 3.75;
@@ -148,8 +149,9 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
     : 'Sign in';
 
   // ── Render ────────────────────────────────────────────────────────────────
-  const railWord = (active: boolean) =>
-    `font-display text-ui-14 lowercase tracking-[0.04em] leading-none transition-colors duration-200 ${
+  // A long single word ("offerings") is set a size down with no added spacing, so it keeps air inside the 60px rail.
+  const railWord = (active: boolean, long = false) =>
+    `font-display ${long ? 'text-ui-13 tracking-normal' : 'text-ui-14 tracking-[0.04em]'} lowercase leading-none transition-colors duration-200 ${
       active ? 'text-tea-gold font-semibold' : 'text-tea-text-sec hover:text-tea-text'
     }`;
   // Active is decided here, not appended after: the stylesheet orders
@@ -209,12 +211,13 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             };
             // `rail-stacked` sets a two-word label on two lines held close
             // ("tea" over "table"), so it fits the rail and reads as one word.
+            const long = !item.label.includes(' ') && item.label.length > 8;
             return item.path ? (
-              <Link key={item.id} to={item.path} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive)}`} style={isActive ? activeGlow : undefined}>
+              <Link key={item.id} to={item.path} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive, long)}`} style={isActive ? activeGlow : undefined}>
                 {item.label}
               </Link>
             ) : (
-              <button key={item.id} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive)}`} style={isActive ? activeGlow : undefined}>
+              <button key={item.id} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive, long)}`} style={isActive ? activeGlow : undefined}>
                 {item.label}
               </button>
             );

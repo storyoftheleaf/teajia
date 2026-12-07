@@ -2,6 +2,7 @@ import type { Section } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
 import { teaTableOpen } from '../lib/teaTable';
 import { teaHousesOpen } from '../lib/teaHouses';
+import { OFFERINGS_PATH } from '../lib/routes';
 
 /**
  * The site's four sections, read by the phone bar (BottomTabBar), the desktop
@@ -14,8 +15,12 @@ import { teaHousesOpen } from '../lib/teaHouses';
  * words below.
  */
 
-/** The four words with the new bar on. Change a word here, on this one line, and the bar, the rail and Home follow. */
-export const BAR_WORDS = { read: 'Read', table: 'Tea table', houses: 'Tea spaces', shop: 'Shop' } as const;
+/**
+ * The four words with the new bar on. Change a word here, on this one line, and the bar, the rail and Home follow.
+ * Offerings took the place of Tea spaces (Adrian, 2026-12-07): the rooms where tables happen moved under Tea
+ * table, and Offerings holds what Teajia offers and every way to take part ("how people can engage with the site").
+ */
+export const BAR_WORDS = { read: 'Read', table: 'Tea table', offerings: 'Offerings', shop: 'Shop' } as const;
 
 /**
  * Read's three shelves, the row at the top of /read, /read/lessons and /wisdom
@@ -29,7 +34,7 @@ export const READ_SHELVES = [
 ] as const;
 export type ReadShelfId = (typeof READ_SHELVES)[number]['id'];
 
-export type BarSectionId = 'read' | 'advise' | 'table' | 'houses' | 'shop';
+export type BarSectionId = 'read' | 'advise' | 'table' | 'offerings' | 'shop';
 
 export interface BarSection {
   id: BarSectionId;
@@ -59,23 +64,23 @@ export function tableDoor(): string {
 }
 
 /**
- * Where "house" goes. The Tea Houses overview while the portfolio is open;
- * until then Advise, so the word never leads to a missing page.
+ * Where the tea spaces page is, under Tea table: the rooms at /tea-houses
+ * while the portfolio is open, and nowhere (null) until then, so no row
+ * leads to a missing page.
  */
-export function housesDoor(): string {
-  // Adrian, 2026-11-27 (4.20): Advise until Tea Houses opens, so nobody lands on a missing page.
-  return teaHousesOpen() ? '/tea-houses' : '/advise';
+export function teaSpacesDoor(): string | null {
+  return teaHousesOpen() ? '/tea-houses' : null;
 }
 
 const READ_LIGHTS = ['/read', '/article', '/craft', '/learn', '/wisdom', '/magazine'] as const;
-const TABLE_LIGHTS = ['/tea-table', '/tea-feed', '/events', '/event', '/people', '/sits', '/session'] as const;
-const HOUSES_LIGHTS = ['/tea-houses', '/store', '/advise', '/consult', '/spaces', '/find-a-table', '/for-your-space'] as const;
+const TABLE_LIGHTS = ['/tea-table', '/tea-feed', '/events', '/event', '/people', '/sits', '/session', '/tea-houses', '/spaces', '/find-a-table'] as const;
+const OFFERINGS_LIGHTS = [OFFERINGS_PATH, '/start', '/advise', '/consult', '/for-your-space', '/store-launch-playbook', '/discover'] as const;
 
 function launchFour(): readonly BarSection[] {
   return [
     { id: 'read', label: BAR_WORDS.read, section: 'MAGAZINE', path: '/read', lights: READ_LIGHTS },
     { id: 'table', label: BAR_WORDS.table, section: 'EVENTS', path: tableDoor(), lights: TABLE_LIGHTS },
-    { id: 'houses', label: BAR_WORDS.houses, section: 'OFFERINGS', path: housesDoor(), lights: HOUSES_LIGHTS },
+    { id: 'offerings', label: BAR_WORDS.offerings, section: 'OFFERINGS', path: OFFERINGS_PATH, lights: OFFERINGS_LIGHTS },
     { id: 'shop', label: BAR_WORDS.shop, section: 'SHOP' },
   ];
 }
@@ -109,5 +114,5 @@ export function barSectionActive(item: BarSection, pathname: string, activeSecti
 
 /** What keys 1 to 5 open with the new bar on: Home, then the four words in bar order. */
 export function sectionKeyPaths(): readonly string[] {
-  return ['/', '/read', tableDoor(), housesDoor(), '/shop'];
+  return ['/', '/read', tableDoor(), OFFERINGS_PATH, '/shop'];
 }

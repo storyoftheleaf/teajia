@@ -41,8 +41,46 @@ const row = (way: string, n: number) => `/start/${way}-row-${n}.webp`;
 /** Offer an article, where the shared offer form lives. */
 export const OFFER_A_PIECE_PATH = '/account/settings?articleOffer=write';
 
-/** The ways in, in Adrian's order and under his names; the eighth's words are a placeholder. */
+/**
+ * The ways in, under Adrian's names. Since the page became the Offerings
+ * front (Adrian, 2026-12-07), what Teajia does for a space or a business
+ * comes first, then hosting, then the rest in his first order.
+ */
 export const START_WAYS: StartWay[] = [
+  {
+    // One way in for a space, opened or supplied, with the choices inside
+    // (Adrian, 2026-12-02: "the same place has different options inside").
+    // "I want to open a space" and "Tea for my business" were two ways to the
+    // same pages. The title and line are placeholders until he names them.
+    id: 'open-a-space',
+    title: 'Your tea space',
+    line: 'Open one, or bring tea to the one you have',
+    lede: 'Twenty years in tea culture, from Taiwan to Bali. Open a tea space from the first idea, or bring tea, training and sessions to the one you have.',
+    action: 'Start a conversation',
+    to: '/advise',
+    photo: cover('open-a-space'),
+    position: '50% 55%',
+    things: [
+      { title: 'Open a tea space', line: 'design, tea selection, training, opening', to: '/advise', photo: row('open-a-space', 1) },
+      { title: 'Tea for your business', line: 'hotels, studios and retreats: tea kept in stock, a team that can serve it', to: '/for-your-space', photo: row('business', 1) },
+      { title: 'Open a tea shop', line: 'from the first order to the shelf', to: '/store-launch-playbook', photo: row('open-a-space', 2) },
+      { title: 'Visit a tea space', line: 'come and sit', to: '/tea-houses/visit', photo: row('open-a-space', 3), open: teaHousesOpen },
+    ],
+  },
+  {
+    id: 'hosts',
+    title: 'Hosts & Professionals',
+    line: 'Tools for sourcing, stock, and events',
+    lede: 'Free to host, and your record is yours. Keep your teas, your tables and your guests in one place.',
+    action: 'Host a table',
+    to: HOST_TABLE_PATH,
+    photo: cover('hosts'),
+    position: '50% 50%',
+    things: [
+      { title: 'Host a table', line: 'invite, pour, and keep the record', to: HOST_TABLE_PATH, photo: row('hosts', 1) },
+      { title: 'Your shop and stock', line: 'sourcing, stock, invoices and events', to: '/admin', photo: row('hosts', 2) },
+    ],
+  },
   {
     id: 'discover',
     title: 'Discover your tea',
@@ -88,40 +126,6 @@ export const START_WAYS: StartWay[] = [
       { title: 'Your tasting journal', line: 'write what you found, and keep it yours', to: '/account/journal', photo: row('practice', 2) },
       { title: 'Your tea chest', line: 'every tea you hold, and what is left', to: '/account/cellar', photo: row('practice', 3) },
       { title: 'The tea table', line: 'what happened at the tables', to: '/tea-table', photo: row('practice', 4), open: teaTableOpen },
-    ],
-  },
-  {
-    // One way in for a space, opened or supplied, with the choices inside
-    // (Adrian, 2026-12-02: "the same place has different options inside").
-    // "I want to open a space" and "Tea for my business" were two ways to the
-    // same pages. The title and line are placeholders until he names them.
-    id: 'open-a-space',
-    title: 'Your tea space',
-    line: 'Open one, or bring tea to the one you have',
-    lede: 'Twenty years in tea culture, from Taiwan to Bali. Open a tea space from the first idea, or bring tea, training and sessions to the one you have.',
-    action: 'Start a conversation',
-    to: '/advise',
-    photo: cover('open-a-space'),
-    position: '50% 55%',
-    things: [
-      { title: 'Open a tea space', line: 'design, tea selection, training, opening', to: '/advise', photo: row('open-a-space', 1) },
-      { title: 'Tea for your business', line: 'hotels, studios and retreats: tea kept in stock, a team that can serve it', to: '/for-your-space', photo: row('business', 1) },
-      { title: 'Open a tea shop', line: 'from the first order to the shelf', to: '/store-launch-playbook', photo: row('open-a-space', 2) },
-      { title: 'Visit a tea space', line: 'come and sit', to: '/tea-houses/visit', photo: row('open-a-space', 3), open: teaHousesOpen },
-    ],
-  },
-  {
-    id: 'hosts',
-    title: 'Hosts & Professionals',
-    line: 'Tools for sourcing, stock, and events',
-    lede: 'Free to host, and your record is yours. Keep your teas, your tables and your guests in one place.',
-    action: 'Host a table',
-    to: HOST_TABLE_PATH,
-    photo: cover('hosts'),
-    position: '50% 50%',
-    things: [
-      { title: 'Host a table', line: 'invite, pour, and keep the record', to: HOST_TABLE_PATH, photo: row('hosts', 1) },
-      { title: 'Your shop and stock', line: 'sourcing, stock, invoices and events', to: '/admin', photo: row('hosts', 2) },
     ],
   },
   {
