@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BandDrawing, BandLine, BandPhoto, BandRun, SplitBand } from './TeaSpaceBands';
+import { BandDrawing, BandImage, BandKicker, BandLine, BandPhoto, BandRun, SplitBand } from './TeaSpaceBands';
+import { PhotoCard, PHOTO_CARD_IMG } from '../shared/PhotoCard';
+import { ROMAN_LOWER } from '../../pages/start/startWays';
 import { SpaceGlyph } from './drawings';
 import { isTeajiaWork, useTeaSpaces, type PublicTeaSpace } from '../../lib/teaHousesApi';
 import { mediaUrl } from '../../lib/mediaUrl';
@@ -72,4 +74,55 @@ export const TeaSpaceRoomBands: React.FC<{ spaces: readonly PublicTeaSpace[]; wo
 export const TeajiaWorkBands: React.FC<{ bare?: boolean }> = ({ bare }) => {
   const { work } = useTeaSpaceRooms();
   return <TeaSpaceRoomBands spaces={work.filter(space => space.photos[0])} work bare={bare} />;
+};
+
+/**
+ * The rooms as a row of photograph doors (Tea table, Adrian 2026-12-07: "hard
+ * to know which one to click on"): each room one card, the whole card its
+ * link, its name and line over the picture and Enter always shown. Tall
+ * cards, so the eye looks into each room. One across on a phone, two on a
+ * tablet, three from desktop.
+ */
+export const TeaSpaceRoomCards: React.FC<{
+  spaces: readonly PublicTeaSpace[];
+  kicker?: React.ReactNode;
+  heading?: React.ReactNode;
+  headingId?: string;
+  line?: React.ReactNode;
+}> = ({ spaces, kicker, heading, headingId, line }) => {
+  if (spaces.length === 0) return null;
+  return (
+    <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-10">
+      {(kicker || heading) && (
+        <header className="mb-8 lg:mb-10">
+          {kicker && <BandKicker>{kicker}</BandKicker>}
+          {heading && <h2 id={headingId} className="tsb-heading">{heading}</h2>}
+          {line && <BandLine>{line}</BandLine>}
+        </header>
+      )}
+      <nav aria-labelledby={headingId} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {spaces.map((space, index) => (
+          <PhotoCard
+            key={space.id}
+            to={teaSpacePath(space.id)}
+            testId="tea-spaces-space"
+            heightClass="h-[var(--room-card-h)] lg:h-[var(--room-card-h-lg)]"
+            numeral={ROMAN_LOWER[index]}
+            kicker={space.area ?? undefined}
+            title={space.name}
+            line={space.line}
+            cueShown
+            lightShade
+            photo={(
+              <span className="absolute inset-0 -z-20 overflow-hidden bg-tea-surface">
+                {space.photos[0]
+                  ? <span className={`block h-full w-full ${PHOTO_CARD_IMG}`}><BandImage src={mediaUrl(space.photos[0])} alt={space.name} /></span>
+                  : <span className="flex h-full w-full items-center justify-center"><SpaceGlyph kind="home" /></span>}
+              </span>
+            )}
+          />
+        ))}
+      </nav>
+    </div>
+  );
 };
