@@ -33,15 +33,16 @@ export async function sendFairShots(accountId: string, onProgress: () => void): 
   const shots = await fairShots.list(accountId, day.fairId);
   const counts = new Map<string, number>();
   for (const shot of shots) {
-    const key = shot.kind === 'bag' ? `bag-${shot.maker}-${shot.bag}` : `card-${shot.maker}`;
-    counts.set(key, (counts.get(key) ?? 0) + 1);
+    // A price line is not a photo: it must not move the numbers in the photos' file names.
+    const key = shot.kind === 'bag' ? `bag-${shot.maker}-${shot.bag}` : shot.kind === 'card' ? `card-${shot.maker}` : '';
+    if (key) counts.set(key, (counts.get(key) ?? 0) + 1);
     if (shot.sent) continue;
     const importId = await ensureImport(accountId, day!, shot.maker, save);
     try {
       if (shot.kind === 'price') {
         await api.curateImports.addSource(importId, { kind: 'paste', pasted_text: `Bag ${shot.bag} price: ${shot.text}`, idempotency_key: shot.id });
       } else if (shot.blob) {
-        const file = new File([shot.blob], shotFileName(shot, counts.get(shot.kind === 'bag' ? `bag-${shot.maker}-${shot.bag}` : `card-${shot.maker}`)!), { type: shot.blob.type || 'image/jpeg' });
+        const file = new File([shot.blob], shotFileName(shot, counts.get(key) ?? 1), { type: shot.blob.type || 'image/jpeg' });
         await api.curateImports.uploadEvidence(importId, file, shot.id);
       }
       await fairShots.put({ ...shot, sent: true, error: undefined });
@@ -49,7 +50,9 @@ export async function sendFairShots(accountId: string, onProgress: () => void): 
     } catch (error) {
       await fairShots.put({ ...shot, error: error instanceof Error ? error.message : 'Not sent yet' });
       onProgress();
-      throw error;
+      // No connection: stop and try the whole queue again next round. A shot the
+      // server refused is kept and retried, but never holds up the rest of the day.
+      if (typeof navigator !== 'undefined' && !navigator.onLine) throw error;
     }
   }
 
@@ -78,12 +81,15 @@ async function ensureImport(accountId: string, day: FairDay, maker: number, save
   if (known) return known;
   const created = await api.curateImports.create({
     title: fairImportTitle(latest.name, maker),
-    journey_id: latest.journeyId,
     source_kind: 'paste',
     pasted_text: fairGuidance(latest.name, maker),
     idempotency_key: `fair-${latest.fairId}-maker-${maker}`,
   });
   const importId = created.batch.id;
+  // The journey is set after the create, never inside it: a replay of the create
+  // is matched on its whole body, so a journey that arrived between two tries
+  // would make the replay a conflict for good.
+  if (latest.journeyId) await api.curateImports.setJourney(importId, latest.journeyId);
   const now = loadFairDay(accountId) ?? latest;
   save({ ...now, makers: { ...now.makers, [maker]: { ...(now.makers[maker] ?? { n: maker, closed: false, reading: 'none' }), importId } } });
   return importId;
