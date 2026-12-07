@@ -11,6 +11,7 @@ import { useTeaSpaceRooms } from '../components/teaSpace/TeaSpaceRooms';
 import { BAR_WORDS } from '../components/navSections';
 import { OFFERINGS_PATH } from '../lib/routes';
 import { mediaUrl } from '../lib/mediaUrl';
+import { PhotoCard, PHOTO_CARD_IMG } from '../components/shared/PhotoCard';
 import { teaSpacePath } from './teaHouses/teaSpacePath';
 import EditablePhoto from './read/EditablePhoto';
 import StoryEditorBar from './read/StoryEditorBar';
@@ -91,20 +92,14 @@ const Gathering: React.FC<{ still: boolean }> = ({ still }) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.15 + index * 0.07 }}
         >
-          <Link
+          <PhotoCard
             to={wayPath(way.id)}
-            className={`group relative isolate block overflow-hidden rounded-md ${index === 0 ? 'h-56 lg:h-64' : 'h-56'} ${FOCUS}`}
-          >
-            <Photo way={way} className="absolute inset-0 -z-20" imgClassName="scale-[1.04] transition-transform duration-[1400ms] ease-out group-hover:scale-[1.12] motion-reduce:transform-none" />
-            <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-tea-bg/10 via-tea-bg/60 to-tea-bg" />
-            <span aria-hidden="true" className="pointer-events-none absolute inset-2 scale-[.97] rounded-md border border-tea-gold opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-60 group-focus-visible:scale-100 group-focus-visible:opacity-60" />
-            <span aria-hidden="true" className="absolute left-5 top-4 font-display text-ui-18 italic text-tea-gold-lt">{ROMAN_LOWER[index]}</span>
-            <span className="absolute inset-0 flex flex-col justify-end p-5">
-              <span className={`${TYPOGRAPHY_CLASSES.h2} block font-normal text-tea-text`}>{way.title}</span>
-              <span className="type-door-words mt-1 block text-tea-text-sec">{way.line}</span>
-              <span aria-hidden="true" className="label-caps mt-3 flex items-center gap-2 text-tea-gold-lt transition-all duration-500 after:h-px after:w-6 after:bg-current after:transition-all after:duration-500 group-hover:after:w-10 lg:translate-y-1.5 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">Enter</span>
-            </span>
-          </Link>
+            heightClass={index === 0 ? 'h-56 lg:h-64' : 'h-56'}
+            photo={<Photo way={way} className="absolute inset-0 -z-20" imgClassName={PHOTO_CARD_IMG} />}
+            numeral={ROMAN_LOWER[index]}
+            title={way.title}
+            line={way.line}
+          />
         </motion.div>
       ))}
     </nav>
