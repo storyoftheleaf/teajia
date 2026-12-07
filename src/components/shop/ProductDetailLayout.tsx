@@ -170,11 +170,12 @@ export function ProductDetailLayout({
               if (files.length) upload.mutate(files);
             }} />}
             {upload.isError && <span role="alert">{upload.error.message || 'The photo could not be added. Try again.'}</span>}
+            {/* The shop's own tasting opens the page, above the facts (Adrian, 2026-12-07). */}
+            {tasting}
             <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} />
             {hasProductActions && actions && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
             {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
             {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
-            {tasting}
             {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock commerce-price-surface paper-surface dark z-nav">{order}</div>}
             {history}
             {journal}

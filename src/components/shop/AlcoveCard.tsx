@@ -542,6 +542,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
       impressions={impressions}
       verifiedOnly={layout === 'page' || !isAdmin}
       journalElsewhere={layout === 'page'}
+      opening={layout === 'page'}
     />
   );
 

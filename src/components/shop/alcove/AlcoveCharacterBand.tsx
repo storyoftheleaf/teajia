@@ -49,6 +49,8 @@ interface AlcoveCharacterBandProps {
   verifiedOnly?: boolean;
   /** The product page sets the tasting journal after the story instead of here. */
   journalElsewhere?: boolean;
+  /** The tea page opens with the shop's own tasting, above the facts (Adrian, 2026-12-07). */
+  opening?: boolean;
 }
 
 const POTENTIAL_LABELS: Record<string, string> = {
@@ -116,7 +118,7 @@ function TermLine({ label, terms, onTermClick }: {
 
 // Only the owner's product tasting carries exact-lot authorization. Guest words
 // come from the placement endpoint so withdrawing an excerpt also removes it here.
-function LotTasting({ item, impressions, onTermClick, journalElsewhere }: Pick<AlcoveCharacterBandProps, 'item' | 'onTermClick' | 'journalElsewhere'> & {
+function LotTasting({ item, impressions, onTermClick, journalElsewhere, opening }: Pick<AlcoveCharacterBandProps, 'item' | 'onTermClick' | 'journalElsewhere' | 'opening'> & {
   impressions: ProductImpression[];
 }) {
   const tasting = item.tastingSource === 'owner' ? item.tasting : undefined;
@@ -137,6 +139,26 @@ function LotTasting({ item, impressions, onTermClick, journalElsewhere }: Pick<A
     if (!terms.length || published.has(textKey(terms.map(resolveTermLabel).join(' ')))) return [];
     return [{ id, label, terms }];
   });
+  const journalBelow = !journalElsewhere && journal.length > 0 && <div className="mx-5"><ProductImpressions impressions={journal} /></div>;
+  // His own words open the page: unframed and centred under the photos, the
+  // taste words beneath, then the facts (Adrian picked this, 2026-12-07,
+  // "good but too big", so it keeps to body sizes).
+  if (opening && (lines.length > 0 || quotes.length > 0)) return <>
+    <section aria-label="Taste" className="own-tasting" data-testid="own-tasting">
+      {quotes.length > 0 && <figure className="own-tasting-said m-0">
+        {quotes.map(note => <blockquote key={note.id} className="m-0 font-display text-ui-20 italic leading-[1.45] text-tea-text lg:text-ui-22">{note.text}</blockquote>)}
+        <figcaption className={`${LABEL} own-tasting-signed m-0 text-tea-gold`}>Tjia, curator</figcaption>
+      </figure>}
+      {lines.length > 0 && <div className="own-tasting-words">
+        {lines.map(({ id, label, terms }) => <div key={id} className="own-tasting-word">
+          <p className={`${LABEL} m-0 text-tea-text-sec`}>{label}</p>
+          <CharacterTerms className={`${BODY} text-tea-text`} labels={terms.map(resolveTermLabel)}
+            onChoose={onTermClick && (index => onTermClick(terms[index], id))} />
+        </div>)}
+      </div>}
+    </section>
+    {journalBelow}
+  </>;
   // The centred band holds the taste words only. The shop's own starred notes
   // are the curator writing about the tea (Adrian signs as Tjia, 2026-11-24),
   // so they stand under the band in his voice rather than inside it.
@@ -157,7 +179,7 @@ function LotTasting({ item, impressions, onTermClick, journalElsewhere }: Pick<A
         </figure>)}
       </div>}
     </section>}
-    {!journalElsewhere && journal.length > 0 && <div className="mx-5"><ProductImpressions impressions={journal} /></div>}
+    {journalBelow}
   </>;
 }
 
@@ -177,9 +199,10 @@ export const AlcoveCharacterBand: React.FC<AlcoveCharacterBandProps> = ({
   impressions = [],
   verifiedOnly = false,
   journalElsewhere = false,
+  opening = false,
 }) => {
   if (verifiedOnly) return <>
-    <LotTasting item={item} impressions={impressions} onTermClick={onTermClick} journalElsewhere={journalElsewhere} />
+    <LotTasting item={item} impressions={impressions} onTermClick={onTermClick} journalElsewhere={journalElsewhere} opening={opening} />
     {onTaste && <AlcoveTastingPlate entry={tastingEntry} onTaste={intent => onTaste(item, intent)} />}
   </>;
   const tasting = item.tasting;
