@@ -1,3 +1,4 @@
+import { OFFERINGS_PATH } from '../lib/routes';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
@@ -208,7 +209,7 @@ export const ForYourSpacePage: React.FC = () => {
         position="50% 60%"
         back={
           <button
-            onClick={() => navigate('/start?way=open-a-space')}
+            onClick={() => navigate(`${OFFERINGS_PATH}?way=open-a-space`)}
             className="tap-target flex items-center gap-2 px-3 text-tea-text-sec hover:text-tea-text transition-colors duration-200"
             style={{ fontFamily: 'var(--font-sans)' }}
           >

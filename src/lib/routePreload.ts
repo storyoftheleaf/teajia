@@ -10,7 +10,8 @@ import type { PreloadableComponent } from './lazyWithRetry';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Page = Pick<PreloadableComponent<any>, 'preload'>;
-type Group = Array<[path: string, page: Page]>;
+type Entry = readonly [path: string, page: Page, exact?: boolean];
+type Group = Entry[];
 
 const groups = new Set<Group>();
 
@@ -36,9 +37,10 @@ export function preloadRoute(href: string): void {
     pathname = url.pathname;
   } catch { return; }
   for (const group of groups) {
-    let best: [string, Page] | undefined;
+    let best: Entry | undefined;
     for (const entry of group) {
-      if (matches(entry[0], pathname) && (!best || entry[0].length > best[0].length)) best = entry;
+      const matchesPage = entry[2] ? pathname.replace(/\/+$/, '') === entry[0] : matches(entry[0], pathname);
+      if (matchesPage && (!best || entry[0].length > best[0].length)) best = entry;
     }
     if (best) void best[1].preload();
   }

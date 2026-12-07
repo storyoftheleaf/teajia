@@ -10,7 +10,6 @@ import { teaTableKey, type TeaTableItem } from '../../lib/teaTableContract';
 import { teaHousesOpen } from '../../lib/teaHouses';
 import { useTeaHouseWork } from '../../lib/teaHousesApi';
 import { teaHousePagePath } from '../../lib/teaHousesContract';
-import { housesDoor } from '../../components/navSections';
 import { homeDoorsLaunchFour } from './homeDoors';
 import EditablePhoto from '../read/EditablePhoto';
 import { useLiveStoryEdit } from '../read/storyEdit';
@@ -88,11 +87,6 @@ export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = ''
   </nav>
   );
 };
-
-/** Where the consult plate leads with the new bar: Tea Houses once its pages are open, otherwise the consult as today. */
-export function consultPlatePath(): string {
-  return teaHousesOpen() ? housesDoor() : '/advise';
-}
 
 const STRIP_LINK = 'group block min-w-0 rounded-md border border-tea-border bg-tea-surface p-4 hover:border-tea-gold focus-visible:outline-tea-gold';
 

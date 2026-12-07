@@ -122,6 +122,7 @@
   --band-gutter: clamp(24px, 6vw, 112px);
   --band-pad: clamp(64px, 9vw, 136px);
   --band-cover-h: clamp(640px, 92vh, 880px);
+  --band-cover-short-h: clamp(520px, 72vh, 720px); /* a section front whose doors start on the first screen */
   --band-split-h: clamp(460px, 48vw, 680px);
   --band-photo-h: clamp(320px, 86vw, 420px);    /* a photo half on a phone */
   --band-action-h: clamp(540px, 62vw, 720px);
@@ -509,6 +510,11 @@
   --tea-footer-band: #14100b;
   --tea-footer-ink: #cdc0a8;
   --tea-footer-ink-dim: #b3a283;
+  /* The line over the footer's photograph. */
+  --tea-footer-ink-bright: #efe6d4;
+  --footer-photo-h: 340px;
+  --footer-photo-fade: linear-gradient(to bottom, rgb(20 16 11 / 0.15) 0%, rgb(20 16 11 / 0.55) 55%, var(--tea-footer-band) 100%);
+  --footer-photo-h-desk: 460px;
 
   /* The Read section's own palette, 2026-09-20. src/pages/read/immersive.tsx
      used to own these as literal hex in a `C` object, deliberately outside the

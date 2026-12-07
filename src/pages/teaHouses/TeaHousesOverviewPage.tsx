@@ -2,11 +2,14 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { BAR_WORDS } from '../../components/navSections';
 import {
-  ActionBand, Band, BandDoors, BandDrawing, BandImage, BandLine, BandPhoto, BandRows, BandRun, CoverBand, SplitBand, TeaSpaceRoot, type BandDoorPicture,
+  ActionBand, Band, BandDoors, BandImage, BandRows, CoverBand, TeaSpaceRoot, type BandDoorPicture,
 } from '../../components/teaSpace/TeaSpaceBands';
-import { KettleDrawing, RoomPlan, ShelfDrawing, SpaceGlyph, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
+import { TeaSpaceRoomBands, useTeaSpaceRooms } from '../../components/teaSpace/TeaSpaceRooms';
+import { KettleDrawing, RoomPlan, ShelfDrawing, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
 import { useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
 import { mediaUrl } from '../../lib/mediaUrl';
+import { TEA_SPACES_TITLE } from '../../lib/teaHouses';
+import { OFFERINGS_PATH } from '../../lib/routes';
 import { teaSpacePath } from './teaSpacePath';
 import { HOST_TABLE_PATH } from '../../hooks/useMayHost';
 
@@ -24,7 +27,9 @@ import { HOST_TABLE_PATH } from '../../hooks/useMayHost';
  * through rooms (option 1, "The rooms"): one band per shown space, its
  * photograph, its name, one line on its look and whose it is, each opening
  * the space's own page (TeaSpacePage). Then making a space of your own, then
- * every Tea spaces page in three rows: Visit, Make your own, Work with Teajia.
+ * every Tea spaces page in three rows: Visit, Make your own, Offerings
+ * (the section the offer pages belong to since 2026-12-07; the page itself sits
+ * under Tea table).
  *
  * Built from the tea space bands (src/components/teaSpace/, 2026-12-02): the
  * cover photograph full-bleed with the title over it, the houses beside a
@@ -41,6 +46,7 @@ const DOOR_PICTURES: Record<string, BandDoorPicture> = {
   '/spaces': { drawing: <TwoCupsDrawing /> },
   '/find-a-table': { photo: '/read/porcelain-and-tea/cup-on-wood.jpg', position: '50% 50%' },
   '/tea-houses/ideas': { photo: '/start/new-to-tea-row-3.webp', position: '50% 55%' },
+  [OFFERINGS_PATH]: { photo: '/start/hosts-cover.webp', position: '50% 50%' },
   '/advise': { drawing: <RoomPlan kind="quiet" /> },
   '/for-your-space': { photo: '/start/business-cover.webp', position: '50% 60%' },
   '/store-launch-playbook': { drawing: <ShelfDrawing /> },
@@ -63,11 +69,12 @@ export default function TeaHousesOverviewPage() {
   const spaces = useTeaSpaces();
   const hasWork = (work.data?.houses.length ?? 0) > 0;
   const houses = spaces.data?.houses ?? [];
-  const ownSpaces = spaces.data?.spaces ?? [];
+  // Teajia's work at a house of its own shows as a door under Offerings, not as a room to sit in.
+  const { rooms: ownSpaces, work: workSpaces } = useTeaSpaceRooms();
   // Every Tea spaces page is listed here, in three rows, so none is found
   // only from a side link (site map, 2026-12-02). The row names are
   // placeholders until Adrian names them.
-  const rows: { label: string; doors: { to: string; label: string }[] }[] = [
+  const rows: { label: string; doors: { to: string; label: string; picture?: BandDoorPicture }[] }[] = [
     {
       label: 'Visit',
       doors: [
@@ -81,12 +88,19 @@ export default function TeaHousesOverviewPage() {
       doors: [{ to: '/tea-houses/ideas', label: 'Ideas for your own space' }],
     },
     {
-      label: 'Work with Teajia',
+      label: BAR_WORDS.offerings,
       doors: [
+        // The section's own front, then its pages (Adrian, 2026-12-07).
+        { to: OFFERINGS_PATH, label: 'All ways in' },
         // The design offer, reachable from Create (home board, create-1).
         { to: '/advise', label: 'Open a tea space' },
         { to: '/for-your-space', label: 'Tea for your business' },
         { to: '/store-launch-playbook', label: 'Open a tea shop' },
+        ...workSpaces.map(space => ({
+          to: teaSpacePath(space.id),
+          label: space.name,
+          picture: space.photos[0] ? { photo: mediaUrl(space.photos[0]) } : undefined,
+        })),
         ...(hasWork ? [
           { to: '/tea-houses/build', label: 'Build one with me' },
           { to: '/tea-houses/work', label: 'Houses I have worked on' },
@@ -94,7 +108,7 @@ export default function TeaHousesOverviewPage() {
       ],
     },
   ];
-  const title = BAR_WORDS.houses;
+  const title = TEA_SPACES_TITLE;
 
   return (
     <TeaSpaceRoot testId="tea-houses-overview" revealDeps={[houses.length, ownSpaces.length, hasWork]} padNav>
@@ -116,38 +130,7 @@ export default function TeaHousesOverviewPage() {
       />
 
       {/* The rooms: one band per shown space, photograph and words swapping sides on desktop. */}
-      {ownSpaces.length > 0 && (
-        <BandRun>
-          {ownSpaces.map(space => (
-            <SplitBand
-              key={space.id}
-              kicker={space.area ?? undefined}
-              title={<Link to={teaSpacePath(space.id)} className="tap-target">{space.name}</Link>}
-              level={2}
-              media={space.photos[0]
-                ? <BandPhoto src={mediaUrl(space.photos[0])} />
-                : <BandDrawing><SpaceGlyph kind="home" /></BandDrawing>}
-            >
-              <div data-testid="tea-spaces-space">
-                {space.line && <BandLine>{space.line}</BandLine>}
-                {space.keeper ? (
-                  <p className="tsb-meta">A space of {space.keeper}</p>
-                ) : space.served_by && (
-                  <p className="tsb-meta">
-                    A space of{' '}
-                    <Link to={`/people/${encodeURIComponent(space.served_by.slug)}`} className="tap-target inline-flex items-center underline underline-offset-4">
-                      {space.served_by.name}
-                    </Link>
-                  </p>
-                )}
-                <p className="tsb-meta">
-                  <Link to={teaSpacePath(space.id)} className="tap-target inline-flex items-center">See the space</Link>
-                </p>
-              </div>
-            </SplitBand>
-          ))}
-        </BandRun>
-      )}
+      <TeaSpaceRoomBands spaces={ownSpaces} />
 
       {houses.length > 0 && (
         <Band heading="Tea houses and their spaces" headingId="tea-spaces-houses-heading" testId="tea-spaces-houses">
@@ -185,7 +168,7 @@ export default function TeaHousesOverviewPage() {
       {rows.map(row => (
         <Band key={row.label} heading={row.label} label={row.label} testId="tea-spaces-row">
           <BandDoors
-            doors={row.doors.map(door => ({ ...door, picture: DOOR_PICTURES[door.to] ?? FALLBACK_PICTURE }))}
+            doors={row.doors.map(door => ({ ...door, picture: door.picture ?? DOOR_PICTURES[door.to] ?? FALLBACK_PICTURE }))}
           />
         </Band>
       ))}

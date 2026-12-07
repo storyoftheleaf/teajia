@@ -2,7 +2,7 @@ import { Suspense, type ComponentType } from 'react';
 import { Route } from 'react-router-dom';
 import { ErrorBoundary } from '../../admin/components/ErrorBoundary';
 import { EmblemLoader } from '../../components/shared/EmblemLoader';
-import { lazyWithRetry } from '../../lib/lazyWithRetry';
+import { lazyPreload } from '../../lib/lazyWithRetry';
 import { teaHousesOpen } from '../../lib/teaHouses';
 
 /**
@@ -12,13 +12,13 @@ import { teaHousesOpen } from '../../lib/teaHouses';
  * none is registered, so each address answers exactly as an address that
  * does not exist (A4 review, finding 12).
  */
-const TeaHousesVisitPage = lazyWithRetry(() => import('../TeaHousesVisitPage'));
-const TeaHousesOverviewPage = lazyWithRetry(() => import('./TeaHousesOverviewPage'));
-const TeaHousesBuildPage = lazyWithRetry(() => import('./TeaHousesBuildPage'));
-const TeaHousesWorkPage = lazyWithRetry(() => import('./TeaHousesWorkPage'));
-const TeaHousePortfolioPage = lazyWithRetry(() => import('./TeaHousePortfolioPage'));
-const TeaSpaceIdeasPage = lazyWithRetry(() => import('./TeaSpaceIdeasPage'));
-const TeaSpacePage = lazyWithRetry(() => import('./TeaSpacePage'));
+const TeaHousesVisitPage = lazyPreload(() => import('../TeaHousesVisitPage'), EmblemLoader);
+export const TeaHousesOverviewPage = lazyPreload(() => import('./TeaHousesOverviewPage'), EmblemLoader);
+const TeaHousesBuildPage = lazyPreload(() => import('./TeaHousesBuildPage'), EmblemLoader);
+const TeaHousesWorkPage = lazyPreload(() => import('./TeaHousesWorkPage'), EmblemLoader);
+const TeaHousePortfolioPage = lazyPreload(() => import('./TeaHousePortfolioPage'), EmblemLoader);
+const TeaSpaceIdeasPage = lazyPreload(() => import('./TeaSpaceIdeasPage'), EmblemLoader);
+const TeaSpacePage = lazyPreload(() => import('./TeaSpacePage'), EmblemLoader);
 
 const page = (Page: ComponentType) => <ErrorBoundary><Suspense fallback={<EmblemLoader />}><Page /></Suspense></ErrorBoundary>;
 

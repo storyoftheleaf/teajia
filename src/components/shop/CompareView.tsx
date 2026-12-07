@@ -69,12 +69,6 @@ export const CompareView: React.FC<CompareViewProps> = ({ items, onClose }) => {
         ),
     },
     {
-      label: 'Mood',
-      render: (item) => (
-        <span className="text-sm italic text-tea-text-sec">{item.mood || '\u2014'}</span>
-      ),
-    },
-    {
       label: 'Description',
       render: (item) => (
         <p className="text-sm leading-relaxed text-tea-text-sec line-clamp-4">

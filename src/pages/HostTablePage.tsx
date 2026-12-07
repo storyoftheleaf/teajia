@@ -26,7 +26,7 @@ import { tableFormDefaults } from '../lib/tableDefaults';
 import { SiteNotFound } from '../components/SiteNotFound';
 import { LoadFailed } from '../components/shared/LoadFailed';
 import { PART_QUERY, partView } from '../lib/closedPart';
-import { useTeaSpaces } from '../lib/teaHousesApi';
+import { isTeajiaWork, useTeaSpaces } from '../lib/teaHousesApi';
 import { mediaUrl } from '../lib/mediaUrl';
 import { SpaceAsksSection } from '../components/host/SpaceAsks';
 
@@ -170,7 +170,7 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
   // Everyone else's shown spaces (Adrian, 2026-12-05): a table there opens on the owner's yes.
   const shown = useTeaSpaces();
   const otherSpaces: TableCardSpace[] = yourTablePlaceOpen() ? (shown.data?.spaces ?? [])
-    .filter(other => !spaces.some(own => own.id === other.id))
+    .filter(other => !isTeajiaWork(other) && !spaces.some(own => own.id === other.id))
     .map(other => ({
       id: other.id, name: other.name, area_hint: other.area, theirs: true, owner: other.served_by?.name ?? null,
       photo_url: other.photos[0] ? mediaUrl(other.photos[0]) : null,

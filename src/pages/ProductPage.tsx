@@ -10,8 +10,8 @@ import { reviewedLotProse } from '../wisdom/reference/namedTeaLots';
 import { normalizeTeaType } from '../wisdom';
 import { cultivarPath, resolveLineage } from '../components/wisdom/TeaLineage';
 import type { TeaReferenceProduct } from '../components/wisdom/TeaReference';
-import { TastingSession, type TastingItem } from '../components/tasting/TastingSession';
-import { TastingEditorModal } from '../admin/components/TastingEditorModal';
+import type { TastingItem } from '../components/tasting/TastingSession';
+import { lazyWithRetry } from '../lib/lazyWithRetry';
 import { EmblemLoader } from '../components/shared/EmblemLoader';
 import type { InventoryItem } from '../types';
 import type { Product } from '../admin/types';
@@ -30,6 +30,9 @@ import { ownKindLabel } from '../components/shop/productDetailFields';
 import { YoursStrip, type YoursStripNav } from '../components/shop/YoursStrip';
 import { boughtTeaItem, boughtTopLine, useMyBoughtTeas } from '../lib/myBoughtTeas';
 
+// Reading a tea needs neither the tasting wheel nor the admin details form.
+const TastingSession = lazyWithRetry(() => import('../components/tasting/TastingSession').then(m => ({ default: m.TastingSession })));
+const TastingEditorModal = lazyWithRetry(() => import('../admin/components/TastingEditorModal').then(m => ({ default: m.TastingEditorModal })));
 
 interface ProductPageProps {
   onAddToCart?: (item: InventoryItem, qty: number, total: number) => void;
@@ -96,16 +99,19 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const requestedStoreSlug = searchParams.get('store')?.trim();
   const storeSlug = requestedStoreSlug || persistedStoreSlug;
   const shopHref = storeSlug ? `/shop?store=${encodeURIComponent(storeSlug)}` : '/shop';
-  const { inventory, isLoading, isError: inventoryError, refetch: refetchInventory } = useInventory();
+  const activeStore = resolveInventoryStoreSlug(searchParams, persistedStoreSlug);
+  const scopedListing = !link && activeStore !== DEFAULT_PUBLIC_STORE_SLUG;
+  // A private link carries its own tea while the shop checks availability.
+  // Public links reuse a warm grid row or load the single product directly.
+  const { inventory, refetch: refetchInventory } = useInventory(link ? true : scopedListing ? false : 'cached');
   const { isAdmin, isAuthenticated } = useAuth();
 
-  const scopedListing = !link && Boolean(requestedStoreSlug && requestedStoreSlug !== DEFAULT_PUBLIC_STORE_SLUG);
   const browseItem = useMemo(() => scopedListing ? null : findProductByRouteParam(inventory, routeKey), [scopedListing, inventory, routeKey]);
-  const activeStore = resolveInventoryStoreSlug(searchParams, persistedStoreSlug);
   const linkedProduct = useQuery({
     queryKey: ['storefront', 'product', activeStore, routeKey],
     queryFn: () => fetchStoreProduct(activeStore, routeKey!),
-    enabled: !link && !!routeKey && (scopedListing || (!isLoading && !browseItem)),
+    enabled: !link && !!routeKey && !browseItem,
+    networkMode: 'always',
     refetchOnMount: scopedListing ? 'always' : true,
     retry: false,
   });
@@ -117,7 +123,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const { byId: boughtById } = useMyBoughtTeas();
   const boughtFallback = !link && routeKey ? boughtById.get(routeKey) : undefined;
   const item = link
-    ? (browseItem ?? (isLoading ? null : link.fallbackItem))
+    ? (browseItem ?? link.fallbackItem)
     : browseItem ?? (checkingSeller ? null : linkedProduct.isError ? (boughtFallback ? boughtTeaItem(boughtFallback) : null) : linkedProduct.data);
   const bought = item ? boughtById.get(item.id) : undefined;
   const yoursLine = link ? link.yoursLine : bought ? boughtTopLine(bought) : undefined;
@@ -232,8 +238,12 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
     } as Product;
   }, [adminTastingItem, adminRecord]);
 
-  // Inventory still loading on a cold load: hold the frame, don't 404 early.
-  if (!item && (checkingSeller || (!scopedListing && isLoading) || linkedProduct.isLoading)) {
+  const refreshProduct = () => {
+    if (link || browseItem) void refetchInventory();
+    else if (routeKey) void linkedProduct.refetch();
+  };
+
+  if (!item && (checkingSeller || linkedProduct.isLoading)) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <EmblemLoader />
@@ -241,14 +251,14 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
     );
   }
 
-  if (!item && (linkedProduct.isError || (!scopedListing && inventoryError))) {
+  if (!item && linkedProduct.isError) {
     return (
       <div role="alert" className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
         <h1 className="h2 mb-3">Product unavailable</h1>
         <p className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec mb-6 max-w-md`}>
           We could not load this product right now. Please try again.
         </p>
-        <button type="button" onClick={() => { if (!scopedListing) void refetchInventory(); if (routeKey) void linkedProduct.refetch(); }} className="btn-primary btn-primary-lg tap-target">
+        <button type="button" onClick={refreshProduct} className="btn-primary btn-primary-lg tap-target">
           Try again
         </button>
       </div>
@@ -520,43 +530,45 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
       </ProductDetailPageContext.Provider>
 
       {/* Tasting session (customers) */}
-      <AnimatePresence>
-        {tastingItem && (
-          <TastingSession
-            item={{ ...tastingItem, sourceType: 'product' }}
+      <React.Suspense fallback={<EmblemLoader />}>
+        <AnimatePresence>
+          {tastingItem && (
+            <TastingSession
+              item={{ ...tastingItem, sourceType: 'product' }}
+              startOnNotes={tastingOpensOnNotes}
+              onClose={() => setTastingItem(null)}
+              onOrderTea={(ordered: TastingItem) => {
+                // Already on this product's page: just close the session.
+                setTastingItem(null);
+                if (ordered.id !== item.id) {
+                  // A TastingItem carries only an id, so resolve it back to the
+                  // catalogue row to get its readable address.
+                  const orderedItem = findProductByRouteParam(inventory, ordered.id);
+                  navigate(buildPublicProductHref({ id: ordered.id, slug: orderedItem?.slug }, storeSlug));
+                }
+              }}
+            />
+          )}
+        </AnimatePresence>
+
+        {/* Admin: product tasting editor, same modal used from the admin panel */}
+        {adminTastingItem && adminTastingProductShim && (
+          <TastingEditorModal
             startOnNotes={tastingOpensOnNotes}
-            onClose={() => setTastingItem(null)}
-            onOrderTea={(ordered: TastingItem) => {
-              // Already on this product's page: just close the session.
-              setTastingItem(null);
-              if (ordered.id !== item.id) {
-                // A TastingItem carries only an id, so resolve it back to the
-                // catalogue row to get its readable address.
-                const orderedItem = findProductByRouteParam(inventory, ordered.id);
-                navigate(buildPublicProductHref({ id: ordered.id, slug: orderedItem?.slug }, storeSlug));
-              }
+            product={adminTastingProductShim}
+            // Edit on the card means "change this tea", so land on its details,
+            // but only once the full record is in hand.
+            canEditDetails={!!adminRecord}
+            startOnDetails
+            onDetailsChanged={refreshProduct}
+            onClose={() => { setAdminTastingItem(null); refreshProduct(); }}
+            onSaved={() => {
+              setAdminTastingItem(null);
+              refreshProduct();
             }}
           />
         )}
-      </AnimatePresence>
-
-      {/* Admin: product tasting editor, same modal used from the admin panel */}
-      {adminTastingItem && adminTastingProductShim && (
-        <TastingEditorModal
-          startOnNotes={tastingOpensOnNotes}
-          product={adminTastingProductShim}
-          // Edit on the card means "change this tea", so land on its details,
-          // but only once the full record is in hand.
-          canEditDetails={!!adminRecord}
-          startOnDetails
-          onDetailsChanged={refetchInventory}
-          onClose={() => { setAdminTastingItem(null); refetchInventory(); }}
-          onSaved={() => {
-            setAdminTastingItem(null);
-            refetchInventory();
-          }}
-        />
-      )}
+      </React.Suspense>
 
     </div>
   );

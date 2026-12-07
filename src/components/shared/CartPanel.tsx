@@ -4,7 +4,10 @@ import { createPortal } from 'react-dom';
 import { CartItem as AdminCartItem, ExchangeRate } from '../../admin/types';
 import { CartItem as PublicCartItem } from '../../types';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
-import { PublicCart } from './PublicCart';
+import { lazyPreload } from '../../lib/lazyWithRetry';
+import { EmblemLoader } from './EmblemLoader';
+
+const PublicCart = lazyPreload(() => import('./PublicCart').then(m => ({ default: m.PublicCart })));
 
 const AdminCart = lazy(() => import('./AdminCart').then(m => ({ default: m.AdminCart })));
 // The owner's buying basket: lazy, so the shop's own bundle never carries it.
@@ -45,6 +48,10 @@ type CartPanelProps = { isOpen: boolean; onClose: () => void } & (AdminProps | P
 
 export const CartPanel: React.FC<CartPanelProps> = (props) => {
   const { isOpen, onClose } = props;
+  // A first item gives the order panel a head start without loading its
+  // checkout and QR code dependencies for every visitor.
+  const hasOrder = props.mode === 'public' && props.cart.length > 0;
+  useEffect(() => { if (hasOrder) void PublicCart.preload(); }, [hasOrder]);
   const isAdmin = props.mode === 'admin';
 
   const focusTrapRef = useFocusTrap<HTMLDivElement>(isOpen);
@@ -177,22 +184,24 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
                 the panel rule), so the panel no longer spends a row on it. */}
             {/* Content */}
             <div className="flex flex-col flex-1 min-h-0">
-              <PublicCart
-                storeSlug={props.storeSlug}
-                storeName={props.storeName}
-                cart={props.cart}
-                onRemoveItem={props.onRemoveItem}
-                onUpdateQuantity={props.onUpdateQuantity}
-                onUpdatePacks={props.onUpdatePacks}
-                onAddItem={props.onAddItem}
-                isOpen={isOpen}
-                whatsappNumber={props.whatsappNumber}
-                contactEmail={props.contactEmail}
-                canBePaid={props.canBePaid}
-                checkoutState={props.checkoutState}
-                onRetryStore={props.onRetryStore}
-                onClose={onClose}
-              />
+              <Suspense fallback={<EmblemLoader />}>
+                <PublicCart
+                  storeSlug={props.storeSlug}
+                  storeName={props.storeName}
+                  cart={props.cart}
+                  onRemoveItem={props.onRemoveItem}
+                  onUpdateQuantity={props.onUpdateQuantity}
+                  onUpdatePacks={props.onUpdatePacks}
+                  onAddItem={props.onAddItem}
+                  isOpen={isOpen}
+                  whatsappNumber={props.whatsappNumber}
+                  contactEmail={props.contactEmail}
+                  canBePaid={props.canBePaid}
+                  checkoutState={props.checkoutState}
+                  onRetryStore={props.onRetryStore}
+                  onClose={onClose}
+                />
+              </Suspense>
             </div>
           </div>
         ) : props.mode === 'buying' || props.mode === 'inprocess' ? (

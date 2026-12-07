@@ -1,14 +1,12 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Navigate, useSearchParams } from 'react-router-dom';
 import { useStepParam } from '../../hooks/useStepParam';
-import { useQueryClient } from '@tanstack/react-query';
 import { Users, Store, Tag } from 'lucide-react';
 import { CustomersView } from './CustomersView';
 import { SourcesView } from './SourcesView';
 import { ContactTagsView } from '../views/ContactTagsView';
 import { useAppStore } from '../store';
 import { useAppStore as useMainStore, selectHasBundle, selectIsOwnerTier } from '../../lib/store';
-import { api } from '../../lib/api';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 
 // Customers, Suppliers and Tags since 2026-09-29 (todo/plans/archive/manage-regroup.md).
@@ -58,17 +56,6 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
   // Each tab is a step in history (CLAUDE.md, "Back and forward").
   const [, stepTab] = useStepParam('tab', activeTab);
   const setActiveTab = (tab: PeopleTab) => stepTab(tab, { only: true });
-
-  const queryClient = useQueryClient();
-  useEffect(() => {
-    if (canSeeSources) {
-      queryClient.prefetchQuery({
-        queryKey: ['purchase_orders'],
-        queryFn: () => api.purchaseOrders.list(),
-        staleTime: 1000 * 60 * 5,
-      });
-    }
-  }, [canSeeSources, queryClient]);
 
   if (movedTo) return <Navigate to={movedTo} replace />;
 

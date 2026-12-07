@@ -33,7 +33,7 @@ const SECTION_TITLES: Record<Section, string> = {
   HOME: SITE_TITLE,
   MAGAZINE: 'Magazine · Teajia',
   SHOP: 'Shop · Teajia',
-  OFFERINGS: 'Advise · Teajia',
+  OFFERINGS: 'Offerings · Teajia',
   EVENTS: 'Sessions · Teajia',
   YOUR_TABLE: 'Your Table · Teajia',
   ABOUT: 'About · Teajia',

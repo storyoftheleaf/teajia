@@ -10,10 +10,13 @@ describe('routePreload', () => {
     const loaded: string[] = [];
     const page = (name: string) => ({ preload: async () => { loaded.push(name); } });
     offs.push(registerRoutePreloads([['/read', page('read')], ['/read/lessons', page('lessons')], ['/shop', page('shop')]]));
+    offs.push(registerRoutePreloads([['/account', page('account'), true]]));
+    preloadRoute('/account/journal');
+    preloadRoute('/account/');
     preloadRoute('/read/lessons');
     preloadRoute('/shop/product/7');
     preloadRoute('/reading');
     preloadRoute('https://elsewhere.example/shop');
-    expect(loaded).toEqual(['lessons', 'shop']);
+    expect(loaded).toEqual(['account', 'lessons', 'shop']);
   });
 });

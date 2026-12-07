@@ -542,12 +542,17 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
       impressions={impressions}
       verifiedOnly={layout === 'page' || !isAdmin}
       journalElsewhere={layout === 'page'}
+      part={layout === 'page' ? 'rest' : undefined}
     />
   );
+  // The shop's own tasting opens the facts box on the page (Adrian, 2026-12-07).
+  const ownTasting = layout === 'page' ? (
+    <AlcoveCharacterBand item={item} legacyNotes={notes} onTermClick={onTermClick} impressions={impressions}
+      journalElsewhere part="lot" />
+  ) : undefined;
 
   // 5. About this tea: story + terroir + craft as one reading chapter
-  // A composed entry speaks for the introduction, lore, terroir and processing;
-  // mood and experience stay Adrian's own.
+  // A composed entry speaks for the introduction, lore, terroir and processing.
   const reading = teaReading(composed ? { ...item, description: '', lore: '', terroir: '', processingNotes: '' } : item, layout);
 
   /**
@@ -648,6 +653,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         privatePreview={Boolean(privatePreview)}
         teaOrder
         tasting={characterBand}
+        ownTasting={ownTasting}
         journal={composed ? undefined : <div className="mx-5">{pageJournal}</div>}
         reading={reading}
         related={<>{tableSection}{threadSection}</>}

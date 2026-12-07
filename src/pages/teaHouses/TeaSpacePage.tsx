@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BAR_WORDS } from '../../components/navSections';
+import { TEA_SPACES_TITLE } from '../../lib/teaHouses';
 import { Icons } from '../../components/Icons';
 import {
   ActionBand, Band, BandDrawing, BandImage, BandKicker, BandLine, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
@@ -14,7 +15,7 @@ import { EmblemLoader } from '../../components/shared/EmblemLoader';
 import { useSignedIn } from '../../hooks/useMayHost';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
-import { keeperLinkLabel, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
+import { isTeajiaWork, keeperLinkLabel, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
 
 /**
  * One tea space's own page, /tea-houses/space/:id (Adrian, 2026-12-04): "This
@@ -57,7 +58,7 @@ export default function TeaSpacePage() {
   const back = (
     <Link to="/tea-houses" className="tap-target flex items-center gap-2 px-3 font-sans text-ui-13 text-tea-text-sec transition-colors duration-200 hover:text-tea-text">
       <Icons.ChevronLeft className="h-4 w-4" aria-hidden="true" />
-      {BAR_WORDS.houses}
+      {TEA_SPACES_TITLE}
     </Link>
   );
 
@@ -65,7 +66,7 @@ export default function TeaSpacePage() {
   if (!space) {
     return (
       <TeaSpaceRoot testId="tea-space-page" padNav>
-        <Helmet><title>{`${BAR_WORDS.houses} · Teajia`}</title></Helmet>
+        <Helmet><title>{`${TEA_SPACES_TITLE} · Teajia`}</title></Helmet>
         <Band heading="This space is not shown just now" centered>
           <LoadFailed sentence="Its owner may have taken it off for a while, or it could not be opened just now." onRetry={() => { void query.refetch(); }} />
           <p className="tsb-meta"><Link to="/tea-houses" className="tap-target inline-flex items-center underline underline-offset-4">Every tea space</Link></p>
@@ -90,12 +91,13 @@ export default function TeaSpacePage() {
   // account's person; and no one else hosts at it from here.
   const keeper = space.keeper ?? null;
   const keeperLinks = space.keeper_links ?? [];
-  const hostHere = !owner.owned && !keeper && yourTablePlaceOpen();
+  const work = isTeajiaWork(space);
+  const hostHere = !owner.owned && !work && yourTablePlaceOpen();
 
   return (
     <TeaSpaceRoot testId="tea-space-page" revealDeps={[space.id, editing]} padNav>
       <Helmet>
-        <title>{`${space.name} · ${BAR_WORDS.houses} · Teajia`}</title>
+        <title>{`${space.name} · ${TEA_SPACES_TITLE} · Teajia`}</title>
         {space.line && <meta name="description" content={space.line} />}
       </Helmet>
 
@@ -109,7 +111,7 @@ export default function TeaSpacePage() {
             <SpacePhotoEditButton editor={photoEdit} url={cover} label="the cover photograph" />
           </>
         ) : undefined}
-        kicker={space.area ? `A tea space · ${space.area}` : 'A tea space'}
+        kicker={[work ? 'Set up by Teajia' : 'A tea space', space.area].filter(Boolean).join(' · ')}
         title={space.name}
         lede={editing
           ? <SpaceWords owner={owner} field="line" value={space.line} label="One line on its look" max={160}
@@ -209,14 +211,26 @@ export default function TeaSpacePage() {
         </Band>
       )}
 
-      <ActionBand
-        src={mediaUrl(closing)}
-        title="Ask for a"
-        italic="seat"
-        line="The next sits, and how to ask for one."
-        to="/events"
-        testId="tea-space-seat"
-      />
+      {work ? (
+        <ActionBand
+          src={mediaUrl(closing)}
+          kicker={<>{BAR_WORDS.offerings}</>}
+          title="Open a"
+          italic="tea space"
+          line="A tea space of your own, set up the same way."
+          to="/advise"
+          testId="tea-space-work"
+        />
+      ) : (
+        <ActionBand
+          src={mediaUrl(closing)}
+          title="Ask for a"
+          italic="seat"
+          line="The next sits, and how to ask for one."
+          to="/events"
+          testId="tea-space-seat"
+        />
+      )}
       {photoEdit.photoEditor}
     </TeaSpaceRoot>
   );
