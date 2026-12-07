@@ -107,10 +107,6 @@ function teaRow(page: Page, name: string) {
   return page.getByRole('region', { name: 'Teas served' }).getByTestId('session-tea').filter({ hasText: name }).first();
 }
 
-function chestRow(page: Page, name: string) {
-  return page.locator('li').filter({ hasText: name }).filter({ hasText: `From ${SESSION_TITLE}` }).first();
-}
-
 // A failing step leaves a picture where the report can point at it.
 test.afterEach(async ({ page }, info) => {
   if (info.status === info.expectedStatus) return;
@@ -183,8 +179,8 @@ for (const size of SIZES) {
 
       const teas = page.getByRole('region', { name: 'Teas served' });
       // Each tea is the shop's own row, opening the shop's own page.
-      await expect(teas.getByRole('button', { name: `Open ${WHITE}` })).toBeVisible();
-      await expect(teas.getByRole('button', { name: `Open ${RED}` })).toBeVisible();
+      await expect(teas.getByRole('button', { name: WHITE, exact: true })).toBeVisible();
+      await expect(teas.getByText(RED, { exact: true })).toBeVisible();
       await expect(teas.getByText(PLAIN_ASCII, { exact: true }).or(teas.getByText(PLAIN, { exact: true }))).toBeVisible();
       await expect(teas.getByRole('link', { name: /Grandmother/ })).toHaveCount(0);
 
@@ -192,8 +188,9 @@ for (const size of SIZES) {
       await expect(page.getByRole('heading', { name: 'Session playlist' })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Listen to the session playlist' }))
         .toHaveAttribute('href', 'https://music.sandbox.test/first-table');
-      // With the flag on, a tea can be kept: all three are offered to a signed-out guest.
-      await expect(teas.getByRole('button', { name: 'Keep this tea' })).toHaveCount(3);
+      // Each tea the shop sells carries the shop's Save plate and Taste (Keep folded into Save, 2026-12-07).
+      await expect(teas.getByRole('button', { name: `Save ${WHITE}` })).toBeVisible();
+      await expect(teas.getByRole('button', { name: 'Taste' }).first()).toBeVisible();
 
       await assertNoOverflow(page);
       for (const href of await page.locator('a').evaluateAll(links => links.map(link => (link as HTMLAnchorElement).href))) {
@@ -202,57 +199,12 @@ for (const size of SIZES) {
       seen.assertClean();
     });
 
-    test('3. a guest keeps a tea, signs in, comes back to the same page, and the tea reads In your Tea Chest', async ({ page }) => {
+    test('3. a guest saves a tea from the thank-you with the shop\'s Save plate', async ({ page }) => {
       const seen = watch(page);
       await page.goto(`/after-sit#${MEI_LINK}`);
       await expect(page.getByRole('heading', { level: 1, name: SESSION_TITLE })).toBeVisible();
-
-      // Signed out, the button asks for a sign-in rather than keeping anything.
-      await teaRow(page, WHITE).getByRole('button', { name: 'Keep this tea' }).click();
-      await expect(page).toHaveURL(/\/signin/);
-
-      await page.locator('#signin-identifier').fill('mei');
-      await page.locator('#signin-password').fill('mei');
-      await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-
-      // Back on the same page, still the same session, credential kept out of the address.
-      await expect(page).toHaveURL(/\/after-sit$/);
-      await expect(page.getByRole('heading', { level: 1, name: SESSION_TITLE })).toBeVisible();
-      await expect(page.getByRole('region', { name: 'Teas served' })).toBeVisible();
-
-      // The tea reads kept once the guest is signed in. If the page asks again
-      // (the tap before sign-in is not remembered), one more tap keeps it.
-      const row = teaRow(page, WHITE);
-      const keptLink = row.getByRole('link', { name: 'In your Tea Chest' });
-      const keepButton = row.getByRole('button', { name: 'Keep this tea' });
-      await expect(keptLink.or(keepButton)).toBeVisible();
-      if (await keepButton.count()) {
-        test.info().annotations.push({ type: 'observation', description: 'After sign-in the tea still offered Keep this tea; the first tap was not carried through.' });
-        await keepButton.click();
-      }
-      await expect(keptLink).toBeVisible();
-      await expect(keptLink).toHaveAttribute('href', '/account/cellar');
-
-      await assertNoOverflow(page);
-      seen.assertClean();
-    });
-
-    test('4. the Tea Chest shows where the tea came from, and Taste this opens the journal with its name', async ({ page }) => {
-      const seen = watch(page);
-      await signInGuest(page, ON_URL);
-      await page.goto('/account/cellar');
-
-      const row = chestRow(page, WHITE);
-      await expect(row).toBeVisible();
-      await expect(row.getByText(`From ${SESSION_TITLE}`)).toBeVisible();
-      await expect(row.getByText('Tasted, none held')).toBeVisible();
-      await assertNoOverflow(page);
-
-      await row.getByRole('button', { name: 'Taste this' }).click();
-      await expect(page).toHaveURL(/\/account\/journal\?chest=/);
-      await expect(page.getByText(WHITE, { exact: false }).first()).toBeVisible();
-      await expect(page.getByText('YOUR NOTES', { exact: false }).first()).toBeVisible();
-
+      await teaRow(page, WHITE).getByRole('button', { name: `Save ${WHITE}` }).click();
+      await expect(teaRow(page, WHITE).getByRole('button', { name: `Unsave ${WHITE}` })).toHaveAttribute('aria-pressed', 'true');
       await assertNoOverflow(page);
       seen.assertClean();
     });
@@ -261,7 +213,7 @@ for (const size of SIZES) {
       const seen = watch(page);
       await page.goto(`/after-sit#${MEI_LINK}`);
       // The tea opens as the shop's own page over the thank-you; the sit is remembered for the order.
-      await page.getByRole('region', { name: 'Teas served' }).getByRole('button', { name: `Open ${WHITE}` }).click();
+      await page.getByRole('region', { name: 'Teas served' }).getByRole('button', { name: WHITE, exact: true }).click();
       await expect(page.getByText('Poured at this sit', { exact: false }).first()).toBeVisible();
 
       await page.getByRole('button', { name: 'Add to order', exact: true }).click();
@@ -333,8 +285,8 @@ for (const size of SIZES) {
       await expect(page.getByText('Thank you for sitting with us. The white opened slowly; the red was the surprise.')).toBeVisible();
 
       const teas = page.getByRole('region', { name: 'Teas served' });
-      await expect(teas.getByRole('button', { name: `Open ${WHITE}` })).toBeVisible();
-      await expect(teas.getByRole('button', { name: `Open ${RED}` })).toBeVisible();
+      await expect(teas.getByRole('button', { name: WHITE, exact: true })).toBeVisible();
+      await expect(teas.getByText(RED, { exact: true })).toBeVisible();
       await expect(teas.getByText(PLAIN_ASCII, { exact: true }).or(teas.getByText(PLAIN, { exact: true }))).toBeVisible();
       await expect(page.getByRole('link', { name: READING })).toHaveAttribute('href', '/article/ft-before-a-white-tea');
       await expect(page.getByRole('heading', { name: 'Session playlist' })).toBeVisible();

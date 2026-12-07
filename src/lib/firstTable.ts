@@ -1,6 +1,6 @@
 // Launch 1, "the first table" (todo/plans/guests-and-tea-masters-launch-1-run.md).
 //
-// One switch for everything Launch 1 adds: "Keep this tea" on the thank-you,
+// One switch for everything Launch 1 adds: Save on the thank-you's teas,
 // a bought tea arriving in the Tea Chest, and a thank-you's tea links carrying
 // where an order began. Switched on when Adrian shipped Launch 1 on
 // 2026-11-26. To switch it off everywhere, set this constant to false.

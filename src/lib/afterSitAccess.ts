@@ -95,22 +95,6 @@ export async function afterSitDeviceKey(credential: string) {
   return `teajia-after-sit-${Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('')}`;
 }
 
-/** Launch 1: keep one poured tea in the signed-in guest's Tea Chest. Null when the link no longer allows it. */
-export async function keepAfterSitTea(credential: string, teaId: string, signInToken: string) {
-  const response = await fetchWithTimeout(`${API_URL}/api/after-sit/keep-tea`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${signInToken}` },
-    body: JSON.stringify({ credential, teaId }),
-    cache: 'no-store',
-    credentials: 'omit',
-    referrerPolicy: 'no-referrer',
-    reportIncident: false,
-  });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error('The tea could not be kept.');
-  return (await response.json() as { item: import('./teaChestTypes').CellarItem }).item;
-}
-
 /** One photograph from the table. `taker_first_name` is present only when the taker chose to show it. */
 export type SessionGalleryPhoto = { id: string; alt_text: string; taker_first_name: string | null; own: boolean };
 export type SessionGallery = { photos: SessionGalleryPhoto[]; can_add: boolean; waiting: boolean };
