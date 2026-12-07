@@ -209,6 +209,9 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
       playlist_url: extra?.playlist_url ?? null,
       reading: reading ? { slug: reading.slug, title: reading.title } : null,
     };
+    // The same teas as the shop's own rows (year, type, place, price and the
+    // tea's page), as the sit link and the public recap show them.
+    if (resolved.length > 0) body.served = resolved;
     // J8: a tasting's recap offers to add notes written on paper, one journal link per tea that has a record.
     // Launch 3 only (A3): with its switch off no recap is a tasting.
     body.is_tasting = anyoneHostsOpen(env) && Number(extra?.is_tasting) === 1;

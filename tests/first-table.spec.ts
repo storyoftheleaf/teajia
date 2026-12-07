@@ -104,7 +104,7 @@ async function withSessionLock<T>(work: () => Promise<T>): Promise<T> {
 }
 
 function teaRow(page: Page, name: string) {
-  return page.getByRole('region', { name: 'Teas served' }).locator('li').filter({ hasText: name }).first();
+  return page.getByRole('region', { name: 'Teas served' }).getByTestId('session-tea').filter({ hasText: name }).first();
 }
 
 function chestRow(page: Page, name: string) {
@@ -182,8 +182,9 @@ for (const size of SIZES) {
       await expect(page.getByText('Thank you for sitting with us. The white opened slowly; the red was the surprise.')).toBeVisible();
 
       const teas = page.getByRole('region', { name: 'Teas served' });
-      await expect(teas.getByRole('link', { name: WHITE })).toHaveAttribute('href', /\/shop\/product\/ft-old-tree-white/);
-      await expect(teas.getByRole('link', { name: RED })).toHaveAttribute('href', /\/shop\/product\/ft-mountain-red/);
+      // Each tea is the shop's own row, opening the shop's own page.
+      await expect(teas.getByRole('button', { name: `Open ${WHITE}` })).toBeVisible();
+      await expect(teas.getByRole('button', { name: `Open ${RED}` })).toBeVisible();
       await expect(teas.getByText(PLAIN_ASCII, { exact: true }).or(teas.getByText(PLAIN, { exact: true }))).toBeVisible();
       await expect(teas.getByRole('link', { name: /Grandmother/ })).toHaveCount(0);
 
@@ -259,9 +260,9 @@ for (const size of SIZES) {
     test('5. from the thank-you the guest opens the tea, adds it to the bag, and the order request is sent', async ({ page }) => {
       const seen = watch(page);
       await page.goto(`/after-sit#${MEI_LINK}`);
-      await page.getByRole('region', { name: 'Teas served' }).getByRole('link', { name: WHITE }).click();
-      await expect(page).toHaveURL(/\/shop\/product\/ft-old-tree-white/);
-      await expect(page).toHaveURL(/via=/);
+      // The tea opens as the shop's own page over the thank-you; the sit is remembered for the order.
+      await page.getByRole('region', { name: 'Teas served' }).getByRole('button', { name: `Open ${WHITE}` }).click();
+      await expect(page.getByText('Poured at this sit', { exact: false }).first()).toBeVisible();
 
       await page.getByRole('button', { name: 'Add to order', exact: true }).click();
       await page.getByRole('button', { name: /Open order with 1 item/ }).first().click();
@@ -332,8 +333,8 @@ for (const size of SIZES) {
       await expect(page.getByText('Thank you for sitting with us. The white opened slowly; the red was the surprise.')).toBeVisible();
 
       const teas = page.getByRole('region', { name: 'Teas served' });
-      await expect(teas.getByRole('link', { name: WHITE })).toHaveAttribute('href', /\/shop\/product\/ft-old-tree-white\?store=bali$/);
-      await expect(teas.getByRole('link', { name: RED })).toBeVisible();
+      await expect(teas.getByRole('button', { name: `Open ${WHITE}` })).toBeVisible();
+      await expect(teas.getByRole('button', { name: `Open ${RED}` })).toBeVisible();
       await expect(teas.getByText(PLAIN_ASCII, { exact: true }).or(teas.getByText(PLAIN, { exact: true }))).toBeVisible();
       await expect(page.getByRole('link', { name: READING })).toHaveAttribute('href', '/article/ft-before-a-white-tea');
       await expect(page.getByRole('heading', { name: 'Session playlist' })).toBeVisible();
