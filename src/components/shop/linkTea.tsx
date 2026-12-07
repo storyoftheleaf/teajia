@@ -11,7 +11,7 @@ import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generat
 import { entryClaimUses, entryLinkFor, entrySegments, type ComposedEntry } from '../../wisdom/reference/composedEntry';
 import type { ListingPassages } from '../../wisdom/reference/claims';
 import type { LinkTeaSource } from './linkTeaItem';
-import { styleInGeneral } from '../../wisdom/reference/noticeHeading';
+import { styleInGeneral, teaPageLabel } from '../../wisdom/reference/noticeHeading';
 
 export { linkTeaInventoryItem, type LinkTeaDetailFields, type LinkTeaSource } from './linkTeaItem';
 
@@ -162,7 +162,7 @@ export const LinkTeaEntry: React.FC<{ writing: LinkTeaWriting; className?: strin
         </>
       ) : passages.passages.map(passage => (
         <div key={passage.claim.claimId}>
-          <p className="label-caps text-tea-text-dim mb-2">{passage.claim.label}</p>
+          <p className="label-caps text-tea-text-dim mb-2">{teaPageLabel(passage.claim.label)}</p>
           <p className="font-body text-ui-15 leading-[1.75] text-tea-text m-0">{passage.claim.text}</p>
         </div>
       ))}
