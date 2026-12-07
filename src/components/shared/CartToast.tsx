@@ -48,8 +48,8 @@ const MICRO_LABEL = 'font-sans text-ui-10 uppercase tracking-[0.2em]';
  * against `right-8` on the desk. Motion owns only the animation transform.
  *
  * Vertical placement stays in CSS (`.cart-toast` in card-utilities.css), where
- * a `:has(.commerce-dock)` rule already lifts the band clear of the order bar
- * on a product page.
+ * a `:has(.nav-storey)` rule already lifts the band clear of the bottom bar's
+ * upper storey (a tea page's order bar, the shop's search line) on a phone.
  */
 export const CartToast: React.FC<CartToastProps> = ({
   itemName,

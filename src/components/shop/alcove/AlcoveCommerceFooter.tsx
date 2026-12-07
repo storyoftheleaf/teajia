@@ -151,9 +151,9 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   const isRail = variant === 'rail';
   const isDocked = variant === 'docked';
   const dockedSoldOut = isDocked && !!onChooseAmount && isSoldOut && item.stock_g <= 0;
-  /* The page's order bar (docked with onChooseAmount): a dark plaque with one
-     keyline frame, like the tea's name plaque. */
-  const plaque = isDocked && !!onChooseAmount;
+  /* The page's order bar (docked with onChooseAmount): on a phone, one line
+     of type in the bottom bar's upper storey. */
+  const orderBar = isDocked && !!onChooseAmount;
   const reserveLow =
     item.sessionReserveGrams != null &&
     item.sessionReserveGrams > 0 &&
@@ -162,7 +162,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   /* The order bar carries no stock line (Adrian, 2026-12-07: "You can
      remove the low stock warning"). The whole sentence about the last few
      grams is in the price list, where the amount is chosen. */
-  const reserveSentence = plaque && reserveLow
+  const reserveSentence = orderBar && reserveLow
     ? `Last ~${item.stock_g}g available. We\u2019ll confirm quantity before dispatching.`
     : undefined;
   /* A whole cake / brick / tuo earns a cell of its own, but only when the tea
@@ -338,7 +338,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
     >
       {/* Stock line, only when it carries a warning. "In stock" is implied by
           an enabled order button, and the pinned bar pays for every row. */}
-      {!plaque && stockStatus.level !== 'ok' && (
+      {!orderBar && stockStatus.level !== 'ok' && (
         <div className="mb-2.5 flex items-center justify-center gap-[7px]">
           <span aria-hidden="true" style={{ ...STOCK_DOT, background: stockStatus.color }} />
           <span
@@ -351,7 +351,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       )}
 
       {/* Session reserve soft warning */}
-      {!plaque && reserveLow && (
+      {!orderBar && reserveLow && (
           <p className="m-0 mb-2 text-center font-sans text-ui-10 tracking-[0.04em] text-tea-gold">
             Last ~{item.stock_g}g available. We&rsquo;ll confirm quantity before dispatching.
           </p>
