@@ -118,35 +118,6 @@ export function ProductDetailLayout({
       inline={inline} addPhoto={inline || hasShopPhotos ? undefined : addPhoto} />
   );
   const visibleFacts = facts.filter(fact => fact.value?.trim() || fact.content);
-  // PREVIEW ONLY (dev): ?nav=1|2|3 shows the three top bar options; &owner=1 shows Edit; &cart=N fakes the order count.
-  const navPreview = import.meta.env.DEV ? new URLSearchParams(search) : null;
-  const navLook = navPreview?.get('nav') ?? '';
-  if (navLook) {
-    const fakeCart = Number(navPreview?.get('cart') ?? 0);
-    const showEdit = navPreview?.get('owner') === '1';
-    const crumb = <Link to={shopHref} className="nav-preview-crumb"><Icons.Back className="h-3 w-3" /><span>Shop</span>{crumbType && <><span className="text-tea-text-dim">/</span><span>{crumbType}</span></>}</Link>;
-    const bag = fakeCart > 0 ? <button type="button" className="nav-preview-bag" aria-label="Open order"><Icons.Bag className="h-4 w-4" /><span className="text-tea-gold">{fakeCart}</span></button> : null;
-    const edit = showEdit ? <button type="button" className="nav-preview-edit">Edit</button> : null;
-    const previewIdentity = navLook === '2' ? { ...identity, previewEdges: { classEdge: crumb, topEnd: bag, footStart: edit } } : identity;
-    return <>
-      {navLook === '1' && <div className="nav-preview-row">{crumb}<span className="flex items-center gap-4">{edit}{bag}</span></div>}
-      {navLook === '3' && <><Link to={shopHref} aria-label="Back to shop" className="nav-preview-float nav-preview-float--left"><Icons.Back className="h-4 w-4" /></Link>
-        {(bag || edit) && <span className="nav-preview-float-end">{showEdit && <button type="button" className="nav-preview-float" aria-label="Edit"><Icons.Edit className="h-4 w-4" /></button>}{fakeCart > 0 && <button type="button" className="nav-preview-float" aria-label="Open order"><Icons.Bag className="h-4 w-4" /><span className="nav-preview-float-count">{fakeCart}</span></button>}</span>}</>}
-      <article className="tea-product-page mx-auto w-full max-w-screen-xl" data-sold-out={soldOut || undefined}>
-        <div className="tea-product-layout">
-          <div className="tea-product-plaque"><div className="relative lg:h-full"><AlcoveIdentityHeader {...previewIdentity} variant="plate" /></div></div>
-          <div className="tea-product-reading">
-            <AlcoveGallery key={`gallery-${item.id}`} {...gallery} layout="page" onExpandImage={setExpandedImage} addPhoto={hasShopPhotos ? addPhoto : undefined} />
-            {emptyGallery && addPhoto && <div className="tea-product-photo-empty">{addPhoto}</div>}
-            <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} />
-            {hasProductActions && actions && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
-            {order && <div ref={measureDock} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock commerce-price-surface paper-surface dark z-nav">{order}</div>}
-            {reading && <AlcoveAboutSection reading={reading} variant="page" />}
-          </div>
-        </div>
-      </article>
-    </>;
-  }
   return (
     <>
       {ownerPreviewNavigation ?? <div className="tea-product-nav mb-1 flex w-full items-center justify-between gap-4 border-b border-tea-border px-5 max-[383px]:gap-2 max-[383px]:px-3 lg:px-10">
