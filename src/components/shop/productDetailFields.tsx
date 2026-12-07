@@ -199,8 +199,9 @@ export function teaReading(item: InventoryItem, surface: 'card' | 'page'): Produ
       passage('Lore', reviewedLotProse(item.id, 'lore', item.lore)),
       passage('Terroir', reviewedLotProse(item.id, 'terroir', item.terroir)),
       passage('Processing', processing),
-      passage('Mood', item.mood),
-      passage('Experience', item.experience),
+      // Mood and Experience are not shown: every one on file came in with the
+      // first inventory sheet, written for the catalogue, not Adrian's tasting
+      // (Adrian, 2026-12-07). His own tasting shows at the top of the page.
     ],
   };
 }
