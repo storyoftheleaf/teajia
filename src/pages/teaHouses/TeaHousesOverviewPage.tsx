@@ -5,7 +5,7 @@ import {
   ActionBand, Band, BandDoors, BandDrawing, BandImage, BandLine, BandPhoto, BandRows, BandRun, CoverBand, SplitBand, TeaSpaceRoot, type BandDoorPicture,
 } from '../../components/teaSpace/TeaSpaceBands';
 import { KettleDrawing, RoomPlan, ShelfDrawing, SpaceGlyph, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
-import { useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
+import { isTeajiaWork, useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { teaSpacePath } from './teaSpacePath';
 import { HOST_TABLE_PATH } from '../../hooks/useMayHost';
@@ -63,7 +63,10 @@ export default function TeaHousesOverviewPage() {
   const spaces = useTeaSpaces();
   const hasWork = (work.data?.houses.length ?? 0) > 0;
   const houses = spaces.data?.houses ?? [];
-  const ownSpaces = spaces.data?.spaces ?? [];
+  // Teajia's work at a house of its own shows as a door under Work with Teajia, not as a room to sit in.
+  const shownSpaces = spaces.data?.spaces ?? [];
+  const ownSpaces = shownSpaces.filter(space => !isTeajiaWork(space));
+  const workSpaces = shownSpaces.filter(isTeajiaWork);
   // Every Tea spaces page is listed here, in three rows, so none is found
   // only from a side link (site map, 2026-12-02). The row names are
   // placeholders until Adrian names them.
@@ -87,6 +90,7 @@ export default function TeaHousesOverviewPage() {
         { to: '/advise', label: 'Open a tea space' },
         { to: '/for-your-space', label: 'Tea for your business' },
         { to: '/store-launch-playbook', label: 'Open a tea shop' },
+        ...workSpaces.map(space => ({ to: teaSpacePath(space.id), label: space.name })),
         ...(hasWork ? [
           { to: '/tea-houses/build', label: 'Build one with me' },
           { to: '/tea-houses/work', label: 'Houses I have worked on' },

@@ -27,7 +27,7 @@ import { useHeldTitle } from '../hooks/useHeldTitle';
 import { HOST_TABLE_PATH, hostedTablesOpen } from '../hooks/useMayHost';
 import { ActionBand, BandDoors, CoverBand, TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
 import { SpaceGlyph } from '../components/teaSpace/drawings';
-import { useTeaSpaces } from '../lib/teaHousesApi';
+import { isTeajiaWork, useTeaSpaces } from '../lib/teaHousesApi';
 import { teaSpacePath } from './teaHouses/teaSpacePath';
 
 // The Tea Table (todo/plans/tea-table.md; the rule is "The Tea Table" in
@@ -59,7 +59,7 @@ const SORT_FROM = 12;
 /** The tea spaces where tables are set, each opening its own page. */
 function WhereTablesAreSet() {
   const spaces = useTeaSpaces();
-  const shown = spaces.data?.spaces ?? [];
+  const shown = (spaces.data?.spaces ?? []).filter(space => !isTeajiaWork(space));
   if (shown.length === 0) return null;
   return (
     <section aria-labelledby="tea-table-spaces-heading" className="mt-10" data-testid="tea-table-spaces">

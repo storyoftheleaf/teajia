@@ -14,7 +14,7 @@ import { EmblemLoader } from '../../components/shared/EmblemLoader';
 import { useSignedIn } from '../../hooks/useMayHost';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
-import { keeperLinkLabel, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
+import { isTeajiaWork, keeperLinkLabel, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
 
 /**
  * One tea space's own page, /tea-houses/space/:id (Adrian, 2026-12-04): "This
@@ -90,7 +90,8 @@ export default function TeaSpacePage() {
   // account's person; and no one else hosts at it from here.
   const keeper = space.keeper ?? null;
   const keeperLinks = space.keeper_links ?? [];
-  const hostHere = !owner.owned && !keeper && yourTablePlaceOpen();
+  const work = isTeajiaWork(space);
+  const hostHere = !owner.owned && !work && yourTablePlaceOpen();
 
   return (
     <TeaSpaceRoot testId="tea-space-page" revealDeps={[space.id, editing]} padNav>
@@ -109,7 +110,7 @@ export default function TeaSpacePage() {
             <SpacePhotoEditButton editor={photoEdit} url={cover} label="the cover photograph" />
           </>
         ) : undefined}
-        kicker={space.area ? `A tea space · ${space.area}` : 'A tea space'}
+        kicker={[work ? 'Set up by Teajia' : 'A tea space', space.area].filter(Boolean).join(' · ')}
         title={space.name}
         lede={editing
           ? <SpaceWords owner={owner} field="line" value={space.line} label="One line on its look" max={160}
@@ -209,14 +210,25 @@ export default function TeaSpacePage() {
         </Band>
       )}
 
-      <ActionBand
-        src={mediaUrl(closing)}
-        title="Ask for a"
-        italic="seat"
-        line="The next sits, and how to ask for one."
-        to="/events"
-        testId="tea-space-seat"
-      />
+      {work ? (
+        <ActionBand
+          src={mediaUrl(closing)}
+          title="Work with"
+          italic="Teajia"
+          line="A tea space of your own, set up the same way."
+          to="/advise"
+          testId="tea-space-work"
+        />
+      ) : (
+        <ActionBand
+          src={mediaUrl(closing)}
+          title="Ask for a"
+          italic="seat"
+          line="The next sits, and how to ask for one."
+          to="/events"
+          testId="tea-space-seat"
+        />
+      )}
       {photoEdit.photoEditor}
     </TeaSpaceRoot>
   );
