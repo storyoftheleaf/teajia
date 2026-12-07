@@ -64,6 +64,8 @@ async function mockPublicShop(page: Page, products = PRODUCTS, rates = [
   await page.route('**/api/**', async route => {
     const url = route.request().url();
     if (url.includes('/api/media/')) return route.fallback();
+    const item = products.find(product => new URL(url).pathname === '/api/products/public/' + product.id);
+    if (item) return route.fulfill({ json: item });
     if (url.includes('/api/products/public')) {
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(products) });
       return;

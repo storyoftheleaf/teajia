@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { PublicClaim } from '../../../wisdom/reference/claims';
 import { entryLinkFor, entrySegments, type ComposedEntry, type ComposedParagraph } from '../../../wisdom/reference/composedEntry';
 import { BODY, LABEL, LABEL_GAP, LINK } from '../../shared/typeRoles';
+import { styleInGeneral } from '../../../wisdom/reference/noticeHeading';
 
 const Prose: React.FC<{ paragraph: ComposedParagraph; claims: readonly PublicClaim[]; className?: string }> = ({ paragraph, claims, className = '' }) => (
   <p className={`${BODY} m-0 [overflow-wrap:anywhere] ${className}`} data-entry-layer={paragraph.layer}>
@@ -27,7 +28,7 @@ export const AlcoveComposedEntry: React.FC<{ entry: ComposedEntry; claims: reado
     ))}
     {entry.notice && (
       <div className="mt-2 min-w-0">
-        <h3 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>What people often notice in {entry.notice.styleName}</h3>
+        <h3 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{styleInGeneral(entry.notice.styleName)}</h3>
         <Prose paragraph={entry.notice} claims={claims} className="text-tea-text-sec" />
       </div>
     )}

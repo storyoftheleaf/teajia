@@ -1,5 +1,5 @@
 import { useReconcileReceivedSampleDrafts } from '../../lib/libraryPurchaseState';
-import type { WaitingIntake } from '../curate/LibraryWaiting';
+import type { WaitingIntake } from '../curate/LibraryWaiting.tsx';
 import { buildImportReviewModel } from './import/importReviewDomain';
 import { ArrivalReview } from '../curate/ArrivalReview';
 import { ArTranscriptHandoff } from './ArTranscriptHandoff';
@@ -1553,6 +1553,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   );
 };
 
-const LazyTeaTagList = React.lazy(() => import('../curate/TeaTagList'));
+const LazyTeaTagList = React.lazy(() => import('../curate/TeaTagList.tsx'));
 
 export default TeaCompass;

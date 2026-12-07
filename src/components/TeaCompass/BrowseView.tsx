@@ -26,7 +26,7 @@ import { LibraryFilterSheet } from './LibraryFilterSheet';
 import { libraryWaiting } from '../curate/libraryWaiting';
 import { useAgentLists } from '../curate/AgentInbox';
 import { useDriveBroken } from '../curate/WaitingFromOthers';
-import { LibraryWaiting, type WaitingIntake } from '../curate/LibraryWaiting';
+import { LibraryWaiting, type WaitingIntake } from '../curate/LibraryWaiting.tsx';
 import type { TeaCardGuideStep } from '../tea/TeaCard';
 import { nextOrderFacts } from '../curate/nextOrder';
 import { useLedgerStore } from '../../lib/ledgerStore';

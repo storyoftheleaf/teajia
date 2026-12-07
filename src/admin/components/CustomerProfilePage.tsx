@@ -10,6 +10,7 @@ import { api } from '../../lib/api';
 import { CONTACT_RELATIONSHIP_ORDER, CONTACT_RELATIONSHIP_TAXONOMY } from '../../lib/contactTaxonomy';
 import { ContactRelationshipKind, Customer, Product } from '../types';
 import { useProducts } from '../hooks/useAdminData';
+import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { useToast } from './Toast';
 import { RecommendationModal } from './RecommendationModal';
 import { QuickInvoiceModal } from './QuickInvoiceModal';
@@ -319,49 +320,54 @@ function orderAmount(order: { computed_total?: unknown; total?: unknown }): numb
 
 export const CustomerProfilePage: React.FC = () => {
   const { customerId } = useParams<{ customerId: string }>();
+  const { key: [account, user] } = usePrivateQueryScope();
+  // Never carry over another person's history or an open invoice while switching profiles.
+  return customerId ? <CustomerProfile key={JSON.stringify([account, user, customerId])} customerId={customerId} /> : null;
+};
+
+const CustomerProfile = ({ customerId }: { customerId: string }) => {
   const navigate = useNavigate();
   const goBack = useAdminBack('/admin/people?tab=customers');
   const { showToast } = useToast();
-  const { data: allProducts = [] } = useProducts();
 
   const [customer, setCustomer] = useState<Customer | null>(null);
-  const [teas, setTeas] = useState<CustomerTea[]>([]);
-  const [events, setEvents] = useState<CustomerEvent[]>([]);
-  const [orders, setOrders] = useState<any[]>([]);
+  const [teaRows, setTeas] = useState<CustomerTea[]>();
+  const [eventRows, setEvents] = useState<CustomerEvent[]>();
+  const [orderRows, setOrders] = useState<any[]>();
+  const teas = teaRows ?? [];
+  const events = eventRows ?? [];
+  const orders = orderRows ?? [];
   const [journey, setJourney] = useState<CustomerJourney | null>(null);
   const [loading, setLoading] = useState(true);
 
   const [showRecommend, setShowRecommend] = useState(false);
   const [showSample, setShowSample] = useState(false);
   const [showInvoice, setShowInvoice] = useState(false);
+  const { data: allProducts = [] } = useProducts({ enabled: showRecommend || showSample || showInvoice });
 
   useEffect(() => {
-    if (!customerId) return;
-    setLoading(true);
-    api.customers.get(customerId).then(async (c) => {
-      const [teasResult, eventsResult, ordersResult] = await Promise.allSettled([
-        api.customers.getTeas(customerId),
-        api.customers.getEvents(customerId),
-        api.customers.getOrders(customerId),
-      ]);
+    let current = true;
+    // Only the identity gates the page. Each history can arrive or fail independently.
+    const read = <T,>(result: Promise<T>, apply: (value: T) => void) => {
+      void result.then(value => { if (current && value != null) apply(value); }).catch(() => {});
+    };
+    api.customers.get(customerId).then(c => {
+      if (!current) return;
       setCustomer({
         ...c,
         relationshipKinds: Array.isArray(c.relationship_kinds)
           ? c.relationship_kinds
           : (c.relationshipKinds || []),
       });
-      setTeas(teasResult.status === 'fulfilled' ? (teasResult.value || []) : []);
-      setEvents(eventsResult.status === 'fulfilled' ? (eventsResult.value || []) : []);
-      setOrders(ordersResult.status === 'fulfilled' ? (ordersResult.value || []) : []);
+      read(api.customers.getTeas(customerId), setTeas);
+      read(api.customers.getEvents(customerId), setEvents);
+      read(api.customers.getOrders(customerId), setOrders);
     }).catch(() => {
-      showToast('Failed to load profile', 'error');
-    }).finally(() => setLoading(false));
-
-    // Journey loads separately, non-blocking
-    api.events.getCustomerJourney(customerId)
-      .then(j => setJourney(j))
-      .catch(() => {});
-  }, [customerId]);
+      if (current) showToast('Failed to load profile', 'error');
+    }).finally(() => { if (current) setLoading(false); });
+    read(api.events.getCustomerJourney(customerId), setJourney);
+    return () => { current = false; };
+  }, [customerId, showToast]);
 
   // Build a unified activity timeline from orders, events, and impressions.
   const timeline = useMemo(() => {
@@ -439,7 +445,7 @@ export const CustomerProfilePage: React.FC = () => {
 
   const lastEvent = attendedEvents[0];
 
-  const sessionsCount = journey?.sessionsAttended ?? customer.eventCount ?? attendedEvents.length;
+  const sessionsCount = journey?.sessionsAttended ?? customer.eventCount ?? (eventRows && attendedEvents.length) ?? '—';
   const initials = initialsFromName(customer.name);
 
   const orderedRelationshipKinds = CONTACT_RELATIONSHIP_ORDER.filter(
@@ -616,8 +622,8 @@ export const CustomerProfilePage: React.FC = () => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {[
                 { value: String(sessionsCount), label: 'Sessions' },
-                { value: String(teas.length), label: 'Teas tried' },
-                { value: String(customer.orderCount ?? orders.length), label: 'Orders' },
+                { value: String(teaRows?.length ?? '—'), label: 'Teas tried' },
+                { value: String(customer.orderCount ?? orderRows?.length ?? '—'), label: 'Orders' },
                 { value: fmtUSD(customer.totalSpentUSD), label: 'Total spent' },
               ].map(({ value, label }) => (
                 <div key={label} className="bg-tea-bg border border-tea-border rounded-xl p-4">
@@ -803,7 +809,7 @@ export const CustomerProfilePage: React.FC = () => {
           />
 
           {/* Empty state */}
-          {!lastEvent && teas.length === 0 && orders.length === 0 && timeline.length === 0 && (
+          {teaRows && orderRows && eventRows && !lastEvent && teas.length === 0 && orders.length === 0 && timeline.length === 0 && (
             <div className="text-center py-12 text-tea-text-dim text-ui-13">
               <p>No session history yet.</p>
               <p className="mt-1">

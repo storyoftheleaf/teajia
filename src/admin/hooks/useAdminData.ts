@@ -171,12 +171,8 @@ export const useShopFreightDefault = (): ShopFreightDefault => {
 export const teaFallbackFreightUsd = (product: { freightFallbackPerKgUsd?: number | null }, shopPerKgUsd: number | null): number | null =>
   product.freightFallbackPerKgUsd !== undefined ? product.freightFallbackPerKgUsd : shopPerKgUsd;
 
-// Fetch Customers
-export const useCustomers = (options?: { enabled?: boolean }) => {
-  const { accountScope, userScope } = useAccountQueryScope();
-  return useQuery({
+export const customersQueryOptions = (accountScope: string, userScope: string) => ({
     queryKey: ['customers', accountScope, userScope],
-    enabled: options?.enabled ?? true,
     staleTime: 1000 * 60 * 5,   // 5 min, same as products
     refetchOnWindowFocus: false,
     queryFn: async () => {
@@ -217,6 +213,13 @@ export const useCustomers = (options?: { enabled?: boolean }) => {
         relationshipKinds: Array.isArray(c.relationship_kinds) ? c.relationship_kinds : [],
       })) as Customer[];
     }
+});
+
+export const useCustomers = (options?: { enabled?: boolean }) => {
+  const { accountScope, userScope } = useAccountQueryScope();
+  return useQuery({
+    ...customersQueryOptions(accountScope, userScope),
+    enabled: options?.enabled ?? true,
   });
 };
 

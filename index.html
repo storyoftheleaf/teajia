@@ -90,15 +90,23 @@
       <div id="app-loading" style="display:flex;align-items:center;justify-content:center;min-height:100dvh;background:#22201c;color:#b5a892;font-family:Georgia,serif;font-size:14px;">Loading Teajia…</div>
     </div>
     <script>
-      // Catch module loading errors and display them
-      window.addEventListener('error', function(e) {
-        var el = document.getElementById('app-loading');
-        if (el) el.innerHTML = '<div style="text-align:center;padding:2rem;"><p style="color:#e8c170;margin-bottom:8px;">Failed to load</p><p style="font-size:12px;opacity:0.6;">' + (e.message || 'Unknown error') + '</p></div>';
-      });
-      window.addEventListener('unhandledrejection', function(e) {
-        var el = document.getElementById('app-loading');
-        if (el) el.innerHTML = '<div style="text-align:center;padding:2rem;"><p style="color:#e8c170;margin-bottom:8px;">Failed to load</p><p style="font-size:12px;opacity:0.6;">' + (e.reason?.message || e.reason || 'Module load error') + '</p></div>';
-      });
+      // Until React mounts, its route timeout and error boundary cannot help.
+      // Let a late download finish and never start a reload loop.
+      function offerBootRetry() {
+        const el = document.getElementById('app-loading');
+        if (!el || el.querySelector('button')) return;
+        const retry = document.createElement('button');
+        retry.className = 'btn-secondary';
+        retry.type = 'button';
+        retry.textContent = 'Reload Teajia';
+        retry.addEventListener('click', () => window.location.reload());
+        el.replaceChildren(retry);
+      }
+      window.setTimeout(offerBootRetry, 20000);
+      window.addEventListener('error', event => {
+        if (event.target === window || event.target instanceof HTMLScriptElement) offerBootRetry();
+      }, true);
+      window.addEventListener('unhandledrejection', offerBootRetry);
     </script>
     <script type="module" src="/src/index.tsx"></script>
   </body>
