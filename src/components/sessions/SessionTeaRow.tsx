@@ -38,13 +38,15 @@ export function AskAboutTea({ name, ask }: { name: string; ask: string }) {
 }
 
 /** A real tea in the shop's row; for sale when `sale` carries the product. */
-export function SaleTeaRow({ identity, sale, href, count, onOpen, ask }: {
+export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask }: {
   identity: RowIdentity;
   sale?: InventoryItem | null;
   href: string | null;
   count?: SaleCount;
   /** Opens the tea in place (a link's own tea page) instead of leaving for its page. */
   onOpen?: () => void;
+  /** Opens the tea's page at its tasting: a quiet Taste under the place line. */
+  onTaste?: () => void;
   /** The shop's WhatsApp number, for a tea that is not for sale here. */
   ask?: string;
 }) {
@@ -62,6 +64,13 @@ export function SaleTeaRow({ identity, sale, href, count, onOpen, ask }: {
         onToggleSave={saveId ? () => toggleFavorite(saveId) : undefined}
         onOpen={onOpen ?? (href ? () => navigate(href) : undefined)}
         openLabel={`Open ${identity.name}`}
+        below={onTaste ? (
+          <button type="button" data-testid="session-tea-taste"
+            onClick={event => { event.stopPropagation(); onTaste(); }}
+            className="tap-target -my-2 justify-start text-left font-sans text-ui-12 tracking-[0.02em] text-tea-gold hover:text-tea-gold-lt">
+            Taste
+          </button>
+        ) : undefined}
         trailing={sale && href ? (
           <TeaWeighControl item={{ ...sale, name: identity.name }} preferredGrams={50} formatPrice={shopPrice.symbolTotal}
             href={href} count={count ?? (sale.exactPackPriceUsd == null ? 'weigh' : 'pack')} />
@@ -72,7 +81,7 @@ export function SaleTeaRow({ identity, sale, href, count, onOpen, ask }: {
 }
 
 /** One poured tea, in the order it was poured. */
-export function SessionTeaRow({ tea, onOpen }: { tea: PublicSessionTea; onOpen?: () => void }) {
+export function SessionTeaRow({ tea, onOpen, onTaste }: { tea: PublicSessionTea; onOpen?: () => void; onTaste?: () => void }) {
   if (tea.kind === 'name') {
     return (
       <div data-testid="session-tea-row" data-tea-kind="name" className="tea-ledger-row -mx-4 border-b border-tea-border px-4">
@@ -95,6 +104,7 @@ export function SessionTeaRow({ tea, onOpen }: { tea: PublicSessionTea; onOpen?:
       href={tea.href ?? tea.wisdom ?? null}
       count={tea.offer?.count}
       onOpen={onOpen}
+      onTaste={onTaste}
       ask={tea.offer ? undefined : tea.ask}
     />
   );

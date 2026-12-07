@@ -1,28 +1,18 @@
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import type { PublicSessionTea } from '../../../shared/sessionTea';
-import { useTheme } from '../../context/ThemeContext';
-import { getTeaLedgerTones } from '../../designTokens';
-import { useAppStore } from '../../lib/store';
 import type { InventoryItem } from '../../types';
-import { Button } from '../shared/Button';
 import { LinkTeaPage } from '../shop/LinkTeaPage';
-import { useShopPrice } from '../shop/shopPrice';
-import { TeaSaveTile } from '../shop/TeaSaveTile';
-import { TeaWeighControl } from '../shop/TeaWeighControl';
 import { useOpenLinkTea } from '../shop/useOpenLinkTea';
-import { TeaCard, TeaCardMeta, TeaCardTitle } from '../tea/TeaCard';
-import { AskAboutTea, sessionOfferItem } from './SessionTeaRow';
+import { SessionTeaRow, sessionOfferItem } from './SessionTeaRow';
 
 type AddToCart = (item: InventoryItem, grams: number, totalUsd: number) => void;
 
 /**
- * The teas of a sit as Stock's tea cards (the kind's tint, name, place and
- * kind), each with the shop's Save plate (hold it for collections), its price
- * where the shop sells it, and Taste. A sold tea opens as the shop's own page
- * over the page, to read about it, taste it and order it (Adrian, 2026-11-27:
- * "a place to read about it and buy it and save it"; 2026-12-07: Keep folded
- * into Save, Taste on the tea, cards like Stock). Used by the sit link and the
+ * The teas of a sit in the shop's own row, exactly as the shop shows them
+ * (Adrian, 2026-12-07: "match the page"): the year plate with Save (hold it
+ * for collections; Keep folded into it), name, kind and place, the shop's
+ * price box, and a quiet Taste. A tap on a sold tea opens the shop's own
+ * page over this one, to read, taste and order. Used by the sit link and the
  * after-sit page.
  */
 export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured at this sit' }: {
@@ -46,11 +36,16 @@ export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured 
   }, [teas]);
   const at = openId ? sold.findIndex(item => item.id === openId) : -1;
   return (
-    <div className="mt-3 grid gap-3">
-      {teas.map((tea, index) => (
-        <SessionTeaCard key={tea.id ?? index} tea={tea}
-          onOpen={(id, taste) => { onOpenTea?.(); open(id, { taste }); }} />
-      ))}
+    <div className="mt-3 flex flex-col">
+      {teas.map((tea, index) => {
+        const id = tea.kind === 'tea' && tea.offer ? sessionOfferItem(tea.offer.product).id : null;
+        const openTea = (taste: boolean) => { onOpenTea?.(); if (id) open(id, { taste }); };
+        return (
+          <SessionTeaRow key={tea.id ?? index} tea={tea}
+            onOpen={id ? () => openTea(false) : undefined}
+            onTaste={id ? () => openTea(true) : undefined} />
+        );
+      })}
       {at >= 0 && (
         <LinkTeaPage
           item={sold[at]}
@@ -66,50 +61,5 @@ export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured 
         />
       )}
     </div>
-  );
-}
-
-function SessionTeaCard({ tea, onOpen }: { tea: PublicSessionTea; onOpen: (productId: string, taste: boolean) => void }) {
-  const { theme } = useTheme();
-  const shopPrice = useShopPrice();
-  const favorites = useAppStore(state => state.favoriteTeas);
-  const toggleFavorite = useAppStore(state => state.toggleFavoriteTea);
-  const sale = tea.kind === 'tea' && tea.offer ? sessionOfferItem(tea.offer.product) : null;
-  const type = tea.kind === 'tea' ? tea.type ?? '' : '';
-  const year = tea.kind === 'tea' ? tea.year ?? null : null;
-  const place = tea.kind === 'tea' ? tea.place ?? '' : '';
-  const href = tea.kind === 'tea' ? tea.href ?? tea.wisdom ?? null : tea.wisdom ?? null;
-  const tones = getTeaLedgerTones(type, theme);
-  const read = sale ? () => onOpen(sale.id, false) : undefined;
-  const name = read
-    ? <button type="button" className="tap-target min-w-0 break-words text-left hover:text-tea-gold" onClick={read}>{tea.name}</button>
-    : href ? <Link to={href} className="min-w-0 break-words hover:text-tea-gold">{tea.name}</Link> : tea.name;
-  const ask = !sale && tea.ask;
-
-  return (
-    <TeaCard
-      testId="session-tea"
-      teaType={type}
-      title={<TeaCardTitle className="min-w-0 flex-1">{name}</TeaCardTitle>}
-      trailing={sale ? (
-        <TeaSaveTile year={year} name={tea.name} type={type} saved={favorites.includes(sale.id)}
-          background={tones.markBg} savedColor={tones.savedBg} collectId={sale.id}
-          onToggle={() => toggleFavorite(sale.id)} />
-      ) : undefined}
-      meta={(place || type || (!sale && year)) ? <TeaCardMeta primary={place} type={type} trailing={sale ? undefined : year} /> : undefined}
-      actions={(sale || ask) ? (
-        <span className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <span className="flex flex-wrap items-center gap-x-4">
-            {sale && <Button variant="quiet" type="button" className="tap-target" onClick={() => onOpen(sale.id, true)}>Taste</Button>}
-            {sale && <Button variant="quiet" type="button" className="tap-target" onClick={read}>Read</Button>}
-            {ask && <AskAboutTea name={tea.name} ask={ask} />}
-          </span>
-          {sale && href && (
-            <TeaWeighControl item={{ ...sale, name: tea.name }} preferredGrams={50} formatPrice={shopPrice.symbolTotal}
-              href={href} count={tea.kind === 'tea' ? tea.offer?.count ?? (sale.exactPackPriceUsd == null ? 'weigh' : 'pack') : 'weigh'} />
-          )}
-        </span>
-      ) : undefined}
-    />
   );
 }
