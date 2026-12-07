@@ -11,40 +11,14 @@ import { splitNameYear } from './teaNameYear';
 // In production, call the API on the app's own origin (relative paths) so it
 // rides the China-reachable hostname via the Pages Function proxy, see the
 // note in src/lib/api.ts. Dev still targets VITE_API_URL.
-import { fetchWithTimeout, getApiOrigin } from './api';
+import { ApiError, fetchWithTimeout, getApiOrigin, handleResponse } from './api';
 
 const API_URL = getApiOrigin();
 
-class StorefrontRequestError extends Error {
-  constructor(message: string, readonly status: number) {
-    super(message);
-  }
-}
-
 async function fetchJson<T>(path: string): Promise<T> {
-  try {
-    const res = await fetchWithTimeout(`${API_URL}${path}`, {
-      headers: { 'Content-Type': 'application/json' },
-    });
-    let data: any = null;
-    try {
-      data = await res.json();
-    } catch {
-      throw new StorefrontRequestError(`Request failed (${res.status})`, res.status);
-    }
-    if (!res.ok) {
-      const message = typeof data?.error === 'string' && data.error.length < 200
-        ? data.error
-        : `Request failed (${res.status})`;
-      throw new StorefrontRequestError(message, res.status);
-    }
-    return data as T;
-  } catch (err: any) {
-    if (err?.name === 'AbortError') {
-      throw new Error('Request timed out. Please try again.');
-    }
-    throw err;
-  }
+  return handleResponse(await fetchWithTimeout(`${API_URL}${path}`, {
+    headers: { 'Content-Type': 'application/json' },
+  }));
 }
 
 /**
@@ -164,7 +138,7 @@ export async function fetchStoreProduct(slug: string, address: string): Promise<
     if (!raw || typeof raw.id !== 'string' || !raw.id) return null;
     return publicProductToInventoryItem(normalizeProduct(raw));
   } catch (error) {
-    if (error instanceof StorefrontRequestError && error.status === 404) return null;
+    if (error instanceof ApiError && error.status === 404) return null;
     throw error;
   }
 }

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, Suspense } from 'react';
-import { lazyPreload, preloadWhenIdle } from '../lib/lazyWithRetry';
+import { lazyPreload } from '../lib/lazyWithRetry';
 import { registerRoutePreloads } from '../lib/routePreload';
 import { tableCardOpen } from '../lib/tableCard';
 import { Routes, Route, Navigate, useNavigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
@@ -21,7 +21,7 @@ import {
   ensureTokenRefreshed,
   shouldProactivelyRefreshToken,
 } from '../lib/api';
-import { Product } from './types';
+import { adminListDemand } from './adminListDemand';
 import { authPagePath } from '../lib/authNavigation';
 import { adminShellNeedsProducts } from './productQueries';
 import { adminAuthReturnTo } from './authNavigation';
@@ -31,25 +31,36 @@ import { useAdminBack } from './hooks/useAdminBack';
 import { AdminHistoryBar } from './components/AdminHistoryBar';
 import { ManageRoomTabs } from '../components/ManageRoomTabs';
 
-import { useProducts, useRates } from './hooks/useAdminData';
+import { customersQueryOptions, useProducts, useRates } from './hooks/useAdminData';
 import { eventsListQueryOptions } from './hooks/useEventData';
 import { usePrivateQueryScope } from './hooks/usePrivateQueryScope';
 import { useAppStore } from './store';
 import { selectHasBundle, selectIsOwnerTier } from '../lib/store';
+
+// Suspense fallback for lazy route views. MUST carry `h-full`, it sits inside
+// the InventoryView height chain (CLAUDE.md), and a fallback without a definite
+// height collapses the inventory scroll container to 0px during the load frame.
+// The emblem itself sits at the centre of the screen (EmblemLoader), the same
+// place as the app shell's loader before it, so the two read as one wait.
+const ViewFallback = () => (
+  <div className="h-full flex items-center justify-center">
+    <EmblemLoader />
+  </div>
+);
 
 // Import Components
 // Code-split (Wave 1): the three heaviest admin surfaces load on demand so the
 // admin shell isn't gated on a single ~1.8 MB download. Their route elements
 // are wrapped in Suspense via AdminPage below. Dashboard going lazy also
 // evicts recharts from the shell chunk. Further splitting depends on measured bundle cost.
-const InventoryView = lazyPreload(() => import('./components/InventoryView').then((m) => ({ default: m.InventoryView })));
+const InventoryView = lazyPreload(() => import('./components/InventoryView').then((m) => ({ default: m.InventoryView })), ViewFallback);
 import { CartPanel } from '../components/shared/CartPanel';
 import { ToastProvider, useToast } from './components/Toast';
 import { CommandPalette } from './components/CommandPalette';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NoMembershipGate } from './components/NoMembershipGate';
 import { shouldShowNoMembershipGate } from './membershipGate';
-const AccountSettingsView = lazyPreload(() => import('./views/AccountSettingsView').then((m) => ({ default: m.AccountSettingsView })));
+const AccountSettingsView = lazyPreload(() => import('./views/AccountSettingsView').then((m) => ({ default: m.AccountSettingsView })), ViewFallback);
 const PlatformAdminView = lazyPreload(() => import('./views/PlatformAdminView').then((m) => ({ default: m.PlatformAdminView })));
 const AccessView = lazyPreload(() => import('./views/AccessView').then((m) => ({ default: m.AccessView })));
 const PlatformAccessView = lazyPreload(() => import('./views/PlatformAccessView').then((m) => ({ default: m.PlatformAccessView })));
@@ -59,15 +70,15 @@ const OAuthConsentView = lazyPreload(() => import('./views/OAuthConsentView').th
 const WisdomView = lazyPreload(() => import('./views/WisdomView').then((m) => ({ default: m.WisdomView })));
 const CustomerNotesView = lazyPreload(() => import('./views/CustomerNotesView'));
 import { TEA_REFERENCE_PREVIEW_ENABLED } from '../wisdom/reference/previewMode';
-const EventsManager = lazyPreload(() => import('./components/EventsManager').then((m) => ({ default: m.EventsManager })));
+const EventsManager = lazyPreload(() => import('./components/EventsManager').then((m) => ({ default: m.EventsManager })), ViewFallback);
 const EventDetail = lazyPreload(() => import('./components/EventDetail').then((m) => ({ default: m.EventDetail })));
 const TastingEventsList = lazyPreload(() => import('./components/tasting/TastingEventsList').then((m) => ({ default: m.TastingEventsList })));
 const TastingEventForm = lazyPreload(() => import('./components/tasting/TastingEventForm').then((m) => ({ default: m.TastingEventForm })));
 const TastingControlRoom = lazyPreload(() => import('./components/tasting/TastingControlRoom').then((m) => ({ default: m.TastingControlRoom })));
 const VenueManager = lazyPreload(() => import('./components/VenueManager').then((m) => ({ default: m.VenueManager })));
-const PeopleView = lazyPreload(() => import('./components/PeopleView').then((m) => ({ default: m.PeopleView })));
-const CustomerProfilePage = lazyPreload(() => import('./components/CustomerProfilePage').then((m) => ({ default: m.CustomerProfilePage })));
-const ActivityView = lazyPreload(() => import('./components/ActivityView').then((m) => ({ default: m.ActivityView })));
+const PeopleView = lazyPreload(() => import('./components/PeopleView').then((m) => ({ default: m.PeopleView })), ViewFallback);
+const CustomerProfilePage = lazyPreload(() => import('./components/CustomerProfilePage').then((m) => ({ default: m.CustomerProfilePage })), ViewFallback);
+const ActivityView = lazyPreload(() => import('./components/ActivityView').then((m) => ({ default: m.ActivityView })), ViewFallback);
 // DraftsView (capture route) statically imports InventoryView, so it must also
 // be lazy, otherwise InventoryView is pulled back into the shell chunk through
 // it. Both then share a single on-demand InventoryView chunk.
@@ -81,14 +92,14 @@ const IntakeWorkspace = lazyPreload(() => import('./views/IntakeWorkspace').then
 const CatalogView = lazyPreload(() => import('./views/CatalogView').then((m) => ({ default: m.CatalogView })));
 const PurchaseOrdersPage = lazyPreload(() => import('./views/PurchaseOrdersPage').then((m) => ({ default: m.PurchaseOrdersPage })));
 const PeopleAuditView = lazyPreload(() => import('./components/PeopleAuditView'));
-const TeaCompass = lazyPreload(() => import('../components/TeaCompass'));
+const TeaCompass = lazyPreload(() => import('../components/TeaCompass'), ViewFallback);
 import type { CompassMode } from '../components/TeaCompass';
 import { CurateRedesignProvider, NEW_CURATE } from '../components/curate/curateRedesign';
 const VendorProfileView = lazyPreload(() => import('./views/VendorProfileView').then((m) => ({ default: m.VendorProfileView })));
 const ProductStoryView = lazyPreload(() => import('./views/ProductStoryView').then((m) => ({ default: m.ProductStoryView })));
 const PlatformAuditLogPage = lazyPreload(() => import('./views/PlatformAuditLogPage').then((m) => ({ default: m.PlatformAuditLogPage })));
 const MovementStockView = lazyPreload(() => import('./views/MovementStockView').then((m) => ({ default: m.MovementStockView })));
-const MagazineView = lazyPreload(() => import('./views/MagazineView').then((m) => ({ default: m.MagazineView })));
+const MagazineView = lazyPreload(() => import('./views/MagazineView').then((m) => ({ default: m.MagazineView })), ViewFallback);
 const ContributorsView = lazyPreload(() => import('./views/ContributorsView').then((m) => ({ default: m.ContributorsView })));
 const CollectionsView = lazyPreload(() => import('./views/CollectionsView').then((m) => ({ default: m.CollectionsView })));
 const CollectionEditView = lazyPreload(() => import('./views/CollectionEditView').then((m) => ({ default: m.CollectionEditView })));
@@ -99,10 +110,9 @@ const PartnerListingEdit = lazyPreload(() => import('./views/PartnerListingEdit'
 const WholesaleOrderDraft = lazyPreload(() => import('./views/WholesaleOrderDraft').then((m) => ({ default: m.WholesaleOrderDraft })));
 const WholesaleOrderTimeline = lazyPreload(() => import('./views/WholesaleOrderTimeline').then((m) => ({ default: m.WholesaleOrderTimeline })));
 
-// Import Modals
-import { CsvImportModal } from './components/CsvImportModal';
-import { AddToCartModal } from './components/AddToCartModal';
-import { AddProductModal } from './components/AddProductModal';
+// Only Stock and Capture can open the CSV importer. Keep its parser off the
+// critical path for every Manage room, including Stock until Import is tapped.
+const CsvImportModal = lazyPreload(() => import('./components/CsvImportModal').then(m => ({ default: m.CsvImportModal })));
 
 /** Reads ?tab= and ?entry= query params and passes them to TeaCompass */
 const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
@@ -164,9 +174,8 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   );
 };
 
-// Each room's address and its code. A room's code loads when someone reaches
-// for its link (routePreload.ts); only the rooms on the Manage rail, which are
-// always in view, load ahead while the phone is idle.
+// Start loading a room when someone reaches for its link (routePreload.ts).
+// An idle browser can still have a busy connection loading the current room.
 const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
   ['/admin/compass', TeaCompass], ['/admin/stock', InventoryView], ['/admin/capture', DraftsView],
   ['/admin/activity', ActivityView], ['/admin/people', PeopleView], ['/admin/people/', CustomerProfilePage],
@@ -178,18 +187,6 @@ const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
   ['/admin/purchase-orders', PurchaseOrdersPage], ['/admin/intake', IntakeWorkspace], ['/admin/network', NetworkLanding],
   ['/admin/vendors', VendorProfileView], ['/admin/catalog', CatalogView], ['/admin/mcp-tokens', MCPTokensView],
 ];
-const ADMIN_RAIL_ROOMS = [TeaCompass, InventoryView, ActivityView, PeopleView, EventsManager, MagazineView, AccountSettingsView];
-
-// Suspense fallback for lazy route views. MUST carry `h-full`, it sits inside
-// the InventoryView height chain (CLAUDE.md), and a fallback without a definite
-// height collapses the inventory scroll container to 0px during the load frame.
-// The emblem itself sits at the centre of the screen (EmblemLoader), the same
-// place as the app shell's loader before it, so the two read as one wait.
-const ViewFallback = () => (
-  <div className="h-full flex items-center justify-center">
-    <EmblemLoader />
-  </div>
-);
 
 // Every admin page sits in this box. It does not fade or slide in: a page that
 // started invisible and slid up after its loader read on a phone as the
@@ -226,8 +223,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
 
   // Zustand Store
   const {
-    cart, isCartOpen, currency, isDevAdmin, cartDirection,
-    addToCart, clearCart, setIsCartOpen, setCurrency, toggleDevAdmin, setCart, openPurchaseOrder,
+    cart, isCartOpen, isDevAdmin,
+    clearCart, setIsCartOpen, toggleDevAdmin, setCart,
     memberships, activeAccountId, clearAccountState, platformRole,
   } = useAppStore();
 
@@ -261,19 +258,23 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   const canUseNetwork = hasCatalogBundle || hasSellBundle || !!platformRole;
   const canUsePeople = hasSellBundle || hasGatherBundle || hasMembersBundle || hasStockBundle || hasPublishBundle;
 
-  // Warm the events list in the background as soon as the user enters admin.
-  // Warm only the current person's store; admin events never persist to disk.
+  // Start the destination's private list alongside its JS. The screen uses
+  // the same query, so a cold visit joins this read and a warm visit reuses it.
   const queryClient = useQueryClient();
   const privateScope = usePrivateQueryScope();
   const [scopeAccount, scopeUser, scopeRevision] = privateScope.key;
+  const list = adminListDemand(location.pathname, location.search);
   useEffect(() => {
-    if (!isMember || !hasGatherBundle || !privateScope.ready) return;
-    queryClient.prefetchQuery(eventsListQueryOptions([scopeAccount, scopeUser, scopeRevision]));
-  }, [isMember, hasGatherBundle, privateScope.ready, scopeAccount, scopeUser, scopeRevision, queryClient]);
+    if (!isMember || !privateScope.ready) return;
+    if (list === 'events' && hasGatherBundle) {
+      void queryClient.prefetchQuery(eventsListQueryOptions([scopeAccount, scopeUser, scopeRevision]));
+    } else if (list === 'customers' && canUsePeople) {
+      void queryClient.prefetchQuery(customersQueryOptions(scopeAccount, scopeUser));
+    }
+  }, [list, isMember, hasGatherBundle, canUsePeople, privateScope.ready, scopeAccount, scopeUser, scopeRevision, queryClient]);
 
   // Every room's code is its own download, so Manage opens on the shell alone.
   useEffect(() => registerRoutePreloads(ADMIN_ROOM_PAGES), []);
-  useEffect(() => (isMember ? preloadWhenIdle(ADMIN_RAIL_ROOMS) : undefined), [isMember]);
 
   // Listen for session expiry (401 responses clear the token in api.ts)
   useEffect(() => {
@@ -344,12 +345,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
 
   // Modals
   const [isImportOpen, setIsImportOpen] = useState(false);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [inventoryOptionsOpen, setInventoryOptionsOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const [selectedProductForCart, setSelectedProductForCart] = useState<Product | null>(null);
 
   // Inventory category/search state is shared with the unified inventory header.
   const [inventoryCategory, setInventoryCategory] = useState<'tea' | 'teaware'>('tea');
@@ -370,7 +367,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   const isLoggedIn = isAuthenticated || isDevAdmin;
   const needsProducts = adminShellNeedsProducts(location.pathname, {
     registry: isCartOpen, commandPalette: isCommandPaletteOpen,
-    createProduct: isCreateModalOpen || !!editingProduct, importProducts: isImportOpen,
+    importProducts: isImportOpen,
   });
   const { data: products = [], isLoading: productsLoading, isError: productsError, error: productsErrorObj,
     refetch: refetchProducts, refreshProducts, removeProduct } = useProducts({ enabled: isLoggedIn && needsProducts });
@@ -475,21 +472,6 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
     setIsAuthenticated(false);
     if (isDevAdmin) toggleDevAdmin();
     navigate('/');
-  };
-
-  const openAddModal = (product: Product) => {
-    setSelectedProductForCart(product);
-    setIsAddModalOpen(true);
-  };
-
-  const handleAddToCart = (quantity: number) => {
-    if (selectedProductForCart) {
-      addToCart(selectedProductForCart, quantity);
-      setIsAddModalOpen(false);
-      setSelectedProductForCart(null);
-      setIsCartOpen(true);
-      showToast("Item added to registry", 'success');
-    }
   };
 
   const handleRefresh = () => {
@@ -705,24 +687,11 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
           showToast={showToast}
         />
 
-        <AddToCartModal
-          isOpen={isAddModalOpen}
-          onClose={() => setIsAddModalOpen(false)}
-          onConfirm={handleAddToCart}
-          product={selectedProductForCart}
-          currency={currency}
-          rates={rates}
-        />
-
-        <CsvImportModal isOpen={isImportOpen} onClose={() => setIsImportOpen(false)} onComplete={refetchProducts} />
-
-        <AddProductModal
-          isOpen={isCreateModalOpen || !!editingProduct}
-          onClose={() => { setIsCreateModalOpen(false); setEditingProduct(null); }}
-          initialData={editingProduct || undefined}
-          onSuccess={(id) => { if (id) reconcileProducts([id]); else refetchProducts(); setEditingProduct(null); setIsCreateModalOpen(false); }}
-          rates={rates}
-        />
+        {isImportOpen && (
+          <Suspense fallback={<EmblemLoader />}>
+            <CsvImportModal isOpen onClose={() => setIsImportOpen(false)} onComplete={refetchProducts} />
+          </Suspense>
+        )}
 
         <CommandPalette onAddProduct={() => navigate('/admin/compass?tab=library&bring=1')} externalOpen={isCommandPaletteOpen} onOpenChange={setIsCommandPaletteOpen} />
 

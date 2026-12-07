@@ -68,7 +68,7 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { stories } = useStories();
-  const { inventory } = useInventory();
+  const { inventory } = useInventory(isOpen);
 
   // Focus input when opened
   useEffect(() => {

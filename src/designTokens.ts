@@ -10,7 +10,7 @@
  * ╚══════════════════════════════════════════════════════════════════╝
  */
 
-import { normalizeTeaType, NON_TEA_TYPES, type TeaType as WisdomTeaType } from './wisdom';
+import { normalizeTeaType, NON_TEA_TYPES, type TeaType as WisdomTeaType } from './wisdom/vocabulary';
 
 // ─────────────────────────────────────────────────────────────
 // 1. TYPOGRAPHY

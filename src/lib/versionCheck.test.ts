@@ -95,3 +95,18 @@ describe('reloadIntoNewerBuild', () => {
     expect(reload).not.toHaveBeenCalled();
   });
 });
+
+it('offers recovery if even the version check stalls', async () => {
+  const { reloadIntoNewerBuild } = await load();
+  vi.useFakeTimers();
+  try {
+    vi.stubGlobal('fetch', (_url: string, { signal }: RequestInit) =>
+      new Promise((_resolve, reject) => signal?.addEventListener('abort', () => reject(signal.reason))));
+    const recovery = reloadIntoNewerBuild();
+    await vi.advanceTimersByTimeAsync(3_000);
+    expect(await Promise.race([recovery, Promise.resolve('still waiting')])).toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+  } finally {
+    vi.useRealTimers();
+  }
+});

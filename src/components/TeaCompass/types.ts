@@ -6,8 +6,8 @@ import {
   TEA_FORMS as WISDOM_TEA_FORMS,
   SEASONS as WISDOM_SEASONS,
   STORAGE_STYLES as WISDOM_STORAGE_STYLES,
-  REGION_NAMES,
-} from '../../wisdom';
+} from '../../wisdom/vocabulary';
+import { REGION_NAMES } from '../../wisdom/regions';
 
 export type TeaType = 'Green' | 'White' | 'Yellow' | 'Oolong' | 'Red' | 'Dark' | 'Sheng' | 'Shou' | 'Herbal' | 'Teaware';
 export type { TeaForm } from '../../wisdom';

@@ -1,7 +1,7 @@
-import { PrivateSubjectPhotos } from './components/events/PrivateKeptSetupPhotos';
-
 import React, { useState, useMemo, useEffect, useRef, useCallback, Suspense } from 'react';
-import { lazyPreload, lazyWithRetry, preloadWhenIdle } from './lib/lazyWithRetry'; import { installIntentPreload, registerRoutePreloads } from './lib/routePreload';
+import { EmblemLoader } from './components/shared/EmblemLoader';
+import { lazyPreload, lazyWithRetry } from './lib/lazyWithRetry';
+import { installIntentPreload, registerRoutePreloads } from './lib/routePreload';
 import { teaTableOpen } from './lib/teaTable'; import { favouritesOpen } from './lib/favouritesOpen';
 import { Routes, Route, Navigate, useLocation, useNavigate, useParams, type Location } from 'react-router-dom';
 import { useRouteScroll } from './hooks/useRouteScroll';
@@ -11,15 +11,15 @@ import { TEA_REFERENCE_ROUTE_PATHS } from './wisdom/reference/previewMode';
 import { useArticleAccess } from './pages/read/publishGate';
 
 const LibraryPreviewAuthorize = lazyWithRetry(() => import('./pages/LibraryPreviewAuthorize'));
-const AdminApp = lazyPreload(() => import('./admin/AdminApp'));
+const AdminApp = lazyPreload(() => import('./admin/AdminApp'), EmblemLoader);
 const MediaViewer = lazyWithRetry(() => import('./components/MediaViewer').then(m => ({ default: m.MediaViewer })));
 const Reader = lazyWithRetry(() => import('./components/Reader').then(m => ({ default: m.Reader })));
 // Legacy MagazinePageReader removed; articles render through the unified
 // 4:5 reader at /article/:slug. See docs/ARCHITECTURE.md.
-const Shop = lazyPreload(() => import('./components/Shop').then(m => ({ default: m.Shop })));
+const Shop = lazyPreload(() => import('./components/Shop').then(m => ({ default: m.Shop })), EmblemLoader);
 // The real product page for cold loads of /shop/product/:id. Grid taps open
 // the same URL as a modal over the shop instead (background-location routing).
-const ProductPage = lazyWithRetry(() => import('./pages/ProductPage'));
+const ProductPage = lazyPreload(() => import('./pages/ProductPage'), EmblemLoader);
 
 // Branches /article/:slug by render mode. Both readers fetch by slug with the
 // SAME query key ['article', slug], so the chosen reader reuses the cached
@@ -74,10 +74,11 @@ const EventLanding = lazyWithRetry(() => import('./components/events/EventLandin
 const CasualSitRecapPage = lazyWithRetry(() => import('./pages/CasualSitRecapPage'));
 const AfterSitPage = lazyWithRetry(() => import('./pages/AfterSitPage'));
 const SitLinkPage = lazyWithRetry(() => import('./pages/SitLinkPage'));
+const PrivateSubjectPhotos = lazyWithRetry(() => import('./components/events/PrivateKeptSetupPhotos').then(m => ({ default: m.PrivateSubjectPhotos })));
 const MemberSitPage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitPage })));
 const MemberSitInvitePage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitInvitePage })));
 const EventRecapPage = lazyWithRetry(() => import('./pages/EventRecapPage'));
-const TeaTablePage = lazyPreload(() => import('./pages/TeaTablePage'));
+const TeaTablePage = lazyPreload(() => import('./pages/TeaTablePage'), EmblemLoader);
 const GuestManagement = lazyWithRetry(() => import('./components/events/GuestManagement'));
 const ResetPasswordPage = lazyWithRetry(() => import('./pages/ResetPasswordPage'));
 const OrderStatusPage = lazyWithRetry(() => import('./pages/OrderStatusPage'));
@@ -136,13 +137,13 @@ const TeaTagScanPage = lazyWithRetry(() => import('./pages/TeaTagScanPage'));
 const ShelfPage = lazyWithRetry(() => import('./pages/ShelfPage'));
 const EventsPage = lazyWithRetry(() => import('./pages/EventsPage'));
 const ForYourSpacePage = lazyWithRetry(() => import('./pages/ForYourSpacePage'));
-const SpacesPage = lazyPreload(() => import('./pages/SpacesPage'));
+const SpacesPage = lazyPreload(() => import('./pages/SpacesPage'), EmblemLoader);
 const StartHerePage = lazyWithRetry(() => import('./pages/StartHerePage'));
 const DiscoverPage = lazyWithRetry(() => import('./pages/DiscoverPage'));
 const ArticlePage = lazyWithRetry(() => import('./pages/ArticlePage'));
 const ImmersiveArticlePage = lazyWithRetry(() => import('./pages/ImmersiveArticlePage'));
 // Immersive long-reads (espresso + gold scrolling articles) for the Read section.
-const ReadIndex = lazyPreload(() => import('./pages/read/ReadIndex'));
+const ReadIndex = lazyPreload(() => import('./pages/read/ReadIndex'), EmblemLoader);
 const LeafToLiquor = lazyWithRetry(() => import('./pages/read/LeafToLiquor'));
 const RockRemembers = lazyWithRetry(() => import('./pages/read/RockRemembers'));
 const EarthWaterFire = lazyWithRetry(() => import('./pages/read/EarthWaterFire'));
@@ -174,7 +175,7 @@ const WisdomHomePage = import.meta.env.MODE === 'tea-reference-preview'
   : lazyPreload(() => import('./pages/wisdom/WisdomHomePage'));
 const GlossaryPage = lazyWithRetry(() => import('./pages/wisdom/GlossaryPage'));
 const CraftMoved = lazyWithRetry(() => import('./pages/CraftMoved'));
-const LessonsHub = lazyPreload(() => import('./pages/lessons/LessonsHub'));
+const LessonsHub = lazyPreload(() => import('./pages/lessons/LessonsHub'), EmblemLoader);
 const CultivarIndexPage = lazyWithRetry(() => import('./pages/wisdom/CultivarIndexPage'));
 const CultivarPage = lazyWithRetry(() => import('./pages/wisdom/CultivarPage'));
 const ProducerIndexPage = lazyWithRetry(() => import('./pages/wisdom/ProducerIndexPage'));
@@ -219,8 +220,8 @@ import { useCompassSync } from './hooks/useCompassSync';
 import { useNotesSync } from './hooks/useNotesSync';
 import { pathToSection, sectionToPath } from './lib/routes';
 import { useSectionKeys } from './hooks/useSectionKeys';
-import { ContributorProfile } from './components/ContributorProfile';
-import { ShareModal } from './components/ShareModal';
+const ContributorProfile = lazyWithRetry(() => import('./components/ContributorProfile').then(m => ({ default: m.ContributorProfile })));
+const ShareModal = lazyWithRetry(() => import('./components/ShareModal').then(m => ({ default: m.ShareModal })));
 import { Icons } from './components/Icons';
 import { CartPanel } from './components/shared/CartPanel';
 import { StoryProvider, useStories } from './context/StoryContext';
@@ -228,7 +229,7 @@ import { InventoryProvider, useInventory } from './context/InventoryContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ImagePreloaderProvider } from './context/ImagePreloaderContext';
 // Your table and Advise load on demand, out of every visitor's first download.
-const AccountPanel = lazyPreload(() => import('./components/AccountPanel').then(m => ({ default: m.AccountPanel })));
+const AccountPanel = lazyPreload(() => import('./components/AccountPanel').then(m => ({ default: m.AccountPanel })), EmblemLoader);
 import type { PanelView } from './components/AccountPanel/types';
 import { useYourTablePage, YOUR_TABLE_PATHS } from './components/AccountPanel/useYourTablePage';
 import { GlobalSearch } from './components/shared/GlobalSearch';
@@ -237,7 +238,7 @@ import { LeftSidebar } from './components/LeftSidebar';
 import { BottomTabBar } from './components/BottomTabBar';
 import { SiteMenu } from './components/SiteMenu';
 import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
-const AdvisePage = lazyPreload(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })));
+const AdvisePage = lazyPreload(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })), EmblemLoader);
 import AboutPage from './AboutPage';
 import PrivacyPage from './pages/PrivacyPage';
 import PhotographsPage from './pages/PhotographsPage';
@@ -248,8 +249,7 @@ import PhotographsPage from './pages/PhotographsPage';
 import HomeV2Page from './pages/HomeV2Page';
 import Footer from './components/shared/Footer';
 import { ErrorBoundary } from './admin/components/ErrorBoundary';
-import { EmblemLoader } from './components/shared/EmblemLoader';
-import { teaHouseRoutes } from './pages/teaHouses/teaHouseRoutes';
+import { teaHouseRoutes, TeaHousesOverviewPage } from './pages/teaHouses/teaHouseRoutes';
 import { WisdomFallback } from './pages/wisdom/frame';
 import { PullToRefreshIndicator } from './components/shared/PullToRefreshIndicator';
 import { NetworkStatus } from './components/shared/NetworkStatus';
@@ -304,8 +304,14 @@ const AppContent = () => {
     return () => window.removeEventListener('pointerdown', handler as EventListener);
   }, []);
 
+  const location = useLocation();
+  // Grid taps keep Shop mounted behind AlcoveModal, preserving scroll and
+  // filters. Direct product links have no background and render ProductPage.
+  const backgroundLocation = (location.state as { background?: Location } | null)?.background;
+  const displayLocation = backgroundLocation ?? location;
+
   const { stories } = useStories();
-  const { inventory, isLoading: inventoryLoading, isError: inventoryError, error: inventoryErrorObj, refetch: refetchInventory } = useInventory();
+  const { inventory, isLoading: inventoryLoading, isError: inventoryError, error: inventoryErrorObj, refetch: refetchInventory } = useInventory(/^\/shop\/*$/i.test(displayLocation.pathname));
   const {
     publicCart: cart,
     isPublicCartOpen: isCartOpen,
@@ -318,10 +324,17 @@ const AppContent = () => {
   } = useAppStore();
   const { isAdmin, isAuthenticated, isSessionReady, completeSignIn } = useAuth();
   const syncEnabled = isAuthenticated && isSessionReady;
-  // Load ahead only what is in view or reached for (routePreload.ts): the bar's sections and Your table while idle, anything else on touch or hover.
-  const hasManage = useAppStore(state => state.memberships.length > 0 || !!state.platformRole) && isAuthenticated;
-  useEffect(() => { const off = registerRoutePreloads([['/shop', Shop], ['/read', ReadIndex], ['/read/lessons', LessonsHub], ['/wisdom', WisdomHomePage], ['/spaces', SpacesPage], ['/tea-table', TeaTablePage], ['/advise', AdvisePage], ['/admin', AdminApp]]); const stop = installIntentPreload(); return () => { off(); stop(); }; }, []);
-  useEffect(() => preloadWhenIdle([Shop, ReadIndex, WisdomHomePage, SpacesPage, TeaTablePage, ...(isAuthenticated ? [AccountPanel] : []), ...(hasManage ? [AdminApp] : [])]), [isAuthenticated, hasManage]);
+  // Start a download on intent. An idle main thread can still have a busy
+  // network, especially on phones loading the first page's images and data.
+  useEffect(() => {
+    const off = registerRoutePreloads([
+      ['/shop', Shop, true], ['/shop/product', ProductPage], ['/read', ReadIndex, true],
+      ['/read/lessons', LessonsHub], ['/wisdom', WisdomHomePage, true], ['/spaces', SpacesPage], ['/tea-houses', TeaHousesOverviewPage, true],
+      ['/tea-table', TeaTablePage], ...YOUR_TABLE_PATHS.map(path => [path, AccountPanel, true] as const), ['/advise', AdvisePage], ['/admin', AdminApp],
+    ]);
+    const stop = installIntentPreload();
+    return () => { off(); stop(); };
+  }, []);
   useFavoritesSync(syncEnabled);
   useOfflineSync(syncEnabled);
   useTastingJournalSync(syncEnabled);
@@ -330,7 +343,6 @@ const AppContent = () => {
   useNotesSync(syncEnabled);
 
   const queryClient = useQueryClient();
-  const location = useLocation();
   // The immersive Read long-reads (/read and /read/*) scroll the document
   // normally; pull-to-refresh must stay OFF there or a downward read-scroll
   // from the top gets mistaken for a pull gesture (the page refreshes and the
@@ -346,27 +358,14 @@ const AppContent = () => {
   const isImmersiveReadRoute =
     location.pathname === '/read' || location.pathname.startsWith('/read/') || location.pathname === '/wisdom' || location.pathname.startsWith('/wisdom/') ||
     (location.pathname === '/advise' && !new URLSearchParams(location.search).has('v'));
-  // Pull-to-refresh: re-fetch inventory + invalidate active server queries so
-  // public pages (Shop, Magazine, Events) reflect any updates made elsewhere.
-  // The hook awaits this promise before hiding the indicator.
+  // Invalidation already refreshes the active catalogue. A second explicit
+  // refetch cancels/restarts that read and also fetches it on unrelated pages.
   const { pullDistance, isRefreshing, progress } = usePullToRefresh(async () => {
-    await Promise.all([
-      refetchInventory(),
-      queryClient.invalidateQueries(),
-    ]);
+    await queryClient.invalidateQueries();
   }, { enabled: !isImmersiveReadRoute });
 
   const navigate = useNavigate();
   const activeSection = pathToSection(location.pathname);
-
-  // One URL, two containers (the Instagram pattern): grid taps navigate to
-  // /shop/product/:id with { state: { background: location } }. While that
-  // background location is present the route table renders against it: the
-  // shop stays mounted underneath (scroll + filters intact) and the grid
-  // component floats the AlcoveModal above it. Cold loads (shared links,
-  // reloads without state) have no background and render the real ProductPage.
-  const backgroundLocation = (location.state as { background?: Location } | null)?.background;
-  const displayLocation = backgroundLocation ?? location;
 
   // Detect active storefront from pathname to route checkout to that store's
   // WhatsApp number. Shares the react-query cache with <Storefront /> itself.
@@ -1430,11 +1429,11 @@ const AppContent = () => {
       )}
 
       {selectedPerson && (
-         <ContributorProfile person={selectedPerson} onClose={() => setSelectedPerson(null)} />
+         <Suspense fallback={<EmblemLoader />}><ContributorProfile person={selectedPerson} onClose={() => setSelectedPerson(null)} /></Suspense>
       )}
 
       {sharingStory && (
-         <ShareModal story={sharingStory} onClose={() => setSharingStory(null)} />
+         <Suspense fallback={<EmblemLoader />}><ShareModal story={sharingStory} onClose={() => setSharingStory(null)} /></Suspense>
       )}
 
       {/* --- GLOBAL SEARCH --- */}

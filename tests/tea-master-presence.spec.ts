@@ -60,6 +60,7 @@ async function mock(page: Page) {
     if (path === '/api/s/tanaka-tea-house/products' || path === '/api/s/tanaka-tea-house/events') return route.fulfill({ json: [] });
     if (path === '/api/events/sbx-kyoto-tasting-fixture/public') return route.fulfill({ json: event });
     if (path === '/api/events/sbx-kyoto-tasting-fixture/tea-menu') return route.fulfill({ json: [] });
+    if (path === '/api/products/public/product-1') return route.fulfill({ json: product });
     if (path === '/api/products/public') return route.fulfill({ json: [product] });
     if (path.endsWith('/impressions') || path === '/api/tasting-journal') return route.fulfill({ json: [] });
     if (path === '/api/products/public/product-1/selected-by') return route.fulfill({ json: { selected_by: [

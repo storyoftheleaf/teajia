@@ -5,6 +5,7 @@ import { AccountMark } from './AccountMark';
 import { Icons } from './Icons';
 import { LogoEmblem } from './Logos';
 import { Section } from '../types';
+import { sectionToPath } from '../lib/routes';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../hooks/useAuth';
 import { useSiteProblemCount } from '../lib/useSiteIncidents';
@@ -214,7 +215,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                 {item.label}
               </Link>
             ) : (
-              <button key={item.id} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive)}`} style={isActive ? activeGlow : undefined}>
+              <button key={item.id} data-preload={sectionToPath(item.section)} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive)}`} style={isActive ? activeGlow : undefined}>
                 {item.label}
               </button>
             );
@@ -236,6 +237,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             </svg>
           </button>
           <button
+            data-preload={sectionToPath('YOUR_TABLE')}
             onClick={onAccountClick}
             className={`nav-rail-word ${footGlyph(activeSection === 'YOUR_TABLE')}${siteProblems > 0 && activeSection !== 'YOUR_TABLE' ? ' !text-tea-error' : ''}`}
             title={siteProblems > 0 ? `Your Table, ${siteProblems} to fix` : 'Your Table'}

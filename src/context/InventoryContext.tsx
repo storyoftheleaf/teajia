@@ -22,7 +22,7 @@ interface InventoryContextType {
   deleteInventoryItem: (id: string) => void;
 }
 
-const InventoryContext = createContext<InventoryContextType | undefined>(undefined);
+const InventoryContext = createContext<string | undefined>(undefined);
 
 export const InventoryProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const shopStoreSlug = useAppStore(state => state.shopStoreSlug);
@@ -40,22 +40,30 @@ export const InventoryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   }, [requestedStoreSlug, setShopStoreSlug, shopStoreSlug]);
 
-  // Default path: legacy endpoint (no slug or Bali slug)
-  const defaultQuery = usePublicProducts();
+  return <InventoryContext.Provider value={activeSlug}>{children}</InventoryContext.Provider>;
+};
+
+// The provider owns store selection. Only mounted consumers subscribe to reads,
+// so new pages need no route allowlist and share the same React Query cache.
+// 'cached' reuses a grid hit on a product link without requesting the list.
+export const useInventory = (enabled: boolean | 'cached' = true): InventoryContextType => {
+  const activeSlug = useContext(InventoryContext);
+  if (!activeSlug) throw new Error('useInventory must be used within an InventoryProvider');
+  const isStoreMode = activeSlug !== DEFAULT_SLUG;
+  const defaultQuery = usePublicProducts(isStoreMode ? false : enabled);
 
   // Store-specific path: fetch via /api/s/:slug/products
   const storeQuery = useQuery<InventoryItem[]>({
     queryKey: ['storefront', 'products', activeSlug],
     queryFn: () => fetchStoreProducts(activeSlug),
-    enabled: activeSlug !== DEFAULT_SLUG,
+    enabled: isStoreMode && (enabled === 'cached' ? query => query.state.data !== undefined : enabled),
     staleTime: 1000 * 60 * 5,
   });
 
-  // Pick which query result to use
-  const isStoreMode = activeSlug !== DEFAULT_SLUG;
   const activeQuery = isStoreMode ? storeQuery : defaultQuery;
 
   const inventory = useMemo<InventoryItem[]>(() => {
+    if (!enabled) return [];
     if (isStoreMode) {
       // storeQuery already returns InventoryItem[]. Read it directly rather
       // than through activeQuery, whose type is the union of the two shapes.
@@ -64,14 +72,14 @@ export const InventoryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     // Default path: map PublicProduct → InventoryItem
     const apiItems = (defaultQuery.data || []).map(publicProductToInventoryItem);
     return apiItems;
-  }, [isStoreMode, storeQuery.data, defaultQuery.data, defaultQuery.isLoading, defaultQuery.isError]);
+  }, [enabled, isStoreMode, storeQuery.data, defaultQuery.data]);
 
   // CRUD operations are no-ops on the public side.
   const addInventoryItem = () => {};
   const updateInventoryItem = () => {};
   const deleteInventoryItem = () => {};
 
-  const value = useMemo(
+  return useMemo(
     () => ({
       inventory,
       isLoading: activeQuery.isLoading,
@@ -84,18 +92,4 @@ export const InventoryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }),
     [inventory, activeQuery.isLoading, activeQuery.isError, activeQuery.error, activeQuery.refetch]
   );
-
-  return (
-    <InventoryContext.Provider value={value}>
-      {children}
-    </InventoryContext.Provider>
-  );
-};
-
-export const useInventory = () => {
-  const context = useContext(InventoryContext);
-  if (!context) {
-    throw new Error('useInventory must be used within an InventoryProvider');
-  }
-  return context;
 };

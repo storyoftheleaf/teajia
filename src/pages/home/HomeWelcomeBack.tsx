@@ -80,7 +80,7 @@ function useWelcome(onAddToOrder?: AddToOrder) {
   const cart = useAppStore(s => s.publicCart);
   const openOrder = useAppStore(s => s.setIsCartOpen);
   const { teas } = useMyBoughtTeas();
-  const { inventory } = useInventory();
+  const { inventory } = useInventory(Boolean(authUser));
   const [added, setAdded] = React.useState(false);
   // The same read the order history page makes, under the same key.
   const { data: orderData } = useQuery({

@@ -18,6 +18,7 @@ import type { VendorProductSale } from './vendorSalesTypes';
 export type { VendorProductSale } from './vendorSalesTypes';
 import type { LogisticsAddress, LogisticsAddressInput, LogisticsTracking, LogisticsService, LogisticsServiceInput, LogisticsOrder, LogisticsOrderInput, LogisticsShipment, LogisticsShipmentInput, LogisticsShipmentUpdate, LogisticsReceiveInput, StudioReceiptReferral, StudioReceiptReferralInput } from './logisticsTypes';
 import type { InventoryReceipt } from '../admin/types';
+import { requestPolicy, waitForRetry, READ_BUDGET_MS, TIMEOUT_RETRY_MAX } from './apiTransport';
 import { createServiceAvailabilityGuard, shouldReportServiceIncident } from './serviceAvailability';
 import type { ShippingRoute } from '../components/shared/routeFreight';
 import type { SupplierFreightBill, SupplierRenamePreview } from '../components/shared/supplierSheetTypes';
@@ -623,7 +624,6 @@ export function getApiOrigin(): string {
 }
 
 export const API_URL = getApiOrigin();
-const REQUEST_TIMEOUT_MS = 30_000;
 
 // Public base URL for share links (collection links sent to recipients). These
 // must point at the deployed customer site, NOT wherever the admin happens to be
@@ -920,7 +920,7 @@ async function refreshTokenNow(): Promise<RefreshResult> {
   const token = getToken();
   if (!token) return 'rejected';
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timeoutId = setTimeout(() => controller.abort(), READ_BUDGET_MS);
   try {
     const res = await fetch(`${API_URL}/api/auth/refresh`, {
       method: 'POST',
@@ -936,7 +936,8 @@ async function refreshTokenNow(): Promise<RefreshResult> {
     // existing token and let the next API call retry.
     if (res.status >= 500) return 'network_error';
     if (!res.ok) return 'rejected'; // 4xx = token genuinely invalid/expired
-    const data = await res.json().catch(() => null);
+    // A stalled or truncated body is a transport failure, not a rejected token.
+    const data = await res.json();
     if (data?.token && typeof data.token === 'string') {
       // A different person may have signed in while this refresh was in flight.
       // Never install the old session's new token over that person's session.
@@ -976,43 +977,6 @@ function maybeScheduleBackgroundRefresh() {
   void ensureTokenRefreshed();
 }
 
-/** Fetch with an AbortController timeout.
- *
- *  Browsers throw a generic TypeError for any pre-response failure (DNS,
- *  CORS preflight rejection, offline, mixed-content). The .message is
- *  browser-specific and useless to surface in UI:
- *    - Safari (iOS / macOS): "Load failed"
- *    - Chrome:               "Failed to fetch"
- *    - Firefox:              "NetworkError when attempting to fetch resource"
- *  We rewrite all of those into a single clear message so the sign-in form
- *  (and every other call-site) shows something the user can act on.
- */
-// Transient network failures surface as a `fetch` TypeError (DNS hiccup, TLS
-// reset, momentary offline). In mainland China the most common cause is the
-// GFW resetting a Cloudflare connection mid-handshake, the API is reachable
-// only in short, jumpy windows. A single-shot request (or one fast retry) lands
-// in a block window and turns into a hard "couldn't reach the server" even
-// though the server is up. So we retry network errors several times with
-// exponential backoff + jitter, and, when the browser reports itself offline,
-// wait for the `online` event so the request fires the instant the connection
-// returns instead of burning the attempt on a guaranteed failure.
-// HTTP errors (4xx/5xx) are NOT retried, they come back as a resolved Response,
-// never a thrown TypeError, so they skip this path entirely.
-const NETWORK_RETRY_BACKOFF_MS = [600, 1800, 4000, 7000];
-
-// The GFW's other failure mode is a BLACKHOLED connection: no reset, the
-// request just hangs until our own abort fires. Those aborts used to surface
-// immediately as "Request timed out" with no second chance, the dominant
-// failure Adrian hit in China. Idempotent calls (GET/HEAD automatically, plus
-// writes that opt in via `retryTimeouts`, e.g. compass sync/delete which are
-// INSERT OR REPLACE / DELETE-by-id on the worker) now get a shorter
-// per-attempt budget and up to two fresh connections instead of one 30s hang.
-// Non-idempotent writes keep the old single-shot behavior, a timed-out
-// request may still have reached the server, and e.g. invoice creation must
-// not double-fire.
-const TIMEOUT_RETRY_MAX = 2;
-const TIMEOUT_RETRY_ATTEMPT_MS = 15_000;
-
 /** RequestInit plus transport behavior that must not leak into fetch(). */
 export interface ApiRequestInit extends RequestInit {
   retryTimeouts?: boolean;
@@ -1032,27 +996,11 @@ export interface ApiRequestInit extends RequestInit {
 type ApiBackgroundOptions = Pick<ApiRequestInit, 'background' | 'expectedAuth'>;
 export type NetworkErrorKind = 'offline' | 'unstable' | 'slow';
 
-/** Resolve once the browser reports it's back online, or after `maxMs` elapses. */
-function waitForReconnect(maxMs: number): Promise<void> {
-  if (typeof window === 'undefined' || navigator.onLine !== false) return Promise.resolve();
-  return new Promise(resolve => {
-    let settled = false;
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      window.removeEventListener('online', finish);
-      clearTimeout(timer);
-      resolve();
-    };
-    const timer = setTimeout(finish, maxMs);
-    window.addEventListener('online', finish);
-  });
-}
-
 interface RequestIncidentContext {
   route: string;
   method: string;
   reportIncident: boolean;
+  read?: { deadline: number; controller: AbortController; signal?: AbortSignal | null };
 }
 
 const responseIncidentContext = new WeakMap<Response, RequestIncidentContext>();
@@ -1068,6 +1016,21 @@ function routeFromUrl(url: string): string {
 
 const serviceAvailability = createServiceAvailabilityGuard();
 
+// The shelf, search and capture screens can open the same list together.
+// Share only in-flight work. A successful write invalidates all pending lists
+// before its caller can refetch, even when an earlier read is still pending.
+const pendingLists = new Map<string, Promise<any>>();
+function sharedList(path: string, load: () => Promise<any>) {
+  const key = JSON.stringify([path, getToken(), useAppStore.getState().activeAccountId]);
+  const existing = pendingLists.get(key);
+  if (existing) return existing;
+  const pending = load().finally(() => {
+    if (pendingLists.get(key) === pending) pendingLists.delete(key);
+  });
+  pendingLists.set(key, pending);
+  return pending;
+}
+
 export async function fetchWithTimeout(url: string, options: ApiRequestInit = {}): Promise<Response> {
   const {
     background = false,
@@ -1078,37 +1041,46 @@ export async function fetchWithTimeout(url: string, options: ApiRequestInit = {}
     ...requestInit
   } = options;
   const method = (requestInit.method || 'GET').toUpperCase();
+  const { signal } = requestInit;
+  signal?.throwIfAborted();
   const blocked = serviceAvailability.blockedResponse(url);
   if (blocked) {
     responseIncidentContext.set(blocked, { route: routeFromUrl(url), method, reportIncident: false });
     return blocked;
   }
-  const retryTimeouts = retryTimeoutOption ?? (method === 'GET' || method === 'HEAD');
-  // When timeouts are retryable, fail each attempt fast and try a fresh
-  // connection; a blackholed socket never recovers by waiting longer.
-  const attemptTimeoutMs = timeoutMs ?? (retryTimeouts ? TIMEOUT_RETRY_ATTEMPT_MS : REQUEST_TIMEOUT_MS);
+  const { isRead, interactive, deadline, retryTimeouts, backoff, attemptTimeout } =
+    requestPolicy(method, background, retryTimeoutOption, timeoutMs);
   let timeoutRetries = 0;
   let lastErr: any;
-  for (let attempt = 0; attempt <= NETWORK_RETRY_BACKOFF_MS.length; attempt++) {
+  for (let attempt = 0; attempt <= backoff.length; attempt++) {
+    signal?.throwIfAborted();
     if (expectedAuth && !matchesExpectedAuth(expectedAuth)) {
       throw new Error('The signed-in person changed before this request could be sent.');
     }
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), attemptTimeoutMs);
+    const cancel = () => controller.abort(signal?.reason);
+    signal?.addEventListener('abort', cancel, { once: true });
+    const timeoutId = setTimeout(() => controller.abort(), attemptTimeout(attempt));
     try {
       const response = await fetch(url, { ...requestInit, signal: controller.signal });
+      if (!isRead && response.ok) pendingLists.clear();
       await serviceAvailability.observeResponse(url, response);
+      signal?.throwIfAborted();
       responseIncidentContext.set(response, {
         route: routeFromUrl(url),
         method,
         reportIncident,
+        read: interactive ? { deadline, controller, signal } : undefined,
       });
       return response;
     } catch (err: any) {
+      signal?.throwIfAborted();
       lastErr = err;
       // Our own timeout aborts share the AbortError name.
       const isTimeout = err?.name === 'AbortError';
-      if (isTimeout && (!retryTimeouts || timeoutRetries >= TIMEOUT_RETRY_MAX)) {
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      const remainingMs = deadline - Date.now();
+      if (isTimeout && (!retryTimeouts || timeoutRetries >= TIMEOUT_RETRY_MAX || remainingMs <= 300)) {
         const timeoutError = new Error('Request timed out. Please try again.');
         if (!background) await dispatchNetworkError(
           'slow', timeoutError, { route: routeFromUrl(url), method }, reportIncident,
@@ -1116,25 +1088,17 @@ export async function fetchWithTimeout(url: string, options: ApiRequestInit = {}
         throw timeoutError;
       }
       const isNetworkError = err?.name === 'TypeError';
-      if ((isNetworkError || isTimeout) && attempt < NETWORK_RETRY_BACKOFF_MS.length) {
+      if ((isNetworkError || isTimeout) && attempt < backoff.length && !(interactive && offline)) {
         clearTimeout(timeoutId);
-        if (isTimeout) {
-          // The old connection already burned 15s, retry near-immediately on
-          // a fresh one rather than adding backoff on top.
-          timeoutRetries++;
-          await new Promise(resolve => setTimeout(resolve, 300));
+        signal?.removeEventListener('abort', cancel);
+        // A timeout already spent time waiting on the old socket.
+        const delay = isTimeout ? 300 : Math.round(backoff[attempt] * (0.7 + Math.random() * 0.6));
+        if (delay < remainingMs) {
+          if (isTimeout) timeoutRetries++;
+          const reconnect = !isTimeout && offline && typeof window !== 'undefined';
+          await waitForRetry(reconnect ? Math.max(delay, 10_000) : delay, signal, reconnect);
           continue;
         }
-        const base = NETWORK_RETRY_BACKOFF_MS[attempt];
-        const delay = Math.round(base * (0.7 + Math.random() * 0.6)); // ±30% jitter
-        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-          // Flat offline: wait (capped) for the connection to return, then
-          // retry immediately rather than sleeping through a dead window.
-          await waitForReconnect(Math.max(delay, 10_000));
-        } else {
-          await new Promise(resolve => setTimeout(resolve, delay));
-        }
-        continue;
       }
       if (!background) {
         const kind: NetworkErrorKind = isTimeout
@@ -1142,9 +1106,9 @@ export async function fetchWithTimeout(url: string, options: ApiRequestInit = {}
           : typeof navigator !== 'undefined' && navigator.onLine === false
             ? 'offline'
             : 'unstable';
-        await dispatchNetworkError(
-          kind, err, { route: routeFromUrl(url), method }, reportIncident,
-        );
+        const notice = dispatchNetworkError(kind, err, { route: routeFromUrl(url), method }, reportIncident);
+        // A diagnostic probe can run while the reader is already able to retry.
+        if (!interactive) await notice;
       }
       if (isTimeout) {
         throw new Error('Request timed out. Please try again.');
@@ -1154,6 +1118,7 @@ export async function fetchWithTimeout(url: string, options: ApiRequestInit = {}
       }
       throw err;
     } finally {
+      signal?.removeEventListener('abort', cancel);
       clearTimeout(timeoutId);
     }
   }
@@ -1172,6 +1137,7 @@ export const NETWORK_ERROR_EVENT = 'teajia:network-error';
 export const NETWORK_RECOVERED_EVENT = 'teajia:network-recovered';
 let _lastNetworkErrorAt = 0;
 let _networkErrorActive = false;
+let _recoveryGeneration = 0;
 let _probeCache: { checkedAt: number; reachable: boolean } | null = null;
 let _probeInFlight: Promise<boolean> | null = null;
 const _incidentReportedAt = new Map<string, number>();
@@ -1218,13 +1184,16 @@ async function dispatchNetworkError(
   const now = Date.now();
   if (now - _lastNetworkErrorAt < 5000) return;
   _lastNetworkErrorAt = now;
-  const resolvedKind = kind !== 'offline' && await probeSiteReachability() ? 'slow' : kind;
+  const generation = _recoveryGeneration;
+  if (shouldReport) reportClientIncident(error, context);
+  const resolvedKind = kind === 'unstable' && await probeSiteReachability() ? 'slow' : kind;
+  if (generation !== _recoveryGeneration) return;
   _networkErrorActive = true;
   window.dispatchEvent(new CustomEvent(NETWORK_ERROR_EVENT, { detail: { kind: resolvedKind } }));
-  if (shouldReport) reportClientIncident(error, context);
 }
 
 function dispatchNetworkRecovered(): void {
+  _recoveryGeneration++;
   if (!_networkErrorActive) return;
   _networkErrorActive = false;
   window.dispatchEvent(new CustomEvent(NETWORK_RECOVERED_EVENT));
@@ -1254,22 +1223,44 @@ export function isTransientApiError(error: unknown): boolean {
   return /timed out|couldn.t reach the server|network|offline|failed to fetch/i.test(error.message);
 }
 
-export async function handleResponse(res: Response, requestToken?: string | null) {
-  const incidentContext = responseIncidentContext.get(res) ?? {
+function responseContext(res: Response): RequestIncidentContext {
+  return responseIncidentContext.get(res) ?? {
     route: routeFromUrl(res.url || '/unknown'),
     method: 'GET',
     reportIncident: true,
   };
-  let data: any;
+}
+
+async function readResponseData(res: Response, incidentContext: RequestIncidentContext) {
+  // fetch() resolves on headers. A body can still stall or be cancelled.
+  const read = incidentContext.read;
+  const cancel = () => read?.controller.abort(read.signal?.reason);
+  const timeout = read && setTimeout(() => read.controller.abort(), read.deadline - Date.now());
+  read?.signal?.addEventListener('abort', cancel, { once: true });
   try {
-    data = await res.json();
+    read?.signal?.throwIfAborted();
+    return await res.json();
   } catch {
+    read?.signal?.throwIfAborted();
+    if (read?.controller.signal.aborted) {
+      const error = new Error('Request timed out. Please try again.');
+      await dispatchNetworkError('slow', error, incidentContext, incidentContext.reportIncident);
+      throw error;
+    }
     const error = new ApiError(`Request failed (${res.status})`, res.status);
     if (res.status >= 500 && incidentContext.reportIncident) {
       reportClientIncident(error, incidentContext);
     }
     throw error;
+  } finally {
+    clearTimeout(timeout);
+    read?.signal?.removeEventListener('abort', cancel);
   }
+}
+
+export async function handleResponse(res: Response, requestToken?: string | null) {
+  const incidentContext = responseContext(res);
+  const data = await readResponseData(res, incidentContext);
   if (!res.ok) {
     // Detect account access denial, clear active account and prompt UI reload.
     // (401 refresh + retry is handled in authedFetch before this is called.)
@@ -1348,7 +1339,10 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
     // Read the body once here, the Response body stream can only be consumed
     // once, so we capture it before branching on the refresh result.
     let bodyData: any;
-    try { bodyData = JSON.parse(await res.text()); } catch { /* ignore */ }
+    try { bodyData = await readResponseData(res, responseContext(res)); } catch (error) {
+      // A malformed 401 may still need refresh. A cancelled read must stop here.
+      if (!(error instanceof ApiError)) throw error;
+    }
     const reason = bodyData?.code as string | undefined;
 
     // 'no_token' means the server got no Authorization header, a client-side
@@ -1949,13 +1943,11 @@ export const api = {
 
   products: {
     get: async (id: string) => authedFetch(`${API_URL}/api/products/${encodeURIComponent(id)}`),
-    list: async () => {
-      return authedFetch(`${API_URL}/api/products`)
-    },
-    listPublic: async () => {
+    list: () => sharedList('products', () => authedFetch(`${API_URL}/api/products`)),
+    listPublic: () => sharedList('products/public', async () => {
       const res = await fetchWithTimeout(`${API_URL}/api/products/public`);
       return handleResponse(res);
-    },
+    }),
     // Lane F / Surface 3: published creators whose public tea selection
     // includes this product, each with their own "why" note. Public, no
     // auth -- same posture as listPublic above.
