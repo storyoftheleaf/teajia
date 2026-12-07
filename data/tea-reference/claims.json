@@ -17122,7 +17122,8 @@
       "axis": "sensory_observation",
       "listing_eligible": false,
       "applies_when": {
-        "type": "Shou"
+        "type": "Shou",
+        "grade": "sticky-rice"
       },
       "attribution": null,
       "terms": [
