@@ -49,8 +49,9 @@ interface AlcoveCharacterBandProps {
   verifiedOnly?: boolean;
   /** The product page sets the tasting journal after the story instead of here. */
   journalElsewhere?: boolean;
-  /** The tea page opens with the shop's own tasting, above the facts (Adrian, 2026-12-07). */
-  opening?: boolean;
+  /** On a tea's page the shop's own tasting opens the facts box (Adrian, 2026-12-07):
+   *  'lot' renders only that opening, 'rest' everything else. */
+  part?: 'lot' | 'rest';
 }
 
 const POTENTIAL_LABELS: Record<string, string> = {
@@ -116,9 +117,13 @@ function TermLine({ label, terms, onTermClick }: {
   );
 }
 
+/** How the shop's own notes are signed on a tea's page (Adrian, 2026-12-07). */
+export const CURATOR_SIGNATURE = 'Teajia, curator';
+
 // Only the owner's product tasting carries exact-lot authorization. Guest words
 // come from the placement endpoint so withdrawing an excerpt also removes it here.
-function LotTasting({ item, impressions, onTermClick, journalElsewhere, opening }: Pick<AlcoveCharacterBandProps, 'item' | 'onTermClick' | 'journalElsewhere' | 'opening'> & {
+function LotTasting({ item, impressions, onTermClick, journalElsewhere, opening = false }: Pick<AlcoveCharacterBandProps, 'item' | 'onTermClick' | 'journalElsewhere'> & {
+  opening?: boolean;
   impressions: ProductImpression[];
 }) {
   const tasting = item.tastingSource === 'owner' ? item.tasting : undefined;
@@ -140,27 +145,27 @@ function LotTasting({ item, impressions, onTermClick, journalElsewhere, opening 
     return [{ id, label, terms }];
   });
   const journalBelow = !journalElsewhere && journal.length > 0 && <div className="mx-5"><ProductImpressions impressions={journal} /></div>;
-  // His own words open the page: unframed and centred under the photos, the
-  // taste words beneath, then the facts (Adrian picked this, 2026-12-07,
-  // "good but too big", so it keeps to body sizes).
+  // His own words open the facts box on a tea's page (Adrian, 2026-12-07):
+  // left-aligned at reading size so a paragraph reads easily, signed, then the
+  // taste words in one short row, then the facts under them in the same box.
   if (opening && (lines.length > 0 || quotes.length > 0)) return <>
-    <section aria-label="Taste" className="own-tasting" data-testid="own-tasting">
+    <div className="tea-facts__opening" data-testid="own-tasting">
       {quotes.length > 0 && <figure className="own-tasting-said m-0">
-        {quotes.map(note => <blockquote key={note.id} className="m-0 font-display text-ui-20 italic leading-[1.45] text-tea-text lg:text-ui-22">{note.text}</blockquote>)}
-        <figcaption className={`${LABEL} own-tasting-signed m-0 text-tea-gold`}>Tjia, curator</figcaption>
+        {quotes.map(note => <blockquote key={note.id} className={`${BODY} m-0 italic text-tea-text`}>{note.text}</blockquote>)}
+        <figcaption className={`${LABEL} m-0 text-tea-gold`}>{CURATOR_SIGNATURE}</figcaption>
       </figure>}
-      {lines.length > 0 && <div className="own-tasting-words">
+      {lines.length > 0 && <dl className="own-tasting-words m-0">
         {lines.map(({ id, label, terms }) => <div key={id} className="own-tasting-word">
-          <p className={`${LABEL} m-0 text-tea-text-sec`}>{label}</p>
-          <CharacterTerms className={`${BODY} text-tea-text`} labels={terms.map(resolveTermLabel)}
-            onChoose={onTermClick && (index => onTermClick(terms[index], id))} />
+          <dt className={`${LABEL} text-tea-text-dim`}>{label}</dt>
+          <dd className="m-0"><CharacterTerms className={`${BODY} text-tea-text`} labels={terms.map(resolveTermLabel)}
+            onChoose={onTermClick && (index => onTermClick(terms[index], id))} /></dd>
         </div>)}
-      </div>}
-    </section>
+      </dl>}
+    </div>
     {journalBelow}
   </>;
   // The centred band holds the taste words only. The shop's own starred notes
-  // are the curator writing about the tea (Adrian signs as Tjia, 2026-11-24),
+  // are the curator writing about the tea (signed Teajia, Adrian 2026-12-07),
   // so they stand under the band in his voice rather than inside it.
   return <>
     {(lines.length > 0 || quotes.length > 0) && <section aria-label="Taste" className="mx-5 mt-[var(--space-4)] grid gap-[var(--space-4)]">
@@ -175,7 +180,7 @@ function LotTasting({ item, impressions, onTermClick, journalElsewhere, opening 
         <p className={`${LABEL} m-0 text-tea-gold`}>Curator&rsquo;s notes</p>
         {quotes.map(note => <figure key={note.id} className="m-0">
           <blockquote className={`${BODY} m-0 italic text-tea-text`}>{note.text}</blockquote>
-          <figcaption className={`${LABEL} mt-[var(--space-1)] normal-case tracking-normal text-tea-text-sec`}>Tjia, curator</figcaption>
+          <figcaption className={`${LABEL} mt-[var(--space-1)] normal-case tracking-normal text-tea-text-sec`}>{CURATOR_SIGNATURE}</figcaption>
         </figure>)}
       </div>}
     </section>}
@@ -199,10 +204,11 @@ export const AlcoveCharacterBand: React.FC<AlcoveCharacterBandProps> = ({
   impressions = [],
   verifiedOnly = false,
   journalElsewhere = false,
-  opening = false,
+  part,
 }) => {
+  if (part === 'lot') return <LotTasting item={item} impressions={impressions} onTermClick={onTermClick} journalElsewhere={journalElsewhere} opening />;
   if (verifiedOnly) return <>
-    <LotTasting item={item} impressions={impressions} onTermClick={onTermClick} journalElsewhere={journalElsewhere} opening={opening} />
+    {part !== 'rest' && <LotTasting item={item} impressions={impressions} onTermClick={onTermClick} journalElsewhere={journalElsewhere} />}
     {onTaste && <AlcoveTastingPlate entry={tastingEntry} onTaste={intent => onTaste(item, intent)} />}
   </>;
   const tasting = item.tasting;

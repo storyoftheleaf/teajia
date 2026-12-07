@@ -12,6 +12,7 @@ import { wisdomPageHref } from '../../../pages/wisdom/articleClaimUses';
 import { passageAnchorId } from '../../../wisdom/reference/listingPassages';
 import type { ComposedEntry } from '../../../wisdom/reference/composedEntry';
 import { BODY, FIELD_GAP, LABEL, LINK } from '../../shared/typeRoles';
+import { teaPageLabel } from '../../../wisdom/reference/noticeHeading';
 
 /**
  * The claim set a listing reads, and the pilot preview's view switches.
@@ -92,7 +93,7 @@ export const AlcoveWisdomPassages: React.FC<{ listing: ListingPassages }> = ({ l
           <h3 className={`${LABEL} ${FIELD_GAP} m-0 text-tea-text-dim`}>
             {claim.axis === 'named_tea_history'
               ? <Link to={wisdomHref} className={`${LINK} tap-target`} aria-label={`${claim.label} in Tea Wisdom`}>{claim.label}</Link>
-              : claim.label}
+              : teaPageLabel(claim.label)}
           </h3>
           <p className={`${BODY} m-0 whitespace-pre-line text-tea-text [overflow-wrap:anywhere]`}>{claim.text}</p>
           <TermsLine claim={claim} />
@@ -123,7 +124,7 @@ export const AlcoveWisdomStyleReferences: React.FC<{ listing: ListingPassages }>
   return (
     <section className="mx-4 mt-8 grid gap-3 border-t border-tea-border py-4"
       aria-labelledby="wisdom-style-reference-title" data-wisdom-style-references>
-      <h2 id="wisdom-style-reference-title" className={`${LABEL} m-0 text-tea-text-dim`}>{claim.label}</h2>
+      <h2 id="wisdom-style-reference-title" className={`${LABEL} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h2>
       <p className={`${BODY} m-0 text-tea-text-sec [overflow-wrap:anywhere]`} data-claim-id={claim.claimId}>{claim.text}</p>
       {claim.scope && <p className={`${BODY} m-0 text-tea-text-sec`}>{claim.scope}</p>}
       {path && <Link to={path + '#' + encodeURIComponent(claim.sectionKey)} className={`${LINK} tap-target`}>Read more in Wisdom</Link>}

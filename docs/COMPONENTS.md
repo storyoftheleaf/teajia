@@ -68,7 +68,8 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | The shop's card with a page's own footer instead of the shop's Add | `AlcoveCard` / `AlcoveModal` with `linkFooter` | `src/components/shop/AlcoveCard.tsx` |
 | A tea on a private link (collection, invoice): photo, meta line, Wisdom writing | `useLinkTeaWriting`, `LinkTeaPhoto`, `LinkTeaEntry`, `linkTeaInventoryItem`, `useOpenLinkTea` | `src/components/shop/linkTea.tsx` (the plain item in `linkTeaItem.ts`, so pages that need only it skip the Wisdom writing), `useOpenLinkTea.ts` |
 | A Curate or Stock record shown as the shop's card | `productToInventoryItem` then `AlcoveCard` | `src/admin/utils.ts`, `src/admin/components/TeaDetailsModal.tsx` |
-| The facts box | `TeaFactsBox` | `src/components/shop/TeaFactsBox.tsx` |
+| The facts box (`opening` sets the shop's own tasting as its first words) | `TeaFactsBox` | `src/components/shop/TeaFactsBox.tsx` |
+| The heading over "what people often notice" on a tea page ("<kind> in general"), from a kind name or a Wisdom label | `styleInGeneral`, `teaPageLabel` | `src/wisdom/reference/noticeHeading.ts` |
 | The type illustration when a tea has no photo | `TeaPlaceholder` | `src/components/shop/TeaPlaceholder.tsx` |
 | Teaware's card | `TeawareAlcoveCard`, `TeawareGlyph` | `src/components/shop/` |
 | Where a tea sits (its own kind, or under a type) from its name, so every surface agrees | `teaPlacement`, `namePagesFor`, `ownKindLabel` | `src/wisdom/reference/teaPlacement.ts`, `src/components/shop/productDetailFields.tsx`; read by `listingFacts` |

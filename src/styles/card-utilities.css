@@ -7595,20 +7595,19 @@ body.cart-panel-open .commerce-dock {
 /* Curator's notes: the shop's own words about the tea, under the taste band. */
 .curator-notes { display: grid; gap: var(--space-2); padding-inline-start: var(--space-4); border-inline-start: var(--border-w) solid var(--tea-gold); }
 
-/* The shop's own tasting opens a tea's page: unframed and centred, a short
-   gold hairline before the signature, the taste words beneath (Adrian, 2026-12-07). */
-.own-tasting { display: grid; gap: var(--space-4); justify-items: center; margin: var(--space-6) var(--space-4); text-align: center; }
-.own-tasting-said { display: grid; justify-items: center; gap: var(--space-3); max-inline-size: 36rem; }
+/* The shop's own tasting opens the facts box (Adrian, 2026-12-07): his words
+   left-aligned at reading size, the signature, one short row of taste words.
+   With it the box is one bordered box on a phone too: the bar comes inside,
+   under his words, and the generated summary line gives way to them. */
+.tea-facts__opening { display: grid; gap: var(--space-3); order: -2; padding: var(--space-4); }
+.own-tasting-said { display: grid; gap: var(--space-2); }
 .own-tasting-said > blockquote { text-wrap: pretty; }
-.own-tasting-signed::before {
-  content: '';
-  display: block;
-  inline-size: var(--space-6);
-  margin: 0 auto var(--space-2);
-  border-block-start: var(--border-w) solid var(--tea-gold);
-}
-.own-tasting-words { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3) var(--space-6); }
-.own-tasting-word { display: grid; gap: var(--space-1); min-inline-size: 0; }
+.own-tasting-words { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); }
+.own-tasting-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); min-inline-size: 0; }
+.tea-facts:has(> .tea-facts__opening) { border: var(--border-w) solid var(--tea-keyline); }
+.tea-facts:has(> .tea-facts__opening) .tea-facts__summary { display: none; }
+.tea-facts:has(> .tea-facts__opening) .tea-facts__band { order: 0; margin: 0; border-block-end: 0; }
+.tea-facts:has(> .tea-facts__opening) .tea-facts__ledger { border: 0; border-block-start: var(--border-w) solid var(--tea-border); }
 
 .tea-product-provenance {
   display: grid;
