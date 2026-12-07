@@ -106,6 +106,7 @@ async function withStore<T>(mode: IDBTransactionMode, run: (store: IDBObjectStor
 export const fairShots = {
   put: (shot: FairShot) => withStore('readwrite', store => store.put(shot)).then(() => undefined),
   delete: (id: string) => withStore('readwrite', store => store.delete(id)).then(() => undefined),
+  get: (id: string) => withStore<FairShot | undefined>('readonly', store => store.get(id) as IDBRequest<FairShot | undefined>),
   async list(accountId: string, fairId: string): Promise<FairShot[]> {
     const all = await withStore<FairShot[]>('readonly', store => store.getAll() as IDBRequest<FairShot[]>);
     return all.filter(s => s.accountId === accountId && s.fairId === fairId).sort((a, b) => a.createdAt - b.createdAt);

@@ -167,7 +167,9 @@ export const FairCapture: React.FC = () => {
 
   /** Takes a shot out. Not sent yet: gone from the phone. Already sent: hidden here,
    *  and a line tells the analysis to leave it out; a maker already read is read again. */
-  const removeShot = useCallback(async (shot: FairShot) => {
+  const removeShot = useCallback(async (shown: FairShot) => {
+    // The sender may have sent it since this screen last looked: go by what is stored.
+    const shot = (await fairShots.get(shown.id)) ?? shown;
     if (!shot.sent) {
       await fairShots.delete(shot.id);
     } else {

@@ -1,6 +1,6 @@
 import { api } from '../../../lib/api';
 import {
-  fairGuidance, fairImportTitle, fairShots, loadFairDay, saveFairDay, shotFileName,
+  fairGuidance, fairImportTitle, fairShots, loadFairDay, removalNote, saveFairDay, shotFileName,
   type FairDay, type FairShot,
 } from './fairStore';
 
@@ -56,10 +56,17 @@ export async function sendFairShots(accountId: string, onProgress: () => void): 
         const file = new File([shot.blob], fileName, { type: shot.blob.type || 'image/jpeg' });
         await api.curateImports.uploadEvidence(importId, file, shot.id);
       }
-      await fairShots.put({ ...shot, sent: true, error: undefined, ...(fileName ? { fileName } : {}) });
+      const sentShot = { ...shot, sent: true, error: undefined, ...(fileName ? { fileName } : {}) };
+      if (await fairShots.get(shot.id)) {
+        await fairShots.put(sentShot);
+      } else {
+        // Taken out while it was on its way: it is in Curate now, so keep it hidden and say to leave it out.
+        await fairShots.put({ ...sentShot, removed: true });
+        await fairShots.put({ id: crypto.randomUUID(), accountId, fairId: shot.fairId, maker: shot.maker, kind: 'note', createdAt: Date.now(), sent: false, text: removalNote(sentShot) });
+      }
       onProgress();
     } catch (error) {
-      await fairShots.put({ ...shot, error: error instanceof Error ? error.message : 'Not sent yet' });
+      if (await fairShots.get(shot.id)) await fairShots.put({ ...shot, error: error instanceof Error ? error.message : 'Not sent yet' });
       onProgress();
       // No connection: stop and try the whole queue again next round. A shot the
       // server refused is kept and retried, but never holds up the rest of the day.
