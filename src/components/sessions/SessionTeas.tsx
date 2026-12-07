@@ -4,7 +4,6 @@ import type { PublicSessionTea } from '../../../shared/sessionTea';
 import { useTheme } from '../../context/ThemeContext';
 import { getTeaLedgerTones } from '../../designTokens';
 import { useAppStore } from '../../lib/store';
-import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import type { InventoryItem } from '../../types';
 import { Button } from '../shared/Button';
 import { LinkTeaPage } from '../shop/LinkTeaPage';
@@ -13,7 +12,7 @@ import { TeaSaveTile } from '../shop/TeaSaveTile';
 import { TeaWeighControl } from '../shop/TeaWeighControl';
 import { useOpenLinkTea } from '../shop/useOpenLinkTea';
 import { TeaCard, TeaCardMeta, TeaCardTitle } from '../tea/TeaCard';
-import { sessionOfferItem } from './SessionTeaRow';
+import { AskAboutTea, sessionOfferItem } from './SessionTeaRow';
 
 type AddToCart = (item: InventoryItem, grams: number, totalUsd: number) => void;
 
@@ -103,10 +102,7 @@ function SessionTeaCard({ tea, onOpen }: { tea: PublicSessionTea; onOpen: (produ
           <span className="flex flex-wrap items-center gap-x-4">
             {sale && <Button variant="quiet" type="button" className="tap-target" onClick={() => onOpen(sale.id, true)}>Taste</Button>}
             {sale && <Button variant="quiet" type="button" className="tap-target" onClick={read}>Read</Button>}
-            {ask && (
-              <a href={buildWhatsAppUrl(ask, `Hello, I would like to ask about ${tea.name}.`)} target="_blank" rel="noreferrer"
-                className="tap-target text-ui-13 text-tea-text-sec underline underline-offset-4 hover:text-tea-text">Ask about this tea</a>
-            )}
+            {ask && <AskAboutTea name={tea.name} ask={ask} />}
           </span>
           {sale && href && (
             <TeaWeighControl item={{ ...sale, name: tea.name }} preferredGrams={50} formatPrice={shopPrice.symbolTotal}
