@@ -8,7 +8,7 @@ import { SessionTeas } from '../sessions/SessionTeas';
 type ThanksTea = { id: string; name: string; path?: string | null };
 
 /**
- * The teas served, on the thank-you: Stock's tea cards with the shop's Save
+ * The teas served, on the thank-you: the shop's own rows with the shop's Save
  * plate, Taste and the shop's own page, as on the sit link. A recap the shop's
  * reader could not resolve keeps the plain names.
  */
