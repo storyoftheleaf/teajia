@@ -25,12 +25,6 @@ const ProductPage = lazyWithRetry(() => import('./pages/ProductPage'));
 // SAME query key ['article', slug], so the chosen reader reuses the cached
 // result (no double fetch). Until the article loads, falls through to the
 // carousel reader, which shares the same query.
-/** /start, the Offerings front's first address: the same place, with its ?way= kept. */
-function StartRedirect() {
-  const { search } = useLocation();
-  return <Navigate to={`${OFFERINGS_PATH}${search}`} replace />;
-}
-
 function ArticleRouteSwitch() {
   const { slug } = useParams();
   const { data: article } = useQuery<DbArticle>({
@@ -945,13 +939,10 @@ const AppContent = () => {
   // space bands (src/components/teaSpace/): a full-bleed cover and edge to
   // edge bands, so the shell adds no gutter. The shop's setup steps
   // (/store-launch-playbook?v=steps) keep the shell's padding.
-  // The Tea spaces front page and each space's own page too (2026-12-04).
+  // The Tea spaces front page and each space's own page too, and Host a table's card (2026-12-04); Offerings' cover (2026-12-07).
   const isTeaSpaceBandRoute = location.pathname === '/for-your-space' || location.pathname === '/tea-houses/visit' ||
     location.pathname === '/tea-houses' || location.pathname.startsWith('/tea-houses/space/') || location.pathname === '/tea-table' ||
-    // Offerings opens on a cover photograph, the same bands (2026-12-07).
-    location.pathname === OFFERINGS_PATH ||
-    // Host a table writes its card on the same ground (2026-12-04).
-    location.pathname === '/account/host' ||
+    location.pathname === '/account/host' || location.pathname === OFFERINGS_PATH ||
     (location.pathname === '/store-launch-playbook' && new URLSearchParams(location.search).get('v') !== 'steps');
 
   // The sidebar sets --teajia-sidebar-w while it is mounted, and it now mounts
@@ -1184,8 +1175,7 @@ const AppContent = () => {
                     </Suspense>
                   </ErrorBoundary>
                 } />
-                {/* Offerings, the section front (Adrian, 2026-12-07). /start was this page's first address and leads here, its ?way= kept. */}
-                <Route path="/start" element={<StartRedirect />} />
+                <Route path="/start" element={<Navigate to={{ pathname: OFFERINGS_PATH, search: location.search }} replace />} />
                 <Route path={OFFERINGS_PATH} element={
                   <ErrorBoundary>
                     <Suspense fallback={<EmblemLoader />}>
