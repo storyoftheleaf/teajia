@@ -16,6 +16,8 @@ describe('Footer operating-program entrances', () => {
     expect(html).toContain('href="/wisdom"');
     expect(html).toContain('>Wisdom<');
     expect(html).toContain('href="/privacy"');
+    // A visitor has no room to manage, so no Manage door.
+    expect(html).not.toContain('href="/admin"');
     expect(html).toContain('Every culture brings wisdom to the table.');
   });
 });
