@@ -1,4 +1,5 @@
 import { useCurateRedesign } from '../curate/curateRedesign';
+import { listenForLeave } from '../curate/useAutosaveOnLeave';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
@@ -454,7 +455,8 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
     return () => window.removeEventListener('keydown', handleKey);
   }, [handleCloseRequest, closePrompt, cancelExit]);
 
-  const handleSave = useCallback(async (): Promise<boolean> => {
+  const saveInFlightRef = useRef(false);
+  const saveNow = useCallback(async (): Promise<boolean> => {
     if (!canSave) return false;
     const identity = item.journalRecord ?? (recordIdentity.current ??= {
       id: crypto.randomUUID(),
@@ -544,6 +546,13 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
     if (onWriteDescription) setDescriptionDraft(generateDescription(tastingData));
     return true;
   }, [previewOnly, personalTasting, isAuthenticated, item, tastingData, verdict, wouldBuy, onSave, onAfterSave, adminMode, activeAccountId, activeUserId, activeAccount, canSave, onWriteDescription, freshReason, upsertTastingByProductId, favoriteTeas, toggleFavoriteTea]);
+  // One save at a time, whoever asks (Save, the prompt, or leaving), so a leave
+  // during a Save never sends a second copy.
+  const handleSave = useCallback(async (): Promise<boolean> => {
+    if (saveInFlightRef.current) return false;
+    saveInFlightRef.current = true;
+    try { return await saveNow(); } finally { saveInFlightRef.current = false; }
+  }, [saveNow]);
 
   // After an explicit Save, a signed-in person is offered the Share step once. Keep private is its default.
   const handleSaveThenShare = useCallback(async () => {
@@ -567,28 +576,15 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
   // Leaving without a tap saves too: the tab closing, the app going to the
   // background, browser back or forward, or the screen closing under it.
   const autosaveRef = useRef<() => boolean>(() => false);
-  const autosavingRef = useRef(false);
   autosaveRef.current = () => {
-    if (autosavingRef.current) return true;
+    if (saveInFlightRef.current) return true;
     // Read live, not from this render: a Save that just finished has moved the baseline.
     const dirty = phase === 'tasting' && tastingFingerprint(latestData.current) !== baselineRef.current;
-    if (discardedRef.current || !dirty || !canSave || savedStateRef.current === 'saving') return false;
-    autosavingRef.current = true;
-    void handleSave().finally(() => { autosavingRef.current = false; });
+    if (discardedRef.current || !dirty || !canSave) return false;
+    void handleSave();
     return true;
   };
-  useEffect(() => {
-    const save = () => autosaveRef.current();
-    const onHidden = () => { if (document.visibilityState === 'hidden') save(); };
-    window.addEventListener('pagehide', save);
-    window.addEventListener('popstate', save);
-    document.addEventListener('visibilitychange', onHidden);
-    return () => {
-      window.removeEventListener('pagehide', save);
-      window.removeEventListener('popstate', save);
-      document.removeEventListener('visibilitychange', onHidden);
-    };
-  }, []);
+  useEffect(() => listenForLeave(() => { autosaveRef.current(); }), []);
 
   // Account, Search, and Menu use the same save path as the tasting controls.
   const dismissHandlerRef = useRef<() => void>(null!);
