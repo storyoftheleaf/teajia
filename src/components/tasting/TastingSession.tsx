@@ -333,7 +333,9 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
   // Cleanup draft on unmount if session was abandoned (not saved)
   useEffect(() => {
     return () => {
-      if (savedStateRef.current !== 'saved') {
+      // Closing under the tasting (a route change, browser back) keeps it.
+      const keeping = autosaveRef.current();
+      if (!keeping && savedStateRef.current !== 'saved') {
         discardReviewDraft(draftReviewRef.current, id => api.teaReviews.remove(id));
       }
       if (draftDebounceRef.current) clearTimeout(draftDebounceRef.current);
@@ -400,12 +402,21 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
     phase === 'tasting' &&
     tastingFingerprint(tastingData) !== baselineRef.current;
 
+  // Leaving saves (Adrian, 2026-12-08: "When you leave the tasting page it
+  // should auto save rather than ask"). The prompt is kept for the one case a
+  // save cannot happen by itself: a sourcing tasting still waiting on its
+  // verdict, or a save that just failed.
   const requestExit = useCallback((action: () => void, continues = false) => {
     if (saveState === 'saving') return;
     if (!isDirty) { action(); return; }
     pendingExit.current = { action, continues };
+    if (canSave) { void saveAndCloseRef.current(); return; }
+    // Nothing worth keeping (no notes, nothing changed from an empty start).
+    if (!(verdictRequired && verdict === null) && !hasNotes && !changedExisting) { finishExitRef.current(); return; }
     setClosePrompt(true);
-  }, [isDirty, saveState]);
+  }, [isDirty, saveState, canSave, verdictRequired, verdict, hasNotes, changedExisting]);
+  const saveAndCloseRef = useRef<() => Promise<void>>(async () => {});
+  const finishExitRef = useRef<() => void>(() => {});
 
   const handleCloseRequest = useCallback(() => requestExit(onClose), [requestExit, onClose]);
   const lastCloseRequest = useRef(closeRequest);
@@ -423,6 +434,13 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
     cancelExit();
     action();
   }, [cancelExit, onClose]);
+  finishExitRef.current = finishExit;
+  // The prompt's Discard is the one way to leave without keeping the work.
+  const discardedRef = useRef(false);
+  const discardAndExit = useCallback(() => {
+    discardedRef.current = true;
+    finishExit();
+  }, [finishExit]);
 
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
@@ -540,9 +558,37 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
   // landing on the confirmation screen the person was already trying to leave.
   const handleSaveAndClose = useCallback(async () => {
     const saved = await handleSave();
-    if (!saved) { cancelExit(); return; }
+    // A failed save stays on the tasting with the prompt open, so nothing is lost.
+    if (!saved) { setClosePrompt(true); return; }
     finishExit();
-  }, [handleSave, cancelExit, finishExit]);
+  }, [handleSave, finishExit]);
+  saveAndCloseRef.current = handleSaveAndClose;
+
+  // Leaving without a tap saves too: the tab closing, the app going to the
+  // background, browser back or forward, or the screen closing under it.
+  const autosaveRef = useRef<() => boolean>(() => false);
+  const autosavingRef = useRef(false);
+  autosaveRef.current = () => {
+    if (autosavingRef.current) return true;
+    // Read live, not from this render: a Save that just finished has moved the baseline.
+    const dirty = phase === 'tasting' && tastingFingerprint(latestData.current) !== baselineRef.current;
+    if (discardedRef.current || !dirty || !canSave || savedStateRef.current === 'saving') return false;
+    autosavingRef.current = true;
+    void handleSave().finally(() => { autosavingRef.current = false; });
+    return true;
+  };
+  useEffect(() => {
+    const save = () => autosaveRef.current();
+    const onHidden = () => { if (document.visibilityState === 'hidden') save(); };
+    window.addEventListener('pagehide', save);
+    window.addEventListener('popstate', save);
+    document.addEventListener('visibilitychange', onHidden);
+    return () => {
+      window.removeEventListener('pagehide', save);
+      window.removeEventListener('popstate', save);
+      document.removeEventListener('visibilitychange', onHidden);
+    };
+  }, []);
 
   // Account, Search, and Menu use the same save path as the tasting controls.
   const dismissHandlerRef = useRef<() => void>(null!);
@@ -1090,7 +1136,9 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
                 Save this tasting?
               </h2>
               <p className="mt-2 text-ui-13 leading-relaxed text-tea-text-sec">
-                {canSave
+                {saveState === 'error'
+                  ? 'This tasting could not be saved just now.'
+                  : canSave
                   ? 'You have changes that are not saved yet.'
                   : 'You have changes that are not saved yet, and this tasting still needs a verdict before it can be saved.'}
               </p>
@@ -1106,7 +1154,7 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={finishExit}
+                    onClick={discardAndExit}
                     className="tap-target min-h-tap px-3 text-ui-13 font-medium text-tea-text-sec transition-colors hover:text-tea-text"
                   >
                     Discard

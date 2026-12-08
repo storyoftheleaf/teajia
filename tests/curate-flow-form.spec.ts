@@ -74,7 +74,6 @@ test.describe('Curate Source form, default layout', () => {
     await page.getByRole('button', { name: 'Open your impression', exact: true }).click();
     await page.getByRole('button', { name: 'Love', exact: true }).click();
     await page.getByRole('button', { name: 'Leave tasting', exact: true }).click();
-    await page.getByRole('button', { name: 'Save and close', exact: true }).click();
 
     const rating = page.getByRole('radiogroup', { name: 'Quality rating' });
     await expect(rating).toBeVisible();
@@ -93,7 +92,6 @@ test.describe('Curate Source form, default layout', () => {
     await button(page, 'Love').click();
     await button(page, 'Rate 8 out of 10').click();
     await page.getByRole('button', { name: /^(Leave tasting|Close)$/ }).filter({ visible: true }).click();
-    await button(page, 'Save and close').click();
 
     const summary = page.getByTestId('curate-taste-button').filter({ visible: true });
     await expect(summary.getByText('Tasting 8/10', { exact: true })).toBeVisible();
