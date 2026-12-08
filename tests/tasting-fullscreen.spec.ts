@@ -35,7 +35,6 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: `test-results/tasting-fullscreen-${viewport.width}.png`, fullPage: true });
     await page.getByRole('button', { name: 'Close', exact: true }).click();
-    await page.getByRole('button', { name: 'Save and close', exact: true }).click();
     await expect(surface).toHaveCount(0);
     await expectNoUnhandledCompassApi(page);
   });

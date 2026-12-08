@@ -512,19 +512,10 @@ test.describe('Curate field capture preservation', () => {
     expect(saveBox).not.toBeNull();
     expect(saveBox!.y + saveBox!.height).toBeLessThanOrEqual(844);
 
-    page.once('dialog', async (dialog) => {
-      expect(dialog.message()).toContain('Discard unsaved tasting');
-      await dialog.dismiss();
-    });
+    // Leaving saves the tasting by itself (Adrian, 2026-12-08): no prompt,
+    // and the overlay closes straight away.
     await close.click();
-    await expect(saveAndClose).toBeVisible();
-
-    // The dialog's Save is a way out (see `handleSaveAndClose` in
-    // TastingSession.tsx): a successful save closes the whole overlay right
-    // away rather than landing on the toolbar save's "Tasting Saved"
-    // confirmation screen, so there is no confirmation text or Done button
-    // to interact with on this path.
-    await saveAndClose.click();
+    await expect(saveAndClose).toHaveCount(0);
     await expect(close).toBeHidden();
     await expect.poll(() => page.evaluate(async () => {
       // @ts-expect-error Vite exposes source modules to the browser during Playwright runs.
