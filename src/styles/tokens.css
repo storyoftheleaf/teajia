@@ -1040,14 +1040,15 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
      top: from the screen's foot to the top of the storey. --order-dock-h is
      the order bar's measured height (ProductDetailLayout), which grows while
      the price list is open. */
-  --nav-storey-h: calc(var(--tap-min) + var(--border-w));
-  --nav-storey-top: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--order-dock-h, var(--nav-storey-h)));
+  --nav-storey-h: calc(var(--tap-min) + 2 * var(--border-w));
+  /* The air between the upper bar and the navigation capsule. */
+  --nav-storey-gap: var(--space-2);
+  --nav-storey-top: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-storey-gap) + var(--order-dock-h, var(--nav-storey-h)));
   /* The site footer's last line ends above the storey. */
   --nav-storey-footer-pad: calc(clamp(28px, 4vw, 40px) + var(--nav-storey-top));
-  /* The storey's shadow reaches only upward, the capsule's only downward, so
-     neither washes across the join. */
+  /* The upper bar's shadow reaches only upward, so it never washes over the
+     capsule below. */
   --nav-storey-shadow: 0 -8px 24px -10px rgb(var(--tea-shadow-rgb) / 0.45);
-  --nav-storey-pill-shadow: 0 14px 26px -10px rgb(var(--tea-shadow-rgb) / 0.5);
   /* Add fills the storey's right end; a little more air on the corner side. */
   --nav-storey-add-pad: var(--space-4);
   --nav-storey-add-pad-end: calc(var(--space-4) + var(--space-1));
