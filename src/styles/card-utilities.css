@@ -3582,24 +3582,23 @@ input[type="number"]::-webkit-outer-spin-button {
   overflow: hidden;
 }
 
-/* The bottom bar's upper storey on a phone (Adrian, 2026-12-07: "Dark upper
-   storey", with "the add to order of eight"). It sits on the capsule as one
-   object: the capsule's full width, the capsule's round corners at its top,
-   no line of its own along the bottom. It is the price list's dark ground;
-   the capsule keeps its own lighter material, so the two tones meet on the
-   capsule's top keyline, which is the line of the join. A tea page's order
-   bar is one (ProductDetailLayout), the shop's search line another
-   (ShopBar). Pages without one keep the capsule alone, unchanged. */
+/* The bottom bar's upper bar on a phone (Adrian, 2026-12-07: "Dark upper
+   storey", with "the add to order of eight"; 2026-12-08: "they need to have
+   the same shape as the other bars"). Its own capsule, the navigation's
+   shape to the value: the same width, the same round ends, the same keyline,
+   a small gap above the navigation, which stays whole. It is the price
+   list's dark ground. A tea page's order bar is one (ProductDetailLayout),
+   the shop's search line another (ShopBar). Pages without one keep the
+   capsule alone. */
 @media (max-width: 1023px) {
   .nav-storey {
     position: fixed;
     left: var(--bottom-nav-side);
     right: var(--bottom-nav-side);
-    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h));
+    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-storey-gap));
     padding: 0;
     border: var(--border-w) solid var(--tea-keyline);
-    border-bottom: 0;
-    border-radius: var(--bottom-nav-cap-r) var(--bottom-nav-cap-r) 0 0;
+    border-radius: var(--bottom-nav-cap-r);
     overflow: hidden;
     background: var(--commerce-price-ground);
     box-shadow: var(--nav-storey-shadow);
@@ -3607,12 +3606,6 @@ input[type="number"]::-webkit-outer-spin-button {
   /* A teaware bar keeps its own controls; the storey gives them air off its
      round corners. */
   .commerce-dock[data-page-order]:not([data-tea-product-order]) { padding: var(--space-2) var(--space-3); }
-  /* The capsule under a storey: its top corners go square. */
-  body:has(.nav-storey) .bottom-nav-bar {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-    box-shadow: var(--nav-storey-pill-shadow);
-  }
   /* The shop's line: search across, the filter glyph at the end. */
   .shop-storey-search { padding-inline: var(--space-4) var(--space-2); }
   .shop-storey-filter { margin-inline-end: var(--space-1); }
