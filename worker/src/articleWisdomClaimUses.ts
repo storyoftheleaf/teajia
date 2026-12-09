@@ -17,6 +17,13 @@
  */
 
 import articleClaims from './articleWisdomClaimIndex.json';
+import { orderClaimUses, remapClaimUses, type ArticleClaimUseKind, type ArticleClaimUseRow } from '../../shared/articleClaimBlocks';
+import {
+  readArticleReview, saveFirstDraftClaimUses, stageNativeArticle, unpackArticleReview,
+} from './articlePublicationReview';
+
+export { remapBlockIndexes } from '../../shared/articleClaimBlocks';
+export type { ArticleClaimUseKind, ArticleClaimUseRow } from '../../shared/articleClaimBlocks';
 
 const publicClaimIds = new Set(articleClaims.filter(claim => claim.public).map(claim => claim.id));
 
@@ -40,17 +47,6 @@ export interface ArticleClaimUseDeps<E extends ArticleClaimUseEnv> {
 }
 
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
-
-export type ArticleClaimUseKind = 'prose' | 'live_block';
-
-/** As stored and as returned. snake_case like every other article field. */
-export interface ArticleClaimUseRow {
-  article_id: string;
-  block_index: number;
-  claim_id: string;
-  rev_used: number;
-  use_kind: ArticleClaimUseKind;
-}
 
 export const MAX_CLAIM_USES_PER_ARTICLE = 200;
 const SLUG = '[a-z0-9]+(?:-[a-z0-9]+)*';
@@ -156,43 +152,46 @@ export function parseClaimUses(body: unknown, blocks: number): ParsedUses {
 export function articleWisdomClaimUseRoutes<E extends ArticleClaimUseEnv>(
   deps: ArticleClaimUseDeps<E>,
 ): [string, string, Handler<E>][] {
-  async function ownArticle(env: E, articleId: string, accountId: string) {
-    return env.DB.prepare('SELECT id, blocks FROM articles WHERE id = ? AND account_id = ?')
-      .bind(articleId, accountId)
-      .first<{ id: string; blocks: string | null }>();
+  const staleCitation = () => refuse(409, 'This article changed. Reopen it and review the latest version.', 'stale_article_review');
+
+  async function citationReply(row: NonNullable<Awaited<ReturnType<typeof readArticleReview>>>) {
+    const { article, reviewDigest, snapshot } = await unpackArticleReview(row);
+    const uses: ArticleClaimUseRow[] = article.wisdom_claim_uses;
+    return json({
+      uses, history: citedHistory(uses), review_digest: reviewDigest, has_pending_revision: Boolean(row.native_draft_json),
+    });
   }
 
   const list: Handler<E> = async (request, env, params) => {
     const ctx = await deps.requireBundle(request, env, 'publish');
     if ('error' in ctx) return ctx.error;
-    const article = await ownArticle(env, params.id, ctx.accountId);
-    if (!article) return refuse(404, 'Article not found', 'article_not_found');
-    const uses = await usesOf(env.DB, article.id, ctx.accountId);
-    return json({ uses, history: citedHistory(uses) });
+    const article = await readArticleReview(env.DB, ctx.accountId, params.id);
+    return article ? citationReply(article) : refuse(404, 'Article not found', 'article_not_found');
   };
 
   const replace: Handler<E> = async (request, env, params) => {
     const ctx = await deps.requireBundle(request, env, 'publish');
     if ('error' in ctx) return ctx.error;
-    const article = await ownArticle(env, params.id, ctx.accountId);
-    if (!article) return refuse(404, 'Article not found', 'article_not_found');
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      return refuse(400, 'The request body was not JSON.', 'invalid_json');
+    const { accountId } = ctx;
+    const row = await readArticleReview(env.DB, accountId, params.id);
+    if (!row) return refuse(404, 'Article not found', 'article_not_found');
+    const body = await request.json().catch(() => undefined) as { review_digest?: unknown; uses?: unknown } | undefined;
+    if (body === undefined) return refuse(400, 'The request body was not JSON.', 'invalid_json');
+    const { article, reviewDigest, snapshot } = await unpackArticleReview(row);
+    const firstDraft = row.status === 'draft' && !row.published_at;
+    if (!firstDraft && body?.review_digest === undefined) {
+      return refuse(400, 'Open the article to review its current content first.', 'article_review_required');
     }
+    if (body?.review_digest !== undefined && body.review_digest !== reviewDigest) return staleCitation();
+
     const parsed = parseClaimUses(body, blockCount(article.blocks));
     if ('error' in parsed) return parsed.error;
-    const statements = [
-      env.DB.prepare('DELETE FROM article_wisdom_claim_uses WHERE article_id = ? AND account_id = ?').bind(article.id, ctx.accountId),
-      ...parsed.uses.map(use => env.DB.prepare(
-        `INSERT INTO article_wisdom_claim_uses (account_id, article_id, block_index, claim_id, rev_used, use_kind)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-      ).bind(ctx.accountId, article.id, use.block_index, use.claim_id, use.rev_used, use.use_kind)),
-    ];
-    await env.DB.batch(statements);
-    return json({ uses: await usesOf(env.DB, article.id, ctx.accountId) });
+    const uses = orderClaimUses(parsed.uses.map(use => ({ article_id: article.id, ...use })));
+    if (JSON.stringify(uses) === JSON.stringify(article.wisdom_claim_uses)) return citationReply(row);
+    const updated = firstDraft
+      ? await saveFirstDraftClaimUses(env.DB, { accountId, articleId: article.id, snapshot }, uses)
+      : await stageNativeArticle(env.DB, accountId, article.id, {}, row, uses);
+    return updated ? citationReply(updated) : staleCitation();
   };
 
   /** Articles citing any claim on one Wisdom page. */
@@ -200,16 +199,31 @@ export function articleWisdomClaimUseRoutes<E extends ArticleClaimUseEnv>(
     const where = scope === 'published'
       ? `a.status = 'published'`
       : `a.account_id = ? AND a.status != 'archived'`;
-    const binds: unknown[] = scope === 'published' ? [`${pageId}:%`] : [scope.accountId, `${pageId}:%`];
+    const stored = 'SELECT article_id, account_id, claim_id FROM article_wisdom_claim_uses';
+    const source = scope === 'published' ? stored : `
+      SELECT u.article_id, u.account_id, u.claim_id FROM article_wisdom_claim_uses u
+       WHERE u.account_id = ? AND NOT EXISTS (
+         SELECT 1 FROM article_native_drafts d JOIN articles a ON a.id = d.article_id
+          WHERE a.id = u.article_id AND a.account_id = u.account_id AND d.base_generation = a.publication_generation
+            AND json_type(d.draft_json, '$.wisdom_claim_uses') = 'array'
+       )
+      UNION ALL
+      SELECT a.id, a.account_id, json_extract(claim.value, '$.claim_id')
+        FROM articles a JOIN article_native_drafts d ON d.article_id = a.id AND d.base_generation = a.publication_generation
+        JOIN json_each(d.draft_json, '$.wisdom_claim_uses') claim
+       WHERE a.account_id = ? AND json_type(d.draft_json, '$.wisdom_claim_uses') = 'array'
+    `;
+    const binds = scope === 'published' ? [`${pageId}:%`] : [scope.accountId, scope.accountId, scope.accountId, `${pageId}:%`];
     try {
       const rows = await env.DB.prepare(
         // Every claim each citing article uses, not just this page's, so a page
         // can link to the other Wisdom pages read alongside it.
-        `SELECT a.id, a.title, a.slug, a.status, group_concat(DISTINCT u.claim_id) AS claim_ids
-           FROM article_wisdom_claim_uses u
+        `WITH citation_uses AS (${source})
+         SELECT a.id, a.title, a.slug, a.status, group_concat(DISTINCT u.claim_id) AS claim_ids
+           FROM citation_uses u
            JOIN articles a ON a.id = u.article_id AND a.account_id = u.account_id
           WHERE ${where}
-            AND EXISTS (SELECT 1 FROM article_wisdom_claim_uses mine
+            AND EXISTS (SELECT 1 FROM citation_uses mine
                          WHERE mine.article_id = u.article_id AND mine.account_id = u.account_id AND mine.claim_id LIKE ?)
           GROUP BY a.id
           ORDER BY a.title ASC`,
@@ -264,54 +278,6 @@ export function articleWisdomClaimUseRoutes<E extends ArticleClaimUseEnv>(
 // before ids existed is found again by its exact content. A use whose block is
 // gone is dropped: the sentence it vouched for no longer exists.
 
-type StoredBlock = Record<string, unknown>;
-
-function parseBlocks(blocks: unknown): StoredBlock[] {
-  if (Array.isArray(blocks)) return blocks as StoredBlock[];
-  try {
-    const parsed = JSON.parse(String(blocks ?? '[]'));
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-const blockIdOf = (block: StoredBlock | undefined) =>
-  typeof block?.blockId === 'string' && block.blockId ? block.blockId : null;
-
-function contentOf(block: StoredBlock): string {
-  const { blockId: _id, ...rest } = block;
-  return JSON.stringify(rest, Object.keys(rest).sort());
-}
-
-/** For each old block index, its index in the new blocks, or null when it was removed. */
-export function remapBlockIndexes(oldBlocks: unknown, newBlocks: unknown): (number | null)[] {
-  const before = parseBlocks(oldBlocks);
-  const after = parseBlocks(newBlocks);
-  const byId = new Map<string, number>();
-  after.forEach((block, index) => { const id = blockIdOf(block); if (id && !byId.has(id)) byId.set(id, index); });
-  const claimed = new Set<number>();
-  const result: (number | null)[] = before.map(block => {
-    const id = blockIdOf(block);
-    if (id && byId.has(id)) { const index = byId.get(id)!; claimed.add(index); return index; }
-    return null;
-  });
-  // Blocks with no id yet (saved before ids existed): the first unclaimed block with the same content.
-  before.forEach((block, oldIndex) => {
-    if (result[oldIndex] !== null) return;
-    if (blockIdOf(block) && byId.size > 0) return; // it had an id, and that id is gone: removed
-    const content = contentOf(block);
-    const match = after.findIndex((candidate, index) => !claimed.has(index) && contentOf(candidate) === content);
-    if (match >= 0) { claimed.add(match); result[oldIndex] = match; return; }
-    // An id-less block edited in the same save: it stays where it was, if that slot is still free.
-    if (!blockIdOf(block) && oldIndex < after.length && !claimed.has(oldIndex) && !blockIdOf(after[oldIndex])) {
-      claimed.add(oldIndex);
-      result[oldIndex] = oldIndex;
-    }
-  });
-  return result;
-}
-
 /** Called by the article update route after it has written new blocks. */
 export async function moveClaimUsesWithBlocks(
   db: D1Database,
@@ -322,18 +288,12 @@ export async function moveClaimUsesWithBlocks(
 ): Promise<void> {
   const uses = await usesOf(db, articleId, accountId);
   if (uses.length === 0) return;
-  const map = remapBlockIndexes(oldBlocks, newBlocks);
-  const moved = uses
-    .map(use => ({ ...use, block_index: map[use.block_index] ?? null }))
-    .filter((use): use is ArticleClaimUseRow => use.block_index !== null);
+  const moved = remapClaimUses(uses, oldBlocks, newBlocks);
   const unchanged = moved.length === uses.length && moved.every((use, index) => use.block_index === uses[index].block_index);
   if (unchanged) return;
-  const seen = new Set<string>();
   const statements = [
     db.prepare('DELETE FROM article_wisdom_claim_uses WHERE article_id = ? AND account_id = ?').bind(articleId, accountId),
-    ...moved
-      .filter(use => { const key = `${use.block_index}|${use.claim_id}`; if (seen.has(key)) return false; seen.add(key); return true; })
-      .map(use => db.prepare(
+    ...moved.map(use => db.prepare(
         `INSERT INTO article_wisdom_claim_uses (account_id, article_id, block_index, claim_id, rev_used, use_kind)
          VALUES (?, ?, ?, ?, ?, ?)`,
       ).bind(accountId, articleId, use.block_index, use.claim_id, use.rev_used, use.use_kind)),

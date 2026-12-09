@@ -19,6 +19,7 @@ export function StockTeaCard({ product, stage, incoming, onOpen, onAction }: {
   const isWare = product.type === 'Teaware';
   const isSample = effectivePurpose(product) !== 'working';
   const stock = onHandQuantity(product);
+  const stockLabel = stock.toLocaleString('en-US', { maximumFractionDigits: isWare ? 0 : 6 });
   const retail = product.fixedRetailPriceUSD ?? product.pricePerGramUSD;
   const low = !isWare && stock > 0 && stock <= product.lowStockThreshold;
   const item = productToInventoryItem(product);
@@ -38,7 +39,7 @@ export function StockTeaCard({ product, stage, incoming, onOpen, onAction }: {
     trailing={product.year ? <span className="stock-card-year">{product.year}</span> : undefined}
     meta={<TeaCardMeta primary={product.vendor || 'Source not recorded'} type={product.type} trailing={product.form && !isWare ? product.form : undefined} />}
     metrics={<>
-      <TeaCardMetric label={isWare ? 'Units' : 'On hand · g'}><strong className={low ? 'text-ui-16 text-tea-gold' : 'text-ui-16 text-tea-text'}>{product.stockKnownAt || isWare ? fmtNum(stock, 0) : 'Count'}</strong></TeaCardMetric>
+      <TeaCardMetric label={isWare ? 'Units' : 'On hand · g'}><strong className={low ? 'text-ui-16 text-tea-gold' : 'text-ui-16 text-tea-text'}>{product.stockKnownAt || isWare ? stockLabel : 'Count'}</strong></TeaCardMetric>
       <TeaCardMetric label={isWare ? 'Retail / piece' : 'Retail / g'}>{retail == null ? '—' : retail.toFixed(2)}</TeaCardMetric>
       {stage === 'incoming' && incoming?.hasOpenIncoming
         ? <TeaCardMetric label="Coming · g">{fmtNum(incoming.remainingQuantity, 0)}</TeaCardMetric>

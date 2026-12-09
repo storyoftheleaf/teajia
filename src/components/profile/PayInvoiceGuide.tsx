@@ -4,25 +4,28 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import { authPagePath } from '../../lib/authNavigation';
-import { holdKeepTeaser, type KeepTeaser } from '../../lib/keepTeaser';
+import { holdInvoiceJoinReturn, holdKeepTeaser, type KeepTeaser } from '../../lib/keepTeaser';
 import { holdReturnPlace } from '../../hooks/useReturnPlace';
 import { keepPayInvoice } from '../../lib/payInvoiceKeepApi';
+import { useAppStore } from '../../lib/store';
 import type { PayLinkTeaLine } from './types';
 import { invoiceShortPath, shortLinkOrigin } from '../../../shared/invoiceShortLink';
 
 const KEEP_PARAM = 'keep';
+const KEEP_TEA_PARAM = 'keepTea';
 
 /**
  * Where a signed-out person on an invoice goes to join: sign-up, showing the
  * teas they are keeping, and back to this same address (the open tea
  * included) with the marker that finishes the keep by itself.
  */
-export function invoiceJoinPath(teaser: Omit<KeepTeaser, 'path'>, mode: 'signup' | 'signin' = 'signup'): string {
+export function invoiceJoinPath(teaser: Omit<KeepTeaser, 'path'>, mode: 'signup' | 'signin' = 'signup', teaId?: string): string {
   const back = new URLSearchParams(window.location.search);
   back.set(KEEP_PARAM, '1');
+  if (teaId) back.set(KEEP_TEA_PARAM, teaId);
   holdKeepTeaser({ ...teaser, path: window.location.pathname });
   holdReturnPlace();
-  return authPagePath(mode, `${window.location.pathname}?${back.toString()}`);
+  return authPagePath(mode, holdInvoiceJoinReturn(window.location.pathname, back));
 }
 
 // The teas as sign-up, sign-in and the tasting's join card show them: one row a tea, two packs of one tea added up.
@@ -48,21 +51,32 @@ export function invoiceKeepTeas(lines: readonly PayLinkTeaLine[]) {
  * finishes by itself on the way back. The shop that sent the invoice never
  * keeps its own.
  */
-export function useInvoiceKeep({ slug, token, signedIn, kept, yoursToSend = false }: {
+export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend = false }: {
   slug: string;
   token: string | null;
   signedIn: boolean;
   kept: boolean;
+  lines: readonly PayLinkTeaLine[];
   yoursToSend?: boolean;
 }): () => void {
   const [search, setSearch] = useSearchParams();
   const queryClient = useQueryClient();
   const busy = useRef(false);
-  const keep = () => {
-    if (!token || !signedIn || kept || yoursToSend || busy.current) return;
+  const keep = (requestedTea?: string | null) => {
+    if (!token || !signedIn || yoursToSend || busy.current) return;
+    const { activeUserId: userId, activeAccountId: accountId } = useAppStore.getState();
+    const saveTea = () => {
+      const current = useAppStore.getState();
+      if (userId && current.activeUserId === userId && current.activeAccountId === accountId && requestedTea
+        && lines.some(line => line.product_id === requestedTea) && !current.favoriteTeas.includes(requestedTea)) {
+        current.toggleFavoriteTea(requestedTea);
+      }
+    };
+    if (kept) { saveTea(); return; }
     busy.current = true;
     void keepPayInvoice(slug, token)
       .then(() => {
+        saveTea();
         void queryClient.invalidateQueries({ queryKey: ['me', 'bought-teas'] });
         void queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] });
       })
@@ -76,9 +90,11 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, yoursToSend = fals
     if (finished.current || !signedIn || search.get(KEEP_PARAM) !== '1') return;
     finished.current = true;
     const next = new URLSearchParams(search);
+    const requestedTea = next.get(KEEP_TEA_PARAM);
     next.delete(KEEP_PARAM);
+    next.delete(KEEP_TEA_PARAM);
     setSearch(next, { replace: true });
-    keep();
+    keep(requestedTea);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signedIn, search]);
   return keep;

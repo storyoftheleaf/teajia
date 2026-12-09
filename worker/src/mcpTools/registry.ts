@@ -70,6 +70,12 @@ export interface InventoryReceiptService {
  */
 export interface StockMovementService {
   apply: (scope: { accountId:string; userId:string; email?:string|null }, productId:string, input:StockMovementInput) => Promise<{ status:number; value:unknown }>;
+  prepareInvoice?: (
+    scope: { accountId: string; userId: string; email?: string | null },
+    productId: string,
+    input: StockMovementInput,
+    invoice: { id: string; claimToken: string },
+  ) => Promise<{ status: number; value: unknown; statements?: D1PreparedStatement[] }>;
 }
 
 /**

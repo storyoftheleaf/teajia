@@ -1,12 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { Icons } from '../components/Icons';
 import { api, API_URL, ApiError } from '../lib/api';
 import { authPagePath, authReturnTo } from '../lib/authNavigation';
+import {
+  clearSitOAuthReturn, holdSitOAuthReturn, readSitOAuthReturn, readSitSignInReturn, sitOAuthReturn,
+} from '../lib/sitSignInReturn';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useHeldTitle } from '../hooks/useHeldTitle';
-import { keepTeaserFor } from '../lib/keepTeaser';
+import { clearInvoiceJoinReturn, invoiceJoinReturn, keepTeaserFor } from '../lib/keepTeaser';
 import { KeepTeaserHead } from '../components/auth/KeepTeaserHead';
 import { SIGNUP_EMAIL_CONSENT_LABEL } from '../lib/emailConsent';
 import { emailConsentApi, holdSignupEmailConsent, useSignupEmailConsent } from '../lib/emailConsentApi';
@@ -19,9 +22,18 @@ export default function SignInPage() {
   useHeldTitle('Sign in · Teajia');
   const navigate = useNavigate();
   const auth = useAuth();
-  const { state } = useLocation() as { state?: { from?: string } };
+  const { state } = useLocation() as { state?: { from?: string; sitReturn?: unknown } };
   const [searchParams] = useSearchParams();
-  const destination = authReturnTo(searchParams.get('returnTo'), state?.from);
+  const returnTo = searchParams.get('returnTo');
+  const [oauthNonce] = useState(() => crypto.randomUUID());
+  // Keep the resolved destination through the redirect render after storage is cleared.
+  const sitReturn = useMemo(() => readSitSignInReturn(state?.sitReturn) ?? readSitOAuthReturn(returnTo),
+    [state?.sitReturn, returnTo]);
+  const sitPath = sitReturn?.path;
+  const recapCredential = sitReturn?.afterSitCredential;
+  const invoiceReturn = useMemo(() => invoiceJoinReturn(returnTo), [returnTo]);
+  const destination = authReturnTo(sitPath, invoiceReturn, returnTo, state?.from);
+  const googleReturn = sitPath ? sitOAuthReturn(oauthNonce) : invoiceReturn && returnTo ? returnTo : destination;
   const returnPath = new URL(destination, window.location.origin).pathname;
   const returnHint = returnPath.startsWith('/event/')
     ? 'After signing in, you’ll return to your reservation.'
@@ -87,8 +99,11 @@ export default function SignInPage() {
 
   // Every method completes here; only the caller's destination varies.
   useEffect(() => {
-    if (auth.isAuthenticated) navigate(destination, { replace: true });
-  }, [auth.isAuthenticated, destination, navigate]);
+    if (!auth.isAuthenticated) return;
+    clearSitOAuthReturn(returnTo);
+    clearInvoiceJoinReturn(returnTo);
+    navigate(destination, { replace: true, state: recapCredential ? { afterSitCredential: recapCredential } : undefined });
+  }, [auth.isAuthenticated, destination, navigate, recapCredential, returnTo]);
 
   const handlePasswordSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -166,8 +181,11 @@ export default function SignInPage() {
       </div>}
 
       <a
-        href={`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', destination))}`}
-        onClick={() => { if (keeping) holdSignupEmailConsent(emailUpdates.checked); }}
+        href={`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', googleReturn))}`}
+        onClick={() => {
+          if (sitReturn) holdSitOAuthReturn(googleReturn, sitReturn);
+          if (keeping) holdSignupEmailConsent(emailUpdates.checked);
+        }}
         className="flex min-h-tap w-full items-center justify-center gap-3 rounded-md border border-tea-border bg-tea-surface px-3 py-2 text-ui-14 text-tea-text transition-colors hover:bg-tea-elevated"
       >
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -292,7 +310,10 @@ export default function SignInPage() {
         </section>
       )}
       <div className="mt-3 border-t border-tea-border pt-2">
-        <button type="button" onClick={() => navigate(authPagePath('signup', destination))}
+        <button type="button" onClick={() => {
+          if (sitReturn) holdSitOAuthReturn(googleReturn, sitReturn);
+          navigate(authPagePath('signup', googleReturn));
+        }}
           className="min-h-tap w-full text-center text-ui-13 text-tea-text-sec transition-colors hover:text-tea-text">
           New to Teajia? <span className="underline decoration-tea-border underline-offset-4">Create an account</span>
         </button>

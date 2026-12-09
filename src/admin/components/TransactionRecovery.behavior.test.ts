@@ -22,7 +22,7 @@ beforeAll(async () => {
   const address = server.httpServer!.address();
   if (!address || typeof address === 'string') throw new Error('Vite test server did not expose a port');
   origin = `http://127.0.0.1:${address.port}`;
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, args: ['--mute-audio'] });
   mkdirSync('test-results', { recursive: true });
 }, 30_000);
 afterAll(async () => { await browser?.close(); await server?.close(); });
@@ -34,7 +34,8 @@ const rows = (name: string) => [{ id: `${name}-line`, product_id: `${name}-tea`,
 for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
   describe(`transaction recovery on ${size}`, () => {
     const open = async () => {
-      page = await browser.newPage({ viewport });
+      page = await browser.newPage({ viewport, serviceWorkers: 'block' });
+      await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
       await page.goto(`${origin}/__transaction-recovery-test`);
       await page.waitForFunction(() => Boolean((window as any).recoveryTest));
     };
@@ -68,7 +69,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
     it('blocks a second receive after commit until a failed refresh recovers', async () => {
       await open();
       await call('setMode', 'receipt');
-      await page.getByText(/Remaining: 20 g/).waitFor();
+      await page.getByText('Coming 20 g', { exact: true }).waitFor();
       await page.getByLabel('Quantity received for Fixture tea').fill('5');
       await call('setListFailure', true);
       await page.getByRole('button', { name: 'Receive' }).click();
@@ -78,14 +79,15 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await page.screenshot({ path: `test-results/receipt-refresh-failed-${size}.png`, animations: 'disabled' });
       await call('setListFailure', false);
       await page.getByRole('button', { name: 'Try again' }).click();
-      await page.getByText(/Received here: 5 g · Remaining: 15 g/).waitFor();
+      await page.getByText('Arrived 5 g', { exact: true }).waitFor();
+      await page.getByText('Coming 15 g', { exact: true }).waitFor();
       expect(await call('receiveCalls')).toHaveLength(1);
     });
 
     it('retries an uncertain receive with the original key and quantity', async () => {
       await open();
       await call('setMode', 'receipt');
-      await page.getByText(/Remaining: 20 g/).waitFor();
+      await page.getByText('Coming 20 g', { exact: true }).waitFor();
       await page.getByLabel('Quantity received for Fixture tea').fill('5');
       await call('failNextReceiveResponse');
       await page.getByRole('button', { name: 'Receive' }).click();
@@ -95,7 +97,8 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await call('setMode', 'receipt');
       await page.getByRole('alert').getByText(/not been confirmed/).waitFor();
       await page.getByRole('button', { name: 'Retry Receive' }).click();
-      await page.getByText(/Received here: 5 g · Remaining: 15 g/).waitFor();
+      await page.getByText('Arrived 5 g', { exact: true }).waitFor();
+      await page.getByText('Coming 15 g', { exact: true }).waitFor();
       const calls = await call('receiveCalls') as Array<{ key: string; quantity: number }>;
       expect(calls).toHaveLength(2);
       expect(calls[1]).toEqual(calls[0]);
@@ -105,12 +108,13 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
     it('can reconcile a lost response after receiving the entire line', async () => {
       await open();
       await call('setMode', 'receipt');
-      await page.getByText(/Remaining: 20 g/).waitFor();
+      await page.getByText('Coming 20 g', { exact: true }).waitFor();
       await call('failNextReceiveResponse');
       await page.getByRole('button', { name: 'Receive' }).click();
       await page.getByRole('alert').getByText(/Could not confirm whether stock was received/).waitFor();
       await page.getByRole('button', { name: 'Retry Receive' }).click();
-      await page.getByText(/Received here: 20 g · Remaining: 0 g/).waitFor();
+      await page.getByText('Arrived 20 g', { exact: true }).waitFor();
+      await page.getByText('Coming 0 g', { exact: true }).waitFor();
       const calls = await call('receiveCalls') as Array<{ key: string; quantity: number }>;
       expect(calls).toHaveLength(2);
       expect(calls[1]).toEqual(calls[0]);
@@ -121,7 +125,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await open();
       await call('setReceiptUnit', 'unit');
       await call('setMode', 'receipt');
-      await page.getByText(/Remaining: 20 unit/).waitFor();
+      await page.getByText('Coming 20 pc', { exact: true }).waitFor();
       const quantity = page.getByLabel('Quantity received for Fixture tea');
       const receive = page.getByRole('button', { name: 'Receive', exact: true });
       await quantity.fill('-1');
@@ -140,7 +144,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
         expect(await quantity.isEnabled()).toBe(true);
         await quantity.fill(corrected);
         await receive.click();
-        await page.getByText(new RegExp(`Received here: ${status === 400 ? 4 : 6} unit`)).waitFor();
+        await page.getByText(`Arrived ${status === 400 ? 4 : 6} pc`, { exact: true }).waitFor();
       }
       const calls = await call('receiveCalls') as Array<{ quantity: number; key: string }>;
       expect(calls.map(item => item.quantity)).toEqual([5, 4, 3, 2]);
@@ -192,7 +196,8 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await call('resolveReceive', 0);
       await expect.poll(() => call('receivedFor', 'account-a')).toBe(5);
       expect(await page.getByText('account-a tea').count()).toBe(0);
-      expect(await page.getByText(/Received here: 0 g · Remaining: 20 g/).count()).toBe(1);
+      expect(await page.getByText('Arrived 0 g', { exact: true }).count()).toBe(1);
+      expect(await page.getByText('Coming 20 g', { exact: true }).count()).toBe(1);
       expect(await call('pendingFor', 'account-a')).not.toBeNull();
       expect(await call('pendingFor', 'account-b')).toBeNull();
       expect(await page.getByRole('button', { name: 'Receive', exact: true }).isEnabled()).toBe(true);

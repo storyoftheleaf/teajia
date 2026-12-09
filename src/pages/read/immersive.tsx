@@ -76,6 +76,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { isArticleVisible, useIsReadOwner, useReadPublishState } from './publishGate';
 import type { ReadPublishOverrides } from './articleLive';
 import PublishControl from './PublishControl';
+import { usePublicationChecking } from './PublicationCheck';
 
 // The share sheet is the magazine's own, loaded only when someone asks for it,
 // so a reader who never shares never downloads it.
@@ -345,12 +346,18 @@ export function useImmersiveChrome(accent: string) {
 }
 
 // ─── Root wrapper ────────────────────────────────────────────────────────────
-export const ImmersiveRoot: React.FC<{ children: React.ReactNode; rootRef?: React.Ref<HTMLDivElement> }> = ({
+export const ImmersiveRoot: React.FC<{
+  children: React.ReactNode;
+  rootRef?: React.Ref<HTMLDivElement>;
+  onClickCapture?: React.MouseEventHandler<HTMLDivElement>;
+}> = ({
   children,
   rootRef,
+  onClickCapture,
 }) => (
   <div
     ref={rootRef}
+    onClickCapture={onClickCapture}
     className="tj-immersive"
     style={{
       position: 'relative',
@@ -429,6 +436,8 @@ function prepareCard(key: string, article: ReturnType<typeof readShareArticle>) 
 
 export const ShareButton: React.FC<{ variant: 'bar' | 'end' }> = ({ variant }) => {
   const [open, setOpen] = useState(false);
+  const shareTrigger = React.useRef<HTMLButtonElement>(null);
+  const checkingPublication = usePublicationChecking();
   const { pathname } = useLocation();
   const known = React.useContext(ReadShareContext);
   // Held steady while the sheet is open: the bar re-renders on every scroll
@@ -462,6 +471,7 @@ export const ShareButton: React.FC<{ variant: 'bar' | 'end' }> = ({ variant }) =
     <>
       <button
         type="button"
+        ref={shareTrigger}
         onClick={press}
         className="tj-share"
         data-testid={variant === 'bar' ? 'read-share-bar' : 'read-share-end'}
@@ -475,9 +485,9 @@ export const ShareButton: React.FC<{ variant: 'bar' | 'end' }> = ({ variant }) =
       </button>
       {/* Portalled to the body: the reader is its own stacking context, which
           left the sheet underneath the phone's bottom bar. */}
-      {article && createPortal(
+      {article && !checkingPublication && createPortal(
         <React.Suspense fallback={null}>
-          <SharePanel page={null} article={article} onClose={() => setOpen(false)} />
+          <SharePanel page={null} article={article} onClose={() => setOpen(false)} returnFocusTo={shareTrigger.current} />
         </React.Suspense>,
         document.body,
       )}
@@ -493,10 +503,11 @@ export const ImmersiveNav: React.FC<{
   /** The part being read, shown quietly at the right. A conversation fills it as the reader moves. */
   current?: string;
   progress: number;
-  backTo?: string;
+  backTo?: string | null;
+  share?: boolean;
   /** Words that sit in the bar just before Share, in the same type: the owner's Edit. */
   actions?: React.ReactNode;
-}> = ({ eyebrow, current, progress, backTo = '/read', actions }) => (
+}> = ({ eyebrow, current, progress, backTo = '/read', share = true, actions }) => (
   // A solid ground in the reader's own tone. It was a frosted-glass blur,
   // which smeared every photograph passing under it (2026-09-29).
   <nav
@@ -515,14 +526,14 @@ export const ImmersiveNav: React.FC<{
       borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)',
     }}
   >
-    <Link to={backTo} aria-label="Back to Read" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: 'inherit' }}>
+    {backTo === null ? <span>Teajia</span> : <Link to={backTo} aria-label="Back to Read" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: 'inherit' }}>
       <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
         <path d="M9.5 3.5L5 7.5l4.5 4" stroke={C.gold} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>
         Teajia
       </span>
-    </Link>
+    </Link>}
     <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(14px,2.4vw,26px)', minWidth: 0 }}>
       {current ? (
         <span aria-live="polite" style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 17, color: C.taupe, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, maxWidth: '46vw' }}>
@@ -534,7 +545,7 @@ export const ImmersiveNav: React.FC<{
         </span>
       ) : null}
       {actions}
-      <ShareButton variant="bar" />
+      {share && <ShareButton variant="bar" />}
     </div>
     <ProgressTrack progress={progress} />
   </nav>
@@ -603,6 +614,7 @@ export const partWord = (n: number) => PART_WORDS[n - 1] ?? String(n);
 export const ChapterHead: React.FC<{ part: number; title: string; id?: string }> = ({ part, title, id }) => (
   <header
     id={id}
+    tabIndex={id ? -1 : undefined}
     data-reveal
     style={{
       // Clears the sticky bar when a reader jumps here from the contents.

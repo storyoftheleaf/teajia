@@ -15,18 +15,36 @@ export function ScrollHighlightText({ text, className, segments }: { text: strin
   const parts = (segments ?? [text]).map((s) => (typeof s === 'string' ? { termId: null, words: s.split(' ') } : { termId: s.termId, words: s.text.split(' ') }));
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    const viewport = el?.ownerDocument.defaultView;
+    if (!el || !viewport) return;
     const spans = Array.from(el.querySelectorAll<HTMLSpanElement>('[data-w]'));
     const onScroll = () => {
-      const line = window.innerHeight * 0.42;
+      const line = viewport.innerHeight * 0.42;
       for (const s of spans) {
         const top = s.getBoundingClientRect().top;
         s.classList.toggle('shl-on', top < line);
       }
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const motion = viewport.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const stopHighlighting = () => {
+      viewport.removeEventListener('scroll', onScroll);
+      viewport.removeEventListener('resize', onScroll);
+    };
+    const applyMotionPreference = () => {
+      if (motion?.matches) {
+        stopHighlighting();
+        return;
+      }
+      onScroll();
+      viewport.addEventListener('scroll', onScroll, { passive: true });
+      viewport.addEventListener('resize', onScroll);
+    };
+    applyMotionPreference();
+    motion?.addEventListener('change', applyMotionPreference);
+    return () => {
+      motion?.removeEventListener('change', applyMotionPreference);
+      stopHighlighting();
+    };
   }, [text]);
   return (
     <p ref={ref} className={className}>

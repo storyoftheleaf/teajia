@@ -179,6 +179,44 @@ async function asOwner(page: Page) {
   return decisions;
 }
 
+for (const firstResponse of [422, 502]) {
+  test(`an edited checkout recovers the existing order without reviving credit consent after ${firstResponse}`, async ({ page, context }) => {
+    const origin = new URL(ON_URL).origin;
+    if (new URL(origin).hostname !== '127.0.0.1') throw new Error('Use the local host credit fixture.');
+    await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+    const { uses } = await asHost(page);
+    const attempts: Array<{ tracking_token: string; ref_number: string }> = [];
+    await page.route('**/api/inquiries', async route => {
+      attempts.push(route.request().postDataJSON());
+      if (attempts.length === 1) return json(route, { error: 'Fixture first response' }, firstResponse);
+      if (attempts.length === 2) return json(route, { error: 'Fixture lost reply' }, 502);
+      return json(route, { error: 'Tracking token conflict' }, 409);
+    });
+    await page.route('**/api/inquiries/*', route => json(route, {
+      ref_number: attempts[1].ref_number, status: 'new', created_at: new Date().toISOString(), order: { invoice_id: 'invoice-1' },
+    }));
+    await page.goto(`${ON_URL}/shop`, { waitUntil: 'domcontentloaded' });
+    await openCart(page);
+    await fillOrder(page);
+    const credit = page.getByRole('checkbox', { name: /Use my tea credit on this order/ });
+    const submit = page.getByRole('button', { name: 'Place order request', exact: true });
+    await credit.check();
+    await submit.click();
+    await expect(page.getByRole('alert')).toContainText('Fixture first response');
+    await credit.uncheck();
+    await page.getByText('Add a note (optional)', { exact: true }).tap();
+    const note = page.getByRole('textbox', { name: 'Order note' });
+    await note.fill('Second version without credit');
+    await submit.click();
+    await expect(page.getByRole('alert')).toContainText('Fixture lost reply');
+    await note.fill('Third version after the lost reply');
+    await submit.click();
+    await expect(page).toHaveURL(new RegExp('/order/' + attempts[1].tracking_token + '$'));
+    expect(new Set(attempts.map(attempt => attempt.tracking_token)).size).toBe(1);
+    expect(uses).toHaveLength(0);
+  });
+}
+
 for (const size of SIZES) {
   test.describe(`tea credit at ${size.name} ${size.width}x${size.height}`, () => {
     test.use({ viewport: { width: size.width, height: size.height } });

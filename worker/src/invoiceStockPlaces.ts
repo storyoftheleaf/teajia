@@ -48,17 +48,32 @@ export async function readInvoiceStockPlaces(db: D1Database, accountId: string, 
 
 export async function chooseInvoiceLinePlace(db: D1Database, accountId: string, invoiceId: string, lineId: string, body: unknown, json: Json) {
   const placeId = typeof (body as any)?.place_id === 'string' && (body as any).place_id.trim() ? String((body as any).place_id).trim() : null;
-  const invoice = await db.prepare('SELECT id, inventory_deducted, status FROM invoices WHERE id = ? AND account_id = ? AND deleted_at IS NULL')
-    .bind(invoiceId, accountId).first<{ id: string; inventory_deducted: number | null; status: string | null }>();
-  if (!invoice) return json({ error: 'Invoice not found' }, 404);
-  if (Number(invoice.inventory_deducted) === 1 || invoice.status === 'Void') {
-    return json({ error: 'This invoice has already taken its stock. Move it between places on the tea instead.', code: 'already_taken' }, 409);
-  }
+  const claimAvailable = `(fulfillment_claim_token IS NULL OR fulfillment_claimed_at IS NULL
+    OR fulfillment_claimed_at < datetime('now', '-5 minutes'))`;
+  const readInvoice = () => db.prepare(`SELECT inventory_deducted, status, ${claimAvailable} AS claim_available
+    FROM invoices WHERE id = ? AND account_id = ? AND deleted_at IS NULL`)
+    .bind(invoiceId, accountId).first<{ inventory_deducted: number | null; status: string | null; claim_available: number }>();
+  const refusal = (invoice: Awaited<ReturnType<typeof readInvoice>>) => {
+    if (!invoice) return json({ error: 'Invoice not found' }, 404);
+    if (Number(invoice.inventory_deducted) === 1 || invoice.status === 'Void') {
+      return json({ error: 'This invoice no longer accepts a stock place change.', code: 'already_taken' }, 409);
+    }
+    if (!invoice.claim_available) {
+      return json({ error: 'The invoice is being updated. Check its stock place and try again.', code: 'invoice_stock_place_busy' }, 409);
+    }
+    return null;
+  };
+
+  const unavailable = refusal(await readInvoice());
+  if (unavailable) return unavailable;
   if (placeId && !(await listStockPlaces(db, accountId)).some(place => place.id === placeId)) return json({ error: 'Stock place not found' }, 404);
   const updated = await db.prepare(`UPDATE invoice_line_items SET stock_place_id = ?
     WHERE id = ? AND invoice_id = ? AND account_id = ? AND product_id IS NOT NULL
-      AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND COALESCE(inventory_deducted, 0) = 0)`)
+      AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND deleted_at IS NULL
+        AND status IS NOT 'Void' AND COALESCE(inventory_deducted, 0) = 0 AND ${claimAvailable})`)
     .bind(placeId, lineId, invoiceId, accountId, invoiceId, accountId).run();
-  if (!Number(updated.meta?.changes || 0)) return json({ error: 'Invoice line not found' }, 404);
+  if (!Number(updated.meta?.changes || 0)) {
+    return refusal(await readInvoice()) ?? json({ error: 'Invoice line not found' }, 404);
+  }
   return readInvoiceStockPlaces(db, accountId, invoiceId, json);
 }

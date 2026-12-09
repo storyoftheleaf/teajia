@@ -10,7 +10,7 @@ import { restoreWindowScroll } from '../lib/restoreWindowScroll';
 // Product-modal navigations are exempt: opening/swiping (new location has a
 // background) and closing (previous one had a background) keep the shop
 // mounted underneath, so its scroll position must survive untouched.
-export function useRouteScroll(location: Location, hasBackground: boolean) {
+export function useRouteScroll(location: Location, hasBackground: boolean, restoreReadingOffset = false) {
   const navigationType = useNavigationType();
   const lastPathname = useRef(location.pathname);
   const lastHadBackground = useRef(hasBackground);
@@ -34,12 +34,14 @@ export function useRouteScroll(location: Location, hasBackground: boolean) {
       stopRestore.current?.();
       stopRestore.current = null;
       lastPathname.current = location.pathname;
-      if (!hasBackground && !lastHadBackground.current) {
+      // Magazine links save their departure synchronously. The reader restores
+      // that exact offset after current content mounts and has enough height.
+      if (!hasBackground && !lastHadBackground.current && !(navigationType === 'POP' && restoreReadingOffset)) {
         const saved = navigationType === 'POP' ? entryScroll.current[location.key] : undefined;
         if (saved) stopRestore.current = restoreWindowScroll(saved);
         else window.scrollTo(0, 0);
       }
     }
     lastHadBackground.current = hasBackground;
-  }, [location.pathname, location.key, hasBackground, navigationType]);
+  }, [location.pathname, location.key, hasBackground, navigationType, restoreReadingOffset]);
 }

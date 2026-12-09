@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { wholesaleCurrenciesMatch } from '../../lib/wholesaleQuote';
-import { api } from '../../lib/api';
+import { api, ApiError } from '../../lib/api';
 import { useAppStore, selectHasBundle } from '../../lib/store';
+import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import type {
   WholesaleOrderDetail,
@@ -42,6 +43,14 @@ function formatDateTime(iso: string | null | undefined): string {
 function formatAmount(amount: number | null | undefined, currency: string): string {
   if (amount == null) return '';
   return `${currency} ${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+function transitionError(error: unknown, refreshOrder: () => void): string | null {
+  if (error instanceof ApiError && error.data?.code === 'wholesale_state_changed') {
+    refreshOrder();
+    return null;
+  }
+  return "Couldn't transition. Try again.";
 }
 
 function statusWord(status: WholesaleOrderStatus): string {
@@ -226,7 +235,7 @@ const SupplierConfirmArea: React.FC<SupplierConfirmAreaProps> = ({ orderId, curr
       await api.wholesale.transition(orderId, body);
       onTransitioned();
     } catch (err: unknown) {
-      setError("Couldn't transition. Try again.");
+      setError(transitionError(err, onTransitioned));
     } finally {
       setSubmitting(false);
     }
@@ -242,7 +251,7 @@ const SupplierConfirmArea: React.FC<SupplierConfirmAreaProps> = ({ orderId, curr
       });
       onTransitioned();
     } catch (err: unknown) {
-      setError("Couldn't transition. Try again.");
+      setError(transitionError(err, onTransitioned));
     } finally {
       setSubmitting(false);
     }
@@ -405,7 +414,7 @@ const SupplierShipArea: React.FC<SupplierShipAreaProps> = ({ orderId, onTransiti
       await api.wholesale.transition(orderId, body);
       onTransitioned();
     } catch (err: unknown) {
-      setError("Couldn't transition. Try again.");
+      setError(transitionError(err, onTransitioned));
     } finally {
       setSubmitting(false);
       setConfirmOpen(false);
@@ -539,7 +548,8 @@ const BuyerReceiveArea: React.FC<BuyerReceiveAreaProps> = ({ orderId, onTransiti
       await api.wholesale.transition(orderId, { to: 'received' });
       onTransitioned();
     } catch (err: unknown) {
-      setError("Couldn't transition. Try again.");
+      setError(err instanceof ApiError && err.data?.code === 'wholesale_receipt_stock_changed'
+        ? err.message : transitionError(err, onTransitioned));
     } finally {
       setSubmitting(false);
     }
@@ -549,7 +559,7 @@ const BuyerReceiveArea: React.FC<BuyerReceiveAreaProps> = ({ orderId, onTransiti
     <div>
       <Divider />
       {error && (
-        <p className="text-tea-text-sec italic text-ui-13 mb-4 leading-[1.6]">{error}</p>
+        <p role="alert" className="text-tea-text-sec italic text-ui-13 mb-4 leading-[1.6]">{error}</p>
       )}
       <p className="text-tea-text-sec text-ui-14 leading-[1.6] mb-5 italic">
         Mark as received when it arrives.
@@ -639,7 +649,7 @@ const BuyerStuckArea: React.FC<BuyerStuckAreaProps> = ({ orderId, supplierName, 
       });
       onTransitioned();
     } catch (err: unknown) {
-      setError("Couldn't transition. Try again.");
+      setError(transitionError(err, onTransitioned));
     } finally {
       setCancelLoading(false);
     }
@@ -747,7 +757,7 @@ const CancelLink: React.FC<CancelLinkProps> = ({ orderId, onTransitioned }) => {
       });
       onTransitioned();
     } catch (err: unknown) {
-      setError("Couldn't transition. Try again.");
+      setError(transitionError(err, onTransitioned));
     } finally {
       setLoading(false);
     }
@@ -965,10 +975,16 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order }) => {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const WholesaleOrderTimeline: React.FC = () => {
-  const hasSell = useAppStore(s => selectHasBundle(s, 'sell'));
-  const accountId = useAppStore(s => s.activeAccountId ?? '');
-  const navigate = useNavigate();
+  const scope = usePrivateQueryScope();
   const { orderId } = useParams<{ orderId: string }>();
+  const [accountId, userId] = scope.key;
+  if (!scope.ready) return <Skeleton />;
+  return <ScopedTimeline key={JSON.stringify([accountId, userId, orderId])} accountId={accountId} orderId={orderId} />;
+};
+
+function ScopedTimeline({ accountId, orderId }: { accountId: string; orderId?: string }) {
+  const hasSell = useAppStore(s => selectHasBundle(s, 'sell'));
+  const navigate = useNavigate();
 
   const [detail, setDetail] = useState<WholesaleOrderDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -984,8 +1000,8 @@ export const WholesaleOrderTimeline: React.FC = () => {
       setDetail(data);
       setNotFound(false);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (msg.includes('404') || msg.toLowerCase().includes('not found')) {
+      if (err instanceof ApiError && (err.status === 403 || err.status === 404)) {
+        setDetail(null);
         setNotFound(true);
       } else {
         setError("Couldn't reach the server. Try again.");
@@ -1043,6 +1059,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
     order.buyer_account_id === accountId ? 'buyer' : 'supplier';
 
   const status = order.status;
+  const invoiceId = role === 'buyer' ? order.invoice_id_buyer : order.invoice_id_supplier;
 
   // Determine if buyer is stuck (submitted >7 days, no confirm)
   const isStuck = status === 'submitted' && role === 'buyer' && (() => {
@@ -1211,47 +1228,27 @@ export const WholesaleOrderTimeline: React.FC = () => {
         </>
       )}
 
-      {/* Invoice references, only after received */}
-      {status === 'received' && (order.invoice_id_supplier || order.invoice_id_buyer) && (
+      {status === 'received' && invoiceId && (
         <>
           <Divider />
           <div className="text-tea-text-sec text-ui-11 uppercase tracking-[0.1em] mb-5">Invoices</div>
-          <div className="space-y-3">
-            {order.invoice_id_supplier && (
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="text-tea-text-sec text-ui-13">{supplier.name}'s outgoing invoice</span>
-                <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-ui-12 text-tea-text-sec">{order.invoice_id_supplier}</span>
-                  {/* No /admin/invoices/:id route yet, land in the orders list with the
-                      invoice id as the search query so the user can find it. */}
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/admin/activity?tab=orders&search=${encodeURIComponent(order.invoice_id_supplier!)}`)}
-                    className="text-tea-text-sec hover:text-tea-gold text-ui-13 transition-colors"
-                  >
-                    Open →
-                  </button>
-                </div>
-              </div>
-            )}
-            {order.invoice_id_buyer && (
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="text-tea-text-sec text-ui-13">Your incoming invoice</span>
-                <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-ui-12 text-tea-text-sec">{order.invoice_id_buyer}</span>
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/admin/activity?tab=orders&search=${encodeURIComponent(order.invoice_id_buyer!)}`)}
-                    className="text-tea-text-sec hover:text-tea-gold text-ui-13 transition-colors"
-                  >
-                    Open →
-                  </button>
-                </div>
-              </div>
-            )}
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <span className="text-tea-text-sec text-ui-13">
+              {role === 'buyer' ? 'Your incoming invoice' : `${supplier.name}'s outgoing invoice`}
+            </span>
+            <div className="flex flex-wrap items-baseline gap-4">
+              <span className="font-mono text-ui-12 text-tea-text-sec">{invoiceId}</span>
+              <button
+                type="button"
+                onClick={() => navigate(`/admin/activity?tab=orders&invoice=${encodeURIComponent(invoiceId)}`)}
+                className="tap-target text-tea-text-sec hover:text-tea-gold text-ui-13 transition-colors"
+              >
+                Open →
+              </button>
+            </div>
           </div>
         </>
       )}
     </div>
   );
-};
+}

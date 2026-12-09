@@ -7,7 +7,6 @@ import { SessionTeas } from '../components/sessions/SessionTeas';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useAuth } from '../hooks/useAuth';
 import { currentSignInToken } from '../lib/api';
-import { holdAfterSitCredential } from '../lib/afterSitAccess';
 import { authPagePath } from '../lib/authNavigation';
 import { wayWithBasics } from '../lib/basicWay';
 import { joinSit, readSitLink, type SitLink } from '../lib/sitLink';
@@ -51,8 +50,7 @@ export default function SitLinkPage({ onAddToCart }: { onAddToCart?: (item: Inve
     setJoining(false);
     if (token !== currentSignInToken()) return;
     if (!credential) { setRefused(true); return; }
-    holdAfterSitCredential(credential);
-    navigate('/after-sit');
+    navigate('/after-sit', { state: { afterSitCredential: credential } });
   }
 
   return (

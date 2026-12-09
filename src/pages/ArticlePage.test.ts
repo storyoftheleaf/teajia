@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { ArticleTeaReferencesPage, paginateArticleTeaReferences, paginateQaItems } from './ArticlePage';
 import { normalizeArticleTeaReferences } from '../components/article/useArticleTeaReferences';
 
@@ -28,9 +29,9 @@ describe('live article tea references', () => {
   });
 
   it('renders linked teas as a fixed reader page with public product links', () => {
-    const html = renderToStaticMarkup(React.createElement(ArticleTeaReferencesPage, { teas: [
+    const html = renderToStaticMarkup(React.createElement(MemoryRouter, {}, React.createElement(ArticleTeaReferencesPage, { teas: [
       { id: 'tea-1', name: 'Rou Gui', detail: 'Oolong · Wuyi', href: '/shop/product/tea-1' },
-    ] }));
+    ] })));
     expect(html).toContain('Teas in this piece');
     expect(html).toContain('/shop/product/tea-1');
     expect(html).toContain('Rou Gui');

@@ -20,8 +20,9 @@ describe('the short door', () => {
     expect(form).not.toMatch(/Username|WhatsApp|Telegram|type="tel"/);
   });
 
-  it('keeps Continue with Google exactly as it was', () => {
-    expect(signUp).toContain('href={`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath(\'signin\', destination))}`}');
+  it('sends Google through sign-in without putting a private guest destination in its URL', () => {
+    expect(signUp).toContain("authPagePath('signin', sitReturn || invoiceReturn ? returnTo : destination)");
+    expect(signUp).toContain('href={`${API_URL}/api/auth/google?return=${encodeURIComponent(signInPath)}`}');
     expect(signUp).toContain('Continue with Google');
   });
 

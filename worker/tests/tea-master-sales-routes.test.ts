@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
@@ -139,6 +139,45 @@ describe('Tea Master sales grants and eligibility', () => {
     expect(db.sqlite.prepare('SELECT revoked_at FROM sales_grants WHERE id=?').get(grant.id)).toMatchObject({ revoked_at: expect.any(String) });
   });
 
+  it('keeps revoked grant terms and timestamps immutable through retries', async () => {
+    const db = database(); seed(db);
+    const grant = await (await createGrant(db)).json() as { id: string };
+    const path = `/api/sales/grants/${grant.id}`;
+    const timestamp = '2026-01-01 01:02:03';
+    db.sqlite.prepare('UPDATE sales_grants SET revoked_at=?,updated_at=? WHERE id=?')
+      .run(timestamp, timestamp, grant.id);
+
+    const late = await call(db, path, { method: 'PUT', body: { price_floor: 0.45 } });
+    expect(late.status).toBe(409);
+    expect(await late.json()).toMatchObject({ code: 'grant_revoked' });
+    expect((await call(db, path, { method: 'DELETE' })).status).toBe(200);
+    expect(db.sqlite.prepare('SELECT price_floor,revoked_at,updated_at FROM sales_grants WHERE id=?').get(grant.id))
+      .toEqual({ price_floor: 0.4, revoked_at: timestamp, updated_at: timestamp });
+  });
+
+  it('refuses a terms write if revocation takes place after the initial read', async () => {
+    const db = database(); seed(db);
+    const grant = await (await createGrant(db)).json() as { id: string };
+    const prepare = db.prepare.bind(db);
+    const gate = vi.spyOn(db, 'prepare').mockImplementation(sql => {
+      if (sql.trimStart().startsWith('UPDATE sales_grants SET seller_user_id=')) {
+        db.sqlite.prepare("UPDATE sales_grants SET revoked_at=datetime('now') WHERE id=?").run(grant.id);
+      }
+      return prepare(sql);
+    });
+    try {
+      const late = await call(db, `/api/sales/grants/${grant.id}`, {
+        method: 'PUT', body: { price_floor: 0.45, owner_share_value: 70 },
+      });
+      expect(late.status).toBe(409);
+      expect(await late.json()).toMatchObject({ code: 'grant_revoked' });
+      expect(db.sqlite.prepare('SELECT price_floor,owner_share_value,revoked_at FROM sales_grants WHERE id=?').get(grant.id))
+        .toEqual({ price_floor: 0.4, owner_share_value: 80, revoked_at: expect.any(String) });
+    } finally {
+      gate.mockRestore();
+    }
+  });
+
   it('atomically retires the previous effective grant and exposes one deterministic winner', async () => {
     const db = database(); seed(db);
     const first = await (await createGrant(db, { owner_share_value: 80 })).json() as any;
@@ -152,6 +191,23 @@ describe('Tea Master sales grants and eligibility', () => {
     expect(eligible.filter(row => row.product_id === 'person-tea')).toEqual([
       expect.objectContaining({ grant_id: second.id, permission_reason: 'active_grant' }),
     ]);
+  });
+
+  it('replaces a grant that started today and omits one that expired today', async () => {
+    const db = database(); seed(db);
+    const utcToday = new Date().toISOString().slice(0, 10) + 'T00:00:00.000Z';
+    const prior = await (await createGrant(db, { starts_at: utcToday })).json() as { id: string };
+    const replacement = await (await createGrant(db, { owner_share_value: 60 })).json() as { id: string };
+    expect(db.sqlite.prepare('SELECT revoked_at FROM sales_grants WHERE id=?').get(prior.id))
+      .toMatchObject({ revoked_at: expect.any(String) });
+
+    const eligible = () => call(db, '/api/sales/eligible-products', { userId: 'seller' }).then(response => response.json());
+    expect(await eligible()).toContainEqual(expect.objectContaining({
+      product_id: 'person-tea', grant_id: replacement.id,
+    }));
+
+    db.sqlite.prepare('UPDATE sales_grants SET expires_at=? WHERE id=?').run(utcToday, replacement.id);
+    expect(await eligible()).not.toContainEqual(expect.objectContaining({ product_id: 'person-tea' }));
   });
 
   it('gives each eligible tea its code and vendor, so an invoice can add it as V1T2', async () => {

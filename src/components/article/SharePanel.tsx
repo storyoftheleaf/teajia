@@ -1,5 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { DbArticle } from '../../admin/types';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { usePublicationChecking } from '../../pages/read/PublicationCheck';
+import { focusArticleTarget } from '../../pages/read/articleReturnLink';
 
 // All the panel reads from an article. The hand-built Read pieces have no
 // DbArticle row, so they pass just these fields.
@@ -113,8 +116,10 @@ function compositionForPage(page: SharePage | null, article: ShareArticle): Shar
     return { type: 'passage', head: (page as any).term ?? '', text: (page as any).body };
   }
   if (k === 'recipe') {
-    const steps: string[] = (page as any).steps ?? [];
-    return { type: 'passage', head: (page as any).title ?? 'Recipe', text: steps[0] };
+    const step = Array.isArray(page.steps) ? page.steps[0] : undefined;
+    const ingredient = Array.isArray(page.ingredients) ? page.ingredients[0] : undefined;
+    const head = typeof page.title === 'string' && page.title ? page.title : 'Recipe';
+    return { type: 'passage', head, text: typeof step === 'string' ? step : typeof ingredient === 'string' ? ingredient : undefined };
   }
   if (k === 'tasting_notes') {
     const items = (page as any).items as Array<{ label: string; note: string }> | undefined;
@@ -170,14 +175,34 @@ function markedWords(text: string): Run[] {
   return out;
 }
 
-function wrapMarked(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): Run[][] {
-  const width = (ws: Run[]) => ctx.measureText(ws.map((w) => w.text).join(' ')).width;
+function wrapWords(ctx: CanvasRenderingContext2D, words: Run[], maxWidth: number): Run[][] {
   const lines: Run[][] = [];
-  let cur: Run[] = [];
-  for (const w of markedWords(text)) {
-    if (cur.length && width([...cur, w]) > maxWidth) { lines.push(cur); cur = [w]; } else cur.push(w);
+  let line: Run[] = [];
+  const measure = (text: string) => ctx.measureText(text).width;
+
+  for (const word of words) {
+    if (line.length && measure([...line, word].map(run => run.text).join(' ')) > maxWidth) {
+      lines.push(line);
+      line = [];
+    }
+    if (measure(word.text) <= maxWidth) {
+      line.push(word);
+      continue;
+    }
+
+    // Canvas does not wrap a long token. Break it at a measured character
+    // boundary, preserving its text and highlight across lines.
+    let fragment = '';
+    for (const character of word.text) {
+      if (fragment && measure(fragment + character) > maxWidth) {
+        lines.push([{ ...word, text: fragment }]);
+        fragment = '';
+      }
+      fragment += character;
+    }
+    if (fragment) line.push({ ...word, text: fragment });
   }
-  if (cur.length) lines.push(cur);
+  if (line.length) lines.push(line);
   return lines;
 }
 
@@ -195,12 +220,22 @@ function drawMarked(ctx: CanvasRenderingContext2D, line: Run[], x: number, y: nu
   ctx.textAlign = align;
 }
 
+const SHARE_IMAGE_WAIT_MS = 5000;
+
 function loadImage(src: string): Promise<HTMLImageElement | null> {
-  return new Promise((res) => {
+  return new Promise((resolve) => {
     const img = new Image();
+    const finish = (result: HTMLImageElement | null) => {
+      clearTimeout(timeout);
+      img.onload = null;
+      img.onerror = null;
+      if (!result) img.removeAttribute('src');
+      resolve(result);
+    };
+    const timeout = setTimeout(() => finish(null), SHARE_IMAGE_WAIT_MS);
     img.crossOrigin = 'anonymous';
-    img.onload = () => res(img);
-    img.onerror = () => res(null);
+    img.onload = () => finish(img);
+    img.onerror = () => finish(null);
     img.src = src;
   });
 }
@@ -213,21 +248,8 @@ function truncate(s: string, n: number): string {
 // ─── Canvas poster ────────────────────────────────────────────────────────────
 
 function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
-  if (!text) return [];
-  const words = text.split(/\s+/);
-  const lines: string[] = [];
-  let current = '';
-  for (const word of words) {
-    const test = current ? `${current} ${word}` : word;
-    if (current && ctx.measureText(test).width > maxWidth) {
-      lines.push(current);
-      current = word;
-    } else {
-      current = test;
-    }
-  }
-  if (current) lines.push(current);
-  return lines;
+  const words = text.split(/\s+/).filter(Boolean).map(word => ({ text: word, hi: false }));
+  return wrapWords(ctx, words, maxWidth).map(line => line.map(word => word.text).join(' '));
 }
 
 /** 'portrait' is the 4:5 card a reader saves or sends; 'landscape' is the 1200×630 picture a chat app shows under a pasted link. */
@@ -296,7 +318,8 @@ async function renderPosterToCanvas(comp: ShareComposition, article: ShareArticl
     const size = line ? (photo ? 46 : (wide ? 60 : 70)) : (photo ? 54 : (wide ? 66 : 76));
     const lh = Math.round(size * 1.08);
     setDisplay(size);
-    const shown = (line ? wrapMarked(ctx, line.text, textW) : wrapMarked(ctx, truncate(comp.title, 60), textW)).slice(0, photo || wide ? 3 : 5);
+    const text = line ? line.text : truncate(comp.title, 60);
+    const shown = wrapWords(ctx, markedWords(text), textW).slice(0, photo || wide ? 3 : 5);
     setBody(19, 'italic');
     const underLines = under ? wrapText(ctx, truncate(under, 120), textW * (beside ? 1 : 0.85)).slice(0, wide ? 2 : 3) : [];
     const gap = 56;
@@ -399,8 +422,9 @@ function ShareTab({ active, disabled, onClick, label, sub }: { active: boolean; 
     <button
       onClick={onClick}
       disabled={disabled}
+      aria-pressed={active}
       style={{
-        flex: 1, textAlign: 'left', padding: '12px 2px 14px',
+        flex: 1, minWidth: 0, textAlign: 'left', padding: '12px 2px 14px',
         marginBottom: -1,
         opacity: disabled ? 0.35 : 1,
         display: 'flex', flexDirection: 'column', gap: 4,
@@ -418,6 +442,7 @@ function ShareDest({ icon, label, onClick }: { icon: React.ReactNode; label: str
   return (
     <button
       onClick={onClick}
+      disabled={!onClick}
       style={{
         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
         padding: '12px 4px', border: `1px solid ${T.border}`, borderRadius: 3,
@@ -444,6 +469,7 @@ export interface SharePanelProps {
   page: SharePage | null;
   article: ShareArticle;
   onClose: () => void;
+  returnFocusTo?: HTMLElement | null;
 }
 
 /**
@@ -456,11 +482,15 @@ export async function renderShareCard(article: ShareArticle, format: ShareCardFo
   return new Promise((res) => canvas.toBlob(res, format === 'landscape' ? 'image/jpeg' : 'image/png', 0.9));
 }
 
-export function SharePanel({ page, article, onClose }: SharePanelProps) {
+export function SharePanel({ page, article, onClose, returnFocusTo }: SharePanelProps) {
+  const dialogRef = useFocusTrap<HTMLDivElement>(true);
+  const checking = usePublicationChecking();
+  const activeShare = useRef<symbol | null>(null);
   const [scope, setScope] = useState<'page' | 'article'>(page ? 'page' : 'article');
   const effectiveScope = (!page && scope === 'page') ? 'article' : scope;
   const [status, setStatus] = useState<string | null>(null);
-  const [posterBlob, setPosterBlob] = useState<Blob | null>(null);
+  const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [poster, setPoster] = useState<{ composition: ShareComposition; blob: Blob | null; url?: string } | null>(null);
 
   const comp = useMemo<ShareComposition>(() => {
     if (effectiveScope === 'article') return { type: 'cover', title: article.title, subtitle: article.subtitle ?? undefined };
@@ -468,22 +498,82 @@ export function SharePanel({ page, article, onClose }: SharePanelProps) {
   }, [effectiveScope, page, article]);
 
   useEffect(() => {
-    setPosterBlob(null);
     let cancelled = false;
+    let url: string | undefined;
     renderPosterToCanvas(comp, article)
-      .then(canvas => new Promise<Blob | null>(res => canvas.toBlob(res, 'image/png')))
-      .then(blob => { if (!cancelled && blob) setPosterBlob(blob); })
-      .catch(() => {});
-    return () => { cancelled = true; };
+      .then(canvas => new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png')))
+      .catch(() => null)
+      .then(blob => {
+        if (cancelled) return;
+        url = blob ? URL.createObjectURL(blob) : undefined;
+        setPoster({ composition: comp, blob, url });
+      });
+    return () => {
+      cancelled = true;
+      if (url) URL.revokeObjectURL(url);
+    };
   }, [comp, article]);
+
+  // A pending scope must never send the previous scope's card.
+  const currentPoster = poster?.composition === comp ? poster : null;
+  const posterBlob = currentPoster?.blob ?? null;
+  const previewUrl = currentPoster?.url;
+  const posterReady = posterBlob !== null;
+
+  useEffect(() => () => {
+    if (statusTimer.current) clearTimeout(statusTimer.current);
+  }, []);
 
   const shareUrl = window.location.href;
   const shareText = `${article.title}${article.subtitle ? ` · ${article.subtitle}` : ''} · Teajia Journal`;
   const articleId = article.slug ?? article.id;
 
+  // An operating-system share response can arrive after this sheet or its
+  // public edition is gone. It cannot start a fallback for that older action.
+  useLayoutEffect(() => {
+    activeShare.current = checking ? null : Symbol();
+    return () => { activeShare.current = null; };
+  }, [checking, comp, shareUrl]);
+  const beginShareAction = () => {
+    if (!activeShare.current) return null;
+    const action = Symbol();
+    activeShare.current = action;
+    return action;
+  };
+  const dismiss = useCallback(() => {
+    activeShare.current = null;
+    onClose();
+    if (returnFocusTo) focusArticleTarget(returnFocusTo, () => {});
+  }, [onClose, returnFocusTo]);
+
+  useEffect(() => {
+    if (checking) return;
+    // A touch browser may leave focus on the document after tapping a button.
+    const onDialogKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        dismiss();
+        return;
+      }
+      const dialog = dialogRef.current;
+      if (event.key !== 'Tab' || !dialog || dialog.contains(document.activeElement)) return;
+      const controls = Array.from(dialog.querySelectorAll<HTMLButtonElement>('button:not([disabled])'))
+        .filter(button => button.getClientRects().length > 0);
+      const target = event.shiftKey ? controls.at(-1) : controls[0];
+      if (!target) return;
+      event.preventDefault();
+      event.stopPropagation();
+      target.focus();
+    };
+    document.addEventListener('keydown', onDialogKey, true);
+    return () => document.removeEventListener('keydown', onDialogKey, true);
+  }, [checking, dialogRef, dismiss]);
+
   const flash = (msg: string) => {
     setStatus(msg);
-    setTimeout(() => setStatus(null), 2800);
+    if (statusTimer.current) clearTimeout(statusTimer.current);
+    statusTimer.current = setTimeout(() => setStatus(null), 2800);
   };
 
   const nativeShare = async (blob: Blob | null): Promise<'success' | 'cancelled' | 'unavailable'> => {
@@ -514,15 +604,18 @@ export function SharePanel({ page, article, onClose }: SharePanelProps) {
   };
 
   const handleCopyLink = async () => {
+    const action = beginShareAction();
+    if (!action) return;
     try {
       await navigator.clipboard.writeText(shareUrl);
-      flash('Link copied');
+      if (activeShare.current === action) flash('Link copied');
     } catch {
-      flash('Could not copy. Select the URL bar manually.');
+      if (activeShare.current === action) flash('Could not copy. Select the URL bar manually.');
     }
   };
 
   const handleSaveImage = async () => {
+    if (!beginShareAction()) return;
     if (!posterBlob) { flash('Still preparing image…'); return; }
     const url = URL.createObjectURL(posterBlob);
     const a = document.createElement('a');
@@ -533,76 +626,60 @@ export function SharePanel({ page, article, onClose }: SharePanelProps) {
     flash('Image saved');
   };
 
-  const handleMessages = async () => {
+  const withShareFallback = async (fallback: (isCurrent: () => boolean) => void | Promise<void>) => {
+    const action = beginShareAction();
+    if (!action) return;
     const result = await nativeShare(posterBlob);
-    if (result === 'success' || result === 'cancelled') return;
+    const isCurrent = () => activeShare.current === action;
+    if (result === 'unavailable' && isCurrent()) await fallback(isCurrent);
+  };
+
+  const handleMessages = () => withShareFallback(() => {
     window.open(`sms:?&body=${encodeURIComponent(`${shareText} ${shareUrl}`)}`);
-  };
+  });
 
-  const handleMore = async () => {
-    const result = await nativeShare(posterBlob);
-    if (result === 'success' || result === 'cancelled') return;
-    try { await navigator.clipboard.writeText(shareUrl); flash('Link copied'); }
-    catch { flash('Use the Copy link button'); }
-  };
-
-  const handleInstagram = async () => {
-    const result = await nativeShare(posterBlob);
-    if (result === 'success' || result === 'cancelled') return;
-    if (posterBlob) {
-      const copied = await copyImageToClipboard(posterBlob);
-      window.open('https://www.instagram.com', '_blank', 'noopener');
-      flash(copied
-        ? 'Poster copied. Paste into your Instagram story.'
-        : 'Save the image first, then share on Instagram.');
-      return;
+  const handleMore = () => withShareFallback(async isCurrent => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      if (isCurrent()) flash('Link copied');
+    } catch {
+      if (isCurrent()) flash('Use the Copy link button');
     }
-    window.open('https://www.instagram.com', '_blank', 'noopener');
-  };
+  });
 
-  const handleX = async () => {
-    const result = await nativeShare(posterBlob);
-    if (result === 'success' || result === 'cancelled') return;
+  const handleInstagram = () => withShareFallback(async isCurrent => {
+    const copied = posterBlob ? await copyImageToClipboard(posterBlob) : false;
+    if (!isCurrent()) return;
+    window.open('https://www.instagram.com', '_blank', 'noopener');
+    if (posterBlob) flash(copied
+      ? 'Poster copied. Paste into your Instagram story.'
+      : 'Save the image first, then share on Instagram.');
+  });
+
+  const handleX = () => withShareFallback(async isCurrent => {
     const t = encodeURIComponent(shareText);
     const u = encodeURIComponent(shareUrl);
-    if (posterBlob) {
-      const copied = await copyImageToClipboard(posterBlob);
-      window.open(`https://x.com/intent/tweet?text=${t}&url=${u}`, '_blank', 'noopener');
-      flash(copied ? 'Poster copied. Paste it into your post on X.' : 'Link opened in X');
-    } else {
-      window.open(`https://x.com/intent/tweet?text=${t}&url=${u}`, '_blank', 'noopener');
-    }
-  };
+    const copied = posterBlob ? await copyImageToClipboard(posterBlob) : false;
+    if (!isCurrent()) return;
+    window.open(`https://x.com/intent/tweet?text=${t}&url=${u}`, '_blank', 'noopener');
+    if (posterBlob) flash(copied ? 'Poster copied. Paste it into your post on X.' : 'Link opened in X');
+  });
 
-  const handleEmail = async () => {
-    const result = await nativeShare(posterBlob);
-    if (result === 'success' || result === 'cancelled') return;
+  const handleEmail = () => withShareFallback(async isCurrent => {
     const subject = encodeURIComponent(article.title);
     const body = encodeURIComponent(`${shareText}\n\n${shareUrl}`);
-    if (posterBlob) {
-      const copied = await copyImageToClipboard(posterBlob);
-      window.location.href = `mailto:?subject=${subject}&body=${body}`;
-      if (copied) flash('Poster copied. Paste it into your email.');
-    } else {
-      window.location.href = `mailto:?subject=${subject}&body=${body}`;
-    }
-  };
-
-  const posterReady = posterBlob !== null;
-  // The sheet shows the very image that gets saved or sent, not a second
-  // drawing of it that could drift.
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  useEffect(() => {
-    if (!posterBlob) { setPreviewUrl(null); return; }
-    const u = URL.createObjectURL(posterBlob);
-    setPreviewUrl(u);
-    return () => URL.revokeObjectURL(u);
-  }, [posterBlob]);
+    const copied = posterBlob ? await copyImageToClipboard(posterBlob) : false;
+    if (!isCurrent()) return;
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    if (copied) flash('Poster copied. Paste it into your email.');
+  });
 
   return (
     <div
-      onClick={onClose}
+      ref={dialogRef}
+      onClick={dismiss}
       role="dialog"
+      aria-modal="true"
       aria-label="Share article"
       data-testid="share-panel"
       style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(10,7,4,0.85)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
@@ -611,6 +688,7 @@ export function SharePanel({ page, article, onClose }: SharePanelProps) {
         onClick={e => e.stopPropagation()}
         style={{
           width: '100%', maxWidth: 520, maxHeight: '92vh',
+          overflowY: 'auto', overscrollBehavior: 'contain',
           background: T.bg, borderTop: `1px solid ${T.border}`,
           display: 'flex', flexDirection: 'column',
           boxShadow: '0 -20px 60px rgba(24,19,14,0.6)',
@@ -618,7 +696,7 @@ export function SharePanel({ page, article, onClose }: SharePanelProps) {
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 18px 4px' }}>
           <span style={labelStyle}>Share</span>
-          <button onClick={onClose} aria-label="Close" style={{ color: T.textDim, fontSize: 18, lineHeight: 1, padding: 4, background: 'none', border: 0, cursor: 'pointer', font: 'inherit' }}>✕</button>
+          <button type="button" onClick={dismiss} aria-label="Close" className="btn-icon btn-sm">✕</button>
         </div>
 
         <div style={{ display: 'flex', padding: '0 18px', borderBottom: `1px solid ${T.border}` }}>
@@ -641,7 +719,7 @@ export function SharePanel({ page, article, onClose }: SharePanelProps) {
             )}
             {!posterReady && (
               <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end', padding: 10, pointerEvents: 'none' }}>
-                <span style={{ fontFamily: T.mono, fontSize: 8, color: T.gold, letterSpacing: '0.12em', opacity: 0.7 }}>Preparing…</span>
+                <span style={{ fontFamily: T.mono, fontSize: 8, color: T.gold, letterSpacing: '0.12em', opacity: 0.7 }}>{currentPoster ? 'Image unavailable' : 'Preparing…'}</span>
               </div>
             )}
           </div>
@@ -649,7 +727,7 @@ export function SharePanel({ page, article, onClose }: SharePanelProps) {
 
         <div style={{ padding: '10px 14px 8px', display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 6 }}>
           <ShareDest icon={<IcCopy />} label="Copy link"                        onClick={handleCopyLink} />
-          <ShareDest icon={<IcSave />} label={posterReady ? 'Save image' : '…'} onClick={posterReady ? handleSaveImage : undefined} />
+          <ShareDest icon={<IcSave />} label="Save image" onClick={posterReady ? handleSaveImage : undefined} />
           <ShareDest icon={<IcMsg  />} label="Messages"                          onClick={handleMessages} />
           <ShareDest icon={<IcMore />} label="More…"                             onClick={handleMore} />
           <ShareDest icon={<IcIG   />} label="Instagram"                         onClick={handleInstagram} />
@@ -659,7 +737,8 @@ export function SharePanel({ page, article, onClose }: SharePanelProps) {
 
         <div style={{ padding: '8px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, borderTop: `1px solid ${T.border}`, marginTop: 6, paddingBottom: 'calc(18px + env(safe-area-inset-bottom, 0px))' }}>
           <div style={{ fontFamily: T.mono, fontSize: 9.5, color: status ? T.gold : T.textDim, transition: 'color 0.2s', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {status ?? `TEAJIA · ${article.title.toUpperCase()}`}
+            <span role="status">{status}</span>
+            {!status && <span aria-hidden="true">{`TEAJIA · ${article.title.toUpperCase()}`}</span>}
           </div>
           <button
             onClick={handleMore}

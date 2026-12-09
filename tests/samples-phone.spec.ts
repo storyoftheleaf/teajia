@@ -64,6 +64,34 @@ test.describe('Samples on the phone', () => {
     await shot(page, 'list');
   });
 
+  for (const width of [320, 390]) {
+    test(`the Samples view keeps missing group weights separate from a measured zero at ${width}px`, async ({ page, context, baseURL }) => {
+      await page.setViewportSize({ width, height: 820 });
+      await context.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL!).origin
+        ? route.continue() : route.abort());
+      const sample = (id: string, vendor: string, grams: number | null) => ({
+        entry: { id, name: 'Fixture ' + id, type: 'White', vendor_name: vendor, vendor_id: vendor },
+        stock_grams: 0, sample_grams: grams,
+        samples: [{ id: id + '-portion', name: '', grams, status: 'received', compass_entry_id: id }],
+      });
+      await page.route('**/api/curate/holdings**', route => fulfillHoldings(route, [
+        sample('measured', 'Mixed fixture supplier', 8.25),
+        sample('unweighed', 'Mixed fixture supplier', null),
+        sample('all unknown', 'Unweighed fixture supplier', null),
+        sample('measured zero', 'Measured fixture supplier', 0),
+      ]));
+      await openSamples(page);
+      const list = page.getByTestId('samples-phone');
+      await expect(list.getByRole('region', { name: 'Mixed fixture supplier', exact: true }))
+        .toContainText('2 samples · weight not recorded');
+      await expect(list.getByRole('region', { name: 'Unweighed fixture supplier', exact: true }))
+        .toContainText('1 sample · weight not recorded');
+      await expect(list.getByRole('region', { name: 'Measured fixture supplier', exact: true }))
+        .toContainText('1 sample · 0 g');
+      expect(await list.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+    });
+  }
+
   test('a reload keeps the Samples view: the list follows the menu, not just its label', async ({ page }) => {
     await openSamples(page);
     await expect(page.getByTestId('sample-decide-row')).toHaveCount(2);

@@ -39,7 +39,7 @@ const DEFAULT_CROP = { scale: 1, x: 0.5, y: 0.5 };
 const noop = () => {};
 /** Outside a story (a test, a page not yet wrapped) the frame simply shows its photo. */
 const SHOW_ONLY = {
-  isOwner: false, editing: false, previewVisitor: false, photos: {} as Record<string, PhotoVal>,
+  isOwner: false, editing: false, previewVisitor: false, restoring: false, photos: {} as Record<string, PhotoVal>,
   setPhoto: noop, text: (_field: string, dflt: string) => dflt, setText: noop, registerFrame: noop, usedImages: [] as string[],
   setPhotoOpen: noop as (open: boolean) => void,
 };
@@ -86,8 +86,8 @@ const EditablePhoto: React.FC<Props> = ({
   placeholderBg = 'linear-gradient(160deg,var(--tj-read-empty-from),var(--tj-read-plate-to))', placeholder,
   defaultPhoto, bare = false, compact = false, readOnly = false, imgClassName,
 }) => {
-  const { isOwner, editing, previewVisitor, photos, setPhoto, text, setText, registerFrame, usedImages, setPhotoOpen } = useStoryEditOptional() ?? SHOW_ONLY;
-  const liveEdit = !readOnly && isOwner && editing && !previewVisitor;
+  const { isOwner, editing, previewVisitor, restoring, photos, setPhoto, text, setText, registerFrame, usedImages, setPhotoOpen } = useStoryEditOptional() ?? SHOW_ONLY;
+  const liveEdit = !readOnly && isOwner && editing && !previewVisitor && !restoring;
   const photo: PhotoVal | undefined = photos[slot] ?? (defaultPhoto
     ? { url: defaultPhoto.url, crop: { scale: 1, x: defaultPhoto.x ?? 0.5, y: defaultPhoto.y ?? 0.5 } }
     : undefined);

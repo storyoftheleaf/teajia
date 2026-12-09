@@ -33,6 +33,7 @@ interface ProductPageContextValue {
   /** A tea opened over a private link goes back to the link, not to the shop. */
   onBack?: () => void;
   backLabel?: string;
+  backText?: string;
   /** The line that belongs to the person the page was opened for, under the page's own bar. */
   underNav?: ReactNode;
 }
@@ -68,7 +69,7 @@ interface ProductDetailLayoutProps {
 export function ProductDetailLayout({
   identity, gallery, actions, facts, factsTitle, history, order, tasting, ownTasting, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
 }: ProductDetailLayoutProps) {
-  const { shopHref, shopName, crumbType, selectedBy, onCartClick, cartItemCount, onBack, backLabel, underNav } = useContext(ProductDetailPageContext);
+  const { shopHref, shopName, crumbType, selectedBy, onCartClick, cartItemCount, onBack, backLabel, backText, underNav } = useContext(ProductDetailPageContext);
   const { item } = identity;
   const hasProductActions = Boolean(actions) && !ownerPreviewNavigation && !privatePreview;
   const photos = useTeaFamily(hasProductActions ? item.id : undefined);
@@ -126,7 +127,7 @@ export function ProductDetailLayout({
         {onBack ? (
           <button type="button" aria-label={backLabel} onClick={onBack} className="btn-quiet btn-sm">
             <Icons.Back className="h-3.5 w-3.5" />
-            <span>Back</span>
+            <span>{backText ?? 'Back'}</span>
           </button>
         ) : <Link
           to={shopHref}
@@ -177,7 +178,7 @@ export function ProductDetailLayout({
             {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
             {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
             {tasting}
-            {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
+            {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-overlay">{order}</div>}
             {history}
             {journal}
             {reading && <AlcoveAboutSection reading={reading} variant="page" />}

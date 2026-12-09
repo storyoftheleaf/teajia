@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
 import { api, hasToken } from '../lib/api';
 import { authPagePath } from '../lib/authNavigation';
+import { useAppStore } from '../lib/store';
 import { MY_SEATS_KEY } from '../lib/mySeatsTypes';
 import { fetchMySeats } from '../lib/mySeatsApi';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
@@ -44,7 +45,14 @@ export default function YourSitsPage() {
   const { pathname, search } = useLocation();
   const signedIn = hasToken();
   const seats = useQuery({ queryKey: MY_SEATS_KEY, queryFn: fetchMySeats, enabled: signedIn, staleTime: 60_000, retry: false });
-  const record = useQuery<SitsTeaRecord>({ queryKey: ['me-journey'], queryFn: () => api.me.journey(), enabled: signedIn, staleTime: 60_000, retry: false });
+  const userId = useAppStore(state => state.activeUserId);
+  const record = useQuery<SitsTeaRecord>({
+    queryKey: ['sit-tea-record', userId],
+    queryFn: () => api.me.sitTeas(),
+    enabled: signedIn && !!userId,
+    staleTime: 60_000,
+    retry: false,
+  });
 
   // Signed out, the sign-in door, which comes back here, as every other account page does.
   if (!signedIn) return <Navigate replace to={authPagePath('signin', pathname + search)} />;
@@ -89,6 +97,7 @@ export default function YourSitsPage() {
         <KeptSetupsArchive />
         <SessionReflectionArchive />
 
+        {record.isError && <LoadFailed className="mt-6" sentence="We could not open your tasting words just now." onRetry={() => void record.refetch()} />}
         {impressions.length > 0 && (
           <LedgerBlock id="your-words" label="Your words at the table">
             <ul className="m-0 list-none p-0">

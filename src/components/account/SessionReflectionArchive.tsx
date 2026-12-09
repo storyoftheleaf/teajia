@@ -2,25 +2,24 @@ import { Button } from '../shared/Button';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api, type PrivateSessionReflection } from '../../lib/api';
+import { privateSessionReflectionArchiveKey } from '../../lib/memberRecordsApi';
 import { useAppStore } from '../../lib/store';
 
 export function SessionReflectionArchive() {
-  const accountId = useAppStore(state => state.activeAccountId);
   const userId = useAppStore(state => state.activeUserId);
-  return <Archive key={[accountId, userId].join(':')} accountId={accountId} userId={userId} />;
+  return userId ? <Archive key={userId} userId={userId} /> : null;
 }
 
-function Archive({ accountId, userId }: { accountId: string | null; userId: string | null }) {
+function Archive({ userId }: { userId: string }) {
   const [editing, setEditing] = useState<PrivateSessionReflection | null>(null);
   const [text, setText] = useState('');
   const [feedback, setFeedback] = useState('');
   const [saving, setSaving] = useState(false);
   const query = useQuery({
-    queryKey: ['private-session-reflections', accountId, userId],
+    queryKey: privateSessionReflectionArchiveKey(userId),
     queryFn: () => api.sessionReflections.list(),
-    enabled: Boolean(accountId && userId),
   });
-  if (!accountId || !userId || (!query.isError && !query.data?.reflections.length)) return null;
+  if (!query.isError && !query.data?.reflections.length) return null;
 
   const save = async () => {
     if (!editing) return;

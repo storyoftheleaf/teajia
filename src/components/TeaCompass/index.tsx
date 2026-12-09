@@ -638,7 +638,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
 
   // Compass + notes hydration / debounced push / online-retry all live
   // in `useCompassSync` and `useNotesSync` at the app root in `App.tsx`,
-  // alongside `useFavoritesSync` / `useTastingJournalSync` / `useOfflineSync`.
+  // alongside `useFavoritesSync` / `useTastingJournalSync`.
   // Those hooks run while authenticated regardless of whether this view is
   // mounted, so compass + notes data stays fresh across navigation.
 

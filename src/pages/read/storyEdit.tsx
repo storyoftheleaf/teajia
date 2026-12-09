@@ -18,11 +18,12 @@
  *     see PUBLISHED. Publishing promotes the draft and snapshots for undo.
  */
 import React, {
-  createContext, useCallback, useContext, useEffect, useMemo, useRef, useState,
+  createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState,
 } from 'react';
 import { api } from '../../lib/api';
 import type { SquarePhotoFrame } from '../../lib/cropImage';
 import { useAppStore, selectIsOwnerTier } from '../../lib/store';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 
 // ── content shape ────────────────────────────────────────────────────────────
 export interface PhotoVal {
@@ -40,17 +41,21 @@ export interface StoryContent {
 }
 
 const EMPTY_DRAFT: StoryContent = {};
+type DraftAccess = 'loading' | 'ready' | 'unavailable';
 
 interface Ctx {
   slug: string;
   isOwner: boolean;
   editing: boolean;
   setEditing: (v: boolean) => void;
+  draftAccess: DraftAccess;
+  retryDraft: () => void;
   previewVisitor: boolean; // owner is previewing as a visitor (published only)
   setPreviewVisitor: (v: boolean) => void;
   loaded: boolean;
   dirty: boolean;
   saving: boolean;
+  restoring: boolean;
   canPublish: boolean;
   // effective content (draft when owner+editing, else published)
   text: (field: string, dflt: string) => string;
@@ -92,32 +97,55 @@ export function useStoryEditOptional(): Ctx | null {
 /** True while the owner is editing this page's photos and words (not previewing as a visitor). */
 export function useLiveStoryEdit(): boolean {
   const c = useContext(StoryEditCtx);
-  return !!c && c.isOwner && c.editing && !c.previewVisitor;
+  return !!c && c.isOwner && c.editing && !c.previewVisitor && !c.restoring;
 }
 
-export const StoryEditProvider: React.FC<{ slug: string; children: React.ReactNode }> = ({ slug, children }) => {
+export const StoryEditProvider: React.FC<{
+  slug: string; children: React.ReactNode; offline?: boolean; requireDraftReview?: boolean;
+}> = ({ slug, children, offline = false, requireDraftReview = false }) => {
   // Use the app's authoritative top-admin selector (reads live store state:
   // platform_owner / platform_admin / active-account owner), plus the localhost
   // dev-admin flag. This is the same gate the rest of the admin surface uses.
   const isOwner = useAppStore(
-    (s) => selectIsOwnerTier(s) || s.isDevAdmin,
+    (s) => !offline && (selectIsOwnerTier(s) || s.isDevAdmin),
   );
-  const [editing, setEditing] = useState(false);
+  const editorScope = useMemo(() => ({ slug, isOwner }), [slug, isOwner]);
+  const activeEditorScope = useRef(editorScope);
+  activeEditorScope.current = editorScope;
+  const ownsCurrentDraft = useCallback(
+    () => !requireDraftReview || (isOwner && activeEditorScope.current === editorScope),
+    [editorScope, isOwner, requireDraftReview],
+  );
+  const [editMode, setEditMode] = useState(false);
+  const [draftState, setDraftState] = useState<DraftAccess>('loading');
+  const [draftAttempt, setDraftAttempt] = useState(0);
+  const draftAccess = requireDraftReview ? draftState : 'ready';
+  const editing = isOwner && editMode && draftAccess === 'ready';
+  const setEditing = (value: boolean) => {
+    if (!value || (isOwner && draftAccess === 'ready')) setEditMode(value);
+  };
+  const retryDraft = () => {
+    setDraftState('loading');
+    setDraftAttempt(attempt => attempt + 1);
+  };
   const [previewVisitor, setPreviewVisitor] = useState(false);
   const [published, setPublished] = useState<StoryContent>({});
   const [draft, setDraft] = useState<StoryContent>(EMPTY_DRAFT);
   const [reviewedDraft, setReviewedDraft] = useState<{ content: StoryContent; digest: string | null } | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [pendingWrites, setPendingWrites] = useState(0);
+  const [restoring, setRestoring] = useState(false);
+  const restorePending = useRef(false);
   const saving = pendingWrites > 0;
   const dirty = draft !== EMPTY_DRAFT && reviewedDraft?.content !== draft;
-  const canPublish = editing && !previewVisitor && !dirty && !saving && Boolean(reviewedDraft?.digest);
+  const canPublish = editing && !previewVisitor && !dirty && !saving && !restoring && Boolean(reviewedDraft?.digest);
   const writeTail = useRef<Promise<unknown>>(Promise.resolve());
   const [versions, setVersions] = useState<{ id: string; label: string | null; created_at: string }[]>([]);
   const [frames, setFrames] = useState<{ slot: string; label: string }[]>([]);
   const [photoOpen, setPhotoOpen] = useState(false);
   const [sheet, setSheet] = useState<{ field: string; value: string; multiline: boolean; label?: string } | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingDraft = useRef<{ content: StoryContent; saving: boolean; retryAfterFailure: boolean } | null>(null);
 
   const openSheet = useCallback((field: string, value: string, multiline: boolean, label?: string) => {
     setSheet({ field, value, multiline, label });
@@ -138,26 +166,37 @@ export const StoryEditProvider: React.FC<{ slug: string; children: React.ReactNo
 
   // Load published always; load draft too if owner.
   useEffect(() => {
+    if (offline) {
+      setPublished(EMPTY_DRAFT);
+      setLoaded(true);
+      return;
+    }
     let alive = true;
-    api.storyContent.get(slug, 'published').then((c) => {
+    const publishedRequest = api.storyContent.get(slug, 'published');
+    publishedRequest.then(c => {
       if (alive) setPublished(c || {});
     }).catch(() => {}).finally(() => { if (alive) setLoaded(true); });
     if (isOwner) {
-      api.storyContent.getDraftForReview<StoryContent>(slug).then(({ content, review_digest }) => {
+      const draftRequest = api.storyContent.getDraftForReview<StoryContent>(slug);
+      const review = requireDraftReview
+        ? Promise.all([publishedRequest, draftRequest]).then(([, saved]) => saved)
+        : draftRequest;
+      review.then(({ content, review_digest }) => {
         if (!alive) return;
         const saved = content || EMPTY_DRAFT;
         setDraft(current => current === EMPTY_DRAFT ? saved : current);
         setReviewedDraft({ content: saved, digest: review_digest });
-      }).catch(() => {});
+        if (requireDraftReview) setDraftState('ready');
+      }).catch(() => { if (alive && requireDraftReview) setDraftState('unavailable'); });
     }
     return () => { alive = false; };
-  }, [slug, isOwner]);
+  }, [slug, isOwner, offline, requireDraftReview, draftAttempt]);
 
-  // The content the page should render right now.
-  const active: StoryContent = editing && !previewVisitor ? draft : (previewVisitor ? published : published);
+  const active = editing && !previewVisitor ? draft : published;
   // When the owner starts editing with an empty draft, seed it from published.
   useEffect(() => {
-    if (editing && isOwner && Object.keys(draft).length === 0 && Object.keys(published).length > 0) {
+    if (editing && (!requireDraftReview || !reviewedDraft?.digest) &&
+        Object.keys(draft).length === 0 && Object.keys(published).length > 0) {
       setDraft(JSON.parse(JSON.stringify(published)));
     }
   }, [editing, isOwner]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -170,22 +209,73 @@ export const StoryEditProvider: React.FC<{ slug: string; children: React.ReactNo
   }, []);
 
   const persistDraft = useCallback((content: StoryContent) => enqueueWrite(async () => {
+    if (!ownsCurrentDraft()) return;
     const { review_digest } = await api.storyContent.saveDraft(slug, content);
-    setReviewedDraft({ content, digest: review_digest });
-  }), [enqueueWrite, slug]);
+    if (ownsCurrentDraft()) setReviewedDraft({ content, digest: review_digest });
+  }), [enqueueWrite, ownsCurrentDraft, slug]);
 
   const cancelScheduledSave = useCallback(() => {
     if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = null;
   }, []);
 
+  useEffect(() => {
+    if (isOwner || !requireDraftReview) return;
+    cancelScheduledSave();
+    pendingDraft.current = null;
+    restorePending.current = false;
+    setRestoring(false);
+    setEditMode(false);
+    setPreviewVisitor(false);
+    setSheet(null);
+    setPhotoOpen(false);
+    setDraft(EMPTY_DRAFT);
+    setReviewedDraft(null);
+    setDraftState('loading');
+  }, [isOwner, requireDraftReview, cancelScheduledSave]);
+
+  const flushDraft = useCallback(async () => {
+    const next = pendingDraft.current;
+    if (!next || next.saving || !ownsCurrentDraft()) return;
+    cancelScheduledSave();
+    next.saving = true;
+    try {
+      do {
+        next.retryAfterFailure = false;
+        try {
+          await persistDraft(next.content);
+          if (pendingDraft.current === next) pendingDraft.current = null;
+          return;
+        } catch { /* Keep the latest unsaved text for reconnect. */ }
+      } while (next.retryAfterFailure && pendingDraft.current === next && ownsCurrentDraft());
+    } finally {
+      next.saving = false;
+    }
+  }, [cancelScheduledSave, ownsCurrentDraft, persistDraft]);
+
   const scheduleSave = useCallback((next: StoryContent) => {
     cancelScheduledSave();
-    saveTimer.current = setTimeout(() => {
-      saveTimer.current = null;
-      void persistDraft(next).catch(() => { /* keep dirty; retry on next edit */ });
-    }, 900);
-  }, [cancelScheduledSave, persistDraft]);
+    pendingDraft.current = { content: next, saving: false, retryAfterFailure: false };
+    saveTimer.current = setTimeout(() => void flushDraft(), 900);
+  }, [cancelScheduledSave, flushDraft]);
+
+  useEffect(() => {
+    if (!requireDraftReview || !isOwner) return;
+    const reconnect = () => {
+      const next = pendingDraft.current;
+      if (next?.saving) next.retryAfterFailure = true;
+      else void flushDraft();
+    };
+    const background = () => {
+      if (document.visibilityState === 'hidden' && saveTimer.current !== null) void flushDraft();
+    };
+    window.addEventListener('online', reconnect);
+    document.addEventListener('visibilitychange', background);
+    return () => {
+      window.removeEventListener('online', reconnect);
+      document.removeEventListener('visibilitychange', background);
+    };
+  }, [flushDraft, isOwner, requireDraftReview]);
 
   const text = useCallback((field: string, dflt: string): string => {
     const v = active.text?.[field];
@@ -193,14 +283,16 @@ export const StoryEditProvider: React.FC<{ slug: string; children: React.ReactNo
   }, [active]);
 
   const setText = useCallback((field: string, value: string) => {
+    if (restorePending.current || !ownsCurrentDraft()) return;
     setDraft((d) => {
       const next = { ...d, text: { ...(d.text || {}), [field]: value } };
       scheduleSave(next);
       return next;
     });
-  }, [scheduleSave]);
+  }, [ownsCurrentDraft, scheduleSave]);
 
   const setPhoto = useCallback((slot: string, val: PhotoVal | null) => {
+    if (restorePending.current || !ownsCurrentDraft()) return;
     setDraft((d) => {
       const photos = { ...(d.photos || {}) };
       if (val) photos[slot] = val; else delete photos[slot];
@@ -208,45 +300,73 @@ export const StoryEditProvider: React.FC<{ slug: string; children: React.ReactNo
       scheduleSave(next);
       return next;
     });
-  }, [scheduleSave]);
+  }, [ownsCurrentDraft, scheduleSave]);
 
   const setPlates = useCallback((p: string[]) => {
+    if (restorePending.current || !ownsCurrentDraft()) return;
     setDraft((d) => {
       const next = { ...d, plates: p };
       scheduleSave(next);
       return next;
     });
-  }, [scheduleSave]);
+  }, [ownsCurrentDraft, scheduleSave]);
 
   const save = useCallback(async () => {
+    const next = pendingDraft.current;
     cancelScheduledSave();
     await persistDraft(draft);
+    if (pendingDraft.current === next) pendingDraft.current = null;
   }, [cancelScheduledSave, draft, persistDraft]);
 
   const publish = useCallback(async () => {
-    if (!canPublish || !reviewedDraft?.digest) throw new Error('Wait for the reviewed draft to save before publishing.');
+    if (!ownsCurrentDraft() || !canPublish || !reviewedDraft?.digest) {
+      throw new Error('Wait for the reviewed draft to save before publishing.');
+    }
     const { review_digest } = await api.storyContent.publish(slug, reviewedDraft.digest);
+    if (!ownsCurrentDraft()) return;
     setPublished(reviewedDraft.content);
     setReviewedDraft(current => current === reviewedDraft ? { ...reviewedDraft, digest: review_digest } : current);
-  }, [canPublish, reviewedDraft, slug]);
+  }, [canPublish, ownsCurrentDraft, reviewedDraft, slug]);
 
   const refreshVersions = useCallback(async () => {
-    try { setVersions(await api.storyContent.versions(slug)); } catch { /* none */ }
-  }, [slug]);
+    try {
+      const versions = await api.storyContent.versions(slug);
+      if (ownsCurrentDraft()) setVersions(versions);
+    } catch { /* none */ }
+  }, [ownsCurrentDraft, slug]);
 
   const restore = useCallback(async (versionId: string) => {
+    if (restorePending.current || !ownsCurrentDraft()) return;
+    const deferred = pendingDraft.current;
+    pendingDraft.current = null;
+    if (requireDraftReview) {
+      restorePending.current = true;
+      setRestoring(true);
+    }
     cancelScheduledSave();
-    await enqueueWrite(async () => {
-      const { content, review_digest } = await api.storyContent.restore<StoryContent>(slug, versionId);
-      const restored = content || EMPTY_DRAFT;
-      setDraft(restored);
-      setReviewedDraft({ content: restored, digest: review_digest });
-    });
-  }, [cancelScheduledSave, enqueueWrite, slug]);
+    try {
+      await enqueueWrite(async () => {
+        if (!ownsCurrentDraft()) return;
+        const { content, review_digest } = await api.storyContent.restore<StoryContent>(slug, versionId);
+        if (!ownsCurrentDraft()) return;
+        const restored = content || EMPTY_DRAFT;
+        setDraft(restored);
+        setReviewedDraft({ content: restored, digest: review_digest });
+      });
+    } catch (error) {
+      if (requireDraftReview && ownsCurrentDraft() && deferred && !deferred.saving) scheduleSave(deferred.content);
+      throw error;
+    } finally {
+      if (ownsCurrentDraft()) {
+        restorePending.current = false;
+        setRestoring(false);
+      }
+    }
+  }, [cancelScheduledSave, enqueueWrite, ownsCurrentDraft, requireDraftReview, scheduleSave, slug]);
 
   const value: Ctx = {
-    slug, isOwner, editing, setEditing, previewVisitor, setPreviewVisitor,
-    loaded, dirty, saving, canPublish,
+    slug, isOwner, editing, setEditing, draftAccess, retryDraft, previewVisitor, setPreviewVisitor,
+    loaded, dirty, saving, restoring, canPublish,
     text, setText,
     photos: active.photos || {},
     setPhoto,
@@ -265,7 +385,7 @@ export const StoryEditProvider: React.FC<{ slug: string; children: React.ReactNo
   return (
     <StoryEditCtx.Provider value={value}>
       {children}
-      {sheet && (
+      {editing && !restoring && sheet && (
         <EditSheet
           field={sheet.field}
           initial={sheet.value}
@@ -296,21 +416,31 @@ const EditSheet: React.FC<{
   onClose: () => void;
 }> = ({ initial, multiline, label, onSave, onClose }) => {
   const [val, setVal] = useState(initial);
-  const taRef = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => { taRef.current?.focus(); }, []);
+  const labelId = useId();
+  const dialog = useFocusTrap(true, { initialFocus: 'textarea' });
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 300, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
-      <div onClick={onClose} style={{ position: 'absolute', inset: 0, background: 'rgb(var(--tj-read-bg-rgb) / 0.55)' }} />
-      <div style={{ position: 'relative', background: 'var(--tj-read-card-to)', borderTop: '1px solid rgb(var(--tj-read-gold-rgb) / 0.35)', borderTopLeftRadius: 14, borderTopRightRadius: 14, padding: 14, paddingBottom: 'max(14px, env(safe-area-inset-bottom))', maxHeight: '72vh', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div aria-hidden="true" onClick={onClose} style={{ position: 'absolute', inset: 0, background: 'rgb(var(--tj-read-bg-rgb) / 0.55)' }} />
+      <div
+        ref={dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={labelId}
+        onKeyDown={event => {
+          if (event.key !== 'Escape') return;
+          event.stopPropagation();
+          onClose();
+        }}
+        style={{ position: 'relative', background: 'var(--tj-read-card-to)', borderTop: '1px solid rgb(var(--tj-read-gold-rgb) / 0.35)', borderTopLeftRadius: 14, borderTopRightRadius: 14, padding: 14, paddingBottom: 'max(14px, env(safe-area-inset-bottom))', maxHeight: '72vh', display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontFamily: 'var(--font-sans)', fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))' }}>{label || 'Edit text'}</span>
+          <span id={labelId} style={{ fontFamily: 'var(--font-sans)', fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--tj-gold, var(--tj-read-gold-default))' }}>{label || 'Edit text'}</span>
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="button" onClick={onClose} style={{ minHeight: 44, padding: '0 14px', background: 'transparent', border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.3)', borderRadius: 4, color: 'var(--tj-read-taupe)', fontFamily: 'var(--font-sans)', fontSize: 12, cursor: 'pointer' }}>cancel</button>
             <button type="button" onClick={() => onSave(val.trimEnd())} style={{ minHeight: 44, padding: '0 18px', background: 'var(--tj-gold, var(--tj-read-gold-default))', border: 'none', borderRadius: 4, color: 'var(--tj-read-bg)', fontFamily: 'var(--font-sans)', fontSize: 12, letterSpacing: '0.06em', cursor: 'pointer' }}>done</button>
           </div>
         </div>
         <textarea
-          ref={taRef}
+          aria-labelledby={labelId}
           value={val}
           onChange={(e) => setVal(e.target.value)}
           rows={multiline ? 6 : 2}
@@ -332,10 +462,10 @@ export const EditableText: React.FC<{
   className?: string;
   multiline?: boolean;
 }> = ({ field, children, as = 'span', style, className, multiline }) => {
-  const { isOwner, editing, previewVisitor, text, setText, openSheet } = useStoryEdit();
+  const { isOwner, editing, previewVisitor, restoring, text, setText, openSheet } = useStoryEdit();
   const Tag = as as any;
   const value = text(field, children);
-  const liveEdit = isOwner && editing && !previewVisitor;
+  const liveEdit = isOwner && editing && !previewVisitor && !restoring;
   const ref = useRef<HTMLElement>(null);
 
   if (!liveEdit) {
@@ -344,10 +474,21 @@ export const EditableText: React.FC<{
 
   // Touch: tap opens the bottom sheet rather than cramped inline editing.
   if (IS_TOUCH) {
+    const startEdit = () => openSheet(field, value, !!multiline, field);
     return (
       <Tag
         className={className}
-        onClick={() => openSheet(field, value, !!multiline, field)}
+        tabIndex={0}
+        title="Edit text"
+        onClick={(event: React.MouseEvent<HTMLElement>) => {
+          event.currentTarget.focus({ preventScroll: true });
+          startEdit();
+        }}
+        onKeyDown={(event: React.KeyboardEvent<HTMLElement>) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          startEdit();
+        }}
         style={{ ...style, outline: '1px dashed rgb(var(--tj-read-gold-rgb) / 0.4)', outlineOffset: 3, borderRadius: 2, cursor: 'pointer', minWidth: 24 }}
       >
         {value}

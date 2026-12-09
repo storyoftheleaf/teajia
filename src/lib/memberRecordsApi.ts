@@ -7,6 +7,8 @@ export interface PrivateSessionReflection {
   updated_at: string;
 }
 
+export const privateSessionReflectionArchiveKey = (userId: string | null) => ['private-session-reflections', userId] as const;
+
 export interface ReceivedTeaCard {
   id: string;
   entry_id: string;
@@ -28,18 +30,20 @@ type MemberFetch = (url: string, init?: RequestInit & {
 
 export function createMemberRecordsApi(fetcher: MemberFetch, API_URL: string) {
   const authedFetch = fetcher;
+  const reflectionPath = (token: string, seatScoped: boolean) =>
+    `${API_URL}/api/rsvp/${encodeURIComponent(token)}/reflection${seatScoped ? '?scope=seat' : ''}`;
   return {
     sessionReflections: {
       list: (): Promise<{ reflections: PrivateSessionReflection[] }> =>
-        authedFetch(`${API_URL}/api/me/session-reflections`),
-      get: (token: string): Promise<{ reflection: string }> =>
-        authedFetch(`${API_URL}/api/rsvp/${encodeURIComponent(token)}/reflection`),
-      save: (token: string, reflection: string) =>
-        authedFetch(`${API_URL}/api/rsvp/${encodeURIComponent(token)}/reflection`, {
+        authedFetch(`${API_URL}/api/me/session-reflections?scope=person`),
+      get: (token: string, seatScoped = false): Promise<{ reflection: string }> =>
+        authedFetch(reflectionPath(token, seatScoped), { cache: 'no-store' }),
+      save: (token: string, reflection: string, seatScoped = false) =>
+        authedFetch(reflectionPath(token, seatScoped), {
           method: 'PUT', body: JSON.stringify({ reflection }),
         }),
       update: (id: string, reflection: string) =>
-        authedFetch(`${API_URL}/api/me/session-reflections/${encodeURIComponent(id)}`, {
+        authedFetch(`${API_URL}/api/me/session-reflections/${encodeURIComponent(id)}?scope=person`, {
           method: 'PUT', body: JSON.stringify({ reflection }),
         }),
     },

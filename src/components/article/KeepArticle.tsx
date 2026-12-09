@@ -1,51 +1,88 @@
+import { useSyncExternalStore } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { api, hasToken, type MyFavourites } from '../../lib/api';
+import { api, AUTH_TOKEN_CHANGED_EVENT, getTokenClaims, type ApiRequestInit } from '../../lib/api';
 import { favouritesOpen } from '../../lib/favouritesOpen';
 import { MY_FAVOURITES_KEY } from '../../lib/favouritesTypes';
 import { Button } from '../shared/Button';
 
-// Launch 4: one quiet "Keep" on an article. Signed out, it leads to sign in and
-// back to this article. Kept articles are listed, privately, at
-// /account/favourites. No count is read or shown.
+// Kept articles are private to the signed-in reader. The public article is
+// shared, so its controls need their own session-scoped view of that state.
+const readerListKey = (userId: string | null) => [...MY_FAVOURITES_KEY, 'reader', userId] as const;
+type ReaderScope = NonNullable<ApiRequestInit['expectedAuth']>;
+
+function readerId() {
+  return getTokenClaims()?.sub || null;
+}
+
+function subscribeToReader(notify: () => void) {
+  const storageChanged = (event: StorageEvent) => {
+    if (event.key === 'teajia_token' || event.key === null) notify();
+  };
+  window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, notify);
+  window.addEventListener('storage', storageChanged);
+  return () => {
+    window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, notify);
+    window.removeEventListener('storage', storageChanged);
+  };
+}
+
+function expectedReader(userId: string | null): ReaderScope {
+  const claims = getTokenClaims();
+  if (!userId || claims?.sub !== userId) throw new Error('The signed-in reader changed.');
+  return { userId, accountId: claims.active_account_id ?? null };
+}
 
 export function KeepArticle({ articleId, className = '' }: { articleId: string; className?: string }) {
   const open = favouritesOpen();
-  const authed = hasToken();
+  const userId = useSyncExternalStore(subscribeToReader, readerId, () => null);
   const navigate = useNavigate();
   const location = useLocation();
   const qc = useQueryClient();
 
-  const { data } = useQuery({
-    queryKey: MY_FAVOURITES_KEY,
-    queryFn: () => api.favourites.list(),
-    enabled: open && authed,
-    staleTime: 1000 * 60,
+  const favourites = useQuery({
+    queryKey: readerListKey(userId),
+    queryFn: async ({ signal }) => {
+      const list = await api.favourites.list({ signal, expectedAuth: expectedReader(userId) });
+      return list.articles.map(article => article.id);
+    },
+    enabled: open && Boolean(userId),
+    staleTime: 60_000,
+    gcTime: 0,
   });
-  const kept = !!data?.articles?.some(article => article.id === articleId);
+  const kept = favourites.data?.includes(articleId);
+  const checking = Boolean(userId && kept === undefined && favourites.isPending);
 
   const toggle = useMutation({
-    mutationFn: (keep: boolean) => keep ? api.favourites.keepArticle(articleId) : api.favourites.unkeepArticle(articleId),
-    onSuccess: (_result, keep) => {
-      qc.setQueryData<MyFavourites>(MY_FAVOURITES_KEY, current => current && ({
-        ...current,
-        // Until the list is read again, a placeholder row is enough to say "Kept".
-        articles: keep
-          ? [{ id: articleId, slug: '', title: '', subtitle: null, cover_image_url: null, path: '', is_public: false }, ...current.articles]
-          : current.articles.filter(article => article.id !== articleId),
-      }));
-      return qc.invalidateQueries({ queryKey: MY_FAVOURITES_KEY });
+    mutationFn: ({ id, keep, expectedAuth }: { id: string; keep: boolean; expectedAuth: ReaderScope }) =>
+      keep ? api.favourites.keepArticle(id, { expectedAuth }) : api.favourites.unkeepArticle(id, { expectedAuth }),
+    onSuccess: ({ kept }, { id, expectedAuth }) => {
+      if (readerId() !== expectedAuth.userId) return;
+      const key = readerListKey(expectedAuth.userId);
+      qc.setQueryData<string[]>(key, current => current && (
+        kept ? [...new Set([...current, id])] : current.filter(article => article !== id)
+      ));
+      return Promise.all([
+        qc.invalidateQueries({ queryKey: key, exact: true }),
+        qc.invalidateQueries({ queryKey: MY_FAVOURITES_KEY, exact: true }),
+      ]);
     },
   });
+  const saving = toggle.isPending && toggle.variables.expectedAuth.userId === userId;
 
   if (!open) return null;
 
   const onClick = () => {
-    if (!authed) {
+    if (readerId() !== userId) return;
+    if (!userId) {
       navigate(`/signin?returnTo=${encodeURIComponent(location.pathname + location.search)}`);
       return;
     }
-    toggle.mutate(!kept);
+    if (kept === undefined) {
+      void favourites.refetch();
+      return;
+    }
+    toggle.mutate({ id: articleId, keep: !kept, expectedAuth: expectedReader(userId) });
   };
 
   return (
@@ -53,8 +90,9 @@ export function KeepArticle({ articleId, className = '' }: { articleId: string; 
       variant="plain"
       type="button"
       onClick={onClick}
-      disabled={toggle.isPending}
-      aria-pressed={authed ? kept : undefined}
+      disabled={checking || saving}
+      aria-busy={checking || saving || undefined}
+      aria-pressed={userId ? kept : undefined}
       data-testid="keep-article"
       className={`tap-target inline-flex items-center justify-center text-ui-12 tracking-wide text-tea-text-sec transition-colors hover:text-tea-text disabled:opacity-60 ${className}`}
     >

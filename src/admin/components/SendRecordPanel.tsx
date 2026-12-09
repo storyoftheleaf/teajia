@@ -24,9 +24,11 @@ import type { SendRecord } from '../types';
  * beside it and its price in figures, then the discount and the total, then
  * what the person did in the shop's italic.
  */
-export const SendRecordPanel: React.FC<{ kind: 'invoice' | 'collection'; id: string; className?: string; plain?: boolean }> = ({ kind, id, className = '', plain }) => {
+export const SendRecordPanel: React.FC<{
+  kind: 'invoice' | 'collection'; id: string; className?: string; plain?: boolean; shippingQuoteRevision?: number;
+}> = ({ kind, id, className = '', plain, shippingQuoteRevision }) => {
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['send-record', kind, id],
+    queryKey: ['send-record', kind, id, ...(shippingQuoteRevision === undefined ? [] : [shippingQuoteRevision])],
     queryFn: () => sendsApi.get(kind, id),
     staleTime: 30_000,
   });
@@ -128,6 +130,11 @@ export const SendRecordBody: React.FC<{ record: SendRecord; className?: string; 
       <div className={above ? 'mt-6 border-t border-tea-border pt-4' : 'pt-4'}>
         <p className={`${CAPS} pb-1.5 text-tea-text-sec`}>What happened to it</p>
         <p className="font-body text-ui-13 italic leading-relaxed text-tea-text">{openedWords(record)}</p>
+        {record.kind === 'invoice' && record.opens.by_you > 0 && (
+          <p className="font-body text-ui-13 italic leading-relaxed text-tea-text-sec">
+            You previewed it {record.opens.by_you === 1 ? 'once' : `${record.opens.by_you} times`}.
+          </p>
+        )}
         {record.kept_by.length > 0 && (
           <p className="font-body text-ui-13 italic leading-relaxed text-tea-text-sec">
             {record.kind === 'invoice' ? 'Saved to the account of ' : 'Kept by '}{names(record.kept_by.map(k => k.name))}.

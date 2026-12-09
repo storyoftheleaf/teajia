@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from './fixtures';
+import { openYourTable } from './helpers/navigation';
 
 const CART_ITEM = {
   id: 'checkout-tea', name: 'Moonlight White', variant: '', category: 'tea',
@@ -19,7 +20,7 @@ async function fillUsAddress(page: Page) {
 
 type SubmittedRequest = {
   tracking_token: string; ref_number: string; source: string; customer_location: string;
-  customer_contact: string; items_json: string; whatsapp_confirmation_consent?: boolean; whatsapp_handoff?: boolean;
+  customer_contact: string; items_json: string; whatsapp_confirmation_consent?: boolean; whatsapp_handoff?: boolean; update_email?: string;
   total_estimate_usd: number; currency: string; pickup?: boolean; us_shipping_postcode?: string;
 };
 async function json(route: Route, body: unknown, status = 200) {
@@ -78,6 +79,41 @@ async function beginOrder(page: Page, chooseEmail = true) {
 async function savedCart(page: Page) {
   return page.evaluate(() => JSON.parse(localStorage.getItem('teajia-storage')!).state.publicCart);
 }
+
+test('a paid guest can open the selling shop’s tea and return to the same private invoice', async ({ page }) => {
+  await prepare(page, { emptyCart: true });
+  const token = 'syntheticguesttrackingtoken0123456789';
+  const receipt = `/order/${token}?invoice=invoice-two`;
+  const line = { id: 'item', product_id: PRODUCT.id, name: PRODUCT.product_name, quantity: 50,
+    quantity_unit: 'g', unit_price_usd: 0.15, line_total_usd: 7.5 };
+  await page.route(`**/api/inquiries/${token}**`, route => json(route, {
+    ref_number: 'TJ-RECEIPT', currency: 'USD', items_json: '[]', total_estimate_usd: 15,
+    created_at: '2026-12-01', order: { status: 'Pending', payment_status: 'paid', invoice_id: 'invoice-two' },
+    invoice_items: [
+      { ...line, public_store_slug: 'shop-a' },
+      { ...line, id: 'retired', name: 'Withdrawn tea', product_id: 'withdrawn', public_store_slug: null },
+    ],
+  }));
+  const productReads: string[] = [];
+  await page.route('**/api/s/shop-a/products/checkout-tea', route => {
+    productReads.push(route.request().headers().referer ?? '');
+    return json(route, { ...PRODUCT, product_name: 'Seller A Moonlight' });
+  });
+
+  await page.goto(receipt);
+  const tea = page.getByRole('link', { name: PRODUCT.product_name });
+  await expect(tea).toHaveAttribute('href', '/shop/product/checkout-tea?store=shop-a');
+  await expect(page.getByText('Withdrawn tea', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Withdrawn tea' })).toHaveCount(0);
+  await tea.click();
+  await expect(page).toHaveURL(/\/shop\/product\/checkout-tea\?store=shop-a$/);
+  await expect(page.getByText('Seller A Moonlight', { exact: true }).first()).toBeVisible();
+  expect(productReads.length).toBeGreaterThan(0);
+  expect(productReads.join()).not.toContain(token);
+  await page.getByRole('button', { name: 'Back to receipt' }).click();
+  await expect(page).toHaveURL(receipt);
+  await expect(tea).toBeVisible();
+});
 
 test.describe('guest public checkout', () => {
   test('chooses a catalogue amount before adding and submits the same pack and price', async ({ page }, testInfo) => {
@@ -503,3 +539,191 @@ test('an empty real catalogue stays empty', async ({ page }) => {
   // Empty data must not swap in the old demonstration shelf.
   await expect(page.getByText('Wild Tree Dian Hong', { exact: true })).toHaveCount(0);
 });
+
+for (const width of [320, 390]) {
+  test.describe(`checkout reply retry at ${width}px`, () => {
+    test.use({ viewport: { width, height: 820 } });
+
+    test('keeps an explicit WhatsApp opt-out and update email when retrying after reload', async ({ page, baseURL }) => {
+      await page.context().route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL!).origin
+        ? route.continue() : route.abort());
+      const requests = await prepare(page, { failFirst: true });
+      await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+      await openCart(page);
+      await page.getByLabel('Your name', { exact: true }).fill('Guest Customer');
+      await fillUsAddress(page);
+      await page.getByRole('radio', { name: 'WhatsApp', exact: true }).check();
+      await page.getByLabel('Your WhatsApp number', { exact: true }).fill('+628111234567');
+      const consent = page.getByRole('checkbox', { name: /Send me order and shipping payment updates/ });
+      const updates = page.getByLabel('Email for order updates (optional)', { exact: true });
+      await consent.uncheck();
+      await updates.fill('guest-updates@example.test');
+      const place = page.getByRole('button', { name: 'Place order request', exact: true });
+      await place.click();
+      await expect(page.getByRole('alert')).toContainText('Could not save your request');
+      expect(requests[0]).toMatchObject({ whatsapp_confirmation_consent: false, update_email: 'guest-updates@example.test' });
+
+      await page.reload();
+      await openCart(page);
+      await expect(page.getByRole('radio', { name: 'WhatsApp', exact: true })).toBeChecked();
+      await expect(consent).not.toBeChecked({ timeout: 2000 });
+      await expect(updates).toHaveValue('guest-updates@example.test');
+      await expect(page.getByLabel('Street address and apartment', { exact: true })).toHaveValue('');
+      await fillUsAddress(page);
+      await place.click();
+      await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
+      expect(requests).toHaveLength(2);
+      expect(requests[1]).toMatchObject({
+        ref_number: requests[0].ref_number,
+        tracking_token: requests[0].tracking_token,
+        whatsapp_confirmation_consent: false,
+        update_email: 'guest-updates@example.test',
+      });
+      await expect.poll(() => page.evaluate(() =>
+        Object.keys(sessionStorage).some(key => key.startsWith('teajia_pendingOrderRequest')))).toBe(false);
+      expect(await page.evaluate(() => localStorage.getItem('teajia_cartDetails'))).not.toContain('guest-updates@example.test');
+    });
+  });
+}
+
+const buyerA = { id: 'cart-buyer-a', email: 'cart-first@example.test', name: 'First fixture buyer', role: 'user' };
+const buyerB = { id: 'cart-buyer-b', email: 'cart-next@example.test', name: 'Next fixture buyer', role: 'user' };
+
+const fixtureExpires = Math.floor(Date.now() / 1000) + 30 * 86_400;
+function buyerToken(buyer: typeof buyerA) {
+  return 'header.' + Buffer.from(JSON.stringify({ ...buyer, sub: buyer.id, exp: fixtureExpires })).toString('base64url') + '.fixture';
+}
+
+const replacementSeller = { id: 'second-seller', slug: 'second-seller', name: 'Fixture second seller', public_enabled: true };
+const replacementTea = { ...PRODUCT, id: 'second-seller-tea', product_name: 'Second seller white' };
+
+async function startSignedInCheckout(page: Page, baseURL: string, withSecondSeller = false) {
+  await page.context().route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin
+    ? route.continue() : route.abort());
+  const requests = await prepare(page);
+  if (withSecondSeller) {
+    await page.route('**/api/network/stores', route => json(route, [
+      { id: 'bali-account', slug: 'teajia-bali', name: 'Teajia Bali' }, replacementSeller,
+    ]));
+    await page.route('**/api/s/second-seller', route => json(route, {
+      ...replacementSeller, can_be_paid: true, contact_email: 'fixture-seller@example.test',
+    }));
+    await page.route('**/api/s/second-seller/products', route => json(route, [replacementTea]));
+  }
+  await page.addInitScript(token => {
+    if (!sessionStorage.getItem('first-cart-sign-in-seeded')) {
+      localStorage.setItem('teajia_token', token);
+      sessionStorage.setItem('first-cart-sign-in-seeded', '1');
+    }
+  }, buyerToken(buyerA));
+  await mockCartAuth(page);
+  await beginOrder(page);
+  await page.getByLabel('Your name', { exact: true }).fill('Previous private name');
+  await page.getByLabel('Your email address', { exact: true }).fill('previous-private@example.test');
+  await fillUsAddress(page);
+  return requests;
+}
+
+async function mockCartAuth(page: Page) {
+  await page.route('**/api/auth/**', route => {
+    const request = route.request();
+    if (new URL(request.url()).pathname === '/api/auth/login' && request.method() === 'POST') {
+      return json(route, { token: buyerToken(buyerB) });
+    }
+    const next = request.headers().authorization === 'Bearer ' + buyerToken(buyerB);
+    return json(route, next ? buyerB : buyerA);
+  });
+}
+
+async function replaceBuyerInAnotherTab(page: Page) {
+  const replacement = await page.context().newPage();
+  await replacement.route('**/api/**', route => json(route, []));
+  await mockCartAuth(replacement);
+  await replacement.goto('/shop');
+  await openYourTable(replacement);
+  await replacement.getByRole('button', { name: 'Sign out', exact: true }).click();
+  await replacement.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await replacement.getByLabel('Email or Username').fill(buyerB.email);
+  await replacement.getByLabel('Password', { exact: true }).fill('replacement-fixture-password');
+  await replacement.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(replacement).toHaveURL(/\/(account|shop)(?:[/?#]|$)/);
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('teajia_token')))
+    .toBe(buyerToken(buyerB));
+  return replacement;
+}
+
+for (const width of [320, 390]) {
+  test.describe(`checkout buyer and seller at ${width}px`, () => {
+    test.use({ viewport: { width, height: 820 } });
+
+    test('a replacement buyer cannot see the previous buyer’s local order link', async ({ page, baseURL }) => {
+      const requests = await startSignedInCheckout(page, baseURL!);
+      await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+      await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
+      const reference = requests[0].ref_number;
+      await replaceBuyerInAnotherTab(page);
+      await page.reload();
+      await openCart(page);
+      await expect(page.getByText('Your basket is empty.', { exact: true })).toBeVisible();
+      await expect(page.getByRole('link', { name: reference })).toHaveCount(0);
+      await page.getByRole('button', { name: 'Close cart', exact: true }).click();
+      await page.getByRole('button', { name: 'Choose amount for Moonlight White', exact: true }).click();
+      await page.getByRole('dialog', { name: 'Moonlight White', exact: true }).getByRole('button', { name: /^100g/ }).click();
+      await openCart(page);
+      await page.getByRole('radio', { name: 'Email', exact: true }).check();
+      await expect(page.getByLabel('Your name', { exact: true })).toHaveValue(buyerB.name);
+      await expect(page.getByLabel('Your email address', { exact: true })).toHaveValue(buyerB.email);
+    });
+
+    test('a late checkout reply cannot clear a replacement buyer’s new seller cart', async ({ page, baseURL }) => {
+      await startSignedInCheckout(page, baseURL!, true);
+
+      let submittedReference: string | undefined;
+      let release!: () => void;
+      const held = new Promise<void>(resolve => { release = resolve; });
+      const oldReply = page.waitForResponse(response => new URL(response.url()).pathname === '/api/inquiries', { timeout: 25_000 });
+      await page.route('**/api/inquiries', async route => {
+        const old = route.request().postDataJSON() as SubmittedRequest;
+        submittedReference = old.ref_number;
+        await held;
+        return json(route, { success: true, invoice_number: 'FIXTURE-PREVIOUS', tracking_token: old.tracking_token, ref_number: old.ref_number });
+      });
+      try {
+        await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+        await expect.poll(() => submittedReference).toMatch(/^TJ-/);
+        await replaceBuyerInAnotherTab(page);
+        await expect(page.getByRole('button', { name: 'Close cart', exact: true })).toHaveCount(0);
+        await page.getByRole('button', { name: /^Prices in / }).click();
+        await page.getByRole('button', { name: /^Choose store, currently/ }).click();
+        await page.getByText('Fixture second seller', { exact: true }).click();
+        await page.getByRole('button', { name: 'Choose amount for Second seller white', exact: true }).click();
+        await page.getByRole('dialog', { name: replacementTea.product_name, exact: true }).getByRole('button', { name: /^100g/ }).click();
+        await expect.poll(() => savedCart(page)).toMatchObject([{ id: replacementTea.id, storeSlug: replacementSeller.slug }]);
+      } finally {
+        release();
+      }
+      expect((await oldReply).ok()).toBe(true);
+      await expect.poll(() => page.evaluate(ref => Object.keys(localStorage).some(key =>
+        key.startsWith('teajia_recent_order_requests_v1') && localStorage.getItem(key)?.includes(ref!)), submittedReference)).toBe(true);
+      await openCart(page);
+      await expect(page.getByRole('article', { name: replacementTea.product_name })).toBeVisible();
+      await expect(page.getByText('FIXTURE-PREVIOUS', { exact: false })).toHaveCount(0);
+    });
+
+    test('checkout keeps the basket’s seller when browsing the next shop', async ({ page, baseURL }) => {
+      const requests = await startSignedInCheckout(page, baseURL!, true);
+      await page.getByRole('button', { name: 'Close cart', exact: true }).click();
+      await page.getByRole('button', { name: /^Prices in / }).click();
+      await page.getByRole('button', { name: /^Choose store, currently/ }).click();
+      await page.getByText(replacementSeller.name, { exact: true }).click();
+      await expect(page.getByRole('heading', { name: replacementTea.product_name })).toBeVisible();
+      await openCart(page);
+      await expect(page.getByRole('article', { name: CART_ITEM.name })).toBeVisible();
+      await page.getByRole('radio', { name: 'Email', exact: true }).check();
+      await page.getByLabel('Street address and apartment', { exact: true }).fill('12 Test Lane');
+      await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+      await expect(page.getByRole('region', { name: 'Order request confirmation' })).toContainText('Your request is saved with Teajia Bali.');
+      expect(requests[0]).toMatchObject({ store_slug: 'teajia-bali' });
+    });
+  });
+}

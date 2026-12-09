@@ -171,7 +171,7 @@ const EditorSheet: React.FC<EditorSheetProps> = ({ member, isViewerOwner, onClos
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 pt-6 pb-nav-gap">
+        <div className="flex-1 overflow-y-auto px-5 pt-6 pb-4">
           <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-1`}>{member.name || member.email}</h2>
           {member.name && (
             <p className="text-tea-text-sec text-ui-12 mb-6">{member.email}</p>
@@ -219,6 +219,7 @@ const EditorSheet: React.FC<EditorSheetProps> = ({ member, isViewerOwner, onClos
                       key={bundle}
                       type="button"
                       onClick={() => toggle(bundle)}
+                      aria-pressed={active}
                       className={`w-full text-left py-3 px-3 -mx-3 rounded-[2px] transition-colors hover:bg-tea-elevated/50 ${
                         active ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
                       }`}
@@ -309,7 +310,7 @@ const EditorSheet: React.FC<EditorSheetProps> = ({ member, isViewerOwner, onClos
         </div>
 
         {/* Footer: Cancel left, Save right per CLAUDE.md */}
-        <div className="border-t border-tea-border px-5 py-4 flex items-center justify-between gap-2 bg-tea-bg">
+        <div className="border-t border-tea-border px-5 pt-4 pb-nav-gap flex items-center justify-between gap-2 bg-tea-bg">
           <button
             type="button"
             onClick={onClose}

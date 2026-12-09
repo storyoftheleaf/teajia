@@ -219,11 +219,11 @@ describe('Unpublish', () => {
 });
 
 describe('the public read', () => {
-  it('answers an empty map before anything is pressed, with a short cache', async () => {
+  it('answers an empty map before anything is pressed without caching', async () => {
     const db = database();
     const response = await worker.fetch(new Request('https://worker.test/api/public/read/publish-state'), env(db));
     expect(response.status).toBe(200);
-    expect(response.headers.get('Cache-Control')).toBe('public, max-age=15');
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
     expect(await response.json()).toEqual({ states: {} });
   });
 

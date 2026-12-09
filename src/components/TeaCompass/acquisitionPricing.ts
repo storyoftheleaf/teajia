@@ -6,6 +6,10 @@ export function acquisitionUsesUnits(entry: Pick<TeaCompassEntry, 'category' | '
   return entry.category === 'teaware' || ['cake', 'brick', 'tuo'].includes(String(entry.form || '').toLowerCase());
 }
 
+export function validAcquisitionQuantity(quantity: number, countedByPiece: boolean): boolean {
+  return Number.isFinite(quantity) && quantity > 0 && (!countedByPiece || Number.isInteger(quantity));
+}
+
 /** A quote always carries the quantity its amount buys. Ledger money is per g or per piece. */
 export function acquisitionPrice(entry: Pick<TeaCompassEntry, 'priceAmount' | 'pricePerUnitGrams' | 'category' | 'form' | 'buyTotal' | 'buyQuantityGrams' | 'buyQuantityUnits'>): Pick<LedgerLineItem, 'pricePerUnit' | 'priceIsPerGram'> {
   const actual = entry.buyTotal != null;

@@ -4,7 +4,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { firstTableOpen } from '../lib/firstTable';
 import { refundProgress } from '../lib/orderTrackingDomain';
-import { api, ApiError, hasToken } from '../lib/api';
+import { api, ApiError, getTokenClaims, hasToken } from '../lib/api';
+import { useAppStore } from '../lib/store';
+import { REVOCABLE_QUERY } from '../lib/revocableQuery';
 import { Icons } from '../components/Icons';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useRates } from '../admin/hooks/useAdminData';
@@ -25,8 +27,7 @@ export default function OrderDetailPage() {
   const { id = '' } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const authed = hasToken();
-  const { data: rates = [] } = useRates();
-  const queryClient = useQueryClient();
+  const userId = useAppStore(state => state.activeUserId);
 
   useEffect(() => {
     if (!authed) {
@@ -34,29 +35,54 @@ export default function OrderDetailPage() {
     }
   }, [authed, id, navigate]);
 
+  if (!authed || !userId || getTokenClaims()?.sub !== userId) return null;
+  return <BuyerOrderDetail key={JSON.stringify([id, userId])} id={id} userId={userId} />;
+}
+
+function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
+  const navigate = useNavigate();
+  const { data: rates = [] } = useRates();
+  const queryClient = useQueryClient();
+  const orderKey = ['me', 'orders', id, userId];
+  const isCurrentBuyer = () => getTokenClaims()?.sub === userId;
+
   const query = useQuery({
-    queryKey: ['me', 'orders', id],
-    queryFn: () => api.me.order(id),
-    enabled: authed && Boolean(id),
+    queryKey: orderKey,
+    queryFn: async () => {
+      if (!isCurrentBuyer()) return null;
+      try {
+        return await api.me.order(id);
+      } catch (error) {
+        // An authoritative denial replaces the previously cached receipt.
+        if (error instanceof ApiError && [401, 403, 404].includes(error.status)) return null;
+        throw error;
+      }
+    },
+    enabled: Boolean(id),
+    ...REVOCABLE_QUERY,
     retry: false,
   });
 
   const keep = useMutation({
-    mutationFn: (lineId: string) => api.me.keepOrderLineInChest(id, lineId),
+    mutationFn: (lineId: string) => {
+      if (!isCurrentBuyer()) throw new Error('Sign in again to add this tea.');
+      return api.me.keepOrderLineInChest(id, lineId);
+    },
     onSuccess: ({ item }, lineId) => {
-      queryClient.setQueryData<typeof query.data>(['me', 'orders', id], current => current && ({
+      if (!isCurrentBuyer()) return;
+      queryClient.setQueryData<typeof query.data>(orderKey, current => current && ({
         ...current,
         items: current.items.map(line => line.id === lineId ? { ...line, chest_item_id: item.id, can_keep: false } : line),
       }));
       void queryClient.invalidateQueries({ queryKey: ['cellar'] });
     },
-    onSettled: () => { void queryClient.invalidateQueries({ queryKey: ['me', 'orders', id] }); },
+    onSettled: () => {
+      if (isCurrentBuyer()) void queryClient.invalidateQueries({ queryKey: orderKey });
+    },
   });
 
-  if (!authed) return null;
-
   const order = query.data;
-  const isMissing = query.error instanceof ApiError && query.error.status === 404;
+  const isMissing = order === null;
   const journey = normalizeJourney(order?.journey);
   const offersPayment = offersOrderPayment(order?.status, journey, order?.payment);
 
@@ -80,7 +106,7 @@ export default function OrderDetailPage() {
         </div>
       )}
 
-      {query.isError && !query.isLoading && (
+      {(isMissing || query.isError) && !query.isLoading && (
         <div role={isMissing ? undefined : 'alert'} className="rounded border border-tea-border bg-tea-surface p-6 text-center">
           <p className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-2`}>
             {isMissing ? 'Order not found' : (query.error as Error).message || 'We could not load this order.'}
@@ -128,7 +154,7 @@ export default function OrderDetailPage() {
                     </p>
                     {/* Buy again opens the tea's own shop page (home board, shop-4). */}
                     {item.product_id && (
-                      <Link to={buildPublicProductHref({ id: item.product_id }, order.shop_slug)} className="tap-target text-ui-12 text-tea-text-sec underline mr-3">Buy again</Link>
+                      <Link to={buildPublicProductHref({ id: item.product_id }, order.shop_slug)} state={{ fromReceipt: true }} className="tap-target text-ui-12 text-tea-text-sec underline mr-3">Buy again</Link>
                     )}
                     {firstTableOpen() && (item.chest_item_id ? (
                       <Link to="/account/cellar" className="tap-target text-ui-12 text-tea-text-sec underline">In your Tea Chest</Link>

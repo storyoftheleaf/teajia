@@ -1,32 +1,38 @@
 /**
  * The Read stories' stored states, as the browser knows them: what Adrian set
  * by pressing Publish or Unpublish at the end of a story (migration 0030),
- * read once per page load from /api/public/read/publish-state and kept here so
+ * read from /api/public/read/publish-state and kept here so
  * every surface that names a story (the route gate, the index, the rail at the
  * foot of each piece, Craft, a person's page) reads the same answer.
  *
- * A failed or slow read leaves the states empty and marks them settled, which
- * means ARTICLE_LIVE decides: a bad minute never hides a live story. The read
- * is bounded so a stalled API cannot hold a visitor on the loader.
+ * Curated entries request fresh state on entry. A failed read settles without
+ * verifying the publication state, and never holds the visitor on a loader.
  *
  * No React, no store: a tiny external store `useSyncExternalStore` can watch,
  * plus the one write. The write goes through `authedFetch` so a session that
  * needs refreshing is refreshed exactly as every other admin write is.
  */
 import type { ReadPublishOverrides, ReadPublishState } from './articleLive';
-import { API_URL, hasSession, setReadPublishStateRequest } from '../../lib/api';
+import { API_URL, setReadPublishStateRequest } from '../../lib/api';
+import { editorialRequestUrl } from '../../lib/articlesApi';
 
 export type ReadPublishSnapshot = {
-  /** Stored states by path. Empty until settled, and empty after a failure. */
+  /** Last state map read successfully, also used by editor controls. */
   states: ReadPublishOverrides;
   /** True once the read answered or gave up; until then a visitor waits. */
   settled: boolean;
+  verified: boolean;
 };
 
 const READ_TIMEOUT_MS = 2500;
 
-let snapshot: ReadPublishSnapshot = { states: {}, settled: false };
+let snapshot: ReadPublishSnapshot = { states: {}, settled: false, verified: false };
 let inFlight: Promise<void> | null = null;
+let latestWrite = 0;
+let lastStartedWrite = 0;
+let pendingWrites = 0;
+let overlappingWrites = false;
+const acknowledgedPaths = new Map<string, number>();
 const listeners = new Set<() => void>();
 
 function emit(next: ReadPublishSnapshot) {
@@ -53,30 +59,25 @@ function asStates(body: unknown): ReadPublishOverrides | null {
   return out;
 }
 
-/**
- * Read the stored states once per page load. A signed-in browser skips its
- * short cache, so the owner who has just pressed a button and reloads sees
- * what they pressed rather than the answer from fifteen seconds before.
- */
-export function loadReadPublishState(): Promise<void> {
-  if (snapshot.settled) return Promise.resolve();
+/** Read again on a curated route entry, sharing any request already in flight. */
+export function loadReadPublishState(refresh = false): Promise<void> {
   if (inFlight) return inFlight;
+  if (snapshot.settled && !refresh) return Promise.resolve();
+  const startedAfter = latestWrite;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), READ_TIMEOUT_MS);
-  inFlight = fetch(`${API_URL}/api/public/read/publish-state`, {
+  inFlight = fetch(editorialRequestUrl(`${API_URL}/api/public/read/publish-state`), {
     signal: controller.signal,
-    cache: hasSession() ? 'no-cache' : 'default',
+    cache: 'no-store',
   })
     .then(async (res) => {
       if (!res.ok) throw new Error(String(res.status));
       const states = asStates(await res.json());
       if (!states) throw new Error('shape');
-      emit({ states, settled: true });
+      if (startedAfter === latestWrite) emit({ states, settled: true, verified: true });
     })
     .catch(() => {
-      // The map decides. Keep any states already known rather than forgetting
-      // what this page was told a moment ago.
-      emit({ states: snapshot.states, settled: true });
+      if (startedAfter === latestWrite) emit({ states: snapshot.states, settled: true, verified: false });
     })
     .finally(() => {
       clearTimeout(timer);
@@ -87,14 +88,37 @@ export function loadReadPublishState(): Promise<void> {
 
 /** Publish or unpublish one story. Resolves to the new states; throws on refusal. */
 export async function setReadPublishState(path: string, state: ReadPublishState): Promise<ReadPublishOverrides> {
-  const body = await setReadPublishStateRequest(path, state);
-  const states = asStates(body) ?? { ...snapshot.states, [path]: state };
-  emit({ states, settled: true });
-  return states;
+  const started = ++lastStartedWrite;
+  overlappingWrites ||= pendingWrites > 0;
+  pendingWrites += 1;
+  try {
+    const body = await setReadPublishStateRequest(path, state);
+    latestWrite += 1;
+    const states = asStates(body);
+    if (!overlappingWrites) {
+      emit({ states: states ?? { ...snapshot.states, [path]: state }, settled: true, verified: true });
+    } else if (started > (acknowledgedPaths.get(path) ?? 0)) {
+      // A full snapshot from concurrent writes can arrive in either order.
+      // Acknowledge only the requested path until the writes have finished.
+      acknowledgedPaths.set(path, started);
+      emit({ ...snapshot, states: { ...snapshot.states, [path]: states?.[path] ?? state }, settled: true });
+    }
+  } finally {
+    pendingWrites -= 1;
+    if (pendingWrites === 0 && overlappingWrites) {
+      overlappingWrites = false;
+      acknowledgedPaths.clear();
+      latestWrite += 1;
+      await inFlight;
+      await loadReadPublishState(true);
+    }
+  }
+  return snapshot.states;
 }
 
 /** Tests only: forget everything, as a fresh page load would. */
-export function resetReadPublishStateForTests(next: ReadPublishSnapshot = { states: {}, settled: false }) {
+export function resetReadPublishStateForTests(next: ReadPublishSnapshot = { states: {}, settled: false, verified: false }) {
   inFlight = null;
+  latestWrite += 1;
   emit(next);
 }

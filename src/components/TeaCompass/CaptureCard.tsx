@@ -15,7 +15,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, BookOpen, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Droplets, Loader2, Minus, Plus, Sparkles } from 'lucide-react';
 import Fuse from 'fuse.js';
 import { useTeaCompassStore, entryHasContent } from '../../lib/teaCompassStore';
-import { useRates, useShopFreightDefault } from '../../admin/hooks/useAdminData';
+import type { CaptureCardActions, CaptureCardProps } from '../curate/captureCardTypes';
+export type { CaptureCardActions } from '../curate/captureCardTypes';
+import { CURRENCIES, RetailPricePreview } from '../curate/CapturePricing';
 import { ensureCompassEncounterSaved } from '../../lib/teaCompassSync';
 import { useAppStore } from '../../lib/store';
 import { useNotesStore } from '../../lib/notesStore';
@@ -27,14 +29,15 @@ import { buildVarietyDataMap, getTeaVarietyNames, getTeaVarietySuggestions } fro
 import { TEA_TYPES, TEA_FORMS, STORAGE_STYLES, REGION_NAMES, countryForRegion } from '../../wisdom';
 import type { TeaType, TeaForm, TeawareCategory, TeawareMaterial, TeawareEra, YixingClayType, VendorDetails, TeaCompassEntry } from './types';
 import { entryIsSample } from './types';
-import { acquisitionDraftLine, acquisitionUsesUnits } from './acquisitionPricing';
+import { acquisitionDraftLine, acquisitionUsesUnits, validAcquisitionQuantity } from './acquisitionPricing';
+import { clearSampleReceiptAttempt, keepSampleReceiptAttempt, readSampleReceiptAttempt, type SampleReceiptScope } from '../curate/sampleReceiptAttempt';
 import { DEFAULT_GRAMS, TEAWARE_CATEGORIES, TEAWARE_MATERIALS, TEAWARE_ERAS, YIXING_CLAY_TYPES, MATERIAL_ORIGIN_DEFAULT, generateTeaKey } from './types';
 import { hasToken } from '../../lib/api';
 import { AutocompleteInput } from './AutocompleteInput';
 import { api } from '../../lib/api';
 import { VendorStrip } from './VendorStrip';
 import { PricingRow } from './PricingRow';
-import { NoteThread, type NoteThreadVoiceRecorder } from '../shared/NoteThread';
+import { NoteThread } from '../shared/NoteThread';
 import { SourceNoteList, SourceNotes } from '../curate/SourceNotes';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
@@ -50,64 +53,13 @@ import { EncounterContext } from './EncounterContext';
 import { DecisionControl } from './DecisionControl';
 import { CaptureContextChips, CaptureShareButton } from './CaptureContextChips';
 import { CaptureActionFooter } from './CaptureActionFooter';
-import { curateShelfPreview, sameMoney } from './curatePricing';
-import { layoutFromAddress, type CaptureFormLayout } from '../curate/captureFormLayout';
+import { sameMoney } from './curatePricing';
+import { layoutFromAddress } from '../curate/captureFormLayout';
 
 type ParseableField = 'type' | 'form' | 'year' | 'season' | 'storage' | 'region';
 
-// Currency options for teaware price input
-const CURRENCIES: { value: Currency; label: string }[] = [
-  { value: 'NT', label: 'NT' },
-  { value: 'USD', label: 'USD' },
-  { value: 'Yuan', label: '\u00A5' },
-  { value: 'MYR', label: 'MYR' },
-  { value: 'IDR', label: 'IDR' },
-  { value: 'JPY', label: 'JPY' },
-  { value: 'HKD', label: 'HKD' },
-];
-
-export interface CaptureCardActions {
-  save: () => Promise<void>;
-  openTasting: () => void;
-  toggleBuy: () => void;
-  /** 'flow': open the Buy panel as a sample (the parent's laptop action bar). */
-  openSample: () => void;
-}
-
-interface CaptureCardProps {
-  entryId: string;
-  onSaveStateChange?: (state: { busy: boolean; error: string }) => void;
-  voiceRecorder?: NoteThreadVoiceRecorder;
-  /** Called when user adds an item to the ledger, to switch to ledger tab */
-  onSwitchToLedger?: () => void;
-  /** Called when user commits/finalizes an entry */
-  onCommit?: () => void;
-  /** When set, shows a "← Library" back link at the top (navigated from Library via Edit) */
-  onReturnToLibrary?: () => void;
-  /** Start in collapsed (thin) mode */
-  initialCollapsed?: boolean;
-  /** Ref populated with action callbacks, used by parent to render pinned action bar */
-  actionRef?: React.MutableRefObject<CaptureCardActions | null>;
-  /** Optional Share action rendered in the capture context/header cluster. */
-  onShare?: () => void;
-  purchasePickerId?: string;
-  /** Opens the reviewed acquisition form when Library hands this entry off. */
-  openPurchasePicker?: boolean;
-  onBuyExpandedChange?: (expanded: boolean) => void;
-  /** Rapid batch-entry mode state, surfaced inside the Run chip's sheet */
-  batchMode?: boolean;
-  onToggleBatchMode?: () => void;
-  /** Order and look of the Source form (see captureFormLayout.ts). When not
-   *  given, `?form=flow` in the address selects 'flow'. */
-  layout?: CaptureFormLayout;
-}
-
 const EMPTY_TASTING: TastingData = {};
 
-
-const CURRENCY_SYMBOLS: Record<string, string> = {
-  NT: 'NT$', USD: '$', Yuan: 'CN¥', MYR: 'RM', IDR: 'Rp', JPY: 'JP¥', HKD: 'HK$', UNK: '?',
-};
 
 /** Fills `originCountry` into `updates` from a chosen region via the wisdom
  *  base's `countryForRegion`, but only when the entry doesn't already carry
@@ -117,56 +69,6 @@ function fillOriginCountry(region: string | undefined, currentCountry: string | 
   if (!region || currentCountry) return;
   const country = countryForRegion(region);
   if (country) updates.originCountry = country;
-}
-
-/** Shelf price preview: what one gram cost, and what it would sell for.
- *  Priced by the shop's own rates, freight and markup (see curatePricing.ts),
- *  so the figure at the vendor's table is the figure the shelf will charge.
- *  Shelf price in USD, the admin's display unit, like every other admin price. */
-function RetailPricePreview({
-  costAmount, grams, currency, oneLine = false,
-}: {
-  costAmount: number;
-  grams: number;
-  currency: string;
-  /** 'flow': one line, the shelf price the emphasised part, the same numbers. */
-  oneLine?: boolean;
-}) {
-  const { data: rates } = useRates();
-  const shopFreight = useShopFreightDefault();
-  const sym = CURRENCY_SYMBOLS[currency] || currency;
-  const preview = curateShelfPreview({
-    costAmount, grams, currency, rates, shopFreightPerKgUsd: shopFreight.perKgUsd,
-  });
-
-  const fmtGram = (v: number) => v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v).toString();
-
-  if (!preview) {
-    return (
-      <div className="curate-support px-1 text-tea-text-dim" data-testid="curate-shelf-preview">
-        No exchange rate for {sym} yet, so the shelf price can't be worked out.
-      </div>
-    );
-  }
-
-  if (oneLine) {
-    return (
-      <p className="curate-flow-cost curate-support text-tea-text-sec" data-testid="curate-shelf-preview">
-        <span className="tabular-nums">{sym}{fmtGram(preview.costPerGramSource)}/g · freight {sym}{fmtGram(preview.freightPerKgSource)}/kg</span>
-        <span className="tabular-nums font-medium text-tea-text">≈ ${preview.retailPerGramUsd.toFixed(2)}/g on the shelf</span>
-      </p>
-    );
-  }
-
-  return (
-    <div className="curate-support flex flex-wrap items-center gap-x-2 px-1 text-tea-text-dim lg:gap-y-2" data-testid="curate-shelf-preview">
-      <span className="tabular-nums">{sym}{fmtGram(preview.costPerGramSource)}/g cost</span>
-      <span className="text-tea-border">→</span>
-      <span className="tabular-nums text-tea-text-sec font-medium">≈ ${preview.retailPerGramUsd.toFixed(2)}/g on the shelf</span>
-      <span className="text-tea-border">·</span>
-      <span className="tabular-nums">with {sym}{fmtGram(preview.freightPerKgSource)}/kg freight</span>
-    </div>
-  );
 }
 
 /** Get chip color for a tea type */
@@ -213,6 +115,10 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   const addLineItem = useLedgerStore((s) => s.addLineItem);
   const transactions = useLedgerStore((s) => s.transactions);
   const activeAccountId = useAppStore((state) => state.activeAccountId);
+  const activeUserId = useAppStore((state) => state.activeUserId);
+  const sampleReceiptScope: SampleReceiptScope | null = activeAccountId && activeUserId
+    ? { accountId: activeAccountId, userId: activeUserId, entryId }
+    : null;
 
   // The note thread (NoteThread) stores notes in the notes store, not on the
   // entry. Subscribe to the count for this entry so the Done button's readiness
@@ -268,29 +174,59 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   // The received-sample action asks for measured quantity without order controls.
   const [buyMode, setBuyMode] = useState<'buy' | 'sample'>('buy');
   const [receiptBusy, setReceiptBusy] = useState(false);
+  const sampleReceiptBusy = useRef(false);
+  const receiptRevision = useRef(0);
   useEffect(() => {
     if (!entry) return;
     setReceiptPurpose(entryIsSample(entry) ? 'sample' : (entry.category === 'teaware' ? 'personal' : 'working'));
     setReceiptAcquisition(entryIsSample(entry) ? 'free_sample' : 'purchase');
-    const saved = transactions.flatMap(tx => tx.items).find(item => item.compassEntryId === entry.id && item.receiptProposal?.status === 'pending')?.receiptProposal;
+    const sampleAttempt = sampleReceiptScope ? readSampleReceiptAttempt(sampleReceiptScope) : undefined;
+    const saved = sampleAttempt?.proposal ?? transactions.flatMap(tx => tx.items)
+      .find(item => item.compassEntryId === entry.id && item.receiptProposal?.status === 'pending')?.receiptProposal;
     setReceiptProposal(saved ?? null);
     setReceiptReviewId(undefined);
     setRecordedSample(null);
-    setBuyMode('buy');
+    setBuyMode(sampleAttempt ? 'sample' : 'buy');
+    if (sampleAttempt) {
+      setReceiptPurpose('sample');
+      setReceiptAcquisition('free_sample');
+      setBuyingQty(sampleAttempt.proposal?.quantity ?? sampleAttempt.input.quantity);
+      setShowBuyPicker(!saved);
+    }
     setJustAddedToLedger(Boolean(saved));
     setReceiptError('');
     let current = true;
-    if (activeAccountId && hasToken()) void api.compass.listReceiptProposals({ status: 'pending', compass_entry_id: entry.id }).then(({ proposals }) => {
-      if (!current || useAppStore.getState().activeAccountId !== activeAccountId) return;
-      const pending = proposals[0];
-      if (!pending) return;
-      setReceiptProposal(pending); setJustAddedToLedger(true);
-      setReceiptPurpose(pending.purpose); setReceiptAcquisition(pending.acquisition_kind);
-      setBuyingQty(entry.category !== 'teaware' && acquisitionUsesUnits(entry) && pending.unit === 'g'
-        ? pending.quantity / Number(entry.pricePerUnitGrams || 1) : pending.quantity);
+    const readRevision = receiptRevision.current;
+    if (activeAccountId && hasToken()) void api.compass.listReceiptProposals({
+      status: sampleAttempt ? 'all' : 'pending',
+      compass_entry_id: entry.id,
+      idempotency_key: sampleAttempt?.key,
+    }).then(({ proposals }) => {
+      const currentAccount = useAppStore.getState();
+      if (!current || readRevision !== receiptRevision.current ||
+        currentAccount.activeAccountId !== activeAccountId || currentAccount.activeUserId !== activeUserId) return;
+      const proposal = sampleAttempt
+        ? proposals.find(found => found.idempotency_key === sampleAttempt.key)
+        : proposals[0];
+      if (sampleAttempt && sampleReceiptScope && ((!proposal && sampleAttempt.proposal) || (proposal && proposal.status !== 'pending'))) {
+        clearSampleReceiptAttempt(sampleReceiptScope);
+        setReceiptProposal(null);
+        setJustAddedToLedger(false);
+        setShowBuyPicker(false);
+        if (proposal?.status === 'accepted') setRecordedSample(proposal);
+        return;
+      }
+      if (!proposal) return;
+      setReceiptProposal(proposal); setJustAddedToLedger(true);
+      if (sampleAttempt && sampleReceiptScope) keepSampleReceiptAttempt(sampleReceiptScope, { ...sampleAttempt, proposal });
+      setReceiptPurpose(proposal.purpose); setReceiptAcquisition(proposal.acquisition_kind);
+      const isMeasuredSample = proposal.purpose === 'sample' && proposal.acquisition_kind === 'free_sample';
+      if (isMeasuredSample) setBuyMode('sample');
+      setBuyingQty(!isMeasuredSample && entry.category !== 'teaware' && acquisitionUsesUnits(entry) && proposal.unit === 'g'
+        ? proposal.quantity / Number(entry.pricePerUnitGrams || 1) : proposal.quantity);
     }).catch(() => { /* A retained purchase draft remains available during a failed read. */ });
     return () => { current = false; };
-  }, [entry?.id, activeAccountId]);
+  }, [entry?.id, activeAccountId, activeUserId]);
   // The defaults also follow what the draft is: switching a capture to Teaware or
   // marking it a sample changes them, as it did before the purchase-draft read
   // above narrowed its own dependencies to the tea and the account (2026-10-28).
@@ -784,6 +720,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   };
 
   const toggleBuyPicker = () => {
+    receiptRevision.current++;
     setRecordedSample(null);
     if (flowLayout && buyMode === 'sample' && receiptProposal?.status !== 'pending') {
       setBuyMode('buy');
@@ -811,9 +748,11 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   };
 
   const openSamplePicker = () => {
+    receiptRevision.current++;
     if (showBuyPicker && buyMode === 'sample') { setShowBuyPicker(false); return; }
     setRecordedSample(null);
-    if (!receiptProposal) {
+    if (!receiptProposal || receiptProposal.purpose !== 'sample' || receiptProposal.acquisition_kind !== 'free_sample') {
+      setReceiptProposal(null);
       setBuyMode('sample');
       setReceiptPurpose('sample');
       setReceiptAcquisition('free_sample');
@@ -1032,20 +971,64 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   const pricePerGram = entry.priceAmount && entry.pricePerUnitGrams && !unitBased
     ? entry.priceAmount / entry.pricePerUnitGrams
     : null;
-  const totalPrice = pricePerGram ? buyingQty * pricePerGram : null;
+  const validBuyingQty = validAcquisitionQuantity(buyingQty, unitBased && !measureSampleInGrams);
+  const totalPrice = validBuyingQty && pricePerGram ? buyingQty * pricePerGram : null;
   const buyStep = unitBased ? 1 : 25;
+  const incrementBuyingQty = () => setBuyingQty((validBuyingQty ? buyingQty : 0) + buyStep);
+  const decrementBuyingQty = () => setBuyingQty(Math.max(buyStep, buyingQty - buyStep));
 
   const handleAddToLedger = async () => {
-    if (receiptBusy || (buyMode === 'sample' && !(buyingQty > 0))) return;
+    if (receiptBusy || sampleReceiptBusy.current || !validBuyingQty) return;
+    const isSampleReceipt = receiptPurpose === 'sample' && receiptAcquisition === 'free_sample';
+    if (isSampleReceipt && !sampleReceiptScope) return;
+    if (isSampleReceipt) sampleReceiptBusy.current = true;
+    const actionRevision = ++receiptRevision.current;
     setReceiptBusy(true); setReceiptError('');
     const accountId = activeAccountId;
+    const scopeMatches = () => {
+      const state = useAppStore.getState();
+      return state.activeAccountId === accountId && state.activeUserId === activeUserId;
+    };
+    const currentView = () => scopeMatches() && receiptRevision.current === actionRevision;
     try {
+      if (isSampleReceipt && sampleReceiptScope) {
+        const pending = receiptProposal?.status === 'pending' ? receiptProposal : null;
+        const quantity = !measureSampleInGrams && entry.category !== 'teaware' && unitBased
+          ? buyingQty * Number(acquisitionDraftLine(entry, buyingQty, receiptAcquisition).unitWeightGrams)
+          : buyingQty;
+        const input = {
+          quantity,
+          unit: entry.category === 'teaware' ? 'unit' as const : 'g' as const,
+          product_name: entry.name || 'Unnamed',
+          product_type: entry.category === 'teaware' ? 'Teaware' : entry.type,
+        };
+        const attempt = readSampleReceiptAttempt(sampleReceiptScope) ?? {
+          key: pending?.idempotency_key ?? `sample-receipt:${crypto.randomUUID()}`,
+          input,
+        };
+        const payload = pending ? input : attempt.input;
+        if (!(payload.quantity > 0) || !Number.isFinite(payload.quantity)) throw new Error('Record the quantity received before reviewing this sample.');
+        keepSampleReceiptAttempt(sampleReceiptScope, attempt);
+        setJustAddedToLedger(true);
+        await ensureCompassEncounterSaved(entry.id);
+        if (!scopeMatches()) return;
+        const changes = { ...payload, purpose: 'sample' as const, acquisition_kind: 'free_sample' as const };
+        const proposal = pending
+          ? await api.compass.updateReceiptProposal(pending.id, changes)
+          : await api.compass.proposeReceipt(entry.id, { ...changes, idempotency_key: attempt.key });
+        if (!scopeMatches()) return;
+        keepSampleReceiptAttempt(sampleReceiptScope, { ...attempt, input: payload, proposal });
+        if (!currentView()) return;
+        setReceiptProposal(proposal); setReceiptReviewId(proposal.id); setShowBuyPicker(false);
+        return;
+      }
       const line = acquisitionDraftLine(measureSampleInGrams ? { ...entry, form: undefined } : entry, buyingQty, receiptAcquisition);
       const vendorName = entry.vendorName || 'Unknown Vendor';
       const txId = getOrCreatePurchaseTransaction(vendorName, entry.priceCurrency, entry.vendorId);
       const lineId = addLineItem(txId, { ...line, acquisitionKind: receiptAcquisition });
       setJustAddedToLedger(true);
       await ensureCompassEncounterSaved(entry.id);
+      if (!scopeMatches()) return;
       const changes = {
         purpose: receiptPurpose, quantity: !measureSampleInGrams && entry.category !== 'teaware' && unitBased ? buyingQty * Number(line.unitWeightGrams) : buyingQty,
         unit: entry.category === 'teaware' ? 'unit' as const : 'g' as const,
@@ -1056,28 +1039,37 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
       const proposal = receiptAcquisition === 'purchase' ? null : receiptProposal?.status === 'pending'
         ? await api.compass.updateReceiptProposal(receiptProposal.id, changes)
         : await api.compass.proposeReceipt(entry.id, { ...changes, idempotency_key: `ledger-receipt:${txId}:${lineId}` });
-      if (useAppStore.getState().activeAccountId !== accountId) return;
+      if (!scopeMatches()) return;
       useLedgerStore.getState().updateLineItem(txId, lineId, { receiptProposal: proposal ?? undefined });
+      // Saving a draft still belongs in Orders after the user opens another picker.
+      if (!currentView()) return;
       setReceiptProposal(proposal); setReceiptReviewId(proposal?.id); setShowBuyPicker(false);
     } catch (error) {
-      if (useAppStore.getState().activeAccountId === accountId) setReceiptError(error instanceof Error ? error.message : 'Could not save the receipt proposal. Your purchase draft is kept on this device.');
-    } finally { setReceiptBusy(false); }
+      if (currentView()) setReceiptError(error instanceof Error ? error.message : 'Could not save the receipt proposal.');
+    } finally {
+      sampleReceiptBusy.current = false;
+      setReceiptBusy(false);
+    }
   };
 
   const reviewReceipt = async (action: 'accept' | 'reject') => {
-    if (!receiptProposal || receiptBusy) return;
+    if (!receiptProposal || receiptBusy || sampleReceiptBusy.current) return;
+    const separateSample = receiptProposal.purpose === 'sample' && receiptProposal.acquisition_kind === 'free_sample';
+    if (separateSample) sampleReceiptBusy.current = true;
+    receiptRevision.current++;
     setReceiptBusy(true);
     setReceiptError('');
     const accountId = activeAccountId;
     try {
       if (action === 'accept') {
         const result = await api.compass.acceptReceiptProposal(receiptProposal.id);
-        if (useAppStore.getState().activeAccountId !== accountId) return;
+        if (useAppStore.getState().activeAccountId !== accountId || useAppStore.getState().activeUserId !== activeUserId) return;
         if (result.product_id && (receiptProposal.purpose !== 'sample' || !entry.draftProductId)) {
           updateEntry(entry.id, { draftProductId: result.product_id });
         }
       } else await api.compass.rejectReceiptProposal(receiptProposal.id);
-      if (useAppStore.getState().activeAccountId !== accountId) return;
+      if (useAppStore.getState().activeAccountId !== accountId || useAppStore.getState().activeUserId !== activeUserId) return;
+      if (separateSample && sampleReceiptScope) clearSampleReceiptAttempt(sampleReceiptScope);
       void purchaseQueryClient.invalidateQueries({ queryKey: ['library-purchase-history'] });
       void purchaseQueryClient.invalidateQueries({ queryKey: ['library-purchase-receipts'] });
       for (const tx of useLedgerStore.getState().transactions) {
@@ -1097,6 +1089,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
     } catch (error) {
       setReceiptError(error instanceof Error ? error.message : `Could not ${action} this receipt.`);
     } finally {
+      sampleReceiptBusy.current = false;
       setReceiptBusy(false);
     }
   };
@@ -1138,7 +1131,8 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
               {flowBuyWord()}
               <button
                 type="button"
-                onClick={() => setBuyingQty(Math.max(1, buyingQty - 1))}
+                onClick={decrementBuyingQty}
+                disabled={!validBuyingQty || buyingQty <= buyStep}
                 className="curate-action tap-target h-11 w-11 rounded-md bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
                 aria-label="Decrease buying quantity"
               >
@@ -1148,22 +1142,25 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                 <input
                   type="number"
                   aria-label="Purchase quantity"
-                  value={buyingQty}
-                  onChange={(event) => setBuyingQty(Math.max(1, Number.parseInt(event.target.value) || 1))}
+                  inputMode="numeric"
+                  min={1}
+                  step={1}
+                  value={Number.isFinite(buyingQty) ? buyingQty : ''}
+                  onChange={event => setBuyingQty(event.currentTarget.valueAsNumber)}
                   className="curate-primary min-h-tap w-11 border-none bg-transparent text-center font-normal text-tea-text outline-none"
                 />
                 <span className="curate-support text-tea-text-dim">{buyingQty === 1 ? 'unit' : 'units'}</span>
               </div>
               <button
                 type="button"
-                onClick={() => setBuyingQty(buyingQty + 1)}
+                onClick={incrementBuyingQty}
                 className="curate-action tap-target h-11 w-11 rounded-md bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
                 aria-label="Increase buying quantity"
               >
                 <Plus size={12} />
               </button>
             </div>
-            {entry.priceAmount ? (
+            {validBuyingQty && entry.priceAmount ? (
               <span className="curate-support text-tea-text-dim">
                 = <span className="font-medium text-tea-text-sec">{(buyingQty * entry.priceAmount).toFixed(0)}</span> {entry.priceCurrency || 'NT'}
               </span>
@@ -1204,7 +1201,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
           <button
             type="button"
             onClick={handleAddToLedger}
-            disabled={receiptBusy}
+            disabled={receiptBusy || !validBuyingQty}
             className="btn-primary btn-primary-lg curate-action w-full active:opacity-80"
           >
             {saveAcquisitionLabel}
@@ -1999,7 +1996,8 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                     {flowBuyWord()}
                     <button
                       type="button"
-                      onClick={() => setBuyingQty(Math.max(buyStep, buyingQty - buyStep))}
+                      onClick={decrementBuyingQty}
+                      disabled={!validBuyingQty || buyingQty <= buyStep}
                       className="curate-action tap-target h-11 w-11 rounded-md bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
                       data-curate-action
                       aria-label="Decrease buying quantity"
@@ -2010,9 +2008,12 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                       <input
                         type="number"
                         aria-label="Purchase quantity"
-                        value={buyingQty}
-                        onChange={(e) => setBuyingQty(Math.max(1, parseInt(e.target.value) || 1))}
-                        className="curate-primary min-h-tap w-11 text-center text-tea-text font-normal bg-transparent border-none outline-none"
+                        inputMode={unitBased ? 'numeric' : 'decimal'}
+                        min={unitBased ? 1 : 0}
+                        step={unitBased ? 1 : 'any'}
+                        value={Number.isFinite(buyingQty) ? buyingQty : ''}
+                        onChange={event => setBuyingQty(event.currentTarget.valueAsNumber)}
+                        className="curate-primary min-h-tap w-16 text-center text-tea-text font-normal bg-transparent border-none outline-none"
                       />
                       <span className="curate-support text-tea-text-dim">
                         {unitBased ? (buyingQty === 1 ? 'unit' : 'units') : 'g'}
@@ -2020,7 +2021,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                     </div>
                     <button
                       type="button"
-                      onClick={() => setBuyingQty(buyingQty + buyStep)}
+                      onClick={incrementBuyingQty}
                       className="curate-action tap-target h-11 w-11 rounded-md bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
                       data-curate-action
                       aria-label="Increase buying quantity"
@@ -2032,7 +2033,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                     <span className="curate-support text-tea-text-dim">
                       = <span className="text-tea-text-sec font-medium">{totalPrice.toFixed(0)}</span> {entry.priceCurrency || 'NT'}
                     </span>
-                  ) : entry.priceAmount && unitBased ? (
+                  ) : validBuyingQty && entry.priceAmount && unitBased ? (
                     <span className="curate-support text-tea-text-dim">
                       = <span className="text-tea-text-sec font-medium">{(buyingQty * entry.priceAmount).toFixed(0)}</span> {entry.priceCurrency || 'NT'}
                     </span>
@@ -2094,7 +2095,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                 {!(buyMode === 'sample' && panelOn && !receiptProposal && !(buyingQty > 0)) && <button
                   type="button"
                   onClick={handleAddToLedger}
-                  disabled={receiptBusy || (buyMode === 'sample' && !(buyingQty > 0))}
+                  disabled={receiptBusy || !validBuyingQty}
                   className="curate-action w-full rounded-md cta-solid px-3 font-semibold active:opacity-80"
                   data-curate-action
                 >

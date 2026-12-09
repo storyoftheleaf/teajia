@@ -25,6 +25,62 @@ async function request(db: SqliteD1, path: string, method = 'GET', body?: any) {
   const token = await signedToken('test-secret', { sub: 'owner', email: auth.userEmail, active_account_id: 'a', platform_role: null });
   return worker.fetch(new Request(`https://worker.test${path}`, { method, headers: { Authorization: `Bearer ${token}`, 'X-Teajia-Account': 'a', 'Content-Type': 'application/json' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }), { DB: db as any, JWT_SECRET: 'test-secret' } as any);
 }
+async function proposeMeasuredSample(db: SqliteD1, key = 'sample-receipt:fixture-measurement') {
+  const proposed = await request(db, '/api/compass/entries/tea/receipt-proposals', 'POST', {
+    purpose: 'sample', acquisition_kind: 'free_sample', unit: 'g', quantity: 8.25,
+    idempotency_key: key,
+  });
+  expect(proposed.status).toBe(201);
+  const { id } = await proposed.json() as { id: string };
+  return id;
+}
+
+async function acceptSample(db: SqliteD1, id: string) {
+  const accepted = await request(db, '/api/curate/receipt-proposals/' + id + '/accept', 'POST');
+  expect(accepted.status).toBe(200);
+  return accepted.json() as Promise<{ product_id: string; alreadyAccepted: boolean }>;
+}
+
+describe('measured Source receipt', () => {
+  it('measures the sole recorded portion once on acceptance', async () => {
+    const db = setup();
+    const portion = await create(db);
+    const id = await proposeMeasuredSample(db);
+    expect((await readCurateHoldings(db as any, 'a', { teaId: 'tea' }))[0].sample_grams).toBeNull();
+    const received = await acceptSample(db, id);
+    expect(await acceptSample(db, id)).toMatchObject({ product_id: received.product_id, alreadyAccepted: true });
+    expect(db.sqlite.prepare('SELECT grams,grams_known FROM tea_samples WHERE id=?').get(portion.sampleId))
+      .toEqual({ grams: 8.25, grams_known: 1 });
+    expect((await readCurateHoldings(db as any, 'a', { teaId: 'tea' }))[0]).toMatchObject({
+      stock_grams: 0, sample_grams: 8.25,
+    });
+    expect(db.sqlite.prepare('SELECT delta FROM stock_ledger WHERE receipt_proposal_id=?').all(id))
+      .toEqual([{ delta: 8.25 }]);
+  });
+
+  it('does not apply a later measurement to an earlier received sample', async () => {
+    const db = setup();
+    const portion = await create(db);
+    await acceptSample(db, await proposeMeasuredSample(db, 'legacy-import-receipt'));
+    await acceptSample(db, await proposeMeasuredSample(db));
+    expect(db.sqlite.prepare('SELECT grams_known FROM tea_samples WHERE id=?').get(portion.sampleId))
+      .toEqual({ grams_known: 0 });
+    expect((await readCurateHoldings(db as any, 'a', { teaId: 'tea' }))[0].sample_grams).toBeNull();
+  });
+
+  it('keeps separate unweighed portions unknown when the receipt does not identify one', async () => {
+    const db = setup();
+    const portion = await create(db);
+    db.sqlite.prepare(`INSERT INTO tea_samples (id,account_id,set_id,compass_entry_id,grams,grams_known,status)
+      VALUES ('legacy-other','a',?,'tea',10,0,'received')`).run(portion.setId);
+    const id = await proposeMeasuredSample(db);
+    await acceptSample(db, id);
+    const holding = (await readCurateHoldings(db as any, 'a', { teaId: 'tea' }))[0];
+    expect(holding.sample_grams).toBeNull();
+    expect(holding.samples.map(sample => sample.grams)).toEqual([null, null]);
+  });
+});
+
 describe('unknown sample weight is never a reported ten grams', () => {
   it('Samples-only, public/admin/MCP reads show null and consumption refuses unmeasured portions', async () => {
     const db = setup(); const portion = await create(db);

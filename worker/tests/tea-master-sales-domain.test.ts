@@ -66,6 +66,14 @@ describe('Tea Master grant terms', () => {
     expect(isGrantActive({ ...validGrant, expiresAt: '2026-08-10T00:00:00.000Z' }, '2026-08-10T00:00:00.000Z')).toBe(false);
   });
 
+  it('reads older SQLite UTC timestamps with an inclusive start and exclusive expiry', () => {
+    const grant = { ...validGrant, startsAt: '2026-08-10 06:00:00', expiresAt: '2026-08-10 07:00:00' };
+    expect(isGrantActive(grant, '2026-08-10T05:59:59Z')).toBe(false);
+    expect(isGrantActive(grant, '2026-08-10T06:00:00Z')).toBe(true);
+    expect(isGrantActive(grant, '2026-08-10T06:59:59Z')).toBe(true);
+    expect(isGrantActive(grant, '2026-08-10T07:00:00Z')).toBe(false);
+  });
+
   it('rejects a price below the floor and quantity above the limit', () => {
     expect(validateGrantTerms({
       grant: validGrant, accountId: 'account-a', productId: 'product-a', sellerUserId: 'seller-a',

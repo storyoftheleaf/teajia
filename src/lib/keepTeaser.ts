@@ -1,3 +1,5 @@
+import { safeAuthReturnTo } from './authNavigation';
+
 /**
  * What a person is keeping when an invoice sends them to join, so the sign-up
  * page can show their teas in place of a bare form (Adrian, 2026-11-27: a
@@ -12,6 +14,33 @@ export interface KeepTeaser {
 }
 
 const KEY = 'teajia.keepTeaser';
+const INVOICE_RETURN_KEY = 'teajia.invoice-signin';
+const INVOICE_PAY_PATH = /^\/people\/[^/]+\/pay$/;
+
+/** The auth address and Google state carry a locator only. The tab holds the invoice link. */
+export function holdInvoiceJoinReturn(path: string, search: URLSearchParams): string {
+  const resume = `${path}?resumeInvoice=${crypto.randomUUID()}`;
+  try { sessionStorage.setItem(INVOICE_RETURN_KEY, JSON.stringify({ resume, destination: `${path}?${search}` })); }
+  catch { /* Auth can still return to the generic pay page. */ }
+  return resume;
+}
+
+export function invoiceJoinReturn(resume: string | null): string | null {
+  if (!resume || !/\?resumeInvoice=[a-f0-9-]{36}$/.test(resume)) return null;
+  try {
+    const held = JSON.parse(sessionStorage.getItem(INVOICE_RETURN_KEY) ?? 'null');
+    if (held?.resume !== resume) return null;
+    const destination = safeAuthReturnTo(held.destination);
+    if (!destination) return null;
+    const pathname = destination.split('?')[0];
+    return INVOICE_PAY_PATH.test(pathname) && resume.split('?')[0] === pathname ? destination : null;
+  } catch { return null; }
+}
+
+export function clearInvoiceJoinReturn(resume: string | null) {
+  if (!invoiceJoinReturn(resume)) return;
+  try { sessionStorage.removeItem(INVOICE_RETURN_KEY); } catch { /* storage unavailable */ }
+}
 
 export function holdKeepTeaser(teaser: KeepTeaser): void {
   try { window.sessionStorage.setItem(KEY, JSON.stringify(teaser)); } catch { /* the plain sign-up page is fine */ }

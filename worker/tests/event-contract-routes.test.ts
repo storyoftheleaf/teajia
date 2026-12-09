@@ -20,8 +20,6 @@ type Attendee = {
 };
 
 class EventContractDb {
-  confirmedTotal = 0;
-
   attendee: Attendee = {
     id: 'attendee-1',
     event_id: 'event-1',
@@ -50,9 +48,6 @@ class EventContractDb {
       first: async () => {
         if (normalized.includes('where ea.magic_token = ?')) {
           return values[0] === this.attendee.magic_token ? { ...this.attendee } : null;
-        }
-        if (normalized.includes('select coalesce(sum(1 + plus_one), 0) as total')) {
-          return { total: this.confirmedTotal };
         }
         if (normalized.includes("status = 'waitlist'")) return null;
         return null;
@@ -85,7 +80,7 @@ class EventContractDb {
   }
 }
 
-async function updateRsvp(db: EventContractDb, body: Record<string, unknown>) {
+async function updateRsvp(db: EventContractDb | SqliteD1, body: Record<string, unknown>) {
   const response = await worker.fetch(new Request('https://test.dev/api/rsvp/manage-token', {
     method: 'PUT',
     headers: { 'content-type': 'application/json' },
@@ -95,16 +90,15 @@ async function updateRsvp(db: EventContractDb, body: Record<string, unknown>) {
   return { response, body: await response.json() as Record<string, unknown> };
 }
 
-// Cancelling gives back the party's seats in one guarded batch (J9,
-// worker/src/waitingList.ts), so it is asserted against a real database.
-function cancellingDb() {
+// Seat changes use guarded batches against the real schema.
+function cancellingDb(primarySeat = true) {
   const db = new SqliteD1('migrations');
   seedIdentity(db, { userId: 'owner', accountId: 'shop' });
   db.sqlite.prepare(`INSERT INTO events (id, account_id, slug, title, event_date, total_capacity, timezone, status, lifecycle_status)
     VALUES ('event-1', 'shop', 'event-1', 'Event', '2099-01-01T10:00', 12, 'UTC', 'active', 'published')`).run();
   db.sqlite.prepare(`INSERT INTO event_attendees (id, account_id, event_id, full_name, status, magic_token, show_in_guest_list)
     VALUES ('attendee-1', 'shop', 'event-1', 'Guest', 'confirmed', 'manage-token', 1)`).run();
-  db.sqlite.prepare(`INSERT INTO event_party_members (id, account_id, event_id, participation_id, full_name, is_primary, seat_status)
+  if (primarySeat) db.sqlite.prepare(`INSERT INTO event_party_members (id, account_id, event_id, participation_id, full_name, is_primary, seat_status)
     VALUES ('seat-1', 'shop', 'event-1', 'attendee-1', 'Guest', 1, 'confirmed')`).run();
   return db;
 }
@@ -158,40 +152,83 @@ describe('public RSVP update contract', () => {
     expect(db.attendee.show_in_guest_list).toBe(0);
   });
 
-  it('preserves plus-one updates alongside normalized fields', async () => {
-    const db = new EventContractDb();
+  it('reserves a companion alongside normalized fields for a guest from before party seats', async () => {
+    const db = cancellingDb(false);
+    try {
+      const request = { notes: 'Seated together', plus_one: true, plus_one_name: 'Ari' };
+      const result = await updateRsvp(db, request);
+      expect(result.response.status).toBe(200);
+      expect(result.body).toMatchObject({ success: true, notes: 'Seated together' });
+      expect(db.sqlite.prepare('SELECT notes, plus_one, plus_one_name FROM event_attendees WHERE id=?').get('attendee-1'))
+        .toEqual({ notes: 'Seated together', plus_one: 1, plus_one_name: 'Ari' });
 
-    const result = await updateRsvp(db, {
-      notes: 'Seated together',
-      plus_one: true,
-      plus_one_name: 'Ari',
-    });
-
-    expect(result.response.status).toBe(200);
-    expect(result.body).toMatchObject({ success: true, notes: 'Seated together' });
-    expect(db.attendee).toMatchObject({
-      notes: 'Seated together',
-      plus_one: 1,
-      plus_one_name: 'Ari',
-    });
+      expect((await updateRsvp(db, { ...request, plus_one_name: 'Ari Chen' })).response.ok).toBe(true);
+      expect(db.sqlite.prepare('SELECT is_primary, full_name, seat_status FROM event_party_members ORDER BY is_primary').all())
+        .toEqual([{ is_primary: 0, full_name: 'Ari Chen', seat_status: 'confirmed' }, { is_primary: 1, full_name: 'Guest', seat_status: 'confirmed' }]);
+    } finally {
+      db.close();
+    }
   });
 
-  it('rejects a full-capacity mixed update without persisting any attendee fields', async () => {
-    const db = new EventContractDb();
-    db.confirmedTotal = db.attendee.total_capacity;
-    const before = { ...db.attendee };
+  it('rejects a mixed update when the last seat is offered without persisting any attendee fields', async () => {
+    const db = cancellingDb();
+    try {
+      db.sqlite.exec(`UPDATE events SET total_capacity=2 WHERE id='event-1';
+        INSERT INTO event_attendees (id, account_id, event_id, full_name, status, magic_token, claim_expires_at)
+        VALUES ('waiting','shop','event-1','Waiting guest','waitlist','waiting-token',datetime('now','+1 hour'));`);
+      const attendee = () => db.sqlite.prepare('SELECT * FROM event_attendees WHERE id=?').get('attendee-1');
+      const before = attendee();
+      const result = await updateRsvp(db, {
+        notes: 'Seated together', first_visit_briefed: 1, show_in_guest_list: false, plus_one: true, plus_one_name: 'Ari',
+      });
+      expect(result.response.status).toBe(409);
+      expect(result.body).toEqual({ error: 'No capacity for plus one' });
+      expect(attendee()).toEqual(before);
+      expect(db.sqlite.prepare('SELECT id FROM event_party_members').all()).toEqual([{ id: 'seat-1' }]);
+    } finally {
+      db.close();
+    }
+  });
 
-    const result = await updateRsvp(db, {
-      notes: 'Seated together',
-      first_visit_briefed: 1,
-      show_in_guest_list: false,
-      plus_one: true,
-      plus_one_name: 'Ari',
-    });
+  it.each([
+    "status = 'closed', lifecycle_status = 'cancelled'",
+    "event_date = '2020-01-01T10:00'",
+    "timezone = 'Asia/Macau'",
+  ])('does not add a companion after the table changes in the write window (%s)', async (assignment) => {
+    const db = cancellingDb();
+    try {
+      const batch = db.batch.bind(db);
+      db.batch = statements => {
+        db.sqlite.exec(`UPDATE events SET ${assignment} WHERE id = 'event-1'`);
+        return batch(statements);
+      };
+      const result = await updateRsvp(db, { plus_one: true, plus_one_name: 'Ari' });
+      expect(result.response.status).toBe(409);
+      expect(db.sqlite.prepare('SELECT plus_one, plus_one_name FROM event_attendees').get())
+        .toEqual({ plus_one: 0, plus_one_name: null });
+      expect(db.sqlite.prepare('SELECT id FROM event_party_members').all()).toEqual([{ id: 'seat-1' }]);
+    } finally {
+      db.close();
+    }
+  });
 
-    expect(result.response.status).toBe(409);
-    expect(result.body).toEqual({ error: 'No capacity for plus one' });
-    expect(db.attendee).toEqual(before);
+  it('removes only the companion added through this control and leaves a separate held invitation', async () => {
+    const db = cancellingDb();
+    try {
+      db.sqlite.prepare(`INSERT INTO event_party_members
+        (id, account_id, event_id, participation_id, full_name, is_primary, invitation_id, seat_status)
+        VALUES ('invite-seat','shop','event-1','attendee-1','Separate guest',0,'invitation-1','held')`).run();
+      expect((await updateRsvp(db, { plus_one: true })).response.ok).toBe(true);
+      expect((await updateRsvp(db, { plus_one: false })).response.ok).toBe(true);
+      expect((await updateRsvp(db, { plus_one: false })).response.ok).toBe(true);
+      expect(db.sqlite.prepare('SELECT id, seat_status FROM event_party_members ORDER BY id').all()).toEqual([
+        { id: 'guest-plus-one:attendee-1', seat_status: 'cancelled' },
+        { id: 'invite-seat', seat_status: 'held' },
+        { id: 'seat-1', seat_status: 'confirmed' },
+      ]);
+    } finally {
+      db.close();
+    }
   });
 
   it('returns a client error for malformed RSVP flags', async () => {

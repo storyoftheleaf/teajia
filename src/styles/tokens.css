@@ -103,6 +103,11 @@
   --fs-article-aside: clamp(17px, 2.1vw, 20px);    /* magazine italic asides and captions */
   --fs-article-heading: clamp(28px, 4.8vw, 54px);  /* magazine chapter headings */
   --fs-article-subheading: clamp(28px, 4.2vw, 42px);
+  /* Fixed-canvas sizes scale with the Magazine Carousel card. */
+  --fs-carousel-quote-credit: 20px;
+  --fs-carousel-continued-quote-credit: 37px;
+  --fs-carousel-photo-caption: 40px;
+  --fs-carousel-colophon-credit: 34px;
   /* The tea space bands (src/components/teaSpace/): Open a tea space and the
      three ways in beside it. */
   --fs-band-title: clamp(54px, 10vw, 124px);    /* the title set over the cover */
@@ -180,6 +185,10 @@
   /* The tasting journal pairs its section list with a comfortable writing width. */
   --tasting-journal-rail: 12rem;
   --tasting-journal-column: 42rem;
+  /* Fixed-canvas photo captions leave room below for the imprint. */
+  --space-carousel-caption-block: 27px;
+  --space-carousel-caption-footer: 60.8px;
+  --space-carousel-caption-inline: 60.8px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

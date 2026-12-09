@@ -5,6 +5,7 @@
  * (worker/src/articleWisdomClaimUses.ts, remapBlockIndexes).
  */
 import type { ArticleBlock } from '../../types';
+import { storedArticleBlockIds } from '../../../shared/articleClaimBlocks';
 
 export function blockIdOf(block: ArticleBlock | undefined): string | null {
   const id = (block as { blockId?: unknown } | undefined)?.blockId;
@@ -17,14 +18,15 @@ function newBlockId(): string {
 }
 
 /** The same blocks, each with an id; blocks that already have one keep it, and a duplicated id is replaced. */
-export function withBlockIds(blocks: readonly ArticleBlock[]): ArticleBlock[] {
+export function withBlockIds(blocks: readonly ArticleBlock[], fromStorage = false): ArticleBlock[] {
+  const storedIds = fromStorage ? storedArticleBlockIds(blocks) : [];
   const seen = new Set<string>();
   let changed = false;
-  const out = blocks.map(block => {
+  const out = blocks.map((block, index) => {
     const id = blockIdOf(block);
     if (id && !seen.has(id)) { seen.add(id); return block; }
     changed = true;
-    const fresh = newBlockId();
+    const fresh = storedIds[index] ?? newBlockId();
     seen.add(fresh);
     return { ...block, blockId: fresh } as unknown as ArticleBlock;
   });

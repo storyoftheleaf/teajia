@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Clock } from 'lucide-react';
 import type { EventAttendee, TeaEvent } from '../../../types/events';
 import { formatEventDate, formatTime, getClaimTimeRemaining } from './helpers';
 import CancelConfirmModal from './CancelConfirmModal';
 import type { SessionMoment } from '../../../../shared/sessionEnd';
 import { anyoneHostsOpen } from '../../../lib/anyoneHosts';
+import { teaTableMoment } from '../../../lib/teaTableContract';
 
 interface WaitlistViewProps {
   attendee: EventAttendee;
@@ -22,6 +23,7 @@ interface WaitlistViewProps {
   onCloseCancelConfirm: () => void;
   onConfirmCancel: () => void;
   cancelPending: boolean;
+  cancelFailed?: boolean;
 }
 
 const WaitlistView: React.FC<WaitlistViewProps> = ({
@@ -37,13 +39,55 @@ const WaitlistView: React.FC<WaitlistViewProps> = ({
   onCloseCancelConfirm,
   onConfirmCancel,
   cancelPending,
+  cancelFailed,
 }) => {
   // A person's table's wording is Launch 3's (J13); closed, the guest sees their place in line, as on main.
   const personsTableWords = event.privateHost === true && anyoneHostsOpen();
-  const hasClaimOffer =
-    moment === 'before' &&
-    !!attendee.claimExpiresAt &&
-    new Date(attendee.claimExpiresAt).getTime() > Date.now();
+  const deadline = attendee.claimExpiresAt ? teaTableMoment(attendee.claimExpiresAt).getTime() : NaN;
+  const [checkedAt, setCheckedAt] = useState(Date.now);
+  const hasClaimOffer = moment === 'before' && deadline > Math.max(checkedAt, Date.now());
+
+  useEffect(() => {
+    if (moment !== 'before' || !(deadline > Date.now())) return;
+    let timer: number | undefined;
+    const checkDeadline = () => {
+      window.clearTimeout(timer);
+      const now = Date.now();
+      setCheckedAt(now);
+      const remaining = deadline - now;
+      if (remaining > 0) timer = window.setTimeout(checkDeadline, Math.min(remaining, 60_000));
+    };
+    const onVisible = () => { if (document.visibilityState === 'visible') checkDeadline(); };
+    checkDeadline();
+    window.addEventListener('pageshow', checkDeadline);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pageshow', checkDeadline);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [deadline, moment]);
+
+  const waitlistCancellation = (
+    <div className="text-center">
+      <button
+        onClick={onOpenCancelConfirm}
+        disabled={claimPending || cancelPending}
+        className="tap-target text-xs font-semibold text-tea-text-sec hover:text-tea-error transition-colors disabled:opacity-50"
+      >
+        Cancel my waitlist spot
+      </button>
+      {showCancelConfirm && (
+        <CancelConfirmModal
+          attendeeName={attendee.fullName}
+          onConfirm={onConfirmCancel}
+          onClose={onCloseCancelConfirm}
+          isPending={cancelPending}
+          failed={cancelFailed}
+        />
+      )}
+    </div>
+  );
 
   if (hasClaimOffer) {
     return (
@@ -69,14 +113,18 @@ const WaitlistView: React.FC<WaitlistViewProps> = ({
                 <div className="flex items-center justify-center gap-2 mb-6 text-tea-gold">
                   <Clock className="w-4 h-4" />
                   <span className="text-xs font-medium">
-                    {getClaimTimeRemaining(attendee.claimExpiresAt)}
+                    {getClaimTimeRemaining(deadline)}
                   </span>
                 </div>
               )}
 
               <button
-                onClick={onClaimSeat}
-                disabled={claimPending}
+                onClick={() => {
+                  const now = Date.now();
+                  if (now < deadline) onClaimSeat();
+                  else setCheckedAt(now);
+                }}
+                disabled={claimPending || cancelPending}
                 className="btn-primary btn-primary-lg w-full"
               >
                 {claimPending ? (
@@ -99,6 +147,7 @@ const WaitlistView: React.FC<WaitlistViewProps> = ({
             <p className="text-tea-gold mt-1">{formatTime(event.eventDate, event.timezone)}</p>
             {event.locationName && <p className="mt-1">{event.locationName}</p>}
           </div>
+          {waitlistCancellation}
         </div>
       </div>
     );
@@ -136,23 +185,7 @@ const WaitlistView: React.FC<WaitlistViewProps> = ({
           <p className="text-sm text-tea-gold mt-1">{formatTime(event.eventDate, event.timezone)}</p>
         </div>
 
-        <div className="text-center">
-          <button
-            onClick={onOpenCancelConfirm}
-            className="tap-target text-xs font-semibold text-tea-text-sec hover:text-tea-error transition-colors"
-          >
-            Cancel my waitlist spot
-          </button>
-        </div>
-
-        {showCancelConfirm && (
-          <CancelConfirmModal
-            attendeeName={attendee.fullName}
-            onConfirm={onConfirmCancel}
-            onClose={onCloseCancelConfirm}
-            isPending={cancelPending}
-          />
-        )}
+        {waitlistCancellation}
       </div>
     </div>
   );

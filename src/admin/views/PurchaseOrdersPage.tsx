@@ -3,8 +3,9 @@ import { useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, Plus, ChevronDown, Loader2, X, Trash2 } from 'lucide-react';
-import { api, PurchaseOrder } from '../../lib/api';
+import { api, ApiError, isTransientApiError, PurchaseOrder } from '../../lib/api';
 import { useProducts, useCustomers } from '../hooks/useAdminData';
+import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { useToast } from '../components/Toast';
 import { IncomingReceiptsPanel } from '../components/inventory/IncomingReceiptsPanel';
 import { PurchaseTrackingView } from '../components/inventory/PurchaseTrackingView';
@@ -44,17 +45,54 @@ function formatDate(iso: string): string {
 }
 
 // ── New PO Form ──
-const NewPoForm: React.FC<{ onClose: () => void; onSubmit: (data: Parameters<typeof api.purchaseOrders.create>[0]) => Promise<void>; submitting: boolean }> = ({
-  onClose, onSubmit, submitting,
-}) => {
+type PurchaseDraftInput = Parameters<typeof api.purchaseOrders.create>[0];
+type NewPoFormProps = { onClose: () => void; onSubmit: (data: PurchaseDraftInput) => Promise<void>; submitting: boolean };
+const purchaseRetryMessage = 'The save could not be confirmed. Retry to recover this purchase.';
+
+function readPurchaseRetry(slot: string): { draft: PurchaseDraftInput; items: NewPoItem[] } | null {
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(slot) ?? 'null') as PurchaseDraftInput | null;
+    if (!draft || typeof draft.idempotency_key !== 'string' || !/^[A-Za-z0-9:_-]{1,160}$/.test(draft.idempotency_key) ||
+        typeof draft.vendor_name !== 'string' || !draft.vendor_name.trim() || typeof draft.items_json !== 'string' ||
+        draft.status !== 'pending' || (draft.notes !== undefined && typeof draft.notes !== 'string') ||
+        (draft.vendor_id !== undefined && typeof draft.vendor_id !== 'string')) return null;
+    const lines = JSON.parse(draft.items_json) as Array<{ product_id?: string; product_name: string; quantity: number; unit: 'g' | 'unit' }>;
+    if (!Array.isArray(lines) || !lines.length || !lines.every(line => line && typeof line.product_name === 'string' &&
+        (line.product_id === undefined || typeof line.product_id === 'string') &&
+        Number.isFinite(line.quantity) && line.quantity > 0 && (line.unit === 'g' || (line.unit === 'unit' && Number.isInteger(line.quantity))))) return null;
+    return { draft, items: lines.map(line => ({ ...line, product_id: line.product_id ?? NEW_STOCK_ITEM, quantity: String(line.quantity) })) };
+  } catch {
+    return null;
+  }
+}
+
+function clearPurchaseRetry(slot: string, key: string | undefined) {
+  try {
+    if (key && readPurchaseRetry(slot)?.draft.idempotency_key === key) sessionStorage.removeItem(slot);
+  } catch { /* Browser storage is optional. */ }
+}
+
+const NewPoForm: React.FC<NewPoFormProps> = props => {
+  const scope = usePrivateQueryScope();
+  if (!scope.ready) return null;
+  const [account, user] = scope.key;
+  const slot = `teajia-purchase-retry:${JSON.stringify([account, user])}`;
+  return <ScopedNewPoForm key={slot} slot={slot} {...props} />;
+};
+
+function ScopedNewPoForm({ onClose, onSubmit, submitting, slot }: NewPoFormProps & { slot: string }) {
   const { data: products = [] } = useProducts();
   const { data: customers = [] } = useCustomers();
   const vendors = customers.filter(c => c.tags?.includes('vendor'));
 
-  const [vendorId, setVendorId] = useState('');
-  const [vendorName, setVendorName] = useState('');
-  const [items, setItems] = useState<NewPoItem[]>([{ product_id: '', product_name: '', quantity: '', unit: 'g' }]);
-  const [notes, setNotes] = useState('');
+  const [saved] = useState(() => readPurchaseRetry(slot));
+  const [vendorId, setVendorId] = useState(saved?.draft.vendor_id ?? '');
+  const [vendorName, setVendorName] = useState(saved?.draft.vendor_name ?? '');
+  const [items, setItems] = useState<NewPoItem[]>(saved?.items ?? [{ product_id: '', product_name: '', quantity: '', unit: 'g' }]);
+  const [notes, setNotes] = useState(saved?.draft.notes ?? '');
+  const [pending, setPending] = useState<PurchaseDraftInput | null>(saved?.draft ?? null);
+  const [saveError, setSaveError] = useState(saved ? purchaseRetryMessage : '');
+  const saving = React.useRef(false);
 
   const handleVendorChange = (id: string) => {
     setVendorId(id);
@@ -86,8 +124,8 @@ const NewPoForm: React.FC<{ onClose: () => void; onSubmit: (data: Parameters<typ
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!vendorName.trim() || readyItems.length !== items.length) return;
-    await onSubmit({
+    if (saving.current || submitting || (!pending && (!vendorName.trim() || readyItems.length !== items.length))) return;
+    const draft = pending ?? {
       vendor_name: vendorName.trim(),
       vendor_id: vendorId || undefined,
       items_json: JSON.stringify(readyItems.map(i => ({
@@ -98,7 +136,26 @@ const NewPoForm: React.FC<{ onClose: () => void; onSubmit: (data: Parameters<typ
       }))),
       notes: notes.trim() || undefined,
       status: 'pending',
-    });
+      idempotency_key: crypto.randomUUID(),
+    };
+    saving.current = true;
+    setPending(draft);
+    setSaveError('');
+    try { sessionStorage.setItem(slot, JSON.stringify(draft)); } catch { /* Keep the attempt in memory. */ }
+    try {
+      await onSubmit(draft);
+      clearPurchaseRetry(slot, draft.idempotency_key);
+    } catch (cause) {
+      const refused = !pending && cause instanceof ApiError && cause.status >= 400
+        && cause.status < 500 && !isTransientApiError(cause);
+      if (refused) {
+        clearPurchaseRetry(slot, draft.idempotency_key);
+        setPending(null);
+      }
+      setSaveError(refused ? cause.message : purchaseRetryMessage);
+    } finally {
+      saving.current = false;
+    }
   };
 
   const inputCls = 'min-h-tap w-full min-w-0 rounded-md border border-tea-border bg-tea-bg px-2.5 py-2 text-ui-13 text-tea-text outline-none focus-visible:border-tea-gold placeholder:text-tea-text-dim';
@@ -131,12 +188,13 @@ const NewPoForm: React.FC<{ onClose: () => void; onSubmit: (data: Parameters<typ
         </div>
 
         <form onSubmit={handleSubmit} aria-labelledby="supplier-order-heading" className="flex min-h-0 flex-1 flex-col">
-          <div className="overflow-y-auto min-h-0 flex-1 px-4 py-4 space-y-3">
+          <fieldset disabled={Boolean(pending)} className="overflow-y-auto min-h-0 min-w-0 flex-1 px-4 py-4 space-y-3">
             <div>
               <label className={`${T.label} mb-1 block text-tea-text-sec`} htmlFor="order-supplier">Supplier</label>
               {vendors.length > 0 ? (
                 <select id="order-supplier" value={vendorId} onChange={e => handleVendorChange(e.target.value)} className={inputCls}>
                   <option value="">Select supplier…</option>
+                  {pending && vendorId && !vendors.some(v => v.id === vendorId) && <option value={vendorId}>{vendorName}</option>}
                   {vendors.map(v => (
                     <option key={v.id} value={v.id}>{v.name}</option>
                   ))}
@@ -204,6 +262,7 @@ const NewPoForm: React.FC<{ onClose: () => void; onSubmit: (data: Parameters<typ
                         >
                           <option value="">Select Stock item…</option>
                           <option value={NEW_STOCK_ITEM}>New item for Stock</option>
+                          {pending && !isNewDraft && !product && <option value={item.product_id}>{item.product_name}</option>}
                           {products.map(p => <option key={p.id} value={p.id}>{p.givenName || p.productName}</option>)}
                         </select>
                         <div className="tea-card-control flex items-center overflow-hidden rounded-md border border-tea-border bg-tea-bg focus-within:border-tea-gold">
@@ -251,26 +310,27 @@ const NewPoForm: React.FC<{ onClose: () => void; onSubmit: (data: Parameters<typ
               <span className={`${T.label} mb-1 block text-tea-text-sec`}>Notes</span>
               <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={2} placeholder="Optional notes…" className={inputCls} />
             </label>
-          </div>
+          </fieldset>
 
           <div className="shrink-0 border-t border-tea-border bg-tea-surface px-4 pt-3 pb-nav-gap flex flex-wrap justify-between items-center gap-3">
+            {saveError && <p role="alert" className="basis-full text-ui-12 text-tea-error">{saveError}</p>}
             <button type="button" onClick={onClose} className="tap-target min-h-tap px-2 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors">
               Cancel
             </button>
             <button
               type="submit"
-              disabled={submitting || !vendorName.trim() || readyItems.length !== items.length}
+              disabled={submitting || (!pending && (!vendorName.trim() || readyItems.length !== items.length))}
               className="btn-primary flex"
             >
               {submitting ? <Loader2 size={13} className="animate-spin" /> : <ShoppingBag size={13} />}
-              Save purchase draft
+              {submitting ? 'Saving…' : pending ? 'Retry saving' : 'Save purchase draft'}
             </button>
           </div>
         </form>
       </motion.div>
     </motion.div>
   );
-};
+}
 
 // Legacy intake has already opened its stock. Link that original movement;
 // preparing its purchase receipt must never receive the same quantity again.
@@ -340,7 +400,6 @@ export const LegacyPurchaseOrdersPage: React.FC = () => {
       setIsNewFormOpen(false);
       showToast('Purchase order created', 'success');
     },
-    onError: (err: Error) => showToast(err.message || 'Failed to create PO', 'error'),
   });
 
   const statusMutation = useMutation({

@@ -3,12 +3,16 @@ import { EmblemLoader } from './components/shared/EmblemLoader';
 import { lazyPreload, lazyWithRetry } from './lib/lazyWithRetry';
 import { installIntentPreload, registerRoutePreloads } from './lib/routePreload';
 import { teaTableOpen } from './lib/teaTable'; import { favouritesOpen } from './lib/favouritesOpen';
-import { Routes, Route, Navigate, useLocation, useNavigate, useParams, type Location } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigate, type Location } from 'react-router-dom';
 import { useRouteScroll } from './hooks/useRouteScroll';
 import { FollowRenamedPerson } from './pages/renamedPeople';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { TEA_REFERENCE_ROUTE_PATHS } from './wisdom/reference/previewMode';
 import { useArticleAccess } from './pages/read/publishGate';
+import { PublicationCheck } from './pages/read/PublicationCheck';
+import { ArticleRouteSwitch } from './pages/read/ArticleRouteSwitch';
+import { ArticleUnavailable } from './pages/read/ArticleUnavailable';
+import { articleReturnLink } from './pages/read/articleReturnLink';
 
 const LibraryPreviewAuthorize = lazyWithRetry(() => import('./pages/LibraryPreviewAuthorize'));
 const AdminApp = lazyPreload(() => import('./admin/AdminApp'), EmblemLoader);
@@ -20,23 +24,6 @@ const Shop = lazyPreload(() => import('./components/Shop').then(m => ({ default:
 // The real product page for cold loads of /shop/product/:id. Grid taps open
 // the same URL as a modal over the shop instead (background-location routing).
 const ProductPage = lazyPreload(() => import('./pages/ProductPage'), EmblemLoader);
-
-// Branches /article/:slug by render mode. Both readers fetch by slug with the
-// SAME query key ['article', slug], so the chosen reader reuses the cached
-// result (no double fetch). Until the article loads, falls through to the
-// carousel reader, which shares the same query.
-function ArticleRouteSwitch() {
-  const { slug } = useParams();
-  const { data: article } = useQuery<DbArticle>({
-    queryKey: ['article', slug],
-    queryFn: () => api.articles.getBySlug(slug as string),
-    enabled: !!slug,
-  });
-  if (article && getArticleRenderMode(article) === 'immersive_scroll') {
-    return <ImmersiveArticlePage />;
-  }
-  return <ArticlePage />;
-}
 
 // The publish gate for every /read/* article route. `useArticleAccess` reads
 // the same ARTICLE_LIVE map ReadIndex's contents list reads, so a route not
@@ -52,11 +39,12 @@ function ArticleRouteSwitch() {
 //
 // Since 2026-10-01 the map is the default, not the whole answer: a story can
 // be published or taken down from its own page, and that state is read from
-// the API once per page load. While a visitor's read is in flight the route
-// waits on the loader; it settles to the map if the read fails.
+// the API on entry. While a visitor's read is in flight the route waits
+// on the loader. A failed lookup cannot verify access.
 const ArticleGate: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => {
   const allowed = useArticleAccess(href);
-  if (allowed === 'pending') return <EmblemLoader />;
+  if (allowed === 'pending') return <PublicationCheck checking>{null}</PublicationCheck>;
+  if (allowed === 'unavailable') return <ArticleUnavailable />;
   if (!allowed) {
     return (
       <ErrorBoundary>
@@ -66,7 +54,7 @@ const ArticleGate: React.FC<{ href: string; children: React.ReactNode }> = ({ hr
       </ErrorBoundary>
     );
   }
-  return <>{children}</>;
+  return <PublicationCheck checking={allowed === 'rechecking'}>{children}</PublicationCheck>;
 };
 
 const SharedCollection = lazyWithRetry(() => import('./components/SharedCollection').then(m => ({ default: m.SharedCollection })));
@@ -140,8 +128,6 @@ const ForYourSpacePage = lazyWithRetry(() => import('./pages/ForYourSpacePage'))
 const SpacesPage = lazyPreload(() => import('./pages/SpacesPage'), EmblemLoader);
 const StartHerePage = lazyWithRetry(() => import('./pages/StartHerePage'));
 const DiscoverPage = lazyWithRetry(() => import('./pages/DiscoverPage'));
-const ArticlePage = lazyWithRetry(() => import('./pages/ArticlePage'));
-const ImmersiveArticlePage = lazyWithRetry(() => import('./pages/ImmersiveArticlePage'));
 // Immersive long-reads (espresso + gold scrolling articles) for the Read section.
 const ReadIndex = lazyPreload(() => import('./pages/read/ReadIndex'), EmblemLoader);
 const LeafToLiquor = lazyWithRetry(() => import('./pages/read/LeafToLiquor'));
@@ -198,7 +184,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchStore } from './lib/storefrontApi';
 import { LEARN_STORIES } from './constants';
 import { Story, ContentType, ViewState, Person, InventoryItem, Section } from './types';
-import type { Account, DbArticle } from './types';
+import type { Account } from './types';
 import { useAppStore } from './lib/store';
 import { api } from './lib/api';
 import { authPagePath } from './lib/authNavigation';
@@ -210,10 +196,8 @@ import {
   resolveCheckoutStoreSlug,
   shouldFetchCheckoutStore,
 } from './lib/publicCartDomain';
-import { getArticleRenderMode } from './lib/articleRenderMode';
-import { useAuth } from './hooks/useAuth';
+import { useAuth, useSharedAuthSession } from './hooks/useAuth';
 import { useFavoritesSync } from './hooks/useFavoritesSync';
-import { useOfflineSync } from './hooks/useOfflineSync';
 import { useTastingJournalSync } from './hooks/useTastingJournalSync';
 import { useTeaDiscoverySync } from './hooks/useTeaDiscoverySync';
 import { useCompassSync } from './hooks/useCompassSync';
@@ -305,6 +289,8 @@ const AppContent = () => {
   }, []);
 
   const location = useLocation();
+  const restoreReadingOffset = /^\/(?:article|read)\//.test(location.pathname)
+    && articleReturnLink(location.key)?.scrollY !== undefined;
   // Grid taps keep Shop mounted behind AlcoveModal, preserving scroll and
   // filters. Direct product links have no background and render ProductPage.
   const backgroundLocation = (location.state as { background?: Location } | null)?.background;
@@ -336,13 +322,14 @@ const AppContent = () => {
     return () => { off(); stop(); };
   }, []);
   useFavoritesSync(syncEnabled);
-  useOfflineSync(syncEnabled);
   useTastingJournalSync(syncEnabled);
   useTeaDiscoverySync(syncEnabled);
   useCompassSync(syncEnabled);
   useNotesSync(syncEnabled);
 
   const queryClient = useQueryClient();
+  const clearPrivateQueries = useCallback(() => queryClient.clear(), [queryClient]);
+  useSharedAuthSession(clearPrivateQueries);
   // The immersive Read long-reads (/read and /read/*) scroll the document
   // normally; pull-to-refresh must stay OFF there or a downward read-scroll
   // from the top gets mistaken for a pull gesture (the page refreshes and the
@@ -424,7 +411,7 @@ const AppContent = () => {
         // Deliberate link click, go to top
         window.scrollTo(0, 0);
         isNavClick.current = false;
-      } else {
+      } else if (!restoreReadingOffset) {
         // Browser back/forward, restore saved position
         requestAnimationFrame(() => {
           window.scrollTo(0, scrollPositions.current[activeSection]);
@@ -432,18 +419,19 @@ const AppContent = () => {
       }
       prevSection.current = activeSection;
     }
-  }, [activeSection]);
+  }, [activeSection, restoreReadingOffset]);
 
   // Reset scroll on any pathname change. The activeSection effect above only
   // fires for Section-tracked routes; pages like /signin, /signup, /account/*
   // are not in that enum, so without this they inherit the previous scrollY.
   // Back and Forward restore the entry's place instead (src/hooks/useRouteScroll.ts).
-  useRouteScroll(location, !!backgroundLocation);
+  useRouteScroll(location, !!backgroundLocation, restoreReadingOffset);
 
-  // Update document title on section change
+  // Magazine editions set their own title, including on cached Back navigation.
+  const isArticleEdition = location.pathname.startsWith('/article/');
   useEffect(() => {
-    document.title = sectionTitle(activeSection);
-  }, [activeSection]);
+    if (!isArticleEdition) document.title = sectionTitle(activeSection);
+  }, [activeSection, isArticleEdition]);
 
   const setActiveSection = useCallback((section: Section) => {
     if (section === activeSection) {

@@ -29,8 +29,8 @@ export interface PlateDef {
 }
 
 const PlateRow: React.FC<{ initial: PlateDef[] }> = ({ initial }) => {
-  const { isOwner, editing, previewVisitor, plates, setPlates } = useStoryEdit();
-  const liveEdit = isOwner && editing && !previewVisitor;
+  const { isOwner, editing, previewVisitor, restoring, plates, setPlates } = useStoryEdit();
+  const liveEdit = isOwner && editing && !previewVisitor && !restoring;
   const [dragIdx, setDragIdx] = useState<number | null>(null);
 
   // The effective list of slots: the draft's order if set, else the coded order.

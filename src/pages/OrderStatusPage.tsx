@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { buildPublicProductHref } from '../lib/publicProductNavigation';
+import type { AgreedOrderItem } from '../lib/orderTrackingDomain';
 import { sameCurrency } from '../lib/currency';
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Search } from 'lucide-react';
 import { api, hasToken } from '../lib/api';
+import { authPagePath } from '../lib/authNavigation';
 import { buildOrderMessage } from '../lib/whatsapp';
 import { resolveContactChannels } from '../lib/contact';
 import { useShopPrice } from '../components/shop/shopPrice';
@@ -18,6 +21,23 @@ import { TYPOGRAPHY_CLASSES } from '../designTokens';
 
 const inputClass =
   'w-full bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors';
+
+function ReceiptItemName({ name, line }: { name: string; line?: AgreedOrderItem }) {
+  if (!line?.product_id || !line.public_store_slug || line.quantity_unit !== 'g') {
+    return <span className="min-w-0 flex-1 break-words">{name}</span>;
+  }
+  return (
+    <Link
+      to={buildPublicProductHref({ id: line.product_id }, line.public_store_slug)}
+      state={{ fromReceipt: true }}
+      rel="noreferrer"
+      referrerPolicy="no-referrer"
+      className="tap-target min-w-0 flex-1 justify-start text-tea-gold underline"
+    >
+      <span className="min-w-0 break-words">{name}</span>
+    </Link>
+  );
+}
 
 const OrderStatusPage: React.FC = () => {
   const { ref: trackingToken } = useParams<{ ref: string }>();
@@ -37,7 +57,11 @@ const OrderStatusPage: React.FC = () => {
   const [claimError, setClaimError] = useState<string | null>(null);
   const claimOrder = async () => {
     if (!trackingToken || claiming) return;
-    if (!hasToken()) { navigate(`/signin?returnTo=${encodeURIComponent(`/order/${trackingToken}`)}`); return; }
+    if (!hasToken()) {
+      const selectedInvoice = invoiceId ? `?${new URLSearchParams({ invoice: invoiceId })}` : '';
+      navigate(authPagePath('signin', `/order/${encodeURIComponent(trackingToken)}${selectedInvoice}`));
+      return;
+    }
     setClaiming(true); setClaimError(null);
     try { await api.inquiries.claim(trackingToken); navigate('/account/orders'); }
     catch (error) { setClaimError(error instanceof Error ? error.message : 'Could not add this order. Try again.'); }
@@ -63,15 +87,25 @@ const OrderStatusPage: React.FC = () => {
     setUnavailable(false);
     setInquiry(null);
     const guard = createAsyncResultGuard();
-    loadTrackingRequest(() => api.inquiries.getByTrackingToken(trackingToken, invoiceId))
-      .then((result) => {
-        if (!guard.isCurrent()) return;
-        if (result.status === 'found') setInquiry(result.inquiry);
-        setNotFound(result.status === 'missing');
-        setUnavailable(result.status === 'unavailable');
-        setLoading(false);
-      });
-    return () => guard.cancel();
+    let latestRequest = 0;
+    const refresh = async () => {
+      const request = ++latestRequest;
+      const result = await loadTrackingRequest(() => api.inquiries.getByTrackingToken(trackingToken, invoiceId));
+      if (!guard.isCurrent() || request !== latestRequest) return;
+      setInquiry(result.status === 'found' ? result.inquiry : null);
+      setNotFound(result.status === 'missing');
+      setUnavailable(result.status === 'unavailable');
+      setLoading(false);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') void refresh();
+    };
+    void refresh();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      guard.cancel();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [trackingToken, invoiceId, reloadKey]);
 
   const handleLookup = (e: React.FormEvent) => {
@@ -110,6 +144,9 @@ const OrderStatusPage: React.FC = () => {
     inquiry?.order?.status !== 'Draft' && inquiry?.order?.status !== 'Void' &&
     showsPaymentActions(journey, inquiry?.payment) &&
     Boolean(inquiry?.payment?.pay_url || shouldOfferPaymentClaim(inquiry?.payment));
+  const paymentDeadlineMs = inquiry?.order?.status === 'Void' || inquiry?.payment?.hold_expired
+    ? 0
+    : Date.parse(inquiry?.payment?.payment_deadline ?? '');
   const formatStoredUsd = (amount: number) => {
     const safe = Number.isFinite(amount) ? amount : 0;
     if (sameCurrency(inquiry?.currency, shopPrice.code) && (shopPrice.code !== 'USD' || Number.isInteger(safe))) return shopPrice.total(safe);
@@ -258,12 +295,12 @@ const OrderStatusPage: React.FC = () => {
 
           {/* Line items */}
           <div className="border-t border-tea-border">
-            {items.map((item: any) => (
+            {items.map((item, index) => (
               <div
                 key={item.lineKey || `${item.id}:${item.packGrams ?? item.quantityGrams}`}
                 className="flex justify-between items-baseline py-2 text-ui-14 text-tea-text border-b border-tea-border last:border-0"
               >
-                <span className="flex-1 truncate">{item.name}</span>
+                <ReceiptItemName name={item.name} line={showingAgreedItems ? inquiry.invoice_items[index] : undefined} />
                 <span className="text-tea-text-sec text-ui-13 mx-4 font-mono tabular-nums">
                   {trackingItemQuantity(item)}
                 </span>
@@ -311,12 +348,14 @@ const OrderStatusPage: React.FC = () => {
             key={`sandbox:${trackingToken}:${inquiry.order.invoice_id || inquiry.invoice_id}`}
             trackingToken={trackingToken}
             invoiceId={inquiry.order.invoice_id || inquiry.invoice_id}
+            paymentDeadlineMs={paymentDeadlineMs}
             onConfirmed={() => setReloadKey(k => k + 1)}
           />}
           {trackingToken && inquiry.order && <PayPalCheckout
             key={`live:${trackingToken}:${inquiry.order.invoice_id || inquiry.invoice_id}`}
             trackingToken={trackingToken}
             invoiceId={inquiry.order.invoice_id || inquiry.invoice_id}
+            paymentDeadlineMs={paymentDeadlineMs}
             onConfirmed={() => setReloadKey(k => k + 1)}
           />}
           {(journey || offersPayment) && (

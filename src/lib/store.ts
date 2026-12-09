@@ -8,6 +8,7 @@ import { minimumOrderGrams, quoteGrams } from './teaPricing';
 import { capTastingJournal } from './tastingJournalCap';
 import { matchesEventTastingEntry } from './tastingAccessors';
 import { listenForOtherTabJournal } from './tastingJournalTabs';
+import { setPendingFavorite } from './favoriteEdits';
 
 /**
  * What one cart line costs.
@@ -155,8 +156,7 @@ interface AppState {
   // Favorite Teas (shareable collection)
   favoriteTeas: string[];
   toggleFavoriteTea: (id: string) => void;
-  clearFavoriteTeas: () => void;
-  mergeFavorites: (serverFavorites: string[]) => void;
+  setFavoriteTea: (id: string, saved: boolean) => void;
 
   // Sidebar
   sidebarCollapsed: boolean;
@@ -338,7 +338,7 @@ const APP_STORAGE_KEY = 'teajia-storage';
 
 const createdAppStore = create<AppState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       // Admin Cart / Transaction Builder
       cart: [],
       isCartOpen: false,
@@ -493,17 +493,15 @@ const createdAppStore = create<AppState>()(
 
       // Favorite Teas
       favoriteTeas: [],
-      toggleFavoriteTea: (id) =>
-        set((state) => ({
-          favoriteTeas: state.favoriteTeas.includes(id)
-            ? state.favoriteTeas.filter((fid) => fid !== id)
-            : [...state.favoriteTeas, id],
-        })),
-      clearFavoriteTeas: () => set({ favoriteTeas: [] }),
-      mergeFavorites: (serverFavorites) =>
-        set((state) => ({
-          favoriteTeas: [...new Set([...state.favoriteTeas, ...serverFavorites])],
-        })),
+      toggleFavoriteTea: (id) => get().setFavoriteTea(id, !get().favoriteTeas.includes(id)),
+      setFavoriteTea: (id, saved) =>
+        set((state) => {
+          const { activeUserId, activeAccountId, favoriteTeas } = state;
+          if (activeUserId) setPendingFavorite({ userId: activeUserId, accountId: activeAccountId }, id, saved);
+          return {
+            favoriteTeas: saved ? [...new Set([...favoriteTeas, id])] : favoriteTeas.filter(favorite => favorite !== id),
+          };
+        }),
 
       // Sidebar
       sidebarCollapsed: false,

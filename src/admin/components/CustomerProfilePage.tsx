@@ -7,6 +7,7 @@ import {
   Lock, Save,
 } from 'lucide-react';
 import { api } from '../../lib/api';
+import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { CONTACT_RELATIONSHIP_ORDER, CONTACT_RELATIONSHIP_TAXONOMY } from '../../lib/contactTaxonomy';
 import { ContactRelationshipKind, Customer, Product } from '../types';
 import { useProducts } from '../hooks/useAdminData';
@@ -320,9 +321,12 @@ function orderAmount(order: { computed_total?: unknown; total?: unknown }): numb
 
 export const CustomerProfilePage: React.FC = () => {
   const { customerId } = useParams<{ customerId: string }>();
-  const { key: [account, user] } = usePrivateQueryScope();
-  // Never carry over another person's history or an open invoice while switching profiles.
-  return customerId ? <CustomerProfile key={JSON.stringify([account, user, customerId])} customerId={customerId} /> : null;
+  const scope = usePrivateQueryScope();
+  const access = useAppStore(state => [selectIsOwnerTier(state), selectHasBundle(state, 'sell'),
+    selectHasBundle(state, 'gather'), selectHasBundle(state, 'catalog'), selectHasBundle(state, 'publish')].join(','));
+  // A renewal in any tab can change what this clerk may see on the same profile.
+  return customerId && scope.ready
+    ? <CustomerProfile key={JSON.stringify([...scope.key, access, customerId])} customerId={customerId} /> : null;
 };
 
 const CustomerProfile = ({ customerId }: { customerId: string }) => {
@@ -362,10 +366,10 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
       read(api.customers.getTeas(customerId), setTeas);
       read(api.customers.getEvents(customerId), setEvents);
       read(api.customers.getOrders(customerId), setOrders);
+      read(api.events.getCustomerJourney(customerId), setJourney);
     }).catch(() => {
       if (current) showToast('Failed to load profile', 'error');
     }).finally(() => { if (current) setLoading(false); });
-    read(api.events.getCustomerJourney(customerId), setJourney);
     return () => { current = false; };
   }, [customerId, showToast]);
 

@@ -13,7 +13,7 @@ import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAuth } from '../../hooks/useAuth';
 import { selectHasBundle, useAppStore } from '../../lib/store';
 
-import { api, hydrateAccountStateFromToken, isTokenScopedToAccount } from '../../lib/api';
+import { api, getTokenClaims, hydrateAccountStateFromToken, isTokenScopedToAccount } from '../../lib/api';
 import { authPagePath, authReturnTo } from '../../lib/authNavigation';
 import { fetchStoreEvents } from '../../lib/storefrontApi';
 import { hydrateTastingJournal } from '../../lib/tastingJournalSync';
@@ -301,37 +301,51 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
   // ── Location switch ──────────────────────────────────────────────────────────
   const handleSwitchLocation = async (membership: AccountMembership) => {
-    if (membership.account_id === activeAccountId || switchingTo) return;
+    const target = membership.account_id;
+    if (target === activeAccountId || switchingTo) return;
     const prevAccountId = activeAccountId;
     const prevSlug = activeMembership?.slug ?? null;
+    const userId = useAppStore.getState().activeUserId;
+    const isSelected = () => {
+      const state = useAppStore.getState();
+      return state.activeUserId === userId && state.activeAccountId === target;
+    };
+    const canApply = () => isSelected() && (!auth.isAuthenticated || isTokenScopedToAccount(target, userId));
 
-    setSwitchingTo(membership.account_id);
+    setSwitchingTo(target);
 
     setShopStoreSlug(membership.slug);
-    setActiveAccountId(membership.account_id);
+    setActiveAccountId(target);
 
     try {
       if (auth.isAuthenticated) {
-        await api.accounts.switch(membership.account_id);
+        await api.accounts.switch(target);
         hydrateAccountStateFromToken();
+        if (!canApply()) return;
         try {
-          const account = await api.accounts.get(membership.account_id);
+          const account = await api.accounts.get(target);
+          if (!canApply()) return;
           setActiveAccount(account);
           if (account.currency_default) {
             setCurrency(account.currency_default as Currency);
           }
         } catch { /* non-critical */ }
       }
+      if (!canApply()) return;
       queryClient.invalidateQueries();
       if (!activeAccount?.currency_default) {
         setCurrency(getCurrencyFromSlug(membership.slug));
       }
     } catch {
-      setShopStoreSlug(prevSlug);
-      setActiveAccountId(prevAccountId);
+      const claims = getTokenClaims();
+      const stillAtOrigin = !auth.isAuthenticated || (claims?.sub === userId && (claims?.active_account_id ?? null) === prevAccountId);
+      if (isSelected() && stillAtOrigin) {
+        setShopStoreSlug(prevSlug);
+        setActiveAccountId(prevAccountId);
+      }
     } finally {
       setSwitchingTo(null);
-      if (panelView === 'location-switcher') backToMain();
+      if (panelView === 'location-switcher' && useAppStore.getState().activeUserId === userId) backToMain();
     }
   };
 

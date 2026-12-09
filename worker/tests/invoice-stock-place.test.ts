@@ -73,6 +73,48 @@ describe('an invoice line takes its tea from a place', () => {
     expect(late.body.code).toBe('already_taken');
   });
 
+  it.each([
+    "fulfillment_claim_token = 'settling', fulfillment_claimed_at = datetime('now')",
+    "status = 'Void'",
+  ])('refuses a choice when another invoice action wins the write window (%s)', async (assignment) => {
+    const db = seed();
+    const prepare = db.prepare.bind(db);
+    db.prepare = (sql: string) => {
+      if (sql.startsWith('UPDATE invoice_line_items SET stock_place_id')) {
+        db.sqlite.prepare(`UPDATE invoices SET ${assignment} WHERE id = ?`).run(INVOICE);
+      }
+      return prepare(sql);
+    };
+    const result = await admin(db, `/api/invoices/${INVOICE}/items/line-1/stock-place`, 'PUT', { place_id: 'house' });
+    expect(result.status, JSON.stringify(result.body)).toBe(409);
+    expect(db.sqlite.prepare("SELECT stock_place_id FROM invoice_line_items WHERE id = 'line-1'").get())
+      .toEqual({ stock_place_id: null });
+    expect([grams(db), at(db, 'shop'), at(db, 'house')]).toEqual([629, 489, 140]);
+  });
+
+  it('keeps a chosen place through a reordered duplicate line edit and settles the revised quantities', async () => {
+    const db = seed();
+    db.sqlite.prepare(`INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, quantity, price_at_sale, quantity_unit)
+      VALUES ('line-2', ?, ?, 'san-he', 12, 1, 'g')`).run(ACCOUNT, INVOICE);
+    expect((await admin(db, `/api/invoices/${INVOICE}/items/line-1/stock-place`, 'PUT', { place_id: 'house' })).status).toBe(200);
+
+    const lines = [
+      { previous_line_id: 'line-2', product_id: 'san-he', quantity: 12, price_at_sale: 1 },
+      { previous_line_id: 'line-1', product_id: 'san-he', quantity: 80, price_at_sale: 1 },
+    ];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const saved = await admin(db, `/api/invoices/${INVOICE}/items`, 'PUT', { lineItems: lines });
+      expect(saved.status, JSON.stringify(saved.body)).toBe(200);
+    }
+    expect([grams(db), at(db, 'shop'), at(db, 'house')]).toEqual([629, 489, 140]);
+    const paid = await admin(db, `/api/invoices/${INVOICE}/mark-paid`, 'POST', { request_id: 'mark-paid-edited-places' });
+    expect(paid.status, JSON.stringify(paid.body)).toBe(200);
+    expect([grams(db), at(db, 'shop'), at(db, 'house')]).toEqual([537, 477, 60]);
+    expect(db.sqlite.prepare('SELECT id, stock_place_id FROM invoice_line_items ORDER BY id').all()).toEqual([
+      { id: 'line-1', stock_place_id: 'house' }, { id: 'line-2', stock_place_id: 'shop' },
+    ]);
+  });
+
   it('takes an unchosen line from the place holding the most', async () => {
     const db = seed();
     await admin(db, `/api/invoices/${INVOICE}/mark-paid`, 'POST', { request_id: 'mark-paid-request-1' });
