@@ -93,7 +93,7 @@ export async function withdrawAsk(db: D1Database, table: { id: string; account_i
   }
   await db.batch([
     db.prepare(`UPDATE tea_space_asks SET status = 'withdrawn', answered_at = COALESCE(answered_at, datetime('now'))
-      WHERE id = ? AND status = 'asked'`).bind(ask.id),
+      WHERE id = ? AND status IN ('asked', 'no')`).bind(ask.id),
     db.prepare(`UPDATE events SET lifecycle_status = 'cancelled', status = 'closed', updated_at = datetime('now')
       WHERE id = ? AND account_id = ? AND lifecycle_status = 'draft'`).bind(table.id, table.account_id),
   ]);

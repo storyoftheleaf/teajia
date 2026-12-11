@@ -94,7 +94,7 @@ describe('hosting at someone else’s tea space', () => {
     expect((await call(`/api/me/tables/${table.id}/withdraw`, { who: 'ana', method: 'PUT' })).status).toBe(404);
     expect((await call(`/api/me/tables/${table.id}/withdraw`, { who: 'cy', method: 'PUT' })).status).toBe(200);
     expect(event(table.id)).toMatchObject({ status: 'closed', lifecycle_status: 'cancelled' });
-    expect((await (await call('/api/me/tables', { who: 'cy' })).json()).tables[0].space_ask).toBe('no');
+    expect((await (await call('/api/me/tables', { who: 'cy' })).json()).tables[0].space_ask).toBe('withdrawn');
   });
 
   it('the host takes back an ask still waiting, and the owner no longer sees it', async () => {

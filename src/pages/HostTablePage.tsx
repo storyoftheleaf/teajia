@@ -255,7 +255,7 @@ function TableMade({ id, justMade, spaces, onAnother }: {
   // A table held for an owner's yes can be taken back, waiting or told not this time.
   const withdraw = useMutation({
     mutationFn: () => api.tables.withdraw(id),
-    onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['host-tables-last'] }); void queryClient.invalidateQueries({ queryKey: ['host-table-link'] }); onAnother(); },
+    onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['host-tables-last'] }); void queryClient.invalidateQueries({ queryKey: ['host-table-link'] }); void queryClient.invalidateQueries({ queryKey: ['host-table'] }); onAnother(); },
   });
   const made = justMade ?? (table && {
     link: table.link,
@@ -281,30 +281,31 @@ function TableMade({ id, justMade, spaces, onAnother }: {
   return (
     <div data-testid="table-made">
       {waiting
-        ? <h1 className="htc-title htc-rise">The table <span className="htc-gi">{ask.status === 'asked' ? 'is asked for.' : 'is not this time.'}</span></h1>
+        ? <h1 className="htc-title htc-rise">The table <span className="htc-gi">{ask.status === 'asked' ? 'is asked for.' : ask.status === 'withdrawn' ? 'is taken back.' : 'is not this time.'}</span></h1>
         : <h1 className="htc-title htc-rise">The table <span className="htc-gi">is set.</span></h1>}
       <div className="htc-rise" style={{ '--htc-i': 1 } as CSSProperties}>
         <TableCardSealed value={value} space={space} />
       </div>
-      {waiting ? (
+      {!waiting && (
+        <div className="htc-rise" style={{ '--htc-i': 3 } as CSSProperties}>
+          <input className="htc-link" type="text" aria-label="Table link" value={link} readOnly onFocus={event => event.target.select()} />
+          <ShareLinkRow className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />
+        </div>
+      )}
+      {waiting && ask.status !== 'withdrawn' && (
         <p className={`${textClass} htc-rise mt-3`} style={{ '--htc-i': 3 } as CSSProperties} data-testid="table-asked">
           {ask.status === 'asked'
             ? `${owner} will see it on their hosting page. The link opens once they say yes.`
             : `${owner} can’t have it at ${ask.space} this time. The table stays closed.`}
         </p>
-      ) : null}
-      {waiting ? ((ask.status === 'asked' || ask.status === 'no') && (
+      )}
+      {waiting && ask.status !== 'withdrawn' && (
         <div className="htc-rise mt-3" style={{ '--htc-i': 3 } as CSSProperties}>
           <Button type="button" variant="quiet" className="tap-target" data-testid="table-withdraw"
             disabled={withdraw.isPending} onClick={() => withdraw.mutate()}>
             {ask.status === 'asked' ? 'Take back the ask' : 'Let this table go'}
           </Button>
           {withdraw.isError && <p className={`${textClass} mt-2`} role="alert">That did not go through. Try again.</p>}
-        </div>
-      )) : (
-        <div className="htc-rise" style={{ '--htc-i': 3 } as CSSProperties}>
-          <input className="htc-link" type="text" aria-label="Table link" value={link} readOnly onFocus={event => event.target.select()} />
-          <ShareLinkRow className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />
         </div>
       )}
       <div className="htc-rise mt-4 flex flex-wrap items-center justify-between gap-2" style={{ '--htc-i': 4 } as CSSProperties}>
