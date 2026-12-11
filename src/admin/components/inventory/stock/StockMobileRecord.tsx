@@ -59,7 +59,7 @@ export function StockMobileRecord({product,name,teaCode,onOpenTea,onOpen,lowStoc
   <header className="stock-identity">
    <div className="stock-title-line">
     <div className="stock-title" id={`cell-${index}-0`}>
-      {/* Wrapped so the title's own button styles leave it small, on its own line above the name. */}
+      {/* Wrapped so the title's own button styles leave it small, beside the name. */}
       {teaCode && onOpenTea && !editing && <span className="stock-title-code"><TeaCodeButton code={teaCode} name={cardTitle} onOpen={onOpenTea} /></span>}
       {editing ? <GhostInput id={`ghost-${index}-0`} ariaLabel="Product name" value={name} onSave={onUpdate} className={T.h3}/>
         : draftIdentity && !canEditDraftName ? <span className={`${T.h3} block truncate`} title={cardTitle}>{cardTitle}</span>

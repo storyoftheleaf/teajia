@@ -1,7 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { TeaCup } from '../TeaCupIcon';
 import { TeaPanelSummary } from '../tea/TeaPanelSummary';
-import { useCustomers, useProducts } from '../../admin/hooks/useAdminData';
+import { useProducts } from '../../admin/hooks/useAdminData';
+import { useSupplierCodes } from '../../admin/hooks/useTeaShortCode';
 import { teaShortCode } from '../../lib/shortCodes';
 import { sharedStockRecordId, sharedStockRecordHref } from '../../lib/sharedTeaRecord';
 import { CurateRecordTools } from '../curate/CurateRecordTools';
@@ -96,8 +97,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const allNotes = useNotesStore(s => s.notes);
   const purchases = useLibraryPurchases();
   const stockProducts = useProducts({ enabled: !previewEntry });
-  const { data: suppliers = [] } = useCustomers();
-  const supplierCodes = new Map(suppliers.filter(supplier => supplier.vendorCode).map(supplier => [supplier.id, supplier.vendorCode!]));
+  const supplierCodes = useSupplierCodes();
   const arrival = useArrivalStep();
   const [tastingOpen, setTastingOpen] = useState(false);
   const [askLeafUsed, setAskLeafUsed] = useState(false);
