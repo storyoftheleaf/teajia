@@ -3957,11 +3957,11 @@ body:has([data-supplier-order-sheet]) .bottom-nav-bar {
 html:has(.tj-immersive) .status-strip { background: var(--tj-read-bg); }
 
 /* bottom: offset, positions fixed elements clear above the bar */
-.bottom-nav    { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+.bottom-nav    { bottom: calc(80px + env(safe-area-inset-bottom, 0px) + var(--vv-lift, 0px)); }
 @media (min-width: 1024px) { .bottom-nav { bottom: 0; } }
 
 /* bottom: offset, positions fixed elements 1rem above that clearance */
-.bottom-nav-gap { bottom: calc(1rem + 80px + env(safe-area-inset-bottom, 0px)); }
+.bottom-nav-gap { bottom: calc(1rem + 80px + env(safe-area-inset-bottom, 0px) + var(--vv-lift, 0px)); }
 @media (min-width: 1024px) { .bottom-nav-gap { bottom: 1rem; } }
 
 /* ==============================   Page chrome, canonical wide / narrow wrappers

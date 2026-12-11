@@ -48,3 +48,93 @@ export function useSheetAboveKeyboard(): React.CSSProperties | undefined {
   const inset = useKeyboardInset();
   return inset > 0 ? { bottom: inset, paddingBottom: 8 } : undefined;
 }
+
+/** More than this and something other than Safari's toolbar is covering the foot. */
+const TOOLBAR_MAX_PX = 160;
+
+/** How long after focus leaves a field the keyboard is given to finish leaving. */
+const KEYBOARD_SETTLE_MS = 450;
+
+function isTyping(el: Element | null): boolean {
+  if (!el) return false;
+  if (el instanceof HTMLElement && el.isContentEditable) return true;
+  if (el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return true;
+  if (el instanceof HTMLInputElement) {
+    return !['button', 'checkbox', 'radio', 'range', 'submit', 'reset', 'file', 'color', 'image'].includes(el.type);
+  }
+  return false;
+}
+
+/**
+ * Pixels of the screen's foot that Safari is covering while nobody is typing,
+ * or 0. iOS Safari (26 especially) sometimes leaves a fixed element where the
+ * page's foot was before its toolbar slid back up, or after the keyboard went
+ * away, so a bar fixed to the bottom ends up under the toolbar. The visual
+ * viewport still knows where the visible foot is; the gap is how far to lift.
+ */
+export function toolbarCover(
+  innerHeight: number,
+  viewport: { height: number; offsetTop: number; scale: number } | null | undefined,
+  typing: boolean,
+): number {
+  if (!viewport || typing) return 0;
+  if (viewport.scale > 1.01) return 0;
+  const covered = Math.round(innerHeight - viewport.height - viewport.offsetTop);
+  if (covered < 2) return 0;
+  // Taller than any toolbar: a keyboard still sliding away, not Safari's chrome.
+  if (covered > TOOLBAR_MAX_PX) return 0;
+  return covered;
+}
+
+/**
+ * Keeps the phone's bottom bars (navigation, upper storey, edge fade) on the
+ * visible foot of the screen: writes `--vv-lift` on <html>, which
+ * `--bottom-nav-floor` in tokens.css adds to the bars' resting place.
+ */
+export function useBottomBarLift(): void {
+  useEffect(() => {
+    const vv = typeof window !== 'undefined' ? window.visualViewport : null;
+    if (!vv) return;
+    const root = document.documentElement;
+    let frame = 0;
+    let last = -1;
+    let settleTimer = 0;
+    const read = () => {
+      frame = 0;
+      const lift = toolbarCover(window.innerHeight, vv, settleTimer !== 0 || isTyping(document.activeElement));
+      if (lift === last) return;
+      last = lift;
+      if (lift) root.style.setProperty('--vv-lift', `${lift}px`);
+      else root.style.removeProperty('--vv-lift');
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(read); };
+    read();
+    vv.addEventListener('resize', schedule);
+    vv.addEventListener('scroll', schedule);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('pageshow', schedule);
+    window.addEventListener('orientationchange', schedule);
+    document.addEventListener('focusin', schedule);
+    // The keyboard takes a moment to slide away after focus leaves; reading
+    // the shrinking viewport meanwhile would lift the bars and drop them again.
+    const settle = () => {
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => { settleTimer = 0; schedule(); }, KEYBOARD_SETTLE_MS);
+    };
+    document.addEventListener('focusout', settle);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      if (settleTimer) clearTimeout(settleTimer);
+      vv.removeEventListener('resize', schedule);
+      vv.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('pageshow', schedule);
+      window.removeEventListener('orientationchange', schedule);
+      document.removeEventListener('focusin', schedule);
+      document.removeEventListener('focusout', settle);
+      root.style.removeProperty('--vv-lift');
+    };
+  }, []);
+}

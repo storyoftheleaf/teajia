@@ -12,6 +12,7 @@
   | `bottom-nav-gap` | Fixed/absolute elements positioned 1rem above the nav |
   - On `lg`+, all of these automatically reset to 0/standard values — no extra `lg:` class needed.
   - For sticky footer bars inside `fixed inset-0` panels: use `pb-nav-gap` on the footer div (resets to `pb-4` on desktop).
+  - Anything fixed to the phone's foot rests on `--bottom-nav-floor` (tokens.css), never on a bare `env(safe-area-inset-bottom)`: it carries `--vv-lift`, which `useBottomBarLift` (`src/lib/useKeyboardInset.ts`, mounted by BottomTabBar) sets when iOS Safari leaves fixed bars under its toolbar.
 - **Full-screen admin overlays use `z-modal` (40)**, not `z-50`. AccountPanel (`z-modal`) and its backdrop (`z-drawer`) are rendered later in App.tsx's DOM, so they correctly appear on top at equal z-index. Using `z-50` blocks AccountPanel from opening.
 - All reusable UI styles → `src/styles/card-utilities.css`
 - **Typography**: use `TYPOGRAPHY_CLASSES` from `src/designTokens.ts` for new headings/body text (`h1`–`h3`, `body`, `label`, `nav`, etc.) — do not hardcode raw font/size/leading combos
