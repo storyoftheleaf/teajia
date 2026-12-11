@@ -1,4 +1,5 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { CustomerTasting, InventoryItem } from '../../../types';
 import { resolveTermLabel, TASTING_CATEGORY_ORDER } from '../../../data/tastingTaxonomy';
 import { BODY, HEADING, LABEL } from '../../shared/typeRoles';
@@ -7,6 +8,7 @@ import { ProductImpressions, type ProductImpression } from '../ProductImpression
 import { AlcoveSectionHeading } from './AlcoveSectionHeading';
 import { AlcoveTastingPlate } from './AlcoveTastingPlate';
 import type { ProductResearchResolution } from '../../../wisdom/productResearch';
+import { CURATOR } from '../../../lib/curator';
 
 /** Converts a string to Title Case */
 function toTitleCase(str: string): string {
@@ -49,8 +51,8 @@ interface AlcoveCharacterBandProps {
   verifiedOnly?: boolean;
   /** The product page sets the tasting journal after the story instead of here. */
   journalElsewhere?: boolean;
-  /** On a tea's page the shop's own tasting opens the facts box (Adrian, 2026-12-07):
-   *  'lot' renders only that opening, 'rest' everything else. */
+  /** On a tea's page the notes stand above the facts (Adrian, 2026-12-11):
+   *  'lot' renders only the notes, 'rest' everything else. */
   part?: 'lot' | 'rest';
 }
 
@@ -117,8 +119,52 @@ function TermLine({ label, terms, onTermClick }: {
   );
 }
 
-/** How the shop's own notes are signed on a tea's page (Adrian, 2026-12-07). */
+/** How the shop's own notes are signed in the quick card's band. */
 export const CURATOR_SIGNATURE = 'Teajia, curator';
+
+/**
+ * Notes on a tea's page, above the facts (Adrian, 2026-12-11): his own note
+ * first, three lines with Read more, signed with his name linking to his page,
+ * the taste words in one row, then the guests' quotes he approved, the first
+ * shown and the rest behind More notes.
+ */
+function TeaNotes({ quotes, lines, guests, onTermClick }: {
+  quotes: { id: string; text: string }[];
+  lines: { id: string; label: string; terms: string[] }[];
+  guests: ProductImpression[];
+  onTermClick?: (termId: string, categoryId: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [moreGuests, setMoreGuests] = useState(false);
+  const own = quotes.map(note => note.text).join('\n\n');
+  const long = own.length > 220 || quotes.length > 1;
+  const shownGuests = moreGuests ? guests : guests.slice(0, 1);
+  return (
+    <section aria-label="Notes" className="tea-notes" data-testid="own-tasting">
+      {own && <figure className="tea-notes__own m-0">
+        <blockquote id="tea-notes-own" className={`${BODY} m-0 whitespace-pre-line italic text-tea-text ${open ? '' : 'line-clamp-3'}`}>{own}</blockquote>
+        {long && <button type="button" className="tea-notes__more tap-target" aria-expanded={open} aria-controls="tea-notes-own"
+          onClick={() => setOpen(value => !value)}>{open ? 'Read less' : 'Read more'}</button>}
+        <figcaption className={`${LABEL} m-0`}><Link to={CURATOR.href} className="tea-notes__name">{CURATOR.name}</Link></figcaption>
+      </figure>}
+      {lines.length > 0 && <dl className="own-tasting-words m-0">
+        {lines.map(({ id, label, terms }) => <div key={id} className="own-tasting-word">
+          <dt className={`${LABEL} text-tea-text-dim`}>{label}</dt>
+          <dd className="m-0"><CharacterTerms className={`${BODY} text-tea-text`} labels={terms.map(resolveTermLabel)}
+            onChoose={onTermClick && (index => onTermClick(terms[index], id))} /></dd>
+        </div>)}
+      </dl>}
+      {guests.length > 0 && <div className="tea-notes__guests">
+        {shownGuests.map(guest => <figure key={guest.id} className="m-0 grid gap-[var(--space-1)]">
+          <blockquote className={`${BODY} m-0 italic text-tea-text-sec`}>&ldquo;{guest.text}&rdquo;</blockquote>
+          <figcaption className={`${LABEL} m-0 text-tea-text-dim`}>{guest.attributionName}{guest.attributionDetail ? `, ${guest.attributionDetail}` : ''}</figcaption>
+        </figure>)}
+        {guests.length > 1 && <button type="button" className="tea-notes__more tap-target" aria-expanded={moreGuests}
+          onClick={() => setMoreGuests(value => !value)}>{moreGuests ? 'Fewer notes' : `More notes (${guests.length - 1})`}</button>}
+      </div>}
+    </section>
+  );
+}
 
 // Only the owner's product tasting carries exact-lot authorization. Guest words
 // come from the placement endpoint so withdrawing an excerpt also removes it here.
@@ -145,25 +191,9 @@ function LotTasting({ item, impressions, onTermClick, journalElsewhere, opening 
     return [{ id, label, terms }];
   });
   const journalBelow = !journalElsewhere && journal.length > 0 && <div className="mx-5"><ProductImpressions impressions={journal} /></div>;
-  // His own words open the facts box on a tea's page (Adrian, 2026-12-07):
-  // left-aligned at reading size so a paragraph reads easily, signed, then the
-  // taste words in one short row, then the facts under them in the same box.
-  if (opening && (lines.length > 0 || quotes.length > 0)) return <>
-    <div className="tea-facts__opening" data-testid="own-tasting">
-      {quotes.length > 0 && <figure className="own-tasting-said m-0">
-        {quotes.map(note => <blockquote key={note.id} className={`${BODY} m-0 italic text-tea-text`}>{note.text}</blockquote>)}
-        <figcaption className={`${LABEL} m-0 text-tea-gold`}>{CURATOR_SIGNATURE}</figcaption>
-      </figure>}
-      {lines.length > 0 && <dl className="own-tasting-words m-0">
-        {lines.map(({ id, label, terms }) => <div key={id} className="own-tasting-word">
-          <dt className={`${LABEL} text-tea-text-dim`}>{label}</dt>
-          <dd className="m-0"><CharacterTerms className={`${BODY} text-tea-text`} labels={terms.map(resolveTermLabel)}
-            onChoose={onTermClick && (index => onTermClick(terms[index], id))} /></dd>
-        </div>)}
-      </dl>}
-    </div>
-    {journalBelow}
-  </>;
+  // On a tea's page the notes stand above the facts, guests' quotes included.
+  if (opening) return (lines.length > 0 || quotes.length > 0 || journal.length > 0)
+    ? <TeaNotes quotes={quotes} lines={lines} guests={journal} onTermClick={onTermClick} /> : null;
   // The centred band holds the taste words only. The shop's own starred notes
   // are the curator writing about the tea (signed Teajia, Adrian 2026-12-07),
   // so they stand under the band in his voice rather than inside it.

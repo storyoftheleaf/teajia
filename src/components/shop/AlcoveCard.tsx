@@ -545,7 +545,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
       part={layout === 'page' ? 'rest' : undefined}
     />
   );
-  // The shop's own tasting opens the facts box on the page (Adrian, 2026-12-07).
+  // Notes on the page: his own, then the guests' quotes he approved, above the facts (Adrian, 2026-12-11).
   const ownTasting = layout === 'page' ? (
     <AlcoveCharacterBand item={item} legacyNotes={notes} onTermClick={onTermClick} impressions={impressions}
       journalElsewhere part="lot" />
@@ -644,7 +644,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         factsTitle="Provenance"
         history={<>
           {composed
-            ? <AlcoveComposedEntry entry={composed} claims={entryClaims} journal={pageJournal} />
+            ? <AlcoveComposedEntry entry={composed} claims={entryClaims} />
             : <AlcoveWisdomPassages listing={wisdomPassages} />}
         </>}
         order={privatePreview && !privatePreview.countKnown ? undefined
@@ -654,7 +654,6 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         teaOrder
         tasting={characterBand}
         ownTasting={ownTasting}
-        journal={composed ? undefined : <div className="mx-5">{pageJournal}</div>}
         reading={reading}
         related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}

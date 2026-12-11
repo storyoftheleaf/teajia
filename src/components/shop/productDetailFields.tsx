@@ -85,7 +85,9 @@ export function teaFacts(item: InventoryItem, catalogue: TeaReferenceCatalogue |
     { label: 'Vintage', value: known(item.year) },
     ...(own ? [{ label: 'Kind', value: own.label, to: wordRoute(own) }]
       : family && !placement.conflict ? [{ label: 'Tea family', value: family.name, to: '/wisdom/family/' + encodeURIComponent(family.id) }] : []),
-    ...(!own ? [{ label: 'Type', value: known(item.type), to: typeLink }] : []),
+    // Type goes when it only repeats the family, as Oolong under Oolong (wulong) (Adrian, 2026-12-11).
+    ...(!own && !(family && !placement.conflict && sameName(family.name, known(item.type)))
+      ? [{ label: 'Type', value: known(item.type), to: typeLink }] : []),
     ...(gradeLink && wisdom?.grade ? [{
       label: 'Grade', value: wisdom.grade.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '), to: gradeLink,
     }] : []),
@@ -96,10 +98,16 @@ export function teaFacts(item: InventoryItem, catalogue: TeaReferenceCatalogue |
     } : { label: 'Region', value: regionName && regionName !== item.origin ? regionName : '' },
     { label: 'Location', value: known(item.origin), to: linkFor('location') },
     { label: 'Leaf cultivar', value: known(item.cultivar ?? '') },
-    { label: 'Format', value: known(item.form) },
+    { label: 'Form', value: known(item.form) },
     { label: 'Piece', value: pieceLabel(item) },
     ...(named ? [{ label: 'Named tea', value: named.label, to: '/wisdom/named/' + encodeURIComponent(named.id) }] : []),
   ];
+}
+
+/** "Oolong (wulong)" and "Oolong" name the same thing. */
+function sameName(family: string, type: string) {
+  const plain = (text: string) => text.replace(/\s*\(.*?\)\s*/g, ' ').trim().toLowerCase();
+  return Boolean(type) && plain(family) === plain(type);
 }
 
 /** "150 g cake": the weight of one piece, when the tea is pressed or packed in pieces. */

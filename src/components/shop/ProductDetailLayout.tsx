@@ -54,7 +54,7 @@ interface ProductDetailLayoutProps {
   styleReference?: ReactNode;
   order?: ReactNode;
   tasting?: ReactNode;
-  /** The shop's own tasting, set as the opening of the facts box (Adrian, 2026-12-07). */
+  /** Notes on the tea (his own, then guests'), set above the facts (Adrian, 2026-12-11). */
   ownTasting?: ReactNode;
   /** Customer notes the shop promoted; set after the story, under "What people often notice". */
   journal?: ReactNode;
@@ -172,7 +172,8 @@ export function ProductDetailLayout({
               if (files.length) upload.mutate(files);
             }} />}
             {upload.isError && <span role="alert">{upload.error.message || 'The photo could not be added. Try again.'}</span>}
-            <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} opening={ownTasting} />
+            {ownTasting}
+            <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} />
             {hasProductActions && actions && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
             {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
             {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
