@@ -14,6 +14,8 @@ import { sampleAcquisitionLabel, stockHoldingLabel } from './stockHoldingLabel';
 import { shippingRateUsdFor } from '../../../lib/shippingRate';
 import { isSampleRow, joinItemCode, linkedEntryId, sampleQuote, splitItemCode } from './sampleRows';
 import { useTeaCompassStore } from '../../../lib/teaCompassStore';
+import { TeaCodeButton } from '../../../components/shared/TeaCodeButton';
+import { useTeaShortCode } from '../../hooks/useTeaShortCode';
 import { HouseNameField, ItemCode, QuoteField, moneyMark } from './phone/SampleDecide';
 
 export interface InventoryRowProps {
@@ -127,6 +129,8 @@ function InventoryRowBase(props: InventoryRowProps) {
   // The item code ("LKY-PE1") is Adrian's identifier, shown small beside the
   // name and kept when the name is edited, never as the start of the name.
   const coded = splitItemCode(product.productName);
+  // The tea's code (V1T12) by its name; tapping it opens the tea (Adrian, 2026-11-28).
+  const teaCode = useTeaShortCode(product);
   const displayName = stripMatchingYear(coded.name, product.year);
   const holdingLabel = stockHoldingLabel(product);
   const { draftIdentity = false, canEditDraftName = false } = props;
@@ -227,17 +231,20 @@ function InventoryRowBase(props: InventoryRowProps) {
                   </label>
                 </div>
               ) : (
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    onOpenPanel(product);
-                  }}
-                  aria-label={`Open ${displayName} editor`}
-                  className={`${nameWeightCls} ${nameTone} self-start w-fit max-w-full text-left hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 rounded transition-colors`}
-                >
-                  {draftNames?.primary ?? displayName}
-                </button>
+                <span className="flex min-w-0 items-baseline">
+                  {teaCode && <TeaCodeButton code={teaCode} name={displayName} onOpen={() => onOpenPanel(product)} />}
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onOpenPanel(product);
+                    }}
+                    aria-label={`Open ${displayName} editor`}
+                    className={`${nameWeightCls} ${nameTone} self-start w-fit max-w-full text-left hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 rounded transition-colors`}
+                  >
+                    {draftNames?.primary ?? displayName}
+                  </button>
+                </span>
               )}
               <span className="font-sans text-ui-11 text-tea-text-dim mt-0 leading-tight truncate block" style={{ letterSpacing: '0.02em' }}>
                 {needLabel ? <span className="flex min-w-0 items-baseline gap-1.5"><span data-testid="row-need" className="shrink-0 text-tea-gold">{needLabel} ·</span>{subtitle}</span> : subtitle}
@@ -514,7 +521,7 @@ function InventoryRowBase(props: InventoryRowProps) {
     >
       {/* Phone cards keep direct actions; spreadsheet rows use the shared rail. */}
       {stockPhone ? <td className="stock-mobile-cell" colSpan={(splitView ? splitViewCols : visibleCols).length}>
-        <StockMobileRecord onOpen={event => onRowClick(product.id, globalIdxRef.current, event)} lowStock={isLow} onDelete={() => onDeleteRequest(product)} onStockChange={trigger => onStockMovement(product, trigger)} product={product} name={displayName} index={globalIdx} editing={isEditMode} draftIdentity={draftIdentity} canEditDraftName={canEditDraftName}
+        <StockMobileRecord teaCode={teaCode} onOpenTea={() => onOpenPanel(product)} onOpen={event => onRowClick(product.id, globalIdxRef.current, event)} lowStock={isLow} onDelete={() => onDeleteRequest(product)} onStockChange={trigger => onStockMovement(product, trigger)} product={product} name={displayName} index={globalIdx} editing={isEditMode} draftIdentity={draftIdentity} canEditDraftName={canEditDraftName}
           onEdit={() => onOpenPanel(product)}
           onSavePricing={changes => props.onSavePricing(product.id, changes)}
           onSaveChange={async (field, value) => { await (props.onSaveField ? props.onSaveField(product.id, field, value) : onProductUpdate(product.id, field, value)); }}

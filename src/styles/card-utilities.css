@@ -5817,6 +5817,9 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .stock-record{display:flex;flex-direction:column;color:var(--tea-text)}
 .stock-identity{min-width:0;padding:7px 9px 0}
 .stock-title{width:100%;min-width:0}
+.stock-title:has(>.stock-title-code){display:flex;align-items:center;gap:var(--space-1)}
+.stock-title-code{flex:none;line-height:var(--lh-tight)}
+.stock-title:has(>.stock-title-code)>button{flex:1;min-width:0}
 .stock-title>button,.stock-title>input{display:block;width:100%;max-width:100%;min-height:24px;font-family:'Cormorant Garamond','Noto Serif SC',Georgia,serif!important;font-size: var(--fs-ui-20)!important;font-weight:500!important;line-height:1.12!important;letter-spacing:.005em!important;text-align:left;white-space:normal;overflow-wrap:anywhere}
 .stock-subtitle{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:var(--tap-min);font-size: var(--fs-ui-12);line-height:1.25;color:var(--tea-text-sec)}
 .stock-inline-edit{font-size: var(--fs-ui-12);color:var(--tea-text-sec);border-bottom:1px dotted var(--tea-border);white-space:normal;text-align:left}
