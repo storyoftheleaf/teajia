@@ -1,0 +1,93 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-07T16:40:00.000Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "fc9ec2cd-cb1d-4607-9c8f-12f71752b69f",
+    "name": "Wild Bulang Mountain 1990",
+    "chineseName": "布朗山野放生普洱散茶",
+    "type": "Sheng Puer",
+    "form": "Loose Leaf",
+    "year": 1990,
+    "origin": "Bulang Mountain, China",
+    "stockGrams": null,
+    "pricePerGramUsd": null,
+    "tags": []
+  },
+  "entry": {
+    "productId": "fc9ec2cd-cb1d-4607-9c8f-12f71752b69f",
+    "paragraphs": [
+      {
+        "layer": "place",
+        "text": "[Bulang Mountain](bulang-mountain:where-it-is) lies in the south of Menghai County in Xishuangbanna, along Yunnan's border with Myanmar. It takes its name from the [Bulang people](bulang-mountain:people), who have grown tea there for a very long time. Its raw tea is [known for its force](bulang-mountain:known-for): a strong, bitter start that turns sweet, thick liquor, and a strong feel in the throat. This tea names no village."
+      },
+      {
+        "layer": "grade",
+        "text": "The bag calls it [ye fang](wild:ye-fang), 野放, \"let go wild.\" These are tea trees that people planted and then left untended for years, with grasses growing up between them. That is different from ye sheng, 野生, which comes from trees that came up on their own in the forest. In English both often get sold as [\"wild.\"](wild:definition)"
+      },
+      {
+        "layer": "type",
+        "text": "It was made as [raw pu'er](sheng:identity). The leaf was [picked, withered, fried in a wok, rolled and dried in the sun](sheng:making), then kept loose rather than pressed. Raw pu'er never goes through the warm pile that makes ripe tea, so it [changes slowly in storage](sheng:aging) instead."
+      },
+      {
+        "layer": "age",
+        "text": "The bag dates it 1990, so it has had thirty-six years. With age, a well-kept raw pu'er [turns from pale gold toward amber and red in the cup](sheng:ageing), and its bitterness softens as it grows smoother and sweeter. That makes storage matter as much as the years."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "aged raw pu’er",
+      "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit."
+    },
+    "missing": [
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "bulang-mountain:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "bulang-mountain:people",
+      "rev": 1
+    },
+    {
+      "claimId": "bulang-mountain:known-for",
+      "rev": 1
+    },
+    {
+      "claimId": "wild:ye-fang",
+      "rev": 1
+    },
+    {
+      "claimId": "wild:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:identity",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:making",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:aging",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:notice-aged",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-11T04:43:54.069Z"
+}

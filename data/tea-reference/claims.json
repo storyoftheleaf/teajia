@@ -17117,6 +17117,42 @@
       "withdrawn": null
     },
     {
+      "claim_id": "wild:ye-fang",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "wild"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "野放",
+          "pinyin": "yěfàng",
+          "gloss": "let go wild; planted trees left untended"
+        },
+        {
+          "original": "野生",
+          "pinyin": "yěshēng",
+          "gloss": "wild"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Ye fang on a wild tea's label",
+          "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
+          "approved_at": "2026-12-11",
+          "reason": "Adrian approved Wild Bulang Mountain 1990's write-up naming ye fang, 2026-12-11 (thread: Correct Wild Bulang 1990 to sheng)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
       "claim_id": "shou:rice-scent",
       "basis": "sourced",
       "axis": "sensory_observation",
