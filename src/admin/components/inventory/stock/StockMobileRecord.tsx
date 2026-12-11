@@ -2,6 +2,7 @@ import React, { useState, useSyncExternalStore } from 'react';
 import { Camera, MapPin, MoreHorizontal } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES as T } from '../../../../designTokens';
 import { useAppStore } from '../../../../lib/store';
+import { TeaCodeButton } from '../../../../components/shared/TeaCodeButton';
 import { DRAFT_NAME_ACTION, draftDisplayNames } from '../helpers';
 import { getStockTypeFinish } from '../../../themeUtils';
 import { fmtNum } from '../../../../utils/formatNumber';
@@ -19,8 +20,10 @@ const phone=window.matchMedia('(max-width:767px)');
 const subscribe=(notify:()=>void)=>{phone.addEventListener('change',notify);return()=>phone.removeEventListener('change',notify)};
 export function useStockPhone(){return useSyncExternalStore(subscribe,()=>phone.matches)}
 type Panel='form'|'freight'|'photos'|'more'|MiniField|null;
-export function StockMobileRecord({product,name,onOpen,lowStock,fields,editing,draftIdentity,canEditDraftName,index,onEdit,onUpdate,onSaveChange,onTaste,onJournal,onHistory,freightUsd,onSavePricing,onStockChange,onDelete}:{
- product:Product;name:string;onOpen?:(event:React.MouseEvent)=>void;lowStock:boolean;fields:StockField[];editing:boolean;index:number;onEdit:()=>void;onUpdate:(value:string)=>void;
+export function StockMobileRecord({product,name,teaCode,onOpenTea,onOpen,lowStock,fields,editing,draftIdentity,canEditDraftName,index,onEdit,onUpdate,onSaveChange,onTaste,onJournal,onHistory,freightUsd,onSavePricing,onStockChange,onDelete}:{
+ product:Product;name:string;
+ /** The tea's code (V1T12); tapping it opens the tea's details. */
+ teaCode?:string|null;onOpenTea?:()=>void;onOpen?:(event:React.MouseEvent)=>void;lowStock:boolean;fields:StockField[];editing:boolean;index:number;onEdit:()=>void;onUpdate:(value:string)=>void;
  draftIdentity:boolean;canEditDraftName:boolean;
  onDelete:()=>void;onStockChange:(trigger:HTMLElement)=>void;onSavePricing:SaveFormPricing;onSaveChange:SaveField;onTaste:()=>void;onJournal:()=>void;onHistory:()=>void;freightUsd:number|null;
 }){
@@ -56,6 +59,8 @@ export function StockMobileRecord({product,name,onOpen,lowStock,fields,editing,d
   <header className="stock-identity">
    <div className="stock-title-line">
     <div className="stock-title" id={`cell-${index}-0`}>
+      {/* Wrapped so the title's own button styles leave it small, on its own line above the name. */}
+      {teaCode && onOpenTea && !editing && <span className="stock-title-code"><TeaCodeButton code={teaCode} name={cardTitle} onOpen={onOpenTea} /></span>}
       {editing ? <GhostInput id={`ghost-${index}-0`} ariaLabel="Product name" value={name} onSave={onUpdate} className={T.h3}/>
         : draftIdentity && !canEditDraftName ? <span className={`${T.h3} block truncate`} title={cardTitle}>{cardTitle}</span>
         : <button type="button" className={`tap-target ${T.h3}`} title={cardTitle}

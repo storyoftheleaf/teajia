@@ -5,6 +5,8 @@ import { ApiError, api } from '../../../../lib/api';
 import { refreshCommerceQueries } from '../../../../lib/refreshCommerce';
 import { useAppStore } from '../../../../lib/store';
 import type { Product } from '../../../types';
+import { TeaCodeButton } from '../../../../components/shared/TeaCodeButton';
+import { useTeaShortCode } from '../../../hooks/useTeaShortCode';
 
 // Count mode (Adrian, 2026-11-26): stand at the shelf, type what is there, press
 // Enter, and the next tea is ready. Each Enter writes one recount to the stock
@@ -24,7 +26,7 @@ export function teasOnScreen(): string[] {
     .map(line => line.getAttribute('data-product-id') || '').filter(Boolean);
 }
 
-export function StockCountBar({ ids, from, find, onCounted, onClose, phone = false, rows = '.stock-rooms tr', readAmount, onAt }: {
+export function StockCountBar({ ids, from, find, onCounted, onClose, phone = false, rows = '.stock-rooms tr', readAmount, onAt, onOpenTea }: {
   ids: readonly string[]; from: number; find: (id: string) => Product | undefined;
   onCounted: (id: string, after: number, unit: Unit) => void; onClose: () => void;
   /** Optional: held above the phone's bottom bar, across the screen. */
@@ -38,6 +40,8 @@ export function StockCountBar({ ids, from, find, onCounted, onClose, phone = fal
   };
   /** Optional: the tea being counted, each time it changes (null at the end), for the address. */
   onAt?: (id: string | null) => void;
+  /** Optional: tapping the tea's code (V1T12) opens its details. */
+  onOpenTea?: (tea: Product) => void;
 }) {
   const queryClient = useQueryClient();
   const accountId = useAppStore(state => state.activeAccountId);
@@ -57,6 +61,7 @@ export function StockCountBar({ ids, from, find, onCounted, onClose, phone = fal
   const id = ids[at];
   const tea = id ? find(id) : undefined;
   const unit = tea ? unitOf(tea) : 'g';
+  const teaCode = useTeaShortCode(tea);
   const books = tea ? latest.current.get(tea.id) ?? booksOf(tea) : 0;
 
   useEffect(() => {
@@ -119,7 +124,10 @@ export function StockCountBar({ ids, from, find, onCounted, onClose, phone = fal
     className={`stock-count-bar fixed ${phone ? 'bottom-nav mb-2 w-[calc(100%-2rem)] px-4' : 'bottom-6 px-5'} left-1/2 z-modal flex max-w-full -translate-x-1/2 flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-tea-elevated py-3 shadow-lg`}>
     {id ? <>
       <span className="flex min-w-0 flex-col">
-        <span className="truncate font-display text-ui-17 leading-tight text-tea-text" data-testid="stock-count-name">{tea?.productName || 'This tea has left the list'}</span>
+        <span className="flex min-w-0 items-baseline">
+          {tea && teaCode && onOpenTea && <TeaCodeButton code={teaCode} name={tea.productName} onOpen={() => onOpenTea(tea)} />}
+          <span className="truncate font-display text-ui-17 leading-tight text-tea-text" data-testid="stock-count-name">{tea?.productName || 'This tea has left the list'}</span>
+        </span>
         <span className="text-ui-12 text-tea-text-sec">On the books: <span className="font-mono tabular-nums lining-nums">{say(books, unit)}</span></span>
       </span>
       <label className="flex items-center gap-2 text-ui-13 text-tea-text-sec">

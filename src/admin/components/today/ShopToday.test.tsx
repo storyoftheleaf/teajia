@@ -9,7 +9,9 @@ vi.mock('../../../lib/api', () => ({ getTokenClaims: () => ({ sub: 'owner-test' 
 vi.mock('../../hooks/useAdminData', () => ({
   useRates: () => ({ data: [{ currency: 'USD', rateToUSD: 1 }], isLoading: false }),
   useProducts: () => ({ data: state.products, isLoading: !state.productsLoaded, isSuccess: state.productsLoaded }),
+  useCustomers: () => ({ data: [] }),
 }));
+vi.mock('../../../lib/teaCompassStore', () => ({ useTeaCompassStore: (select: (s: { entries: unknown[] }) => unknown) => select({ entries: [] }) }));
 vi.mock('../Toast', () => ({ useToast: () => ({ showToast: vi.fn() }) }));
 vi.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ invalidateQueries: vi.fn() }),

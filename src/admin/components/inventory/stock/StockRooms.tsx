@@ -164,7 +164,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   return {
     active, only, onMenu: teaMenu,
     menu: <>{menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} />}
-      {count && actions?.counted ? <StockCountBar key={count.ids[count.from] ?? 'count'} ids={count.ids} from={count.from} onCounted={actions.counted}
+      {count && actions?.counted ? <StockCountBar key={count.ids[count.from] ?? 'count'} ids={count.ids} from={count.from} onCounted={actions.counted} onOpenTea={actions.open}
         find={id => groups.flatMap(group => group.items).find(product => product.id === id)} onClose={() => setCount(null)} /> : null}</>,
     rail: <StockRoomsRail groups={listed} value={active} flag={active ? flag : null} total={total} allLabel={allLabel}
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
