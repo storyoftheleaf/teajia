@@ -87,6 +87,30 @@ describe('hosting at someone else’s tea space', () => {
     expect((await (await call('/api/me/tables', { who: 'cy' })).json()).tables[0].space_ask).toBe('no');
   });
 
+  it('the host takes back a table told not this time, so it is not a draft forever', async () => {
+    const table = await (await call('/api/me/tables', { who: 'cy', method: 'POST', body: { ...when(), place_id: 'garden' } })).json();
+    const [ask] = (await (await call('/api/me/space-asks', { who: 'ana' })).json()).asks;
+    await call(`/api/me/space-asks/${ask.id}`, { who: 'ana', method: 'POST', body: { answer: 'no' } });
+    expect((await call(`/api/me/tables/${table.id}/withdraw`, { who: 'ana', method: 'PUT' })).status).toBe(404);
+    expect((await call(`/api/me/tables/${table.id}/withdraw`, { who: 'cy', method: 'PUT' })).status).toBe(200);
+    expect(event(table.id)).toMatchObject({ status: 'closed', lifecycle_status: 'cancelled' });
+    expect((await (await call('/api/me/tables', { who: 'cy' })).json()).tables[0].space_ask).toBe('no');
+  });
+
+  it('the host takes back an ask still waiting, and the owner no longer sees it', async () => {
+    const table = await (await call('/api/me/tables', { who: 'cy', method: 'POST', body: { ...when(), place_id: 'garden' } })).json();
+    expect((await call(`/api/me/tables/${table.id}/withdraw`, { who: 'cy', method: 'PUT' })).status).toBe(200);
+    expect(event(table.id)).toMatchObject({ lifecycle_status: 'cancelled' });
+    expect((await (await call('/api/me/space-asks', { who: 'ana' })).json()).asks).toEqual([]);
+    expect((await (await call('/api/me/tables', { who: 'cy' })).json()).tables[0].space_ask).toBe('withdrawn');
+  });
+
+  it('a table at the host’s own space has no ask to take back', async () => {
+    const own = await (await call('/api/me/tables', { who: 'ana', method: 'POST', body: { ...when(), place_id: 'garden' } })).json();
+    expect((await call(`/api/me/tables/${own.id}/withdraw`, { who: 'ana', method: 'PUT' })).status).toBe(409);
+    expect(event(own.id)).toMatchObject({ lifecycle_status: 'published' });
+  });
+
   it('refuses a space that is not shown, and makes no table', async () => {
     expect((await call('/api/me/tables', { who: 'cy', method: 'POST', body: { ...when(), place_id: 'hidden' } })).status).toBe(404);
     expect(db.sqlite.prepare("SELECT COUNT(*) AS n FROM events").get()).toEqual({ n: 0 });

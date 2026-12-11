@@ -251,6 +251,12 @@ function TableMade({ id, justMade, spaces, onAnother }: {
     retry: false,
   });
   const table = data?.table;
+  const queryClient = useQueryClient();
+  // A table held for an owner's yes can be taken back, waiting or told not this time.
+  const withdraw = useMutation({
+    mutationFn: () => api.tables.withdraw(id),
+    onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['host-tables-last'] }); void queryClient.invalidateQueries({ queryKey: ['host-table-link'] }); onAnother(); },
+  });
   const made = justMade ?? (table && {
     link: table.link,
     space: spaces.find(space => space.id === table.space_id) ?? spaces.find(space => space.theirs && space.name === table.space_ask_name),
@@ -286,7 +292,16 @@ function TableMade({ id, justMade, spaces, onAnother }: {
             ? `${owner} will see it on their hosting page. The link opens once they say yes.`
             : `${owner} can’t have it at ${ask.space} this time. The table stays closed.`}
         </p>
-      ) : (
+      ) : null}
+      {waiting ? ((ask.status === 'asked' || ask.status === 'no') && (
+        <div className="htc-rise mt-3" style={{ '--htc-i': 3 } as CSSProperties}>
+          <Button type="button" variant="quiet" className="tap-target" data-testid="table-withdraw"
+            disabled={withdraw.isPending} onClick={() => withdraw.mutate()}>
+            {ask.status === 'asked' ? 'Take back the ask' : 'Let this table go'}
+          </Button>
+          {withdraw.isError && <p className={`${textClass} mt-2`} role="alert">That did not go through. Try again.</p>}
+        </div>
+      )) : (
         <div className="htc-rise" style={{ '--htc-i': 3 } as CSSProperties}>
           <input className="htc-link" type="text" aria-label="Table link" value={link} readOnly onFocus={event => event.target.select()} />
           <ShareLinkRow className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />

@@ -32,7 +32,7 @@ import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentSt
 import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
-import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes } from './teaSpaceAsks';
+import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes, withdrawAsk } from './teaSpaceAsks';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { teaTableRoutes } from './teaTable';
@@ -18573,6 +18573,17 @@ const handleChangeHostedTable: Handler = async (request, env, params) => {
   return hostTableJson({ ok: true });
 };
 
+// PUT /api/me/tables/:id/withdraw. The host takes back a table held for an
+// owner's yes at someone else's space, waiting or told not this time
+// (worker/src/teaSpaceAsks.ts withdrawAsk). Nothing is sent to anyone.
+const handleWithdrawHostedTable: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  const result = await withdrawAsk(env.DB, own.table);
+  if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
+  return hostTableJson({ ok: true });
+};
+
 // POST /api/me/tables/:id/again {date, time}. Same table again from the
 // host's own page (review A11-13): the same copy the same_table_again tool
 // makes (duplicateEvent, with the new-table rules of A11-2 and A11-3), on a
@@ -35156,6 +35167,7 @@ const routes: [string, string, Handler][] = [
   ['GET',    '/api/me/tables/:id', handleGetHostedTable],
   ['PUT',    '/api/me/tables/:id', handleChangeHostedTable],
   ['PUT',    '/api/me/tables/:id/tasting', handleSetHostedTableTasting],
+  ['PUT',    '/api/me/tables/:id/withdraw', handleWithdrawHostedTable],
   ['POST',   '/api/me/tables/:id/again', handleSameTableAgain],
   ['PUT',    '/api/me/tables/:id/came', handleHostMarksWhoCame],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/yes', handleHostSaysYes],

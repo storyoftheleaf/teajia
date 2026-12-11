@@ -219,6 +219,9 @@ export function createTablesApi({ apiUrl, authedFetch }: HostingApiDependencies)
     again: (id: string, when: { date: string; time: string }): Promise<HostedTableCreated> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/again`, { method: 'POST', body: JSON.stringify(when) }),
     /** The host makes their own table a tasting, or clears it (J13 finding 4). */
+    /** Take back a table held for an owner's yes at someone else's space (waiting, or told not this time). */
+    withdraw: (id: string): Promise<{ ok: true }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/withdraw`, { method: 'PUT' }),
     setTasting: (id: string, isTasting: boolean): Promise<{ ok: true; is_tasting: boolean }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/tasting`, { method: 'PUT', body: JSON.stringify({ is_tasting: isTasting }) }),
     sayYes: (id: string, guestId: string): Promise<{ ok: true; status: 'confirmed' }> =>
