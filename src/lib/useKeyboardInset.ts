@@ -52,6 +52,9 @@ export function useSheetAboveKeyboard(): React.CSSProperties | undefined {
 /** More than this and something other than Safari's toolbar is covering the foot. */
 const TOOLBAR_MAX_PX = 160;
 
+/** How long after focus leaves a field the keyboard is given to finish leaving. */
+const KEYBOARD_SETTLE_MS = 450;
+
 function isTyping(el: Element | null): boolean {
   if (!el) return false;
   if (el instanceof HTMLElement && el.isContentEditable) return true;
@@ -78,7 +81,9 @@ export function toolbarCover(
   if (viewport.scale > 1.01) return 0;
   const covered = Math.round(innerHeight - viewport.height - viewport.offsetTop);
   if (covered < 2) return 0;
-  return Math.min(covered, TOOLBAR_MAX_PX);
+  // Taller than any toolbar: a keyboard still sliding away, not Safari's chrome.
+  if (covered > TOOLBAR_MAX_PX) return 0;
+  return covered;
 }
 
 /**
@@ -93,9 +98,10 @@ export function useBottomBarLift(): void {
     const root = document.documentElement;
     let frame = 0;
     let last = -1;
+    let settleTimer = 0;
     const read = () => {
       frame = 0;
-      const lift = toolbarCover(window.innerHeight, vv, isTyping(document.activeElement));
+      const lift = toolbarCover(window.innerHeight, vv, settleTimer !== 0 || isTyping(document.activeElement));
       if (lift === last) return;
       last = lift;
       if (lift) root.style.setProperty('--vv-lift', `${lift}px`);
@@ -110,9 +116,16 @@ export function useBottomBarLift(): void {
     window.addEventListener('pageshow', schedule);
     window.addEventListener('orientationchange', schedule);
     document.addEventListener('focusin', schedule);
-    document.addEventListener('focusout', schedule);
+    // The keyboard takes a moment to slide away after focus leaves; reading
+    // the shrinking viewport meanwhile would lift the bars and drop them again.
+    const settle = () => {
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => { settleTimer = 0; schedule(); }, KEYBOARD_SETTLE_MS);
+    };
+    document.addEventListener('focusout', settle);
     return () => {
       if (frame) cancelAnimationFrame(frame);
+      if (settleTimer) clearTimeout(settleTimer);
       vv.removeEventListener('resize', schedule);
       vv.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
@@ -120,7 +133,7 @@ export function useBottomBarLift(): void {
       window.removeEventListener('pageshow', schedule);
       window.removeEventListener('orientationchange', schedule);
       document.removeEventListener('focusin', schedule);
-      document.removeEventListener('focusout', schedule);
+      document.removeEventListener('focusout', settle);
       root.style.removeProperty('--vv-lift');
     };
   }, []);

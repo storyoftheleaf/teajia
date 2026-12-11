@@ -29,7 +29,8 @@ describe('toolbarCover', () => {
     expect(toolbarCover(844, { height: 400, offsetTop: 0, scale: 2 }, false)).toBe(0);
     expect(toolbarCover(844, null, false)).toBe(0);
   });
-  it('never lifts further than a toolbar is tall', () => {
-    expect(toolbarCover(844, { height: 400, offsetTop: 0, scale: 1 }, false)).toBe(160);
+  it('reads more than a toolbar is tall as a keyboard on its way out, and leaves it', () => {
+    expect(toolbarCover(844, { height: 400, offsetTop: 0, scale: 1 }, false)).toBe(0);
+    expect(toolbarCover(844, { height: 684, offsetTop: 0, scale: 1 }, false)).toBe(160);
   });
 });
