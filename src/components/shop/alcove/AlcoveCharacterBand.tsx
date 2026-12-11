@@ -135,10 +135,8 @@ function TeaNotes({ quotes, lines, guests, onTermClick }: {
   onTermClick?: (termId: string, categoryId: string) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const [moreGuests, setMoreGuests] = useState(false);
   const own = quotes.map(note => note.text).join('\n\n');
   const long = own.length > 220 || quotes.length > 1;
-  const shownGuests = moreGuests ? guests : guests.slice(0, 1);
   return (
     <section aria-label="Notes" className="tea-notes" data-testid="own-tasting">
       {own && <figure className="tea-notes__own m-0">
@@ -154,14 +152,7 @@ function TeaNotes({ quotes, lines, guests, onTermClick }: {
             onChoose={onTermClick && (index => onTermClick(terms[index], id))} /></dd>
         </div>)}
       </dl>}
-      {guests.length > 0 && <div className="tea-notes__guests">
-        {shownGuests.map(guest => <figure key={guest.id} className="m-0 grid gap-[var(--space-1)]">
-          <blockquote className={`${BODY} m-0 italic text-tea-text-sec`}>&ldquo;{guest.text}&rdquo;</blockquote>
-          <figcaption className={`${LABEL} m-0 text-tea-text-dim`}>{guest.attributionName}{guest.attributionDetail ? `, ${guest.attributionDetail}` : ''}</figcaption>
-        </figure>)}
-        {guests.length > 1 && <button type="button" className="tea-notes__more tap-target" aria-expanded={moreGuests}
-          onClick={() => setMoreGuests(value => !value)}>{moreGuests ? 'Fewer notes' : `More notes (${guests.length - 1})`}</button>}
-      </div>}
+      {guests.length > 0 && <div className="tea-notes__guests"><ProductImpressions impressions={guests} foldAfter={1} bare /></div>}
     </section>
   );
 }

@@ -29,7 +29,7 @@ import { SampleModal, CustomAmountModal, ImageOverlayModal } from './alcove/Alco
 import { wisdomRelationsApi } from '../../admin/components/wisdom/relationsApi';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import { TeaReference, type TeaReferenceProduct } from '../wisdom/TeaReference';
-import { ProductImpressions, useProductImpressions } from './ProductImpressions';
+import { useProductImpressions } from './ProductImpressions';
 import { resolveProductResearch } from '../../wisdom/productResearch';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
@@ -624,10 +624,6 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
       tastingCount={tastingCount}
     />
   );
-
-  // The tasting journal sits with "What people often notice" (Adrian, 2026-11-24):
-  // inside the composed entry, above Brewing, when the tea has one.
-  const pageJournal = <ProductImpressions impressions={impressions.filter(note => note.productId === item.id)} />;
 
   // ── Page layout: the "quiet page" at /shop/product/:id on cold loads ─────
   if (layout === 'page') {
