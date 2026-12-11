@@ -14,6 +14,7 @@ import { barSections, barSectionActive, type BarSection } from './navSections';
 import { homeBarOpen } from '../lib/homeBar';
 import { useManageNav } from './manageNav';
 import { barShowsBack } from './barSide';
+import { useBottomBarLift } from '../lib/useKeyboardInset';
 
 
 
@@ -61,6 +62,8 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
     observer.observe(document.body, { childList: true });
     return () => observer.disconnect();
   }, []);
+  // Keeps this bar, the upper storey and the edge fade above Safari's toolbar.
+  useBottomBarLift();
   const navigate = useNavigate();
   const location = useLocation();
   // Derive admin route state from location, same value as the `isAdminRoute` prop,

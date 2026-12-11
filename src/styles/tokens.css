@@ -1025,9 +1025,12 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
    aesthetic"). On a phone with a home indicator it sits low, just clear of
    the indicator, and a little in from the sides, so it floats inside the
    screen's own rounded corners the way the system's bars do. Phones without
-   one keep the 12px it always had. Everything docked to it reads these two. */
+   one keep the 12px it always had. Everything docked to it reads these two.
+   --vv-lift is how much of the foot Safari's toolbar is covering when iOS
+   leaves fixed bars under it (useBottomBarLift, src/lib/useKeyboardInset.ts);
+   0 everywhere else, so the bars rest exactly where they always did. */
 :root {
-  --bottom-nav-floor: max(12px, calc(env(safe-area-inset-bottom, 0px) - 16px));
+  --bottom-nav-floor: calc(max(12px, calc(env(safe-area-inset-bottom, 0px) - 16px)) + var(--vv-lift, 0px));
   --bottom-nav-side: 0.625rem;
   /* The capsule's own height, stated once so what sits with it can match it. */
   --bottom-nav-h: 52px;
