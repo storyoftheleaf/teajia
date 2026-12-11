@@ -4219,6 +4219,8 @@ async function toolFulfillInvoice(env: Env, auth: McpAuth, args: any) {
     stock_before: number;
     stock_after: number;
     underflow: boolean;
+    /** 'gram' for tea, 'unit' for teaware pieces; quantity_grams/stock_* are in this unit. */
+    unit: 'gram' | 'unit';
   };
 
   const lineChecks: LineCheck[] = items.map(item => {
@@ -4231,6 +4233,7 @@ async function toolFulfillInvoice(env: Env, auth: McpAuth, args: any) {
       stock_before: stock,
       stock_after: item.product_id ? stock - qty : 0,
       underflow: Boolean(item.product_id) && qty > stock,
+      unit: stockUnitOf(item).unit,
     };
   });
 
@@ -4243,6 +4246,7 @@ async function toolFulfillInvoice(env: Env, auth: McpAuth, args: any) {
       underflow_lines: underflowLines.map(l => ({
         product_id: l.product_id,
         product_name: l.product_name,
+        unit: l.unit,
         quantity_grams: l.quantity_grams,
         available_grams: l.stock_before,
         shortfall_grams: l.quantity_grams - l.stock_before,
@@ -4266,6 +4270,7 @@ async function toolFulfillInvoice(env: Env, auth: McpAuth, args: any) {
         },
         line_deductions: lineChecks.map(l => ({
           product_name: l.product_name,
+          unit: l.unit,
           quantity_grams: l.quantity_grams,
           stock_before: l.stock_before,
           stock_after: l.stock_after,

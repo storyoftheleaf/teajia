@@ -115,6 +115,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | The cart pill and the "added" moment | `CartIndicator`, `CartToast`, `CartFlyAnimation` | `src/components/shared/` |
 | Send saved teas as a collection, or make one from the Likes shelf's "New" (`startOpen`, `onMade`, `onClose`) | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
 | The signed-in person's own collections, and the teas in one of them | `useMyCollections`, `useCollectionProductIds` | `src/hooks/useMyCollections.ts` |
+| Which shelf column a product's stock lives in (grams for tea, whole pieces for teaware), and its ledger unit; every fill, void and MCP fulfil asks here | `stockUnitOf`, `isNegativeStockError` | `worker/src/stockUnit.ts` |
 | Returning a voided invoice's stock to the shelf (grams for tea, pieces for teaware) | `voidStockReturnStatements` | `worker/src/voidStockReturn.ts`; both void doors use it |
 | Back and Forward return to the reader's place on a page (any route, keyed by the history entry; waits for late-loading words and photos) | `restoreWindowScroll`; `useRouteScroll` (every route, from `App.tsx`); `useScrollRestoration` for a page's own saved place | `src/lib/restoreWindowScroll.ts` |
 | Collection cart prices (server) | `collectionCart.ts` | `worker/src/collectionCart.ts` |
