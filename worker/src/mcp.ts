@@ -144,6 +144,7 @@ import { MCP_SERVER_ICONS, MCP_SERVER_WEBSITE } from './siteIcons';
 import { hostCreditStaffFill, settleHostCredit } from './hostCreditLedger';
 import { hostTokenMayAct, personalAccountId } from './hostTokens';
 import { HOST_SELF_SCOPE } from '../../src/lib/hostTokens';
+import { stockUnitOf, isNegativeStockError } from './stockUnit';
 
 /** Freight rates are typed only in Logistics (Adrian, 2026-11-27), never on a tea. */
 const FREIGHT_RATE_IN_LOGISTICS = 'A tea\'s freight rate is not set here. Rates live in Logistics with the services and the shop default: give the tea a service on its page (freight_service_id), or change the service\'s rate. To hand back a tea that still carries an older rate of its own, pass "shipping_rate_per_kg" in clear_fields on update_tea_pricing.';
@@ -2096,9 +2097,18 @@ async function toolRecordSale(env: Env, auth: McpAuth, args: any) {
     if (!Number.isFinite(pricePerGramUsd) || pricePerGramUsd < 0) throw new Error('lines[].price_per_gram_usd must be >= 0');
 
     const p = await env.DB.prepare(
-      'SELECT id, given_name, product_name, stock_grams FROM products WHERE id = ? AND account_id = ?'
-    ).bind(productId, auth.accountId).first() as ProductRow | null;
+      'SELECT id, given_name, product_name, stock_grams, type FROM products WHERE id = ? AND account_id = ?'
+    ).bind(productId, auth.accountId).first() as (ProductRow & { type?: string | null }) | null;
     if (!p) return { error: 'product_not_found', product_id: productId };
+    // record_sale sells grams at a per-gram price. A teapot or cup is sold by
+    // the piece, so it goes through make_invoice, which moves whole pieces.
+    if (stockUnitOf(p).pieces) {
+      return {
+        error: 'teaware_sold_by_the_piece',
+        product_id: productId,
+        message: 'This is teaware, counted in pieces. Use make_invoice for it; record_sale sells tea by the gram.',
+      };
+    }
 
     const available = Math.max(0, Number(p.stock_grams || 0) - await activeHeldGrams(env, auth.accountId, productId));
     previewLines.push({
@@ -4172,7 +4182,7 @@ async function toolFulfillInvoice(env: Env, auth: McpAuth, args: any) {
   const { results: rawItems } = await env.DB.prepare(
     `SELECT ili.id,ili.product_id,ili.custom_name,ili.quantity,ili.price_at_sale,
             ili.stock_owner_user_id,ili.sales_grant_id,ili.owner_share_type,ili.owner_share_value,
-            p.given_name,p.product_name,p.stock_grams
+            p.given_name,p.product_name,p.type,p.stock_grams,p.quantity_units
        FROM invoice_line_items ili
        LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ?
       WHERE ili.invoice_id = ? AND ili.account_id = ?`
@@ -4197,7 +4207,7 @@ async function toolFulfillInvoice(env: Env, auth: McpAuth, args: any) {
   }
   for (const item of items) {
     item.available_stock_grams = item.product_id
-      ? Math.max(0, Number(item.stock_grams || 0) - await activeHeldGrams(env, auth.accountId, item.product_id, invoiceId))
+      ? Math.max(0, stockUnitOf(item).onHand - await activeHeldGrams(env, auth.accountId, item.product_id, invoiceId))
       : 0;
   }
 
@@ -4304,11 +4314,12 @@ async function commitFulfillInvoice(
 
     // Re-read stock at commit time for race-condition safety.
     const product = await env.DB.prepare(
-      'SELECT id, stock_grams, given_name, product_name, status, low_stock_threshold, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
+      'SELECT id, type, stock_grams, quantity_units, given_name, product_name, status, low_stock_threshold, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
     ).bind(item.product_id, m.accountId).first() as any;
     if (!product) continue;
 
-    const currentStock = Number(product.stock_grams || 0);
+    // Teaware moves whole pieces (quantity_units), tea moves grams.
+    const { pieces, column, unit, onHand: currentStock } = stockUnitOf(product);
     const availableStock = currentStock - await activeHeldGrams(env, m.accountId, item.product_id, m.invoiceId);
     const qty = Number(item.quantity) || 0;
     if (qty > availableStock) {
@@ -4328,29 +4339,30 @@ async function commitFulfillInvoice(
     const threshold = Number(product.low_stock_threshold || 0);
 
     stmts.push(
-      env.DB.prepare(`UPDATE products SET stock_grams = CASE
-          WHEN stock_grams - COALESCE((SELECT SUM(held_grams) FROM stock_holds
+      env.DB.prepare(`UPDATE products SET ${column} = CASE
+          WHEN COALESCE(${column}, 0) - COALESCE((SELECT SUM(held_grams) FROM stock_holds
             WHERE account_id=? AND product_id=? AND invoice_id!=?
               AND (expires_at IS NULL OR julianday(expires_at) > julianday('now'))),0) >= ?
-          THEN stock_grams - ? ELSE -1 END
+          THEN COALESCE(${column}, 0) - ? ELSE -1 END
         WHERE id = ? AND account_id = ?
           AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`)
         .bind(m.accountId, item.product_id, m.invoiceId, qty, qty, item.product_id, m.accountId,
           m.invoiceId, m.accountId, fulfillmentClaim)
     );
-    stmts.push(
+    // Listings mirror grams only; teaware pieces are not mirrored.
+    if (!pieces) stmts.push(
       env.DB.prepare(
         "UPDATE product_listings SET stock_grams = stock_grams - ?, updated_at = datetime('now') WHERE id = ? AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)"
       ).bind(qty, `list_${item.product_id}`, m.invoiceId, m.accountId, fulfillmentClaim)
     );
     stmts.push(
       env.DB.prepare(
-        `INSERT INTO stock_ledger (id, product_id, delta, balance_after, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
-         SELECT ?, ?, ?, p.stock_grams, 'FULFILLMENT', ?, ?, ?, ?, ? FROM products p
+        `INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
+         SELECT ?, ?, ?, p.${column}, ?, 'FULFILLMENT', ?, ?, ?, ?, ? FROM products p
          WHERE p.id=? AND p.account_id=?
            AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
       ).bind(
-        crypto.randomUUID(), item.product_id, -qty,
+        crypto.randomUUID(), item.product_id, -qty, unit,
         m.invoiceId, invoice.invoice_number as string, m.userEmail,
         'MCP fulfill_invoice', m.accountId, item.product_id, m.accountId,
         m.invoiceId, m.accountId, fulfillmentClaim,
@@ -4415,7 +4427,7 @@ async function commitFulfillInvoice(
     if (Number(results[finalizeIndex]?.meta?.changes || 0) === 0) return { error: 'invoice_fulfillment_lease_lost' };
   } catch (error) {
     await releaseClaim().catch(() => {});
-    if (/stock_grams cannot be negative/i.test(String((error as Error)?.message || error))) {
+    if (isNegativeStockError(error)) {
       return { error: 'stock_underflow_at_commit' };
     }
     throw error;

@@ -1,5 +1,6 @@
 import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
+import { stockUnitOf, isNegativeStockError } from './stockUnit';
 import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, sendsInvoice } from './payInvoiceKeep';
 import { collectionSendRecord, invoiceSendRecord, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
 import { discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
@@ -6933,7 +6934,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
   const products = new Map<string, any>();
   for (const pid of productIds) {
     const p = await env.DB.prepare(
-      'SELECT id, stock_grams, low_stock_threshold, given_name, product_name, status, source_compass_entry_id,owner_user_id FROM products WHERE id = ? AND account_id = ?'
+      'SELECT id, type, stock_grams, quantity_units, low_stock_threshold, given_name, product_name, status, source_compass_entry_id,owner_user_id FROM products WHERE id = ? AND account_id = ?'
     ).bind(pid, accountId).first();
     if (p) products.set(pid as string, p);
   }
@@ -6949,7 +6950,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
       `SELECT COALESCE(SUM(held_grams),0) AS held FROM stock_holds
        WHERE account_id=? AND product_id=? AND invoice_id!=? AND (expires_at IS NULL OR julianday(expires_at) > julianday('now'))`
     ).bind(accountId, productId, invoice_id).first() as any;
-    const available = (product ? Number(product.stock_grams) || 0 : 0) - (Number(otherHolds?.held) || 0);
+    const available = stockUnitOf(product).onHand - (Number(otherHolds?.held) || 0);
     if (qty > available) {
       return json({
         error: 'insufficient_stock',
@@ -7013,34 +7014,36 @@ const handleFulfillInvoice: Handler = async (request, env) => {
 
   for (const [productId, qty] of quantities) {
     const product = products.get(productId);
-    const currentStock = product ? Number(product.stock_grams) || 0 : 0;
+    // Teaware moves whole pieces (quantity_units), tea moves grams.
+    const { pieces, column, unit, onHand: currentStock } = stockUnitOf(product);
     const newBalance = currentStock - qty;
     const threshold = product ? Number(product.low_stock_threshold) || 0 : 0;
 
     stmts.push(env.DB.prepare(
-      `UPDATE products SET stock_grams = CASE
-         WHEN stock_grams - COALESCE((SELECT SUM(held_grams) FROM stock_holds
+      `UPDATE products SET ${column} = CASE
+         WHEN COALESCE(${column}, 0) - COALESCE((SELECT SUM(held_grams) FROM stock_holds
            WHERE account_id=? AND product_id=? AND invoice_id!=?
              AND (expires_at IS NULL OR julianday(expires_at) > julianday('now'))),0) >= ?
-         THEN stock_grams - ? ELSE -1 END
+         THEN COALESCE(${column}, 0) - ? ELSE -1 END
        WHERE id = ? AND account_id = ?
          AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
     ).bind(accountId, productId, invoice_id, qty, qty, productId, accountId, invoice_id, accountId, fulfillmentClaim));
 
     // Listing mirror — clamp to 0 (mirror the wholesale path's MAX(0, COALESCE(...))
     // pattern) so a mirror that drifted below the products row can't go negative.
-    stmts.push(
+    // Listings mirror grams only; teaware pieces are not mirrored.
+    if (!pieces) stmts.push(
       env.DB.prepare(
         `UPDATE product_listings SET stock_grams = MAX(0, COALESCE(stock_grams, 0) - ?), updated_at = datetime('now') WHERE id = ?
          AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
       ).bind(qty, `list_${productId}`, invoice_id, accountId, fulfillmentClaim)
     );
     stmts.push(env.DB.prepare(
-      `INSERT INTO stock_ledger (id, product_id, delta, balance_after, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
-       SELECT ?, ?, ?, p.stock_grams, 'FULFILLMENT', ?, ?, ?, NULL, ? FROM products p
+      `INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
+       SELECT ?, ?, ?, p.${column}, ?, 'FULFILLMENT', ?, ?, ?, NULL, ? FROM products p
        WHERE p.id=? AND p.account_id=?
          AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
-    ).bind(crypto.randomUUID(), productId, -qty, invoice_id, invoice.invoice_number, userEmail, accountId,
+    ).bind(crypto.randomUUID(), productId, -qty, unit, invoice_id, invoice.invoice_number, userEmail, accountId,
       productId, accountId, invoice_id, accountId, fulfillmentClaim));
 
     if (newBalance <= 0 && product && product.status !== 'Sold Out') {
@@ -7052,7 +7055,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
         .bind(`list_${productId}`, invoice_id, accountId, fulfillmentClaim));
       stmts.push(env.DB.prepare(`INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
         SELECT ?, 'PRODUCT_SOLD_OUT', ?, ?, 'product', ?, ? WHERE EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`)
-        .bind(crypto.randomUUID(), `${product.given_name || product.product_name} auto-archived (stock reached ${newBalance}g after fulfillment of ${invoice.invoice_number})`, userEmail, productId, accountId, invoice_id, accountId, fulfillmentClaim));
+        .bind(crypto.randomUUID(), `${product.given_name || product.product_name} auto-archived (stock reached ${newBalance}${pieces ? ' pieces' : 'g'} after fulfillment of ${invoice.invoice_number})`, userEmail, productId, accountId, invoice_id, accountId, fulfillmentClaim));
       // Set linked compass entry to depleted
       if (product.source_compass_entry_id) {
         stmts.push(
@@ -7098,7 +7101,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
   } catch (err: any) {
     console.error('handleFulfillInvoice batch failed:', err);
     await releaseClaim().catch(() => {});
-    if (/stock_grams cannot be negative/i.test(String(err?.message || err))) {
+    if (isNegativeStockError(err)) {
       return json({ error: 'insufficient_stock' }, 409);
     }
     return json({ error: 'Fulfillment failed — no changes were committed' }, 500);

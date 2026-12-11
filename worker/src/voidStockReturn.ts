@@ -6,6 +6,8 @@
 // grams added to a column teaware does not use. Each door keeps its own
 // sold-out restore, keyed on the balanceAfter returned here.
 
+import { stockUnitOf } from './stockUnit';
+
 type Bindable = { prepare(sql: string): { bind(...values: unknown[]): unknown } };
 
 export type VoidedProduct = {
@@ -30,9 +32,8 @@ export function voidStockReturnStatements<S>(
   },
 ): { statements: S[]; balanceAfter: number } {
   const { accountId, product, quantity, invoiceId, invoiceNumber, userEmail, note, placeId } = args;
-  const pieces = product.type === 'Teaware';
-  const column = pieces ? 'quantity_units' : 'stock_grams';
-  const balanceAfter = Number((pieces ? product.quantity_units : product.stock_grams) ?? 0) + quantity;
+  const { pieces, column, onHand } = stockUnitOf(product);
+  const balanceAfter = onHand + quantity;
   const stmts: unknown[] = [];
 
   stmts.push(db.prepare(`UPDATE products SET ${column} = COALESCE(${column}, 0) + ? WHERE id = ? AND account_id = ?`)
