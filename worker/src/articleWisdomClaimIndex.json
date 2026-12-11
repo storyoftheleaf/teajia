@@ -4387,6 +4387,17 @@
     ]
   },
   {
+    "id": "wild:ye-fang",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild."
+      }
+    ]
+  },
+  {
     "id": "wuliang-mountain:common-impressions",
     "public": true,
     "withdrawn": false,
