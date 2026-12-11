@@ -68,7 +68,10 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | The shop's card with a page's own footer instead of the shop's Add | `AlcoveCard` / `AlcoveModal` with `linkFooter` | `src/components/shop/AlcoveCard.tsx` |
 | A tea on a private link (collection, invoice): photo, meta line, Wisdom writing | `useLinkTeaWriting`, `LinkTeaPhoto`, `LinkTeaEntry`, `linkTeaInventoryItem`, `useOpenLinkTea` | `src/components/shop/linkTea.tsx` (the plain item in `linkTeaItem.ts`, so pages that need only it skip the Wisdom writing), `useOpenLinkTea.ts` |
 | A Curate or Stock record shown as the shop's card | `productToInventoryItem` then `AlcoveCard` | `src/admin/utils.ts`, `src/admin/components/TeaDetailsModal.tsx` |
-| The facts box (`opening` sets the shop's own tasting as its first words) | `TeaFactsBox` | `src/components/shop/TeaFactsBox.tsx` |
+| The facts box: the bar of Vintage, Form, Region, then the ledger | `TeaFactsBox` | `src/components/shop/TeaFactsBox.tsx` |
+| The notes above a tea's facts (his note folded to three lines, his name linking to his page, taste words, then guests' quotes) | `AlcoveCharacterBand` `part="lot"` (renders `TeaNotes`) | `src/components/shop/alcove/AlcoveCharacterBand.tsx` |
+| Guest words the shop published for a tea; `foldAfter` folds the rest behind "More notes", `bare` drops the frame | `ProductImpressions`, `useProductImpressions` | `src/components/shop/ProductImpressions.tsx` |
+| Who signs the shop's own notes and where his page is | `CURATOR` | `src/lib/curator.ts` |
 | The heading over "what people often notice" on a tea page ("<kind> in general"), from a kind name or a Wisdom label | `styleInGeneral`, `teaPageLabel` | `src/wisdom/reference/noticeHeading.ts` |
 | The type illustration when a tea has no photo | `TeaPlaceholder` | `src/components/shop/TeaPlaceholder.tsx` |
 | Teaware's card | `TeawareAlcoveCard`, `TeawareGlyph` | `src/components/shop/` |

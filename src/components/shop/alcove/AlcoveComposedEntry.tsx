@@ -18,10 +18,10 @@ const Prose: React.FC<{ paragraph: ComposedParagraph; claims: readonly PublicCla
 
 /**
  * The tea's one written entry: its story first, then what people often notice about
- * the style, then the tasting journal when one is passed. No brewing on a tea page (Adrian, 2026-11-30).
+ * the style. No brewing on a tea page (Adrian, 2026-11-30).
  * Replaces the stacked Wisdom passages.
  */
-export const AlcoveComposedEntry: React.FC<{ entry: ComposedEntry; claims: readonly PublicClaim[]; journal?: React.ReactNode }> = ({ entry, claims, journal }) => (
+export const AlcoveComposedEntry: React.FC<{ entry: ComposedEntry; claims: readonly PublicClaim[] }> = ({ entry, claims }) => (
   <section className="mx-4 mt-6 grid gap-4 border-t border-tea-border py-5" aria-label="About this tea" data-composed-entry={entry.productId}>
     {entry.paragraphs.map((paragraph, index) => (
       <Prose key={index} paragraph={paragraph} claims={claims} className="text-tea-text" />
@@ -32,6 +32,5 @@ export const AlcoveComposedEntry: React.FC<{ entry: ComposedEntry; claims: reado
         <Prose paragraph={entry.notice} claims={claims} className="text-tea-text-sec" />
       </div>
     )}
-    {journal}
   </section>
 );
