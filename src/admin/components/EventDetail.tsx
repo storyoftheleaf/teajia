@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PrintCardButton } from '../../components/events/PrintCardButton';
 import { SessionPourLink } from '../../components/host/PourLink';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { useAdminBack } from '../hooks/useAdminBack';
 import { useStepParam } from '../../hooks/useStepParam';
 import { ArrowLeft, Check, Lock, Edit3, Loader2, Users, Clock, MapPin, Share2, Bell, Star, Upload, MoreHorizontal, X, ChevronDown, Save, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -335,6 +336,9 @@ function FinishSessionAction({ eventId, refreshEvent }: {
 export const EventDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  // A host sent here from their table's page goes back to it, not to the events list.
+  const cameFrom = (useLocation().state as { backTo?: string } | null)?.backTo;
+  const goBack = useAdminBack(cameFrom ?? '/admin/events');
   const { showToast } = useToast();
   const { data: event, isLoading, isPending, isFetching, isError, refetch: refetchEvent } = useEvent(id!);
   const { data: attendees = [], refetch: refetchAttendees } = useAttendees(id!);
@@ -535,10 +539,10 @@ export const EventDetail: React.FC = () => {
     <div className="min-w-0 p-6 pb-nav-gap max-w-3xl mx-auto">
       {/* Back button */}
       <button
-        onClick={() => navigate('/admin/events')}
+        onClick={cameFrom ? goBack : () => navigate('/admin/events')}
         className="tap-target flex items-center gap-1.5 text-xs text-tea-text-sec hover:text-tea-text transition-colors mb-4"
       >
-        <ArrowLeft size={14} /> <span>Events</span>
+        <ArrowLeft size={14} /> <span>{cameFrom ? 'Your table' : 'Events'}</span>
       </button>
 
       {/* Hero block, surface card */}

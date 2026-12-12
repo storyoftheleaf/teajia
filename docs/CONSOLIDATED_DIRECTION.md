@@ -48,7 +48,6 @@ Adrian is ready to run his own sits now. He books them by talking to an assistan
 - `host_table` works for Adrian's own account through the Teajia connector and returns the invitation link; today it refuses the approved owner with no reason. *(walk)* `worker/src/mcpTools/fewHosts.ts`.
 - One after page for every kind of sit, replacing the six guest pages a sit can produce today (`/m`, `/after-sit`, `/sit`, `/session`, `/t`, recap).
 - Your sits reachable from Tea table, with readable dates.
-- The host's thank-you is sent from the table's own page, not copied by hand, and the recap stays in Your Table. *(walk)* `HostTableAfter.tsx`.
 - Before a weighed pour, repeat and interrupt a 5 g pour and its reversal on a 100 g holding; until then record the sit unweighted.
 
 ## 4. Before the table: arriving prepared

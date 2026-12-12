@@ -7,6 +7,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../shared/Button';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { api } from '../../lib/api';
+import { sessionMoment } from '../../../shared/sessionEnd';
 import { HostTableLinks } from './HostTableLinks';
 import { TablePourLink } from './PourLink';
 import type { HostedTableDoor } from '../../lib/hostingApi';
@@ -21,6 +22,11 @@ export function HostTableHeader({ tableId, detail }: HostTablePartProps) {
   const { table } = detail;
   const when = tableWhen(table.event_date, table.timezone);
   const [feedback, setFeedback] = useState('');
+  // "Join my tea table" is no use once the table has ended; its thanks are sent from the After part.
+  const ended = sessionMoment({
+    event_date: table.event_date, event_end_date: table.event_end_date,
+    timezone: table.timezone, lifecycle_status: table.lifecycle_status,
+  }) === 'after';
   const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Join my tea table on ${when}. ${table.link}`)}`;
 
   async function copyLink() {
@@ -44,7 +50,7 @@ export function HostTableHeader({ tableId, detail }: HostTablePartProps) {
         onFocus={event => event.target.select()} />
       <div className="flex flex-wrap items-center gap-2">
         <Button type="button" variant="secondary" className="tap-target" onClick={() => void copyLink()}>Copy link</Button>
-        <a className="btn-secondary tap-target" href={whatsapp} target="_blank" rel="noreferrer">Send in WhatsApp</a>
+        {!ended && <a className="btn-secondary tap-target" href={whatsapp} target="_blank" rel="noreferrer">Send in WhatsApp</a>}
         <TablePourLink tableId={tableId} />
       </div>
       {feedback && <p className={hostSmallText} role="status">{feedback}</p>}
