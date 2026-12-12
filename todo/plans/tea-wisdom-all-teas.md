@@ -2,7 +2,7 @@
 
 > Conditional expansion proposal. Revisit when another tea family needs reference coverage for an actual edition or offer. The [current delivery plan](../../docs/CONSOLIDATED_DIRECTION.md) determines which work proceeds.
 
-Status: plan only, not started (Adrian, 2026-11-24). Builds on [tea-wisdom-composed-entry.md](tea-wisdom-composed-entry.md), where the ripe pu'er pilot is live for eight teas.
+Status: plan only, not started (Adrian, 2026-11-24). Builds on [tea-wisdom-composed-entry.md](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-wisdom-composed-entry.md), where the ripe pu'er pilot is live for eight teas.
 
 ## Goal
 
@@ -59,7 +59,7 @@ Each can be checked by looking, or by one command:
 - **Writer for every type (step 2).** In `src/wisdom/compose/composeInputs.ts`, replace `TYPE_PAGE` and the `shou:` keys with a lookup of the type and style pages and their section keys. Run `npx vitest run src/wisdom/compose` and `node --test scripts/tea-wisdom-compose/tests/*.test.mjs`.
 - **A kit (step 4).** Write the research prompt into the vault (`Teajia/Research/tea-wisdom/<kit>.md`), run it through Claude and Hermes, and draft the sections into `data/tea-reference/pages/<kit>.md`, each saying why. Build `npm run tea-reference:pages`, publish an approval page like the ripe kit's, then on Adrian's word run `node scripts/tea-reference-markdown/claims-cli.mjs approve <page>:<section> --reason "…" --scope "…"` for each section.
 - **Compose a batch (step 5).** Fetch the product list once (`curl https://www.teajia.com/api/products/public`). Run `node scripts/tea-wisdom-compose/compose.mjs --products <file> --type <type>`; the claude CLI must be signed in on the Claude plan, not API billing. Read each draft at `/preview/wisdom-pilot/drafts/<id>` in `npm run practice`, run `npm run tea-wisdom:entries:approve <id>` for the clean ones, then the checks and `test:mobile`, then push once.
-- **Corrections and intake (steps 6 and 7).** Follow phases 4 and 5 of [tea-wisdom-composed-entry.md](tea-wisdom-composed-entry.md).
+- **Corrections and intake (steps 6 and 7).** Follow phases 4 and 5 of [tea-wisdom-composed-entry.md](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-wisdom-composed-entry.md).
 
 ## The catalogue: every tea finds its kit
 

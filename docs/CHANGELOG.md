@@ -128,7 +128,7 @@ Adrian: sign-up should keep the person's email and carry a box, ticked by defaul
 
 ## 2026-11-28: Library Waiting tells the truth and lives in the address
 
-Waiting in the Library said "Nothing is waiting on you" while Stock was still loading and when the Stock read failed. It now says "Reading Stock…" while loading, and when the read fails it says so with Try again (the shared `LoadFailed`). Its dot waits for a full read. The Library's tabs (All, To taste, Chosen, Waiting, Rejected) are now `?show=` in the address through `useStepParam`, so Waiting can be linked to and browser Back leaves it. Slice 1 of `todo/plans/curate-waiting-consolidation.md`. Checks: `BrowseView.scope.test.tsx`, `tests/compass-library.spec.ts`.
+Waiting in the Library said "Nothing is waiting on you" while Stock was still loading and when the Stock read failed. It now says "Reading Stock…" while loading, and when the read fails it says so with Try again (the shared `LoadFailed`). Its dot waits for a full read. The Library's tabs (All, To taste, Chosen, Waiting, Rejected) are now `?show=` in the address through `useStepParam`, so Waiting can be linked to and browser Back leaves it. Slice 1 of `https://github.com/storyoftheleaf/teajia/blob/50123511214471a5b13cdd1550418893f7d5db92/todo/plans/curate-waiting-consolidation.md`. Checks: `BrowseView.scope.test.tsx`, `tests/compass-library.spec.ts`.
 
 ## 2026-11-28: Homepage search text and the shifts that match it
 

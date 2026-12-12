@@ -4,7 +4,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * The people list, in the practice shop (todo/plans/teajia-family.md, "The people list").
+ * The people list, in the practice shop (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md, "The people list").
  * Run with
  * `NODE_OPTIONS=--experimental-sqlite npx playwright test --config playwright.practice.config.ts tests/practice-people-list.spec.ts`
  * (outside the sandbox). Stand-in people are made each run and taken out again

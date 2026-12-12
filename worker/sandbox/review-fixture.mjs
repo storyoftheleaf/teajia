@@ -1,4 +1,4 @@
-// The review run's extra rows (todo/plans/guests-and-tea-masters-review-run.md, O1).
+// The review run's extra rows (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-review-run.md, O1).
 //
 // Fabricated data only, for the offline fixture shop, loaded only when the
 // rig prepares a state folder (TEAJIA_REVIEW_FIXTURES=true), so no earlier

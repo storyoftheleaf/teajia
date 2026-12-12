@@ -286,7 +286,7 @@ describe('worker authorization boundaries', () => {
     expect(await denied.json()).toMatchObject({ code: 'owner_required' });
   });
 
-  // Teajia family (todo/plans/teajia-family.md): voice notes are open to any
+  // Teajia family (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md): voice notes are open to any
   // signed-in member. Without the catalog bundle the caller is not refused but
   // taken down the member path, with member limits under its own limiter key.
   it('opens /api/transcribe to a signed-in member without the catalog bundle, under member limits', async () => {

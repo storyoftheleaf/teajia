@@ -1,5 +1,5 @@
 // A tea for the table (Launch 2, slice H6:
-// todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H6" and hard
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H6" and hard
 // question 7).
 //
 // A host lists teas on one of their own tables. A tea is one of three things:

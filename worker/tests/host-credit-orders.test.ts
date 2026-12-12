@@ -9,7 +9,7 @@ import {
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
 // Launch 5, M1: tea credit for hosts, through the real order doors.
-// todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 1 and
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 1 and
 // "Credit is held securely"; the shapes come from the M1 audit.
 
 const SECRET = 'host-credit-secret';

@@ -65,3 +65,11 @@ OAuth access follow-up: production membership was granted only to the authorized
 The prior release `3b7309c1` was independently proven live as build `mv04eo7d`. GrokBot subsequently confirmed the permission repair, 5 g XWT samples, single-photo removal, structured LKY/XWT records and note cleanup. Exact production years, missing processing/age, tasting/storage facts, real photos and LKY WeChat remain owner-supplied facts; they are not inferred from quoted age or filled with guesses.
 
 Selected-undo/Drive follow-up verification: 2,241 Worker tests and eight desktop/mobile browser workflows passed, together with frontend TypeScript, the existing 37-error Worker ratchet, color lint, frontend production build and Worker dry-run bundle. Screens were checked in both Curate editors. Drive lifecycle tests use controlled Google responses; no production Drive file was trashed during verification.
+
+## Waiting, the Library and new upgrades
+
+- Every tea starts in the Library through Bring in (Adrian, 2026-11-27). New Curate upgrades are additions on his screens, never replacements: "Everything in my tasting and samples I put in there for a purpose and a reason" (2026-11-29).
+- Waiting is one list across Curate, Manage Today and the agent's what's waiting (Adrian, 2026-11-28: "Let's go with all of your leans."). Numbers stay off: no count beside a Waiting heading or on the Library tab, and the gold dot on the Waiting tab is the only signal.
+- A tapped Waiting row stays where it is and says "Next: ...", so one tea can be carried from sample to Stock. "Receive" on an order opens the arrival sheet first: one parcel, one look, one way to say yes.
+- Suppliers to reach are all suppliers with a live (not rejected) Library tea. The old Compare screen, Vendors tab and Table list were allowed to go.
+- A fast tasting of six one-tap questions may return only as the first screen of the one shared tasting, never as a second tasting sheet.

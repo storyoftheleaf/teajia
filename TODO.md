@@ -33,6 +33,11 @@ Capture a new observation here with the affected tea, person or step and the evi
 - [ ] At the next change to Atlas source management, assess owner correction and removal, the Obsidian copy and the separate Global Tea Hut refresh against the current importer. _(band: agent-runnable)_ _(effort: moderate)_ [Original source requests](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/TODO.md#L55-L58)
 - [ ] Before changing schema defaults, verify which tenant, unit, freight, cost and policy defaults still reach writes and rehearse any table rebuild with existing data. _(band: agent-runnable)_ _(effort: moderate)_ [Historical findings and safeguards](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/TODO.md#L122-L143)
 
+- [ ] When a Wisdom claim is corrected after an entry using it is live, flag the entries that used it and put a recomposed draft beside the live one, as articles already do through `article_wisdom_claim_uses`. _(band: agent-runnable)_ _(effort: moderate)_ [How an entry is built](docs/TEA_WISDOM_BASE.md)
+- [ ] When a tea is next promoted from Curate with a known grade, add a grade field set at intake and offer composing on promotion, instead of reading the grade from the name. _(band: agent-runnable)_ _(effort: moderate)_
+- [ ] When Adrian next asks to prune the tasting folder, delete the six dead tasting components with no importers (ThroatZone, BodyZone, StateZone, FlavorSplit, NotesPanel, TeaReviewsComparison, about 1,150 lines) after keeping ThroatZone's written explanation of the four throat concepts somewhere; and decide how a tea's tasting history counts a day (one record each time you open the tasting and save is recommended). _(band: you-required)_ _(effort: moderate)_
+- [ ] When Adrian asks for a Running low group in Curate's Waiting, build it on one rule that also feeds Today's low-stock line, and ask him first. _(band: you-required)_ _(effort: moderate)_
+
 ## New observations
 
 - [ ] Carry the table card onto a table's own page (`/account/host/:id`): the sealed card at the top in place of `HostTableHeader`'s lines, and `CupSeats` and `DoorChoice` in place of its seats box and door select, once Adrian has picked a Host a table look (three looks sent 2026-12-04, card built as option 1). _(band: agent-runnable)_ _(effort: moderate)_

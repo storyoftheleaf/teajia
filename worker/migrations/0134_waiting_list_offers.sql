@@ -1,5 +1,5 @@
 -- Launch 3, slice J9: the waiting list and a released seat
--- (todo/plans/guests-and-tea-masters.md). A column and one table only; no
+-- (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md). A column and one table only; no
 -- existing row is touched.
 
 -- When a guest's offer of a freed seat ran out unclaimed. The next guest is

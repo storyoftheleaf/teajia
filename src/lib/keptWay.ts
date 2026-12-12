@@ -1,5 +1,5 @@
 // The way to the house, kept on the guest's phone (Launch 2, slice H8:
-// todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H8").
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H8").
 //
 // When a confirmed guest opens the way in, its steps and lines are kept in a
 // small localStorage record keyed by the guest's page, and its photographs in

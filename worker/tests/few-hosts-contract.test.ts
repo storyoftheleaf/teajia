@@ -1,4 +1,4 @@
-// Launch 2 contract (slice H1, todo/plans/guests-and-tea-masters-launch-2-run.md):
+// Launch 2 contract (slice H1, https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md):
 // the migration, the two gates (the switch and host approval) on every new
 // route, the door 'open' refused, and a host's tables scoped to that host.
 // Slices H2, H3 and H9 add their own tests beside this one.

@@ -6,7 +6,7 @@ import { seedFromMigrations, splitStatements, MIGRATIONS_DIR } from './helpers/m
 import { inspectJpeg } from '../src/familyJpeg';
 import { FAMILY_PAGE_NOT_HIDDEN_SQL } from '../src/familyPersonTastings';
 
-// Teajia family, stage 1 (todo/plans/teajia-family.md): the upload door and
+// Teajia family, stage 1 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md): the upload door and
 // the shop's side of it, driven through worker.fetch against a real SQLite
 // database built from worker/schema.sql.
 

@@ -30,7 +30,7 @@ import { TeaSpaceRoomCards, useTeaSpaceRooms } from '../components/teaSpace/TeaS
 import { teaSpacesDoor } from '../components/navSections';
 import { TEA_SPACES_TITLE } from '../lib/teaHouses';
 
-// The Tea Table (todo/plans/tea-table.md; the rule is "The Tea Table" in
+// The Tea Table (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md; the rule is "The Tea Table" in
 // CLAUDE.md). What people chose to put on the table, newest first, grouped by
 // the day it was put there: shared tastings in their own words and
 // photographs, and sessions their hosts put on the table. A host, or Adrian,

@@ -51,6 +51,10 @@ Start with the shared component and supply the fields and actions needed by the 
 
 Check the actual screen at 390 × 844 and desktop in both themes. Try long tea names, missing data, and disabled actions. The Playwright test [`tea-ui-reference.spec.ts`](../tests/tea-ui-reference.spec.ts) checks that the reference opens the actual card, detail sheet, and full tasting.
 
+### Tasting: tightened, never stripped
+
+The tasting is tightened, never stripped (tasting map of 2026-11-11). Leave these exactly alone: the four-section capsule with the centre seal as the way out, the wheel (lazy loading with "Try again", independent taste and aroma, the recap reveal that does not replay), the Texture and Effect vocabulary, the Storage character rail, the close prompt (an unchanged tea closes in one tap), Save staying open after saving, guest honesty ("Saved on this device only", with the account invitation after saving, not before), sample grams used once per opening, and the fast sheet's six one-tap questions.
+
 ---
 
 ## 2. Color tokens
@@ -1669,4 +1673,3 @@ Part II is not a closed list. It's the set of recipes we've crystallized so far.
 ---
 
 > Universal rules (Part I). Concrete recipes (Part II). One visual language.
-

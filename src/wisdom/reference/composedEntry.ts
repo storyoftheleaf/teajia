@@ -1,5 +1,5 @@
 /**
- * One composed entry per tea: the plan in todo/plans/tea-wisdom-composed-entry.md.
+ * One composed entry per tea: the plan in https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-wisdom-composed-entry.md.
  *
  * An entry is a few paragraphs, each built from one layer of the stack (lot,
  * maker, grade, place, age, type), closed, where allowed, by what people often

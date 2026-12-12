@@ -1,4 +1,4 @@
-// Launch 2, slice H4 (todo/plans/guests-and-tea-masters-launch-2-run.md,
+// Launch 2, slice H4 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md,
 // "Sol, H4"): the host's page for one table. Only the table's host reads or
 // changes its guests; a yes goes through the guarded seat allocator and so
 // respects the seats; another host and the shop owner get 404.

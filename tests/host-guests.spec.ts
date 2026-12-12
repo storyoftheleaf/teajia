@@ -1,6 +1,6 @@
 /**
  * Launch 2, slice H4: the host's page for one table, at phone size, with
- * mocked routes (todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H4").
+ * mocked routes (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H4").
  *
  * The page exists only while Launch 2 is open, so this spec needs a site
  * started with VITE_FEW_HOSTS_OPEN=true (Playwright's own dev server inherits

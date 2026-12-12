@@ -1,6 +1,6 @@
 /**
  * Teajia family, stage 4: what a person's page shows of their tastings, and
- * who the people list calls "The family". Plan: todo/plans/teajia-family.md.
+ * who the people list calls "The family". Plan: https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md.
  *
  * A tasting is on a person's page only when they shared it (state 'page' or
  * 'offered' in member_tasting_shares). Words come from the dated notes inside

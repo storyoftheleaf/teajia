@@ -1,5 +1,5 @@
 -- Launch 4, slice K4, "Add your table"
--- (todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
+-- (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
 --
 -- A host names one of their saved places (Launch 2, H8) as their table. It
 -- stays private: the public is told the area the host writes here, never the

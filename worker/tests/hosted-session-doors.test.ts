@@ -1,4 +1,4 @@
-// Launch 2, slices H2 and H7 (todo/plans/guests-and-tea-masters-launch-2-run.md,
+// Launch 2, slices H2 and H7 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md,
 // hard questions 3, 4, 6 and 9).
 //
 // H2: an approved host's table opens by its link while their own account stays

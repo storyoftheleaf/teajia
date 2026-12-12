@@ -1,5 +1,5 @@
 // The host's record (Launch 2, slice H11:
-// todo/plans/guests-and-tea-masters-launch-2-run.md, "Free, and your record
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Free, and your record
 // is yours"). Adrian, 2026-11-26: "Free to host, and your record is yours."
 //
 // One JSON file, made for the signed-in host and for nobody else: their own

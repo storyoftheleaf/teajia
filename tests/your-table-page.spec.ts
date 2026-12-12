@@ -2,8 +2,8 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { primaryNav } from './helpers/navigation';
 
-// Launch 4, Your Table as a page (todo/plans/guests-and-tea-masters-launch-4-run.md,
-// K8; todo/plans/your-table.md). At 390 by 844 and on the desk, with mocked
+// Launch 4, Your Table as a page (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md,
+// K8; https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/your-table.md). At 390 by 844 and on the desk, with mocked
 // routes. The page is closed until Adrian says yes at the gate: with
 // VITE_YOUR_TABLE_PAGE_OPEN=true on the site these walk the page and each of
 // its views once; without it they prove /account is the overlay it was.

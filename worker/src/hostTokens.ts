@@ -1,6 +1,6 @@
 /**
  * A host's own agent token (Launch 5, M6 part two;
- * todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 2).
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 2).
  *
  * A host connects their own assistant to their own tables, guests, teas,
  * notes and chest. The key is an ordinary row of mcp_tokens with exactly one

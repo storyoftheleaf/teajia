@@ -1,4 +1,4 @@
-// Launch 2, slice H12 (todo/plans/guests-and-tea-masters-launch-2-run.md,
+// Launch 2, slice H12 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md,
 // "Sonnet, H12"): the host's actions as agent tools. Every call goes through
 // the real /mcp route, so the tools are registered, scoped and handed the
 // same seat path the host's page uses. Each write does nothing on preview and

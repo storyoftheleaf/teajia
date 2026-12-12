@@ -1,6 +1,6 @@
 /**
  * Launch 4, slice K4, "Add your table", at phone size, with mocked routes
- * (todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
+ * (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
  *
  * On their own page, a host names one saved place as their table and writes
  * the area people see, then undoes it. Opening the chooser is a step in the

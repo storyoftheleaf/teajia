@@ -1,5 +1,5 @@
 -- A person's page says their practice, not a title (Adrian, 2026-11-26;
--- todo/plans/guests-and-tea-masters-launch-4-run.md; src/lib/practiceLines.ts).
+-- https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md; src/lib/practiceLines.ts).
 -- Three nullable columns on the person's page. ADD COLUMN only: no existing
 -- row is touched, and every page reads as it did until its owner answers.
 --

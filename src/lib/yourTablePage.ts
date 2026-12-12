@@ -1,5 +1,5 @@
-// Launch 4, Your Table as a page (todo/plans/guests-and-tea-masters-launch-4-run.md,
-// K8; todo/plans/your-table.md, decisions 1, 3 and 4).
+// Launch 4, Your Table as a page (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md,
+// K8; https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/your-table.md, decisions 1, 3 and 4).
 //
 // One switch for everything the page adds: /account as a real page with the
 // tiles in their quiet groups, the sessions view at /account/sessions, the

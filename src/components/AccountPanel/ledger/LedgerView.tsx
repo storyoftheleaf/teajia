@@ -1,6 +1,6 @@
 // Your Table as the Ledger (Adrian chose look 2 of three, 2026-12-02; plan:
 // /mnt/project-files/your-table-redesign/who-sees-what.md, mirrored in
-// todo/plans/your-table.md). One page that grows with what the person does:
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/your-table.md). One page that grows with what the person does:
 // a guest sees their seats, sits, teas kept and journal; a host adds their
 // tables and pay requests; a seller adds their shop's money and requests; the
 // site admin adds the site. Two columns on a wide screen: what needs you on a

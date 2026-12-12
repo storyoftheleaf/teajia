@@ -64,7 +64,7 @@ Curate-to-Inventory receipt links for the full-screen import workflow.
 
 Migration `0073_teajia_family.sql` adds new tables only (member photographs,
 a member's cover per tea, tasting shares, restock requests, reports, the
-owner's hides) for the Teajia family plan (`todo/plans/teajia-family.md`). It
+owner's hides) for the Teajia family plan (`https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md`). It
 reads and changes no existing row and is folded into `schema.sql`. Routes:
 `worker/src/familyRoutes.ts`.
 

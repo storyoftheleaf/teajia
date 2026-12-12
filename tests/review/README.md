@@ -1,6 +1,6 @@
 # The review rig
 
-The walks for the review run (`todo/plans/guests-and-tea-masters-review-run.md`). Needs `sqlite3` on the PATH and `npm install` in the root and in `worker/`.
+The walks for the review run (`https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-review-run.md`). Needs `sqlite3` on the PATH and `npm install` in the root and in `worker/`.
 
 1. Start one worker and site for a switch state, in its own slot (worker on 8900 + 10n, site on 7900 + 10n, never 7777):
    `node --experimental-sqlite --experimental-strip-types scripts/review-rig.mjs --set all --slot 1`

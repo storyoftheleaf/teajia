@@ -18193,7 +18193,7 @@ const handleSellerApproval: Handler = async (request, env, params) => {
   return json({ ok: true, may_sell: body.approved });
 };
 
-// ── Launch 2, a few hosts (todo/plans/guests-and-tea-masters-launch-2-run.md, slice H1) ──
+// ── Launch 2, a few hosts (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, slice H1) ──
 // Two gates stand together: the switch (src/lib/fewHosts.ts) and the person's
 // host approval (hostApproval.ts). While the switch is closed every route here
 // answers 404, as if it did not exist. A signed-in person who may not host
@@ -28552,7 +28552,7 @@ const handleGetPublicArticle: Handler = async (request, env, params) => {
 // A contributor is visible here when the profile is explicitly published,
 // OR the moment one of their own articles reaches status='published' -- the
 // auto-publish rule from the creator-profiles plan
-// (todo/plans/creator-profiles.md, Data changes #5). The plan's
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/creator-profiles.md, Data changes #5). The plan's
 // implementation note points at the article-publish handler flipping
 // contributors.is_published in the same request; that handler is out of
 // this lane's file ownership (Lane B owns only these two handlers, per the

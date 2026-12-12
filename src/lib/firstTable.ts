@@ -1,4 +1,4 @@
-// Launch 1, "the first table" (todo/plans/guests-and-tea-masters-launch-1-run.md).
+// Launch 1, "the first table" (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-1-run.md).
 //
 // One switch for everything Launch 1 adds: Save on the thank-you's teas,
 // a bought tea arriving in the Tea Chest, and a thank-you's tea links carrying

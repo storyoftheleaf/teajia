@@ -46,7 +46,7 @@ import { compassEntryForViewer } from './compassScores';
  *   same page, 26 times less. This is also why migration `0050` indexes
  *   `(merged_into_id, account_id)` and not the other way round — the leading
  *   column has to be the one being looked up. The numbers and the query plans
- *   are in `todo/plans/curate-holdings-d1-reads-measurement.md`.
+ *   are in `https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/curate-holdings-d1-reads-measurement.md`.
  * - **The page's sort keys are `COALESCE`d and the order is unchanged.** The
  *   keyset compares `(vendor_name, name, id)` as a row value, and a NULL in a
  *   row-value comparison answers NULL rather than true or false, which would

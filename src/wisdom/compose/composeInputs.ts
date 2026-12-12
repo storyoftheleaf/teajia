@@ -1,5 +1,5 @@
 /**
- * Phase 2 of todo/plans/tea-wisdom-composed-entry.md: what the writer is given
+ * Phase 2 of https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-wisdom-composed-entry.md: what the writer is given
  * for one tea, and the checks its draft must pass. Pure functions; the Mac
  * script (scripts/tea-wisdom-compose/compose.mjs) bundles this file, calls the
  * model and writes the drafts.

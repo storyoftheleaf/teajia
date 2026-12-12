@@ -1,5 +1,5 @@
 // Launch 5, M6 part two: a host's own agent token
-// (todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 2).
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 2).
 //
 // A host connects their own assistant (Adrian named ChatGPT) to their own
 // tables, guests, teas, notes and chest, from "Your assistant" on
