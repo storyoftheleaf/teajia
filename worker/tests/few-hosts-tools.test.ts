@@ -33,6 +33,7 @@ const TOKENS = {
   adrian: 'tjmcp_few_hosts_adrian',
   ana: 'tjmcp_few_hosts_ana',
   anaShop: 'tjmcp_few_hosts_ana_shop',
+  anaElsewhere: 'tjmcp_few_hosts_ana_elsewhere',
   bo: 'tjmcp_few_hosts_bo',
   cy: 'tjmcp_few_hosts_cy',
 } as const;
@@ -45,11 +46,11 @@ const tokenHash = async (token: string) =>
   [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)))]
     .map(value => value.toString(16).padStart(2, '0')).join('');
 
-async function mintToken(who: Who, userId: string, accountId: string, tier: string) {
+async function mintToken(who: Who, userId: string, accountId: string, tier: string, scopes: string[] = ALL_SCOPES) {
   const token = TOKENS[who];
   db.sqlite.prepare(`INSERT INTO mcp_tokens (id, account_id, user_id, user_email, label, token_hash, token_prefix, scopes, creator_tier)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .run(`tok-${who}`, accountId, userId, `${userId}@test.dev`, who, await tokenHash(token), token.slice(0, 8), JSON.stringify(ALL_SCOPES), tier);
+    .run(`tok-${who}`, accountId, userId, `${userId}@test.dev`, who, await tokenHash(token), token.slice(0, 8), JSON.stringify(scopes), tier);
 }
 
 async function rpc(who: Who, method: string, params: Record<string, unknown>) {
@@ -120,6 +121,9 @@ beforeEach(async () => {
   await mintToken('adrian', 'adrian', 'platform-home', 'platform_owner');
   await mintToken('ana', 'ana', 'ana-personal', 'account_owner');
   await mintToken('anaShop', 'ana', 'ana-home', 'account_owner');
+  seedIdentity(db, { userId: 'ana', accountId: 'bo-home', role: 'staff', publicEnabled: false });
+  seedIdentity(db, { userId: 'ana', accountId: 'bo-home', role: 'staff', publicEnabled: false });
+  await mintToken('anaElsewhere', 'ana', 'bo-home', 'staff', ['inventory:read', 'customers:read']);
   await mintToken('bo', 'bo', 'bo-personal', 'account_owner');
   await mintToken('cy', 'cy', 'cy-personal', 'account_owner');
 
@@ -172,9 +176,15 @@ describe('who may use the host tools', () => {
     }
   });
 
-  it('answers "not available" to a host whose token is on a shop rather than their own account', async () => {
-    expect(await call('anaShop', 'list_my_tables')).toMatchObject({ error: 'not_available' });
-    expect(await call('anaShop', 'get_table_guests', { table_id: 't-ana' })).toMatchObject({ error: 'not_available' });
+  it('reaches a host\'s own tables through a token on a shop they own (Adrian, 2026-12-12: book a sit by talking)', async () => {
+    const out = await call('anaShop', 'list_my_tables');
+    expect(out.tables.map((row: { id: string }) => row.id)).toEqual(['t-ana']);
+    expect(await call('anaShop', 'get_table_guests', { table_id: 't-bo' })).toEqual({ error: 'table_not_found' });
+  });
+
+  it('answers "not available" to a token on a shop the host does not own', async () => {
+    expect(await call('anaElsewhere', 'list_my_tables')).toMatchObject({ error: 'not_available' });
+    expect(await call('anaElsewhere', 'get_table_guests', { table_id: 't-ana' })).toMatchObject({ error: 'not_available' });
   });
 
   it('answers "not found" for another host\'s table and for a shop\'s session', async () => {

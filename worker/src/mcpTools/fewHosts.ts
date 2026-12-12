@@ -22,7 +22,8 @@
  *
  * Two gates stand on every tool, as on every host route: Launch 2's switch
  * (src/lib/fewHosts.ts) and the caller's host approval. The token must be on
- * the caller's own personal account, where their tables live. Anything else
+ * the caller's own personal account, where their tables live, or on a shop
+ * they own (ownPersonalAccount). Anything else
  * answers "not available". A table that is not the caller's own is "not
  * found", the same answer whether it belongs to another host or to a shop.
  *
@@ -85,6 +86,32 @@ const HOSTING_STOPPED = {
 } as const;
 
 /**
+ * The caller's own personal account, where their tables live. A token on that
+ * account is used as it is. A token on a shop the caller owns (Adrian's
+ * connector sits on the shop) reaches the same person's personal account, so
+ * "book a sit on Saturday" works from the assistant he already uses
+ * (Adrian, 2026-12-12). A token on someone else's shop, or a staff seat,
+ * reaches nothing.
+ */
+async function ownPersonalAccount(env: ToolEnv, auth: ToolAuth): Promise<{ id: string } | null> {
+  const direct = await env.DB.prepare(
+    `SELECT id FROM accounts WHERE id = ? AND personal_inventory_user_id = ? AND owner_user_id = personal_inventory_user_id
+       AND status = 'active'`,
+  ).bind(auth.accountId, auth.userId).first<{ id: string }>();
+  if (direct) return direct;
+  const ownsTokenAccount = await env.DB.prepare(
+    `SELECT a.id FROM accounts a
+       JOIN account_members m ON m.account_id = a.id AND m.user_id = ? AND m.role = 'owner' AND m.status = 'active'
+      WHERE a.id = ? AND a.status = 'active'`,
+  ).bind(auth.userId, auth.accountId).first<{ id: string }>();
+  if (!ownsTokenAccount) return null;
+  return env.DB.prepare(
+    `SELECT id FROM accounts WHERE personal_inventory_user_id = ? AND owner_user_id = personal_inventory_user_id
+       AND status = 'active' ORDER BY created_at LIMIT 1`,
+  ).bind(auth.userId).first<{ id: string }>();
+}
+
+/**
  * The caller, as a host: Launch 2 is open, the token is on the caller's own
  * active personal account, and they may host (hostDoorsFor: Adrian approved
  * them, or Launch 3 lets anyone host by request). A stopped host who still
@@ -95,10 +122,7 @@ const HOSTING_STOPPED = {
  */
 async function hostOf(env: ToolEnv, auth: ToolAuth): Promise<Host | null> {
   if (!fewHostsOpen(env)) return null;
-  const own = await env.DB.prepare(
-    `SELECT id FROM accounts WHERE id = ? AND personal_inventory_user_id = ? AND owner_user_id = personal_inventory_user_id
-       AND status = 'active'`,
-  ).bind(auth.accountId, auth.userId).first<{ id: string }>();
+  const own = await ownPersonalAccount(env, auth);
   if (!own) return null;
   const standing = await hostStanding(env.DB, auth.userId);
   const doors = hostDoorsFor(standing, anyoneMayHost(env));
@@ -613,7 +637,7 @@ const guestArgs = {
   attendee_id: { type: 'string', description: 'A guest id from get_table_guests.' },
   guest_name: { type: 'string', description: 'The guest\'s name, when no attendee_id is given. Two guests with that name are refused.' },
 };
-const HOSTS_ONLY = 'For a host Teajia has approved, with a token on their own Tea Chest account; anyone else is told it is not available.';
+const HOSTS_ONLY = 'For a host Teajia has approved, with a token on their own Tea Chest account or a shop they own; anyone else is told it is not available.';
 
 const defs: ToolDefinition[] = [
   {
