@@ -22,7 +22,7 @@ Not a global launch yet (Adrian, 2026-12-12). In this order:
 
 Each branch has a **finish line** a person can see happen. Under it are the **builds** it still needs, each one line, with the file most likely involved. A branch is structure: it is built so Adrian can fill it. Content (photographs, articles, space words) follows the separate fill plan below and never holds a build back or counts against it. A build is done when code and tests land; a finish line is done when a real person has walked it, recorded in Launch Validation.
 
-Problems found by the automated walk of 2026-12-12 (sandbox, phone size; findings in the project files, `vision-review/walks/FINDINGS.md`) are marked *(walk)*.
+The ten problems found by the automated walk of 2026-12-12 (sandbox, phone size; findings in the project files, `vision-review/walks/FINDINGS.md`) were fixed the same day (PRs 915 and 916); the finish lines below still need real people.
 
 ## 1. The buyer's path, from invoice to reorder
 
@@ -45,9 +45,9 @@ Adrian is ready to run his own sits now. He books them by talking to an assistan
 
 **Finish line:** Adrian says the day, time, space and teas; an assistant makes the sit and gives him the link; guests from WhatsApp take a seat, sit with nothing asked of them, then open the after page on their own phones, keep a tea, add a photo or a word, and find the sit again later.
 
-- `host_table` works for Adrian's own account through the Teajia connector and returns the invitation link; today it refuses the approved owner with no reason. *(walk)* `worker/src/mcpTools/fewHosts.ts`.
 - One after page for every kind of sit, replacing the six guest pages a sit can produce today (`/m`, `/after-sit`, `/sit`, `/session`, `/t`, recap).
-- Your sits reachable from Tea table, with readable dates.
+- Your sits reachable from Tea table.
+- A host writes the sit's recap from the table's own page; today the only recap editor is in Manage, so hosts who are not staff have none.
 - Before a weighed pour, repeat and interrupt a 5 g pour and its reversal on a 100 g holding; until then record the sit unweighted.
 
 ## 4. Before the table: arriving prepared
