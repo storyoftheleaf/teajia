@@ -5,7 +5,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
-import { authPagePath } from '../../lib/authNavigation';
+import { guestSignInPath } from '../../lib/authNavigation';
 
 const SEAT_WORDS: Record<string, string> = {
   confirmed: 'Your seat is held',
@@ -76,7 +76,7 @@ export function YourPass({ status, name, token, inviteUrl, title, signedIn, ownL
 
       {!signedIn && (
         <p className="text-center text-ui-14 text-tea-text-sec">
-          <Link to={authPagePath('signin', `${location.pathname}?keep=1`)}
+          <Link to={guestSignInPath(`${location.pathname}?keep=1`)}
             className="tap-target text-tea-gold underline underline-offset-4 hover:text-tea-gold-lt">
             Keep this sit in your account
           </Link>

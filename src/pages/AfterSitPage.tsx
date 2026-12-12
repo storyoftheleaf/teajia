@@ -14,7 +14,7 @@ import { anyoneHostsOpen } from '../lib/anyoneHosts';
 import { ApiError, currentSignInToken } from '../lib/api';
 import { useAppStore } from '../lib/store';
 import { holdKeepTeaser } from '../lib/keepTeaser';
-import { authPagePath } from '../lib/authNavigation';
+import { authPagePath, guestSignInPath } from '../lib/authNavigation';
 import { firstTableOpen } from '../lib/firstTable';
 import {
   afterSitDeviceKey, askToKeepSit, forgetKeepSit, getAfterSitCredential, keepSitAsked, keepSitInAccount,
@@ -168,7 +168,7 @@ function DeviceSetup({ recap, deviceKey, onRemoved }: { recap?: AfterSitRecap; d
       </div>
       {recap && recap.seat !== 'open' && (
         <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2`}>
-          To save in Journey, <Link to={authPagePath('signin', '/after-sit')} className={TYPOGRAPHY_CLASSES.link}>sign in</Link> with the account linked to your seat, then reopen the message from your host.
+          To save in Journey, <Link to={guestSignInPath('/after-sit')} className={TYPOGRAPHY_CLASSES.link}>sign in</Link> with the account linked to your seat, then reopen the message from your host.
         </p>
       )}
       {error && <p role="alert" className={TYPOGRAPHY_CLASSES.bodyLight}>This browser couldn’t update your saved setup.</p>}

@@ -1,3 +1,4 @@
+import { guestSignInPath } from '../../lib/authNavigation';
 import { Button } from '../shared/Button';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -53,7 +54,7 @@ function ReflectionEditor({ token, accountId, userId, returnTo, onSaved }: {
     <section aria-label="Private reflection" className="mt-6 border-t border-tea-border pt-4">
       <h2 className="h2 text-tea-text mb-2">Private reflection</h2>
       {!userId || !accountId ? (
-        <Link to={`/signin?returnTo=${encodeURIComponent(returnTo)}`} className="tap-target inline-flex text-ui-13 text-tea-text-sec">
+        <Link to={guestSignInPath(returnTo)} className="tap-target inline-flex text-ui-13 text-tea-text-sec">
           Sign in to keep a private reflection
         </Link>
       ) : query.isLoading ? <p className="text-ui-13 text-tea-text-sec">Loading reflection…</p> : query.isError && !notCreated ? (

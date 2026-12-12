@@ -46,7 +46,6 @@ Adrian is ready to run his own sits now. He books them by talking to an assistan
 **Finish line:** Adrian says the day, time, space and teas; an assistant makes the sit and gives him the link; guests from WhatsApp take a seat, sit with nothing asked of them, then open the after page on their own phones, keep a tea, add a photo or a word, and find the sit again later.
 
 - `host_table` works for Adrian's own account through the Teajia connector and returns the invitation link; today it refuses the approved owner with no reason. *(walk)* `worker/src/mcpTools/fewHosts.ts`.
-- Every sign-in door a guest meets opens on the email code, never the password form, and never shows a blank name. *(walk)* `SignInPage`, `EventLanding`.
 - One after page for every kind of sit, replacing the six guest pages a sit can produce today (`/m`, `/after-sit`, `/sit`, `/session`, `/t`, recap).
 - Your sits reachable from Tea table, with readable dates.
 - The host's thank-you is sent from the table's own page, not copied by hand, and the recap stays in Your Table. *(walk)* `HostTableAfter.tsx`.
