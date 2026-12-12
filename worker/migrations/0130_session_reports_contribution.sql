@@ -1,4 +1,4 @@
--- Launch 3, the part that can start before Launch 2 (todo/plans/guests-and-tea-masters-launch-3-run.md).
+-- Launch 3, the part that can start before Launch 2 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-3-run.md).
 -- Columns and one table only; no existing row is touched.
 
 -- Free, by contribution, or a price paid to the host: wording only, money never moves through Teajia (J11).

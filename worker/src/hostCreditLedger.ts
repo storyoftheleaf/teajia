@@ -1,5 +1,5 @@
 // Launch 5, M1: tea credit for hosts, as a ledger.
-// (todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 1 and
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 1 and
 // "Credit is held securely", and the M1 audit of order history.)
 //
 // The rule, Adrian's (2026-11-26): a host earns credit in tea worth a share of

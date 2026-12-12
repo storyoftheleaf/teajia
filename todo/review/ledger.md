@@ -1,6 +1,6 @@
 # The triage ledger
 
-Triage of the review run (`todo/plans/guests-and-tea-masters-review-run.md`, section "Triage"). Written on `review/ledger` from every findings file (A6 to A11, W1, W2, W3, W5, W6, O2, O3) and every fixes file (credit, privacy, quiet, seats, tools). No product code was changed to write it. W4 (the switch crawl) is not in; its section is a placeholder at the end.
+Triage of the review run (`https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-review-run.md`, section "Triage"). Written on `review/ledger` from every findings file (A6 to A11, W1, W2, W3, W5, W6, O2, O3) and every fixes file (credit, privacy, quiet, seats, tools). No product code was changed to write it. W4 (the switch crawl) is not in; its section is a placeholder at the end.
 
 ## Summary
 

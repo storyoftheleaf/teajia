@@ -1,6 +1,6 @@
 /**
  * A few hosts over MCP (Launch 2, slice H12:
- * todo/plans/guests-and-tea-masters-launch-2-run.md, "Sonnet, H12").
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sonnet, H12").
  *
  * The same actions a host has on /account/host, so a host can say "Saturday
  * at four at my table", "who is coming on Saturday", "say yes to Mei" and

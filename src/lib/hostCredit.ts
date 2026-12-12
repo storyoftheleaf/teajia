@@ -1,5 +1,5 @@
 // Launch 5, M1: tea credit for hosts
-// (todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 1).
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 1).
 //
 // A host earns credit in tea when a guest's order began from that host's
 // thank-you or page. Adrian, 2026-11-26: "Let's start with full tea credit.

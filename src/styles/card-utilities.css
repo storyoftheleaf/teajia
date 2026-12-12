@@ -4811,12 +4811,15 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
    words sit on the faded half only, never on the sharp part of the picture.
    Desktop keeps its two columns untouched: every rule is inside the query.
    The article sets these classes on its <header> and the header's two cells;
-   the !important is there because each cover sizes its cells inline. */
+   the !important is there because each cover sizes its cells inline.
+   The photo was 72svh until 2026-12-12, when Adrian found the cover too tall
+   ("You have to scroll too far"): at 52svh the title and hook end inside the
+   first screen. */
 @media (max-width: 700px) {
   .tj-cover-dissolve { min-height: 0 !important; }
   .tj-cover-dissolve .tj-cover-photo {
     order: 1 !important;
-    height: 72svh !important;
+    height: 52svh !important;
     min-height: 0 !important;
   }
   .tj-cover-dissolve .tj-cover-photo::after {

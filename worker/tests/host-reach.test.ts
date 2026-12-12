@@ -1,4 +1,4 @@
-// Launch 3, slice J10 (todo/plans/guests-and-tea-masters-launch-3-run.md,
+// Launch 3, slice J10 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-3-run.md,
 // hard question 4; Adrian, 2026-11-26): reach is three values on the person,
 // set only in Manage, read only by the server.
 //

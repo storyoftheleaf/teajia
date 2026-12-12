@@ -1,5 +1,5 @@
 // Launch 5, M8: "Does anyone know this tea?" on the Tea Table
-// (todo/plans/guests-and-tea-masters-launch-5-run.md; the Tea Table rule in
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md; the Tea Table rule in
 // CLAUDE.md, which Adrian confirmed on 2026-11-26).
 //
 // A signed-in person puts a photograph of a tea they cannot name on the Tea

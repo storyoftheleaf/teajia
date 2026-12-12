@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
-// Teajia family, stage 3 (todo/plans/teajia-family.md): a page for anyone.
+// Teajia family, stage 3 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md): a page for anyone.
 // Driven through worker.fetch against a real SQLite database built from
 // worker/schema.sql.
 

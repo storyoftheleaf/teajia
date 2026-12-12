@@ -3,7 +3,7 @@ import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { buildPublicProductHref } from '../../src/lib/publicProductNavigation';
 import { personalSellerApprovedSql } from './personalSellerApproval';
 
-// Launch 4, favourites in three kinds (todo/plans/guests-and-tea-masters-launch-4-run.md, K3).
+// Launch 4, favourites in three kinds (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, K3).
 //
 // One page lists what a person has marked, in three kinds that stay separate
 // records: articles they kept (favourite_articles), teas the shop has

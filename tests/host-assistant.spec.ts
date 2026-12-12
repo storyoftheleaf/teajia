@@ -1,6 +1,6 @@
 /**
  * Launch 5, M6 part two: a host's own assistant key, at phone size, with
- * mocked routes (todo/plans/guests-and-tea-masters-launch-5-run.md, hard
+ * mocked routes (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md, hard
  * question 2).
  *
  * On their own page, a host makes a key for their assistant, sees its secret

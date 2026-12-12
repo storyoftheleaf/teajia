@@ -1,4 +1,4 @@
-// Launch 5, M4: circles and series (todo/plans/guests-and-tea-masters-launch-5-run.md).
+// Launch 5, M4: circles and series (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md).
 //
 // A circle is a named table that meets again; a series is several sessions
 // under one name. A host makes one from /account/host and puts their own

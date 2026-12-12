@@ -16,8 +16,8 @@ import { useLiveStoryEdit } from '../read/storyEdit';
 
 /**
  * Home's Launch 4 parts (slice K7 of
- * todo/plans/guests-and-tea-masters-launch-4-run.md; the order is in
- * todo/plans/guests-and-tea-masters.md, "Home"). HomeV2Page shows them only
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md; the order is in
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md, "Home"). HomeV2Page shows them only
  * with HOME_BAR_OPEN on; closed, Home is exactly as it was.
  *
  * Each strip is shown only when it has something real, and is never filled

@@ -502,7 +502,7 @@ Kept or changed:
 
 ### Round 1 and the written brief
 
-Files: `todo/ux-upgrade/curate-and-stock.md`, `todo/ux-upgrade/curate-and-stock-fable.md`
+Files: `https://github.com/storyoftheleaf/teajia/blob/50123511214471a5b13cdd1550418893f7d5db92/todo/ux-upgrade/curate-and-stock.md`, `https://github.com/storyoftheleaf/teajia/blob/50123511214471a5b13cdd1550418893f7d5db92/todo/ux-upgrade/curate-and-stock-fable.md`
 
 - "Supplier morning" replaced the tasting with a card and a slider. The wheel, texture, effect, storage and the impression page were not there.
 - The brief says Curate shows a saved screen after a tasting with Done, order and write description. Today's Library does not.

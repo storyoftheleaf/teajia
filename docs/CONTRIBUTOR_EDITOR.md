@@ -48,6 +48,15 @@ people, not computers."
   portrait (`role`, `portrait_focus` in `PROFILE_SELF_FIELDS`); on a live page those
   still go to the shop to approve first, like every other change.
 
+## What a public profile is for
+
+Adrian, 2026-09-19: "A profile style. People like myself as an image. You can learn about me. You can see my tea selection in the shop. It should be interconnected."
+
+- A quoted customer is never a creator, so no stub page is built for every name a customer note mentions.
+- A profile publishes by itself when its author's first article publishes, and unpublishing an article never unpublishes the profile.
+- Every section earns its place or disappears, and a sparse profile (a portrait and one paragraph) must still look finished.
+- Directory cards show people in action, with a gallery photograph, not headshots. The fallback is the initials disc.
+
 ## What this screen will NOT use
 
 1. No white, anywhere. Not on text, borders, rings, focal dots or scrims.

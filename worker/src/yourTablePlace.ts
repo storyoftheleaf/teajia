@@ -1,5 +1,5 @@
 // Launch 4, slice K4, "Add your table"
-// (todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
 //
 // A table is a saved place in the host's own account (saved_locations, kept
 // from a table's way in by Launch 2's H8, worker/src/hostTableWay.ts). A tea

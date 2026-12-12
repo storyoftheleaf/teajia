@@ -1,6 +1,6 @@
 /**
  * Launch 1, "the first table": the whole journey, seen as a stranger would see it.
- * (todo/plans/guests-and-tea-masters-launch-1-run.md, "Sonnet, S11".)
+ * (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-1-run.md, "Sonnet, S11".)
  *
  * Runs against the offline fixture sandbox, never the live shop:
  *   API   http://127.0.0.1:8787  (FIRST_TABLE_OPEN on, worker/sandbox/first-table-fixture.mjs)

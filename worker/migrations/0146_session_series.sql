@@ -1,5 +1,5 @@
 -- Launch 5, M4: circles (a named table that meets again) and series (several
--- sessions under one name). todo/plans/guests-and-tea-masters-launch-5-run.md.
+-- sessions under one name). https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md.
 -- A table and a column only. No existing row is changed.
 
 CREATE TABLE IF NOT EXISTS session_series (

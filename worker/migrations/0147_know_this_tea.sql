@@ -1,5 +1,5 @@
 -- Launch 5, M8: "Does anyone know this tea?" on the Tea Table
--- (todo/plans/guests-and-tea-masters-launch-5-run.md; src/lib/knowThisTea.ts).
+-- (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md; src/lib/knowThisTea.ts).
 -- Two new tables only. No existing row is touched.
 --
 -- Like tea_table_keeps and tea_table_holds, these belong to the Tea Table,

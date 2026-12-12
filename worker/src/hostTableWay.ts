@@ -1,5 +1,5 @@
 // The way to the house, from the host's side (Launch 2, slice H8:
-// todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H8").
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H8").
 //
 // A host walks the way to their house once, a photograph and one line at each
 // point that matters, and reuses it for every table there. The guide is

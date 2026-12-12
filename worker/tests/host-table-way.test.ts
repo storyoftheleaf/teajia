@@ -1,4 +1,4 @@
-// Launch 2, slice H8 (todo/plans/guests-and-tea-masters-launch-2-run.md,
+// Launch 2, slice H8 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md,
 // "Sol, H8"): the way to the house from the host's side. Only the table's
 // host reads or saves its way, keeps it as a place for next time, and uploads
 // its photographs, which land under venue-guide/ in the host's own account.

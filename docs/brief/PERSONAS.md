@@ -1,8 +1,8 @@
 # Teajia — Audience Personas & Use Cases
 
-> **Marked 2026-11-25.** Written April 2026 and still useful for who Teajia serves. Persona 3, the tea house founder, now has a plan: [tea-houses.md](../../todo/plans/tea-houses.md). Proposed sections: [SECTIONS.md](../SECTIONS.md).
+> **Marked 2026-11-25.** Written April 2026 and still useful for who Teajia serves. Persona 3, the tea house founder, now has a plan: [tea-houses.md](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-houses.md). Proposed sections: [SECTIONS.md](../SECTIONS.md).
 
-*Business briefing document. For technical feature plans see `plan/`. For brand strategy see `VISION.md`.*
+*Business briefing document. For technical feature plans see `plan/`. For brand strategy see `PILLAR.md`.*
 
 Last updated: April 2026
 
@@ -157,6 +157,6 @@ brief/
   ONBOARDING.md        ← how new operators and members enter the system
 plan/
   [feature specs]
-VISION.md              ← root-level north star (keep at root, auto-loaded)
+PILLAR.md              ← what Teajia is and why (see docs/PILLAR.md)
 CONSOLIDATED_DIRECTION.md + tracks/ ← current build sequence
 ```

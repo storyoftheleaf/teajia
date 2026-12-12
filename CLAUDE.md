@@ -70,7 +70,7 @@ A page never carries a small-print paragraph: no disclaimers, no "this page does
 - **Every style value** (colours, font sizes by role, spacing, corners, control heights, shadows, motion, the seven button variants) → `src/styles/tokens.css`, the master style file. Change it there; `tailwind.config.ts` and `designTokens.ts` only point at it. Guard: `src/styles/masterStyleFile.test.ts`.
 - **Types** → `src/types.ts` (global), `src/admin/types.ts` (admin)
 - **Multi-store plan** → `docs/MULTI_STORE_PLAN.md`
-- **Product strategy** → `docs/VISION.md`, `docs/CONSOLIDATED_DIRECTION.md`
+- **Product strategy** → `docs/PILLAR.md`, `docs/CONSOLIDATED_DIRECTION.md`
 - **Detail behind every rule below** → `docs/claude/` (one file per area, linked from each section). Open the file when the task touches that area.
 
 ## Voice transcription uses AR Create's shared word library
@@ -161,7 +161,7 @@ Browser back and forward must work everywhere, and nobody gets stuck. Detail: [d
 - Guard: `src/admin/guards/historySteps.test.ts`. Browser check: `tests/admin-history.spec.ts`.
 
 ## DO NOT build
-Streak trackers, gamification, engagement notifications, algorithmic recommendations, a Facebook-style social network (see "The Tea Table" below for what is allowed), auto-replenish subscriptions.
+Streak trackers, gamification, engagement notifications, algorithmic recommendations, a Facebook-style social network (see "The Tea Table" below for what is allowed), auto-replenish subscriptions. Also not built (Adrian, November 2026): a franchise kit, tiers, badges or ratings of tea houses, self-serve house sign-up, a price calculator or a map with pins; ranks or levels for hosts, public attendee lists, following a host, credit for anything but tea a guest bought, public sales figures, or an application form to become a host.
 
 **One exception, order only (Adrian, 2026-11-21).** The people list may place the people who use the site most nearer the top of "The family". Position is the whole of it: no badges, counts, streaks, nudges or notifications, and no wording that says why anyone sits where they do. The method lives in `worker/src/peopleList.ts`.
 

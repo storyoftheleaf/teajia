@@ -3,7 +3,7 @@
 // screen, and the same screen with the redesign's answers on
 // (todo/ux-upgrade/curate-redesign.md).
 // Each version is the shop's own screen on made-up data, with only Fable's
-// addition on top (todo/ux-upgrade/curate-and-stock-fable.md). Every API call
+// addition on top (https://github.com/storyoftheleaf/teajia/blob/50123511214471a5b13cdd1550418893f7d5db92/todo/ux-upgrade/curate-and-stock-fable.md). Every API call
 // is answered in the page (installStub.ts) and nothing is sent. Reachable
 // while developing only (App.tsx).
 import { installPreviewStub, previewKeepsStorage } from './installStub';

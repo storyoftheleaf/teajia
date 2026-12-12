@@ -1,4 +1,4 @@
--- Launch 2, a few hosts (todo/plans/guests-and-tea-masters-launch-2-run.md, slice H1).
+-- Launch 2, a few hosts (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, slice H1).
 -- Columns and one new table only. No existing row is changed.
 
 -- Host approval, given by Adrian by hand, kept on the person (so it can be

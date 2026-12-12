@@ -1,6 +1,6 @@
 /**
  * Launch 2, slice H8: the way to the house, at phone size, with mocked routes
- * (todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H8").
+ * (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H8").
  *
  * The host walks the way once: three steps, each photograph through the shared
  * photo editor, reordered, saved, and a saved place's way copied in. A

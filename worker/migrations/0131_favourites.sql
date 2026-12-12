@@ -1,4 +1,4 @@
--- Launch 4, favourites in three kinds (todo/plans/guests-and-tea-masters-launch-4-run.md, slice K-C).
+-- Launch 4, favourites in three kinds (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, slice K-C).
 -- Columns and tables only; no existing row is touched.
 -- A person's kept articles, private until they choose to show them.
 CREATE TABLE IF NOT EXISTS favourite_articles (

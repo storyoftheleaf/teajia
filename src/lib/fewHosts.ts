@@ -1,4 +1,4 @@
-// Launch 2, "a few hosts" (todo/plans/guests-and-tea-masters-launch-2-run.md).
+// Launch 2, "a few hosts" (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md).
 //
 // One switch for everything Launch 2 adds: a host Adrian approved making their
 // own table, its link, and the host's pages for it. Closed until Adrian ships

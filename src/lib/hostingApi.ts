@@ -1,4 +1,4 @@
-// Launch 2, a few hosts (todo/plans/guests-and-tea-masters-launch-2-run.md,
+// Launch 2, a few hosts (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md,
 // "The contract"). Reached as api.hosting and api.tables. Every route answers
 // 404 until src/lib/fewHosts.ts opens, and the table routes answer 404 to
 // anyone who may not host yet (in Launch 2, anyone Adrian has not approved).

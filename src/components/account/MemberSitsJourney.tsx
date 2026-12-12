@@ -11,7 +11,7 @@ import { api, type HostedTableSummary } from '../../lib/api';
 import { fewHostsOpen } from '../../lib/fewHosts';
 import { HostRecordDownload } from '../host/HostRecordDownload';
 
-// Launch 3, slice J3 (todo/plans/guests-and-tea-masters-launch-3-run.md, hard
+// Launch 3, slice J3 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-3-run.md, hard
 // question 1). While anyone may host (both switches open), the door that made
 // a private sit makes a hosted table instead: it leads to the host's own
 // "Host a table" page (/account/host, Launch 2), a by-request table with one

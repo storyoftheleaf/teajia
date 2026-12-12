@@ -6,7 +6,7 @@
  * is stated once and the browser and the server cannot drift apart.
  * Plain TypeScript only: the worker compiles this file without DOM types.
  *
- * Decisions behind the numbers: todo/plans/teajia-family.md, decision 16.
+ * Decisions behind the numbers: https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md, decision 16.
  */
 
 /** Six photographs per tea per person. Removing one from your page frees its place. */

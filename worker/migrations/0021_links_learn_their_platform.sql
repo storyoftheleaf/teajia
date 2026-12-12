@@ -28,7 +28,7 @@
 -- plan: the plan names "website-shaped urls get platform: website,
 -- everything else falls to other" without defining "website-shaped"
 -- further, and no real row exists yet to check the call against. Recorded
--- in todo/plans/creator-profiles-migration-preview.md with seeded
+-- in https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/creator-profiles-migration-preview.md with seeded
 -- before/after shapes for Adrian to see before this lands, per the
 -- migration-that-moves-data rule in CLAUDE.md.
 --

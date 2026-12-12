@@ -1,5 +1,5 @@
 /**
- * Circles and series (Launch 5, M4; todo/plans/guests-and-tea-masters-launch-5-run.md).
+ * Circles and series (Launch 5, M4; https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md).
  *
  * A circle is a named table that meets again; a series is several sessions
  * under one name. Both are one row of session_series, owned by one host in

@@ -1,5 +1,5 @@
 /**
- * The switch states the review run walks (todo/plans/guests-and-tea-masters-review-run.md).
+ * The switch states the review run walks (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-review-run.md).
  *
  * Launch 1 (FIRST_TABLE_OPEN) is open on the live site, so it is open in every
  * set. The other fifteen are named here in the draft opening order; A10 and W4

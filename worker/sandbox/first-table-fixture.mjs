@@ -1,5 +1,5 @@
 // The first table: one finished session every Launch 1 worker reuses.
-// (todo/plans/guests-and-tea-masters-launch-1-run.md, "Stand up a test table".)
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-1-run.md, "Stand up a test table".)
 //
 // Fabricated data only, for the offline fixture shop. In the Bali sandbox shop:
 //   - a completed session "First table, a test sit" (slug first-table-test) with

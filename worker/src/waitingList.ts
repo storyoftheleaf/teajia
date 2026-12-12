@@ -1,5 +1,5 @@
 // The waiting list and a released seat (Launch 3, slice J9:
-// todo/plans/guests-and-tea-masters.md; the audit is
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md; the audit is
 // guests-build/j9-waiting-list-audit.md).
 //
 // The contract, and where each part of it is held:

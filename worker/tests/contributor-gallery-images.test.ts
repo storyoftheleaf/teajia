@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import worker from '../src/index';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
-// Lane I of todo/plans/creator-profiles.md: contributor_gallery_images gets
+// Lane I of https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/creator-profiles.md: contributor_gallery_images gets
 // its own full-array-replace endpoint for both the admin editor and the
 // self-serve profile editor, applied immediately (never routed through
 // contributor_profile_drafts -- see the comment on parseGalleryImages in

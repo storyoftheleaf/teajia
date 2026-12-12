@@ -1,5 +1,5 @@
 /**
- * The Tea Table (Launch 4, K1 and K2; plan todo/plans/tea-table.md; the rule
+ * The Tea Table (Launch 4, K1 and K2; plan https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md; the rule
  * is "The Tea Table" in CLAUDE.md). One public page of what people chose to
  * put on the table, newest first: shared tastings with their words and
  * photographs, and published session recaps. Nothing rises by itself.

@@ -4,13 +4,23 @@ Teajia is a home for fine tea and the people who source it, study it and share i
 
 Follow one tea. Adrian can keep the supplier’s words, photographs and quote together before buying it. The person who receives the tea counts what arrived. A shop can offer part of that holding for sale. A host can name the tea they served, a guest can find it again, and an editor can connect it to a published edition. At each step, the person who owns the stock, the words or the photograph chooses what happens to it.
 
+## Why Teajia exists
+
+Adrian, 2026-12-12: "The goal is to bring presence to the tea table and take care of all the other things before and after, so that when you're there, you can fully be there." Before a sit, what a person has read and learned lets them arrive prepared. After it, Teajia keeps what was poured, said and seen and connects each guest to what they loved. During it, the site asks nothing. Education brings people in and inspires them, and space curation helps people make a place of their own so they can start sharing tea. "The role is just to help people become more present in the creation of spaces and places and experiences, and fully support every step of the way."
+
+The measure of every part is what it brings into a person's life and whether it makes their next step easier: it must shorten something a person already does or answer a question they are already asked (2026-11-26). The business follows from that service: "the visibility for my tea and slowly selling more" (2026-11-26). Later, reasonable commissions that people would gladly give may support the site, but the focus is a service people are glad to use (2026-12-12).
+
+A host can pour any tea from anyone. A host's record is theirs and can be taken away. Everything is private by default, and the reference stays open to read with no account. A table has six functions, and each works alone: invitations and arrival, sharing the tea, sharing the playlist, selling the tea, guests tasting and building their profile, and photographs.
+
+Teajia is a lineage, not a franchise. Each space keeps its own character, and the name is a quality signal, not a template. A guest may become a host and a host may open a space, but the site never pushes anyone along that path. The foundation for tea-producing land stays unannounced until it is ready.
+
 ## The four words a visitor is given
 
 | Door | What someone comes to do |
 |---|---|
 | **Read** | Open a story, learn a practice in Lessons, or look up a tea, mark, producer or place in Wisdom. Teajia has one Wisdom Base. A published tea can draw on the same knowledge as a reader studying it. |
 | **Tea table** | Revisit what people have chosen to share after a sit. Tastings and recaps are ordered by time. A host or Adrian can hold a piece at the top by hand. A contributor can withdraw their piece. The rooms where tables happen are here too, in photographs: discover where people sit or arrange a visit. One house can hold several spaces. A person can host in a space without operating a shop, their own or someone else's shown space; a table at someone else's space opens only once its owner says yes, each time. |
-| **Offerings** | Find a way in: open a tea space with Teajia or bring tea to a business, host a table, or start from where you are (new to tea, a practice of your own, the magazine, a table you sat at). The page opens on a space Teajia set up. |
+| **Offerings** | Find a way in: open a tea space with Teajia or bring tea to a business, host a table, or start from where you are (new to tea, a practice of your own, the magazine, a table you sat at). The page opens on a space Teajia set up. Offerings meet people where they are and never sell a package (Adrian, 2026-11-26: "The goal is to meet people where they're at, not to sell them what I want to sell them."). Adrian meets the person, finds the house's purpose, sees what they already have, provides only what it needs to reach its goal (the look, a tea menu, training staff and training them to train), and takes care of them after. No page shows tiers, fixed packages or a price; the price follows the first conversation. A house Adrian built and a house that joined are the same kind of account. |
 | **Shop** | Explore teas, teaware and collections, open a tea’s own page, and order from the person or shop offering it. An invoice, invitation or collection can lead back to the same tea with its original context. |
 
 **Your Table** is the person’s private side of the site, and for anyone who works a shop or hosts it is also the door to **Manage**, where authorized operators and staff work for a selected shop. On a phone, Your Table and every Manage room show that person's rooms in the bar; the logo always leads home. Each shop keeps its own holdings, prices, buyers and invoices. A public profile, a place to sit and permission to sell are separate choices.
@@ -37,7 +47,7 @@ A casual sit can travel by one link. A scheduled private sit keeps its approval 
 
 A guest can follow the teas from their thank-you, keep one, write privately, or choose a contribution to the Guest Book. The Journal holds what a person tasted and thought. Tea Chest holds what they own. Your sits (`/account/sits`, once Journey) remembers where they sat. Favourites gathers what they kept. Signing in from a shared link should return them to the tea, invitation or edition they opened. Joining asks once whether Teajia and the hosts they choose may email them about teas and tables; the box opens empty for EU, EEA, UK and Swiss visitors. Order emails always come. The answer, with its time, lives in their account settings, host by host. [Email answers](../worker/src/emailConsent.ts)
 
-Private directions, guest contacts, tasting scores and unpublished words each have a limited audience. Publishing a recap, naming a contributor or placing a tasting excerpt on a tea page takes its own permission. A guest can withdraw a shared contribution and keep the private original. A host’s record remains theirs after they stop hosting. A thank-you, a byline or a photo credit acknowledges a person without ranking them or prompting more activity.
+Private directions, guest contacts, tasting scores and unpublished words each have a limited audience. Publishing a recap, naming a contributor or placing a tasting excerpt on a tea page takes its own permission. A guest can withdraw a shared contribution and keep the private original. A host’s record remains theirs after they stop hosting, and can be exported. A thank-you, a byline or a photo credit acknowledges a person without ranking them or prompting more activity.
 
 ## From a tea to a published edition
 

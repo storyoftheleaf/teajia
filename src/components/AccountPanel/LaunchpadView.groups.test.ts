@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { TILE_GROUPS, groupTiles } from './LaunchpadView';
 import { isYourTablePath, yourTablePageOpen } from '../../lib/yourTablePage';
 
-// Your Table as a page (todo/plans/your-table.md, decision 3): the same tiles
+// Your Table as a page (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/your-table.md, decision 3): the same tiles
 // under quiet headings, each keeping its word.
 
 describe('the page groups', () => {
