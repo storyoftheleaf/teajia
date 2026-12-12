@@ -1178,16 +1178,15 @@ export interface WholesaleOrderItem {
   buyer_listing_id: string | null;   // null until received
   profile_id: string;
   grams: number;
-  unit_price_amount: number;
-  unit_price_currency: string;
-  line_total: number;
+  unit_price_amount: number | null;
+  unit_price_currency: string | null;
+  line_total: number | null;
   // Joined when fetched via getOrder
   profile_name?: string;
   profile_slug?: string;
   profile_image?: string | null;
 }
 
-/** The order envelope. Mirrors the wholesale_orders table. */
 export interface WholesaleOrder {
   id: string;
   supplier_account_id: string;
@@ -1204,6 +1203,7 @@ export interface WholesaleOrder {
   supplier_notes: string | null;
   invoice_id_supplier: string | null;
   invoice_id_buyer: string | null;
+  invoiced?: boolean;
   submitted_at: string | null;
   replied_at: string | null;
   confirmed_at: string | null;
@@ -1264,7 +1264,7 @@ export interface WholesaleOrderUpdateBody {
 
 /** Body for POST /api/wholesale/orders/:id/transition. */
 export interface WholesaleTransitionBody {
-  to: 'submitted' | 'replied' | 'confirmed' | 'shipped' | 'received' | 'cancelled';
+  to: 'submitted' | 'replied' | 'confirmed' | 'shipped' | 'received' | 'invoiced' | 'cancelled';
   shipping_amount?: number;     // confirmed
   tracking_number?: string;     // shipped
   carrier?: string;             // shipped

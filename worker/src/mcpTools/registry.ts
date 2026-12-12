@@ -94,7 +94,7 @@ export interface PageRouteService {
 
 /** Wholesale steps: `transitionWholesaleOrder` in index.ts, the route's own function. */
 export interface WholesaleService {
-  transition: (scope: { accountId: string; userId: string; email: string | null | undefined }, orderId: string, body: Record<string, unknown>) => Promise<Response>;
+  transition: (scope: { accountId: string; userId: string; email: string | null | undefined; canReceiveStock: boolean; canConfirmInvoicing: boolean }, orderId: string, body: Record<string, unknown>) => Promise<Response>;
 }
 
 /** A person's own things, read through the same functions as Your Table. */
@@ -157,6 +157,8 @@ export interface ToolAuth {
   userEmail: string;
   tokenId: string;
   creatorTier: string;
+  canReadWholesaleFinances?: boolean;
+  canReadWholesaleShipments?: boolean;
 }
 
 export interface ToolDefinition {

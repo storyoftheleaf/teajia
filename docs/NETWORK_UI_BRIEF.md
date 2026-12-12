@@ -745,7 +745,7 @@ Body serif, ~17px, no card chrome. The answer to "what's happening?" One sentenc
 | replied | Adrian replied with adjustments on 23 April. Review his note and resubmit. | You replied with adjustments on 23 April. Awaiting Jesse's response. |
 | confirmed | Adrian confirmed your order on 23 April. He'll ship within the week and update with tracking when it goes out. | You confirmed Jesse's order on 23 April. Ship when ready and add tracking. |
 | shipped | Adrian shipped your order on 26 April with [carrier]. Tracking: [#]. | You marked this shipped on 26 April. Jesse will mark received when it arrives. |
-| received | You marked this received on 4 May. Stock is in your inventory. | Jesse marked this received on 4 May. Closed. |
+| received | You marked this received on 4 May. Stock is in your inventory. | Jesse marked this received on 4 May. |
 | cancelled | Cancelled on [date] by [actor]. Reason: [note] | Same |
 
 Diary-entry register. Same vocabulary as M&A audit log.
@@ -823,7 +823,7 @@ Jesse submitted this order. AUD 645.00 + shipping.
 
 Reverse chronological. Each entry: mono timestamp, body sentence, optional quoted italic note. No icons, no colored dots, no progress bars.
 
-**Invoice references (once received):**
+**Invoice references (after Sell confirms invoicing, visible with Sell access):**
 
 ```
 ─────────────────────────────────────────
@@ -847,8 +847,8 @@ One bronze active.
 - **Submitted, awaiting supplier:** buyer sees current-state + summary + timeline, no action. Supplier sees same plus confirm action area.
 - **Replied (supplier asked for adjustments):** current-state sentence describes; buyer's action area is "Edit and resubmit →" returning to draft route with supplier's reply quoted at top.
 - **Confirmed:** supplier's action area is tracking + ship. Buyer has no action.
-- **Shipped:** buyer's action area is mark-as-received. Supplier has no action.
-- **Received:** both see closed state; no action area; invoices at bottom.
+- **Shipped:** buyer Stock can record physical receipt, moving the goods between the two shops.
+- **Received:** buyer Sell confirms invoicing. Each shop gets one unpaid invoice. Repeated confirmations preserve the original invoices and stock balances.
 - **Cancelled:** action area absent; current-state describes; timeline logs the cancel event.
 - **Stuck — submitted >7 days, no confirm:** buyer view gets quiet italic under current state: "It's been 7 days. You can nudge Adrian or cancel and start over." Two text-links: "Send a nudge →" (notification, no status change) and "Cancel order →" (confirm inline first).
 - **Stuck — confirmed >14 days, no ship:** symmetric line for supplier: "It's been 14 days since you confirmed. Ship when ready, or update Jesse with a note."
@@ -861,7 +861,8 @@ One bronze active.
 - Status transitions log to platform_audit_log as `wholesale.<status>` events.
 
 ### Authorization
-- Buyer + their Members with `Sell` bundle: read order, mark received
+- Buyer Stock can see incoming deliveries and record receipt.
+- Buyer Sell can manage the order and confirm invoicing after receipt.
 - Supplier + their Members with `Sell` bundle: read order, confirm, ship, cancel
 - Platform tier (Adrian on platform hat): read all wholesale orders network-wide (separate platform-only Wholesale tab in `/admin/network` Platform view, future consideration)
 
