@@ -75,7 +75,6 @@ Adrian is ready to run his own sits now. He books them by talking to an assistan
 
 **Finish line:** someone who wants a tea space reaches the offer from a space, a story or Offerings and writes to Teajia; a buyer never meets it on the way to a tea.
 
-- Offerings separates "Sit at a table" from "Make a space of your own"; "Make a space of your own" no longer opens Host a table. *(walk)* `/offerings`, `/tea-houses`.
 - Each space page can carry its vision: why it was made and what it holds, in the owner's words, and the tables that happened there.
 - The offer shows where it belongs (spaces, Offerings, stories about spaces, the footer) and never on a tea page, invoice or the buying path.
 

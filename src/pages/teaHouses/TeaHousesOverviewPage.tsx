@@ -11,7 +11,6 @@ import { mediaUrl } from '../../lib/mediaUrl';
 import { TEA_SPACES_TITLE } from '../../lib/teaHouses';
 import { OFFERINGS_PATH } from '../../lib/routes';
 import { teaSpacePath } from './teaSpacePath';
-import { HOST_TABLE_PATH } from '../../hooks/useMayHost';
 
 /**
  * The tea spaces page, /tea-houses (tea spaces, step 3, todo/plans/tea-spaces.md).
@@ -56,7 +55,8 @@ const DOOR_PICTURES: Record<string, BandDoorPicture> = {
 const FALLBACK_PICTURE: BandDoorPicture = { drawing: <KettleDrawing /> };
 
 /** Where a person makes and writes their own tea space: their hosting page, at Your tea space. */
-const OWN_SPACE_PATH = HOST_TABLE_PATH;
+// The offer to help make a space (not Host a table, which makes a table).
+const OWN_SPACE_PATH = '/advise';
 
 /** "Tea spaces" set as "Tea" and an italic gold "spaces". */
 function splitTitle(words: string): { title: string; italic?: string } {
@@ -153,14 +153,14 @@ export default function TeaHousesOverviewPage() {
         </Band>
       )}
 
-      {/* Anyone can make a space of their own: on their own page, under Your tea space. */}
+      {/* Anyone can make a space of their own: the offer to help make one. */}
       <ActionBand
         src="/photos/tea-spaces/round-window.webp"
         position="50% 50%"
         kicker="Anyone can"
         title="Make a space"
         italic="of your own"
-        line="A corner of a room is enough. Name it, add photographs, and say what it is for."
+        line="A corner of a room is enough. Tell us what you have in mind and we will help you shape it."
         to={OWN_SPACE_PATH}
         testId="tea-spaces-make-own"
       />
