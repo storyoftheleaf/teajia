@@ -99,6 +99,21 @@ describe('Save to my account keeps the invoice', () => {
     expect(await again.json()).toMatchObject({ ok: true, already: true });
   });
 
+  it('names every tea on the invoice, counted stock or not, and says which line cannot be kept', async () => {
+    const db = seed();
+    db.sqlite.prepare(`INSERT INTO products (id, account_id, type, product_name, given_name) VALUES
+      ('p-white', 'acc-one', 'White', 'Old tree white', NULL), ('p-red', 'acc-one', 'Black', 'Mountain red', NULL)`).run();
+    db.sqlite.prepare(`INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale) VALUES
+      ('l1', 'acc-one', 'inv-1', 'p-white', NULL, 50, 0.5), ('l2', 'acc-one', 'inv-1', 'p-red', NULL, 50, 0.5),
+      ('l3', 'acc-one', 'inv-1', NULL, 'Old tray', 1, 20)`).run();
+    const body = await (await as(db, 'tia-user', KEEP, { token: TOKEN })).json() as any;
+    expect(body.teas).toEqual([{ product_id: 'p-white', name: 'Old tree white' }, { product_id: 'p-red', name: 'Mountain red' }]);
+    expect(body.not_kept).toEqual(['Old tray']);
+    const again = await (await as(db, 'tia-user', KEEP, { token: TOKEN })).json() as any;
+    expect(again.already).toBe(true);
+    expect(again.teas).toHaveLength(2);
+  });
+
   it('lists and opens the saved invoice while leaving the shop customer record unchanged', async () => {
     const db = seed('cust-tia', null, 'migrations');
     db.sqlite.exec(`INSERT INTO invoices (id, account_id, invoice_number, customer_id, status)

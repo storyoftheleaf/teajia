@@ -82,6 +82,22 @@ export const START_WAYS: StartWay[] = [
     ],
   },
   {
+    // Walk 9: no door said how to sit at a table. It opens the public tables.
+    id: 'sit-at-a-table',
+    title: 'Sit at a table',
+    line: 'Come and taste with someone who pours',
+    lede: 'A host sets a table, pours a few teas and talks about them. Find one near you and take a seat.',
+    action: 'See the tables',
+    to: '/events',
+    photo: row('new-to-tea', 4),
+    position: '50% 50%',
+    things: [
+      { title: 'The tables coming up', line: 'pick a day and take a seat', to: '/events', photo: row('new-to-tea', 4) },
+      { title: 'The tea table', line: 'what happened at the tables', to: '/tea-table', photo: row('practice', 4), open: teaTableOpen },
+      { title: 'Enter the code', line: 'if you sat at one already', to: '/join', photo: row('discover', 3) },
+    ],
+  },
+  {
     id: 'discover',
     title: 'Discover your tea',
     line: 'A few questions to find where you fit',

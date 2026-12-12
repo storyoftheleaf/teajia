@@ -21,6 +21,8 @@ export type SessionClock = {
   zone: string;
   /** "11:30 PM, Bali time" */
   time: string;
+  /** "23:30", the hour on the table's own clock, for the spoken form */
+  hour24: string;
 };
 
 function validZone(value: unknown): string | null {
@@ -76,5 +78,6 @@ export function sessionClock(value: unknown, timeZone?: unknown): SessionClock |
   const date = format({ month: 'long', day: 'numeric', year: 'numeric' });
   const hour = format({ hour: 'numeric', minute: '2-digit', hour12: true });
   const named = zoneName(zone, instant.at);
-  return { day, date, longDate: `${day}, ${date}`, hour, zone: named, time: `${hour}, ${named}` };
+  const hour24 = format({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  return { day, date, longDate: `${day}, ${date}`, hour, zone: named, time: `${hour}, ${named}`, hour24 };
 }

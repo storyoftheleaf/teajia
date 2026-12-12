@@ -1,3 +1,4 @@
+import { guestSignInPath } from '../../lib/authNavigation';
 import type { ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useLocation } from 'react-router-dom';
@@ -34,7 +35,7 @@ export function PrivateKeptSetup({ token, setupId, teas = [], afterSit }: {
           accountId={accountId} userId={userId} token={token} setupId={setupId} teas={teas} afterSit={afterSit} />
       ) : afterSit ? afterSit.deviceFallback : (
         <Link className="btn-secondary tap-target"
-          to={`/signin?returnTo=${encodeURIComponent(location.pathname + location.search)}`}>
+          to={guestSignInPath(location.pathname + location.search)}>
           Sign in to save this setup
         </Link>
       )}

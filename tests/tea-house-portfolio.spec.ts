@@ -149,7 +149,7 @@ test.describe('the tea spaces page', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Tea spaces' })).toBeVisible();
     await expect(page.getByTestId('tea-houses-overview')).not.toContainText(/placeholder/i);
     await expect(page.getByTestId('tea-spaces-space')).toHaveCount(0);
-    await expect(page.getByTestId('tea-spaces-make-own')).toHaveAttribute('href', '/account/host');
+    await expect(page.getByTestId('tea-spaces-make-own')).toHaveAttribute('href', '/advise');
     await expect(page.getByRole('link', { name: 'Visit a tea space' })).toHaveAttribute('href', '/tea-houses/visit');
     await noHorizontalOverflow(page);
   });

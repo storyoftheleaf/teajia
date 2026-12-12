@@ -93,7 +93,7 @@ test('keeps only Edit in the owner’s slim top row and the tea actions in the r
 
   await page.goto('/shop/product/tea-1');
   const actions = page.getByRole('group', { name: 'Your tea actions' });
-  await expect(actions.getByRole('button')).toHaveText(['Add your tasting', 'Add to collection']);
+  await expect(actions.getByRole('button')).toHaveText(['Add your tasting', 'Add to Favourites']);
   const bar = page.locator('.tea-product-nav-end');
   // The name lives on the bottom bar's person icon; the top row keeps Edit only.
   await expect(bar.getByRole('button', { name: ownerName })).toHaveCount(0);
@@ -360,7 +360,7 @@ test.describe('refined public shop', () => {
     // Signed out: the way in is the bottom bar's person icon, not the top row; the family's door into a tasting stays (plan decision 15).
     await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Add your own picture' })).toBeVisible();
-    await expect(page.getByRole('group', { name: 'Your tea actions' }).getByRole('button')).toHaveText(['Add your tasting', 'Add to collection']);
+    await expect(page.getByRole('group', { name: 'Your tea actions' }).getByRole('button')).toHaveText(['Add your tasting', 'Add to Favourites']);
     const purchase = page.getByRole('group', { name: 'Choose and add a tea amount' });
     await expect(purchase.getByRole('button', { name: 'Add to order', exact: true })).toBeVisible();
     await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: /Open order/ })).toHaveCount(0);
@@ -418,7 +418,7 @@ test.describe('refined public shop', () => {
     await expect(page.locator('.label-plate')).toBeVisible();
     await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Add your own picture' })).toBeVisible();
-    await expect(page.getByRole('group', { name: 'Your teaware actions' }).getByRole('button')).toHaveText(['Add to collection']);
+    await expect(page.getByRole('group', { name: 'Your teaware actions' }).getByRole('button')).toHaveText(['Add to Favourites']);
 
     // Back is a real history step now rather than a modal dismissal, and it
     // still has to land on the shop with the right tab showing. The tab is in

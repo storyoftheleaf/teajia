@@ -22,7 +22,7 @@ Not a global launch yet (Adrian, 2026-12-12). In this order:
 
 Each branch has a **finish line** a person can see happen. Under it are the **builds** it still needs, each one line, with the file most likely involved. A branch is structure: it is built so Adrian can fill it. Content (photographs, articles, space words) follows the separate fill plan below and never holds a build back or counts against it. A build is done when code and tests land; a finish line is done when a real person has walked it, recorded in Launch Validation.
 
-Problems found by the automated walk of 2026-12-12 (sandbox, phone size; findings in the project files, `vision-review/walks/FINDINGS.md`) are marked *(walk)*.
+The ten problems found by the automated walk of 2026-12-12 (sandbox, phone size; findings in the project files, `vision-review/walks/FINDINGS.md`) were fixed the same day (PRs 915 and 916); the finish lines below still need real people.
 
 ## 1. The buyer's path, from invoice to reorder
 
@@ -30,10 +30,6 @@ Done once: Max's invoice TJB-00008, paid, delivered, opening as his receipt (202
 
 **Finish line:** a new buyer opens an invoice on their phone, reads each tea, keeps what they like, pays, receives it, and later finds the same tea again and reorders without asking how.
 
-- A seller's pay link opens once their payment details are saved, or says plainly what is missing; `set_my_payment_details` and `get_invoice` must agree. *(walk)* `worker/src/paymentDetails.ts`, the invoice pay resolver in `worker/src/index.ts`.
-- "Keep your teas" keeps every tea on the invoice, including teas from outside counted stock, or says why one cannot be kept. *(walk)* pay-access keep route.
-- One name for keeping a tea across invoice, after page and Your Table (kept, favourites, collection and Tea Chest are used today); Tea Chest shows a buyer no shop-owner words. Adrian names the word. *(walk)* `CellarPage`, `AccountPage`.
-- The order page offers a way to ask the seller instead of "Contact details are unavailable". *(walk)* `OrderDetailPage`.
 - Reorder from a receipt or a kept tea is one message to the seller.
 
 ## 2. Adrian's own tea work
@@ -49,13 +45,9 @@ Adrian is ready to run his own sits now. He books them by talking to an assistan
 
 **Finish line:** Adrian says the day, time, space and teas; an assistant makes the sit and gives him the link; guests from WhatsApp take a seat, sit with nothing asked of them, then open the after page on their own phones, keep a tea, add a photo or a word, and find the sit again later.
 
-- `host_table` works for Adrian's own account through the Teajia connector and returns the invitation link; today it refuses the approved owner with no reason. *(walk)* `worker/src/mcpTools/fewHosts.ts`.
-- A guest who took a seat without an account can keep the sit, add a photo and leave a word: the seat's name and number make the account in one email code, and sign-in returns to the same after page. *(walk)* `AfterSitPage.tsx`, `PrivateKeptSetup.tsx`, sign-in return path.
-- Every sign-in door a guest meets opens on the email code, never the password form, and never shows a blank name. *(walk)* `SignInPage`, `EventLanding`.
 - One after page for every kind of sit, replacing the six guest pages a sit can produce today (`/m`, `/after-sit`, `/sit`, `/session`, `/t`, recap).
-- Your sits reachable from Tea table, with readable dates.
-- The host's thank-you is sent from the table's own page, not copied by hand, and the recap stays in Your Table. *(walk)* `HostTableAfter.tsx`.
-- Guest pass times shown in the space's time, tea rows open the shop page, "I can't come" hidden once the sit has begun, the keep sign-in's email box not pre-ticked outside the consent rule. *(walk)*
+- Your sits reachable from Tea table.
+- A host writes the sit's recap from the table's own page; today the only recap editor is in Manage, so hosts who are not staff have none.
 - Before a weighed pour, repeat and interrupt a 5 g pour and its reversal on a 100 g holding; until then record the sit unweighted.
 
 ## 4. Before the table: arriving prepared
@@ -83,7 +75,6 @@ Adrian is ready to run his own sits now. He books them by talking to an assistan
 
 **Finish line:** someone who wants a tea space reaches the offer from a space, a story or Offerings and writes to Teajia; a buyer never meets it on the way to a tea.
 
-- Offerings separates "Sit at a table" from "Make a space of your own"; "Make a space of your own" no longer opens Host a table. *(walk)* `/offerings`, `/tea-houses`.
 - Each space page can carry its vision: why it was made and what it holds, in the owner's words, and the tables that happened there.
 - The offer shows where it belongs (spaces, Offerings, stories about spaces, the footer) and never on a tea page, invoice or the buying path.
 

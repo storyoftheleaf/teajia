@@ -145,6 +145,7 @@ import { hostCreditStaffFill, settleHostCredit } from './hostCreditLedger';
 import { hostTokenMayAct, personalAccountId } from './hostTokens';
 import { HOST_SELF_SCOPE } from '../../src/lib/hostTokens';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
+import { payLinkGap } from './mcpTools/paymentDetails';
 
 /** Freight rates are typed only in Logistics (Adrian, 2026-11-27), never on a tea. */
 const FREIGHT_RATE_IN_LOGISTICS = 'A tea\'s freight rate is not set here. Rates live in Logistics with the services and the shop default: give the tea a service on its page (freight_service_id), or change the service\'s rate. To hand back a tea that still carries an older rate of its own, pass "shipping_rate_per_kg" in clear_fields on update_tea_pricing.';
@@ -1767,7 +1768,15 @@ async function toolGetInvoice(env: Env, accountId: string, args: any) {
     })),
     total_usd: Math.round(total * 100) / 100,
     pay_url: payUrl,
+    ...(payUrl ? {} : { pay_url_missing: await invoicePayGap(env, invoice) }),
   };
+}
+
+// Why an invoice has no pay link: the same words set_my_payment_details uses.
+async function invoicePayGap(env: Env, invoice: Record<string, any>): Promise<string> {
+  if (String(invoice.payment_status ?? '').toLowerCase() === 'paid') return 'Nothing is owed: this invoice is paid.';
+  const userId = invoice.payment_recipient_user_id ?? invoice.sold_by_user_id ?? null;
+  return (userId ? await payLinkGap(env as any, String(userId)) : null) ?? 'No pay link yet.';
 }
 
 // ── tool: sales_summary ──
@@ -4669,11 +4678,11 @@ function toIsoTime(value: string | null | undefined): string | null {
 }
 
 /** How long something has been waiting, in words a person would say. */
-function waitedFor(value: string | null | undefined): string {
+export function waitedFor(value: string | null | undefined): string {
   const ms = parseSqlTime(value);
   if (ms == null) return 'an unknown time';
   const minutes = Math.max(0, Math.round((Date.now() - ms) / 60000));
-  if (minutes < 2) return 'just now';
+  if (minutes < 2) return 'a moment';
   if (minutes < 60) return `${minutes} minutes`;
   const hours = Math.round(minutes / 60);
   if (hours < 24) return `${hours} hour${hours === 1 ? '' : 's'}`;
@@ -5119,7 +5128,7 @@ async function toolListOrderRequests(env: Env, accountId: string, args: any) {
       : 'no items listed';
     const tail = request.already_converted
       ? `Already an order, ${request.converted_invoice_number ?? 'number unknown'}.`
-      : `Not answered yet. ${request.waited} old.`;
+      : `Not answered yet. ${request.waited === 'a moment' ? 'Just arrived' : `${request.waited} old`}.`;
     return `${request.name || 'Someone'}${request.reference ? `, reference ${request.reference}` : ''}. ${what}. ${tail}`;
   });
 

@@ -54,6 +54,8 @@ async function prepare(page: Page) {
     if (pathname === '/api/me/shelf') {
       return route.fulfill({ json: { enabled: false, slug: null, title: null, whatsapp: null } });
     }
+    // The owner's Today fold on Your Table reads the shop's customer groups.
+    if (pathname === '/api/customers/rfm') return route.fulfill({ json: { lapsed: [], new_this_month: [] } });
     if (pathname === '/api/products/public') return route.fulfill({ json: [favoriteProduct] });
     return route.fulfill({ json: {} });
   });
@@ -69,8 +71,9 @@ test.describe('personal tea journeys', () => {
 
     await page.goto('/');
     await openYourTable(page);
-    await page.getByRole('button', { name: /remember/i }).click();
-    // Remember opens the kept teas, articles and pieces, now one page (Launch 4).
+    // Your Table is the Ledger (PR 809): its "Teas you kept" door opens the kept
+    // teas, articles and pieces, one page (Launch 4).
+    await page.getByTestId('ledger-door-teas-kept').click();
     await expect(page).toHaveURL(/\/account\/favourites$/);
     await expect(page.getByText(favoriteTea, { exact: true })).toBeVisible();
     await expect(page.getByText(cellarTea)).toHaveCount(0);
@@ -79,7 +82,7 @@ test.describe('personal tea journeys', () => {
     await page.goto('/account/journal');
     await expect(page.getByText(journalTea)).toBeVisible();
     await expect(page.getByText(cellarTea)).toHaveCount(0);
-    await expect(page.getByRole('link', { name: /Favorites/ })).toHaveAttribute('href', '/account/favourites');
+    await expect(page.getByRole('link', { name: /Favourites/ })).toHaveAttribute('href', '/account/favourites');
     await expect(page.getByRole('link', { name: /Tea Chest/ })).toHaveAttribute('href', '/account/cellar');
     await expectNoOverflow(page);
 
@@ -133,4 +136,20 @@ test('a new Tea Chest opens the existing Stock and Sales for its own account', a
   await page.getByRole('button', { name: 'Open Sales' }).click();
   await expect(page).toHaveURL(/\/admin\/(orders|activity)/);
   expect(selected).toEqual(chest.id);
+});
+
+test('a buyer who owns no shop is not shown Open Stock or Open Sales on the Tea Chest', async ({ page }) => {
+  const buyer = makeFakeJWT({
+    sub: 'a-buyer', email: 'buyer@example.com', name: 'A Buyer', role: 'user',
+    exp: Math.floor(Date.now() / 1000) + 86_400, active_account_id: null, memberships: [],
+  });
+  await page.addInitScript(value => localStorage.setItem('teajia_token', value), buyer);
+  await page.route('**/api/me/cellar', route => route.fulfill({ json: { items: [] } }));
+  await page.route('**/api/me/tea-chest/account', route => route.fulfill({ json: { account: null } }));
+  await page.route('**/api/me/shelf', route => route.fulfill({ json: { enabled: false, slug: null, title: null, whatsapp: null } }));
+  await page.goto('/account/cellar');
+  await expect(page.getByRole('heading', { name: 'Tea Chest' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Keep stock of your own' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open Stock' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open Sales' })).toHaveCount(0);
 });

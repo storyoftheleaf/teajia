@@ -1,7 +1,7 @@
 import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
-import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, sendsInvoice } from './payInvoiceKeep';
+import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, keptTeasOfInvoice, sendsInvoice } from './payInvoiceKeep';
 import { collectionSendRecord, invoiceSendRecord, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
 import { discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
 import { describeLineChange, planInvoiceDetailsEdit } from './invoiceEdit';
@@ -13924,7 +13924,8 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
             COALESCE(own.chinese_name, shop.chinese_name) AS chinese_name,
             COALESCE(own.type, shop.type) AS type,
             COALESCE(etm.photo_url, CASE WHEN ?3 = 1 THEN own.image_url END, shop.image_url) AS image_url,
-            COALESCE(own.description, shop.description) AS product_description
+            COALESCE(own.description, shop.description) AS product_description,
+            ${shopTeaAddressColumns()}
      FROM event_tea_menu etm
      ${menuProductJoins('etm', '?1')}
      WHERE etm.event_id = ?2 AND (etm.reveal_date IS NULL OR etm.reveal_date <= datetime('now'))
@@ -14004,7 +14005,12 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
       host: sessionHost,
       private_host: Number(attendee.private_host) === 1,
     },
-    tea_menu: (menu.results as any[]).map(item => ({ ...item, product_description: reviewedDescription(item.product_id, item.product_description) })),
+    // A tea of Teajia's shop carries its shop page; a tea the host only named carries none.
+    tea_menu: (menu.results as any[]).map(({ shop_address, shop_store, ...item }) => ({
+      ...item,
+      product_description: reviewedDescription(item.product_id, item.product_description),
+      shop_path: shop_address ? shopTeaPath(String(shop_address), shop_store ? String(shop_store) : null) : null,
+    })),
     guest_invites: guestInvites.results,
   });
 };
@@ -21526,13 +21532,19 @@ const handleVerifyRequest: Handler = async (request, env) => {
   if (body.method && body.method !== 'email') return json({ error: 'method must be email' }, 400);
 
   const recent = await env.DB.prepare(
-    `SELECT id FROM verification_challenges
+    `SELECT id, CAST(strftime('%s', 'now') AS INTEGER) - CAST(strftime('%s', created_at) AS INTEGER) AS age_seconds
+     FROM verification_challenges
      WHERE contact_normalized = ? AND purpose = ?
        AND created_at > datetime('now', '-60 seconds')
      ORDER BY created_at DESC LIMIT 1`
-  ).bind(contact, purpose).first();
+  ).bind(contact, purpose).first<{ id: string; age_seconds: number | null }>();
   if (recent) {
-    return json({ error: 'Please wait before requesting another code' }, 429);
+    // The window is 60 seconds from the last code; say how much of it is left.
+    const retryAfter = Math.min(60, Math.max(1, 60 - Math.max(0, Number(recent.age_seconds) || 0)));
+    return new Response(JSON.stringify({
+      error: `Please wait ${retryAfter} second${retryAfter === 1 ? '' : 's'} before requesting another code`,
+      retry_after: retryAfter,
+    }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } });
   }
 
   let eventOwnerAccountId: string | null = null;
@@ -26596,6 +26608,14 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
   return orders;
 }
 
+/** More of this tea in the shop now. Unknown stock reads as available; a line with no product is not. */
+function orderLineAvailable(line: Record<string, any>): boolean {
+  if (!line.product_id || line.product_name == null) return false;
+  if (String(line.status ?? '') === 'Sold Out') return false;
+  const left = line.type === 'Teaware' ? line.quantity_units : line.stock_grams;
+  return left == null || Number(left) > 0;
+}
+
 const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const ctx=await customerOrderContext(request,env);
   if(!ctx)return json({error:'Sign in to view your orders'},401);
@@ -26615,7 +26635,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
 
   const lineResult = await env.DB.prepare(
     `SELECT ili.id, ili.product_id, ili.custom_name, ili.quantity, ili.price_at_sale,ili.quantity_unit,
-            p.product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region
+            p.product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.stock_grams,p.quantity_units,p.status
      FROM invoice_line_items ili
      LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
      WHERE ili.invoice_id = ? AND ili.account_id = ?
@@ -26629,6 +26649,8 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     quantity_unit:boughtLineQuantityUnit(line),
     unit_price_usd: Number(line.price_at_sale),
     line_total_usd: Number(line.quantity) * Number(line.price_at_sale),
+    // Whether the shop has more of this tea now, so "Buy again" is honest on a tea that has gone.
+    available: orderLineAvailable(line),
   })) as Array<Record<string, any> & { id: string }>;
   const subtotal = items.reduce((sum, item) => sum + item.line_total_usd, 0);
   const shipping = Number(invoice.shipping_cost_usd || 0);
@@ -26938,7 +26960,21 @@ const handleMemberSearch: Handler = async (request, env) => {
 // GET /api/me/journey — auth-based personal journey (no phone/magic-token required)
 const handleGetMyJourney: Handler = async (request, env) => {
   const ctx = await requireAccount(request, env);
-  if ('error' in ctx) return ctx.error;
+  if ('error' in ctx) {
+    // A plain account that belongs to no shop has no journey yet: an empty one, not "access denied".
+    const denied = ctx.error.status === 403
+      && (await ctx.error.clone().json().catch(() => null) as { code?: string } | null)?.code === 'account_access_denied';
+    if (denied) {
+      const person = await requireAuthenticatedUser(request, env);
+      if (!('error' in person)) {
+        return json({
+          hasLinkedCustomer: false, sessionsAttended: 0, totalTeas: 0, memberSince: null,
+          teaTypeMap: {}, regionMap: {}, favorites: [], impressions: [], seals: [], samples: [], compass: [], portrait: '',
+        });
+      }
+    }
+    return ctx.error;
+  }
   const { accountId, userId } = ctx;
 
   // Fetch user email (used as taster_id in sample tastings)
@@ -29628,7 +29664,8 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
   if (!link?.invoice_id) return json({ error: 'This link has no invoice to keep' }, 404);
   const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id);
   if (!kept.ok) return json({ error: kept.error, ...(kept.code ? { code: kept.code } : {}) }, kept.status);
-  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already });
+  const keptTeas = await keptTeasOfInvoice(env, link.account_id, link.invoice_id);
+  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already, ...keptTeas });
 };
 
 // POST /api/public/people/:slug/pay-access/paid { token }
@@ -29724,7 +29761,11 @@ function openPayShareUrl(env: Env, slug: string, token: string): string {
 // open share link if one has been minted.
 const handleListMyPayAccess: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
-  if ('error' in owned) return owned.error;
+  // No public profile means nobody has asked and there is no link: an empty table, not an error.
+  if ('error' in owned) {
+    if (owned.error.status === 409) return json({ pending: [], approved: [], share_link: null });
+    return owned.error;
+  }
   const [grants, link] = await Promise.all([
     env.DB.prepare(
       `SELECT g.id, g.status, g.granted_via, g.invoice_id, g.requested_at, g.approved_at,

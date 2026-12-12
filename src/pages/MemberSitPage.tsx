@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { hasToken } from '../lib/api';
-import { authPagePath } from '../lib/authNavigation';
+import { guestSignInPath } from '../lib/authNavigation';
 import {
   isMemberSitScopeCurrent, memberSitInvitePath, memberSitPath, memberSitRequest, memberSitsKey, memberSitTitle,
   useMemberSitScope, type MemberSit, type MemberSitScope,
@@ -37,7 +37,7 @@ export function MemberSitPage(extras: SitExtras) {
   return (
     <SitFrame>
       {!token ? (
-        <div className="mt-4"><Link to={authPagePath('signin', id ? memberSitPath(id) : yourSits)} className="btn-primary">Sign in to open this sit</Link></div>
+        <div className="mt-4"><Link to={guestSignInPath(id ? memberSitPath(id) : yourSits)} className="btn-primary">Sign in to open this sit</Link></div>
       ) : scope && id ? (
         <SitDetail key={JSON.stringify([scope.userId, scope.accountId, id])} id={id} scope={scope} {...extras} />
       ) : (
@@ -236,7 +236,7 @@ export function MemberSitInvitePage() {
       ) : !signedIn ? (
         <>
           <p className="text-ui-14 text-tea-text-sec my-2">Sign in to accept and keep this private sit in Your sits.</p>
-          <Link to={authPagePath('signin', memberSitInvitePath)} className="btn-primary" onClick={() => {
+          <Link to={guestSignInPath(memberSitInvitePath)} className="btn-primary" onClick={() => {
             try { sessionStorage.setItem(pendingInviteStorageKey, token); } catch { /* The original link can be opened again. */ }
           }}>Sign in to join</Link>
         </>

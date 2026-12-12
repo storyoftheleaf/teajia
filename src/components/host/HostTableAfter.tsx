@@ -13,7 +13,7 @@ import { teaTableOpen } from '../../lib/teaTable';
 import type { HostedTableGuest } from '../../lib/hostingApi';
 import { GuestBookPrivate } from './GuestBookPrivate';
 import { sessionMoment } from '../../../shared/sessionEnd';
-import { hostSmallText, hostTableQueryKey, hostText, tableHasBegun, type HostTablePartProps } from './hostTableParts';
+import { hostSmallText, hostTablePath, hostTableQueryKey, thanksSends, hostText, tableHasBegun, type HostTablePartProps } from './hostTableParts';
 
 export function HostTableAfter(props: HostTablePartProps) {
   const { detail } = props;
@@ -51,7 +51,8 @@ export function RecapLine({ tableId }: { tableId: string }) {
   const words = teaTableOpen() ? 'Write the recap and share it on the Tea Table' : 'Write the recap';
   return (
     <p className={hostText} data-host-recap-line>
-      <Link className="btn-quiet tap-target" to={`/admin/events/${encodeURIComponent(tableId)}?tab=post-session`}>{words}</Link>
+      <Link className="btn-quiet tap-target" to={`/admin/events/${encodeURIComponent(tableId)}?tab=post-session`}
+        state={{ backTo: hostTablePath(tableId) }}>{words}</Link>
     </p>
   );
 }
@@ -59,7 +60,7 @@ export function RecapLine({ tableId }: { tableId: string }) {
 function WhoCame({ tableId, detail }: HostTablePartProps) {
   const coming = detail.guests.filter(guest => guest.status === 'confirmed');
   if (coming.length === 0) return <p className={hostSmallText}>Nobody had a seat at this table.</p>;
-  return <MarkWhoCame key={coming.map(guest => `${guest.id}:${guest.attended}`).join(',')} tableId={tableId} guests={coming} />;
+  return <MarkWhoCame key={coming.map(guest => `${guest.id}:${guest.attended}`).join(',')} tableId={tableId} title={detail.table.title} guests={coming} />;
 }
 
 /** What the list starts from: everyone not saved as absent. */
@@ -67,7 +68,7 @@ export function startingWhoCame(guests: ReadonlyArray<Pick<HostedTableGuest, 'id
   return new Set(guests.filter(guest => guest.attended !== 0).map(guest => guest.id));
 }
 
-function MarkWhoCame({ tableId, guests }: { tableId: string; guests: HostedTableGuest[] }) {
+function MarkWhoCame({ tableId, title, guests }: { tableId: string; title: string; guests: HostedTableGuest[] }) {
   const queryClient = useQueryClient();
   const [chosen, setChosen] = useState(() => startingWhoCame(guests));
   const saved = guests.some(guest => guest.attended === 0 || guest.attended === 1);
@@ -92,7 +93,7 @@ function MarkWhoCame({ tableId, guests }: { tableId: string; guests: HostedTable
               <input type="checkbox" className="accent-tea-gold" checked={chosen.has(guest.id)} onChange={() => toggle(guest.id)} />
               {guest.full_name}
             </label>
-            {guest.attended === 1 && chosen.has(guest.id) && <ThanksRow tableId={tableId} guest={guest} />}
+            {guest.attended === 1 && chosen.has(guest.id) && <ThanksRow tableId={tableId} title={title} guest={guest} />}
           </div>
         ))}
       </fieldset>
@@ -107,25 +108,49 @@ function MarkWhoCame({ tableId, guests }: { tableId: string; guests: HostedTable
   );
 }
 
-function ThanksRow({ tableId, guest }: { tableId: string; guest: HostedTableGuest }) {
+function ThanksRow({ tableId, title, guest }: { tableId: string; title: string; guest: HostedTableGuest }) {
   const [feedback, setFeedback] = useState('');
   const [busy, setBusy] = useState(false);
-  async function copy() {
+  const [link, setLink] = useState('');
+  async function issue(): Promise<string | null> {
+    if (link) return link;
     setBusy(true);
     try {
       const issued = await api.tables.thanksLink(tableId, guest.id);
       const url = new URL('/after-sit', window.location.origin);
       url.hash = issued.credential;
-      await navigator.clipboard.writeText(url.href);
-      setFeedback(`Copied. Send it only to ${guest.full_name}.`);
+      setLink(url.href);
+      return url.href;
     } catch {
-      setFeedback('Could not copy the link. Try again.');
+      setFeedback('Could not make the link. Try again.');
+      return null;
     } finally {
       setBusy(false);
     }
   }
+  async function copy() {
+    const href = await issue();
+    if (!href) return;
+    try {
+      await navigator.clipboard.writeText(href);
+      setFeedback(`Copied. Send it only to ${guest.full_name}.`);
+    } catch {
+      setFeedback('Could not copy the link. Try again.');
+    }
+  }
+  const sends = link ? thanksSends(guest, title, link) : null;
   return (
     <div className="flex flex-wrap items-center gap-2" data-host-came={guest.id}>
+      {sends ? (
+        sends.whatsapp
+          ? <a className="btn-secondary btn-sm tap-target" href={sends.whatsapp} target="_blank" rel="noreferrer"
+            aria-label={`Send ${guest.full_name} their thank-you in WhatsApp`}>Send in WhatsApp</a>
+          : <a className="btn-secondary btn-sm tap-target" href={sends.email}
+            aria-label={`Send ${guest.full_name} their thank-you by email`}>Send by email</a>
+      ) : (
+        <Button type="button" size="sm" variant="secondary" className="tap-target" disabled={busy} onClick={() => void issue()}
+          aria-label={`Send their thank-you to ${guest.full_name}`}>Send their thank-you</Button>
+      )}
       <Button type="button" size="sm" variant="quiet" className="tap-target" disabled={busy} onClick={() => void copy()}
         aria-label={`Copy their thank-you link for ${guest.full_name}`}>Copy their thank-you link</Button>
       {feedback && <p className={`${hostSmallText} w-full`} role="status">{feedback}</p>}

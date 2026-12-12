@@ -241,7 +241,7 @@ function ProductDetailActions({
             if (isAuthenticated) { toggleFavorite(productId); hold.afterTap(collected); }
             else navigate(authPagePath('signin', pathname + search));
           }}>
-            {collected && isAuthenticated ? 'In your collection' : 'Add to collection'}
+            {collected && isAuthenticated ? 'In your Favourites' : 'Add to Favourites'}
           </Button>
         )}
       </SaveCollectionPicker>

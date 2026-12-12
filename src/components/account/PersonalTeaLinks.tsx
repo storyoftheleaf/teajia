@@ -3,7 +3,7 @@ import { favouritesPath } from '../../lib/favouritesOpen';
 
 const destinations = [
   { key: 'journal', label: 'Journal', to: '/account/journal' },
-  { key: 'favorites', label: 'Favorites' },
+  { key: 'favorites', label: 'Favourites' },
   { key: 'cellar', label: 'Tea Chest', to: '/account/cellar' },
 ] as const;
 
