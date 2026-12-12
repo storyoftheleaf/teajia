@@ -134,3 +134,19 @@ test('a new Tea Chest opens the existing Stock and Sales for its own account', a
   await expect(page).toHaveURL(/\/admin\/(orders|activity)/);
   expect(selected).toEqual(chest.id);
 });
+
+test('a buyer who owns no shop is not shown Open Stock or Open Sales on the Tea Chest', async ({ page }) => {
+  const buyer = makeFakeJWT({
+    sub: 'a-buyer', email: 'buyer@example.com', name: 'A Buyer', role: 'user',
+    exp: Math.floor(Date.now() / 1000) + 86_400, active_account_id: null, memberships: [],
+  });
+  await page.addInitScript(value => localStorage.setItem('teajia_token', value), buyer);
+  await page.route('**/api/me/cellar', route => route.fulfill({ json: { items: [] } }));
+  await page.route('**/api/me/tea-chest/account', route => route.fulfill({ json: { account: null } }));
+  await page.route('**/api/me/shelf', route => route.fulfill({ json: { enabled: false, slug: null, title: null, whatsapp: null } }));
+  await page.goto('/account/cellar');
+  await expect(page.getByRole('heading', { name: 'Tea Chest' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Keep stock of your own' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open Stock' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open Sales' })).toHaveCount(0);
+});

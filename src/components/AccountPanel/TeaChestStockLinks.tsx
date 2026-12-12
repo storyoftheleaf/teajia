@@ -21,6 +21,8 @@ interface TeaChestStockLinksProps {
   account?: TeaChestAccount | null;
   loading: boolean;
   error: Error | null;
+  /** Holds a shop or already keeps stock: only then does the shop's own vocabulary (Stock, Sales) apply. */
+  keepsStock?: boolean;
 }
 
 /** Opens one account's Stock or Sales: the one way into and out of a Tea Chest. */
@@ -50,10 +52,21 @@ export function useOpenTeaChestStock(enabled = true) {
   });
 }
 
-export function TeaChestStockLinks({ account, loading, error }: TeaChestStockLinksProps) {
+export function TeaChestStockLinks({ account, loading, error, keepsStock = true }: TeaChestStockLinksProps) {
   const open = useMutation({
     mutationFn: (destination: '/admin/stock' | '/admin/orders') => openTeaChest(account, destination),
   });
+  if (!keepsStock) {
+    // A buyer who owns no shop: one quiet way to start keeping stock, not the shop's words.
+    return (
+      <section aria-label="Your own stock" className="space-y-2">
+        {(error || open.error) && <p role="alert" className="text-ui-13 text-tea-text-sec">{(open.error ?? error)?.message}</p>}
+        <Button type="button" variant="quiet" disabled={loading || open.isPending} onClick={() => open.mutate('/admin/stock')}>
+          Keep stock of your own
+        </Button>
+      </section>
+    );
+  }
   return (
     <section aria-label="Tea Chest Stock and Sales" className="space-y-2">
       {(error || open.error) && <p role="alert" className="text-ui-13 text-tea-text-sec">{(open.error ?? error)?.message}</p>}

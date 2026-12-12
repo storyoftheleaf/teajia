@@ -283,7 +283,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             {!access.viewer.signed_in && (
               <Button variant="secondary" type="button" className="tap-target" data-testid="pay-log-in-to-save"
                 onClick={() => navigate(invoiceJoinPath(joinTeaser, 'signin'))}>
-                Log in to save
+                Log in to keep
               </Button>
             )}
             {access.invoice?.yours_to_send && shareToken && (access.invoice.settled ? (

@@ -30,7 +30,6 @@ Done once: Max's invoice TJB-00008, paid, delivered, opening as his receipt (202
 
 **Finish line:** a new buyer opens an invoice on their phone, reads each tea, keeps what they like, pays, receives it, and later finds the same tea again and reorders without asking how.
 
-- One name for keeping a tea across invoice, after page and Your Table (kept, favourites, collection and Tea Chest are used today); Tea Chest shows a buyer no shop-owner words. Adrian names the word. *(walk)* `CellarPage`, `AccountPage`.
 - Reorder from a receipt or a kept tea is one message to the seller.
 
 ## 2. Adrian's own tea work
