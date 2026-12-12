@@ -87,6 +87,8 @@ describe('keeping a sit from the thank-you link', () => {
     }]);
     // A new account from an email code takes the name she gave for her seat.
     expect(db.sqlite.prepare(`SELECT name FROM users WHERE id = 'aiko'`).get()).toEqual({ name: 'Aiko Tanaka' });
+    // And the WhatsApp number she gave for it (Adrian, 2026-12-12).
+    expect(db.sqlite.prepare(`SELECT phone FROM users WHERE id = 'aiko'`).get()).toEqual({ phone: '+81900000000' });
     expect(await (await recap('aiko', credential)).json()).toMatchObject({ seat: 'yours' });
 
     // Keep the setup, then a photo with a word, through the same link.
@@ -105,6 +107,12 @@ describe('keeping a sit from the thank-you link', () => {
     // A word alone, changed later.
     expect((await book('aiko', credential, 'send', { note: 'Thank you for the white.' })).status).toBe(200);
     expect(db.sqlite.prepare('SELECT note FROM session_guest_book').get()).toEqual({ note: 'Thank you for the white.' });
+  });
+
+  it('never writes over a number the account already saved', async () => {
+    db.exec(`UPDATE users SET phone = '+6281111' WHERE id = 'aiko'`);
+    expect((await keepSit('aiko', await linkFor('seat-phone'))).status).toBe(200);
+    expect(db.sqlite.prepare(`SELECT phone FROM users WHERE id = 'aiko'`).get()).toEqual({ phone: '+6281111' });
   });
 
   it('is a no-op the second time', async () => {
