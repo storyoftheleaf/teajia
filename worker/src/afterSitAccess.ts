@@ -99,14 +99,14 @@ export type AfterSitSeatHolder = 'yours' | 'taken' | 'open';
 
 async function seatBehindLink(db: D1Database, credentialHash: string, userId: string | null) {
   const seat = await db.prepare(
-    `SELECT a.id, a.event_id, a.account_id, a.user_id, a.full_name,
+    `SELECT a.id, a.event_id, a.account_id, a.user_id, a.full_name, a.phone_number,
         CASE WHEN ${seatEmailHeldElsewhere} THEN 1 ELSE 0 END AS email_held
      FROM after_sit_live_access l
      JOIN event_attendees a ON a.id = l.attendee_id AND a.event_id = l.event_id AND a.account_id = l.account_id
      ${eventJoins}
      WHERE l.credential_hash = ? AND l.expires_at > unixepoch() AND ${guestSeat}`,
   ).bind(userId, credentialHash).first<{
-    id: string; event_id: string; account_id: string; user_id: string | null; full_name: string | null; email_held: number;
+    id: string; event_id: string; account_id: string; user_id: string | null; full_name: string | null; phone_number: string | null; email_held: number;
   }>();
   if (!seat) return null;
   const holder: AfterSitSeatHolder = userId && seat.user_id === userId ? 'yours'
@@ -150,6 +150,10 @@ export async function linkAfterSitSeat(db: D1Database, credentialHash: string, u
     // A new account from an email code has no name yet: the one she gave for her seat.
     db.prepare(`UPDATE users SET name = ? WHERE id = ? AND trim(name) = ''`)
       .bind((seat.full_name ?? '').trim(), userId),
+    // And the number she gave for it, so hosts reach her on WhatsApp and her
+    // next seat fills itself (Adrian, 2026-12-12). Never over a number she saved.
+    db.prepare(`UPDATE users SET phone = ? WHERE id = ? AND trim(coalesce(phone, '')) = '' AND trim(?) <> ''`)
+      .bind((seat.phone_number ?? '').trim(), userId, seat.phone_number ?? ''),
   ]);
   return { status: 200, body: { seat: 'yours' } };
 }
