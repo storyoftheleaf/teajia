@@ -63,6 +63,7 @@ import { invoiceKeepTools } from './mcpTools/invoiceKeep';
 import { stockTakenByHandTools } from './mcpTools/stockTakenByHand';
 import { sendRecordTools } from './mcpTools/sendRecords';
 import { invoiceDiscountTools } from './mcpTools/invoiceDiscountTool';
+import { invoiceLineEditTools } from './mcpTools/invoiceLineEdit';
 import { priceLinkTools } from './mcpTools/priceLinks';
 import { paymentDetailsTools } from './mcpTools/paymentDetails';
 import { purchaseArrivalTools } from './mcpTools/purchaseArrivals';
@@ -7421,6 +7422,7 @@ const TOOL_MODULES: ToolModule[] = [
   stockTakenByHandTools,
   sendRecordTools,
   invoiceDiscountTools,
+  invoiceLineEditTools,
   priceLinkTools,
   paymentDetailsTools,
   purchaseArrivalTools,
