@@ -26596,6 +26596,14 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
   return orders;
 }
 
+/** More of this tea in the shop now. Unknown stock reads as available; a line with no product is not. */
+function orderLineAvailable(line: Record<string, any>): boolean {
+  if (!line.product_id || line.product_name == null) return false;
+  if (String(line.status ?? '') === 'Sold Out') return false;
+  const left = line.type === 'Teaware' ? line.quantity_units : line.stock_grams;
+  return left == null || Number(left) > 0;
+}
+
 const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const ctx=await customerOrderContext(request,env);
   if(!ctx)return json({error:'Sign in to view your orders'},401);
@@ -26615,7 +26623,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
 
   const lineResult = await env.DB.prepare(
     `SELECT ili.id, ili.product_id, ili.custom_name, ili.quantity, ili.price_at_sale,ili.quantity_unit,
-            p.product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region
+            p.product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.stock_grams,p.quantity_units,p.status
      FROM invoice_line_items ili
      LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
      WHERE ili.invoice_id = ? AND ili.account_id = ?
@@ -26629,6 +26637,8 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     quantity_unit:boughtLineQuantityUnit(line),
     unit_price_usd: Number(line.price_at_sale),
     line_total_usd: Number(line.quantity) * Number(line.price_at_sale),
+    // Whether the shop has more of this tea now, so "Buy again" is honest on a tea that has gone.
+    available: orderLineAvailable(line),
   })) as Array<Record<string, any> & { id: string }>;
   const subtotal = items.reduce((sum, item) => sum + item.line_total_usd, 0);
   const shipping = Number(invoice.shipping_cost_usd || 0);
