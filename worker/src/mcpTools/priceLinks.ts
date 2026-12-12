@@ -20,6 +20,7 @@
 import { formatInvoiceNumber } from '../invoiceDomain';
 import { authorizeInvoiceLines, resolvePaymentRecipientUserId, SalesInvariantError } from '../teaMasterSales';
 import { agentName, str } from './curateIntake';
+import { payLinkGap } from './paymentDetails';
 import type { ToolAuth, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
 
@@ -195,7 +196,7 @@ const draftInvoice: ToolHandler = async (env, auth, args) => {
     status: 'Draft (unfulfilled, stock not touched)',
     total_usd: money(ticket.lines.reduce((sum, line) => sum + line.grams * line.pricePerGramUsd, 0)),
     pay_url: payUrl,
-    ...(payUrl ? {} : { pay_url_missing: 'No pay link yet: the recipient has not saved payment details on their profile.' }),
+    ...(payUrl ? {} : { pay_url_missing: (recipient ? await payLinkGap(env, recipient) : null) ?? 'No pay link yet.' }),
   };
 };
 

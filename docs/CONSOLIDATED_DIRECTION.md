@@ -30,7 +30,6 @@ Done once: Max's invoice TJB-00008, paid, delivered, opening as his receipt (202
 
 **Finish line:** a new buyer opens an invoice on their phone, reads each tea, keeps what they like, pays, receives it, and later finds the same tea again and reorders without asking how.
 
-- A seller's pay link opens once their payment details are saved, or says plainly what is missing; `set_my_payment_details` and `get_invoice` must agree. *(walk)* `worker/src/paymentDetails.ts`, the invoice pay resolver in `worker/src/index.ts`.
 - "Keep your teas" keeps every tea on the invoice, including teas from outside counted stock, or says why one cannot be kept. *(walk)* pay-access keep route.
 - One name for keeping a tea across invoice, after page and Your Table (kept, favourites, collection and Tea Chest are used today); Tea Chest shows a buyer no shop-owner words. Adrian names the word. *(walk)* `CellarPage`, `AccountPage`.
 - The order page offers a way to ask the seller instead of "Contact details are unavailable". *(walk)* `OrderDetailPage`.
