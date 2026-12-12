@@ -68,7 +68,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   });
   const access = accessQuery.data;
   useReturnPlace(Boolean(access?.invoice?.lines?.length));
-  const keepInvoice = useInvoiceKeep({
+  const { keep: keepInvoice, notKept } = useInvoiceKeep({
     slug, token: shareToken, signedIn: access?.viewer.signed_in === true,
     kept: access?.invoice?.kept === true, yoursToSend: access?.invoice?.yours_to_send === true,
   });
@@ -315,7 +315,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
                 onChanged={() => queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] })} />
             ) : undefined}
             discount={access.invoice?.discount ?? null} />
-          <PayInvoiceAfter kept={access.invoice?.kept === true} collection={access.invoice?.collection ?? null} />
+          <PayInvoiceAfter kept={access.invoice?.kept === true} notKept={notKept} collection={access.invoice?.collection ?? null} />
           {!receipt && <section aria-label="Pay" className="mt-4 max-w-2xl">
             {accountLinks}
             <div className={associationRows.length > 0 ? 'mt-4' : ''}>{chooser}</div>

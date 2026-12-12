@@ -1,7 +1,7 @@
 import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
-import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, sendsInvoice } from './payInvoiceKeep';
+import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, keptTeasOfInvoice, sendsInvoice } from './payInvoiceKeep';
 import { collectionSendRecord, invoiceSendRecord, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
 import { discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
 import { describeLineChange, planInvoiceDetailsEdit } from './invoiceEdit';
@@ -29628,7 +29628,8 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
   if (!link?.invoice_id) return json({ error: 'This link has no invoice to keep' }, 404);
   const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id);
   if (!kept.ok) return json({ error: kept.error, ...(kept.code ? { code: kept.code } : {}) }, kept.status);
-  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already });
+  const keptTeas = await keptTeasOfInvoice(env, link.account_id, link.invoice_id);
+  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already, ...keptTeas });
 };
 
 // POST /api/public/people/:slug/pay-access/paid { token }
