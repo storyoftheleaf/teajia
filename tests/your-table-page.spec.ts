@@ -121,9 +121,9 @@ test.describe('Your Table as a page, open', () => {
       await expect(ledger.locator('[data-block="journal"]').getByText('Quiet Oolong')).toBeVisible();
       // A member who sells nothing and hosts nothing has no column of work.
       await expect(ledger.locator('[data-column="needs"]')).toHaveCount(0);
-      for (const word of ['Tea Chest', 'Favourites', 'Journey', 'Your page', 'Settings']) {
-        await expect(ledger.locator('[data-block="foot"]').getByRole('link', { name: word, exact: true })).toHaveCount(1);
-      }
+      // The Tea Chest opens from its own block; the foot keeps Settings.
+      await expect(ledger.getByTestId('ledger-door-tea-chest')).toHaveCount(1);
+      await expect(ledger.locator('[data-block="foot"]').getByRole('link', { name: 'Settings', exact: true })).toHaveCount(1);
       await noSideScroll(page);
       await page.goBack();
       await expect(page).toHaveURL(/\/shop$/);
@@ -155,7 +155,7 @@ test.describe('Your Table as a page, open', () => {
       const state = await prepare(page, size);
       await page.goto('/account');
       const ledger = page.getByTestId('your-table-ledger');
-      await ledger.locator('[data-block="foot"]').getByRole('link', { name: 'Tea Chest', exact: true }).click();
+      await ledger.getByTestId('ledger-door-tea-chest').click();
       await expect(page).toHaveURL(/\/account\/cellar$/);
       await page.goBack();
       // The Add line opens the Tea Chest with its form ready, and back closes it.
