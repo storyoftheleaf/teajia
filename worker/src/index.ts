@@ -13924,7 +13924,8 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
             COALESCE(own.chinese_name, shop.chinese_name) AS chinese_name,
             COALESCE(own.type, shop.type) AS type,
             COALESCE(etm.photo_url, CASE WHEN ?3 = 1 THEN own.image_url END, shop.image_url) AS image_url,
-            COALESCE(own.description, shop.description) AS product_description
+            COALESCE(own.description, shop.description) AS product_description,
+            ${shopTeaAddressColumns()}
      FROM event_tea_menu etm
      ${menuProductJoins('etm', '?1')}
      WHERE etm.event_id = ?2 AND (etm.reveal_date IS NULL OR etm.reveal_date <= datetime('now'))
@@ -14004,7 +14005,12 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
       host: sessionHost,
       private_host: Number(attendee.private_host) === 1,
     },
-    tea_menu: (menu.results as any[]).map(item => ({ ...item, product_description: reviewedDescription(item.product_id, item.product_description) })),
+    // A tea of Teajia's shop carries its shop page; a tea the host only named carries none.
+    tea_menu: (menu.results as any[]).map(({ shop_address, shop_store, ...item }) => ({
+      ...item,
+      product_description: reviewedDescription(item.product_id, item.product_description),
+      shop_path: shop_address ? shopTeaPath(String(shop_address), shop_store ? String(shop_store) : null) : null,
+    })),
     guest_invites: guestInvites.results,
   });
 };
@@ -21526,13 +21532,19 @@ const handleVerifyRequest: Handler = async (request, env) => {
   if (body.method && body.method !== 'email') return json({ error: 'method must be email' }, 400);
 
   const recent = await env.DB.prepare(
-    `SELECT id FROM verification_challenges
+    `SELECT id, CAST(strftime('%s', 'now') AS INTEGER) - CAST(strftime('%s', created_at) AS INTEGER) AS age_seconds
+     FROM verification_challenges
      WHERE contact_normalized = ? AND purpose = ?
        AND created_at > datetime('now', '-60 seconds')
      ORDER BY created_at DESC LIMIT 1`
-  ).bind(contact, purpose).first();
+  ).bind(contact, purpose).first<{ id: string; age_seconds: number | null }>();
   if (recent) {
-    return json({ error: 'Please wait before requesting another code' }, 429);
+    // The window is 60 seconds from the last code; say how much of it is left.
+    const retryAfter = Math.min(60, Math.max(1, 60 - Math.max(0, Number(recent.age_seconds) || 0)));
+    return new Response(JSON.stringify({
+      error: `Please wait ${retryAfter} second${retryAfter === 1 ? '' : 's'} before requesting another code`,
+      retry_after: retryAfter,
+    }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } });
   }
 
   let eventOwnerAccountId: string | null = null;
@@ -26948,7 +26960,21 @@ const handleMemberSearch: Handler = async (request, env) => {
 // GET /api/me/journey — auth-based personal journey (no phone/magic-token required)
 const handleGetMyJourney: Handler = async (request, env) => {
   const ctx = await requireAccount(request, env);
-  if ('error' in ctx) return ctx.error;
+  if ('error' in ctx) {
+    // A plain account that belongs to no shop has no journey yet: an empty one, not "access denied".
+    const denied = ctx.error.status === 403
+      && (await ctx.error.clone().json().catch(() => null) as { code?: string } | null)?.code === 'account_access_denied';
+    if (denied) {
+      const person = await requireAuthenticatedUser(request, env);
+      if (!('error' in person)) {
+        return json({
+          hasLinkedCustomer: false, sessionsAttended: 0, totalTeas: 0, memberSince: null,
+          teaTypeMap: {}, regionMap: {}, favorites: [], impressions: [], seals: [], samples: [], compass: [], portrait: '',
+        });
+      }
+    }
+    return ctx.error;
+  }
   const { accountId, userId } = ctx;
 
   // Fetch user email (used as taster_id in sample tastings)
@@ -29735,7 +29761,11 @@ function openPayShareUrl(env: Env, slug: string, token: string): string {
 // open share link if one has been minted.
 const handleListMyPayAccess: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
-  if ('error' in owned) return owned.error;
+  // No public profile means nobody has asked and there is no link: an empty table, not an error.
+  if ('error' in owned) {
+    if (owned.error.status === 409) return json({ pending: [], approved: [], share_link: null });
+    return owned.error;
+  }
   const [grants, link] = await Promise.all([
     env.DB.prepare(
       `SELECT g.id, g.status, g.granted_via, g.invoice_id, g.requested_at, g.approved_at,

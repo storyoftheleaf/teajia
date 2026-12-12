@@ -1,6 +1,7 @@
 // The words a table is written in on its card (Host a table, 2026-12-04):
 // the coming days with their moon, the hour as a time of day, the seats as a
 // word. Pure, so the card, its tests and any later page say it the same way.
+import { sessionInstant } from '../../shared/sessionEnd';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -127,9 +128,11 @@ export function moonWord(day: Date): string {
 
 /** A table's day and hour on its own clock, as the card writes them. */
 export function tableClock(eventDate: string, timezone: string | null): { date: string; time: string } {
+  // A time stored without an offset is the table's own wall clock (shared/sessionEnd.ts), never the viewer's.
+  const instant = sessionInstant(eventDate, timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone)?.at ?? new Date(eventDate).getTime();
   const format = (zone?: string) => new Intl.DateTimeFormat('en-CA', {
     timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).formatToParts(new Date(eventDate));
+  }).formatToParts(new Date(instant));
   let parts: Intl.DateTimeFormatPart[];
   try { parts = format(timezone ?? undefined); } catch { parts = format(); }
   const part = (type: string) => parts.find(p => p.type === type)?.value ?? '';

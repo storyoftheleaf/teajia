@@ -114,6 +114,7 @@ function mapTeaMenuItem(m: any): TeaMenuItem {
     id: m.id,
     eventId: m.event_id,
     productId: m.product_id || undefined,
+    shopPath: typeof m.shop_path === 'string' && m.shop_path.startsWith('/shop/') ? m.shop_path : undefined,
     customName: m.custom_name || undefined,
     customDescription: m.custom_description || undefined,
     revealDate: m.reveal_date || undefined,

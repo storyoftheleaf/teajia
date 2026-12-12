@@ -4678,11 +4678,11 @@ function toIsoTime(value: string | null | undefined): string | null {
 }
 
 /** How long something has been waiting, in words a person would say. */
-function waitedFor(value: string | null | undefined): string {
+export function waitedFor(value: string | null | undefined): string {
   const ms = parseSqlTime(value);
   if (ms == null) return 'an unknown time';
   const minutes = Math.max(0, Math.round((Date.now() - ms) / 60000));
-  if (minutes < 2) return 'just now';
+  if (minutes < 2) return 'a moment';
   if (minutes < 60) return `${minutes} minutes`;
   const hours = Math.round(minutes / 60);
   if (hours < 24) return `${hours} hour${hours === 1 ? '' : 's'}`;
@@ -5128,7 +5128,7 @@ async function toolListOrderRequests(env: Env, accountId: string, args: any) {
       : 'no items listed';
     const tail = request.already_converted
       ? `Already an order, ${request.converted_invoice_number ?? 'number unknown'}.`
-      : `Not answered yet. ${request.waited} old.`;
+      : `Not answered yet. ${request.waited === 'a moment' ? 'Just arrived' : `${request.waited} old`}.`;
     return `${request.name || 'Someone'}${request.reference ? `, reference ${request.reference}` : ''}. ${what}. ${tail}`;
   });
 

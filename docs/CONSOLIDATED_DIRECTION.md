@@ -49,7 +49,6 @@ Adrian is ready to run his own sits now. He books them by talking to an assistan
 - One after page for every kind of sit, replacing the six guest pages a sit can produce today (`/m`, `/after-sit`, `/sit`, `/session`, `/t`, recap).
 - Your sits reachable from Tea table, with readable dates.
 - The host's thank-you is sent from the table's own page, not copied by hand, and the recap stays in Your Table. *(walk)* `HostTableAfter.tsx`.
-- Guest pass times shown in the space's time, tea rows open the shop page, "I can't come" hidden once the sit has begun, the keep sign-in's email box not pre-ticked outside the consent rule. *(walk)*
 - Before a weighed pour, repeat and interrupt a 5 g pour and its reversal on a 100 g holding; until then record the sit unweighted.
 
 ## 4. Before the table: arriving prepared

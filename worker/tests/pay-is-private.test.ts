@@ -350,3 +350,17 @@ describe('migration 0022 builds what schema.sql describes', () => {
     expect(() => fromMigrations.sqlite.prepare(`INSERT INTO payment_access_grants (id, account_id, contributor_id, grantee_user_id, granted_via, status) VALUES ('g', 'a', 'c', 'u', 'request', 'revoked')`).run()).toThrow();
   });
 });
+
+describe('a plain account with no page and no shop', () => {
+  it('gets an empty pay table and an empty journey, never an error to log', async () => {
+    const db = database();
+    seedKenji(db);
+    seedAmara(db);
+    const table = await as(db, 'amara-user', '/api/me/pay-access');
+    expect(table.status).toBe(200);
+    expect(await table.json()).toEqual({ pending: [], approved: [], share_link: null });
+    const journey = await as(db, 'amara-user', '/api/me/journey');
+    expect(journey.status).toBe(200);
+    expect(await journey.json()).toMatchObject({ impressions: [], favorites: [], samples: [] });
+  });
+});
