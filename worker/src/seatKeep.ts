@@ -1,5 +1,5 @@
 // A seat asked for without an account becomes the account's when its holder
-// signs in and keeps it from the pass ("Keep this sit in your account"). The
+// signs in and keeps it from the pass ("Keep this sit"). The
 // seat link is the proof: only someone holding it can keep the seat. Once kept,
 // the seat shows wherever the account looks (the invitation, Journey) on every
 // device. A seat already kept by another account is never moved.

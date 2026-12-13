@@ -381,7 +381,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   // Asked again when the seat sheet closes, so a request just sent shows at once.
   const [seatLookups, setSeatLookups] = useState(0);
 
-  // Back from "Keep this sit in your account": the seat asked for on this
+  // Back from "Keep this sit": the seat asked for on this
   // device becomes the account's (worker/src/seatKeep.ts), once.
   useEffect(() => {
     const params = new URLSearchParams(location.search);
