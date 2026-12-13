@@ -1,4 +1,2 @@
-// The HTTPS port is assigned by Tailscale Serve, not Vite.
-TEAJIA_PREVIEW_HOST =
-TEAJIA_PREVIEW_PORT = 10005
-#include? "LocalPreview.xcconfig"
+// Shared build settings for the Teajia iPhone app. The app always opens
+// https://www.teajia.com/; it has no development-preview setting.

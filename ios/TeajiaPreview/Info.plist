@@ -10,10 +10,6 @@
 	<string>Take photos for your notes and records in Teajia.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Record voice notes in Teajia.</string>
-	<key>TeajiaPreviewHost</key>
-	<string>$(TEAJIA_PREVIEW_HOST)</string>
-	<key>TeajiaPreviewPort</key>
-	<string>$(TEAJIA_PREVIEW_PORT)</string>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleLightContent</string>
 	<key>UISupportedInterfaceOrientations</key>

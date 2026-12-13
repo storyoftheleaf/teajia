@@ -9,22 +9,10 @@ struct TeajiaPreviewApp: App {
         }
     }
 
+    /// Every build, Debug included, opens the live website. The app never
+    /// reaches the Tailscale development preview; that runs in Safari only.
     private var siteURL: URL {
-        #if DEBUG
-        if let host = Bundle.main.object(forInfoDictionaryKey: "TeajiaPreviewHost") as? String,
-           host.hasSuffix(".ts.net"),
-           let portText = Bundle.main.object(forInfoDictionaryKey: "TeajiaPreviewPort") as? String,
-           let port = Int(portText),
-           (1...65_535).contains(port) {
-            var preview = URLComponents()
-            preview.scheme = "https"
-            preview.host = host
-            preview.port = port
-            preview.path = "/"
-            if let url = preview.url { return url }
-        }
-        #endif
-        return URL(string: "https://www.teajia.com/")!
+        URL(string: "https://www.teajia.com/")!
     }
 }
 
