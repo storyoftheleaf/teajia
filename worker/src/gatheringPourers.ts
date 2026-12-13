@@ -180,8 +180,8 @@ export async function answerPourInvite(
   const answer = body?.answer;
 
   if (answer === 'no') {
-    await db.prepare(`UPDATE gathering_pourers SET status = 'no', user_id = COALESCE(user_id, ?), arrive_from = NULL, arrive_until = NULL,
-        answered_at = datetime('now') WHERE id = ?`).bind(viewerUserId, row.id).run();
+    await db.prepare(`UPDATE gathering_pourers SET status = 'no', arrive_from = NULL, arrive_until = NULL,
+        answered_at = datetime('now') WHERE id = ?`).bind(row.id).run();
     return { ok: true, status: 'no' };
   }
   if (answer !== 'yes') return refuse('pour_invite_answer', 'Say yes or not this time.');
