@@ -48,7 +48,7 @@
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { INVALID_TICKET as BAD_TICKET, PENDING_TTL_MS, consumeTicket as consumeShared, issueTicket } from './tickets';
 import { readAgentPhoto } from './curatePhotos';
-import { looksLikeImage, shrinkForCard } from './supplierPhoto';
+import { looksLikeImage, storeOnShop } from './supplierPhoto';
 
 
 // Tiers that count as account ownership. Mirrors OWNER_TIERS in mcp.ts, which
@@ -156,11 +156,7 @@ async function keepOnShop(env: ToolEnv, accountId: string, productId: string, ur
   if (!env.MEDIA_BUCKET) throw new Error('The shop could not reach its photo storage. Nothing was changed.');
   const photo = await readAgentPhoto({ image_url: url });
   if (!looksLikeImage(photo.bytes, photo.type)) throw new Error(`That link is not the picture it says it is: ${url.slice(0, 80)}`);
-  const stored = await shrinkForCard(env, photo, 'storefront');
-  const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<string, string>)[stored.type] ?? 'jpg';
-  const key = `accounts/${accountId}/products/${productId}/${crypto.randomUUID()}.${ext}`;
-  await env.MEDIA_BUCKET.put(key, stored.bytes, { httpMetadata: { contentType: stored.type } });
-  return `https://media.teajia.co/${key}?v=${Date.now()}`;
+  return (await storeOnShop(env, env.MEDIA_BUCKET, accountId, photo, 'storefront', productId)).url;
 }
 
 const OFF_SHOP_WARNING = 'The site shows photos only from media.teajia.co or its own /photos files. Call again with copy_to_shop: true to keep a copy on the shop, or this photo will not show.';
