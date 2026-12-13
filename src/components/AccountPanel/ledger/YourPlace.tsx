@@ -9,19 +9,22 @@ import { api } from '../../../lib/api';
 import type { MyPouring } from '../../../lib/hostingApi';
 import { clockWords } from '../../../lib/tableWords';
 import { ADD_CHEST_TEA_PATH } from '../../../lib/teaChestTypes';
+import { buildTeaMasterReadiness, type PersonReadinessInput, type TeaMasterStepId } from '../../readiness/teaMasterReadiness';
 import { usePersonReadiness } from '../../readiness/usePersonReadiness';
 import { LedgerBlock, LedgerGo, LedgerRow, LedgerTile, dayMark, dayWords } from './ledgerParts';
 
-const PROFILE_PATH = '/account/settings#your-page';
-
 export type PlaceStep = { id: 'tea' | 'you' | 'pay'; title: string; why: string; to: string };
 
-/** The steps still worth doing, in order; the first is the one offered now. */
-export function placeSteps({ hasTea, identityReady, canBePaid }: { hasTea: boolean; identityReady: boolean; canBePaid: boolean }): PlaceStep[] {
+/** The steps still worth doing, in order; the first is the one offered now. Who they are and how they are paid are read from the shared readiness list, so this and Your Table's setup never disagree. */
+export function placeSteps({ hasTea, person }: { hasTea: boolean; person: PersonReadinessInput }): PlaceStep[] {
+  const { steps } = buildTeaMasterReadiness({ person, shop: null });
+  const open = (id: TeaMasterStepId) => steps.find(step => step.id === id && !step.done);
+  const identity = open('identity');
+  const payments = open('payments');
   return [
     ...(hasTea ? [] : [{ id: 'tea' as const, title: 'Add a tea you’ll pour', why: 'It goes in your Tea Chest. A name is enough to begin.', to: ADD_CHEST_TEA_PATH }]),
-    ...(identityReady ? [] : [{ id: 'you' as const, title: 'Your name and a line about you', why: 'So guests know who is pouring.', to: PROFILE_PATH }]),
-    ...(canBePaid ? [] : [{ id: 'pay' as const, title: 'How guests pay you', why: 'Guests who buy your teas pay you directly.', to: PROFILE_PATH }]),
+    ...(identity ? [{ id: 'you' as const, title: 'Your name and a line about you', why: 'So guests know who is pouring.', to: identity.route }] : []),
+    ...(payments ? [{ id: 'pay' as const, title: 'How guests pay you', why: 'Guests who buy your teas pay you directly.', to: payments.route }] : []),
   ];
 }
 
@@ -36,7 +39,7 @@ export function YourPlace({ signedIn, hasTea }: { signedIn: boolean; hasTea: boo
   const list = pourings.data?.pourings ?? [];
   const person = usePersonReadiness(signedIn && list.length > 0);
   if (list.length === 0) return null;
-  const steps = person.isLoaded ? placeSteps({ hasTea, identityReady: person.identityReady, canBePaid: person.publishedPaymentMethods > 0 }) : [];
+  const steps = person.isLoaded ? placeSteps({ hasTea, person }) : [];
   return (
     <LedgerBlock id="your-place" label="Your place" line="Your teas, your tables and how guests pay you.">
       <ul className="m-0 list-none p-0">
