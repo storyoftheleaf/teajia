@@ -153,6 +153,15 @@ export const SiteMenu: React.FC<SiteMenuProps> = ({ isOpen, onClose, onSearchCli
               >
                 About
               </Link>
+              <Link
+                to="/privacy"
+                onClick={onClose}
+                className={`${ROW_CLASS} ${isActive('/privacy') ? ROW_ACTIVE : ROW_IDLE}`}
+                style={isActive('/privacy') ? ACTIVE_GLOW : undefined}
+                aria-current={isActive('/privacy') ? 'page' : undefined}
+              >
+                Privacy
+              </Link>
 
             </div>
           </motion.div>

@@ -52,6 +52,8 @@ const HOUSE: FooterLinkItem[] = [
   { label: 'Start here', to: OFFERINGS_PATH },
   { label: 'Instagram', href: INSTAGRAM_URL },
   { label: 'Write to us', href: 'mailto:hello@teajia.com' },
+  // Privacy stands with the house's own pages, not in the copyright line (Adrian, 2026-12-13).
+  { label: 'Privacy', to: '/privacy' },
 ];
 
 const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--tea-footer-band)]';
@@ -130,7 +132,6 @@ export default function Footer() {
         <div className="pb-nav-gap mt-8 flex items-center justify-between gap-4 border-t border-tea-border pt-4 lg:mt-3">
           <span className="flex items-center gap-4">
             <span className={`${TYPOGRAPHY_CLASSES.label} text-[var(--tea-footer-ink-dim)]`}>&copy; {new Date().getFullYear()} Teajia</span>
-            <FooterLink label="Privacy" to="/privacy" className={smallClass} />
           </span>
           {hasManageRoom && <FooterLink label="Manage" to="/admin" className={smallClass} />}
         </div>
