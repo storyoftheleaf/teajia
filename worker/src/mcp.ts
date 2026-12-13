@@ -76,6 +76,7 @@ import { stockCountTools } from './mcpTools/stockCount';
 import { stockPlaceTools } from './mcpTools/stockPlaces';
 import { describeSplit, isRefusal, namePlace, placeShiftStatements, previewPlaceShift, readStockSplit, type PlaceRef } from './stockPlaces';
 import { supplierPhotoTools } from './mcpTools/supplierPhoto';
+import { intakeListTools } from './mcpTools/intakeList';
 import { curateDisplayNameTools } from './mcpTools/curateDisplayNames';
 import { teaPageContentTools } from './mcpTools/teaPageContent';
 import { siteProblemTools } from './mcpTools/siteProblems';
@@ -7444,6 +7445,7 @@ const TOOL_MODULES: ToolModule[] = [
   stockCountTools,
   stockPlaceTools,
   supplierPhotoTools,
+  intakeListTools,
   curateDisplayNameTools,
   teaPageContentTools,
   siteProblemTools,
