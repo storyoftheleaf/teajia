@@ -14,7 +14,7 @@ import { anyoneHostsOpen } from '../lib/anyoneHosts';
 import { ApiError, currentSignInToken } from '../lib/api';
 import { useAppStore } from '../lib/store';
 import { holdKeepTeaser } from '../lib/keepTeaser';
-import { authPagePath, guestSignInPath } from '../lib/authNavigation';
+import { guestSignInPath } from '../lib/authNavigation';
 import { firstTableOpen } from '../lib/firstTable';
 import {
   afterSitDeviceKey, askToKeepSit, forgetKeepSit, getAfterSitCredential, keepSitAsked, keepSitInAccount,
@@ -213,12 +213,13 @@ function KeepSit({ recap, credential, onKept }: { recap: AfterSitRecap; credenti
   function signInToKeep() {
     askToKeepSit(credential);
     holdKeepTeaser({ path: '/after-sit', from: recap.event.title, teas: recap.teas.map(tea => ({ name: tea.name })) });
-    navigate(authPagePath('signin', '/after-sit'));
+    navigate(guestSignInPath('/after-sit'));
   }
 
   return (
     <section aria-label="Keep this sit" className="mt-4 flex flex-col gap-2">
       <p className={TYPOGRAPHY_CLASSES.body}>Keep this sit with its teas, and add a photo or a word for the table.</p>
+      {!userId && <p className={TYPOGRAPHY_CLASSES.bodyLight}>Your email is all it takes, no password. Every table you sit at stays with you after it.</p>}
       <div className="flex flex-wrap items-center gap-2">
         {userId ? (
           <Button type="button" className="tap-target" disabled={state === 'keeping'} onClick={() => void keep(userId)}>
