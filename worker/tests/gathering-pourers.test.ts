@@ -122,3 +122,15 @@ describe('the pour invite', () => {
     expect((await call(`/api/me/tables/${id}/pourers`, { as: 'kai' })).status).not.toBe(200);
   });
 });
+
+describe('their place', () => {
+  it('lists the gatherings someone said yes to pour at, with their hours', async () => {
+    const { id, slug } = await gathering();
+    const sam = await invite(id);
+    expect((await (await call('/api/me/pouring', { as: 'sam' })).json()).pourings).toEqual([]);
+    await call(`/api/pour/${sam.token}/answer`, { method: 'POST', as: 'sam', body: { answer: 'yes', arrive_from: '15:00', arrive_until: '18:00' } });
+    const { pourings } = await (await call('/api/me/pouring', { as: 'sam' })).json();
+    expect(pourings).toMatchObject([{ title: 'Winter teas', slug, area: 'Sayan, Ubud', arrive_from: '15:00', arrive_until: '18:00', host: 'Mei' }]);
+    expect((await call('/api/me/pouring', { as: null })).status).toBe(401);
+  });
+});

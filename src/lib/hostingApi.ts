@@ -60,6 +60,17 @@ export interface PourInvite {
   answer: { arrive_from: string | null; arrive_until: string | null; needs: string | null } | null;
   answered_by_you: boolean;
 }
+/** A gathering the caller said yes to pour at, still to come (worker/src/gatheringPourers.ts readMyPourings). */
+export interface MyPouring {
+  title: string;
+  slug: string;
+  event_date: string;
+  timezone: string | null;
+  area: string | null;
+  arrive_from: string | null;
+  arrive_until: string | null;
+  host: string | null;
+}
 export type PourAnswer =
   | { answer: 'yes'; arrive_from: string; arrive_until: string; needs?: string; name?: string }
   | { answer: 'no' };
@@ -278,6 +289,8 @@ export function createTablesApi({ apiUrl, authedFetch }: HostingApiDependencies)
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/pourers`, { method: 'POST', body: JSON.stringify({ name }) }),
     withdrawPourer: (id: string, pourerId: string): Promise<{ pourers: GatheringPourer[] }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/pourers/${encodeURIComponent(pourerId)}/withdraw`, { method: 'PUT' }),
+    /** The gatherings the caller pours at, for Your place on Your Table. */
+    myPourings: (): Promise<{ pourings: MyPouring[] }> => authedFetch(`${apiUrl}/api/me/pouring`),
     /** The pour invite's own link, read and answered by the person asked (signed in for a yes). */
     pourInvite: (token: string): Promise<{ invite: PourInvite }> =>
       authedFetch(`${apiUrl}/api/pour/${encodeURIComponent(token)}`),
