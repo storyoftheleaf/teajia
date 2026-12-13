@@ -31,7 +31,8 @@ async function toolIntakeList(env: ToolEnv, auth: ToolAuth, args: any) {
   const where = ['b.account_id = ?'];
   const binds: unknown[] = [auth.accountId];
   if (!closed) where.push("b.review_state NOT IN ('completed', 'abandoned')");
-  if (title) { where.push("b.title LIKE ? ESCAPE '\\'"); binds.push(`%${title.replace(/[\\%_]/g, (c: string) => `\\${c}`)}%`); }
+  // instr, not LIKE: D1 refuses a LIKE pattern over 50 bytes, and a title with "·" or a long fair name passes that.
+  if (title) { where.push('instr(lower(b.title), lower(?)) > 0'); binds.push(title); }
   const rows = await env.DB.prepare(
     `SELECT b.id, b.title, b.review_state, b.analysis_state, b.journey_id, b.created_at, b.updated_at,
        (SELECT COUNT(*) FROM curate_import_sources s WHERE s.batch_id = b.id AND s.account_id = b.account_id) AS sources,
