@@ -149,6 +149,7 @@ There is one cart. A collection's or invoice's Add goes into it.
 | The impression fields | `YourImpression` | `src/components/tasting/YourImpression.tsx` |
 | The tasting a tea shows (owner, community, source) | `useProductTasting` | `src/hooks/useProductTasting.ts` |
 | Tasting photographs | `TastingPhotographRow` | `src/components/tasting/TastingPhotographRow.tsx` |
+| How a gathering runs (Adrian, 2026-12-13): free flow (a window, come when you're free) or a timetable (a few moments to the close), with when those pouring arrive by; chosen on the table card's "How does it run?" line and shown on the guest page | `GatheringTimingTray`, `GatheringTimingShown`, `timingPayload`; words `flowWords`, `flowMoments` | `src/components/host/tableCard/GatheringTiming.tsx`, `src/lib/tableWords.ts`; server `worker/src/gatheringTiming.ts` (`PUT /api/me/tables/:id/timing`) |
 | A guest asks the host for a tea (from their seat link) | `AskForATea` | `src/components/events/AskForATea.tsx` |
 | A session's invitation as one pass: photo, when, where, host, seats taken, the ask under a tear line | `InvitationPass`, `SeatDots` | `src/components/events/InvitationPass.tsx` |
 | The ask for a seat on a page, not in a sheet (name, WhatsApp, opt-in, sign-in) | `RSVPFormSheet` with `inline` | `src/components/events/RSVPFormSheet.tsx` |

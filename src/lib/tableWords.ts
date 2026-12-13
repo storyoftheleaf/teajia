@@ -138,3 +138,21 @@ export function tableClock(eventDate: string, timezone: string | null): { date: 
   const part = (type: string) => parts.find(p => p.type === type)?.value ?? '';
   return { date: `${part('year')}-${part('month')}-${part('day')}`, time: `${part('hour')}:${part('minute')}` };
 }
+
+/** How a gathering runs (Adrian, 2026-12-13): to a timetable, or in free flow. */
+export type GatheringFlow = 'timetable' | 'free_flow';
+export type GatheringMoment = { at: string; words: string };
+
+/** "Free flow, 3:00 to 8:00" or "A timetable, 3:30 to 7:00". */
+export function flowWords(flow: GatheringFlow, start: string, until: string): string {
+  const window = start ? `${clockWords(start)} to ${clockWords(until)}` : `until ${clockWords(until)}`;
+  return `${flow === 'free_flow' ? 'Free flow' : 'A timetable'}, ${window}`;
+}
+
+/** A timetable's moments from the session's flow, each with its clock time. */
+export function flowMoments(raw: unknown): GatheringMoment[] {
+  let list: unknown = raw;
+  if (typeof raw === 'string') { try { list = JSON.parse(raw); } catch { return []; } }
+  if (!Array.isArray(list)) return [];
+  return list.flatMap(step => (typeof step?.at === 'string' && typeof step?.title === 'string' ? [{ at: step.at, words: step.title }] : []));
+}

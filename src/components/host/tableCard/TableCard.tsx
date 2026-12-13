@@ -11,8 +11,9 @@ import { DoorDrawing, SeatCup, TeaTableDrawing } from '../../teaSpace/drawings';
 import { mediaUrl } from '../../../lib/mediaUrl';
 import type { HostedTableDoor } from '../../../lib/hostingApi';
 import {
-  WARM_HOURS, WEEKDAY_WORDS, clockWords, dayValue, dayWords, hourWords, monthWeeks, monthWords, moonEvent, moonPhase, moonWord, readDay, seatWords,
+  WARM_HOURS, WEEKDAY_WORDS, clockWords, dayValue, dayWords, flowWords, hourWords, monthWeeks, monthWords, moonEvent, moonPhase, moonWord, readDay, seatWords,
 } from '../../../lib/tableWords';
+import { GatheringTimingTray, type GatheringTimingValue } from './GatheringTiming';
 import { DOOR_HAPPENS, DOOR_LATER, DOOR_WORDS } from '../hostTableParts';
 import { useTeaSpaceOwner } from '../TeaSpacePageEditor';
 import { isBandFilm } from '../../teaSpace/TeaSpaceBands';
@@ -34,7 +35,7 @@ export interface TableCardSpace {
   theirs?: boolean;
   owner?: string | null;
 }
-export type TableCardTray = 'space' | 'day' | 'time';
+export type TableCardTray = 'space' | 'day' | 'time' | 'flow';
 
 const SEATS_MIN = 1;
 const SEATS_MAX = 40;
@@ -289,8 +290,10 @@ function Tray({ children }: { children: ReactNode }) {
  * The card while the host writes it. One tray is open at a time; choosing
  * closes it, and choosing a day opens the hour when none is set yet.
  */
-export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doors, open, onOpen, addSpaceTo }: {
+export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doors, open, onOpen, addSpaceTo, timing, onTiming }: {
   value: TableCardValue; onChange: (next: Partial<TableCardValue>) => void;
+  /** How it runs, timetable or free flow (GatheringTiming.tsx); the line shows when both are given. */
+  timing?: GatheringTimingValue; onTiming?: (next: Partial<GatheringTimingValue>) => void;
   spaces: TableCardSpace[]; doors: HostedTableDoor[];
   /** Other people's shown spaces; a table at one waits on its owner's yes. */
   otherSpaces?: TableCardSpace[];
@@ -349,6 +352,9 @@ export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doo
       {open === 'day' && <Tray><MoonCalendar value={value.date} onChange={date => choose('day', { date }, value.time ? null : 'time')} /></Tray>}
       {line('time', <SunGlyph time={value.time} />, value.time ? hourWords(value.time) : '', 'What hour?')}
       {open === 'time' && <Tray><WarmHours value={value.time} onChange={time => choose('time', { time })} /></Tray>}
+      {timing && onTiming && line('flow', <SunGlyph time={value.time} />,
+        timing.flow && timing.until ? flowWords(timing.flow, value.time, timing.until) : '', 'How does it run?')}
+      {timing && onTiming && open === 'flow' && <Tray><GatheringTimingTray value={timing} start={value.time} onChange={onTiming} /></Tray>}
       <div className="htc-line htc-line-seats"><CupSeats value={value.seats} onChange={seats => onChange({ seats })} /></div>
       <div className="htc-line htc-line-doors" data-testid="table-card-door">
         <p className="htc-line-head">Who gets a seat</p>

@@ -21,6 +21,7 @@ import { TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
 import {
   TableCardEditor, TableCardSealed, type TableCardSpace, type TableCardTray, type TableCardValue,
 } from '../components/host/tableCard/TableCard';
+import { timingPayload, type GatheringTimingValue } from '../components/host/tableCard/GatheringTiming';
 import { dayWords, tableClock } from '../lib/tableWords';
 import { tableFormDefaults } from '../lib/tableDefaults';
 import { SiteNotFound } from '../components/SiteNotFound';
@@ -180,6 +181,7 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
   // What the host has changed on the card; the rest is what the site knows.
   const [edits, setEdits] = useState<Partial<TableCardValue>>(() => (askedSpace ? { spaceId: askedSpace } : {}));
   const [open, setOpen] = useState<TableCardTray | null>('day');
+  const [timing, setTiming] = useState<GatheringTimingValue>({ flow: '', until: '', moments: [], pourersBy: '' });
   const value: TableCardValue = {
     spaceId: defaultSpace?.id ?? '',
     area: defaultSpace?.area_hint?.trim() || known.area,
@@ -209,13 +211,14 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
       name: value.name.trim() || null,
       area: space?.theirs ? null : value.area.trim() || null,
       place_id: value.spaceId || null,
+      timing: timingPayload(timing),
     }, { onSettled: () => { saving.current = false; } });
   }
 
   if (tableId) {
     return (
       <TableMade key={tableId} id={tableId} justMade={justMade} spaces={[...spaces, ...otherSpaces]}
-        onAnother={() => { setEdits({}); setOpen('day'); create.reset(); setTableId(null); }} />
+        onAnother={() => { setEdits({}); setTiming({ flow: '', until: '', moments: [], pourersBy: '' }); setOpen('day'); create.reset(); setTableId(null); }} />
     );
   }
   const ready = Boolean(value.date && value.time);
@@ -224,6 +227,7 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
       <h1 className="sr-only">Host a table</h1>
       <TableCardEditor value={value} onChange={next => setEdits(current => ({ ...current, ...next }))}
         spaces={spaces} otherSpaces={otherSpaces} doors={doors} open={open} onOpen={setOpen}
+        timing={timing} onTiming={next => setTiming(current => ({ ...current, ...next }))}
         addSpaceTo={yourTablePlaceOpen() ? '/account/host?your-table=add#your-tea-space' : undefined} />
       {create.isError && <p className={`${textClass} mt-3`} role="alert">{create.error.message}</p>}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
