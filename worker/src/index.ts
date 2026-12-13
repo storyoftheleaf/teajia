@@ -50,7 +50,7 @@ import { MAX_WAY_FILM_BYTES, WAY_FILM_KEY, wayFilmExtension, wayFilmRange, wayFi
 import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } from './guestLinkHolders';
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
 import { readGatheringTiming, setGatheringTiming } from './gatheringTiming';
-import { answerPourInvite, invitePourer, listPourers, publicPourers, readPourInvite, withdrawPourer } from './gatheringPourers';
+import { answerPourInvite, invitePourer, listPourers, publicPourers, readMyPourings, readPourInvite, withdrawPourer } from './gatheringPourers';
 import { changeHostedTable, hostTableGuests, markWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
 import { approvedSeatSourceSql, createsCustomer, hasApprovedSeatSourceSql, linkDoorFullAnswer, looksUpByContact, photoConsentValue, seatContact, seatDoorRule, seatIdFromKey, seatKey, seatRequirement, seatStatusFor, usesSeatKey } from './seatRequest';
 import { guestNotesFor, saveGuestNote } from './hostGuestNotes';
@@ -18631,6 +18631,13 @@ const handleWithdrawPourer: Handler = async (request, env, params) => {
   return hostTableJson({ pourers: await listPourers(env.DB, own.table) });
 };
 
+// GET /api/me/pouring: the gatherings the caller said yes to pour at, still to come (Your place).
+const handleMyPourings: Handler = async (request, env) => {
+  const ctx = await requireAuthenticatedUser(request, env);
+  if ('error' in ctx) return ctx.error;
+  return hostTableJson({ pourings: await readMyPourings(env.DB, ctx.userId) });
+};
+
 // GET /api/pour/:token, the invite as its link shows it; POST .../answer, yes
 // with a window (signed in) or not this time. Never the address or the way in.
 const handlePourInvite: Handler = async (request, env, params) => {
@@ -35279,6 +35286,7 @@ const routes: [string, string, Handler][] = [
   ['GET',    '/api/me/tables/:id/pourers', handleHostedTablePourers],
   ['POST',   '/api/me/tables/:id/pourers', handleHostedTablePourers],
   ['PUT',    '/api/me/tables/:id/pourers/:pourerId/withdraw', handleWithdrawPourer],
+  ['GET',    '/api/me/pouring', handleMyPourings],
   ['GET',    '/api/pour/:token', handlePourInvite],
   ['POST',   '/api/pour/:token/answer', handleAnswerPourInvite],
   ['GET',    '/api/me/tables/:id', handleGetHostedTable],

@@ -35,6 +35,7 @@ import { SENT_PATH } from '../../../lib/sentPaths';
 import type { InvoicesTable } from '../invoicesWaiting';
 import { buildWaitingLine } from '../LaunchpadView';
 import { daysWord } from '../primitives';
+import { YourPlace } from './YourPlace';
 import { LedgerBlock, LedgerDoors, LedgerGo, LedgerGroup, LedgerRow, LedgerTeas, LedgerTile, dayMark, dayWords } from './ledgerParts';
 
 const TodayList = React.lazy(() => import('../../../admin/components/today/TodayList').then(m => ({ default: m.TodayList })));
@@ -326,6 +327,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   // ── What is yours ───────────────────────────────────────────────────────
   const yours = (
     <LedgerGroup name={LEDGER_GROUPS.yours} key="yours">
+      <YourPlace signedIn={signedIn} hasTea={(chest.data?.items?.length ?? 0) > 0} />
       {nextSeats.length > 0 && (
         <LedgerBlock id="next-seat" label="Your next seat">
           <ul className="m-0 list-none p-0">

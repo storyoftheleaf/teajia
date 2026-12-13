@@ -222,3 +222,22 @@ export async function publicPourers(db: D1Database, eventId: string): Promise<Ar
     .filter(row => (row.name ?? '').trim())
     .map(row => ({ name: String(row.name).trim(), path: row.slug ? `/people/${encodeURIComponent(row.slug)}` : null }));
 }
+
+export type MyPouring = {
+  title: string; slug: string; event_date: string; timezone: string | null; area: string | null;
+  arrive_from: string | null; arrive_until: string | null; host: string | null;
+};
+
+/** The gatherings someone said yes to pour at, still to come, soonest first: the head of their place on Your Table. */
+export async function readMyPourings(db: D1Database, userId: string): Promise<MyPouring[]> {
+  return (await db.prepare(`
+    SELECT e.title, e.slug, e.event_date, e.timezone, NULLIF(TRIM(e.area_hint), '') AS area,
+           p.arrive_from, p.arrive_until, NULLIF(TRIM(u.name), '') AS host
+      FROM gathering_pourers p
+      JOIN events e ON e.id = p.event_id AND e.account_id = p.event_account_id
+      LEFT JOIN users u ON u.id = p.invited_by_user_id
+     WHERE p.user_id = ? AND p.status = 'yes'
+       AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'completed') AND COALESCE(e.status, '') != 'cancelled'
+       AND COALESCE(e.event_end_date, e.event_date) >= datetime('now', '-1 day')
+     ORDER BY e.event_date ASC LIMIT 5`).bind(userId).all<MyPouring>()).results;
+}
