@@ -82,17 +82,41 @@ export interface AnalysisProviderRequest {
   schema: unknown;
 }
 
+/**
+ * The provider refuses a structured-output schema with more than this many
+ * union-typed parameters (`anyOf`, or `type` given as an array), and says so
+ * as a 400: "Schemas contains too many parameters with union types (111 ...
+ * limit: 16)". The import schema marks nearly every field nullable, so from
+ * the day the default model went back to one that accepts schemas, every
+ * `intake_analyze` was refused again, and the fair samples of 8 Dec 2026 could
+ * not be read. A schema over the limit is therefore sent in words instead.
+ */
+export const STRUCTURED_OUTPUT_UNION_LIMIT = 16;
+
+/** How many parameters in a JSON schema carry a union type. */
+export function countUnionParameters(schema: unknown): number {
+  if (Array.isArray(schema)) return schema.reduce((sum: number, part) => sum + countUnionParameters(part), 0);
+  if (!schema || typeof schema !== 'object') return 0;
+  const node = schema as Record<string, unknown>;
+  const own = Array.isArray(node.anyOf) || Array.isArray(node.type) ? 1 : 0;
+  return own + Object.values(node).reduce((sum: number, value) => sum + countUnionParameters(value), 0);
+}
+
 /** The whole body, assembled in one place against one capability table. */
 export function buildAnalysisProviderBody(request: AnalysisProviderRequest): Record<string, unknown> {
   const capabilities = analysisModelCapabilities(request.model);
-  const prompt = capabilities.structuredOutput
+  const sendSchema = capabilities.structuredOutput
+    && countUnionParameters(request.schema) <= STRUCTURED_OUTPUT_UNION_LIMIT;
+  const prompt = sendSchema
     ? request.prompt
-    : `${request.prompt}\n${ANALYSIS_JSON_ONLY_INSTRUCTION}`;
+    : capabilities.structuredOutput
+      ? `${request.prompt}\n${ANALYSIS_JSON_ONLY_INSTRUCTION}\nJSON_SCHEMA=${JSON.stringify(request.schema)}`
+      : `${request.prompt}\n${ANALYSIS_JSON_ONLY_INSTRUCTION}`;
   return {
     model: request.model,
     max_tokens: request.maxTokens,
     ...(capabilities.sampling ? { temperature: 0 } : {}),
-    ...(capabilities.structuredOutput
+    ...(sendSchema
       ? { output_config: { format: { type: 'json_schema', schema: request.schema } } }
       : {}),
     messages: [{ role: 'user', content: [...request.media, { type: 'text', text: prompt }] }],
