@@ -14,8 +14,6 @@ const LibraryPreviewAuthorize = lazyWithRetry(() => import('./pages/LibraryPrevi
 const AdminApp = lazyPreload(() => import('./admin/AdminApp'), EmblemLoader);
 const MediaViewer = lazyWithRetry(() => import('./components/MediaViewer').then(m => ({ default: m.MediaViewer })));
 const Reader = lazyWithRetry(() => import('./components/Reader').then(m => ({ default: m.Reader })));
-// Legacy MagazinePageReader removed; articles render through the unified
-// 4:5 reader at /article/:slug. See docs/ARCHITECTURE.md.
 const Shop = lazyPreload(() => import('./components/Shop').then(m => ({ default: m.Shop })), EmblemLoader);
 // The real product page for cold loads of /shop/product/:id. Grid taps open
 // the same URL as a modal over the shop instead (background-location routing).
@@ -130,6 +128,7 @@ const SiteFixesPage = lazyWithRetry(() => import('./pages/SiteFixesPage'));
 const HostTablePage = lazyWithRetry(() => import('./pages/HostTablePage'));
 const ConnectAssistantPage = lazyWithRetry(() => import('./pages/ConnectAssistantPage'));
 const HostedTablePage = lazyWithRetry(() => import('./pages/HostedTablePage'));
+const PourInvitePage = lazyWithRetry(() => import('./pages/PourInvitePage'));
 const SessionPage = lazyWithRetry(() => import('./pages/SessionPage'));
 const JoinPage = lazyWithRetry(() => import('./pages/JoinPage'));
 const TableCardPage = lazyWithRetry(() => import('./pages/TableCardPage'));
@@ -1302,6 +1301,7 @@ const AppContent = () => {
                 {/* A host connects ChatGPT or Claude by signing in (OAuth), outside Manage. */}
                 <Route path="/connect/:requestId" element={<ErrorBoundary><Suspense fallback={null}><ConnectAssistantPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/host/:id" element={<ErrorBoundary><Suspense fallback={null}><HostedTablePage /></Suspense></ErrorBoundary>} />
+                <Route path="/pour/:token" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><PourInvitePage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/briefing"element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><BriefingPage /></Suspense></ErrorBoundary>} />
                 {CurateStockPreview && <Route path="/ux-preview/curate-stock/*" element={<ErrorBoundary><Suspense fallback={null}><CurateStockPreview /></Suspense></ErrorBoundary>} />}
                 {/* Design harnesses: reachable while developing (and by the browser

@@ -81,16 +81,22 @@ export function GatheringTimingTray({ value, start, onChange }: {
   );
 }
 
-/** What the guest page says of how it runs. */
-export function GatheringTimingShown({ flow, start, until, moments }: {
-  flow: GatheringFlow; start: string; until: string; moments: GatheringMoment[];
+/**
+ * What the guest page says of how it runs. The pour invite shows it too, to
+ * someone asked to pour (`pourer`): they are told when it is open and when
+ * those pouring arrive by, since they lock in their own hours.
+ */
+export function GatheringTimingShown({ flow, start, until, moments, pourer = false, pourersBy = null }: {
+  flow: GatheringFlow; start: string; until: string; moments: GatheringMoment[]; pourer?: boolean; pourersBy?: string | null;
 }) {
   return (
     <section className="mt-4 rounded-card border border-tea-border bg-tea-surface p-4" data-testid="session-timing" aria-label="How it runs">
       {flow === 'free_flow' ? (
         <>
           <p className="label-caps text-tea-gold">Free flow</p>
-          <p className="mt-1 font-body text-ui-15 text-tea-text">Come when you’re free, {clockWords(start)} to {clockWords(until)}.</p>
+          <p className="mt-1 font-body text-ui-15 text-tea-text">
+            {pourer ? `Open from ${clockWords(start)} to ${clockWords(until)}. Guests come and go.` : `Come when you’re free, ${clockWords(start)} to ${clockWords(until)}.`}
+          </p>
         </>
       ) : (
         <>
@@ -108,6 +114,11 @@ export function GatheringTimingShown({ flow, start, until, moments }: {
             </li>
           </ol>
         </>
+      )}
+      {pourer && pourersBy && (
+        <p className="mt-2 font-body text-ui-14 text-tea-text-sec" data-testid="timing-pourers-by">
+          Those pouring arrive by <span className="font-sans tabular-nums text-tea-gold">{clockWords(pourersBy)}</span> to set up.
+        </p>
       )}
     </section>
   );
