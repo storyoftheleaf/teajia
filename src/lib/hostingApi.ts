@@ -29,6 +29,41 @@ export interface GatheringTimingInput {
   moments?: { at: string; words: string }[];
 }
 
+/** Someone a host asked to share their teas at a gathering (worker/src/gatheringPourers.ts). */
+export interface GatheringPourer {
+  id: string;
+  token: string;
+  name: string | null;
+  status: 'invited' | 'yes' | 'no';
+  arrive_from: string | null;
+  arrive_until: string | null;
+  needs: string | null;
+}
+/** The pour invite as its link shows it: the gathering, never the address or the way in. */
+export interface PourInvite {
+  status: 'invited' | 'yes' | 'no';
+  over: boolean;
+  invited_name: string | null;
+  host: string | null;
+  title: string;
+  words: string | null;
+  date: string;
+  start: string;
+  timezone: string;
+  timing_kind: 'timetable' | 'free_flow' | null;
+  until: string | null;
+  moments: Array<{ at: string; words: string }>;
+  pourers_by: string | null;
+  area: string | null;
+  space: { id: string; name: string } | null;
+  photo: string | null;
+  answer: { arrive_from: string | null; arrive_until: string | null; needs: string | null } | null;
+  answered_by_you: boolean;
+}
+export type PourAnswer =
+  | { answer: 'yes'; arrive_from: string; arrive_until: string; needs?: string; name?: string }
+  | { answer: 'no' };
+
 export interface HostedTableInput {
   /** YYYY-MM-DD */
   date: string;
@@ -236,6 +271,18 @@ export function createTablesApi({ apiUrl, authedFetch }: HostingApiDependencies)
     /** How the table runs, or null to say nothing of it (worker/src/gatheringTiming.ts). */
     setTiming: (id: string, timing: GatheringTimingInput | null): Promise<{ ok: true }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/timing`, { method: 'PUT', body: JSON.stringify({ timing }) }),
+    /** Who the host has asked to pour, and asking one more by name. */
+    pourers: (id: string): Promise<{ pourers: GatheringPourer[] }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/pourers`),
+    invitePourer: (id: string, name: string): Promise<{ pourers: GatheringPourer[] }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/pourers`, { method: 'POST', body: JSON.stringify({ name }) }),
+    withdrawPourer: (id: string, pourerId: string): Promise<{ pourers: GatheringPourer[] }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/pourers/${encodeURIComponent(pourerId)}/withdraw`, { method: 'PUT' }),
+    /** The pour invite's own link, read and answered by the person asked (signed in for a yes). */
+    pourInvite: (token: string): Promise<{ invite: PourInvite }> =>
+      authedFetch(`${apiUrl}/api/pour/${encodeURIComponent(token)}`),
+    answerPourInvite: (token: string, answer: PourAnswer): Promise<{ ok: true; status: 'yes' | 'no'; invite: PourInvite }> =>
+      authedFetch(`${apiUrl}/api/pour/${encodeURIComponent(token)}/answer`, { method: 'POST', body: JSON.stringify(answer) }),
     /** Take back a table held for an owner's yes at someone else's space (waiting, or told not this time). */
     withdraw: (id: string): Promise<{ ok: true }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/withdraw`, { method: 'PUT' }),

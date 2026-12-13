@@ -19,6 +19,7 @@ import { HostTableHeader } from '../components/host/HostTableHeader';
 import { HostTeaPicker } from '../components/host/HostTeaPicker';
 import { WalkthroughEditor } from '../components/host/WalkthroughEditor';
 import { CircleGuests } from '../components/host/CircleGuests';
+import { PourInvites } from '../components/host/PourInvites';
 import { circlesOpen } from '../lib/circles';
 import {
   HOST_TABLE_PARTS, hostSmallText, hostTableQueryKey, hostText, type HostTablePart, type HostTablePartProps,
@@ -93,6 +94,7 @@ function TableParts(props: HostTablePartProps) {
         ))}
       </div>
       <Part {...props} />
+      {part === 'guests' && <PourInvites {...props} />}
       {part === 'guests' && circlesOpen() && <CircleGuests {...props} />}
     </div>
   );

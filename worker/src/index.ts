@@ -50,6 +50,7 @@ import { MAX_WAY_FILM_BYTES, WAY_FILM_KEY, wayFilmExtension, wayFilmRange, wayFi
 import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } from './guestLinkHolders';
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
 import { readGatheringTiming, setGatheringTiming } from './gatheringTiming';
+import { answerPourInvite, invitePourer, listPourers, publicPourers, readPourInvite, withdrawPourer } from './gatheringPourers';
 import { changeHostedTable, hostTableGuests, markWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
 import { approvedSeatSourceSql, createsCustomer, hasApprovedSeatSourceSql, linkDoorFullAnswer, looksUpByContact, photoConsentValue, seatContact, seatDoorRule, seatIdFromKey, seatKey, seatRequirement, seatStatusFor, usesSeatKey } from './seatRequest';
 import { guestNotesFor, saveGuestNote } from './hostGuestNotes';
@@ -13192,7 +13193,11 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   const host = await publicSessionHost(env, hostUserId ? String(hostUserId) : null, event);
   const pouring = hosts
     .filter(person => person.role === 'co_host' || person.role === 'guest_host')
-    .map(person => ({ name: person.display_name, path: `/people/${encodeURIComponent(person.slug)}` }));
+    .map(person => ({ name: person.display_name, path: `/people/${encodeURIComponent(person.slug)}` }) as { name: string; path: string | null });
+  // Those who said yes to a pour invite (gatheringPourers.ts), after anyone already named.
+  for (const pourer of await publicPourers(env.DB, String(event.id)).catch(() => [])) {
+    if (!pouring.some(person => person.name === pourer.name)) pouring.push(pourer);
+  }
 
   // Free, by contribution or a price is Launch 3's (J11): with its switch
   // off the public answer says nothing of it (A3).
@@ -18602,6 +18607,46 @@ const handleHostedTableTiming: Handler = async (request, env, params) => {
   const set = await setGatheringTiming(env.DB, own.table, timing, { date: wall.date, timezone: row.timezone || 'UTC' });
   if (set && 'refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
   return hostTableJson({ ok: true });
+};
+
+// The pour invite (gatheringPourers.ts): the host asks someone to share their
+// teas at the gathering, sees who said yes and when they will be there, and
+// may take an invite back.
+const handleHostedTablePourers: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (request.method === 'POST') {
+    if (own.host.stopped) return hostingStoppedAnswer('change');
+    const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+    await invitePourer(env.DB, own.table, own.host.userId, body?.name);
+  }
+  return hostTableJson({ pourers: await listPourers(env.DB, own.table) });
+};
+
+const handleWithdrawPourer: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  const result = await withdrawPourer(env.DB, own.table, params.pourerId);
+  if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
+  return hostTableJson({ pourers: await listPourers(env.DB, own.table) });
+};
+
+// GET /api/pour/:token, the invite as its link shows it; POST .../answer, yes
+// with a window (signed in) or not this time. Never the address or the way in.
+const handlePourInvite: Handler = async (request, env, params) => {
+  const viewer = await optionalAuthenticatedUser(request, env);
+  const invite = await readPourInvite(env.DB, params.token, viewer?.userId ?? null);
+  if (!invite) return hostTableJson({ error: 'This invite is no longer open.' }, 404);
+  return hostTableJson({ invite });
+};
+
+const handleAnswerPourInvite: Handler = async (request, env, params) => {
+  const viewer = await optionalAuthenticatedUser(request, env);
+  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+  const result = await answerPourInvite(env.DB, params.token, viewer?.userId ?? null, body);
+  if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
+  const invite = await readPourInvite(env.DB, params.token, viewer?.userId ?? null);
+  return hostTableJson({ ok: true, status: result.status, invite });
 };
 
 // PUT /api/me/tables/:id/withdraw. The host takes back a table held for an
@@ -35231,6 +35276,11 @@ const routes: [string, string, Handler][] = [
   ['GET',    '/api/me/tables', handleListHostedTables],
   ['POST',   '/api/me/tables', handleCreateHostedTable],
   ['PUT',    '/api/me/tables/:id/timing', handleHostedTableTiming],
+  ['GET',    '/api/me/tables/:id/pourers', handleHostedTablePourers],
+  ['POST',   '/api/me/tables/:id/pourers', handleHostedTablePourers],
+  ['PUT',    '/api/me/tables/:id/pourers/:pourerId/withdraw', handleWithdrawPourer],
+  ['GET',    '/api/pour/:token', handlePourInvite],
+  ['POST',   '/api/pour/:token/answer', handleAnswerPourInvite],
   ['GET',    '/api/me/tables/:id', handleGetHostedTable],
   ['PUT',    '/api/me/tables/:id', handleChangeHostedTable],
   ['PUT',    '/api/me/tables/:id/tasting', handleSetHostedTableTasting],
