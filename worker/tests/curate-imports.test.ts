@@ -1199,7 +1199,10 @@ describe('Curate import provenance API', () => {
     expect(body.groups[1]).toMatchObject({ resolved_vendor_customer_id: null, vendor_confidence: 0.72 });
     const aiRequest = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
     expect(aiRequest.model).toBe(CURATE_IMPORT_ANALYSIS_DEFAULT_MODEL);
-    expect(aiRequest.output_config).toMatchObject({ format: { type: 'json_schema', schema: expect.any(Object) } });
+    /* The import schema has more nullable fields than the provider accepts in
+       output_config (16 union types), so it travels in the prompt instead. */
+    expect(aiRequest).not.toHaveProperty('output_config');
+    expect(aiRequest.messages[0].content.at(-1).text).toContain('JSON_SCHEMA=');
     /* The shop's model takes a schema and REFUSES temperature. Both halves of
        that are the bug this file carried for four months: see
        worker/tests/curate-analysis-request-shape.test.ts. */
