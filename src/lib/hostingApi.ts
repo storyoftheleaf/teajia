@@ -21,6 +21,14 @@ export interface HostingStatus {
   /** The current member owns a record even though they have no hosting doors. */
   record_only?: true;
 }
+export interface GatheringTimingInput {
+  kind: 'timetable' | 'free_flow';
+  /** HH:MM the gathering closes, on the table's clock. */
+  until: string;
+  pourers_by?: string | null;
+  moments?: { at: string; words: string }[];
+}
+
 export interface HostedTableInput {
   /** YYYY-MM-DD */
   date: string;
@@ -35,6 +43,8 @@ export interface HostedTableInput {
   name?: string | null;
   /** The area people are told, one short line, never the address. */
   area?: string | null;
+  /** How it runs, timetable or free flow (worker/src/gatheringTiming.ts). */
+  timing?: GatheringTimingInput | null;
   /** Which of the host's tea spaces the table is in (tea spaces, step 2). */
   place_id?: string | null;
 }
@@ -136,6 +146,11 @@ export interface HostedTableDetail {
     area_hint?: string | null;
     /** Whether the table is a tasting; only while Launch 3 is open (J13 finding 4). */
     is_tasting?: boolean;
+    /** How it runs (worker/src/gatheringTiming.ts): its kind, close, timetable and when pourers arrive. */
+    timing_kind?: 'timetable' | 'free_flow' | null;
+    event_end_date?: string | null;
+    session_flow?: string | null;
+    pourers_by?: string | null;
   };
   guests: HostedTableGuest[];
   /** What happened to the seats, newest first (J9). */
@@ -218,6 +233,9 @@ export function createTablesApi({ apiUrl, authedFetch }: HostingApiDependencies)
     /** Same table again (review A11-13): a copy with its teas and way, on the day given in the table's own zone. */
     again: (id: string, when: { date: string; time: string }): Promise<HostedTableCreated> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/again`, { method: 'POST', body: JSON.stringify(when) }),
+    /** How the table runs, or null to say nothing of it (worker/src/gatheringTiming.ts). */
+    setTiming: (id: string, timing: GatheringTimingInput | null): Promise<{ ok: true }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/timing`, { method: 'PUT', body: JSON.stringify({ timing }) }),
     /** Take back a table held for an owner's yes at someone else's space (waiting, or told not this time). */
     withdraw: (id: string): Promise<{ ok: true }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/withdraw`, { method: 'PUT' }),

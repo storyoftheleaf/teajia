@@ -4678,3 +4678,7 @@ CREATE TABLE IF NOT EXISTS pour_actions (
 );
 
 ALTER TABLE event_tea_menu ADD COLUMN pour_action_id TEXT;
+
+-- 0177: how a gathering runs (worker/src/gatheringTiming.ts).
+ALTER TABLE events ADD COLUMN timing_kind TEXT CHECK (timing_kind IN ('timetable', 'free_flow'));
+ALTER TABLE events ADD COLUMN pourers_by TEXT;

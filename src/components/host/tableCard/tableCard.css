@@ -209,3 +209,22 @@ input.htc-name:focus { outline: none; }
 /* The name and the area are written on the photograph: a hairline, not a ring. */
 .htc-card input.htc-name:focus-visible, .htc-card input.htc-area:focus-visible { outline: none; box-shadow: none; }
 .htc-card input.htc-name:focus { border-bottom: 1px solid var(--htc-keyline); }
+
+/* ── How it runs (GatheringTiming.tsx) ─────────────────────────────────── */
+.htc-door-plain { grid-template-columns: minmax(0, 1fr); padding-left: var(--space-3); }
+.htc-timing-rows { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.htc-timing-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--tap-min);
+  font-family: var(--font-display); font-size: var(--fs-ui-16); color: var(--tj-read-ink);
+}
+.htc-timing-row i { color: var(--tj-read-taupe); }
+.htc-timing input {
+  min-height: var(--tap-min); padding: 0 var(--space-2); border: 1px solid var(--htc-hair); border-radius: 3px;
+  background: none; color: var(--tj-read-ink); font-family: var(--font-sans); font-size: var(--fs-ui-15); color-scheme: dark;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.htc-timing input:focus { outline: none; border-color: var(--htc-gold); }
+.htc-moments { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.htc-moment { display: grid; grid-template-columns: 124px minmax(0, 1fr) var(--tap-min); gap: var(--space-2); align-items: center; }
+.htc-moment-off { display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; }
+.htc-moment-off svg { inline-size: 14px; block-size: 14px; stroke: var(--tj-read-taupe); fill: none; stroke-width: 1.2; }

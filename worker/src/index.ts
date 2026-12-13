@@ -49,6 +49,7 @@ import { signedWayPhotoUrl, signWayGuide, SIT_HOLDER, WAY_HOST, WAY_MEDIA_ORIGIN
 import { MAX_WAY_FILM_BYTES, WAY_FILM_KEY, wayFilmExtension, wayFilmRange, wayFilmRefusal } from './wayFilm';
 import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } from './guestLinkHolders';
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
+import { readGatheringTiming, setGatheringTiming } from './gatheringTiming';
 import { changeHostedTable, hostTableGuests, markWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
 import { approvedSeatSourceSql, createsCustomer, hasApprovedSeatSourceSql, linkDoorFullAnswer, looksUpByContact, photoConsentValue, seatContact, seatDoorRule, seatIdFromKey, seatKey, seatRequirement, seatStatusFor, usesSeatKey } from './seatRequest';
 import { guestNotesFor, saveGuestNote } from './hostGuestNotes';
@@ -13123,6 +13124,7 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
             e.location_name, e.guidelines_text, e.total_capacity, e.timezone, e.status,
             e.session_flow, e.playlist_url, e.event_format, e.gathering_type, e.area_hint, e.mood_hints, e.created_at,
             e.requires_approval, ${hostDoorSql('a', 'e', { anyoneHosts: fewHostsAnyoneHosts(env) })} AS door, e.venue_id, e.location_id, e.reading_article_id, e.host_user_id, e.contribution_kind, e.contribution_note,
+            e.timing_kind, e.pourers_by,
             ${yourTableAreaSql(yourTableShown(env))},
             v.photos AS venue_photos,
             a.name AS account_name,
@@ -18376,6 +18378,9 @@ const handleCreateHostedTable: Handler = async (request, env) => {
   // The area people are told (H13 finding 1): optional, never the address.
   const area = readTableArea(body);
   if (isAreaRefusal(area)) return restError(area.refused.status, area.refused.error, area.refused.code);
+  // How it runs, timetable or free flow (gatheringTiming.ts): optional.
+  const timing = readGatheringTiming(body?.timing, input.time);
+  if (timing && 'refused' in timing) return restError(timing.refused.status, timing.refused.error, timing.refused.code);
   // The by-link door is the approved host's (Adrian, 2026-11-26).
   if (host.stopped) return hostingStoppedAnswer('table');
   if (!host.doors.includes(input.door)) {
@@ -18406,6 +18411,7 @@ const handleCreateHostedTable: Handler = async (request, env) => {
     return json({ ...table, space_ask: ask }, 201);
   }
   if (!('refused' in space) && space.place_id) await setTableTeaSpace(env.DB, { id: table.id, account_id: account.id }, { place_id: space.place_id });
+  if (timing) await setGatheringTiming(env.DB, { id: table.id, account_id: account.id }, timing, input);
   return json(table, 201);
 };
 
@@ -18469,7 +18475,7 @@ const handleGetHostedTable: Handler = async (request, env, params) => {
   if (!account) return json({ error: 'Table not found' }, 404);
   const table = await env.DB.prepare(`
     SELECT e.id, e.slug, e.title, e.event_date, e.event_end_date, e.timezone, e.door, e.total_capacity AS seats, e.lifecycle_status,
-           e.requires_approval, e.public_visibility, e.area_hint, e.is_tasting, ${HOST_ASK_SQL}
+           e.requires_approval, e.public_visibility, e.area_hint, e.is_tasting, e.timing_kind, e.pourers_by, e.session_flow, ${HOST_ASK_SQL}
       FROM events e
      WHERE e.id = ? AND ${OWN_HOSTED_TABLE_SQL}
   `).bind(params.id, account.id, host.userId).first<Record<string, unknown>>();
@@ -18576,6 +18582,25 @@ const handleChangeHostedTable: Handler = async (request, env, params) => {
   // More seats, or a new door, may free a seat for a guest waiting. Main
   // offered nothing here, so while Launch 3 is closed neither does this.
   if (anyoneHostsOpen(env)) await offerFreedSeats(env.DB, { eventId: own.table.id, accountId: own.table.account_id });
+  return hostTableJson({ ok: true });
+};
+
+// PUT /api/me/tables/:id/timing {timing: {kind, until, moments?, pourers_by?} | null}.
+// How the table runs, timetable or free flow (gatheringTiming.ts), read on the
+// table's own day and clock.
+const handleHostedTableTiming: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (own.host.stopped) return hostingStoppedAnswer('change');
+  const row = await env.DB.prepare('SELECT event_date, timezone FROM events WHERE id = ? AND account_id = ?')
+    .bind(own.table.id, own.table.account_id).first<{ event_date: string; timezone: string | null }>();
+  const wall = row ? tableWallTime(row.event_date, row.timezone || 'UTC') : null;
+  if (!row || !wall) return json({ error: 'Table not found' }, 404);
+  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+  const timing = readGatheringTiming(body?.timing, wall.time);
+  if (timing && 'refused' in timing) return restError(timing.refused.status, timing.refused.error, timing.refused.code);
+  const set = await setGatheringTiming(env.DB, own.table, timing, { date: wall.date, timezone: row.timezone || 'UTC' });
+  if (set && 'refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
   return hostTableJson({ ok: true });
 };
 
@@ -35205,6 +35230,7 @@ const routes: [string, string, Handler][] = [
   ['POST',   '/api/me/space-asks/:id', handleAnswerSpaceAsk],
   ['GET',    '/api/me/tables', handleListHostedTables],
   ['POST',   '/api/me/tables', handleCreateHostedTable],
+  ['PUT',    '/api/me/tables/:id/timing', handleHostedTableTiming],
   ['GET',    '/api/me/tables/:id', handleGetHostedTable],
   ['PUT',    '/api/me/tables/:id', handleChangeHostedTable],
   ['PUT',    '/api/me/tables/:id/tasting', handleSetHostedTableTasting],

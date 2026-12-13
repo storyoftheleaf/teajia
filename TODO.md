@@ -21,6 +21,8 @@ Capture a new observation here with the affected tea, person or step and the evi
 - [ ] Print one sheet of tea tags on the shop printer and scan five tags with an iPhone and an Android phone; then say whether a merged vendor's V number may be handed out again (retire it, keep a record of retired codes so old tags follow their tea, or reprint after a merge). _(band: you-required)_ _(effort: quick)_ [Tea tags system, section 6](/mnt/project-files/ux-upgrade/tea-tags/system.md)
 - [ ] Confirm the three placeholder lines for the email box: on joining "Teajia and the hosts I choose may email me about teas and tables.", in settings "Teajia may email me about new teas and tables." and "Hosts who may email me" (the order line is Adrian's). _(band: you-required)_ _(effort: quick)_ [The words](src/lib/emailConsent.ts)
 
+- [ ] Build gatherings with several hosts: the pour invite (card stack, Adrian picked look A 2026-12-13), Your place on Your Table, selling through the pourer's own account. Timing on a gathering is built. _(band: agent-runnable)_ _(effort: large)_ [Plan](todo/plans/pour-invite-and-your-place.md)
+
 ## Requests with a trigger
 
 - [ ] When any email other than an order email is built (Teajia letters or a host writing to guests), it sends only to people `mayEmailAboutTea` allows, for Teajia or for that host. _(band: agent-runnable)_ _(effort: quick)_ [Email answers](worker/src/emailConsent.ts)
