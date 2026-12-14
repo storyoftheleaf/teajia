@@ -1363,8 +1363,7 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
         }
         // New token stored, retry ONCE with fresh auth headers.
         // The second call goes straight to handleResponse; there is no further
-        // retry (the retry itself throws on 401, which surfaces SESSION_EXPIRED
-        // correctly if the fresh token is also rejected).
+        // retry, and a 401 on it is thrown as an ordinary ApiError.
         // The refresh route has just vouched for this session, so a 401 on the
         // retry is this route refusing this request (a page that needs another
         // kind of account, a passing database hiccup), never a dead session.
