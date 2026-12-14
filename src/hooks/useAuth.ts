@@ -128,18 +128,11 @@ export function useAuth(): UseAuthReturn {
       if (isSameSessionActor(actor)) {
         setUser({ email: data.email, username: data.username ?? null, name: data.name, role: data.role, phone: data.phone ?? null, canCreateCollections: Boolean(data.can_create_collections) });
       }
-    } catch (err: any) {
-      // Only clear the session when the server explicitly rejected the token.
-      // Transient issues (offline, CORS hiccup, timeout, 5xx) used to boot
-      // the user out here, now we keep the local session and let
-      // handleResponse's silent-refresh flow decide. The SESSION_EXPIRED
-      // event is what actually triggers clearing, centrally.
-      const msg = typeof err?.message === 'string' ? err.message : '';
-      const explicitAuthFailure = /\b(401|unauthorized|invalid token|expired)\b/i.test(msg);
-      if (explicitAuthFailure && isSameSessionActor(actor)) {
-        clearToken();
-        setUser(null);
-      }
+    } catch {
+      // api.ts is the one judge: it clears the token only when the refresh
+      // route rejects it. Matching words in an error message here used to
+      // sign people out after a refresh that merely timed out.
+      if (!hasToken() && isSameSessionActor(actor)) setUser(null);
       // Otherwise keep the current user, the token is still there and
       // another sync/api call may succeed once the network recovers.
     } finally {
@@ -180,12 +173,8 @@ export function useAuth(): UseAuthReturn {
         if (!cancelled && isSameSessionActor(actor)) {
           setUser({ email: data.email, username: data.username ?? null, name: data.name, role: data.role, phone: data.phone ?? null, canCreateCollections: Boolean(data.can_create_collections) });
         }
-      } catch (err: any) {
-        const msg = typeof err?.message === 'string' ? err.message : '';
-        if (isSameSessionActor(actor) && /\b(401|unauthorized|invalid token|expired)\b/i.test(msg)) {
-          clearToken();
-          setUser(null);
-        }
+      } catch {
+        if (isSameSessionActor(actor) && !hasToken()) setUser(null);
       } finally {
         if (!cancelled) setIsLoading(false);
         if (!cancelled && isSameSessionActor(actor)) setIsSessionReady(true);
