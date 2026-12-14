@@ -935,7 +935,11 @@ async function refreshTokenNow(): Promise<RefreshResult> {
     // Do NOT log the user out for a transient infrastructure error, keep the
     // existing token and let the next API call retry.
     if (res.status >= 500) return 'network_error';
-    if (!res.ok) return 'rejected'; // 4xx = token genuinely invalid/expired
+    // Only the refresh route's own 401 says the session is over (bad or
+    // long-expired token, deleted person, password changed). A rate limit or
+    // any other refusal is not a verdict on the session: keep the person in.
+    if (res.status === 401) return 'rejected';
+    if (!res.ok) return 'network_error';
     // A stalled or truncated body is a transport failure, not a rejected token.
     const data = await res.json();
     if (data?.token && typeof data.token === 'string') {
@@ -1359,14 +1363,13 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
         }
         // New token stored, retry ONCE with fresh auth headers.
         // The second call goes straight to handleResponse; there is no further
-        // retry (the retry itself throws on 401, which surfaces SESSION_EXPIRED
-        // correctly if the fresh token is also rejected).
-        const retryRes = await fetchWithTimeout(url, { ...init, headers: authHeadersFor(init.body, init.headers) });
-        if (retryRes.status === 401) {
-          clearToken(); window.dispatchEvent(new CustomEvent(SESSION_EXPIRED_EVENT));
-          throw new ApiError('Session expired', 401);
-        }
-        return retryRes;
+        // retry, and a 401 on it is thrown as an ordinary ApiError.
+        // The refresh route has just vouched for this session, so a 401 on the
+        // retry is this route refusing this request (a page that needs another
+        // kind of account, a passing database hiccup), never a dead session.
+        // Signing the person out here is what kept logging Adrian out of the
+        // site (2026-12-14): handleResponse surfaces the refusal instead.
+        return fetchWithTimeout(url, { ...init, headers: authHeadersFor(init.body, init.headers) });
       }
       if (refreshResult === 'rejected') {
         clearToken();
