@@ -27,6 +27,12 @@ export const CHIP_KINDS = {
 export type ChipKind = keyof typeof CHIP_KINDS;
 const CHIP_ORDER = Object.keys(CHIP_KINDS) as ChipKind[];
 
+/** Where a chip sorts under its paragraph: a full paragraph and science first, then the kinds in order. */
+export function chipRank(sectionKey: string): number {
+  const kind = chipKindOf(sectionKey);
+  return kind ? CHIP_ORDER.indexOf(kind) : 0;
+}
+
 export function chipKindOf(sectionKey: string): ChipKind | null {
   const depth = depthOf(sectionKey);
   return depth in CHIP_KINDS ? (depth as ChipKind) : null;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PublicClaim } from './claims';
-import { deeperFor, depthBase, depthOf, isExtraDepth, isCardDepth, chipKindOf } from './depths';
+import { deeperFor, depthBase, depthOf, isExtraDepth, isCardDepth, chipKindOf, chipRank } from './depths';
 
 const claim = (claimId: string, text = 'Some words here.'): PublicClaim => {
   const [pageId, sectionKey] = claimId.split(':');
@@ -27,6 +27,9 @@ describe('depths', () => {
     expect(chipKindOf('nanyang-trade-mind')).toBe('mind');
     expect(chipKindOf('making-history')).toBe('history');
     expect(chipKindOf('making')).toBeNull();
+    expect(chipRank('making')).toBe(0);
+    expect(chipRank('making-why')).toBe(0);
+    expect(chipRank('making-thought')).toBe(4);
   });
 
   it('opens the full paragraph and its why under a marked term', () => {

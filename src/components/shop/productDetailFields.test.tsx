@@ -49,8 +49,9 @@ describe('product fields on the page and quick view', () => {
     // Adrian, 2026-12-15: Phoenix said once, the tree is the Jilong Kan mother tree itself,
     // and the line opens on the most defining fact, then widens: tree › aroma type › kind › family › place.
     // The aroma type describes the scent and closes the line; it is not a rung.
-    expect(teaReading(dancong, 'page').introduction).toBe('Picked from the Jilong Kan (chicken coop) mother tree itself, '
-      + 'about 300 years old: Dancong, an oolong from Phoenix Mountain in Chaozhou, with a Zhi Lan Xiang (orchid fragrance) scent.');
+    // The tree's age is the figure beside the year, never said again in the line (Adrian's 300-twice note).
+    expect(teaReading(dancong, 'page').introduction).toBe('Picked from the Jilong Kan (chicken coop) mother tree itself: '
+      + 'Dancong, an oolong from Phoenix Mountain in Chaozhou, with a Zhi Lan Xiang (orchid fragrance) scent.');
     expect(teaReading({ ...dancong, plantKind: 'old_tree', plantAgeYears: undefined }, 'page').introduction)
       .toBe('Picked from old trees (gushu): Dancong, an oolong from Phoenix Mountain in Chaozhou. '
         + 'Its strain is Jilong Kan (chicken coop), with a Zhi Lan Xiang (orchid fragrance) scent.');

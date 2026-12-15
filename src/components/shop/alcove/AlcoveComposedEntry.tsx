@@ -1,7 +1,7 @@
 import React, { useId, useMemo, useState } from 'react';
 import type { PublicClaim } from '../../../wisdom/reference/claims';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../../../wisdom/reference/composedEntry';
-import { CHIP_KINDS, chipKindOf, deeperFor, depthOf, isCardDepth } from '../../../wisdom/reference/depths';
+import { CHIP_KINDS, chipKindOf, chipRank, deeperFor, depthOf, isCardDepth } from '../../../wisdom/reference/depths';
 import { LABEL, LABEL_GAP, READING } from '../../shared/typeRoles';
 import { styleInGeneral } from '../../../wisdom/reference/noticeHeading';
 
@@ -17,7 +17,13 @@ function useOpeners(entry: ComposedEntry, claims: readonly PublicClaim[]) {
         .filter(claim => depthOf(claim.sectionKey) !== 'paragraph');
       const named = (paragraph.opens ?? []).flatMap(id => (byId.has(id) ? [byId.get(id)!] : []));
       // A section the paragraph already tells in its own words would only read twice.
-      const openers = [...named, ...marked].filter(claim => !seen.has(claim.claimId) && !paragraph.text.includes(claim.text.slice(0, 60)));
+      // Science first, then the kinds in order.
+      const openers = [...named, ...marked]
+        .filter((claim, index, list) => list.findIndex(other => other.claimId === claim.claimId) === index)
+        .filter(claim => !seen.has(claim.claimId) && !paragraph.text.includes(claim.text.slice(0, 60)))
+        .map((claim, index) => ({ claim, index, rank: chipRank(claim.sectionKey) }))
+        .sort((a, b) => a.rank - b.rank || a.index - b.index)
+        .map(({ claim }) => claim);
       openers.forEach(claim => seen.add(claim.claimId));
       return openers;
     });
@@ -39,7 +45,7 @@ const Opener: React.FC<{ claim: PublicClaim; open: boolean; onToggle: () => void
   const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle');
   return (
     <div className={open ? 'tea-opener tea-opener--open' : 'tea-opener'} data-depth={depthOf(claim.sectionKey)} data-claim-id={claim.claimId}>
-      <button type="button" className={`tea-opener__chip${kind && kind !== 'why' ? ` tea-opener__chip--${kind}` : ''}`} aria-expanded={open} aria-controls={open ? id : undefined} onClick={onToggle} title={kind ? CHIP_KINDS[kind].name : undefined}>
+      <button type="button" className="tea-opener__chip" aria-expanded={open} aria-controls={open ? id : undefined} onClick={onToggle} title={kind ? CHIP_KINDS[kind].name : undefined}>
         <span aria-hidden="true" className="tea-opener__mark">{mark}</span>
         {claim.label}
       </button>
