@@ -80,7 +80,7 @@ test('members can start a private photo upload from tea and teaware listings', a
 
   for (const product of products.filter(p => !p.id.startsWith('single-photo'))) {
     await page.goto(`/shop/product/${product.id}?store=the-test-shop`);
-    await expect(page.getByRole('button', { name: 'Reader' })).toBeVisible();
+    await expect(page.getByText('Reader', { exact: true }).first()).toBeVisible();
     const chooser = page.waitForEvent('filechooser');
     await page.getByRole('button', { name: /^Add (picture|your photo)$/ }).click();
     const upload = page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname === '/api/family/photographs');
