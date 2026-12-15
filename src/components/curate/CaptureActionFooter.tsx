@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React from 'react';
 
 interface CaptureActionFooterProps {

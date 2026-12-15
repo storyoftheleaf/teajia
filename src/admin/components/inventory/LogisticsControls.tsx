@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React, { useState } from 'react';
 import { Button } from '../../../components/shared/Button';
 import { TrackingTask } from './TrackingTask';

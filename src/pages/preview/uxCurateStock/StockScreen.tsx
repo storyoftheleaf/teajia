@@ -5,6 +5,7 @@
 // render: it holds the list's state and answers its saves in memory.
 // Version 1 adds the count reader, the T codes and the sheet as steps;
 // version 2 adds Count to the View sheet. Nothing else changes.
+import '../../../styles/manage-rooms.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Product } from '../../../admin/types';
 import { StockBrowseBar } from '../../../admin/components/inventory/stock/StockBrowseBar';

@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { useQueryClient } from '@tanstack/react-query';
 import { TeaCup } from '../TeaCupIcon';
 import { TeaPanelSummary } from '../tea/TeaPanelSummary';

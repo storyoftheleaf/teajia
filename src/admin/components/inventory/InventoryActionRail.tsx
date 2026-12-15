@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { Pencil, Eye, Star, FlaskConical, Share2, Receipt, Layers, Archive, X as XIcon, Loader2, NotebookPen, BookOpen, FilePenLine, Link2, MoreHorizontal } from 'lucide-react';

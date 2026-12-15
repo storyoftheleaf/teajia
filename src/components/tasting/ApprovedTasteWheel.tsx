@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { TastingData } from '../../types';
 import type { WheelHandle } from './approvedWheel/TeaWheel';

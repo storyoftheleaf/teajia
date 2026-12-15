@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import { Link } from 'react-router-dom';
 import type { PurchaseTrackingRow } from '../../../lib/api';
 import { TYPOGRAPHY_CLASSES as T } from '../../../designTokens';

@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React, { useRef } from 'react';
 import { Button } from '../../../components/shared/Button';
 import { api } from '../../../lib/api';

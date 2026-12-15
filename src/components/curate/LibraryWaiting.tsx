@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { useRef, useState, type ReactNode } from 'react';
 import type { Product } from '../../admin/types';
 import type { TeaCompassEntry } from '../TeaCompass/types';

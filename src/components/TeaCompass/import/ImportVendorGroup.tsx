@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React, { useState } from 'react';
 import type { ImportReviewGroupRow } from './importReviewDomain';
 import { ImportItemRow } from './ImportItemRow';

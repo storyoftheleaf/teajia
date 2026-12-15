@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { useCurateRedesign } from '../curate/curateRedesign';
 import { listenForLeave } from '../curate/useAutosaveOnLeave';
 import React, { useState, useCallback, useRef, useEffect } from 'react';

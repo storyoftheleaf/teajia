@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import { Button } from '../../../components/shared/Button';
 import { serviceHref, shipmentHref, SHIPMENT_STATE_WORD } from './logisticsLinks';
 import React, { useEffect, useState } from 'react';

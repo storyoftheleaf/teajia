@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { CapturePhotoApproval } from '../curate/CapturePhotoApproval';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
