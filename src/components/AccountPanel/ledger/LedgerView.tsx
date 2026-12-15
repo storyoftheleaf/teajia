@@ -39,6 +39,7 @@ import type { InvoicesTable } from '../invoicesWaiting';
 import { buildWaitingLine } from '../LaunchpadView';
 import { daysWord } from '../primitives';
 import { YourPlace } from './YourPlace';
+import { LedgerCostAsks } from './LedgerCostAsks';
 import { LedgerAsk, LedgerBlock, LedgerDoorGrid, LedgerDoors, LedgerGo, LedgerLine, LedgerRow, LedgerSection, LedgerSub, LedgerTeas, LedgerTile, dayMark, dayWords } from './ledgerParts';
 
 const TodayList = React.lazy(() => import('../../../admin/components/today/TodayList').then(m => ({ default: m.TodayList })));
@@ -366,6 +367,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       <div key="shop" className="min-w-0">
         <LedgerSub>Your shop</LedgerSub>
         {siteAsk && <ul className="m-0 list-none p-0">{siteAsk}</ul>}
+        {isOwnerTier && <LedgerCostAsks />}
         {invoicesTable && (
           <LedgerBlock id="money" label="Invoices" to={`${SENT_PATH}?kind=invoice`}>
             <InvoicesSection table={invoicesTable} inPlace openOnly onLeave={() => {}} />
