@@ -26,7 +26,9 @@ describe('TeaFactsBox', () => {
     // The plant figure opens the same page as the word.
     expect(html).toMatch(/tea-facts__figure"><a[^>]*href="\/wisdom\/grade\/wild"[^>]*>Wild<\/a>/);
     expect(html).not.toContain('Pu’er');
-    expect(html.replace(/<[^>]+>/g, '')).toContain('wild trees. Da Ye cultivar.');
+    // Nothing is tacked on after the line as a list of words.
+    expect(html.replace(/<[^>]+>/g, '')).toContain('wild trees.');
+    expect(html).not.toContain('Da Ye');
   });
 
   it('keeps the ledger for a piece that is not a tea', () => {

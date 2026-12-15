@@ -59,6 +59,8 @@ const REVIEWED_REGION_SEMANTICS: Record<string, Partial<Region>> = {
     forestCover: '88% coverage',
     treeCharacter: 'Ancient, gushu stands',
   },
+  // The mountain of Phoenix Dancong, in Chao'an, Chaozhou (data/tea-reference/pages/phoenix-mountain.md).
+  'phoenix-mountain': { province: 'Guangdong' },
   anhui: { level: 'province', parentId: 'china' },
   'lu-an-city-anhui': { level: 'prefecture', parentId: 'anhui' },
   'jinzhai-county-lu-an': {

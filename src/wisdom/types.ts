@@ -133,6 +133,8 @@ export interface Cultivar {
   developedYear?: number;
   /** Breeding lineage, e.g. "TRES-2022 x Tainung #80". */
   parentage?: string;
+  /** The name in English, as its description opens: "Orchid Fragrance". */
+  meaning?: string;
 }
 
 /** The prose about a cultivar. Lives in stories/, fetched when a reader asks. */

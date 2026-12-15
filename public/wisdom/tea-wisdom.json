@@ -2,12 +2,12 @@
   "meta": {
     "name": "Teajia Tea Wisdom Base",
     "version": "1.0.0",
-    "generatedAt": "2026-12-03",
+    "generatedAt": "2026-12-15",
     "license": "CC BY 4.0, see LICENSE.txt",
     "homepage": "https://teajia.com",
     "contact": "hello@teajia.com",
     "counts": {
-      "cultivars": 80,
+      "cultivars": 81,
       "regions": 185,
       "teaVarieties": 316,
       "producers": 10,
@@ -1068,7 +1068,7 @@
       "id": "phoenix-mountain",
       "name": "Phoenix Mountain",
       "country": "China",
-      "province": null,
+      "province": "Guangdong",
       "altitude": null,
       "climate": null
     },
@@ -2537,6 +2537,27 @@
         "flavor": "Aromatic, slightly spicy, with a unique floral sweetness.",
         "mouthfeel_liquor": "Smooth and medium-bodied with a very fragrant and lasting finish. The liquor is often a deeper golden-yellow."
       },
+      "authorshipRung": "drafted"
+    },
+    {
+      "id": "jilong-kan",
+      "name": "Jilong Kan",
+      "chineseName": "鸡笼刊",
+      "altNames": [],
+      "originCountry": "China",
+      "originRegion": "Phoenix Mountain (Guangdong)",
+      "developedYear": null,
+      "parentage": null,
+      "description": "'Chicken Coop'. A Phoenix Dancong line named, as many are, for the shape of its tree, said to look like a chicken coop. Chaozhou's own tea standard (T/CZTTBZ 002-2021) gives Jilong Kan Zhi Lan Xiang as its example of this kind of name: the tree's shape, then the aroma type, here Zhi Lan Xiang, orchid.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null,
       "authorshipRung": "drafted"
     },
     {
@@ -7801,6 +7822,9 @@
         "Huang ye",
         "Huangye",
         "荒野",
+        "Ye fang",
+        "Yefang",
+        "野放",
         "Wild-grown"
       ],
       "appliesToTypes": [],
