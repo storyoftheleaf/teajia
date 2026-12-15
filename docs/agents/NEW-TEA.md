@@ -42,10 +42,16 @@ else is looked up. Ask at most three plain questions at a time, no option lists.
 The vendor comes first: it sets the V code, the tea's T number and the currency.
 Adrian remembers sellers by face and by the Chinese name on their card, not by name.
 
-- **In chat:** never ask for a name. `curate_find` the vendors, take the two or
-  three likely ones (same city or region, the same kinds of tea in their Curate
-  list) and ask "Was it X (中文, V34) or Y?", with their face if they have one.
-- **On the site:** Curate's New tea and New teaware open "Whose tea is it?"
+- **Never ask in words; send the faces (Adrian, 2026-12-15: "If you want me to
+  pick the vendor, instead of asking me, give me the pop-up").** File the tea in
+  Curate without a vendor, then send him one link that opens the tea with the
+  faces up: `https://www.teajia.com/admin/compass?tab=library&entry=<curate id>&whose=1`
+  (`whoseTeaHref` in `src/components/curate/WhoseTeaButton.tsx`). His tap saves
+  the vendor on the tea; read it back with `curate_get_tea`.
+- **The V number shows big beside every name** ("so over time I remember it just
+  through the words"), and in chat a vendor is always named with it: "V34 Pin Zhi Jia".
+- **On the site:** a Curate tea with no vendor shows "Whose tea is it?" where
+  the supplier goes, and Curate's New tea and New teaware open the same faces
   first (`BringInSheet` with `VendorFaceSheet`): every vendor's face, Chinese name
   and V code, searchable by any of them, or "Not sure yet". The same faces are
   beside every vendor field (Faces button) and all together at People › Suppliers

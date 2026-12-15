@@ -47,8 +47,11 @@ export const VendorFaceSheet: React.FC<{
           data-testid="vendor-face-option"
           className={`group w-full text-left rounded-xl p-1.5 transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 ${isSelected ? 'bg-tea-accent-sub' : ''}`}
         >
-          <VendorFace name={v.name} photo={v.photo} shape="tile" label={v.code} className={isSelected ? 'border-tea-gold' : 'group-hover:border-tea-gold'} />
-          <span className={`mt-1.5 block truncate text-ui-13 ${isSelected ? 'text-tea-gold' : 'text-tea-text'}`}>{v.name}</span>
+          <VendorFace name={v.name} photo={v.photo} shape="tile" className={isSelected ? 'border-tea-gold' : 'group-hover:border-tea-gold'} />
+          <span className={`mt-1.5 flex items-baseline gap-1.5 text-ui-13 ${isSelected ? 'text-tea-gold' : 'text-tea-text'}`}>
+            {v.code && <span className="shrink-0 text-ui-15 font-medium tabular-nums text-tea-gold" data-testid="vendor-face-code">{v.code}</span>}
+            <span className="min-w-0 truncate">{v.name}</span>
+          </span>
           {faceVendorLine(v) && <span className="block truncate text-ui-12 text-tea-text-sec">{faceVendorLine(v)}</span>}
         </Button>
       </li>

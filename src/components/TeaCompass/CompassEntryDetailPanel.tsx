@@ -50,6 +50,7 @@ import { RejectReasonSheet } from '../curate/RejectReasonSheet';
 import { SampleChoice } from '../curate/SampleChoice';
 import { TastingEndQuestion } from '../curate/TastingEndQuestion';
 import { useStepParam } from '../../hooks/useStepParam';
+import { WhoseTeaButton } from '../curate/WhoseTeaButton';
 import { requestRecordOnOpen } from '../curate/recordOnOpen';
 import { useCommitAndPromote } from './useCommitAndPromote';
 import { useSampleCartStore } from '../../samples/sampleCartStore';
@@ -256,7 +257,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             subtitle={hasChosenName ? editSourceName : undefined}
             metadata={<>{linkedSupplier.name || entry.vendorName
               ? <LibrarySupplierActions asName supplierId={linkedSupplier.id ?? entry.vendorId} supplierName={linkedSupplier.name || entry.vendorName || 'Supplier'} onRenamed={() => { if (accountScopeId) void hydrateCompassEntries(accountScopeId); }} />
-              : <span>Supplier not recorded</span>}</>}
+              : <WhoseTeaButton onPick={vendor => savePatch({ vendorId: vendor.id, vendorName: vendor.name })} />}</>}
             facts={<>
               {entry.type && <span>{entry.type}</span>}
               <LibraryInlineValue value={identity.year} display={identity.year || 'Add year'} label="Year" onSave={saveField('year')} />
@@ -399,7 +400,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             {/* The supplier's name opens their shared record (no pencil). */}
             {linkedSupplier.name || entry.vendorName
               ? <LibrarySupplierActions asName supplierId={linkedSupplier.id ?? entry.vendorId} supplierName={linkedSupplier.name || entry.vendorName || 'Supplier'} onRenamed={() => { if (accountScopeId) void hydrateCompassEntries(accountScopeId); }} />
-              : <span>Supplier not recorded</span>}
+              : <WhoseTeaButton onPick={vendor => savePatch({ vendorId: vendor.id, vendorName: vendor.name })} />}
           </>}
           facts={<>
             {entry.type && <span>{entry.type}</span>}
