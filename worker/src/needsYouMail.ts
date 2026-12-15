@@ -13,7 +13,7 @@
 // myNeedsYou.ts reads it for one person. Each thing is remembered once per
 // person (needs_you_seen), so it is told about once, and only while it still
 // waits. A failed send is tried again on the next tick. The host also hears,
-// the day after a table, to save who came; a guest, of a photograph they are in.
+// half a day after a table ends, to save who came; a guest, of a photograph they are in.
 import { hasApprovedSeatSourceSql } from './seatRequest';
 import { escape } from './hostSeatEmail';
 import { NOBODY_SAVED, TAGGED_SHOWN } from './myNeedsYou';
@@ -79,7 +79,7 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
      SELECT e.host_user_id, 'came:' || e.id, 'came', e.title
        FROM events e
       WHERE ${live} AND e.lifecycle_status IN ('published', 'registration_closed', 'completed')
-        AND substr(COALESCE(e.event_end_date, e.event_date), 1, 10) BETWEEN date(?, '-30 days') AND date(?, '-1 day')
+        AND datetime(COALESCE(e.event_end_date, e.event_date)) BETWEEN datetime(?, '-30 days') AND datetime(?, '-12 hours')
         AND ${NOBODY_SAVED}
       LIMIT 2000`,
   ).bind(at, at, at, at, at)]);
