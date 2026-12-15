@@ -233,7 +233,7 @@ Never write `/signin?returnTo=...` by hand.
 | Whether the screen is desk-wide, for a part that must exist once and be placed by width | `useIsWide` | `src/hooks/useIsWide.ts` |
 | Nothing here yet | `EmptyState` | `src/components/shared/EmptyState.tsx` |
 | Something didn't load | `LoadFailed` | `src/components/shared/LoadFailed.tsx` |
-| Loading | `EmblemLoader` (every page-level wait: one emblem at the centre of the screen on one breath, so waits in a row read as one), `LoadingSpinner`, `SkeletonLoader`, `SectionSkeleton` | `src/components/shared/` |
+| Loading | `PageOutline`, `TeaOutline`, `ArticleOutline` in `SectionSkeleton` (every page change and page-level wait: the outline of what is coming, softly shimmering, held back a moment so a fast open shows nothing; Adrian, 2026-12-15), `SectionSkeleton` (shop, list and grid outlines), `EmblemLoader` (only waits that are not a page: the cart, the photo editor, a tea-tag scan, Atlas), `LoadingSpinner`, `SkeletonLoader` | `src/components/shared/` |
 | A page's code loaded on demand, fetched ahead of the tap | `lazyPreload` (a lazy page with `.preload()`), `preloadWhenIdle` (fetch only what is always in view, while idle) | `src/lib/lazyWithRetry.ts` |
 | A page's code loaded the moment someone reaches for its link (touch, press, focus, 65 ms hover) | `registerRoutePreloads`, `installIntentPreload`, `preloadRoute`; a button that navigates carries `data-preload="/path"` | `src/lib/routePreload.ts` |
 | A short message, with one `action` to press where it needs one; the `note` type is the quiet one. It stands above the cart's confirmation when both are up | `useToast`, `ToastContainer` | `src/hooks/useToast.ts`, `src/components/shared/Toast.tsx` |

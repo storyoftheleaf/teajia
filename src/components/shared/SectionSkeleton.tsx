@@ -2,19 +2,52 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 interface SectionSkeletonProps {
-  variant?: 'grid' | 'list' | 'hero' | 'shop' | 'magazine';
+  variant?: 'grid' | 'list' | 'hero' | 'shop' | 'magazine' | 'page' | 'tea' | 'article';
 }
 
-const ShimmerBar: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <div className={`relative overflow-hidden shimmer-warm ${className}`}>
-    <div
-      className="absolute inset-0 animate-shimmer"
-      style={{
-        background: 'linear-gradient(90deg, transparent, rgb(var(--tea-gold-rgb, 168 135 77) / 0.08), transparent)',
-      }}
-    />
+/** One outline shape. `.shimmer-warm` carries the soft gold sweep that says words are on their way. */
+const ShimmerBar: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ className = '', style }) => (
+  <div className={`shimmer-warm ${className}`} style={style} />
+);
+
+/** A paragraph in outline: full lines and a short last one. */
+const OutlineParagraph: React.FC<{ lines?: number }> = ({ lines = 4 }) => (
+  <div className="flex flex-col gap-3">
+    {Array.from({ length: lines }).map((_, i) => (
+      <ShimmerBar key={i} className="h-3" style={{ width: i === lines - 1 ? '58%' : `${100 - (i % 3) * 3}%` }} />
+    ))}
   </div>
 );
+
+/**
+ * A page waiting for its code or its words, drawn as the outline of what is
+ * coming instead of the breathing emblem (Adrian, 2026-12-15: "I like the
+ * flashing of the words so you could tell the words are loading"). It holds
+ * back for a moment (`.outline-in`) so a fast open shows nothing at all, then
+ * shows where the title and words will land. It keeps the page's height, and
+ * `h-full` keeps the InventoryView height chain whole where it is a fallback.
+ */
+const PageShape: React.FC<{ variant: 'page' | 'tea' | 'article' }> = ({ variant }) => (
+  <div className="outline-in h-full w-full min-h-[45vh] px-4 pt-8 md:px-6 lg:px-10 max-w-3xl" role="status" aria-label="Loading" aria-busy="true">
+    {variant === 'article' && <ShimmerBar className="w-full aspect-[4/3] md:aspect-[16/9] mb-8" />}
+    {variant === 'tea' && <ShimmerBar className="w-40 h-40 rounded-full mx-auto mb-8" />}
+    <ShimmerBar className="h-2 w-24 mb-4" />
+    <ShimmerBar className="h-8 w-3/5 mb-5" />
+    {variant === 'tea'
+      ? <><ShimmerBar className="h-3 w-2/5 mb-6" /><ShimmerBar className="h-11 w-40 mb-10" /></>
+      : <ShimmerBar className="h-4 w-4/5 mb-10" />}
+    <OutlineParagraph />
+    <div className="h-8" />
+    <OutlineParagraph lines={3} />
+  </div>
+);
+
+/** A page of words on its way: section fronts and other pages. */
+export const PageOutline: React.FC = () => <PageShape variant="page" />;
+/** A tea's own page on its way: the cup, its name, the order line. */
+export const TeaOutline: React.FC = () => <PageShape variant="tea" />;
+/** A story on its way: the opening photograph, then its words. */
+export const ArticleOutline: React.FC = () => <PageShape variant="article" />;
 
 const SkeletonCard: React.FC = () => (
   <div className="flex flex-col gap-2 animate-[fadeIn_0.2s_ease-out]">
@@ -52,6 +85,7 @@ const MagazineCardSkeleton: React.FC = () => (
 );
 
 export const SectionSkeleton: React.FC<SectionSkeletonProps> = ({ variant = 'grid' }) => {
+  if (variant === 'page' || variant === 'tea' || variant === 'article') return <PageShape variant={variant} />;
   if (variant === 'hero') {
     return (
       <motion.div

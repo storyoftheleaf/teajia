@@ -4,7 +4,7 @@ import LessonsIndex, { lessonRow } from './LessonsIndex';
 import { useSubViewNavigation } from '../../hooks/useSubViewNavigation';
 import { useScrollRestoration } from '../../hooks/useScrollRestoration';
 import { lazyWithRetry } from '../../lib/lazyWithRetry';
-import { EmblemLoader } from '../../components/shared/EmblemLoader';
+import { PageOutline } from '../../components/shared/SectionSkeleton';
 import { useIsReadOwner } from '../read/publishGate';
 import { LESSON_STATE } from './lessonsLive';
 import { LessonComingSoon } from './lessonFrame';
@@ -54,7 +54,7 @@ const LessonGate: React.FC<{ view: keyof typeof LESSON_VIEWS; children: React.Re
     const row = lessonRow(key);
     return <LessonComingSoon title={row?.title ?? 'Lessons'} dek={row?.dek ?? ''} />;
   }
-  return <Suspense fallback={<EmblemLoader />}>{children}</Suspense>;
+  return <Suspense fallback={<PageOutline />}>{children}</Suspense>;
 };
 
 export const LessonsHub: React.FC = () => {

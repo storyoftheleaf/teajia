@@ -6,7 +6,7 @@ import { Routes, Route, Navigate, useNavigate, useLocation, useParams, useSearch
 import { AlertTriangle } from 'lucide-react';
 import { usePullToRefresh } from '../hooks/usePullToRefresh';
 import { PullToRefreshIndicator } from '../components/shared/PullToRefreshIndicator';
-import { EmblemLoader } from '../components/shared/EmblemLoader';
+import { PageOutline } from '../components/shared/SectionSkeleton';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   isConfigured,
@@ -40,11 +40,11 @@ import { selectHasBundle, selectIsOwnerTier } from '../lib/store';
 // Suspense fallback for lazy route views. MUST carry `h-full`, it sits inside
 // the InventoryView height chain (CLAUDE.md), and a fallback without a definite
 // height collapses the inventory scroll container to 0px during the load frame.
-// The emblem itself sits at the centre of the screen (EmblemLoader), the same
-// place as the app shell's loader before it, so the two read as one wait.
+// The room shows in outline while its code arrives (PageOutline), the same
+// wait the app shell shows before it, so the two read as one.
 const ViewFallback = () => (
-  <div className="h-full flex items-center justify-center">
-    <EmblemLoader />
+  <div className="h-full">
+    <PageOutline />
   </div>
 );
 
@@ -695,7 +695,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
         />
 
         {isImportOpen && (
-          <Suspense fallback={<EmblemLoader />}>
+          <Suspense fallback={<ViewFallback />}>
             <CsvImportModal isOpen onClose={() => setIsImportOpen(false)} onComplete={refetchProducts} />
           </Suspense>
         )}
