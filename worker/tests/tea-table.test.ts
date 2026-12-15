@@ -159,6 +159,30 @@ describe('the consent gate', () => {
     expect(keys(await table(env))).toEqual([]);
   });
 
+  it('carries the first six photographs still shown, oldest first, and none hidden or removed', async () => {
+    const { env, db } = setup();
+    const photo = db.sqlite.prepare(`INSERT INTO member_photographs (id, account_id, product_id, author_user_id,
+        journal_entry_id, full_key, small_key, full_bytes, small_bytes, full_width, full_height, small_width, small_height,
+        share_state, shop_use, created_at, updated_at, shape, removed_by_member_at)
+      VALUES (?, ?, 'tea-a', 'member-one', 'journal-one', ?, ?, 10, 5, 2000, 1500, 480, 360, ?, 'none', ?, ?, 'square', ?)`);
+    // Eight more, one second apart; photo-b and photo-c share a moment, so the id breaks the tie.
+    const more: Array<[string, string, string, string | null]> = [
+      ['photo-h', 'page', '2026-11-12 10:00:08', null], ['photo-c', 'page', '2026-11-12 10:00:02', null],
+      ['photo-b', 'offered', '2026-11-12 10:00:02', null], ['photo-d', 'page', '2026-11-12 10:00:03', null],
+      ['photo-hidden', 'page', '2026-11-12 10:00:04', null], ['photo-removed', 'page', '2026-11-12 10:00:05', '2026-11-13'],
+      ['photo-private', 'page', '2026-11-12 10:00:06', null], ['photo-e', 'page', '2026-11-12 10:00:07', null],
+      ['photo-g', 'page', '2026-11-12 10:00:09', null],
+    ];
+    for (const [id, state, at, removed] of more) photo.run(id, SHOP, `${id}/full.jpg`, `${id}/small.jpg`, state, at, at, removed);
+    db.sqlite.prepare(`INSERT INTO family_hides (account_id, target_kind, target_id, hidden_by) VALUES (?, 'photograph', 'photo-hidden', 'owner')`).run(SHOP);
+    await shareToTable(env);
+    // Sharing the tasting shares its photographs; the member then keeps one back.
+    db.sqlite.prepare(`UPDATE member_photographs SET share_state = 'private' WHERE id = 'photo-private'`).run();
+    const [item] = (await table(env)).items;
+    expect(item.photographs.map((p: any) => p.id)).toEqual(['photo-1', 'photo-b', 'photo-c', 'photo-d', 'photo-e', 'photo-h']);
+    expect(item.photographs[1]).toMatchObject({ small_url: 'https://media.teajia.co/photo-b/small.jpg', small_width: 480, shape: 'square', frame: null });
+  });
+
   it('never shows a later sitting, a note written later, or a photograph taken later', async () => {
     const { env, db } = setup();
     await shareToTable(env);
@@ -536,6 +560,24 @@ describe('every piece, once', () => {
     const seen = await walk(env);
     expect(seen).toHaveLength(30);
     expect(new Set(seen).size).toBe(30);
+  });
+
+  it('fills the first page to twenty when the newest pieces are the held ones', async () => {
+    const { db, env } = setup();
+    recaps(db, 27, i => `2026-11-${String(10 + i).padStart(2, '0')} 09:00:00`);
+    for (let i = 21; i < 27; i += 1) {
+      db.sqlite.prepare(`INSERT INTO tea_table_holds (item_kind, item_id, held_by, held_until)
+        VALUES ('recap', ?, 'platform-owner', datetime('now', '+3 days'))`).run(`bulk-${i}`);
+    }
+    const first: any = await table(env);
+    expect(first.held.map((item: any) => item.id)).toEqual(['bulk-26', 'bulk-25', 'bulk-24', 'bulk-23', 'bulk-22', 'bulk-21']);
+    expect(first.items).toHaveLength(20);
+    expect(first.items[0].id).toBe('bulk-20');
+    expect(first.earlier).toBeTruthy();
+    const second: any = await table(env, `?before=${encodeURIComponent(first.earlier)}`);
+    expect(second.held).toEqual([]);
+    expect(second.items.map((item: any) => item.id)).toEqual(['bulk-00']);
+    expect(second.earlier).toBeNull();
   });
 
   it('refuses a cursor that is not one', async () => {
