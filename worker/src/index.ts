@@ -22,6 +22,7 @@ import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
 import { myNeedsYouRoutes } from './myNeedsYou';
 import { NEEDS_YOU_MAIL_CRON, sendNeedsYouMail } from './needsYouMail';
+import { readNeedsCost } from './needsCost';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
@@ -4042,6 +4043,15 @@ const handleUpdateProductVisibility: Handler = async (request, env, params) => {
   const ctx = await requireOwnerTier(request, env);
   if ('error' in ctx) return ctx.error;
   return applyProductUpdate(request, env, params, ctx, PRODUCT_VISIBILITY_UPDATE_COLUMNS, true, 'product.visibility_updated');
+};
+
+/** Teas with stock and no cost yet, for Your Table's Your shop (needsCost.ts). */
+const handleGetNeedsCost: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'sell');
+  if ('error' in ctx) return ctx.error;
+  const response = json(await readNeedsCost(env.DB, ctx.accountId));
+  response.headers.set('Cache-Control', 'private, no-store');
+  return response;
 };
 
 const handleGetInventorySummaries: Handler = async (request, env) => {
@@ -34844,6 +34854,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/products', handleGetProducts],
   ['GET', '/api/products/:id', handleGetProducts],
   ['GET', '/api/inventory/summaries', handleGetInventorySummaries],
+  ['GET', '/api/inventory/needs-cost', handleGetNeedsCost],
   ['POST', '/api/products', handleCreateProduct],
   ['POST', '/api/products/bulk', handleBulkCreateProducts],
   ['PUT', '/api/products/:id/catalog', handleUpdateProductCatalog],

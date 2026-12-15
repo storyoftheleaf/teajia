@@ -5,7 +5,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { IconProps } from '@phosphor-icons/react';
-import { ArrowRight, Check, ChevronRight, CreditCard, Eye, MessageCircle, Play, Wrench } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, CreditCard, Eye, MessageCircle, Play, Plus, Wrench } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES } from '../../../designTokens';
 import { mediaUrl } from '../../../lib/mediaUrl';
 
@@ -199,7 +199,7 @@ export interface LedgerActionDef {
 
 /** The one tap's mark, by what it does; a plain yes is a tick. */
 const ACTION_MARK: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; 'aria-hidden'?: boolean }>> = {
-  Pay: CreditCard, Look: Eye, Answer: MessageCircle, Begin: Play, Fix: Wrench,
+  Pay: CreditCard, 'Add cost': Plus, Look: Eye, Answer: MessageCircle, Begin: Play, Fix: Wrench,
 };
 
 /** One narrow button with its mark and word: the yes solid, the no plain. */
@@ -219,7 +219,7 @@ function LedgerAskButton({ action, about }: { action: LedgerActionDef; about: st
  * it is on the first line, where on the second, its buttons on the right: a
  * yes-or-no ask shows both, side by side, the yes on the right.
  */
-export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId }: {
+export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId, below }: {
   tile: React.ReactNode;
   title: string;
   meta?: string | null;
@@ -228,6 +228,8 @@ export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId
   amount?: string | null;
   actions: ReadonlyArray<LedgerActionDef>;
   testId?: string;
+  /** What opens under the row when it is answered in place, such as a cost to type. */
+  below?: React.ReactNode;
 }) {
   const yes = actions.find(action => action.primary) ?? actions[0];
   const ordered = yes ? [...actions.filter(action => action !== yes), yes] : [];
@@ -239,7 +241,8 @@ export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId
     </>
   );
   return (
-    <li className="mt-2 flex items-center gap-3 rounded-xl border border-tea-border bg-tea-surface px-3 py-2.5" data-testid={testId}>
+    <li className="mt-2 rounded-xl border border-tea-border bg-tea-surface px-3 py-2.5" data-testid={testId}>
+      <div className="flex items-center gap-3">
       {tile}
       {to
         ? <Link to={to} className="min-w-0 flex-1 hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</Link>
@@ -249,6 +252,8 @@ export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId
           {ordered.map(action => <LedgerAskButton key={action.label} action={action} about={title} />)}
         </div>
       )}
+      </div>
+      {below}
     </li>
   );
 }
