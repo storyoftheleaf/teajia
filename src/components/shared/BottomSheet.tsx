@@ -28,13 +28,32 @@ interface BottomSheetProps {
   className?: string;
   /** Leaves the page behind as it is: no blur, no dimming, no scaling. For a sheet about something still in view. */
   quiet?: boolean;
+  /** Opens to the top of the screen and hides the phone's bottom bar while open: for a
+   *  record you work in (Tea details), so nothing sits over it (Adrian, 2026-12-15). */
+  full?: boolean;
   children: React.ReactNode;
 }
 
+/** While a full sheet is open the phone's bottom bar steps away; a count, so nested sheets agree. */
+function useHideBottomBar(hide: boolean) {
+  React.useEffect(() => {
+    if (!hide) return;
+    const root = document.documentElement;
+    const count = Number(root.dataset.sheetFull ?? 0) + 1;
+    root.dataset.sheetFull = String(count);
+    return () => {
+      const left = Number(root.dataset.sheetFull ?? 1) - 1;
+      if (left > 0) root.dataset.sheetFull = String(left);
+      else delete root.dataset.sheetFull;
+    };
+  }, [hide]);
+}
+
 export const BottomSheet: React.FC<BottomSheetProps> = ({
-  open, onOpenChange, title, description, large = false, className, quiet = false, children,
+  open, onOpenChange, title, description, large = false, className, quiet = false, full = false, children,
 }) => {
-  const maxHeight = large ? '92vh' : '78vh';
+  const maxHeight = full ? undefined : large ? '92vh' : '78vh';
+  useHideBottomBar(open && full);
 
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} shouldScaleBackground={!quiet}>
@@ -46,7 +65,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
           }}
         />
         <Drawer.Content
-          className={`fixed bottom-0 left-0 right-0 z-modal flex flex-col rounded-t-3xl border-t border-tea-border outline-none focus:outline-none${className ? ` ${className}` : ''}`}
+          className={`fixed bottom-0 left-0 right-0 z-modal flex flex-col rounded-t-3xl border-t border-tea-border outline-none focus:outline-none${full ? ' bottom-sheet-full' : ''}${className ? ` ${className}` : ''}`}
           style={{
             maxHeight,
             background: 'rgb(var(--tea-bg-rgb) / 0.92)',
@@ -96,7 +115,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
               clears the BottomTabBar (52px + safe area) so the last option
               isn't occluded by it. On lg+ the nav is hidden and pb-nav-gap
               automatically collapses to pb-4. */}
-          <div className="flex-1 min-h-0 overflow-y-auto px-2 pb-nav-gap">
+          <div className={`flex-1 min-h-0 overflow-y-auto px-2 ${full ? 'bottom-sheet-full-body' : 'pb-nav-gap'}`}>
             {children}
           </div>
         </Drawer.Content>

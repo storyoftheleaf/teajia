@@ -6040,3 +6040,12 @@ body:has(.nav-storey) .edge-fade {
 }
 /* The shared Button wraps its words in one span: lay that span out as the row. */
 .tea-record-field.btn-field > span { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-width: 0; }
+
+/* A full sheet (BottomSheet `full`): up to the top of the screen, and the
+   phone's bottom bar, its upper storey and the edge fade step away while it is
+   open (Adrian, 2026-12-15: "when we're in this direct edit, the bar disappears"). */
+.bottom-sheet-full, .bottom-sheet-full.library-details-sheet { top: calc(env(safe-area-inset-top) + var(--space-2)); height: auto; }
+.bottom-sheet-full-body { padding-bottom: calc(env(safe-area-inset-bottom) + var(--space-4)); }
+html[data-sheet-full] .bottom-nav-bar,
+html[data-sheet-full] .nav-storey,
+html[data-sheet-full] .edge-fade { opacity: 0; pointer-events: none; visibility: hidden; }
