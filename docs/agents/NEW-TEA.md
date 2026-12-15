@@ -114,9 +114,16 @@ he has now, where they are kept, and how the tea travelled.
 - Write the description from the label and the seller's facts only: each name
   word explained in one plain sentence, then year, tree age and how it came.
   What the kind of tea is stays in Wisdom.
-- Main photo: the dry leaf whole (in a bowl or on a cloth), then the liquor, then
-  close-ups. Copy each to the shop (`set_tea_image`, `add_tea_images` with
-  `copy_to_shop`).
+- Photos: the agent crops and orders them, never Adrian (Adrian, 2026-12-15: "if
+  I'm sending photos that I haven't cropped, are you able to bring them to a
+  similar cropping size... as well as a similar order?"). Every shop photo is a
+  1200 px square webp, the subject centred and filling about three quarters of the
+  frame, like Wild Bulang 1990 and the Liu Bao grades in `public/photos/shop-teas/`.
+  Order: the dry leaf in its bowl first (the main photo), then a close-up of the
+  leaf, then the cup, then anything else. The package or label photo stays in
+  Curate as evidence, not in the shop gallery. Until the connector can upload,
+  commit the files to `public/photos/shop-teas/<tea-slug>-<bowl|leaf|cup>.webp` and
+  set them with `set_tea_image` and `add_tea_images` as root-relative paths.
 - Repeat back T code, total and place for every number he gives.
 
 ## 4. File it
