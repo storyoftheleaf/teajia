@@ -131,6 +131,7 @@ export function buildProductUpdatePayload(field: keyof Product, value: any): Rec
     case 'status': return { status: value };
     case 'imageUrl': return { image_url: value };
     case 'processingNotes': return { processing_notes: value };
+    case 'cultivar': return { cultivar: value || null };
     case 'terroir': return { terroir: value };
     case 'isPersonal': return { is_personal: value ? 1 : 0 };
     case 'canReorder': return { can_reorder: value ? 1 : 0 };

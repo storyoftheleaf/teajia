@@ -133,6 +133,8 @@ export interface Product {
   isCustomWisdom?: boolean; // True if manually edited
   showWisdom?: boolean; // Toggle to display on public card
   processingNotes?: string; // e.g. "Heavy charcoal roast over pine wood."
+  /** The narrowest kind under the type: aroma type, line or cultivar ("Zhi Lan Xiang, Jilong Kan line"). */
+  cultivar?: string;
   terroir?: string; // e.g. "High-altitude granite soils above 1200m, with dramatic day-night temperature swings."
   mood?: string; // e.g. "Grounding & Meditative"
   experience?: string; // e.g. "A deeply centering tea..."
