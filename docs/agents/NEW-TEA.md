@@ -24,7 +24,7 @@ the cost, the amount, his words, his photos, and the seller's answers.
 | 3 Money and stock | Cost, grams, freight, price | [money.md](../claude/money.md) |
 | 4 File it | Curate record, V..T.. code, shop product | [Curate intake](../claude/curate-intake.md) |
 | 5 Wisdom first | Every word of the name has its page; what people notice | [TEA-WISDOM-AGENTS.md](TEA-WISDOM-AGENTS.md) |
-| 5b The writing | The page's five parts and About this tea in layer order | [the schema](../PRODUCT_DESCRIPTION_STYLE.md#the-listing-part-by-part-the-schema) |
+| 5b The writing | The tea's ladders, leads and depths | [TEA_LADDERS.md](../TEA_LADDERS.md) |
 | 6 His words | Three versions of his story, tasting words | [tea-story skill](../../.claude/skills/tea-story/SKILL.md) |
 | 7 Photos | Asked for last, once everything else is ready | tea-story step 5 |
 | 8 Publish | On his yes; live link back with T code, total and place | tea-story step 6 |
@@ -139,12 +139,11 @@ type or variety through its own `notice-<variety>` section on the type page
 comes before the type's own lines. When a variety has no notice yet, write one
 through the chain before composing. The type's general line is the last resort.
 
-**Write it to the schema.** The lot's `description` and the composed About this
-tea follow [the listing schema](../PRODUCT_DESCRIPTION_STYLE.md#the-listing-part-by-part-the-schema):
-this lot, the name word by word, place, its years, the kind, then what people
-notice. For an aged tea, how and where it was kept is the fact a careful buyer
-most wants: take it from the vendor's record first (step 2), and ask only when
-the record is empty.
+**Write it to the ladders.** Which ladders the tea stands on, which one leads and
+how deep each goes decide what its page says: [TEA_LADDERS.md](../TEA_LADDERS.md).
+For an aged tea, how and where it was kept is the fact a careful buyer most wants:
+take it from the vendor's record first (step 2), and ask only when the record is
+empty.
 
 ## 6 to 8. His words, photos, publish
 

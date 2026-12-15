@@ -2,6 +2,8 @@
 
 The one written place for how Wisdom pages read: style kits, place pages, grades, producers, named teas. Every agent that writes or rewrites a page reads this first ([the briefs, step 2](agents/TEA-WISDOM-AGENTS.md#step-2-research-and-draft-each-missing-page-sonnet-one-agent-per-page)). The house voice underneath it is [PRODUCT_DESCRIPTION_STYLE.md](PRODUCT_DESCRIPTION_STYLE.md); where the two differ, this file wins for pages.
 
+**Depths.** Every section a tea page can draw on is written at three depths, a line, a paragraph and a why, keyed `{#key-line}`, `{#key}` and `{#key-why}`: how each reads is [TEA_LADDERS.md section 5](TEA_LADDERS.md#5-writing-styles).
+
 **How this file grows.** When Adrian sends back a section on the review page and ticks "Make this a rule for every page", his note becomes a rule here, in his words where possible and dated. Every page written after that follows it, and pages already written are reworked when they next come up for review. One rule, one place: never keep a page rule in a prompt, a brief or a memory instead.
 
 ## The rules

@@ -48,37 +48,13 @@ knows what tea is and little more. Experts lose nothing by it.
   brushwork, stamps, seals or seller details. A mark's meaning can be said in plain
   words ("put away as a treasured reserve") without describing the mark.
 
-### About this tea, in order
+### About this tea: the ladders
 
-Two to five short paragraphs with the notice, 120 to 220 words, in the composer's
-layer order (`scripts/tea-wisdom-compose/compose.mjs`: lot, named, grade, place,
-age, type, then the notice). Skip any layer the record cannot support; never fill
-one with guesses. Join layers by sense, not by label. The first sentence carries
-the most, because it is what shows before Read more.
-
-1. **This lot** (`lot`). What this leaf is and where it came from, most specific
-   fact first: the bush, village or maker, the year. Only
-   this lot's own facts; this is the tea's `description`. A true small number
-   builds more trust than any adjective ("about 300 years old", "made in 2006").
-2. **The name, in plain words** (`named`, `grade`). The words of the name that set
-   the tea apart and are not already plain in the English title (memory
-   `tea-description-voice`), each told in everyday words: what it means for this
-   leaf, not a definition. Most specific first. The meaning comes from that word's
-   Wisdom page; a name one maker gave one lot comes from
-   `src/wisdom/reference/lotNames.ts`.
-3. **The place** (`place`). The narrowest place, in a sentence or two from Wisdom.
-4. **Its years** (`age`, aged or kept teas only). How long, and how it was kept
-   when the record says. On an aged tea the keeping is what a careful buyer most
-   wants to know; ask the seller for it (NEW-TEA.md step 2) rather than guess.
-5. **The kind** (`type`). The narrowest kind the tea is, enough to place it,
-   never the whole Wisdom page.
-6. **What people often notice in <the narrowest kind>.** Always last, always about
-   the kind, never claimed for this lot (memory `tea-wisdom-type-knowledge`). The
-   narrowest kind is the aroma type, line or variety, not the family (NEW-TEA.md
-   step 5). Shown under "<kind> in general".
-
-No brewing on the page (brewing lives on the Wisdom type page, gongfu only). No
-price, stock, freight or vendor names. No paragraph about the description itself.
+What About this tea talks about, how deep, and in which order is
+[TEA_LADDERS.md](TEA_LADDERS.md): this lot first, then the ladder the tea stands
+deepest on in full, every other ladder in one line, and what people notice in the
+narrowest kind last. No brewing, price, stock, freight or vendor names, and no
+paragraph about the description itself.
 
 ### What we take from other tea writers (2026-12-15)
 
@@ -99,28 +75,6 @@ claim against a live page before quoting it.
   the name explained word by word. Leave: the brewing guide on the listing.
 - **white2tea** sells on wit and withholds origin. Leave all of it: Teajia's
   trust comes from saying everything that is known, plainly.
-
-### A worked example (Aged Jilong Kan Mother Tree Dancong, 2026-12-15, second draft)
-
-The first draft described the wrapping and the stamp, glossed every pinyin word
-and used "line", "cuttings" and "Zhi Lan Xiang" as if the reader knew them.
-Adrian's notes on it are the section above. The second:
-
-> This leaf comes from a single tea bush on Phoenix Mountain in Guangdong, about
-> 300 years old. It was made in 2006 and put away as a treasured reserve.
->
-> Most Dancong today is grown from cuttings of a few famous old bushes. This leaf
-> is from one of those old bushes itself, the one a whole family of younger bushes
-> was grown from, which is what mother tree means. The family is called Jilong Kan,
-> chicken-coop cover, after the shape of the old bush, and it is one of the
-> orchid-scented kinds of Dancong, known as Zhi Lan Xiang.
->
-> Dancong is an oolong from Phoenix Mountain, made from the leaf of one bush at a
-> time and never mixed. Each kind is named for the flower or fruit its scent
-> recalls; nothing is added to it.
->
-> **Orchid-scented Dancong in general.** People often notice a fine orchid scent
-> that lasts, a full, sweet cup, and a sweetness that comes back after swallowing.
 
 ## The voice (Adrian's house voice — this is the core rule)
 
