@@ -1,4 +1,4 @@
-import { Fragment, useState, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, type MouseEvent, type ReactNode } from 'react';
 import { Leaf } from 'lucide-react';
 import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
 import { getTeaLedgerTones } from '../../designTokens';
@@ -225,9 +225,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
   const rowTones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
   const lead = curatorLine(item);
-  // A photo that will not load leaves the row as a tea without one.
-  const [failed, setFailed] = useState<string | null>(null);
-  const shown = photoLook && photo && failed !== photo ? photo : null;
+  const shown = photoLook && photo ? photo : null;
   // A photo in the tile takes the year's place, so the year leads the line under the name.
   const photoInTile = Boolean(shown) && photoLook !== 'underlay';
   const movedYear = photoInTile && item.year ? String(item.year) : '';
@@ -261,12 +259,11 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
       }}
     >
       {shown && photoLook === 'underlay' && (
-        <img src={shown} alt="" loading="lazy" decoding="async" className="tea-ledger-underlay" onError={() => setFailed(shown)} />
+        <img src={shown} alt="" loading="lazy" decoding="async" className="tea-ledger-underlay" />
       )}
       <div className={`tea-ledger-row-inner flex items-center gap-2 sm:gap-2.5 ${plate ? 'gap-3 sm:gap-3.5' : 'py-3'}`}>
         <TeaSaveTile
           photo={shown}
-          onPhotoError={() => setFailed(shown)}
           photoLook={photoLook}
           field={plate ? `linear-gradient(155deg, ${rowTones.savedBg} -90%, ${rowTones.markBg} 48%, var(--tea-bg) 135%)` : undefined}
           year={item.year}

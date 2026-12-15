@@ -26,7 +26,6 @@ interface TeaSaveTileProps {
   /** The tea's photo. In `tile` and `plate` it takes the year's place; in `underlay` the tile turns to glass over it. */
   photo?: string | null;
   photoLook?: TeaPhotoLook;
-  onPhotoError?: () => void;
   /** The plate's ground when it has no photo: the kind's own tint, as a gradient. */
   field?: string;
 }
@@ -38,14 +37,14 @@ function tileTypeWord(type?: string | null): string {
 }
 
 /** The date and action share a single compact tile and a single tap target. */
-export function TeaSaveTile({ year, name, saved, background, savedColor, onToggle, mark, type, caption, actionLabel, collectId, photo, photoLook, onPhotoError, field }: TeaSaveTileProps) {
+export function TeaSaveTile({ year, name, saved, background, savedColor, onToggle, mark, type, caption, actionLabel, collectId, photo, photoLook, field }: TeaSaveTileProps) {
   const [animateSave, setAnimateSave] = useState(false);
   // A mark given as a word is set as the kind is: small, on one line.
   const word = year ? '' : typeof mark === 'string' ? mark : mark ? '' : tileTypeWord(type);
   const size = word ? ' tea-save-tile-word' : String(year ?? '').length > 4 ? ' tea-save-tile-year-long' : '';
   const pictured = Boolean(photo) && photoLook !== 'underlay';
   const date = pictured
-    ? <span className="tea-save-tile-photo"><img src={photo!} alt="" loading="lazy" decoding="async" draggable={false} onError={onPhotoError} /></span>
+    ? <span className="tea-save-tile-photo"><img src={photo!} alt="" loading="lazy" decoding="async" draggable={false} /></span>
     : <span className={`tea-save-tile-year${size}`} style={field ? { backgroundImage: field } : undefined}>{mark ?? (year || word || '—')}</span>;
   const look = `${photoLook === 'plate' ? ' tea-save-tile-plate' : ''}${photo && photoLook === 'underlay' ? ' tea-save-tile-glass' : ''}`;
   if (!onToggle) {
