@@ -267,7 +267,7 @@ export function createHostingApi({ apiUrl, authedFetch }: HostingApiDependencies
     spaceAsks: (): Promise<{ asks: SpaceAsk[] }> => authedFetch(`${apiUrl}/api/me/space-asks`),
     answerSpaceAsk: (id: string, answer: 'yes' | 'no'): Promise<{ ok: true; status: 'yes' | 'no'; asks: SpaceAsk[] }> =>
       authedFetch(`${apiUrl}/api/me/space-asks/${encodeURIComponent(id)}`, { method: 'POST', body: JSON.stringify({ answer }) }),
-    // A tea space's public page: its line, three answers and photographs (worker/src/teaSpacePages.ts).
+    // A tea space's public page: its line, answers and photographs (worker/src/teaSpacePages.ts).
     teaSpacePage: (placeId: string): Promise<TeaSpacePageAnswer> =>
       authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/page`),
     saveTeaSpacePage: (placeId: string, change: Partial<TeaSpacePageWords> & { photos?: string[]; shown?: boolean }): Promise<TeaSpacePageAnswer> =>

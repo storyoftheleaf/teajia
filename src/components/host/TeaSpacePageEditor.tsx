@@ -1,7 +1,7 @@
 // A tea space's page is edited where it is read (Adrian, 2026-12-04): "It
 // should look basically how it's gonna look for the public." Its owner opens
 // the space's own page (TeaSpacePage, /tea-houses/space/:id) and writes the
-// line and the three answers in place, drops photographs onto it, and shows it
+// line and the answers in place, drops photographs onto it, and shows it
 // on Tea spaces from the same page. These are the owner's parts of that page,
 // and the small card on their hosting page that opens it.
 //
