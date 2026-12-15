@@ -90,9 +90,10 @@ its first sentence.
 ### How long (Adrian, 2026-12-15)
 
 "It shouldn't feel thin, but it shouldn't feel bloated." About this tea reads in a
-span, not an exact length: **200 to 400 words with nothing tapped, aiming near 300**,
-about one to two minutes of reading. Under 200 a page is not interesting to read;
-past 400 a buyer is overwhelmed.
+span, not an exact length: **300 to 450 words with nothing tapped, aiming near 330**,
+a short paragraph for each step the tea stands on (Adrian, 2026-12-15: "not enough is
+being written about it in the hierarchy"). Under 200 a page is not interesting to
+read; past 450 a buyer is overwhelmed.
 
 - Why this span: guidance across e-commerce writing puts a typical product at 150 to
   300 words and a product that needs explaining at 300 to 500 (Big Cartel, Shopify,
@@ -103,12 +104,14 @@ past 400 a buyer is overwhelmed.
   which is why the page is short paragraphs, each about one thing.
 - **Adrian's note never counts.** When he has talked about the tea, his note is
   added on top of the span, always, as a bonus the reader should be glad to find.
-- **The page fills itself.** The composer writes the entry, and the page then opens
-  the whys under its marked terms by itself, in reading order, while it is under
-  about 300 words and the next one still fits under 400 (`openOnLoad` in
-  `src/wisdom/reference/depths.ts`). Everything else stays a dotted term that opens
-  in place on a tap: the full paragraph, then its why. Nothing on the page sends the
-  reader away to learn about the tea.
+- **Nothing deeper opens by itself (Adrian, 2026-12-15: "we should not hit people
+  with" it; it is for whoever wants to learn more as they read).** Under each
+  paragraph sit closed chips: a + for a section's full paragraph or its why (the
+  science, with the study named), and a star for its thought (`{#key-thought}`) or
+  what Chinese medicine says (`{#key-tcm}`), which opens as a card with Copy to
+  share. An entry paragraph names extra ones in `opens`. Whys are scientific first;
+  a thought or a Chinese medicine note is told as such, never as a finding.
+  Nothing on the page sends the reader away to learn about the tea.
 - **A thin page is a research job.** A tea whose page stays under 200 words because
   its rungs have no why goes to the top of the research list, and those whys are
   researched deeper before anything else.
@@ -235,7 +238,7 @@ when they are written.
 | Flavor pages | `data/tea-reference/pages/<note>.md`, a new `flavor_note` kind with `class:` | to build: sticky rice (from `shou#rice-scent`), ginseng, betel nut, camphor, orchid |
 | Choosing leads and depths | The composer and the judge read this file whole and lead with the deepest one or two ladders; a coded `leadLadders()` in `composeInputs.ts` | prompt live; the coded choice is still to build |
 | What is missing, ranked by how many teas need it | `scripts/tea-wisdom-compose/needs.mjs` (`--ladders`: each tea on its ladders, rungs written per ladder, teas with no plant fact) | live at line depth; paragraph and why depths to add |
-| The entry's checks | `entryProblems` in `composeInputs.ts`: every valuable fact told, never hedged ("grower's word"), no keeping tips, no more than 400 words | live |
+| The entry's checks | `entryProblems` in `composeInputs.ts`: every valuable fact told, never hedged ("grower's word"), no keeping tips, no more than 450 words | live |
 | The page's first screen | `TeaFactsBox`: region, Chinese name, the year beside the plant (`plantFigure()`), one plain line, most defining fact first (the tree), then wider (kind, family, place) | live (PR 968) |
 | Notes per kind as taste wheel words, offered when tasting | `notice-*` claims carry wheel word ids; the tasting wheel reads them | to build |
 | Plant kind, plant age and mountain, always said plainly as fact | `plant_kind`, `plant_age_years`, `place_mountain` and their `_source` on the Curate tea and the product (PRs 958, 960); `valuableFacts()` in `composeInputs.ts` hands them to the writer and `entryProblems` refuses an entry that leaves one out | live |

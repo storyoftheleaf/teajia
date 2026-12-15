@@ -7,6 +7,8 @@ native_name: 凤凰单丛
 parent: oolong
 visibility: public
 source_ids:
+  - dancong-aroma-2020
+  - oolong-storage-2021
 ---
 
 ## What Phoenix Dancong is {#definition}
@@ -17,9 +19,25 @@ Phoenix Dancong is the oolong of Phoenix Mountain, Fenghuang Shan, in Chao'an, C
 
 Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own.
 
-## Aroma types {#aromas}
+## One plant, many bushes {#name-thought}
 
-Dancong is sorted and sold by its aroma type, named for a flower, fruit or spice the scent recalls. The scent comes from the bush and the making, not from anything added: an orchid or almond Dancong names a smell, not an ingredient. The trade speaks of the ten aroma types. Nine names turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.
+Every bush of a named strain is the same plant, cut and rooted again, sometimes for centuries. A cup from the mother tree itself is the oldest form of a plant that now lives on across a whole mountain.
+
+## Mother tree {#mother-tree}
+
+Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.
+
+## The ten scents {#aromas}
+
+A Dancong's scent is named for the flower, fruit or spice it recalls, never for anything added: an orchid or almond Dancong names a smell, not an ingredient. The name describes the tea rather than defines it, since the scent itself comes from the strain, the slope and the making. The trade speaks of ten. Nine turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.
+
+## Where the flower scent comes from {#aromas-why}
+
+No flower is added. A 2020 study of nine kinds of Fenghuang Dancong found 122 aroma compounds in the leaf. Geraniol, nerol and dehydrolinalool, compounds also found in flowers, were among the main ones behind the scent, and linalool and its oxides ran through most of the teas. A handful, nerolidol and linalool oxide among them, did most to set one kind apart from another. [cite:dancong-aroma-2020] So a Dancong's flower is the leaf's own chemistry, and each strain strikes its own balance.
+
+## Zhi Lan Xiang {#zhi-lan-xiang}
+
+Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.
 
 ## Ya Shi Xiang {#ya-shi-xiang}
 
@@ -44,6 +62,22 @@ The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancon
 ## Keeping Dancong {#ageing}
 
 Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.
+
+## Aged Dancong {#aged}
+
+Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years that takes is not agreed.
+
+## What the years change in the leaf {#aged-why}
+
+A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. [cite:oolong-storage-2021] Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.
+
+## Warmer with age {#aged-tcm}
+
+Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.
+
+## What people often notice in aged Dancong {#notice-aged}
+
+A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood or dried fruit, and a deeper amber liquor.
 
 ## Brewing Dancong {#brewing}
 

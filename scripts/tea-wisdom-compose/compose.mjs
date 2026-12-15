@@ -105,7 +105,7 @@ HOW AN ENTRY IS BUILT
 - The age layer describes how the type usually keeps. Never say or suggest that this lot has gone flat, faded or is past its best; the record does not say how it has aged.
 - Lead with this tea's deepest one or two ladders, as the schema's section 3 chooses them (a mother tree, wild trees, a named mountain, a long age), told in full; give every other ladder one line at most.
 - Write for someone who already drinks loose-leaf tea and is getting into this kind: only what matters for this tea, in everyday words. No keeping or storage tips, no wrapping, stamps or seller trail.
-- Stay inside the span in the schema's section 4: the story and the notice together never pass 400 words. A thin tea is not padded; its whys fill the page and its gaps go to research.
+- Stay inside the span in the schema's section 4: a short labelled paragraph for each step the tea stands on (the tree, the strain, the place, the making and years, the scent), each only what the box did not say, and the notice; together about 330 words, never past 450. A thin tea is not padded; its gaps go to research.
 - Let the story flow: one to two paragraphs usually, joined by sense rather than by layer label. Write ages and counts in words ("thirty-six years").
 
 APPROVED ENTRIES, FOR THE VOICE ONLY (they are ripe pu’er; do not reuse their facts or their process for another kind of tea)

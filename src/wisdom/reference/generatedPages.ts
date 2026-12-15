@@ -507,7 +507,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Phoenix Dancong",
       "nativeName": "凤凰单丛",
       "parentId": "oolong",
-      "sourceIds": [],
+      "sourceIds": [
+        "dancong-aroma-2020",
+        "oolong-storage-2021"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -522,9 +525,35 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "name-thought",
+          "label": "One plant, many bushes",
+          "text": "Every bush of a named strain is the same plant, cut and rooted again, sometimes for centuries. A cup from the mother tree itself is the oldest form of a plant that now lives on across a whole mountain.",
+          "sourceIds": []
+        },
+        {
+          "key": "mother-tree",
+          "label": "Mother tree",
+          "text": "Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.",
+          "sourceIds": []
+        },
+        {
           "key": "aromas",
-          "label": "Aroma types",
-          "text": "Dancong is sorted and sold by its aroma type, named for a flower, fruit or spice the scent recalls. The scent comes from the bush and the making, not from anything added: an orchid or almond Dancong names a smell, not an ingredient. The trade speaks of the ten aroma types. Nine names turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.",
+          "label": "The ten scents",
+          "text": "A Dancong's scent is named for the flower, fruit or spice it recalls, never for anything added: an orchid or almond Dancong names a smell, not an ingredient. The name describes the tea rather than defines it, since the scent itself comes from the strain, the slope and the making. The trade speaks of ten. Nine turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.",
+          "sourceIds": []
+        },
+        {
+          "key": "aromas-why",
+          "label": "Where the flower scent comes from",
+          "text": "No flower is added. A 2020 study of nine kinds of Fenghuang Dancong found 122 aroma compounds in the leaf. Geraniol, nerol and dehydrolinalool, compounds also found in flowers, were among the main ones behind the scent, and linalool and its oxides ran through most of the teas. A handful, nerolidol and linalool oxide among them, did most to set one kind apart from another. So a Dancong's flower is the leaf's own chemistry, and each strain strikes its own balance.",
+          "sourceIds": [
+            "dancong-aroma-2020"
+          ]
+        },
+        {
+          "key": "zhi-lan-xiang",
+          "label": "Zhi Lan Xiang",
+          "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
           "sourceIds": []
         },
         {
@@ -561,6 +590,32 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "ageing",
           "label": "Keeping Dancong",
           "text": "Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.",
+          "sourceIds": []
+        },
+        {
+          "key": "aged",
+          "label": "Aged Dancong",
+          "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years that takes is not agreed.",
+          "sourceIds": []
+        },
+        {
+          "key": "aged-why",
+          "label": "What the years change in the leaf",
+          "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
+          "sourceIds": [
+            "oolong-storage-2021"
+          ]
+        },
+        {
+          "key": "aged-tcm",
+          "label": "Warmer with age",
+          "text": "Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.",
+          "sourceIds": []
+        },
+        {
+          "key": "notice-aged",
+          "label": "What people often notice in aged Dancong",
+          "text": "A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood or dried fruit, and a deeper amber liquor.",
           "sourceIds": []
         },
         {
@@ -2086,7 +2141,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Phoenix Mountain",
       "nativeName": "凤凰山",
-      "sourceIds": [],
+      "sourceIds": [
+        "tea-shading-2022"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -2099,6 +2156,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Mist, cool air and slow leaf",
           "text": "People value the mountain for the weather the tea grows in. Cloud and mist sit on the upper slopes for much of the year, the light is soft, and the nights are cool. The bushes grow slowly in these conditions, and the trade links that slow growth to the thick leaf and the lasting scent prized in this tea. The higher the garden, the cooler it is, and the more a tea is expected to show what the trade calls mountain rhyme.",
           "sourceIds": []
+        },
+        {
+          "key": "mist-and-climate-why",
+          "label": "What mist does to the leaf",
+          "text": "Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.",
+          "sourceIds": [
+            "tea-shading-2022"
+          ]
         },
         {
           "key": "wudong-and-villages",
@@ -3749,6 +3814,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.mmr.my/2022/eBook.pdf#page=9"
     },
     {
+      "sourceId": "dancong-aroma-2020",
+      "publisher": "PLoS ONE",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Identification and similarity analysis of aroma substances in main types of Fenghuang Dancong tea",
+      "author": "",
+      "publishedDate": "2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7751878/"
+    },
+    {
       "sourceId": "guangxi-archives-liubao",
       "publisher": "Guangxi Zhuang Autonomous Region Archives",
       "publisherRoleLabel": "Regional archive",
@@ -3794,6 +3868,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/748abf88616c408a9790ed760bfca3dd"
     },
     {
+      "sourceId": "oolong-storage-2021",
+      "publisher": "Molecules",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Widely Targeted Metabolomics Analysis Reveals Great Changes in Nonvolatile Metabolites of Oolong Teas during Long-Term Storage",
+      "author": "",
+      "publishedDate": "2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8658923/"
+    },
+    {
       "sourceId": "pu-erh-pile-microbiome-2025",
       "publisher": "Microorganisms (MDPI)",
       "publisherRoleLabel": "Peer-reviewed study",
@@ -3819,6 +3902,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Cheng Xin",
       "publishedDate": "2017-02",
       "url": "https://m.ipucha.com/show-24-7921.html"
+    },
+    {
+      "sourceId": "tea-shading-2022",
+      "publisher": "International Journal of Molecular Sciences",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Effect of Shading on the Morphological, Physiological, and Biochemical Characteristics as Well as the Transcriptome of Matcha Green Tea",
+      "author": "",
+      "publishedDate": "2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9696345/"
     },
     {
       "sourceId": "teadb-greater-yiwu",
