@@ -29,12 +29,27 @@ written once, in the Wisdom Base, and every tea on that rung uses it.
 
 | Ladder | Rungs, narrow to broad | Where the rung's knowledge lives today | The tea's fact that puts it there |
 |---|---|---|---|
-| **Plant** | the bush (mother bush, single old bush) › line or aroma type (Jilong Kan, Zhi Lan Xiang) › cultivar (Rou Gui, Tieguanyin) › kind of tree (old tree, gushu) | variety sections on type pages (`dancong.md#mi-lan-xiang`), cultivar records and stories, grade pages with `class: any` (gushu, wild) | `cultivar`, name words |
+| **Plant** | the bush (mother bush, single old bush) › line or aroma type (Jilong Kan, Zhi Lan Xiang) › cultivar (Rou Gui, Tieguanyin) › the tree's age (mother tree, old tree or gushu, big tree, plantation bush) | variety sections on type pages (`dancong.md#mi-lan-xiang`), cultivar records and stories, grade pages with `class: any` (gushu, wild) | `cultivar`, name words |
 | **Place** | garden or village › mountain › area › region | `tea_area` and `major_region` pages, origin records | `origin_region`, `origin_country`, name words |
 | **Picking and making** | a named recipe or process (7572, GABA, charcoal roast, Pre-Qingming, tender bud, Palace) › how the kind is made › how the family is made | `leaf_grade` pages, process sections, `TEA_PROCESSES`, marks | name words, `processing_notes` |
 | **Time** | this lot's years and keeping › the kind's age band (`age-young`, `age-aged`) › how the family ages | age-band and `notice-aged` sections on type pages | `year`, the lot's keeping |
-| **Flavor** | a named note (sticky rice, ginseng, betel nut, orchid) › its family of notes › what people notice in the kind | `notice-*` sections; flavor pages (to build, section 5) | name words, Adrian's own tasting |
+| **Flavor** | a named note (sticky rice, ginseng, betel nut, orchid) › its family of notes › what people notice in the kind | `notice-*` sections; flavor pages (to build, section 8) | name words, Adrian's own tasting |
 | **Story** | a named tea or a maker's lot (San He, Amitabha) › its maker or factory | `named_tea` pages, producer pages, `lotNames.ts` | name words, record |
+
+**The tree's age always gets said (Adrian, 2026-12-15: "the type of tree, like how
+old it is, makes a big difference").** Whenever the record, the name or the seller
+gives it, the tree's age is at least a line, and its why (what old roots and slow
+growth change in the leaf) is the first why the page opens on its own. It counts as
+a Plant rung of its own, so a gushu tea with no strain leads from the tree.
+
+**Valuable facts are never dropped (Adrian, 2026-12-15).** Mother tree, single old
+bush, old tree or gushu, wild, a tree's age, and a named mountain or area are what
+make a tea worth more, so whenever the seller, the label or the record gives one, it
+is on the page, even when we cannot check it. Each lives in its own field on the tea
+(plant kind, plant age, mountain, each with a source: seller or checked; built in the
+Tea details sheet), never only in the name or the description. Unchecked, it is said
+plainly with whose word it is ("a tree the grower puts at about 300 years old"), never
+hedged into doubt and never left out.
 
 Two things sit outside the ladders and always come first: **this lot** (the
 tea's own facts, its `description`) and **Adrian's note** (his words, at the top of
@@ -49,7 +64,7 @@ much or as little of it as the tea needs.
 |---|---|---|---|
 | **Line** | one sentence, up to 25 words | Says what the rung is, so it can sit inside another paragraph | `{#<key>-line}` |
 | **Paragraph** | 60 to 110 words | What it is and why people care | `{#<key>}` (the section as written today) |
-| **Why** | 80 to 160 words, sourced | The evidence behind it: the compound, the climate, the step, the history | `{#<key>-why}` |
+| **Why** | 100 to 180 words, sourced | The geeky part: the compound by name, the reaction or the gene, the number from the study, what else smells of it | `{#<key>-why}` |
 
 Each depth is its own section and its own approved claim, so Adrian can approve a
 line without the why. A rung with only a paragraph still works: the line is then
@@ -71,7 +86,35 @@ its first sentence.
 
 ## 4. The page, in order
 
-About this tea runs 120 to 220 words, in this order:
+### How long (Adrian, 2026-12-15)
+
+"It shouldn't feel thin, but it shouldn't feel bloated." About this tea reads in a
+span, not an exact length: **200 to 400 words with nothing tapped, aiming near 300**,
+about one to two minutes of reading. Under 200 a page is not interesting to read;
+past 400 a buyer is overwhelmed.
+
+- Why this span: guidance across e-commerce writing puts a typical product at 150 to
+  300 words and a product that needs explaining at 300 to 500 (Big Cartel, Shopify,
+  eBay, summarised by [AirOps](https://airops.com/blog/how-long-should-a-product-description-be)).
+  A tea with a place, a plant and a making to explain sits between the two. Baymard's
+  testing found plain blocks read as "bland" and that text broken into highlights got
+  read more deeply ([Baymard](https://baymard.com/research-articles/structure-descriptions-by-highlights)),
+  which is why the page is short paragraphs, each about one thing.
+- **Adrian's note never counts.** When he has talked about the tea, his note is
+  added on top of the span, always, as a bonus the reader should be glad to find.
+- **The page fills itself.** The composer writes the entry, and the page then opens
+  the whys under its marked terms by itself, in reading order, while it is under
+  about 300 words and the next one still fits under 400 (`openOnLoad` in
+  `src/wisdom/reference/depths.ts`). Everything else stays a dotted term that opens
+  in place on a tap: the full paragraph, then its why. Nothing on the page sends the
+  reader away to learn about the tea.
+- **A thin page is a research job.** A tea whose page stays under 200 words because
+  its rungs have no why goes to the top of the research list, and those whys are
+  researched deeper before anything else.
+
+### The order
+
+About this tea runs in this order:
 
 1. **This lot.** One to three sentences: the tea's own facts, most specific first.
 2. **The lead.** Its paragraph, then its why when it has one. A second lead gets its
@@ -113,16 +156,24 @@ number that tells the story and drop the numbers that are only data
 
 ### Why
 
-The point of interest: how the thing comes to be. A compound and where it forms, a
+The geeky part, and the part people remember (Adrian, 2026-12-15: "It would be cool
+to get slightly more geeky with it"). How the thing comes to be, told the way a
+curious friend who reads the studies would tell it: name the compound, the reaction,
+the gene or the step; give the one number that makes it vivid; say what else in the
+kitchen or the garden shares it. A compound and where it forms, a
 climate and what it does to the leaf, a step and what it changes, a history and
 why it stuck. Every why cites its sources (three that agree for any number), and
 says what is known and what is only told. It is always about the kind, never a
 promise about this lot.
 
-> A ripe pu'er can smell of cooked sticky rice with nothing added to it. The scent
-> comes mostly from one compound, 2-acetyl-1-pyrroline, and a 2025 study of a wet
-> pile found it building up in the later stages. So the rice smell can come from
-> the pile itself.
+> The smell of cooked sticky rice is mostly one molecule, 2-acetyl-1-pyrroline. It
+> is what fragrant jasmine and basmati rice, pandan leaf and fresh bread crust share,
+> and people can smell it at well under a part per billion, so a trace is enough. It
+> forms when the amino acid proline breaks down and meets the sugars of a warm, damp
+> mass: the same browning chemistry that colours a crust. A 2025 study that followed
+> a ripe pu'er pile for 30 days found it building up in the later weeks, as the pile
+> ran hot and its microbes broke the leaf down. So a ripe pu'er can carry the scent
+> with nothing added, while some sticky rice pu'er gets it from a herb instead.
 
 ### Each ladder
 
@@ -141,7 +192,19 @@ promise about this lot.
 - **Story.** Real and sourced; a legend is told as a legend. A maker's name only
   when it is on the tea itself, never the trail to the seller.
 
-## 6. Three teas, three shapes
+## 6. Flavor teaches tasting
+
+The Flavor ladder is also the tasting sheet's vocabulary (Adrian, 2026-12-15: "people
+should be learning how to become better at tasting and expression of the tastes based
+on the strains"). Every "what people often notice" section names its notes with the
+words of the taste wheel (`src/components/tasting/approvedWheel/`), narrowest kind
+first. When someone tastes a tea, the wheel offers the notes people notice in that
+tea's narrowest kind as gentle suggestions to look for, never ticked for them: Mi Lan
+Xiang suggests honey and orchid, an aged ripe pu'er dates and wood. So the same
+hierarchy that tells the tea also teaches the words to taste it with, and each tasting
+someone writes adds to what people notice in that kind.
+
+## 7. Three teas, three shapes
 
 These show the shape each tea's page takes. The words come from approved sections
 when they are written.
@@ -152,22 +215,26 @@ when they are written.
 | Wuliangshan Sticky Rice Shou | place, flavor in the name, type | Flavor: sticky rice paragraph and why (the pile compound) | Wuliang Mountain; ripe pu'er's making | ripe pu'er |
 | Jilong Kan Mother Tree Dancong, 2006 | bush, line, aroma type, mountain, year | Plant: the mother bush and Jilong Kan | Zhi Lan Xiang; Phoenix Mountain; nineteen years kept | Zhi Lan Xiang |
 
-## 7. Where each part lives
+## 8. Where each part lives
 
 | Part | File | State |
 |---|---|---|
 | The ladders, their rungs and which page kinds and record fields feed each | `src/wisdom/reference/ladders.ts` | to build |
+| Opening depths in place, and the length span | `src/wisdom/reference/depths.ts`, `AlcoveComposedEntry` | live: terms open in place; whys open by themselves under 300 words |
 | The three depths | `{#key-line}` and `{#key-why}` sections in `data/tea-reference/pages/`, approved in `claims.json` | to build; paragraphs exist |
 | Flavor pages | `data/tea-reference/pages/<note>.md`, a new `flavor_note` kind with `class:` | to build: sticky rice (from `shou#rice-scent`), ginseng, betel nut, camphor, orchid |
 | Choosing leads and depths | `leadLadders()` in `src/wisdom/compose/composeInputs.ts`, read by `scripts/tea-wisdom-compose/compose.mjs` | to build; today's layer order is the fallback |
 | What is missing, ranked by how many teas need it | `scripts/tea-wisdom-compose/needs.mjs`, one row per rung and depth | to extend |
+| Notes per kind as taste wheel words, offered when tasting | `notice-*` claims carry wheel word ids; the tasting wheel reads them | to build |
 | The facts a tea holds | Edit > Tea details (`ProductDetailsEditor`), one field per ladder | strain and "+" facts live (PR 946); bush, season and keeping to add |
 
-## 8. Build order
+## 9. Build order
 
 1. `ladders.ts` and the coverage report, so we can see every shop tea's rungs and
    what is missing.
-2. Line and why sections for the rungs the most shop teas stand on.
+2. Line and why sections for the rungs the most shop teas stand on, tree age and
+   sticky rice first.
 3. Flavor pages, starting with the notes already in tea names.
 4. Leads and depths in the composer.
-5. Recompose the shop's teas, Adrian approving each as today.
+5. Taste wheel words on every notice section, offered as suggestions in tasting.
+6. Recompose the shop's teas, Adrian approving each as today.

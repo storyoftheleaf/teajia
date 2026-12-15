@@ -69,11 +69,12 @@ describe('Wisdom in the shared product page', () => {
     expect(markup).not.toContain('data-page-order');
   });
 
-  it('shows the approved Naka wording and keeps the link to Menghai', () => {
+  it('shows the approved Naka wording and opens Menghai in place instead of leaving the tea', () => {
     const markup = renderPage(PILOT_FIXTURES.naka.item);
     expect(markup).toContain('data-composed-entry="' + PILOT_FIXTURES.naka.item.id + '"');
     expect(markup).toContain('one of Menghai County’s tea-growing areas in Xishuangbanna.');
-    expect(markup).toContain('href="/wisdom/region/menghai-county"');
+    expect(markup).not.toContain('href="/wisdom/region/menghai-county"');
+    expect(markup).toMatch(/role="button"[^>]*aria-expanded="false"[^>]*data-claim-id="menghai-county:mengsong-naka"/);
     expect(markup).not.toMatch(/Huazhu Liangzi|Liusha River/);
   });
 
@@ -95,7 +96,7 @@ describe('Wisdom in the shared product page', () => {
     expect(publicMarkup).toContain('data-composed-entry="' + item.id + '"');
     expect(publicMarkup).toContain('The Jixing mark on the front shows a tiger coming downhill.');
     expect(publicMarkup).toContain('This box dates from 1993, twenty years after');
-    expect(publicMarkup).toContain('/wisdom/named/y562');
+    expect(publicMarkup).toContain('data-claim-id="y562:little-black-box"');
   });
 
   it.each(['Shou Puer', 'Shou'])('matches a process from the Stock type %s and a place from corroborated origin', type => {
