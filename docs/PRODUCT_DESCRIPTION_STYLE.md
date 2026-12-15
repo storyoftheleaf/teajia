@@ -15,7 +15,7 @@ the one part it belongs to, never twice.
 
 | # | Part | What it holds | Owner |
 |---|---|---|---|
-| 1 | The three names | English title, pinyin under it, characters in their field | [NEW-TEA.md](agents/NEW-TEA.md) step 1 |
+| 1 | The three names | Name, the name Adrian gives it, Chinese name, none above the others | [NEW-TEA.md](agents/NEW-TEA.md) step 1 |
 | 2 | His note | Adrian's own words, first person, signed: how it drank, where, with whom | [tea-story skill](../.claude/skills/tea-story/SKILL.md) |
 | 3 | The facts | Year, narrowest place, line or cultivar, tree age, harvest, roast, how it was kept, pack | the record (`update_tea_catalog`) |
 | 4 | About this tea | The reading: the lot, its name, its place and kind, its years, what people notice | below |

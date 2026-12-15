@@ -19,6 +19,7 @@ the cost, the amount, his words, his photos, and the seller's answers.
 
 | Step | What happens | Owner |
 |---|---|---|
+| 0 Where it stands | `tea_path` with its code, id or a word of its name: every step done or to do, the tool for the next, the screen link for Adrian | `worker/src/mcpTools/teaPathTool.ts` |
 | 1 Read the label | Every mark: name, stamps, net weight, seals, stickers | below |
 | 2 Whose tea | The vendor, picked by face | below; [system map](TEA-SYSTEM-MAP.md) step 2 |
 | 3 Money and stock | Cost, grams, freight, price | [money.md](../claude/money.md) |
@@ -31,19 +32,20 @@ the cost, the amount, his words, his photos, and the seller's answers.
 
 ## 1. Read the label
 
-- **Three names, one job each (Adrian, 2026-12-15).**
-  1. **Title, English** (`given_name`, the big line): what sets this lot apart,
-     most specific word first, ending with the kind of tea: line or place, then
-     the word that sets it apart, then the kind. Three to five words. No age or
-     praise words (aged, vintage, premium, old): the year shows beside it
-     ("We don't need things like aged written on it"). *Jilong Kan Mother Tree Dancong*.
-  2. **Pinyin** (`product_name`, italic under it): the label read aloud, exactly as
-     printed, word by word, keeping the shop's spelling of words it already uses
-     (Dancong, Shou). Nothing added, nothing dropped. The kind may repeat here only
-     because the label prints it: this line is how the label sounds, not a second
-     title. *Chen Nian Mu Shu Dancong*.
-  3. **Characters** (`chinese_name`): exactly as printed (陳年母樹單丛), and that
-     is the only place they show.
+- **A tea has three names and nothing more (Adrian, 2026-12-15: "There's the
+  name, and then there's the name that I give it, and then you can have the
+  Chinese name. Nothing more than that").** No name is a title over the others
+  and none is set bigger or smaller than the rest.
+  1. **Name** (`product_name`): the tea's own name, the label read aloud, exactly
+     as printed, word by word, keeping the shop's spelling of words it already uses
+     (Dancong, Shou). Nothing added, nothing dropped. *Chen Nian Mu Shu Dancong*.
+  2. **Given name** (`given_name`): the name Adrian gives it. His word wins. Until
+     he gives one, propose it by this rule and say it in one line: what sets this
+     lot apart, most specific word first, ending with the kind of tea, three to
+     five words, no age or praise words (aged, vintage, premium, old: the year
+     shows beside it). *Jilong Kan Mother Tree Dancong*.
+  3. **Chinese name** (`chinese_name`): exactly as printed (陳年母樹單丛).
+  `tea_path` reads all three back in one answer.
 - Give him each word's meaning in one line. Every word that sets the tea apart
   becomes a Wisdom need in step 5.
 - Net weight is the pack size. A stamp such as 珍藏 (reserve) is a lot fact. A seal
@@ -54,8 +56,8 @@ the cost, the amount, his words, his photos, and the seller's answers.
   (产区), and the tree's age (树龄). For the first tea the seller answered
   是微小产区鸡笼刊的母树 / 香型属于芝兰香 树龄300年左右: line Jilong Kan, aroma
   type Zhi Lan Xiang, tree about 300 years.
-- **The line goes in the title when the seller names it** (Adrian, 2026-12-15):
-  *Jilong Kan Mother Tree Dancong*. The pinyin and the characters stay as printed.
+- **The line goes in the given name when the seller names it** (Adrian, 2026-12-15):
+  *Jilong Kan Mother Tree Dancong*. The name and the Chinese name stay as printed.
   Seller's facts go in the Curate record (`cultivar` for line and aroma type,
   `age_quoted` for tree age, with "(seller)").
 - **A word on the label is a source description, not a variety, until research
@@ -134,7 +136,7 @@ he has now, where they are kept, and how the tea travelled.
 ## 4. File it
 
 `curate_add_tea` under the vendor (`bought` with state `received`, `chinese_name`,
-the pinyin as `name`, the English as `shop_name`, the price as quoted), which gives
+the name as `name`, the given name as `shop_name`, the price as quoted), which gives
 it its V..T.. code; then `curate_promote_tea` for the shop product, and the names,
 cost and stock on the product (`update_tea_catalog`, `update_tea_pricing`).
 
