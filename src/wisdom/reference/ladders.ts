@@ -26,7 +26,7 @@ export interface Rung {
   state: RungState;
   /** The Wisdom page that writes this rung up, when one is written or drafted. */
   pageId?: string;
-  /** For a fact: whose word it is. */
+  /** For a fact: its source, for our records only; never said on the page. */
   source?: 'seller' | 'checked' | null;
 }
 

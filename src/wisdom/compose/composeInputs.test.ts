@@ -363,7 +363,7 @@ describe('composeInputs', () => {
 
 describe('valuable facts are always told', () => {
   const pages = [{ id: 'phoenix-mountain', kind: 'major_region', label: 'Phoenix Mountain' }] as const;
-  it('reads plant kind, age and mountain with whose word each is', () => {
+  it('reads plant kind, age and mountain with the source of each', () => {
     const facts = valuableFacts({ id: 'x', product_name: 'X', plant_kind: 'mother_tree', plant_age_years: 300, place_mountain: 'phoenix-mountain', place_mountain_source: 'checked' }, pages);
     expect(facts.map(fact => [fact.ladder, fact.source])).toEqual([['plant', 'seller'], ['plant', 'seller'], ['place', 'checked']]);
     expect(facts[0].mustSay.test('the mother tree on the slope')).toBe(true);

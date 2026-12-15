@@ -47,9 +47,10 @@ bush, old tree or gushu, wild, a tree's age, and a named mountain or area are wh
 make a tea worth more, so whenever the seller, the label or the record gives one, it
 is on the page, even when we cannot check it. Each lives in its own field on the tea
 (plant kind, plant age, mountain, each with a source: seller or checked; built in the
-Tea details sheet), never only in the name or the description. Unchecked, it is said
-plainly with whose word it is ("a tree the grower puts at about 300 years old"), never
-hedged into doubt and never left out.
+Tea details sheet), never only in the name or the description. It is said plainly as
+fact ("a mother tree about 300 years old"): we trust the grower, so the page never says
+whose word it is ("grower's word", "the seller says", "we're told") and never hedges.
+The source field is for us, not the page.
 
 Two things sit outside the ladders and always come first: **this lot** (the
 tea's own facts, its `description`) and **Adrian's note** (his words, at the top of
@@ -226,7 +227,7 @@ when they are written.
 | Choosing leads and depths | `leadLadders()` in `src/wisdom/compose/composeInputs.ts`, read by `scripts/tea-wisdom-compose/compose.mjs` | to build; today's layer order is the fallback |
 | What is missing, ranked by how many teas need it | `scripts/tea-wisdom-compose/needs.mjs`, one row per rung and depth | to extend |
 | Notes per kind as taste wheel words, offered when tasting | `notice-*` claims carry wheel word ids; the tasting wheel reads them | to build |
-| Plant kind, plant age and mountain, always told with whose word | `plant_kind`, `plant_age_years`, `place_mountain` and their `_source` on the Curate tea and the product (PRs 958, 960); `valuableFacts()` in `composeInputs.ts` hands them to the writer and `entryProblems` refuses an entry that leaves one out | live |
+| Plant kind, plant age and mountain, always said plainly as fact | `plant_kind`, `plant_age_years`, `place_mountain` and their `_source` on the Curate tea and the product (PRs 958, 960); `valuableFacts()` in `composeInputs.ts` hands them to the writer and `entryProblems` refuses an entry that leaves one out | live |
 | The facts a tea holds | Edit > Tea details (`ProductDetailsEditor`), one field per ladder | strain and "+" facts live (PR 946); bush, season and keeping to add |
 
 ## 9. Build order

@@ -133,6 +133,8 @@ The split exists so structural accent can shift toward aged brass (or another to
 | Mono | Plus Jakarta Sans 500 + `tabular-nums` | 500 | Prices, weights, codes, tabular numerics. **Rebound from IBM Plex Mono** — clean geometric numerals, no dotted zero, still column-aligns. |
 | Chinese | Noto Serif SC | 200/400/700 | Chinese product names |
 
+**Numbers are always lining figures (Adrian, banned for good 2026-12-15).** Cormorant and Lora draw old-style figures by default, where 3, 4, 5, 7 and 9 drop below the line; never use them for a number. `body` sets `lining-nums` and `'lnum' 1` and everything inherits it. Never ask for `oldstyle-nums` or `'onum'`, and never write the CSS `font:` shorthand (it resets both, which is how the tea page's year fell back to old-style); write `font-size`, `line-height` and `font-family` separately. `font: inherit` is fine. Guard: `src/styles/liningFigures.test.ts`.
+
 ### Type scale
 
 Use these named patterns directly, not arbitrary `text-Npx` combinations.
