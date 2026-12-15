@@ -17,3 +17,11 @@ export function readPhotoRoles(raw: unknown): PhotoRoles {
   for (const [url, place] of Object.entries(value as Record<string, unknown>)) if (url && isPlace(place)) roles[url] = place;
   return roles;
 }
+
+/** The shot a shop row shows for a tea: its dry leaf, the photo whose file name
+ *  says leaf (`…-leaf.webp`). No such photo, no leaf: a bowl or cup shot is never
+ *  cropped into, so the row shows only leaves (Adrian, 2026-12-15). */
+export function shopLeafPhoto(image: string | null | undefined, more?: readonly string[] | null): string | null {
+  const photos = [image, ...(more ?? [])].filter((url): url is string => Boolean(url));
+  return photos.find(url => /(^|[-_/.])leaf([-_.]|$)/i.test(url.split('?')[0].split('/').pop() ?? '')) ?? null;
+}
