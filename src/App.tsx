@@ -215,7 +215,7 @@ import { useFavoritesSync } from './hooks/useFavoritesSync';
 import { useOfflineSync } from './hooks/useOfflineSync';
 import { useTastingJournalSync } from './hooks/useTastingJournalSync';
 import { useTeaDiscoverySync } from './hooks/useTeaDiscoverySync';
-import { useCompassSync } from './hooks/useCompassSync';
+const CompassSync = lazyPreload(() => import('./hooks/CompassSync'));
 import { useNotesSync } from './hooks/useNotesSync';
 import { OFFERINGS_PATH, pathToSection, sectionToPath } from './lib/routes';
 import { useSectionKeys } from './hooks/useSectionKeys';
@@ -238,7 +238,7 @@ import { BottomTabBar } from './components/BottomTabBar';
 import { SiteMenu } from './components/SiteMenu';
 import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
 const AdvisePage = lazyPreload(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })), EmblemLoader);
-import AboutPage from './AboutPage';
+const AboutPage = lazyPreload(() => import('./AboutPage'), EmblemLoader);
 import PrivacyPage from './pages/PrivacyPage';
 import PhotographsPage from './pages/PhotographsPage';
 // The home page. Imported statically, as the page it replaced was: it is the
@@ -248,6 +248,8 @@ import PhotographsPage from './pages/PhotographsPage';
 import HomeV2Page from './pages/HomeV2Page';
 import Footer from './components/shared/Footer';
 import { ErrorBoundary } from './admin/components/ErrorBoundary';
+// Draws nothing when its part fails (fallback={null}); the admin one above reloads the page.
+import { ErrorBoundary as QuietBoundary } from './components/shared/ErrorBoundary';
 import { teaHouseRoutes, TeaHousesOverviewPage } from './pages/teaHouses/teaHouseRoutes';
 import { WisdomFallback } from './pages/wisdom/frame';
 import { PullToRefreshIndicator } from './components/shared/PullToRefreshIndicator';
@@ -338,7 +340,6 @@ const AppContent = () => {
   useOfflineSync(syncEnabled);
   useTastingJournalSync(syncEnabled);
   useTeaDiscoverySync(syncEnabled);
-  useCompassSync(syncEnabled);
   useNotesSync(syncEnabled);
 
   const queryClient = useQueryClient();
@@ -1437,7 +1438,7 @@ const AppContent = () => {
       )}
 
       {/* --- GLOBAL SEARCH --- */}
-      <Suspense fallback={null}><GlobalSearch isOpen={showGlobalSearch || findOpen} onClose={() => { setShowGlobalSearch(false); closeFind(); }} /></Suspense>
+      <QuietBoundary fallback={null}><Suspense fallback={null}><CompassSync enabled={syncEnabled} /></Suspense></QuietBoundary> <QuietBoundary fallback={null}><Suspense fallback={null}><GlobalSearch isOpen={showGlobalSearch || findOpen} onClose={() => { setShowGlobalSearch(false); closeFind(); }} /></Suspense></QuietBoundary>
 
       {/* --- YOUR TABLE MODAL --- */}
       {showAccountModal && !tablePage.open && (
