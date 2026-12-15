@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useAppStore } from '../../../lib/store';
 import { clearImportCorrection, loadImportCorrection, saveImportCorrection } from './importDraftStorage';

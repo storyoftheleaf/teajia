@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import type { TeaCompassEntry } from './types';

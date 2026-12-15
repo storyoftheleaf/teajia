@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React from 'react';
 import { ClipboardList, FlaskConical } from 'lucide-react';
 import { CurateActionBand, type CurateActionSpec } from './CuratePrimitives';

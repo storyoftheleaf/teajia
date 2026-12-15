@@ -1,3 +1,4 @@
+import '../styles/manage-rooms.css';
 import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import { lazyPreload } from '../lib/lazyWithRetry';
 import { registerRoutePreloads } from '../lib/routePreload';

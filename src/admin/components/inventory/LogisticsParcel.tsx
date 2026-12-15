@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React from 'react';
 import type { LogisticsOrder, LogisticsPurchaseLine } from '../../../lib/logisticsTypes';
 import { logisticsNumber as n, logisticsUnit as unit } from './LogisticsControls';

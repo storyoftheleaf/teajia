@@ -942,9 +942,14 @@
       "fonts": 0
     },
     "src/styles/card-utilities.css": {
-      "colors": 174,
-      "sizes": 627,
-      "fonts": 19
+      "colors": 170,
+      "sizes": 215,
+      "fonts": 15
+    },
+    "src/styles/manage-rooms.css": {
+      "colors": 4,
+      "sizes": 412,
+      "fonts": 4
     },
     "src/styles/reader-animations.css": {
       "colors": 4,

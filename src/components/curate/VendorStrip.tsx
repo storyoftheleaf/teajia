@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { motion, AnimatePresence } from 'framer-motion';

@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useState } from 'react';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import type { TastingData } from '../../types';

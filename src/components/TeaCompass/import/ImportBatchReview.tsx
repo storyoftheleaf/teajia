@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { CurateJourney } from '../types';
 import type { CurateImportAnnotation, CurateImportDetail, CurateImportItem, CurateImportItemUpdate, LookupState } from '../../../lib/api';

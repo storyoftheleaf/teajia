@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import type { ReactNode } from "react";
 import { BottomSheet, SheetRow } from '../../../../components/shared/BottomSheet';
 import { TYPOGRAPHY_CLASSES as T } from '../../../../designTokens';

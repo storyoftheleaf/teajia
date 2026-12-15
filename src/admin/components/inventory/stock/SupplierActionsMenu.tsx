@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import { ChevronDown, ChevronRight, Pencil } from 'lucide-react';
 import { AnchoredMenu } from '../../../../components/shared/AnchoredMenu';
 import type { Product } from '../../../../admin/types';

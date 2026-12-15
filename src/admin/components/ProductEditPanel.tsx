@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { CapturePhotoImage, getStockCapturePhotoId, useCapturePhotoUrl } from '../../components/curate/CapturePhotoImage';
 import { VendorFace } from '../../components/vendors/VendorFace';
 import { VendorFaceSheet, VendorFacesButton } from '../../components/vendors/VendorFaceSheet';

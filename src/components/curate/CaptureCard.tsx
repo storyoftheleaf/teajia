@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { RecordTools } from './RecordTools';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { StructuredTeaFields } from './StructuredTeaFields';

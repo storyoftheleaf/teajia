@@ -1,3 +1,4 @@
+import '../styles/manage-rooms.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BrowseCard } from '../components/TeaCompass/BrowseCard';
 import { librarySupplierGroups } from '../components/TeaCompass/librarySupplierGroups';

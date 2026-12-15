@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useCallback, useState } from 'react';
 import type { Currency } from '../../admin/types';
 import { GRAM_PRESETS, TEA_FORMS, type TeaForm } from './types';

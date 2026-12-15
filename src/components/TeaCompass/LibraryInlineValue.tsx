@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useEffect, useRef, useState } from 'react';
 
 export function LibraryInlineValue({ value, display, label, onSave, readOnly, numeric, hint, multiline = false, className = '' }: {

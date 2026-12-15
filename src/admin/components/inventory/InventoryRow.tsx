@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import type { FormPricingChanges } from './stock/FormPricingSheet';
 import { StockMobileRecord, useStockPhone } from './stock/StockMobileRecord';
 import React, { useLayoutEffect, useRef } from 'react';

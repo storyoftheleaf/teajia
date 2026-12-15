@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import { useRef, useState } from 'react';
 import { BottomSheet } from '../../../../components/shared/BottomSheet';
 import { TYPOGRAPHY_CLASSES as T } from '../../../../designTokens';
