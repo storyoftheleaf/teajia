@@ -22833,7 +22833,7 @@ const handleGetPeopleFound: Handler = async (_request, env, params) => {
     JOIN accounts a ON a.id = p.account_id
     WHERE j.product_id = ? AND COALESCE(j.archived, 0) = 0 AND ${TASTING_LOT_IS_PUBLIC}
   `).bind(params.id).all<JournalRow>();
-  return json({ found: peopleFound(results ?? []) });
+  return noStoreJson({ found: peopleFound(results ?? []) });
 };
 
 const handleGetMainPageTastingExcerpts: Handler = async (_request, env, params) => {

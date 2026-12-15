@@ -5557,7 +5557,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 }
 .tea-cup__words {
   margin: 0;
-  font-family: var(--font-display); font-style: italic;
+  font-family: var(--font-display); font-style: italic; font-variant-numeric: lining-nums;
   font-size: var(--fs-ui-20); line-height: 1.35;
   color: var(--tea-text);
   text-wrap: balance;
