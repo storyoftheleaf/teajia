@@ -30,3 +30,10 @@ it('keeps a typed zero as a cost', async () => {
   db.sqlite.prepare(`UPDATE products SET cost_amount = 0, cost_currency = 'Yuan' WHERE id = 'new'`).run();
   expect((await readNeedsCost(db as unknown as D1Database, 'shop')).teas.map(tea => tea.id)).toEqual(['older']);
 });
+
+it('carries the grams already recorded as bought, so the form keeps them', async () => {
+  db.sqlite.prepare(`UPDATE products SET quantity_purchased = 1000 WHERE id = 'new'`).run();
+  const needs = await readNeedsCost(db as unknown as D1Database, 'shop');
+  expect(needs.teas.find(tea => tea.id === 'new')?.purchased).toBe(1000);
+  expect(needs.teas.find(tea => tea.id === 'older')?.purchased).toBeNull();
+});

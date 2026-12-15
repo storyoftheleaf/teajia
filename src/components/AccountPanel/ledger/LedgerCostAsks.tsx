@@ -7,37 +7,32 @@
 import React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { API_URL, api, authedFetch } from '../../../lib/api';
-import { SHOP_CURRENCY_KEYS } from '../../../lib/currency';
+import { readPersonalTeaMoney } from '../../../lib/personalTeaMoney';
 import { NEEDS_COST_KEY, type NeedsCost } from '../../../lib/needsCostTypes';
 import { enteredNumber } from '../../../admin/productUpdatePayload';
+import { TeaChestMoneyFields, emptyMoneyFields, type MoneyFieldsValue } from '../TeaChestMoneyFields';
 import { LedgerAsk, LedgerTile } from './ledgerParts';
 
 const fetchNeedsCost = (): Promise<NeedsCost> => authedFetch(`${API_URL}/api/inventory/needs-cost`);
-const CURRENCIES = SHOP_CURRENCY_KEYS.filter(key => key !== 'UNK');
-const FIELD = 'h-8 rounded border border-tea-border bg-tea-bg px-2 font-sans text-ui-13 text-tea-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold';
+const FIELD = 'h-8 w-full rounded border border-tea-border bg-tea-bg px-2 font-sans text-ui-13 text-tea-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold';
 
 function CostForm({ tea, onDone }: { tea: NeedsCost['teas'][number]; onDone: () => void }) {
   const queryClient = useQueryClient();
-  const [amount, setAmount] = React.useState('');
-  const [currency, setCurrency] = React.useState('Yuan');
-  const [grams, setGrams] = React.useState(String(tea.grams));
-  const cost = enteredNumber(amount);
+  const [money, setMoney] = React.useState<MoneyFieldsValue>(emptyMoneyFields);
+  // Grams already recorded as bought stay as they are; stock at hand is only the offer when none is.
+  const [grams, setGrams] = React.useState(String(tea.purchased ?? tea.grams));
+  const cost = enteredNumber(money.amount);
+  const paid = readPersonalTeaMoney(cost, money.currency);
   const forGrams = enteredNumber(grams);
   const save = useMutation({
-    mutationFn: () => api.products.updateCommercial(tea.id, { cost_amount: cost, cost_currency: currency, quantity_purchased: forGrams }),
+    mutationFn: () => api.products.updateCommercial(tea.id, { cost_amount: paid?.amount, cost_currency: paid?.currency, quantity_purchased: forGrams }),
     onSuccess: () => { void queryClient.invalidateQueries({ queryKey: NEEDS_COST_KEY }); onDone(); },
   });
-  const ready = cost !== null && cost >= 0 && forGrams !== null && forGrams > 0 && !save.isPending;
+  const ready = paid !== null && forGrams !== null && forGrams > 0 && !save.isPending;
   return (
-    <form className="mt-2 flex flex-wrap items-center gap-2 border-t border-tea-border pt-2"
+    <form className="mt-2 flex flex-wrap items-end gap-2 border-t border-tea-border pt-2"
       onSubmit={event => { event.preventDefault(); if (ready) save.mutate(); }}>
-      <label className="sr-only" htmlFor={`cost-${tea.id}`}>Paid</label>
-      <input id={`cost-${tea.id}`} inputMode="decimal" autoFocus placeholder="Paid" value={amount}
-        onChange={event => setAmount(event.target.value)} className={`${FIELD} num w-16`} />
-      <label className="sr-only" htmlFor={`cur-${tea.id}`}>Money</label>
-      <select id={`cur-${tea.id}`} value={currency} onChange={event => setCurrency(event.target.value)} className={FIELD}>
-        {CURRENCIES.map(key => <option key={key} value={key}>{key}</option>)}
-      </select>
+      <div className="min-w-0 flex-1"><TeaChestMoneyFields label="Paid" value={money} onChange={setMoney} fieldClass={FIELD} required /></div>
       <span className="font-sans text-ui-12 text-tea-text-sec">for</span>
       <label className="sr-only" htmlFor={`g-${tea.id}`}>Grams</label>
       <input id={`g-${tea.id}`} inputMode="numeric" value={grams} onChange={event => setGrams(event.target.value)} className={`${FIELD} num w-14`} />

@@ -15,7 +15,7 @@ export async function readNeedsCost(db: D1Database, accountId: string): Promise<
     AND COALESCE(p.status, '') <> 'Archived' AND p.type IN (${types.map(() => '?').join(', ')})`;
   const [rows, total] = await Promise.all([
     db.prepare(
-      `SELECT p.id, COALESCE(p.given_name, p.product_name) AS name, p.stock_grams AS grams,
+      `SELECT p.id, COALESCE(p.given_name, p.product_name) AS name, p.stock_grams AS grams, p.quantity_purchased AS purchased,
               tea_compass_entries.vendor_tea_number AS tea_number, tea_compass_entries.category AS tea_category,
               ${TEA_VENDOR_CODE} AS vendor_code
          FROM products p
@@ -23,7 +23,7 @@ export async function readNeedsCost(db: D1Database, accountId: string): Promise<
         WHERE ${where}
         ORDER BY p.created_at DESC
         LIMIT 6`,
-    ).bind(accountId, ...types).all<{ id: string; name: string | null; grams: number; tea_number: number | null; tea_category: string | null; vendor_code: string | null }>(),
+    ).bind(accountId, ...types).all<{ id: string; name: string | null; grams: number; purchased: number | null; tea_number: number | null; tea_category: string | null; vendor_code: string | null }>(),
     db.prepare(`SELECT count(*) AS n FROM products p WHERE ${where}`).bind(accountId, ...types).first<{ n: number }>(),
   ]);
   return {
@@ -33,6 +33,7 @@ export async function readNeedsCost(db: D1Database, accountId: string): Promise<
       name: (row.name ?? '').trim() || 'A tea',
       code: teaShortCode(row.vendor_code, row.tea_number == null ? null : Number(row.tea_number), row.tea_category),
       grams: Number(row.grams),
+      purchased: row.purchased != null && Number(row.purchased) > 0 ? Number(row.purchased) : null,
     })),
   };
 }
