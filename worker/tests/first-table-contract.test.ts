@@ -41,7 +41,7 @@ async function credential() {
 }
 
 beforeEach(() => {
-  db = new SqliteD1('migrations', '0158');
+  db = new SqliteD1('migrations', '0179');
   seedIdentity(db, { userId: 'guest', accountId: 'shop-a' });
   seedIdentity(db, { userId: 'other-user', accountId: 'shop-b' });
   db.exec(`

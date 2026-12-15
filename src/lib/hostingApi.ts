@@ -61,7 +61,21 @@ export interface PourInvite {
   answered_by_you: boolean;
 }
 /** A gathering the caller said yes to pour at, still to come (worker/src/gatheringPourers.ts readMyPourings). */
+/** A tea a pourer brings; offered, it carries a price for that gathering's guests only. */
+export interface BroughtTea {
+  id: string;
+  name: string;
+  cellar_item_id: string | null;
+  offered: boolean;
+  price_amount: number | null;
+  price_currency: string | null;
+  price_grams: number | null;
+}
 export interface MyPouring {
+  /** The pourer's own yes, which the teas they bring hang from. */
+  id: string;
+  whatsapp: string | null;
+  teas: BroughtTea[];
   title: string;
   slug: string;
   event_date: string;
@@ -291,6 +305,13 @@ export function createTablesApi({ apiUrl, authedFetch }: HostingApiDependencies)
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/pourers/${encodeURIComponent(pourerId)}/withdraw`, { method: 'PUT' }),
     /** The gatherings the caller pours at, for Your place on Your Table. */
     myPourings: (): Promise<{ pourings: MyPouring[] }> => authedFetch(`${apiUrl}/api/me/pouring`),
+    /** The teas the caller brings to a gathering they pour at, and the door to offer one to its guests. */
+    bringTea: (pouringId: string, tea: { name: string; cellar_item_id?: string | null }): Promise<{ pourings: MyPouring[] }> =>
+      authedFetch(`${apiUrl}/api/me/pouring/${encodeURIComponent(pouringId)}/teas`, { method: 'POST', body: JSON.stringify(tea) }),
+    dropTea: (pouringId: string, teaId: string): Promise<{ pourings: MyPouring[] }> =>
+      authedFetch(`${apiUrl}/api/me/pouring/${encodeURIComponent(pouringId)}/teas/${encodeURIComponent(teaId)}`, { method: 'DELETE' }),
+    offerTea: (pouringId: string, teaId: string, offer: { offered: false } | { offered: true; price_amount: number; price_currency: string; price_grams: number; whatsapp: string }): Promise<{ pourings: MyPouring[] }> =>
+      authedFetch(`${apiUrl}/api/me/pouring/${encodeURIComponent(pouringId)}/teas/${encodeURIComponent(teaId)}/offer`, { method: 'PUT', body: JSON.stringify(offer) }),
     /** The pour invite's own link, read and answered by the person asked (signed in for a yes). */
     pourInvite: (token: string): Promise<{ invite: PourInvite }> =>
       authedFetch(`${apiUrl}/api/pour/${encodeURIComponent(token)}`),

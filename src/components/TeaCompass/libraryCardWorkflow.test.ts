@@ -8,6 +8,13 @@ describe('Library inline workflow', () => {
     expect(libraryInlinePatch(tea, 'name', 'Oil-Paper Brick')).toEqual({ name: 'Oil-Paper Brick', ageQuoted: '1980s' });
     expect(libraryInlinePatch(tea, 'year', '1990s')).toEqual({ year: undefined, ageQuoted: '1990s', name: 'Oil-Paper Tea Brick' });
   });
+  it('shows the tea\'s year, never a quoted age in other words, and keeps those words on a new year', () => {
+    const dancong = { ...createEmptyEntry(), name: 'Mother Tree Dancong', year: 2006, ageQuoted: 'mother tree about 300 years old (seller)' };
+    expect(libraryIdentity(dancong).year).toBe('2006');
+    expect(libraryIdentity({ ...dancong, year: undefined }).year).toBe('');
+    expect(libraryInlinePatch(dancong, 'year', '2007')).toEqual({ year: 2007 });
+    expect(libraryInlinePatch({ ...dancong, ageQuoted: '2005' }, 'year', '2007')).toEqual({ year: 2007, ageQuoted: null });
+  });
   it('writes the source quote unchanged even when viewing another currency', () => {
     expect(libraryCardAmounts(tea, 'USD', [{ currency: 'Yuan', rateToUSD: 5 }])).toMatchObject({ quote: '100.00', perGram: '0.4', sourceCurrency: 'CNY' });
     expect(libraryInlinePatch(tea, 'priceAmount', '600')).toEqual({ priceAmount: 600 });

@@ -71,13 +71,15 @@ export function RecordVoice({ entryId, compact = false }: { entryId: string; com
   </div>;
 }
 
-type RecordFieldSection = 'all' | 'identity' | 'description' | 'notes' | 'quote' | 'provenance' | 'attributes';
+type RecordFieldSection = 'all' | 'identity' | 'description' | 'notes' | 'quote' | 'provenance' | 'attributes' | 'origin';
 /** `givenName`: on Tea details the attributes start with the shop's own name
  *  for the tea in place of the Chinese name (Adrian, 2026-11-29). */
 export function TeaRecordFields({ entry, onChange, section = 'all', flat = false, givenName }: { entry: TeaCompassEntry; onChange: (patch: Partial<TeaCompassEntry>) => void; section?: RecordFieldSection; flat?: boolean; givenName?: { value: string; onCommit: (text: string) => void } }) {
   const Group = flat ? 'section' : 'details';
   const Heading = flat ? 'h3' : 'summary';
   const show = (value: RecordFieldSection) => section === 'all' || section === value;
+  // Origin alone: where the names, type, form and grade are picked above it (Tea details).
+  if (section === 'origin') return <TextField label="Origin" value={entry.originRegion} onCommit={originRegion => onChange({ originRegion })} />;
   return <section aria-label="Edit tea record" className="space-y-4 min-w-0">
     {(show('identity') || section === 'attributes') && <><div className={section === 'attributes' ? 'grid grid-cols-2 gap-3' : 'grid grid-cols-1 sm:grid-cols-2 gap-3'}>
       {section !== 'attributes' && <TextField label="Tea name" value={entry.name} onCommit={name => onChange({ name })} />}

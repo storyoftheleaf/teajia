@@ -12,7 +12,7 @@ describe('your place', () => {
   });
 
   it('says the day, their hours and the area', () => {
-    const meta = pouringMeta({ title: 'Winter teas', slug: 's', event_date: '2026-12-20T07:00:00.000Z', timezone: 'Asia/Makassar', area: 'Sayan', arrive_from: '15:00', arrive_until: '18:00', host: 'Mei' });
+    const meta = pouringMeta({ id: 'p', whatsapp: null, teas: [], title: 'Winter teas', slug: 's', event_date: '2026-12-20T07:00:00.000Z', timezone: 'Asia/Makassar', area: 'Sayan', arrive_from: '15:00', arrive_until: '18:00', host: 'Mei' });
     expect(meta).toContain('there 3:00 to 6:00');
     expect(meta).toContain('Sayan');
   });

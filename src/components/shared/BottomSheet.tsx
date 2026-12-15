@@ -31,6 +31,10 @@ interface BottomSheetProps {
   /** Opens to the top of the screen and hides the phone's bottom bar while open: for a
    *  record you work in (Tea details), so nothing sits over it (Adrian, 2026-12-15). */
   full?: boolean;
+  /** One thin row: the close X on the left of the drag handle, the title read
+   *  out but not shown. For a record whose own top names it (Tea details;
+   *  Adrian, 2026-12-15: "slim your shit down"). */
+  slim?: boolean;
   children: React.ReactNode;
 }
 
@@ -50,7 +54,7 @@ function useHideBottomBar(hide: boolean) {
 }
 
 export const BottomSheet: React.FC<BottomSheetProps> = ({
-  open, onOpenChange, title, description, large = false, className, quiet = false, full = false, children,
+  open, onOpenChange, title, description, large = false, className, quiet = false, full = false, slim = false, children,
 }) => {
   const maxHeight = full ? undefined : large ? '92vh' : '78vh';
   useHideBottomBar(open && full);
@@ -75,41 +79,53 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
               '0 -10px 40px -8px rgb(var(--tea-bg-rgb) / 0.7), inset 0 1px 0 rgb(var(--tea-gold-rgb) / 0.08)',
           }}
         >
-          {/* Drag handle: Vaul listens to drag gestures on the entire
-              Content; the visible bar is purely an affordance. */}
-          <div className="flex justify-center pt-2 pb-1 shrink-0" aria-hidden>
-            <div className="w-10 h-1 rounded-full bg-tea-text-sec/40" />
-          </div>
-
-          {/* Title row: Cancel on the left per project Cancel/Close rules */}
-          <div className="flex items-center gap-3 px-4 pt-2 pb-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => onOpenChange(false)}
-              className="tap-target text-tea-text-sec hover:text-tea-text transition-colors"
-              aria-label="Close"
-            >
-              <X size={18} strokeWidth={1.75} />
-            </button>
-            <div className="flex-1 min-w-0">
-              <Drawer.Title
-                className="bottom-sheet-title text-base text-tea-text font-medium truncate"
-                style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.02em' }}
-              >
-                {title}
-              </Drawer.Title>
-              {description && (
-                <Drawer.Description className="bottom-sheet-description text-ui-11 text-tea-text-sec truncate">
-                  {description}
-                </Drawer.Description>
-              )}
-              {!description && (
-                // Always emit a Description for a11y (Drawer requires it),
-                // visually hidden when none was supplied.
-                <Drawer.Description className="sr-only">{title}</Drawer.Description>
-              )}
+          {slim ? (
+            <div className="bottom-sheet-slim-head" data-testid="bottom-sheet-slim-head">
+              <button type="button" onClick={() => onOpenChange(false)} className="tap-target text-tea-text-sec hover:text-tea-text transition-colors" aria-label="Close">
+                <X size={16} strokeWidth={1.75} />
+              </button>
+              <div className="w-10 h-1 rounded-full bg-tea-text-sec/40" aria-hidden />
+              <span className="w-11" aria-hidden />
+              <Drawer.Title className="sr-only">{title}</Drawer.Title>
+              <Drawer.Description className="sr-only">{description || title}</Drawer.Description>
             </div>
-          </div>
+          ) : <>
+            {/* Drag handle: Vaul listens to drag gestures on the entire
+                Content; the visible bar is purely an affordance. */}
+            <div className="flex justify-center pt-2 pb-1 shrink-0" aria-hidden>
+              <div className="w-10 h-1 rounded-full bg-tea-text-sec/40" />
+            </div>
+
+            {/* Title row: Cancel on the left per project Cancel/Close rules */}
+            <div className="flex items-center gap-3 px-4 pt-2 pb-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => onOpenChange(false)}
+                className="tap-target text-tea-text-sec hover:text-tea-text transition-colors"
+                aria-label="Close"
+              >
+                <X size={18} strokeWidth={1.75} />
+              </button>
+              <div className="flex-1 min-w-0">
+                <Drawer.Title
+                  className="bottom-sheet-title text-base text-tea-text font-medium truncate"
+                  style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.02em' }}
+                >
+                  {title}
+                </Drawer.Title>
+                {description && (
+                  <Drawer.Description className="bottom-sheet-description text-ui-11 text-tea-text-sec truncate">
+                    {description}
+                  </Drawer.Description>
+                )}
+                {!description && (
+                  // Always emit a Description for a11y (Drawer requires it),
+                  // visually hidden when none was supplied.
+                  <Drawer.Description className="sr-only">{title}</Drawer.Description>
+                )}
+              </div>
+            </div>
+          </>}
 
           {/* Body, scrollable list/grid lives here. The bottom padding
               clears the BottomTabBar (52px + safe area) so the last option

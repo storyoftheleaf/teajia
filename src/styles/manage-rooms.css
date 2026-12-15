@@ -1231,7 +1231,8 @@
 
 .library-details-sheet .tea-record-panel { height:auto; }
 
-.library-details-sheet [data-testid="tea-record-scroll"] { overflow:visible; padding-inline:8px; }
+.library-details-sheet [data-testid="tea-record-scroll"] { overflow:visible; padding-inline:var(--space-4); }
+.library-details-sheet .bottom-sheet-full-body { padding-inline:0; }
 
 .library-card-subrow > button.library-card-type { flex:0 0 auto; min-height:32px; padding:0 0 0 8px; font-size: var(--fs-ui-11); }
 
@@ -3083,6 +3084,7 @@
 .decision-pair { display: inline-flex; min-width: 0; align-items: stretch; }
 
 .decision-pair-full { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+.decision-pair-full:has(> [data-answer='have']) { grid-template-columns: 1fr 1fr 1fr; }
 
 .decision-pair-word { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: var(--tap-min); min-width: 0; padding-inline: var(--space-3); color: var(--tea-text-sec); font-size: var(--fs-ui-13); white-space: nowrap; transition: color 120ms ease-out, background-color 120ms ease-out; }
 
