@@ -13,7 +13,7 @@ export const LADDERS: readonly { id: LadderId; label: string }[] = [
   { id: 'plant', label: 'Plant' },
   { id: 'place', label: 'Place' },
   { id: 'making', label: 'Picking and making' },
-  { id: 'time', label: 'Time' },
+  { id: 'time', label: 'Age' },
   { id: 'flavor', label: 'Flavor' },
   { id: 'story', label: 'Story' },
 ];
