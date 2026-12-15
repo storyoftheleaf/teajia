@@ -9,7 +9,7 @@ import { resolveContactChannels } from '../lib/contact';
 import { INSTAGRAM_URL } from '../lib/siteMeta';
 import { Icons } from '../components/Icons';
 
-export const CONTACT_EMAIL = 'hello@teajia.com';
+const CONTACT_EMAIL = 'hello@teajia.com';
 
 /**
  * Every way to reach Teajia on one page, linked from the footer (Adrian,
