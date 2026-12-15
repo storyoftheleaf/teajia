@@ -62,7 +62,8 @@ describe('Wisdom in the shared product page', () => {
       name: 'Inward', variant: 'Liu Bao', year: '', origin: '',
       description: opening, tags: [], image: '', cost_price: '', stock_g: 0, ordersPaused: true,
     });
-    expect(markup).toContain(opening);
+    // The line links what it names (Liu Bao), so read it as text.
+    expect(markup.replace(/<[^>]+>/g, '')).toContain(opening);
     expect(markup).not.toContain('data-composed-entry="' + id + '"');
     expect(markup).not.toMatch(/Cangwu|1980/);
     expect(markup).toContain('Ordering is paused while we count this tea.');

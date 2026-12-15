@@ -311,6 +311,7 @@ import { stockPlaceRoutes } from './stockPlaceRoutes';
 import { guestWhatsAppUrl } from './guestWhatsApp';
 import { uploadImageKey } from './uploadImageKey';
 import { bumpPublicEdgeGeneration, publicEdgeRule, servePublicEdge } from './publicEdgeCache';
+import { peopleFound, type JournalRow } from './tastingFound';
 
 interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv {
   DB: D1Database;
@@ -22822,6 +22823,19 @@ const handleGetProductImpressions: Handler = async (_request, env, params) => {
   return tastingExcerptResponse(results);
 };
 
+// Public: GET /api/products/:id/people-found. The taste words tasters of a public
+// tea keep choosing, two people at least, most found first, no counts (tastingFound.ts).
+const handleGetPeopleFound: Handler = async (_request, env, params) => {
+  const { results } = await env.DB.prepare(`
+    SELECT j.user_id, j.note, j.tasting
+    FROM customer_tasting_journal j
+    JOIN products p ON p.id = j.product_id
+    JOIN accounts a ON a.id = p.account_id
+    WHERE j.product_id = ? AND COALESCE(j.archived, 0) = 0 AND ${TASTING_LOT_IS_PUBLIC}
+  `).bind(params.id).all<JournalRow>();
+  return noStoreJson({ found: peopleFound(results ?? []) });
+};
+
 const handleGetMainPageTastingExcerpts: Handler = async (_request, env, params) => {
   const { results } = await env.DB.prepare(`
     SELECT i.* ${PUBLIC_TASTING_EXCERPTS_FROM} AND a.slug = ? AND i.show_on_main_page = 1
@@ -35502,6 +35516,7 @@ const routes: [string, string, Handler][] = [
   ['PUT', '/api/admin/tasting-impressions/:id/placements', handleUpdateTastingExcerptPlacements],
   ['PUT', '/api/admin/tasting-impressions/:id/words', handleCorrectTastingExcerpt],
   ['GET', '/api/products/:id/impressions', handleGetProductImpressions],
+  ['GET', '/api/products/:id/people-found', handleGetPeopleFound],
   ['GET', '/api/s/:slug/tasting-excerpts', handleGetMainPageTastingExcerpts],
   ['GET', '/api/tea-discovery', handleGetTeaDiscovery],
   ['PUT', '/api/tea-discovery', handlePutTeaDiscovery],

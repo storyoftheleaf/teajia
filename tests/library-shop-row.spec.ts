@@ -1,6 +1,6 @@
 import { test, expect, type Page } from './fixtures';
 import { expectNoUnhandledCompassApi, installCompassHarness, openCompass } from './helpers/compassHarness';
-import { openRecordSection } from './helpers/teaRecord';
+import { openRecordSection, editDescription } from './helpers/teaRecord';
 
 const entryId = 'library-shop-row';
 const photo = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/%3E';
@@ -58,8 +58,7 @@ test.describe('Library compact row and shared tea record', () => {
     await openRecordSection(page, 'Source material');
     await expect(record.getByRole('textbox', { name: 'Notes', exact: true })).toHaveValue('smoky apricot');
     await openRecordSection(page, 'Story & description');
-    await record.getByRole('textbox', { name: 'Description', exact: true }).fill('A clear working description');
-    await record.getByRole('textbox', { name: 'Notes', exact: true }).click();
+    await editDescription(page, 'A clear working description');
     await expect.poll(() => page.evaluate(async id => {
       // @ts-expect-error Vite source module.
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');

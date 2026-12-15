@@ -96,6 +96,11 @@ Adrian remembers sellers by face and by the Chinese name on their card, not by n
   <vendor's city>" and do not ask: storage is optional (Adrian, 2026-12-15: "You
   don't have to ask me about that, unless I say something about the storage. We
   can say it was stored dry in Guangzhou"). Take his words over it when he gives them.
+  The vendor's city says only where the seller keeps the tea now, never how long
+  it was there: the page says "stored dry in Guangzhou", never "kept there ever
+  since" or "since 2006" (Adrian, 2026-12-15: "That's not necessarily true. It
+  could have came there a year ago"). How long it was kept where is a fact only
+  the seller can give.
 
 ## 3. Money and stock
 
@@ -104,19 +109,26 @@ he has now, where they are kept, and how the tea travelled.
 
 - Price per gram = cost per gram ×3 plus freight at cost, in USD, rounded up to
   the cent. A price he sets wins.
-- **A tea he carried in his suitcase is still priced at the boat rate**
-  (Adrian, 2026-12-15: "put the shipping cost at the cost to ship via boat"), so
-  its price matches what the next lot will cost to bring. Put it on the shop's
-  boat (sea) logistics service with `set_tea_freight_service`; if no boat service
-  exists yet, ask him its rate per kilo once, create it (`create_logistics_service`,
-  mode sea), and meanwhile leave the tea on the shop default. Never the Suitcase
-  service's zero, and never a typed rate.
+- **Freight is the boat rate unless he quotes an air cost** (Adrian, 2026-12-15:
+  "Always assume that traveling is at the price per ship, unless I quote it at
+  air cost"). That covers a tea carried in his suitcase too, so its price matches
+  what the next lot will cost to bring. Put the tea on the shop's boat service
+  ("Boat, Shenzhen to Bali", Suibo Logistics, charged per cubic metre) with
+  `set_tea_freight_service`. Only when he gives an air cost does it go on an air
+  service. Never the Suitcase service's zero, and never a typed rate.
 - Write the description from the label and the seller's facts only: each name
   word explained in one plain sentence, then year, tree age and how it came.
   What the kind of tea is stays in Wisdom.
-- Main photo: the dry leaf whole (in a bowl or on a cloth), then the liquor, then
-  close-ups. Copy each to the shop (`set_tea_image`, `add_tea_images` with
-  `copy_to_shop`).
+- Photos: the agent crops and orders them, never Adrian (Adrian, 2026-12-15: "if
+  I'm sending photos that I haven't cropped, are you able to bring them to a
+  similar cropping size... as well as a similar order?"). Every shop photo is a
+  1200 px square webp, the subject centred and filling about three quarters of the
+  frame, like Wild Bulang 1990 and the Liu Bao grades in `public/photos/shop-teas/`.
+  Order: the dry leaf in its bowl first (the main photo), then a close-up of the
+  leaf, then the cup, then anything else. The package or label photo stays in
+  Curate as evidence, not in the shop gallery. Until the connector can upload,
+  commit the files to `public/photos/shop-teas/<tea-slug>-<bowl|leaf|cup>.webp` and
+  set them with `set_tea_image` and `add_tea_images` as root-relative paths.
 - Repeat back T code, total and place for every number he gives.
 
 ## 4. File it
@@ -125,6 +137,14 @@ he has now, where they are kept, and how the tea travelled.
 the pinyin as `name`, the English as `shop_name`, the price as quoted), which gives
 it its V..T.. code; then `curate_promote_tea` for the shop product, and the names,
 cost and stock on the product (`update_tea_catalog`, `update_tea_pricing`).
+
+Then the tree and the mountain, every time the label or seller gives them:
+`curate_correct` (entity tea, action edit) with `plant_kind` (wild, old_tree,
+mother_tree, single_bush, garden), `plant_age_years`, `place_mountain` and their
+`*_source` (internal only, never shown). A trigger copies them to the product.
+The tea page's second figure (Wild trees, 300 year mother tree) and its one line
+read them; a tea filed without them shows its form instead, and has to be
+corrected later.
 
 ## 5. Wisdom before words
 
@@ -144,8 +164,8 @@ through the chain before composing. The type's general line is the last resort.
 **Write it to the ladders.** Which ladders the tea stands on, which one leads and
 how deep each goes decide what its page says: [TEA_LADDERS.md](../TEA_LADDERS.md).
 For an aged tea, how and where it was kept is the fact a careful buyer most wants:
-take it from the vendor's record first (step 2), else "Dry, <vendor's city>";
-never ask him for it.
+take it from the vendor's record first (step 2), else "Dry, <vendor's city>",
+which says where it is kept now and nothing about how long; never ask him for it.
 
 ## 6 to 8. His words, photos, publish
 

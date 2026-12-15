@@ -26,10 +26,11 @@ export interface ShipmentFreightResult {
 
 /** Editable planning allowances, including ordinary packaging. Not measured product dimensions.
  * Loose tea is 15 litres a kilo (Adrian, 2026-12-15: "buffer the size a little bigger because there might be boxes
- * around the tea"): the Dancong boxes on his 6 Nov boat bill measured 7 to 20 litres a kilo, about 11 on average. */
+ * around the tea"): the Dancong boxes on his 6 Nov boat bill measured 7 to 20 litres a kilo, about 11 on average. Pressed tea is 4 litres a kilo: a tong of seven 357 g cakes packs to about
+ * 8 litres, 3.2 a kilo, rounded up because Adrian would rather a price cost a little more than a little less (2026-12-15). */
 const PLANNING_VOLUME = {
   loose_tea: { unit: 'g', cubicMetresPerUnit: 0.000015 },
-  pressed_tea: { unit: 'g', cubicMetresPerUnit: 0.000003 },
+  pressed_tea: { unit: 'g', cubicMetresPerUnit: 0.000004 },
   gaiwan: { unit: 'unit', cubicMetresPerUnit: 0.003 },
   cup: { unit: 'unit', cubicMetresPerUnit: 0.0005 },
   teapot: { unit: 'unit', cubicMetresPerUnit: 0.004 },

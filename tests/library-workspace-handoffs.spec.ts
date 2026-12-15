@@ -1,6 +1,6 @@
 import { test, expect, type Page } from './fixtures';
 import { compassCreatedProducts, expectNoUnhandledCompassApi, installCompassHarness, openCompass } from './helpers/compassHarness';
-import { closeRecord, openRecordSection } from './helpers/teaRecord';
+import { closeRecord, openRecordSection, descriptionText, editDescription } from './helpers/teaRecord';
 import { openViewAndSort, showTransferred } from './helpers/libraryView';
 
 const entryId = 'workspace-source-record';
@@ -78,23 +78,24 @@ test.describe('Library workspace handoffs', () => {
     await expect.poll(async () => { const a = await header.boundingBox(); await page.waitForTimeout(150); const b = await header.boundingBox(); return a && b && Math.abs(a.y - b.y) < 0.5; }).toBe(true);
     const headerBox = await header.boundingBox();
     expect(headerBox!.height).toBeLessThanOrEqual(80);
-    await expect(record(page).getByRole('textbox', { name: 'Add a note', exact: true })).toBeVisible();
+    // Talk is the line; Type opens a box only when asked (Tea details, 2026-12-15).
+    await expect(record(page).getByRole('button', { name: 'Type', exact: true })).toBeVisible();
     // Taste is on the record's own row and again on the tea's path; either opens the tasting.
     await expect(record(page).getByTestId('tea-record-scroll').getByRole('button', { name: 'Taste', exact: true }).first()).toBeVisible();
     // Stock is one of the record's six actions, once.
     await expect(stockButton(page)).toHaveCount(1);
     await page.screenshot({ path: `/tmp/library-workspace-${info.project.name.includes('Mobile') ? 'phone393' : 'desktop'}-record-top.png`, fullPage: false, animations: 'disabled' });
+    await record(page).getByRole('button', { name: 'Type', exact: true }).click();
     await record(page).getByRole('textbox', { name: 'Add a note', exact: true }).fill('The farmer picked this before the spring rain.');
-    await record(page).getByRole('button', { name: 'Add note', exact: true }).click();
+    await record(page).getByRole('button', { name: 'Keep these words', exact: true }).click();
     await expect(record(page).getByText('Note added to this tea.', { exact: true })).toBeVisible();
     await openRecordSection(page, 'Source material');
-    await expect(record(page).getByRole('textbox', { name: 'Note from You', exact: true })).toHaveValue('The farmer picked this before the spring rain.');
+    await expect(record(page).getByRole('button', { name: 'Edit this note', exact: true })).toHaveText('The farmer picked this before the spring rain.');
     await expect(record(page).getByRole('textbox', { name: 'Notes', exact: true })).toHaveValue(sourceEntry.notes);
     const photos = await openRecordSection(page, 'Tea photos');
     await expect(photos.getByAltText('Photo 1').first()).toBeVisible();
     await openRecordSection(page, 'Story & description');
-    await record(page).getByRole('textbox', { name: 'Description', exact: true }).fill('Edited description with a clear origin and harvest.');
-    await record(page).getByRole('textbox', { name: 'Description', exact: true }).press('Tab');
+    await editDescription(page, 'Edited description with a clear origin and harvest.');
     await expect.poll(async () => (await sourceState(page))?.description).toBe('Edited description with a clear origin and harvest.');
     expect((await sourceState(page))?.notes).toBe(sourceEntry.notes);
     expect((await sourceState(page))?.photos).toEqual([photo]);
@@ -107,14 +108,17 @@ test.describe('Library workspace handoffs', () => {
     await stockButton(page).scrollIntoViewIfNeeded();
     await page.screenshot({ path: `/tmp/library-workspace-${info.project.name.includes('Mobile') ? 'phone393' : 'desktop'}-record-footer.png`, fullPage: false, animations: 'disabled' });
     expect((await header.boundingBox())!.y).toBeCloseTo(headerBox!.y, 0);
-    await expect(record(page).getByRole('textbox', { name: 'Add a note', exact: true })).not.toBeInViewport();
+    await expect(record(page).getByRole('button', { name: 'Type', exact: true })).not.toBeInViewport();
     if (info.project.name.includes('Mobile')) {
       const footerAction = await stockButton(page).boundingBox();
       // The open sheet hides the page from the accessibility tree, so find the bar by its markup.
-      const bottomNav = await page.locator('nav[aria-label="Main navigation"]').filter({ visible: true }).boundingBox();
+      // The full Tea details sheet hides the bottom bar while open; when a bar shows, nothing sits under it.
+      const nav = page.locator('nav[aria-label="Main navigation"]').filter({ visible: true });
       expect(footerAction).not.toBeNull();
-      expect(bottomNav).not.toBeNull();
-      expect(footerAction!.y + footerAction!.height).toBeLessThanOrEqual(bottomNav!.y + 1);
+      if (await nav.count()) {
+        const bottomNav = await nav.boundingBox();
+        expect(footerAction!.y + footerAction!.height).toBeLessThanOrEqual(bottomNav!.y + 1);
+      }
     }
     await closeRecord(page);
     await expect(row(page)).toBeVisible();
@@ -208,7 +212,7 @@ test('Inventory opens the same source record through the Library route', async (
   await openRecordSection(page, 'Source material');
   await expect(record(page).getByRole('textbox', { name: 'Notes', exact: true })).toHaveValue(sourceEntry.notes);
   await openRecordSection(page, 'Story & description');
-  await expect(record(page).getByRole('textbox', { name: 'Description', exact: true })).toHaveValue(sourceEntry.description);
+  await expect(descriptionText(page)).toHaveText(sourceEntry.description);
   await noOverflow(page);
   await expectNoUnhandledCompassApi(page);
 });

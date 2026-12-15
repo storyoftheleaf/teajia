@@ -79,14 +79,14 @@ async function openWorkspace(page: Page) {
   const record = page.getByTestId('library-entry-detail').filter({ visible: true });
   await expect(record).toBeVisible();
   await openRecordSection(page, 'Source material'); // Build this tea lives on the Notes tab
-  await record.getByRole('button', { name: 'Build this tea', exact: true }).click();
-  const workspace = page.getByRole('dialog', { name: 'Build this tea', exact: true });
+  await record.getByRole('button', { name: 'Integrate into description', exact: true }).click();
+  const workspace = page.getByRole('dialog', { name: 'Integrate into description', exact: true });
   await expect(workspace).toBeVisible();
   return workspace;
 }
 
 async function stagePassage(page: Page) {
-  const workspace = page.getByRole('dialog', { name: 'Build this tea', exact: true });
+  const workspace = page.getByRole('dialog', { name: 'Integrate into description', exact: true });
   const search = workspace.getByRole('textbox', { name: 'Find a talk', exact: true });
   if (!await search.isVisible()) await workspace.getByRole('button', { name: 'Link a talk from AR Create', exact: true }).click();
   await search.fill('spring harvest');
