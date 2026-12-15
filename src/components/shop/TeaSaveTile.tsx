@@ -3,10 +3,8 @@ import { Check } from '@phosphor-icons/react';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { SaveCollectionPicker } from './SaveCollectionPicker';
 
-/** How a tea row lays its photo under itself, behind a glass tile: `underlay` bleeds it in at full height; `band` mats it with dark gutters; `pool` fades it on every side; `duotone` prints it in the kind's own tint; `toplight` lets it fall from the rule and die before the next. The last three hold the leaf in one fixed frame, the same on every row: `swatch` stands it beside the tile, `plate` frames it behind the tile, `graded` melts it into the kind's tint. Four more grow from `graded` and keep the name on plain ground: `stop` ends the band on a gold hairline, `tinted` runs the tint across the whole row, `print` prints the leaf in the kind's colour with the tile as a pane of the band, `feather` gives each band more ground and a soft end. */
-export type TeaPhotoLook = 'underlay' | 'band' | 'pool' | 'duotone' | 'toplight' | 'swatch' | 'plate' | 'graded' | 'stop' | 'tinted' | 'print' | 'feather';
-/** The looks that keep one fixed frame on every row and show the leaf only. */
-export const FRAMED_PHOTO_LOOKS: ReadonlySet<TeaPhotoLook> = new Set(['swatch', 'plate', 'graded', 'stop', 'tinted', 'print', 'feather']);
+/** How a tea row shows its leaf: on a plate of the kind's colour, the leaf its dense end, behind a glass tile. `tinted` is the first of them, a fixed plate over a rule; `close`, `open` and `even` round the plate, drop the rule and let the leaf run further, and differ in height and gap. */
+export type TeaPhotoLook = 'tinted' | 'close' | 'open' | 'even';
 
 interface TeaSaveTileProps {
   year?: string | number | null;

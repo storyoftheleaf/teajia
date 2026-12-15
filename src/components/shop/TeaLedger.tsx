@@ -1,6 +1,6 @@
 import { Fragment, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Leaf } from 'lucide-react';
-import { FRAMED_PHOTO_LOOKS, TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
+import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
 import { leafPhotoOf } from '../../lib/photoPlaces';
 import { getTeaLedgerTones } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
@@ -153,7 +153,9 @@ export function TeaLedger({
               const soldOut = item.category === 'tea' && stockG <= 0;
 
               const tastingCount = tastingCounts.get(item.id) || 0;
-              const leaf = photoLook && FRAMED_PHOTO_LOOKS.has(photoLook) ? leafPhotoOf(item.image, item.additionalImages) : null;
+              const found = photoLook ? leafPhotoOf(item.image, item.additionalImages) : null;
+              /* Only leaves: past the first look, a photo not known to be the dry leaf is not shown at all. */
+              const leaf = found && (photoLook === 'tinted' || !found.tight) ? found : null;
 
               return (
                 <TeaLedgerRow
@@ -167,7 +169,7 @@ export function TeaLedger({
                   tastingCount={tastingCount}
                   bought={boughtFor?.(item)}
                   photoLook={photoLook}
-                  photo={photoLook ? leaf?.url ?? item.image : undefined}
+                  photo={leaf?.url}
                   photoTight={leaf?.tight}
                   recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
                   trailing={purchase ? (
@@ -231,8 +233,6 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
   const origin = splitOrigin(item.origin || '');
   const lead = curatorLine(item);
   const shown = photoLook && photo ? photo : null;
-  /* A framed look draws its frame on every row; without a photo it holds the kind's tint. */
-  const framed = Boolean(photoLook && FRAMED_PHOTO_LOOKS.has(photoLook));
   const leading = label ?? (showType ? item.type : null);
   return (
     <div
@@ -264,7 +264,8 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
       }}
     >
       <div className="tea-ledger-row-inner flex items-center gap-2 py-3 sm:gap-2.5">
-        {(shown || framed) && (
+        {/* Every row of a look carries its plate; without a photo the plate holds the kind's tint alone. */}
+        {photoLook && (
           <span className="tea-ledger-underlay" aria-hidden="true">
             {shown && (
               <span className="tea-ledger-leaf">
@@ -282,7 +283,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           </span>
         )}
         <TeaSaveTile
-          glass={Boolean(shown) && photoLook !== 'swatch'}
+          glass={Boolean(shown)}
           year={item.year}
           name={item.name}
           saved={saved}

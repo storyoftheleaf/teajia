@@ -24,7 +24,6 @@ import { TeaQuantityPicker } from './shop/TeaQuantityPicker';
 import { TeaShopViewRegion, TeaShopViewTabs } from './shop/TeaShopViewTabs';
 import { BODY, LINK } from './shared/typeRoles';
 import { SendAsCollection } from './shop/SendAsCollection';
-import { FRAMED_PHOTO_LOOKS } from './shop/TeaSaveTile';
 import { boughtAmount, boughtTeaItem, useMyBoughtTeas } from '../lib/myBoughtTeas';
 import {
   applyFinderIntent,
@@ -131,19 +130,10 @@ function resolvedIncludes(item: TeaItem, categoryId: TastingCategoryId, termId: 
   return Boolean(common?.[categoryId]?.includes(termId));
 }
 
-/** The repo's own tea photos, lent to teas without one in the local `&fill=1` preview of the photo looks. */
-const STAND_IN_PHOTOS = [
-  '/photos/shop-teas/wild-bulang-1990-leaf.webp', '/photos/shop-teas/liu-bao-grade-4-bowl.webp', '/read/essay/puerh-cake.jpg',
-  '/photos/shop-teas/jilong-kan-dancong-cup.webp', '/photos/shop-teas/liu-bao-grade-5-leaf.webp', '/home/porcelain-bowl.webp',
-  '/photos/shop-teas/jilong-kan-dancong-leaf.webp', '/photos/shop-teas/wild-bulang-1990-bowl.webp', '/read/essay/yixing-pot.jpg',
-  '/photos/shop-teas/liu-bao-grade-4-leaf.webp', '/photos/shop-teas/jilong-kan-dancong-bowl.webp', '/read/essay/dark-cup.jpg',
-  '/photos/shop-teas/liu-bao-grade-5-bowl.webp',
-];
-/** The same loan for the looks that show the leaf only: leaf close-ups, and bowl shots the row crops into. */
+/** The repo's own dry-leaf close-ups, lent to teas without a photo in the local `&fill=1` preview of the photo looks. Leaf only: no bowl shot is in the set. */
 const STAND_IN_LEAF_PHOTOS = [
-  '/photos/shop-teas/wild-bulang-1990-leaf.webp', '/photos/shop-teas/jilong-kan-dancong-bowl.webp', '/photos/shop-teas/liu-bao-grade-4-leaf.webp',
-  '/photos/shop-teas/jilong-kan-dancong-leaf.webp', '/photos/shop-teas/liu-bao-grade-5-bowl.webp', '/photos/shop-teas/liu-bao-grade-5-leaf.webp',
-  '/photos/shop-teas/wild-bulang-1990-bowl.webp',
+  '/photos/shop-teas/wild-bulang-1990-leaf.webp', '/photos/shop-teas/liu-bao-grade-4-leaf.webp',
+  '/photos/shop-teas/jilong-kan-dancong-leaf.webp', '/photos/shop-teas/liu-bao-grade-5-leaf.webp',
 ];
 function withStandInPhotos<G extends { items: TeaItem[] }>(groups: G[], photos: string[]): G[] {
   let n = 0;
@@ -300,8 +290,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const didHydrateFromUrl = useRef(false);
-  // Preview switch for the photo looks (?look=2|4|5|6|7|8|9|10|11|12|13|14); no value is today's shop.
-  const photoLook = ({ '2': 'underlay', '4': 'band', '5': 'pool', '6': 'duotone', '7': 'toplight', '8': 'swatch', '9': 'plate', '10': 'graded', '11': 'stop', '12': 'tinted', '13': 'print', '14': 'feather' } as const)[searchParams.get('look') ?? ''];
+  // Preview switch for the photo looks (?look=12|15|16|17); no value is today's shop.
+  const photoLook = ({ '12': 'tinted', '15': 'close', '16': 'open', '17': 'even' } as const)[searchParams.get('look') ?? ''];
   // Local preview only (&fill=1): every tea without a photo borrows one, to see a full list.
   const fillPhotos = import.meta.env.DEV && Boolean(photoLook) && searchParams.get('fill') === '1';
 
@@ -827,7 +817,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              <>
              {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
              <TeaLedger
-               groups={fillPhotos ? withStandInPhotos(groupedInventory, photoLook && FRAMED_PHOTO_LOOKS.has(photoLook) ? STAND_IN_LEAF_PHOTOS : STAND_IN_PHOTOS) : groupedInventory}
+               groups={fillPhotos ? withStandInPhotos(groupedInventory, STAND_IN_LEAF_PHOTOS) : groupedInventory}
                photoLook={photoLook}
                activeType={activeType}
                specialFilter={specialFilter}
