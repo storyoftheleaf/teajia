@@ -34,9 +34,9 @@ describe('freight from the logistics service', () => {
   it('prices a kilo rate as it is and a cubic-metre rate through the packing estimate', () => {
     expect(retail({ freight_service_id: 'air' })).toBe(at(10));
     expect(packedM3PerKg({ form: 'Loose' })).toBe(0.015);
-    expect(packedM3PerKg({ form: 'Cake' })).toBe(0.003);
+    expect(packedM3PerKg({ form: 'Cake' })).toBe(0.004);
     expect(freightFor({ ...tea, freight_service_id: 'boat' }, defaults).perKgUsd).toBeCloseTo(100 * 0.015, 12);
-    expect(freightFor({ ...tea, form: 'Cake', freight_service_id: 'boat' }, defaults).perKgUsd).toBeCloseTo(100 * 0.003, 12);
+    expect(freightFor({ ...tea, form: 'Cake', freight_service_id: 'boat' }, defaults).perKgUsd).toBeCloseTo(100 * 0.004, 12);
   });
 
   it('prefers the last confirmed shipment by that service over its quote', () => {

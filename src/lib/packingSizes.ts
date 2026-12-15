@@ -3,7 +3,7 @@
  * with like, self improving").
  *
  * The planning allowances in logisticsFreight.ts (15 litres a kilo of loose tea,
- * 3 a kilo pressed, a gaiwan 3 litres...) are where every estimate starts. Each
+ * 4 a kilo pressed, a gaiwan 3 litres...) are where every estimate starts. Each
  * shipment then teaches two things:
  *
  *   - a line whose packed volume was measured, not estimated, is that item's
