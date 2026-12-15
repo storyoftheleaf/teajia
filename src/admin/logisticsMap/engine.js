@@ -76,6 +76,7 @@ color:var(--lm-ink);font-family:var(--lm-fb);font-size:var(--lm-px-15);line-heig
 .lmx .lm-views{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;border-bottom:1px solid var(--lm-line)}
 .lmx .lm-views button{flex:0 0 auto;min-height:var(--lm-px-44);min-width:44px;padding:0 var(--lm-px-4);border-bottom:1px solid transparent;font-size:var(--lm-px-13);color:var(--lm-sec)}
 .lmx .lm-views button[aria-pressed=true]{color:var(--lm-ink);border-bottom-color:var(--lm-ink)}
+.lmx .lm-views .lm-vr{margin-left:auto;display:flex;gap:4px 18px}
 .lmx .lm-views .lm-zb{flex:0 0 44px;padding:0;font-size:var(--lm-px-20);color:var(--lm-ink)}
 @media(min-width:1000px){
  .lmx{gap:36px}
@@ -325,7 +326,7 @@ export function mountLogisticsMap(el,data,opts){
 
  /* ---------- data ---------- */
  let PLACES,ROUTES,BORDERS,PARCEL,GAPS,VIEWS,FX,CURS,F,LANES,LINKS;
- const ui={kg:1,m3:.15,mode:'all',lane:null,off:false};let uiInit=false;
+ const ui={kg:1,m3:.15,mode:'all',lane:null,off:false,sellers:false};let uiInit=false;
  function load(d){
   PLACES=d.places||[];ROUTES=d.routes||[];BORDERS=d.borders||{};PARCEL=d.parcel||null;GAPS=d.gaps||[];LANES=d.lanes||[];LINKS=d.sellerLinks||{};
   VIEWS=d.views&&d.views.length?d.views:[{id:'globe',label:'Globe',centre:[120,6]}];
@@ -409,7 +410,7 @@ export function mountLogisticsMap(el,data,opts){
   const side=matchMedia('(min-width:1100px)').matches,p=passHTML();
   return'<div class="lm-split"><div class="lm-dests">'+ds.map(d=>destHTML(d)+(!side&&d.ls.some(l=>l.id===ui.lane)?p:'')).join('')+'</div>'+(side?p:'')+'</div>'}
  function toSort(){const out=[];PLACES.filter(p=>p.kind==='unknown'||p.kind==='region').forEach(p=>sellersOf(p.id).forEach(s=>out.push(s)));return out}
- function offHTML(){const ss=toSort();if(!ui.off||!ss.length)return'';
+ function offHTML(){const ss=toSort();if(!ui.sellers||!ui.off||!ss.length)return'';
   return'<div class="lm-off"><p class="lm-caps">Not on the chart</p>'+ss.map(s=>LINKS[s]?'<button data-go="'+esc(LINKS[s])+'">'+esc(s)+'</button>':'<span>'+esc(s)+'</span>').join('')+'</div>'}
  function gapsHTML(){const qs=openQs();
   return qs.map((x,i)=>{const l=Ln((x[0].go||{}).lane);return'<button class="lm-q" data-gap="'+x[1]+'"><span class="lm-qn">'+(i+1)+'</span><span>'+esc(gapLabel(x[0]))+'</span><span class="lm-qt">'+(l?esc(l.from)+' → '+esc(l.to):'')+'</span></button>'}).join('')||'<p class="lm-sub">Nothing waiting.</p>'}
@@ -452,7 +453,8 @@ export function mountLogisticsMap(el,data,opts){
   if(p.kind==='forwarder'){const r=Rt(p.route),hub=F.v['place:'+id+':hub'];
    h+='<div class="lm-cells"><button class="lm-cell'+(hub?'':' lm-gapc')+'" data-fillkey="place:'+id+':hub"><i class="lm-lbl">Hub address</i><b>'+(hub?esc(hub):'Where do sellers send to?')+'</b></button>'+(r?['mode','rate','days','chal'].map(f=>cellHTML(r,f)).join(''):'')+'</div>';
    const other=PLACES.find(q=>q.kind==='forwarder'&&q.id!==id);if(other)h+='<div class="lm-acts"><span></span><button class="lm-btn" data-place="'+other.id+'">'+esc(other.name)+' →</button></div>'}
-  if(p.kind==='unknown')h+='<h3>'+sl.length+' to place</h3><div class="lm-chips">'+sl.map(s=>'<button data-seller="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div>';
+  if(!ui.sellers);
+  else if(p.kind==='unknown')h+='<h3>'+sl.length+' to place</h3><div class="lm-chips">'+sl.map(s=>'<button data-seller="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div>';
   else if(sl.length)h+='<h3>'+sl.length+' seller'+(sl.length===1?'':'s')+'</h3><div class="lm-chips">'+sl.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>';
   if(PARCEL&&id===PARCEL.at&&!F.via)h+='<h3>Waiting here</h3><div class="lm-opts"><button class="lm-opt" data-parcel="1">'+icon('box')+'<span>'+num(PARCEL.kg)+' kg from '+esc(PARCEL.seller)+'<small>'+PARCEL.purchases+' purchases · no forwarder</small></span><span class="lm-g">assign</span></button></div>';
   const homes=PLACES.filter(q=>q.kind==='home').map(q=>q.id),hub=PARCEL&&PARCEL.at;
@@ -528,6 +530,7 @@ export function mountLogisticsMap(el,data,opts){
   else if(d.mode&&t.closest('.lm-seg')){ui.mode=d.mode;changed()}
   else if(d.view)flyView(d.view);
   else if(d.zoom)step(+d.zoom);
+  else if(d.layer){ui.sellers=!ui.sellers;ui.off=false;t.setAttribute('aria-pressed',ui.sellers);$('[data-lm=off]').innerHTML=offHTML();render()}
  }
  root.addEventListener('click',onClick);
  wrap.querySelector('.lm-sh-back').addEventListener('click',closeSheet);
@@ -665,13 +668,13 @@ export function mountLogisticsMap(el,data,opts){
    const always=c>.6&&(src||home||dest);
    if(always||free(x0,ly-12,x0+tw,ly+4)){if(always)boxes.push([x0,ly-12,x0+tw,ly+4]);
     lab='<text class="lm-pl" x="'+f1(lx)+'" y="'+f1(pos[1])+'" text-anchor="'+pos[2]+'" style="font-size:'+fs+'px'+(home&&b<.5?';font-style:italic':'')+'">'+esc(name)+'</text>';
-    if(src&&c>.6){const st=n+' seller'+(n===1?'':'s'),sw=st.length*5.6,sx=q[0]+(pos[2]==='start'?lx:pos[2]==='end'?lx-sw:-sw/2);if(free(sx,ly+5,sx+sw,ly+15))lab+='<text class="lm-pls" x="'+f1(lx)+'" y="'+f1(pos[1]+12.5)+'" text-anchor="'+pos[2]+'">'+st+'</text>'}}
+    if(src&&ui.sellers&&c>.6){const st=n+' seller'+(n===1?'':'s'),sw=st.length*5.6,sx=q[0]+(pos[2]==='start'?lx:pos[2]==='end'?lx-sw:-sw/2);if(free(sx,ly+5,sx+sw,ly+15))lab+='<text class="lm-pls" x="'+f1(lx)+'" y="'+f1(pos[1]+12.5)+'" text-anchor="'+pos[2]+'">'+st+'</text>'}}
    marks+=hit('data-place="'+p.id+'"',p.name,q[0],q[1],inner+lab)});
   a+=medH+marks+fwH;
   /* above the moving tokens: corner pieces, inset, frame */
   const tb=PLACES.find(p=>p.kind==='online');
   if(tb){const x=lerp(46,wide()?150:136,c),y=lerp(H-34,32,c);bh+=hit('data-place="'+tb.id+'"',tb.name,x,y,'<rect class="lm-ring" x="-34" y="-17" width="68" height="34" rx="17" style="fill:var(--lm-bg);stroke:var(--lm-cobalt)" stroke-opacity=".7"/><text class="lm-pl" text-anchor="middle" y="1" style="font-size:var(--lm-px-15);stroke:none">'+esc(tb.name)+'</text><text text-anchor="middle" y="12" style="font-size:var(--lm-px-11);fill:var(--lm-sec)">online</text>',26)}
-  const un=toSort().length;
+  const un=ui.sellers?toSort().length:0;
   if(un){const lab=un+(un===1?' seller':' sellers')+' off the chart',x=W-16,y=H-padB-20;
    bh+=hit('data-sortjump="1" aria-expanded="'+ui.off+'"',lab,x,y,'<rect x="'+f1(-lab.length*6.2-26)+'" y="-16" width="'+f1(lab.length*6.2+30)+'" height="30" fill="transparent"/><path transform="translate('+f1(-lab.length*6.2-12)+',-1)" d="M0,-3.5L3.5,0L0,3.5L-3.5,0Z" style="fill:var(--lm-gap)"/><text text-anchor="end" y="4" style="font-size:var(--lm-px-12_5);fill:var(--lm-gap);paint-order:stroke;stroke:var(--lm-bg);stroke-width:3px">'+lab+'</text>',34)}
   const io=c*(1-b);
@@ -770,7 +773,7 @@ export function mountLogisticsMap(el,data,opts){
  svg.addEventListener('pointerdown',pDown);svg.addEventListener('pointermove',pMove);svg.addEventListener('pointerup',pUp);svg.addEventListener('pointercancel',pUp);
  svg.addEventListener('wheel',onWheel,{passive:false});svg.addEventListener('keydown',onMapKey);
  function loop(now){if(dead)return;if(now-lastFx>40&&!document.hidden&&wrap.hidden){lastFx=now;fx(now)}loopRaf=requestAnimationFrame(loop)}
- function viewsHTML(){viewsEl.innerHTML=VIEWS.map(v=>'<button data-view="'+esc(v.id)+'" aria-pressed="false">'+esc(v.label)+'</button>').join('')+'<button class="lm-zb" data-zoom="-1" aria-label="Zoom out">−</button><button class="lm-zb" data-zoom="1" aria-label="Zoom in">+</button>'}
+ function viewsHTML(){viewsEl.innerHTML=VIEWS.map(v=>'<button data-view="'+esc(v.id)+'" aria-pressed="false">'+esc(v.label)+'</button>').join('')+'<span class="lm-vr"><button class="lm-lay" data-layer="sellers" aria-pressed="'+ui.sellers+'">Sellers</button><button class="lm-zb" data-zoom="-1" aria-label="Zoom out">−</button><button class="lm-zb" data-zoom="1" aria-label="Zoom in">+</button></span>'}
  function resize(){const z=V.R/R0,oldW=W,oldH=H;measure();if(W===oldW&&H===oldH)return;statics();if(viewName){const v=VIEWS.find(x=>x.id===viewName);if(v)V=target(v)}else V.R=z*R0;clampV();render()}
  const ro=typeof ResizeObserver==='function'?new ResizeObserver(resize):null;
 
