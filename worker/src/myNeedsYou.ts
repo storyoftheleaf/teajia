@@ -1,0 +1,97 @@
+// What waits on a person that nothing else tells them about, for Your Table's
+// "Needs you" (Adrian, 2026-12-15: "there might be a handful of notifications
+// people may miss"). One read, three kinds, each only the person's own:
+//
+//  - a seat offered to them from a waiting list, live until its deadline
+//    (waitingList.ts makes the offer and tells nobody);
+//  - photographs guests offered to a table they host, still to include or pass
+//    (sessionGuestBookPhotos.ts);
+//  - teas guests asked for at a table they host, still unanswered
+//    (teaRequests.ts).
+//
+// Asks to host at one of their tea spaces have their own read already
+// (GET /api/me/space-asks), which Your Table calls beside this one; `waiting`
+// counts them, and seats asked for at their tables, so the dot on the person
+// icon lights for anything that waits (Adrian, 2026-12-15: "inside the app you
+// should get alerts right away"). Nothing
+// here writes or sends anything. Only the public face of a sit is answered.
+import { attendeeIdentitySql } from './seatRequest';
+import type { MyNeedsYou } from '../../src/lib/myNeedsYouTypes';
+
+type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
+type Authorization<E, Scope> = (request: Request, env: E) => Promise<Scope | { error: Response }>;
+
+const privateJson = (value: unknown) => {
+  const response = Response.json(value);
+  response.headers.set('Cache-Control', 'private, no-store');
+  return response;
+};
+
+/** A table the person hosts, that has not been called off. */
+const HOSTED = `e.host_user_id = ? AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'archived')`;
+
+export async function readMyNeedsYou(db: D1Database, userId: string, now: Date): Promise<MyNeedsYou> {
+  const at = now.toISOString();
+  const [offers, photos, teas, counts] = await Promise.all([
+    db.prepare(
+      `SELECT a.id, e.title, e.slug, e.event_date, e.timezone, e.flyer_image_url AS photo, a.claim_expires_at AS until
+         FROM event_attendees a
+         JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
+        WHERE ${attendeeIdentitySql('a')}
+          AND a.status = 'waitlist' AND a.claim_expires_at IS NOT NULL
+          AND datetime(a.claim_expires_at) > datetime(?)
+          AND e.lifecycle_status = 'published'
+        ORDER BY a.claim_expires_at
+        LIMIT 6`,
+    ).bind(userId, userId, at).all<MyNeedsYou['seat_offers'][number]>(),
+    db.prepare(
+      `SELECT e.id AS table_id, e.title, e.event_date, e.timezone, count(*) AS count
+         FROM session_guest_book_photos g
+         JOIN events e ON e.id = g.event_id AND e.account_id = g.account_id
+        WHERE ${HOSTED} AND g.status = 'pending' AND g.revoked_at IS NULL
+        GROUP BY e.id
+        ORDER BY min(g.offered_at)
+        LIMIT 6`,
+    ).bind(userId).all<MyNeedsYou['guest_photos'][number]>(),
+    db.prepare(
+      `SELECT e.id AS table_id, e.title, e.event_date, e.timezone, count(*) AS count
+         FROM event_tea_requests r
+         JOIN events e ON e.id = r.event_id AND e.account_id = r.account_id
+        WHERE ${HOSTED} AND r.status = 'asked'
+          AND substr(COALESCE(e.event_end_date, e.event_date), 1, 10) >= substr(?, 1, 10)
+        GROUP BY e.id
+        ORDER BY min(r.created_at)
+        LIMIT 6`,
+    ).bind(userId, at).all<MyNeedsYou['tea_asks'][number]>(),
+    db.prepare(
+      `SELECT
+         (SELECT count(*) FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
+           WHERE ${HOSTED} AND a.status = 'requested'
+             AND substr(COALESCE(e.event_end_date, e.event_date), 1, 10) >= substr(?, 1, 10)) AS seat_asks,
+         (SELECT count(*) FROM tea_space_asks s
+            JOIN accounts o ON o.id = s.space_account_id
+            JOIN events se ON se.id = s.event_id AND se.account_id = s.event_account_id
+           WHERE o.personal_inventory_user_id = ? AND o.owner_user_id = o.personal_inventory_user_id AND o.status = 'active'
+             AND s.status = 'asked' AND se.event_date >= datetime('now', '-1 day')) AS space_asks`,
+    ).bind(userId, at, userId).first<{ seat_asks: number; space_asks: number }>(),
+  ]);
+  const others = Number(counts?.seat_asks ?? 0) + Number(counts?.space_asks ?? 0);
+  return {
+    waiting: (offers.results?.length ?? 0) + (photos.results?.length ?? 0) + (teas.results?.length ?? 0) + others,
+    seat_offers: offers.results ?? [],
+    guest_photos: (photos.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
+    tea_asks: (teas.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
+  };
+}
+
+export function myNeedsYouRoutes<E extends { DB: D1Database }>(deps: {
+  requireUser: Authorization<E, { userId: string }>;
+  now?: () => Date;
+}): [string, string, Handler<E>][] {
+  const read: Handler<E> = async (request, env) => {
+    const user = await deps.requireUser(request, env);
+    if ('error' in user) return user.error;
+    return privateJson(await readMyNeedsYou(env.DB, user.userId, deps.now?.() ?? new Date()));
+  };
+  return [['GET', '/api/me/needs-you', read]];
+}

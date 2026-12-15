@@ -36,11 +36,12 @@ export function toCamelCase(row: Record<string, any>): TeaCompassEntry {
     const camelKey = SNAKE_TO_CAMEL[key] || key;
 
     // Parse JSON strings back to objects/arrays
-    if (key === 'photos' || key === 'audio_clips' || key === 'tasting' || key === 'route_quotes' || key === 'tasting_history') {
+    if (key === 'photos' || key === 'photo_roles' || key === 'audio_clips' || key === 'tasting' || key === 'route_quotes' || key === 'tasting_history') {
+      const empty = key === 'tasting' || key === 'photo_roles' ? undefined : [];
       try {
-        result[camelKey] = typeof value === 'string' ? (value ? JSON.parse(value) : (key === 'tasting' ? undefined : [])) : value ?? (key === 'tasting' ? undefined : []);
+        result[camelKey] = typeof value === 'string' ? (value ? JSON.parse(value) : empty) : value ?? empty;
       } catch {
-        result[camelKey] = key === 'tasting' ? undefined : [];
+        result[camelKey] = empty;
       }
     } else {
       result[camelKey] = value;

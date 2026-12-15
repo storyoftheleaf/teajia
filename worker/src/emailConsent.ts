@@ -96,9 +96,12 @@ async function satWith(db: D1Database, userId: string, hostUserId: string) {
 export async function readEmailConsent(db: D1Database, userId: string) {
   const row = await db.prepare('SELECT email_updates_consent, email_updates_consent_at FROM users WHERE id = ?')
     .bind(userId).first<{ email_updates_consent: number | null; email_updates_consent_at: string | null }>();
+  // Your Table's Needs you notes (needsYouMail.ts): on unless the person says never.
+  const needsYou = await db.prepare('SELECT email FROM needs_you_mail WHERE user_id = ?').bind(userId).first<{ email: string | null }>();
   return {
     teajia: { consent: row?.email_updates_consent === 1, decided_at: row?.email_updates_consent_at ?? null },
     hosts: await hostsFor(db, userId),
+    needs_you: needsYou?.email !== 'never',
   };
 }
 
@@ -172,7 +175,21 @@ export function emailConsentRoutes<E extends EmailConsentEnv>(deps: Deps<E>): [s
     return privateJson(await readEmailConsent(env.DB, user.userId));
   };
 
+  // Whether Your Table may email when something waits for the person.
+  const setNeedsYou: Handler<E> = async (request, env) => {
+    const user = await deps.requireUser(request, env);
+    if ('error' in user) return user.error;
+    const allowed = await readBoolean(request, 'allowed');
+    if (allowed === null) return privateJson({ error: 'Say allowed: true or false.' }, 400);
+    await env.DB.prepare(
+      `INSERT INTO needs_you_mail (user_id, email) VALUES (?, ?)
+       ON CONFLICT (user_id) DO UPDATE SET email = excluded.email`
+    ).bind(user.userId, allowed ? 'now' : 'never').run();
+    return privateJson(await readEmailConsent(env.DB, user.userId));
+  };
+
   return [
+    ['PUT', '/api/me/email-consent/needs-you', setNeedsYou],
     ['GET', '/api/public/email-consent/default', signupDefault],
     ['GET', '/api/me/email-consent', read],
     ['PUT', '/api/me/email-consent', setTeajia],

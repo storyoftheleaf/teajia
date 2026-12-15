@@ -70,6 +70,7 @@ import { curateAttachmentTools } from './mcpTools/curateAttachments';
 import { curateManageModule } from './mcpTools/curateManage';
 import { curateQuoteTools } from './mcpTools/curateQuotes';
 import { curatePromotionTools } from './mcpTools/curatePromotion';
+import { teaPathTools } from './mcpTools/teaPathTool';
 import { curateDrivePhotosModule } from './mcpTools/curateDrivePhotos';
 import { supplierRenameTools } from './mcpTools/supplierRename';
 import { stockCountTools } from './mcpTools/stockCount';
@@ -89,7 +90,7 @@ import type { CurateReceiptService, HostSeatService, InventoryReceiptService, La
 import { freightRateTools } from './mcpTools/freightRates';
 import { invoiceRequestTools } from './mcpTools/invoiceRequest';
 import { freightFor, shippingPerGramUsd } from './shippingRate';
-import { accountFreightDefaults } from './productPricing';
+import { accountFreightDefaults, shelfPricesFor } from './productPricing';
 import { isShopOwner, tastingWithoutScores } from './publicScores';
 import { deductStockForPaidInvoice } from './orderLifecycle';
 import { costNeedsCurrency, createMissingCost, currencyStated, costCurrencySourceFor, CURRENCY_SOURCE_STATED, COST_CURRENCY_REQUIRED, COST_REQUIRED_ON_CREATE } from './costCurrency';
@@ -1227,7 +1228,7 @@ async function commitCreateTea(env: Env, m: Extract<PendingMutation, { kind: 'cr
 
   const row = await env.DB.prepare(
     `SELECT id, given_name, product_name, chinese_name, type, form, year,
-            origin_country, origin_region, vendor, stock_grams, quantity_units,
+            origin_country, origin_region, COALESCE((SELECT c.name FROM customers c WHERE c.id = products.vendor_id AND c.account_id = products.account_id), vendor) AS vendor, stock_grams, quantity_units,
             low_stock_threshold, fixed_retail_price_usd, status, piece_weight_g
        FROM products WHERE id = ? AND account_id = ?`
   ).bind(id, m.accountId).first() as ProductRow | null;
@@ -1334,7 +1335,7 @@ async function toolSearchTea(env: Env, auth: McpAuth, args: any) {
 
   const { results } = await env.DB.prepare(
     `SELECT id, given_name, product_name, chinese_name, type, form, year,
-            origin_country, origin_region, vendor, stock_grams, quantity_units,
+            origin_country, origin_region, COALESCE((SELECT c.name FROM customers c WHERE c.id = products.vendor_id AND c.account_id = products.account_id), vendor) AS vendor, stock_grams, quantity_units,
             low_stock_threshold, fixed_retail_price_usd, status, piece_weight_g
        FROM products
       WHERE account_id = ? AND status != 'Archived'
@@ -1386,7 +1387,7 @@ async function toolGetTea(env: Env, auth: McpAuth, args: any) {
 
   const product = await env.DB.prepare(
     `SELECT id, given_name, product_name, chinese_name, type, form, year,
-            origin_country, origin_region, vendor, stock_grams, quantity_units,
+            origin_country, origin_region, COALESCE((SELECT c.name FROM customers c WHERE c.id = products.vendor_id AND c.account_id = products.account_id), vendor) AS vendor, stock_grams, quantity_units,
             low_stock_threshold, fixed_retail_price_usd, status, piece_weight_g,
             description, tasting_notes, cost_amount, cost_currency
        FROM products WHERE id = ? AND account_id = ?`
@@ -1415,8 +1416,12 @@ async function toolGetTea(env: Env, auth: McpAuth, args: any) {
   // the person it acts for is that owner; any other agent reads the words.
   if (!await isShopOwner(env.DB, accountId, auth.userId)) tastingNotes = tastingWithoutScores(tastingNotes);
 
+  const shelf = await shelfPricesFor(env, accountId, [id]);
   return {
     ...productSummary(product),
+    // What the shop charges now: his typed price, else cost x3 plus freight.
+    shop_price_usd: shelf.get(id) ?? null,
+    shop_price_per: product.type === 'Teaware' ? 'piece' : 'gram',
     description: product.description ?? null,
     tasting_notes: tastingNotes,
     cost_amount: product.cost_amount ?? null,
@@ -1434,6 +1439,14 @@ async function stockPlacesFor(env: Env, accountId: string, product: any) {
   return split.places.length ? { stock_places: describeSplit(split, unit) } : {};
 }
 
+/** What "low" means, for list_low_stock and the account's count: a tea on
+ *  sale (Active or Sold Out; a Draft was never stocked, so it is not low)
+ *  under its threshold in grams, or a piece of teaware with none left. A
+ *  teaware threshold is a gram default nobody set for pots (100 on every
+ *  teapot listed every one-off piece as low), so units are what count there. */
+const LOW_STOCK_SQL = `status IN ('Active', 'Sold Out') AND low_stock_threshold IS NOT NULL
+  AND CASE WHEN type = 'Teaware' THEN COALESCE(quantity_units, 0) <= 0 ELSE COALESCE(stock_grams, 0) < low_stock_threshold END`;
+
 // ── tool: list_low_stock ──
 async function toolListLowStock(env: Env, auth: McpAuth, args: any) {
   const { accountId } = auth;
@@ -1444,13 +1457,11 @@ async function toolListLowStock(env: Env, auth: McpAuth, args: any) {
   if (args?.include_samples && !await curateManagerAccess(env, auth)) return { error: 'curate_management_required' };
   const { results } = await env.DB.prepare(
     `SELECT id, given_name, product_name, chinese_name, type, form, year,
-            origin_country, origin_region, vendor, stock_grams, quantity_units,
+            origin_country, origin_region, COALESCE((SELECT c.name FROM customers c WHERE c.id = products.vendor_id AND c.account_id = products.account_id), vendor) AS vendor, stock_grams, quantity_units,
             low_stock_threshold, fixed_retail_price_usd, status, source_compass_entry_id
        FROM products
       WHERE account_id = ?
-        AND status != 'Archived'
-        AND low_stock_threshold IS NOT NULL
-        AND stock_grams < low_stock_threshold
+        AND ${LOW_STOCK_SQL}
       ORDER BY (CAST(stock_grams AS REAL) / NULLIF(low_stock_threshold, 0)) ASC
       LIMIT 50`
   ).bind(accountId).all();
@@ -1570,7 +1581,9 @@ async function toolGetAccountContext(env: Env, accountId: string) {
     `SELECT id, name, slug, currency_default, invoice_prefix, invoice_seq,
             whatsapp_number, contact_email, location_city, location_country,
             timezone, status,
-            default_shipping_rate_per_kg, default_shipping_rate_currency
+            default_shipping_rate_per_kg, default_shipping_rate_currency,
+            (SELECT json_object('id', ls.id, 'name', ls.name, 'mode', ls.mode, 'basis', ls.basis, 'rate', ls.rate, 'currency', ls.currency)
+               FROM logistics_services ls WHERE ls.id = accounts.default_freight_service_id AND ls.account_id = accounts.id) AS default_freight_service
        FROM accounts WHERE id = ?`
   ).bind(accountId).first() as Record<string, any> | null;
   if (!acct) return { error: 'account_not_found' };
@@ -1578,8 +1591,7 @@ async function toolGetAccountContext(env: Env, accountId: string) {
   const counts = await env.DB.prepare(
     `SELECT
         (SELECT COUNT(*) FROM products WHERE account_id = ?1 AND status != 'Archived') AS active_products,
-        (SELECT COUNT(*) FROM products WHERE account_id = ?1 AND status != 'Archived'
-           AND low_stock_threshold IS NOT NULL AND stock_grams < low_stock_threshold) AS low_stock,
+        (SELECT COUNT(*) FROM products WHERE account_id = ?1 AND ${LOW_STOCK_SQL}) AS low_stock,
         (SELECT COUNT(*) FROM invoices WHERE account_id = ?1 AND deleted_at IS NULL
            AND status != 'Void' AND COALESCE(payment_status, 'unpaid') != 'paid') AS unpaid_invoices,
         (SELECT COUNT(*) FROM customers WHERE account_id = ?1) AS customers`
@@ -1622,6 +1634,10 @@ async function toolGetAccountContext(env: Env, accountId: string) {
          Null means this shop has never set one and the fallback applies. */
       freight_rate_per_kg: acct.default_shipping_rate_per_kg ?? null,
       freight_rate_currency: acct.default_shipping_rate_currency ?? null,
+      /* What a tea with no service of its own is priced by: the boat
+         (Adrian, 2026-12-15, PR 981). The per-kilo rate above is only the
+         fallback when this is cleared. */
+      default_freight_service: (() => { try { return acct.default_freight_service ? JSON.parse(acct.default_freight_service) : null; } catch { return null; } })(),
     },
     counts: counts ?? {},
     exchange_rates: rates,
@@ -5957,6 +5973,8 @@ const ACCOUNT_SETTINGS_FIELDS = [
   // voice or by an agent from the shipping quote itself, which is where the
   // new number actually arrives. See worker/src/shippingRate.ts.
   'default_shipping_rate_per_kg', 'default_shipping_rate_currency',
+  // The service a tea with no service of its own travels by (migration 0182).
+  'default_freight_service_id',
 ] as const;
 type AccountSettingsField = typeof ACCOUNT_SETTINGS_FIELDS[number];
 
@@ -5968,6 +5986,7 @@ const ACCOUNT_FIELD_MAP: Record<AccountSettingsField, string> = {
   contact_phone: 'whatsapp_number',
   default_shipping_rate_per_kg: 'default_shipping_rate_per_kg',
   default_shipping_rate_currency: 'default_shipping_rate_currency',
+  default_freight_service_id: 'default_freight_service_id',
 };
 
 async function toolUpdateAccountSettings(env: Env, auth: McpAuth, args: any) {
@@ -6022,9 +6041,19 @@ async function toolUpdateAccountSettings(env: Env, auth: McpAuth, args: any) {
   }
 
   const account = await env.DB.prepare(
-    'SELECT id, name, currency_default, contact_email, whatsapp_number FROM accounts WHERE id = ?'
+    'SELECT id, name, currency_default, contact_email, whatsapp_number, default_shipping_rate_per_kg, default_shipping_rate_currency, default_freight_service_id FROM accounts WHERE id = ?'
   ).bind(targetAccountId).first() as Record<string, any> | null;
   if (!account) return { error: 'account_not_found' };
+  /* A default service has to be one of this shop's own active ones that can
+     price a gram, or every tea without a service would quietly fall back. */
+  const defaultService = requestedFields.default_freight_service_id;
+  if (defaultService) {
+    const service = await env.DB.prepare(
+      'SELECT id, basis, active FROM logistics_services WHERE id = ? AND account_id = ?'
+    ).bind(defaultService, targetAccountId).first<{ id: string; basis: string; active: unknown }>();
+    if (!service || !service.active) throw new Error('default_freight_service_id must be one of this shop\'s active logistics services (list_freight_rates)');
+    if (service.basis === 'fixed') throw new Error('A fixed-price service cannot price a gram; pick a per-kilo or per-cubic-metre service');
+  }
 
   const changes: Record<string, { old: any; new: any }> = {};
   for (const [f, val] of Object.entries(requestedFields) as [AccountSettingsField, string | null][]) {
@@ -7010,6 +7039,7 @@ const TOOL_DEFS: ToolDefinition[] = [
         contact_phone: { type: 'string', description: 'WhatsApp / primary phone number for the account.' },
         default_shipping_rate_per_kg: { type: 'number', description: 'Shop freight per kg, applied to every tea that has no rate of its own. Quoted in default_shipping_rate_currency and converted to USD live. Passed on at cost: added after the x3, never multiplied. Shop default is 85 Yuan/kg. list_freight_rates shows every rate.' },
         default_shipping_rate_currency: { type: 'string', description: 'Currency the freight rate is quoted in: Yuan, USD, HKD. Must exist in the exchange rate table.' },
+        default_freight_service_id: { type: ['string', 'null'], description: 'The logistics service (service_id from list_freight_rates) every tea with no service of its own travels by for pricing, priced by its own packed size. null goes back to default_shipping_rate_per_kg. Adrian, 2026-12-15: freight is the boat rate unless he quotes air.' },
         confirm: { type: 'string', description: 'Confirmation token from preview response.' },
       },
     },
@@ -7440,6 +7470,7 @@ const TOOL_MODULES: ToolModule[] = [
   curateManageModule,
   curateQuoteTools,
   curatePromotionTools,
+  teaPathTools,
   curateDrivePhotosModule,
   supplierRenameTools,
   stockCountTools,
@@ -8542,7 +8573,7 @@ type PublicProductRow = ProductRow & {
 
 // Public-safe projection — deliberately omits cost_amount, vendor, margins, and
 // exact stock_grams.
-function publicProductSummary(accountId: string, p: PublicProductRow) {
+function publicProductSummary(accountId: string, p: PublicProductRow, prices?: Map<string, number | null>) {
   hideUnconfirmedProvenance(p);
   const ordersPaused = inwardOrdersPaused(accountId, p);
   return {
@@ -8554,7 +8585,10 @@ function publicProductSummary(accountId: string, p: PublicProductRow) {
     year: p.year,
     origin: [p.origin_region, p.origin_country].filter(Boolean).join(', ') || null,
     ...(ordersPaused ? { orders_paused: true } : {}),
-    price_per_gram_usd: ordersPaused ? null : p.fixed_retail_price_usd ?? null,
+    // The shop's own price: his typed price, else cost x3 plus freight, read
+    // at use time. Reading the typed price alone left every tea priced from
+    // its cost without a price here.
+    price_per_gram_usd: ordersPaused ? null : (prices?.has(p.id) ? prices.get(p.id) ?? null : p.fixed_retail_price_usd ?? null),
     in_stock: !ordersPaused && p.status === 'Active'
       && Number(p.type === 'Teaware' ? (p.quantity_units ?? p.stock_grams) : p.stock_grams) > 0,
     shop_url: `${PUBLIC_SITE_ORIGIN}/shop/product/${p.slug || p.id}`,
@@ -8587,7 +8621,8 @@ async function publicSearchTea(env: Env, accountId: string, args: any) {
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);
 
-  return { matches: scored.map(s => publicProductSummary(accountId, s.p)) };
+  const prices = await shelfPricesFor(env, accountId, scored.map(s => s.p.id));
+  return { matches: scored.map(s => publicProductSummary(accountId, s.p, prices)) };
 }
 
 async function publicGetTea(env: Env, accountId: string, args: any) {
@@ -8604,7 +8639,8 @@ async function publicGetTea(env: Env, accountId: string, args: any) {
   // Public: words only, whatever shape the stored notes have.
   tasting = tastingWithoutScores(tasting);
 
-  return { ...publicProductSummary(accountId, p), description: reviewedDescription(p.id, p.description ?? null), tasting_notes: tasting };
+  const prices = await shelfPricesFor(env, accountId, [p.id]);
+  return { ...publicProductSummary(accountId, p, prices), description: reviewedDescription(p.id, p.description ?? null), tasting_notes: tasting };
 }
 
 async function publicBrowseCatalog(env: Env, accountId: string, args: any) {
@@ -8623,7 +8659,11 @@ async function publicBrowseCatalog(env: Env, accountId: string, args: any) {
   ).bind(...binds, limit).all();
 
   return {
-    items: (results as unknown as PublicProductRow[]).map(product => publicProductSummary(accountId, product)),
+    items: await (async () => {
+      const rows = results as unknown as PublicProductRow[];
+      const prices = await shelfPricesFor(env, accountId, rows.map(product => product.id));
+      return rows.map(product => publicProductSummary(accountId, product, prices));
+    })(),
     count: results.length,
   };
 }

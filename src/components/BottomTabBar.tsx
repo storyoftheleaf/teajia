@@ -8,6 +8,7 @@ import { Section } from '../types';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAppStore, selectHasBundle, selectIsOwnerTier } from '../lib/store';
 import { useAuth } from '../hooks/useAuth';
+import { useNeedsYouWaiting } from '../hooks/useNeedsYouWaiting';
 import { useSiteProblemCount } from '../lib/useSiteIncidents';
 import { ADMIN_BAR_TABS, type AdminTab } from './adminBarTabs';
 import { barSections, barSectionActive, type BarSection } from './navSections';
@@ -82,6 +83,8 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
   const auth = useAuth();
   // Owner only: the person glyph turns terracotta while something needs fixing.
   const siteProblems = useSiteProblemCount(auth.isAdmin);
+  // Something waits on the person: a seat offered, an ask at their table (Your Table's Needs you).
+  const needsYou = useNeedsYouWaiting();
   const isAdmin = auth.isAdmin;
   // Which set of tabs someone gets is a question about what they may do here,
   // not about the global account type. Every invited shop owner carries the
@@ -350,13 +353,13 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             className="relative flex-none h-full flex items-center justify-end bottom-nav-account before:content-[''] before:absolute before:inset-y-0 before:right-0 before:-left-4 group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none transition-colors duration-300"
             style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
             title={siteProblems > 0 ? `Your Table, ${siteProblems} to fix` : 'Your Table'}
-            aria-label={siteProblems > 0 ? `Your Table, ${siteProblems} site problem${siteProblems === 1 ? '' : 's'} to fix` : 'Your Table'}
+            aria-label={siteProblems > 0 ? `Your Table, ${siteProblems} site problem${siteProblems === 1 ? '' : 's'} to fix` : needsYou ? 'Your Table, something needs you' : 'Your Table'}
             data-preload={sectionToPath('YOUR_TABLE')}
             aria-pressed={isAccountOpen}
           >
             <AccountMark className={`w-5 h-5 transition-colors duration-300 pointer-events-none ${isAccountOpen || inBack ? 'text-tea-gold' : siteProblems > 0 ? 'text-tea-error' : 'text-tea-text-sec group-hover:text-tea-text'}`} />
-            {upcomingEventsCount > 0 && (
-              <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-tea-gold pointer-events-none" />
+            {(upcomingEventsCount > 0 || needsYou) && (
+              <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-tea-gold pointer-events-none" data-testid="needs-you-dot" />
             )}
           </button>
 

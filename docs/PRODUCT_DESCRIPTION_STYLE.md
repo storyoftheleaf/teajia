@@ -15,11 +15,25 @@ the one part it belongs to, never twice.
 
 | # | Part | What it holds | Owner |
 |---|---|---|---|
-| 1 | The three names | English title, pinyin under it, characters in their field | [NEW-TEA.md](agents/NEW-TEA.md) step 1 |
+| 1 | The three names | Name, the name Adrian gives it, Chinese name, none above the others | [NEW-TEA.md](agents/NEW-TEA.md) step 1 |
 | 2 | His note | Adrian's own words, first person, signed: how it drank, where, with whom | [tea-story skill](../.claude/skills/tea-story/SKILL.md) |
 | 3 | The facts | Year, narrowest place, line or cultivar, tree age, harvest, roast, how it was kept, pack | the record (`update_tea_catalog`) |
 | 4 | About this tea | The reading: the lot, its name, its place and kind, its years, what people notice | below |
 | 5 | Wisdom | The pages behind every word, one tap away | [TEA_WISDOM_BASE.md](TEA_WISDOM_BASE.md) |
+
+The line in the facts box is written by the page from the records, never taken
+from the description (Adrian, 2026-12-15). It opens on the most defining fact
+and widens: the tree ("Picked from the Jilong Kan (chicken coop) mother tree
+itself, about 300 years old"), then the kind and family ("Dancong, an oolong"),
+the place inside its region ("from Phoenix Mountain in Chaozhou"; a word the
+place already says is not repeated), and last the scent its aroma type names
+("with a Zhi Lan Xiang (orchid fragrance) scent"). The aroma type is a
+descriptor, never a rung or what the tea is: the scent comes from the strain,
+the slope and the making. A name word with no Wisdom record is not
+explained there and lands on the research list (`needs.mjs`); a name someone
+made up stays the title only and is never told as a fact. The description's
+first paragraph opens About this tea, so a lot claim (how it was stored) is said
+once, in words that can be checked.
 
 ### Who we write for: someone who already drinks loose-leaf tea
 
@@ -34,8 +48,11 @@ place or story. That is what the page is for.
   one bush and never mixed", "nothing is added", "pu'er is a fermented tea". If a
   sentence is true of every tea of its family, it does not belong on this tea's page.
 - **This strain, not its family.** Spend the words on the narrowest thing the tea
-  is: the line, aroma type, village, bush, year. "Talk about this specific strain"
+  is: the tree, the strain, village, year, and the scent its aroma type names. "Talk about this specific strain"
   (Adrian, 2026-12-15).
+- **Write for someone who knows some tea, with a little backup (Adrian,
+  2026-12-15).** Say the particular thing first, as to a reader who drinks tea;
+  give an unfamiliar word one short clause of meaning in passing, never a lesson.
 - **Plain words for what's particular.** A word only a specialist knows (mother
   tree, a line's name, a grade word) gets one plain sentence. "The original bush a
   line was grown from" fails; "the plant every Jilong Kan bush was grown from" passes.

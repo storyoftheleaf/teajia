@@ -30,6 +30,8 @@ import { wisdomRelationsApi } from '../../admin/components/wisdom/relationsApi';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import { TeaReference, type TeaReferenceProduct } from '../wisdom/TeaReference';
 import { useProductImpressions } from './ProductImpressions';
+import { TeaCup } from './TeaCup';
+import { FavouriteButton } from './FavouriteButton';
 import { resolveProductResearch } from '../../wisdom/productResearch';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
@@ -619,7 +621,8 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         identity={identity}
         gallery={gallery}
         actions={wisdomPilot?.externalReference ? undefined : { productId: item.id, label: 'Your tea actions',
-          onTaste: onTaste && (() => onTaste(item, 'notes')),
+          // A tea's tasting lives in its facts box (TeaCup); other pieces keep it in the ribbon.
+          onTaste: item.category === 'tea' ? undefined : onTaste && (() => onTaste(item, 'notes')),
           onEdit: isAdmin && onEditProductTasting ? () => onEditProductTasting(item) : undefined }}
         facts={teaFacts(item, referenceCatalogue, regionFields, shopStoreSlug, {
           passages: wisdomPassages.passages, grade: publicFacts.grade, namedTeaId: publicFacts.namedTeaId, search,
@@ -637,6 +640,9 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         teaOrder
         tasting={characterBand}
         ownTasting={ownTasting}
+        cup={item.category === 'tea' ? <TeaCup item={item} written={Boolean(tastingEntry)}
+          onTaste={wisdomPilot?.externalReference || !onTaste ? undefined : () => onTaste(item, 'notes')}
+          favourite={wisdomPilot?.externalReference || privatePreview ? undefined : <FavouriteButton productId={item.id} />} /> : undefined}
         reading={reading}
         related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}

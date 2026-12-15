@@ -20,6 +20,8 @@ import { afterSitRoutes, issueAfterSitLink } from './afterSitAccess';
 import { teaRequestRoutes } from './teaRequests';
 import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
+import { myNeedsYouRoutes } from './myNeedsYou';
+import { NEEDS_YOU_MAIL_CRON, sendNeedsYouMail } from './needsYouMail';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
@@ -311,6 +313,7 @@ import { stockPlaceRoutes } from './stockPlaceRoutes';
 import { guestWhatsAppUrl } from './guestWhatsApp';
 import { uploadImageKey } from './uploadImageKey';
 import { bumpPublicEdgeGeneration, publicEdgeRule, servePublicEdge } from './publicEdgeCache';
+import { peopleFound, type JournalRow } from './tastingFound';
 
 interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv {
   DB: D1Database;
@@ -13507,6 +13510,10 @@ const handleListSignedInSessions: Handler = async (request, env) => {
 
 /** Email a table's host about one guest's seat change, after the answer when the worker can wait (worker/src/hostSeatEmail.ts). */
 async function tellHostAboutSeat(env: Env, ctx: ExecutionContext | undefined, seat: HostSeatChange): Promise<void> {
+  // Asks wait in Your Table and reach the host in one batched note
+  // (needsYouMail.ts), so sixteen asks are never sixteen emails (Adrian,
+  // 2026-12-15). Only a seat given back is still told on its own.
+  if (seat.change !== 'gave_back') return;
   const told = emailHostAboutSeat(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
     seat, { anyoneHosts: fewHostsAnyoneHosts(env) });
   if (ctx?.waitUntil) ctx.waitUntil(told); else await told;
@@ -22822,6 +22829,19 @@ const handleGetProductImpressions: Handler = async (_request, env, params) => {
   return tastingExcerptResponse(results);
 };
 
+// Public: GET /api/products/:id/people-found. The taste words tasters of a public
+// tea keep choosing, two people at least, most found first, no counts (tastingFound.ts).
+const handleGetPeopleFound: Handler = async (_request, env, params) => {
+  const { results } = await env.DB.prepare(`
+    SELECT j.user_id, j.note, j.tasting
+    FROM customer_tasting_journal j
+    JOIN products p ON p.id = j.product_id
+    JOIN accounts a ON a.id = p.account_id
+    WHERE j.product_id = ? AND COALESCE(j.archived, 0) = 0 AND ${TASTING_LOT_IS_PUBLIC}
+  `).bind(params.id).all<JournalRow>();
+  return noStoreJson({ found: peopleFound(results ?? []) });
+};
+
 const handleGetMainPageTastingExcerpts: Handler = async (_request, env, params) => {
   const { results } = await env.DB.prepare(`
     SELECT i.* ${PUBLIC_TASTING_EXCERPTS_FROM} AND a.slug = ? AND i.show_on_main_page = 1
@@ -26361,7 +26381,8 @@ const handlePreparePurchaseReceipt:Handler=async(request,env,params)=>{
 // own freight rate on the same screen.
 
 const handleListFreightBills: Handler = async (request, env) => {
-  const ctx = await requireBundle(request, env, 'stock');
+  // The logistics map is the owner's alone (Adrian, 2026-12-15).
+  const ctx = await requireOwnerTier(request, env);
   if ('error' in ctx) return ctx.error;
   return json(await listFreightBills(env.DB, ctx.accountId));
 };
@@ -35114,6 +35135,7 @@ const routes: [string, string, Handler][] = [
   ...teaRequestRoutes<Env>({ requireHost: (request, env) => requireBundle(request, env, 'gather') }),
   ...seatKeepRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...mySeatsRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...myNeedsYouRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...afterSitRoutes<Env>({
     requireHost: (request, env) => requireBundle(request, env, 'gather'),
     requireUser: requireAuthenticatedUser,
@@ -35501,6 +35523,7 @@ const routes: [string, string, Handler][] = [
   ['PUT', '/api/admin/tasting-impressions/:id/placements', handleUpdateTastingExcerptPlacements],
   ['PUT', '/api/admin/tasting-impressions/:id/words', handleCorrectTastingExcerpt],
   ['GET', '/api/products/:id/impressions', handleGetProductImpressions],
+  ['GET', '/api/products/:id/people-found', handleGetPeopleFound],
   ['GET', '/api/s/:slug/tasting-excerpts', handleGetMainPageTastingExcerpts],
   ['GET', '/api/tea-discovery', handleGetTeaDiscovery],
   ['PUT', '/api/tea-discovery', handlePutTeaDiscovery],
@@ -36280,6 +36303,12 @@ const requestHandler = {
   },
 
   async scheduled(event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
+    // The five-minute tick writes Your Table's Needs you emails and nothing else.
+    if (event.cron === NEEDS_YOU_MAIL_CRON) {
+      try { await sendNeedsYouMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com'); }
+      catch (error) { console.error('Needs you email tick failed', error); }
+      return;
+    }
     try { await retryKeptPhotoCleanup(env.DB, env.ATLAS_BUCKET); }
     catch (error) { console.error('Private setup photo cleanup failed', error); }
     // The scheduled jobs share one allowance. Record approval before cleanup or

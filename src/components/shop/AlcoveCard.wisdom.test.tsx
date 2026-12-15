@@ -62,7 +62,8 @@ describe('Wisdom in the shared product page', () => {
       name: 'Inward', variant: 'Liu Bao', year: '', origin: '',
       description: opening, tags: [], image: '', cost_price: '', stock_g: 0, ordersPaused: true,
     });
-    expect(markup).toContain(opening);
+    // The line links what it names (Liu Bao), so read it as text.
+    expect(markup.replace(/<[^>]+>/g, '')).toContain(opening);
     expect(markup).not.toContain('data-composed-entry="' + id + '"');
     expect(markup).not.toMatch(/Cangwu|1980/);
     expect(markup).toContain('Ordering is paused while we count this tea.');
@@ -111,7 +112,8 @@ describe('Wisdom in the shared product page', () => {
   it('orders a sparse page from its recorded introduction to its sourced story without presenting legacy tags as taste', () => {
     const markup = renderPage({ ...nakaWithoutApprovedEntry, tags: ['Unsupported legacy taste'], form: 'Cake',
       description: 'A tea cake from Mengsong.', tasting: { flavor: ['unverified-descriptor'] } }, { claims: PILOT_FIXTURE_CLAIMS });
-    const locators = ['data-testid="tea-facts"', 'A tea cake from Mengsong.', 'Your tea actions', 'data-page-order', 'data-wisdom-passages'];
+    // The box line is built from records; the description opens About this tea.
+    const locators = ['data-testid="tea-facts"', 'Your tea actions', 'data-page-order', 'A tea cake from Mengsong.', 'data-wisdom-passages'];
     const positions = locators.map(text => markup.indexOf(text));
     expect(positions.every(position => position !== -1)).toBe(true);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));

@@ -24,13 +24,13 @@ describe('learned packing sizes', () => {
   });
 
   it('shares a confirmed per-cubic-metre bill across the unmeasured lines in proportion', () => {
-    // Allowances say 0.015 + 0.003 = 0.018 m³; the bill charged 0.036, so each is twice the allowance.
+    // Allowances say 0.015 + 0.004 = 0.019 m³; the bill charged 0.038, so each is twice the allowance.
     const sizes = learnPackingSizes([
-      line({ product_id: 'yiwu', freight: bill(0.036) }),
-      line({ product_id: 'cake', kind: 'pressed_tea', freight: bill(0.036) }),
+      line({ product_id: 'yiwu', freight: bill(0.038) }),
+      line({ product_id: 'cake', kind: 'pressed_tea', freight: bill(0.038) }),
     ]);
     expect(sizes.byItem['yiwu|g'].m3PerUnit * 1000).toBeCloseTo(0.03, 9);
-    expect(sizes.byItem['cake|g'].m3PerUnit * 1000).toBeCloseTo(0.006, 9);
+    expect(sizes.byItem['cake|g'].m3PerUnit * 1000).toBeCloseTo(0.008, 9);
   });
 
   it('gives the unmeasured lines what the measured ones leave of the bill', () => {

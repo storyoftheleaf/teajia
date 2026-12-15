@@ -137,7 +137,7 @@ export const S = {
   subheading: 'var(--fs-article-subheading)',
 } as const;
 
-export const ACCENTS = ['#a8874d', '#b06a3c', '#6f8f6a', '#9a5246'] as const;
+export const ACCENTS = ['#a58e63', '#b06a3c', '#6f8f6a', '#9a5246'] as const;
 
 // Grain SVG data-URI (matches the mockup's fractal-noise overlay).
 const grainUri =

@@ -30,7 +30,7 @@
       },
       {
         "layer": "grade",
-        "text": "[Gushu](gushu:definition) means old tree. It tells you the leaf came from full-grown trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) planted in rows for yield, and it says nothing about [how the red tea was made](gushu:on-ripe-and-red). No record can prove a tree's age: villagers tell it or the trunk suggests it, so the figure on a label is [the seller's word](gushu:selling-word). Old trees give little leaf, which is much of [why the trade values it](gushu:why-valued), and leaf kept from a single tree is scarcer still."
+        "text": "[Gushu](gushu:definition) means old tree. It tells you the leaf came from full-grown trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) planted in rows for yield, and it says nothing about [how the red tea was made](gushu:on-ripe-and-red). Old trees give little leaf, which is much of [why the trade values it](gushu:why-valued), and leaf kept from a single tree is scarcer still."
       }
     ],
     "notice": {
@@ -55,23 +55,15 @@
       "rev": 1
     },
     {
-      "claimId": "gushu:selling-word",
-      "rev": 1
-    },
-    {
       "claimId": "gushu:why-valued",
       "rev": 1
     },
     {
       "claimId": "gushu:on-ripe-and-red",
       "rev": 3
-    },
-    {
-      "claimId": "red:common-impressions",
-      "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-29T14:37:20.965Z"
+  "approvedAt": "2026-12-15T10:27:11.147Z"
 }

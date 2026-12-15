@@ -8,7 +8,7 @@ import { authPagePath } from '../../lib/authNavigation';
 import { useAppStore } from '../../lib/store';
 import { Icons } from '../Icons';
 import { Button } from '../shared/Button';
-import { SaveCollectionPicker } from './SaveCollectionPicker';
+import { FavouriteButton } from './FavouriteButton';
 import type { Fact } from '../wisdom/FactGrid';
 import { TeaFactsBox } from './TeaFactsBox';
 import { plantFigure, teaArea } from './productDetailFields';
@@ -57,6 +57,8 @@ interface ProductDetailLayoutProps {
   tasting?: ReactNode;
   /** Notes on the tea (his own, then guests'), set above the facts (Adrian, 2026-12-11). */
   ownTasting?: ReactNode;
+  /** The tasting place that closes the facts box (TeaCup). */
+  cup?: ReactNode;
   /** Customer notes the shop promoted; set after the story, under "What people often notice". */
   journal?: ReactNode;
   reading?: ProductReading;
@@ -67,7 +69,7 @@ interface ProductDetailLayoutProps {
 }
 
 export function ProductDetailLayout({
-  identity, gallery, actions, facts, factsTitle, history, order, tasting, ownTasting, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
+  identity, gallery, actions, facts, factsTitle, history, order, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
 }: ProductDetailLayoutProps) {
   const { shopHref, shopName, crumbType, selectedBy, onCartClick, cartItemCount, onBack, backLabel, underNav } = useContext(ProductDetailPageContext);
   const { item } = identity;
@@ -181,8 +183,8 @@ export function ProductDetailLayout({
             }} />}
             {upload.isError && <span role="alert">{upload.error.message || 'The photo could not be added. Try again.'}</span>}
             {ownTasting}
-            <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} />
-            {hasProductActions && actions && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
+            <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={cup} />
+            {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
             {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
             {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
             {tasting}
@@ -235,26 +237,10 @@ function ProductDetailActions({
   onTaste?: () => void;
   onEdit?: () => void;
 }) {
-  const { isAuthenticated } = useAuth();
-  const navigate = useNavigate();
-  const { pathname, search } = useLocation();
-  const collected = useAppStore(state => state.favoriteTeas.includes(productId));
-  const toggleFavorite = useAppStore(state => state.toggleFavoriteTea);
-
   return (
     <div className="tea-product-ribbon" role="group" aria-label={label}>
       {onTaste && <Button variant="quiet" onClick={onTaste}>Add your tasting</Button>}
-      <SaveCollectionPicker productId={productId}>
-        {hold => (
-          <Button {...hold.props} variant="quiet" aria-pressed={isAuthenticated ? collected : undefined} onClick={() => {
-            if (hold.swallowClick()) return;
-            if (isAuthenticated) { toggleFavorite(productId); hold.afterTap(collected); }
-            else navigate(authPagePath('signin', pathname + search));
-          }}>
-            {collected && isAuthenticated ? 'In your Favourites' : 'Add to Favourites'}
-          </Button>
-        )}
-      </SaveCollectionPicker>
+      <FavouriteButton productId={productId} />
     </div>
   );
 }

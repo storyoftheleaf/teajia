@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation, useSearchParams, type Location } from 'react-router-dom';
 import { resolveTermLabel } from '../data/tastingTaxonomy';
 import { PRODUCT_PATH_RE } from '../hooks/useProductModalRoute';
-import { useFindStep } from '../hooks/useFindStep';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { InventoryItem, Account } from '../types';
@@ -447,10 +446,8 @@ export const Shop: React.FC<ShopProps> = ({
     () => favoriteTeas.filter(id => teaInventory.some(item => item.id === id)),
     [favoriteTeas, teaInventory],
   );
-  const { openFind } = useFindStep();
   const barHead: ShopBarHead | null = selectedDraft ? null : {
     tabs,
-    find: openFind,
     activeTab: browseTab,
     onTab: tabId => setActiveTab(tabId as ShopTab),
     review: canReview ? { unpublished: showUnpublished, set: setReviewMode } : undefined,

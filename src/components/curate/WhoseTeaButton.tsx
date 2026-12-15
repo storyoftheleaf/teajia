@@ -5,6 +5,7 @@ import { VendorFace } from '../vendors/VendorFace';
 import { VendorFaceSheet } from '../vendors/VendorFaceSheet';
 import { useFaceVendors, type FaceVendor } from '../vendors/vendorFaces';
 import { useStepParam } from '../../hooks/useStepParam';
+import { Figures } from './TeaSheetCard';
 
 /**
  * Whose tea is it (Adrian, 2026-12-15: "If I don't give you the vendor name,
@@ -15,11 +16,13 @@ import { useStepParam } from '../../hooks/useStepParam';
  *
  * `look="field"` is the vendor box at the top of Tea details: the vendor's
  * face, name and code once chosen, and one tap opens the faces to choose or
- * change. The quiet look is the plain "Whose tea is it?" button.
+ * change. The quiet look is the plain "Whose tea is it?" button. `look="word"`
+ * is the vendor's name inside a sentence on the Tea details sheet, its V code
+ * in gold, one tap to the faces.
  */
 export const WhoseTeaButton: React.FC<{
   onPick: (vendor: FaceVendor) => void | Promise<void>;
-  look?: 'quiet' | 'field';
+  look?: 'quiet' | 'field' | 'word';
   /** The vendor already on the tea, shown in the field and marked among the faces. */
   current?: { name: string; id?: string | null } | null;
   /** The tea's code (V33T1), shown in the field. */
@@ -27,7 +30,7 @@ export const WhoseTeaButton: React.FC<{
 }> = ({ onPick, look = 'quiet', current, code }) => {
   const [whose, setWhose] = useStepParam('whose');
   const open = whose === '1';
-  const faces = useFaceVendors({ enabled: open || (look === 'field' && !!current) });
+  const faces = useFaceVendors({ enabled: open || (look !== 'quiet' && !!current) });
   const picked = useRef(false);
   const currentFace = current
     ? faces.vendors.find(v => (current.id && v.id === current.id) || v.name.trim().toLowerCase() === current.name.trim().toLowerCase())
@@ -35,7 +38,13 @@ export const WhoseTeaButton: React.FC<{
   const openFaces = () => setWhose('1');
   return (
     <>
-      {look === 'field' ? (
+      {look === 'word' ? (
+        <button type="button" onClick={openFaces} data-testid="whose-tea-button" aria-haspopup="dialog"
+          aria-label={current ? `Vendor: ${current.name}. Change` : 'Whose tea is it? Pick the vendor by face'}
+          className={`tea-sheet-word${current ? '' : ' tea-sheet-word--add'}`}>
+          {current ? <>{currentFace?.code && <span className="tea-sheet-word__code"><Figures>{currentFace.code}</Figures> </span>}{current.name}</> : 'Whose tea is it?'}
+        </button>
+      ) : look === 'field' ? (
         <Button type="button" variant="field" onClick={openFaces} data-testid="whose-tea-button"
           aria-label={current ? `Vendor: ${current.name}. Change` : 'Whose tea is it? Pick the vendor by face'}
           className="tea-record-field tea-record-field--vendor">

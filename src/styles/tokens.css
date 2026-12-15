@@ -123,8 +123,6 @@
   --band-pad: clamp(64px, 9vw, 136px);
   --band-cover-h: clamp(640px, 92vh, 880px);
   --band-cover-short-h: clamp(520px, 72vh, 720px); /* a section front whose doors start on the first screen */
-  --room-card-h: 26rem; /* a tea room as a photograph door (TeaSpaceRoomCards), phone */
-  --room-card-h-lg: 30rem; /* the same, from desktop */
   --band-split-h: clamp(460px, 48vw, 680px);
   --band-photo-h: clamp(320px, 86vw, 420px);    /* a photo half on a phone */
   --band-action-h: clamp(540px, 62vw, 720px);
@@ -223,32 +221,32 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* ---- Logistics map (Purchases > Map) ------------------------------- */
-  /* Its own world: porcelain cobalt on night indigo, one line colour per
-     way of shipping (Adrian, 2026-12-15: the Tea Lines' colours on the
-     Blue-and-White Chart, on the globe). Read by src/admin/logisticsMap. */
-  --lm-bg: #0a1430;
-  --lm-sea: #081027;
-  --lm-sea2: #12265a;
-  --lm-land: #0f2150;
-  --lm-coast: #b9cdf6;
-  --lm-cobalt: #7fa6f0;
-  --lm-panel: #0e1b3e;
-  --lm-panel2: #101f47;
-  --lm-ink: #e9effb;
-  --lm-sec: #a3b3d6;
-  --lm-line: #263a6e;
-  --lm-line2: #3b5596;
-  --lm-gap: #ecd08f;
-  --lm-gapbg: rgba(236, 208, 143, 0.07);
-  --lm-wash: rgba(127, 166, 240, 0.05);
-  --lm-scrim: rgba(3, 7, 20, 0.62);
-  --lm-air: #93c6ff;
+  /* Adrian, 2026-12-15: the Tea Lines' colours throughout (warm charcoal,
+     cream ink, orange gaps, one line colour per way of shipping), drawn as
+     the Blue-and-White Chart, on the globe. Read by src/admin/logisticsMap. */
+  --lm-bg: #161512;
+  --lm-sea: #12110f;
+  --lm-sea2: #1d1c18;
+  --lm-land: #22211c;
+  --lm-coast: #d8d0bf;
+  --lm-cobalt: #aba596;
+  --lm-panel: #1d1c18;
+  --lm-panel2: #22211c;
+  --lm-ink: #f1ebde;
+  --lm-sec: #aba596;
+  --lm-line: #35332c;
+  --lm-line2: #4a473e;
+  --lm-gap: #e9a36b;
+  --lm-gapbg: rgba(233, 163, 107, 0.07);
+  --lm-wash: rgba(241, 235, 222, 0.03);
+  --lm-scrim: rgba(10, 9, 7, 0.66);
+  --lm-air: #8ebcf0;
   --lm-boat: #79cdb0;
   --lm-suitcase: #ef8f6b;
   --lm-hand: #e2c464;
-  --lm-post: #e9effb;
-  --lm-none: #9aa6c6;
-  --lm-parcel: #e2c464;
+  --lm-post: #f1ebde;
+  --lm-none: #8d887b;
+  --lm-parcel: #d9bd6a;
   --lm-fd: var(--font-display);
   --lm-fb: var(--font-sans);
   --lm-r: 6px;
@@ -314,6 +312,9 @@
 .type-card-title      { font-family: var(--font-display); font-size: var(--fs-card-title); font-weight: var(--fw-medium); line-height: var(--lh-card-title); letter-spacing: 0.01em; color: var(--text-card-title); }
 .type-subtitle        { font-family: var(--font-body); font-size: var(--fs-subtitle); font-weight: var(--fw-medium); font-style: italic; line-height: var(--lh-subtitle); }
 .type-body            { font-family: var(--font-body); font-size: var(--fs-body); font-weight: var(--fw-medium); line-height: var(--lh-body); }
+/* Long reading on a tea's page: About this tea and the Wisdom under it (Adrian, 2026-12-15). */
+.type-reading         { font-family: var(--font-body); font-size: 16.5px; font-weight: 400; line-height: 1.82; }
+@media (min-width: 1024px) { .type-reading { font-size: var(--fs-ui-17); } }
 .type-small           { font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: var(--lh-small); }
 /* Home's door words: small and close-set on a phone so the photograph shows; body size beside it from lg. */
 .type-door-words      { font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.375; }
@@ -432,13 +433,13 @@
   /* Raised well above WCAG AA for outdoor legibility */
   --tea-text-dim: #b3a283;
   --tea-text-dim-rgb: 179 162 131;
-  --tea-gold: #a8874d;
-  --tea-gold-rgb: 168 135 77;
-  --tea-gold-lt: #bfa06a;
-  --tea-gold-lt-rgb: 191 160 106;
+  --tea-gold: #a58e63;
+  --tea-gold-rgb: 165 142 99;
+  --tea-gold-lt: #baa581;
+  --tea-gold-lt-rgb: 186 165 129;
   /* Warm gold pinned for text, keeps reading gold even if --tea-gold shifts toward aged brass */
-  --tea-readgold: #a8874d;
-  --tea-readgold-rgb: 168 135 77;
+  --tea-readgold: #a58e63;
+  --tea-readgold-rgb: 165 142 99;
   /* Derived from --tea-gold-rgb at canonical alpha, keeps border/glow in sync with accent */
   --tea-border: rgb(var(--tea-gold-rgb) / 0.14);
   --tea-accent-sub: rgb(var(--tea-gold-rgb) / 0.16);
@@ -517,12 +518,12 @@
   --tea-text-sec-rgb: 221 210 189;
   --tea-text-dim: #b3a283;
   --tea-text-dim-rgb: 179 162 131;
-  --tea-gold: #a8874d;
-  --tea-gold-rgb: 168 135 77;
-  --tea-gold-lt: #bfa06a;
-  --tea-gold-lt-rgb: 191 160 106;
-  --tea-readgold: #a8874d;
-  --tea-readgold-rgb: 168 135 77;
+  --tea-gold: #a58e63;
+  --tea-gold-rgb: 165 142 99;
+  --tea-gold-lt: #baa581;
+  --tea-gold-lt-rgb: 186 165 129;
+  --tea-readgold: #a58e63;
+  --tea-readgold-rgb: 165 142 99;
   --tea-border: rgb(var(--tea-gold-rgb) / 0.14);
   --tea-accent-sub: rgb(var(--tea-gold-rgb) / 0.16);
   --tea-keyline: rgb(var(--tea-gold-rgb) / 0.28);
@@ -622,9 +623,9 @@
      which marks the key words in a large quote (Adrian, 2026-10-01). 11:1 on the ground. */
   --tj-read-voice: #d8c39b;
   --tj-read-dim: #8c7f6a; /* 4.83:1 on the ground, 4.50:1 on a card. Was #80735f, 4.09:1, until 2026-09-29. */
-  --tj-read-gold-default: #a8874d;
-  --tj-read-gold-lt-default: #c6a667;
-  --tj-read-gold-rgb: 168 135 77;
+  --tj-read-gold-default: #a58e63;
+  --tj-read-gold-lt-default: #c1ad8a;
+  --tj-read-gold-rgb: 165 142 99;
 
   /* The reader's recurring card and plate gradients (bordered inset panels,
      photo placeholders). Structural chrome, not art direction, so they follow
@@ -718,8 +719,8 @@
   --admin-surface:      #322e29;  /* = --tea-surface */
   --admin-elevated:     #423d36;  /* = --tea-elevated (hover / active) */
   --admin-input-bg:     #4d473e;  /* one notch above elevated so inputs read raised, same warm family */
-  --admin-border:       rgb(168 135 77 / 0.14);  /* = --tea-border (gold-tinted, not cream) */
-  --admin-border-hover: rgb(168 135 77 / 0.24);
+  --admin-border:       rgb(165 142 99 / 0.14);  /* = --tea-border (gold-tinted, not cream) */
+  --admin-border-hover: rgb(165 142 99 / 0.24);
   --admin-text:         #ede4d4;  /* = --tea-text */
   --admin-text-sec:     #ddd2bd;  /* = --tea-text-sec */
   --admin-text-dim:     #b3a283;  /* = --tea-text-dim (raised above AA for outdoor legibility) */
@@ -1115,7 +1116,7 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
   /* The capsule's corner: half its height. */
   --bottom-nav-cap-r: calc(var(--bottom-nav-h) / 2);
   /* The bottom bar's upper storey on a phone (Adrian, 2026-12-07, "Dark
-     upper storey"): a tea page's order line, or the shop's search, sitting
+     upper storey"): a shop page's order line, sitting
      on the capsule as one object at its full width, in the price list's dark
      ground. h: the storey at rest (one tap target tall, plus its keyline).
      top: from the screen's foot to the top of the storey. --order-dock-h is

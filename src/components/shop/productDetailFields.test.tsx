@@ -22,27 +22,39 @@ describe('product fields on the page and quick view', () => {
     }
     expect(card).toContain('Style aroma reference');
     expect(card).toContain('Introduction text');
-    expect(teaReading(tea, 'page').introduction).toBe('Introduction text');
-    expect(page).not.toContain('Introduction text');
+    // The box line is built from records; the description stays whole in About this tea.
+    expect(teaReading(tea, 'page').introduction).toBeUndefined();
+    expect(page).toContain('Introduction text');
     expect(page).not.toContain('Cited style detail');
     expect(productGallery(tea, 'card').allImages).toHaveLength(3);
     expect(productGallery(tea, 'page').allImages).toHaveLength(4);
   });
 
-  it('opens on supported detail and leaves a name-and-type-only listing without a lead', () => {
+  it('opens on the kind of tea, its place and plant, from the records', () => {
     expect(teaReading({ ...item, name: 'Test', description: 'Test.' }, 'page').introduction).toBeUndefined();
     expect(teaReading({ ...item, description: '', form: 'Loose Leaf', origin: 'Wuzhou, Guangxi' }, 'page').introduction)
-      .toBe('Shou, loose leaf from Wuzhou, Guangxi.');
+      .toBe('Shou, a pu’er from Wuzhou in Guangxi.');
+    expect(teaReading({ ...item, form: 'Cake', origin: 'Menghai, Yunnan, China' }, 'page').introduction)
+      .toBe('Shou, a pu’er cake from Menghai in Yunnan.');
     expect(teaReading({ ...item, type: '', description: '', form: 'Loose Leaf', origin: 'Wuzhou, Guangxi' }, 'page').introduction)
-      .toBe('Loose leaf from Wuzhou, Guangxi.');
+      .toBe('This tea comes from Wuzhou in Guangxi.');
     // The plant is said plainly, never as someone's word (Adrian, 2026-12-15).
-    expect(teaReading({ ...item, type: 'Sheng Puer', description: '', form: 'Loose Leaf', origin: 'Bulang Mountain', plantKind: 'wild' }, 'page').introduction)
-      .toBe('Sheng Puer, loose leaf from Bulang Mountain. Harvested from wild trees.');
-    expect(teaReading({ ...item, description: '', form: 'Loose Leaf', origin: 'Phoenix Mountain', plantKind: 'mother_tree', plantAgeYears: 300 }, 'page').introduction)
-      .toBe('Shou, loose leaf from Phoenix Mountain. Picked from a mother tree about 300 years old.');
-    const tea = teaReading({ ...item, description: 'A small hollow tuo.\n\nThe longer account.' }, 'page');
-    expect(tea.introduction).toBe('A small hollow tuo.');
-    expect(tea.sections[0].paragraphs).toEqual(['The longer account.']);
+    expect(teaReading({ ...item, type: 'Sheng Puer', description: '', form: 'Loose Leaf', origin: 'Bulang Mountain, China', plantKind: 'wild' }, 'page').introduction)
+      .toBe('Harvested from wild trees: Sheng Puer from Bulang Mountain.');
+    // Adrian, 2026-12-15: say what kind of tea it is first, place the mountain in Chaozhou,
+    // and say what the words of the name mean. A description's claim never reaches the box.
+    const dancong: InventoryItem = { ...item, type: 'Oolong', variant: 'Jilong Kan Mother Tree Dancong', form: 'Loose Leaf',
+      origin: 'Phoenix Mountain, Chaozhou, China', plantKind: 'mother_tree', plantAgeYears: 300,
+      cultivar: 'Jilong Kan (鸡笼刊), Zhi Lan Xiang aroma type', description: 'Made in 2006 and kept dry in Guangzhou ever since.' };
+    // Adrian, 2026-12-15: Phoenix said once, the tree is the Jilong Kan mother tree itself,
+    // and the line opens on the most defining fact, then widens: tree › aroma type › kind › family › place.
+    // The aroma type describes the scent and closes the line; it is not a rung.
+    expect(teaReading(dancong, 'page').introduction).toBe('Picked from the Jilong Kan (chicken coop) mother tree itself, '
+      + 'about 300 years old: Dancong, an oolong from Phoenix Mountain in Chaozhou, with a Zhi Lan Xiang (orchid fragrance) scent.');
+    expect(teaReading({ ...dancong, plantKind: 'old_tree', plantAgeYears: undefined }, 'page').introduction)
+      .toBe('Picked from old trees (gushu): Dancong, an oolong from Phoenix Mountain in Chaozhou. '
+        + 'Its strain is Jilong Kan (chicken coop), with a Zhi Lan Xiang (orchid fragrance) scent.');
+    expect(teaReading(dancong, 'page').sections[0].paragraphs).toEqual(['Made in 2006 and kept dry in Guangzhou ever since.']);
   });
 
   it('sets the defining plant beside the year', () => {

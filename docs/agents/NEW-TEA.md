@@ -19,6 +19,7 @@ the cost, the amount, his words, his photos, and the seller's answers.
 
 | Step | What happens | Owner |
 |---|---|---|
+| 0 Where it stands | `tea_path` with its code, id or a word of its name: every step done or to do, the tool for the next, the screen link for Adrian | `worker/src/mcpTools/teaPathTool.ts` |
 | 1 Read the label | Every mark: name, stamps, net weight, seals, stickers | below |
 | 2 Whose tea | The vendor, picked by face | below; [system map](TEA-SYSTEM-MAP.md) step 2 |
 | 3 Money and stock | Cost, grams, freight, price | [money.md](../claude/money.md) |
@@ -31,19 +32,20 @@ the cost, the amount, his words, his photos, and the seller's answers.
 
 ## 1. Read the label
 
-- **Three names, one job each (Adrian, 2026-12-15).**
-  1. **Title, English** (`given_name`, the big line): what sets this lot apart,
-     most specific word first, ending with the kind of tea: line or place, then
-     the word that sets it apart, then the kind. Three to five words. No age or
-     praise words (aged, vintage, premium, old): the year shows beside it
-     ("We don't need things like aged written on it"). *Jilong Kan Mother Tree Dancong*.
-  2. **Pinyin** (`product_name`, italic under it): the label read aloud, exactly as
-     printed, word by word, keeping the shop's spelling of words it already uses
-     (Dancong, Shou). Nothing added, nothing dropped. The kind may repeat here only
-     because the label prints it: this line is how the label sounds, not a second
-     title. *Chen Nian Mu Shu Dancong*.
-  3. **Characters** (`chinese_name`): exactly as printed (陳年母樹單丛), and that
-     is the only place they show.
+- **A tea has three names and nothing more (Adrian, 2026-12-15: "There's the
+  name, and then there's the name that I give it, and then you can have the
+  Chinese name. Nothing more than that").** No name is a title over the others
+  and none is set bigger or smaller than the rest.
+  1. **Name** (`product_name`): the tea's own name, the label read aloud, exactly
+     as printed, word by word, keeping the shop's spelling of words it already uses
+     (Dancong, Shou). Nothing added, nothing dropped. *Chen Nian Mu Shu Dancong*.
+  2. **Given name** (`given_name`): the name Adrian gives it. His word wins. Until
+     he gives one, propose it by this rule and say it in one line: what sets this
+     lot apart, most specific word first, ending with the kind of tea, three to
+     five words, no age or praise words (aged, vintage, premium, old: the year
+     shows beside it). *Jilong Kan Mother Tree Dancong*.
+  3. **Chinese name** (`chinese_name`): exactly as printed (陳年母樹單丛).
+  `tea_path` reads all three back in one answer.
 - Give him each word's meaning in one line. Every word that sets the tea apart
   becomes a Wisdom need in step 5.
 - Net weight is the pack size. A stamp such as 珍藏 (reserve) is a lot fact. A seal
@@ -54,8 +56,8 @@ the cost, the amount, his words, his photos, and the seller's answers.
   (产区), and the tree's age (树龄). For the first tea the seller answered
   是微小产区鸡笼刊的母树 / 香型属于芝兰香 树龄300年左右: line Jilong Kan, aroma
   type Zhi Lan Xiang, tree about 300 years.
-- **The line goes in the title when the seller names it** (Adrian, 2026-12-15):
-  *Jilong Kan Mother Tree Dancong*. The pinyin and the characters stay as printed.
+- **The line goes in the given name when the seller names it** (Adrian, 2026-12-15):
+  *Jilong Kan Mother Tree Dancong*. The name and the Chinese name stay as printed.
   Seller's facts go in the Curate record (`cultivar` for line and aroma type,
   `age_quoted` for tree age, with "(seller)").
 - **A word on the label is a source description, not a variety, until research
@@ -96,6 +98,11 @@ Adrian remembers sellers by face and by the Chinese name on their card, not by n
   <vendor's city>" and do not ask: storage is optional (Adrian, 2026-12-15: "You
   don't have to ask me about that, unless I say something about the storage. We
   can say it was stored dry in Guangzhou"). Take his words over it when he gives them.
+  The vendor's city says only where the seller keeps the tea now, never how long
+  it was there: the page says "stored dry in Guangzhou", never "kept there ever
+  since" or "since 2006" (Adrian, 2026-12-15: "That's not necessarily true. It
+  could have came there a year ago"). How long it was kept where is a fact only
+  the seller can give.
 
 ## 3. Money and stock
 
@@ -104,27 +111,42 @@ he has now, where they are kept, and how the tea travelled.
 
 - Price per gram = cost per gram ×3 plus freight at cost, in USD, rounded up to
   the cent. A price he sets wins.
-- **A tea he carried in his suitcase is still priced at the boat rate**
-  (Adrian, 2026-12-15: "put the shipping cost at the cost to ship via boat"), so
-  its price matches what the next lot will cost to bring. Put it on the shop's
-  boat (sea) logistics service with `set_tea_freight_service`; if no boat service
-  exists yet, ask him its rate per kilo once, create it (`create_logistics_service`,
-  mode sea), and meanwhile leave the tea on the shop default. Never the Suitcase
-  service's zero, and never a typed rate.
+- **Freight is the boat rate unless he quotes an air cost** (Adrian, 2026-12-15:
+  "Always assume that traveling is at the price per ship, unless I quote it at
+  air cost"). That covers a tea carried in his suitcase too, so its price matches
+  what the next lot will cost to bring. Put the tea on the shop's boat service
+  ("Boat, Shenzhen to Bali", Suibo Logistics, charged per cubic metre) with
+  `set_tea_freight_service`. Only when he gives an air cost does it go on an air
+  service. Never the Suitcase service's zero, and never a typed rate.
 - Write the description from the label and the seller's facts only: each name
   word explained in one plain sentence, then year, tree age and how it came.
   What the kind of tea is stays in Wisdom.
-- Main photo: the dry leaf whole (in a bowl or on a cloth), then the liquor, then
-  close-ups. Copy each to the shop (`set_tea_image`, `add_tea_images` with
-  `copy_to_shop`).
+- Photos: the agent crops and orders them, never Adrian (Adrian, 2026-12-15: "if
+  I'm sending photos that I haven't cropped, are you able to bring them to a
+  similar cropping size... as well as a similar order?"). Every shop photo is a
+  1200 px square webp, the subject centred and filling about three quarters of the
+  frame, like Wild Bulang 1990 and the Liu Bao grades in `public/photos/shop-teas/`.
+  Order: the dry leaf in its bowl first (the main photo), then a close-up of the
+  leaf, then the cup, then anything else. The package or label photo stays in
+  Curate as evidence, not in the shop gallery. Until the connector can upload,
+  commit the files to `public/photos/shop-teas/<tea-slug>-<bowl|leaf|cup>.webp` and
+  set them with `set_tea_image` and `add_tea_images` as root-relative paths.
 - Repeat back T code, total and place for every number he gives.
 
 ## 4. File it
 
 `curate_add_tea` under the vendor (`bought` with state `received`, `chinese_name`,
-the pinyin as `name`, the English as `shop_name`, the price as quoted), which gives
+the name as `name`, the given name as `shop_name`, the price as quoted), which gives
 it its V..T.. code; then `curate_promote_tea` for the shop product, and the names,
 cost and stock on the product (`update_tea_catalog`, `update_tea_pricing`).
+
+Then the tree and the mountain, every time the label or seller gives them:
+`curate_correct` (entity tea, action edit) with `plant_kind` (wild, old_tree,
+mother_tree, single_bush, garden), `plant_age_years`, `place_mountain` and their
+`*_source` (internal only, never shown). A trigger copies them to the product.
+The tea page's second figure (Wild trees, 300 year mother tree) and its one line
+read them; a tea filed without them shows its form instead, and has to be
+corrected later.
 
 ## 5. Wisdom before words
 
@@ -144,8 +166,8 @@ through the chain before composing. The type's general line is the last resort.
 **Write it to the ladders.** Which ladders the tea stands on, which one leads and
 how deep each goes decide what its page says: [TEA_LADDERS.md](../TEA_LADDERS.md).
 For an aged tea, how and where it was kept is the fact a careful buyer most wants:
-take it from the vendor's record first (step 2), else "Dry, <vendor's city>";
-never ask him for it.
+take it from the vendor's record first (step 2), else "Dry, <vendor's city>",
+which says where it is kept now and nothing about how long; never ask him for it.
 
 ## 6 to 8. His words, photos, publish
 

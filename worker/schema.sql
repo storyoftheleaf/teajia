@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS accounts (
     -- worker/src/shippingRate.ts and migration 0009.
     default_shipping_rate_per_kg REAL,
     default_shipping_rate_currency TEXT,
+    default_freight_service_id TEXT,
     -- BYOK: per-account OpenAI API key. Encrypted with AES-GCM in the worker
     -- via KEY_ENCRYPTION_SECRET (see migration 065). Plaintext is never stored.
     openai_api_key_encrypted TEXT,
@@ -1116,6 +1117,7 @@ CREATE TABLE IF NOT EXISTS tea_compass_entries (
   plant_age_source TEXT CHECK (plant_age_source IS NULL OR plant_age_source IN ('seller', 'checked')),
   place_mountain TEXT,
   place_mountain_source TEXT CHECK (place_mountain_source IS NULL OR place_mountain_source IN ('seller', 'checked')),
+  photo_roles TEXT,
   journey_id TEXT,
   visit_id TEXT,
   import_item_id TEXT,
@@ -4740,4 +4742,20 @@ BEGIN
     plant_age_years = NEW.plant_age_years, plant_age_source = NEW.plant_age_source,
     place_mountain = NEW.place_mountain, place_mountain_source = NEW.place_mountain_source
   WHERE account_id = NEW.account_id AND (source_compass_entry_id = NEW.id OR id = NEW.draft_product_id);
+END;
+
+-- 0186: a Curate tea's vendor follows it to its shop record.
+CREATE TRIGGER IF NOT EXISTS curate_vendor_to_product
+AFTER UPDATE OF vendor_id, linked_customer_id ON tea_compass_entries
+WHEN COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) IS NOT NULL
+ AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, ''))
+     IS NOT COALESCE(NULLIF(OLD.linked_customer_id, ''), NULLIF(OLD.vendor_id, ''))
+BEGIN
+  UPDATE products SET
+    updated_at = datetime('now'),
+    vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')),
+    vendor = COALESCE((SELECT c.name FROM customers c WHERE c.id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) AND c.account_id = NEW.account_id), vendor)
+  WHERE account_id = NEW.account_id
+    AND (source_compass_entry_id = NEW.id OR id = NEW.draft_product_id)
+    AND (vendor_id IS NULL OR vendor_id = '' OR vendor_id = COALESCE(NULLIF(OLD.linked_customer_id, ''), NULLIF(OLD.vendor_id, '')));
 END;

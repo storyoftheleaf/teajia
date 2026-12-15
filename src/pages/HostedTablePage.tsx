@@ -49,6 +49,9 @@ export default function HostedTablePage() {
   return <OwnTable />;
 }
 
+/** How often a host's open table reads its guests again. */
+const TABLE_LIVE_MS = 15_000;
+
 function OwnTable() {
   const { id = '' } = useParams();
   const { pathname, search } = useLocation();
@@ -59,6 +62,9 @@ function OwnTable() {
     queryFn: () => api.tables.get(id),
     enabled: signedIn && isSessionReady && Boolean(id),
     ...PART_QUERY,
+    // Who is going, live while the host has the table open (Adrian, 2026-12-15:
+    // "you should be able to real time and live see who's going").
+    refetchInterval: TABLE_LIVE_MS,
   });
   const view = partView(table);
   const [pouring] = useStepParam('pour');

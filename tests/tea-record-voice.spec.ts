@@ -97,9 +97,10 @@ test('phone shared tea recording stores one voice note per recording without rew
   // Recording a note is on the record's Notes tab.
   await openRecordSection(page, 'Source material');
   for (let attempt = 0; attempt < 2; attempt += 1) {
-    const microphone = record.getByRole('button', { name: 'Record a note', exact: true });
+    // One talk line: "Talk about this tea", then "Listening… tap to save" (Tea details, 2026-12-15).
+    const microphone = record.getByRole('button', { name: /Talk about this tea|Listening/ });
     await microphone.click();
-    await expect(microphone).toContainText('Stop recording');
+    await expect(microphone).toContainText('Listening');
     await microphone.click();
     await expect(microphone).toBeEnabled();
     await expect.poll(() => transcriptions).toBe(attempt + 1);
@@ -118,10 +119,13 @@ test('phone shared tea recording stores one voice note per recording without rew
   expect(extractionCalls).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await openRecordSection(page, 'Source material');
-  await expect(record.getByRole('textbox', { name: 'Voice note from You', exact: true })).toHaveCount(2);
-  await expect(record.getByRole('textbox', { name: 'Voice note from You', exact: true }).first()).toHaveValue(transcript);
+  // His words read as kept quotes, each tap-to-edit: the newest shows, Read all opens every one in place.
+  await expect(record.getByRole('button', { name: 'Edit this voice note', exact: true })).toHaveCount(1);
+  await record.getByRole('button', { name: /^Read all/ }).click();
+  await expect(record.getByRole('button', { name: 'Edit this voice note', exact: true })).toHaveCount(2);
+  await expect(record.getByRole('button', { name: 'Edit this voice note', exact: true }).first()).toHaveText(transcript);
   await page.screenshot({ path: test.info().outputPath('tea-record-phone-voice-source.png'), fullPage: true, animations: 'disabled' });
-  await record.getByRole('textbox', { name: 'Voice note from You', exact: true }).first().scrollIntoViewIfNeeded();
+  await record.getByRole('button', { name: 'Edit this voice note', exact: true }).first().scrollIntoViewIfNeeded();
   await page.screenshot({ path: test.info().outputPath('tea-record-phone-voice-note.png'), fullPage: true, animations: 'disabled' });
   await expectNoUnhandledCompassApi(page);
 });

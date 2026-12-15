@@ -83,6 +83,7 @@ import {
   VIEW_FILTER_LABELS,
   VIEW_ICON_MAP,
 } from './inventory/config';
+import { PageOutline } from '../../components/shared/SectionSkeleton';
 import type { InventoryCategory, ColDef } from './inventory/types';
 import { isFeaturedButHidden, readInventoryFold, withInventoryFold, withParam } from './inventory/helpers';
 import { usePanelInAddress } from './inventory/usePanelInAddress';
@@ -2096,13 +2097,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   }
 
   if (isLoading) {
-    return (
-      <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
-        <Loader2 size={20} className="animate-spin text-tea-text-dim mb-3" aria-hidden="true" />
-        <div className="font-display text-ui-17 text-tea-text">Loading inventory</div>
-        <p className="font-sans text-ui-11 text-tea-text-dim uppercase mt-1.5" style={{ letterSpacing: '0.08em' }}>Reading the ledger</p>
-      </div>
-    );
+    return <PageOutline />;
   }
 
   if (isError) {

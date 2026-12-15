@@ -23,6 +23,7 @@ import { TeaLedger, type TeaLedgerGroup } from '../components/shop/TeaLedger';
 import { weighOptions, startingIndex, type WeighOption } from '../components/shop/TeaWeighControl';
 import { useShopPrice } from '../components/shop/shopPrice';
 import { TEA_PRICING } from '../lib/teaPricing';
+import { PageOutline } from '../components/shared/SectionSkeleton';
 
 /**
  * A collection link: the shop, filtered down to the teas someone chose for you
@@ -123,11 +124,7 @@ const PublicCollectionPage: React.FC<CartHooks> = ({ onAddToCart, onOpenCart }) 
   }, [status, slug]);
 
   if (status === 'loading') {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center px-6">
-        <p className="text-sm text-tea-text-dim">Loading…</p>
-      </div>
-    );
+    return <PageOutline />;
   }
 
   if (status === 'notfound' || status === 'gone') {
