@@ -77,6 +77,16 @@ describe('list_freight_rates', () => {
     expect(read.services[0]).toMatchObject({ service_id: 'svc-air', rate: 60, label: '60 Yuan/kg', teas_following: 1 });
     expect(read.teas_with_own_rate.map((t: any) => t.product_id)).toEqual(['aged']);
   });
+
+  it('shows the boat route and the freight bills Adrian reported, shared legs included', async () => {
+    const db = await makeDb();
+    db.sqlite.prepare("INSERT INTO shipping_routes (id, account_id, mode, carrier, destination) VALUES ('r-sea', ?, 'sea', 'Boat Co', 'Bali')").run(SHOP);
+    db.sqlite.prepare(`INSERT INTO curate_freight_costs (id, account_id, vendor_id, leg, mode, total_amount, currency, weight_kg, observed_on, created_by_user_id)
+      VALUES ('f-1', ?, NULL, 'China to Bali', 'sea', 400, 'Yuan', 20, '2026-11-01', 'adrian')`).run(SHOP);
+    const read = await call(db, 'list_freight_rates', {});
+    expect(read.routes).toEqual([expect.objectContaining({ mode: 'sea', carrier: 'Boat Co', learned_from_bills: { bills: 1, per_kg: 20, currency: 'Yuan' } })]);
+    expect(read.freight_bills).toEqual([expect.objectContaining({ shared_leg: true, leg: 'China to Bali', total: '400 Yuan', per_kg: 20 })]);
+  });
 });
 
 describe('set_tea_freight_service', () => {
