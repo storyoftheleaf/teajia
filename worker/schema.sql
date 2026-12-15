@@ -100,6 +100,12 @@ CREATE TABLE IF NOT EXISTS products (
     type TEXT NOT NULL,
     classification TEXT,
     cultivar TEXT,
+    plant_kind TEXT CHECK (plant_kind IS NULL OR plant_kind IN ('mother_tree', 'single_bush', 'old_tree', 'wild', 'garden')),
+    plant_kind_source TEXT CHECK (plant_kind_source IS NULL OR plant_kind_source IN ('seller', 'checked')),
+    plant_age_years INTEGER CHECK (plant_age_years IS NULL OR plant_age_years > 0),
+    plant_age_source TEXT CHECK (plant_age_source IS NULL OR plant_age_source IN ('seller', 'checked')),
+    place_mountain TEXT,
+    place_mountain_source TEXT CHECK (place_mountain_source IS NULL OR place_mountain_source IN ('seller', 'checked')),
     form TEXT,
     given_name TEXT,
     chinese_name TEXT,
@@ -4724,3 +4730,14 @@ CREATE TABLE IF NOT EXISTS gathering_pourer_teas (
 CREATE INDEX IF NOT EXISTS idx_gathering_pourer_teas_pourer ON gathering_pourer_teas(pourer_id);
 CREATE INDEX IF NOT EXISTS idx_gathering_pourer_teas_event ON gathering_pourer_teas(event_id);
 ALTER TABLE gathering_pourers ADD COLUMN whatsapp TEXT;
+
+-- 0181: a Curate tea's plant and place follow it to its shop record.
+CREATE TRIGGER IF NOT EXISTS curate_plant_place_to_product
+AFTER UPDATE OF plant_kind, plant_kind_source, plant_age_years, plant_age_source, place_mountain, place_mountain_source ON tea_compass_entries
+BEGIN
+  UPDATE products SET
+    plant_kind = NEW.plant_kind, plant_kind_source = NEW.plant_kind_source,
+    plant_age_years = NEW.plant_age_years, plant_age_source = NEW.plant_age_source,
+    place_mountain = NEW.place_mountain, place_mountain_source = NEW.place_mountain_source
+  WHERE account_id = NEW.account_id AND (source_compass_entry_id = NEW.id OR id = NEW.draft_product_id);
+END;
