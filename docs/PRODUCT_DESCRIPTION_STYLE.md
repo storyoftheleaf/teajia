@@ -23,10 +23,10 @@ the one part it belongs to, never twice.
 
 The line in the facts box is written by the page from the records, never taken
 from the description (Adrian, 2026-12-15, "you need a little intro into what
-type of tea instead of just dropping it"): the kind first ("Phoenix Dancong, an
+type of tea instead of just dropping it"): the kind first ("Dancong, an
 oolong"), the place inside its region ("Phoenix Mountain in Chaozhou"), the
-plant, then what the words of the name mean, from their Wisdom records ("Jilong
-Kan (chicken coop) is its cultivar"). A name word with no Wisdom record is not
+plant (a word the place already says is not repeated), then what the words of the name are, from their Wisdom records ("Its cultivar is Jilong
+Kan (chicken coop) and its aroma type is Zhi Lan Xiang (orchid fragrance)"). A name word with no Wisdom record is not
 explained there and lands on the research list (`needs.mjs`); a name someone
 made up stays the title only and is never told as a fact. The description's
 first paragraph opens About this tea, so a lot claim (how it was stored) is said

@@ -46,9 +46,10 @@ describe('product fields on the page and quick view', () => {
     const dancong: InventoryItem = { ...item, type: 'Oolong', variant: 'Jilong Kan Mother Tree Dancong', form: 'Loose Leaf',
       origin: 'Phoenix Mountain, Chaozhou, China', plantKind: 'mother_tree', plantAgeYears: 300,
       cultivar: 'Jilong Kan (鸡笼刊), Zhi Lan Xiang aroma type', description: 'Made in 2006 and kept dry in Guangzhou ever since.' };
-    expect(teaReading(dancong, 'page').introduction).toBe('Phoenix Dancong, an oolong from Phoenix Mountain in Chaozhou, '
-      + 'picked from a mother tree about 300 years old. In the name, Jilong Kan (chicken coop) is its cultivar '
-      + 'and Zhi Lan Xiang (orchid fragrance) its aroma type.');
+    // Adrian, 2026-12-15: Phoenix said once; the cultivar and the aroma type each named plainly.
+    expect(teaReading(dancong, 'page').introduction).toBe('Dancong, an oolong from Phoenix Mountain in Chaozhou, '
+      + 'picked from a mother tree about 300 years old. Its cultivar is Jilong Kan (chicken coop) '
+      + 'and its aroma type is Zhi Lan Xiang (orchid fragrance).');
     expect(teaReading(dancong, 'page').sections[0].paragraphs).toEqual(['Made in 2006 and kept dry in Guangzhou ever since.']);
   });
 
