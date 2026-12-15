@@ -40,8 +40,8 @@ export function InquiryNote({ data, set, toggleTopic, errors, submitting, failur
       )}
 
       <GroupHead label="What it is about" />
-      <p className="mb-3 font-body text-ui-14 italic text-tea-text-sec">Choose one or more.</p>
-      <div role="group" aria-label="What it is about" className="grid gap-1.5 sm:grid-cols-2">
+      <p className="mb-4 font-body text-ui-14 italic text-tea-text-sec">Choose one or more.</p>
+      <div role="group" aria-label="What it is about" className="grid gap-3 sm:grid-cols-2">
         {NOTE_TOPICS.map(topic => {
           const on = data.interests.includes(topic);
           return (
@@ -51,14 +51,14 @@ export function InquiryNote({ data, set, toggleTopic, errors, submitting, failur
               data-note-topic
               aria-pressed={on}
               onClick={() => toggleTopic(topic)}
-              className={`flex min-h-tap w-full items-center gap-3 rounded-md border px-3 py-2 text-left transition-colors ${on ? 'border-tea-gold bg-tea-accent-sub' : 'border-tea-border bg-tea-surface hover:bg-tea-accent-sub'}`}
+              className={`flex min-h-tap w-full items-center gap-4 rounded-md border px-4 py-3.5 text-left transition-colors ${on ? 'border-tea-gold bg-tea-accent-sub' : 'border-tea-border bg-tea-surface hover:bg-tea-accent-sub'}`}
             >
               <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${on ? 'cta-solid border-tea-gold' : 'border-tea-text-dim'}`}>
                 {on && <Icons.Check className="h-3.5 w-3.5" />}
               </span>
               <span className="min-w-0">
                 <span className={`block font-display text-ui-18 leading-tight ${on ? 'text-tea-gold-lt' : 'text-tea-text'}`}>{topic}</span>
-                <span className="block font-body text-ui-13 italic leading-snug text-tea-text-sec">{NOTE_TOPIC_LINES[topic]}</span>
+                <span className="mt-1 block font-body text-ui-13 italic leading-snug text-tea-text-sec">{NOTE_TOPIC_LINES[topic]}</span>
               </span>
             </button>
           );
