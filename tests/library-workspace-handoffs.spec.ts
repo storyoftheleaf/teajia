@@ -108,7 +108,8 @@ test.describe('Library workspace handoffs', () => {
     await stockButton(page).scrollIntoViewIfNeeded();
     await page.screenshot({ path: `/tmp/library-workspace-${info.project.name.includes('Mobile') ? 'phone393' : 'desktop'}-record-footer.png`, fullPage: false, animations: 'disabled' });
     expect((await header.boundingBox())!.y).toBeCloseTo(headerBox!.y, 0);
-    await expect(record(page).getByRole('button', { name: 'Type', exact: true })).not.toBeInViewport();
+    // On a laptop the sheet is two columns and fits one screen, so the talk line stays in view.
+    if (info.project.name.includes('Mobile')) await expect(record(page).getByRole('button', { name: 'Type', exact: true })).not.toBeInViewport();
     if (info.project.name.includes('Mobile')) {
       const footerAction = await stockButton(page).boundingBox();
       // The open sheet hides the page from the accessibility tree, so find the bar by its markup.
