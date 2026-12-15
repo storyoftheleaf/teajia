@@ -2350,10 +2350,13 @@ input[type="number"]::-webkit-outer-spin-button {
    the gold the way a printed label sets a second colour. */
 .plate-ink { color: var(--tea-text); }
 .plate-ink-sec { color: var(--tea-text-sec); }
-.plate-ink-han { color: var(--tea-gold-lt); }
+.plate-ink-han { color: rgb(var(--tea-text-rgb) / 0.62); font-weight: 300; }
+/* Look B (Adrian, 2026-12-15): the characters set small between two hairlines, like a seal line. */
+.plate-han-rule { display: flex; align-items: center; justify-content: center; gap: var(--space-3); }
+.plate-han-rule::before, .plate-han-rule::after { content: ""; flex: none; inline-size: var(--space-6); block-size: var(--border-w); background: var(--tea-keyline); }
 .light .plate-ink { color: #241d13; }
 .light .plate-ink-sec { color: #6b5636; }
-.light .plate-ink-han { color: #6b5636; }
+.light .plate-ink-han { color: rgb(107 86 54 / 0.8); }
 
 .alcove-band {
   background: rgb(var(--tea-text-rgb) / 0.04);
@@ -4771,11 +4774,11 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-impression { min-width: 0; padding: 0 16px 24px; color: var(--tea-text); }
 .tasting-impression button { color: inherit; }
 .tasting-impression-verdicts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.tasting-impression-verdicts button { min-width:0; min-height:54px; border:1px solid var(--tea-border); border-radius:12px; font:16px var(--font-display); background:var(--tea-surface); }
+.tasting-impression-verdicts button { min-width:0; min-height:54px; border:1px solid var(--tea-border); border-radius:12px; font-size: var(--fs-ui-16); font-family: var(--font-display); background:var(--tea-surface); }
 .tasting-impression button[aria-pressed="true"] { color:var(--tea-text); background:var(--tea-elevated); }
 .tasting-impression button:focus-visible, .tasting-impression textarea:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
 .tasting-impression-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:10px 0 14px; }
-.tasting-impression-actions button { min-width:0; min-height:52px; padding:8px 7px; font:15px/1.15 var(--font-display); border:1px solid var(--tea-border); border-radius:11px; background:var(--tea-surface); text-align:center; }
+.tasting-impression-actions button { min-width:0; min-height:52px; padding:8px 7px; font-size: var(--fs-ui-15); line-height: 1.15; font-family: var(--font-display); border:1px solid var(--tea-border); border-radius:11px; background:var(--tea-surface); text-align:center; }
 
 .tasting-impression-rating { border-top: 1px solid var(--tea-border); padding: 16px 0 22px; }
 .tasting-impression-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--tea-text-dim); }
@@ -4990,7 +4993,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-basic-tastes button { flex:1 0 auto; min-height:var(--tap-min); padding:8px 10px; border:1px solid var(--tea-border); border-radius:10px; background:var(--tea-surface); color:var(--tea-text-sec); }
 .tasting-basic-tastes button[aria-pressed=true] { background:var(--tea-elevated); color:var(--tea-text); border-color:var(--tea-text-dim); }
 .tasting-basic-tastes button:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
-.tasting-huigan-labels { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); text-align:center; gap:2px; padding:3px 0 0; font:11px/1.5 var(--font-body); color:var(--tea-text-dim); }
+.tasting-huigan-labels { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); text-align:center; gap:2px; padding:3px 0 0; font-size: var(--fs-ui-11); line-height: 1.5; font-family: var(--font-body); color:var(--tea-text-dim); }
 .tasting-huigan-labels span { overflow-wrap:normal; }
 .tasting-huigan-labels [data-current=true] { color:var(--tea-text); }
 .tasting-huigan-rail .tasting-storage-ticks i:nth-child(3) { height:10px; }
@@ -5501,41 +5504,58 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   max-inline-size: 100%;
 }
 
-/* Product page top, proposal D (Adrian, 2026-11-24).
-   The facts box: on a phone the Vintage / Format / Region bar sits above a
-   bordered sheet (summary, then ledger lines); from 768px the bar moves into
-   the box between the summary and the ledger, and the ledger splits in two. */
-.tea-facts { display: grid; margin: var(--space-4) var(--space-4) 0; }
+/* Product page top, look 1 (Adrian, 2026-12-15).
+   One sunken box under the photos: the region large and centred, the places
+   above it small, the Chinese name under them, then two figures between
+   hairlines (the year, and what sets the tea apart: wild trees, a mother
+   tree), then one plain line, then the ledger. Every number is lining
+   (DESIGN_SYSTEM.md, Typography). */
+.tea-facts {
+  display: grid;
+  margin: var(--space-4) var(--space-4) 0;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  background: var(--sunken-bg);
+  border: var(--border-w) solid var(--tea-keyline);
+  border-radius: var(--radius-xl);
+}
 .tea-facts__label {
   margin: 0;
-  font: var(--fw-medium) var(--fs-ui-10)/1.4 var(--font-sans);
+  font-weight: var(--fw-medium); font-size: var(--fs-ui-10); line-height: 1.4; font-family: var(--font-sans);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--tea-text-dim);
 }
-.tea-facts__band {
-  order: -1;
+.tea-facts__head { display: grid; justify-items: center; gap: var(--space-1); text-align: center; }
+.tea-facts__place { margin: 0; font-size: var(--fs-ui-22); line-height: 1.2; font-family: var(--font-display); color: var(--tea-text); text-wrap: balance; overflow-wrap: anywhere; }
+.tea-facts__area { margin: 0; }
+.tea-facts__han {
+  margin: var(--space-2) 0 0;
+  font-weight: 300;
+  font-size: var(--fs-ui-15);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  color: var(--tea-text-sec);
+}
+.tea-facts__figures {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  margin: 0 0 var(--space-4);
-  background: var(--tea-sunken);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: var(--space-4) 0 0;
+  padding-block: var(--space-4);
   border-block: var(--border-w) solid var(--tea-border);
+  text-align: center;
 }
-.tea-facts__band > div { display: grid; gap: var(--space-1); min-inline-size: 0; padding: var(--space-3); }
-.tea-facts__band > div + div { border-inline-start: var(--border-w) solid var(--tea-border); }
-.tea-facts__band dd { margin: 0; font: var(--fs-ui-16)/1.45 var(--font-body); color: var(--tea-text); overflow-wrap: anywhere; }
+.tea-facts__figures > div { min-inline-size: 0; display: grid; justify-items: center; gap: var(--space-2); }
+.tea-facts__figures > div + div { border-inline-start: var(--border-w) solid var(--tea-border); }
+.tea-facts__figures > div:only-child { grid-column: 1 / -1; }
+.tea-facts__figure { margin: 0; font-size: var(--fs-ui-28); line-height: 1; font-family: var(--font-display); color: var(--tea-text); font-variant-numeric: lining-nums; }
 .tea-facts__summary {
-  margin: 0;
-  padding: var(--space-4);
-  font: var(--fs-ui-17)/1.6 var(--font-body);
-  color: var(--tea-text);
-  border: var(--border-w) solid var(--tea-keyline);
-  border-block-end-color: var(--tea-border);
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-ui-15); line-height: 1.6; font-family: var(--font-body);
+  color: var(--tea-text-sec);
+  text-align: center;
+  text-wrap: pretty;
 }
-.tea-facts:not([data-has-ledger]) .tea-facts__summary { border-block-end-color: var(--tea-keyline); }
-.tea-facts__ledger { padding: var(--space-2) var(--space-4); border: var(--border-w) solid var(--tea-keyline); }
-.tea-facts[data-has-summary] .tea-facts__ledger { border-block-start: 0; }
+.tea-facts__ledger { margin-block-start: var(--space-4); padding-block-start: var(--space-2); border-block-start: var(--border-w) solid var(--tea-border); }
 .tea-facts__group { margin: 0; padding-block: var(--space-1); }
 .tea-facts__group + .tea-facts__group { border-block-start: var(--border-w) solid var(--tea-border); }
 .tea-facts__row {
@@ -5545,7 +5565,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   align-items: baseline;
   padding-block: var(--space-1);
 }
-.tea-facts__value { margin: 0; font: var(--fs-ui-15)/1.45 var(--font-body); color: var(--tea-text-sec); overflow-wrap: anywhere; }
+.tea-facts__value { margin: 0; font-size: var(--fs-ui-15); line-height: 1.45; font-family: var(--font-body); color: var(--tea-text-sec); overflow-wrap: anywhere; }
 .tea-facts__link {
   color: var(--tea-text);
   text-decoration: underline;
@@ -5557,12 +5577,8 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-facts__link:hover { color: var(--tea-gold-lt); }
 .tea-facts__link:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
 @media (min-width: 48rem) {
-  .tea-facts { margin-inline: var(--space-4); border: var(--border-w) solid var(--tea-keyline); }
-  .tea-facts__summary, .tea-facts__ledger { border: 0; }
-  .tea-facts__band { order: 0; margin: 0; padding-inline: var(--space-1); }
-  .tea-facts[data-has-summary] .tea-facts__band { border-block-start: var(--border-w) solid var(--tea-border); }
-  .tea-facts:not([data-has-ledger]) .tea-facts__band { border-block-end: 0; }
-  .tea-facts__ledger { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); padding-block: var(--space-3); }
+  .tea-facts { padding-inline: var(--space-8); }
+  .tea-facts__ledger { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); padding-block: var(--space-3) 0; }
   .tea-facts__group:only-child { grid-column: 1 / -1; }
   .tea-facts__group:first-child:not(:only-child) {
     grid-row: span 2;
@@ -5592,7 +5608,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-notes { display: grid; gap: var(--space-3); margin: var(--space-4) var(--space-4) 0; padding: var(--space-4); background: var(--tea-sunken); border: var(--border-w) solid var(--tea-keyline); }
 .tea-notes__own { display: grid; gap: var(--space-2); justify-items: start; }
 .tea-notes__own > blockquote { text-wrap: pretty; }
-.tea-notes__more { padding: 0; font: var(--fw-medium) var(--fs-ui-12)/1.4 var(--font-sans); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-gold); }
+.tea-notes__more { padding: 0; font-weight: var(--fw-medium); font-size: var(--fs-ui-12); line-height: 1.4; font-family: var(--font-sans); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-gold); }
 .tea-notes__more:hover { color: var(--tea-gold-lt); }
 .tea-notes__name { color: var(--tea-gold); text-decoration: none; }
 .tea-notes__name:hover { color: var(--tea-gold-lt); }
@@ -5631,7 +5647,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   gap: var(--space-2);
   margin: 0;
   z-index: 1;
-  font: var(--fs-ui-10)/1.3 var(--font-sans);
+  font-size: var(--fs-ui-10); line-height: 1.3; font-family: var(--font-sans);
   letter-spacing: var(--ls-nav);
   text-transform: uppercase;
   white-space: nowrap;
@@ -5668,7 +5684,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-product-sold-out p {
   margin: var(--space-1) 0 0;
   color: var(--tea-text-sec);
-  font: var(--fs-ui-13)/1.4 var(--font-body);
+  font-size: var(--fs-ui-13); line-height: 1.4; font-family: var(--font-body);
 }
 @media (min-width: 48rem) {
   .tea-product-layout {
@@ -6000,6 +6016,8 @@ body:has(.nav-storey) .edge-fade {
 
 .tea-record-fields { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) 0 var(--space-1); }
 .tea-record-fields__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.tea-record-fields__row--two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-2); }
+.tea-record-field__said { text-transform: none; letter-spacing: 0; color: var(--tea-text-dim); }
 .tea-record-field.btn-field,
 .tea-record-field--typed {
   display: flex;
@@ -6074,3 +6092,30 @@ html:not(.light) body:has(.tea-product-page) { --footer-join-from: var(--tea-bg)
 /* The quote's currency, small and raised at the number's upper right (Adrian, 2026-12-15). */
 .tea-record-figures strong .tea-record-figures__unit { align-self: flex-start; font-size: var(--fs-ui-10); letter-spacing: var(--ls-label); color: var(--tea-text-sec); }
 .tea-panel-figures.tea-panel-figures--four { grid-template-columns: 1.3fr 1fr 1fr 0.9fr; }
+/* Tea details, the words (2026-12-15): one talk line, your words kept as said, the description read as text. */
+.tea-talk-line { display: flex; }
+.tea-talk-line__button { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--space-12); padding-inline: var(--space-4); border-radius: var(--radius-control); background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-family: var(--font-display); font-size: var(--fs-ui-18); font-style: italic; text-align: left; }
+.tea-talk-line__button[aria-pressed='true'] { color: var(--tea-text); }
+.tea-words__note { display: flex; flex-direction: column; gap: var(--space-1); padding-left: var(--space-3); border-left: var(--border-w) solid var(--tea-gold); }
+.tea-words__text { font-family: var(--font-display); font-size: var(--fs-ui-18); font-style: italic; line-height: var(--lh-subtitle); color: var(--tea-text); white-space: pre-wrap; }
+.tea-words__meta { font-size: var(--fs-ui-11); color: var(--tea-text-dim); }
+.tea-integrate { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--fs-ui-13); color: var(--tea-gold-lt); }
+.tea-reading { display: flex; flex-direction: column; gap: var(--space-1); }
+.tea-reading__text { font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: var(--lh-body); white-space: pre-wrap; }
+.tea-reading__text, .tea-words__text { display: block; color: var(--tea-text); }
+.tea-reading__text.text-tea-gold-lt { color: var(--tea-gold-lt); }
+:is(.tea-reading__text, .tea-words__text) > button { display: block; width: 100%; color: inherit; font: inherit; text-align: left; }
+.tea-talk-line__button { justify-content: flex-start; }
+/* What a tea stands on, ladder by ladder (TeaLadders, 2026-12-15): rungs narrow to broad, gaps in gold. */
+.tea-ladders { display: flex; flex-direction: column; gap: var(--space-2); }
+.tea-ladders__count { font-size: var(--fs-ui-12); color: var(--tea-text-sec); }
+.tea-ladders__list { display: flex; flex-direction: column; border-top: var(--border-w) solid var(--tea-border); }
+.tea-ladder { display: grid; grid-template-columns: calc(var(--space-12) * 2) minmax(0, 1fr); align-items: baseline; gap: var(--space-3); padding-block: var(--space-2); border-bottom: var(--border-w) solid var(--tea-border); }
+.tea-ladder__name { font-size: var(--fs-ui-11); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-text-dim); }
+.tea-ladder__rungs { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); font-family: var(--font-display); font-size: var(--fs-ui-17); line-height: var(--lh-subtitle); color: var(--tea-text); }
+.tea-ladder__rung[data-state='missing'], .tea-ladder__rung[data-state='record'] { color: var(--tea-gold-lt); }
+.tea-ladder__rung[data-state='drafted'] { color: var(--tea-text-sec); }
+a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--tea-border); text-underline-offset: 3px; }
+.tea-ladder__said { font-family: var(--font-body); font-size: var(--fs-ui-11); color: var(--tea-text-dim); }
+.tea-ladder__step { color: var(--tea-text-dim); }
+.tea-ladder__item { display: inline-flex; align-items: baseline; gap: var(--space-1); }

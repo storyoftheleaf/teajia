@@ -282,7 +282,7 @@ import { handleCurateWorkspace } from './curateWorkspaceRoutes';
 import { validateCompassQuoteLink } from './curateQuotes';
 import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutations';
 import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
-import { RouteRefusal, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
+import { RouteRefusal, listFreightBills, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
 import { serveCatalogTeaReading } from './catalogTeaReading';
 import { applyReviewedWordingFallback, hideUnconfirmedProvenance, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
 import { serveStockGalleryProposal } from './stockGalleryProposal';
@@ -3056,6 +3056,10 @@ const PUBLIC_FIELDS = [
   // it. The maker is deliberately absent, because the base resolves that from
   // the tea's own name and the shop does not store it.
   'cultivar',
+  // The plant and the place (mother tree, its age, the mountain). The page says
+  // them plainly as fact (Adrian trusts the grower, 2026-12-15); the _source
+  // columns ride along for the composer's records and are never shown.
+  'plant_kind', 'plant_kind_source', 'plant_age_years', 'plant_age_source', 'place_mountain', 'place_mountain_source',
 ] as const;
 
 function maskCountPendingCommerce(publicRow: Record<string, unknown>, accountId: unknown, product: Record<string, unknown>) {
@@ -11706,6 +11710,7 @@ function makePublicXrefHandler(tableName: string, fkColumn: string, sourceTable?
               p.shipping_rate_per_kg, p.freight_service_id, p.fixed_retail_price_usd,
               p.material, p.capacity_ml, p.teaware_category, p.quantity_units, p.piece_weight_g,
               p.tasting, p.tasting_source,
+              p.plant_kind, p.plant_age_years, p.place_mountain,
               (SELECT COUNT(*) > 0 FROM collection_items ci2
                  JOIN collections c2 ON c2.id = ci2.collection_id
                  JOIN collection_publications cp2 ON cp2.collection_id = c2.id
@@ -25969,7 +25974,7 @@ async function fetchPublicProductsForAccount(
               p.material, p.capacity_ml, p.teaware_category, p.teaware_details, p.quantity_units, p.piece_weight_g, p.sold_in_whole_units,
               p.personal_offer_pack_price_usd AS exact_pack_price_usd,
               p.tasting, p.tasting_source,
-              p.cultivar,
+              p.cultivar, p.plant_kind, p.plant_age_years, p.place_mountain,
               (SELECT COUNT(*) > 0 FROM collection_items ci
                  JOIN collections c ON c.id = ci.collection_id
                  JOIN collection_publications cp ON cp.collection_id = c.id
@@ -26354,6 +26359,12 @@ const handlePreparePurchaseReceipt:Handler=async(request,env,params)=>{
 // ── Shipping routes (Settings; the buying basket estimates freight from them) ──
 // Read by anyone who buys stock; changed only by the owner, like the shop's
 // own freight rate on the same screen.
+
+const handleListFreightBills: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'stock');
+  if ('error' in ctx) return ctx.error;
+  return json(await listFreightBills(env.DB, ctx.accountId));
+};
 
 const handleListShippingRoutes: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'stock');
@@ -35002,6 +35013,7 @@ const routes: [string, string, Handler][] = [
 
   // Shipping routes
   ['GET', '/api/shipping-routes', handleListShippingRoutes],
+  ['GET', '/api/freight-bills', handleListFreightBills],
   ['POST', '/api/shipping-routes', handleSaveShippingRoute],
   ['PUT', '/api/shipping-routes/:id', handleSaveShippingRoute],
   ['DELETE', '/api/shipping-routes/:id', handleRemoveShippingRoute],

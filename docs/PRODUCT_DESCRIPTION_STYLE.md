@@ -63,6 +63,11 @@ deepest on in full, every other ladder in one line, and what people notice in th
 narrowest kind last. No brewing, price, stock, freight or vendor names, and no
 paragraph about the description itself.
 
+**How long:** 200 to 400 words with nothing tapped, aiming near 300; never thin,
+never bloated. Adrian's own note is added on top and never counts. The page opens
+the geeky whys by itself up to that span; the rest opens in place on a tap
+([TEA_LADDERS.md, How long](TEA_LADDERS.md#how-long-adrian-2026-12-15)).
+
 ### What we take from other tea writers (2026-12-15)
 
 Read against Global Tea Hut, Yunnan Sourcing, Essence of Tea, Tea Urchin, Seven

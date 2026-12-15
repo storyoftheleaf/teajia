@@ -45,7 +45,7 @@ const nakaWithoutApprovedEntry = { ...PILOT_FIXTURES.naka.item, id: 'naka-listin
 describe('Wisdom in the shared product page', () => {
   it('uses only the public registry by default and keeps the empty-gallery action', () => {
     const markup = renderPage(nakaWithoutApprovedEntry);
-    expect(markup).toContain('Add your own picture');
+    expect(markup).toContain('Add picture');
     const expected = resolveListingPassages(listingFactsFromInventoryItem(nakaWithoutApprovedEntry),
       GENERATED_CLAIMS, GENERATED_TEA_REFERENCE_REGISTRY.pages);
     const ids = [...markup.matchAll(/data-claim-id="([^"]+)"/g)].map(match => match[1]);
@@ -69,11 +69,12 @@ describe('Wisdom in the shared product page', () => {
     expect(markup).not.toContain('data-page-order');
   });
 
-  it('shows the approved Naka wording and keeps the link to Menghai', () => {
+  it('shows the approved Naka wording and opens Menghai in place instead of leaving the tea', () => {
     const markup = renderPage(PILOT_FIXTURES.naka.item);
     expect(markup).toContain('data-composed-entry="' + PILOT_FIXTURES.naka.item.id + '"');
     expect(markup).toContain('one of Menghai County’s tea-growing areas in Xishuangbanna.');
-    expect(markup).toContain('href="/wisdom/region/menghai-county"');
+    expect(markup).not.toContain('href="/wisdom/region/menghai-county"');
+    expect(markup).toMatch(/role="button"[^>]*aria-expanded="false"[^>]*data-claim-id="menghai-county:mengsong-naka"/);
     expect(markup).not.toMatch(/Huazhu Liangzi|Liusha River/);
   });
 
@@ -81,7 +82,7 @@ describe('Wisdom in the shared product page', () => {
     const item: InventoryItem = { ...PILOT_FIXTURES['type-only'].item, id: 'cb7efd7b-9da6-4dc8-be76-3c7e69bdb02e',
       name: 'Y562', variant: 'Y562 (Jixing) Black Box', year: '1993', type: 'Shou', origin: 'Yunnan, China' };
     const markup = renderPage(item);
-    expect(markup).toMatch(/>Vintage<[^]*?>1993</);
+    expect(markup).toMatch(/>Vintage<\/dt><dd[^>]*>1993</);
     expect(markup).toContain('data-claim-id="shou:wet-piling"');
     expect(markup).not.toContain('/wisdom/named/y562');
     const facts = listingFactsFromInventoryItem(item);
@@ -95,7 +96,7 @@ describe('Wisdom in the shared product page', () => {
     expect(publicMarkup).toContain('data-composed-entry="' + item.id + '"');
     expect(publicMarkup).toContain('The Jixing mark on the front shows a tiger coming downhill.');
     expect(publicMarkup).toContain('This box dates from 1993, twenty years after');
-    expect(publicMarkup).toContain('/wisdom/named/y562');
+    expect(publicMarkup).toContain('data-claim-id="y562:little-black-box"');
   });
 
   it.each(['Shou Puer', 'Shou'])('matches a process from the Stock type %s and a place from corroborated origin', type => {
@@ -139,7 +140,7 @@ describe('Wisdom in the shared product page', () => {
       claims: PILOT_FIXTURE_CLAIMS, facts: fixture.facts, pilot: { externalReference: true },
     }, true);
     expect(markup).toContain('data-claim-id="gong-ting:definition"');
-    expect(markup).not.toMatch(/data-page-order|Add your own picture|View order|Your tea actions/i);
+    expect(markup).not.toMatch(/data-page-order|Add picture|View order|Your tea actions/i);
     // What people notice follows the Wisdom passages and comes before the threads away (Adrian, 2026-12-15).
     expect(markup.indexOf('data-wisdom-style-references')).toBeGreaterThan(markup.indexOf('data-claim-id="gong-ting:definition"'));
     // The threads away open the site footer (FooterOpening), so they are not in the page's own markup (Adrian, 2026-12-15).

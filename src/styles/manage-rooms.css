@@ -1793,11 +1793,11 @@
 
 .approved-taste-wheel .tasting-sense-row { display:flex; align-items:center; gap:16px; min-width:0; }
 
-.approved-taste-wheel .tasting-sense-label { flex:0 0 44px; font:12px/1.5 var(--font-body); color:var(--tea-text-dim); }
+.approved-taste-wheel .tasting-sense-label { flex:0 0 44px; font-size: var(--fs-ui-12); line-height: 1.5; font-family: var(--font-body); color:var(--tea-text-dim); }
 
 .approved-taste-wheel .tasting-sense-words { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; min-width:0; }
 
-.approved-taste-wheel .tasting-sense-words button { min-height:var(--tap-min); padding:6px 0; border:0; background:transparent; color:var(--tea-text); font:13px/1.5 var(--font-body); overflow-wrap:anywhere; text-align:left; }
+.approved-taste-wheel .tasting-sense-words button { min-height:var(--tap-min); padding:6px 0; border:0; background:transparent; color:var(--tea-text); font-size: var(--fs-ui-13); line-height: 1.5; font-family: var(--font-body); overflow-wrap:anywhere; text-align:left; }
 
 .approved-taste-wheel .tasting-sense-words button:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
 
@@ -2728,7 +2728,7 @@
 
 [data-form-layout='flow'] .curate-flow-where > .library-supplier-heading { display: flex; flex: 1 1 auto; width: auto; min-width: 0; }
 
-[data-form-layout='flow'] .curate-flow-where .library-supplier-name { font: 500 0.875rem/1.15 var(--font-sans); }
+[data-form-layout='flow'] .curate-flow-where .library-supplier-name { font-weight: 500; font-size: var(--fs-ui-14); line-height: 1.15; font-family: var(--font-sans); }
 
 [data-form-layout='flow'] .curate-flow-where > .pill-quiet { flex: none; padding-inline: 2px; }
 
@@ -3143,3 +3143,13 @@
   margin-left: auto;
   font-size: var(--fs-ui-12);
 }
+
+/* Purchases > Map: the logistics map's own night-indigo room (tokens --lm-*). */
+.logistics-map-page { background:var(--lm-bg); color:var(--lm-ink); padding:var(--lm-page-pad); }
+.logistics-map-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; margin-bottom:18px; max-width:1400px; }
+.logistics-map-title { font-family:var(--lm-fd); font-style:italic; font-weight:500; font-size:var(--lm-title); line-height:var(--lm-lh-1_05); color:var(--lm-ink); }
+.logistics-map-count { font-family:var(--lm-fb); color:var(--lm-sec); font-variant-numeric:tabular-nums; }
+.logistics-map-count b { font-family:var(--lm-fd); font-size:var(--lm-px-24); font-weight:500; color:var(--lm-ink); }
+.logistics-map-count .logistics-map-gap { color:var(--lm-gap); }
+.logistics-map-wait { color:var(--lm-sec); font-family:var(--lm-fd); font-style:italic; font-size:var(--lm-px-20); }
+.logistics-map-page .lmx { max-width:1400px; }

@@ -24,6 +24,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const ENTRIES = path.join(ROOT, 'data', 'tea-reference', 'entries');
 const RULES = JSON.parse(await fs.readFile(path.join(ROOT, 'scripts', 'tea-wisdom-compose', 'rules.json'), 'utf8'));
 const STYLE = await fs.readFile(path.join(ROOT, 'docs', 'PRODUCT_DESCRIPTION_STYLE.md'), 'utf8');
+// The schema: six ladders, three depths, the span, each ladder's style (Adrian, 2026-12-15).
+const LADDERS = await fs.readFile(path.join(ROOT, 'docs', 'TEA_LADDERS.md'), 'utf8');
 const EXAMPLES = await fs.readFile(path.join(ROOT, 'scripts', 'tea-wisdom-compose', 'examples.md'), 'utf8');
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, index, all) => (
@@ -74,6 +76,9 @@ function writePrompt(inputs, fixes = []) {
 THE HOUSE STYLE GUIDE
 ${STYLE}
 
+THE SCHEMA: HOW A TEA IS TOLD (six ladders, three depths, the span)
+${LADDERS}
+
 HOW AN ENTRY IS BUILT
 - Story paragraphs (one to three), most specific layer first: lot (from the record notes), named, grade, place, age, type.
 - The named layer, when present, is the sourced history of this exact tea. Lead with it, keep its facts exactly as given (names, dates, places, people), and do not add to them. Use only the layers supplied. Skip a missing layer; never guess.
@@ -86,7 +91,8 @@ HOW AN ENTRY IS BUILT
 - The origin field is where the leaf comes from. Never say where a tea was pressed, stored or sold unless the record notes say so.
 - Check any span of years you write: count it exactly from the dates given (1993 is twenty years after 1973, so it falls in the style's third decade). If unsure, leave the comparison out.
 - Mark each term you take from a claim as [shown words](claim-id), using only the claim ids supplied, once per claim at most. Mark the words a reader would want to learn more about.
-- From the record notes, keep only statements about this lot's own history, storage or making. Never say how the tea reached the shop or whom it came from ("came to us through the Guangzhou trade"): that is a supplier note, not writing for a reader. Keep what they say about this lot's altitude, roasting, storage and years kept, as the lot's own facts. Ignore tree age and anything about taste in them.
+- From the record notes, keep only statements about this lot's own history, storage or making. Never say how the tea reached the shop or whom it came from ("came to us through the Guangzhou trade"): that is a supplier note, not writing for a reader. Keep what they say about this lot's altitude, roasting, storage and years kept, as the lot's own facts. Ignore tree age and anything about taste in them: tree age comes only from record.valuable.
+- record.valuable holds the plant (mother tree, single bush, old tree, wild, garden), the plant's age and the mountain. Tell every one of them in the story paragraphs, early, because they are what make this tea worth more (Adrian, 2026-12-15). Say each one plainly as fact ("a mother tree about 300 years old"), whatever its source: Adrian trusts his growers, so never say whose word it is ("grower's word", "the seller says", "we're told", "said to be"), never hedge it and never leave it out. Write a plant's age in digits.
 - Every number you write must come from the inputs. Write ages in words where it reads better. No dashes of any kind, no superlatives, no exclamation marks.
 - Write in your own words; do not copy claim sentences whole.
 - Sound conversational but direct, like the shop owner explaining the tea to a friend at the table, never like an encyclopedia or a catalogue. Tell the reader what each word in the name means and why it matters to them. Every sentence is a whole sentence with a subject and a verb: no fragments, no clipped label phrases. Explain any trade term you use in plain words, or leave it out (Adrian, 2026-11-29).
@@ -97,6 +103,9 @@ HOW AN ENTRY IS BUILT
 - Every word in the name that sets the tea apart and that a layer explains (its grade and picking words, its place) is explained, with why it matters: for the place, use the section on why people value it when one is supplied (Adrian, 2026-11-29).
 - leftOutNameWords in the record are words in the name that neither research nor Adrian could explain. Say nothing about them: do not translate, explain or mention them (Adrian, 2026-11-30).
 - The age layer describes how the type usually keeps. Never say or suggest that this lot has gone flat, faded or is past its best; the record does not say how it has aged.
+- Lead with this tea's deepest one or two ladders, as the schema's section 3 chooses them (a mother tree, wild trees, a named mountain, a long age), told in full; give every other ladder one line at most.
+- Write for someone who already drinks loose-leaf tea and is getting into this kind: only what matters for this tea, in everyday words. No keeping or storage tips, no wrapping, stamps or seller trail.
+- Stay inside the span in the schema's section 4: the story and the notice together never pass 400 words. A thin tea is not padded; its whys fill the page and its gaps go to research.
 - Let the story flow: one to two paragraphs usually, joined by sense rather than by layer label. Write ages and counts in words ("thirty-six years").
 
 APPROVED ENTRIES, FOR THE VOICE ONLY (they are ripe pu’er; do not reuse their facts or their process for another kind of tea)
@@ -115,7 +124,7 @@ Reply with one JSON object and nothing else:
 function checkPrompt(inputs, entry) {
   return `You are checking a tea product description before a shop owner approves it. The description may only state what the inputs support.
 
-What counts as support: the record (its name, type, form, year, origin and notes are the owner's own record of this lot and count as fact), and the claims. These are supported and must not be flagged:
+What counts as support: the record (its name, type, form, year, origin, notes and valuable facts are the owner's own record of this lot and count as fact; a valuable fact said plainly counts as supported, whatever its source), and the claims. These are supported and must not be flagged:
 - plain arithmetic from them, such as an age from a year;
 - a type's general process, timing or traits applied to a tea of that type (a ripe pu'er was wet piled; ripe tea is ready to drink young);
 - a general rule from a claim stated as general, such as storage mattering as much as age.

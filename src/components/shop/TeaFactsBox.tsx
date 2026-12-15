@@ -1,55 +1,83 @@
 import { Link } from 'react-router-dom';
+import type { ReactNode } from 'react';
 import type { Fact } from '../wisdom/FactGrid';
 
 /**
- * The facts at the top of a product page (Adrian, 2026-11-24, proposal D).
+ * The facts at the top of a product page (Adrian, 2026-12-15, look 1).
  *
- * Three facts nearly every tea carries (Vintage, Form, Region) sit in a bar
- * of equal cells. Everything else is a ledger: one fact per line, labels in a
- * fixed column, the groups split by a hairline rather than a heading. On a
- * phone the bar sits above the box; from 768px it moves inside it, so a tea
- * with little recorded still fills its box.
+ * One box under the photos. The region sits large in the centre with the
+ * places above it small underneath, then the Chinese name. Two figures follow
+ * between hairlines: the year, and what sets this tea apart (wild trees, a
+ * mother tree and its age), or the form when the record names no plant. Then
+ * one plain line, then the ledger: one fact per line, labels in a fixed
+ * column, groups split by a hairline rather than a heading.
  *
- * Location is left out when the summary line above already says it, so the
- * same place is not printed twice.
+ * Location is left out when the summary line already says it, so the same
+ * place is not printed twice.
  */
-const BAND = ['Vintage', 'Form', 'Region'];
 const GROUPS: string[][] = [
   ['Tea family', 'Type', 'Grade', 'Leaf cultivar', 'Named tea'],
   ['Location', 'Elevation'],
 ];
+
+export interface TeaFactsHead {
+  /** The places above the region, nearest first: "Menghai · Yunnan". */
+  area?: string;
+  /** The tea's name in characters, moved here from the plate. */
+  chinese?: string;
+  /** What sets the tea apart, beside the year: { value: 'Wild', label: 'trees' }. */
+  plant?: { value: string; label: string };
+}
 
 function FactValue({ fact }: { fact: Fact }) {
   if (fact.to) return <Link to={fact.to} state={fact.state} className="tea-facts__link">{fact.value}</Link>;
   return <>{fact.content ?? fact.value}</>;
 }
 
-export function TeaFactsBox({ facts, summary, title }: { facts: Fact[]; summary?: string; title: string }) {
+export function TeaFactsBox({ facts, summary, title, head = {} }: {
+  facts: Fact[]; summary?: string; title: string; head?: TeaFactsHead;
+}) {
   const sayOnce = (fact: Fact) => !(fact.label === 'Location' && summary && fact.value
     && summary.toLowerCase().includes(fact.value.toLowerCase()));
-  const band = BAND.map(label => facts.find(fact => fact.label === label)).filter((fact): fact is Fact => Boolean(fact));
-  const rest = facts.filter(fact => !BAND.includes(fact.label) && sayOnce(fact));
+  const find = (label: string) => facts.find(fact => fact.label === label);
+  const vintage = find('Vintage');
+  const region = find('Region');
+  const form = find('Form');
+  // The form stands beside the year only when the record names no plant; otherwise it joins the ledger.
+  interface Figure { key: string; value: ReactNode; label: string }
+  const figures: Figure[] = [];
+  if (vintage) figures.push({ key: 'vintage', value: <FactValue fact={vintage} />, label: 'made' });
+  if (head.plant) figures.push({ key: 'plant', value: head.plant.value, label: head.plant.label });
+  else if (form) figures.push({ key: 'form', value: <FactValue fact={form} />, label: '' });
+  const inHead = new Set(['Vintage', 'Region', ...(head.plant ? [] : ['Form'])]);
+  const rest = facts.filter(fact => !inHead.has(fact.label) && sayOnce(fact));
   const grouped = GROUPS.map(labels => rest.filter(fact => labels.includes(fact.label)));
   const others = rest.filter(fact => !GROUPS.flat().includes(fact.label));
   const groups = [...grouped, others].filter(group => group.length > 0);
-  if (!band.length && !groups.length && !summary) return null;
+  const hasHead = Boolean(region || head.area || head.chinese);
+  if (!hasHead && !figures.length && !groups.length && !summary) return null;
 
-  // Children stay flat (summary, bar, ledger) so CSS alone can lift the bar
-  // out above the box on a phone and set it inside the box on a wide screen.
   return (
-    <section className="tea-facts" aria-label={title} data-testid="tea-facts"
-      data-has-summary={summary ? '' : undefined} data-has-ledger={groups.length ? '' : undefined}>
-      {summary && <p className="tea-facts__summary">{summary}</p>}
-      {band.length > 0 && (
-        <dl className="tea-facts__band">
-          {band.map(fact => (
-            <div key={fact.label}>
-              <dt className="tea-facts__label">{fact.label}</dt>
-              <dd className="tea-facts__band-value"><FactValue fact={fact} /></dd>
+    <section className="tea-facts" aria-label={title} data-testid="tea-facts">
+      {hasHead && (
+        <div className="tea-facts__head">
+          {region && <p className="tea-facts__place" data-fact="region"><FactValue fact={region} /></p>}
+          {head.area && <p className="tea-facts__area tea-facts__label">{head.area}</p>}
+          {head.chinese && <p className="tea-facts__han font-calligraphy" lang="zh">{head.chinese}</p>}
+        </div>
+      )}
+      {figures.length > 0 && (
+        <dl className="tea-facts__figures">
+          {figures.map(figure => (
+            <div key={figure.key} data-fact={figure.key}>
+              <dt className="sr-only">{figure.key === 'vintage' ? 'Vintage' : figure.key === 'plant' ? 'The plant' : 'Form'}</dt>
+              <dd className="tea-facts__figure">{figure.value}</dd>
+              {figure.label && <dd className="tea-facts__label">{figure.label}</dd>}
             </div>
           ))}
         </dl>
       )}
+      {summary && <p className="tea-facts__summary">{summary}</p>}
       {groups.length > 0 && (
         <div className="tea-facts__ledger">
           {groups.map(group => (

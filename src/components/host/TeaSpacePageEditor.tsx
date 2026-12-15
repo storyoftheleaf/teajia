@@ -23,6 +23,7 @@ import { WayStepPhoto } from '../events/WayStepPhoto';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 import { BandImage, isBandFilm } from '../teaSpace/TeaSpaceBands';
 import { hostSmallText } from './hostTableParts';
+import { TeaTableDrawing } from '../teaSpace/drawings';
 
 export const SPACE_PHOTOS_MAX = 8;
 type Change = Parameters<typeof api.hosting.saveTeaSpacePage>[1];
@@ -176,23 +177,19 @@ export function SpacePhotos({ owner, name, editor }: { owner: TeaSpaceOwner; nam
   );
 }
 
-/** On the hosting page: the space as a small card that opens its page, where it is written. */
-export function TeaSpaceCard({ placeId, name }: { placeId: string; name: string }) {
+/** A host's tea space under the table card: its photograph, name and area, opening its page to write. */
+export function TeaSpaceCard({ placeId, name, area }: { placeId: string; name: string; area?: string | null }) {
   const { answer } = useTeaSpaceOwner(placeId);
   const cover = answer.data?.page.photos[0];
-  const line = answer.data?.page.line;
   return (
-    <Link to={teaSpacePath(placeId)} className="tap-target flex min-w-0 items-center gap-3 rounded-md border border-tea-border p-2 hover:border-tea-gold"
-      data-testid="tea-space-card">
+    <Link to={teaSpacePath(placeId)} className="htc-space-row" data-testid="tea-space-card">
       {cover && !isBandFilm(cover)
-        ? <img src={mediaUrl(cover)} alt="" className="h-16 w-20 shrink-0 rounded object-cover" loading="lazy" />
-        : <span className="flex h-16 w-20 shrink-0 items-center justify-center rounded border border-tea-border text-tea-text-sec type-small">No photo</span>}
-      <span className="min-w-0">
-        <span className="block text-tea-text">{name}</span>
-        <span className={`block ${hostSmallText}`}>
-          {answer.data?.shown ? 'Shown on Tea spaces' : 'Not shown yet'}{line ? ` · ${line}` : ''}
-        </span>
-        <span className={`block ${hostSmallText} underline underline-offset-4`}>Open its page to write and add photographs</span>
+        ? <img src={mediaUrl(cover)} alt="" className="htc-space-ph" loading="lazy" />
+        : <span className="htc-space-ph htc-space-ph-drawn" aria-hidden="true"><TeaTableDrawing /></span>}
+      <span className="htc-space-words">
+        <span>{name}</span>
+        <i>{[area, answer.data?.shown ? 'shown on Tea spaces' : 'not shown yet'].filter(Boolean).join(' · ')}</i>
+        <i className="htc-space-write">{cover ? 'its page' : 'write its page and add photographs'}</i>
       </span>
     </Link>
   );

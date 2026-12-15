@@ -359,7 +359,7 @@ test.describe('refined public shop', () => {
     await expect(page.locator('.label-plate')).toBeVisible();
     // Signed out: the way in is the bottom bar's person icon, not the top row; the family's door into a tasting stays (plan decision 15).
     await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Add your own picture' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Add picture' })).toBeVisible();
     await expect(page.getByRole('group', { name: 'Your tea actions' }).getByRole('button')).toHaveText(['Add your tasting', 'Add to Favourites']);
     const purchase = page.getByRole('group', { name: 'Choose and add a tea amount' });
     await expect(purchase.getByRole('button', { name: 'Add to order', exact: true })).toBeVisible();
@@ -417,7 +417,7 @@ test.describe('refined public shop', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.locator('.label-plate')).toBeVisible();
     await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Add your own picture' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Add picture' })).toBeVisible();
     await expect(page.getByRole('group', { name: 'Your teaware actions' }).getByRole('button')).toHaveText(['Add to Favourites']);
 
     // Back is a real history step now rather than a modal dismissal, and it

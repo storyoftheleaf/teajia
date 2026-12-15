@@ -221,6 +221,79 @@
   --dur-emphasis: 500ms;   /* page transitions, colour mode */
   --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Logistics map (Purchases > Map) ------------------------------- */
+  /* Its own world: porcelain cobalt on night indigo, one line colour per
+     way of shipping (Adrian, 2026-12-15: the Tea Lines' colours on the
+     Blue-and-White Chart, on the globe). Read by src/admin/logisticsMap. */
+  --lm-bg: #0a1430;
+  --lm-sea: #081027;
+  --lm-sea2: #12265a;
+  --lm-land: #0f2150;
+  --lm-coast: #b9cdf6;
+  --lm-cobalt: #7fa6f0;
+  --lm-panel: #0e1b3e;
+  --lm-panel2: #101f47;
+  --lm-ink: #e9effb;
+  --lm-sec: #a3b3d6;
+  --lm-line: #263a6e;
+  --lm-line2: #3b5596;
+  --lm-gap: #ecd08f;
+  --lm-gapbg: rgba(236, 208, 143, 0.07);
+  --lm-wash: rgba(127, 166, 240, 0.05);
+  --lm-scrim: rgba(3, 7, 20, 0.62);
+  --lm-air: #93c6ff;
+  --lm-boat: #79cdb0;
+  --lm-suitcase: #ef8f6b;
+  --lm-hand: #e2c464;
+  --lm-post: #e9effb;
+  --lm-none: #9aa6c6;
+  --lm-parcel: #e2c464;
+  --lm-fd: var(--font-display);
+  --lm-fb: var(--font-sans);
+  --lm-r: 6px;
+  --lm-z: 40;
+  /* The map's own sizes: its type on the chart and in its sheets. */
+  --lm-full: 100%;
+  --lm-lh-1: 1;
+  --lm-lh-1_05: 1.05;
+  --lm-lh-1_1: 1.1;
+  --lm-lh-1_4: 1.4;
+  --lm-px-1: 1px;
+  --lm-px-2: 2px;
+  --lm-px-4: 4px;
+  --lm-px-5: 5px;
+  --lm-px-6: 6px;
+  --lm-px-8: 8px;
+  --lm-px-10: 10px;
+  --lm-px-11: 11px;
+  --lm-px-11_5: 11.5px;
+  --lm-px-12: 12px;
+  --lm-px-12_5: 12.5px;
+  --lm-px-13: 13px;
+  --lm-px-14: 14px;
+  --lm-px-15: 15px;
+  --lm-px-16: 16px;
+  --lm-px-17: 17px;
+  --lm-px-18: 18px;
+  --lm-px-20: 20px;
+  --lm-px-21: 21px;
+  --lm-px-22: 22px;
+  --lm-px-24: 24px;
+  --lm-px-26: 26px;
+  --lm-px-28: 28px;
+  --lm-px-30: 30px;
+  --lm-px-40: 40px;
+  --lm-px-44: 44px;
+  --lm-px-46: 46px;
+  --lm-px-48: 48px;
+  --lm-px-52: 52px;
+  --lm-px-56: 56px;
+  --lm-px-72: 72px;
+  --lm-px-440: 440px;
+  --lm-px-480: 480px;
+  --lm-title: clamp(32px, 5vw, 46px);
+  --lm-page-pad: 20px clamp(16px, 3vw, 40px) 40px;
 }
 
 /* Outdoor-legibility weight floor: text runs one step heavier than the bare

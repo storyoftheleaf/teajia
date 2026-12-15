@@ -16,6 +16,7 @@ import { createMemberRecordsApi, createCompassInviteApi } from './memberRecordsA
 export type { ReceivedTeaCard, PrivateSessionReflection } from './memberRecordsApi';
 import type { VendorProductSale } from './vendorSalesTypes';
 export type { VendorProductSale } from './vendorSalesTypes';
+import type { FreightBill } from './logisticsTypes';
 import type { LogisticsAddress, LogisticsAddressInput, LogisticsTracking, LogisticsService, LogisticsServiceInput, LogisticsOrder, LogisticsOrderInput, LogisticsShipment, LogisticsShipmentInput, LogisticsShipmentUpdate, LogisticsReceiveInput, StudioReceiptReferral, StudioReceiptReferralInput } from './logisticsTypes';
 import type { InventoryReceipt } from '../admin/types';
 import { requestPolicy, waitForRetry, READ_BUDGET_MS, TIMEOUT_RETRY_MAX } from './apiTransport';
@@ -2435,6 +2436,8 @@ export const api = {
     save: async (id: string | null, data: Record<string, unknown>): Promise<ShippingRoute> =>
       authedFetch(`${API_URL}/api/shipping-routes${id ? `/${id}` : ''}`, { method: id ? 'PUT' : 'POST', body: JSON.stringify(data) }),
     remove: async (id: string): Promise<{ removed: boolean }> => authedFetch(`${API_URL}/api/shipping-routes/${id}`, { method: 'DELETE' }),
+    /** Every freight bill recorded on the account, newest first (the logistics map reads these). */
+    bills: async (): Promise<FreightBill[]> => authedFetch(`${API_URL}/api/freight-bills`),
   },
 
   /** The Supplier sheet: rename a supplier everywhere (preview, then apply) and read its freight bills. */

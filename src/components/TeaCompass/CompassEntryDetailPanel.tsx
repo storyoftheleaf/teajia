@@ -11,14 +11,15 @@ import { libraryCardAmounts } from './libraryCardWorkflow';
 import { BottomSheet } from '../shared/BottomSheet';
 import { StructuredTeaFields } from './StructuredTeaFields';
 import { useTeaSupplier } from '../curate/TeaSourcingConnections';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { TeaRecordFields, RecordVoice } from './TeaRecordFields';
 import { TeaRecordAssistant } from './TeaRecordAssistant';
+import { LibraryInlineValue } from './LibraryInlineValue';
 import { PhotoCapture } from './PhotoCapture';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { useNavigate } from 'react-router-dom';
 import { CollectionPill } from '../../admin/components/collections/CollectionPill';
-import { Share2, Star, Tag, Trash2, X } from 'lucide-react';
+import { Share2, Sparkles, Star, Tag, Trash2, X } from 'lucide-react';
 import { TAG_LIST_HREF, useTeaTagList } from '../curate/teaTagList';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
@@ -35,6 +36,9 @@ import { LeafUsedAfterTasting } from '../curate/LeafUsedAfterTasting';
 import { useArrivalStep } from '../curate/ArrivalReview';
 import { TeaPathLine, type TeaPathActions } from '../curate/TeaPathLine';
 import { useWisdomWriteup, wisdomWriteupHint } from '../curate/useWisdomWriteup';
+import { TeaLadders } from '../curate/TeaLadders';
+import { PLANT_NAME_WORDS, teaLadders } from '../../wisdom/reference/ladders';
+import { PLANT_KIND_WORDS } from '../../lib/curateStructuredFields';
 import { useTeaPath } from '../curate/useTeaPath';
 import { TastingSession } from '../tasting/TastingSession';
 import { curateTastingUpdate } from '../../lib/curateTastingSave';
@@ -48,7 +52,7 @@ import { SampleChoice } from '../curate/SampleChoice';
 import { TastingEndQuestion } from '../curate/TastingEndQuestion';
 import { useStepParam } from '../../hooks/useStepParam';
 import { TeaRecordTop } from '../curate/TeaRecordTop';
-import { useTeaPick } from '../curate/TeaPickSheets';
+import { usePlaceLabel, useTeaPick } from '../curate/TeaPickSheets';
 import { requestRecordOnOpen } from '../curate/recordOnOpen';
 import { useCommitAndPromote } from './useCommitAndPromote';
 import { useSampleCartStore } from '../../samples/sampleCartStore';
@@ -106,14 +110,25 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const [quoteOpen, setQuoteOpen] = useState(false);
   const materialRef = useRef<HTMLElement>(null);
   const [newNote, setNewNote] = useState('');
+  const [typing, setTyping] = useState(false);
+  const [integrateSignal, setIntegrateSignal] = useState(0);
   const [noteMessage, setNoteMessage] = useState('');
-  useEffect(() => { setConfirmDelete(false); setNewNote(''); setNoteMessage(''); setActiveSection(recordRequested(entryId) ? 'notes' : 'tea'); setAskLeafUsed(false); setMoreFieldsOpen(false); setQuoteOpen(false); }, [entryId, accountScopeRevision]);
+  useEffect(() => { setConfirmDelete(false); setNewNote(''); setNoteMessage(''); setTyping(false); setActiveSection(recordRequested(entryId) ? 'notes' : 'tea'); setAskLeafUsed(false); setMoreFieldsOpen(false); setQuoteOpen(false); }, [entryId, accountScopeRevision]);
   // The write-up step reads the Wisdom Base check for this tea (wisdomNeeds).
   const wisdom = useWisdomWriteup({
     id: entry?.id, type: entry?.type ?? null, form: entry?.form ?? null, product_name: entry?.name ?? null,
     given_name: entry?.givenName ?? null, chinese_name: entry?.chineseName ?? null,
     origin_region: entry?.originRegion ?? null, origin_country: entry?.originCountry ?? null, year: entry?.year ?? null,
   }, !!entry && entry.category === 'tea' && !previewEntry);
+  // The ladders the tea stands on, its own plant, mountain and year among them (TEA_LADDERS.md).
+  const mountainLabel = usePlaceLabel(entry?.placeMountain);
+  const ladders = useMemo(() => wisdom && entry ? teaLadders(wisdom.needs, {
+    plant: entry.plantKind ? { label: PLANT_KIND_WORDS[entry.plantKind], source: entry.plantKindSource ?? 'seller' } : null,
+    plantWords: entry.plantKind ? PLANT_NAME_WORDS[entry.plantKind] : [],
+    plantAgeYears: entry.plantAgeYears, plantAgeSource: entry.plantAgeSource ?? 'seller',
+    mountain: entry.placeMountain ? { label: mountainLabel ?? entry.placeMountain, pageId: wisdom.hrefs[entry.placeMountain] ? entry.placeMountain : undefined, source: entry.placeMountainSource ?? 'seller' } : null,
+    year: entry.year,
+  }) : null, [wisdom, entry, mountainLabel]);
   const stockProductId = entry ? sharedStockRecordId(entry, stockProducts.data || []) : undefined;
   const stockProduct = stockProducts.data?.find(product => product.id === stockProductId);
   const teaPathResult = useTeaPath(entry, stockProduct, !previewEntry);
@@ -316,23 +331,47 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         </div>
         <TeaRecordFields key={`${entry.id}:origin`} entry={entry} section="origin" onChange={patch => updateEntry(entry.id, patch)} />
         {entry.category === 'tea' && <StructuredTeaFields flat gradePicked entry={{ ...entry, draftProductId: stockProductId ?? entry.draftProductId }} onChange={patch => updateEntry(entry.id, patch)} />}
+        {ladders && <div className="pt-3">
+          <h4 className={`${T.label} mb-2 text-tea-text-sec`}>What it stands on</h4>
+          <TeaLadders ladders={ladders} hrefs={wisdom!.hrefs} />
+        </div>}
       </section>
       <section id={panelElementId(jumpIds, 'notes')} aria-label="Notes" className="tea-panel-section">
         {sectionHead('Notes')}
-        <label className="block"><span className="sr-only">What did you learn?</span>
-          <textarea aria-label="Add a note" rows={1} value={newNote} onChange={event => { setNewNote(event.target.value); setNoteMessage(''); }} placeholder="Add a note about this tea…" className="input-field w-full min-w-0 resize-y px-3 py-2 text-ui-16" />
-        </label>
-        <div className="flex flex-wrap items-center gap-x-2">
-          {newNote.trim() && <button type="button" onClick={addNote} className={actionClass}>Add note</button>}
-          <RecordVoice key={`${entry.id}:${talkKey}`} entryId={entry.id} compact />
-          <button type="button" onClick={openMaterial} className={actionClass}>Photo / scan</button>
+        {/* One talk line (Adrian, 2026-12-15): what he says is kept exactly as said,
+            his own words on the tea. Integrate into description is the second,
+            separate step: AI reworks the description from his words and the
+            sources, and he reviews it before anything is saved. */}
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1"><RecordVoice key={`${entry.id}:${talkKey}`} entryId={entry.id} line /></div>
+          <button type="button" className={actionClass} aria-expanded={typing} onClick={() => setTyping(open => !open)}>Type</button>
         </div>
+        {(typing || newNote.trim()) && <div className="space-y-1 pt-2">
+          <label className="block"><span className="sr-only">Add a note</span>
+            <textarea aria-label="Add a note" rows={2} autoFocus value={newNote} onChange={event => { setNewNote(event.target.value); setNoteMessage(''); }} placeholder="Your words about this tea…" className="input-field w-full min-w-0 resize-y px-3 py-2 text-ui-16" />
+          </label>
+          {newNote.trim() && <button type="button" onClick={() => { addNote(); setTyping(false); }} className={actionClass}>Keep these words</button>}
+        </div>}
         {noteMessage && <p role="status" className="text-ui-12 text-tea-text-sec">{noteMessage}</p>}
-        <TeaRecordAssistant entry={entry} compact />
-        <TeaRecordFields key={`${entry.id}:description`} entry={entry} section="description" onChange={patch => updateEntry(entry.id, patch)} />
+        {notes.length > 0 && <ul className="tea-words space-y-3 pt-3" aria-label="Your words on this tea">
+          {notes.map(note => <li key={note.id} className="tea-words__note">
+            <LibraryInlineValue multiline value={note.text} display={note.text} label={`Edit this ${note.sourceType === 'voice' ? 'voice note' : 'note'}`}
+              className="tea-words__text" onSave={async text => { if (text.trim() && text !== note.text) editNote(note.id, text); }} />
+            <span className="tea-words__meta">{note.sourceType === 'voice' ? 'Said' : note.sourceType === 'tasting' ? 'Tasting' : note.sourceType === 'vendor' ? 'Supplier' : 'Written'} · {note.authorName} · {new Date(note.createdAt).toLocaleDateString()}</span>
+          </li>)}
+        </ul>}
+        {notes.length > 0 && !previewEntry && <button type="button" className="tea-integrate tap-target" onClick={() => setIntegrateSignal(count => count + 1)}>
+          <Sparkles size={14} aria-hidden="true" />Integrate into description
+        </button>}
+        <TeaRecordAssistant entry={entry} openSignal={integrateSignal} hideButton />
+        <div className="tea-reading pt-3">
+          <span className={`${T.label} text-tea-text-sec`}>Description</span>
+          <LibraryInlineValue multiline value={entry.description ?? ''} display={entry.description?.trim() || 'Add the lot’s words'} label="Edit the description"
+            className={`tea-reading__text${entry.description?.trim() ? '' : ' text-tea-gold-lt'}`}
+            onSave={async description => { updateEntry(entry.id, { description: description.trim() || undefined }); }} />
+        </div>
         <div className="space-y-4 pb-2 pt-3">
-          <TeaRecordFields key={`${entry.id}:notes`} entry={entry} section="notes" onChange={patch => updateEntry(entry.id, patch)} />
-          {notes.map(note => <label key={note.id} className="block space-y-1"><span className="text-ui-12 text-tea-text-sec">{note.sourceType === 'voice' ? 'Voice note' : note.sourceType === 'tasting' ? 'Tasting note' : note.sourceType === 'vendor' ? 'Supplier note' : 'Note'} · {note.authorName} · {new Date(note.createdAt).toLocaleDateString()}</span><textarea aria-label={`${note.sourceType === 'voice' ? 'Voice note' : 'Note'} from ${note.authorName}`} rows={3} className="input-field w-full text-ui-16 px-3 py-2" defaultValue={note.text} onBlur={event => { if (event.target.value !== note.text) editNote(note.id, event.target.value); }} /></label>)}
+          {entry.notes?.trim() && <TeaRecordFields key={`${entry.id}:notes`} entry={entry} section="notes" onChange={patch => updateEntry(entry.id, patch)} />}
           <TeaRecordFields key={`${entry.id}:provenance`} entry={entry} section="provenance" flat onChange={patch => updateEntry(entry.id, patch)} />
         </div>
       </section>

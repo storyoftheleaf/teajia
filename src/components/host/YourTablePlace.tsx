@@ -2,6 +2,9 @@
 // (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
 //
 // On the host's own page: name saved places as tea spaces (several since 2026-11-27), add one, or undo one.
+// Since 2026-12-15 a new tea space is named inside the table card's space tray
+// (TableCard's NameSpaceTile); here, under the card, are the spaces a host
+// already has, each with its page, pour link and undo. With none, nothing shows.
 // The place stays private. Guests looking at a session there see the area the
 // host writes here, never the address or the way in. Choosing is a step in the
 // address (?your-table=choose), so back closes the chooser.
@@ -44,10 +47,12 @@ export function YourTablePlaceSection() {
   useEffect(() => { if (adding) document.getElementById('your-tea-space')?.scrollIntoView({ block: 'start' }); }, [adding]);
   // Not open on the worker yet: the part is not offered (A10-3).
   if (view.state === 'closed') return null;
+  // Nothing to show yet: the card's space tray is where a first one is named.
+  if (answer.data && !places.length && !choosing && !adding) return null;
 
   return (
-    <section id="your-tea-space" aria-labelledby="your-table-heading" className="mt-8 space-y-3 border-t border-tea-border pt-4" data-testid="your-table">
-      <h2 id="your-table-heading" className={TYPOGRAPHY_CLASSES.h2}>Your tea space</h2>
+    <section id="your-tea-space" aria-labelledby="your-table-heading" className="mb-6 space-y-3" data-testid="your-table">
+      <h2 id="your-table-heading" className="htc-foot-head">{spaces.length > 1 ? 'Your tea spaces' : 'Your tea space'}</h2>
       {answer.isPending && <p className={hostSmallText} role="status">Opening your places…</p>}
       {view.state === 'failed' && <LoadFailed sentence="Could not open your places just now." onRetry={view.retry} />}
       {answer.data && !choosing && !adding && (
@@ -56,12 +61,8 @@ export function YourTablePlaceSection() {
             <ul className="space-y-2" data-testid="your-table-chosen">
               {spaces.map(space => (
                 <li key={space.id} className="space-y-1" data-testid="tea-space">
-                  <p className={hostText}>{space.name} is your tea space.</p>
-                  <p className={hostSmallText}>
-                    People looking at your sessions there see only “{space.area_hint ?? 'your tea space'}”. The address and the way in stay with guests you say yes to.
-                  </p>
                   {/* Its public page is written where it is read (2026-12-04): this opens it. */}
-                  <TeaSpaceCard placeId={space.id} name={space.name} />
+                  <TeaSpaceCard placeId={space.id} name={space.name} area={space.area_hint} />
                   <div className="flex flex-wrap items-center gap-2">
                     <SpacePourLink placeId={space.id} tables={tables.data?.tables} />
                     <Button type="button" variant="quiet" className="tap-target" disabled={undo.isPending} onClick={() => undo.mutate(space.id)}>
@@ -72,11 +73,7 @@ export function YourTablePlaceSection() {
               ))}
             </ul>
           ) : (
-            <p className={hostText}>
-              {places.length
-                ? 'Name one of your places as your tea space, or add a new one. It stays private: people see only the area you write.'
-                : 'Add your tea space by its name and the area it is in. People see only the area you write.'}
-            </p>
+            <p className={hostText}>Name one of your places as your tea space. People see only the area you write.</p>
           )}
           {undo.isError && <p className={hostSmallText} role="alert">Could not undo. Try again in a moment.</p>}
           <div className="flex flex-wrap items-center gap-2">
@@ -85,9 +82,6 @@ export function YourTablePlaceSection() {
                 {spaces.length ? 'Choose another place' : 'Add your tea space'}
               </Button>
             )}
-            <Button type="button" variant={others.length > 0 ? 'quiet' : 'secondary'} className="tap-target" onClick={() => setStep('add')} data-testid="tea-space-add">
-              Add a new tea space
-            </Button>
           </div>
         </div>
       )}

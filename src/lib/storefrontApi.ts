@@ -100,6 +100,8 @@ export function normalizeProduct(p: any): PublicProduct {
     moodTags: Array.isArray(p.mood_tags) ? p.mood_tags : [],
     flavorTags: Array.isArray(p.flavor_tags) ? p.flavor_tags : [],
     cultivar: p.cultivar || null,
+    plantKind: typeof p.plant_kind === 'string' ? p.plant_kind : null,
+    plantAgeYears: typeof p.plant_age_years === 'number' && p.plant_age_years > 0 ? p.plant_age_years : null,
   };
 }
 

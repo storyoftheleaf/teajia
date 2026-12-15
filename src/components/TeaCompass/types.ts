@@ -1,4 +1,4 @@
-import type { RouteQuote } from '../../lib/curateStructuredFields';
+import type { FactSource, PlantKind, RouteQuote } from '../../lib/curateStructuredFields';
 import type { TastingData } from '../../types';
 import type { Currency } from '../../admin/types';
 import {
@@ -135,6 +135,13 @@ export interface TeaCompassEntry {
   discountPercent?: number | null;
   quoteId?: string | null;
   routeQuotes?: RouteQuote[];
+  /** The plant and place, picked; each with who stands behind it (seller until checked). */
+  plantKind?: PlantKind | null;
+  plantKindSource?: FactSource | null;
+  plantAgeYears?: number | null;
+  plantAgeSource?: FactSource | null;
+  placeMountain?: string | null;
+  placeMountainSource?: FactSource | null;
 
   // Category
   category: CompassCategory;

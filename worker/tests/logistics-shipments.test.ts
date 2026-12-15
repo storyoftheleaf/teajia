@@ -282,7 +282,7 @@ describe('supplier → logistics → studio through actual worker REST and MCP',
  });
  it('offers the same estimated packing rules to agents with strict item validation',async()=>{
   const f=fixture();const result=await f.call('estimate_logistics_volume',{items:[{id:'tea',kind:'loose_tea',quantity:1000,unit:'g'},{id:'cup',kind:'cup',quantity:4,unit:'unit'},{id:'other',kind:'other',quantity:1,unit:'unit'}]},'read');
-  expect(result.items).toEqual([expect.objectContaining({id:'tea',volume_m3:.008,estimated:true}),expect.objectContaining({id:'cup',volume_m3:.002,estimated:true}),expect.objectContaining({id:'other',volume_m3:null,estimated:true})]);
+  expect(result.items).toEqual([expect.objectContaining({id:'tea',volume_m3:.015,estimated:true}),expect.objectContaining({id:'cup',volume_m3:.002,estimated:true}),expect.objectContaining({id:'other',volume_m3:null,estimated:true})]);
   expect((await f.call('estimate_logistics_volume',{items:[{id:'x',kind:'invented',quantity:1,unit:'unit'}]})).error).toBeTruthy();
  });
  it('allows legacy direct receipts while refusing them for a managed purchase before a shipment exists',async()=>{

@@ -328,11 +328,12 @@ for (const [index, size] of SIZES.entries()) {
 
       await page.goto('/account/host');
       const section = page.getByTestId('host-circles');
-      await expect(section.getByRole('heading', { name: 'Circles and series', level: 2 })).toBeVisible();
+      // With none yet, the door to make one is a quiet line under the card; with some, it sits in their section.
+      await expect(page.getByRole('button', { name: 'Make a circle or series' })).toBeVisible();
 
       const circleName = 'Thursday tea';
       if (index === 0) {
-        await section.getByRole('button', { name: 'Make a circle or series' }).click();
+        await page.getByRole('button', { name: 'Make a circle or series' }).click();
         await expect(page).toHaveURL(/[?&]circle=new/);
         const form = section.getByTestId('host-circle-new');
         await form.getByRole('textbox', { name: 'Name' }).fill(circleName);

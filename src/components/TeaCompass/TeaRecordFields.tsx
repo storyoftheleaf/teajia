@@ -46,7 +46,10 @@ function NumberField({ label, value, onCommit }: { label: string; value?: number
   </label>;
 }
 
-export function RecordVoice({ entryId, compact = false }: { entryId: string; compact?: boolean }) {
+/** `line`: the one talk line on Tea details, a full row that says what it does
+ *  (Adrian, 2026-12-15: "make it easy for me to talk into it"). What is said is
+ *  saved exactly as said, as a voice note on the tea. */
+export function RecordVoice({ entryId, compact = false, line = false }: { entryId: string; compact?: boolean; line?: boolean }) {
   const userId = useAppStore(s => s.activeUserId) ?? 'guest';
   const accountId = useAppStore(s => s.activeAccountId) ?? 'guest';
   const context = `curate:${userId}:${accountId}:${entryId}`;
@@ -56,18 +59,20 @@ export function RecordVoice({ entryId, compact = false }: { entryId: string; com
   }, context, userId);
   const { handlePress } = voice;
   useEffect(() => { if (takeRecordRequest(entryId)) handlePress(); }, [entryId, handlePress]);
-  return <div className={compact ? 'contents' : 'space-y-2'}>
-    <div className="flex flex-wrap items-center gap-3">
-      <button type="button" className="tap-target min-h-tap inline-flex items-center gap-2 text-ui-12 text-tea-text-sec"
-        aria-label="Record a note" aria-pressed={voice.state === 'recording'} disabled={voice.state === 'transcribing' || voice.state === 'error'} onClick={voice.handlePress}>
-        <Mic size={14} />{voice.state === 'recording' ? 'Stop recording' : voice.state === 'transcribing' ? 'Transcribing…' : compact ? 'Record' : 'Record a note'}
+  return <div className={compact || line ? 'contents' : 'space-y-2'}>
+    <div className={line ? 'tea-talk-line' : 'flex flex-wrap items-center gap-3'}>
+      <button type="button" className={line ? 'tea-talk-line__button tap-target' : 'tap-target min-h-tap inline-flex items-center gap-2 text-ui-12 text-tea-text-sec'}
+        aria-label={line ? undefined : 'Record a note'} aria-pressed={voice.state === 'recording'} disabled={voice.state === 'transcribing' || voice.state === 'error'} onClick={voice.handlePress}>
+        <Mic size={line ? 18 : 14} />{line
+          ? <span>{voice.state === 'recording' ? 'Listening… tap to save' : voice.state === 'transcribing' ? 'Writing it down…' : 'Talk about this tea'}</span>
+          : voice.state === 'recording' ? 'Stop recording' : voice.state === 'transcribing' ? 'Transcribing…' : compact ? 'Record' : 'Record a note'}
       </button>
       {voice.state === 'error' && !voice.pendingRecording && <button type="button" className="tap-target min-h-tap text-ui-12 text-tea-gold" onClick={() => void voice.discardPending()}>Try recording again</button>}
       {voice.pendingRecording && <button type="button" className="tap-target min-h-tap text-ui-12 text-tea-gold" disabled={voice.state === 'transcribing'} onClick={() => void voice.retryPending()}>Retry transcript</button>}
       {voice.pendingRecording && <button type="button" className="tap-target min-h-tap text-ui-12 text-tea-text-sec" disabled={voice.state === 'transcribing'} onClick={() => void voice.discardPending()}>Discard recording</button>}
     </div>
     {voice.errorMessage && <p role="alert" className="text-ui-12 text-tea-text-sec">{voice.errorMessage}</p>}
-    {!compact && <p className="text-ui-11 text-tea-text-dim">Recordings join the same source material used in Source and Library.</p>}
+    {!compact && !line && <p className="text-ui-11 text-tea-text-dim">Recordings join the same source material used in Source and Library.</p>}
   </div>;
 }
 
