@@ -91,6 +91,23 @@ const Field: React.FC<{
   );
 };
 
+/**
+ * A fact we may not know. Empty, it is one small "+ label" button rather than a blank box
+ * (Adrian, 2026-12-15: "When I click edit, there's all these blank boxes"); tapped or filled,
+ * it is the field.
+ */
+const Known: React.FC<{ label: string; value: unknown; children: React.ReactNode }> = ({ label, value, children }) => {
+  const [open, setOpen] = useState(false);
+  const filled = value !== null && value !== undefined && String(value).trim() !== '';
+  if (filled || open) return <>{children}</>;
+  return (
+    <button type="button" onClick={() => setOpen(true)}
+      className="tap-target inline-flex items-center py-1.5 rounded-full border border-admin-border px-3 text-ui-12 text-admin-text-dim hover:text-admin-text">
+      + {label}
+    </button>
+  );
+};
+
 export const ProductDetailsEditor: React.FC<{
   product: Product;
   onChanged?: (field: FieldKey, value: unknown) => void;
@@ -157,30 +174,41 @@ export const ProductDetailsEditor: React.FC<{
           />
         </div>
 
+        <Field label="Strain" value={local.cultivar} onCommit={v => commit('cultivar', v)}
+          placeholder="Aroma type, line or cultivar, narrowest known" />
         <div className="grid grid-cols-2 gap-3">
           <Field label="Country" value={local.originCountry} onCommit={v => commit('originCountry', v)} />
-          <Field label="Region" value={local.originRegion} onCommit={v => commit('originRegion', v)} />
+          <Field label="Place" value={local.originRegion} onCommit={v => commit('originRegion', v)}
+            placeholder="Mountain, village" />
         </div>
       </section>
 
+      {/* What we know of this tea, one fact each. Whatever is known, the page reads whole: each fact
+          pulls its own Wisdom, and an unknown one is a quiet "+", never an empty box. */}
       <section className="admin-card space-y-3 px-4 py-4">
         <Field
-          label="Notes on the page"
+          label="This lot"
           value={local.description}
           onCommit={v => commit('description', v)}
           multiline
-          rows={5}
-          placeholder="The paragraph a reader sees first"
+          rows={4}
+          placeholder="Only this lot: the bush, the year, how it was kept"
         />
-        <Field label="Lore" value={local.lore} onCommit={v => commit('lore', v)} multiline rows={4} />
-        <Field label="Terroir" value={local.terroir} onCommit={v => commit('terroir', v)} multiline rows={3} />
-        <Field
-          label="Processing"
-          value={local.processingNotes}
-          onCommit={v => commit('processingNotes', v)}
-          multiline
-          rows={3}
-        />
+        <div className="flex flex-wrap gap-2">
+          <Known label="How it was made" value={local.processingNotes}>
+            <div className="w-full">
+              <Field label="How it was made" value={local.processingNotes} onCommit={v => commit('processingNotes', v)}
+                multiline rows={3} placeholder="Roast, oxidation, pressing, as the seller said" />
+            </div>
+          </Known>
+          {/* Older free-text notes stay editable where they hold words, and are not offered when empty. */}
+          {local.terroir?.trim() && <div className="w-full">
+            <Field label="Terroir (older note)" value={local.terroir} onCommit={v => commit('terroir', v)} multiline rows={3} />
+          </div>}
+          {local.lore?.trim() && <div className="w-full">
+            <Field label="Lore (older note)" value={local.lore} onCommit={v => commit('lore', v)} multiline rows={3} />
+          </div>}
+        </div>
       </section>
 
       <p className="px-1 text-ui-10 text-admin-text-dim">
