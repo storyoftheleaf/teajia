@@ -1,6 +1,10 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { openTeaTable } from './helpers/launch4Switches';
+
+const picture = readFileSync(join(process.cwd(), 'public', 'icon-192.png'));
 
 // The Tea Table (Launch 4, K1 and K2; https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md), with mocked
 // routes, at 390 by 844 and on a desktop. The Tea Table is closed until Adrian
@@ -214,5 +218,44 @@ test.describe('the Tea Table, open', () => {
     await page.goto('/tea-table');
     await expect(page.getByTestId('tea-table-piece')).toHaveCount(2);
     await expectQuietAndFitting(page);
+  });
+
+  test('someone who sat there adds a photo, says what is in it, and it is on the table at once', async ({ page }) => {
+    await prepare(page, fresh(), { signedIn: true });
+    const sent: { words: string | null; tags: string | null }[] = [];
+    const photo = { src: '/photos/tea-spaces/bonsai-heart-table.webp', alt: 'The third steep', by: { name: 'Mei', part: 'guest' } };
+    const recap = (added: boolean) => ({ recap: {
+      slug: 'autumn-sit', title: 'Autumn sit', event_date: '2026-11-20', people: [], note: null, galleryPhoto: null, guestBook: [],
+      teas: [{ kind: 'name', id: 'm1', name: 'Dancong', items: [] }],
+      table: added ? [{ ...photo, words: 'The third steep', tags: ['Dancong', 'Ana'] }] : [],
+    } });
+    await page.route('**/api/public/sit-recaps/autumn-sit', route => route.fulfill({ json: recap(sent.length > 0) }));
+    await page.route('**/api/me/sit-recaps/autumn-sit/guest-book', route => route.fulfill({ json: {
+      seated: true, teas: [{ id: 'm1', name: 'Dancong' }], own: null,
+      tags: { teas: [{ id: 'm1', name: 'Dancong' }], space: { id: 'space-1', name: 'Heart of the Bonsai' }, people: [{ id: 'seat-ana', name: 'Ana' }, { id: 'seat-mei', name: 'Mei' }] },
+    } }));
+    await page.route('**/api/me/sit-recaps/autumn-sit/photos', async route => {
+      const body = route.request().postDataBuffer()?.toString('latin1') ?? '';
+      const field = (name: string) => body.match(new RegExp(`name="${name}"\\r\\n\\r\\n([^\\r]*)`))?.[1] ?? null;
+      sent.push({ words: field('words'), tags: field('tags') });
+      return route.fulfill({ status: 201, json: { id: 'perm-1' } });
+    });
+    await page.goto('/tea-table');
+    const sit = page.getByTestId('tea-table-piece').filter({ hasText: 'Autumn sit' });
+    await sit.getByTestId('sit-add-photo-picker').setInputFiles({ name: 'cup.png', mimeType: 'image/png', buffer: picture });
+    const editor = page.getByRole('dialog', { name: 'Edit photo' });
+    await expect(editor).toBeVisible();
+    await editor.locator('.crop-bar__save').click();
+    const form = page.getByTestId('sit-add-photo-form');
+    await expect(form).toBeVisible();
+    await form.getByRole('button', { name: 'Dancong' }).click();
+    await form.getByRole('button', { name: 'Ana' }).click();
+    await expect(form.getByRole('button', { name: 'Ana' })).toHaveAttribute('aria-pressed', 'true');
+    await form.getByLabel('A line, if you like').fill('The third steep');
+    await form.getByTestId('sit-add-photo-send').click();
+    await expect(sit.getByText('Your photo is on the table.')).toBeVisible();
+    expect(sent).toEqual([{ words: 'The third steep', tags: JSON.stringify([{ kind: 'tea', ref: 'm1' }, { kind: 'person', ref: 'seat-ana' }]) }]);
+    await sit.getByRole('button', { name: 'Open The third steep' }).click();
+    await expect(page.getByText('Dancong · Ana')).toBeVisible();
   });
 });

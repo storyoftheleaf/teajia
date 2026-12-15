@@ -11,6 +11,7 @@ import { isBandFilm } from '../teaSpace/TeaSpaceBands';
 import { Icons } from '../Icons';
 import { ContributorIdentityMark } from '../shared/ContributorIdentityMark';
 import { SessionTeas, byPourer } from '../sessions/SessionTeas';
+import { AddSitPhoto } from '../sessions/AddSitPhoto';
 import { PhotoSheet, type SheetPhoto } from './PhotoSheet';
 
 // The pieces of the Tea table as Adrian picked them (2026-12-15, round three):
@@ -59,6 +60,21 @@ export function PieceBy({ children }: { children: ReactNode }) {
 }
 
 /**
+ * Under an opened photograph of a sit: the guest's own line, what is in it
+ * (the tea, the space, the people they named) and who took it.
+ */
+export function PhotoWords({ photo, tea }: { photo: { words?: string; tags?: string[]; by: { name: string } | null }; tea?: string }) {
+  const named = [...new Set([...(tea ? [tea] : []), ...(photo.tags ?? [])])];
+  return (
+    <span className="grid gap-1">
+      {photo.words && <span className="font-display text-ui-18 italic text-tea-text">{photo.words}</span>}
+      {named.length > 0 && <span>{named.join(' · ')}</span>}
+      {photo.by && <span>Photograph by {photo.by.name}</span>}
+    </span>
+  );
+}
+
+/**
  * A sit its host put on the table: everyone's photographs from it as one
  * sheet, the host's note, who poured, and the teas in the shop's own rows
  * (SessionTeas: Save, Taste and the shop's page). The recap itself is read
@@ -67,12 +83,12 @@ export function PieceBy({ children }: { children: ReactNode }) {
 export function SitPiece({ item }: { item: TeaTableRecap }) {
   const recap = usePublicSitRecap(item.slug).data;
   const photos: SheetPhoto[] = [];
-  const credit = (by: { name: string } | null) => by ? <>Photograph by {by.name}</> : null;
   recap?.table.forEach((photo, index) => photos.push({
-    id: `table-${index}`, src: sessionPhotoSrc(photo.src), alt: photo.alt || item.title, credit: credit(photo.by),
+    id: `table-${index}`, src: sessionPhotoSrc(photo.src), alt: photo.alt || item.title, credit: <PhotoWords photo={photo} />,
   }));
   recap?.teas.forEach((tea, teaIndex) => tea.items.forEach((entry, index) => {
-    if (entry.kind === 'photo') photos.push({ id: `tea-${teaIndex}-${index}`, src: sessionPhotoSrc(entry.src), alt: entry.alt || tea.name, credit: <>{tea.name} · Photograph by {entry.by.name}</> });
+    if (entry.kind === 'photo') photos.push({ id: `tea-${teaIndex}-${index}`, src: sessionPhotoSrc(entry.src), alt: entry.alt || tea.name,
+      credit: <PhotoWords photo={entry} tea={tea.name} /> });
   }));
   if (photos.length === 0 && recap?.galleryPhoto) photos.push({ id: 'gallery', src: mediaUrl(recap.galleryPhoto), alt: item.title });
   const words = recap?.note?.text?.trim() || item.writing;
@@ -83,7 +99,8 @@ export function SitPiece({ item }: { item: TeaTableRecap }) {
     <TablePiece
       kicker={<>A sit · {tableDay(item.session_date)}</>}
       title={<Link to={recapPath(item.slug)} className="hover:text-tea-gold">{item.title}</Link>}
-      sheet={<PhotoSheet photos={photos} label={`Photographs from ${item.title}`} testId="tea-table-sheet" />}>
+      sheet={<PhotoSheet photos={photos} label={`Photographs from ${item.title}`} testId="tea-table-sheet" />}
+      actions={<AddSitPhoto slug={item.slug} />}>
       {words && <PieceLine>{words}</PieceLine>}
       {pourers && !severalPourers && <PieceBy>Poured by {pourers}</PieceBy>}
       {recap && recap.teas.length > 0 ? <SessionTeas teas={recap.teas} look="cards" host={item.host} />
