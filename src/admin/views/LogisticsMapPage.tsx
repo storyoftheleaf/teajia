@@ -5,6 +5,7 @@ import { useAppStore } from '../../lib/store';
 import { rateToUsd } from '../../lib/currency';
 import { useCustomers, useProducts } from '../hooks/useAdminData';
 import { useRates } from '../hooks/useRates';
+import { useLogisticsServices } from '../../components/shared/useLogisticsServices';
 import { useToast } from '../components/Toast';
 import { useShopDefaultAccount } from '../components/inventory/ShopFreightDefault';
 import { mountLogisticsMap, applyFill, type MapFills, type MapHandle } from '../logisticsMap/engine';
@@ -33,7 +34,7 @@ export const LogisticsMapPage: React.FC = () => {
   const accountId = useAppStore(s => s.activeAccountId);
   const queryClient = useQueryClient();
   const { showToast } = useToast();
-  const tracking = useQuery({ queryKey: ['logistics-tracking'], queryFn: () => api.logistics.tracking(), staleTime: 60_000 });
+  const tracking = useLogisticsServices();
   const bills = useQuery({ queryKey: ['freight-bills', accountId], queryFn: () => api.shippingRoutes.bills(), staleTime: 60_000 });
   const shop = useShopDefaultAccount(accountId, true);
   const { data: customers = [] } = useCustomers();
