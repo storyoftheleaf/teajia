@@ -37,4 +37,14 @@ export const INQUIRY_OPTIONS = [
   'Something else',
 ] as const;
 
+/** What a note from the contact page can be about. The chosen words travel in `interests`. */
+export const NOTE_TOPICS = [
+  'A tea or an order',
+  'A tea space',
+  'Hosting a table',
+  'Tea for a business',
+  'Writing or photographs',
+  'Something else',
+] as const;
+
 export type InquiryOption = typeof INQUIRY_OPTIONS[number];
