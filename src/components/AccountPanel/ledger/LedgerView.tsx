@@ -8,10 +8,13 @@
 // opens or acts in place; nothing is counted as an achievement.
 import React from 'react';
 import type { IconProps } from '@phosphor-icons/react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type HostedTableSummary } from '../../../lib/api';
 import { MY_SEATS_KEY, type MySeat } from '../../../lib/mySeatsTypes';
 import { fetchMySeats } from '../../../lib/mySeatsApi';
+import { MY_NEEDS_YOU_KEY } from '../../../lib/myNeedsYouTypes';
+import { fetchMyNeedsYou } from '../../../lib/myNeedsYouApi';
+import { yourTablePlaceOpen } from '../../../lib/yourTablePlace';
 import { MY_FAVOURITES_KEY } from '../../../lib/favouritesTypes';
 import { ADD_CHEST_TEA_PATH, tasteChestTeaPath, type CellarItem } from '../../../lib/teaChestTypes';
 import type { AttentionItem } from '../../../lib/api';
@@ -92,6 +95,20 @@ function whenWord(iso: string, timeZone?: string | null): string {
   }
 }
 
+/** A deadline as a guest reads it: "6 pm today", else "6 pm Sat 19 Dec". */
+function heldUntil(iso: string, timeZone?: string | null): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return 'soon';
+  try {
+    const zone = timeZone || undefined;
+    const time = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: zone }).format(date).replace(':00', '');
+    const sameDay = new Intl.DateTimeFormat('en-CA', { timeZone: zone }).format(date) === new Intl.DateTimeFormat('en-CA', { timeZone: zone }).format(new Date());
+    return sameDay ? `${time} today` : `${time} ${dayWords(iso, timeZone)}`;
+  } catch {
+    return date.toUTCString();
+  }
+}
+
 /** What a next seat says about itself, in a few words. */
 function seatWords(seat: MySeat): string {
   if (seat.status === 'confirmed') return 'Your seat is kept.';
@@ -162,6 +179,17 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   });
   const chest = useQuery({ queryKey: ['cellar'], queryFn: () => api.cellar.list(), enabled: signedIn, staleTime: 60_000, retry: false });
   const { data: rates } = useRates();
+  // What waits on the person that nothing else tells them about: a seat offered
+  // to them, guests' photographs and tea asks at their tables, and hosts asking
+  // to pour at their tea space (answered here, in place).
+  const needsYou = useQuery({ queryKey: MY_NEEDS_YOU_KEY, queryFn: fetchMyNeedsYou, enabled: signedIn, staleTime: 60_000, retry: false });
+  const queryClient = useQueryClient();
+  const spaceAsksKey = ['space-asks', user?.email] as const;
+  const spaceAsks = useQuery({ queryKey: spaceAsksKey, queryFn: () => api.hosting.spaceAsks(), enabled: signedIn && yourTablePlaceOpen(), staleTime: 60_000, retry: false });
+  const answerSpace = useMutation({
+    mutationFn: ({ id, yes }: { id: string; yes: boolean }) => api.hosting.answerSpaceAsk(id, yes ? 'yes' : 'no'),
+    onSuccess: result => queryClient.setQueryData(spaceAsksKey, { asks: result.asks }),
+  });
 
   const nextSeats = seats.data?.next ?? [];
   const pastSeats = seats.data?.past ?? [];
@@ -196,11 +224,27 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   const isHost = myTables.length > 0 || pendingPay.length > 0 || Boolean(setupNext) || Boolean(teaCredit);
 
   const toPay = openOrders.filter(order => ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? '')).length;
-  const lead = ledgerLead({ siteProblems: isPlatformOwner ? siteProblemCount : 0, waiting: attentionItems, asking, toPay, nextSeat: nextSeats[0] ?? null });
+  const firstOffer = needsYou.data?.seat_offers?.[0] ?? null;
+  const lead = firstOffer ? `a seat is held for you until ${heldUntil(firstOffer.until, firstOffer.timezone)}.` : ledgerLead({ siteProblems: isPlatformOwner ? siteProblemCount : 0, waiting: attentionItems, asking, toPay, nextSeat: nextSeats[0] ?? null });
 
   // ── Needs you: every ask, with its buttons, before anything else ────────
   const payOrders = (orders.data?.orders ?? []).filter(order => ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? ''));
-  const forYou = payOrders.slice(0, 3).map(order => {
+  const seatOffers = (needsYou.data?.seat_offers ?? []).map(offer => {
+    const pass = `/event/${encodeURIComponent(offer.slug)}`;
+    return (
+      <LedgerAsk
+        key={`offer-${offer.id}`}
+        testId="ledger-ask-seat-offer"
+        tile={<LedgerTile photo={offer.photo} mark={dayMark(offer.event_date, offer.timezone)} />}
+        title={`A seat has opened at ${offer.title}`}
+        meta={dayWords(offer.event_date, offer.timezone)}
+        note={`Held for you until ${heldUntil(offer.until, offer.timezone)}.`}
+        to={pass}
+        actions={[{ label: 'Claim it', to: pass, primary: true }]}
+      />
+    );
+  });
+  const payAsks = payOrders.slice(0, 3).map(order => {
     const path = `/account/orders/${encodeURIComponent(order.id)}`;
     return (
       <LedgerAsk
@@ -215,6 +259,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       />
     );
   });
+  const forYou = [...seatOffers, ...payAsks];
 
   const atTables = [
     ...(setupNext && readiness ? [
@@ -231,6 +276,47 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         actions={[{ label: 'Answer', to: guestsPath(table.id), primary: true }]}
       />
     )),
+    ...(spaceAsks.data?.asks ?? []).map(ask => (
+      <LedgerAsk
+        key={`space-${ask.id}`}
+        testId="ledger-ask-space"
+        tile={<LedgerTile mark={dayMark(ask.date, ask.timezone)} />}
+        title={`${ask.host} asks to pour at ${ask.space}`}
+        meta={[ask.table, dayWords(ask.date, ask.timezone), `${ask.seats} ${ask.seats === 1 ? 'seat' : 'seats'}`].join(' · ')}
+        actions={[
+          { label: 'Not this time', onClick: () => answerSpace.mutate({ id: ask.id, yes: false }), disabled: answerSpace.isPending },
+          { label: 'Yes', onClick: () => answerSpace.mutate({ id: ask.id, yes: true }), disabled: answerSpace.isPending, primary: true },
+        ]}
+      />
+    )),
+    ...(needsYou.data?.guest_photos ?? []).map(table => {
+      const path = `${HOST_TABLE_PATH}/${encodeURIComponent(table.table_id)}?part=after`;
+      return (
+        <LedgerAsk
+          key={`photos-${table.table_id}`}
+          testId="ledger-ask-photos"
+          tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
+          title={table.count === 1 ? 'A guest offered a photograph' : cap(`${daysWord(table.count)} photographs offered by guests`)}
+          meta={[table.title, dayWords(table.event_date, table.timezone)].join(' · ')}
+          to={path}
+          actions={[{ label: 'Look', to: path, primary: true }]}
+        />
+      );
+    }),
+    ...(needsYou.data?.tea_asks ?? []).map(table => {
+      const path = inRoom ? `/admin/events/${encodeURIComponent(table.table_id)}` : `${HOST_TABLE_PATH}/${encodeURIComponent(table.table_id)}?part=teas`;
+      return (
+        <LedgerAsk
+          key={`teas-${table.table_id}`}
+          testId="ledger-ask-teas"
+          tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
+          title={table.count === 1 ? 'A guest asked for a tea' : cap(`${daysWord(table.count)} teas asked for by guests`)}
+          meta={[table.title, dayWords(table.event_date, table.timezone)].join(' · ')}
+          to={path}
+          actions={[{ label: 'Answer', to: path, primary: true }]}
+        />
+      );
+    }),
     ...pendingPay.map(grant => (
       <LedgerAsk
         key={grant.id}
