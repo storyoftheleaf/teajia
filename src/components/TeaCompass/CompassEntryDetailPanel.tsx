@@ -148,6 +148,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const [wordsOpen, setWordsOpen] = useStepParam('words');
   // history: refine
   const [descOpen, setDescOpen] = useStepParam('desc');
+  // The pack sheet is a step: opening and closing it are history entries.
+  const [packOpen, setPackOpen] = useStepParam('pack');
   const sheetId = `tea-sheet-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const [scanSlot, setScanSlot] = useState<HTMLElement | null>(null);
   const { quoteLine } = useTeaSupplierQuote(entry ?? { id: entryId });
@@ -281,6 +283,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     const typed = (label: string, value: string, display: React.ReactNode, onSave: (value: string) => void, numeric = false, empty = label) =>
       <LibraryInlineValue value={value} display={value ? display : empty} label={label} numeric={numeric}
         className={`tea-sheet-typed${value ? '' : ' tea-sheet-typed--add'}`} onSave={async next => { onSave(next); }} />;
+    const packWords = [entry.packSizeGrams != null ? `${entry.packSizeGrams.toLocaleString()} g` : '', entry.packSizeLabel?.trim() ?? '',
+      !quoteLine && entry.vendorItemNumber?.trim() ? `Item ${entry.vendorItemNumber.trim()}` : ''].filter(Boolean);
     const origin = typed('Origin', entry.originRegion ?? '', entry.originRegion, value => save({ originRegion: value.trim() || undefined }), false, 'Add');
     const mountainHref = entry.placeMountain ? wisdom?.hrefs[entry.placeMountain] : undefined;
     const plantPhrase = entry.plantKind || entry.plantAgeYears ? <>{entry.plantKind ? PLANT_KIND_WORDS[entry.plantKind] : 'A plant'}{entry.plantAgeYears ? <>, about <Figures>{entry.plantAgeYears.toLocaleString()}</Figures> years old</> : null}</> : null;
@@ -404,8 +408,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         {/* The figures in one row on one baseline, at one size, in the UI font (Adrian, 2026-12-15). */}
         <div className={`tea-sheet-figures${isTea ? '' : ' tea-sheet-figures--one'}`} aria-label="Supplier quote figures">
           <button type="button" className="tea-sheet-figure tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.priceAmount != null ? `Supplier quote ${amounts.currency} ${amounts.quote}, edit` : 'Add supplier quote'}>
-            <span className="tea-sheet-figure__label">{entry.category === 'teaware' ? 'Quote / piece' : 'Quote'}</span>
-            {entry.priceAmount != null ? <strong className="tea-sheet-figure__value"><span className="tea-fig">{amounts.quote}</span><span className="tea-sheet-figure__unit">{amounts.currency}</span></strong>
+            <span className="tea-sheet-figure__label">{entry.category === 'teaware' ? 'Quote / piece' : 'Quote'}{entry.priceAmount != null && amounts.currency ? <> · {amounts.currency}</> : null}</span>
+            {entry.priceAmount != null ? <strong className="tea-sheet-figure__value"><span className="tea-fig">{amounts.quote}</span></strong>
               : <strong className="tea-sheet-figure__value tea-sheet-figure__value--add">Add</strong>}
           </button>
           {isTea && <button type="button" className="tea-sheet-figure tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.pricePerUnitGrams != null ? `Quoted weight ${entry.pricePerUnitGrams} g, edit` : 'Add quoted weight'}>
@@ -414,7 +418,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
               : <strong className="tea-sheet-figure__value tea-sheet-figure__value--add">Add</strong>}
           </button>}
           {isTea && <div className="tea-sheet-figure">
-            <span className="tea-sheet-figure__label">Per gram</span>
+            <span className="tea-sheet-figure__label">Per gram{entry.priceAmount != null && amounts.currency ? <> · {amounts.currency}</> : null}</span>
             <strong className="tea-sheet-figure__value"><span className="tea-fig">{amounts.perGram}</span></strong>
           </div>}
         </div>
@@ -424,23 +428,26 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
           {vendor && supplierPlace ? <> in {supplierPlace}</> : null}{vendor && shortCode ? <>, tea <span className="whitespace-nowrap"><Figures>{shortCode}</Figures></span></> : null}{vendor ? '.' : null}
         </TeaSheetFact>
         <TeaSourcingConnections look="facts" entry={{ ...entry, draftProductId: stockProductId ?? entry.draftProductId }} />
-        {isTea && <TeaSheetFact label="Pack" testId="structured-tea-fields">
-          <span className="tea-sheet-list">
-            {typed('Pack weight (g)', entry.packSizeGrams != null ? String(entry.packSizeGrams) : '', <><Figures>{entry.packSizeGrams?.toLocaleString()}</Figures> g pack</>, value => {
-              const text = value.trim();
-              const grams = Number(text);
-              if (text && (!Number.isFinite(grams) || grams <= 0)) throw new Error('Enter a positive weight.');
-              save({ packSizeGrams: text ? grams : null });
-            }, true, 'Pack weight')}
-            <span className="tea-sheet-list__sep" aria-hidden="true">·</span>
-            {typed('Pack description', entry.packSizeLabel ?? '', <Figures>{entry.packSizeLabel}</Figures>, value => save({ packSizeLabel: value.trim() || null }))}
-            {!quoteLine && <>
-              <span className="tea-sheet-list__sep" aria-hidden="true">·</span>
-              {typed('Vendor item number', entry.vendorItemNumber ?? '', <>Item <Figures>{entry.vendorItemNumber}</Figures></>, value => save({ vendorItemNumber: value.trim() || null }), false, 'Item number')}
-            </>}
-          </span>
+        {/* Pack: one quiet line saying what is known; a tap opens the three
+            fields (Adrian, 2026-12-15: "I can click it and decide what it is"). */}
+        {isTea && <TeaSheetFact label="Pack" testId="structured-tea-fields" onSelect={() => setPackOpen('edit')} ariaLabel="Edit the pack">
+          <button type="button" className={`tea-sheet-pack${packWords.length ? '' : ' tea-sheet-pack--none'}`} onClick={() => setPackOpen('edit')}>
+            {packWords.length ? <Figures>{packWords.join(' · ')}</Figures> : 'Not noted'}
+          </button>
         </TeaSheetFact>}
       </TeaSheetCard>
+      {isTea && <BottomSheet open={!!packOpen} onOpenChange={open => { if (!open) setPackOpen(null); }} title="Pack">
+        <div className="tea-sheet px-3 pb-3" data-testid="tea-pack-sheet">
+          <TeaSheetFact label="Weight">{typed('Pack weight (g)', entry.packSizeGrams != null ? String(entry.packSizeGrams) : '', <><Figures>{entry.packSizeGrams?.toLocaleString()}</Figures> g</>, value => {
+            const text = value.trim();
+            const grams = Number(text);
+            if (text && (!Number.isFinite(grams) || grams <= 0)) throw new Error('Enter a positive weight.');
+            save({ packSizeGrams: text ? grams : null });
+          }, true, 'Add')}</TeaSheetFact>
+          <TeaSheetFact label="Kind">{typed('Pack description', entry.packSizeLabel ?? '', <Figures>{entry.packSizeLabel}</Figures>, value => save({ packSizeLabel: value.trim() || null }), false, 'Add')}</TeaSheetFact>
+          {!quoteLine && <TeaSheetFact label="Item number">{typed('Vendor item number', entry.vendorItemNumber ?? '', <Figures>{entry.vendorItemNumber}</Figures>, value => save({ vendorItemNumber: value.trim() || null }), false, 'Add')}</TeaSheetFact>}
+        </div>
+      </BottomSheet>}
       <TeaSheetCard id={`${sheetId}-next`} part="next" title="What happens next" tone="band" flush>
         {!previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions} /> : null}
         {pairRow}

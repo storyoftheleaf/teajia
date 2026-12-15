@@ -26,8 +26,8 @@ for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
     await tools.getByRole('button', { name: 'View photo', exact: true }).click();
     await expect(tools.getByRole('img', { name: 'agent-leaf.png' })).toBeVisible();
     await tools.getByRole('button', { name: 'Hide photo', exact: true }).click();
-    // Curate keeps the pack facts on the record's cost card and the quoted age
-    // in "What it stands on", each a quiet word edited in place. Discount,
+    // Curate keeps the pack facts on the record's cost card (one line, its
+    // fields in a sheet) and the quoted age in "What it stands on". Discount,
     // shop, shipping and route prices live on the supplier quote, which
     // tests/curate-vendor-quotes.spec.ts covers.
     const record = page.getByTestId('library-entry-detail').filter({ visible: true });
@@ -38,9 +38,20 @@ for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
       await box.press('Enter');
     };
     await typeIn('Quoted age', 'About 20 years old');
-    await typeIn('Pack weight (g)', '357');
-    await typeIn('Pack description', 'Cake');
-    await typeIn('Vendor item number', 'PE1');
+    // The pack is one quiet line; a tap opens its three fields.
+    await record.getByRole('button', { name: 'Edit the pack', exact: true }).click();
+    const pack = page.getByTestId('tea-pack-sheet').filter({ visible: true });
+    const typeInPack = async (label: string, value: string) => {
+      await pack.getByRole('button', { name: label, exact: true }).click();
+      const box = pack.getByRole('textbox', { name: label, exact: true });
+      await box.fill(value);
+      await box.press('Enter');
+    };
+    await typeInPack('Pack weight (g)', '357');
+    await typeInPack('Pack description', 'Cake');
+    await typeInPack('Vendor item number', 'PE1');
+    await page.keyboard.press('Escape');
+    await expect(record.getByTestId('structured-tea-fields')).toContainText('357 g · Cake · Item PE1');
     const entry = () => page.evaluate(async () => {
       // @ts-expect-error Vite source modules are exposed by the local dev server.
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
