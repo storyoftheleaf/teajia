@@ -6207,11 +6207,10 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 
 /* Orders and files, then Delete at the foot. */
 .tea-sheet-orders { display: flex; flex-direction: column; gap: var(--space-2); padding-bottom: var(--space-2); }
-.tea-sheet-files { border-top: var(--border-w) solid var(--tea-border); padding-top: var(--space-2); }
 .tea-sheet-foot { display: flex; justify-content: flex-end; padding: var(--space-2) var(--space-4); }
 /* Tea details cards, each in its own tone (Adrian, 2026-12-15: more diversity in sectioning, colour and clumping, still elegant). */
-.tea-sheet-card[data-tone='plate'] { background: var(--tea-elevated); border-top: var(--space-1) solid var(--tea-sheet-accent, var(--tea-gold)); border-radius: var(--radius-md) var(--radius-md) 0 0; margin-bottom: 0; }
-.tea-sheet-card[data-tone='words'] { background: var(--tea-accent-sub); border-radius: 0 0 var(--radius-md) var(--radius-md); box-shadow: inset var(--space-1) 0 0 var(--tea-gold); margin-bottom: var(--space-6); }
+.tea-sheet-card[data-tone='plate'] { background: var(--tea-elevated); border-top: var(--space-1) solid var(--tea-sheet-accent, var(--tea-gold)); margin-bottom: var(--space-4); }
+.tea-sheet-card[data-tone='words'] { background: transparent; border-radius: 0; box-shadow: inset 2px 0 0 var(--tea-gold); margin-bottom: var(--space-4); }
 .tea-sheet-card[data-tone='band'] { background: transparent; border-radius: 0; border-block: var(--border-w) solid var(--tea-border); margin-bottom: var(--space-6); }
 .tea-sheet-card[data-tone='ledger'] { background: var(--tea-surface); border: var(--border-w) solid var(--tea-border); margin-bottom: var(--space-3); }
 .tea-sheet-card[data-tone='sunken'] { background: var(--tea-bg); box-shadow: inset 0 0 0 var(--border-w) var(--tea-border); margin-bottom: var(--space-6); }
@@ -6230,3 +6229,21 @@ button.capture-photo-place__word { min-height: var(--space-6); }
 .capture-photo-place--empty .capture-photo-place__word { color: var(--tea-gold-lt); }
 .capture-photo-place__frame { display: flex; align-items: center; justify-content: center; inline-size: var(--capture-photo-height); block-size: var(--capture-photo-height); border: var(--border-w) dashed var(--tea-gold); border-radius: var(--radius-xl); }
 .capture-photo-place--empty:hover .capture-photo-place__frame, .capture-photo-place--empty:focus-visible .capture-photo-place__frame { background: var(--tea-accent-sub); }
+
+/* Two columns from laptop width (Adrian, 2026-12-15: "optimize it for desktop as
+   well as for mobile"); one column on a phone. */
+.tea-sheet-cols { display: block; }
+.tea-sheet-col { min-width: 0; }
+@media (min-width: 1024px) {
+  .library-details-sheet.bottom-sheet-full { max-width: 76rem; }
+  .tea-record-panel.tea-sheet { max-width: 72rem; }
+  .tea-sheet-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+}
+/* Files, change history and the Drive copy: one closed line. */
+.tea-sheet-files { margin-top: var(--space-3); border-top: var(--border-w) solid var(--tea-border); }
+.tea-sheet-files__summary { display: flex; align-items: center; min-height: var(--tap-min); cursor: pointer; color: var(--tea-text-sec); font-size: var(--fs-ui-13); list-style: none; }
+.tea-sheet-files__summary::-webkit-details-marker { display: none; }
+.tea-sheet-files__summary::after { content: '›'; margin-inline-start: var(--space-2); transition: transform var(--dur-micro) var(--ease-default); }
+.tea-sheet-files[open] > .tea-sheet-files__summary::after { transform: rotate(90deg); }
+.tea-sheet-card__aside > .tea-integrate { margin-top: 0; margin-inline-end: var(--space-3); }
+.tea-sheet-files__summary { justify-content: flex-start; }

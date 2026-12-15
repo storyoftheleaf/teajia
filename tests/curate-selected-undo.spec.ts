@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/compassHarness';
+import { openFilesAndHistory } from './helpers/teaRecord';
 
 for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
   test(`${tree} previews the chosen history entry without an automatic write`, async ({ page }, testInfo) => {
@@ -13,7 +14,8 @@ for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
       return route.fulfill({ json: {confirmation_token:'chosen-token',preview:{changes:[{entity:'tea',id:'undo-tea',before:{name:'Sample for undo'},after:{name:'Old name'}}]}} });
     });
     await page.goto(`${path}?tab=library&entry=undo-tea`);
-    await page.getByTestId('library-entry-detail').filter({visible:true}).getByRole('region',{name:'Orders and files',exact:true}).scrollIntoViewIfNeeded();
+    await page.getByTestId('library-entry-detail').filter({visible:true}).getByRole('region',{name:'Orders',exact:true}).scrollIntoViewIfNeeded();
+    await openFilesAndHistory(page);
     const tools=page.getByRole('region',{name:'Files and change history'}).filter({visible:true}).first();
     await tools.getByText('Change history (1)',{exact:true}).click();
     await tools.getByRole('button',{name:'Preview undo',exact:true}).click();

@@ -316,6 +316,9 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     </div>;
     return <div className="tea-record-panel tea-panel-one-page tea-sheet flex h-full min-w-0 flex-col" data-testid="library-entry-detail" data-arrangement="one-page">
     <div className="min-h-0 flex-1 overflow-y-auto pb-nav-gap" data-testid="tea-record-scroll">
+      {/* Two columns from laptop width: the tea and its words on the left, what
+          happens, what it costs and what it stands on at the right. One column on a phone. */}
+      <div className="tea-sheet-cols"><div className="tea-sheet-col">
       <TeaSheetCard id={`${sheetId}-tea`} tone="plate" accent={entry.type ? getTeaVividColor(entry.type) : undefined} title={entry.category === 'teaware' ? 'What is this piece' : 'What is this tea'} aside={<>
         {!previewEntry && <Button variant="icon" type="button" className={`tap-target shrink-0${tagCount ? ' text-tea-gold' : ''}`} aria-label={tagWords} title={tagWords} onClick={onTags}><Tag size={16} aria-hidden="true" /></Button>}
         {onShare && <Button variant="icon" type="button" className="tap-target shrink-0" aria-label="Share" onClick={() => onShare(entryId)}><Share2 size={16} /></Button>}
@@ -359,10 +362,12 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             <span className="tea-words__meta">{note.sourceType === 'voice' ? 'Said' : note.sourceType === 'tasting' ? 'Tasting' : note.sourceType === 'vendor' ? 'Supplier' : 'Written'} · {note.authorName} · {new Date(note.createdAt).toLocaleDateString()}</span>
           </li>)}
         </ul>}
-        {/* Always there: the review also reads the tea's sources and files, not only his words. */}
-        {!previewEntry && <button type="button" className="tea-integrate tap-target" onClick={() => setIntegrateSignal(count => count + 1)}>
+      </TeaSheetCard>
+      {/* The shop's words for this lot: its own card, apart from his (Adrian, 2026-12-15). */}
+      <TeaSheetCard id={`${sheetId}-description`} tone="ledger" title="Description" aside={!previewEntry ? <button type="button" className="tea-integrate tap-target" onClick={() => setIntegrateSignal(count => count + 1)}>
           <Sparkles size={14} aria-hidden="true" />Integrate into description
-        </button>}
+        </button> : null}>
+        {/* Always there: the review also reads the tea's sources and files, not only his words. */}
         <TeaRecordAssistant entry={entry} openSignal={integrateSignal} hideButton />
         <div className="tea-reading">
           <LibraryInlineValue multiline value={entry.description ?? ''} display={entry.description?.trim() ? <Figures>{entry.description}</Figures> : 'Add the lot’s words'} label="Edit the description"
@@ -372,6 +377,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         {entry.notes?.trim() && <div className="pt-3"><TeaRecordFields key={`${entry.id}:notes`} entry={entry} section="notes" onChange={patch => updateEntry(entry.id, patch)} /></div>}
         <div className="tea-sheet-provenance"><TeaRecordFields key={`${entry.id}:provenance`} entry={entry} section="provenance" flat onChange={patch => updateEntry(entry.id, patch)} /></div>
       </TeaSheetCard>
+      </div><div className="tea-sheet-col">
       <TeaSheetCard title="What happens next" tone="band" flush>
         {!previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions} /> : null}
         {pairRow}
@@ -442,7 +448,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       {isTea && <TeaSheetCard tone="sunken" title="What it stands on" aside={ladders ? <span className="tea-sheet-card__count"><Figures>{ladderCountWords(ladders)}</Figures></span> : null}>
         <TeaLadders ladders={ladders ?? emptyLadders} hrefs={wisdom?.hrefs ?? {}} facts={standsOn} />
       </TeaSheetCard>}
-      <TeaSheetCard id={`${sheetId}-orders`} tone="quiet" title="Orders and files">
+      <TeaSheetCard id={`${sheetId}-orders`} tone="quiet" title="Orders">
         <div className="tea-sheet-orders">
           {purchaseSummary}
           <div className="space-y-2 text-ui-12 text-tea-text-sec">
@@ -456,10 +462,13 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             {onAcquire && !previewEntry && !purchases.isLoading && !purchases.isError && !purchase.draftTransactionId && nextAction?.label !== orderLabel && <button type="button" onClick={() => onAcquire(entry.id)} className={actionClass}>Reorder {entry.category === 'teaware' ? 'this piece' : 'shop stock'}</button>}
           </div>
         </div>
-        <div id={`${sheetId}-files`} className="tea-sheet-files">
+        {/* Files, change history and the Drive copy are rarely needed: one closed line. */}
+        <details id={`${sheetId}-files`} className="tea-sheet-files" open={jumpAt === 'files' ? true : undefined}>
+          <summary className="tea-sheet-files__summary tap-target">Files and history</summary>
           <CurateRecordTools flat entityType="tea" entityId={entry.id} onChanged={() => { const account = useTeaCompassStore.getState().accountScopeId; if (account) void hydrateCompassEntries(account); }} />
-        </div>
+        </details>
       </TeaSheetCard>
+      </div></div>
       <div className="tea-sheet-foot">
         {/* Confirmed in place: a dialog over the Tea details sheet could not be tapped. */}
         {confirmDelete

@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/compassHarness';
+import { openFilesAndHistory } from './helpers/teaRecord';
 
 for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
   test(`${tree} stores sourcing facts in fields and keeps incomplete route prices local`, async ({ page }, testInfo) => {
@@ -18,7 +19,8 @@ for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
     await page.route('**/api/curate/attachments/agent-photo/content', route => route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64') }));
     // An entry link alone opens Source; the record and its files open from the Library.
     await page.goto(`${path}?tab=library&entry=structured-tea`);
-    await page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('region', { name: 'Orders and files', exact: true }).scrollIntoViewIfNeeded();
+    await page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('region', { name: 'Orders', exact: true }).scrollIntoViewIfNeeded();
+    await openFilesAndHistory(page);
     const tools = page.getByRole('region', { name: 'Files and change history' }).filter({ visible: true }).first();
     await expect(tools.getByRole('button', { name: /agent-leaf.png/ })).toBeVisible();
     await tools.getByRole('button', { name: 'View photo', exact: true }).click();

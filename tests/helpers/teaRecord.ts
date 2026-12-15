@@ -6,18 +6,21 @@ import { expect, type Page } from '@playwright/test';
  * Until the 2026-10-25 Library redesign each part was its own collapsible
  * section; Tea, Notes, Orders and Files tabs replaced them, then a "Jump to"
  * row on one page. Since 2026-12-15 the Tea details sheet is tinted cards, one
- * per question (CompassEntryDetailPanel, onePagePanel), and the jump row is
+ * per question (files and history folded under Orders) (CompassEntryDetailPanel, onePagePanel), and the jump row is
  * gone. A test that names a part still names the part: this scrolls to the
  * card it lives in and hands back that card.
  */
 const CARD_FOR_SECTION: Record<string, string> = {
   'About this tea': 'What is this tea',
   'Tea photos': 'What is this tea',
+  // His words and the shop's description are two cards side by side: these
+  // parts are found across the record.
   'Story & description': 'Your words',
   'Source material': 'Your words',
-  Purchasing: 'Orders and files',
-  'Files & history': 'Orders and files',
+  Purchasing: 'Orders',
+  'Files & history': 'Orders',
 };
+const ACROSS_THE_RECORD = new Set(['Story & description', 'Source material']);
 
 export async function openRecordSection(page: Page, name: string) {
   const card = CARD_FOR_SECTION[name];
@@ -26,7 +29,15 @@ export async function openRecordSection(page: Page, name: string) {
   const section = record.getByRole('region', { name: card, exact: true });
   await section.scrollIntoViewIfNeeded();
   await expect(section).toBeVisible();
-  return section;
+  if (name === 'Files & history') await openFilesAndHistory(page);
+  return ACROSS_THE_RECORD.has(name) ? record : section;
+}
+
+/** Files, change history and the Drive copy sit behind one closed line under Orders. */
+export async function openFilesAndHistory(page: Page) {
+  const record = page.getByTestId('library-entry-detail').filter({ visible: true });
+  const fold = record.locator('details.tea-sheet-files');
+  if (!(await fold.evaluate(element => (element as HTMLDetailsElement).open))) await fold.locator('summary').click();
 }
 
 /**
