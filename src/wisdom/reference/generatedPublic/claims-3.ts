@@ -36,6 +36,37 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "dancong:jilong-kan",
+    "pageId": "dancong",
+    "sectionKey": "jilong-kan",
+    "label": "Jilong Kan",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "name_includes": [
+        "jilong",
+        "kan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鸡笼刊",
+        "pinyin": "jīlóngkān",
+        "gloss": "chicken cage"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Jilong Kan line of Zhi Lan Xiang Dancong, as a line. The mother tree facts are about that one tree, never about a lot. Shown only on teas recorded as Jilong Kan.",
+    "text": "Jilong Kan is a line of orchid-scented Dancong that began with one old tea tree. The name means chicken cage, because the shape of that tree reminded people of the cages farmers keep chickens in. The tree stands at Zhongping village on Phoenix Mountain and is put at about 300 years old. As with other famous old bushes, tea sold under its name usually comes from younger bushes grown from it.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dancong:making",
     "pageId": "dancong",
     "sectionKey": "making",
@@ -325,9 +356,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "chicken cage"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "The Zhi Lan Xiang aroma type of Phoenix Dancong only, and two of its lines by name. Shown only on teas whose name says Zhi Lan.",
-    "text": "Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one. Jilong Kan, chicken cage, is another. Its mother tree stands at Zhongping village on Phoenix Mountain, is put at about 300 years old, and was named for its shape, which people likened to the cages farmers keep chickens in.",
+    "text": "Zhi Lan Xiang is the orchid-scented kind of Dancong. The name means orchid aroma, and it is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one, and Jilong Kan, chicken cage, is another.",
     "sourceIds": [],
     "reviewState": "approved"
   },
@@ -907,54 +938,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 2,
     "scope": "Fujian white style kit",
     "text": "Weigh about 5 grams to 100 ml, about a third of a gaiwan, because the leaf is light and bulky. Fuding and Zhenghe Silver Needle take water around 85 to 90°C and a first steep of 20 to 30 seconds; White Peony a little hotter, up to about 95°C; Shou Mei and Gong Mei take water just off a full boil. Then add about 5 seconds each round, for five to eight infusions. An aged white or a cake takes boiling water and a rinse or two, which wakes the leaf and clears any storage smell; keep the first pours short and lengthen them as the pressed leaf opens.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:cakes",
-    "pageId": "fujian-white",
-    "sectionKey": "cakes",
-    "label": "White tea cakes",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白茶饼",
-        "pinyin": "báichá bǐng",
-        "gloss": "white tea cake"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Pressed white tea is new. Cakes began in the 2000s and spread around 2010, because a cake is smaller and easier to keep and carry than loose leaf. A cake is made from one of several grades, White Peony, Gong Mei or Shou Mei, so its grade has to be read from its own description. Some cakes are pressed from leaf already aged loose for a few years, so the year on a cake can be the year it was pressed rather than picked.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian-white:common-impressions",
-    "pageId": "fujian-white",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "In young Fuding tea: a sweet cup, floral, fresh and brisk, with the scent of the down. Zhenghe tea is most often called thick and full.",
     "sourceIds": [],
     "reviewState": "approved"
   }

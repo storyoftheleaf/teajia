@@ -3,6 +3,32 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "nantou:ren-ai-and-lishan",
+    "pageId": "nantou",
+    "sectionKey": "ren-ai-and-lishan",
+    "label": "Ren'ai Township and Lishan",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nantou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "仁愛",
+        "pinyin": "Rén'ài",
+        "gloss": "Ren'ai Township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ren'ai Township's high mountain tea, and that Lishan and Alishan are in other counties; Dayuling's county is disputed.",
+    "text": "Ren'ai Township, in the east of Nantou, grows high mountain tea at roughly 1,100 to 2,000 metres. Lishan is next door but is not in Nantou. Sources place it in Taichung, and sellers sell it as its own name for tea grown above about 1,800 metres. Teas from the high ground between the two, such as Dayuling, are placed in different counties by different sources, so a seller's county for them is not safe to assume. Alishan, often named with these, is in Chiayi County.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "nantou:shan-lin-xi",
     "pageId": "nantou",
     "sectionKey": "shan-lin-xi",
@@ -919,35 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "All red tea; Dian Hong where the origin is Yunnan",
     "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "red:definition",
-    "pageId": "red",
-    "sectionKey": "definition",
-    "label": "What red tea is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red"
-    },
-    "terms": [
-      {
-        "original": "红茶",
-        "pinyin": "hóng chá",
-        "gloss": "red tea"
-      },
-      {
-        "original": "发酵",
-        "pinyin": "fā jiào",
-        "gloss": "fermentation"
-      }
-    ],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Red tea is the tea English calls black tea. The Chinese name follows the colour of the brewed cup, which is red; the English one follows the dry leaf, which is dark. It is the fully oxidised tea: once the leaf’s cells are broken, its own enzymes work on it until it has turned from green to reddish brown. The Chinese trade calls that step fermentation.",
     "sourceIds": [],
     "reviewState": "approved"
   }

@@ -5,6 +5,141 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "suan-gan-cha:what-it-tells",
+    "pageId": "suan-gan-cha",
+    "sectionKey": "what-it-tells",
+    "label": "What the name does and does not tell you",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "suan-gan-cha"
+    },
+    "terms": [
+      {
+        "original": "酸柑茶",
+        "pinyin": "suān gān chá",
+        "gloss": "sour citrus tea"
+      }
+    ],
+    "rev": 3,
+    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
+    "text": "Sour citrus tea tells you the tea was cured inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
+        "text": "Sour citrus tea tells you the tea was made inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+        "approvedAt": "2026-11-30",
+        "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
+        "text": "Sour citrus tea tells you the pu’er was cured inside a tiger head citrus with its flesh. It does not tell you which pu’er went in, which herbs, or who made it.",
+        "approvedAt": "2026-11-30",
+        "reason": "Adrian 2026-11-30: sour citrus is pu'er in orange",
+        "evidenceIds": []
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
+        "text": "Sour citrus tea tells you the tea was cured inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+        "approvedAt": "2026-11-30",
+        "reason": "Research 2026-11-30: Taiwanese oolong, red tea or leftover tea, not pu'er (Hakka Affairs Council, Taiwan Panorama, Epoch Times, Ho Shiuan, Leafhopper, yong-cha)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "taiwan-oolong:ageing",
+    "pageId": "taiwan-oolong",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing Taiwan oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老茶",
+        "pinyin": "lǎo chá",
+        "gloss": "old tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Taiwan has a tradition of keeping oolong for years, called lao cha, old tea. The tea chosen for keeping starts well roasted and dry, and it is roasted again at low heat from time to time to drive out the moisture it takes in; how often is a matter of the keeper’s judgement. Stored cool, dry, dark and sealed, it loses its bitterness and astringency with the years, the cup turns smooth, round and sweet, and the liquor deepens through amber towards red-brown. No standard says how many years make an oolong old; those who give a figure put it somewhere between ten and thirty years.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Taiwan has a tradition of keeping oolong for years, called lao cha, old tea. The tea chosen for keeping starts well roasted and dry, and it is roasted again at low heat from time to time to drive out the moisture it takes in; how often is a matter of the keeper’s judgement. Stored cool, dry, dark and sealed, it loses its bitterness and astringency with the years, the cup turns smooth, round and sweet, and the liquor deepens through amber towards red-brown. No standard says how many years make an oolong old; those who give a figure put it somewhere between ten and thirty years.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "taiwan-oolong:baozhong",
+    "pageId": "taiwan-oolong",
+    "sectionKey": "baozhong",
+    "label": "Baozhong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_includes": [
+        "baozhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "包種",
+        "pinyin": "bāozhǒng",
+        "gloss": "wrapped kind"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Baozhong is made in the north of Taiwan, mostly in Pinglin and the nearby Wenshan area, and is the most lightly oxidised Taiwan oolong. Unlike most Taiwan oolong it is left as a long twisted strip, not rolled into balls, and it is normally dried rather than roasted. The name means wrapped kind, from the old habit of wrapping the tea in paper.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Baozhong is made in the north of Taiwan, mostly in Pinglin and the nearby Wenshan area, and is the most lightly oxidised Taiwan oolong. Unlike most Taiwan oolong it is left as a long twisted strip, not rolled into balls, and it is normally dried rather than roasted. The name means wrapped kind, from the old habit of wrapping the tea in paper.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "taiwan-oolong:brewing",
     "pageId": "taiwan-oolong",
     "sectionKey": "brewing",
@@ -823,144 +958,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
         "approvedAt": "2026-11-29",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: bud-rich ripe leaf is sorted out as the finest grades and sold as Gong Ting, golden bud and golden down (point 6), the golden tips (points 5 and 6), these being market names rather than picking standards, and sellers drawing the lines differently (point 7). It keeps grade apart from type and maker and follows the page rules and house voice.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:what-it-tells-you",
-    "pageId": "tender-bud",
-    "sectionKey": "what-it-tells-you",
-    "label": "What the word does and does not tell you",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tender bud states leaf tenderness only, not place, age or quality.",
-    "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tender bud states leaf tenderness only, not place, age or quality.",
-        "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by point 8 of the research note: the word tells you how tender the leaf was, not where it grew, how old it is or how well it was made, and grade is not quality. The line that well made tea from older leaf can beat a careless bud tea is general trade knowledge, not an invented specific. The section has no em dashes, no superlatives and no tasting notes, and it says only what is true of the grade, not of any place or maker.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tender-bud:why-bud-is-valued",
-    "pageId": "tender-bud",
-    "sectionKey": "why-bud-is-valued",
-    "label": "Why the trade values bud",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
-    "text": "Young shoots hold more of the free amino acids that taste soft and sweet, and less of the harsh astringency that older leaf carries, so bud-heavy tea tends to drink sweeter and smoother. It also carries a fine coat of white or golden down, which shows in the dry leaf. The down is for looks and for the name; it is not what makes the cup sweet. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
-        "text": "Young shoots hold more of the free amino acids that taste soft and sweet, and less of the harsh astringency that older leaf carries, so bud-heavy tea tends to drink sweeter and smoother. It also carries a fine coat of white or golden down, which shows in the dry leaf. The down is for looks and for the name; it is not what makes the cup sweet. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is in the research note's commonly agreed list: the amino acid and astringency link and the sweeter, smoother cup (point 4), the white or golden down that shows in the dry leaf but does not make the cup sweet (point 5), and bud-heavy leaf being scarcer and dearer (point 3). It is written about tea in general with no type, place or maker mixed in, gives the reader the reason people care, and follows the house voice with no hype and no em-dashes.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "three-cranes:definition",
-    "pageId": "three-cranes",
-    "sectionKey": "definition",
-    "label": "A factory's mark, not a style or a place",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "three-cranes"
-    },
-    "terms": [
-      {
-        "original": "三鹤",
-        "pinyin": "sānhè",
-        "gloss": "three cranes; the Wuzhou Tea Factory trademark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Three Cranes as the trademark of Wuzhou Tea Factory; says nothing about any single tea.",
-    "text": "Three Cranes, also written San He, is the trademark of Wuzhou Tea Factory in Guangxi, the largest maker of Liu Bao. It is a brand of one factory. It is not a type of tea, a grade of leaf or a village, and other makers of Liu Bao do not use it. The story of the name, and of the factory behind it, is on the San He Liu Bao page.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Three Cranes as the trademark of Wuzhou Tea Factory; says nothing about any single tea.",
-        "text": "Three Cranes, also written San He, is the trademark of Wuzhou Tea Factory in Guangxi, the largest maker of Liu Bao. It is a brand of one factory. It is not a type of tea, a grade of leaf or a village, and other makers of Liu Bao do not use it. The story of the name, and of the factory behind it, is on the San He Liu Bao page.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "three-cranes:reading-the-label",
-    "pageId": "three-cranes",
-    "sectionKey": "reading-the-label",
-    "label": "What the mark tells a buyer, and what it does not",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "three-cranes"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label; the meaning of the numeric codes is not covered.",
-    "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label; the meaning of the numeric codes is not covered.",
-        "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],

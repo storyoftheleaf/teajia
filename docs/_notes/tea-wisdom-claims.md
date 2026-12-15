@@ -132,6 +132,7 @@ On a listing they appear only in the last block, labelled "Style reference", wit
 - `type`, `grade` and `form` use exact equality.
 - `origin_includes` uses whole-part equality: every listed value must equal one `originParts` entry.
 - `name_includes` means every value is in `nameTokens`. It is valid only together with `origin_includes`.
+- For the composer, `nameTokens` also holds the words of the product's recorded cultivar, so a tea sold under another name ("Chen Nian Mu Shu Dancong", cultivar Jilong Kan, Zhi Lan Xiang) still finds its variety's own sections.
 - `name_any` means at least one value is in `nameTokens`, for a tea sold under two names (Lapsang Souchong, Zhengshan Xiaozhong). It is also valid only together with `origin_includes`.
 - `process_in_name` means at least one value is in `nameTokens`, for a way of making the tea that sellers put in its name (GABA). It names a process, never a place, so it needs `type` and is never combined with `origin_includes`. Added with Adrian's go-ahead, 2026-11-25.
 

@@ -17339,7 +17339,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -17348,6 +17348,53 @@
           "text": "Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one. Jilong Kan, chicken cage, is another. Its mother tree stands at Zhongping village on Phoenix Mountain, is put at about 300 years old, and was named for its shape, which people likened to the cages farmers keep chickens in.",
           "approved_at": "2026-12-15",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-15: Every specific is in the research note's agreed list: the orchid name and its place among the ten aroma types (46), the finer, more restrained and lasting scent next to Huangzhi Xiang (47), the many lines including Ba Xian (48), and Jilong Kan as a line (49). The cage-shape name (50) and the mother tree at Zhongping, about 300 years old (51), are also there. Type, line and tree are kept apart, the one number carries meaning, and there are no em dashes, superlatives or fragments.",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "The Zhi Lan Xiang aroma type of Phoenix Dancong only, and two of its lines by name. Shown only on teas whose name says Zhi Lan.",
+          "text": "Zhi Lan Xiang is the orchid-scented kind of Dancong. The name means orchid aroma, and it is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one, and Jilong Kan, chicken cage, is another.",
+          "approved_at": "2026-12-15",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-15: Every claim in the new text is backed by the research note: orchid aroma and one of the ten types (statement 46), finer and more restrained than Huangzhi Xiang and lasting (47), many lines each traced to its own bush with Ba Xian among them (48), and Jilong Kan as a Zhi Lan Xiang line meaning chicken cage (49, 50). Dropping the Zhongping mother tree and its 300 years keeps this section to the aroma type and two named lines, which is its stated scope, and those details belong on the mother-tree section; the opening now says plainly what kind of Dancong this is.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:jilong-kan",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Oolong",
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "name_includes": [
+          "jilong",
+          "kan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "鸡笼刊",
+          "pinyin": "jīlóngkān",
+          "gloss": "chicken cage"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Jilong Kan line of Zhi Lan Xiang Dancong, as a line. The mother tree facts are about that one tree, never about a lot. Shown only on teas recorded as Jilong Kan.",
+          "text": "Jilong Kan is a line of orchid-scented Dancong that began with one old tea tree. The name means chicken cage, because the shape of that tree reminded people of the cages farmers keep chickens in. The tree stands at Zhongping village on Phoenix Mountain and is put at about 300 years old. As with other famous old bushes, tea sold under its name usually comes from younger bushes grown from it.",
+          "approved_at": "2026-12-15",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-15: Every fact is in the research note's commonly agreed list. That covers the Zhi Lan Xiang line (statements 46 and 49), the chicken cage name (50), the Zhongping tree at about 300 years old (51) and tea sold under the name coming from younger bushes (53). The section keeps the one tree apart from any lot sold under its name, and it follows the house voice.",
           "evidence_ids": []
         }
       ],

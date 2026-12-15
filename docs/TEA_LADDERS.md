@@ -117,12 +117,18 @@ past 400 a buyer is overwhelmed.
 
 About this tea runs in this order:
 
-1. **This lot.** One to three sentences: the tea's own facts, most specific first.
+1. **What it is, then this lot.** First one short plain sentence a newcomer can follow:
+   what kind of tea this is and where that kind comes from ("This is a Dancong, an
+   oolong from the Phoenix Mountain area of Chaozhou in Guangdong"), so a place is
+   never mistaken for the tea's name. It places the tea and teaches nothing about the
+   family. Then one to three sentences of the tea's own facts, most specific first.
+   Where it is stored is said as it is now ("stored dry in Guangzhou"), never "ever
+   since" or "since 2006" ([NEW-TEA.md](agents/NEW-TEA.md)).
 2. **The lead.** Its paragraph, then its why when it has one. A second lead gets its
    paragraph only.
 3. **Every other ladder the tea stands on.** One line each, joined into one short
    paragraph, narrowest first. A rung broader than the lead on the same ladder is
-   left out (Dancong when Zhi Lan Xiang leads).
+   left out (Dancong when Zhi Lan Xiang leads), apart from its name in the opening sentence.
 4. **What people often notice in <the narrowest kind that has a notice>.** Always
    last, about the kind, never promised for this lot. Headed "<plain kind name> in
    general".

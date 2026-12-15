@@ -87,6 +87,9 @@ HOW AN ENTRY IS BUILT
 - Story paragraphs carry place, craft, history and how the tea has changed with age. No taste or texture words in them at all (no sweet, smooth, woody, earthy, aroma, notes). Those go only in the notice.
 - The type layer may hold several kit sections (what the style is, how it is made, its history and trade). Use the one or two that say most about this tea; leave the rest to the Wisdom page the reader can open.
 - Write only the story paragraphs. The style line is added from the kit after you; do not write it. Write no brewing advice anywhere, and no taste in the story.
+- Open with one short plain sentence that says what kind of tea this is and where that kind comes from, for someone who has never met the name ("This is a Dancong, an oolong from the Phoenix Mountain area of Chaozhou in Guangdong"). Say it from the record's type and origin and the supplied claims, and teach nothing about the family beyond it. The mountain is where the tea grows, never the tea's name.
+- The first time you use the name of a line or a variety, say in plain words what kind of thing it is. record.cultivar is the owner's record of this lot's line and aroma type.
+- Where the tea is stored is said as it is now ("stored dry in Guangzhou"). Never say or suggest since when or for how long it was kept there ("ever since", "since 2006").
 - Never state what the record or a claim does not give. Do not name a type, style, plant or class for this tea unless the record's type or a supplied claim states it: a tea is never described as belonging to a family its claims do not put it in (Adrian, 2026-11-30, Ya Bao was written up as white tea).
 - The origin field is where the leaf comes from. Never say where a tea was pressed, stored or sold unless the record notes say so.
 - Check any span of years you write: count it exactly from the dates given (1993 is twenty years after 1973, so it falls in the style's third decade). If unsure, leave the comparison out.
@@ -124,7 +127,7 @@ Reply with one JSON object and nothing else:
 function checkPrompt(inputs, entry) {
   return `You are checking a tea product description before a shop owner approves it. The description may only state what the inputs support.
 
-What counts as support: the record (its name, type, form, year, origin, notes and valuable facts are the owner's own record of this lot and count as fact; a valuable fact said plainly counts as supported, whatever its source), and the claims. These are supported and must not be flagged:
+What counts as support: the record (its name, type, form, cultivar, year, origin, notes and valuable facts are the owner's own record of this lot and count as fact; a valuable fact said plainly counts as supported, whatever its source), and the claims. These are supported and must not be flagged:
 - plain arithmetic from them, such as an age from a year;
 - a type's general process, timing or traits applied to a tea of that type (a ripe pu'er was wet piled; ripe tea is ready to drink young);
 - a general rule from a claim stated as general, such as storage mattering as much as age.

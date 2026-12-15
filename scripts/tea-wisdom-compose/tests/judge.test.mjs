@@ -32,3 +32,10 @@ test('an entry carries what the name words mean, from the record', () => {
   const entry = { kind: 'entry', groupLabel: 'Bamboo Leaf Old Tea', groupMeta: 'Dark', paragraphs: ['It is wrapped in bamboo leaf.'], nameNotes: ['Bamboo Leaf in the name is how this tea is wrapped: in bamboo leaf.'] };
   assert.match(judgePrompt(entry, { pages: '', voice: '' }, null), /which count as fact: Bamboo Leaf in the name is how this tea is wrapped/);
 });
+
+test('an entry shows its closing section, so the judge reads what the page shows', () => {
+  const entry = { kind: 'entry', groupLabel: 'Chen Nian Mu Shu Dancong', groupMeta: 'Oolong', paragraphs: ['This is a Dancong.'] };
+  const notice = { styleName: 'orchid-scented Dancong', text: 'People notice the orchid scent first.' };
+  assert.match(judgePrompt({ ...entry, notice }, { pages: '', voice: '' }, null), /What people often notice in orchid-scented Dancong" .*: People notice the orchid scent first\./);
+  assert.match(judgePrompt(entry, { pages: '', voice: '' }, null), /what people often notice: none\./);
+});

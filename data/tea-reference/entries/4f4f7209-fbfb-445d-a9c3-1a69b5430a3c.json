@@ -1,0 +1,81 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-15T10:13:23.786Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "4f4f7209-fbfb-445d-a9c3-1a69b5430a3c",
+    "name": "Chen Nian Mu Shu Dancong",
+    "chineseName": "陳年母樹單丛",
+    "type": "Oolong",
+    "form": "Loose Leaf",
+    "year": 2006,
+    "origin": "Phoenix Mountain, Chaozhou, China",
+    "stockGrams": 240,
+    "pricePerGramUsd": 0.82,
+    "tags": []
+  },
+  "entry": {
+    "productId": "4f4f7209-fbfb-445d-a9c3-1a69b5430a3c",
+    "paragraphs": [
+      {
+        "layer": "lot",
+        "text": "This is a [Dancong](dancong:definition), an oolong from the Phoenix Mountain area of Chaozhou, in eastern Guangdong. The leaf was made in 2006 from one bush on the mountain, a [mother tree](dancong:mother-tree) about 300 years old, and it is stored dry in Guangzhou."
+      },
+      {
+        "layer": "type",
+        "text": "A mother tree is the one plant that a whole line of Dancong was grown from. A grower picks out an outstanding bush and raises cuttings or grafts from it, so a whole grove can be the same plant repeated. That is why most tea sold under a famous bush's name comes from its younger descendants. This leaf comes from the first plant itself, and there is very little of it, because one old tree gives only a few kilos of tea in a year. The line it started is [Jilong Kan](dancong:jilong-kan), which means chicken cage, because the shape of the old tree reminded people of the cages farmers keep their chickens in. That tree stands at Zhongping village on the mountain. Jilong Kan belongs to [Zhi Lan Xiang](dancong:zhi-lan-xiang), the orchid-scented kind of Dancong and one of its traditional ten types, a name that covers many lines, each traced back to its own old bush."
+      },
+      {
+        "layer": "place",
+        "text": "Phoenix Mountain is known for [old tea trees](phoenix-mountain:old-trees) that have stood in place for hundreds of years, left unpruned so they grow tall and send their roots deep into the granite. Cloud and [mist](phoenix-mountain:mist-and-climate) sit on its upper slopes for much of the year and the nights are cool, so the bushes grow slowly. At twenty years, this tea has reached the point some keepers wait for before they call a Dancong [aged](dancong:aged), while others say about five years is enough."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "orchid-scented Dancong",
+      "text": "People notice the orchid scent first, fine and long lasting. Many describe a full, smooth cup and a sweetness that stays after swallowing, and some find ripe or dried fruit under the flowers. The liquor runs from clear gold to orange."
+    },
+    "missing": [
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "dancong:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:mother-tree",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:jilong-kan",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:zhi-lan-xiang",
+      "rev": 2
+    },
+    {
+      "claimId": "phoenix-mountain:old-trees",
+      "rev": 1
+    },
+    {
+      "claimId": "phoenix-mountain:mist-and-climate",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:aged",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:notice-zhi-lan-xiang",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-15T10:15:19.067Z"
+}

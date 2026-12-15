@@ -22,6 +22,8 @@ export interface ListingFactsSource {
   name?: string | null;
   /** Its Chinese name: read with the name only to place the tea (teaPlacement.ts). */
   chineseName?: string | null;
+  /** The recorded cultivar ("Jilong Kan (鸡笼刊), Zhi Lan Xiang aroma type"). Its words count with the name's. */
+  cultivar?: string | null;
   /** Explicit leaf_grade page id. Fixtures and the composer only. */
   grade?: string | null;
 }
@@ -48,7 +50,7 @@ export function listingFacts(product: ListingFactsSource): ListingFacts {
     ...(placement.conflict ? { classConflict: placement.conflict.id } : {}),
     ...(grade ? { grade } : {}),
     originParts,
-    nameTokens: words(product.name),
+    nameTokens: [...new Set([...words(product.name), ...words(product.cultivar)])],
     ...(form ? { form } : {}),
   };
 }

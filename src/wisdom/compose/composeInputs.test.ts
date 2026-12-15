@@ -149,6 +149,26 @@ describe('composeInputs for any kit', () => {
     expect(inputs.fixed.notice?.text).not.toMatch(/smoke/i);
   });
 
+  it('finds the line and aroma type from the recorded cultivar when the name leaves them out', () => {
+    const jlk = { id: 'jlk', product_name: 'Chen Nian Mu Shu Dancong', type: 'Oolong', form: 'Loose', year: 2006, origin_region: 'Phoenix Mountain, Chaozhou', origin_country: 'China' };
+    const cultivar = 'Jilong Kan (鸡笼刊), Zhi Lan Xiang aroma type';
+    const told = composeInputs({ ...jlk, cultivar }, claims, { thisYear: 2026, pages });
+    expect(ids(told.layers.type)).toEqual(expect.arrayContaining(['dancong:jilong-kan', 'dancong:zhi-lan-xiang', 'dancong:mother-tree']));
+    expect(ids(told.layers.type)).not.toContain('dancong:mi-lan-xiang');
+    expect(told.fixed.claimIds).toEqual(['dancong:notice-zhi-lan-xiang']);
+    const untold = composeInputs(jlk, claims, { thisYear: 2026, pages });
+    expect(ids(untold.layers.type)).not.toContain('dancong:zhi-lan-xiang');
+    expect(untold.fixed.claimIds).toEqual(['dancong:notice-aged']);
+  });
+
+  it('refuses since when a tea was stored, unless the record says it', () => {
+    const tea = { id: 'since', product_name: 'Mi Lan Xiang Dancong', type: 'Oolong', origin_region: 'Phoenix Mountain, Chaozhou', description: 'Stored dry in Guangzhou.' };
+    const inputs = composeInputs(tea, claims, { thisYear: 2026, pages });
+    const flagged = (text: string) => entryProblems({ productId: 'since', paragraphs: [{ layer: 'lot', text }], missing: [] }, inputs).some(item => /since when/.test(item.problem));
+    expect(flagged('It has been stored dry in Guangzhou ever since.')).toBe(true);
+    expect(flagged('It is stored dry in Guangzhou.')).toBe(false);
+  });
+
   it('gives a Phoenix Dancong the Dancong kit, and each aroma only its own section', () => {
     const ysx = { id: 'ysx', product_name: 'Ya Shi Xiang Dancong', type: 'Oolong', form: 'Loose', year: null, origin_region: 'Phoenix Mountain, Guangdong', origin_country: 'China' };
     const type = ids(composeInputs(ysx, claims, { thisYear: 2026, pages }).layers.type);

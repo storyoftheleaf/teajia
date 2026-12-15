@@ -4,7 +4,6 @@ Capture a new observation here with the affected tea, person or step and the evi
 
 ## Awaiting facts
 
-- [ ] Compose and judge the shop entry for the Jilong Kan Dancong (`4f4f7209-fbfb-445d-a9c3-1a69b5430a3c`) once the shop API answers again (Cloudflare 1027 on 2026-12-15); its five Dancong sections are approved. First check the product name says Zhi Lan, because the Zhi Lan Xiang sections only match names that do. _(band: agent-runnable)_ _(effort: quick)_
 - [ ] Research the name words the Wisdom check found on public teas through `/tea-wisdom`: Tuan Cha on the 1960 Liu Bao (no source defines it on a Liu Bao; asked Adrian 2026-12-03), Guogai, Xiao Yuan, Bamboo Leaf, Large Basket, Ginseng, Dragon, and Muyun on the Da Hong Pao (no source found; likely the maker's name). Sticky Rice has a draft page and Wulongshan is Adrian's origin mountain (lotNames.ts), 2026-12-03. _(band: agent-runnable)_ _(effort: moderate)_ [The check](docs/agents/TEA-WISDOM-AGENTS.md#step-1-check-what-the-wisdom-base-lacks)
 - [ ] Make "Wild" explainable on dark teas (2024 and 2023 Wild An Cha): the wild section lives on the red page and applies only to Red, so the needs check says covered while the composer cannot use it. _(band: agent-runnable)_ _(effort: quick)_
 - [ ] Re-read the 2026-12-03 Sticky Rice, Gongjian (An Cha) and Shuixian research in full through the Mac's browser: the cloud read only search summaries (/mnt/project-files/tea-wisdom-type/research/). _(band: agent-runnable)_ _(effort: moderate)_

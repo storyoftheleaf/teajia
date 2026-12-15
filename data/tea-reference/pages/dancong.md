@@ -31,7 +31,11 @@ Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of
 
 ## Zhi Lan Xiang {#zhi-lan-xiang}
 
-Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one. Jilong Kan, chicken cage, is another. Its mother tree stands at Zhongping village on Phoenix Mountain, is put at about 300 years old, and was named for its shape, which people likened to the cages farmers keep chickens in.
+Zhi Lan Xiang is the orchid-scented kind of Dancong. The name means orchid aroma, and it is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one, and Jilong Kan, chicken cage, is another.
+
+## Jilong Kan {#jilong-kan}
+
+Jilong Kan is a line of orchid-scented Dancong that began with one old tea tree. The name means chicken cage, because the shape of that tree reminded people of the cages farmers keep chickens in. The tree stands at Zhongping village on Phoenix Mountain and is put at about 300 years old. As with other famous old bushes, tea sold under its name usually comes from younger bushes grown from it.
 
 ## How Dancong is made {#making}
 

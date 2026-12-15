@@ -32,6 +32,8 @@ export interface ComposeProduct {
   chinese_name?: string | null;
   type?: string | null;
   form?: string | null;
+  /** The recorded line or aroma type: finds the variety's own sections when the name leaves it out. */
+  cultivar?: string | null;
   year?: number | string | null;
   origin_region?: string | null;
   origin_country?: string | null;
@@ -96,6 +98,7 @@ export interface ComposeInputs {
     chineseName?: string;
     type?: string;
     form?: string;
+    cultivar?: string;
     year?: string;
     ageYears?: number;
     origin?: string;
@@ -188,7 +191,7 @@ export function composeInputs(
   // Palace Grade is Gong Ting, and Pre-Qingming and Tender-Bud each have their own page.
   const gradeIds = gradeIdsFor(teaNames(product), options.pages);
   const gradeId = gradeIds[0];
-  const facts = listingFacts({ id: product.id, type: product.type, form: product.form, originRegion: origin, name: product.product_name, chineseName: product.chinese_name, grade: gradeId });
+  const facts = listingFacts({ id: product.id, type: product.type, form: product.form, originRegion: origin, name: product.product_name, chineseName: product.chinese_name, cultivar: product.cultivar, grade: gradeId });
   const live = claims.filter(usable);
   const kinds = new Map(options.pages.map(page => [page.id, page]));
   const kitPages = kitPagesFor(facts, live, options.pages);
@@ -267,6 +270,7 @@ export function composeInputs(
       ...(product.chinese_name ? { chineseName: product.chinese_name } : {}),
       ...(product.type ? { type: product.type } : {}),
       ...(product.form ? { form: product.form } : {}),
+      ...(product.cultivar ? { cultivar: product.cultivar } : {}),
       ...(year ? { year: year.label } : {}),
       ...(ageYears !== undefined ? { ageYears } : {}),
       ...(origin ? { origin } : {}),
@@ -300,6 +304,8 @@ export interface EntryProblem { where: string; problem: string }
 
 /** Attribution that doubts a fact (Adrian, 2026-12-15: "Never say stuff like grower's word"). */
 const HEDGE = /([,(]\s*(the )?(grower|seller)['’]s word|\b(on|by|from|per) the (grower|seller)['’]s word|\b(the (seller|grower|vendor) (says|puts|tells|claims)|we['’]re told|said to be|reportedly|allegedly|according to the (seller|grower|vendor))\b)/i;
+/** A seller's city says where a tea is kept now, never since when (docs/agents/NEW-TEA.md, Adrian, 2026-12-15). */
+const KEPT_SINCE = /\b(stored|kept|rested|aged)\b[^.]{0,80}\bsince\b/i;
 /** Keeping tips are not the page's to give (Adrian, 2026-12-15). */
 const KEEPING = /\b(store|keep) (it|this tea|the tea|them) (away|sealed|airtight|in (a|an|the) (sealed|airtight|jar|tin|cool|dry|dark|fridge))\b/i;
 
@@ -314,7 +320,7 @@ export function entryProblems(entry: ComposedEntry, inputs: ComposeInputs): Entr
     ...Object.values(inputs.layers).flat().map(claim => claim!.text),
     inputs.fixed.notice?.text ?? '',
     ...inputs.record.notes,
-    inputs.record.name, inputs.record.year ?? '', inputs.record.origin ?? '', String(inputs.record.ageYears ?? ''),
+    inputs.record.name, inputs.record.cultivar ?? '', inputs.record.year ?? '', inputs.record.origin ?? '', String(inputs.record.ageYears ?? ''),
     ...inputs.valuable.map(fact => fact.fact),
   ].join(' ');
   const numbers = new Set(sourceText.match(/\d+/g) ?? []);
@@ -351,6 +357,8 @@ export function entryProblems(entry: ComposedEntry, inputs: ComposeInputs): Entr
   const whole = [story, entry.notice ? entrySegments(entry.notice.text).map(segment => segment.text).join('') : ''].join(' ');
   const hedge = HEDGE.exec(whole);
   if (hedge) problems.push({ where: 'entry', problem: `"${hedge[0].replace(/^[,(]\s*/, '')}": say it plainly, Adrian trusts the grower` });
+  const since = KEPT_SINCE.exec(story);
+  if (since && !inputs.record.notes.some(note => KEPT_SINCE.test(note))) problems.push({ where: 'entry', problem: `"${since[0]}": say where it is stored, never since when` });
   const keeping = KEEPING.exec(whole);
   if (keeping) problems.push({ where: 'entry', problem: `"${keeping[0]}": no keeping or storage tips` });
   const words = wordCount(whole);

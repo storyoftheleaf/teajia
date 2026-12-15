@@ -327,6 +327,49 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "dancong:jilong-kan",
+    "pageId": "dancong",
+    "sectionKey": "jilong-kan",
+    "label": "Jilong Kan",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "name_includes": [
+        "jilong",
+        "kan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鸡笼刊",
+        "pinyin": "jīlóngkān",
+        "gloss": "chicken cage"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Jilong Kan line of Zhi Lan Xiang Dancong, as a line. The mother tree facts are about that one tree, never about a lot. Shown only on teas recorded as Jilong Kan.",
+    "text": "Jilong Kan is a line of orchid-scented Dancong that began with one old tea tree. The name means chicken cage, because the shape of that tree reminded people of the cages farmers keep chickens in. The tree stands at Zhongping village on Phoenix Mountain and is put at about 300 years old. As with other famous old bushes, tea sold under its name usually comes from younger bushes grown from it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Jilong Kan line of Zhi Lan Xiang Dancong, as a line. The mother tree facts are about that one tree, never about a lot. Shown only on teas recorded as Jilong Kan.",
+        "text": "Jilong Kan is a line of orchid-scented Dancong that began with one old tea tree. The name means chicken cage, because the shape of that tree reminded people of the cages farmers keep chickens in. The tree stands at Zhongping village on Phoenix Mountain and is put at about 300 years old. As with other famous old bushes, tea sold under its name usually comes from younger bushes grown from it.",
+        "approvedAt": "2026-12-15",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-15: Every fact is in the research note's commonly agreed list. That covers the Zhi Lan Xiang line (statements 46 and 49), the chicken cage name (50), the Zhongping tree at about 300 years old (51) and tea sold under the name coming from younger bushes (53). The section keeps the one tree apart from any lot sold under its name, and it follows the house voice.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "dancong:making",
     "pageId": "dancong",
     "sectionKey": "making",
@@ -712,9 +755,9 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "chicken cage"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "The Zhi Lan Xiang aroma type of Phoenix Dancong only, and two of its lines by name. Shown only on teas whose name says Zhi Lan.",
-    "text": "Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one. Jilong Kan, chicken cage, is another. Its mother tree stands at Zhongping village on Phoenix Mountain, is put at about 300 years old, and was named for its shape, which people likened to the cages farmers keep chickens in.",
+    "text": "Zhi Lan Xiang is the orchid-scented kind of Dancong. The name means orchid aroma, and it is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one, and Jilong Kan, chicken cage, is another.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
@@ -725,6 +768,15 @@ export const PART: readonly DraftClaim[] = [
         "text": "Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one. Jilong Kan, chicken cage, is another. Its mother tree stands at Zhongping village on Phoenix Mountain, is put at about 300 years old, and was named for its shape, which people likened to the cages farmers keep chickens in.",
         "approvedAt": "2026-12-15",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-15: Every specific is in the research note's agreed list: the orchid name and its place among the ten aroma types (46), the finer, more restrained and lasting scent next to Huangzhi Xiang (47), the many lines including Ba Xian (48), and Jilong Kan as a line (49). The cage-shape name (50) and the mother tree at Zhongping, about 300 years old (51), are also there. Type, line and tree are kept apart, the one number carries meaning, and there are no em dashes, superlatives or fragments.",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The Zhi Lan Xiang aroma type of Phoenix Dancong only, and two of its lines by name. Shown only on teas whose name says Zhi Lan.",
+        "text": "Zhi Lan Xiang is the orchid-scented kind of Dancong. The name means orchid aroma, and it is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one, and Jilong Kan, chicken cage, is another.",
+        "approvedAt": "2026-12-15",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-15: Every claim in the new text is backed by the research note: orchid aroma and one of the ten types (statement 46), finer and more restrained than Huangzhi Xiang and lasting (47), many lines each traced to its own bush with Ba Xian among them (48), and Jilong Kan as a Zhi Lan Xiang line meaning chicken cage (49, 50). Dropping the Zhongping mother tree and its 300 years keeps this section to the aroma type and two named lines, which is its stated scope, and those details belong on the mother-tree section; the opening now says plainly what kind of Dancong this is.",
         "evidenceIds": []
       }
     ],
@@ -900,72 +952,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "Dark tea in general",
         "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dark:definition",
-    "pageId": "dark",
-    "sectionKey": "definition",
-    "label": "What dark tea is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [
-      {
-        "original": "黑茶",
-        "pinyin": "hēi chá",
-        "gloss": "dark tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea is Chinese tea whose leaf, after it is heated and rolled, is left to change in warmth and moisture, where microbes and the leaf’s own chemistry slowly darken and mellow it. Because that change comes after the leaf is made, the trade calls it post-fermented. In Chinese it is hei cha, “black tea”, which is not the English black tea; that tea is red tea, hong cha, in Chinese.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Dark tea is Chinese tea whose leaf, after it is heated and rolled, is left to change in warmth and moisture, where microbes and the leaf’s own chemistry slowly darken and mellow it. Because that change comes after the leaf is made, the trade calls it post-fermented. In Chinese it is hei cha, “black tea”, which is not the English black tea; that tea is red tea, hong cha, in Chinese.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dark:history",
-    "pageId": "dark",
-    "sectionKey": "history",
-    "label": "How the trade grew",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "The first records of dark tea by name are from the Ming dynasty, in Hunan around Anhua and in Sichuan, and in the late Ming it became a state-managed tea sent to the north-west in exchange for horses. In the Qing dynasty merchants carried the craft to more regions and more shapes, and some styles were made for new markets: Guangxi’s Liu Bao, for one, went to the tin mines of Southeast Asia. In the twentieth century state factories took over much of the making and settled the brick shapes that are sold today.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "The first records of dark tea by name are from the Ming dynasty, in Hunan around Anhua and in Sichuan, and in the late Ming it became a state-managed tea sent to the north-west in exchange for horses. In the Qing dynasty merchants carried the craft to more regions and more shapes, and some styles were made for new markets: Guangxi’s Liu Bao, for one, went to the tin mines of Southeast Asia. In the twentieth century state factories took over much of the making and settled the brick shapes that are sold today.",
         "approvedAt": "2026-11-24",
         "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
         "evidenceIds": []
