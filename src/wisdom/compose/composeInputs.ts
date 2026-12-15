@@ -59,11 +59,11 @@ export interface ValuableFact {
 
 /** How a plant kind is told in an entry, and the words that show it was. */
 const PLANT_KIND_TOLD: Record<PlantKind, { fact: string; mustSay: RegExp }> = {
-  mother_tree: { fact: 'a mother tree, the plant a line of tea bushes was grown from', mustSay: /mother (tree|bush)/i },
-  single_bush: { fact: 'a single bush, picked and made on its own', mustSay: /single (bush|tree)|one bush/i },
-  old_tree: { fact: 'old tea trees (gushu), not plantation bushes', mustSay: /old(-| )tree|gushu/i },
+  mother_tree: { fact: 'a mother tree, the plant a line of tea bushes was grown from', mustSay: /mother (tea )?(tree|bush)/i },
+  single_bush: { fact: 'a single bush, picked and made on its own', mustSay: /single[- ](tea )?(bush|tree)|one bush/i },
+  old_tree: { fact: 'old tea trees (gushu), not plantation bushes', mustSay: /old([- ]tea)?[- ](tree|bush)|gushu/i },
   wild: { fact: 'wild tea trees', mustSay: /\bwild\b/i },
-  garden: { fact: 'garden bushes', mustSay: /garden|bush/i },
+  garden: { fact: 'garden bushes', mustSay: /\bgarden\b/i },
 };
 
 const sourceOf = (value?: string | null): FactSource => (value === 'checked' ? 'checked' : 'seller');
@@ -80,7 +80,8 @@ export function valuableFacts(product: ComposeProduct, pages: readonly WisdomPag
   const mountain = product.place_mountain && pages.find(page => page.id === product.place_mountain);
   if (mountain) {
     const word = mountain.label.split(/[\s(]/)[0];
-    facts.push({ ladder: 'place', fact: `grown on ${mountain.label}`, source: sourceOf(product.place_mountain_source), mustSay: new RegExp(word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') });
+    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (escaped) facts.push({ ladder: 'place', fact: `grown on ${mountain.label}`, source: sourceOf(product.place_mountain_source), mustSay: new RegExp(`\\b${escaped}\\b`, 'i') });
   }
   return facts;
 }
