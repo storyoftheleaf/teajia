@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "This red tea comes from Yunnan, and its name says the leaf was picked from old, wild trees. [Gushu](gushu:definition) means old tree, and it tells you the leaf grew on full tea trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) set in rows for easy picking. The line is usually drawn at a hundred years, though some drinkers hold it to three hundred. Old trees give little leaf, so there is far less of this tea than plantation tea, and [that scarcity](gushu:why-valued) is part of why people seek it out. [Wild](wild:definition) is a looser word. It can mean trees that grew up in forest on their own, or a garden that was planted and then left alone for years, and the label by itself does not say which. Both words are [the seller's description](gushu:selling-word), because a tree's age is usually told by the villagers or judged from its trunk."
+        "text": "This red tea comes from Yunnan, and its name says the leaf was picked from old, wild trees. [Gushu](gushu:definition) means old tree, and it tells you the leaf grew on full tea trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) set in rows for easy picking. The line is usually drawn at a hundred years, though some drinkers hold it to three hundred. Old trees give little leaf, so there is far less of this tea than plantation tea, and [that scarcity](gushu:why-valued) is part of why people seek it out. [Wild](wild:definition) says the trees grew up on their own, never planted in rows or tended."
       },
       {
         "layer": "type",
@@ -57,10 +57,6 @@
       "rev": 1
     },
     {
-      "claimId": "gushu:selling-word",
-      "rev": 1
-    },
-    {
       "claimId": "shai-hong:definition",
       "rev": 1
     },
@@ -71,13 +67,9 @@
     {
       "claimId": "shai-hong:making",
       "rev": 1
-    },
-    {
-      "claimId": "red:common-impressions",
-      "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:42.241Z"
+  "approvedAt": "2026-12-15T10:25:01.592Z"
 }

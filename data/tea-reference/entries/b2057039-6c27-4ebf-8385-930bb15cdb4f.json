@@ -12,7 +12,7 @@
     "year": 2006,
     "origin": "Yunnan, China",
     "nameNotes": [
-      "Millennial in the name follows the Chinese name, which puts the trees at a thousand years old; that is the seller’s own description of the trees."
+      "Millennial in the name follows the Chinese name, which puts the trees at a thousand years old."
     ],
     "stockGrams": 357,
     "pricePerGramUsd": null,
@@ -29,7 +29,7 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "This cake comes from Yunnan, and its Chinese name, 千年古树红茶饼, calls it red tea from thousand-year-old trees. [Gushu](gushu:definition) means old tree. On a label it tells you the leaf came from old tea trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) set in rows for easy picking. On a red tea the word [names the trees, not the style](gushu:on-ripe-and-red), so it says where the leaf grew and nothing about how the tea was made. The thousand years is the seller's own description of the trees. That is how a tree's age usually reaches a label, because it is [told by the villagers or guessed from the trunk](gushu:selling-word) rather than proven. People seek out old-tree leaf partly because [old trees give so little of it](gushu:why-valued)."
+        "text": "This cake comes from Yunnan, and its Chinese name, 千年古树红茶饼, calls it red tea from thousand-year-old trees. [Gushu](gushu:definition) means old tree. On a label it tells you the leaf came from old tea trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) set in rows for easy picking. On a red tea the word [names the trees, not the style](gushu:on-ripe-and-red), so it says where the leaf grew and nothing about how the tea was made. People seek out old-tree leaf partly because [old trees give so little of it](gushu:why-valued)."
       },
       {
         "layer": "age",
@@ -61,10 +61,6 @@
       "rev": 3
     },
     {
-      "claimId": "gushu:selling-word",
-      "rev": 1
-    },
-    {
       "claimId": "gushu:why-valued",
       "rev": 1
     },
@@ -75,13 +71,9 @@
     {
       "claimId": "red:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "red:common-impressions",
-      "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-30T05:22:31.748Z"
+  "approvedAt": "2026-12-15T10:25:01.879Z"
 }

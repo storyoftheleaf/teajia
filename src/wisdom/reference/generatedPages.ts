@@ -1200,7 +1200,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Gushu",
       "nativeName": "古树",
       "classOf": "any",
-      "sourceIds": [],
+      "sourceIds": [
+        "ancient-tea-plantations-2022"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -1213,6 +1215,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How old, and how it differs from plantation tea",
           "text": "The line most often drawn is 100 years. Some drinkers and sellers hold gushu to a stricter 300 years. You will also meet da shu, big tree: some Chinese sources use it for the same thing as gushu, and one market scheme in English sets it apart as trees of about 50 to 100 years. Either way, both grow as full trees. Plantation tea, tai di cha, is the other end: low, clipped bushes set in rows on terraces from about the 1970s, planted for yield and easy picking. So the word separates old trees from plantation bushes, but where the age line falls is not settled.",
           "sourceIds": []
+        },
+        {
+          "key": "age-and-plantation-why",
+          "label": "Why an old tree tastes different",
+          "text": "A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness: 3.43% against 2.81%. Its ratio of tea polyphenols to free amino acids was lower, 9.08 against 10.74, and tea science reads a lower ratio as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter.",
+          "sourceIds": [
+            "ancient-tea-plantations-2022"
+          ]
         },
         {
           "key": "why-valued",
@@ -2472,6 +2482,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "parentId": "puer",
       "sourceIds": [
         "pu-erh-pile-microbiome-2025",
+        "two-ap-foods-review-2017",
         "white2tea-ripe-puer"
       ],
       "sections": [
@@ -2531,6 +2542,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "A ripe pu’er can smell of cooked sticky rice with nothing added to it. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the rice smell can come from the pile itself.",
           "sourceIds": [
             "pu-erh-pile-microbiome-2025"
+          ]
+        },
+        {
+          "key": "rice-scent-why",
+          "label": "Why it smells of sticky rice",
+          "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. It forms in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars under heat. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So the rice scent can come from the pile with nothing added.",
+          "sourceIds": [
+            "pu-erh-pile-microbiome-2025",
+            "two-ap-foods-review-2017"
           ]
         },
         {
@@ -3657,6 +3677,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
   ],
   "sources": [
     {
+      "sourceId": "ancient-tea-plantations-2022",
+      "publisher": "BMC Plant Biology",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "HPLC and high-throughput sequencing revealed higher tea-leaves quality, soil fertility and microbial community diversity in ancient tea plantations: compared with modern tea plantations",
+      "author": "",
+      "publishedDate": "2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9097118/"
+    },
+    {
       "sourceId": "china-coop-san-he-baskets",
       "publisher": "All China Federation of Supply and Marketing Cooperatives",
       "publisherRoleLabel": "Cooperative federation",
@@ -3853,6 +3882,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
+    },
+    {
+      "sourceId": "two-ap-foods-review-2017",
+      "publisher": "Food Chemistry",
+      "publisherRoleLabel": "Peer-reviewed review",
+      "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
+      "author": "",
+      "publishedDate": "2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
     },
     {
       "sourceId": "white2tea-ripe-puer",
