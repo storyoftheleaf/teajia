@@ -16,6 +16,7 @@ import { TeaRecordAssistant } from './TeaRecordAssistant';
 import { LibraryInlineValue } from './LibraryInlineValue';
 import { PhotoCapture } from './PhotoCapture';
 import { TeaShopPrice } from '../curate/TeaShopPrice';
+import { TeaPhotosFromOthers } from '../curate/TeaPhotosFromOthers';
 import { CapturePhotoImage } from '../curate/CapturePhotoImage';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { useNavigate } from 'react-router-dom';
@@ -378,6 +379,9 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
               ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}),
               ...(data.extraNotes ? { notes: [current.notes, data.extraNotes].filter(Boolean).join('\n\n') } : {}),
             }); }} />
+          {(stockProductId ?? entry.draftProductId) && !previewEntry && <TeaPhotosFromOthers productId={(stockProductId ?? entry.draftProductId)!} photos={validPhotos}
+            onBring={url => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current && !current.photos.includes(url)) updateEntry(entry.id, { photos: [...current.photos, url] }); }}
+            onTakeOff={url => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: current.photos.filter(photo => photo !== url) }); }} />}
         </div>
         {!isTea && <TeaSheetFact label="Origin">{origin}</TeaSheetFact>}
       </TeaSheetCard>
