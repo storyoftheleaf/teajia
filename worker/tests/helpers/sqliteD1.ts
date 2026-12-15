@@ -71,6 +71,7 @@ export class SqliteD1 {
   }
 
   prepare(sql: string) {
+    assertD1CompoundLimit(sql);
     return new SqliteStatement(this.sqlite.prepare(sql));
   }
 
@@ -92,6 +93,30 @@ export class SqliteD1 {
 
   close() {
     this.sqlite.close();
+  }
+}
+
+/** D1 allows at most five terms in one compound SELECT (UNION, INTERSECT,
+ *  EXCEPT), where stock SQLite allows 500. A statement past it passes here
+ *  and fails live as "Database unavailable" (curate_promote_tea, 2026-12-15),
+ *  so the test database refuses it the way D1 does. */
+export const D1_MAX_COMPOUND_TERMS = 5;
+export function assertD1CompoundLimit(sql: string) {
+  const counts: number[] = [0];
+  let quote: string | null = null;
+  const upper = sql.toUpperCase();
+  for (let i = 0; i < sql.length; i += 1) {
+    const ch = sql[i];
+    if (quote) { if (ch === quote) quote = null; continue; }
+    if (ch === "'" || ch === '"' || ch === '`') { quote = ch; continue; }
+    if (ch === '(') { counts.push(0); continue; }
+    if (ch === ')') { counts.pop(); if (!counts.length) counts.push(0); continue; }
+    for (const word of ['UNION', 'INTERSECT', 'EXCEPT']) {
+      if (upper.startsWith(word, i) && !/\w/.test(sql[i - 1] ?? ' ') && !/\w/.test(sql[i + word.length] ?? ' ')) {
+        counts[counts.length - 1] += 1;
+        if (counts[counts.length - 1] + 1 > D1_MAX_COMPOUND_TERMS) throw new Error('too many terms in compound SELECT (D1 allows 5)');
+      }
+    }
   }
 }
 
