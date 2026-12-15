@@ -14,9 +14,6 @@ import { api } from '../../lib/api';
 import { isoCurrencyCode } from '../../lib/currency';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 import { Figures, TeaSheetFact } from './TeaSheetCard';
-import { MiniEditSheet } from '../../admin/components/inventory/stock/MiniPageSheets';
-import { buildProductUpdatePayload } from '../../admin/productUpdatePayload';
-import type { Product } from '../../admin/types';
 
 export function useTeaSupplier(entry?: Pick<TeaCompassEntry, 'vendorId' | 'linkedCustomerId' | 'vendorName'>) {
   const scope = usePrivateQueryScope();
@@ -85,34 +82,6 @@ function FreightRow({ productId, facts = false }: { productId?: string | null; f
   </>;
 }
 
-/** What a customer pays, beside the freight (Adrian, 2026-12-15: "a quick adjust
- *  to the end price ... so I can manually adjust"). Opens Stock's own retail
- *  sheet: a typed price wins over cost x3 + freight; clearing returns to it. */
-function PriceRow({ productId }: { productId?: string | null }) {
-  const products = useProducts({ enabled: !!productId });
-  const product = productId ? products.data?.find(candidate => candidate.id === productId) : undefined;
-  const queryClient = useQueryClient();
-  const [open, setOpen] = useStepParam('price');
-  if (!productId || !product) return null;
-  const piece = product.type === 'Teaware';
-  const fixed = product.fixedRetailPriceUSD;
-  const shown = fixed ?? product.pricePerGramUSD;
-  const per = piece ? 'piece' : 'g';
-  const save = async (field: keyof Product, value: unknown) => {
-    const payload = buildProductUpdatePayload(field, value);
-    if (!payload) return;
-    await api.products.updateByDomain(productId, payload);
-    await refreshCommerceQueries(queryClient, undefined, { changedProductIds: [productId] });
-  };
-  const close = () => setOpen(null, { refine: true }); // history: refine
-  return <>
-    <TeaSheetFact label="Price" onSelect={() => setOpen('open')} ariaLabel={`Price customers pay${shown != null ? `: ${shown} USD per ${per}` : ''}. Change`} testId="tea-price-row">
-      {shown == null ? 'No price yet.' : <>Sells at <span className="whitespace-nowrap"><Figures>{`$${Number(shown).toFixed(2)}/${per}`}</Figures></span>{fixed != null ? ', your price' : ', cost ×3 with freight'}.</>}
-    </TeaSheetFact>
-    {open === 'open' && <MiniEditSheet product={product} field="fixedRetailPriceUSD" onSave={save} onClose={close} />}
-  </>;
-}
-
 /** Operational facts come from their shared records, never a second tea form: one row each, all alike, each opening its own record.
  *  `look="facts"`: the rows of the Tea details sheet's cost card, each a sentence; the vendor row above it opens the supplier. */
 export function TeaSourcingConnections({ entry, look = 'rows' }: { entry: ConnectedTea; look?: 'rows' | 'facts' }) {
@@ -131,7 +100,6 @@ export function TeaSourcingConnections({ entry, look = 'rows' }: { entry: Connec
     </TeaSheetFact>)}
     {purchases.isError && <TeaSheetFact label="Orders">Order details could not refresh.</TeaSheetFact>}
     <FreightRow productId={entry.draftProductId} facts />
-    <PriceRow productId={entry.draftProductId} />
     {!quoteLine && (entry.discountPercent != null || (entry.routeQuotes?.length ?? 0) > 0) && <TeaSheetFact label="Quoted">
       {entry.discountPercent != null && <span className="block">Discount <Figures>{`${entry.discountPercent}%`}</Figures></span>}
       {entry.routeQuotes?.map(item => <span key={item.id} className="block">{item.label || item.mode}: <Figures>{`${item.amount} ${item.currency} / ${item.basis_quantity} ${item.basis}`}</Figures></span>)}
