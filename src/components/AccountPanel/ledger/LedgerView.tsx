@@ -7,6 +7,7 @@
 // quiet tint, what is yours beside it. Every block shows its real contents and
 // opens or acts in place; nothing is counted as an achievement.
 import React from 'react';
+import type { IconProps } from '@phosphor-icons/react';
 import { useQuery } from '@tanstack/react-query';
 import { api, type HostedTableSummary } from '../../../lib/api';
 import { MY_SEATS_KEY, type MySeat } from '../../../lib/mySeatsTypes';
@@ -17,7 +18,7 @@ import type { AttentionItem } from '../../../lib/api';
 import type { CustomerTasting } from '../../../types';
 import type { TeaMasterReadiness } from '../../readiness/teaMasterReadiness';
 import type { PayAccessTable } from '../../profile/types';
-import { PayAccessRequestRow } from '../../profile/PayAccessPanel';
+import { sinceLine } from '../../profile/PayAccessPanel';
 import { favouritesPath } from '../../../lib/favouritesOpen';
 import { HOST_TABLE_PATH, hostedTablesOpen, useMayHost } from '../../../hooks/useMayHost';
 import { formatCredit } from '../../../lib/hostCreditApi';
@@ -36,7 +37,7 @@ import type { InvoicesTable } from '../invoicesWaiting';
 import { buildWaitingLine } from '../LaunchpadView';
 import { daysWord } from '../primitives';
 import { YourPlace } from './YourPlace';
-import { LedgerBlock, LedgerDoors, LedgerGo, LedgerGroup, LedgerRow, LedgerTeas, LedgerTile, dayMark, dayWords } from './ledgerParts';
+import { LedgerAsk, LedgerBlock, LedgerDoorGrid, LedgerDoors, LedgerGo, LedgerLine, LedgerRow, LedgerSection, LedgerSub, LedgerTeas, LedgerTile, dayMark, dayWords } from './ledgerParts';
 
 const TodayList = React.lazy(() => import('../../../admin/components/today/TodayList').then(m => ({ default: m.TodayList })));
 // The owner's Today (what /admin/dashboard was): its own chunk, the chart in a further one.
@@ -44,16 +45,13 @@ const ShopWaiting = React.lazy(() => import('../../../admin/components/today/Sho
 const ShopFolds = React.lazy(() => import('../../../admin/components/today/ShopToday').then(m => ({ default: m.ShopFolds })));
 const ToastProvider = React.lazy(() => import('../../../admin/components/Toast').then(m => ({ default: m.ToastProvider })));
 
-/** Group names, placeholders until Adrian names them (2026-12-02). */
-export const LEDGER_GROUPS = { site: 'The site', shop: 'Your shop', hosting: 'Hosting', yours: 'Your table' } as const;
-
 export interface LedgerViewProps {
   user: { name?: string; email: string } | null;
   avatarDataUrl: string | null;
   onAvatarClick: () => void;
   hasManageRoom: boolean;
   manageEntryPath: string;
-  manageRooms?: ReadonlyArray<{ id: string; label: string; path: string }>;
+  manageRooms?: ReadonlyArray<{ id: string; label: string; path: string; Icon?: React.ComponentType<IconProps> }>;
   isPlatformOwner: boolean;
   siteProblemCount?: number;
   canReadAtlas?: boolean;
@@ -200,189 +198,130 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   const toPay = openOrders.filter(order => ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? '')).length;
   const lead = ledgerLead({ siteProblems: isPlatformOwner ? siteProblemCount : 0, waiting: attentionItems, asking, toPay, nextSeat: nextSeats[0] ?? null });
 
-  // ── What needs you ──────────────────────────────────────────────────────
-  const site = isPlatformOwner ? (
-    <LedgerGroup name={LEDGER_GROUPS.site} key="site">
-      {siteProblemCount > 0 && (
-        <LedgerBlock id="site-problems" label="To fix">
-          <ul className="m-0 list-none p-0">
-            <LedgerRow tile={<LedgerTile mark={['!']} />} title={siteProblemCount === 1 ? 'One site problem' : cap(`${daysWord(siteProblemCount)} site problems`)} meta="Seen in the last two weeks" to="/account/fixes" end={<LedgerGo to="/account/fixes" gold>Fix</LedgerGo>} />
-          </ul>
-        </LedgerBlock>
-      )}
-      <LedgerBlock id="site-doors" label="Doors">
-        <LedgerDoors doors={[
-          ...(canReadAtlas ? [{ label: 'Tea atlas', to: ATLAS_ROOT }] : []),
-          { label: 'Library', to: '/account/docs' },
-          // While a problem waits, "To fix" above is the door.
-          ...(siteProblemCount === 0 ? [{ label: 'Fixes', to: '/account/fixes' }] : []),
-        ]} />
-      </LedgerBlock>
-    </LedgerGroup>
+  // ── Needs you: every ask, with its buttons, before anything else ────────
+  const payOrders = (orders.data?.orders ?? []).filter(order => ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? ''));
+  const forYou = payOrders.slice(0, 3).map(order => {
+    const path = `/account/orders/${encodeURIComponent(order.id)}`;
+    return (
+      <LedgerAsk
+        key={order.id}
+        testId="ledger-ask-pay"
+        tile={<LedgerTile mark={dayMark(order.created_at)} />}
+        title={`Order ${order.invoice_number} is waiting for your payment`}
+        meta={order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null}
+        amount={formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])}
+        to={path}
+        actions={[{ label: 'Pay', to: path, primary: true }]}
+      />
+    );
+  });
+
+  const atTables = [
+    ...(setupNext && readiness ? [
+      <LedgerAsk key="setup" tile={<LedgerTile mark={['·']} />} title={setupNext.label} note={setupNext.detail} to={setupNext.route} actions={[{ label: 'Begin', to: setupNext.route, primary: true }]} />,
+    ] : []),
+    ...myTables.filter(table => table.guests.requested > 0).map(table => (
+      <LedgerAsk
+        key={`ask-${table.id}`}
+        testId="ledger-ask-seat"
+        tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
+        title={table.guests.requested === 1 ? 'One person asks for a seat' : cap(`${daysWord(table.guests.requested)} people ask for a seat`)}
+        meta={[table.title, dayWords(table.event_date, table.timezone), `${table.guests.confirmed} of ${table.seats} seats taken`].filter(Boolean).join(' · ')}
+        to={guestsPath(table.id)}
+        actions={[{ label: 'Answer', to: guestsPath(table.id), primary: true }]}
+      />
+    )),
+    ...pendingPay.map(grant => (
+      <LedgerAsk
+        key={grant.id}
+        testId="pay-access-request"
+        tile={<LedgerTile mark={[(grant.user_name || '·').charAt(0).toUpperCase()]} />}
+        title={`${grant.user_name} asked to see your payment details`}
+        meta={sinceLine(grant)}
+        actions={[
+          { label: 'Decline', onClick: () => onDeclinePayAccess?.(grant.id), disabled: payAccessBusy },
+          { label: 'Approve', onClick: () => onApprovePayAccess?.(grant.id), disabled: payAccessBusy, primary: true },
+        ]}
+      />
+    )),
+  ];
+
+  const siteAsk = isPlatformOwner && siteProblemCount > 0 ? (
+    <LedgerAsk
+      key="site"
+      tile={<LedgerTile mark={['!']} />}
+      title={siteProblemCount === 1 ? 'One site problem' : cap(`${daysWord(siteProblemCount)} site problems`)}
+      meta="Seen in the last two weeks"
+      to="/account/fixes"
+      actions={[{ label: 'Fix', to: '/account/fixes', primary: true }]}
+    />
   ) : null;
+  const shopWaits = isOwnerTier || shopWaiting.length > 0;
+  const hasShopNeeds = Boolean(siteAsk) || Boolean(invoicesTable) || shopWaits;
 
-  const shop = isSeller ? (
-    <LedgerGroup name={LEDGER_GROUPS.shop} key="shop">
-      {invoicesTable && (
-        <LedgerBlock id="money" label="Invoices" to={`${SENT_PATH}?kind=invoice`}>
-          <InvoicesSection table={invoicesTable} inPlace openOnly onLeave={() => {}} />
-        </LedgerBlock>
-      )}
-      {(isOwnerTier || shopWaiting.length > 0) && (
-        <LedgerBlock id="asked-for" label="Waiting on you">
-          <React.Suspense fallback={<p className="py-3 font-body text-ui-13 italic text-tea-text-sec">Opening…</p>}>
-            <ToastProvider>
-              {isOwnerTier
-                ? <ShopWaiting items={shopWaiting} open={openRow} setOpen={setOpenRow} />
-                : <TodayList items={shopWaiting} toCount={[]} stock={[]} products={[]} open={openRow} setOpen={setOpenRow} />}
-            </ToastProvider>
-          </React.Suspense>
-        </LedgerBlock>
-      )}
-      {isOwnerTier && (
-        <LedgerBlock id="the-shop" label="The shop">
-          <React.Suspense fallback={<p className="py-3 font-body text-ui-13 italic text-tea-text-sec">Opening…</p>}>
-            <ShopFolds />
-          </React.Suspense>
-        </LedgerBlock>
-      )}
-      {hasManageRoom && (
-        <LedgerBlock id="manage" label="Manage">
-          <LedgerDoors doors={manageRooms.length > 0 ? manageRooms.map(room => ({ label: room.label, to: room.path })) : [{ label: 'Open Manage', to: manageEntryPath }]} />
-        </LedgerBlock>
-      )}
-    </LedgerGroup>
-  ) : null;
+  const needGroups = [
+    forYou.length > 0 ? <div key="for-you" className="min-w-0"><LedgerSub>For you</LedgerSub><ul className="m-0 list-none p-0">{forYou}</ul></div> : null,
+    atTables.length > 0 ? <div key="tables" className="min-w-0" data-block="your-tables"><LedgerSub>At your tables</LedgerSub><ul className="m-0 list-none p-0">{atTables}</ul></div> : null,
+    hasShopNeeds ? (
+      <div key="shop" className="min-w-0">
+        <LedgerSub>Your shop</LedgerSub>
+        {siteAsk && <ul className="m-0 list-none p-0">{siteAsk}</ul>}
+        {invoicesTable && (
+          <LedgerBlock id="money" label="Invoices" to={`${SENT_PATH}?kind=invoice`}>
+            <InvoicesSection table={invoicesTable} inPlace openOnly onLeave={() => {}} />
+          </LedgerBlock>
+        )}
+        {shopWaits && (
+          <div data-block="asked-for">
+            <React.Suspense fallback={<p className="py-3 font-body text-ui-13 italic text-tea-text-sec">Opening…</p>}>
+              <ToastProvider>
+                {isOwnerTier
+                  ? <ShopWaiting items={shopWaiting} open={openRow} setOpen={setOpenRow} />
+                  : <TodayList items={shopWaiting} toCount={[]} stock={[]} products={[]} open={openRow} setOpen={setOpenRow} />}
+              </ToastProvider>
+            </React.Suspense>
+          </div>
+        )}
+      </div>
+    ) : null,
+  ].filter(Boolean);
 
-  const hosting = isHost ? (
-    <LedgerGroup name={LEDGER_GROUPS.hosting} key="hosting">
-      {setupNext && readiness && (
-        <LedgerBlock id="setting-up" label="Setting up">
-          <ul className="m-0 list-none p-0">
-            <LedgerRow tile={<LedgerTile mark={['·']} />} title={setupNext.label} note={setupNext.detail} to={setupNext.route} end={<LedgerGo to={setupNext.route} gold>Begin</LedgerGo>} />
-          </ul>
-        </LedgerBlock>
-      )}
-      {(myTables.length > 0 || mayHost) && (
-        <LedgerBlock id="your-tables" label="Your tables">
-          <ul className="m-0 list-none p-0">
-            {myTables.map(table => {
-              const path = tablePath(table.id);
-              return (
-                <React.Fragment key={table.id}>
-                  <LedgerRow
-                    tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
-                    title={table.title}
-                    meta={[dayWords(table.event_date, table.timezone), table.area_hint].filter(Boolean).join(' · ')}
-                    amount={`${table.guests.confirmed} of ${table.seats} seats taken`}
-                    to={path}
-                    end={<LedgerGo to={path}>Open</LedgerGo>}
-                  />
-                  {table.guests.requested > 0 && (
-                    <LedgerRow
-                      under
-                      tile={<LedgerTile small mark={[String(table.guests.requested)]} />}
-                      title={table.guests.requested === 1 ? 'One person asks for a seat' : cap(`${daysWord(table.guests.requested)} people ask for a seat`)}
-                      to={guestsPath(table.id)}
-                      end={<LedgerGo to={guestsPath(table.id)} gold>Answer</LedgerGo>}
-                    />
-                  )}
-                </React.Fragment>
-              );
-            })}
-            {mayHost && myTables.length === 0 && (
-              <LedgerRow tile={<LedgerTile mark={['+']} />} title="Host a table" meta="Free to host, and your record is yours." to={HOST_TABLE_PATH} end={<LedgerGo to={HOST_TABLE_PATH}>Begin</LedgerGo>} />
-            )}
-          </ul>
-        </LedgerBlock>
-      )}
-      {pendingPay.length > 0 && (
-        <LedgerBlock id="pay-requests" label="Pay requests">
-          <ul className="m-0 list-none divide-y divide-tea-border p-0">
-            {pendingPay.map(grant => (
-              <PayAccessRequestRow key={grant.id} grant={grant} busy={payAccessBusy} onApprove={() => onApprovePayAccess?.(grant.id)} onDecline={() => onDeclinePayAccess?.(grant.id)} />
-            ))}
-          </ul>
-        </LedgerBlock>
-      )}
-      {teaCredit && (
-        <LedgerBlock id="tea-credit" label="Tea credit">
-          <ul className="m-0 list-none p-0">
-            <LedgerRow
-              tile={<LedgerTile mark={['·']} />}
-              title={teaCredit.available > 0 ? 'Ready to use on tea' : 'From the tables you host'}
-              meta="Credit in tea, from the tables you host"
-              amount={teaCredit.available > 0 ? formatCredit(teaCredit.available, teaCredit.currency) : null}
-              to={TEA_CREDIT_PATH}
-              end={<LedgerGo to={TEA_CREDIT_PATH}>Open</LedgerGo>}
-            />
-          </ul>
-        </LedgerBlock>
-      )}
-    </LedgerGroup>
-  ) : null;
+  // ── Coming up ───────────────────────────────────────────────────────────
+  const onTheirWay = openOrders.filter(order => !payOrders.some(pay => pay.id === order.id));
+  const coming = [
+    ...myTables.map(table => (
+      <LedgerLine
+        key={`table-${table.id}`}
+        tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
+        title={table.title}
+        meta={['You host', dayWords(table.event_date, table.timezone), table.area_hint, `${table.guests.confirmed} of ${table.seats} seats taken`].filter(Boolean).join(' · ')}
+        to={tablePath(table.id)}
+      />
+    )),
+    ...nextSeats.slice(0, 2).map(seat => (
+      <LedgerLine
+        key={`seat-${seat.id}`}
+        tile={<LedgerTile photo={seat.photo} mark={dayMark(seat.event_date, seat.timezone)} />}
+        title={seat.title}
+        meta={[dayWords(seat.event_date, seat.timezone), seat.area, seatWords(seat)].filter(Boolean).join(' · ')}
+        to={`/event/${encodeURIComponent(seat.slug)}`}
+      />
+    )),
+    ...onTheirWay.map(order => (
+      <LedgerLine
+        key={`order-${order.id}`}
+        tile={<LedgerTile mark={dayMark(order.created_at)} />}
+        title={`Order ${order.invoice_number}`}
+        meta={[order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null, formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])].filter(Boolean).join(' · ')}
+        to={`/account/orders/${encodeURIComponent(order.id)}`}
+      />
+    )),
+  ];
 
-  const needs = [site, shop, hosting].filter(Boolean);
-
-  // ── What is yours ───────────────────────────────────────────────────────
+  // ── Yours ───────────────────────────────────────────────────────────────
   const yours = (
-    <LedgerGroup name={LEDGER_GROUPS.yours} key="yours">
+    <>
       <YourPlace signedIn={signedIn} hasTea={(chest.data?.items?.length ?? 0) > 0} />
-      {nextSeats.length > 0 && (
-        <LedgerBlock id="next-seat" label="Your next seat">
-          <ul className="m-0 list-none p-0">
-            {nextSeats.slice(0, 2).map(seat => (
-              <LedgerRow
-                key={seat.id}
-                testId="ledger-next-seat"
-                tile={<LedgerTile photo={seat.photo} mark={dayMark(seat.event_date, seat.timezone)} />}
-                title={seat.title}
-                meta={[dayWords(seat.event_date, seat.timezone), seat.area].filter(Boolean).join(' · ')}
-                note={[seat.host ? `Hosted by ${seat.host}.` : null, seatWords(seat)].filter(Boolean).join(' ')}
-                to={`/event/${encodeURIComponent(seat.slug)}`}
-                end={<LedgerGo to={`/event/${encodeURIComponent(seat.slug)}`} gold>Open pass</LedgerGo>}
-              />
-            ))}
-          </ul>
-        </LedgerBlock>
-      )}
-      {openOrders.length > 0 && (
-        <LedgerBlock id="orders" label="Your orders" to="/account/orders">
-          <ul className="m-0 list-none p-0">
-            {openOrders.map(order => {
-              const path = `/account/orders/${encodeURIComponent(order.id)}`;
-              return (
-                <LedgerRow
-                  key={order.id}
-                  tile={<LedgerTile mark={dayMark(order.created_at)} />}
-                  title={`Order ${order.invoice_number}`}
-                  meta={order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null}
-                  note={null}
-                  amount={formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])}
-                  to={path}
-                  end={<span className="flex items-center gap-2"><OrderJourneyStatus journey={normalizeJourney(order.journey)} variant="inline" /><LedgerGo to={path}>Open</LedgerGo></span>}
-                />
-              );
-            })}
-          </ul>
-        </LedgerBlock>
-      )}
-      {pastSeats.length > 0 && (
-        <LedgerBlock id="your-sits" label="Your sits" to="/account/sits">
-          <ul className="m-0 list-none p-0">
-            {pastSeats.slice(0, 4).map(seat => (
-              <LedgerRow
-                key={seat.id}
-                tile={<LedgerTile photo={seat.photo} mark={dayMark(seat.event_date, seat.timezone)} />}
-                title={seat.title}
-                meta={[dayWords(seat.event_date, seat.timezone), seat.host ? `with ${seat.host}` : null, seat.area].filter(Boolean).join(' · ')}
-                to={`/event/${encodeURIComponent(seat.slug)}`}
-                end={<LedgerGo to={`/event/${encodeURIComponent(seat.slug)}`}>Open</LedgerGo>}
-              />
-            ))}
-          </ul>
-        </LedgerBlock>
-      )}
       <LedgerBlock id="tea-chest" label="Your Tea Chest" {...(chestIsStock ? { onOpen: () => openChestStock.mutate() } : { to: '/account/cellar' })} line={chestTeas.length > 0 ? 'Taste one, and write what you thought.' : null}>
         {openChestStock.error && <p role="alert" className="m-0 py-2 font-body text-ui-13 text-tea-text-sec">{openChestStock.error.message}</p>}
         <ul className="m-0 list-none p-0">
@@ -409,7 +348,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       </LedgerBlock>
       {keptTeas.length > 0 && (
         <LedgerBlock id="teas-kept" label="Teas you kept" to={favouritesPath()}>
-          <LedgerTeas wide={needs.length === 0} teas={keptTeas.slice(0, 8).map(tea => ({ id: tea.id, name: tea.name, meta: tea.type, photo: tea.image_url, to: tea.path }))} />
+          <LedgerTeas teas={keptTeas.slice(0, 8).map(tea => ({ id: tea.id, name: tea.name, meta: tea.type, photo: tea.image_url, to: tea.path }))} />
         </LedgerBlock>
       )}
       {lastTasting && (
@@ -425,24 +364,81 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
           </ul>
         </LedgerBlock>
       )}
-      {dispositionName === null && (
-        <LedgerBlock id="discover" label="Find your tea">
+      {pastSeats.length > 0 && (
+        <LedgerBlock id="your-sits" label="Your sits" to="/account/sits">
           <ul className="m-0 list-none p-0">
-            <LedgerRow tile={<LedgerTile mark={['?']} />} title="A few questions, and a first tea to try" to="/discover" end={<LedgerGo to="/discover">Begin</LedgerGo>} />
+            {pastSeats.slice(0, 4).map(seat => (
+              <LedgerLine
+                key={seat.id}
+                tile={<LedgerTile photo={seat.photo} mark={dayMark(seat.event_date, seat.timezone)} />}
+                title={seat.title}
+                meta={[dayWords(seat.event_date, seat.timezone), seat.host ? `with ${seat.host}` : null, seat.area].filter(Boolean).join(' · ')}
+                to={`/event/${encodeURIComponent(seat.slug)}`}
+              />
+            ))}
           </ul>
         </LedgerBlock>
       )}
-    </LedgerGroup>
+      {teaCredit && (
+        <LedgerBlock id="tea-credit" label="Tea credit">
+          <ul className="m-0 list-none p-0">
+            <LedgerLine
+              tile={<LedgerTile mark={['·']} />}
+              title={teaCredit.available > 0 ? `${formatCredit(teaCredit.available, teaCredit.currency)} ready to use on tea` : 'From the tables you host'}
+              meta="Credit in tea, from the tables you host"
+              to={TEA_CREDIT_PATH}
+            />
+          </ul>
+        </LedgerBlock>
+      )}
+    </>
   );
 
-  const foot = (
-    <footer className="mt-8 border-t border-tea-border pt-2" data-block="foot">
-      <LedgerDoors doors={[
-        ...(membershipsCount > 1 ? [{ label: 'All your tables', onClick: onOpenLocationSwitcher }] : []),
-        { label: 'Settings', to: '/account/settings' },
-        { label: 'Sign out', onClick: onSignOut },
-      ]} />
-    </footer>
+  // ── Doors ───────────────────────────────────────────────────────────────
+  const begins = [
+    ...(mayHost && myTables.length === 0 ? [{ id: 'host', title: 'Host a table', meta: 'Free to host, and your record is yours.', to: HOST_TABLE_PATH }] : []),
+    ...(dispositionName === null ? [{ id: 'discover', title: 'Find your tea', meta: 'A few questions, and a first tea to try', to: '/discover' }] : []),
+  ];
+  const doors = (
+    <>
+      {hasManageRoom && (
+        <div data-block="manage">
+          <LedgerSub>Manage</LedgerSub>
+          <LedgerDoorGrid doors={manageRooms.length > 0 ? manageRooms.map(room => ({ id: room.id, label: room.label, to: room.path, Icon: room.Icon })) : [{ id: 'manage', label: 'Manage', to: manageEntryPath }]} />
+        </div>
+      )}
+      {isOwnerTier && (
+        <LedgerBlock id="the-shop" label="The shop">
+          <React.Suspense fallback={<p className="py-3 font-body text-ui-13 italic text-tea-text-sec">Opening…</p>}>
+            <ShopFolds />
+          </React.Suspense>
+        </LedgerBlock>
+      )}
+      {isPlatformOwner && (
+        <LedgerBlock id="site-doors" label="The site">
+          <LedgerDoors doors={[
+            ...(canReadAtlas ? [{ label: 'Tea atlas', to: ATLAS_ROOT }] : []),
+            { label: 'Library', to: '/account/docs' },
+            ...(siteProblemCount === 0 ? [{ label: 'Fixes', to: '/account/fixes' }] : []),
+          ]} />
+        </LedgerBlock>
+      )}
+      {begins.length > 0 && (
+        <div data-block="begin">
+          <LedgerSub>Begin</LedgerSub>
+          <ul className="m-0 list-none p-0">
+            {begins.map(door => <LedgerLine key={door.id} title={door.title} meta={door.meta} to={door.to} />)}
+          </ul>
+        </div>
+      )}
+      <footer className="mt-4" data-block="foot">
+        <LedgerDoors doors={[
+          ...(membershipsCount > 1 ? [{ label: 'All your tables', onClick: onOpenLocationSwitcher }] : []),
+          { label: 'Settings', to: '/account/settings' },
+          { label: 'Sign out', onClick: onSignOut },
+        ]} />
+      </footer>
+    </>
   );
 
   // The few things a person puts on their table themselves, one tap each,
@@ -455,12 +451,11 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
     ...(!avatarDataUrl ? [{ label: 'Your photo', onClick: onAvatarClick }] : []),
   ];
 
-  // A short list of things waiting takes the narrow column, so neither side stands empty.
-  const heavy = isSeller || (isPlatformOwner && siteProblemCount > 0);
+  const lowerCols = coming.length > 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';
 
   return (
-    <div className="mx-auto w-full max-w-[76rem] pb-12 lg:px-10" data-testid="your-table-ledger">
-      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-tea-border px-4 pb-4 pt-8 lg:px-0 lg:pt-12">
+    <div className="mx-auto w-full max-w-[76rem] px-4 pb-12 lg:px-10" data-testid="your-table-ledger">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-tea-border pb-4 pt-8 lg:pt-12">
         <button
           type="button"
           onClick={onAvatarClick}
@@ -477,26 +472,27 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         </div>
       </header>
 
-      <nav className="border-b border-tea-border px-4 lg:px-0" aria-label="Add to your table" data-block="add">
+      <nav className="border-b border-tea-border" aria-label="Add to your table" data-block="add">
         <LedgerDoors label="Add" doors={addDoors} />
       </nav>
 
-      {needs.length > 0 ? (
-        <div className="lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-10">
-          <div className={`bg-tea-surface px-4 pb-6 pt-1 lg:px-6 ${heavy ? 'lg:col-span-7' : 'lg:col-span-5'}`} data-column="needs">
-            {needs}
-          </div>
-          <div className={`px-4 pb-6 pt-1 lg:px-0 ${heavy ? 'lg:col-span-5' : 'lg:col-span-7'}`} data-column="yours">
-            {yours}
-            {foot}
-          </div>
-        </div>
-      ) : (
-        <div className="mx-auto max-w-3xl px-4 pb-6 pt-1 lg:px-0" data-column="yours">
-          {yours}
-          {foot}
-        </div>
+      {needGroups.length > 0 && (
+        <LedgerSection id="needs" title="Needs you" className="pb-2">
+          <div className="lg:grid lg:grid-cols-3 lg:items-start lg:gap-x-10" data-column="needs">{needGroups}</div>
+        </LedgerSection>
       )}
+
+      <div className={`lg:grid lg:items-start lg:gap-x-10 ${lowerCols}`}>
+        {coming.length > 0 && (
+          <LedgerSection id="coming" title="Coming up">
+            <ul className="m-0 mt-3 list-none border-t border-tea-border p-0">{coming}</ul>
+          </LedgerSection>
+        )}
+        <LedgerSection id="yours" title="Yours">
+          <div data-column="yours">{yours}</div>
+        </LedgerSection>
+        <LedgerSection id="doors" title="Doors">{doors}</LedgerSection>
+      </div>
     </div>
   );
 };
