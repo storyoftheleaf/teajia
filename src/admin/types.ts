@@ -359,6 +359,8 @@ export interface Customer {
   vendorCode?: string;
   /** The vendor's automatic V code (migration 0155); finds the vendor too. */
   vendorShortCode?: string;
+  /** The vendor's name in Chinese (migration 0035), as on their card or shop sign. */
+  chinese_name?: string;
   face_photo?: string;
   /** The whole photo the face was cut from, for reframing (migration 0153). */
   face_photo_original?: string;

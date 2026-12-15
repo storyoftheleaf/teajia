@@ -3,7 +3,7 @@ import { ScanFace } from 'lucide-react';
 import { Modal } from '../shared/Modal';
 import { Button } from '../shared/Button';
 import { VendorFace } from './VendorFace';
-import { filterFaceVendors, orderFaceVendors, type FaceVendor } from './vendorFaces';
+import { faceVendorLine, filterFaceVendors, orderFaceVendors, type FaceVendor } from './vendorFaces';
 
 /**
  * Pick a vendor by face. Every vendor as a big photo with the name under it;
@@ -43,9 +43,9 @@ export const VendorFaceSheet: React.FC<{
           data-testid="vendor-face-option"
           className={`group w-full text-left rounded-xl p-1.5 transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 ${isSelected ? 'bg-tea-accent-sub' : ''}`}
         >
-          <VendorFace name={v.name} photo={v.photo} shape="tile" className={isSelected ? 'border-tea-gold' : 'group-hover:border-tea-gold'} />
+          <VendorFace name={v.name} photo={v.photo} shape="tile" label={v.code} className={isSelected ? 'border-tea-gold' : 'group-hover:border-tea-gold'} />
           <span className={`mt-1.5 block truncate text-ui-13 ${isSelected ? 'text-tea-gold' : 'text-tea-text'}`}>{v.name}</span>
-          {v.company && <span className="block truncate text-ui-12 text-tea-text-sec">{v.company}</span>}
+          {faceVendorLine(v) && <span className="block truncate text-ui-12 text-tea-text-sec">{faceVendorLine(v)}</span>}
         </Button>
       </li>
     );
@@ -58,7 +58,7 @@ export const VendorFaceSheet: React.FC<{
           type="search"
           value={query}
           onChange={e => setQuery(e.target.value)}
-          placeholder="Name, shop or country"
+          placeholder="Name, Chinese name, shop or V code"
           aria-label="Narrow the vendors"
           autoComplete="off"
           className="input-field min-h-tap w-full px-3 py-2 text-ui-16"
