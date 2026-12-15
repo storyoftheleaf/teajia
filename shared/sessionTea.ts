@@ -49,3 +49,14 @@ export type SessionPhotograph = {
 export type SessionGuestItem =
   | { kind: 'photo'; src: string; alt: string; by: SessionSignature; words?: string; tags?: string[] }
   | { kind: 'note'; text: string; by: SessionSignature };
+
+/** A guest's one line on their photograph of a sit. */
+export const SIT_PHOTO_WORDS_LIMIT = 140;
+export type SitTagKind = 'tea' | 'space' | 'person';
+export type SitTag = { kind: SitTagKind; ref: string };
+/** What a guest may name on a photograph of a sit they were at (worker/src/sitTablePhotos.ts). */
+export type SitTagOptions = {
+  teas: { id: string; name: string }[];
+  space: { id: string; name: string } | null;
+  people: { id: string; name: string }[];
+};

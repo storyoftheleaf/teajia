@@ -1,11 +1,10 @@
 import { useEffect, useId, useRef, useState, type ReactElement } from 'react';
+import { SIT_PHOTO_WORDS_LIMIT } from '../../../shared/sessionTea';
 import { Button } from '../shared/Button';
 import { Modal } from '../shared/Modal';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 import { prepareSetupPhoto } from '../events/PrivateKeptSetupPhotos';
 import { useAddSitPhotos, useRecapSeat, type SitTag, type SitTagOptions } from '../../lib/publicSitRecap';
-
-const WORDS_MOST = 140;
 
 /**
  * "Add a photo" for someone who sat at the table (Adrian, 2026-12-15): pick,
@@ -99,7 +98,7 @@ function WhatsInIt({ slug, photos, options, onClose, onDone }: {
         ))}
         <div className="grid gap-2">
           <label htmlFor={wordsId} className="font-sans text-ui-11 uppercase tracking-[0.12em] text-tea-gold">A line, if you like</label>
-          <input id={wordsId} className="input-field w-full p-3 text-ui-16" maxLength={WORDS_MOST} value={words}
+          <input id={wordsId} className="input-field w-full p-3 text-ui-16" maxLength={SIT_PHOTO_WORDS_LIMIT} value={words}
             onChange={event => setWords(event.target.value)} />
         </div>
         {add.isError && <p role="alert" className="m-0 text-ui-13 text-tea-text-sec">Could not put it on the table. Try again.</p>}

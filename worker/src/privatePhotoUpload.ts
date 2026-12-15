@@ -30,7 +30,7 @@ export async function readPrivatePhotoUpload(request: Request, acceptsTeaId = fa
   if (teaId && (!acceptsTeaId || typeof teaId !== 'string')) {
     return { error: privatePhotoResponse({ error: 'That tea is not part of this photo subject.' }, 400) };
   }
-  return { photoId: requestedId || crypto.randomUUID(), image, teaId };
+  return { photoId: requestedId || crypto.randomUUID(), image, teaId, form: form as FormData };
 }
 
 export async function validatePrivatePhotoBytes(image: File) {

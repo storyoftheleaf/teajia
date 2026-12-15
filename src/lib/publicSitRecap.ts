@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { PublicSessionTea, SessionGuestItem, SessionPerson, SessionPhotograph, SessionSignature } from '../../shared/sessionTea';
+import type { PublicSessionTea, SessionGuestItem, SessionPerson, SessionPhotograph, SessionSignature, SitTag, SitTagOptions } from '../../shared/sessionTea';
 import { API_URL, authedFetch, fetchWithTimeout } from './api';
 import { REVOCABLE_QUERY } from './revocableQuery';
 import { useAppStore } from './store';
@@ -47,13 +47,7 @@ export function usePublicSitRecap(slug: string) {
   });
 }
 
-/** What a guest may name on a photograph of a sit they were at (worker/src/sitTablePhotos.ts). */
-export type SitTagOptions = {
-  teas: { id: string; name: string }[];
-  space: { id: string; name: string } | null;
-  people: { id: string; name: string }[];
-};
-export type SitTag = { kind: 'tea' | 'space' | 'person'; ref: string };
+export type { SitTag, SitTagOptions };
 
 export type RecapSeat = {
   seated: boolean;

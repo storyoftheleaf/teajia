@@ -20,18 +20,11 @@ import { readSessionServedTeas } from './sessionServedTeas';
 import { readShownSpace } from './teaSpacePages';
 import { spaceSaidYes } from './teaSpaceAsks';
 
-export type SitTagKind = 'tea' | 'space' | 'person';
-export type SitTag = { kind: SitTagKind; ref: string };
-/** What a guest may name on a photograph of this sit. Seen only by its guests. */
-export type SitTagOptions = {
-  teas: { id: string; name: string }[];
-  space: { id: string; name: string } | null;
-  people: { id: string; name: string }[];
-};
+import { SIT_PHOTO_WORDS_LIMIT, type SitTag, type SitTagKind, type SitTagOptions } from '../../shared/sessionTea';
+
+export type { SitTag, SitTagKind, SitTagOptions };
 type Event = { id: string; account_id: string; title: string };
 
-/** A guest's words on their photograph: one line. */
-export const SIT_PHOTO_WORDS_LIMIT = 140;
 /** The most photographs one guest adds to one sit (the private copy's own limit). */
 const PER_GUEST = 12;
 const MOST_TAGS = 16;
@@ -103,18 +96,24 @@ export async function addSitPhoto(request: Request, db: D1Database, bucket: R2Bu
   const seat = await seatOf(db, event, userId);
   if (!seat) return response({ error: 'Only someone who sat at this table can add to it.' }, 403);
   if (!bucket) return response({ error: 'Photo storage is unavailable.' }, 503);
-  const form = await request.clone().formData().catch(() => null);
   const upload = await readPrivatePhotoUpload(request, true);
   if (upload.error) return upload.error;
-  const wordsValue = form?.get('words');
+  const { form } = upload;
+  const wordsValue = form.get('words');
   const words = typeof wordsValue === 'string' ? wordsValue.trim().replace(/\s+/g, ' ') : '';
   if (words.length > SIT_PHOTO_WORDS_LIMIT) return response({ error: `Keep the line to ${SIT_PHOTO_WORDS_LIMIT} characters.` }, 400);
   const options = await sitTagOptions(db, event);
-  const tags = checkSitTags(form?.get('tags'), options);
+  const tags = checkSitTags(form.get('tags'), options);
   if (!tags) return response({ error: 'Name only the teas, the space and the people of this sit.' }, 400);
   const teaId = upload.teaId ? String(upload.teaId) : tags.find(tag => tag.kind === 'tea')?.ref ?? null;
   const tea = teaId ? options.teas.find(item => item.id === teaId) : null;
   if (teaId && !tea) return response({ error: 'That tea was not poured at this sit.' }, 400);
+  // A retry of a request that already landed (same photo id) is the same photograph, not a second one.
+  const already = await db.prepare(
+    `SELECT id FROM sit_photo_public_permissions WHERE account_id = ? AND user_id = ? AND event_id = ? AND photo_id = ?
+       AND audience = 'public_recap' AND revoked_at IS NULL`,
+  ).bind(event.account_id, userId, event.id, upload.photoId).first<{ id: string }>();
+  if (already) return response({ id: already.id }, 200);
   const credit = firstName(seat.full_name) || 'A guest';
   const alt = (words || (tea ? `Photo of ${tea.name}` : `Photo from ${event.title}`)).slice(0, 250);
 

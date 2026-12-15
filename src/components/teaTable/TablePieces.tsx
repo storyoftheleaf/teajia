@@ -59,12 +59,6 @@ export function PieceBy({ children }: { children: ReactNode }) {
 }
 
 /**
- * A sit its host put on the table: everyone's photographs from it as one
- * sheet, the host's note, who poured, and the teas in the shop's own rows
- * (SessionTeas: Save, Taste and the shop's page). The recap itself is read
- * from its public answer, the same one /event/:slug/recap shows.
- */
-/**
  * Under an opened photograph of a sit: the guest's own line, what is in it
  * (the tea, the space, the people they named) and who took it.
  */
@@ -79,6 +73,12 @@ export function PhotoWords({ photo, tea }: { photo: { words?: string; tags?: str
   );
 }
 
+/**
+ * A sit its host put on the table: everyone's photographs from it as one
+ * sheet, the host's note, who poured, and the teas in the shop's own rows
+ * (SessionTeas: Save, Taste and the shop's page). The recap itself is read
+ * from its public answer, the same one /event/:slug/recap shows.
+ */
 export function SitPiece({ item }: { item: TeaTableRecap }) {
   const recap = usePublicSitRecap(item.slug).data;
   const photos: SheetPhoto[] = [];
