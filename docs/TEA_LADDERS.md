@@ -32,7 +32,7 @@ written once, in the Wisdom Base, and every tea on that rung uses it.
 | **Plant** | the bush (mother bush, single old bush) › line or aroma type (Jilong Kan, Zhi Lan Xiang) › cultivar (Rou Gui, Tieguanyin) › the tree's age (mother tree, old tree or gushu, big tree, plantation bush) | variety sections on type pages (`dancong.md#mi-lan-xiang`), cultivar records and stories, grade pages with `class: any` (gushu, wild) | `cultivar`, name words |
 | **Place** | garden or village › mountain › area › region | `tea_area` and `major_region` pages, origin records | `origin_region`, `origin_country`, name words |
 | **Picking and making** | a named recipe or process (7572, GABA, charcoal roast, Pre-Qingming, tender bud, Palace) › how the kind is made › how the family is made | `leaf_grade` pages, process sections, `TEA_PROCESSES`, marks | name words, `processing_notes` |
-| **Time** | this lot's years and keeping › the kind's age band (`age-young`, `age-aged`) › how the family ages | age-band and `notice-aged` sections on type pages | `year`, the lot's keeping |
+| **Age** (Adrian, 2026-12-15: "It's age, not time") | this lot's years and keeping › the kind's age band (`age-young`, `age-aged`) › how the family ages | age-band and `notice-aged` sections on type pages | `year`, the lot's keeping |
 | **Flavor** | a named note (sticky rice, ginseng, betel nut, orchid) › its family of notes › what people notice in the kind | `notice-*` sections; flavor pages (to build, section 8) | name words, Adrian's own tasting |
 | **Story** | a named tea or a maker's lot (San He, Amitabha) › its maker or factory | `named_tea` pages, producer pages, `lotNames.ts` | name words, record |
 
