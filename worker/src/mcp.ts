@@ -1444,6 +1444,7 @@ async function stockPlacesFor(env: Env, accountId: string, product: any) {
  *  under its threshold in grams, or a piece of teaware with none left. A
  *  teaware threshold is a gram default nobody set for pots (100 on every
  *  teapot listed every one-off piece as low), so units are what count there. */
+// Same rule as shared/lowStock.ts (the site's isLowStock); change both together.
 const LOW_STOCK_SQL = `status IN ('Active', 'Sold Out') AND low_stock_threshold IS NOT NULL
   AND CASE WHEN type = 'Teaware' THEN COALESCE(quantity_units, 0) <= 0 ELSE COALESCE(stock_grams, 0) < low_stock_threshold END`;
 
