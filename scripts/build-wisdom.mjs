@@ -93,6 +93,8 @@ const cultivars = [...byName.values()]
       originRegion: row.origin_region?.trim() || undefined,
       developedYear: Number.isInteger(year) ? year : undefined,
       parentage: row.parentage?.trim() || undefined,
+      // The name in English, when the description opens with it: 'Orchid Fragrance'.
+      meaning: row.description?.trim().match(/^'([^']+)'\./)?.[1],
       story: {
         description: row.description?.trim() || '',
         plantType: row.plant_type?.trim() || '',

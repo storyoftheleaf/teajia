@@ -10,9 +10,8 @@ import type { Fact } from '../wisdom/FactGrid';
  * between hairlines: the year, and what sets this tea apart (wild trees, a
  * mother tree and its age), or the form when the record names no plant. Then
  * one plain line. For a tea the line carries the facts itself (Adrian,
- * 2026-12-15): a fact the line already names becomes a link in it, Tea family
- * goes when the type is named, and anything left joins the line as a few
- * words, never a row. Other pieces keep the ledger: one fact per line, labels
+ * 2026-12-15): it is built from the records (teaIntroduction) and a fact it
+ * names becomes a link in it; nothing is tacked on as a list. Other pieces keep the ledger: one fact per line, labels
  * in a fixed column, groups split by a hairline. The tasting place closes the
  * box (`cup`, see TeaCup).
  *
@@ -20,7 +19,7 @@ import type { Fact } from '../wisdom/FactGrid';
  * the same thing is not printed twice.
  */
 const GROUPS: string[][] = [
-  ['Tea family', 'Type', 'Grade', 'Leaf cultivar', 'Named tea'],
+  ['Tea family', 'Kind', 'Type', 'Grade', 'Leaf cultivar', 'Aroma type', 'Named tea'],
   ['Location', 'Elevation'],
 ];
 
@@ -32,13 +31,6 @@ export interface TeaFactsHead {
   /** What sets the tea apart, beside the year: { value: 'Wild', label: 'trees' }. */
   plant?: { value: string; label: string };
 }
-
-/** Words a leftover fact adds to a tea's line: "Gushu grade", "Shui Xian cultivar". */
-const LINE_WORDS: Record<string, (value: string) => string> = {
-  Grade: value => `${value} grade`,
-  'Leaf cultivar': value => /cultivar/i.test(value) ? value : `${value} cultivar`,
-  Elevation: value => `grown at ${value}`,
-};
 
 /** The line with every fact it names turned into that fact's link, first mention only. */
 function linkedLine(text: string, facts: Fact[]): { nodes: ReactNode[]; named: Set<Fact> } {
@@ -60,7 +52,7 @@ function linkedLine(text: string, facts: Fact[]): { nodes: ReactNode[]; named: S
   let at = 0;
   for (const { start, end, fact } of spans) {
     if (start > at) nodes.push(text.slice(at, start));
-    nodes.push(<Link key={fact.label} to={fact.to!} state={fact.state} className="tea-facts__link">{text.slice(start, end)}</Link>);
+    nodes.push(<Link key={`${fact.label}:${fact.value}`} to={fact.to!} state={fact.state} className="tea-facts__link">{text.slice(start, end)}</Link>);
     at = end;
   }
   if (at < text.length) nodes.push(text.slice(at));
@@ -103,21 +95,6 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
   const isTea = Boolean(headGiven);
   const pool = facts.filter(fact => !inHead.has(fact.label));
   const named = isTea && summary ? linkedLine(summary, pool) : undefined;
-  const typed = pool.some(fact => fact.label === 'Type' || fact.label === 'Kind');
-  // Already said: the place (in the head and the line), the form (the line names it,
-  // or it is a figure), the family once a type is named.
-  const placeSaid = (value: string) => [region?.value, summary].some(text => text && value.split(',')[0].trim()
-    && text.toLowerCase().includes(value.split(',')[0].trim().toLowerCase()));
-  const leftover = isTea ? pool.filter(fact => !named?.named.has(fact)
-    && !['Piece', 'Form'].includes(fact.label)
-    && !(fact.label === 'Location' && placeSaid(fact.value))
-    && !(typed && fact.label === 'Tea family')) : [];
-  const extra = leftover.map(fact => {
-    // Parentheses hold a second name the plate and Wisdom already give: "Oolong (wulong)" reads "Oolong".
-    const plain = fact.value.replace(/\s*[(（][^)）]*[)）]/g, '').trim();
-    const words = LINE_WORDS[fact.label]?.(plain) ?? plain;
-    return fact.to ? <Link key={fact.label} to={fact.to} state={fact.state} className="tea-facts__link">{words}</Link> : <span key={fact.label}>{words}</span>;
-  });
   const ledger = isTea && summary ? [] : groups;
   if (!hasHead && !figures.length && !ledger.length && !summary && !cup) return null;
 
@@ -143,14 +120,13 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
       )}
       {summary && <p className="tea-facts__summary">
         {named ? named.nodes : summary}
-        {extra.length > 0 && <> {extra.map((words, index) => <span key={index}>{index > 0 && ', '}{words}</span>)}.</>}
       </p>}
       {ledger.length > 0 && (
         <div className="tea-facts__ledger">
           {ledger.map(group => (
             <dl key={group[0].label} className="tea-facts__group">
               {group.map(fact => (
-                <div key={fact.label} className="tea-facts__row">
+                <div key={`${fact.label}:${fact.value}`} className="tea-facts__row">
                   <dt className="tea-facts__label">{fact.label}</dt>
                   <dd className="tea-facts__value"><FactValue fact={fact} /></dd>
                 </div>

@@ -96,6 +96,11 @@ Adrian remembers sellers by face and by the Chinese name on their card, not by n
   <vendor's city>" and do not ask: storage is optional (Adrian, 2026-12-15: "You
   don't have to ask me about that, unless I say something about the storage. We
   can say it was stored dry in Guangzhou"). Take his words over it when he gives them.
+  The vendor's city says only where the seller keeps the tea now, never how long
+  it was there: the page says "stored dry in Guangzhou", never "kept there ever
+  since" or "since 2006" (Adrian, 2026-12-15: "That's not necessarily true. It
+  could have came there a year ago"). How long it was kept where is a fact only
+  the seller can give.
 
 ## 3. Money and stock
 
@@ -159,8 +164,8 @@ through the chain before composing. The type's general line is the last resort.
 **Write it to the ladders.** Which ladders the tea stands on, which one leads and
 how deep each goes decide what its page says: [TEA_LADDERS.md](../TEA_LADDERS.md).
 For an aged tea, how and where it was kept is the fact a careful buyer most wants:
-take it from the vendor's record first (step 2), else "Dry, <vendor's city>";
-never ask him for it.
+take it from the vendor's record first (step 2), else "Dry, <vendor's city>",
+which says where it is kept now and nothing about how long; never ask him for it.
 
 ## 6 to 8. His words, photos, publish
 

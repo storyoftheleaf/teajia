@@ -13,7 +13,11 @@
  *      the packed size the shop has learned for this tea, else for teas like
  *      it, else the planning allowance (src/lib/packingSizes.ts);
  *   3. the shop rate, which is also what every tea with no service keeps, so
- *      nothing moves until a service is picked. A fixed-price service cannot
+ *      nothing moves until a service is picked. A shop may name a default
+ *      service instead (accounts.default_freight_service_id; Adrian,
+ *      2026-12-15: "Always assume that traveling is at the price per ship,
+ *      unless I quote it at air cost"): a tea with no service of its own then
+ *      travels by that one, priced by its own packed size. A fixed-price service cannot
  *      price a gram, and a service since archived prices nothing: both fall
  *      back here and say so.
  *
@@ -43,6 +47,8 @@ export interface FreightDefaults {
   shipments: Record<string, { perKgUsd: number | null; dated: string }>;
   /** Packed sizes learned from the shop's shipments; absent means the planning allowances. */
   packing?: PackingSizes;
+  /** The service a tea with none of its own travels by; absent or null means the shop rate. */
+  defaultServiceId?: string | null;
 }
 
 export const NO_ROUTES: Pick<FreightDefaults, 'services' | 'shipments'> = { services: {}, shipments: {} };
@@ -74,7 +80,7 @@ export function freightFor(
   defaults: FreightDefaults,
 ): FreightAnswer {
   const shop: FreightAnswer = { perKgUsd: defaults.shopPerKgUsd, source: 'shop' };
-  const serviceId = product.freight_service_id;
+  const serviceId = product.freight_service_id || defaults.defaultServiceId;
   if (!serviceId) return shop;
   const service = defaults.services[serviceId];
   if (!service) return { ...shop, fellBack: 'gone' };
