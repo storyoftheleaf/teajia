@@ -3,8 +3,8 @@ import { Check } from '@phosphor-icons/react';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { SaveCollectionPicker } from './SaveCollectionPicker';
 
-/** How a tea row shows its leaf: on a plate of the kind's colour, the leaf its dense end, behind a glass tile. `tinted` is the first of them, a fixed plate over a rule; `close`, `open` and `even` round the plate, drop the rule and let the leaf run further, and differ in height and gap. */
-export type TeaPhotoLook = 'tinted' | 'close' | 'open' | 'even';
+/** How a tea row shows its leaf: on a plate of the kind's colour, the leaf its dense end, behind a glass tile. `tinted` is the first of them, a fixed plate over a rule; `long` and `bare` round the plate, drop the rule, run the leaf far across it and seat the price evenly, `bare` with the price as type alone. */
+export type TeaPhotoLook = 'tinted' | 'long' | 'bare';
 
 interface TeaSaveTileProps {
   year?: string | number | null;

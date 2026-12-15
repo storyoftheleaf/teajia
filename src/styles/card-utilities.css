@@ -4422,7 +4422,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   }
 }
 
-/* A tea's leaf on its row's own plate (a preview, /shop?look=12|15|16|17;
+/* A tea's leaf on its row's own plate (a preview, /shop?look=12|18|19;
    Adrian, 2026-12-15: "I like the tinted row... rounded corners slightly...
    the lines don't need to be beneath it... the leaves can go a bit further.
    Make sure it's only leaves"). Every row is a plate of its kind's colour
@@ -4509,51 +4509,78 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   border-radius: var(--radius-sm);
 }
 
-/* 15, 16 and 17: the dark gap does the separating, so the rule under the row
-   goes, and the leaf runs on past the tile before it thins. */
-.tea-ledger-row:is([data-photo-look="close"], [data-photo-look="open"], [data-photo-look="even"]) {
+/* 18 and 19, grown from 12 (Adrian, 2026-12-15: "more like 12 but the leaf I
+   want to be wider and more stretched out and the buffer around the price on
+   the top needs to sit better, right now it's too tall"). The dark gap does
+   the separating, so the rule under the row goes. The leaf is full strength
+   behind the tile only, drops to a quiet print before the name begins and
+   runs on under it to nothing, so the letters never sit on busy leaf. The
+   plate is as tall as what it holds plus one padding, and the tile is as
+   tall as the price and weigh, so the two ends of the row start and stop on
+   the same lines. */
+.tea-ledger-row:is([data-photo-look="long"], [data-photo-look="bare"]) {
   border-bottom-color: transparent;
-}
-
-/* 15, the close plate. About the height of today's row: plates sit close,
-   a thin seam of ground between them. */
-.tea-ledger-row[data-photo-look="close"] {
-  --plate-gap: 2px;
-  --plate-pad: 6px;
-  --plate-inset: 4px;
-  --leaf-reach: 96px;
-  --leaf-full: 68px;
-  --leaf-thin: 84px;
-  --leaf-clear: 22px;
-}
-
-/* 16, the open plate. A taller plate with real ground between it and the
-   next, and the leaf given the most room. */
-.tea-ledger-row[data-photo-look="open"] {
-  --plate-gap: 6px;
-  --plate-pad: 12px;
-  --plate-inset: 6px;
-  --leaf-reach: 102px;
-  --leaf-full: 70px;
-  --leaf-thin: 88px;
-  --leaf-clear: 28px;
-}
-
-/* 17, the even card. One measure everywhere: the card is that far in from
-   the screen, the tile that far in from the card on three sides and as tall
-   as the price and weigh beside it, and the cards that far apart. */
-.tea-ledger-row[data-photo-look="even"] {
-  --plate-gap: 4px;
+  --plate-gap: 5px;
   --plate-pad: 8px;
-  --plate-inset: 8px;
-  --leaf-reach: 94px;
-  --leaf-full: 64px;
-  --leaf-thin: 80px;
-  --leaf-clear: 24px;
+  --plate-inset: 7px;
+  --leaf-full: 62px;
+  --leaf-thin: 84px;
+  --leaf-calm: 0.52;
+  --step-hold: 24px;
 }
-.tea-ledger-row[data-photo-look="even"] .tea-save-tile {
+.tea-ledger-row:is([data-photo-look="long"], [data-photo-look="bare"]) .tea-ledger-underlay {
+  border-radius: var(--radius-md);
+}
+.tea-ledger-row:is([data-photo-look="long"], [data-photo-look="bare"]) .tea-ledger-leaf {
+  -webkit-mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) var(--leaf-full), rgb(var(--tea-bg-rgb) / var(--leaf-calm)) var(--leaf-thin), rgb(var(--tea-bg-rgb) / calc(var(--leaf-calm) * 0.7)) 60%, transparent 100%);
+  mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) var(--leaf-full), rgb(var(--tea-bg-rgb) / var(--leaf-calm)) var(--leaf-thin), rgb(var(--tea-bg-rgb) / calc(var(--leaf-calm) * 0.7)) 60%, transparent 100%);
+}
+.tea-ledger-row:is([data-photo-look="long"], [data-photo-look="bare"]) .tea-save-tile {
   align-self: stretch;
   height: auto;
+}
+.tea-ledger-row:is([data-photo-look="long"], [data-photo-look="bare"]) .tea-weigh {
+  gap: var(--weigh-gap);
+}
+/* The steps' row is as tall as the boxes drawn in it; the word between them
+   keeps its taller place to tap and simply overhangs. */
+.tea-ledger-row:is([data-photo-look="long"], [data-photo-look="bare"]) .tea-weigh-steps {
+  height: var(--step-hold);
+}
+/* The price keeps a full-height place to tap above its shorter box. */
+.tea-ledger-row:is([data-photo-look="long"], [data-photo-look="bare"]) .tea-weigh-price {
+  position: relative;
+  height: var(--price-hold);
+  align-items: center;
+  padding-top: 0;
+  line-height: 1;
+}
+.tea-ledger-row:is([data-photo-look="long"], [data-photo-look="bare"]) .tea-weigh-price::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--plate-pad)) 0 0;
+}
+
+/* 18, the long leaf. The leaf runs about two fifths of the plate; the price
+   keeps its keyline in a shorter box, one measure from the weigh under it. */
+.tea-ledger-row[data-photo-look="long"] {
+  --row-hold: 58px;
+  --price-hold: var(--control-h-sm);
+  --weigh-gap: 6px;
+  --leaf-reach: clamp(150px, 42%, 300px);
+}
+
+/* 19, the bare price. The leaf runs past half the plate, quieter under the
+   name; the price is type on the tint with the weigh beneath, no box. */
+.tea-ledger-row[data-photo-look="bare"] {
+  --row-hold: 52px;
+  --price-hold: 22px;
+  --weigh-gap: 6px;
+  --leaf-reach: clamp(190px, 56%, 380px);
+  --leaf-calm: 0.38;
+}
+.tea-ledger-row[data-photo-look="bare"] .tea-weigh-price {
+  border-color: transparent;
 }
 
 /* Name and origin sit together, centred on the save tile beside them.
