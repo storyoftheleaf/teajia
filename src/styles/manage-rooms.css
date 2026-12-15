@@ -3143,3 +3143,13 @@
   margin-left: auto;
   font-size: var(--fs-ui-12);
 }
+
+/* Purchases > Map: the logistics map's own night-indigo room (tokens --lm-*). */
+.logistics-map-page { background:var(--lm-bg); color:var(--lm-ink); padding:var(--lm-page-pad); }
+.logistics-map-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; margin-bottom:18px; max-width:1400px; }
+.logistics-map-title { font-family:var(--lm-fd); font-style:italic; font-weight:500; font-size:var(--lm-title); line-height:var(--lm-lh-1_05); color:var(--lm-ink); }
+.logistics-map-count { font-family:var(--lm-fb); color:var(--lm-sec); font-variant-numeric:tabular-nums; }
+.logistics-map-count b { font-family:var(--lm-fd); font-size:var(--lm-px-24); font-weight:500; color:var(--lm-ink); }
+.logistics-map-count .logistics-map-gap { color:var(--lm-gap); }
+.logistics-map-wait { color:var(--lm-sec); font-family:var(--lm-fd); font-style:italic; font-size:var(--lm-px-20); }
+.logistics-map-page .lmx { max-width:1400px; }

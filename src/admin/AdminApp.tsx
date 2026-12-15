@@ -92,6 +92,7 @@ const DraftsView = lazyPreload(() => import('./components/DraftsView').then((m) 
 const IntakeWorkspace = lazyPreload(() => import('./views/IntakeWorkspace').then((m) => ({ default: m.IntakeWorkspace })));
 const CatalogView = lazyPreload(() => import('./views/CatalogView').then((m) => ({ default: m.CatalogView })));
 const PurchaseOrdersPage = lazyPreload(() => import('./views/PurchaseOrdersPage').then((m) => ({ default: m.PurchaseOrdersPage })));
+const LogisticsMapPage = lazyPreload(() => import('./views/LogisticsMapPage').then((m) => ({ default: m.LogisticsMapPage })));
 const PeopleAuditView = lazyPreload(() => import('./components/PeopleAuditView'));
 const FairCapture = lazyPreload(() => import('../components/curate/fair/FairCapture'));
 const TeaCompass = lazyPreload(() => import('../components/TeaCompass'), ViewFallback);
@@ -610,6 +611,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               {/* Purchases live in Curate (bringing tea in) and the audit in Settings
                   since 2026-09-29; both were People tabs. Same gates as before. */}
               <Route path="purchase-orders" element={<ProtectedRoute hasAccess={isOwnerTier || hasStockBundle} isLoggingIn={!isLoggedIn}><AdminPage><PurchaseOrdersPage /></AdminPage></ProtectedRoute>} />
+              <Route path="purchase-orders/map" element={<ProtectedRoute hasAccess={isOwnerTier || hasStockBundle} isLoggingIn={!isLoggedIn}><AdminPage><LogisticsMapPage /></AdminPage></ProtectedRoute>} />
               <Route path="audit" element={<ProtectedRoute hasAccess={isOwnerTier || hasMembersBundle} isLoggingIn={!isLoggedIn}><AdminPage><PeopleAuditView /></AdminPage></ProtectedRoute>} />
               <Route path="team" element={<Navigate to={carryQuery("/admin/access", location.search)} replace />} />
               {/* The Manage list calls this room Members, so /admin/members is a

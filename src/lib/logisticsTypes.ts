@@ -170,3 +170,6 @@ export interface LogisticsServiceInput {
   currency: string;
 }
 export interface LogisticsService extends LogisticsServiceInput { id:string; active:boolean }
+
+/** A recorded freight bill (curate_freight_costs), as /api/freight-bills returns it. */
+export interface FreightBill { leg: string; mode: string | null; total_amount: number; currency: string; weight_kg: number | null; transit_days: number | null; observed_on: string }
