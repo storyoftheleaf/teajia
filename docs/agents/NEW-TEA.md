@@ -82,6 +82,12 @@ Adrian remembers sellers by face and by the Chinese name on their card, not by n
   beside every vendor field (Faces button) and all together at People › Suppliers
   › Faces (`/admin/people?tab=sources&layout=faces`).
 - A vendor with no face yet: ask for a photo and place it through the Faces tray.
+- **Take storage and origin from the vendor before asking anyone** (Adrian,
+  2026-12-15: "you know where he is from, then you would know the storage, and
+  you can pull from that"). Once the vendor is picked, read `curate_get_vendor`:
+  its city and address say where the tea was kept, and `knows.storage` says how.
+  Fill the tea's storage from it. Ask only when the vendor record has no storage
+  yet, and then save the answer on the vendor so every later tea from them has it.
 
 ## 3. Money and stock
 
@@ -130,8 +136,9 @@ through the chain before composing. The type's general line is the last resort.
 **Write it to the schema.** The lot's `description` and the composed About this
 tea follow [the listing schema](../PRODUCT_DESCRIPTION_STYLE.md#the-listing-part-by-part-the-schema):
 this lot, the name word by word, place, its years, the kind, then what people
-notice. For an aged tea, ask the seller how and where it was kept; that is the
-fact a careful buyer most wants and the one most often missing.
+notice. For an aged tea, how and where it was kept is the fact a careful buyer
+most wants: take it from the vendor's record first (step 2), and ask only when
+the record is empty.
 
 ## 6 to 8. His words, photos, publish
 
