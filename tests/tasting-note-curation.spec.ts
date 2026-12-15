@@ -257,28 +257,25 @@ test('a guest excerpt requires approval and an independent public placement', as
   await expect(page.getByRole('button', { name: 'Show on listing' })).toHaveAttribute('aria-pressed', 'true');
   expect(state.placements).toEqual([{ show_on_listing: true }]);
   await showPublic('listing', true);
-  const journalSection = page.getByRole('region', { name: 'From the tasting journal' });
+  // Guest words sit in the notes above the facts (Adrian, 2026-12-11); the shop's
+  // taste words close the facts box in "In the cup" (Adrian, 2026-12-15).
+  const journalSection = page.getByRole('region', { name: 'Notes' }).getByRole('group', { name: 'From the tasting journal' });
   const provenance = page.getByRole('region', { name: 'Provenance' });
-  const descriptorBox = page.getByRole('region', { name: 'Taste', exact: true }).locator('.alcove-record');
+  const descriptorBox = page.getByTestId('tea-cup');
   await expect(descriptorBox.getByText('Honey', { exact: true })).toBeVisible();
-  await expect(descriptorBox.getByRole('region', { name: 'From the tasting journal' })).toHaveCount(0);
-  const box = await descriptorBox.boundingBox();
-  const journal = await journalSection.boundingBox();
-  expect(journal!.y).toBeGreaterThan(box!.y + box!.height);
-  // The journal sits after the story, under "What people often notice"
-  // (Adrian, 2026-11-24), so it follows the facts box.
-  const expectJournalAfterFacts = async () => {
+  await expect(descriptorBox.getByRole('group', { name: 'From the tasting journal' })).toHaveCount(0);
+  const expectJournalBeforeFacts = async () => {
     await expect(provenance).toBeVisible();
     const factsElement = await provenance.elementHandle();
     expect(await journalSection.evaluate((journal, section) =>
-      Boolean(journal.compareDocumentPosition(section!) & Node.DOCUMENT_POSITION_PRECEDING), factsElement)).toBe(true);
+      Boolean(journal.compareDocumentPosition(section!) & Node.DOCUMENT_POSITION_FOLLOWING), factsElement)).toBe(true);
   };
-  await expectJournalAfterFacts();
+  await expectJournalBeforeFacts();
 
   state.clearDescriptors();
   await showPublic('listing', true);
   await expect(page.getByText('Honey', { exact: true })).toHaveCount(0);
-  await expectJournalAfterFacts();
+  await expectJournalBeforeFacts();
   await showPublic('homepage', false);
 
   await page.goto(reviewedPath);
@@ -291,7 +288,7 @@ test('a guest excerpt requires approval and an independent public placement', as
   await showPublic('listing', false);
   await showPublic('homepage', true);
   await page.goto(productPath);
-  await page.getByTestId('tea-cup').getByRole('button', { name: 'Add your tasting', exact: true }).click();
+  await page.getByTestId('tea-cup').getByRole('button', { name: 'Your tasting', exact: true }).click();
   await page.getByRole('button', { name: 'Withdraw offer' }).click();
   await expect(page.getByRole('button', { name: 'Send for approval' })).toBeVisible();
   await showPublic('homepage', false);

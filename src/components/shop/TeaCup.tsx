@@ -36,7 +36,7 @@ export function cupWords(item: Pick<InventoryItem, 'tasting' | 'tastingSource'>,
 export function TeaCup({ item, onTaste, written }: {
   item: InventoryItem;
   onTaste?: () => void;
-  /** This reader already wrote a tasting for this tea: their plate further down opens it. */
+  /** This reader already wrote a tasting for this tea: the button reopens it. */
   written?: boolean;
 }) {
   const { data } = useQuery({
@@ -45,14 +45,14 @@ export function TeaCup({ item, onTaste, written }: {
     staleTime: 5 * 60_000,
   });
   const words = cupWords(item, data?.found ?? []);
-  if (!words.length && (!onTaste || written)) return null;
+  if (!words.length && !onTaste) return null;
   return (
     <div className="tea-cup" data-testid="tea-cup">
       {words.length > 0 && <>
         <p className="tea-facts__label tea-cup__label">In the cup</p>
         <p className="tea-cup__words">{words.map((word, index) => <span key={word}>{index > 0 && <span aria-hidden="true" className="tea-cup__dot"> · </span>}{word}</span>)}</p>
       </>}
-      {onTaste && !written && <Button variant="quiet" size="sm" className="tea-cup__add" onClick={onTaste}>Add your tasting</Button>}
+      {onTaste && <Button variant="quiet" size="sm" className="tea-cup__add" onClick={onTaste}>{written ? 'Your tasting' : 'Add your tasting'}</Button>}
     </div>
   );
 }

@@ -3644,10 +3644,7 @@ export const api = {
     mainPage: async (slug: string) => handleResponse(await fetchWithTimeout(`${API_URL}/api/s/${encodeURIComponent(slug)}/tasting-excerpts`)),
     list: async (productId: string) => handleResponse(await fetchWithTimeout(`${API_URL}/api/products/${encodeURIComponent(productId)}/impressions`)),
   },
-
-  /** Taste words two or more tasters chose for a public tea, most found first (worker/src/tastingFound.ts). */
-  peopleFound: async (productId: string): Promise<{ found: { part: string; term: string }[] }> =>
-    handleResponse(await fetchWithTimeout(`${API_URL}/api/products/${encodeURIComponent(productId)}/people-found`)),
+  peopleFound: async (productId: string): Promise<{ found: { part: string; term: string }[] }> => handleResponse(await fetchWithTimeout(`${API_URL}/api/products/${encodeURIComponent(productId)}/people-found`)), // tastingFound.ts
 
   wisdomVerifications: {
     get: (accountId: string, entryKind: WisdomEntryKind, entryId: string): Promise<WisdomVerificationReceipt | null> =>
