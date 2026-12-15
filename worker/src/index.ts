@@ -11710,6 +11710,7 @@ function makePublicXrefHandler(tableName: string, fkColumn: string, sourceTable?
               p.shipping_rate_per_kg, p.freight_service_id, p.fixed_retail_price_usd,
               p.material, p.capacity_ml, p.teaware_category, p.quantity_units, p.piece_weight_g,
               p.tasting, p.tasting_source,
+              p.plant_kind, p.plant_age_years, p.place_mountain,
               (SELECT COUNT(*) > 0 FROM collection_items ci2
                  JOIN collections c2 ON c2.id = ci2.collection_id
                  JOIN collection_publications cp2 ON cp2.collection_id = c2.id
@@ -25973,7 +25974,7 @@ async function fetchPublicProductsForAccount(
               p.material, p.capacity_ml, p.teaware_category, p.teaware_details, p.quantity_units, p.piece_weight_g, p.sold_in_whole_units,
               p.personal_offer_pack_price_usd AS exact_pack_price_usd,
               p.tasting, p.tasting_source,
-              p.cultivar,
+              p.cultivar, p.plant_kind, p.plant_age_years, p.place_mountain,
               (SELECT COUNT(*) > 0 FROM collection_items ci
                  JOIN collections c ON c.id = ci.collection_id
                  JOIN collection_publications cp ON cp.collection_id = c.id
