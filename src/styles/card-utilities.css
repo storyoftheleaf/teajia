@@ -5504,11 +5504,20 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   max-inline-size: 100%;
 }
 
-/* Product page top, proposal D (Adrian, 2026-11-24).
-   The facts box: on a phone the Vintage / Format / Region bar sits above a
-   bordered sheet (summary, then ledger lines); from 768px the bar moves into
-   the box between the summary and the ledger, and the ledger splits in two. */
-.tea-facts { display: grid; margin: var(--space-4) var(--space-4) 0; }
+/* Product page top, look 1 (Adrian, 2026-12-15).
+   One sunken box under the photos: the region large and centred, the places
+   above it small, the Chinese name under them, then two figures between
+   hairlines (the year, and what sets the tea apart: wild trees, a mother
+   tree), then one plain line, then the ledger. Every number is lining
+   (DESIGN_SYSTEM.md, Typography). */
+.tea-facts {
+  display: grid;
+  margin: var(--space-4) var(--space-4) 0;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  background: var(--sunken-bg);
+  border: var(--border-w) solid var(--tea-keyline);
+  border-radius: var(--radius-xl);
+}
 .tea-facts__label {
   margin: 0;
   font-weight: var(--fw-medium); font-size: var(--fs-ui-10); line-height: 1.4; font-family: var(--font-sans);
@@ -5516,34 +5525,37 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   text-transform: uppercase;
   color: var(--tea-text-dim);
 }
-.tea-facts__band {
-  order: -1;
+.tea-facts__head { display: grid; justify-items: center; gap: var(--space-1); text-align: center; }
+.tea-facts__place { margin: 0; font-size: var(--fs-ui-22); line-height: 1.2; font-family: var(--font-display); color: var(--tea-text); text-wrap: balance; overflow-wrap: anywhere; }
+.tea-facts__area { margin: 0; }
+.tea-facts__han {
+  margin: var(--space-2) 0 0;
+  font-weight: 300;
+  font-size: var(--fs-ui-15);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  color: var(--tea-text-sec);
+}
+.tea-facts__figures {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: var(--space-4);
-  margin: 0 var(--space-1) var(--space-4);
-  padding: var(--space-3) var(--space-1);
-  border-block: var(--border-w) solid var(--tea-keyline);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: var(--space-4) 0 0;
+  padding-block: var(--space-4);
+  border-block: var(--border-w) solid var(--tea-border);
+  text-align: center;
 }
-/* Year and form are short and quiet at the ends; the region sits in the middle column, so it stays centred when either end is missing. */
-.tea-facts__band > div { min-inline-size: 0; }
-.tea-facts__band > [data-fact="vintage"] { grid-column: 1; text-align: start; }
-.tea-facts__band > [data-fact="region"] { grid-column: 2; text-align: center; }
-.tea-facts__band > [data-fact="form"] { grid-column: 3; text-align: end; }
-.tea-facts__band dd { margin: 0; font-size: var(--fs-ui-14); line-height: 1.35; font-family: var(--font-body); color: var(--tea-text-sec); overflow-wrap: anywhere; }
-.tea-facts__band > [data-fact="region"] dd { font-size: var(--fs-ui-19); line-height: 1.25; font-family: var(--font-display); color: var(--tea-text); text-wrap: balance; }
+.tea-facts__figures > div { min-inline-size: 0; display: grid; justify-items: center; gap: var(--space-2); }
+.tea-facts__figures > div + div { border-inline-start: var(--border-w) solid var(--tea-border); }
+.tea-facts__figures > div:only-child { grid-column: 1 / -1; }
+.tea-facts__figure { margin: 0; font-size: var(--fs-ui-28); line-height: 1; font-family: var(--font-display); color: var(--tea-text); font-variant-numeric: lining-nums; }
 .tea-facts__summary {
-  margin: 0;
-  padding: var(--space-4);
-  font-size: var(--fs-ui-17); line-height: 1.6; font-family: var(--font-body);
-  color: var(--tea-text);
-  border: var(--border-w) solid var(--tea-keyline);
-  border-block-end-color: var(--tea-border);
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-ui-15); line-height: 1.6; font-family: var(--font-body);
+  color: var(--tea-text-sec);
+  text-align: center;
+  text-wrap: pretty;
 }
-.tea-facts:not([data-has-ledger]) .tea-facts__summary { border-block-end-color: var(--tea-keyline); }
-.tea-facts__ledger { padding: var(--space-2) var(--space-4); border: var(--border-w) solid var(--tea-keyline); }
-.tea-facts[data-has-summary] .tea-facts__ledger { border-block-start: 0; }
+.tea-facts__ledger { margin-block-start: var(--space-4); padding-block-start: var(--space-2); border-block-start: var(--border-w) solid var(--tea-border); }
 .tea-facts__group { margin: 0; padding-block: var(--space-1); }
 .tea-facts__group + .tea-facts__group { border-block-start: var(--border-w) solid var(--tea-border); }
 .tea-facts__row {
@@ -5565,13 +5577,8 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-facts__link:hover { color: var(--tea-gold-lt); }
 .tea-facts__link:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
 @media (min-width: 48rem) {
-  .tea-facts { margin-inline: var(--space-4); border: var(--border-w) solid var(--tea-keyline); }
-  .tea-facts__summary, .tea-facts__ledger { border: 0; }
-  .tea-facts__band { order: 0; margin: 0; padding-inline: var(--space-1); }
-  .tea-facts[data-has-summary] .tea-facts__band { border-block-start: var(--border-w) solid var(--tea-border); }
-  .tea-facts:not([data-has-ledger]) .tea-facts__band { border-block-end: 0; }
-  .tea-facts:not([data-has-summary]) .tea-facts__band { border-block-start: 0; }
-  .tea-facts__ledger { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); padding-block: var(--space-3); }
+  .tea-facts { padding-inline: var(--space-8); }
+  .tea-facts__ledger { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); padding-block: var(--space-3) 0; }
   .tea-facts__group:only-child { grid-column: 1 / -1; }
   .tea-facts__group:first-child:not(:only-child) {
     grid-row: span 2;

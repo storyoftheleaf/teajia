@@ -55,5 +55,7 @@ export function publicProductToInventoryItem(p: PublicProduct): InventoryItem {
     // the plant. Without this the column exists, the API returns it, and the
     // band still finds nothing, which is how it read before.
     cultivar: p.cultivar,
+    plantKind: p.plantKind,
+    plantAgeYears: p.plantAgeYears,
   };
 }
