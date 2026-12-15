@@ -11,7 +11,7 @@ import { INSTAGRAM_URL } from '../../lib/siteMeta';
 
 /**
  * The foot of every page but Home: a photograph, Teajia's line and one way to
- * a table (Adrian, 2026-12-07). On a phone the bar with the four sections sits
+ * the tea table (Adrian, 2026-12-07; 2026-12-15). On a phone the bar with the four sections sits
  * right under it, so the sections are not repeated there; on the desk the
  * pages the rail does not show stand beside the photograph in four columns.
  */
@@ -50,7 +50,6 @@ function sections(): { name: string; to: string; links: FooterLinkItem[] }[] {
 
 const HOUSE: FooterLinkItem[] = [
   { label: 'About', to: '/about' },
-  { label: 'Start here', to: OFFERINGS_PATH },
   { label: 'Instagram', href: INSTAGRAM_URL },
   { label: 'Write to us', href: 'mailto:hello@teajia.com' },
   // Privacy stands with the house's own pages, not in the copyright line (Adrian, 2026-12-13).
@@ -73,10 +72,15 @@ function FooterLink({ label, to, href, className }: FooterLinkItem & { className
   );
 }
 
+/**
+ * The one invitation: what people have shared at the tables, not a calendar of
+ * what is coming (Adrian, 2026-12-15: "It's not really an event calendar. It's
+ * more of a toolkit."). Its words are a placeholder until he names them.
+ */
 function Invitation() {
   return (
-    <Link to="/events" className={`${TYPOGRAPHY_CLASSES.label} inline-flex min-h-tap items-center text-tea-gold ${focusRing}`}>
-      <span className="underline decoration-1 underline-offset-8">Come to a table</span>
+    <Link to={tableDoor()} className={`${TYPOGRAPHY_CLASSES.label} inline-flex min-h-tap items-center text-tea-gold ${focusRing}`}>
+      <span className="underline decoration-1 underline-offset-8">Visit the tea table</span>
     </Link>
   );
 }
