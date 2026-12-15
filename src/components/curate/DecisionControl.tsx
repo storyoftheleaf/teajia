@@ -79,7 +79,7 @@ export function rejectReasonNotes(notes: string | undefined, reason: string): st
  * WaitingRow's own behaviour; a row that already says it (`quiet={false}`)
  * draws the words only. `look` is one of the three looks Adrian picks from.
  */
-export function DecisionPair({ value, onChange, onAddReason, look = 1, full = false, quiet = true, note, disabled = false, label = 'Want or reject', testId = 'decision-pair' }: {
+export function DecisionPair({ value, onChange, onAddReason, look = 1, full = false, quiet = true, note, disabled = false, label = 'Want or reject', testId = 'decision-pair', have }: {
   value: PairAnswer;
   onChange: (next: PairAnswer) => void | Promise<void>;
   /** Opens today's "Reject tea" sheet for a reason. */
@@ -92,6 +92,10 @@ export function DecisionPair({ value, onChange, onAddReason, look = 1, full = fa
   disabled?: boolean;
   label?: string;
   testId?: string;
+  /** The third word, Have: lit once the tea is held (in Stock), and tapping it
+   *  opens where it is kept. Wanting, not wanting, then getting it (Adrian,
+   *  2026-12-15). Not an answer: it is read from the tea, never set here. */
+  have?: { lit: boolean; onOpen: () => void; busy?: boolean };
 }) {
   const [after, setAfter] = useState<{ done: PairAnswer; previous: PairAnswer } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -120,6 +124,12 @@ export function DecisionPair({ value, onChange, onAddReason, look = 1, full = fa
       <div role="group" aria-label={label} className={`decision-pair ${full ? 'decision-pair-full' : ''}`} data-look={look}>
         {word('reject')}
         {word('want')}
+        {have && <button type="button" aria-pressed={have.lit} disabled={disabled || have.busy}
+          className="decision-pair-word tap-target" data-answer="have" onClick={have.onOpen}
+          aria-label={have.lit ? 'Have: open it in Stock' : 'Have: add it to Stock'}>
+          {look === 3 && have.lit && <Check size={12} strokeWidth={2.5} aria-hidden="true" />}
+          Have
+        </button>}
       </div>
       {quiet && (failure || said || note) && (
         <p className="decision-pair-line text-ui-12 text-tea-text-sec" role={failure ? 'alert' : 'status'}>
