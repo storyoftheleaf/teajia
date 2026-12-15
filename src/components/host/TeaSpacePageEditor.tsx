@@ -177,7 +177,6 @@ export function SpacePhotos({ owner, name, editor }: { owner: TeaSpaceOwner; nam
   );
 }
 
-/** On the hosting page: the space as a small card that opens its page, where it is written. */
 /** A host's tea space under the table card: its photograph, name and area, opening its page to write. */
 export function TeaSpaceCard({ placeId, name, area }: { placeId: string; name: string; area?: string | null }) {
   const { answer } = useTeaSpaceOwner(placeId);
