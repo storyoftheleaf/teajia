@@ -231,7 +231,7 @@ import { ImagePreloaderProvider } from './context/ImagePreloaderContext';
 const AccountPanel = lazyPreload(() => import('./components/AccountPanel').then(m => ({ default: m.AccountPanel })), EmblemLoader);
 import type { PanelView } from './components/AccountPanel/types';
 import { useYourTablePage, YOUR_TABLE_PATHS } from './components/AccountPanel/useYourTablePage';
-import { GlobalSearch } from './components/shared/GlobalSearch';
+const GlobalSearch = lazyPreload(() => import('./components/shared/GlobalSearch').then(m => ({ default: m.GlobalSearch })));
 import { useFindStep } from './hooks/useFindStep';
 import { LeftSidebar } from './components/LeftSidebar';
 import { BottomTabBar } from './components/BottomTabBar';
@@ -1437,7 +1437,7 @@ const AppContent = () => {
       )}
 
       {/* --- GLOBAL SEARCH --- */}
-      <GlobalSearch isOpen={showGlobalSearch || findOpen} onClose={() => { setShowGlobalSearch(false); closeFind(); }} />
+      <Suspense fallback={null}><GlobalSearch isOpen={showGlobalSearch || findOpen} onClose={() => { setShowGlobalSearch(false); closeFind(); }} /></Suspense>
 
       {/* --- YOUR TABLE MODAL --- */}
       {showAccountModal && !tablePage.open && (
