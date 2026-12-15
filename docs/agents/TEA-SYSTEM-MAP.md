@@ -38,6 +38,7 @@ Every step exists and works on its own. What is missing are the joins between st
 - **Money.** Shop price is cost x3 plus freight at cost, 85 yuan a kilo (Adrian, 2026-11-27; live since PR 588). The arithmetic lives only in `worker/src/shippingRate.ts` and `worker/src/markup.ts`. Nothing entered is NULL, a typed 0 is 0, every cost says its currency. Rules: [money.md](../claude/money.md).
 - **Suppliers.** One vendor record per supplier. The Library heading and the vendor page read the same record.
 - **Photos.** Every photo opens in the one photo editor first (`usePhotoEditor()`).
+- **Where a tea stands.** `tea_path` on the connector reads one tea (its code such as V1T12, an id or a word of its name) through all eleven steps the Library's Waiting uses (`shared/needsYou/teaPath.ts`), with its three names, vendor and V code, stock by place, cost, freight, shop price, and for each step still to do the tool that does it and the screen Adrian opens (`worker/src/mcpTools/teaPathTool.ts`).
 - **Agents.** The Teajia connector (`/mcp`, preview then confirm on every write, tools in `worker/src/mcpTools/`), i64os on Adrian's Mac, AR Create's shared word library for voice, and the `/tea-wisdom` chain. Intake to stock: [CURATE-AGENTS.md](CURATE-AGENTS.md). Knowledge: [TEA-WISDOM-AGENTS.md](TEA-WISDOM-AGENTS.md).
 - **Problems** go to `incident_ledger` and `/account/fixes`, never onto a page.
 - **Aside.** Curate version 2 was deleted on 2026-11-28. Its old addresses (`/admin/compass/v2`, `/admin/curate/v2`) land on the live Curate, Today on Waiting.

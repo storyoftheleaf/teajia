@@ -159,10 +159,14 @@ export async function shelfPricesFor(env: { DB: D1Database }, accountId: string,
   const ids = [...new Set(productIds.filter(Boolean))];
   const out = new Map<string, number | null>();
   if (!ids.length) return out;
-  const [productRows, rateRows] = await Promise.all([
-    env.DB.prepare(`SELECT * FROM products WHERE account_id = ? AND id IN (${ids.map(() => '?').join(',')})`).bind(accountId, ...ids).all(),
+  // D1 binds at most 100 values a statement, so the ids go in slices.
+  const slices: string[][] = [];
+  for (let i = 0; i < ids.length; i += 90) slices.push(ids.slice(i, i + 90));
+  const [productSlices, rateRows] = await Promise.all([
+    Promise.all(slices.map(slice => env.DB.prepare(`SELECT * FROM products WHERE account_id = ? AND id IN (${slice.map(() => '?').join(',')})`).bind(accountId, ...slice).all())),
     env.DB.prepare('SELECT currency, rate_to_usd FROM exchange_rates').all(),
   ]);
+  const productRows = { results: productSlices.flatMap(slice => slice.results ?? []) };
   const rates = new Map<string, number>(((rateRows.results ?? []) as any[]).map(row => [row.currency, row.rate_to_usd]));
   const freightDefaults = await accountFreightDefaults(env, accountId, rates);
   for (const row of (productRows.results ?? []) as any[]) {
