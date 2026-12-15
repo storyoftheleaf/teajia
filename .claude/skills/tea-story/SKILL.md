@@ -20,8 +20,8 @@ them all the same. Every write goes through the Teajia connector tools (two-step
 preview, then confirm); never a browser.
 
 Read first, every time: [house-style.md](house-style.md) (his chosen shape and
-past picks), then `docs/PRODUCT_DESCRIPTION_STYLE.md` (the "no fabrication" and
-"no em dash" rules) and the project memory notes `own-words-tone`,
+past picks), then `docs/PRODUCT_DESCRIPTION_STYLE.md` (the listing schema, and the "no
+fabrication" and "no em dash" rules) and the project memory notes `own-words-tone`,
 `tea-description-voice`, `tea-wisdom-type-knowledge` and `tea-page-mood-experience`.
 
 ## Where his story goes on the page
