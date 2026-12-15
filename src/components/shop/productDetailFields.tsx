@@ -7,7 +7,7 @@ import { passageAnchorId } from '../../wisdom/reference/listingPassages';
 import type { ListingPassage } from '../../wisdom/reference/claims';
 import { findProductOriginReference } from '../../wisdom/reference/catalogue';
 import type { TeaReferenceCatalogue } from '../../wisdom/reference/types';
-import { regionAncestors, regionElevationPresentation } from '../../wisdom/regions';
+import { countryForRegion, regionAncestors, regionElevationPresentation } from '../../wisdom/regions';
 import { namePagesFor, teaPlacement, typesOfClass, type PlacementPage } from '../../wisdom/reference/teaPlacement';
 import { matchCultivar } from '../../wisdom/cultivars';
 import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/generatedPages';
@@ -243,7 +243,7 @@ function teaKindPage(item: InventoryItem): PlacementPage | undefined {
 /** "Phoenix Mountain in Chaozhou": the origin without its country. */
 function teaPlace(item: InventoryItem) {
   const parts = known(item.origin).split(',').map(part => part.trim()).filter(Boolean);
-  if (parts.length > 1 && /^(china|taiwan|japan|india|vietnam|thailand|nepal|sri lanka|korea|south korea)$/i.test(parts[parts.length - 1])) parts.pop();
+  if (parts.length > 1 && countryForRegion(parts[parts.length - 1])?.toLowerCase() === parts[parts.length - 1].toLowerCase()) parts.pop();
   return parts.length ? parts[0] + (parts.length > 1 ? ` in ${parts.slice(1).join(', ')}` : '') : '';
 }
 
