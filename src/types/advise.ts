@@ -47,4 +47,14 @@ export const NOTE_TOPICS = [
   'Something else',
 ] as const;
 
+/** The line under each topic, so a person knows what it covers (Adrian, 2026-12-15). */
+export const NOTE_TOPIC_LINES: Record<typeof NOTE_TOPICS[number], string> = {
+  'A tea or an order': 'A tea you saw, a sample, or an order.',
+  'A tea space': 'Opening one, or bringing tea to the one you have.',
+  'Hosting a table': 'Pouring for others, with Teajia behind you.',
+  'Tea for a business': 'Tea for a café, hotel, studio or shop.',
+  'Writing or photographs': 'A story or pictures to share here.',
+  'Something else': 'Anything at all.',
+};
+
 export type InquiryOption = typeof INQUIRY_OPTIONS[number];
