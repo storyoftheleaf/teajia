@@ -21,6 +21,33 @@ the one part it belongs to, never twice.
 | 4 | About this tea | The reading: the lot, its name, its place and kind, its years, what people notice | below |
 | 5 | Wisdom | The pages behind every word, one tap away | [TEA_WISDOM_BASE.md](TEA_WISDOM_BASE.md) |
 
+### Who we write for: someone just getting into tea
+
+Adrian (2026-12-15, on the first sample): "you're speaking only to experts, not
+people who are just getting into tea ... your goal is to not have every single
+thing on it, but the relevant things." Every line is written for a reader who
+knows what tea is and little more. Experts lose nothing by it.
+
+- **The friend test.** If a sentence needs tea knowledge to follow, say it in
+  everyday words or cut it. "The original bush a line was grown from" fails;
+  "most Dancong is grown from cuttings of a few famous old bushes, and this leaf
+  is from one of those old bushes itself" passes.
+- **Say what kind of thing a name is, the first time.** A Chinese name read bare
+  could be a person, a place or a tea. Write "Zhi Lan Xiang, one of the
+  orchid-scented kinds of Dancong", "Wudong, a peak of Phoenix Mountain". Headings
+  too: a variety's notice is headed by its plain name ("orchid-scented Dancong in
+  general"), from the heading of its `notice-<variety>` section, which reads
+  "What people often notice in <plain name>".
+- **The relevant things, not everything.** Keep what helps someone trust and
+  choose this tea: where it grew, how old the bush or the tea is, what makes it
+  rare, what kind of tea it is. Leave out the rest, even when it is true.
+- **Don't translate what the title already says.** The English title carries
+  the plain meaning (Aged, Mother Tree); the pinyin under it needs no glossing
+  word by word. Explain a name word only when it is not plain English and matters.
+- **Not the packaging and not the trail back to the seller.** No wrapping,
+  brushwork, stamps, seals or seller details. A mark's meaning can be said in plain
+  words ("put away as a treasured reserve") without describing the mark.
+
 ### About this tea, in order
 
 Two to five short paragraphs with the notice, 120 to 220 words, in the composer's
@@ -30,14 +57,15 @@ one with guesses. Join layers by sense, not by label. The first sentence carries
 the most, because it is what shows before Read more.
 
 1. **This lot** (`lot`). What this leaf is and where it came from, most specific
-   fact first: the bush, village or maker, the year, the pack and its marks. Only
+   fact first: the bush, village or maker, the year. Only
    this lot's own facts; this is the tea's `description`. A true small number
    builds more trust than any adjective ("about 300 years old", "made in 2006").
-2. **The name, word by word** (`named`, `grade`). Every word that sets the tea
-   apart (memory `tea-description-voice`), each in one plain sentence: what it
-   means and what it tells the reader about this leaf. Most specific word first.
-   The meaning comes from that word's Wisdom page; a name one maker gave one lot
-   comes from `src/wisdom/reference/lotNames.ts`.
+2. **The name, in plain words** (`named`, `grade`). The words of the name that set
+   the tea apart and are not already plain in the English title (memory
+   `tea-description-voice`), each told in everyday words: what it means for this
+   leaf, not a definition. Most specific first. The meaning comes from that word's
+   Wisdom page; a name one maker gave one lot comes from
+   `src/wisdom/reference/lotNames.ts`.
 3. **The place** (`place`). The narrowest place, in a sentence or two from Wisdom.
 4. **Its years** (`age`, aged or kept teas only). How long, and how it was kept
    when the record says. On an aged tea the keeping is what a careful buyer most
@@ -72,24 +100,26 @@ claim against a live page before quoting it.
 - **white2tea** sells on wit and withholds origin. Leave all of it: Teajia's
   trust comes from saying everything that is known, plainly.
 
-### A worked example (Aged Jilong Kan Mother Tree Dancong, 2026-12-15)
+### A worked example (Aged Jilong Kan Mother Tree Dancong, 2026-12-15, second draft)
 
-> This leaf comes from one bush on Wudong, the peak at the heart of Phoenix
-> Mountain, and was made in 2006. The seller puts the bush at about 300 years old.
-> It came in plain paper, its name brushed on by hand and stamped zhen cang,
-> treasured reserve.
+The first draft described the wrapping and the stamp, glossed every pinyin word
+and used "line", "cuttings" and "Zhi Lan Xiang" as if the reader knew them.
+Adrian's notes on it are the section above. The second:
+
+> This leaf comes from a single tea bush on Phoenix Mountain in Guangdong, about
+> 300 years old. It was made in 2006 and put away as a treasured reserve.
 >
-> Mu shu, mother tree, is the original bush a line was first grown from: the
-> younger Jilong Kan bushes on the mountain are its cuttings, so this is the
-> source rather than a copy. Jilong Kan, chicken-coop cover, is a name taken from
-> the old bush's shape, and the line belongs to Zhi Lan Xiang, the orchid aroma
-> type. Chen nian, aged, means it was kept rather than drunk in its first season.
+> Most Dancong today is grown from cuttings of a few famous old bushes. This leaf
+> is from one of those old bushes itself, the one a whole family of younger bushes
+> was grown from, which is what mother tree means. The family is called Jilong Kan,
+> chicken-coop cover, after the shape of the old bush, and it is one of the
+> orchid-scented kinds of Dancong, known as Zhi Lan Xiang.
 >
-> Dancong means single bush: the leaf of one bush, made on its own and never
-> mixed. Each is known by the scent it gives, named for a flower or fruit it
-> recalls, and nothing is added; orchid names a smell, not an ingredient.
+> Dancong is an oolong from Phoenix Mountain, made from the leaf of one bush at a
+> time and never mixed. Each kind is named for the flower or fruit its scent
+> recalls; nothing is added to it.
 >
-> **Zhi Lan Xiang in general.** What people often notice is a fine orchid scent
+> **Orchid-scented Dancong in general.** People often notice a fine orchid scent
 > that lasts, a full, sweet cup, and a sweetness that comes back after swallowing.
 
 ## The voice (Adrian's house voice — this is the core rule)
@@ -179,6 +209,9 @@ claim against a live page before quoting it.
 - Gram/quantity/cake counts ("7 cakes × 357g", "1kg from receipt").
 - "Stock needs verification", "needs verification", any stock/status note.
 - Vendor/supplier notes, shipping, or cost.
+- How it was packed or marked (paper, brushwork, stamps, seals) or anything that
+  traces it back to the seller (Adrian, 2026-12-15). Say what a mark means in plain
+  words if it matters ("put away as a treasured reserve").
 - Anything that belongs in the admin stock/quantity fields as **data**.
 
 ## Rewriting rule

@@ -171,7 +171,10 @@ describe('composeInputs for any kit', () => {
     const mlx = { id: 'mlx', product_name: 'Mi Lan Xiang Dancong', type: 'Oolong', form: 'Loose', year: null, origin_region: 'Phoenix Mountain, Guangdong', origin_country: 'China' };
     const inputs = composeInputs(mlx, withVariety, { thisYear: 2026, pages });
     expect(inputs.fixed.claimIds).toEqual(['dancong:notice-mi-lan-xiang']);
-    expect(inputs.fixed.notice?.styleName).toBe('Mi Lan Xiang');
+    // Says what kind of thing the variety is, for a reader who would take it for a name.
+    expect(inputs.fixed.notice?.styleName).toBe('Mi Lan Xiang Phoenix Dancong');
+    const headed = [...claims, { ...variety, label: 'What people often notice in honey-orchid Dancong' } as PublicClaim];
+    expect(composeInputs(mlx, headed, { thisYear: 2026, pages }).fixed.notice?.styleName).toBe('honey-orchid Dancong');
     expect(ids(inputs.layers.type)).not.toContain('dancong:notice-mi-lan-xiang');
     const ysx = composeInputs({ ...mlx, id: 'ysx', product_name: 'Ya Shi Xiang Dancong' }, withVariety, { thisYear: 2026, pages });
     expect(ysx.fixed.claimIds).toEqual(['dancong:common-impressions']);
