@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 /**
@@ -21,14 +21,7 @@ import { Link } from 'react-router-dom';
  */
 export type TeaSheetTone = 'plate' | 'words' | 'band' | 'ledger' | 'sunken' | 'quiet';
 
-/**
- * A folded part (round 8, "One screen"): closed, the card is one line, its name
- * and what is in it; a tap opens it in place. `action` stays on the closed line
- * (the mic on Your words), `aside` shows once it is open.
- */
-export type TeaSheetFold = { open: boolean; onToggle: () => void; summary: React.ReactNode; action?: React.ReactNode };
-
-export function TeaSheetCard({ title, aside, id, flush = false, tone = 'ledger', accent, testId, part, fold, children }: {
+export function TeaSheetCard({ title, aside, id, flush = false, tone = 'ledger', accent, testId, part, children }: {
   title: string;
   /** Which part of the sheet this is, for the phone's order and the jump row (tea, price, next, words, description, stands, orders). */
   part?: string;
@@ -41,23 +34,8 @@ export function TeaSheetCard({ title, aside, id, flush = false, tone = 'ledger',
   /** The last rows run to the card's edges (ruled words). */
   flush?: boolean;
   testId?: string;
-  fold?: TeaSheetFold;
   children: React.ReactNode;
 }) {
-  if (fold) return <section id={id} aria-label={title} className="tea-sheet-card tea-sheet-fold" data-tone="fold" data-part={part} data-open={fold.open ? 'true' : undefined} data-testid={testId}>
-    <div className="tea-sheet-fold__row">
-      <button type="button" className="tea-sheet-fold__toggle" aria-expanded={fold.open} onClick={fold.onToggle}>
-        <span className="tea-sheet-fold__words">
-          <span className="tea-sheet-fold__title">{title}</span>
-          {!fold.open && <span className="tea-sheet-fold__sum">{fold.summary}</span>}
-        </span>
-        {!fold.action && <ChevronDown size={16} aria-hidden="true" className={`tea-sheet-fold__chev${fold.open ? ' rotate-180' : ''}`} />}
-      </button>
-      {fold.open && aside ? <div className="tea-sheet-card__aside">{aside}</div> : null}
-      {fold.action}
-    </div>
-    {fold.open && <div className="tea-sheet-fold__body">{children}</div>}
-  </section>;
   return <section id={id} aria-label={title} className={`tea-sheet-card${flush ? ' tea-sheet-card--flush' : ''}`} data-tone={tone} data-part={part} data-testid={testId}
     style={accent ? { '--tea-sheet-accent': accent } as React.CSSProperties : undefined}>
     <div className="tea-sheet-card__head">

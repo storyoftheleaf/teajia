@@ -36,7 +36,9 @@ export const TeaRecordTop: React.FC<{
   look?: 'boxes' | 'card';
   /** The written Wisdom page for a place id, offered in the place sheet. */
   pageHref?: (id: string) => string | undefined;
-}> = ({ entry, savePatch, saveGivenName, vendor, code, aside, look = 'boxes', pageHref }) => {
+  /** `card` only: the type · year · grade line under the names (off where the sheet's Tea leaf carries them). */
+  meta?: boolean;
+}> = ({ entry, savePatch, saveGivenName, vendor, code, aside, look = 'boxes', pageHref, meta = true }) => {
   const pick = useTeaPick();
   const identity = libraryIdentity(entry);
   const saveField = (field: LibraryInlineField) => (value: string) => savePatch(libraryInlinePatch(entry, field, value));
@@ -57,7 +59,7 @@ export const TeaRecordTop: React.FC<{
         <LibraryInlineValue value={entry.chineseName ?? ''} display={entry.chineseName?.trim() || 'Add 中文'} label="Chinese name"
           className="tea-sheet-names__han" onSave={value => savePatch({ chineseName: value.trim() })} />
       </div>
-      <p className="tea-sheet-meta">
+      {meta && <p className="tea-sheet-meta">
         {!isTeaware && <>
           {entry.type && <Dot type={entry.type} />}
           <TeaSheetWord empty="Add type" onSelect={() => pick.open('type')} testId="tea-record-type"
@@ -71,7 +73,7 @@ export const TeaRecordTop: React.FC<{
           <TeaSheetWord empty="Add grade" onSelect={() => pick.open('grade')} testId="tea-record-grade"
             ariaLabel={entry.grade?.trim() ? `Grade: ${entry.grade.trim()}. Change` : 'Choose the grade'}>{entry.grade?.trim()}</TeaSheetWord>
         </>}
-      </p>
+      </p>}
       <TeaPickSheets entry={entry} savePatch={savePatch} pageHref={pageHref} />
     </div>
   );

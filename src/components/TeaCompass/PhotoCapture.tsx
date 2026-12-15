@@ -68,6 +68,9 @@ interface PhotoCaptureProps {
    *  slide as it moves (Adrian, 2026-12-15: "I just drag and drop them for the
    *  order, and when I drop them, you see the actual image moving"). */
   onReorder?: (urls: string[]) => void;
+  /** With `iconButton`: the photos as a plate, the first large and the next two
+   *  beside it, the rest in threes below (the Tea details sheet, round 11). */
+  plate?: boolean;
 }
 
 interface PendingPreview {
@@ -144,6 +147,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   pickerRef,
   iconButton = false,
   onReorder,
+  plate = false,
 }) => {
   const canScan = useAppStore(selectIsOwnerTier);
   const split = scanTarget !== undefined;
@@ -1153,7 +1157,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   // framed on a tap with its corner X to delete it, then the camera to add
   // another (before the first photo, the camera alone). No second strip.
   const photoButton = iconButton ? (
-    <span className={`capture-photo-tiles${onReorder ? ' capture-photo-tiles--order' : ''}`} data-testid="curate-photo-strip" data-dragging={reorder.dragging ? 'true' : undefined}>
+    <span className={`capture-photo-tiles${onReorder ? ' capture-photo-tiles--order' : ''}${plate ? ' capture-photo-tiles--plate' : ''}`} data-testid="curate-photo-strip" data-dragging={reorder.dragging ? 'true' : undefined}>
       {renderThumbs(null, null)}
       <button type="button" onClick={() => fileInputRef.current?.click()} className="btn-icon tap-target capture-photo-add" aria-label={addPhotoLabel} title={addPhotoLabel} data-testid="curate-photo-slot">
         <Camera size={btnIcon} strokeWidth={1.5} />

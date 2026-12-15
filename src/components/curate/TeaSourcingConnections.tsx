@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import { useCustomers, useProducts, useShopFreightDefault } from '../../admin/hooks/useAdminData';
 import { shippingRatesHref, shopDefaultHref } from '../../admin/components/inventory/logisticsLinks';
 import { serviceRateLabel } from '../../admin/components/inventory/LogisticsServices';
@@ -37,7 +38,7 @@ export function useTeaSupplierQuote(entry: ConnectedTea) {
 }
 
 /** The tea's shipping, picked from the shop's logistics services in one tap (Adrian, 2026-12-15: "if I want to change it, make it easy to change"). */
-function FreightRow({ productId, facts = false }: { productId?: string | null; facts?: boolean }) {
+function FreightRow({ productId, facts = false, tag = false }: { productId?: string | null; facts?: boolean; tag?: boolean }) {
   const freight = useShopFreightDefault();
   const products = useProducts({ enabled: !!productId });
   const product = productId ? products.data?.find(candidate => candidate.id === productId) : undefined;
@@ -55,7 +56,10 @@ function FreightRow({ productId, facts = false }: { productId?: string | null; f
   // On the Tea details sheet the freight reads as a sentence (Adrian, 2026-12-15).
   const sentence = <>Travels {chosen ? <>by {chosen.logistics_company_name} · {chosen.name}{hint ? <>, <span className="whitespace-nowrap"><Figures>{hint}</Figures></span></> : null}</>
     : ownRate ? 'at its own rate' : <>at the shop default, <span className="whitespace-nowrap"><Figures>{shopWords}</Figures></span></>}.</>;
+  // On the price tag: the word Freight over its rate, a tap away from changing it.
+  const tagWords = <><span className="tea-sheet-label">Freight</span><span className="tea-price-tag__freight-value"><Figures>{chosen ? hint ?? chosen.name : ownRate ? 'Own rate' : shopWords}</Figures></span></>;
   // A tea not yet in Stock follows the shop default: the row opens where that is set.
+  if (!productId && tag) return <Link to={shopDefaultHref} className="tea-price-tag__freight tap-target" aria-label="Freight: shop default. Open where it is set" data-testid="tea-freight-row">{tagWords}</Link>;
   if (!productId) return facts
     ? <TeaSheetFact label="Freight" to={shopDefaultHref} ariaLabel="Freight: shop default. Open where it is set" testId="tea-freight-row">{sentence}</TeaSheetFact>
     : <SheetRow label="Freight" value="Shop default" hint={shopWords} to={shopDefaultHref} testId="tea-freight-row" />;
@@ -68,7 +72,8 @@ function FreightRow({ productId, facts = false }: { productId?: string | null; f
     } finally { setBusy(false); }
   };
   return <>
-    {facts
+    {tag ? <button type="button" className="tea-price-tag__freight tap-target" onClick={() => setOpen('open')} aria-label={`Freight: ${value}. Change`} data-testid="tea-freight-row">{tagWords}</button>
+      : facts
       ? <TeaSheetFact label="Freight" onSelect={() => setOpen('open')} ariaLabel={`Freight: ${value}. Change`} testId="tea-freight-row">{sentence}</TeaSheetFact>
       : <SheetRow label="Freight" value={value} hint={hint} onSelect={() => setOpen('open')} ariaLabel={`Freight: ${value}. Change`} testId="tea-freight-row" />}
     <BottomSheet open={open === 'open'} onOpenChange={next => { if (!next) close(); }} title="How this tea travels">
@@ -82,9 +87,14 @@ function FreightRow({ productId, facts = false }: { productId?: string | null; f
   </>;
 }
 
+/** The freight on the Tea details sheet's price tag (round 11): its rate, one tap to change how the tea travels. */
+export function TeaFreightTag({ productId }: { productId?: string | null }) {
+  return <FreightRow productId={productId} tag />;
+}
+
 /** Operational facts come from their shared records, never a second tea form: one row each, all alike, each opening its own record.
  *  `look="facts"`: the rows of the Tea details sheet's cost card, each a sentence; the vendor row above it opens the supplier. */
-export function TeaSourcingConnections({ entry, look = 'rows' }: { entry: ConnectedTea; look?: 'rows' | 'facts' }) {
+export function TeaSourcingConnections({ entry, look = 'rows', freight = true }: { entry: ConnectedTea; look?: 'rows' | 'facts'; /** false where the price tag already carries the freight */ freight?: boolean }) {
   const vendor = useTeaSupplier(entry);
   const purchases = useLibraryPurchases();
   const linked = teaSourcingConnections(entry, purchases.orders, purchases.receipts);
@@ -99,7 +109,7 @@ export function TeaSourcingConnections({ entry, look = 'rows' }: { entry: Connec
       By {modeName(receipt.transport_mode)?.toLowerCase()}{receipt.eta ? <>, due <Figures>{receipt.eta}</Figures></> : null}.
     </TeaSheetFact>)}
     {purchases.isError && <TeaSheetFact label="Orders">Order details could not refresh.</TeaSheetFact>}
-    <FreightRow productId={entry.draftProductId} facts />
+    {freight && <FreightRow productId={entry.draftProductId} facts />}
     {!quoteLine && (entry.discountPercent != null || (entry.routeQuotes?.length ?? 0) > 0) && <TeaSheetFact label="Quoted">
       {entry.discountPercent != null && <span className="block">Discount <Figures>{`${entry.discountPercent}%`}</Figures></span>}
       {entry.routeQuotes?.map(item => <span key={item.id} className="block">{item.label || item.mode}: <Figures>{`${item.amount} ${item.currency} / ${item.basis_quantity} ${item.basis}`}</Figures></span>)}

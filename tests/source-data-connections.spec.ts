@@ -29,7 +29,8 @@ test('tea details read shared supplier, exact shipment and store facts after rel
     await expect(details).toContainText('By courier');
     await expect(details).toContainText('SEA-123');
     await expect(details).not.toContainText('WRONG-TEA');
-    await expect(details).toContainText(`${freight} CNY/kg`);
+    // The freight is on the price tag at the top of the sheet.
+    await expect(page.getByTestId('tea-price-tag').filter({visible:true})).toContainText(`${freight} CNY/kg`);
     await expect(details).toContainText('Item Q-42');
     await expect(details).toContainText('Discount 5%');
     for(const label of ['Shop name','Shipping method','Pu-erh processing','Discount (%)','Vendor item number']) await expect(details.getByRole('textbox',{name:label,exact:true})).toHaveCount(0);
@@ -41,7 +42,7 @@ test('tea details read shared supplier, exact shipment and store facts after rel
   await page.reload();
   await openPart(page,'Price');
   const refreshed=page.getByTestId('library-entry-detail').filter({visible:true}).getByRole('region',{name:'Price',exact:true});
-  await expect(refreshed).toContainText('55 CNY/kg');
+  await expect(page.getByTestId('tea-price-tag').filter({visible:true})).toContainText('55 CNY/kg');
   await openCompass(page);
   await page.evaluate(async id => {
     // @ts-expect-error Local Vite test module; no production browser state is changed.

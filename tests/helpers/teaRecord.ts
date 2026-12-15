@@ -33,9 +33,9 @@ export async function openRecordSection(page: Page, name: string) {
 }
 
 /**
- * Round 8 ("One screen", 2026-12-15): every part but the tea and Next is one
- * line until tapped. This opens the named part (Price, Your words, Description,
- * Stands on, Orders, Files and history) if it is closed.
+ * Round 8 folded every part to one line; round 11 (look C2, 2026-12-15) shows
+ * every part open on three leaves, so this only opens a part that still folds.
+ * Kept so a test names the part it reads (Price, Your words, Description, Orders, Files and history).
  */
 export async function openPart(page: Page, title: string) {
   const record = page.getByTestId('library-entry-detail').filter({ visible: true });
