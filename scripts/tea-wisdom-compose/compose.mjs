@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tea Wisdom composer (phase 2 of todo/plans/tea-wisdom-composed-entry.md).
+// Tea Wisdom composer (phase 2 of https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-wisdom-composed-entry.md).
 //
 // Writes one draft entry per tea from the public record and the Wisdom claims
 // that match it, with Claude on this Mac (Opus writes the story, Opus checks it). Drafts

@@ -462,6 +462,8 @@ export async function installCompassHarness(page: Page, options?: { staffBundles
       'PUT /api/curate/visits/visit-created': { id: 'visit-created', account_id: 'acct-bali', journey_id: 'journey-created', vendor_id: 'vendor-chen', vendor_name: 'Chen Family', place: 'Dali' },
       'DELETE /api/curate/visits/visit-created': { success: true },
     };
+    // A seat page asks once whether the sit has a thank-you link; these fixtures have none.
+    if (route.request().method() === 'POST' && /^\/api\/rsvp\/[^/]+\/after-sit$/.test(path)) return route.fulfill({ status: 404, contentType: 'application/json', body: '{}' });
     if (!(requestKey in responses)) {
       const diagnostic = requestKey;
       unhandledByPage.get(page)?.push(diagnostic);

@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { serviceHref, shippingRatesHref, shopDefaultHref, shipmentHref, SHIPMENT_STATE_WORD, shipmentIsComing, teaShipments } from '../logisticsLinks';

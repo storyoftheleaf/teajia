@@ -14,7 +14,7 @@ describe('PersonalTeaLinks', () => {
     );
 
     expect(html).toContain(`href="${favouritesPath()}"`);
-    expect(html).toContain('Favorites');
+    expect(html).toContain('Favourites');
     expect(html).toContain('href="/account/cellar"');
     expect(html).toContain('Tea Chest');
     expect(html).not.toContain('href="/account/journal"');

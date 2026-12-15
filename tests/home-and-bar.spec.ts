@@ -14,13 +14,13 @@ const barOn = () => test.info().project.metadata.bar === 'on';
 const isPhone = () => (test.info().project.use.viewport?.width ?? 1280) < 1024;
 
 const TODAY = ['Read', 'Advise', 'Shop'];
-const LAUNCH_FOUR = ['Read', 'Tea table', 'Tea spaces', 'Shop'];
+const LAUNCH_FOUR = ['Read', 'Tea table', 'Offerings', 'Shop'];
 const words = () => (barOn() ? LAUNCH_FOUR : TODAY);
 
-/** Where each word leads. The Tea Table and the tea spaces page are open on both sites (every switch on, 2026-11-27). */
+/** Where each word leads. The Tea Table is open on both sites (every switch on, 2026-11-27); Offerings took Tea spaces' place on the bar (2026-12-07). */
 const DOORS: Record<string, string> = {
   Read: '/read', Craft: '/craft', Advise: '/advise', Shop: '/shop',
-  'Tea table': '/tea-table', 'Tea spaces': '/tea-houses',
+  'Tea table': '/tea-table', Offerings: '/offerings',
 };
 
 async function mockApi(page: Page) {
@@ -129,7 +129,7 @@ test('the phone menu: today\'s rows, or the short list with the new bar', async 
   await page.getByTestId('bottom-tab-bar').getByRole('button', { name: 'Menu' }).click();
   const menu = page.getByTestId('site-menu');
   await expect(menu).toBeVisible();
-  const rows = barOn() ? ['Work with Teajia', 'Cart', 'About'] : ['Sessions', 'People', 'Places', 'Tea Wisdom', 'Cart', 'About'];
+  const rows = barOn() ? ['Open a tea space', 'Cart', 'About'] : ['Sessions', 'People', 'Places', 'Tea Wisdom', 'Cart', 'About'];
   for (const row of rows) await expect(menu.getByText(row, { exact: true })).toBeVisible();
   if (barOn()) for (const gone of ['Sessions', 'People', 'Places', 'Tea Wisdom']) await expect(menu.getByText(gone, { exact: true })).toHaveCount(0);
   await noHorizontalOverflow(page, 'menu');
@@ -148,7 +148,7 @@ test('Home: today\'s lines, or the four doors and "Come to a table"', async ({ p
       'Create your tea space, designed with us or inspired to make your own',
     ]);
     // Each door goes where its bar word goes, in the order the line under the headline names them.
-    const bar = [DOORS.Read, DOORS.Shop, DOORS['Tea table'], DOORS['Tea spaces']];
+    const bar = [DOORS.Read, DOORS.Shop, DOORS['Tea table'], DOORS.Offerings];
     for (const [index, href] of bar.entries()) await expect(doors.nth(index)).toHaveAttribute('href', href);
     for (let index = 0; index < 4; index++) {
       const box = await doors.nth(index).boundingBox();
@@ -199,7 +199,7 @@ test('old Craft addresses open where each piece went', async ({ page }) => {
 });
 
 test('old addresses keep working', async ({ page }) => {
-  for (const path of ['/advise', '/spaces', '/find-a-table', '/people', '/events', '/wisdom', '/wisdom/glossary']) {
+  for (const path of ['/advise', '/tea-houses', '/spaces', '/find-a-table', '/people', '/events', '/wisdom', '/wisdom/glossary']) {
     await page.goto(path);
     await expect(page).toHaveURL(new RegExp(`${path.replace(/\//g, '\\/')}(\\?.*)?$`));
     await expect(page.getByRole('heading', { name: '404', exact: true })).toHaveCount(0);

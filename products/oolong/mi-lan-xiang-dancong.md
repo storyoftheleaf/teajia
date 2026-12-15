@@ -29,11 +29,3 @@ Phoenix Mountain, Chaozhou, Guangdong. The old tea trees that produce Mi Lan Xia
 ## Processing
 
 Traditional dancong processing with careful oxidation to develop the honey-orchid fragrance. Medium roast level preserves the cultivar's natural aromatics while adding a warm base note. Single-bush processing ensures the distinct character of each tree is expressed.
-
-## Mood
-
-sweet warmth
-
-## Experience
-
-A tea that smells exactly like its name. Honey and orchid together, clear and unmistakable. The body is smooth and the sweetness persists through many steepings. Approachable and generous. A good first dancong for someone new to the style.

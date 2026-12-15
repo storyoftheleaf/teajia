@@ -50,7 +50,7 @@ const save = (credential: string, userId?: string, action = 'save', selectedShop
   }, { credential, action });
 
 beforeEach(() => {
-  db = new SqliteD1('migrations', '0158'); // After-sit checks distinguish casual Pour seats from approved scheduled seats.
+  db = new SqliteD1('migrations', '0179'); // After-sit checks distinguish casual Pour seats from approved scheduled seats.
   seedIdentity(db, { userId: 'guest', accountId: 'shop-a' });
   seedIdentity(db, { userId: 'different', accountId: 'shop-b' });
   seedIdentity(db, { userId: 'duplicate', accountId: 'shop-a' });
@@ -100,6 +100,8 @@ describe('after-sit access', () => {
       reading: null,
       // Launch 3 (J8): not a tasting, so no paper-notes line.
       is_tasting: false,
+      // The seat's email answers to a verified account, so it is not open to keep in another.
+      seat: 'taken',
     });
     expect(db.sqlite.prepare('SELECT * FROM after_sit_access').get()).toEqual(before);
     expect(db.sqlite.prepare("SELECT user_id FROM event_attendees WHERE id = 'attendee'").get()).toEqual({ user_id: null });

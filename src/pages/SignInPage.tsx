@@ -36,11 +36,11 @@ export default function SignInPage() {
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');
   const [codeSent, setCodeSent] = useState(false);
-  // Sent here by an invoice's "Log in to save": the page shows the teas, and
+  // Sent here by an invoice's "Log in to keep": the page shows the teas, and
   // starts on the emailed code, which signs in a returning person and makes
   // the account for a new one, with one box and no password.
   const [keeping] = useState(() => keepTeaserFor(destination));
-  const [passwordMode, setPasswordMode] = useState(!keeping);
+  const [passwordMode, setPasswordMode] = useState(!keeping && searchParams.get('method') !== 'code');
   // A newcomer from an invoice joins here, so the sign-up box comes with them.
   const emailUpdates = useSignupEmailConsent();
   const [showPassword, setShowPassword] = useState(false);

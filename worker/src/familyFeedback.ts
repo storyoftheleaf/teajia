@@ -1,6 +1,6 @@
 /**
  * Teajia family, stage 6: what the shop reads of its members' notes, and the
- * day sheet it downloads. Plan: todo/plans/teajia-family.md.
+ * day sheet it downloads. Plan: https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md.
  *
  * Two shop-only reads (the `publish` bundle, scoped to the caller's account):
  *

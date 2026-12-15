@@ -21,6 +21,8 @@ Capture a new observation here with the affected tea, person or step and the evi
 - [ ] Print one sheet of tea tags on the shop printer and scan five tags with an iPhone and an Android phone; then say whether a merged vendor's V number may be handed out again (retire it, keep a record of retired codes so old tags follow their tea, or reprint after a merge). _(band: you-required)_ _(effort: quick)_ [Tea tags system, section 6](/mnt/project-files/ux-upgrade/tea-tags/system.md)
 - [ ] Confirm the three placeholder lines for the email box: on joining "Teajia and the hosts I choose may email me about teas and tables.", in settings "Teajia may email me about new teas and tables." and "Hosts who may email me" (the order line is Adrian's). _(band: you-required)_ _(effort: quick)_ [The words](src/lib/emailConsent.ts)
 
+- [ ] Build gatherings with several hosts: the pour invite (card stack, Adrian picked look A 2026-12-13), Your place on Your Table, selling through the pourer's own account. Timing on a gathering is built. _(band: agent-runnable)_ _(effort: large)_ [Plan](todo/plans/pour-invite-and-your-place.md)
+
 ## Requests with a trigger
 
 - [ ] When any email other than an order email is built (Teajia letters or a host writing to guests), it sends only to people `mayEmailAboutTea` allows, for Teajia or for that host. _(band: agent-runnable)_ _(effort: quick)_ [Email answers](worker/src/emailConsent.ts)
@@ -33,14 +35,16 @@ Capture a new observation here with the affected tea, person or step and the evi
 - [ ] At the next change to Atlas source management, assess owner correction and removal, the Obsidian copy and the separate Global Tea Hut refresh against the current importer. _(band: agent-runnable)_ _(effort: moderate)_ [Original source requests](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/TODO.md#L55-L58)
 - [ ] Before changing schema defaults, verify which tenant, unit, freight, cost and policy defaults still reach writes and rehearse any table rebuild with existing data. _(band: agent-runnable)_ _(effort: moderate)_ [Historical findings and safeguards](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/TODO.md#L122-L143)
 
+- [ ] When a Wisdom claim is corrected after an entry using it is live, flag the entries that used it and put a recomposed draft beside the live one, as articles already do through `article_wisdom_claim_uses`. _(band: agent-runnable)_ _(effort: moderate)_ [How an entry is built](docs/TEA_WISDOM_BASE.md)
+- [ ] When a tea is next promoted from Curate with a known grade, add a grade field set at intake and offer composing on promotion, instead of reading the grade from the name. _(band: agent-runnable)_ _(effort: moderate)_
+- [ ] When Adrian next asks to prune the tasting folder, delete the six dead tasting components with no importers (ThroatZone, BodyZone, StateZone, FlavorSplit, NotesPanel, TeaReviewsComparison, about 1,150 lines) after keeping ThroatZone's written explanation of the four throat concepts somewhere; and decide how a tea's tasting history counts a day (one record each time you open the tasting and save is recommended). _(band: you-required)_ _(effort: moderate)_
+- [ ] When Adrian asks for a Running low group in Curate's Waiting, build it on one rule that also feeds Today's low-stock line, and ask him first. _(band: you-required)_ _(effort: moderate)_
+
 ## New observations
 
 - [ ] Carry the table card onto a table's own page (`/account/host/:id`): the sealed card at the top in place of `HostTableHeader`'s lines, and `CupSeats` and `DoorChoice` in place of its seats box and door select, once Adrian has picked a Host a table look (three looks sent 2026-12-04, card built as option 1). _(band: agent-runnable)_ _(effort: moderate)_
 
-- [ ] Show each tea's T code (VxTy) on Stock and on the stock count page, and make tapping it open that tea's details as it now does on Curate's Library cards; the rest of the row stays plain selectable text (Adrian, 2026-11-28). _(band: agent-runnable)_ _(effort: moderate)_
-
 - [ ] `curate_promote_tea` confirm answered "Database unavailable" every time on the live shop while making TJB-00008 (2026-11-29) and passes against the migrations in tests, so the failure is D1-specific; reproduce it on the live connector with one throwaway Curate tea before trusting `make_invoice` on a Curate tea with nothing on its way (it uses the arrival path whenever an arrival is pending). _(band: agent-runnable)_ _(effort: moderate)_
-- [ ] Filling a teaware invoice (the Orders screen's fill, `fulfill_invoice`, `record_sale`) still checks and moves `stock_grams`, so a teapot with pieces on the shelf is refused as out of stock; route them through `applyStockMovement` as `make_invoice` does. Voiding already returns pieces (`worker/src/voidStockReturn.ts`). _(band: agent-runnable)_ _(effort: moderate)_
 
 ### Feature guide (owner walk-throughs)
 

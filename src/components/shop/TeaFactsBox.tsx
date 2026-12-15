@@ -4,7 +4,7 @@ import type { Fact } from '../wisdom/FactGrid';
 /**
  * The facts at the top of a product page (Adrian, 2026-11-24, proposal D).
  *
- * Three facts nearly every tea carries (Vintage, Format, Region) sit in a bar
+ * Three facts nearly every tea carries (Vintage, Form, Region) sit in a bar
  * of equal cells. Everything else is a ledger: one fact per line, labels in a
  * fixed column, the groups split by a hairline rather than a heading. On a
  * phone the bar sits above the box; from 768px it moves inside it, so a tea
@@ -13,7 +13,7 @@ import type { Fact } from '../wisdom/FactGrid';
  * Location is left out when the summary line above already says it, so the
  * same place is not printed twice.
  */
-const BAND = ['Vintage', 'Format', 'Region'];
+const BAND = ['Vintage', 'Form', 'Region'];
 const GROUPS: string[][] = [
   ['Tea family', 'Type', 'Grade', 'Leaf cultivar', 'Named tea'],
   ['Location', 'Elevation'],

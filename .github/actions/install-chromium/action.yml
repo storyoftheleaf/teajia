@@ -41,6 +41,12 @@ runs:
         sudo rm -f /etc/apt/apt.conf.d/docker-clean
         echo 'APT::Keep-Downloaded-Packages "true"; Binary::apt::APT::Keep-Downloaded-Packages "true";' \
           | sudo tee /etc/apt/apt.conf.d/99-keep-downloaded-packages >/dev/null
+        # Chromium needs nothing from the runner's Microsoft apt source, and on
+        # 2026-12-15 it answered 403, which fails apt-get update and with it the
+        # whole install (PR 941, e2e-changed-shard 2). Drop it before apt runs.
+        for list in $(grep -rlE 'packages\.microsoft\.com' /etc/apt/sources.list.d/ 2>/dev/null || true); do
+          sudo rm -f "$list"
+        done
         if compgen -G "$debs/*.deb" >/dev/null; then
           echo "Restored $(ls "$debs"/*.deb | wc -l) cached packages"
           sudo cp "$debs"/*.deb /var/cache/apt/archives/

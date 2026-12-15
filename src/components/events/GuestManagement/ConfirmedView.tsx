@@ -386,7 +386,8 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
           </div>
         )}
 
-        {/* Cancel reservation */}
+        {/* Cancel reservation: only before the table begins (nothing asks a guest to plan once the sit has started) */}
+        {planning && (
         <div className="text-center pt-6 pb-12 border-t border-tea-border">
           <button
             onClick={onOpenCancelConfirm}
@@ -396,6 +397,7 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
             {personsTableWords ? "I can't come" : 'Cancel my reservation'}
           </button>
         </div>
+        )}
 
         {showCancelConfirm && (
           <CancelConfirmModal

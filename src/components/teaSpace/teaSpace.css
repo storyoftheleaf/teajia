@@ -100,6 +100,9 @@
   overflow: hidden;
 }
 .tsb-cover-under-bar { margin-top: -64px; }
+.tsb-cover-short { min-height: var(--band-cover-short-h); }
+.tsb-cover-credit { margin-top: 1.4em; }
+.tsb-cover-credit a { display: inline-flex; align-items: center; min-height: var(--tap-min, 44px); }
 .tsb-cover-photo { position: absolute; inset: 0; }
 .tsb-cover-shade {
   position: absolute;
@@ -132,6 +135,7 @@
 .tsb-media-drawn { background: linear-gradient(170deg, var(--tj-read-card-from), var(--tj-read-card-to)); }
 .tsb-band-in { padding-top: calc(var(--band-pad) * 0.78); padding-bottom: calc(var(--band-pad) * 0.78); }
 .tsb-centered { text-align: center; }
+.tsb-centered .tsb-line { margin-left: auto; margin-right: auto; }
 .tsb-dr-path { max-width: 640px; margin: 2.4em auto 0; }
 
 .tsb-split { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -378,6 +382,8 @@
 .tsp-gallery li { aspect-ratio: 4 / 5; overflow: hidden; background: transparent; }
 /* Two across on a phone: an odd count opens with one wide photograph, so no cell is left empty. */
 @media (max-width: 899px) {
+  /* A room is its photograph first on a phone, then its words. */
+  .tsb-split-photo-first > .tsb-media { order: -1; }
   .tsp-gallery li:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 }
 

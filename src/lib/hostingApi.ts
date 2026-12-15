@@ -1,4 +1,4 @@
-// Launch 2, a few hosts (todo/plans/guests-and-tea-masters-launch-2-run.md,
+// Launch 2, a few hosts (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md,
 // "The contract"). Reached as api.hosting and api.tables. Every route answers
 // 404 until src/lib/fewHosts.ts opens, and the table routes answer 404 to
 // anyone who may not host yet (in Launch 2, anyone Adrian has not approved).
@@ -21,6 +21,74 @@ export interface HostingStatus {
   /** The current member owns a record even though they have no hosting doors. */
   record_only?: true;
 }
+export interface GatheringTimingInput {
+  kind: 'timetable' | 'free_flow';
+  /** HH:MM the gathering closes, on the table's clock. */
+  until: string;
+  pourers_by?: string | null;
+  moments?: { at: string; words: string }[];
+}
+
+/** Someone a host asked to share their teas at a gathering (worker/src/gatheringPourers.ts). */
+export interface GatheringPourer {
+  id: string;
+  token: string;
+  name: string | null;
+  status: 'invited' | 'yes' | 'no';
+  arrive_from: string | null;
+  arrive_until: string | null;
+  needs: string | null;
+}
+/** The pour invite as its link shows it: the gathering, never the address or the way in. */
+export interface PourInvite {
+  status: 'invited' | 'yes' | 'no';
+  over: boolean;
+  invited_name: string | null;
+  host: string | null;
+  title: string;
+  words: string | null;
+  date: string;
+  start: string;
+  timezone: string;
+  timing_kind: 'timetable' | 'free_flow' | null;
+  until: string | null;
+  moments: Array<{ at: string; words: string }>;
+  pourers_by: string | null;
+  area: string | null;
+  space: { id: string; name: string } | null;
+  photo: string | null;
+  answer: { arrive_from: string | null; arrive_until: string | null; needs: string | null } | null;
+  answered_by_you: boolean;
+}
+/** A gathering the caller said yes to pour at, still to come (worker/src/gatheringPourers.ts readMyPourings). */
+/** A tea a pourer brings; offered, it carries a price for that gathering's guests only. */
+export interface BroughtTea {
+  id: string;
+  name: string;
+  cellar_item_id: string | null;
+  offered: boolean;
+  price_amount: number | null;
+  price_currency: string | null;
+  price_grams: number | null;
+}
+export interface MyPouring {
+  /** The pourer's own yes, which the teas they bring hang from. */
+  id: string;
+  whatsapp: string | null;
+  teas: BroughtTea[];
+  title: string;
+  slug: string;
+  event_date: string;
+  timezone: string | null;
+  area: string | null;
+  arrive_from: string | null;
+  arrive_until: string | null;
+  host: string | null;
+}
+export type PourAnswer =
+  | { answer: 'yes'; arrive_from: string; arrive_until: string; needs?: string; name?: string }
+  | { answer: 'no' };
+
 export interface HostedTableInput {
   /** YYYY-MM-DD */
   date: string;
@@ -35,6 +103,8 @@ export interface HostedTableInput {
   name?: string | null;
   /** The area people are told, one short line, never the address. */
   area?: string | null;
+  /** How it runs, timetable or free flow (worker/src/gatheringTiming.ts). */
+  timing?: GatheringTimingInput | null;
   /** Which of the host's tea spaces the table is in (tea spaces, step 2). */
   place_id?: string | null;
 }
@@ -136,6 +206,11 @@ export interface HostedTableDetail {
     area_hint?: string | null;
     /** Whether the table is a tasting; only while Launch 3 is open (J13 finding 4). */
     is_tasting?: boolean;
+    /** How it runs (worker/src/gatheringTiming.ts): its kind, close, timetable and when pourers arrive. */
+    timing_kind?: 'timetable' | 'free_flow' | null;
+    event_end_date?: string | null;
+    session_flow?: string | null;
+    pourers_by?: string | null;
   };
   guests: HostedTableGuest[];
   /** What happened to the seats, newest first (J9). */
@@ -218,6 +293,33 @@ export function createTablesApi({ apiUrl, authedFetch }: HostingApiDependencies)
     /** Same table again (review A11-13): a copy with its teas and way, on the day given in the table's own zone. */
     again: (id: string, when: { date: string; time: string }): Promise<HostedTableCreated> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/again`, { method: 'POST', body: JSON.stringify(when) }),
+    /** How the table runs, or null to say nothing of it (worker/src/gatheringTiming.ts). */
+    setTiming: (id: string, timing: GatheringTimingInput | null): Promise<{ ok: true }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/timing`, { method: 'PUT', body: JSON.stringify({ timing }) }),
+    /** Who the host has asked to pour, and asking one more by name. */
+    pourers: (id: string): Promise<{ pourers: GatheringPourer[] }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/pourers`),
+    invitePourer: (id: string, name: string): Promise<{ pourers: GatheringPourer[] }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/pourers`, { method: 'POST', body: JSON.stringify({ name }) }),
+    withdrawPourer: (id: string, pourerId: string): Promise<{ pourers: GatheringPourer[] }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/pourers/${encodeURIComponent(pourerId)}/withdraw`, { method: 'PUT' }),
+    /** The gatherings the caller pours at, for Your place on Your Table. */
+    myPourings: (): Promise<{ pourings: MyPouring[] }> => authedFetch(`${apiUrl}/api/me/pouring`),
+    /** The teas the caller brings to a gathering they pour at, and the door to offer one to its guests. */
+    bringTea: (pouringId: string, tea: { name: string; cellar_item_id?: string | null }): Promise<{ pourings: MyPouring[] }> =>
+      authedFetch(`${apiUrl}/api/me/pouring/${encodeURIComponent(pouringId)}/teas`, { method: 'POST', body: JSON.stringify(tea) }),
+    dropTea: (pouringId: string, teaId: string): Promise<{ pourings: MyPouring[] }> =>
+      authedFetch(`${apiUrl}/api/me/pouring/${encodeURIComponent(pouringId)}/teas/${encodeURIComponent(teaId)}`, { method: 'DELETE' }),
+    offerTea: (pouringId: string, teaId: string, offer: { offered: false } | { offered: true; price_amount: number; price_currency: string; price_grams: number; whatsapp: string }): Promise<{ pourings: MyPouring[] }> =>
+      authedFetch(`${apiUrl}/api/me/pouring/${encodeURIComponent(pouringId)}/teas/${encodeURIComponent(teaId)}/offer`, { method: 'PUT', body: JSON.stringify(offer) }),
+    /** The pour invite's own link, read and answered by the person asked (signed in for a yes). */
+    pourInvite: (token: string): Promise<{ invite: PourInvite }> =>
+      authedFetch(`${apiUrl}/api/pour/${encodeURIComponent(token)}`),
+    answerPourInvite: (token: string, answer: PourAnswer): Promise<{ ok: true; status: 'yes' | 'no'; invite: PourInvite }> =>
+      authedFetch(`${apiUrl}/api/pour/${encodeURIComponent(token)}/answer`, { method: 'POST', body: JSON.stringify(answer) }),
+    /** Take back a table held for an owner's yes at someone else's space (waiting, or told not this time). */
+    withdraw: (id: string): Promise<{ ok: true }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/withdraw`, { method: 'PUT' }),
     /** The host makes their own table a tasting, or clears it (J13 finding 4). */
     setTasting: (id: string, isTasting: boolean): Promise<{ ok: true; is_tasting: boolean }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/tasting`, { method: 'PUT', body: JSON.stringify({ is_tasting: isTasting }) }),

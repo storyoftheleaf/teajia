@@ -1,5 +1,5 @@
 // Launch 4, tea houses as Adrian's portfolio (slice K5 part two of
-// todo/plans/guests-and-tea-masters-launch-4-run.md, "Tea Houses as a
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, "Tea Houses as a
 // portfolio (Adrian, 2026-11-26)"; the section is in docs/SECTIONS.md).
 //
 // One switch for the public portfolio: the Overview at /tea-houses, Build at
@@ -22,6 +22,9 @@ export const TEA_HOUSES_OPEN = true;
  * it from here.
  */
 export const TEA_HOUSES_TITLE = 'Tea Houses';
+
+/** The name of the tea spaces page and of each space's page (Adrian chose "tea spaces" over "tea house", 2026-11-27). It sits under Tea table since 2026-12-07. */
+export const TEA_SPACES_TITLE = 'Tea spaces';
 
 type Env = { TEA_HOUSES_OPEN?: string } | null | undefined;
 

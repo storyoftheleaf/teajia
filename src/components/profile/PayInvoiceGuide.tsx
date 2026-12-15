@@ -6,6 +6,7 @@ import { ArrowRight, Check, Copy } from 'lucide-react';
 import { authPagePath } from '../../lib/authNavigation';
 import { holdKeepTeaser, type KeepTeaser } from '../../lib/keepTeaser';
 import { holdReturnPlace } from '../../hooks/useReturnPlace';
+import { useAppStore } from '../../lib/store';
 import { keepPayInvoice } from '../../lib/payInvoiceKeepApi';
 import type { PayLinkTeaLine } from './types';
 import { invoiceShortPath, shortLinkOrigin } from '../../../shared/invoiceShortLink';
@@ -54,15 +55,20 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, yoursToSend = fals
   signedIn: boolean;
   kept: boolean;
   yoursToSend?: boolean;
-}): () => void {
+}): { keep: () => void; notKept: string | null } {
   const [search, setSearch] = useSearchParams();
+  const mergeFavorites = useAppStore(s => s.mergeFavorites);
+  const [notKept, setNotKept] = useState<string | null>(null);
   const queryClient = useQueryClient();
   const busy = useRef(false);
   const keep = () => {
     if (!token || !signedIn || kept || yoursToSend || busy.current) return;
     busy.current = true;
     void keepPayInvoice(slug, token)
-      .then(() => {
+      .then(result => {
+        // Every tea on the invoice joins Favourites, not only the one that was tapped.
+        mergeFavorites(result.teas.map(tea => tea.product_id));
+        setNotKept(result.not_kept.length ? notKeptLine(result.not_kept) : null);
         void queryClient.invalidateQueries({ queryKey: ['me', 'bought-teas'] });
         void queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] });
       })
@@ -81,21 +87,29 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, yoursToSend = fals
     keep();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signedIn, search]);
-  return keep;
+  return { keep, notKept };
+}
+
+/** The one plain line for a line that has no tea behind it to keep. */
+export function notKeptLine(names: readonly string[]): string {
+  return `${names.join(' and ')} ${names.length === 1 ? 'is not a tea' : 'are not teas'} in the shop, so ${names.length === 1 ? 'it' : 'they'} cannot be kept.`;
 }
 
 /**
  * The one line under the invoice's total: where her teas live once kept and
  * the collection they came from.
  */
-export function PayInvoiceAfter({ kept, collection }: {
+export function PayInvoiceAfter({ kept, collection, notKept = null }: {
   kept: boolean;
+  /** A line that could not be kept, in one plain sentence. */
+  notKept?: string | null;
   collection?: { title: string; path: string } | null;
 }) {
-  if (!kept && !collection) return null;
+  if (!kept && !collection && !notKept) return null;
   const quiet = 'tap-target inline-flex items-center gap-1 font-sans text-ui-12 text-tea-text-sec hover:text-tea-text';
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 md:px-6" data-testid="pay-after">
+      {notKept && <p className="basis-full font-body text-ui-13 text-tea-text-sec" data-testid="pay-not-kept">{notKept}</p>}
       {kept ? (
         <Link to="/shop?bought=1" className={quiet} data-testid="pay-your-teas">Your teas <ArrowRight size={12} /></Link>
       ) : <span />}

@@ -1,6 +1,6 @@
 /**
  * Teajia family, stage 1: the upload door and what the shop does with what
- * comes through it. Plan: todo/plans/teajia-family.md.
+ * comes through it. Plan: https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md.
  *
  * Three kinds of caller:
  * - a signed-in member (any account, or none): their own photographs of a

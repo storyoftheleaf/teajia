@@ -10,6 +10,7 @@ import {
   restoreVendorFace,
   saveVendorFace,
   suggestVendorForFile,
+  faceVendorLine,
   useRefreshVendorFaces,
   type FaceVendor,
   type LooseFace,
@@ -184,8 +185,11 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
           </span>
         )}
       </span>
-      <span className="mt-1.5 block truncate text-ui-14 text-tea-text">{v.name}</span>
-      <span className="block truncate text-ui-12 text-tea-text-sec">{[v.company, v.country].filter(Boolean).join(' · ') || 'Vendor'}</span>
+      <span className="mt-1.5 flex items-baseline gap-1.5 text-ui-14 text-tea-text">
+        {v.code && <span className="shrink-0 text-ui-16 font-medium tabular-nums text-tea-gold">{v.code}</span>}
+        <span className="min-w-0 truncate">{v.name}</span>
+      </span>
+      <span className="block truncate text-ui-12 text-tea-text-sec">{faceVendorLine(v) || 'Vendor'}</span>
     </>
   );
 

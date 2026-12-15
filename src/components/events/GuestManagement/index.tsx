@@ -20,6 +20,7 @@ import CancelledView from './CancelledView';
 import PostEventView from './PostEventView';
 import ConfirmedView from './ConfirmedView';
 import { afterSitFromSeat } from '../../../lib/afterSitAccess';
+import type { InventoryItem } from '../../../types';
 import { forgetWay, readKeptWay, sweepEndedWays, type KeptWay } from '../../../lib/keptWay';
 import { sessionCancelled, sessionMoment, type SessionMoment } from '../../../../shared/sessionEnd';
 
@@ -31,7 +32,7 @@ const AfterSitContent = lazy(() => import('../../../pages/AfterSitPage').then(pa
 // Owns all state + hooks; per-status views are presentational and
 // receive data + mutation callbacks as props.
 // ----------------------------------------------------------------
-const GuestManagement: React.FC = () => {
+const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: number, totalUsd: number) => void }> = ({ onAddToCart }) => {
   const { magicToken } = useParams<{ magicToken: string }>();
   const navigate = useNavigate();
 
@@ -238,7 +239,7 @@ const GuestManagement: React.FC = () => {
   if (isCompleted && afterSitCredential) {
     return (
       <main className="min-h-screen bg-tea-bg px-6 pb-nav">
-        <Suspense fallback={null}><AfterSitContent credential={afterSitCredential} /></Suspense>
+        <Suspense fallback={null}><AfterSitContent credential={afterSitCredential} onAddToCart={onAddToCart} /></Suspense>
       </main>
     );
   }

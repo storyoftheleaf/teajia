@@ -14,6 +14,7 @@ import { barSections, barSectionActive, type BarSection } from './navSections';
 import { homeBarOpen } from '../lib/homeBar';
 import { useManageNav } from './manageNav';
 import { barShowsBack } from './barSide';
+import { useBottomBarLift } from '../lib/useKeyboardInset';
 
 
 
@@ -61,6 +62,8 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
     observer.observe(document.body, { childList: true });
     return () => observer.disconnect();
   }, []);
+  // Keeps this bar, the upper storey and the edge fade above Safari's toolbar.
+  useBottomBarLift();
   const navigate = useNavigate();
   const location = useLocation();
   // Derive admin route state from location, same value as the `isAdminRoute` prop,
@@ -348,6 +351,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
             title={siteProblems > 0 ? `Your Table, ${siteProblems} to fix` : 'Your Table'}
             aria-label={siteProblems > 0 ? `Your Table, ${siteProblems} site problem${siteProblems === 1 ? '' : 's'} to fix` : 'Your Table'}
+            data-preload={sectionToPath('YOUR_TABLE')}
             aria-pressed={isAccountOpen}
           >
             <AccountMark className={`w-5 h-5 transition-colors duration-300 pointer-events-none ${isAccountOpen || inBack ? 'text-tea-gold' : siteProblems > 0 ? 'text-tea-error' : 'text-tea-text-sec group-hover:text-tea-text'}`} />

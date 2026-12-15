@@ -29,7 +29,7 @@ import { SampleModal, CustomAmountModal, ImageOverlayModal } from './alcove/Alco
 import { wisdomRelationsApi } from '../../admin/components/wisdom/relationsApi';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import { TeaReference, type TeaReferenceProduct } from '../wisdom/TeaReference';
-import { ProductImpressions, useProductImpressions } from './ProductImpressions';
+import { useProductImpressions } from './ProductImpressions';
 import { resolveProductResearch } from '../../wisdom/productResearch';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
@@ -542,12 +542,17 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
       impressions={impressions}
       verifiedOnly={layout === 'page' || !isAdmin}
       journalElsewhere={layout === 'page'}
+      part={layout === 'page' ? 'rest' : undefined}
     />
   );
+  // Notes on the page: his own, then the guests' quotes he approved, above the facts (Adrian, 2026-12-11).
+  const ownTasting = layout === 'page' ? (
+    <AlcoveCharacterBand item={item} legacyNotes={notes} onTermClick={onTermClick} impressions={impressions}
+      journalElsewhere part="lot" />
+  ) : undefined;
 
   // 5. About this tea: story + terroir + craft as one reading chapter
-  // A composed entry speaks for the introduction, lore, terroir and processing;
-  // mood and experience stay Adrian's own.
+  // A composed entry speaks for the introduction, lore, terroir and processing.
   const reading = teaReading(composed ? { ...item, description: '', lore: '', terroir: '', processingNotes: '' } : item, layout);
 
   /**
@@ -620,10 +625,6 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
     />
   );
 
-  // The tasting journal sits with "What people often notice" (Adrian, 2026-11-24):
-  // inside the composed entry, above Brewing, when the tea has one.
-  const pageJournal = <ProductImpressions impressions={impressions.filter(note => note.productId === item.id)} />;
-
   // ── Page layout: the "quiet page" at /shop/product/:id on cold loads ─────
   if (layout === 'page') {
     return (
@@ -639,7 +640,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         factsTitle="Provenance"
         history={<>
           {composed
-            ? <AlcoveComposedEntry entry={composed} claims={entryClaims} journal={pageJournal} />
+            ? <AlcoveComposedEntry entry={composed} claims={entryClaims} />
             : <AlcoveWisdomPassages listing={wisdomPassages} />}
         </>}
         order={privatePreview && !privatePreview.countKnown ? undefined
@@ -648,7 +649,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         privatePreview={Boolean(privatePreview)}
         teaOrder
         tasting={characterBand}
-        journal={composed ? undefined : <div className="mx-5">{pageJournal}</div>}
+        ownTasting={ownTasting}
         reading={reading}
         related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}

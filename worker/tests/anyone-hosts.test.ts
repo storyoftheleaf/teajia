@@ -1,4 +1,4 @@
-// Launch 3, slices J1 and J2 (todo/plans/guests-and-tea-masters-launch-3-run.md,
+// Launch 3, slices J1 and J2 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-3-run.md,
 // hard questions 2 and 3; Adrian, 2026-11-26):
 //
 // J1, the contract: migration 0141 (hosting_stopped_at, hosting_stopped_by,

@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
-// Launch 4, favourites in three kinds (todo/plans/guests-and-tea-masters-launch-4-run.md, K3).
+// Launch 4, favourites in three kinds (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, K3).
 // At 390 by 844 with mocked routes. Favourites are closed until Adrian ships
 // Launch 4; with VITE_FAVOURITES_OPEN=true on the site these walk the open
 // page, and without it they prove nothing of it appears.

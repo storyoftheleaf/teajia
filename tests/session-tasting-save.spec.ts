@@ -345,11 +345,12 @@ test('the journal browses exact saved tastings and protects edits while switchin
 
   const browse = page.getByRole('navigation', { name: 'Browse tastings' });
   await browse.getByRole('button', { name: 'Next tasting' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Save this tasting?' });
-  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  // Moving on saves the changed note by itself, with no prompt.
+  await expect(page.getByRole('dialog', { name: 'Save this tasting?' })).toHaveCount(0);
+  await expect(note).toHaveValue('Peach and hay.');
+  await browse.getByRole('button', { name: 'Previous tasting' }).click();
   await expect(note).toHaveValue('Naka had a deep, earthy finish.');
   await browse.getByRole('button', { name: 'Next tasting' }).click();
-  await dialog.getByRole('button', { name: 'Save and continue' }).click();
   await expect(note).toHaveValue('Peach and hay.');
   await expect(browse.getByText('Tasting 2 of 2')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('browse-solo-tastings.png'), scale: 'css' });

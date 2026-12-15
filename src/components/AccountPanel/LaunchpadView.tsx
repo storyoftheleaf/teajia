@@ -116,14 +116,14 @@ interface LaunchpadViewProps {
   onSignOut: () => void;
   /**
    * Your Table as a page (YOUR_TABLE_PAGE_OPEN): the same tiles, each keeping
-   * its word, under the quiet headings of todo/plans/your-table.md decision 3.
+   * its word, under the quiet headings of https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/your-table.md decision 3.
    * Off, the one flat grid as before.
    */
   grouped?: boolean;
 }
 
 /**
- * The page's groups, in order (todo/plans/your-table.md, decision 3). A tile
+ * The page's groups, in order (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/your-table.md, decision 3). A tile
  * appears only when the person has it; an empty group is not shown. The last
  * group carries no heading: tea atlas, library and fixes, for the few who
  * have them.

@@ -56,12 +56,22 @@ describe('product fields on the page and quick view', () => {
         return [reading.introduction, ...reading.sections.flatMap(section => section.paragraphs)].filter(Boolean);
       };
       const text = read(tea);
-      expect(text).toEqual([item.description, tea.experience]);
+      expect(text).toEqual([item.description]);
       expect(read({ ...tea, lore: '  ' + tea.lore.replace(/ /g, '\n') + '  ',
         terroir: 'Newly confirmed origin' }))
-        .toEqual([item.description, 'Newly confirmed origin', tea.experience]);
+        .toEqual([item.description, 'Newly confirmed origin']);
       expect(read({ ...tea, id: 'different-lot' }))
-        .toEqual([item.description, tea.lore, tea.terroir, tea.processingNotes, tea.experience]);
+        .toEqual([item.description, tea.lore, tea.terroir, tea.processingNotes]);
+    }
+  });
+
+  it('never shows the imported Mood and Experience text on a tea', () => {
+    const tea = { ...item, mood: 'bold warmth', experience: 'The cinnamon hits immediately.' };
+    for (const surface of ['card', 'page'] as const) {
+      const reading = teaReading(tea, surface);
+      expect(reading.sections.map(section => section.label)).not.toContain('Mood');
+      expect(reading.sections.map(section => section.label)).not.toContain('Experience');
+      expect(reading.sections.flatMap(section => section.paragraphs)).not.toContain(tea.experience);
     }
   });
 

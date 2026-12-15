@@ -2,7 +2,8 @@ import React, { useState, lazy, Suspense, useEffect, useMemo } from 'react';
 import { usableSeat } from '../../lib/mySeat';
 import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
 import { TableGuestCard } from '../host/tableCard/TableCard';
-import { tableClock } from '../../lib/tableWords';
+import { flowMoments, tableClock } from '../../lib/tableWords';
+import { GatheringTimingShown } from '../host/tableCard/GatheringTiming';
 import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { useQuery } from '@tanstack/react-query';
@@ -381,7 +382,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   // Asked again when the seat sheet closes, so a request just sent shows at once.
   const [seatLookups, setSeatLookups] = useState(0);
 
-  // Back from "Keep this sit in your account": the seat asked for on this
+  // Back from "Keep this sit": the seat asked for on this
   // device becomes the account's (worker/src/seatKeep.ts), once.
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -541,6 +542,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     const myToken: string | null = myAttendee ? (myAttendee.magic_token || myAttendee.magicToken || null) : null;
     // A person's table shows the card its host wrote (Adrian, 2026-12-05).
     const clock = tableClock(eventDate, ev.timezone ?? null);
+    // How it runs, when the host said (gatheringTiming.ts): its kind and its close on the table's clock.
+    const timingKind: 'timetable' | 'free_flow' | null = ev.timing_kind === 'timetable' || ev.timing_kind === 'free_flow' ? ev.timing_kind : null;
+    const endDate: string | null = ev.event_end_date ?? ev.eventEndDate ?? null;
+    const timing = timingKind && endDate
+      ? { flow: timingKind, start: clock.time, until: tableClock(endDate, ev.timezone ?? null).time, moments: flowMoments(ev.session_flow ?? ev.sessionFlow) }
+      : null;
     const spaceStill = (ev.tea_space?.photos as unknown[] | undefined)?.map(String).find(url => !isBandFilm(url));
     const cardSpace = teaSpace
       ? { id: teaSpace.id, name: teaSpace.name, cover: spaceStill ? mediaUrl(spaceStill) : photo }
@@ -647,6 +654,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                   <Link to={teaSpacePath(teaSpace.id)} className="btn-quiet tap-target" data-testid="table-see-space">See the space</Link>
                 )}
               </TableGuestCard>
+              {timing && <GatheringTimingShown {...timing} />}
               <p className="mt-3 text-center text-ui-13 text-tea-text-sec">
                 {hostName && <span data-testid="session-host">Hosted by {sessionHost ? <PersonName person={sessionHost} /> : hostName}</span>}
                 {pouring.length > 0 && (
@@ -700,7 +708,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           )}
 
           {/* Once the seat is asked for: how the sit goes. The teas show to everyone, as the shop's own rows. */}
-          {myAttendee && flow.length > 0 && (
+          {myAttendee && flow.length > 0 && !(privateHost && timing?.flow === 'timetable') && (
             <section className="mt-10" aria-labelledby="how-it-goes" data-testid="how-it-goes">
               <h2 id="how-it-goes" className="label-caps text-tea-gold">How the sit goes</h2>
               <ol className="mt-4 border-l border-tea-border pl-5">

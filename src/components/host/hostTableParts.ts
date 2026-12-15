@@ -67,9 +67,32 @@ export function tableHasBegun(eventDate: string, now = Date.now()): boolean {
 }
 
 /** A WhatsApp link to one guest, only when they gave a phone number. */
-export function guestWhatsApp(guest: Pick<HostedTableGuest, 'phone'>): string | null {
+export function guestWhatsApp(guest: Pick<HostedTableGuest, 'phone'>, text?: string): string | null {
   const digits = guest.phone?.replace(/\D/g, '') ?? '';
-  return digits.length >= 6 ? `https://wa.me/${digits}` : null;
+  if (digits.length < 6) return null;
+  return text ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}` : `https://wa.me/${digits}`;
+}
+
+/** The words that go with a guest's thank-you link, the same in WhatsApp and in an email. */
+export function thanksMessage(title: string, link: string): string {
+  return `Thank you for sitting at ${title}. Here is a place to keep the sit: ${link}`;
+}
+
+/**
+ * How a thank-you is sent, as the invitation is: WhatsApp to the guest's own number when they gave one,
+ * else an email the host addresses themselves (the guest's email is never handed to the host).
+ */
+export function thanksSends(guest: Pick<HostedTableGuest, 'phone'>, title: string, link: string) {
+  const text = thanksMessage(title, link);
+  return {
+    whatsapp: guestWhatsApp(guest, text),
+    email: `mailto:?subject=${encodeURIComponent(`Thank you for sitting at ${title}`)}&body=${encodeURIComponent(text)}`,
+  };
+}
+
+/** The host's own page for one table, where the recap's Back returns to. */
+export function hostTablePath(tableId: string): string {
+  return `/account/host/${encodeURIComponent(tableId)}`;
 }
 
 export interface TableLink { key: 'recap' | 'tea-table' | 'card'; to: string; label: string }

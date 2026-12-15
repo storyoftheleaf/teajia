@@ -1387,7 +1387,6 @@ export const CustomersView = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { showToast } = useToast();
   const { data: customers = [], isLoading, refetch } = useCustomers();
-  const { data: allProducts = [] } = useProducts();
 
   const [search, setSearch] = useState(searchParams.get('search') || '');
   const [filterTags, setFilterTags] = useState<CustomerTag[]>([]);
@@ -1400,6 +1399,8 @@ export const CustomersView = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCustomer, setEditingCustomer] = useState<Customer | null>(null);
   const [viewingCustomer, setViewingCustomer] = useState<Customer | null>(null);
+  // Only the vendor detail panel offers the product linking picker.
+  const { data: allProducts = [] } = useProducts({ enabled: viewingCustomer?.tags.includes('vendor') === true });
   const [pendingDeleteCustomer, setPendingDeleteCustomer] = useState<Customer | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 

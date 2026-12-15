@@ -1,5 +1,5 @@
 // Launch 4, Home in full and the bar's new words (slices K7 and K10 of
-// todo/plans/guests-and-tea-masters-launch-4-run.md; the section map is
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md; the section map is
 // docs/SECTIONS.md).
 //
 // One switch for all of it: Home's new opening lines, its "Come to a table"

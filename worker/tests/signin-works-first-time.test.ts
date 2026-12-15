@@ -146,6 +146,9 @@ describe('email code sign-in', () => {
     // Signing in again with a new code finds the same account, never a second one.
     const again = await post(db, '/api/verify/request', { contact: 'tia@example.test', purpose: 'signin' }, { DEV_RETURN_VERIFY_CODES: 'true' });
     expect(again.status).toBe(429); // the 60-second wait applies to the newcomer too
+    expect(again.body.retry_after).toBeGreaterThan(0);
+    expect(again.body.retry_after).toBeLessThanOrEqual(60);
+    expect(again.body.error).toMatch(/^Please wait \d+ seconds? before requesting another code$/);
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM users WHERE lower(email) = ?').get('tia@example.test')).toEqual({ n: 1 });
   });
 

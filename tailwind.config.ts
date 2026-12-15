@@ -93,6 +93,9 @@ const config: Config = {
       zIndex: {
         base: '0',
         dropdown: '10',
+        // The fade behind the phone's bottom bars (.edge-fade): over the page,
+        // under every sticky bar, overlay, panel and dialog.
+        'edge-fade': '19',
         sticky: '20',
         overlay: '30',
         drawer: '35',

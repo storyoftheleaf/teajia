@@ -1,4 +1,4 @@
-// Launch 4, favourites in three kinds (todo/plans/guests-and-tea-masters-launch-4-run.md, K3).
+// Launch 4, favourites in three kinds (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, K3).
 //
 // One switch for everything the favourites part adds: the page at
 // /account/favourites, "Keep" on an article, the favourite mark on a Tea Chest

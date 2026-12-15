@@ -1,6 +1,6 @@
 /**
  * Launch 2, slices H10 and H5, on a phone, with mocked routes
- * (todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H10" and hard
+ * (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H10" and hard
  * question 8): a session's page says who it is hosted by and who is pouring,
  * says in one line that photographs may be taken, lets a guest say "please
  * not me", and at a by-link door seats a guest by name and hands them their

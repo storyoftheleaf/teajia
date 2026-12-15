@@ -1,5 +1,5 @@
 import { ORDERS_PAUSED_MESSAGE } from '../../lib/shopPurchase';
-import { createContext, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addProductPhotograph } from '../../lib/familyApi';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -54,6 +54,8 @@ interface ProductDetailLayoutProps {
   styleReference?: ReactNode;
   order?: ReactNode;
   tasting?: ReactNode;
+  /** Notes on the tea (his own, then guests'), set above the facts (Adrian, 2026-12-11). */
+  ownTasting?: ReactNode;
   /** Customer notes the shop promoted; set after the story, under "What people often notice". */
   journal?: ReactNode;
   reading?: ProductReading;
@@ -64,7 +66,7 @@ interface ProductDetailLayoutProps {
 }
 
 export function ProductDetailLayout({
-  identity, gallery, actions, facts, factsTitle, history, order, tasting, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
+  identity, gallery, actions, facts, factsTitle, history, order, tasting, ownTasting, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
 }: ProductDetailLayoutProps) {
   const { shopHref, shopName, crumbType, selectedBy, onCartClick, cartItemCount, onBack, backLabel, underNav } = useContext(ProductDetailPageContext);
   const { item } = identity;
@@ -75,6 +77,16 @@ export function ProductDetailLayout({
   const navigate = useNavigate();
   const { pathname, search, hash } = useLocation();
   const input = useRef<HTMLInputElement>(null);
+  /* The bar's height, for what clears it: the fade behind the bottom bars
+     and the footer's last line (card-utilities.css). A tea's order line and a
+     teaware bar differ, and the price list grows it while open. */
+  const measureDock = useCallback((el: HTMLDivElement | null) => {
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => root.style.setProperty('--order-dock-h', `${Math.round(el.getBoundingClientRect().height)}px`));
+    observer.observe(el);
+    return () => { observer.disconnect(); root.style.removeProperty('--order-dock-h'); };
+  }, []);
   const queryClient = useQueryClient();
   const upload = useMutation({
     mutationFn: async (files: File[]) => {
@@ -130,8 +142,8 @@ export function ProductDetailLayout({
             </>
           )}
         </Link>}
-        {actions && !privatePreview && <div className="tea-product-nav-end flex min-w-0 items-center gap-3 max-[383px]:gap-1">
-          {hasProductActions && <ProductAccount onEdit={actions?.onEdit} />}
+        {actions && !privatePreview && <div className="tea-product-nav-end flex min-w-0 items-center gap-4 max-[383px]:gap-2">
+          {hasProductActions && actions?.onEdit && <Button variant="quiet" size="sm" onClick={actions.onEdit}>Edit</Button>}
           <ProductOrderAccess onCartClick={onCartClick} cartItemCount={cartItemCount} />
         </div>}
       </div>}
@@ -160,15 +172,19 @@ export function ProductDetailLayout({
               if (files.length) upload.mutate(files);
             }} />}
             {upload.isError && <span role="alert">{upload.error.message || 'The photo could not be added. Try again.'}</span>}
+            {ownTasting}
             <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} />
             {hasProductActions && actions && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
             {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
             {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
             {tasting}
-            {order && <div inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock commerce-price-surface paper-surface dark z-nav">{order}</div>}
-            {history}
-            {journal}
+            {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
+            {/* One reading, in order (Adrian, 2026-12-15): the tea's own words, then what Wisdom knows of
+                its kind, then what people notice in that kind, and only then the threads away. */}
             {reading && <AlcoveAboutSection reading={reading} variant="page" />}
+            {history}
+            {styleReference}
+            {journal}
             {related}
             {selectedBy.length > 0 && (
               <section aria-label="Selected by" className="mx-5 mt-4" data-testid="product-selected-by">
@@ -189,7 +205,6 @@ export function ProductDetailLayout({
                 ))}
               </section>
             )}
-            {styleReference}
           </div>
         </div>
         <div aria-hidden="true" className="h-40 lg:h-8" />
@@ -198,22 +213,6 @@ export function ProductDetailLayout({
       </article>
     </>
   );
-}
-
-/** Your name (or Log in) and, for the owner, Edit: in the top bar, out of a customer's way. */
-function ProductAccount({ onEdit }: { onEdit?: () => void }) {
-  const { isAuthenticated, user } = useAuth();
-  const navigate = useNavigate();
-  const { pathname, search } = useLocation();
-  if (!isAuthenticated) {
-    return <Button variant="quiet" size="sm" onClick={() => navigate(authPagePath('signin', pathname + search))}>Log in</Button>;
-  }
-  return <>
-    <Button variant="quiet" size="sm" className="tea-product-profile" icon={<Icons.User aria-hidden="true" />} onClick={() => navigate('/account')}>
-      {user?.name?.trim() || 'My account'}
-    </Button>
-    {onEdit && <Button variant="quiet" size="sm" onClick={onEdit}>Edit</Button>}
-  </>;
 }
 
 /**
@@ -244,7 +243,7 @@ function ProductDetailActions({
             if (isAuthenticated) { toggleFavorite(productId); hold.afterTap(collected); }
             else navigate(authPagePath('signin', pathname + search));
           }}>
-            {collected && isAuthenticated ? 'In your collection' : 'Add to collection'}
+            {collected && isAuthenticated ? 'In your Favourites' : 'Add to Favourites'}
           </Button>
         )}
       </SaveCollectionPicker>

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 import { request as pilotRequest } from './helpers/personalSellerPilot';
 
-// Quiet acknowledgement (CLAUDE.md, third exception; todo/plans/guests-and-tea-masters.md,
+// Quiet acknowledgement (CLAUDE.md, third exception; https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md,
 // "Quiet acknowledgement"): only things one person gives another, in words.
 // - "photograph by <first name>" on a family photograph, only when its
 //   photographer said yes, and starting at no;

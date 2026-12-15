@@ -27,11 +27,3 @@ Wuyi Mountains, Fujian province. The narrow valleys between sandstone and granit
 ## Processing
 
 Heavy charcoal roast in the traditional yancha style. The strip-rolled leaf was processed to maximize mineral extraction and then aged for decades. The roast has been fully absorbed into the leaf over thirty years.
-
-## Mood
-
-stone and fire
-
-## Experience
-
-The yan yun is real. There is a mineral quality that sits underneath everything, like drinking from a stone cup. The roast is integrated, the plum note is dark and aged, and the finish has a sweetness that comes from the rock itself.

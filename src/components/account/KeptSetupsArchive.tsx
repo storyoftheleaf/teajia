@@ -1,3 +1,4 @@
+import { dayWords } from '../AccountPanel/ledger/ledgerParts';
 import { Link } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { authedFetch } from '../../lib/api';
@@ -40,7 +41,7 @@ function Archive({ accountId, userId }: { accountId: string | null; userId: stri
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="h3">{setup.event_title}</h3>
-                  <time dateTime={setup.event_date} className="text-ui-13 text-tea-text-sec">{setup.event_date.slice(0, 10)}</time>
+                  <time dateTime={setup.event_date} className="text-ui-13 text-tea-text-sec">{dayWords(setup.event_date.slice(0, 10))}</time>
                 </div>
                 <Button variant="quiet" type="button" disabled={remove.isPending}
                   aria-label={'Remove saved setup for ' + setup.event_title}

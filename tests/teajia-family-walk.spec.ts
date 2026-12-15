@@ -4,7 +4,7 @@ import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'n
 import { join } from 'node:path';
 
 /**
- * The full walk of the Teajia family plan (todo/plans/teajia-family.md, "Done in full"),
+ * The full walk of the Teajia family plan (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md, "Done in full"),
  * on a 390-wide phone, in the practice shop. Every checklist line runs as its own step,
  * saves one screenshot under test-results/teajia-family/, and records pass or fail in
  * test-results/teajia-family/results.json. A failed line does not stop the walk; the

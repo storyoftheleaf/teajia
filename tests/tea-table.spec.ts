@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { openTeaTable } from './helpers/launch4Switches';
 
-// The Tea Table (Launch 4, K1 and K2; todo/plans/tea-table.md), with mocked
+// The Tea Table (Launch 4, K1 and K2; https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md), with mocked
 // routes, at 390 by 844 and on a desktop. The Tea Table is closed until Adrian
 // ships Launch 4. Closed, /tea-table is not registered, so it answers as an
 // address nobody made (A4 review, finding 12), and the old /tea-feed leads

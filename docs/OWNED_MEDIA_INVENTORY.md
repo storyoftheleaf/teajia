@@ -194,3 +194,11 @@ Verified checked-in media reviewed: `public/og-image.png`, `public/favicon.svg`,
 Owned media is still required for **/about**, **/read** photo essays and legacy story catalog, **/learn**, **/shop**, **/collection**, and **/advise**. Browser-delivered legacy community/gallery surfaces are also blocked even where they do not currently have a standalone route, because they remain in the runtime source graph. The CSP host entry in `public/_headers` remains pending until those runtime references are removed.
 
 Task 4 remains pending. The China dependency audit must continue to fail while any blocked row remains.
+
+## Putting a launch photograph on the live shop
+
+- The shop is live: a shop photo is public the moment its product is saved, and a page photo the moment the page is published. The local sandbox uploads to a local bucket, so use it only to rehearse.
+- Adrian signs in; an agent never types a password or copies a session token.
+- Strip GPS before a photo leaves his Mac, and never delete a photo that is already live: replace it in place. Removing is his call, per photo.
+- Prepare each file as WebP at quality 82 with the long edge at 2000 px, because the server stores what it is given (10 MB cap). HEIC is refused, so convert it first. For example: `sips -s format jpeg "$f" --out /tmp/x.jpg` then `cwebp -quiet -q 82 -resize 2000 0 -metadata none /tmp/x.jpg -o ready/x.webp`.
+- A file name that matches no place is listed once, never guessed.

@@ -1,6 +1,6 @@
 /**
  * Launch 3, slice J10: reach, set by hand in Manage, at phone size, with
- * mocked routes (todo/plans/guests-and-tea-masters-launch-3-run.md, hard
+ * mocked routes (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-3-run.md, hard
  * question 4).
  *
  * Adrian opens one person's Hosting panel (/admin/platform?tab=users&host=bo)

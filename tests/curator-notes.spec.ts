@@ -24,6 +24,7 @@ async function mockShop(page: Page, saved: Array<Record<string, unknown>>) {
       return route.fulfill({ json: { ...TEA, ...request.postDataJSON() } });
     }
     if (url.pathname === '/api/auth/me') return route.fulfill({ json: { id: 'test-admin-uid', name: 'Adrian', role: 'owner' } });
+    if (url.pathname === '/api/products/public/tea-1') return route.fulfill({ json: TEA });
     if (url.pathname === '/api/products/public' || url.pathname === '/api/products') return route.fulfill({ json: [TEA] });
     if (url.pathname.includes('/rates')) return route.fulfill({ json: [{ currency: 'USD', rate_to_usd: 1, last_updated: new Date().toISOString() }] });
     if (url.pathname.includes('/network/stores')) return route.fulfill({ json: { stores: [] } });

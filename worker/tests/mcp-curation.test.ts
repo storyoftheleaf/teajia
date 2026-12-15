@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 import { combineToolModules } from '../src/mcpTools/registry';
 import { curationTools, __testables } from '../src/mcpTools/curation';
@@ -396,6 +396,64 @@ describe('collections and the shop', () => {
       expect(preview.preview.shop_effect).toContain('Featured');
       const listed = await call(sqlite, 'list_collections', { collection_id: 'col_feat' });
       expect(listed.collections[0].is_featured_collection).toBe(true);
+    } finally { sqlite.close(); }
+  });
+});
+
+describe('copy_to_shop', () => {
+  // A tiny real jpeg header is enough: the copy checks the first bytes.
+  const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46]);
+  const bucket = () => {
+    const puts: string[] = [];
+    return { puts, put: async (key: string) => { puts.push(key); } };
+  };
+  const callWith = (sqlite: SqliteD1, media: unknown, name: string, args: any): Promise<AnyResult> =>
+    curationTools.handlers[name]({ DB: sqlite, MEDIA_BUCKET: media } as any, auth(), args) as Promise<AnyResult>;
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('warns that a photo off the shop\'s storage will not show', async () => {
+    const sqlite = makeDb();
+    try {
+      seedProduct(sqlite, { id: 'p1' });
+      const preview = await call(sqlite, 'set_tea_image', { product_id: 'p1', image_url: 'https://raw.githubusercontent.com/x/y/z.jpg' });
+      expect(preview.preview.warning).toContain('copy_to_shop');
+      const onShop = await call(sqlite, 'set_tea_image', { product_id: 'p1', image_url: 'https://media.teajia.co/a.jpg' });
+      expect(onShop.preview.warning).toBeUndefined();
+    } finally { sqlite.close(); }
+  });
+
+  it('keeps a copy on the shop and gives the tea that address', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JPEG, { headers: { 'Content-Type': 'image/jpeg' } })));
+    const sqlite = makeDb();
+    const media = bucket();
+    try {
+      seedProduct(sqlite, { id: 'p1', additional: JSON.stringify(['https://media.teajia.co/old.jpg']) });
+      const args = { product_id: 'p1', image_url: 'https://raw.githubusercontent.com/x/y/leaf.jpg', copy_to_shop: true };
+      const preview = await callWith(sqlite, media, 'add_tea_images', args);
+      expect(preview.preview.copy_to_shop).toBeTruthy();
+      const done = await callWith(sqlite, media, 'add_tea_images', { ...args, confirm: preview.confirmation_token });
+      expect(done.committed).toBe(true);
+      expect(media.puts).toHaveLength(1);
+      expect(media.puts[0]).toMatch(/^accounts\/acc-curation\/products\/p1\/.+\.jpg$/);
+      const list = JSON.parse(readAdditional(sqlite, 'p1') as string);
+      expect(list[0]).toBe('https://media.teajia.co/old.jpg');
+      expect(list[1]).toMatch(/^https:\/\/media\.teajia\.co\/accounts\/acc-curation\/products\/p1\//);
+    } finally { sqlite.close(); }
+  });
+
+  it('writes nothing when the link is not a photo', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('<html>', { headers: { 'Content-Type': 'image/jpeg' } })));
+    const sqlite = makeDb();
+    const media = bucket();
+    try {
+      seedProduct(sqlite, { id: 'p1', image: 'https://media.teajia.co/main.jpg' });
+      const args = { product_id: 'p1', image_url: 'https://raw.githubusercontent.com/x/y/page.jpg', copy_to_shop: true };
+      const preview = await callWith(sqlite, media, 'set_tea_image', args);
+      const done = await callWith(sqlite, media, 'set_tea_image', { ...args, confirm: preview.confirmation_token });
+      expect(done.error).toBe('photo_not_copied');
+      expect(media.puts).toHaveLength(0);
+      const row = sqlite.sqlite.prepare('SELECT image_url FROM products WHERE id = ?').get('p1') as any;
+      expect(row.image_url).toBe('https://media.teajia.co/main.jpg');
     } finally { sqlite.close(); }
   });
 });

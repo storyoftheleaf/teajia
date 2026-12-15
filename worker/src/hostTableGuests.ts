@@ -1,5 +1,5 @@
 // The host's page for one table (Launch 2, slice H4:
-// todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H4").
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H4").
 //
 // Everything here starts from ownHostedTable: the session must sit in the
 // caller's own personal account and name the caller as its host_user_id.

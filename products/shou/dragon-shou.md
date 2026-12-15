@@ -28,11 +28,3 @@ Yunnan province. Large-format commemorative pu-erh is produced by various factor
 ## Processing
 
 Wo dui fermented shou pu-erh compressed into a large-format commemorative cake. The larger format ages differently than standard 357-gram cakes due to the greater ratio of interior to exterior leaf.
-
-## Mood
-
-generous comfort
-
-## Experience
-
-A big tea in every sense. The large format means you can break off pieces for years. The flavor is straightforward shou: dark, sweet, smooth, and comforting. Not complex but reliably satisfying.

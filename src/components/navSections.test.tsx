@@ -100,7 +100,7 @@ describe('with the new bar off, today less Craft', () => {
       <MemoryRouter><SiteMenu isOpen onClose={() => {}} onSearchClick={() => {}} onCartClick={() => {}} /></MemoryRouter>,
     );
     for (const href of ['/events', '/people', '/spaces', '/wisdom', '/about']) expect(html).toContain(`href="${href}"`);
-    expect(html).not.toContain('Work with Teajia');
+    expect(html).not.toContain('Open a tea space');
   });
 
   it('the definition is today, with Craft gone', () => {
@@ -116,10 +116,10 @@ describe('with the new bar on', () => {
   beforeEach(() => { flags.bar = true; });
 
   it('the phone bar and the rail carry the same four words, from one place', () => {
-    const words = [BAR_WORDS.read, BAR_WORDS.table, BAR_WORDS.houses, BAR_WORDS.shop];
+    const words = [BAR_WORDS.read, BAR_WORDS.table, BAR_WORDS.offerings, BAR_WORDS.shop];
     expect(barWords(bar())).toEqual(words.map(w => w.toLowerCase()));
     expect(railWords(rail())).toEqual(words);
-    expect(words).toEqual(['Read', 'Tea table', 'Tea spaces', 'Shop']);
+    expect(words).toEqual(['Read', 'Tea table', 'Offerings', 'Shop']);
   });
 
   it('marks the bar so its words go one size smaller under 340px', () => {
@@ -130,18 +130,21 @@ describe('with the new bar on', () => {
     const html = rail();
     expect(html).toContain('href="/read"');
     expect(html).toContain('href="/events"');
-    expect(html).toContain('href="/advise"');
+    expect(html).toContain('href="/offerings"');
     flags.table = true;
     flags.houses = true;
     const open = rail();
     expect(open).toContain('href="/tea-table"');
-    expect(open).toContain('href="/tea-houses"');
+    expect(open).toContain('href="/offerings"');
+    // Tea spaces left the bar (Adrian, 2026-12-07): its page is reached from Tea table.
+    expect(open).not.toContain('href="/tea-houses"');
   });
 
-  it('read lights on all three shelves; table on sessions and people; house on houses and the consult', () => {
+  it('read lights on all three shelves; table on sessions, people and the tea spaces; offerings on its front and its pages', () => {
     for (const path of ['/read', '/wisdom', '/wisdom/cultivars', '/wisdom/glossary', '/article/x']) expect(litBar(bar(path, 'MAGAZINE'))).toEqual(['Read']);
     for (const path of ['/tea-table', '/events', '/event/a', '/people/bo']) expect(litBar(bar(path, 'EVENTS'))).toEqual(['Tea table']);
-    for (const path of ['/tea-houses/visit', '/store/a', '/advise']) expect(litBar(bar(path, 'OFFERINGS'))).toEqual(['Tea spaces']);
+    for (const path of ['/tea-houses', '/tea-houses/visit', '/tea-houses/space/a', '/spaces', '/find-a-table']) expect(litBar(bar(path, 'HOME'))).toEqual(['Tea table']);
+    for (const path of ['/offerings', '/start', '/advise', '/consult', '/for-your-space', '/store-launch-playbook', '/discover']) expect(litBar(bar(path, 'OFFERINGS'))).toEqual(['Offerings']);
     expect(litBar(bar('/shop', 'SHOP'))).toEqual(['Shop']);
   });
 
@@ -151,28 +154,30 @@ describe('with the new bar on', () => {
     expect(html).not.toContain('href="/spaces"');
   });
 
-  it('the phone menu shrinks to search, cart, about and working with Adrian', () => {
+  it('the phone menu shrinks to search, cart, about and opening a tea space', () => {
     const html = renderToStaticMarkup(
       <MemoryRouter><SiteMenu isOpen onClose={() => {}} onSearchClick={() => {}} onCartClick={() => {}} /></MemoryRouter>,
     );
     expect(html).toContain('href="/advise"');
-    expect(html).toContain('Work with Teajia');
+    expect(html).toContain('Open a tea space');
+    expect(html).not.toContain('Work with');
     expect(html).toContain('href="/about"');
     for (const href of ['/events', '/people', '/spaces', '/wisdom']) expect(html).not.toContain(`href="${href}"`);
   });
 
   it('keys 1 to 5 follow the words', () => {
-    expect(sectionKeyPaths()).toEqual(['/', '/read', '/events', '/advise', '/shop']);
+    expect(sectionKeyPaths()).toEqual(['/', '/read', '/events', '/offerings', '/shop']);
     flags.table = true;
     flags.houses = true;
-    expect(sectionKeyPaths()).toEqual(['/', '/read', '/tea-table', '/tea-houses', '/shop']);
+    expect(sectionKeyPaths()).toEqual(['/', '/read', '/tea-table', '/offerings', '/shop']);
   });
 
   it('a word never lights for a different word', () => {
-    const [read, table, houses] = barSections(true);
+    const [read, table, offerings] = barSections(true);
     expect(barSectionActive(read, '/readers', 'HOME')).toBe(false);
     expect(barSectionActive(table, '/events-old', 'HOME')).toBe(false);
-    expect(barSectionActive(houses, '/storefront', 'HOME')).toBe(false);
+    expect(barSectionActive(offerings, '/offerings-old', 'HOME')).toBe(false);
+    expect(barSectionActive(offerings, '/tea-houses', 'HOME')).toBe(false);
   });
 
   it('a tea opened from an invoice sheet or a collection lights Shop, as in the shop', () => {

@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
 import { enteredNumber } from '../../../productUpdatePayload';

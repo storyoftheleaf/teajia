@@ -1,6 +1,6 @@
 /**
  * Launch 5, M4, circles and series, at phone size, with mocked routes
- * (todo/plans/guests-and-tea-masters-launch-5-run.md, package M4).
+ * (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md, package M4).
  *
  * On their own page, a host makes a circle, names it, puts one of their own
  * tables in it and takes it out again. Making one is a step in the address,

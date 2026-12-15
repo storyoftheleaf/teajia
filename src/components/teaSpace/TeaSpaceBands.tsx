@@ -110,8 +110,12 @@ export const CoverBand: React.FC<{
   back?: React.ReactNode;
   /** Slides the photograph up under a sticky bar above it. */
   underBar?: boolean;
-}> = ({ src, position, media, kicker, title, italic, lede, back, underBar }) => (
-  <section className={`tsb-cover${underBar ? ' tsb-cover-under-bar' : ''}`}>
+  /** A shorter cover, for a section front whose doors start on the first screen. */
+  short?: boolean;
+  /** One line under the lede saying what the photograph is, with its link. */
+  credit?: React.ReactNode;
+}> = ({ src, position, media, kicker, title, italic, lede, back, underBar, short, credit }) => (
+  <section className={`tsb-cover${underBar ? ' tsb-cover-under-bar' : ''}${short ? ' tsb-cover-short' : ''}`}>
     <div className="tsb-cover-photo" aria-hidden={media ? undefined : true}>
       {media ?? (src && <BandImage src={src} position={position} eager />)}
     </div>
@@ -121,6 +125,7 @@ export const CoverBand: React.FC<{
       {kicker && <BandKicker>{kicker}</BandKicker>}
       <h1 className="tsb-title"><Titled title={title} italic={italic} /></h1>
       {lede && <p className="tsb-lede">{lede}</p>}
+      {credit && <p className="tsb-meta tsb-cover-credit">{credit}</p>}
     </header>
   </section>
 );
@@ -180,10 +185,12 @@ export const SplitBand: React.FC<{
   headingId?: string;
   children?: React.ReactNode;
   media: React.ReactNode;
-}> = ({ numeral, kicker, title, level = 3, headingId, children, media }) => {
+  /** On a phone the picture comes before the words (a room shown by its photograph). Desktop sides are unchanged. */
+  photoFirst?: boolean;
+}> = ({ numeral, kicker, title, level = 3, headingId, children, media, photoFirst }) => {
   const Heading = level === 2 ? 'h2' : 'h3';
   return (
-    <section className="tsb-band tsb-split" aria-labelledby={headingId}>
+    <section className={`tsb-band tsb-split${photoFirst ? ' tsb-split-photo-first' : ''}`} aria-labelledby={headingId}>
       <div className={`tsb-words${numeral ? ' tsb-numbered' : ''}`} data-reveal="text">
         {numeral !== undefined && <span className="tsb-numeral" aria-hidden="true">{numeral}</span>}
         <div className="tsb-words-in">

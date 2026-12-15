@@ -1,4 +1,4 @@
-// Phase 1 of todo/plans/tea-wisdom-composed-entry.md: two hand-composed
+// Phase 1 of https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-wisdom-composed-entry.md: two hand-composed
 // target entries on live Teajia records (read 2026-11-23 from
 // /api/products/public/:id). Every sentence rests on a Wisdom claim or on the
 // record's own fields; nothing is read from the name. Dev-only preview.

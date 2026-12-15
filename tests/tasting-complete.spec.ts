@@ -46,7 +46,6 @@ test('complete tasting persists impression, independent senses, storage and reca
   await expect(nav.getByRole('button', { name: 'Texture', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Silky', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await nav.getByRole('button', { name: 'Leave tasting', exact: true }).click();
-  await page.getByRole('button', { name: 'Save and close', exact: true }).click();
   await expect(nav).toBeHidden();
   await expect.poll(() => page.evaluate(async () => {
     // @ts-expect-error Vite exposes source modules to this local browser fixture.
@@ -128,7 +127,6 @@ test('clearing the sole saved impression can be saved and stays cleared on reope
   await impression.click();
   await page.getByRole('button', { name: 'Love', exact: true }).click();
   await nav.getByRole('button', { name: 'Leave tasting', exact: true }).click();
-  await page.getByRole('button', { name: 'Save and close', exact: true }).click();
   await expect(nav).toBeHidden();
   await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   await impression.click();
@@ -137,9 +135,8 @@ test('clearing the sole saved impression can be saved and stays cleared on reope
   await love.click();
   await expect(love).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByRole('button', { name: 'Save notes', exact: true })).toBeEnabled();
+  // Leaving saves by itself: no prompt.
   await nav.getByRole('button', { name: 'Leave tasting', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Save and close', exact: true })).toBeEnabled();
-  await page.getByRole('button', { name: 'Save and close', exact: true }).click();
   await expect(nav).toBeHidden();
   await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   await impression.click();
@@ -268,8 +265,9 @@ test('the tasting bar shows all sections immediately and the site bar returns on
   await expect(site).not.toHaveClass(/tasting-site-reopen/);
   await page.getByRole('button', { name: 'Love', exact: true }).click();
   await seal.click();
-  await expect(page.getByRole('button', { name: 'Save and close', exact: true })).toBeVisible();
-  await expect(tasting).not.toHaveClass(/is-closing/);
+  // A changed tasting saves as it leaves, with no prompt in the way.
+  await expect(page.getByRole('button', { name: 'Save and close', exact: true })).toHaveCount(0);
+  await expect(tasting).toBeHidden();
 
 });
 
@@ -352,5 +350,23 @@ test('editing a stock tasting profile saves the product without writing to the p
   });
   expect(personalJournal).toEqual([]);
   expect(journalWrites).toBe(0);
+  await expectNoUnhandledCompassApi(page);
+});
+
+test('a changed tasting saves when the tab is hidden or closed, without a tap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await installCompassHarness(page);
+  await openCompass(page);
+  await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Left open');
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
+  await page.getByRole('button', { name: 'Open your impression', exact: true }).click();
+  await page.getByRole('button', { name: 'Love', exact: true }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  await expect.poll(() => page.evaluate(async () => {
+    // @ts-expect-error Vite exposes source modules to this local browser fixture.
+    const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
+    const state = useTeaCompassStore.getState();
+    return state.getEntry(state.activeEntryId)?.tasting?.impression;
+  })).toBe('love');
   await expectNoUnhandledCompassApi(page);
 });

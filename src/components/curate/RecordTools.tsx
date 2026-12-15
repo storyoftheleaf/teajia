@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../../lib/api';
 import { useAppStore } from '../../lib/store';

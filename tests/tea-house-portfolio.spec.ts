@@ -149,7 +149,7 @@ test.describe('the tea spaces page', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Tea spaces' })).toBeVisible();
     await expect(page.getByTestId('tea-houses-overview')).not.toContainText(/placeholder/i);
     await expect(page.getByTestId('tea-spaces-space')).toHaveCount(0);
-    await expect(page.getByTestId('tea-spaces-make-own')).toHaveAttribute('href', '/account/host');
+    await expect(page.getByTestId('tea-spaces-make-own')).toHaveAttribute('href', '/advise');
     await expect(page.getByRole('link', { name: 'Visit a tea space' })).toHaveAttribute('href', '/tea-houses/visit');
     await noHorizontalOverflow(page);
   });
@@ -198,6 +198,9 @@ test.describe('the tea spaces page', () => {
     const rows = page.getByTestId('tea-spaces-row');
     await expect(rows).toHaveCount(3);
     await expect(rows.nth(1).getByRole('link', { name: 'Ideas for your own space' })).toHaveAttribute('href', '/tea-houses/ideas');
+    // The third row is Offerings: the section's front, then its pages (2026-12-07).
+    await expect(rows.nth(2).getByRole('heading', { name: 'Offerings' })).toBeVisible();
+    await expect(rows.nth(2).getByRole('link', { name: 'All ways in' })).toHaveAttribute('href', '/offerings');
     await expect(rows.nth(2).getByRole('link', { name: 'Open a tea space' })).toHaveAttribute('href', '/advise');
     await expect(page.getByTestId('tea-spaces-cover')).toBeVisible();
   });

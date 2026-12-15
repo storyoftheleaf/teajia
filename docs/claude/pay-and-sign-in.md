@@ -31,3 +31,6 @@ A sign-in code (`POST /api/verify/request` then `/api/verify/confirm`, purpose `
 
 ## Customer sign-in surfaces (Google OAuth)
 "Continue with Google" must stay on the surfaces that carry it today — `src/pages/SignInPage.tsx` and `src/pages/SignUpPage.tsx` (find them with `grep -rln "auth/google" src`). Each links to `${API_URL}/api/auth/google?return=<path>` (never a bare relative `/api/auth/google` — the API is on a separate origin from the app, so a relative link 404s on teajia.com). The worker callback (`handleGoogleCallback` in `worker/src/index.ts`) redirects the user back to the **app** origin via `env.APP_URL` (defaults to `https://www.teajia.com`), NOT `url.origin` — `url.origin` is the worker and has no app routes. The frontend reads `#oauth_token=` on load (`src/App.tsx`). Two orphaned `LoginScreen.tsx` files (`admin/`, `admin-panel/`) are dead demo code — do not wire auth into them.
+
+## Staying signed in
+A sign-in lasts 30 days and slides forward while it is used (`TOKEN_TTL_SECONDS`, `maybeIssueRefreshedToken` in `worker/src/index.ts`), with a 7-day grace to refresh after that. Only `/api/auth/refresh` answering 401 ends a session on the device (`refreshTokenNow` in `src/lib/api.ts`). A route that still says 401 after a good refresh is refusing that request, not the person, so the token is kept (guard: `src/lib/api.sessionKeep.test.ts`).

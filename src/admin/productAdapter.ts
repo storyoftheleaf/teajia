@@ -90,6 +90,7 @@ export function mapAdminProduct(p: any): Product {
         isCustomWisdom: !!p.is_custom_wisdom,
         showWisdom: p.show_wisdom == null ? true : !!p.show_wisdom,
         processingNotes: p.processing_notes || '',
+        cultivar: p.cultivar || '',
         terroir: p.terroir || '',
         mood: p.mood || '',
         moodTags: Array.isArray(p.mood_tags) ? p.mood_tags : (() => { try { return JSON.parse(p.mood_tags || '[]'); } catch { return []; } })(),

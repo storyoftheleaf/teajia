@@ -131,14 +131,8 @@ const ItemCard: React.FC<{
           )}
 
           {/* Tasting notes. One mark each, one colour each. */}
-          {(item.mood || notes.length > 0) && (
+          {notes.length > 0 && (
             <div className="flex flex-col gap-1.5 mb-4">
-              {item.mood && (
-                <div className="flex items-center gap-2.5">
-                  <span className="h-px w-4 shrink-0 bg-tea-border" aria-hidden="true" />
-                  <span className={`${BODY} italic text-tea-text-sec`}>{item.mood}</span>
-                </div>
-              )}
               {notes.slice(0, 3).map(note => (
                 <div key={note} className="flex items-center gap-2.5">
                   <span className="h-px w-4 shrink-0 bg-tea-border" aria-hidden="true" />

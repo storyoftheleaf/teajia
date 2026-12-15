@@ -43,13 +43,17 @@ Run `npm run dev:test` and open `/preview/tea-ui/` on the local server. The refe
 | Use | Import | Examples in the app |
 |---|---|---|
 | Tea on a list or order | [`TeaCard`, `TeaCardTitle`, `TeaCardMetric`](../src/components/tea/TeaCard.tsx) | [Library](../src/components/TeaCompass/BrowseCard.tsx), [Purchase Tracking](../src/admin/components/inventory/PurchaseTrackingView.tsx) |
-| Tea identity at the top of a detail panel (`plain` drops the card frame, `facts` adds a second line under the supplier; Tea details sheet) | [`TeaPanelSummary`](../src/components/tea/TeaPanelSummary.tsx) | [Stock](../src/admin/components/ProductEditPanel.tsx), [Library](../src/components/TeaCompass/CompassEntryDetailPanel.tsx) |
+| Tea identity as a framed card at the top of an admin panel | [`TeaPanelSummary`](../src/components/tea/TeaPanelSummary.tsx) | [Shipments](../src/admin/components/inventory/LogisticsShipmentCard.tsx) |
 | Main selection beside a compact quantity | [`TeaCardControlRow`](../src/components/tea/TeaCard.tsx) with `tea-card-control` on both controls | Supplier order |
 | A tasting or a more detailed continuation | [`TastingSession`](../src/components/tasting/TastingSession.tsx) and the [shared impression fields](../src/components/tasting/YourImpression.tsx) | Curate, the personal journal, and tea sessions |
 
 Start with the shared component and supply the fields and actions needed by the screen. Keep the name prominent, facts grouped together, and actions aligned. A detail panel puts the name, supplier or alternate name, and relevant context together before the editable sections. Form controls that sit on the same row share a height. Give a long selector the flexible column and a short quantity the compact one.
 
 Check the actual screen at 390 × 844 and desktop in both themes. Try long tea names, missing data, and disabled actions. The Playwright test [`tea-ui-reference.spec.ts`](../tests/tea-ui-reference.spec.ts) checks that the reference opens the actual card, detail sheet, and full tasting.
+
+### Tasting: tightened, never stripped
+
+The tasting is tightened, never stripped (tasting map of 2026-11-11). Leave these exactly alone: the four-section capsule with the centre seal as the way out, the wheel (lazy loading with "Try again", independent taste and aroma, the recap reveal that does not replay), the Texture and Effect vocabulary, the Storage character rail, the close prompt (an unchanged tea closes in one tap), Save staying open after saving, guest honesty ("Saved on this device only", with the account invitation after saving, not before), sample grams used once per opening, and the fast sheet's six one-tap questions.
 
 ---
 
@@ -225,6 +229,10 @@ The mobile bottom tab bar (52px + safe-area-inset-bottom) overlaps page content 
 | `bottom-nav-gap` | Fixed/absolute element 1rem above nav |
 
 On `lg+`, all of these reset to 0/standard — no `lg:` override needed.
+
+Behind the bars on a phone, one fixed layer (`.edge-fade`, in `App.tsx`) brings the page's own ground up from the screen's foot to 24px above the highest bar, so text scrolling under the capsule (and the bar's upper storey, where there is one) stops reading through. Never add a second fade or a backdrop of your own to a bottom bar.
+
+The bar's upper storey (`.nav-storey`, Adrian 2026-12-07, "Dark upper storey"): on a tea page the order line (keep, share, amount, total, Add as a gold field in the storey's right end), on the shop "Search the shop" and the filter glyph. It is a second capsule of the navigation's exact shape (Adrian 2026-12-08: "they need to have the same shape as the other bars"), 8px above it, in the price list's dark ground; the navigation capsule is never reshaped. Every other page has the capsule alone, unchanged. Anything new for that place goes into the one storey; never a second bar above the capsule.
 
 ---
 
@@ -1665,4 +1673,3 @@ Part II is not a closed list. It's the set of recipes we've crystallized so far.
 ---
 
 > Universal rules (Part I). Concrete recipes (Part II). One visual language.
-

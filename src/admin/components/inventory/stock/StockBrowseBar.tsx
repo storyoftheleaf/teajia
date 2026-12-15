@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Button } from '../../../../components/shared/Button';

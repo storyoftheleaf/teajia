@@ -18,6 +18,9 @@ last_reviewed: 2026-11-03
 All tea knowledge (types, places, grades, marks, processes, producers, named teas) lives in the one Wisdom Base at /wisdom: the records in `data/tea-wisdom-source/` and the written pages in `data/tea-reference/pages/`, joined by shared id. Never start a second library, store or set of pages for it. Before posting or composing a tea, check what it needs in the Wisdom Base and write that first. How: [docs/TEA_WISDOM_BASE.md](docs/TEA_WISDOM_BASE.md#one-wisdom-base-two-layers-read-this-before-adding-anything). A new tea's path from Curate to its entry, step by step with each agent's model and never-list: [docs/agents/TEA-WISDOM-AGENTS.md](docs/agents/TEA-WISDOM-AGENTS.md), run with `/tea-wisdom`.
 Run `node scripts/tea-wisdom-compose/needs.mjs` (or read the Wisdom Base list on the tea in Curate) before composing.
 
+## A new tea, package to shop
+Adrian sends the package, the cost and his words; the one checklist (three names, vendor by face, price, Wisdom, his note, photos, publish) is [docs/agents/NEW-TEA.md](docs/agents/NEW-TEA.md). Add what each new tea teaches.
+
 ## The tea system map
 How a tea moves from Curate to the shop, the invoice and after the cup, with each step's screen, tools, owner doc and gaps: [docs/agents/TEA-SYSTEM-MAP.md](docs/agents/TEA-SYSTEM-MAP.md). Change its row in the same commit as any change to a step.
 
@@ -70,7 +73,8 @@ A page never carries a small-print paragraph: no disclaimers, no "this page does
 - **Every style value** (colours, font sizes by role, spacing, corners, control heights, shadows, motion, the seven button variants) → `src/styles/tokens.css`, the master style file. Change it there; `tailwind.config.ts` and `designTokens.ts` only point at it. Guard: `src/styles/masterStyleFile.test.ts`.
 - **Types** → `src/types.ts` (global), `src/admin/types.ts` (admin)
 - **Multi-store plan** → `docs/MULTI_STORE_PLAN.md`
-- **Product strategy** → `docs/VISION.md`, `docs/CONSOLIDATED_DIRECTION.md`
+- **Product strategy** → `docs/PILLAR.md`, `docs/CONSOLIDATED_DIRECTION.md`
+- **What a first visit downloads, and how to keep it instant** → `docs/claude/speed.md`
 - **Detail behind every rule below** → `docs/claude/` (one file per area, linked from each section). Open the file when the task touches that area.
 
 ## Voice transcription uses AR Create's shared word library
@@ -150,7 +154,7 @@ When Adrian says **"ship"**, follow [the Teajia release handoff](docs/claude/dep
 Use [Direction](docs/CONSOLIDATED_DIRECTION.md) to select work and [intake](TODO.md) for new observations. When work is built, superseded or abandoned, close its planning entry in the same change. Follow [Keep the plan current](docs/INDEX.md#keep-the-plan-current-as-part-of-the-work) for remaining release or human checks, historical evidence and safe removal of old briefs.
 
 ## Layout and buttons — [docs/claude/layout.md](docs/claude/layout.md)
-- Desktop rail and mobile bottom bar carry the same words from `src/components/navSections.ts` (with every switch on since 2026-11-27: Read, Tea table, Tea spaces, Shop; Adrian chose "tea spaces" over "tea house": a tea house holds one or more tea spaces, and anyone can own a space) — keep them in sync. Craft is no longer a section (Adrian, 2026-11-27): Read holds three shelves, Stories (`/read`), Lessons (`/read/lessons`, what Craft became) and Wisdom (`/wisdom`, glossary at `/wisdom/glossary`). Manage rooms come from `src/components/manageNav.ts` only.
+- Desktop rail and mobile bottom bar carry the same words from `src/components/navSections.ts` (Read, Tea table, Offerings, Shop; Adrian, 2026-12-07: Offerings took the place of Tea spaces, whose page `/tea-houses` now sits under Tea table. Offerings at `/offerings` is what Teajia offers and every way to take part; no label says "Work with". He chose "tea spaces" over "tea house": a tea house holds one or more tea spaces, and anyone can own a space) — keep them in sync. Craft is no longer a section (Adrian, 2026-11-27): Read holds three shelves, Stories (`/read`), Lessons (`/read/lessons`, what Craft became) and Wisdom (`/wisdom`, glossary at `/wisdom/glossary`). Manage rooms come from `src/components/manageNav.ts` only.
 - Back top-left; Cancel bottom-left; primary action on the right; close X top-right on centred modals, top-left on panels. Never below `text-tea-text-sec`.
 
 ## Back and forward: every admin place is in the address (Adrian, 2026-11-25)
@@ -161,7 +165,7 @@ Browser back and forward must work everywhere, and nobody gets stuck. Detail: [d
 - Guard: `src/admin/guards/historySteps.test.ts`. Browser check: `tests/admin-history.spec.ts`.
 
 ## DO NOT build
-Streak trackers, gamification, engagement notifications, algorithmic recommendations, a Facebook-style social network (see "The Tea Table" below for what is allowed), auto-replenish subscriptions.
+Streak trackers, gamification, engagement notifications, algorithmic recommendations, a Facebook-style social network (see "The Tea Table" below for what is allowed), auto-replenish subscriptions. Also not built (Adrian, November 2026): a franchise kit, tiers, badges or ratings of tea houses, self-serve house sign-up, a price calculator or a map with pins; ranks or levels for hosts, public attendee lists, following a host, credit for anything but tea a guest bought, public sales figures, or an application form to become a host.
 
 **One exception, order only (Adrian, 2026-11-21).** The people list may place the people who use the site most nearer the top of "The family". Position is the whole of it: no badges, counts, streaks, nudges or notifications, and no wording that says why anyone sits where they do. The method lives in `worker/src/peopleList.ts`.
 

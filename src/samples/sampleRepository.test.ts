@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createSampleRepository, sampleFromApi, sampleSetFromApi } from './sampleRepository';
+import { api } from '../lib/api';
+import * as compass from '../lib/teaCompassSync';
 import { useSampleStore } from './sampleStore';
 import { createEmptySample, createEmptySampleSet } from './types';
 
@@ -25,6 +27,22 @@ describe('sample repository', () => {
       sampleTombstones: [], sampleSetTombstones: [],
       accountScopeId: null, dataByAccount: {},
     });
+  });
+
+  it('leaves the first compass read to useCompassSync on clean boot, but refreshes on standalone sync', async () => {
+    const hydrate = vi.spyOn(compass, 'hydrateCompassEntries').mockResolvedValue();
+    vi.spyOn(api.sampleSets, 'list').mockResolvedValue({ sets: [] });
+    vi.spyOn(api.samples, 'list').mockResolvedValue({ samples: [] });
+    try {
+      useSampleStore.getState().switchAccount('acct-a');
+      const repository = createSampleRepository({ isReady: () => true });
+      await repository.boot('acct-a');
+      expect(hydrate).not.toHaveBeenCalled();
+      await repository.sync('acct-a');
+      expect(hydrate).toHaveBeenCalledExactlyOnceWith('acct-a');
+    } finally {
+      vi.restoreAllMocks();
+    }
   });
 
   it('reads each remote list once for a clean sync and still refreshes on the next sync', async () => {

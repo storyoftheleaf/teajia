@@ -1,6 +1,7 @@
 // ----------------------------------------------------------------
 // GuestManagement - pure date/time helpers
 // ----------------------------------------------------------------
+import { hourWords } from '../../../lib/tableWords';
 import { sessionClock } from '../../../../shared/sessionClock';
 
 // The table's own clock, with its zone named (shared/sessionClock.ts). Pass
@@ -14,7 +15,9 @@ export function formatDay(dateStr: string, timeZone?: string | null): string {
 }
 
 export function formatTime(dateStr: string, timeZone?: string | null): string {
-  return sessionClock(dateStr, timeZone)?.time ?? '';
+  // The hour as the invitation says it ("4:00 in the afternoon"), on the table's own clock, zone named.
+  const clock = sessionClock(dateStr, timeZone);
+  return clock ? `${hourWords(clock.hour24)}, ${clock.zone}` : '';
 }
 
 export function getClaimTimeRemaining(deadline: string): string {

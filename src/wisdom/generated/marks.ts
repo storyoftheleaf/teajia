@@ -211,6 +211,9 @@ export const MARKS: Mark[] = [
       "Huang ye",
       "Huangye",
       "荒野",
+      "Ye fang",
+      "Yefang",
+      "野放",
       "Wild-grown"
     ],
     "appliesToTypes": [],

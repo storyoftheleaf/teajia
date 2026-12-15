@@ -32,6 +32,7 @@
  */
 import { lookupRateToUsd, accountFreightDefaults, addPricingFields, shelfPricesFor } from '../productPricing';
 import { agentName, str } from './curateIntake';
+import { payLinkGap } from './paymentDetails';
 import type { ToolAuth, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
 
@@ -333,7 +334,7 @@ async function buildPlan(env: ToolEnv, auth: ToolAuth, args: Row): Promise<{ pla
   };
 }
 
-function describe(plan: Plan, steps: string[], methods: string[]) {
+function describe(plan: Plan, steps: string[], methods: string[], gap: string | null) {
   return {
     action: 'make_invoice',
     customer: plan.customer.action === 'create'
@@ -353,8 +354,8 @@ function describe(plan: Plan, steps: string[], methods: string[]) {
     total_usd: plan.total_usd,
     display_currency: plan.display_currency,
     notes: plan.notes,
-    pay_link_offers: methods.length ? methods : null,
-    ...(methods.length ? {} : { pay_link_missing: 'No payment details on your profile yet, so the pay link will not open. Save them with set_my_payment_details.' }),
+    pay_link_offers: gap ? null : methods,
+    ...(gap ? { pay_link_missing: gap } : {}),
     steps,
     note: 'Read this to the seller. Confirming runs each step through its own tool and returns the pay link. Nothing is sent to the customer.',
   };
@@ -368,7 +369,7 @@ const makeInvoice: ToolHandler = async (env, auth, args) => {
 
   if (!confirm) {
     const ticket: MakeInvoiceTicket = { kind: 'invoices:make', accountId: auth.accountId, userId: auth.userId, plan: JSON.stringify(plan), agent: agentName(args) };
-    return previewEnvelope(describe(plan, steps, methods), await issueTicket(env, ticket, auth.tokenId));
+    return previewEnvelope(describe(plan, steps, methods, await payLinkGap(env, auth.userId)), await issueTicket(env, ticket, auth.tokenId));
   }
   const ticket = await consumeTicket<MakeInvoiceTicket, 'invoices:make'>(env, confirm, 'invoices:make', auth);
   if (!ticket || ticket.userId !== auth.userId) return INVALID_TICKET;

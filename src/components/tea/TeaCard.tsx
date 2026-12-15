@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../shared/Button';

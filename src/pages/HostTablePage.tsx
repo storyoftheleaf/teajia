@@ -21,12 +21,13 @@ import { TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
 import {
   TableCardEditor, TableCardSealed, type TableCardSpace, type TableCardTray, type TableCardValue,
 } from '../components/host/tableCard/TableCard';
+import { timingPayload, type GatheringTimingValue } from '../components/host/tableCard/GatheringTiming';
 import { dayWords, tableClock } from '../lib/tableWords';
 import { tableFormDefaults } from '../lib/tableDefaults';
 import { SiteNotFound } from '../components/SiteNotFound';
 import { LoadFailed } from '../components/shared/LoadFailed';
 import { PART_QUERY, partView } from '../lib/closedPart';
-import { useTeaSpaces } from '../lib/teaHousesApi';
+import { isTeajiaWork, useTeaSpaces } from '../lib/teaHousesApi';
 import { mediaUrl } from '../lib/mediaUrl';
 import { SpaceAsksSection } from '../components/host/SpaceAsks';
 
@@ -68,7 +69,7 @@ function HostingAccess() {
     content = (
       <>
         <p className={textClass}>New tables are paused on your account. Write to Teajia to talk it over.</p>
-        {hostTokensOpen() && <HostAssistantSection />}
+        {hostTokensOpen() && <HostAssistantSection onlyWithKeys />}
       </>
     );
   } else if (!view.data.doors?.length) {
@@ -85,7 +86,8 @@ function HostingAccess() {
         <MakeTable key={user?.email} doors={view.data.doors} />
         {yourTablePlaceOpen() && <YourTablePlaceSection />}
         {circlesOpen() && <HostCirclesSection />}
-        {hostTokensOpen() && <HostAssistantSection />}
+        {/* No assistant on the page to make a table (Adrian, 2026-12-15: "less is more"); a host who already made a key still sees it, to disconnect it. */}
+        {hostTokensOpen() && <HostAssistantSection onlyWithKeys />}
       </>
     );
   }
@@ -170,7 +172,7 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
   // Everyone else's shown spaces (Adrian, 2026-12-05): a table there opens on the owner's yes.
   const shown = useTeaSpaces();
   const otherSpaces: TableCardSpace[] = yourTablePlaceOpen() ? (shown.data?.spaces ?? [])
-    .filter(other => !spaces.some(own => own.id === other.id))
+    .filter(other => !isTeajiaWork(other) && !spaces.some(own => own.id === other.id))
     .map(other => ({
       id: other.id, name: other.name, area_hint: other.area, theirs: true, owner: other.served_by?.name ?? null,
       photo_url: other.photos[0] ? mediaUrl(other.photos[0]) : null,
@@ -180,6 +182,7 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
   // What the host has changed on the card; the rest is what the site knows.
   const [edits, setEdits] = useState<Partial<TableCardValue>>(() => (askedSpace ? { spaceId: askedSpace } : {}));
   const [open, setOpen] = useState<TableCardTray | null>('day');
+  const [timing, setTiming] = useState<GatheringTimingValue>({ flow: '', until: '', moments: [], pourersBy: '' });
   const value: TableCardValue = {
     spaceId: defaultSpace?.id ?? '',
     area: defaultSpace?.area_hint?.trim() || known.area,
@@ -209,13 +212,14 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
       name: value.name.trim() || null,
       area: space?.theirs ? null : value.area.trim() || null,
       place_id: value.spaceId || null,
+      timing: timingPayload(timing),
     }, { onSettled: () => { saving.current = false; } });
   }
 
   if (tableId) {
     return (
       <TableMade key={tableId} id={tableId} justMade={justMade} spaces={[...spaces, ...otherSpaces]}
-        onAnother={() => { setEdits({}); setOpen('day'); create.reset(); setTableId(null); }} />
+        onAnother={() => { setEdits({}); setTiming({ flow: '', until: '', moments: [], pourersBy: '' }); setOpen('day'); create.reset(); setTableId(null); }} />
     );
   }
   const ready = Boolean(value.date && value.time);
@@ -224,6 +228,7 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
       <h1 className="sr-only">Host a table</h1>
       <TableCardEditor value={value} onChange={next => setEdits(current => ({ ...current, ...next }))}
         spaces={spaces} otherSpaces={otherSpaces} doors={doors} open={open} onOpen={setOpen}
+        timing={timing} onTiming={next => setTiming(current => ({ ...current, ...next }))}
         addSpaceTo={yourTablePlaceOpen() ? '/account/host?your-table=add#your-tea-space' : undefined} />
       {create.isError && <p className={`${textClass} mt-3`} role="alert">{create.error.message}</p>}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -251,6 +256,12 @@ function TableMade({ id, justMade, spaces, onAnother }: {
     retry: false,
   });
   const table = data?.table;
+  const queryClient = useQueryClient();
+  // A table held for an owner's yes can be taken back, waiting or told not this time.
+  const withdraw = useMutation({
+    mutationFn: () => api.tables.withdraw(id),
+    onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['host-tables-last'] }); void queryClient.invalidateQueries({ queryKey: ['host-table-link'] }); void queryClient.invalidateQueries({ queryKey: ['host-table'] }); onAnother(); },
+  });
   const made = justMade ?? (table && {
     link: table.link,
     space: spaces.find(space => space.id === table.space_id) ?? spaces.find(space => space.theirs && space.name === table.space_ask_name),
@@ -275,21 +286,31 @@ function TableMade({ id, justMade, spaces, onAnother }: {
   return (
     <div data-testid="table-made">
       {waiting
-        ? <h1 className="htc-title htc-rise">The table <span className="htc-gi">{ask.status === 'asked' ? 'is asked for.' : 'is not this time.'}</span></h1>
+        ? <h1 className="htc-title htc-rise">The table <span className="htc-gi">{ask.status === 'asked' ? 'is asked for.' : ask.status === 'withdrawn' ? 'is taken back.' : 'is not this time.'}</span></h1>
         : <h1 className="htc-title htc-rise">The table <span className="htc-gi">is set.</span></h1>}
       <div className="htc-rise" style={{ '--htc-i': 1 } as CSSProperties}>
         <TableCardSealed value={value} space={space} />
       </div>
-      {waiting ? (
+      {!waiting && (
+        <div className="htc-rise" style={{ '--htc-i': 3 } as CSSProperties}>
+          <input className="htc-link" type="text" aria-label="Table link" value={link} readOnly onFocus={event => event.target.select()} />
+          <ShareLinkRow className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />
+        </div>
+      )}
+      {waiting && ask.status !== 'withdrawn' && (
         <p className={`${textClass} htc-rise mt-3`} style={{ '--htc-i': 3 } as CSSProperties} data-testid="table-asked">
           {ask.status === 'asked'
             ? `${owner} will see it on their hosting page. The link opens once they say yes.`
             : `${owner} can’t have it at ${ask.space} this time. The table stays closed.`}
         </p>
-      ) : (
-        <div className="htc-rise" style={{ '--htc-i': 3 } as CSSProperties}>
-          <input className="htc-link" type="text" aria-label="Table link" value={link} readOnly onFocus={event => event.target.select()} />
-          <ShareLinkRow className="mt-3" url={link} message={value.date ? `Join my tea table on ${dayWords(value.date)}.` : 'Join my tea table.'} />
+      )}
+      {waiting && ask.status !== 'withdrawn' && (
+        <div className="htc-rise mt-3" style={{ '--htc-i': 3 } as CSSProperties}>
+          <Button type="button" variant="quiet" className="tap-target" data-testid="table-withdraw"
+            disabled={withdraw.isPending} onClick={() => withdraw.mutate()}>
+            {ask.status === 'asked' ? 'Take back the ask' : 'Let this table go'}
+          </Button>
+          {withdraw.isError && <p className={`${textClass} mt-2`} role="alert">That did not go through. Try again.</p>}
         </div>
       )}
       <div className="htc-rise mt-4 flex flex-wrap items-center justify-between gap-2" style={{ '--htc-i': 4 } as CSSProperties}>

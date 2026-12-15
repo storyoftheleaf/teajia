@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, expect, it } from 'vitest';
 import type { ReactElement } from 'react';
 import { HostTableAfter, RecapLine, startingWhoCame } from './HostTableAfter';
+import { thanksSends } from './hostTableParts';
 import { WalkthroughEditor, wayTableOffer } from './WalkthroughEditor';
 import { aWeekOn } from '../../pages/HostedTablePage';
 import { TastingShareStep } from '../tasting/TastingShareStep';
@@ -67,6 +68,18 @@ describe('package 2, after the table (A9-13, W2-6, W2-7)', () => {
     // The Tea Table is open, so the line names it.
     expect(html).toContain('Tea Table');
     expect(render(<HostTableAfter tableId="t" detail={detail([])} />)).toContain('/admin/events/t?tab=post-session');
+  });
+});
+
+describe('walk 5: the thank-you is sent like the invitation', () => {
+  it('goes to the guest\'s own WhatsApp when they gave a phone, else by email', () => {
+    const withPhone = thanksSends({ phone: '+62 812 345 678' }, 'Friday sit', 'https://x.test/after-sit#c');
+    expect(withPhone.whatsapp).toMatch(/^https:\/\/wa\.me\/62812345678\?text=/);
+    expect(decodeURIComponent(withPhone.whatsapp ?? '')).toContain('https://x.test/after-sit#c');
+    const none = thanksSends({ phone: null }, 'Friday sit', 'https://x.test/after-sit#c');
+    expect(none.whatsapp).toBeNull();
+    expect(none.email.startsWith('mailto:?subject=')).toBe(true);
+    expect(decodeURIComponent(none.email)).toContain('https://x.test/after-sit#c');
   });
 });
 

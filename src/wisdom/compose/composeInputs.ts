@@ -1,5 +1,5 @@
 /**
- * Phase 2 of todo/plans/tea-wisdom-composed-entry.md: what the writer is given
+ * Phase 2 of https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-wisdom-composed-entry.md: what the writer is given
  * for one tea, and the checks its draft must pass. Pure functions; the Mac
  * script (scripts/tea-wisdom-compose/compose.mjs) bundles this file, calls the
  * model and writes the drafts.
@@ -17,6 +17,7 @@ import type { PublicClaim } from '../reference/claims';
 import { appliesTo } from '../reference/listingPassages';
 import { listingFacts } from '../reference/listingFacts';
 import { gradeIdsFor, kitPagesFor, teaNames, type WisdomPageRef } from '../reference/teaMatching';
+import { noticeSubject } from '../reference/noticeHeading';
 import { reviewedLotProse } from '../reference/namedTeaLots';
 import { lotNameNotes, unknownNameWords } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
@@ -73,6 +74,19 @@ export interface ComposeInputs {
 /** Kit sections that are not story: they fill the age, brewing and notice slots. */
 const AGE_KEYS = ['age-young', 'age-settling', 'age-aged'] as const;
 const SLOT_KEYS = new Set<string>([...AGE_KEYS, 'ageing', 'brewing', 'brewing-pressed', 'brewing-simmer', 'common-impressions', 'notice-aged']);
+/** A variety's own "what people notice" section: `notice-zhi-lan-xiang` on the Dancong page. */
+const isVarietyNotice = (key: string) => key.startsWith('notice-') && key !== 'notice-aged';
+/** "notice-zhi-lan-xiang" reads "Zhi Lan Xiang". */
+const varietyLabel = (key: string) => key.slice('notice-'.length).split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+/**
+ * The plain name a variety's notice is headed by on a tea's page. A newcomer cannot tell a variety
+ * from a person's name (Adrian, 2026-12-15: "Some people might not know that is a strain"), so the
+ * section's own heading wins ("What people often notice in orchid-scented Dancong"), and without one
+ * the variety is followed by its kind ("Zhi Lan Xiang Dancong").
+ */
+const varietyNoticeName = (claim: PublicClaim, kind: string) =>
+  noticeSubject(claim.label)
+    ?? [varietyLabel(claim.sectionKey), kind].filter(Boolean).join(' ');
 /** A tea's own page's sections that are not story: brewing never goes in an entry, the notice has its own slot. */
 const OWN_PAGE_SLOTS = new Set<string>(['brewing', 'common-impressions']);
 
@@ -158,7 +172,7 @@ export function composeInputs(
   // A family section that applies only because of a word in the name (wet piling) comes too, so that word is explained.
   // Each page's definition leads its own sections, whatever order the ledger keeps them in.
   const type = kitPages.flatMap((page, index) => kitClaims.filter(claim => (
-    claim.pageId === page.id && !SLOT_KEYS.has(claim.sectionKey) && claim.axis !== 'sensory_observation'
+    claim.pageId === page.id && !SLOT_KEYS.has(claim.sectionKey) && !isVarietyNotice(claim.sectionKey) && claim.axis !== 'sensory_observation'
     && (index === 0 || claim.sectionKey === 'definition' || claim.appliesWhen.process_in_name !== undefined)
   )).sort((left, right) => Number(right.sectionKey === 'definition') - Number(left.sectionKey === 'definition')));
   const ownPage = facts.ownClass ? kinds.get(facts.ownClass) : undefined;
@@ -175,10 +189,16 @@ export function composeInputs(
   // A tea of its own speaks only through its own page: what people notice in Ya Bao, never in white tea.
   const ownNotice = ownPage ? live.find(claim => claim.pageId === ownPage.id && claim.sectionKey === 'common-impressions') : undefined;
   if (ownPage && !ownNotice) missing.push(`What people notice in ${ownPage.label}, on its own Wisdom page`);
-  const noticeClaim = ownPage ? ownNotice : agedNotice ?? onType('common-impressions');
+  // What people notice is said for the narrowest kind the tea is (Adrian, 2026-12-15: "ideally it's in
+  // the specific variety, not all Dancong, because all of them are different"): a variety's own notice
+  // (`notice-<variety>` on its type page, scoped like the variety's section) comes before the type's.
+  const varietyNotice = kitPages.flatMap(page => kitClaims.filter(claim => claim.pageId === page.id && isVarietyNotice(claim.sectionKey)))[0];
+  const noticeClaim = ownPage ? ownNotice : varietyNotice ?? agedNotice ?? onType('common-impressions');
   if (allowNotice && noticeClaim) {
-    const name = ownPage && noticeClaim === ownNotice ? ownPage.label : styleName(kinds.get(noticeClaim.pageId)?.label ?? mainKit?.label ?? '');
-    fixed.notice = { layer: 'notice', styleName: agedNotice ? `aged ${name}` : name, text: noticeClaim.text };
+    const name = ownPage && noticeClaim === ownNotice ? ownPage.label
+      : noticeClaim === varietyNotice ? varietyNoticeName(noticeClaim, styleName(kinds.get(noticeClaim.pageId)?.label ?? mainKit?.label ?? ''))
+      : styleName(kinds.get(noticeClaim.pageId)?.label ?? mainKit?.label ?? '');
+    fixed.notice = { layer: 'notice', styleName: noticeClaim === agedNotice ? `aged ${name}` : name, text: noticeClaim.text };
     fixed.claimIds.push(noticeClaim.claimId);
   }
   missing.push('A voice note from you on this lot', 'Photos');

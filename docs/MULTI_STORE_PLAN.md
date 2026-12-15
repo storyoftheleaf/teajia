@@ -1,6 +1,6 @@
 # Multi-Store Architecture — Teajia
 
-*Phase 1A shipped. Read `VISION.md` and `CONSOLIDATED_DIRECTION.md` first (the track file once named here no longer exists; marked 2026-11-25). An account is a tea house: for building tea houses as an offering and how a finished house joins the network, read [the tea houses plan](../todo/plans/tea-houses.md). This document is an implementation reference, not an active roadmap.*
+*Phase 1A shipped. Read the [Pillar](PILLAR.md) and `CONSOLIDATED_DIRECTION.md` first (the track file once named here no longer exists; marked 2026-11-25). An account is a tea house: for building tea houses as an offering and how a finished house joins the network, read [the tea houses plan](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-houses.md). This document is an implementation reference, not an active roadmap.*
 
 ---
 
@@ -9,7 +9,7 @@
 Teajia is a **network of independent tea houses**, not a unified catalog. Each store has its own shop URL, its own inventory, its own team, its own orders. Visitors arriving at one store never see another store's stock. A lightweight network home surfaces discovery without mixing catalogs.
 
 This was chosen over:
-- **Unified catalog with a filter** — risks showing tea a visitor can't buy, and reads as franchise-y (contradicts VISION.md's lineage principle).
+- **Unified catalog with a filter** (risks showing tea a visitor can't buy, and reads as franchise-y, which contradicts the Pillar's lineage principle).
 - **Fully siloed with no discovery** — works, but loses the brand-as-network benefit.
 - **Cross-store fulfillment** — correct eventually, but only after shipping is enabled. Phase 2.
 
@@ -215,7 +215,7 @@ This section supersedes the earlier two-layer framing where "account = store". T
 
 ## Personal collections = the private floor of the same spine
 
-A regular app user managing their own tea at home is the **same row-ownership as a seller, with selling turned off**. Personal stock is **private by default and tied to no location**. It only becomes sellable when the person joins a location AND that location's owner shows it. This means the path from "I just track my collection" to "I sell at a Teajia location" is natural, not a rebuild — the collector keeps their rows and the owner starts curating them. This realises VISION.md's "platform for tea makers/collectors to manage their own collections, not just a shop."
+A regular app user managing their own tea at home is the **same row-ownership as a seller, with selling turned off**. Personal stock is **private by default and tied to no location**. It only becomes sellable when the person joins a location AND that location's owner shows it. This means the path from "I just track my collection" to "I sell at a Teajia location" is natural, not a rebuild, the collector keeps their rows and the owner starts curating them. This realises the original vision's "platform for tea makers/collectors to manage their own collections, not just a shop."
 
 ## The load-bearing rules (do not break)
 

@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React from 'react';
 import { LIQUOR_COLORS, TASTING_CATEGORY_ORDER, resolveTermLabel } from '../../data/tastingTaxonomy';
 import type { TastingCategoryId } from '../../data/tastingTaxonomy';

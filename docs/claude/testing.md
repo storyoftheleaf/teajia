@@ -149,3 +149,20 @@ cd "$(git rev-parse --show-toplevel)" && lsof -ti:7777 | xargs kill 2>/dev/null;
 | `/account/orders` | Wired (`api.me.orders()`); per-order detail page still missing (TODO in `OrderHistoryPage.tsx`) |
 | `/account/samples` | Wired (`api.me.samples()`) |
 | `/api/verify/*` | Email delivery is built (Resend, `worker/src/verificationDelivery.ts`) but sends nothing until the worker has `RESEND_API_KEY` and `SENDER_EMAIL`; without them a code request answers 503 `email_not_configured` and the sign-in page says so in words. The same two secrets gate signup verification. `DEV_RETURN_VERIFY_CODES=true` (dev only) echoes the code so a sandbox with no provider can walk the whole sign-in. WhatsApp delivery is not built |
+
+### Loading regressions
+
+Every `npm run build` checks cold JavaScript size for the shared shell, Read,
+Shop, a product link and Manage. The limits in `scripts/check-loading-budget.mjs`
+count each reachable static import once per destination, gzip each file separately
+and ignore earlier releases carried for open tabs. Run
+`node scripts/check-loading-budget.mjs dist` to inspect an existing build.
+When a route grows, trace the new imports in `dist/.vite/manifest.json` and
+move optional editors, tools and reference data out of the initial render.
+
+The browser checks in `tests/boot-loading.spec.ts`, `tests/catalogue-demand.spec.ts`,
+`tests/product-loading.spec.ts` and `tests/manage-loading.spec.ts` hold back
+individual responses and count requests. Keep the assertions on usable content
+while a secondary response is still pending. This makes them independent of CI
+machine speed. The transport, page import and version recovery tests in
+`src/lib` use a fake clock to check hard deadlines and retries.

@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useMemo } from 'react';
 import { Check, ChevronDown, Plus, RotateCcw, Share2, X, Zap } from 'lucide-react';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';

@@ -37,15 +37,26 @@ function markReload(now: number) {
 let lastCheck = 0;
 let reloading = false;
 
+// Recovery must still show its reload action if the version endpoint
+// or its response body hangs on the same connection as the failed chunk.
+async function readBuild(now: number): Promise<{ buildId?: string }> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3_000);
+  try {
+    const res = await fetch(`/version.json?ts=${now}`, { cache: 'no-store', signal: controller.signal });
+    return res.ok ? await res.json() : {};
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function check() {
   if (reloading || !navigator.onLine) return;
   const now = Date.now();
   if (now - lastCheck < 60_000) return; // at most once a minute
   lastCheck = now;
   try {
-    const res = await fetch(`/version.json?ts=${now}`, { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = (await res.json()) as { buildId?: string };
+    const data = await readBuild(now);
     if (data.buildId && data.buildId !== __BUILD_ID__) {
       // Already reloaded for a version mismatch a moment ago and still stale?
       // Stop, don't loop; the shipped chunk-error recovery + next real visit
@@ -83,9 +94,7 @@ export async function reloadIntoNewerBuild(): Promise<boolean> {
   try {
     const now = Date.now();
     if (reloadedFromThisBuildJustNow(now)) return false;
-    const res = await fetch(`/version.json?ts=${now}`, { cache: 'no-store' });
-    if (!res.ok) return false;
-    const data = (await res.json()) as { buildId?: string };
+    const data = await readBuild(now);
     if (!data.buildId || data.buildId === __BUILD_ID__) return false;
     if (reloadedFromThisBuildJustNow(now, data.buildId)) return false;
     markReload(now);

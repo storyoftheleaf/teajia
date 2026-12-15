@@ -29,7 +29,7 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     tools: [
       'curate_add_tea', 'curate_suggest_teas', 'curate_list_suggestions', 'curate_pick_suggestions',
       'intake_start', 'intake_add_source', 'intake_add_items', 'intake_analyze', 'intake_ask', 'intake_answer',
-      'intake_get_draft', 'intake_update_item', 'intake_set_group_vendor', 'intake_finalize', 'create_tea',
+      'intake_list', 'intake_get_draft', 'intake_update_item', 'intake_set_group_vendor', 'intake_finalize', 'create_tea',
       'curate_upload_attachment', 'curate_list_attachments', 'curate_add_photo', 'curate_tea_photos', 'curate_drive_photo',
     ],
   },

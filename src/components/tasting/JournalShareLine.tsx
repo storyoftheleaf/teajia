@@ -7,7 +7,7 @@ import { TASTING_SHARES_QUERY_KEY, TastingShareStep } from './TastingShareStep';
 import { Button } from '../shared/Button';
 
 /**
- * Your Table, decision 4 (todo/plans/your-table.md): one plain line on each
+ * Your Table, decision 4 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/your-table.md): one plain line on each
  * tasting in the journal saying where it is, and a tap that opens the one
  * Share step. No counts, nothing that asks. Shown only while
  * YOUR_TABLE_PAGE_OPEN is on; the journal decides that.

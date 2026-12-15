@@ -2,6 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+vi.mock('../../admin/hooks/useRates', () => ({ useRates: () => ({ data: [] }) }));
 vi.mock('../../admin/hooks/useAdminData', () => ({ useRates: () => ({ data: [] }) }));
 vi.mock('../../lib/api', () => ({ api: { inquiries: { create: vi.fn() } } }));
 // Tea credit (Launch 5) is closed here: nothing to offer at checkout.

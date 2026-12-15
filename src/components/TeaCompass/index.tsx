@@ -1,5 +1,6 @@
+import '../../styles/manage-rooms.css';
 import { useReconcileReceivedSampleDrafts } from '../../lib/libraryPurchaseState';
-import type { WaitingIntake } from '../curate/LibraryWaiting';
+import type { WaitingIntake } from '../curate/LibraryWaiting.tsx';
 import { buildImportReviewModel } from './import/importReviewDomain';
 import { ArrivalReview } from '../curate/ArrivalReview';
 import { ArTranscriptHandoff } from './ArTranscriptHandoff';
@@ -18,6 +19,7 @@ import { LegacyLocalRecovery } from './LegacyLocalRecovery';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { syncCompassEntries } from '../../lib/teaCompassSync';
 import { BottomSheet } from '../shared/BottomSheet';
+import { FairDoor } from '../curate/fair/FairDoor';
 import { BringInSheet, usePendingCaptureAction, type BringInKind } from '../curate/BringInSheet';
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { useSampleStore } from '../../samples/sampleStore';
@@ -108,6 +110,8 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   const activeEntryId = useTeaCompassStore((s) => s.activeEntryId);
   const setActiveEntry = useTeaCompassStore((s) => s.setActiveEntry);
   const startNewCapture = useTeaCompassStore((s) => s.startNewCapture);
+  const setLastVendor = useTeaCompassStore((s) => s.setLastVendor);
+  const lastVendorName = useTeaCompassStore((s) => s.lastVendorName);
   const discardEntry = useTeaCompassStore((s) => s.discardEntry);
   const updateEntry = useTeaCompassStore((s) => s.updateEntry);
   const getEntry = useTeaCompassStore((s) => s.getEntry);
@@ -847,6 +851,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                 handleSwitchMode('library');
               }}
             />
+            <FairDoor />
           </div>
 
           {mode === 'buying' && (
@@ -1511,12 +1516,13 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
       <ArCreatePairing />
       <ArTranscriptHandoff />
 
-      <BottomSheet open={mode === 'library' && !!tastingSelectedEntryId} onOpenChange={open => { if (!open) selectLibraryRecord(null); }} title="Tea details" large className="library-details-sheet">
+      <BottomSheet open={mode === 'library' && !!tastingSelectedEntryId} onOpenChange={open => { if (!open) selectLibraryRecord(null); }} title="Tea details" large full className="library-details-sheet">
         {tastingSelectedEntryId && <CompassEntryDetailPanel embedded entryId={tastingSelectedEntryId} onClose={() => selectLibraryRecord(null)} onAcquire={openLibraryAcquisition}
           onOpenInventory={(productId) => navigate(`/admin/stock?panel=${encodeURIComponent(productId)}`)}
           onShare={hasToken() ? (id) => { setActiveEntry(id); setShareModalOpen(true); } : undefined} />}
       </BottomSheet>
       <BringInSheet open={libraryAddOpen} onOpenChange={setLibraryAddOpen} onImport={beginNewImport}
+        onPickVendor={vendor => setLastVendor(vendor?.id ?? null, vendor?.name ?? null)} lastVendorName={lastVendorName ?? undefined}
         onNewTea={kind => { pendingCaptureAction.current = kind; handleNewCapture(); }} onNewTeaware={kind => { pendingCaptureAction.current = kind; handleNewCapture('teaware'); }}>
         <LibraryImportsSection embedded imports={importAccountId === activeAccountId ? importDetails : []} busyImportId={busyLibraryImportId}
           errorByImportId={libraryImportErrors} focusRequest={libraryDeleteFocusRequest} fallbackFocusRef={visibleSearchInputRef}
@@ -1553,6 +1559,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   );
 };
 
-const LazyTeaTagList = React.lazy(() => import('../curate/TeaTagList'));
+const LazyTeaTagList = React.lazy(() => import('../curate/TeaTagList.tsx'));
 
 export default TeaCompass;

@@ -10,15 +10,14 @@ import { teaTableKey, type TeaTableItem } from '../../lib/teaTableContract';
 import { teaHousesOpen } from '../../lib/teaHouses';
 import { useTeaHouseWork } from '../../lib/teaHousesApi';
 import { teaHousePagePath } from '../../lib/teaHousesContract';
-import { housesDoor } from '../../components/navSections';
 import { homeDoorsLaunchFour } from './homeDoors';
 import EditablePhoto from '../read/EditablePhoto';
 import { useLiveStoryEdit } from '../read/storyEdit';
 
 /**
  * Home's Launch 4 parts (slice K7 of
- * todo/plans/guests-and-tea-masters-launch-4-run.md; the order is in
- * todo/plans/guests-and-tea-masters.md, "Home"). HomeV2Page shows them only
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md; the order is in
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md, "Home"). HomeV2Page shows them only
  * with HOME_BAR_OPEN on; closed, Home is exactly as it was.
  *
  * Each strip is shown only when it has something real, and is never filled
@@ -68,10 +67,11 @@ export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = ''
         <Row
           key={door.accent}
           to={door.to}
+          data-glide
           className="group grid grid-cols-[1.75rem_minmax(0,1fr)_5.25rem] lg:grid-cols-[2.25rem_minmax(0,1fr)_7.5rem] items-center gap-x-3 border-b border-tea-border py-5 lg:py-7 [counter-increment:door] before:content-[counter(door,lower-roman)] before:font-display before:italic before:text-ui-18 before:text-tea-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg"
         >
           <span className="min-w-0">
-            <span className="type-door-title block text-tea-text transition-colors duration-300 group-hover:text-tea-gold">{door.accent}</span>{' '}
+            <span data-glide="title" className="type-door-title block text-tea-text transition-colors duration-300 group-hover:text-tea-gold">{door.accent}</span>{' '}
             <span className="type-door-words mt-1 block break-words text-tea-text-sec">{door.words}</span>
           </span>
           <span
@@ -88,11 +88,6 @@ export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = ''
   </nav>
   );
 };
-
-/** Where the consult plate leads with the new bar: Tea Houses once its pages are open, otherwise the consult as today. */
-export function consultPlatePath(): string {
-  return teaHousesOpen() ? housesDoor() : '/advise';
-}
 
 const STRIP_LINK = 'group block min-w-0 rounded-md border border-tea-border bg-tea-surface p-4 hover:border-tea-gold focus-visible:outline-tea-gold';
 

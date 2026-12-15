@@ -1,5 +1,5 @@
 // A person's page says their practice, not a title (Adrian, 2026-11-26;
-// todo/plans/guests-and-tea-masters-launch-4-run.md, part of K6 and K8).
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, part of K6 and K8).
 //
 // Three optional lines on a person's page, each answered in one tap or one
 // line, asked in place on their own page and never as a form:

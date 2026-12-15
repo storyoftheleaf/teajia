@@ -274,10 +274,14 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
     ?? 'a location';
 
   const layout = embedded ? 'py-6 space-y-5' : 'px-6 pt-6 pb-6 space-y-5';
+  // Open Stock and Open Sales are a shop-keeper's words: only someone who already
+  // keeps stock, or holds a shop, sees them. A buyer gets one quiet way in.
+  const keepsStock = Boolean(stockAccount.data?.account) || memberships.length > 0;
   const stockLinks = <TeaChestStockLinks
     account={stockAccount.data?.account}
     loading={stockAccount.isLoading}
     error={stockAccount.error}
+    keepsStock={keepsStock}
   />;
   if (stockAccount.data?.account || (stockAccount.data?.account === null && items.length === 0 && !isLoading)) {
     return (

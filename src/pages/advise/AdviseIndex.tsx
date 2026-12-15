@@ -36,6 +36,9 @@ import {
 import { adviseTestimonials } from '../../data/adviseTestimonials';
 import { teaHousesOpen } from '../../lib/teaHouses';
 import { ADVISE_STATE, type AdviseState } from './adviseLive';
+import { TeajiaWorkBands } from '../../components/teaSpace/TeaSpaceRooms';
+import { BAR_WORDS } from '../../components/navSections';
+import { OFFERINGS_PATH } from '../../lib/routes';
 
 // ── Data ──────────────────────────────────────────────────────────────────
 // Open a tea space (Adrian, 2026-12-02): how a build goes in five steps, the
@@ -367,7 +370,8 @@ const AdviseIndex: React.FC = () => {
 
       <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
         <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
-        <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>Your tea space</span>
+        {/* The page belongs to Offerings (Adrian, 2026-12-07): the bar's word leads back to the section's front. */}
+        <Link to={OFFERINGS_PATH} className="tap-target" style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>{BAR_WORDS.offerings}</Link>
         <ProgressTrack progress={progress} />
       </nav>
 
@@ -375,7 +379,7 @@ const AdviseIndex: React.FC = () => {
         <CoverBand
           underBar
           media={<EditablePhoto slot="cover-conversation" alt="" fill placeholderBg="var(--tj-read-bg)" defaultPhoto={COVER_PHOTO} />}
-          kicker="Your tea space"
+          kicker={<Link to={OFFERINGS_PATH} className="tap-target">{BAR_WORDS.offerings}</Link>}
           title="Open a"
           italic="tea space"
           lede="Every tea space starts with a conversation about who it is for. Bring a sketch, a room you already have, or only the wish."
@@ -391,6 +395,8 @@ const AdviseIndex: React.FC = () => {
               <BandLine>{step.line}</BandLine>
             </SplitBand>
           ))}
+          {/* The work, in photographs, above the spaces made: Intaaya first, from its tea space record. */}
+          <TeajiaWorkBands bare />
           <SplitBand
             kicker="Made this way"
             title="Spaces made this way"

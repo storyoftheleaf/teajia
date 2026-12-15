@@ -6,6 +6,7 @@
  * meaning.
  */
 import React from 'react';
+import { TEAPOT_LINE } from '../shop/TeawareGlyph';
 
 /** The small handleless cup, in line. Shared with the table card's seats. */
 export const CUP = 'M0 0 H20 M1 0 Q2 9 7 11 H13 Q18 9 19 0 M7.5 11 V13 H12.5 V11';
@@ -20,13 +21,11 @@ const Cup: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) =>
   <path transform={`translate(${x} ${y}) scale(${s})`} d={CUP} />
 );
 
+/** The teapot, the shop's own round clay pot (TeawareGlyph), drawn in line; it stands on y 37.5. */
 const TeapotShape: React.FC = () => (
   <>
-    <path d="M36 42 C30 64 46 76 64 76 C82 76 98 64 92 42 C88 31 76 28 64 28 C52 28 40 31 36 42 Z" />
-    <path d="M47 31 Q64 14 81 31" /><circle cx="64" cy="19" r="3" />
-    <path d="M35 46 C26 44 22 38 16 30 M37 60 C24 58 17 44 11 33 L16 30" />
-    <path d="M92 44 C113 40 113 69 88 66 M93 50 C105 48 105 62 90 60" />
-    <path d="M52 76 V78.5 H76 V76" />
+    {TEAPOT_LINE.paths.map(d => <path key={d} d={d} />)}
+    {TEAPOT_LINE.circles.map(([cx, cy, r]) => <circle key={`${cx},${cy}`} cx={cx} cy={cy} r={r} />)}
   </>
 );
 
@@ -73,10 +72,10 @@ export const ShelfDrawing: React.FC<{ className?: string }> = ({ className }) =>
 export const TeaTableDrawing: React.FC = () => (
   <Svg viewBox="0 0 342 92">
     <path d="M14 64 H328 M20 68 H322 M14 64 V68 H20 M328 64 V68 H322 M40 68 V88 M302 68 V88 M46 68 V80 H296 V68" />
-    <g transform="translate(140 28.8) scale(0.45)"><TeapotShape /></g>
+    <g transform="translate(136 9.6) scale(1.45)"><TeapotShape /></g>
     <Cup x={206} y={51} /><Cup x={232} y={51} /><Cup x={258} y={51} />
     <path d="M84 64 V52 q0 -4 4 -4 h3 q4 0 4 4 V64 M89.5 48 C88 34 96 28 103 20 M91 38 C86 34 84 30 81 27 M95 30 C99 30 102 28 105 27" />
-    <path d="M142 38 q-3 -4 0 -8 q3 -4 0 -8" />
+    <path d="M148 40 q-3 -4 0 -8 q3 -4 0 -8" />
   </Svg>
 );
 
@@ -129,8 +128,8 @@ export const FiveStepsPath: React.FC = () => (
     </g>
     <circle className="tsb-node" cx="171" cy="70" r="10.5" /><text x="171" y="75" textAnchor="middle">3</text>
     <g transform="translate(223 26) scale(0.6)">
-      <g transform="translate(-1 2) scale(0.5)"><TeapotShape /></g>
-      <Cup x={40} y={43} s={0.75} /><Cup x={22} y={47} s={0.75} /><path d="M4 57 H60" />
+      <g transform="translate(-7 19.5)"><TeapotShape /></g>
+      <Cup x={34} y={47.25} s={0.75} /><Cup x={50} y={47.25} s={0.75} /><path d="M0 57 H66" />
     </g>
     <circle className="tsb-node" cx="242" cy="82" r="10.5" /><text x="242" y="87" textAnchor="middle">4</text>
     <g transform="translate(295 14) scale(0.6)"><KettleShape /></g>

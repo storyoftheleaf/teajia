@@ -1,5 +1,5 @@
 // Launch 4, slice K4, "Add your table"
-// (todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
 //
 // On the host's own page: name saved places as tea spaces (several since 2026-11-27), add one, or undo one.
 // The place stays private. Guests looking at a session there see the area the

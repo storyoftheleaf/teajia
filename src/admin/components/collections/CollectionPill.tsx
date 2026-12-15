@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { BookOpen, ChevronDown, Plus, Loader2, Check, X as XIcon } from 'lucide-react';
-import { AnchoredMenu } from '../../../components/shared/AnchoredMenu';
+import { BookOpen, ChevronDown, Plus, Loader2, Check } from 'lucide-react';
+import { BottomSheet, SheetOption } from '../../../components/shared/BottomSheet';
+import { Button } from '../../../components/shared/Button';
 import { api } from '../../../lib/api';
 
 const LAST_ID_KEY = 'teajia_last_collection_id';
@@ -16,8 +17,8 @@ interface CollectionPillProps {
  * ProductEditPanel. Two gestures in one pill:
  *   • Tap the body → file this product into the LAST collection used (global,
  *     remembered in localStorage). No second click. Flashes a check.
- *   • Tap the caret → expand an inline picker; choosing a collection adds it
- *     and contracts. Use this to file into a different collection.
+ *   • Tap the caret → a sheet of every collection, searchable, with New
+ *     collection on top; choosing one adds it and closes.
  * First-ever use (no last collection): the body opens the picker too.
  *
  * Reuses the same React Query keys as ProductCollectionsSection so membership
@@ -30,6 +31,7 @@ export const CollectionPill: React.FC<CollectionPillProps> = ({ productId }) => 
   const [flash, setFlash] = useState(false);
   const [creating, setCreating] = useState(false);
   const [newTitle, setNewTitle] = useState('');
+  const [query, setQuery] = useState('');
 
   const lastId = typeof localStorage !== 'undefined' ? localStorage.getItem(LAST_ID_KEY) : null;
   const lastTitle = typeof localStorage !== 'undefined' ? localStorage.getItem(LAST_TITLE_KEY) : null;
@@ -51,6 +53,8 @@ export const CollectionPill: React.FC<CollectionPillProps> = ({ productId }) => 
   const membershipIds = new Set((inCollections ?? []).map(c => c.id));
   const available = (allCollections ?? []).filter(c => c.status !== 'archived' && !membershipIds.has(c.id));
   const memberCount = (inCollections ?? []).length;
+  const q = query.trim().toLowerCase();
+  const shown = q ? available.filter(c => c.title.toLowerCase().includes(q)) : available;
 
   // Last collection is only a valid one-tap target if the product isn't already in it.
   const lastUsable = !!lastId && !membershipIds.has(lastId);
@@ -137,102 +141,66 @@ export const CollectionPill: React.FC<CollectionPillProps> = ({ productId }) => 
           )}
           <span className="max-w-[120px] truncate">{bodyLabel}</span>
         </button>
-        <AnchoredMenu
-          align="left"
-          width={224}
-          className="!bg-admin-elevated !border-admin-border overflow-hidden"
-          open={open}
-          onOpenChange={(o) => { setOpen(o); if (!o) setCreating(false); }}
-          trigger={(menuProps) => (
-            <button
-              {...menuProps}
-              type="button"
-              disabled={busy}
-              aria-label="Choose a collection"
-              className="inline-flex items-center pl-1 border-l border-admin-border/60 disabled:opacity-50"
-            >
-              <ChevronDown size={11} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
-            </button>
-          )}
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          disabled={busy}
+          aria-label="Choose a collection"
+          aria-haspopup="dialog"
+          className="inline-flex items-center pl-1 border-l border-admin-border/60 disabled:opacity-50 tap-target"
         >
-          {(close) => (
-            loadingAll ? (
-              <div className="flex items-center gap-2 px-3 py-2 text-ui-11 text-admin-text-dim">
-                <Loader2 size={11} className="animate-spin" /> Loading…
-              </div>
-            ) : (
-              <>
-                {available.length > 0 ? (
-                  <ul className="max-h-[200px] overflow-y-auto">
-                    {available.map(c => (
-                      <li key={c.id}>
-                        <button
-                          type="button"
-                          onClick={() => addTo(c.id, c.title)}
-                          disabled={busy}
-                          className="w-full text-left px-3 py-2 text-ui-12 text-admin-text hover:bg-admin-bg/40 transition-colors disabled:opacity-40 flex items-center justify-between gap-2"
-                        >
-                          <span className="truncate">{c.title}</span>
-                          {c.id === lastId && (
-                            <span className="text-ui-9 text-tea-gold uppercase tracking-[0.1em] shrink-0">last</span>
-                          )}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="px-3 py-2 text-ui-11 text-admin-text-dim italic">
-                    {memberCount > 0 ? 'In all your collections.' : 'No collections yet.'}
-                  </p>
-                )}
-
-                <div className="h-px bg-admin-border my-1" />
-
-                {creating ? (
-                  <div className="flex items-center gap-1.5 px-2 py-1">
-                    <input
-                      type="text"
-                      value={newTitle}
-                      onChange={e => setNewTitle(e.target.value)}
-                      onKeyDown={e => {
-                        if (e.key === 'Enter') createAndAdd();
-                        if (e.key === 'Escape') { setCreating(false); setNewTitle(''); }
-                      }}
-                      placeholder="New collection"
-                      autoFocus
-                      className="flex-1 min-w-0 px-2 py-1 text-ui-11 bg-admin-bg border border-admin-border rounded outline-none text-admin-text placeholder:text-admin-text-dim focus:ring-1 focus:ring-tea-gold/40"
-                    />
-                    <button
-                      type="button"
-                      onClick={createAndAdd}
-                      disabled={!newTitle.trim() || busy}
-                      className="btn-primary shrink-0"
-                    >
-                      {busy ? <Loader2 size={10} className="animate-spin" /> : 'Add'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => { setCreating(false); setNewTitle(''); }}
-                      className="shrink-0 text-admin-text-sec hover:text-admin-text transition-colors tap-target"
-                      aria-label="Cancel"
-                    >
-                      <XIcon size={12} />
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setCreating(true)}
-                    className="w-full text-left px-3 py-2 text-ui-11 text-tea-gold hover:text-tea-gold-lt hover:bg-admin-bg/40 transition-colors inline-flex items-center gap-1.5"
-                  >
-                    <Plus size={11} /> New collection
-                  </button>
-                )}
-              </>
-            )
-          )}
-        </AnchoredMenu>
+          <ChevronDown size={11} />
+        </button>
       </div>
+      {/* A sheet, not a dropdown: it scrolls and searches however many collections there are (Adrian, 2026-12-15). */}
+      <BottomSheet open={open} onOpenChange={o => { setOpen(o); if (!o) { setCreating(false); setQuery(''); } }} title="Add to a collection" large>
+        <div className="space-y-2 px-2 pb-2">
+          {creating ? (
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={newTitle}
+                onChange={e => setNewTitle(e.target.value)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter') void createAndAdd();
+                  if (e.key === 'Escape') { setCreating(false); setNewTitle(''); }
+                }}
+                placeholder="Name the new collection"
+                aria-label="New collection name"
+                autoFocus
+                className="input-field min-h-tap min-w-0 flex-1 px-3 py-2 text-ui-16"
+              />
+              <Button type="button" variant="primary" onClick={() => void createAndAdd()} disabled={!newTitle.trim() || busy}>Add</Button>
+            </div>
+          ) : (
+            <SheetOption label="New collection" leading={<Plus size={16} className="text-tea-gold" />} onSelect={() => setCreating(true)} />
+          )}
+          <input
+            type="search"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder="Find a collection"
+            aria-label="Find a collection"
+            autoComplete="off"
+            className="input-field min-h-tap w-full px-3 py-2 text-ui-16"
+          />
+          {loadingAll ? (
+            <p role="status" className="px-3 text-ui-13 text-tea-text-sec">Looking up collections…</p>
+          ) : shown.length === 0 ? (
+            <p className="px-3 text-ui-13 text-tea-text-sec">
+              {query.trim() ? 'No collection matches that.' : memberCount > 0 ? 'In all your collections.' : 'No collections yet.'}
+            </p>
+          ) : (
+            <div role="list">
+              {shown.map(c => (
+                <div role="listitem" key={c.id}>
+                  <SheetOption label={c.title} hint={c.id === lastId ? 'Last used' : undefined} onSelect={() => void addTo(c.id, c.title)} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </BottomSheet>
     </div>
   );
 };

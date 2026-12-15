@@ -60,6 +60,17 @@ export type PublicTeaSpace = {
   served_by: { name: string; slug: string } | null;
 };
 
+/**
+ * A space that is a house of its own (it names its keeper) is Teajia's work
+ * there, not a place to ask for a seat (Adrian, 2026-12-07, on Intaaya: "a
+ * portfolio piece of what you can do if you hire Teajia rather than an actual
+ * place to book a table"). It shows under Work with Teajia, and no table is
+ * set at it from here.
+ */
+export function isTeajiaWork(space: Pick<PublicTeaSpace, 'keeper'>): boolean {
+  return Boolean(space.keeper);
+}
+
 /** How an outside link of a space's keeper reads: "On Instagram", or the site's own name. */
 export function keeperLinkLabel(url: string): string {
   try {

@@ -1,4 +1,4 @@
-// Launch 3, slice J3 (todo/plans/guests-and-tea-masters-launch-3-run.md, hard
+// Launch 3, slice J3 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-3-run.md, hard
 // question 1): while anyone may host, the door that made a private sit makes
 // a hosted table (the Launch 2 "Host a table" page, by request), and Journey
 // lists the old private sits beside the person's hosted tables. With the

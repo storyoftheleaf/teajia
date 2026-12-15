@@ -12,6 +12,7 @@ import { formatOrderAmount } from '../lib/orderMoney';
 import { PayOrderAction } from '../components/shared/PayOrderAction';
 import { ReportPaymentAction } from '../components/shared/ReportPaymentAction';
 import { OrderJourneyStatus } from '../components/shared/OrderJourneyStatus';
+import { resolveContactChannels } from '../lib/contact';
 import { normalizeJourney, offersOrderPayment } from '../components/shared/orderJourneyDomain';
 
 function formatDate(value: string | null): string | null {
@@ -19,6 +20,14 @@ function formatDate(value: string | null): string | null {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
   return date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+/** A tea the shop no longer has: ask the seller about it, or say it has gone when there is no way to ask. */
+export function AskAboutTea({ ask }: { ask: ReturnType<typeof resolveContactChannels> }) {
+  const quiet = 'tap-target text-ui-12 text-tea-text-sec underline mr-3';
+  if (ask.whatsapp) return <a href={ask.whatsapp.href} target="_blank" rel="noreferrer" className={quiet} data-testid="ask-about-tea">Ask about this tea</a>;
+  if (ask.email) return <a href={ask.email.href} className={quiet} data-testid="ask-about-tea">Ask about this tea</a>;
+  return <span className="text-ui-12 text-tea-text-dim mr-3">Sold out</span>;
 }
 
 export default function OrderDetailPage() {
@@ -58,6 +67,9 @@ export default function OrderDetailPage() {
   const order = query.data;
   const isMissing = query.error instanceof ApiError && query.error.status === 404;
   const journey = normalizeJourney(order?.journey);
+  const askChannel = (message: string) => resolveContactChannels({
+    whatsappNumber: order?.contact.whatsapp, email: order?.contact.email, subject: `Question about order ${order?.invoice_number ?? ''}`, message,
+  });
   const offersPayment = offersOrderPayment(order?.status, journey, order?.payment);
 
   return (
@@ -126,10 +138,12 @@ export default function OrderDetailPage() {
                     <p className="text-ui-12 text-tea-text-sec mt-1">
                       {item.quantity}{item.quantity_unit === 'unit' ? ' pieces' : 'g'} × {formatOrderAmount(item.unit_price_usd, order.currency, rates)}
                     </p>
-                    {/* Buy again opens the tea's own shop page (home board, shop-4). */}
-                    {item.product_id && (
+                    {/* Buy again opens the tea's own shop page (home board, shop-4). A tea the shop no longer has is asked about instead. */}
+                    {item.product_id && (item.available === false ? (
+                      <AskAboutTea ask={askChannel(`Hello, I bought ${item.name} on order ${order.invoice_number}. Do you have more of it?`)} />
+                    ) : (
                       <Link to={buildPublicProductHref({ id: item.product_id }, order.shop_slug)} className="tap-target text-ui-12 text-tea-text-sec underline mr-3">Buy again</Link>
-                    )}
+                    ))}
                     {firstTableOpen() && (item.chest_item_id ? (
                       <Link to="/account/cellar" className="tap-target text-ui-12 text-tea-text-sec underline">In your Tea Chest</Link>
                     ) : item.can_keep ? (
@@ -175,31 +189,20 @@ export default function OrderDetailPage() {
             )}
           </OrderJourneyStatus>
 
-          <section className="border-t border-tea-border pt-6">
-            <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-2`}>Questions about this order?</h2>
-            <p className="text-ui-13 text-tea-text-sec mb-4">Contact the tea house for an update or inquiry.</p>
-            {order.contact.whatsapp ? (
-              <a
-                data-testid="order-contact-action"
-                href={`https://wa.me/${order.contact.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`Hello, I have a question about order ${order.invoice_number}.`)}`}
-                className="btn-primary"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Ask about this order on WhatsApp
-              </a>
-            ) : order.contact.email ? (
-              <a
-                data-testid="order-contact-action"
-                href={`mailto:${order.contact.email}?subject=${encodeURIComponent(`Question about order ${order.invoice_number}`)}`}
-                className="btn-primary"
-              >
-                Ask about this order by email
-              </a>
-            ) : (
-              <p className="text-ui-13 text-tea-text-sec">Contact details are unavailable for this order.</p>
-            )}
-          </section>
+          {(order.contact.whatsapp || order.contact.email) && (() => {
+            const ask = askChannel(`Hello, I have a question about order ${order.invoice_number}.`);
+            const action = ask.whatsapp ? { href: ask.whatsapp.href, label: 'Ask about this order on WhatsApp', external: true }
+              : ask.email ? { href: ask.email.href, label: 'Ask about this order by email', external: false } : null;
+            if (!action) return null;
+            return (
+              <section className="border-t border-tea-border pt-6">
+                <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-2`}>Questions about this order?</h2>
+                <p className="text-ui-13 text-tea-text-sec mb-4">Contact the tea house for an update or inquiry.</p>
+                <a data-testid="order-contact-action" href={action.href} className="btn-primary"
+                  {...(action.external ? { target: '_blank', rel: 'noreferrer' } : {})}>{action.label}</a>
+              </section>
+            );
+          })()}
         </div>
       )}
     </div>

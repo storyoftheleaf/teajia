@@ -50,6 +50,8 @@ export interface FaceVendor {
   company?: string;
   chineseName?: string;
   country?: string;
+  /** The vendor's code (V34, or one typed on the vendor page), said aloud in place of a name. */
+  code?: string;
   /** What to show: face, storefront or business card. */
   photo?: string;
   /** True only when the photo is the vendor's own face. */
@@ -60,6 +62,7 @@ export interface FaceVendor {
 
 export function toFaceVendor(row: VendorPhotoFields & {
   id?: string; name: string; company?: string | null; chinese_name?: string | null; country?: string | null;
+  vendorCode?: string | null; vendor_code?: string | null; vendor_short_code?: string | null;
 }): FaceVendor {
   return {
     id: row.id,
@@ -67,18 +70,30 @@ export function toFaceVendor(row: VendorPhotoFields & {
     company: row.company || undefined,
     chineseName: row.chinese_name || undefined,
     country: row.country || undefined,
+    code: row.vendorCode || row.vendor_code || row.vendor_short_code || undefined,
     photo: vendorFacePhoto(row),
     hasFace: !!row.face_photo,
     original: row.face_photo ? row.face_photo_original || undefined : undefined,
   };
 }
 
-/** Narrow by anything Adrian might half-remember: name, shop, Chinese name, country. */
+/** Narrow by anything Adrian might half-remember: name, shop, Chinese name, country, or the V code. */
 export function filterFaceVendors(vendors: FaceVendor[], query: string): FaceVendor[] {
   const q = query.trim().toLowerCase();
   if (!q) return vendors;
-  return vendors.filter(v => [v.name, v.company, v.chineseName, v.country]
-    .some(text => text?.toLowerCase().includes(q)));
+  return vendors.filter(v => (v.code && v.code.toLowerCase() === q)
+    || [v.name, v.company, v.chineseName, v.country].some(text => text?.toLowerCase().includes(q)));
+}
+
+/**
+ * The second line under a face: the vendor's Chinese name first, since that
+ * is what is on their card and shop sign (Adrian, 2026-12-15: "I don't know
+ * the vendor's name by heart, but there are pictures of him or the Chinese
+ * name"), then the shop when it is not just the name again, then the country.
+ */
+export function faceVendorLine(v: FaceVendor): string {
+  const shop = v.company && v.company !== v.name ? v.company : undefined;
+  return [v.chineseName, shop, v.country].filter(Boolean).join(' · ');
 }
 
 /**

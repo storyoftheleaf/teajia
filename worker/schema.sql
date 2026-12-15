@@ -4678,3 +4678,43 @@ CREATE TABLE IF NOT EXISTS pour_actions (
 );
 
 ALTER TABLE event_tea_menu ADD COLUMN pour_action_id TEXT;
+
+-- 0177: how a gathering runs (worker/src/gatheringTiming.ts).
+ALTER TABLE events ADD COLUMN timing_kind TEXT CHECK (timing_kind IN ('timetable', 'free_flow'));
+ALTER TABLE events ADD COLUMN pourers_by TEXT;
+
+-- 0178: the pour invite (worker/src/gatheringPourers.ts).
+CREATE TABLE IF NOT EXISTS gathering_pourers (
+  id TEXT PRIMARY KEY,
+  event_id TEXT NOT NULL,
+  event_account_id TEXT NOT NULL,
+  token TEXT NOT NULL UNIQUE,
+  invited_by_user_id TEXT NOT NULL,
+  invited_name TEXT,
+  user_id TEXT,
+  status TEXT NOT NULL DEFAULT 'invited' CHECK (status IN ('invited', 'yes', 'no', 'withdrawn')),
+  arrive_from TEXT,
+  arrive_until TEXT,
+  needs TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  answered_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_gathering_pourers_event ON gathering_pourers(event_id, event_account_id);
+CREATE INDEX IF NOT EXISTS idx_gathering_pourers_user ON gathering_pourers(user_id);
+
+-- 0179: the teas a pourer brings (worker/src/gatheringPourers.ts).
+CREATE TABLE IF NOT EXISTS gathering_pourer_teas (
+  id TEXT PRIMARY KEY,
+  pourer_id TEXT NOT NULL,
+  event_id TEXT NOT NULL,
+  cellar_item_id TEXT,
+  name TEXT NOT NULL,
+  offered INTEGER NOT NULL DEFAULT 0 CHECK (offered IN (0, 1)),
+  price_amount REAL,
+  price_currency TEXT,
+  price_grams REAL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_gathering_pourer_teas_pourer ON gathering_pourer_teas(pourer_id);
+CREATE INDEX IF NOT EXISTS idx_gathering_pourer_teas_event ON gathering_pourer_teas(event_id);
+ALTER TABLE gathering_pourers ADD COLUMN whatsapp TEXT;

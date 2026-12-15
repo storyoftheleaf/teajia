@@ -1,6 +1,6 @@
 // Your Table as the Ledger (Adrian chose look 2 of three, 2026-12-02; plan:
 // /mnt/project-files/your-table-redesign/who-sees-what.md, mirrored in
-// todo/plans/your-table.md). One page that grows with what the person does:
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/your-table.md). One page that grows with what the person does:
 // a guest sees their seats, sits, teas kept and journal; a host adds their
 // tables and pay requests; a seller adds their shop's money and requests; the
 // site admin adds the site. Two columns on a wide screen: what needs you on a
@@ -35,6 +35,7 @@ import { SENT_PATH } from '../../../lib/sentPaths';
 import type { InvoicesTable } from '../invoicesWaiting';
 import { buildWaitingLine } from '../LaunchpadView';
 import { daysWord } from '../primitives';
+import { YourPlace } from './YourPlace';
 import { LedgerBlock, LedgerDoors, LedgerGo, LedgerGroup, LedgerRow, LedgerTeas, LedgerTile, dayMark, dayWords } from './ledgerParts';
 
 const TodayList = React.lazy(() => import('../../../admin/components/today/TodayList').then(m => ({ default: m.TodayList })));
@@ -326,6 +327,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   // ── What is yours ───────────────────────────────────────────────────────
   const yours = (
     <LedgerGroup name={LEDGER_GROUPS.yours} key="yours">
+      <YourPlace signedIn={signedIn} hasTea={(chest.data?.items?.length ?? 0) > 0} />
       {nextSeats.length > 0 && (
         <LedgerBlock id="next-seat" label="Your next seat">
           <ul className="m-0 list-none p-0">

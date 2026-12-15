@@ -11,7 +11,7 @@
 Teajia is a **network of independent tea houses**, not a unified catalog. Each store has its own shop URL, its own inventory, its own team, its own orders. Visitors arriving at one store never see another store's stock. A lightweight network home surfaces discovery without mixing catalogs.
 
 This was chosen over:
-- **Unified catalog with a filter** — risks showing tea a visitor can't buy, and reads as franchise-y (contradicts VISION.md's lineage principle).
+- **Unified catalog with a filter** (risks showing tea a visitor can't buy, and reads as franchise-y, which contradicts the Pillar's lineage principle).
 - **Fully siloed with no discovery** — works, but loses the brand-as-network benefit.
 - **Cross-store fulfillment** — correct eventually, but only after shipping is enabled. Phase 2.
 
@@ -137,7 +137,7 @@ Capabilities are granted via six named bundles. Bundles are the only authorizati
 | 7 | Wholesale pricing = percentages only. Resolution: per-partner override → per-profile margin → trust-tier default → global default. Profile-level can be overridden per-partner. | Pegging to retail means one re-price cascades; tier defaults make onboarding new partners zero-config |
 | 8 | Jesse's onboarding waits until rollout ships | No throwaway data entry |
 | 9 | URL structure stays `teajia.com/store/:slug` | `teajia.com/:slug` deferred (small follow-up, needs reserved-word list) |
-| 10 | Profile ownership = `originated_by_account_id` (immutable lineage) + `curated_by_account_id` (transferable stewardship). Originator can resume curation at any time. | Matches VISION.md lineage principle; permanent IP attribution |
+| 10 | Profile ownership = `originated_by_account_id` (immutable lineage) + `curated_by_account_id` (transferable stewardship). Originator can resume curation at any time. | Matches the Pillar's lineage principle; permanent IP attribution |
 | 11 | Carry-from-network and add-own-tea are coequal entry points | Sourcing mix per partner is unknown; cross-pollination is bidirectional |
 | 12 | Cross-pollination always routes through Teajia. Partner A → Teajia → Partner B, never A → B direct. | Adrian remains canonical gate; consistent editorial standards |
 | 13 | Listings have soft-delete (stop carrying), independent of profile archive | Carrying is a relationship, not a permanent attachment |

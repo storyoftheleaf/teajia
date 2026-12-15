@@ -1,6 +1,7 @@
 import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
-import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, sendsInvoice } from './payInvoiceKeep';
+import { stockUnitOf, isNegativeStockError } from './stockUnit';
+import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, keptTeasOfInvoice, sendsInvoice } from './payInvoiceKeep';
 import { collectionSendRecord, invoiceSendRecord, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
 import { discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
 import { describeLineChange, planInvoiceDetailsEdit } from './invoiceEdit';
@@ -31,7 +32,7 @@ import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentSt
 import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
-import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes } from './teaSpaceAsks';
+import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes, withdrawAsk } from './teaSpaceAsks';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { teaTableRoutes } from './teaTable';
@@ -48,6 +49,8 @@ import { signedWayPhotoUrl, signWayGuide, SIT_HOLDER, WAY_HOST, WAY_MEDIA_ORIGIN
 import { MAX_WAY_FILM_BYTES, WAY_FILM_KEY, wayFilmExtension, wayFilmRange, wayFilmRefusal } from './wayFilm';
 import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } from './guestLinkHolders';
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
+import { readGatheringTiming, setGatheringTiming } from './gatheringTiming';
+import { answerPourInvite, bringTea, dropTea, invitePourer, listPourers, offerTea, publicPourers, readMyPourings, readPourInvite, withdrawPourer } from './gatheringPourers';
 import { changeHostedTable, hostTableGuests, markWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
 import { approvedSeatSourceSql, createsCustomer, hasApprovedSeatSourceSql, linkDoorFullAnswer, looksUpByContact, photoConsentValue, seatContact, seatDoorRule, seatIdFromKey, seatKey, seatRequirement, seatStatusFor, usesSeatKey } from './seatRequest';
 import { guestNotesFor, saveGuestNote } from './hostGuestNotes';
@@ -70,6 +73,7 @@ import { serveGuestBookReview } from './sessionGuestBook';
 import { attachPublicTeawareDetails, TEAWARE_TEXT_LIMIT } from './teawareDetails';
 import { refreshShippingWhatsAppApproval } from './shippingWhatsAppApproval';
 import { readOrderUpdateEmail } from './orderUpdateEmail';
+import { changeOnGiveBack, emailHostAboutSeat, type HostSeatChange } from './hostSeatEmail';
 import { isPersonalOffer, profileIsPersonalOfferSql } from './personalOfferNetwork';
 import { PERSONAL_OFFER_TAKEN, personalOfferTaken } from './personalOfferTaken';
 import { shippingNotificationReadiness, prepareShippingNotificationTarget, buildShippingQuoteNotificationInsert, getShippingQuoteNotificationStatus, processPendingShippingQuoteNotifications, type ShippingNotificationEnv } from './shippingQuoteNotifications';
@@ -306,6 +310,7 @@ import { countAtPlace, describeSplit, isRefusal, listStockPlaces, movementGuardF
 import { stockPlaceRoutes } from './stockPlaceRoutes';
 import { guestWhatsAppUrl } from './guestWhatsApp';
 import { uploadImageKey } from './uploadImageKey';
+import { bumpPublicEdgeGeneration, publicEdgeRule, servePublicEdge } from './publicEdgeCache';
 
 interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv {
   DB: D1Database;
@@ -6932,7 +6937,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
   const products = new Map<string, any>();
   for (const pid of productIds) {
     const p = await env.DB.prepare(
-      'SELECT id, stock_grams, low_stock_threshold, given_name, product_name, status, source_compass_entry_id,owner_user_id FROM products WHERE id = ? AND account_id = ?'
+      'SELECT id, type, stock_grams, quantity_units, low_stock_threshold, given_name, product_name, status, source_compass_entry_id,owner_user_id FROM products WHERE id = ? AND account_id = ?'
     ).bind(pid, accountId).first();
     if (p) products.set(pid as string, p);
   }
@@ -6948,7 +6953,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
       `SELECT COALESCE(SUM(held_grams),0) AS held FROM stock_holds
        WHERE account_id=? AND product_id=? AND invoice_id!=? AND (expires_at IS NULL OR julianday(expires_at) > julianday('now'))`
     ).bind(accountId, productId, invoice_id).first() as any;
-    const available = (product ? Number(product.stock_grams) || 0 : 0) - (Number(otherHolds?.held) || 0);
+    const available = stockUnitOf(product).onHand - (Number(otherHolds?.held) || 0);
     if (qty > available) {
       return json({
         error: 'insufficient_stock',
@@ -7012,34 +7017,36 @@ const handleFulfillInvoice: Handler = async (request, env) => {
 
   for (const [productId, qty] of quantities) {
     const product = products.get(productId);
-    const currentStock = product ? Number(product.stock_grams) || 0 : 0;
+    // Teaware moves whole pieces (quantity_units), tea moves grams.
+    const { pieces, column, unit, onHand: currentStock } = stockUnitOf(product);
     const newBalance = currentStock - qty;
     const threshold = product ? Number(product.low_stock_threshold) || 0 : 0;
 
     stmts.push(env.DB.prepare(
-      `UPDATE products SET stock_grams = CASE
-         WHEN stock_grams - COALESCE((SELECT SUM(held_grams) FROM stock_holds
+      `UPDATE products SET ${column} = CASE
+         WHEN COALESCE(${column}, 0) - COALESCE((SELECT SUM(held_grams) FROM stock_holds
            WHERE account_id=? AND product_id=? AND invoice_id!=?
              AND (expires_at IS NULL OR julianday(expires_at) > julianday('now'))),0) >= ?
-         THEN stock_grams - ? ELSE -1 END
+         THEN COALESCE(${column}, 0) - ? ELSE -1 END
        WHERE id = ? AND account_id = ?
          AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
     ).bind(accountId, productId, invoice_id, qty, qty, productId, accountId, invoice_id, accountId, fulfillmentClaim));
 
     // Listing mirror — clamp to 0 (mirror the wholesale path's MAX(0, COALESCE(...))
     // pattern) so a mirror that drifted below the products row can't go negative.
-    stmts.push(
+    // Listings mirror grams only; teaware pieces are not mirrored.
+    if (!pieces) stmts.push(
       env.DB.prepare(
         `UPDATE product_listings SET stock_grams = MAX(0, COALESCE(stock_grams, 0) - ?), updated_at = datetime('now') WHERE id = ?
          AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
       ).bind(qty, `list_${productId}`, invoice_id, accountId, fulfillmentClaim)
     );
     stmts.push(env.DB.prepare(
-      `INSERT INTO stock_ledger (id, product_id, delta, balance_after, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
-       SELECT ?, ?, ?, p.stock_grams, 'FULFILLMENT', ?, ?, ?, NULL, ? FROM products p
+      `INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
+       SELECT ?, ?, ?, p.${column}, ?, 'FULFILLMENT', ?, ?, ?, NULL, ? FROM products p
        WHERE p.id=? AND p.account_id=?
          AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
-    ).bind(crypto.randomUUID(), productId, -qty, invoice_id, invoice.invoice_number, userEmail, accountId,
+    ).bind(crypto.randomUUID(), productId, -qty, unit, invoice_id, invoice.invoice_number, userEmail, accountId,
       productId, accountId, invoice_id, accountId, fulfillmentClaim));
 
     if (newBalance <= 0 && product && product.status !== 'Sold Out') {
@@ -7051,7 +7058,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
         .bind(`list_${productId}`, invoice_id, accountId, fulfillmentClaim));
       stmts.push(env.DB.prepare(`INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
         SELECT ?, 'PRODUCT_SOLD_OUT', ?, ?, 'product', ?, ? WHERE EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`)
-        .bind(crypto.randomUUID(), `${product.given_name || product.product_name} auto-archived (stock reached ${newBalance}g after fulfillment of ${invoice.invoice_number})`, userEmail, productId, accountId, invoice_id, accountId, fulfillmentClaim));
+        .bind(crypto.randomUUID(), `${product.given_name || product.product_name} auto-archived (stock reached ${newBalance}${pieces ? ' pieces' : 'g'} after fulfillment of ${invoice.invoice_number})`, userEmail, productId, accountId, invoice_id, accountId, fulfillmentClaim));
       // Set linked compass entry to depleted
       if (product.source_compass_entry_id) {
         stmts.push(
@@ -7097,7 +7104,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
   } catch (err: any) {
     console.error('handleFulfillInvoice batch failed:', err);
     await releaseClaim().catch(() => {});
-    if (/stock_grams cannot be negative/i.test(String(err?.message || err))) {
+    if (isNegativeStockError(err)) {
       return json({ error: 'insufficient_stock' }, 409);
     }
     return json({ error: 'Fulfillment failed — no changes were committed' }, 500);
@@ -13119,6 +13126,7 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
             e.location_name, e.guidelines_text, e.total_capacity, e.timezone, e.status,
             e.session_flow, e.playlist_url, e.event_format, e.gathering_type, e.area_hint, e.mood_hints, e.created_at,
             e.requires_approval, ${hostDoorSql('a', 'e', { anyoneHosts: fewHostsAnyoneHosts(env) })} AS door, e.venue_id, e.location_id, e.reading_article_id, e.host_user_id, e.contribution_kind, e.contribution_note,
+            e.timing_kind, e.pourers_by,
             ${yourTableAreaSql(yourTableShown(env))},
             v.photos AS venue_photos,
             a.name AS account_name,
@@ -13186,7 +13194,11 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   const host = await publicSessionHost(env, hostUserId ? String(hostUserId) : null, event);
   const pouring = hosts
     .filter(person => person.role === 'co_host' || person.role === 'guest_host')
-    .map(person => ({ name: person.display_name, path: `/people/${encodeURIComponent(person.slug)}` }));
+    .map(person => ({ name: person.display_name, path: `/people/${encodeURIComponent(person.slug)}` }) as { name: string; path: string | null });
+  // Those who said yes to a pour invite (gatheringPourers.ts), after anyone already named.
+  for (const pourer of await publicPourers(env.DB, String(event.id)).catch(() => [])) {
+    if (!pouring.some(person => person.name === pourer.name)) pouring.push(pourer);
+  }
 
   // Free, by contribution or a price is Launch 3's (J11): with its switch
   // off the public answer says nothing of it (A3).
@@ -13488,7 +13500,14 @@ const handleListSignedInSessions: Handler = async (request, env) => {
   return response;
 };
 
-const handleRSVP: Handler = async (request, env, params) => {
+/** Email a table's host about one guest's seat change, after the answer when the worker can wait (worker/src/hostSeatEmail.ts). */
+async function tellHostAboutSeat(env: Env, ctx: ExecutionContext | undefined, seat: HostSeatChange): Promise<void> {
+  const told = emailHostAboutSeat(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
+    seat, { anyoneHosts: fewHostsAnyoneHosts(env) });
+  if (ctx?.waitUntil) ctx.waitUntil(told); else await told;
+}
+
+const handleRSVP: Handler = async (request, env, params, ctx) => {
   const rsvpIp = request.headers.get('CF-Connecting-IP') || 'unknown';
   const limited = await enforceDurableLimit(env.RSVP_LIMITER, 'RSVP_LIMITER', `${rsvpIp}:create`);
   if (limited) return limited;
@@ -13769,6 +13788,10 @@ const handleRSVP: Handler = async (request, env, params) => {
   }
 
   await buildActivityLog(env, 'rsvp_requested', `${full_name} ${answeredStatus === 'waitlist' ? 'asked to wait for a seat' : 'requested a seat'}`, null, 'event_attendee', attendeeId, accountId).run();
+  // The host hears by email each time a guest asks (Adrian, 2026-12-05).
+  if (answeredStatus === 'requested' || answeredStatus === 'waitlist') {
+    await tellHostAboutSeat(env, ctx, { eventId: String(event.id), accountId, attendeeId, change: answeredStatus === 'waitlist' ? 'waiting' : 'asked' });
+  }
 
   // If the user is authenticated and submitted a phone number they don't have
   // saved yet, persist it to their profile so future RSVPs pre-fill correctly.
@@ -13909,7 +13932,8 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
             COALESCE(own.chinese_name, shop.chinese_name) AS chinese_name,
             COALESCE(own.type, shop.type) AS type,
             COALESCE(etm.photo_url, CASE WHEN ?3 = 1 THEN own.image_url END, shop.image_url) AS image_url,
-            COALESCE(own.description, shop.description) AS product_description
+            COALESCE(own.description, shop.description) AS product_description,
+            ${shopTeaAddressColumns()}
      FROM event_tea_menu etm
      ${menuProductJoins('etm', '?1')}
      WHERE etm.event_id = ?2 AND (etm.reveal_date IS NULL OR etm.reveal_date <= datetime('now'))
@@ -13989,7 +14013,12 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
       host: sessionHost,
       private_host: Number(attendee.private_host) === 1,
     },
-    tea_menu: (menu.results as any[]).map(item => ({ ...item, product_description: reviewedDescription(item.product_id, item.product_description) })),
+    // A tea of Teajia's shop carries its shop page; a tea the host only named carries none.
+    tea_menu: (menu.results as any[]).map(({ shop_address, shop_store, ...item }) => ({
+      ...item,
+      product_description: reviewedDescription(item.product_id, item.product_description),
+      shop_path: shop_address ? shopTeaPath(String(shop_address), shop_store ? String(shop_store) : null) : null,
+    })),
     guest_invites: guestInvites.results,
   });
 };
@@ -14012,7 +14041,7 @@ function guestPageResponse(data: unknown, status = 200): Response {
   return response;
 }
 
-const handleUpdateRSVP: Handler = async (request, env, params) => {
+const handleUpdateRSVP: Handler = async (request, env, params, ctx) => {
   const attendee = await env.DB.prepare(
     `SELECT ea.*, e.total_capacity, e.claim_window_minutes, e.id as eid
      FROM event_attendees ea
@@ -14043,6 +14072,11 @@ const handleUpdateRSVP: Handler = async (request, env, params) => {
       keepInvitations: !anyoneHostsOpen(env),
     });
     if (!result) return restError(409, 'This seat can no longer be changed here.', 'state_conflict');
+    // The host hears by email when a guest gives a seat back (Adrian, 2026-12-05).
+    const change = changeOnGiveBack(attendee.status);
+    if (change) {
+      await tellHostAboutSeat(env, ctx, { eventId: attendee.eid as string, accountId: attendee.account_id as string, attendeeId: attendee.id as string, change });
+    }
     // Main answered a repeated cancel the same way, note and all.
     if (!anyoneHostsOpen(env) && update.cancellationNote !== undefined) return json({ ...result, cancellation_note: update.cancellationNote });
     return json(result);
@@ -18173,7 +18207,7 @@ const handleSellerApproval: Handler = async (request, env, params) => {
   return json({ ok: true, may_sell: body.approved });
 };
 
-// ── Launch 2, a few hosts (todo/plans/guests-and-tea-masters-launch-2-run.md, slice H1) ──
+// ── Launch 2, a few hosts (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, slice H1) ──
 // Two gates stand together: the switch (src/lib/fewHosts.ts) and the person's
 // host approval (hostApproval.ts). While the switch is closed every route here
 // answers 404, as if it did not exist. A signed-in person who may not host
@@ -18350,6 +18384,9 @@ const handleCreateHostedTable: Handler = async (request, env) => {
   // The area people are told (H13 finding 1): optional, never the address.
   const area = readTableArea(body);
   if (isAreaRefusal(area)) return restError(area.refused.status, area.refused.error, area.refused.code);
+  // How it runs, timetable or free flow (gatheringTiming.ts): optional.
+  const timing = readGatheringTiming(body?.timing, input.time);
+  if (timing && 'refused' in timing) return restError(timing.refused.status, timing.refused.error, timing.refused.code);
   // The by-link door is the approved host's (Adrian, 2026-11-26).
   if (host.stopped) return hostingStoppedAnswer('table');
   if (!host.doors.includes(input.door)) {
@@ -18380,6 +18417,7 @@ const handleCreateHostedTable: Handler = async (request, env) => {
     return json({ ...table, space_ask: ask }, 201);
   }
   if (!('refused' in space) && space.place_id) await setTableTeaSpace(env.DB, { id: table.id, account_id: account.id }, { place_id: space.place_id });
+  if (timing) await setGatheringTiming(env.DB, { id: table.id, account_id: account.id }, timing, input);
   return json(table, 201);
 };
 
@@ -18443,7 +18481,7 @@ const handleGetHostedTable: Handler = async (request, env, params) => {
   if (!account) return json({ error: 'Table not found' }, 404);
   const table = await env.DB.prepare(`
     SELECT e.id, e.slug, e.title, e.event_date, e.event_end_date, e.timezone, e.door, e.total_capacity AS seats, e.lifecycle_status,
-           e.requires_approval, e.public_visibility, e.area_hint, e.is_tasting, ${HOST_ASK_SQL}
+           e.requires_approval, e.public_visibility, e.area_hint, e.is_tasting, e.timing_kind, e.pourers_by, e.session_flow, ${HOST_ASK_SQL}
       FROM events e
      WHERE e.id = ? AND ${OWN_HOSTED_TABLE_SQL}
   `).bind(params.id, account.id, host.userId).first<Record<string, unknown>>();
@@ -18550,6 +18588,101 @@ const handleChangeHostedTable: Handler = async (request, env, params) => {
   // More seats, or a new door, may free a seat for a guest waiting. Main
   // offered nothing here, so while Launch 3 is closed neither does this.
   if (anyoneHostsOpen(env)) await offerFreedSeats(env.DB, { eventId: own.table.id, accountId: own.table.account_id });
+  return hostTableJson({ ok: true });
+};
+
+// PUT /api/me/tables/:id/timing {timing: {kind, until, moments?, pourers_by?} | null}.
+// How the table runs, timetable or free flow (gatheringTiming.ts), read on the
+// table's own day and clock.
+const handleHostedTableTiming: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (own.host.stopped) return hostingStoppedAnswer('change');
+  const row = await env.DB.prepare('SELECT event_date, timezone FROM events WHERE id = ? AND account_id = ?')
+    .bind(own.table.id, own.table.account_id).first<{ event_date: string; timezone: string | null }>();
+  const wall = row ? tableWallTime(row.event_date, row.timezone || 'UTC') : null;
+  if (!row || !wall) return json({ error: 'Table not found' }, 404);
+  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+  const timing = readGatheringTiming(body?.timing, wall.time);
+  if (timing && 'refused' in timing) return restError(timing.refused.status, timing.refused.error, timing.refused.code);
+  const set = await setGatheringTiming(env.DB, own.table, timing, { date: wall.date, timezone: row.timezone || 'UTC' });
+  if (set && 'refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
+  return hostTableJson({ ok: true });
+};
+
+// The pour invite (gatheringPourers.ts): the host asks someone to share their
+// teas at the gathering, sees who said yes and when they will be there, and
+// may take an invite back.
+const handleHostedTablePourers: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (request.method === 'POST') {
+    if (own.host.stopped) return hostingStoppedAnswer('change');
+    const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+    await invitePourer(env.DB, own.table, own.host.userId, body?.name);
+  }
+  return hostTableJson({ pourers: await listPourers(env.DB, own.table) });
+};
+
+const handleWithdrawPourer: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  const result = await withdrawPourer(env.DB, own.table, params.pourerId);
+  if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
+  return hostTableJson({ pourers: await listPourers(env.DB, own.table) });
+};
+
+// GET /api/me/pouring: the gatherings the caller said yes to pour at, still to come (Your place).
+const handleMyPourings: Handler = async (request, env) => {
+  const ctx = await requireAuthenticatedUser(request, env);
+  if ('error' in ctx) return ctx.error;
+  return hostTableJson({ pourings: await readMyPourings(env.DB, ctx.userId) });
+};
+
+// The teas a pourer brings: POST /api/me/pouring/:id/teas {name, cellar_item_id?},
+// DELETE .../teas/:teaId, PUT .../teas/:teaId/offer {offered, price_amount,
+// price_currency, price_grams, whatsapp}. Each answers with the caller's pourings.
+function pouringTeaHandler(act: (db: D1Database, userId: string, params: Record<string, string>, body: Record<string, unknown> | null) =>
+  Promise<{ ok: true } | { refused: { status: number; code: string; error: string } }>): Handler {
+  return async (request, env, params) => {
+    const ctx = await requireAuthenticatedUser(request, env);
+    if ('error' in ctx) return ctx.error;
+    const body = request.method === 'DELETE' ? null : await request.json().catch(() => null) as Record<string, unknown> | null;
+    const result = await act(env.DB, ctx.userId, params, body);
+    if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
+    return hostTableJson({ pourings: await readMyPourings(env.DB, ctx.userId) });
+  };
+}
+const handleBringTea = pouringTeaHandler((db, userId, params, body) => bringTea(db, userId, params.id, body));
+const handleDropTea = pouringTeaHandler((db, userId, params) => dropTea(db, userId, params.id, params.teaId));
+const handleOfferTea = pouringTeaHandler((db, userId, params, body) => offerTea(db, userId, params.id, params.teaId, body));
+
+// GET /api/pour/:token, the invite as its link shows it; POST .../answer, yes
+// with a window (signed in) or not this time. Never the address or the way in.
+const handlePourInvite: Handler = async (request, env, params) => {
+  const viewer = await optionalAuthenticatedUser(request, env);
+  const invite = await readPourInvite(env.DB, params.token, viewer?.userId ?? null);
+  if (!invite) return hostTableJson({ error: 'This invite is no longer open.' }, 404);
+  return hostTableJson({ invite });
+};
+
+const handleAnswerPourInvite: Handler = async (request, env, params) => {
+  const viewer = await optionalAuthenticatedUser(request, env);
+  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+  const result = await answerPourInvite(env.DB, params.token, viewer?.userId ?? null, body);
+  if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
+  const invite = await readPourInvite(env.DB, params.token, viewer?.userId ?? null);
+  return hostTableJson({ ok: true, status: result.status, invite });
+};
+
+// PUT /api/me/tables/:id/withdraw. The host takes back a table held for an
+// owner's yes at someone else's space, waiting or told not this time
+// (worker/src/teaSpaceAsks.ts withdrawAsk). Nothing is sent to anyone.
+const handleWithdrawHostedTable: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  const result = await withdrawAsk(env.DB, own.table);
+  if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
   return hostTableJson({ ok: true });
 };
 
@@ -21495,13 +21628,19 @@ const handleVerifyRequest: Handler = async (request, env) => {
   if (body.method && body.method !== 'email') return json({ error: 'method must be email' }, 400);
 
   const recent = await env.DB.prepare(
-    `SELECT id FROM verification_challenges
+    `SELECT id, CAST(strftime('%s', 'now') AS INTEGER) - CAST(strftime('%s', created_at) AS INTEGER) AS age_seconds
+     FROM verification_challenges
      WHERE contact_normalized = ? AND purpose = ?
        AND created_at > datetime('now', '-60 seconds')
      ORDER BY created_at DESC LIMIT 1`
-  ).bind(contact, purpose).first();
+  ).bind(contact, purpose).first<{ id: string; age_seconds: number | null }>();
   if (recent) {
-    return json({ error: 'Please wait before requesting another code' }, 429);
+    // The window is 60 seconds from the last code; say how much of it is left.
+    const retryAfter = Math.min(60, Math.max(1, 60 - Math.max(0, Number(recent.age_seconds) || 0)));
+    return new Response(JSON.stringify({
+      error: `Please wait ${retryAfter} second${retryAfter === 1 ? '' : 's'} before requesting another code`,
+      retry_after: retryAfter,
+    }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } });
   }
 
   let eventOwnerAccountId: string | null = null;
@@ -26565,6 +26704,14 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
   return orders;
 }
 
+/** More of this tea in the shop now. Unknown stock reads as available; a line with no product is not. */
+function orderLineAvailable(line: Record<string, any>): boolean {
+  if (!line.product_id || line.product_name == null) return false;
+  if (String(line.status ?? '') === 'Sold Out') return false;
+  const left = line.type === 'Teaware' ? line.quantity_units : line.stock_grams;
+  return left == null || Number(left) > 0;
+}
+
 const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const ctx=await customerOrderContext(request,env);
   if(!ctx)return json({error:'Sign in to view your orders'},401);
@@ -26584,7 +26731,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
 
   const lineResult = await env.DB.prepare(
     `SELECT ili.id, ili.product_id, ili.custom_name, ili.quantity, ili.price_at_sale,ili.quantity_unit,
-            p.product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region
+            p.product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.stock_grams,p.quantity_units,p.status
      FROM invoice_line_items ili
      LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
      WHERE ili.invoice_id = ? AND ili.account_id = ?
@@ -26598,6 +26745,8 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     quantity_unit:boughtLineQuantityUnit(line),
     unit_price_usd: Number(line.price_at_sale),
     line_total_usd: Number(line.quantity) * Number(line.price_at_sale),
+    // Whether the shop has more of this tea now, so "Buy again" is honest on a tea that has gone.
+    available: orderLineAvailable(line),
   })) as Array<Record<string, any> & { id: string }>;
   const subtotal = items.reduce((sum, item) => sum + item.line_total_usd, 0);
   const shipping = Number(invoice.shipping_cost_usd || 0);
@@ -26907,7 +27056,21 @@ const handleMemberSearch: Handler = async (request, env) => {
 // GET /api/me/journey — auth-based personal journey (no phone/magic-token required)
 const handleGetMyJourney: Handler = async (request, env) => {
   const ctx = await requireAccount(request, env);
-  if ('error' in ctx) return ctx.error;
+  if ('error' in ctx) {
+    // A plain account that belongs to no shop has no journey yet: an empty one, not "access denied".
+    const denied = ctx.error.status === 403
+      && (await ctx.error.clone().json().catch(() => null) as { code?: string } | null)?.code === 'account_access_denied';
+    if (denied) {
+      const person = await requireAuthenticatedUser(request, env);
+      if (!('error' in person)) {
+        return json({
+          hasLinkedCustomer: false, sessionsAttended: 0, totalTeas: 0, memberSince: null,
+          teaTypeMap: {}, regionMap: {}, favorites: [], impressions: [], seals: [], samples: [], compass: [], portrait: '',
+        });
+      }
+    }
+    return ctx.error;
+  }
   const { accountId, userId } = ctx;
 
   // Fetch user email (used as taster_id in sample tastings)
@@ -28521,7 +28684,7 @@ const handleGetPublicArticle: Handler = async (request, env, params) => {
 // A contributor is visible here when the profile is explicitly published,
 // OR the moment one of their own articles reaches status='published' -- the
 // auto-publish rule from the creator-profiles plan
-// (todo/plans/creator-profiles.md, Data changes #5). The plan's
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/creator-profiles.md, Data changes #5). The plan's
 // implementation note points at the article-publish handler flipping
 // contributors.is_published in the same request; that handler is out of
 // this lane's file ownership (Lane B owns only these two handlers, per the
@@ -29597,7 +29760,8 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
   if (!link?.invoice_id) return json({ error: 'This link has no invoice to keep' }, 404);
   const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id);
   if (!kept.ok) return json({ error: kept.error, ...(kept.code ? { code: kept.code } : {}) }, kept.status);
-  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already });
+  const keptTeas = await keptTeasOfInvoice(env, link.account_id, link.invoice_id);
+  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already, ...keptTeas });
 };
 
 // POST /api/public/people/:slug/pay-access/paid { token }
@@ -29693,7 +29857,11 @@ function openPayShareUrl(env: Env, slug: string, token: string): string {
 // open share link if one has been minted.
 const handleListMyPayAccess: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
-  if ('error' in owned) return owned.error;
+  // No public profile means nobody has asked and there is no link: an empty table, not an error.
+  if ('error' in owned) {
+    if (owned.error.status === 409) return json({ pending: [], approved: [], share_link: null });
+    return owned.error;
+  }
   const [grants, link] = await Promise.all([
     env.DB.prepare(
       `SELECT g.id, g.status, g.granted_via, g.invoice_id, g.requested_at, g.approved_at,
@@ -35133,9 +35301,20 @@ const routes: [string, string, Handler][] = [
   ['POST',   '/api/me/space-asks/:id', handleAnswerSpaceAsk],
   ['GET',    '/api/me/tables', handleListHostedTables],
   ['POST',   '/api/me/tables', handleCreateHostedTable],
+  ['PUT',    '/api/me/tables/:id/timing', handleHostedTableTiming],
+  ['GET',    '/api/me/tables/:id/pourers', handleHostedTablePourers],
+  ['POST',   '/api/me/tables/:id/pourers', handleHostedTablePourers],
+  ['PUT',    '/api/me/tables/:id/pourers/:pourerId/withdraw', handleWithdrawPourer],
+  ['GET',    '/api/me/pouring', handleMyPourings],
+  ['POST',   '/api/me/pouring/:id/teas', handleBringTea],
+  ['DELETE', '/api/me/pouring/:id/teas/:teaId', handleDropTea],
+  ['PUT',    '/api/me/pouring/:id/teas/:teaId/offer', handleOfferTea],
+  ['GET',    '/api/pour/:token', handlePourInvite],
+  ['POST',   '/api/pour/:token/answer', handleAnswerPourInvite],
   ['GET',    '/api/me/tables/:id', handleGetHostedTable],
   ['PUT',    '/api/me/tables/:id', handleChangeHostedTable],
   ['PUT',    '/api/me/tables/:id/tasting', handleSetHostedTableTasting],
+  ['PUT',    '/api/me/tables/:id/withdraw', handleWithdrawHostedTable],
   ['POST',   '/api/me/tables/:id/again', handleSameTableAgain],
   ['PUT',    '/api/me/tables/:id/came', handleHostMarksWhoCame],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/yes', handleHostSaysYes],
@@ -35961,6 +36140,7 @@ const requestHandler = {
             duplicateEvent(env, table.account_id, table.id, { slug, event_date: date }, { userId, preview }),
           setTasting: (table, userId, isTasting) => updateEvent(env, table.account_id, table.id, { is_tasting: isTasting }, userId),
           releaseGuest: (table, attendeeId, email, preview) => releaseHostedGuest(env, table, attendeeId, email, preview),
+          tellHostAboutSeat: seat => tellHostAboutSeat(env, ctx, seat),
           setHostingStopped: (auth, userId, stopped) => changeHostingStopped(env, userId, stopped, auth.userId, auth.userEmail),
           limitReport: () => limitSessionReport(request, env),
           sessionBySlug: slug => publicSessionIdBySlug(env, slug),
@@ -36071,7 +36251,12 @@ const requestHandler = {
     }
 
     try {
-      const response = await match.handler(request, env, match.params, ctx);
+      const edgeRule = publicEdgeRule(request.method, url, request);
+      const { handler, params } = match;
+      const response = edgeRule
+        ? await servePublicEdge(request, edgeRule, ctx, () => handler(request, env, params, ctx))
+        : await handler(request, env, params, ctx);
+      if (response.ok && request.method !== 'GET' && request.headers.has('Authorization')) await bumpPublicEdgeGeneration(url.origin);
       if(response.ok&&['POST','PUT','DELETE'].includes(request.method)&&/^\/api\/(products|inventory|compass|curate|rpc|invoices|invoice-payments|listings|wholesale|accounts|rates)(?:\/|$)/.test(url.pathname)){try{await invalidatePublicCatalogue(request,env);}catch(error){console.error('Catalogue invalidation failed after saved mutation',error);}}
       return cors(response, corsOrigin);
     } catch (err: any) {

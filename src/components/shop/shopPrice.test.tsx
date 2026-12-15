@@ -70,15 +70,14 @@ describe('cold product page order access', () => {
     const control = ProductOrderAccess({ cartItemCount: 2, onCartClick });
     const html = renderToStaticMarkup(control);
 
-    expect(html).toContain('View order');
     expect(html).toContain('Open order with 2 items');
+    expect(html).toContain('>2<');
     (control as React.ReactElement<{ onClick: () => void }>).props.onClick();
     expect(onCartClick).toHaveBeenCalledOnce();
   });
 
-  it('shows an empty order without offering to open it', () => {
+  it('shows nothing for an empty order', () => {
     const html = renderToStaticMarkup(<ProductOrderAccess cartItemCount={0} onCartClick={() => {}} />);
-    expect(html).toContain('Order empty');
-    expect(html).not.toContain('button');
+    expect(html).toBe('');
   });
 });
