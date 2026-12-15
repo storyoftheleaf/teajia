@@ -491,7 +491,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .shimmer-warm {
   position: relative;
   overflow: hidden;
-  background: rgb(var(--tea-gold-rgb, 168 135 77) / 0.11);
+  background: rgb(var(--tea-gold-rgb, 165 142 99) / 0.11);
   border-radius: 2px;
 }
 .shimmer-warm::after {
@@ -499,7 +499,7 @@ input[type="number"]::-webkit-outer-spin-button {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgb(var(--tea-gold-rgb, 168 135 77) / 0.16), transparent);
+  background: linear-gradient(90deg, transparent, rgb(var(--tea-gold-rgb, 165 142 99) / 0.16), transparent);
   transform: translateX(-100%);
   animation: shimmer-sweep 1.9s ease-in-out infinite;
 }
@@ -1730,7 +1730,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* Typewriter cursor blink animation */
 @keyframes typewriterCursor {
-  0%, 50% { border-color: var(--tea-gold, #a8874d); }
+  0%, 50% { border-color: var(--tea-gold, #a58e63); }
   51%, 100% { border-color: transparent; }
 }
 
@@ -1738,7 +1738,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .typewriter-line {
   overflow: hidden;
   white-space: nowrap;
-  border-right: 2px solid var(--tea-gold, #a8874d);
+  border-right: 2px solid var(--tea-gold, #a58e63);
   animation: typewriterCursor 1s step-end infinite;
 }
 
