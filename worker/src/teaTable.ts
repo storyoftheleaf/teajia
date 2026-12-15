@@ -109,9 +109,7 @@ const held = (kind: TeaTableKind, id: string) => `EXISTS (SELECT 1 FROM tea_tabl
  */
 export type TeaTableCursor = { at: string; key: string | null };
 type Filter = {
-  before?: TeaTableCursor | null; hold?: 'only'; ids?: string[];
-  /** Pieces already shown at the top as held, left out of the list below. */
-  except?: Array<{ kind: TeaTableKind; id: string }>; limit: number;
+  before?: TeaTableCursor | null; hold?: 'only'; ids?: string[]; limit: number;
 };
 
 function where(kind: TeaTableKind, column: string, id: string, filter: Filter, binds: unknown[]): string {
@@ -127,8 +125,6 @@ function where(kind: TeaTableKind, column: string, id: string, filter: Filter, b
     }
   }
   if (filter.hold === 'only') parts.push(held(kind, id));
-  const except = (filter.except ?? []).filter(item => item.kind === kind).map(item => item.id);
-  if (except.length) { parts.push(`${id} NOT IN (${except.map(() => '?').join(',')})`); binds.push(...except); }
   if (filter.ids) { parts.push(`${id} IN (${filter.ids.map(() => '?').join(',') || 'NULL'})`); binds.push(...filter.ids); }
   return parts.map(part => ` AND ${part}`).join('');
 }
@@ -173,7 +169,7 @@ type TastingRow = {
   type: string | null; account_slug: string; photos: string | null;
 };
 type PhotoRow = {
-  journal_entry_id: string; id: string; small_key: string; full_key: string; small_width: number; small_height: number;
+  id: string; small_key: string; full_key: string; small_width: number; small_height: number;
   shape: string | null; frame: string | null;
 };
 
@@ -204,7 +200,7 @@ function photographsOf(raw: string | null): FamilyPersonPhotograph[] {
   let photos: unknown;
   try { photos = JSON.parse(raw ?? '[]'); } catch { return []; }
   if (!Array.isArray(photos)) return [];
-  return (photos as Array<Omit<PhotoRow, 'journal_entry_id'>>).map(photo => ({
+  return (photos as PhotoRow[]).map(photo => ({
     id: photo.id, small_url: MEDIA_PREFIX + photo.small_key, full_url: MEDIA_PREFIX + photo.full_key,
     small_width: Number(photo.small_width), small_height: Number(photo.small_height),
     shape: isFamilyPhotographShape(photo.shape) ? photo.shape : 'square', frame: frameOf(photo.frame),
