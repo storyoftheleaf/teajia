@@ -221,10 +221,15 @@ export function teaIntroduction(item: InventoryItem) {
   const said = family && familyLabel && !plain(kindName).includes(plain(familyLabel)) ? [family, noun].filter(Boolean).join(' ')
     : noun ? (noun === 'tuo' ? 'tuo' : `tea ${noun}`) : '';
   const article = (words: string) => (/^[aeiou]/i.test(words) ? 'an' : 'a');
-  const plant = plantClause(item);
+  const { strain, aroma } = plantWords(item);
+  // The tree is the strain's own mother tree: one clause, narrowest last (Adrian, 2026-12-15).
+  const ownTree = item.plantKind === 'mother_tree' && strain;
+  const plant = ownTree
+    ? `picked from the ${strain} mother tree itself${item.plantAgeYears ? `, about ${item.plantAgeYears} years old` : ''}${aroma ? `, of the ${aroma} aroma type` : ''}`
+    : plantClause(item);
   const opening = kindName ? `${kindName}${said ? `, ${article(said)} ${said}` : ''} from ${place}`
     : `${noun ? `A ${noun === 'tuo' ? 'tuo' : `tea ${noun}`}` : 'This tea comes'} from ${place}`;
-  const words = nameWordsSentence(item);
+  const words = ownTree ? '' : nameWordsSentence(strain, aroma);
   return [`${opening}${plant ? `, ${plant}` : ''}.`, words].filter(Boolean).join(' ');
 }
 
@@ -256,19 +261,21 @@ function teaPlace(item: InventoryItem) {
 }
 
 /**
- * What the words of the name are, from the cultivar line on the record:
- * "Its cultivar is Jilong Kan (chicken coop) and its aroma type is Zhi Lan
- * Xiang (orchid fragrance)." Only words the Wisdom Base holds.
+ * The plant's names on the cultivar line, each with its meaning: the strain
+ * ("Jilong Kan (chicken coop)") and the aroma type it belongs to ("Zhi Lan
+ * Xiang (orchid fragrance)"). Only words the Wisdom Base holds.
  */
-function nameWordsSentence(item: InventoryItem) {
+function plantWords(item: InventoryItem) {
   const said = nameWords(item).filter(word => word.cultivar);
-  if (!said.length) return '';
-  const told = said.map(word => {
-    const meaning = word.cultivar?.meaning ? ` (${word.cultivar.meaning.toLowerCase()})` : '';
-    return `its ${word.role} is ${word.cultivar!.name}${meaning}`;
-  });
-  const line = told.length > 1 ? `${told.slice(0, -1).join(', ')} and ${told[told.length - 1]}` : told[0];
-  return `${line.charAt(0).toUpperCase()}${line.slice(1)}.`;
+  const named = (word?: typeof said[number]) => word
+    ? `${word.cultivar!.name}${word.cultivar!.meaning ? ` (${word.cultivar!.meaning.toLowerCase()})` : ''}` : '';
+  return { strain: named(said.find(word => word.role !== 'aroma type')), aroma: named(said.find(word => word.role === 'aroma type')) };
+}
+
+/** "Its cultivar is Jilong Kan (chicken coop), of the Zhi Lan Xiang (orchid fragrance) aroma type." */
+function nameWordsSentence(strain: string, aroma: string) {
+  if (strain) return `Its cultivar is ${strain}${aroma ? `, of the ${aroma} aroma type` : ''}.`;
+  return aroma ? `Its aroma type is ${aroma}.` : '';
 }
 
 /** The cultivar line split into its words: "Zhi Lan Xiang aroma type" is Zhi Lan Xiang, an aroma type. */
