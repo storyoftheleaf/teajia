@@ -6188,3 +6188,12 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-orders { display: flex; flex-direction: column; gap: var(--space-2); padding-bottom: var(--space-2); }
 .tea-sheet-files { border-top: var(--border-w) solid var(--tea-border); padding-top: var(--space-2); }
 .tea-sheet-foot { display: flex; justify-content: flex-end; padding: var(--space-2) var(--space-4); }
+/* Tea details cards, each in its own tone (Adrian, 2026-12-15: more diversity in sectioning, colour and clumping, still elegant). */
+.tea-sheet-card[data-tone='plate'] { background: var(--tea-elevated); border-top: var(--space-1) solid var(--tea-sheet-accent, var(--tea-gold)); border-radius: var(--radius-md) var(--radius-md) 0 0; margin-bottom: 0; }
+.tea-sheet-card[data-tone='words'] { background: var(--tea-accent-sub); border-radius: 0 0 var(--radius-md) var(--radius-md); box-shadow: inset var(--space-1) 0 0 var(--tea-gold); margin-bottom: var(--space-6); }
+.tea-sheet-card[data-tone='band'] { background: transparent; border-radius: 0; border-block: var(--border-w) solid var(--tea-border); margin-bottom: var(--space-6); }
+.tea-sheet-card[data-tone='ledger'] { background: var(--tea-surface); border: var(--border-w) solid var(--tea-border); margin-bottom: var(--space-3); }
+.tea-sheet-card[data-tone='sunken'] { background: var(--tea-bg); box-shadow: inset 0 0 0 var(--border-w) var(--tea-border); margin-bottom: var(--space-6); }
+.tea-sheet-card[data-tone='quiet'] { background: transparent; }
+.tea-sheet-card[data-tone='quiet'] .tea-sheet-card__q { font-size: var(--fs-ui-16); color: var(--tea-text-sec); }
+.tea-sheet-card[data-tone='sunken'] .tea-sheet-card__q { color: var(--tea-text-sec); }

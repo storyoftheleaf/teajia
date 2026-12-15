@@ -10,8 +10,22 @@ import { Link } from 'react-router-dom';
  * `Figures` sets every digit in the sheet in the UI font with lining figures on
  * one baseline ("All numbers need to sit on same baseline. The font is wrong").
  */
-export function TeaSheetCard({ title, aside, id, flush = false, testId, children }: {
+/**
+ * Each card has its own tone so the sheet does not read as one repeated box
+ * (Adrian, 2026-12-15: "a little more diversity in sectioning and coloring and
+ * clumping while still keeping it elegant"): `plate` the tea itself, a raised
+ * surface edged in the tea type's colour; `words` his words, warm gold; `band`
+ * the next step and decision, open on the page between hairlines; `ledger`
+ * money and travel (the default); `sunken` what it stands on, set into the page;
+ * `quiet` orders and files, plain rows with a small title.
+ */
+export type TeaSheetTone = 'plate' | 'words' | 'band' | 'ledger' | 'sunken' | 'quiet';
+
+export function TeaSheetCard({ title, aside, id, flush = false, tone = 'ledger', accent, testId, children }: {
   title: string;
+  tone?: TeaSheetTone;
+  /** The plate's edge colour (the tea type's colour). */
+  accent?: string;
   /** Words or buttons at the right of the title (a count, Tag and Share). */
   aside?: React.ReactNode;
   id?: string;
@@ -20,7 +34,8 @@ export function TeaSheetCard({ title, aside, id, flush = false, testId, children
   testId?: string;
   children: React.ReactNode;
 }) {
-  return <section id={id} aria-label={title} className={`tea-sheet-card${flush ? ' tea-sheet-card--flush' : ''}`} data-testid={testId}>
+  return <section id={id} aria-label={title} className={`tea-sheet-card${flush ? ' tea-sheet-card--flush' : ''}`} data-tone={tone} data-testid={testId}
+    style={accent ? { '--tea-sheet-accent': accent } as React.CSSProperties : undefined}>
     <div className="tea-sheet-card__head">
       <h3 className="tea-sheet-card__q">{title}</h3>
       {aside && <div className="tea-sheet-card__aside">{aside}</div>}

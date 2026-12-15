@@ -39,6 +39,7 @@ import { TeaLadders, ladderCountWords } from '../curate/TeaLadders';
 import { Figures, TeaSheetCard, TeaSheetFact, TeaSheetWord } from '../curate/TeaSheetCard';
 import { WhoseTeaButton } from '../curate/WhoseTeaButton';
 import { libraryCardAmounts, libraryInlinePatch } from './libraryCardWorkflow';
+import { getTeaVividColor } from '../../designTokens';
 import { PLANT_NAME_WORDS, teaLadders } from '../../wisdom/reference/ladders';
 import { PLANT_KIND_WORDS } from '../../lib/curateStructuredFields';
 import { useTeaPath } from '../curate/useTeaPath';
@@ -314,7 +315,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     </div>;
     return <div className="tea-record-panel tea-panel-one-page tea-sheet flex h-full min-w-0 flex-col" data-testid="library-entry-detail" data-arrangement="one-page">
     <div className="min-h-0 flex-1 overflow-y-auto pb-nav-gap" data-testid="tea-record-scroll">
-      <TeaSheetCard id={`${sheetId}-tea`} title={entry.category === 'teaware' ? 'What is this piece' : 'What is this tea'} aside={<>
+      <TeaSheetCard id={`${sheetId}-tea`} tone="plate" accent={entry.type ? getTeaVividColor(entry.type) : undefined} title={entry.category === 'teaware' ? 'What is this piece' : 'What is this tea'} aside={<>
         {!previewEntry && <Button variant="icon" type="button" className={`tap-target shrink-0${tagCount ? ' text-tea-gold' : ''}`} aria-label={tagWords} title={tagWords} onClick={onTags}><Tag size={16} aria-hidden="true" /></Button>}
         {onShare && <Button variant="icon" type="button" className="tap-target shrink-0" aria-label="Share" onClick={() => onShare(entryId)}><Share2 size={16} /></Button>}
       </>}>
@@ -333,7 +334,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         </div>
         {!isTea && <TeaSheetFact label="Origin">{origin}</TeaSheetFact>}
       </TeaSheetCard>
-      <TeaSheetCard id={`${sheetId}-notes`} title="Your words">
+      <TeaSheetCard id={`${sheetId}-notes`} tone="words" title="Your words">
         {/* One talk line (Adrian, 2026-12-15): what he says is kept exactly as said,
             his own words on the tea. Integrate into description is the second,
             separate step: AI reworks the description from his words and the
@@ -368,7 +369,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         {entry.notes?.trim() && <div className="pt-3"><TeaRecordFields key={`${entry.id}:notes`} entry={entry} section="notes" onChange={patch => updateEntry(entry.id, patch)} /></div>}
         <div className="tea-sheet-provenance"><TeaRecordFields key={`${entry.id}:provenance`} entry={entry} section="provenance" flat onChange={patch => updateEntry(entry.id, patch)} /></div>
       </TeaSheetCard>
-      <TeaSheetCard title="What happens next" flush>
+      <TeaSheetCard title="What happens next" tone="band" flush>
         {!previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions} /> : null}
         {pairRow}
         {/* Source's rhythm: Taste, Photo, Talk, Sample, Order, Stock, as one ruled line of words. */}
@@ -435,10 +436,10 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
           </span>
         </TeaSheetFact>}
       </TeaSheetCard>
-      {isTea && <TeaSheetCard title="What it stands on" aside={ladders ? <span className="tea-sheet-card__count"><Figures>{ladderCountWords(ladders)}</Figures></span> : null}>
+      {isTea && <TeaSheetCard tone="sunken" title="What it stands on" aside={ladders ? <span className="tea-sheet-card__count"><Figures>{ladderCountWords(ladders)}</Figures></span> : null}>
         <TeaLadders ladders={ladders ?? emptyLadders} hrefs={wisdom?.hrefs ?? {}} facts={standsOn} />
       </TeaSheetCard>}
-      <TeaSheetCard id={`${sheetId}-orders`} title="Orders and files">
+      <TeaSheetCard id={`${sheetId}-orders`} tone="quiet" title="Orders and files">
         <div className="tea-sheet-orders">
           {purchaseSummary}
           <div className="space-y-2 text-ui-12 text-tea-text-sec">
