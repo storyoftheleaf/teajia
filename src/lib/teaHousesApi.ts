@@ -71,6 +71,15 @@ export function isTeajiaWork(space: Pick<PublicTeaSpace, 'keeper'>): boolean {
   return Boolean(space.keeper);
 }
 
+/** Each part's photographs, in the owner's order: the photographs after the cover, shared out in turn. */
+export function photosByPart(photos: readonly string[], parts: number): string[][] {
+  if (parts === 0) return [];
+  // Fewer photographs than parts: the first parts take one each, the room first.
+  if (photos.length < parts) return Array.from({ length: parts }, (_, index) => photos.slice(index, index + 1));
+  return Array.from({ length: parts }, (_, index) =>
+    photos.slice(Math.floor((index * photos.length) / parts), Math.floor(((index + 1) * photos.length) / parts)));
+}
+
 /** How an outside link of a space's keeper reads: "On Instagram", or the site's own name. */
 export function keeperLinkLabel(url: string): string {
   try {

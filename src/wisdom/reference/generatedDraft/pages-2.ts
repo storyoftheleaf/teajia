@@ -265,7 +265,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "古树",
     "classOf": "any",
-    "sourceIds": [],
+    "sourceIds": [
+      "ancient-tea-plantations-2022"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -276,6 +278,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "age-and-plantation",
         "label": "How old, and how it differs from plantation tea",
         "sourceIds": []
+      },
+      {
+        "key": "age-and-plantation-why",
+        "label": "Why an old tree tastes different",
+        "sourceIds": [
+          "ancient-tea-plantations-2022"
+        ]
       },
       {
         "key": "why-valued",

@@ -143,8 +143,10 @@ export const Band: React.FC<{
   headingId?: string;
   label?: string;
   testId?: string;
-}> = ({ children, drawn, centered, kicker, heading, headingId, label, testId }) => (
-  <section className={`tsb-band${drawn ? ' tsb-drawn' : ''}${centered ? ' tsb-centered' : ''}`} aria-labelledby={headingId} aria-label={label} data-testid={testId}>
+  /** An anchor to jump to from within the page. */
+  id?: string;
+}> = ({ children, drawn, centered, kicker, heading, headingId, label, testId, id }) => (
+  <section id={id} className={`tsb-band${drawn ? ' tsb-drawn' : ''}${centered ? ' tsb-centered' : ''}`} aria-labelledby={headingId} aria-label={label} data-testid={testId}>
     <div className="tsb-wrap tsb-band-in" data-reveal="text">
       {kicker && <BandKicker>{kicker}</BandKicker>}
       {heading && <h2 id={headingId} className="tsb-heading">{heading}</h2>}

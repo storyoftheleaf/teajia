@@ -1170,7 +1170,89 @@
           "locator": { "heading": "Abstract", "section": "Abstract", "page": null, "start": null, "end": null },
           "excerpt_sha256": "3da57a2c2653c90abe0400a3fd2ab8ac648138dce2dc940388d95ed11d39a680",
           "uses": [
-            { "page_id": "shou", "section_key": "rice-scent" }
+            { "page_id": "shou", "section_key": "rice-scent" },
+            { "page_id": "shou", "section_key": "rice-scent-why" }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ancient-tea-plantations-2022",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "BMC Plant Biology",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "HPLC and high-throughput sequencing revealed higher tea-leaves quality, soil fertility and microbial community diversity in ancient tea plantations: compared with modern tea plantations",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9097118/",
+        "published_date": "2022"
+      },
+      "original_title": "HPLC and high-throughput sequencing revealed higher tea-leaves quality, soil fertility and microbial community diversity in ancient tea plantations: compared with modern tea plantations",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D9D746804FE08026DAF5B0C6",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d9d746804fe08026daf5b0c60a3f74ae99b46bda487e8112ece665527201a3b2",
+          "uses": [
+            {
+              "page_id": "gushu",
+              "section_key": "age-and-plantation-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5134300D72D15BB42CF00BBF",
+          "locator": {
+            "heading": "Table 1",
+            "section": "Table 1",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5134300d72d15bb42cf00bbfe27bfe3e97d8999b1f1a7e5461f9c78e84650930",
+          "uses": [
+            {
+              "page_id": "gushu",
+              "section_key": "age-and-plantation-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "two-ap-foods-review-2017",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry",
+        "publisher_role_label": "Peer-reviewed review",
+        "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/",
+        "published_date": "2017"
+      },
+      "original_title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-20D8F057FA95571426728745",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "20d8f057fa955714267287453d0e3b7643a87768f13530ef9e8f36ac3e4b74ea",
+          "uses": [
+            {
+              "page_id": "shou",
+              "section_key": "rice-scent-why"
+            }
           ]
         }
       ]

@@ -370,6 +370,21 @@
 }
 .tsb-action-more { position: relative; z-index: 1; padding-bottom: var(--band-pad); }
 
+/* A tea space read top to bottom (TeaSpacePage, round five): a row to jump to
+   each part, then each part's photographs under its words, edge to edge on a phone. */
+.tsp-walk-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-6);
+}
+.tsp-walk-photos {
+  margin: var(--space-6) calc(16px - var(--band-gutter)) 0;
+}
+@media (min-width: 768px) {
+  .tsp-walk-photos { margin: var(--space-6) 0 0; max-width: 48rem; }
+}
+
 /* A tea space's other photographs (TeaSpacePage): two across on a phone, three on desktop. */
 .tsp-gallery {
   display: grid;

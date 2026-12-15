@@ -20,6 +20,7 @@ import { resolveSessionTeas, type PublicProductReader, type PublicSessionTea, ty
 import { GUEST_BOOK_NOTE_LIMIT, guestSignature, prepareGuestBookNote } from './sessionGuestBook';
 import { readSessionServedTeas } from './sessionServedTeas';
 import { acknowledgementOpen } from './photographCredit';
+import { addSitPhoto, firstName, readSitPhotoTags, sitSpace, sitTagOptions, takeOffSitPhoto } from './sitTablePhotos';
 
 type Env = { DB: D1Database; ATLAS_BUCKET?: R2Bucket; TEA_TABLE_OPEN?: string };
 type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
@@ -150,7 +151,7 @@ export function servedTeasOf(db: D1Database, readPublic: PublicProductReader, ev
 /** Guest photographs the host included and the guest agreed to show on the public recap. */
 async function publicGuestPhotos(db: D1Database, event: EventRow) {
   const { results } = await db.prepare(
-    `SELECT perm.id, g.alt_text, perm.credit, p.tea_id AS tea_menu_id
+    `SELECT perm.id, g.alt_text, g.words, perm.credit, p.tea_id AS tea_menu_id
      FROM session_guest_book_photos g
      JOIN private_kept_setup_photos p
        ON p.account_id = g.account_id AND p.user_id = g.user_id AND p.event_id = g.event_id AND p.id = g.photo_id
@@ -160,12 +161,33 @@ async function publicGuestPhotos(db: D1Database, event: EventRow) {
        AND perm.event_id = p.event_id AND perm.photo_id = p.id AND perm.audience = 'public_recap' AND perm.revoked_at IS NULL
      WHERE g.account_id = ? AND g.event_id = ? AND g.status = 'included' AND g.revoked_at IS NULL
      ORDER BY g.offered_at ASC, g.id`,
-  ).bind(event.account_id, event.id).all<{ id: string; alt_text: string; credit: string; tea_menu_id: string | null }>();
+  ).bind(event.account_id, event.id).all<{ id: string; alt_text: string; words: string | null; credit: string; tea_menu_id: string | null }>();
+  const tags = results.length ? await sitPhotoTagLabels(db, event) : new Map<string, string[]>();
   return results.map(row => ({
     teaMenuId: row.tea_menu_id,
     photo: { src: `/api/public/sit-recaps/${encodeURIComponent(event.slug)}/photos/${encodeURIComponent(row.id)}`,
-      alt: row.alt_text, by: { name: row.credit.trim(), part: 'guest' as const } },
+      alt: row.alt_text, by: { name: row.credit.trim(), part: 'guest' as const },
+      ...(row.words ? { words: row.words } : {}),
+      ...(tags.get(row.id)?.length ? { tags: tags.get(row.id) } : {}) },
   }));
+}
+
+/** What each guest photograph names, as shown: the tea, the space, then the people by first name. */
+async function sitPhotoTagLabels(db: D1Database, event: EventRow) {
+  const rows = await readSitPhotoTags(db, event);
+  const labels = new Map<string, string[]>();
+  if (rows.length === 0) return labels;
+  const [teas, space] = await Promise.all([
+    rows.some(row => row.kind === 'tea') ? readSessionServedTeas(db, event.account_id, event.id).then(r => r.results) : [],
+    rows.some(row => row.kind === 'space') ? sitSpace(db, event) : null,
+  ]);
+  for (const row of rows) {
+    const label = row.kind === 'tea' ? teas.find(tea => tea.id === row.ref)?.name?.trim()
+      : row.kind === 'space' ? (space?.id === row.ref ? space.name : '')
+      : firstName(row.full_name);
+    if (label) labels.set(row.permission_id, [...(labels.get(row.permission_id) ?? []), label]);
+  }
+  return labels;
 }
 
 /** Guest notes the host included and the guest agreed to show on the public recap. */
@@ -346,7 +368,8 @@ export function publicSessionRoutes<E extends Env>(deps: {
       ).bind(event.account_id, event.id, actor.userId).first();
       const teas = (await teasOf(env.DB, () => Promise.resolve(null), event))
         .filter(tea => tea.id).map(tea => ({ id: tea.id, name: tea.name }));
-      return privateJson({ seated: true, teas, own: own ?? null });
+      const tags = await sitTagOptions(env.DB, event);
+      return privateJson({ seated: true, teas, own: own ?? null, tags });
     }
     const body = await request.json().catch(() => null) as { note?: unknown; teaId?: unknown; publicRecap?: unknown } | null;
     const note = typeof body?.note === 'string' ? body.note.trim() : '';
@@ -371,7 +394,19 @@ export function publicSessionRoutes<E extends Env>(deps: {
     return same ? privateJson({ success: true }) : privateJson({ error: 'Confirm your attendance before sharing.' }, 403);
   };
 
+  // Add a photograph to a sit you were at, with what is in it; it shows at once (sitTablePhotos.ts).
+  const addPhoto: Handler<E> = async (request, env, { slug, photoId }) => {
+    const actor = await deps.requireUser(request, env);
+    if ('error' in actor) return actor.error;
+    const event = await readEventBySlug(env.DB, slug);
+    if (!event) return privateJson({ error: 'This recap is unavailable.' }, 404);
+    return request.method === 'DELETE' ? takeOffSitPhoto(env.DB, event, actor.userId, photoId)
+      : addSitPhoto(request, env.DB, env.ATLAS_BUCKET, event, actor.userId);
+  };
+
   return [
+    ['POST', '/api/me/sit-recaps/:slug/photos', addPhoto],
+    ['DELETE', '/api/me/sit-recaps/:slug/photos/:photoId', addPhoto],
     ['GET', '/api/public/sit-recaps/:slug', recap],
     ['GET', '/api/public/sit-recaps/:slug/photos/:photoId', photo],
     ['GET', '/api/me/sit-recaps/:slug/guest-book', mine],

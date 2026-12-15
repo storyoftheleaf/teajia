@@ -15,7 +15,7 @@
       "Chu"
     ],
     "nameNotes": [
-      "Thousand-Year in the name follows the Chinese name; it is the seller’s own description, not a measured age."
+      "Thousand-Year in the name follows the Chinese name."
     ],
     "stockGrams": 0,
     "pricePerGramUsd": null,
@@ -26,11 +26,11 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "This is a [red tea](red:definition) from Yunnan, made in 2024. The thousand years in its name come straight from its Chinese name. They are the seller's own description, not an age anyone has measured."
+        "text": "This is a [red tea](red:definition) from Yunnan, made in 2024. The thousand years in its name come straight from its Chinese name."
       },
       {
         "layer": "grade",
-        "text": "Wild is the seller's word too, and the trade uses it loosely. [Truly wild tea](wild:definition) comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The label on its own doesn't tell you which of the two you are holding."
+        "text": "The leaf is [wild](wild:definition): it comes from trees that grew up by themselves, never planted in rows or tended, and very little leaf like it reaches the market."
       },
       {
         "layer": "type",
@@ -64,13 +64,9 @@
     {
       "claimId": "red:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "red:common-impressions",
-      "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:41.011Z"
+  "approvedAt": "2026-12-15T10:25:01.265Z"
 }

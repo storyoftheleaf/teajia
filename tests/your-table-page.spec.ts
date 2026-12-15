@@ -116,7 +116,7 @@ test.describe('Your Table as a page, open', () => {
       // Not the overlay: nothing is laid over the page.
       await expect(page.locator('.z-panel-modal')).toHaveCount(0);
       const ledger = page.getByTestId('your-table-ledger');
-      await expect(ledger.getByRole('heading', { name: 'Your table', exact: true })).toBeVisible();
+      await expect(ledger.getByRole('heading', { name: 'Yours', exact: true })).toBeVisible();
       // The journal shows the last tasting itself, not a word for it.
       await expect(ledger.locator('[data-block="journal"]').getByText('Quiet Oolong')).toBeVisible();
       // A member who sells nothing and hosts nothing has no column of work.

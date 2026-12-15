@@ -350,11 +350,11 @@ export const COLORS = {
     text:      '#ede4d4',                  // Primary text, cream white
     textSec:   '#cdc0a8',                  // Secondary text: RAISED floor for outdoor legibility (was #b5a892)
     textDim:   '#80735f',                  // Dimmed text, labels, captions
-    gold:      '#a8874d',                  // Structural accent, primary buttons, active borders, focus rings
-    goldLt:    '#bfa06a',                  // Light gold, hover states, highlights
-    readGold:  '#a8874d',                  // Reading gold, pinned for text (type token names, eyebrow markers, inline code, hover links)
-    border:    'rgba(168,135,77,0.08)',    // Subtle gold borders, derived from tea-gold-rgb @ 8%
-    accentSub: 'rgba(168,135,77,0.10)',    // Subtle gold backgrounds, derived from tea-gold-rgb @ 10%
+    gold:      '#a58e63',                  // Structural accent, primary buttons, active borders, focus rings
+    goldLt:    '#baa581',                  // Light gold, hover states, highlights
+    readGold:  '#a58e63',                  // Reading gold, pinned for text (type token names, eyebrow markers, inline code, hover links)
+    border:    'rgba(165,142,99,0.08)',    // Subtle gold borders, derived from tea-gold-rgb @ 8%
+    accentSub: 'rgba(165,142,99,0.10)',    // Subtle gold backgrounds, derived from tea-gold-rgb @ 10%
     error:     '#c46a5a',                  // Warm terracotta, reds that read on espresso (was #8a3a32 oxblood)
     leaf:      '#5a6e5a',                  // Success only, never decorative
   },
@@ -521,7 +521,7 @@ export const ALCOVE_COLORS = {
   body:          '#b5a892',   // --tea-text-sec
   bodyHighlight: '#ede4d4',   // --tea-text
   note:          '#b5a892',   // --tea-text-sec
-  accent:        '#a8874d',   // --tea-gold
+  accent:        '#a58e63',   // --tea-gold
   muted:         '#80735f',   // --tea-text-dim
   mutedDark:     '#80735f',   // --tea-text-dim
   success:       '#5A6E5A',   // --tea-green
@@ -1039,7 +1039,7 @@ export const SURFACE_TREATMENTS = {
  * Color contrast targets:
  *   Dark mode:  #ede4d4 on #18130e = 13.3:1 (AAA)
  *               #b5a892 on #18130e = 6.7:1  (AA)
- *               #a8874d on #18130e = 5.2:1  (AA)
+ *               #a58e63 on #18130e = 5.8:1  (AA)
  *   Light mode: #18130e on #f4ece0 = 13.3:1 (AAA)
  *               #5e5342 on #f4ece0 = 6.1:1  (AA)
  *               #8e6d2e on #f4ece0 = 4.7:1  (AA for large text)

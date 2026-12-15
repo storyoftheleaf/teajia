@@ -900,7 +900,7 @@ const MastheadPage: React.FC<{ page: Extract<Page, { kind: 'masthead' }> }> = ({
                   transition: 'border-color 200ms',
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = 'rgba(168,135,77,0.4)';
+                  (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = 'rgba(165,142,99,0.4)';
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = 'transparent';
@@ -1201,7 +1201,7 @@ const ColophonPage: React.FC<{ page: Extract<Page, { kind: 'colophon' }> }> = ({
                     transition: 'border-color 200ms',
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = 'rgba(168,135,77,0.4)';
+                    (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = 'rgba(165,142,99,0.4)';
                   }}
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = 'transparent';

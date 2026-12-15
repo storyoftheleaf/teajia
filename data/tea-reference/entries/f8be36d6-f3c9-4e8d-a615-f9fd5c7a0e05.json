@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "[Pre-Qingming](pre-qingming:definition), ming qian in Chinese, means picked before Qingming, the spring festival around 4 or 5 April. The word comes from the green tea country of the Yangtze valley, where it marks the first picking of the year. Yunnan warms earlier, so the date doesn't mean quite the same there, and on a ripe tea it is the seller's word for when the leaf was picked."
+        "text": "[Pre-Qingming](pre-qingming:definition), ming qian in Chinese, means picked before Qingming, the spring festival around 4 or 5 April. The word comes from the green tea country of the Yangtze valley, where it marks the first picking of the year. Yunnan warms earlier, so the date doesn't mean quite the same there."
       },
       {
         "layer": "grade",
@@ -66,13 +66,9 @@
     {
       "claimId": "shou:wet-piling",
       "rev": 2
-    },
-    {
-      "claimId": "shou:common-impressions",
-      "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-29T13:00:54.665Z"
+  "approvedAt": "2026-12-15T10:25:03.254Z"
 }
