@@ -40,6 +40,10 @@ export interface ComposedParagraph {
   layer: EntryLayer | 'notice';
   /** Plain prose with `[term](page:section)` marks. */
   text: string;
+  /** The step this paragraph tells, shown above it: "The tree", "The place" (Adrian, 2026-12-15). */
+  label?: string;
+  /** Wisdom sections that open under this paragraph on a tap, beyond those its marks bring. */
+  opens?: readonly string[];
 }
 
 export interface ComposedEntry {
@@ -70,7 +74,10 @@ export function entrySegments(text: string): EntrySegment[] {
 /** Every claim an entry rests on, in reading order, without repeats. */
 export function entryClaimUses(entry: ComposedEntry): string[] {
   const all = [...entry.paragraphs, ...(entry.notice ? [entry.notice] : [])];
-  return [...new Set(all.flatMap(paragraph => entrySegments(paragraph.text).flatMap(s => (s.claimId ? [s.claimId] : []))))];
+  return [...new Set(all.flatMap(paragraph => [
+    ...entrySegments(paragraph.text).flatMap(s => (s.claimId ? [s.claimId] : [])),
+    ...(paragraph.opens ?? []),
+  ]))];
 }
 
 /**

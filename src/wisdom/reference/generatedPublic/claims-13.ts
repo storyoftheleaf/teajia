@@ -3,6 +3,219 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "yancha:history",
+    "pageId": "yancha",
+    "sectionKey": "history",
+    "label": "How Wuyi rock tea began",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "yancha",
+        "rock",
+        "rougui",
+        "meizhan",
+        "pao",
+        "xian",
+        "zhuangyuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
+    "text": "Northern Fujian made tribute tea for the court in the Song dynasty. Early in the Ming dynasty the emperor ended the tribute of pressed tea cakes in favour of loose leaf, and tea making in the region turned to loose leaf. Oolong, partly oxidised tea, took shape in the Wuyi area between the sixteenth and seventeenth centuries, around the end of the Ming and the start of the Qing.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yancha:making",
+    "pageId": "yancha",
+    "sectionKey": "making",
+    "label": "How Wuyi rock tea is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "yancha",
+        "rock",
+        "rougui",
+        "meizhan",
+        "pao",
+        "xian",
+        "zhuangyuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "炭焙",
+        "pinyin": "tàn bèi",
+        "gloss": "charcoal roasting"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
+    "text": "Wuyi tea follows the oolong steps: it is withered in the sun and then cooled indoors, shaken and rested, fixed in a hot pan or drum, rolled into strips and given a first drying. Much of it is now made with machines guided by hand judgement, and fully hand-made tea is rare. What sets it apart is the roast: over charcoal, in several rounds with rests of weeks or months between them, not in one pass. The roast dries the tea so it keeps, and it takes away the raw, grassy taste, deepens the tea and adds fruit and a charcoal fragrance. The roast is matched to the leaf: thick, mature leaf takes a stronger roast, thin and aromatic leaf a lighter one.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yancha:meizhan",
+    "pageId": "yancha",
+    "sectionKey": "meizhan",
+    "label": "Meizhan",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "name_includes": [
+        "meizhan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梅占",
+        "pinyin": "méi zhàn",
+        "gloss": "Meizhan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
+    "text": "Meizhan is a Fujian cultivar that came from Anxi, and it is also made as Wuyi rock tea. It is less famous than Rougui and Shui Xian and is not one of the four famous bushes of Wuyi.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yancha:notice-aged",
+    "pageId": "yancha",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged Wuyi rock tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "yancha",
+        "rock",
+        "rougui",
+        "meizhan",
+        "pao",
+        "xian",
+        "zhuangyuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
+    "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yancha:roast-levels",
+    "pageId": "yancha",
+    "sectionKey": "roast-levels",
+    "label": "Light, medium and full roast",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "yancha",
+        "rock",
+        "rougui",
+        "meizhan",
+        "pao",
+        "xian",
+        "zhuangyuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "轻火",
+        "pinyin": "qīng huǒ",
+        "gloss": "light roast"
+      },
+      {
+        "original": "中火",
+        "pinyin": "zhōng huǒ",
+        "gloss": "medium roast"
+      },
+      {
+        "original": "足火",
+        "pinyin": "zú huǒ",
+        "gloss": "full roast"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
+    "text": "Wuyi tea is labelled by its roast. Light roast keeps bright floral notes and is for drinking early. Medium roast is the balanced middle, floral and fruity together. Full roast shows the clearest charcoal and fire notes and keeps the longest. A freshly roasted tea is rested so the fire note settles, and the heavier the roast, the longer the rest.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yancha:rock-rhyme",
+    "pageId": "yancha",
+    "sectionKey": "rock-rhyme",
+    "label": "Rock rhyme",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "yancha",
+        "rock",
+        "rougui",
+        "meizhan",
+        "pao",
+        "xian",
+        "zhuangyuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "岩韵",
+        "pinyin": "yán yùn",
+        "gloss": "rock rhyme"
+      },
+      {
+        "original": "岩骨花香",
+        "pinyin": "yán gǔ huā xiāng",
+        "gloss": "rock bone and floral fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
+    "text": "The quality the trade prizes in Wuyi tea is called rock rhyme, yan yun. It is described as something felt in the mouth as much as tasted: aroma, taste and body together, with a lasting sweet, mouth-watering aftertaste, and it is tied to the rocky ground the tea grows in. The Chinese phrase paired with it is yan gu hua xiang, rock bone and floral fragrance.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "yancha:rougui",
     "pageId": "yancha",
     "sectionKey": "rougui",

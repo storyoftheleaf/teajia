@@ -17,7 +17,10 @@ function memoryStorage(): Storage {
 }
 
 const b64 = (value: unknown) => btoa(JSON.stringify(value));
-const token = (n: number) => `${b64({ alg: 'HS256' })}.${b64({ sub: 'u1', exp: Math.floor(Date.now() / 1000) + 30 * 86400, n })}.sig`;
+// One expiry for the whole file: reading the clock per call made token(2) differ from the
+// refreshed token whenever the test crossed a second boundary (red in CI on PR 1010).
+const exp = Math.floor(Date.now() / 1000) + 30 * 86400;
+const token = (n: number) => `${b64({ alg: 'HS256' })}.${b64({ sub: 'u1', exp, n })}.sig`;
 const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 describe('signed-in sessions survive refusals that are not about the session', () => {
