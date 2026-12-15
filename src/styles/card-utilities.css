@@ -6220,14 +6220,6 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 /* The photo strip as named places (Adrian, 2026-12-15): Label, Dry leaf, Cup,
    then Other. A photo carries its place's word under it; an empty place is a
    framed gap named in gold, the way an unwritten rung is. */
-.capture-photo-places { align-items: flex-start; gap: var(--space-3); }
-.capture-photo-place { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-1); }
-.capture-photo-place__word { min-height: 0; padding: 0; background: transparent; color: var(--tea-text-sec); font-family: var(--font-body); font-size: var(--fs-ui-12); line-height: 1.2; }
-button.capture-photo-place__word { min-height: var(--space-6); }
-.capture-photo-place--empty { background: transparent; padding: 0; color: var(--tea-gold-lt); cursor: pointer; }
-.capture-photo-place--empty .capture-photo-place__word { color: var(--tea-gold-lt); }
-.capture-photo-place__frame { display: flex; align-items: center; justify-content: center; inline-size: var(--capture-photo-height); block-size: var(--capture-photo-height); border: var(--border-w) dashed var(--tea-gold); border-radius: var(--radius-xl); }
-.capture-photo-place--empty:hover .capture-photo-place__frame, .capture-photo-place--empty:focus-visible .capture-photo-place__frame { background: var(--tea-accent-sub); }
 
 /* Two columns from laptop width (Adrian, 2026-12-15: "optimize it for desktop as
    well as for mobile"); one column on a phone. */
@@ -6258,8 +6250,9 @@ button.capture-photo-place__word { min-height: var(--space-6); }
 .tea-sheet :is(.tea-sheet-fact__read, .tea-sheet-sentence, .tea-reading__text, .tea-sheet-words__word, .tea-sheet-meta) { font-size: var(--fs-ui-15); }
 .tea-sheet .tea-sheet-figure__value { font-size: var(--fs-ui-15); }
 .tea-sheet .tea-words__text { font-size: var(--fs-ui-18); }
-.tea-sheet .tea-sheet-names__pinyin { font-size: var(--fs-ui-18); }
 .tea-sheet .tea-sheet-names__title { font-size: var(--fs-ui-24); }
+.tea-sheet .tea-sheet-names__given { font-family: var(--font-display); font-size: var(--fs-ui-24); font-style: italic; line-height: var(--lh-tight); color: var(--tea-text-sec); }
+.tea-sheet .tea-sheet-names__given:is(:empty) { display: none; }
 .tea-sheet .tea-sheet-names__han { font-size: var(--fs-ui-15); }
 
 /* The plate: no coloured edge; the type's colour is a short rule beside type and year. */
@@ -6271,18 +6264,8 @@ button.capture-photo-place__word { min-height: var(--space-6); }
 .tea-sheet-head .tea-sheet-meta { justify-content: flex-start; }
 .tea-sheet-head--bare .tea-sheet-names, .tea-sheet-head--bare .tea-sheet-meta { align-items: center; justify-content: center; text-align: center; }
 
-/* Photo places on one grid: five equal squares across the plate (Label,
-   Dry leaf, Cup, any others, Add), each word centred under its square. */
 .tea-sheet .tea-sheet-strip { display: block; margin-top: var(--space-4); }
-.tea-sheet .capture-photo-places { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3) var(--space-2); inline-size: 100%; }
-.tea-sheet .capture-photo-place { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-1); min-inline-size: 0; }
-.tea-sheet .capture-photo-place > button:first-child, .tea-sheet .capture-photo-place .capture-photo-thumbnail, .tea-sheet .capture-photo-place__frame, .tea-sheet .capture-photo-add.btn-icon { inline-size: 100% !important; block-size: auto !important; aspect-ratio: 1; border-radius: var(--radius-md); }
-.tea-sheet .capture-photo-place .capture-photo-thumbnail { object-fit: cover; }
-.tea-sheet .capture-photo-place__frame, .tea-sheet .capture-photo-add.btn-icon { display: flex; align-items: center; justify-content: center; border: 0; background: var(--tea-elevated); color: var(--tea-text-sec); }
-.tea-sheet .capture-photo-place--empty, .tea-sheet .capture-photo-place--empty .capture-photo-place__word { color: var(--tea-text-sec); }
-.tea-sheet .capture-photo-place__word { display: block; min-height: 0; overflow: hidden; font-size: var(--fs-ui-13); line-height: 1.3; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 .tea-sheet .capture-photo-remove { display: none; }
-.tea-sheet .capture-photo-place:hover .capture-photo-remove, .tea-sheet .capture-photo-place:focus-within .capture-photo-remove { display: inline-flex; }
 
 /* The shop price: the biggest figure, − and + under the thumb. */
 .tea-shop-price { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding-bottom: var(--space-3); }
@@ -6302,24 +6285,6 @@ button.capture-photo-place__word { min-height: var(--space-6); }
 .tea-sheet-more { display: inline-flex; align-items: center; margin-top: var(--space-1); font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
 .tea-sheet-more:hover { color: var(--tea-text); }
 
-/* Phone: one column in the order of the work (tea, price, next, his words,
-   description, what it stands on, orders); a row of the parts under the thumb. */
-@media (max-width: 1023px) {
-  .tea-sheet-cols { display: flex; flex-direction: column; }
-  .tea-sheet-col { display: contents; }
-  .tea-sheet-card[data-part='tea'] { order: 1; }
-  .tea-sheet-card[data-part='price'] { order: 2; }
-  .tea-sheet-card[data-part='next'] { order: 3; }
-  .tea-sheet-card[data-part='words'] { order: 4; }
-  .tea-sheet-card[data-part='description'] { order: 5; }
-  .tea-sheet-card[data-part='stands'] { order: 6; }
-  .tea-sheet-card[data-part='orders'] { order: 7; }
-}
-.tea-sheet-jump { position: sticky; bottom: 0; z-index: 1; display: flex; justify-content: space-between; gap: var(--space-1); margin-inline: calc(var(--space-2) * -1); padding: var(--space-1) var(--space-3) calc(var(--space-1) + env(safe-area-inset-bottom)); border-top: var(--border-w) solid var(--tea-border); background: var(--tea-surface); }
-.tea-sheet-jump__part { position: relative; display: inline-flex; align-items: center; min-height: var(--tap-min); padding-inline: var(--space-1); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
-.tea-sheet-jump__part[aria-current='true'] { color: var(--tea-text); }
-.tea-sheet-jump__part[aria-current='true']::before { content: ''; position: absolute; top: 0; inset-inline: var(--space-1); block-size: 2px; background: var(--tea-gold); }
-@media (min-width: 1024px) { .tea-sheet-jump { display: none; } }
 
 .tea-sheet .tea-sheet-card__aside .tea-sheet-strip__scan { margin-inline-start: 0; }
 .tea-sheet-head .tea-record-top--card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
@@ -6331,3 +6296,49 @@ button.capture-photo-place__word { min-height: var(--space-6); }
 /* Pack: one line of what is known; the fields open on a tap. */
 .tea-sheet-pack { display: inline; padding: 0; text-align: left; color: var(--tea-text); }
 .tea-sheet-pack--none { color: var(--tea-text-sec); }
+
+/* Round 8, "One screen" (Adrian's pick, 2026-12-15): the tea, then Next open,
+   then every other part as one line saying what is in it; a tap opens it in place. */
+.tea-sheet .tea-sheet-card[data-part='tea'] { background: transparent; padding-inline: var(--space-2); margin-bottom: 0; }
+.tea-sheet .tea-sheet-card[data-part='tea'] .tea-sheet-card__q { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tea-sheet .tea-sheet-card[data-part='tea'] .tea-sheet-card__head { justify-content: flex-end; }
+.tea-sheet .tea-sheet-card[data-part='next'] { background: var(--tea-elevated); border: 0; border-radius: var(--radius-md); padding-bottom: var(--space-4); margin-block: var(--space-3) var(--space-2); }
+.tea-sheet-steps { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-1); }
+.tea-sheet-steps .tea-sheet-words__word { min-height: var(--tap-min); padding-inline: var(--space-1); font-family: var(--font-sans); font-size: var(--fs-ui-15); color: var(--tea-gold-lt); background: transparent; border: 0; }
+.tea-sheet-steps .tea-sheet-words__word[data-next='true'] { color: var(--tea-text); }
+.tea-sheet-steps .tea-sheet-words__word[data-next='true']::before { content: ''; display: inline-block; inline-size: 6px; block-size: 6px; margin-inline-end: var(--space-1); border-radius: 50%; background: var(--tea-gold); vertical-align: middle; }
+.tea-sheet .tea-sheet-card[data-part='next'] .tea-path-toggle { display: none; }
+.tea-sheet .tea-sheet-card[data-part='next'] .tea-path-lead, .tea-sheet .tea-sheet-card[data-part='next'] .tea-path-actions { display: block; inline-size: 100%; }
+.tea-sheet .tea-sheet-card[data-part='next'] .tea-path-go { display: block; inline-size: 100%; }
+.tea-sheet .tea-sheet-card[data-part='next'] .tea-path-go .btn-face { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-height: calc(var(--tap-min) + var(--space-1)); font-size: var(--fs-ui-15); }
+.tea-sheet .tea-sheet-card[data-part='next'] .tea-sheet-ruled { border: 0; margin-top: var(--space-2); }
+.tea-sheet-fold { margin: 0; padding: 0 var(--space-2); background: transparent; border-radius: 0; border-bottom: var(--border-w) solid var(--tea-border); }
+.tea-sheet-fold__row { display: flex; align-items: center; gap: var(--space-2); min-height: calc(var(--tap-min) + var(--space-4)); }
+.tea-sheet-fold__toggle { display: flex; flex: 1; align-items: center; gap: var(--space-2); min-width: 0; min-height: var(--tap-min); padding: var(--space-2) 0; text-align: left; background: transparent; border: 0; color: var(--tea-text); }
+.tea-sheet-fold__words { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: 2px; }
+.tea-sheet-fold__title { font-family: var(--font-sans); font-size: var(--fs-ui-15); color: var(--tea-text); }
+.tea-sheet-fold__sum { overflow: hidden; font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-sec); text-overflow: ellipsis; white-space: nowrap; }
+.tea-sheet-fold__chev { flex: none; color: var(--tea-text-sec); transition: transform 0.15s ease; }
+.tea-sheet-fold__mic { display: inline-flex; flex: none; align-items: center; justify-content: center; inline-size: var(--tap-min); block-size: var(--tap-min); border: var(--border-w) solid var(--tea-border); border-radius: 50%; color: var(--tea-gold-lt); }
+.tea-sheet-fold__mic:hover { border-color: var(--tea-gold); }
+.tea-sheet-fold__body { padding-bottom: var(--space-4); }
+.tea-sheet-fold[data-open='true'] .tea-sheet-fold__title { color: var(--tea-gold-lt); }
+@media (min-width: 1024px) { .tea-sheet .tea-sheet-col + .tea-sheet-col { padding-top: var(--space-3); } }
+
+/* His photos in his order: equal squares on one grid, the first beside the
+   name. Hold one and drag; it lifts, follows the finger and the others slide. */
+.tea-sheet .tea-sheet-strip { display: block; margin-top: var(--space-3); }
+.tea-sheet .capture-photo-tiles--order { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); inline-size: 100%; max-inline-size: 26rem; }
+.tea-sheet .capture-photo-tiles--order > div, .tea-sheet .capture-photo-tiles--order > div > button:first-child { inline-size: 100%; }
+.tea-sheet .capture-photo-tiles--order .capture-photo-thumbnail, .tea-sheet .capture-photo-tiles--order > .capture-photo-add.btn-icon { inline-size: 100% !important; block-size: auto !important; aspect-ratio: 1; border-radius: var(--radius-md); object-fit: cover; }
+.tea-sheet .capture-photo-tiles--order > .capture-photo-add.btn-icon { display: flex; align-items: center; justify-content: center; border: 0; background: var(--tea-elevated); color: var(--tea-text-sec); }
+.tea-sheet .capture-photo-tiles--order > [data-reorder-key] { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform 0.2s ease; }
+.tea-sheet .capture-photo-tiles--order > [data-dragging='true'] { transition: none; box-shadow: var(--shadow-lg); border-radius: var(--radius-md); }
+.tea-sheet .capture-photo-remove { display: none; }
+.tea-sheet .capture-photo-tiles--order > div:hover .capture-photo-remove, .tea-sheet .capture-photo-tiles--order > div:focus-within .capture-photo-remove { display: inline-flex; }
+.tea-sheet .tea-sheet-names__title, .tea-sheet .tea-sheet-names__given { font-size: var(--fs-ui-18); }
+.tea-sheet .tea-sheet-card[data-part='next'] .tea-sheet-ruled { margin-inline: 0; }
+.tea-sheet .tea-sheet-card[data-part='next'] .decision-pair[data-look] { background: var(--tea-bg); border-radius: var(--radius-md); overflow: hidden; }
+.tea-sheet .tea-sheet-card[data-part='next'] .decision-pair[data-look] > .decision-pair-word { font-size: var(--fs-ui-15); font-weight: var(--fw-normal); letter-spacing: 0; text-transform: none; color: var(--tea-text); }
+.tea-sheet .tea-sheet-card[data-part='next'] .decision-pair[data-look] > .decision-pair-word + .decision-pair-word { border-inline-start: 0; }
+.tea-sheet .tea-sheet-card[data-part='tea'] .tea-sheet-card__head { min-height: 0; margin-top: calc(var(--space-6) * -1); }

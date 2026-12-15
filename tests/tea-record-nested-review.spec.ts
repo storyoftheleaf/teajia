@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/compassHarness';
+import { openPart } from './helpers/teaRecord';
 
 const teaName = 'Nested review Shuixian';
 const tea = {
@@ -23,7 +24,7 @@ for (const [screen, width, height] of [['desktop', 1360, 900], ['phone', 390, 84
     await page.goto('/admin/compass?tab=library', { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: `Add information for ${teaName}`, exact: true }).click();
     const details = page.getByRole('dialog', { name: 'Tea details', exact: true });
-    await details.getByRole('region', { name: 'Your words', exact: true }).scrollIntoViewIfNeeded();
+    await openPart(page, 'Description');
     const initialWrites = writes.length;
     await details.getByRole('button', { name: 'Integrate into description', exact: true }).click();
     const workspace = page.getByRole('dialog', { name: 'Integrate into description', exact: true });

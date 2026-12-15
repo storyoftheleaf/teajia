@@ -5,20 +5,18 @@ import { expect, type Page } from '@playwright/test';
  *
  * Until the 2026-10-25 Library redesign each part was its own collapsible
  * section; Tea, Notes, Orders and Files tabs replaced them, then a "Jump to"
- * row on one page. Since 2026-12-15 the Tea details sheet is tinted cards, one
- * per question (files and history folded under Orders) (CompassEntryDetailPanel, onePagePanel), and the jump row is
- * gone. A test that names a part still names the part: this scrolls to the
+ * row on one page, then cards. Since round 8 (2026-12-15) the sheet shows the
+ * tea and Next open and every other part as one line that opens in place. A test that names a part still names the part: this scrolls to the
  * card it lives in and hands back that card.
  */
 const CARD_FOR_SECTION: Record<string, string> = {
   'About this tea': 'What is this tea',
   'Tea photos': 'What is this tea',
-  // His words and the shop's description are two cards side by side: these
-  // parts are found across the record.
+  // His words and the shop's description are two parts: these are found across the record.
   'Story & description': 'Your words',
   'Source material': 'Your words',
   Purchasing: 'Orders',
-  'Files & history': 'Orders',
+  'Files & history': 'Files and history',
 };
 const ACROSS_THE_RECORD = new Set(['Story & description', 'Source material']);
 
@@ -29,15 +27,28 @@ export async function openRecordSection(page: Page, name: string) {
   const section = record.getByRole('region', { name: card, exact: true });
   await section.scrollIntoViewIfNeeded();
   await expect(section).toBeVisible();
-  if (name === 'Files & history') await openFilesAndHistory(page);
+  await openPart(page, card);
+  if (ACROSS_THE_RECORD.has(name)) await openPart(page, 'Description');
   return ACROSS_THE_RECORD.has(name) ? record : section;
 }
 
-/** Files, change history and the Drive copy sit behind one closed line under Orders. */
-export async function openFilesAndHistory(page: Page) {
+/**
+ * Round 8 ("One screen", 2026-12-15): every part but the tea and Next is one
+ * line until tapped. This opens the named part (Price, Your words, Description,
+ * Stands on, Orders, Files and history) if it is closed.
+ */
+export async function openPart(page: Page, title: string) {
   const record = page.getByTestId('library-entry-detail').filter({ visible: true });
-  const fold = record.locator('details.tea-sheet-files');
-  if (!(await fold.evaluate(element => (element as HTMLDetailsElement).open))) await fold.locator('summary').click();
+  const part = record.getByRole('region', { name: title, exact: true });
+  const toggle = part.locator('.tea-sheet-fold__toggle');
+  if (!(await toggle.count())) return;
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+}
+
+/** Files, change history and the Drive copy: their own part, one line until opened. */
+export async function openFilesAndHistory(page: Page) {
+  await openPart(page, 'Files and history');
 }
 
 /**

@@ -15,13 +15,12 @@ import { TeaRecordFields, RecordVoice } from './TeaRecordFields';
 import { TeaRecordAssistant } from './TeaRecordAssistant';
 import { LibraryInlineValue } from './LibraryInlineValue';
 import { PhotoCapture } from './PhotoCapture';
-import { carryPhotoPlace, photoInPlace, placePhoto } from '../../lib/photoPlaces';
 import { TeaShopPrice } from '../curate/TeaShopPrice';
 import { CapturePhotoImage } from '../curate/CapturePhotoImage';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { useNavigate } from 'react-router-dom';
 import { CollectionPill } from '../../admin/components/collections/CollectionPill';
-import { Share2, Sparkles, Star, Tag, Trash2, X } from 'lucide-react';
+import { Mic, Share2, Sparkles, Star, Tag, Trash2, X } from 'lucide-react';
 import { TAG_LIST_HREF, useTeaTagList } from '../curate/teaTagList';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
@@ -148,6 +147,9 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const [wordsOpen, setWordsOpen] = useStepParam('words');
   // history: refine
   const [descOpen, setDescOpen] = useStepParam('desc');
+  // Which parts are open (round 8, "One screen"): each part is one line until
+  // tapped; opening and closing are steps. With none chosen, `?at=` opens its part.
+  const [foldOpen, setFoldOpen] = useStepParam('open');
   // The pack sheet is a step: opening and closing it are history entries.
   const [packOpen, setPackOpen] = useStepParam('pack');
   const sheetId = `tea-sheet-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -260,11 +262,6 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const chosenName = (entry.givenName ?? entry.shopName)?.trim();
   const hasChosenName = !!chosenName && chosenName !== entry.name.trim();
   if (onePage) {
-    // The cards stand for the old jump row: `?at=notes` (or orders, files) still lands on its card.
-    const jumpTo = (id: string) => {
-      setJumpAt(id === 'tea' ? null : id, { refine: true }); // history: refine
-      document.getElementById(`${sheetId}-${id}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    };
     const tasted = entry.tasting?.quality ?? entry.tasting?.rating;
     const isTea = entry.category === 'tea';
     // The Stock record this tea is linked to, as the shared Add to Stock action
@@ -324,13 +321,38 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         onAddReason={() => setReasonOpen(true)}
         onChange={next => { if (next === 'reject' && !redesign!.rejectAtOnce) { setReasonOpen(true); return; } return savePatch(pairPatch(entry, next)); }} />
     </div>;
-    // The photo beside the name: the label, else the cup, else the first photo.
-    const headPhoto = photoInPlace(entry.photoRoles, validPhotos, 'label') ?? photoInPlace(entry.photoRoles, validPhotos, 'cup') ?? validPhotos[0];
+    // The photo beside the name: the first in his order (he drags them into place).
+    const headPhoto = validPhotos[0];
     // His words, newest first; only the newest shows until he opens them all.
     const newestFirst = [...notes].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
     const shownNotes = wordsOpen ? newestFirst : newestFirst.slice(0, 1);
     const longDescription = (entry.description?.length ?? 0) > 220;
-    const parts = [['tea', 'Tea'], ['price', 'Price'], ['next', 'Next'], ['notes', 'Words'], ['stands', 'Stands on']] as const;
+    const openParts = foldOpen != null ? foldOpen.split(',').filter(Boolean) : jumpAt && jumpAt !== 'tea' ? [jumpAt] : [];
+    const setParts = (next: string[]) => setFoldOpen(next.join(',') || 'none');
+    const openFold = (id: string) => { if (!openParts.includes(id)) setParts([...openParts, id]); };
+    const foldOf = (id: string, summary: React.ReactNode, action?: React.ReactNode) => ({
+      open: openParts.includes(id), summary, action,
+      onToggle: () => setParts(openParts.includes(id) ? openParts.filter(part => part !== id) : [...openParts, id]),
+    });
+    const grams = entry.pricePerUnitGrams;
+    const priceSummary = entry.priceAmount != null
+      ? <Figures>{[`${amounts.quote} ${amounts.currency}${isTea && grams != null ? ` for ${grams.toLocaleString()} g` : ''}`, isTea && amounts.perGram !== '—' ? `${amounts.perGram} a gram` : ''].filter(Boolean).join(' · ')}</Figures>
+      : 'No quote yet';
+    const wordsSummary = newestFirst[0]?.text.trim() ? <Figures>{newestFirst[0].text}</Figures> : 'Nothing said yet';
+    const descSummary = entry.description?.trim() ? <Figures>{entry.description}</Figures> : 'Not written yet';
+    const standsSummary = [plantWords(entry), entry.placeMountain ? mountainLabel ?? entry.placeMountain : ''].filter(Boolean).join(' · ') || 'Nothing placed yet';
+    const ordersSummary = purchaseLabel || (purchase.quantities.length ? 'Ordered' : 'None yet');
+    // The four steps on one line, the next one marked (round 8).
+    const actionWords = <>
+        <div className="tea-sheet-steps" role="group" aria-label="Do something with this tea" data-testid="tea-panel-actions">
+        {entry.category !== 'teaware' && actionWord(entry.tasting ? (tasted != null ? <>Tasted <Figures>{`${tasted}/10`}</Figures></> : 'Tasted') : 'Taste', () => setTastingOpen(true), { 'data-testid': 'tea-panel-taste', 'data-next': path.next?.id === 'taste' ? 'true' : undefined })}
+        {entry.category !== 'teaware' && actionWord(onSampleList ? 'On Sample list' : 'Sample', () => setPanelOpen(panelOpen === 'sample' ? null : 'sample'), { 'aria-expanded': panelOpen === 'sample' })}
+        {actionWord('Order', () => onAcquire?.(entry.id), { disabled: !onAcquire || previewEntry != null })}
+        {linkedStockId
+          ? actionWord('In Stock ›', () => onOpenInventory ? onOpenInventory(linkedStockId) : navigate(sharedStockRecordHref(linkedStockId)))
+          : actionWord(promote.busy ? 'Adding…' : 'Stock', () => void promote.createInventoryRecord(entry.id), { disabled: promote.busy || previewEntry != null })}
+      </div>
+    </>;
     return <div className="tea-record-panel tea-panel-one-page tea-sheet flex h-full min-w-0 flex-col" data-testid="library-entry-detail" data-arrangement="one-page">
     <div className="min-h-0 flex-1 overflow-y-auto pb-nav-gap" data-testid="tea-record-scroll">
       {/* Two columns from laptop width: the tea and its words on the left, what
@@ -347,9 +369,9 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         </div>
         <div className="tea-sheet-strip">
           <PhotoCapture entryId={entry.id} allowShopReview={!!stockProductId && !previewEntry} photos={validPhotos} iconButton scanTarget={scanSlot}
-            places={{ roles: entry.photoRoles, onPlace: (url, place) => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photoRoles: placePhoto(current.photoRoles, current.photos, url, place) }); } }}
+            onReorder={urls => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: [...urls, ...current.photos.filter(url => !urls.includes(url))] }); }}
             onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: [...current.photos, url] }); }}
-            onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: current.photos.map(url => url === oldUrl ? newUrl : url), ...(current.photoRoles?.[oldUrl] ? { photoRoles: carryPhotoPlace(current.photoRoles, oldUrl, newUrl) } : {}) }); }}
+            onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: current.photos.map(url => url === oldUrl ? newUrl : url) }); }}
             onRemovePhoto={index => updateEntry(entry.id, { photos: validPhotos.filter((_, i) => i !== index) })}
             onExtracted={data => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, {
               ...(!current.name && data.name ? { name: data.name } : {}), ...(!current.chineseName && data.chineseName ? { chineseName: data.chineseName } : {}),
@@ -359,51 +381,23 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         </div>
         {!isTea && <TeaSheetFact label="Origin">{origin}</TeaSheetFact>}
       </TeaSheetCard>
-      <TeaSheetCard id={`${sheetId}-notes`} part="words" tone="words" title="Your words" aside={newestFirst.length > 1 ? <span className="tea-sheet-card__count"><Figures>{`${newestFirst.length} notes`}</Figures></span> : null}>
-        {/* One talk line (Adrian, 2026-12-15): what he says is kept exactly as said,
-            his own words on the tea. Integrate into description is the second,
-            separate step: AI reworks the description from his words and the
-            sources, and he reviews it before anything is saved. */}
-        <div className="tea-sheet-talk">
-          <div className="min-w-0 flex-1"><RecordVoice key={`${entry.id}:${talkKey}`} entryId={entry.id} line /></div>
-          <button type="button" className="tea-sheet-talk__type tap-target" aria-expanded={typing} onClick={() => setTyping(open => !open)}>Type</button>
-        </div>
-        {(typing || newNote.trim()) && <div className="space-y-1 pt-2">
-          <label className="block"><span className="sr-only">Add a note</span>
-            <textarea aria-label="Add a note" rows={2} autoFocus value={newNote} onChange={event => { setNewNote(event.target.value); setNoteMessage(''); }} placeholder="Your words about this tea…" className="input-field w-full min-w-0 resize-y px-3 py-2 text-ui-16" />
-          </label>
-          {newNote.trim() && <button type="button" onClick={() => { addNote(); setTyping(false); }} className={actionClass}>Keep these words</button>}
+      <TeaSheetCard id={`${sheetId}-next`} part="next" title="Next" tone="band" flush aside={actionWords}>
+        {!previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions} /> : null}
+        {pairRow}
+        {(promote.lastResult?.promotionError || (stockProductId && canCollect && !previewEntry) || (panelOpen === 'sample' && entry.category !== 'teaware') || askLeafUsed
+          || (!previewEntry && stockProduct && (['amount', 'cost'] as const).some(id => path.steps.find(step => step.id === id)?.done === false))) && <div className="tea-sheet-card__more">
+          {promote.lastResult?.promotionError && <p role="status" className="text-ui-12 text-tea-text-sec">{promote.lastResult.retryQueued ? 'Queued until the connection returns' : `Could not add to Stock: ${promote.lastResult.promotionError}`}</p>}
+          {stockProductId && canCollect && !previewEntry && <div className="flex flex-wrap items-center gap-2"><CollectionPill productId={stockProductId} /></div>}
+          {panelOpen === 'sample' && entry.category !== 'teaware' && <SampleChoice item={{ id: entry.id, name: entry.name, chineseName: entry.chineseName, type: entry.type, vendorName: entry.vendorName, compassEntryId: entry.id }}
+            inHand={entry.sampleState === 'received' || entry.sampleState === 'tasted'}
+            onItIsHere={() => void savePatch({ sampleState: 'received', isSample: true }).catch(() => undefined)} />}
+          {askLeafUsed && !tastingOpen && stockProduct && workingStock && Number(stockProduct.stockGrams ?? 0) > 0 && <LeafUsedAfterTasting stock={stockProduct} entryId={entry.id} onDone={() => setAskLeafUsed(false)} />}
+          {!previewEntry && stockProduct && (['amount', 'cost'] as const).some(id => path.steps.find(step => step.id === id)?.done === false) && <StockFromQuote key={stockProduct.id} entry={entry} stock={stockProduct}
+            needsAmount={path.steps.find(step => step.id === 'amount')?.done === false} needsCost={path.steps.find(step => step.id === 'cost')?.done === false} />}
         </div>}
-        {noteMessage && <p role="status" className="text-ui-12 text-tea-text-sec">{noteMessage}</p>}
-        {notes.length > 0 && <ul className={`tea-words space-y-3 pt-3${wordsOpen ? '' : ' tea-words--newest'}`} aria-label="Your words on this tea">
-          {shownNotes.map(note => <li key={note.id} className="tea-words__note">
-            <LibraryInlineValue multiline value={note.text} display={<Figures>{note.text}</Figures>} label={`Edit this ${note.sourceType === 'voice' ? 'voice note' : 'note'}`}
-              className="tea-words__text" onSave={async text => { if (text.trim() && text !== note.text) editNote(note.id, text); }} />
-          </li>)}
-        </ul>}
-        {(newestFirst.length > 1 || (newestFirst[0]?.text.length ?? 0) > 180) && <button type="button" className="tea-sheet-more tap-target" aria-expanded={!!wordsOpen}
-          onClick={() => setWordsOpen(wordsOpen ? null : 'all', { refine: true }) /* history: refine */}>
-          {wordsOpen ? 'Show the newest only' : newestFirst.length > 1 ? <>Read all · <Figures>{`${newestFirst.length} notes`}</Figures></> : 'Read all'}
-        </button>}
-      </TeaSheetCard>
-      {/* The shop's words for this lot: its own card, apart from his (Adrian, 2026-12-15). */}
-      <TeaSheetCard id={`${sheetId}-description`} part="description" tone="ledger" title="Description" aside={!previewEntry ? <button type="button" className="tea-integrate tap-target" onClick={() => setIntegrateSignal(count => count + 1)}>
-          <Sparkles size={14} aria-hidden="true" />Integrate into description
-        </button> : null}>
-        {/* Always there: the review also reads the tea's sources and files, not only his words. */}
-        <TeaRecordAssistant entry={entry} openSignal={integrateSignal} hideButton />
-        <div className={`tea-reading${longDescription && !descOpen ? ' tea-reading--clamped' : ''}`}>
-          <LibraryInlineValue multiline value={entry.description ?? ''} display={entry.description?.trim() ? <Figures>{entry.description}</Figures> : 'Add the lot’s words'} label="Edit the description"
-            className={`tea-reading__text${entry.description?.trim() ? '' : ' text-tea-gold-lt'}`}
-            onSave={async description => { updateEntry(entry.id, { description: description.trim() || undefined }); }} />
-        </div>
-        {longDescription && <button type="button" className="tea-sheet-more tap-target" aria-expanded={!!descOpen}
-          onClick={() => setDescOpen(descOpen ? null : 'all', { refine: true }) /* history: refine */}>{descOpen ? 'Show less' : 'Read more'}</button>}
-        {entry.notes?.trim() && <div className="pt-3"><TeaRecordFields key={`${entry.id}:notes`} entry={entry} section="notes" onChange={patch => updateEntry(entry.id, patch)} /></div>}
-        <div className="tea-sheet-provenance"><TeaRecordFields key={`${entry.id}:provenance`} entry={entry} section="provenance" flat onChange={patch => updateEntry(entry.id, patch)} /></div>
       </TeaSheetCard>
       </div><div className="tea-sheet-col">
-      <TeaSheetCard id={`${sheetId}-price`} part="price" tone="sunken" title="What it costs and how it travels">
+      <TeaSheetCard id={`${sheetId}-price`} part="price" title="Price" fold={foldOf('price', priceSummary)}>
         <TeaShopPrice productId={stockProductId ?? entry.draftProductId} />
         {/* The figures in one row on one baseline, at one size, in the UI font (Adrian, 2026-12-15). */}
         <div className={`tea-sheet-figures${isTea ? '' : ' tea-sheet-figures--one'}`} aria-label="Supplier quote figures">
@@ -436,46 +430,52 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
           </button>
         </TeaSheetFact>}
       </TeaSheetCard>
-      {isTea && <BottomSheet open={!!packOpen} onOpenChange={open => { if (!open) setPackOpen(null); }} title="Pack">
-        <div className="tea-sheet px-3 pb-3" data-testid="tea-pack-sheet">
-          <TeaSheetFact label="Weight">{typed('Pack weight (g)', entry.packSizeGrams != null ? String(entry.packSizeGrams) : '', <><Figures>{entry.packSizeGrams?.toLocaleString()}</Figures> g</>, value => {
-            const text = value.trim();
-            const grams = Number(text);
-            if (text && (!Number.isFinite(grams) || grams <= 0)) throw new Error('Enter a positive weight.');
-            save({ packSizeGrams: text ? grams : null });
-          }, true, 'Add')}</TeaSheetFact>
-          <TeaSheetFact label="Kind">{typed('Pack description', entry.packSizeLabel ?? '', <Figures>{entry.packSizeLabel}</Figures>, value => save({ packSizeLabel: value.trim() || null }), false, 'Add')}</TeaSheetFact>
-          {!quoteLine && <TeaSheetFact label="Item number">{typed('Vendor item number', entry.vendorItemNumber ?? '', <Figures>{entry.vendorItemNumber}</Figures>, value => save({ vendorItemNumber: value.trim() || null }), false, 'Add')}</TeaSheetFact>}
+      <TeaSheetCard id={`${sheetId}-notes`} part="words" title="Your words" fold={foldOf('notes', wordsSummary, <button type="button" className="tea-sheet-fold__mic tap-target" aria-label="Open your words" onClick={() => openFold('notes')}><Mic size={18} aria-hidden="true" /></button>)}
+        aside={newestFirst.length > 1 ? <span className="tea-sheet-card__count"><Figures>{`${newestFirst.length} notes`}</Figures></span> : null}>
+        {/* One talk line (Adrian, 2026-12-15): what he says is kept exactly as said,
+            his own words on the tea. Integrate into description is the second,
+            separate step: AI reworks the description from his words and the
+            sources, and he reviews it before anything is saved. */}
+        <div className="tea-sheet-talk">
+          <div className="min-w-0 flex-1"><RecordVoice key={`${entry.id}:${talkKey}`} entryId={entry.id} line /></div>
+          <button type="button" className="tea-sheet-talk__type tap-target" aria-expanded={typing} onClick={() => setTyping(open => !open)}>Type</button>
         </div>
-      </BottomSheet>}
-      <TeaSheetCard id={`${sheetId}-next`} part="next" title="What happens next" tone="band" flush>
-        {!previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions} /> : null}
-        {pairRow}
-        {/* Source's rhythm: Taste, Photo, Talk, Sample, Order, Stock, as one ruled line of words. */}
-        <div className="tea-sheet-words tea-sheet-ruled" role="group" aria-label="Do something with this tea" data-testid="tea-panel-actions">
-          {entry.category !== 'teaware' && actionWord(entry.tasting ? (tasted != null ? <>Tasted <Figures>{`${tasted}/10`}</Figures></> : 'Tasted') : 'Taste', () => setTastingOpen(true), { 'data-testid': 'tea-panel-taste' })}
-          {entry.category !== 'teaware' && actionWord(onSampleList ? 'On Sample list' : 'Sample', () => setPanelOpen(panelOpen === 'sample' ? null : 'sample'), { 'aria-expanded': panelOpen === 'sample' })}
-          {actionWord('Order', () => onAcquire?.(entry.id), { disabled: !onAcquire || previewEntry != null })}
-          {linkedStockId
-            ? actionWord('In Stock ›', () => onOpenInventory ? onOpenInventory(linkedStockId) : navigate(sharedStockRecordHref(linkedStockId)))
-            : actionWord(promote.busy ? 'Adding…' : 'Stock', () => void promote.createInventoryRecord(entry.id), { disabled: promote.busy || previewEntry != null })}
-        </div>
-        {(promote.lastResult?.promotionError || (stockProductId && canCollect && !previewEntry) || (panelOpen === 'sample' && entry.category !== 'teaware') || askLeafUsed
-          || (!previewEntry && stockProduct && (['amount', 'cost'] as const).some(id => path.steps.find(step => step.id === id)?.done === false))) && <div className="tea-sheet-card__more">
-          {promote.lastResult?.promotionError && <p role="status" className="text-ui-12 text-tea-text-sec">{promote.lastResult.retryQueued ? 'Queued until the connection returns' : `Could not add to Stock: ${promote.lastResult.promotionError}`}</p>}
-          {stockProductId && canCollect && !previewEntry && <div className="flex flex-wrap items-center gap-2"><CollectionPill productId={stockProductId} /></div>}
-          {panelOpen === 'sample' && entry.category !== 'teaware' && <SampleChoice item={{ id: entry.id, name: entry.name, chineseName: entry.chineseName, type: entry.type, vendorName: entry.vendorName, compassEntryId: entry.id }}
-            inHand={entry.sampleState === 'received' || entry.sampleState === 'tasted'}
-            onItIsHere={() => void savePatch({ sampleState: 'received', isSample: true }).catch(() => undefined)} />}
-          {askLeafUsed && !tastingOpen && stockProduct && workingStock && Number(stockProduct.stockGrams ?? 0) > 0 && <LeafUsedAfterTasting stock={stockProduct} entryId={entry.id} onDone={() => setAskLeafUsed(false)} />}
-          {!previewEntry && stockProduct && (['amount', 'cost'] as const).some(id => path.steps.find(step => step.id === id)?.done === false) && <StockFromQuote key={stockProduct.id} entry={entry} stock={stockProduct}
-            needsAmount={path.steps.find(step => step.id === 'amount')?.done === false} needsCost={path.steps.find(step => step.id === 'cost')?.done === false} />}
+        {(typing || newNote.trim()) && <div className="space-y-1 pt-2">
+          <label className="block"><span className="sr-only">Add a note</span>
+            <textarea aria-label="Add a note" rows={2} autoFocus value={newNote} onChange={event => { setNewNote(event.target.value); setNoteMessage(''); }} placeholder="Your words about this tea…" className="input-field w-full min-w-0 resize-y px-3 py-2 text-ui-16" />
+          </label>
+          {newNote.trim() && <button type="button" onClick={() => { addNote(); setTyping(false); }} className={actionClass}>Keep these words</button>}
         </div>}
+        {noteMessage && <p role="status" className="text-ui-12 text-tea-text-sec">{noteMessage}</p>}
+        {notes.length > 0 && <ul className={`tea-words space-y-3 pt-3${wordsOpen ? '' : ' tea-words--newest'}`} aria-label="Your words on this tea">
+          {shownNotes.map(note => <li key={note.id} className="tea-words__note">
+            <LibraryInlineValue multiline value={note.text} display={<Figures>{note.text}</Figures>} label={`Edit this ${note.sourceType === 'voice' ? 'voice note' : 'note'}`}
+              className="tea-words__text" onSave={async text => { if (text.trim() && text !== note.text) editNote(note.id, text); }} />
+          </li>)}
+        </ul>}
+        {(newestFirst.length > 1 || (newestFirst[0]?.text.length ?? 0) > 180) && <button type="button" className="tea-sheet-more tap-target" aria-expanded={!!wordsOpen}
+          onClick={() => setWordsOpen(wordsOpen ? null : 'all', { refine: true }) /* history: refine */}>
+          {wordsOpen ? 'Show the newest only' : newestFirst.length > 1 ? <>Read all · <Figures>{`${newestFirst.length} notes`}</Figures></> : 'Read all'}
+        </button>}
       </TeaSheetCard>
-      {isTea && <TeaSheetCard id={`${sheetId}-stands`} part="stands" tone="ledger" title="What it stands on" aside={ladders ? <span className="tea-sheet-card__count"><Figures>{ladderCountWords(ladders)}</Figures></span> : null}>
+      {/* The shop's words for this lot: its own card, apart from his (Adrian, 2026-12-15). */}
+      <TeaSheetCard id={`${sheetId}-description`} part="description" title="Description" fold={foldOf('description', descSummary)} aside={!previewEntry ? <button type="button" className="tea-integrate tap-target" onClick={() => setIntegrateSignal(count => count + 1)}>
+          <Sparkles size={14} aria-hidden="true" />Integrate into description
+        </button> : null}>
+        <div className={`tea-reading${longDescription && !descOpen ? ' tea-reading--clamped' : ''}`}>
+          <LibraryInlineValue multiline value={entry.description ?? ''} display={entry.description?.trim() ? <Figures>{entry.description}</Figures> : 'Add the lot’s words'} label="Edit the description"
+            className={`tea-reading__text${entry.description?.trim() ? '' : ' text-tea-gold-lt'}`}
+            onSave={async description => { updateEntry(entry.id, { description: description.trim() || undefined }); }} />
+        </div>
+        {longDescription && <button type="button" className="tea-sheet-more tap-target" aria-expanded={!!descOpen}
+          onClick={() => setDescOpen(descOpen ? null : 'all', { refine: true }) /* history: refine */}>{descOpen ? 'Show less' : 'Read more'}</button>}
+        {entry.notes?.trim() && <div className="pt-3"><TeaRecordFields key={`${entry.id}:notes`} entry={entry} section="notes" onChange={patch => updateEntry(entry.id, patch)} /></div>}
+        <div className="tea-sheet-provenance"><TeaRecordFields key={`${entry.id}:provenance`} entry={entry} section="provenance" flat onChange={patch => updateEntry(entry.id, patch)} /></div>
+      </TeaSheetCard>
+      {isTea && <TeaSheetCard id={`${sheetId}-stands`} part="stands" title="Stands on" fold={foldOf('stands', standsSummary)} aside={ladders ? <span className="tea-sheet-card__count"><Figures>{ladderCountWords(ladders)}</Figures></span> : null}>
         <TeaLadders ladders={ladders ?? emptyLadders} hrefs={wisdom?.hrefs ?? {}} facts={standsOn} />
       </TeaSheetCard>}
-      <TeaSheetCard id={`${sheetId}-orders`} part="orders" tone="quiet" title="Orders">
+      <TeaSheetCard id={`${sheetId}-orders`} part="orders" title="Orders" fold={foldOf('orders', ordersSummary)}>
         <div className="tea-sheet-orders">
           {purchaseSummary}
           <div className="space-y-2 text-ui-12 text-tea-text-sec">
@@ -489,12 +489,24 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             {onAcquire && !previewEntry && !purchases.isLoading && !purchases.isError && !purchase.draftTransactionId && nextAction?.label !== orderLabel && <button type="button" onClick={() => onAcquire(entry.id)} className={actionClass}>Reorder {entry.category === 'teaware' ? 'this piece' : 'shop stock'}</button>}
           </div>
         </div>
-        {/* Files, change history and the Drive copy are rarely needed: one closed line. */}
-        <details id={`${sheetId}-files`} className="tea-sheet-files" open={jumpAt === 'files' ? true : undefined}>
-          <summary className="tea-sheet-files__summary tap-target">Files and history</summary>
-          <CurateRecordTools flat entityType="tea" entityId={entry.id} onChanged={() => { const account = useTeaCompassStore.getState().accountScopeId; if (account) void hydrateCompassEntries(account); }} />
-        </details>
       </TeaSheetCard>
+      <TeaSheetCard id={`${sheetId}-files`} part="files" title="Files and history" fold={foldOf('files', 'Photos, quotes and every change')}>
+        <CurateRecordTools flat entityType="tea" entityId={entry.id} onChanged={() => { const account = useTeaCompassStore.getState().accountScopeId; if (account) void hydrateCompassEntries(account); }} />
+      </TeaSheetCard>
+      {/* Always there: the review also reads the tea's sources and files, not only his words. */}
+      <TeaRecordAssistant entry={entry} openSignal={integrateSignal} hideButton />
+      {isTea && <BottomSheet open={!!packOpen} onOpenChange={open => { if (!open) setPackOpen(null); }} title="Pack">
+        <div className="tea-sheet px-3 pb-3" data-testid="tea-pack-sheet">
+          <TeaSheetFact label="Weight">{typed('Pack weight (g)', entry.packSizeGrams != null ? String(entry.packSizeGrams) : '', <><Figures>{entry.packSizeGrams?.toLocaleString()}</Figures> g</>, value => {
+            const text = value.trim();
+            const grams = Number(text);
+            if (text && (!Number.isFinite(grams) || grams <= 0)) throw new Error('Enter a positive weight.');
+            save({ packSizeGrams: text ? grams : null });
+          }, true, 'Add')}</TeaSheetFact>
+          <TeaSheetFact label="Kind">{typed('Pack description', entry.packSizeLabel ?? '', <Figures>{entry.packSizeLabel}</Figures>, value => save({ packSizeLabel: value.trim() || null }), false, 'Add')}</TeaSheetFact>
+          {!quoteLine && <TeaSheetFact label="Item number">{typed('Vendor item number', entry.vendorItemNumber ?? '', <Figures>{entry.vendorItemNumber}</Figures>, value => save({ vendorItemNumber: value.trim() || null }), false, 'Add')}</TeaSheetFact>}
+        </div>
+      </BottomSheet>}
       </div></div>
       <div className="tea-sheet-foot" data-part="foot">
         {/* Confirmed in place: a dialog over the Tea details sheet could not be tapped. */}
@@ -502,9 +514,6 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
           ? <Button variant="quiet" type="button" className="btn-danger" onClick={() => { setConfirmDelete(false); removeEntry(entry.id); onClose(); }} aria-label="Confirm delete entry"><Trash2 size={14} className="mr-1.5 inline" />Confirm delete</Button>
           : <Button variant="quiet" type="button" className="btn-danger" onClick={() => setConfirmDelete(true)} aria-label="Delete entry"><Trash2 size={14} className="mr-1.5 inline" />Delete</Button>}
       </div>
-      <nav className="tea-sheet-jump" aria-label="Parts of this tea">
-        {parts.map(([id, label]) => (id !== 'stands' || isTea) && <button key={id} type="button" className="tea-sheet-jump__part" aria-current={(jumpAt ?? 'tea') === id ? 'true' : undefined} onClick={() => jumpTo(id)}>{label}</button>)}
-      </nav>
     </div>
     <RejectReasonSheet open={reasonOpen} onOpenChange={setReasonOpen} submitLabel={redesign!.rejectAtOnce ? 'Save reason' : 'Reject'}
       onSubmit={reason => {
