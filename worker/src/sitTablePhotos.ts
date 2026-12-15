@@ -10,7 +10,7 @@
 // One upload writes the whole chain the public recap already reads: the private
 // copy (private_kept_setup_photos), the guest-book offer, already included, the
 // public-recap permission with the guest's first name as credit, and the tags
-// (sit_photo_tags, migration 0182). D1 runs the batch as one transaction, and
+// (sit_photo_tags, migration 0183). D1 runs the batch as one transaction, and
 // each step selects from the one before, so a refused step leaves nothing.
 import { privateAttendeeSeatMatch } from './privateSessionReflections';
 import { privatePhotoResponse as response, readPrivatePhotoUpload, validatePrivatePhotoBytes } from './privatePhotoUpload';
