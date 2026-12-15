@@ -2,8 +2,8 @@
   "master": "src/styles/tokens.css",
   "totals": {
     "colors": 1527,
-    "sizes": 1545,
-    "fonts": 715
+    "sizes": 1412,
+    "fonts": 714
   },
   "files": {
     "index.html": {
@@ -564,7 +564,7 @@
     "src/components/shop/alcove/AlcoveAboutSection.tsx": {
       "colors": 0,
       "sizes": 0,
-      "fonts": 4
+      "fonts": 3
     },
     "src/components/shop/alcove/AlcoveCarouselShell.tsx": {
       "colors": 0,
@@ -683,12 +683,12 @@
     },
     "src/components/tasting/approvedWheel/approved-wheel.css": {
       "colors": 209,
-      "sizes": 99,
+      "sizes": 76,
       "fonts": 38
     },
     "src/components/tasting/connected-sensations.css": {
       "colors": 0,
-      "sizes": 5,
+      "sizes": 4,
       "fonts": 2
     },
     "src/context/ThemeContext.tsx": {
@@ -713,7 +713,7 @@
     },
     "src/pages/ArticlePage.tsx": {
       "colors": 50,
-      "sizes": 29,
+      "sizes": 28,
       "fonts": 86
     },
     "src/pages/ContributorProfilePage.tsx": {
@@ -788,7 +788,7 @@
     },
     "src/pages/advise/AdviseIndex.tsx": {
       "colors": 0,
-      "sizes": 8,
+      "sizes": 6,
       "fonts": 5
     },
     "src/pages/read/AtlasMapOfMountains.tsx": {
@@ -858,7 +858,7 @@
     },
     "src/pages/read/RitualSevenSteeps.tsx": {
       "colors": 34,
-      "sizes": 30,
+      "sizes": 29,
       "fonts": 19
     },
     "src/pages/read/RockRemembers.tsx": {
@@ -883,12 +883,12 @@
     },
     "src/pages/read/conversation/byline.css": {
       "colors": 0,
-      "sizes": 3,
+      "sizes": 2,
       "fonts": 4
     },
     "src/pages/read/conversation/conversation.css": {
       "colors": 0,
-      "sizes": 38,
+      "sizes": 17,
       "fonts": 27
     },
     "src/pages/read/conversation/pieces/porcelainAndTea.story.ts": {
@@ -903,7 +903,7 @@
     },
     "src/pages/read/publishControl.css": {
       "colors": 0,
-      "sizes": 6,
+      "sizes": 4,
       "fonts": 5
     },
     "src/pages/read/storyEdit.tsx": {
@@ -933,7 +933,7 @@
     },
     "src/samples/SampleLabelSheet.tsx": {
       "colors": 17,
-      "sizes": 12,
+      "sizes": 4,
       "fonts": 10
     },
     "src/samples/SampleSetCreator.tsx": {
@@ -943,12 +943,12 @@
     },
     "src/styles/card-utilities.css": {
       "colors": 170,
-      "sizes": 214,
+      "sizes": 196,
       "fonts": 15
     },
     "src/styles/manage-rooms.css": {
       "colors": 4,
-      "sizes": 413,
+      "sizes": 361,
       "fonts": 4
     },
     "src/styles/reader-animations.css": {
@@ -958,7 +958,7 @@
     },
     "src/styles/tailwind.css": {
       "colors": 13,
-      "sizes": 12,
+      "sizes": 9,
       "fonts": 2
     }
   }

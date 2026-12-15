@@ -5561,6 +5561,9 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 }
 .tea-cup__dot { color: var(--tea-gold); font-style: normal; }
 .tea-cup__label { margin: 0; }
+/* The pair closing the box sits on the cup's hairline, full width, no rule under it. */
+.tea-cup .tea-cup__actions { justify-self: stretch; margin: 0; border-block-end: 0; }
+.tea-cup .tea-cup__actions:first-child { border-block-start: 0; }
 .tea-facts__summary {
   margin: var(--space-4) 0 0;
   font-size: var(--fs-ui-15); line-height: 1.6; font-family: var(--font-body);
