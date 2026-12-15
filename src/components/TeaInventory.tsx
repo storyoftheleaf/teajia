@@ -277,6 +277,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const didHydrateFromUrl = useRef(false);
+  // Preview switch for the three photo looks (?look=1|2|3); no value is today's shop.
+  const photoLook = ({ '1': 'tile', '2': 'underlay', '3': 'plate' } as const)[searchParams.get('look') ?? ''];
 
   // One-way hydration: on first render, seed state from the URL.
   useEffect(() => {
@@ -801,6 +803,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
              <TeaLedger
                groups={groupedInventory}
+               photoLook={photoLook}
                activeType={activeType}
                specialFilter={specialFilter}
                tastingCounts={tastingCounts}

@@ -4425,6 +4425,81 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   }
 }
 
+/* A tea's photo in the tile: it takes the year's place and the Save strip
+   stays its own plain band underneath, so no word sits on the picture. */
+.tea-save-tile-photo {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.tea-save-tile-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Over the row's photo underlay the tile is dark glass: the year keeps a
+   quiet ground of its own and the picture shows around and through it. */
+.tea-save-tile.tea-save-tile-glass {
+  background-color: rgb(var(--tea-bg-rgb) / 0.5) !important;
+  border-color: rgb(var(--tea-gold-rgb) / 0.42);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+/* The larger plate: every row carries one down the left edge, a photo where
+   the tea has one and the kind's own tint as a field where it does not. */
+.tea-save-tile.tea-save-tile-plate {
+  align-self: stretch;
+  width: 84px;
+  height: auto;
+  min-height: 84px;
+  margin-left: -16px;
+  border-width: 0 1px 0 0;
+  border-radius: 0;
+}
+.tea-save-tile-plate .tea-save-tile-year {
+  font-size: var(--fs-ui-18);
+}
+.tea-save-tile-plate .tea-save-tile-year.tea-save-tile-word {
+  font-size: var(--fs-ui-13);
+}
+.tea-save-tile-plate .tea-save-tile-action {
+  height: 22px;
+}
+@media (min-width: 640px) {
+  .tea-save-tile.tea-save-tile-plate {
+    width: 112px;
+    min-height: 92px;
+  }
+  .tea-save-tile-plate .tea-save-tile-year {
+    font-size: var(--fs-ui-22);
+  }
+}
+/* The row's photo underlay: full height from the screen edge, gone before the
+   name has got far, so the words sit on the ground and never on the picture. */
+.tea-ledger-row[data-photo-look] {
+  position: relative;
+  overflow: hidden;
+}
+.tea-ledger-row-inner {
+  position: relative;
+}
+.tea-ledger-underlay {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: clamp(200px, 36%, 380px);
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 62px, rgb(0 0 0 / 0.26) 88px, rgb(0 0 0 / 0.1) 150px, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 62px, rgb(0 0 0 / 0.26) 88px, rgb(0 0 0 / 0.1) 150px, transparent 100%);
+}
+
 /* Name and origin sit together, centred on the save tile beside them.
    space-between used to pin them to the tile's top and bottom edges,
    which opened a 21px gap between two lines that belong to each other. */
