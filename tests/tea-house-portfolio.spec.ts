@@ -158,7 +158,7 @@ test.describe('the tea spaces page', () => {
     await prepare(page);
     const garden = {
       id: 's1', name: 'The garden room', area: 'Penestanan', line: 'A low table by a window onto the garden.', room: 'Plaster walls and one scroll.',
-      table: 'Old elm, oiled.', pour: null, photos: ['/photos/tea-spaces/hall-arch.webp', '/photos/tea-spaces/hall-table.webp'],
+      table: 'Old elm, oiled.', pour: null, before: 'Shoes off at the door.', photos: ['/photos/tea-spaces/hall-arch.webp', '/photos/tea-spaces/hall-table.webp'],
       served_by: { name: 'Mei Lin', slug: 'mei-lin' },
     };
     await page.route(/\/api\/tea-spaces$/, route => route.fulfill({ headers: CORS, json: {
@@ -166,6 +166,12 @@ test.describe('the tea spaces page', () => {
       spaces: [garden],
     } }));
     await page.route(/\/api\/tea-spaces\/s1$/, route => route.fulfill({ headers: CORS, json: { space: garden } }));
+    // The sits held here that are on the Tea table, so the page grows from use.
+    await page.route(/\/api\/tea-spaces\/s1\/sits$/, route => route.fulfill({ headers: CORS, json: { sits: [{
+      kind: 'recap', id: 'event-1', at: '2026-11-24 18:00:00', slug: 'autumn-sit', title: 'Autumn sit',
+      session_date: '2026-11-20T18:00:00Z', host: 'Mei Lin', writing: 'We poured three oolongs by the window.', teas: ['Dancong'], tea_type: 'Oolong',
+    }] } }));
+    await page.route(/\/api\/public\/sit-recaps\/autumn-sit$/, route => route.fulfill({ status: 404, headers: CORS, json: { error: 'Not found' } }));
     await page.goto('/tea-houses');
     const house = page.getByTestId('tea-spaces-house');
     await expect(house.getByRole('link', { name: 'Ubud House' })).toHaveAttribute('href', '/tea-houses/work/ubud-house');
@@ -184,8 +190,10 @@ test.describe('the tea spaces page', () => {
     await expect(own.getByRole('heading', { name: 'The room' })).toBeVisible();
     await expect(own.getByRole('heading', { name: 'The table' })).toBeVisible();
     await expect(own.getByRole('heading', { name: 'How tea is poured here' })).toHaveCount(0);
+    await expect(own.getByTestId('tea-space-before')).toContainText('Shoes off at the door.');
+    await expect(own.getByTestId('tea-space-sits').getByRole('link', { name: 'Autumn sit' })).toHaveAttribute('href', '/event/autumn-sit/recap');
     await expect(own.getByTestId('tea-space-owner').getByRole('link')).toHaveAttribute('href', '/people/mei-lin');
-    await expect(own.getByTestId('tea-space-seat')).toHaveAttribute('href', '/events');
+    await expect(own.getByTestId('tea-space-host-here')).toHaveAttribute('href', '/account/host?space=s1');
     await noHorizontalOverflow(page);
     await page.goBack();
     await expect(page).toHaveURL(/\/tea-houses$/);

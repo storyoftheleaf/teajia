@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { flushSync } from 'react-dom';
-import { useNavigate, type NavigateFunction } from 'react-router-dom';
+import { useLocation, useNavigate, type NavigateFunction } from 'react-router-dom';
+import { linkTitle, rememberLinkTitle, rememberShownTitle, shownTitle } from './pageTitles';
 
 // How a tap on a link becomes a page change, so it feels immediate
 // (Adrian, 2026-12-15: "when I am clicking on a link on the site... is there a
@@ -101,6 +102,14 @@ export function glideTo(source: Element, to: string, navigate: NavigateFunction)
  * else has handled the tap.
  */
 export function installPageLinks(navigate: NavigateFunction): () => void {
+  // Every tap on a link to this site leaves the page it opens its name, so the
+  // outline can show the title at once (src/lib/pageTitles.ts).
+  const name = (event: MouseEvent) => {
+    if (!plainClick(event)) return;
+    const anchor = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
+    const to = anchor && inAppAddress(anchor);
+    if (to) rememberLinkTitle(to, linkTitle(anchor));
+  };
   const glide = (event: MouseEvent) => {
     if (event.defaultPrevented || !plainClick(event)) return;
     const anchor = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href][data-glide]');
@@ -115,17 +124,35 @@ export function installPageLinks(navigate: NavigateFunction): () => void {
     event.preventDefault();
     navigate(to);
   };
+  document.addEventListener('click', name, true);
   document.addEventListener('click', glide, true);
   document.addEventListener('click', plain);
   return () => {
+    document.removeEventListener('click', name, true);
     document.removeEventListener('click', glide, true);
     document.removeEventListener('click', plain);
   };
+}
+
+/**
+ * Keep the title each page draws, so the next time it opens its outline
+ * already carries it. Read twice, once the page has usually drawn and once
+ * more for a slow one; reading a heading is cheap and nothing is drawn.
+ */
+function useRememberShownTitles() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const read = () => rememberShownTitle(pathname, shownTitle());
+    const soon = window.setTimeout(read, 1200);
+    const late = window.setTimeout(read, 4000);
+    return () => { window.clearTimeout(soon); window.clearTimeout(late); };
+  }, [pathname]);
 }
 
 /** Mount once inside the router (src/index.tsx). Draws nothing. */
 export function PageLinks(): null {
   const navigate = useNavigate();
   useEffect(() => installPageLinks(navigate), [navigate]);
+  useRememberShownTitles();
   return null;
 }

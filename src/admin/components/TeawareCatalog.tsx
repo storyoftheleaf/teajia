@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Loader2, Plus, Search, ArrowUpDown, ArrowUp, ArrowDown, Pencil, EyeOff, Sparkles,  LayoutGrid, LayoutList } from 'lucide-react';
+import { Plus, Search, ArrowUpDown, ArrowUp, ArrowDown, Pencil, EyeOff, Sparkles,  LayoutGrid, LayoutList } from 'lucide-react';
 import { TeaCup } from '../../components/TeaCupIcon';
 import { motion } from 'framer-motion';
 import Fuse from 'fuse.js';
@@ -8,6 +8,7 @@ import { formatCurrency } from '../utils';
 import { TeaIllustration } from './TeaIllustration';
 import { TeaDetailsModal } from './TeaDetailsModal';
 import { fmtNum } from '../../utils/formatNumber';
+import { PageOutline } from '../../components/shared/SectionSkeleton';
 
 // --- Card view component (product view) ---
 const TeawareCard: React.FC<{
@@ -124,7 +125,7 @@ export const TeawareCatalog = ({ products, currency, rates, onAdd, loading, isAd
   const ROW_HEIGHT = 36;
 
   if (loading) {
-    return <div className="p-12 text-center text-tea-text-sec font-serif italic"><Loader2 className="animate-spin inline mr-2" /> Loading teaware...</div>;
+    return <PageOutline />;
   }
 
   return (
