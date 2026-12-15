@@ -1,4 +1,4 @@
-import { Fragment, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Leaf } from 'lucide-react';
 import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
 import { getTeaLedgerTones } from '../../designTokens';
@@ -213,7 +213,7 @@ interface TeaLedgerRowProps {
   collectId?: string;
   /** A last line under the identity, for a caller's own words (an invoice line's price). */
   below?: ReactNode;
-  /** How the row shows `photo`: in the tile, under the row, or on a larger plate. Absent, the row is as it always was. */
+  /** How the row lays `photo` under itself. Absent, the row is as it always was. */
   photoLook?: TeaPhotoLook;
   /** The tea's photo, drawn only when `photoLook` is set. */
   photo?: string | null;
@@ -226,11 +226,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
   const origin = splitOrigin(item.origin || '');
   const lead = curatorLine(item);
   const shown = photoLook && photo ? photo : null;
-  // A photo in the tile takes the year's place, so the year leads the line under the name.
-  const photoInTile = Boolean(shown) && photoLook !== 'underlay';
-  const movedYear = photoInTile && item.year ? String(item.year) : '';
-  const leading = label ?? (showType || (photoInTile && !movedYear) ? item.type : null);
-  const plate = photoLook === 'plate';
+  const leading = label ?? (showType ? item.type : null);
   return (
     <div
       data-tea-ledger-row
@@ -242,7 +238,8 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
       aria-current={selected ? true : undefined}
       style={{
         backgroundImage: `linear-gradient(to right, ${rowTones.wash}, transparent 38%)`,
-      }}
+        ...(photoLook ? { '--tea-row-tint': rowTones.markBg, '--tea-row-ink': rowTones.savedBg } : null),
+      } as CSSProperties}
       data-photo-look={photoLook}
       data-has-photo={photoLook ? Boolean(shown) : undefined}
       className={`tea-ledger-row -mx-4 px-4 border-b border-tea-border transition-colors${onOpen ? ' cursor-pointer hover:bg-tea-text/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/30' : ''}${selected ? ' bg-tea-accent-sub' : ''}`}
@@ -258,14 +255,22 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
         }
       }}
     >
-      {shown && photoLook === 'underlay' && (
-        <img src={shown} alt="" loading="lazy" decoding="async" className="tea-ledger-underlay" />
+      {shown && (
+        <span className="tea-ledger-underlay" aria-hidden="true">
+          <img
+            src={shown}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            /* A photo that does not load leaves the row as a tea without one. */
+            onError={event => event.currentTarget.closest('[data-tea-ledger-row]')?.setAttribute('data-has-photo', 'false')}
+          />
+        </span>
       )}
-      <div className={`tea-ledger-row-inner flex items-center gap-2 sm:gap-2.5 ${plate ? 'gap-3 sm:gap-3.5' : 'py-3'}`}>
+      <div className="tea-ledger-row-inner flex items-center gap-2 py-3 sm:gap-2.5">
         <TeaSaveTile
-          photo={shown}
-          photoLook={photoLook}
-          field={plate ? `linear-gradient(155deg, ${rowTones.savedBg} -90%, ${rowTones.markBg} 48%, var(--tea-bg) 135%)` : undefined}
+          glass={Boolean(shown)}
           year={item.year}
           name={item.name}
           saved={saved}
@@ -303,12 +308,6 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
               </span>
             )}
             <span className="min-w-0 truncate">
-            {movedYear && (
-              <>
-                <span className="num text-tea-text">{movedYear}</span>
-                {(leading || origin.near) && <span className="px-1.5 text-tea-text-dim">&middot;</span>}
-              </>
-            )}
             {leading && (
               <>
                 <span className="uppercase">{leading}</span>

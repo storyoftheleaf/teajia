@@ -130,6 +130,22 @@ function resolvedIncludes(item: TeaItem, categoryId: TastingCategoryId, termId: 
   return Boolean(common?.[categoryId]?.includes(termId));
 }
 
+/** The repo's own tea photos, lent to teas without one in the local `&fill=1` preview of the photo looks. */
+const STAND_IN_PHOTOS = [
+  '/photos/shop-teas/wild-bulang-1990-leaf.webp', '/photos/shop-teas/liu-bao-grade-4-bowl.webp', '/read/essay/puerh-cake.jpg',
+  '/photos/shop-teas/jilong-kan-dancong-cup.webp', '/photos/shop-teas/liu-bao-grade-5-leaf.webp', '/home/porcelain-bowl.webp',
+  '/photos/shop-teas/jilong-kan-dancong-leaf.webp', '/photos/shop-teas/wild-bulang-1990-bowl.webp', '/read/essay/yixing-pot.jpg',
+  '/photos/shop-teas/liu-bao-grade-4-leaf.webp', '/photos/shop-teas/jilong-kan-dancong-bowl.webp', '/read/essay/dark-cup.jpg',
+  '/photos/shop-teas/liu-bao-grade-5-bowl.webp',
+];
+function withStandInPhotos<G extends { items: TeaItem[] }>(groups: G[]): G[] {
+  let n = 0;
+  return groups.map(group => ({
+    ...group,
+    items: group.items.map(item => (item.image ? item : { ...item, image: STAND_IN_PHOTOS[n++ % STAND_IN_PHOTOS.length] })),
+  }));
+}
+
 export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCart, onCartClick, onAccountClick, cartItemCount = 0, hideHeader = false, showViewTabs = true, showShopRecommendations = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation, openPreview }) => {
   /**
    * The grid price, in the currency the reader chose.
@@ -277,8 +293,10 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const didHydrateFromUrl = useRef(false);
-  // Preview switch for the three photo looks (?look=1|2|3); no value is today's shop.
-  const photoLook = ({ '1': 'tile', '2': 'underlay', '3': 'plate' } as const)[searchParams.get('look') ?? ''];
+  // Preview switch for the photo looks (?look=2|4|5|6|7); no value is today's shop.
+  const photoLook = ({ '2': 'underlay', '4': 'band', '5': 'pool', '6': 'duotone', '7': 'toplight' } as const)[searchParams.get('look') ?? ''];
+  // Local preview only (&fill=1): every tea without a photo borrows one, to see a full list.
+  const fillPhotos = import.meta.env.DEV && Boolean(photoLook) && searchParams.get('fill') === '1';
 
   // One-way hydration: on first render, seed state from the URL.
   useEffect(() => {
@@ -802,7 +820,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              <>
              {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
              <TeaLedger
-               groups={groupedInventory}
+               groups={fillPhotos ? withStandInPhotos(groupedInventory) : groupedInventory}
                photoLook={photoLook}
                activeType={activeType}
                specialFilter={specialFilter}

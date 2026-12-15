@@ -4422,63 +4422,10 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   }
 }
 
-/* A tea's photo in the tile: it takes the year's place and the Save strip
-   stays its own plain band underneath, so no word sits on the picture. */
-.tea-save-tile-photo {
-  position: relative;
-  display: block;
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  overflow: hidden;
-}
-.tea-save-tile-photo img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-/* Over the row's photo underlay the tile is dark glass: the year keeps a
-   quiet ground of its own and the picture shows around and through it. */
-.tea-save-tile.tea-save-tile-glass {
-  background-color: rgb(var(--tea-bg-rgb) / 0.5) !important;
-  border-color: rgb(var(--tea-gold-rgb) / 0.42);
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
-}
-/* The larger plate: every row carries one down the left edge, a photo where
-   the tea has one and the kind's own tint as a field where it does not. */
-.tea-save-tile.tea-save-tile-plate {
-  align-self: stretch;
-  width: 84px;
-  height: auto;
-  min-height: 84px;
-  margin-left: -16px;
-  border-width: 0 1px 0 0;
-  border-radius: 0;
-}
-.tea-save-tile-plate .tea-save-tile-year {
-  font-size: var(--fs-ui-18);
-}
-.tea-save-tile-plate .tea-save-tile-year.tea-save-tile-word {
-  font-size: var(--fs-ui-13);
-}
-.tea-save-tile-plate .tea-save-tile-action {
-  height: 22px;
-}
-@media (min-width: 640px) {
-  .tea-save-tile.tea-save-tile-plate {
-    width: 112px;
-    min-height: 92px;
-  }
-  .tea-save-tile-plate .tea-save-tile-year {
-    font-size: var(--fs-ui-22);
-  }
-}
-/* The row's photo underlay: full height from the screen edge, gone before the
-   name has got far, so the words sit on the ground and never on the picture. */
+/* A tea's photo, laid under its row (a preview, /shop?look=2|4|5|6|7). In every
+   look the picture is gone before the name has got far, so the words sit on
+   the ground and never on the picture, and the tile over it is dark glass.
+   What differs is how one row's picture is kept off the next row's. */
 .tea-ledger-row[data-photo-look] {
   position: relative;
   overflow: hidden;
@@ -4490,11 +4437,94 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   position: absolute;
   inset: 0 auto 0 0;
   width: clamp(200px, 36%, 380px);
-  height: 100%;
-  object-fit: cover;
+  overflow: hidden;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to right, #000 0, #000 62px, rgb(0 0 0 / 0.26) 88px, rgb(0 0 0 / 0.1) 150px, transparent 100%);
   mask-image: linear-gradient(to right, #000 0, #000 62px, rgb(0 0 0 / 0.26) 88px, rgb(0 0 0 / 0.1) 150px, transparent 100%);
+}
+.tea-ledger-underlay img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* A photo that did not load: the row is a tea without one. */
+.tea-ledger-row[data-has-photo="false"] .tea-ledger-underlay {
+  display: none;
+}
+.tea-ledger-row[data-has-photo="true"] .tea-save-tile.tea-save-tile-glass {
+  background-color: rgb(var(--tea-bg-rgb) / 0.5) !important;
+  border-color: rgb(var(--tea-gold-rgb) / 0.42);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+/* 4, the matted band. Every row is taller and carries a band inset from the
+   rules: a photo where the tea has one, the kind's tint where it does not.
+   Dark ground above and below each band keeps the pictures apart. */
+.tea-ledger-row[data-photo-look="band"] .tea-ledger-row-inner {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+.tea-ledger-row[data-photo-look="band"] .tea-ledger-underlay,
+.tea-ledger-row[data-photo-look="band"][data-has-photo="false"]::before {
+  inset: 9px auto 9px 7px;
+  width: clamp(190px, 34%, 360px);
+  border-radius: 2px;
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 64px, rgb(0 0 0 / 0.14) 80px, rgb(0 0 0 / 0.05) 130px, transparent 190px);
+  mask-image: linear-gradient(to right, #000 0, #000 64px, rgb(0 0 0 / 0.14) 80px, rgb(0 0 0 / 0.05) 130px, transparent 190px);
+}
+.tea-ledger-row[data-photo-look="band"][data-has-photo="false"]::before {
+  content: '';
+  position: absolute;
+  background-color: var(--tea-row-tint);
+  pointer-events: none;
+}
+
+/* 5, the pool. The picture fades on every side, so it is a soft round of
+   light behind the tile that stops short of both rules. */
+.tea-ledger-row[data-photo-look="pool"] .tea-ledger-row-inner {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.tea-ledger-row[data-photo-look="pool"] .tea-ledger-underlay {
+  left: -19px;
+  width: 180px;
+  -webkit-mask-image: radial-gradient(ellipse 78px 50% at 62px 50%, #000 0, #000 42%, rgb(0 0 0 / 0.5) 58%, rgb(0 0 0 / 0.14) 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78px 50% at 62px 50%, #000 0, #000 42%, rgb(0 0 0 / 0.5) 58%, rgb(0 0 0 / 0.14) 74%, transparent 100%);
+}
+/* The picture stops at the tile's far edge in these four, so the glass is
+   thinner: what there is of the picture is seen through it. */
+.tea-ledger-row:is([data-photo-look="band"], [data-photo-look="pool"], [data-photo-look="duotone"], [data-photo-look="toplight"])[data-has-photo="true"] .tea-save-tile.tea-save-tile-glass {
+  background-color: rgb(var(--tea-bg-rgb) / 0.4) !important;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+/* 6, the duotone. The picture is printed in its kind's own tint, so a full
+   list is one palette a kind: neighbours differ in subject, never in colour. */
+.tea-ledger-row[data-photo-look="duotone"] .tea-ledger-underlay {
+  background-color: var(--tea-row-ink);
+  isolation: isolate;
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 64px, rgb(0 0 0 / 0.18) 82px, rgb(0 0 0 / 0.07) 140px, transparent 210px);
+  mask-image: linear-gradient(to right, #000 0, #000 64px, rgb(0 0 0 / 0.18) 82px, rgb(0 0 0 / 0.07) 140px, transparent 210px);
+}
+.tea-ledger-row[data-photo-look="duotone"] .tea-ledger-underlay img {
+  filter: grayscale(1) contrast(1.15) brightness(0.82);
+  mix-blend-mode: multiply;
+}
+
+/* 7, the top light. The picture hangs from the rule above and is dark again
+   before the rule below, so each row ends on plain ground. */
+.tea-ledger-row[data-photo-look="toplight"] .tea-ledger-row-inner {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.tea-ledger-row[data-photo-look="toplight"] .tea-ledger-underlay {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 64px, rgb(0 0 0 / 0.14) 80px, rgb(0 0 0 / 0.05) 130px, transparent 190px), linear-gradient(to bottom, #000 0, #000 22%, rgb(0 0 0 / 0.3) 50%, transparent 72%);
+  mask-image: linear-gradient(to right, #000 0, #000 64px, rgb(0 0 0 / 0.14) 80px, rgb(0 0 0 / 0.05) 130px, transparent 190px), linear-gradient(to bottom, #000 0, #000 22%, rgb(0 0 0 / 0.3) 50%, transparent 72%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 /* Name and origin sit together, centred on the save tile beside them.
