@@ -257,6 +257,8 @@
   --lm-lh-1_05: 1.05;
   --lm-lh-1_1: 1.1;
   --lm-lh-1_4: 1.4;
+  --lm-lh-1_25: 1.25;
+  --lm-lh-0: 0;
   --lm-px-1: 1px;
   --lm-px-2: 2px;
   --lm-px-4: 4px;
@@ -288,6 +290,9 @@
   --lm-px-52: 52px;
   --lm-px-56: 56px;
   --lm-px-72: 72px;
+  --lm-px-76: 76px;
+  --lm-px-36: 36px;
+  --lm-px-9: 9px;
   --lm-px-440: 440px;
   --lm-px-480: 480px;
   --lm-title: clamp(32px, 5vw, 46px);

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
 import { rateToUsd } from '../../lib/currency';
@@ -42,6 +43,7 @@ function writeFills(key: string, fills: MapFills) {
 export const LogisticsMapPage: React.FC = () => {
   const accountId = useAppStore(s => s.activeAccountId);
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const { showToast } = useToast();
   const tracking = useLogisticsServices();
   const bills = useQuery({ queryKey: ['freight-bills', accountId], queryFn: () => api.shippingRoutes.bills(), staleTime: 60_000 });
@@ -108,6 +110,7 @@ export const LogisticsMapPage: React.FC = () => {
         }).catch((cause: unknown) => showToast(cause instanceof Error ? cause.message : 'Could not save to the shop. Kept on this device.', 'error'));
       },
       onNote: (slot, laneId) => setNote(slot && laneId ? { slot, laneId } : null),
+      onGo: href => navigate(href),
     });
     return () => { map.current?.destroy(); map.current = null; };
     // Mounted once the logistics read lands; later reads go through update().
