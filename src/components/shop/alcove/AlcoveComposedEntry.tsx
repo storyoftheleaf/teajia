@@ -99,7 +99,7 @@ export const AlcoveComposedEntry: React.FC<{ entry: ComposedEntry; claims: reado
   });
   const shared = { byMark, open, toggle };
   return (
-    <section className="mx-4 mt-6 grid gap-4 border-t border-tea-border py-5" aria-label="About this tea" data-composed-entry={entry.productId}>
+    <section className="mx-5 mt-10 grid gap-4 border-t border-tea-border pt-9 pb-5 lg:mt-12" aria-label="About this tea" data-composed-entry={entry.productId}>
       {entry.paragraphs.map((paragraph, index) => (
         <Paragraph key={index} paragraph={paragraph} className="text-tea-text" {...shared} />
       ))}

@@ -193,9 +193,9 @@ function listingOpening(item: InventoryItem, fallback: string, teaser = '') {
 }
 
 /**
- * The box line on a tea's page (Adrian, 2026-12-15): what kind of tea this is
- * before anything else, then where it grew and the plant, then what the words
- * in its name mean. Built from the records, never the description, so it does
+ * The box line on a tea's page (Adrian, 2026-12-15): the most defining fact
+ * first (the tree it was picked from), then wider: the kind, the family and
+ * where it grew, then what the words in its name mean. Built from the records, never the description, so it does
  * not repeat About this tea or carry a claim only the lot paragraph can make.
  * A name word with no Wisdom record is left unexplained here and shows up on
  * the research list (needs.mjs) instead of being guessed.
@@ -222,15 +222,19 @@ export function teaIntroduction(item: InventoryItem) {
     : noun ? (noun === 'tuo' ? 'tuo' : `tea ${noun}`) : '';
   const article = (words: string) => (/^[aeiou]/i.test(words) ? 'an' : 'a');
   const { strain, aroma } = plantWords(item);
-  // The tree is the strain's own mother tree: one clause, narrowest last (Adrian, 2026-12-15).
-  const ownTree = item.plantKind === 'mother_tree' && strain;
-  const plant = ownTree
-    ? `picked from the ${strain} mother tree itself${item.plantAgeYears ? `, about ${item.plantAgeYears} years old` : ''}${aroma ? `, of the ${aroma} aroma type` : ''}`
-    : plantClause(item);
   const opening = kindName ? `${kindName}${said ? `, ${article(said)} ${said}` : ''} from ${place}`
     : `${noun ? `A ${noun === 'tuo' ? 'tuo' : `tea ${noun}`}` : 'This tea comes'} from ${place}`;
-  const words = ownTree ? '' : nameWordsSentence(strain, aroma);
-  return [`${opening}${plant ? `, ${plant}` : ''}.`, words].filter(Boolean).join(' ');
+  // The most defining fact first, then wider (Adrian, 2026-12-15): the tree,
+  // its strain and aroma type, then the kind, the family and the place.
+  if (item.plantKind === 'mother_tree' && strain) {
+    const tree = `Picked from the ${strain} mother tree itself${item.plantAgeYears ? `, about ${item.plantAgeYears} years old` : ''}`;
+    const kindWords = kindName ? `${aroma ? `${article(aroma)} ${aroma} ${kindName}` : kindName}${said ? `, ${article(said)} ${said}` : ''} from ${place}`
+      : `${aroma ? `of the ${aroma} aroma type, ` : ''}from ${place}`;
+    return `${tree}: ${kindWords}.`;
+  }
+  const plant = plantClause(item);
+  const lead = plant ? `${plant[0].toUpperCase()}${plant.slice(1)}: ${opening}` : opening;
+  return [`${lead}.`, nameWordsSentence(strain, aroma)].filter(Boolean).join(' ');
 }
 
 /** A word the place already says is not said twice: Phoenix Dancong from Phoenix Mountain reads "Dancong". */
