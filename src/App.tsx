@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback, Suspense } from 'react';
-import { EmblemLoader } from './components/shared/EmblemLoader';
+import { PageOutline, TeaOutline, ArticleOutline } from './components/shared/SectionSkeleton';
 import { lazyPreload, lazyWithRetry } from './lib/lazyWithRetry';
 import { installIntentPreload, registerRoutePreloads } from './lib/routePreload';
 import { teaTableOpen } from './lib/teaTable'; import { favouritesOpen } from './lib/favouritesOpen';
@@ -11,13 +11,13 @@ import { TEA_REFERENCE_ROUTE_PATHS } from './wisdom/reference/previewMode';
 import { useArticleAccess } from './pages/read/publishGate';
 
 const LibraryPreviewAuthorize = lazyWithRetry(() => import('./pages/LibraryPreviewAuthorize'));
-const AdminApp = lazyPreload(() => import('./admin/AdminApp'), EmblemLoader);
+const AdminApp = lazyPreload(() => import('./admin/AdminApp'), PageOutline);
 const MediaViewer = lazyWithRetry(() => import('./components/MediaViewer').then(m => ({ default: m.MediaViewer })));
 const Reader = lazyWithRetry(() => import('./components/Reader').then(m => ({ default: m.Reader })));
-const Shop = lazyPreload(() => import('./components/Shop').then(m => ({ default: m.Shop })), EmblemLoader);
+const Shop = lazyPreload(() => import('./components/Shop').then(m => ({ default: m.Shop })), PageOutline);
 // The real product page for cold loads of /shop/product/:id. Grid taps open
 // the same URL as a modal over the shop instead (background-location routing).
-const ProductPage = lazyPreload(() => import('./pages/ProductPage'), EmblemLoader);
+const ProductPage = lazyPreload(() => import('./pages/ProductPage'), TeaOutline);
 
 // Branches /article/:slug by render mode. Both readers fetch by slug with the
 // SAME query key ['article', slug], so the chosen reader reuses the cached
@@ -54,11 +54,11 @@ function ArticleRouteSwitch() {
 // waits on the loader; it settles to the map if the read fails.
 const ArticleGate: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => {
   const allowed = useArticleAccess(href);
-  if (allowed === 'pending') return <EmblemLoader />;
+  if (allowed === 'pending') return <ArticleOutline />;
   if (!allowed) {
     return (
       <ErrorBoundary>
-        <Suspense fallback={<EmblemLoader />}>
+        <Suspense fallback={<ArticleOutline />}>
           <ReadNotFound />
         </Suspense>
       </ErrorBoundary>
@@ -76,7 +76,7 @@ const PrivateSubjectPhotos = lazyWithRetry(() => import('./components/events/Pri
 const MemberSitPage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitPage })));
 const MemberSitInvitePage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitInvitePage })));
 const EventRecapPage = lazyWithRetry(() => import('./pages/EventRecapPage'));
-const TeaTablePage = lazyPreload(() => import('./pages/TeaTablePage'), EmblemLoader);
+const TeaTablePage = lazyPreload(() => import('./pages/TeaTablePage'), PageOutline);
 const GuestManagement = lazyWithRetry(() => import('./components/events/GuestManagement'));
 const ResetPasswordPage = lazyWithRetry(() => import('./pages/ResetPasswordPage'));
 const OrderStatusPage = lazyWithRetry(() => import('./pages/OrderStatusPage'));
@@ -136,13 +136,13 @@ const TeaTagScanPage = lazyWithRetry(() => import('./pages/TeaTagScanPage'));
 const ShelfPage = lazyWithRetry(() => import('./pages/ShelfPage'));
 const EventsPage = lazyWithRetry(() => import('./pages/EventsPage'));
 const ForYourSpacePage = lazyWithRetry(() => import('./pages/ForYourSpacePage'));
-const SpacesPage = lazyPreload(() => import('./pages/SpacesPage'), EmblemLoader);
+const SpacesPage = lazyPreload(() => import('./pages/SpacesPage'), PageOutline);
 const StartHerePage = lazyWithRetry(() => import('./pages/StartHerePage'));
 const DiscoverPage = lazyWithRetry(() => import('./pages/DiscoverPage'));
 const ArticlePage = lazyWithRetry(() => import('./pages/ArticlePage'));
 const ImmersiveArticlePage = lazyWithRetry(() => import('./pages/ImmersiveArticlePage'));
 // Immersive long-reads (espresso + gold scrolling articles) for the Read section.
-const ReadIndex = lazyPreload(() => import('./pages/read/ReadIndex'), EmblemLoader);
+const ReadIndex = lazyPreload(() => import('./pages/read/ReadIndex'), PageOutline);
 const LeafToLiquor = lazyWithRetry(() => import('./pages/read/LeafToLiquor'));
 const RockRemembers = lazyWithRetry(() => import('./pages/read/RockRemembers'));
 const EarthWaterFire = lazyWithRetry(() => import('./pages/read/EarthWaterFire'));
@@ -174,7 +174,7 @@ const WisdomHomePage = import.meta.env.MODE === 'tea-reference-preview'
   : lazyPreload(() => import('./pages/wisdom/WisdomHomePage'));
 const GlossaryPage = lazyWithRetry(() => import('./pages/wisdom/GlossaryPage'));
 const CraftMoved = lazyWithRetry(() => import('./pages/CraftMoved'));
-const LessonsHub = lazyPreload(() => import('./pages/lessons/LessonsHub'), EmblemLoader);
+const LessonsHub = lazyPreload(() => import('./pages/lessons/LessonsHub'), PageOutline);
 const CultivarIndexPage = lazyWithRetry(() => import('./pages/wisdom/CultivarIndexPage'));
 const CultivarPage = lazyWithRetry(() => import('./pages/wisdom/CultivarPage'));
 const ProducerIndexPage = lazyWithRetry(() => import('./pages/wisdom/ProducerIndexPage'));
@@ -228,7 +228,7 @@ import { InventoryProvider, useInventory } from './context/InventoryContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ImagePreloaderProvider } from './context/ImagePreloaderContext';
 // Your table and Advise load on demand, out of every visitor's first download.
-const AccountPanel = lazyPreload(() => import('./components/AccountPanel').then(m => ({ default: m.AccountPanel })), EmblemLoader);
+const AccountPanel = lazyPreload(() => import('./components/AccountPanel').then(m => ({ default: m.AccountPanel })), PageOutline);
 import type { PanelView } from './components/AccountPanel/types';
 import { useYourTablePage, YOUR_TABLE_PATHS } from './components/AccountPanel/useYourTablePage';
 const GlobalSearch = lazyPreload(() => import('./components/shared/GlobalSearch').then(m => ({ default: m.GlobalSearch })));
@@ -237,8 +237,8 @@ import { LeftSidebar } from './components/LeftSidebar';
 import { BottomTabBar } from './components/BottomTabBar';
 import { SiteMenu } from './components/SiteMenu';
 import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
-const AdvisePage = lazyPreload(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })), EmblemLoader);
-const AboutPage = lazyPreload(() => import('./AboutPage'), EmblemLoader);
+const AdvisePage = lazyPreload(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })), PageOutline);
+const AboutPage = lazyPreload(() => import('./AboutPage'), PageOutline);
 import PrivacyPage from './pages/PrivacyPage';
 import PhotographsPage from './pages/PhotographsPage';
 // The home page. Imported statically, as the page it replaced was: it is the
@@ -992,7 +992,7 @@ const AppContent = () => {
       } transition-[margin,max-width] duration-300`}>
 
       {isAdminRoute ? (
-        <Suspense fallback={<EmblemLoader />}>
+        <Suspense fallback={<PageOutline />}>
           <Routes>
             <Route path="/admin/*" element={
               <AdminApp
@@ -1013,7 +1013,7 @@ const AppContent = () => {
                 <Route path="/" element={
                   hostStoreSlug ? (
                     <ErrorBoundary>
-                      <Suspense fallback={<EmblemLoader />}>
+                      <Suspense fallback={<PageOutline />}>
                         <Storefront
                           slug={hostStoreSlug}
                           onAddToCart={handleAddToCart}
@@ -1031,109 +1031,109 @@ const AppContent = () => {
                 } />
                 <Route path="/article/:slug" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<ArticleOutline />}>
                       <ArticleRouteSwitch />
                     </Suspense>
                   </ErrorBoundary>
                 } />
                 {/* Immersive long-reads, espresso + gold scrolling articles for the Read section. */}
                 <Route path="/read" element={
-                  <ErrorBoundary><Suspense fallback={<EmblemLoader />}><ReadIndex /></Suspense></ErrorBoundary>
+                  <ErrorBoundary><Suspense fallback={<PageOutline />}><ReadIndex /></Suspense></ErrorBoundary>
                 } />
                 <Route path="/read/leaf-to-liquor" element={
-                  <ErrorBoundary><Suspense fallback={<EmblemLoader />}><LeafToLiquor /></Suspense></ErrorBoundary>
+                  <ErrorBoundary><Suspense fallback={<ArticleOutline />}><LeafToLiquor /></Suspense></ErrorBoundary>
                 } />
                 <Route path="/read/leaf-to-liquor/:template" element={
-                  <ErrorBoundary><Suspense fallback={<EmblemLoader />}><LeafToLiquor /></Suspense></ErrorBoundary>
+                  <ErrorBoundary><Suspense fallback={<ArticleOutline />}><LeafToLiquor /></Suspense></ErrorBoundary>
                 } />
                 {/* Every route below is gated: a draft renders ReadNotFound for a
                     visitor and the article for a signed-in owner or editor. See
                     ArticleGate above and src/pages/read/publishGate.ts. (JOBC-2) */}
                 <Route path="/read/rock-remembers" element={
                   <ArticleGate href="/read/rock-remembers">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><RockRemembers /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><RockRemembers /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/earth-water-fire" element={
                   <ArticleGate href="/read/earth-water-fire">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><EarthWaterFire /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><EarthWaterFire /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/before-the-mist" element={
                   <ArticleGate href="/read/before-the-mist">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><BeforeTheMist /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><BeforeTheMist /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 {/* The 10 templates ported from the Tea Article Redesign design project. */}
                 <Route path="/read/atlas" element={
                   <ArticleGate href="/read/atlas">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><AtlasMapOfMountains /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><AtlasMapOfMountains /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/craft" element={
                   <ArticleGate href="/read/craft">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><CraftPotThatRemembers /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><CraftPotThatRemembers /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/porcelain-and-tea" element={
                   <ArticleGate href="/read/porcelain-and-tea">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><CraftRenewalPorcelain /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><CraftRenewalPorcelain /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/essay" element={
                   <ArticleGate href="/read/essay">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><EssayLongWayToCup /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><EssayLongWayToCup /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/field-notes" element={
                   <ArticleGate href="/read/field-notes">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><FieldNotesTwoRoomsBali /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><FieldNotesTwoRoomsBali /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/field-study" element={
                   <ArticleGate href="/read/field-study">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><FieldStudyWaterBeforeLeaf /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><FieldStudyWaterBeforeLeaf /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/history" element={
                   <ArticleGate href="/read/history">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><HistoryTenThousandMornings /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><HistoryTenThousandMornings /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/legend" element={
                   <ArticleGate href="/read/legend">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><LegendImmortalsCliff /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><LegendImmortalsCliff /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/ritual" element={
                   <ArticleGate href="/read/ritual">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><RitualSevenSteeps /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><RitualSevenSteeps /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/tasting" element={
                   <ArticleGate href="/read/tasting">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><TastingVocabularyOfTaste /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><TastingVocabularyOfTaste /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 <Route path="/read/tea-house" element={
                   <ArticleGate href="/read/tea-house">
-                    <ErrorBoundary><Suspense fallback={<EmblemLoader />}><TeaHouseQuietHours /></Suspense></ErrorBoundary>
+                    <ErrorBoundary><Suspense fallback={<ArticleOutline />}><TeaHouseQuietHours /></Suspense></ErrorBoundary>
                   </ArticleGate>
                 } />
                 {/* Read's Lessons shelf: what Craft became when it left the bar
                     (Adrian, 2026-11-27). Old Craft addresses land where each
                     piece went (src/pages/CraftMoved.tsx). */}
                 <Route path="/read/lessons" element={
-                  <ErrorBoundary><Suspense fallback={<EmblemLoader />}>
+                  <ErrorBoundary><Suspense fallback={<PageOutline />}>
                     <LessonsHub />
                   </Suspense></ErrorBoundary>
                 } />
-                <Route path="/craft" element={<Suspense fallback={<EmblemLoader />}><CraftMoved /></Suspense>} />
+                <Route path="/craft" element={<Suspense fallback={<PageOutline />}><CraftMoved /></Suspense>} />
                 <Route path="/craft/*" element={<Navigate to="/read/lessons" replace />} />
                 <Route path="/learn" element={<Navigate to="/read/lessons" replace />} />
                 <Route path="/shop" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<PageOutline />}>
                       <div className="w-full">
                         <Shop teaInventory={teaInventory} teawareInventory={teawareInventory} onAddToCart={handleAddToCart} cartItemCount={cart.length} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} isLoading={inventoryLoading} isError={inventoryError} error={inventoryErrorObj} onRetry={refetchInventory} modalLocation={location} />
                       </div>
@@ -1144,7 +1144,7 @@ const AppContent = () => {
                     this route stays on the shop and the modal opens instead. */}
                 <Route path="/shop/product/:id" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<TeaOutline />}>
                       <ProductPage
                         onAddToCart={handleAddToCart}
                         onCartClick={handleOpenCart}
@@ -1155,21 +1155,21 @@ const AppContent = () => {
                 } />
                 <Route path="/advise" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}><AdvisePage onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} cartItemCount={cart.length} /></Suspense>
+                    <Suspense fallback={<PageOutline />}><AdvisePage onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} cartItemCount={cart.length} /></Suspense>
                   </ErrorBoundary>
                 } />
                 {/* Legacy route, old links to /consult keep working. */}
                 <Route path="/consult" element={<Navigate to="/advise" replace />} />
                 <Route path="/for-your-space" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<PageOutline />}>
                       <ForYourSpacePage />
                     </Suspense>
                   </ErrorBoundary>
                 } />
                 <Route path="/spaces" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<PageOutline />}>
                       <SpacesPage />
                     </Suspense>
                   </ErrorBoundary>
@@ -1177,14 +1177,14 @@ const AppContent = () => {
                 <Route path="/start" element={<Navigate to={{ pathname: OFFERINGS_PATH, search: location.search }} replace />} />
                 <Route path={OFFERINGS_PATH} element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<PageOutline />}>
                       <StartHerePage />
                     </Suspense>
                   </ErrorBoundary>
                 } />
                 <Route path="/discover" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<PageOutline />}>
                       <DiscoverPage />
                     </Suspense>
                   </ErrorBoundary>
@@ -1192,14 +1192,14 @@ const AppContent = () => {
                 {/* The new home page was built at /v2 before it became home; the old address still lands. */}
                 <Route path="/store-launch-playbook" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<PageOutline />}>
                       <StoreLaunchPlaybookPage />
                     </Suspense>
                   </ErrorBoundary>
                 } />
                 <Route path="/collection" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<PageOutline />}>
                       <SharedCollection />
                     </Suspense>
                   </ErrorBoundary>
@@ -1264,46 +1264,46 @@ const AppContent = () => {
                 <Route path="/about" element={<ErrorBoundary><AboutPage /></ErrorBoundary>} />
                 <Route path="/privacy" element={<ErrorBoundary><PrivacyPage /></ErrorBoundary>} />
                 <Route path="/photographs" element={<ErrorBoundary><PhotographsPage /></ErrorBoundary>} />
-                <Route path="/mcp" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><McpPage /></Suspense></ErrorBoundary>} />
+                <Route path="/mcp" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><McpPage /></Suspense></ErrorBoundary>} />
                 {/* /compass is admin-only at /admin/compass, public route removed.
                     Members use /account/journal for tasting; Compass is sourcing + ledger only. */}
                 {tablePage.open
-                  ? YOUR_TABLE_PATHS.map(path => <Route key={path} path={path} element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><AccountPanel asPage onClose={tablePage.leave} /></Suspense></ErrorBoundary>} />)
+                  ? YOUR_TABLE_PATHS.map(path => <Route key={path} path={path} element={<ErrorBoundary><Suspense fallback={<PageOutline />}><AccountPanel asPage onClose={tablePage.leave} /></Suspense></ErrorBoundary>} />)
                   : <Route path="/account" element={<AccountRouteBridge onOpen={() => handleOpenAccount()} />} />}
-                <Route path="/account/journal" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><JournalPage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/collection" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><CollectionPage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/cellar" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><CellarPage /></Suspense></ErrorBoundary>} />
-                {favouritesOpen() && <Route path="/account/favourites" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><FavouritesPage /></Suspense></ErrorBoundary>} />}
-                <Route path="/account/collections" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SharedCollectionsPage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/sits" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><YourSitsPage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/sits/invite" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><MemberSitInvitePage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/sits/:id" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}>
+                <Route path="/account/journal" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><JournalPage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/collection" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><CollectionPage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/cellar" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><CellarPage /></Suspense></ErrorBoundary>} />
+                {favouritesOpen() && <Route path="/account/favourites" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><FavouritesPage /></Suspense></ErrorBoundary>} />}
+                <Route path="/account/collections" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SharedCollectionsPage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/sits" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><YourSitsPage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/sits/invite" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><MemberSitInvitePage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/sits/:id" element={<ErrorBoundary><Suspense fallback={<PageOutline />}>
                   <MemberSitPage renderPhotos={sit => <PrivateSubjectPhotos subject="member-sit" subjectId={sit.id} />} />
                 </Suspense></ErrorBoundary>} />
                 {/* Journey became Your sits (Adrian, 2026-12-02). */}
                 <Route path="/account/journey" element={<MovedTo to="/account/sits" />} />
                 <Route path="/account/journey/sit-invite" element={<MovedTo to="/account/sits/invite" />} />
                 <Route path="/account/journey/sits/:id" element={<MovedTo to={({ id }) => `/account/sits/${encodeURIComponent(id ?? '')}`} />} />
-                <Route path="/dev/library-preview/authorize" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><LibraryPreviewAuthorize /></Suspense></ErrorBoundary>} />
-                <Route path="/signin" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SignInPage /></Suspense></ErrorBoundary>} />
-                <Route path="/signup" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SignUpPage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/settings" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><AccountSettingsPage /></Suspense></ErrorBoundary>} />
+                <Route path="/dev/library-preview/authorize" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><LibraryPreviewAuthorize /></Suspense></ErrorBoundary>} />
+                <Route path="/signin" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SignInPage /></Suspense></ErrorBoundary>} />
+                <Route path="/signup" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SignUpPage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/settings" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><AccountSettingsPage /></Suspense></ErrorBoundary>} />
                 {/* Your page lives in Settings, in the You step. */}
                 <Route path="/account/profile" element={<MovedTo to="/account/settings" hash="#your-page" />} />
-                <Route path="/account/orders" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><OrderHistoryPage /></Suspense></ErrorBoundary>} />
-                {hostCreditOpen() && <Route path="/account/tea-credit" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><TeaCreditPage /></Suspense></ErrorBoundary>} />}
-                <Route path="/account/orders/:id" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><OrderDetailPage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/samples" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SampleHistoryPage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/docs" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><DeveloperDocsPage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/fixes" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SiteFixesPage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/orders" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><OrderHistoryPage /></Suspense></ErrorBoundary>} />
+                {hostCreditOpen() && <Route path="/account/tea-credit" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TeaCreditPage /></Suspense></ErrorBoundary>} />}
+                <Route path="/account/orders/:id" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><OrderDetailPage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/samples" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SampleHistoryPage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/docs" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><DeveloperDocsPage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/fixes" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SiteFixesPage /></Suspense></ErrorBoundary>} />
                 {/* The short address (home board, host-1). */}
                 <Route path="/host" element={<Navigate to="/account/host" replace />} />
                 <Route path="/account/host" element={<ErrorBoundary><Suspense fallback={null}><HostTablePage /></Suspense></ErrorBoundary>} />
                 {/* A host connects ChatGPT or Claude by signing in (OAuth), outside Manage. */}
                 <Route path="/connect/:requestId" element={<ErrorBoundary><Suspense fallback={null}><ConnectAssistantPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/host/:id" element={<ErrorBoundary><Suspense fallback={null}><HostedTablePage /></Suspense></ErrorBoundary>} />
-                <Route path="/pour/:token" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><PourInvitePage /></Suspense></ErrorBoundary>} />
-                <Route path="/account/briefing"element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><BriefingPage /></Suspense></ErrorBoundary>} />
+                <Route path="/pour/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><PourInvitePage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/briefing"element={<ErrorBoundary><Suspense fallback={<PageOutline />}><BriefingPage /></Suspense></ErrorBoundary>} />
                 {CurateStockPreview && <Route path="/ux-preview/curate-stock/*" element={<ErrorBoundary><Suspense fallback={null}><CurateStockPreview /></Suspense></ErrorBoundary>} />}
                 {/* Design harnesses: reachable while developing (and by the browser
                     suite, which runs the dev server), never on the live site. */}
@@ -1314,38 +1314,38 @@ const AppContent = () => {
                   <Route path="/design/system" element={<ErrorBoundary><Suspense fallback={null}><DesignSystemShowcase /></Suspense></ErrorBoundary>} />
                   {WisdomPilotPreview && <Route path="/preview/wisdom-pilot/*" element={<ErrorBoundary><Suspense fallback={null}><WisdomPilotPreview /></Suspense></ErrorBoundary>} />}
                 </>)}
-                <Route path="/events" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><EventsPage /></Suspense></ErrorBoundary>} />
-                {teaTableOpen() && <Route path="/tea-table" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><TeaTablePage /></Suspense></ErrorBoundary>} />}
+                <Route path="/events" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><EventsPage /></Suspense></ErrorBoundary>} />
+                {teaTableOpen() && <Route path="/tea-table" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TeaTablePage /></Suspense></ErrorBoundary>} />}
                 <Route path="/tea-feed" element={<Navigate to={teaTableOpen() ? '/tea-table' : '/'} replace />} />
-                <Route path="/event/:slug" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><EventLanding onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
-                <Route path="/sits/casual/:slug" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><CasualSitRecapPage /></Suspense></ErrorBoundary>} />
-                <Route path="/sit/:code" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SitLinkPage onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
-                <Route path="/after-sit" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><AfterSitPage onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
-                <Route path="/event/:slug/recap" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><EventRecapPage /></Suspense></ErrorBoundary>} />
-                <Route path="/m/:magicToken" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><GuestManagement onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
-                <Route path="/order/:ref" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><OrderStatusPage /></Suspense></ErrorBoundary>} />
-                <Route path="/reset-password" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><ResetPasswordPage /></Suspense></ErrorBoundary>} />
-                <Route path="/journey" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><JourneyPage /></Suspense></ErrorBoundary>} />
-                <Route path="/passport/:token" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><PassportPage /></Suspense></ErrorBoundary>} />
-                <Route path="/invite/:token" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><GuestInviteClaimPage /></Suspense></ErrorBoundary>} />
-                <Route path="/s/:sampleId" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SamplePage /></Suspense></ErrorBoundary>} />
-                <Route path="/share/:token" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><ShareCardPage /></Suspense></ErrorBoundary>} />
-                <Route path="/c/:slug" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><PublicCollectionPage onAddToCart={handleAddToCart} onOpenCart={handleOpenCart} /></Suspense></ErrorBoundary>} />
-                <Route path="/session/:id" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><SessionPage /></Suspense></ErrorBoundary>} />
-                <Route path="/join" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><JoinPage /></Suspense></ErrorBoundary>} />
-                <Route path="/join/:code" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><JoinPage /></Suspense></ErrorBoundary>} />
-                <Route path="/t/:token" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><TableCardPage /></Suspense></ErrorBoundary>} />
+                <Route path="/event/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><EventLanding onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
+                <Route path="/sits/casual/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><CasualSitRecapPage /></Suspense></ErrorBoundary>} />
+                <Route path="/sit/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SitLinkPage onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
+                <Route path="/after-sit" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><AfterSitPage onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
+                <Route path="/event/:slug/recap" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><EventRecapPage /></Suspense></ErrorBoundary>} />
+                <Route path="/m/:magicToken" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><GuestManagement onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
+                <Route path="/order/:ref" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><OrderStatusPage /></Suspense></ErrorBoundary>} />
+                <Route path="/reset-password" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ResetPasswordPage /></Suspense></ErrorBoundary>} />
+                <Route path="/journey" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><JourneyPage /></Suspense></ErrorBoundary>} />
+                <Route path="/passport/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><PassportPage /></Suspense></ErrorBoundary>} />
+                <Route path="/invite/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><GuestInviteClaimPage /></Suspense></ErrorBoundary>} />
+                <Route path="/s/:sampleId" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SamplePage /></Suspense></ErrorBoundary>} />
+                <Route path="/share/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ShareCardPage /></Suspense></ErrorBoundary>} />
+                <Route path="/c/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><PublicCollectionPage onAddToCart={handleAddToCart} onOpenCart={handleOpenCart} /></Suspense></ErrorBoundary>} />
+                <Route path="/session/:id" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SessionPage /></Suspense></ErrorBoundary>} />
+                <Route path="/join" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><JoinPage /></Suspense></ErrorBoundary>} />
+                <Route path="/join/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><JoinPage /></Suspense></ErrorBoundary>} />
+                <Route path="/t/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TableCardPage /></Suspense></ErrorBoundary>} />
                 {/* A printed tea tag's QR (HTTPS://TEAJIA.COM/Q/V1T10): opens the tea in Curate. */}
-                <Route path="/q/:code" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><TeaTagScanPage /></Suspense></ErrorBoundary>} />
+                <Route path="/q/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TeaTagScanPage /></Suspense></ErrorBoundary>} />
                 {/* Stock spine step 5: standalone public shelf. /u/ avoids the /t/:token collision. */}
-                <Route path="/u/:slug" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><ShelfPage /></Suspense></ErrorBoundary>} />
-                <Route path="/find-a-table" element={<ErrorBoundary><Suspense fallback={<EmblemLoader />}><FindATable /></Suspense></ErrorBoundary>} />
+                <Route path="/u/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ShelfPage /></Suspense></ErrorBoundary>} />
+                <Route path="/find-a-table" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><FindATable /></Suspense></ErrorBoundary>} />
                 {teaHouseRoutes()}
                 {/* Legacy community URL now points to the network directory. */}
                 <Route path="/community" element={<Navigate to="/find-a-table" replace />} />
                 <Route path="/store/:slug" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<PageOutline />}>
                       <Storefront
                         onAddToCart={handleAddToCart}
                         onCartClick={handleOpenCart}
@@ -1357,20 +1357,20 @@ const AppContent = () => {
                 } />
                 <Route path="/people/:slug" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<PageOutline />}>
                       <FollowRenamedPerson><ContributorProfilePage /></FollowRenamedPerson>
                     </Suspense>
                   </ErrorBoundary>
                 } />
                 <Route path="/people/:slug/favorites" element={
-                  <ErrorBoundary><Suspense fallback={<EmblemLoader />}><FollowRenamedPerson><ProfileFavoritesPage /></FollowRenamedPerson></Suspense></ErrorBoundary>
+                  <ErrorBoundary><Suspense fallback={<PageOutline />}><FollowRenamedPerson><ProfileFavoritesPage /></FollowRenamedPerson></Suspense></ErrorBoundary>
                 } />
                 <Route path="/people/:slug/pay" element={
-                  <ErrorBoundary><Suspense fallback={<EmblemLoader />}><FollowRenamedPerson><ProfilePaymentPage onAddToCart={handleAddToCart} /></FollowRenamedPerson></Suspense></ErrorBoundary>
+                  <ErrorBoundary><Suspense fallback={<PageOutline />}><FollowRenamedPerson><ProfilePaymentPage onAddToCart={handleAddToCart} /></FollowRenamedPerson></Suspense></ErrorBoundary>
                 } />
                 <Route path="/people" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<EmblemLoader />}>
+                    <Suspense fallback={<PageOutline />}>
                       <ContributorsIndexPage />
                     </Suspense>
                   </ErrorBoundary>
@@ -1400,7 +1400,7 @@ const AppContent = () => {
 
       {viewState === 'READER' && selectedStory && (
          <ImagePreloaderProvider>
-           <Suspense fallback={<EmblemLoader />}>
+           <Suspense fallback={<ArticleOutline />}>
              <Reader
                story={selectedStory}
                onBack={handleBackToBrowse}
@@ -1418,7 +1418,7 @@ const AppContent = () => {
       )}
 
       {viewState === 'STORY_VIEW' && selectedStory && (
-         <Suspense fallback={<EmblemLoader />}>
+         <Suspense fallback={<ArticleOutline />}>
            <MediaViewer
               story={selectedStory}
               onBack={handleBackToBrowse}
@@ -1430,11 +1430,11 @@ const AppContent = () => {
       )}
 
       {selectedPerson && (
-         <Suspense fallback={<EmblemLoader />}><ContributorProfile person={selectedPerson} onClose={() => setSelectedPerson(null)} /></Suspense>
+         <Suspense fallback={null}><ContributorProfile person={selectedPerson} onClose={() => setSelectedPerson(null)} /></Suspense>
       )}
 
       {sharingStory && (
-         <Suspense fallback={<EmblemLoader />}><ShareModal story={sharingStory} onClose={() => setSharingStory(null)} /></Suspense>
+         <Suspense fallback={null}><ShareModal story={sharingStory} onClose={() => setSharingStory(null)} /></Suspense>
       )}
 
       {/* --- GLOBAL SEARCH --- */}

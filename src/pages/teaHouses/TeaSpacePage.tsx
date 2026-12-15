@@ -11,7 +11,7 @@ import {
   SpaceOwnerBar, SpacePhotoEditButton, SpacePhotos, SpaceWords, useSpacePhotoEdit, useTeaSpaceOwner,
 } from '../../components/host/TeaSpacePageEditor';
 import { LoadFailed } from '../../components/shared/LoadFailed';
-import { EmblemLoader } from '../../components/shared/EmblemLoader';
+import { PageOutline } from '../../components/shared/SectionSkeleton';
 import { useSignedIn } from '../../hooks/useMayHost';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
@@ -62,7 +62,7 @@ export default function TeaSpacePage() {
     </Link>
   );
 
-  if (query.isPending || (signedIn && owner.answer.isPending)) return <EmblemLoader />;
+  if (query.isPending || (signedIn && owner.answer.isPending)) return <PageOutline />;
   if (!space) {
     return (
       <TeaSpaceRoot testId="tea-space-page" padNav>

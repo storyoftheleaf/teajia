@@ -96,11 +96,11 @@ test.describe(`half-open: site ${SITE_SET}, worker ${WORKER_SET}`, () => {
 
       const finalPath = new URL(page.url()).pathname;
       const notFound = await page.getByText('Page not found', { exact: true }).isVisible().catch(() => false);
-      // EmblemLoader (src/components/shared/EmblemLoader.tsx): the emblem alone, with no words beside it.
-      // Manage keeps an idle emblem in its layout, so there this check reads every page as loading; it is
-      // left to the screenshot there.
-      const loaderLeft = door.path.startsWith('/admin') ? false : await page.locator('[class*="min-h-[45vh]"]:has(svg)').evaluateAll(
-        nodes => nodes.some(n => (n as HTMLElement).offsetParent !== null && !(n as HTMLElement).innerText.trim()),
+      // A page still waiting shows its outline (PageShape in SectionSkeleton: role=status, aria-busy) or, for the
+      // few non-page waits, the emblem alone (EmblemLoader). Manage keeps an idle emblem in its layout, so there
+      // this check reads every page as loading; it is left to the screenshot there.
+      const loaderLeft = door.path.startsWith('/admin') ? false : await page.locator('[aria-busy="true"][role="status"], [class*="min-h-[45vh]"]:has(svg)').evaluateAll(
+        nodes => nodes.some(n => (n as HTMLElement).offsetParent !== null && (n.getAttribute('aria-busy') === 'true' || !(n as HTMLElement).innerText.trim())),
       ).catch(() => false);
       const text = (await page.locator('main').first().innerText().catch(() => '')) || (await page.locator('body').innerText());
       const errorMatch = text.match(ERROR_WORDS)?.[0] ?? null;
