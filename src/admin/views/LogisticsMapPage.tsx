@@ -6,15 +6,15 @@ import { rateToUsd } from '../../lib/currency';
 import { useCustomers, useProducts } from '../hooks/useAdminData';
 import { useRates } from '../hooks/useRates';
 import { useToast } from '../components/Toast';
-import { useShopDefaultAccount, SHOP_DEFAULT_KEY } from '../components/inventory/ShopFreightDefault';
+import { useShopDefaultAccount } from '../components/inventory/ShopFreightDefault';
 import { mountLogisticsMap, applyFill, type MapFills, type MapHandle } from '../logisticsMap/engine';
 import { buildMapData, placeSave, sellerLabel, type MapVendor } from '../logisticsMap/mapData';
 
 // Purchases > Map (Adrian, 2026-12-15): how the tea travels, as a globe that
 // zooms into a sea chart, with the route log, a parcel to weigh and every gap
-// to fill. Figures that belong to the shop save to the shop: a service's rate,
-// the shop freight rate, where a seller is. The rest of what he fills in (days,
-// paperwork, hubs) stays on this device until the shop has a place for it.
+// to fill. Where a seller is saves to their contact. A rate typed here is a
+// what-if on this device: shelf prices change only in Shipping rates. Days,
+// paperwork and hubs stay on this device until the shop has a place for them.
 
 const EMPTY: MapFills = { v: {}, bills: {}, sellers: {}, via: null, paper: {} };
 const storeKey = (accountId: string | null) => `teajia-logistics-map-v1:${accountId ?? 'none'}`;
@@ -63,8 +63,8 @@ export const LogisticsMapPage: React.FC = () => {
   const fills = useRef<MapFills>(readFills(key));
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MapHandle | null>(null);
-  const latest = useRef({ data, vendors, services: tracking.data?.services ?? [] });
-  latest.current = { data, vendors, services: tracking.data?.services ?? [] };
+  const latest = useRef({ data, vendors });
+  latest.current = { data, vendors };
 
   const ready = Boolean(tracking.data);
   useEffect(() => {
@@ -74,20 +74,7 @@ export const LogisticsMapPage: React.FC = () => {
       writeFills(key, fills.current);
     };
     const toShop = async (id: string, field: string, value: unknown): Promise<boolean> => {
-      const { services, vendors: sellers } = latest.current;
-      const rate = value as { n: number; cur: string; basis?: 'kg' | 'm3' } | null;
-      if (id.startsWith('svc:') && field === 'rate' && rate) {
-        const s = services.find(x => `svc:${x.id}` === id);
-        if (!s) return false;
-        await api.logistics.saveService(s.id, { logistics_company_id: s.logistics_company_id, logistics_company_name: s.logistics_company_name, name: s.name, mode: s.mode, basis: rate.basis ?? s.basis, rate: rate.n, currency: rate.cur });
-        await queryClient.invalidateQueries({ queryKey: ['logistics-tracking'] });
-        return true;
-      }
-      if (id === 'cn-air' && field === 'rate' && rate && (rate.basis ?? 'kg') === 'kg' && accountId) {
-        await api.accounts.update(accountId, { default_shipping_rate_per_kg: rate.n, default_shipping_rate_currency: rate.cur });
-        await Promise.all([[SHOP_DEFAULT_KEY], ['shop-freight-default'], ['products']].map(queryKey => queryClient.invalidateQueries({ queryKey })));
-        return true;
-      }
+      const { vendors: sellers } = latest.current;
       if (id.startsWith('seller:') && field === 'place' && typeof value === 'string') {
         const seller = sellers.find(v => sellerLabel(v) === id.slice(7));
         const where = placeSave(value);
