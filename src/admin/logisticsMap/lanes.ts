@@ -5,6 +5,10 @@
 
 export type LaneStatus = 'running' | 'possible' | 'unknown';
 export type GoodsAnswer = 'yes' | 'maybe' | 'hard' | 'unknown';
+export type WayKind = 'post' | 'courier' | 'forwarder' | 'warehouse' | 'carry' | 'hand';
+
+/** One way to send along a lane: the official post, a courier, a forwarder, a fulfilment warehouse. */
+export interface LaneWay { kind: WayKind; name: string; cost: string | null; days: string | null; min: string | null; challenge: string | null }
 
 export interface Lane {
   id: string; from: string; to: string;
@@ -17,11 +21,20 @@ export interface Lane {
   tea: GoodsAnswer; teaware: GoodsAnswer;
   carrier: string | null; allIn: string | null; days: string | null; cost: string | null;
   duty: string | null; paperwork: string | null; next: string | null;
+  ways: LaneWay[];
   note: string;
 }
 
 const STATUSES: LaneStatus[] = ['running', 'possible', 'unknown'];
 const ANSWERS: GoodsAnswer[] = ['yes', 'maybe', 'hard', 'unknown'];
+const KINDS: WayKind[] = ['post', 'courier', 'forwarder', 'warehouse', 'carry', 'hand'];
+
+/** `way: kind | name | cost | days | minimum | challenge`, empty parts left out. */
+function parseWay(line: string): LaneWay | null {
+  const [kind, name, cost, days, min, challenge] = line.split('|').map(p => p.trim() || null);
+  if (!name || !KINDS.includes(kind as WayKind)) return null;
+  return { kind: kind as WayKind, name, cost: cost ?? null, days: days ?? null, min: min ?? null, challenge: challenge ?? null };
+}
 const pick = <T extends string>(v: string | undefined, of: readonly T[], or: T): T => (of as readonly string[]).includes(v ?? '') ? v as T : or;
 
 /** One lane file, or null when it has no head block or no id and destination. */
@@ -29,9 +42,13 @@ export function parseLane(raw: string): Lane | null {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(raw);
   if (!m) return null;
   const head: Record<string, string> = {};
+  const ways: LaneWay[] = [];
   for (const line of m[1].split(/\r?\n/)) {
     const at = line.indexOf(':');
-    if (at > 0) head[line.slice(0, at).trim()] = line.slice(at + 1).trim();
+    if (at <= 0) continue;
+    const key = line.slice(0, at).trim();
+    const value = line.slice(at + 1).trim();
+    if (key === 'way') { const way = parseWay(value); if (way) ways.push(way); } else head[key] = value;
   }
   const text = (k: string) => head[k] || null;
   if (!head.id || !head.b) return null;
@@ -43,6 +60,7 @@ export function parseLane(raw: string): Lane | null {
     tea: pick(head.tea, ANSWERS, 'unknown'), teaware: pick(head.teaware, ANSWERS, 'unknown'),
     carrier: text('carrier'), allIn: text('all_in'), days: text('days'), cost: text('cost'),
     duty: text('duty'), paperwork: text('paperwork'), next: text('next'),
+    ways,
     note: m[2].trim(),
   };
 }

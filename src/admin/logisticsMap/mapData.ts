@@ -186,7 +186,7 @@ export function buildMapData(input: MapInputs): Omit<MapData, 'fills'> {
     r.lane = lanes.find(l => l.covers.includes(r.id) || (l.fromCountry != null && l.b === r.b && countryOf(r.a) === l.fromCountry))?.id;
   }
   for (const l of lanes) {
-    if (routes.some(r => r.lane === l.id)) continue;
+    if (l.a === l.b || routes.some(r => r.lane === l.id)) continue;
     routes.push({ id: `lane:${l.id}`, lane: l.id, from: l.from, to: l.to, a: l.a, b: l.b, name: `${l.from} to ${l.to}`, mode: null, basis: 'kg', rate: null, carrier: null, days: null, chal: null, border: BORDER_INTO[l.b] ?? null, facts: [] });
   }
 

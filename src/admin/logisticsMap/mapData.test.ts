@@ -77,6 +77,9 @@ describe('logistics map data', () => {
       expect(['running', 'possible', 'unknown']).toContain(l.status);
     }
     expect(parseLane('no head block')).toBeNull();
+    expect(parseLane('---\nid: y\nb: us\nway: post | Pos Indonesia | | 12 days | | Paused in 2025\nway: boat | Not a kind\n---\n')?.ways).toEqual([
+      { kind: 'post', name: 'Pos Indonesia', cost: null, days: '12 days', min: null, challenge: 'Paused in 2025' },
+    ]);
     expect(parseLane('---\nid: x\nb: us\ntea: perhaps\n---\nNotes')).toMatchObject({ id: 'x', tea: 'unknown', status: 'unknown', note: 'Notes' });
   });
 
@@ -87,6 +90,7 @@ describe('logistics map data', () => {
     expect(d.routes.find(r => r.id === 'au')?.lane).toBe('bali-australia');
     expect(d.routes.find(r => r.id === 'lane:china-australia')).toMatchObject({ a: 'guangzhou', b: 'australia', border: 'au' });
     expect(d.routes.every(r => r.lane)).toBe(true);
+    expect(d.routes.some(r => r.lane === 'australia-australia')).toBe(false);
   });
 
   it('asks where the sellers are second, and keeps China-only sellers apart', () => {

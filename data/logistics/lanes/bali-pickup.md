@@ -1,7 +1,7 @@
 ---
 id: bali-pickup
-from: Bali
-to: Bali pickup
+from: The shop
+to: Bali
 a: bali-shop
 b: pickup
 covers: pickup
@@ -14,6 +14,7 @@ days: When agreed
 cost: Free
 duty:
 paperwork:
+way: hand | Handed over in Bali | Free | When agreed | |
 next:
 ---
 
