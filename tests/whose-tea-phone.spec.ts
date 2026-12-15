@@ -1,6 +1,8 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, openCompass } from './helpers/compassHarness';
 
+test.use({ hasTouch: true });
+
 const entryId = 'whose-tea-phone';
 const source = { id: entryId, name: 'Chen Nian Mu Shu Dancong', given_name: 'Aged Mother Tree Dancong', category: 'tea', type: 'Oolong', form: 'Loose', year: 2006, status: 'noted', photos: '[]', audio_clips: '[]', price_amount: 450, price_currency: 'Yuan', price_per_unit_grams: 250, created_at: '2026-12-15T00:00:00Z', updated_at: '2026-12-15T00:00:00Z' };
 
