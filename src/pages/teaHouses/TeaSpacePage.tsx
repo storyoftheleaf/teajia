@@ -6,12 +6,11 @@ import { Icons } from '../../components/Icons';
 import {
   ActionBand, Band, BandDrawing, BandImage, BandKicker, BandLine, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../../components/teaSpace/TeaSpaceBands';
-import { KettleDrawing, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
+import { TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
 import {
   SpaceOwnerBar, SpacePhotoEditButton, SpacePhotos, SpaceWords, useSpacePhotoEdit, useTeaSpaceOwner,
 } from '../../components/host/TeaSpacePageEditor';
 import { LoadFailed } from '../../components/shared/LoadFailed';
-import { Button } from '../../components/shared/Button';
 import { PhotoSheet } from '../../components/teaTable/PhotoSheet';
 import { isBandFilm } from '../../components/teaSpace/TeaSpaceBands';
 import { PageOutline } from '../../components/shared/SectionSkeleton';
@@ -25,8 +24,9 @@ import { isTeajiaWork, keeperLinkLabel, photosByPart, useTeaSpace, type PublicTe
  * will never show the location, just how beautiful the place is. A little bit
  * around the design aesthetic, the concept, and it can link to whose space it
  * is." The cover photograph with its name and one line on its look; then the
- * owner's three answers, each beside one of their photographs (the room, the
- * table, how tea is poured here); the rest of the photographs; whose space it
+ * owner's answers, each beside one of their photographs (the room and the
+ * table; how tea is poured belongs to each sit, not the space: Adrian,
+ * 2026-12-15, "It can change every time"); the rest of the photographs; whose space it
  * is; and a seat. Its area shows ("It's the area, not the point"); never an
  * address or a map, which stay with guests the host says yes to.
  *
@@ -40,9 +40,8 @@ import { isTeajiaWork, keeperLinkLabel, photosByPart, useTeaSpace, type PublicTe
  */
 
 const ANSWERS = [
-  { key: 'room', kicker: 'The room', short: 'The room', drawing: <TeaTableDrawing />, hint: 'What it is made of, the light, what you see from where you sit.' },
-  { key: 'table', kicker: 'The table', short: 'The table', drawing: <TwoCupsDrawing />, hint: 'The table itself, and what is always on it.' },
-  { key: 'pour', kicker: 'How tea is poured here', short: 'The pour', drawing: <KettleDrawing />, hint: 'The way a sit goes in this room.' },
+  { key: 'room', kicker: 'The room', drawing: <TeaTableDrawing />, hint: 'What it is made of, the light, what you see from where you sit.' },
+  { key: 'table', kicker: 'The table', drawing: <TwoCupsDrawing />, hint: 'The table itself, and what is always on it.' },
 ] as const;
 
 export default function TeaSpacePage() {
@@ -176,7 +175,7 @@ export default function TeaSpacePage() {
       )}
 
       {(keeper || served || hostHere) && (
-        <Band label={`Whose space ${space.name} is`} testId="tea-space-people" id="whose">
+        <Band label={`Whose space ${space.name} is`} testId="tea-space-people">
           <div className="tsp-people">
             {keeper ? (
               <div data-testid="tea-space-owner">
@@ -246,27 +245,17 @@ type Part = (typeof ANSWERS)[number];
 
 /**
  * The space read top to bottom (Adrian, 2026-12-15, round five "The plate and
- * the walk-through"): a short row to jump to each part, then each part's words
+ * the walk-through"): each part's words
  * with its own photographs right under them, then where it is. Every
  * photograph sits with the words about what it shows; none shows on its own.
  */
 function SpaceWalk({ space, parts, photos }: { space: PublicTeaSpace; parts: readonly Part[]; photos: string[] }) {
   const stills = photos.filter(src => !isBandFilm(src));
   const shared = photosByPart(stills, parts.length);
-  const whose = Boolean(space.keeper || space.served_by);
-  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return (
     <>
-      {(parts.length > 1 || whose) && (
-        <nav className="tsb-wrap tsp-walk-nav" aria-label={`Parts of ${space.name}`}>
-          {parts.map(part => (
-            <Button key={part.key} type="button" variant="chip" onClick={() => jump(`part-${part.key}`)}>{part.short}</Button>
-          ))}
-          {whose && <Button type="button" variant="chip" onClick={() => jump('whose')}>Whose space</Button>}
-        </nav>
-      )}
       {parts.map((part, index) => (
-        <Band key={part.key} testId={`tea-space-part-${part.key}`} id={`part-${part.key}`}>
+        <Band key={part.key} testId={`tea-space-part-${part.key}`}>
           <h2 className="tsb-kicker">{part.kicker}</h2>
           <BandLine>{space[part.key]}</BandLine>
           {shared[index].length > 0 && (
