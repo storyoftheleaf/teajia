@@ -1,0 +1,26 @@
+# Speed: the front page is there the moment you type teajia.com
+
+Adrian, 2026-12-15: "The goal is you type it in and it's there instantly. It's fast and responsive." This file holds the measured state of a first visit, the rules that keep it fast, and the remaining work ranked by what it saves. Change it in the same commit as any change to what a first visit downloads.
+
+## How to measure
+
+A first visit to `/` on an iPhone-sized page with a slow 4G link (1.6 Mbit/s, 150 ms), cache empty. Chromium through Playwright, with `Network.emulateNetworkConditions`; WebKit (Safari's engine) through `apt install webkit2gtk-driver xvfb` and `WebKitWebDriver`, because the Playwright WebKit download is blocked in the cloud. Record the largest picture's paint time (LCP), bytes by kind and request count. Test a build with `npx vite build && npx vite preview` and route `/api/**` to the live site.
+
+| Date | LCP (slow 4G) | Fonts | Images | Scripts | Styles |
+|---|---|---|---|---|---|
+| 2026-12-15, before | 7.4 s | 18 files, 540 KB | 630 KB | 350 KB | 86 KB |
+| 2026-12-15, after fonts and photos | 3.3 s | 8 files, 250 KB | 245 KB | 350 KB | 86 KB |
+
+## Rules
+
+- **Fonts are downloaded once per family, style and subset.** Google serves one variable file for every weight; `scripts/dedupe-fonts.mjs` (run after `build-fonts.mjs`) folds the faces into one with a weight range. `fonts.css` is cached for a year under a fixed name, so a change to it bumps the `?v=` on its link in `index.html`, and the font files it names are never renamed in place.
+- **A photo is sent at the size it is shown.** The home opener has 640, 960 and 1200 px copies in a `srcset`, and `index.html` preloads the same choice on `/` before any script runs. Small pictures (the home doors show at 84 to 120 px) are stored at about twice that size.
+- **The first download holds only what the first page draws.** Search, editors and owner tools load in their own files (`lazyPreload` / `lazyWithRetry`), and an owner-only part renders only for the owner. See "A section opens without waiting on its code" in [layout.md](layout.md).
+- **Startup never shows Reload for someone else's error.** Only a failure of Teajia's own scripts, or 20 s with nothing, brings up Reload (`index.html`); in-app browsers and extensions throw their own errors.
+
+## Still to do, biggest saving first
+
+1. **Scripts, 350 KB.** The entry file (about 180 KB) still carries Read's story editing, Wisdom's frame, the tea compass, samples and ledger stores and Manage data hooks; the icons (38 KB) and motion (44 KB) files load on the home page too. Move each behind its first use.
+2. **Styles, 86 KB compressed.** One stylesheet holds every page's rules (`card-utilities.css` alone is over 3,000 lines). Split section styles out with their sections.
+3. **Data waits.** The home page asks `/api/products/public` (35 KB) and five small reads after the scripts run; API calls from the edge take 0.5 to 1.6 s. Cache public reads at the edge and try Smart Placement.
+4. **Fonts, 250 KB.** Two serif families (Cormorant Garamond and Lora) plus Plus Jakarta Sans, each with an extended-Latin file. Subsetting to the letters used, or one serif instead of two, is a look decision for Adrian.

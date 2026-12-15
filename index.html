@@ -81,7 +81,19 @@
          Built from Google Fonts woff2 into /public/fonts by scripts/build-fonts.mjs.
          Latin + latin-ext subsets for the four critical families; Noto Serif SC and
          Ma Shan Zheng are text-subsetted to the Chinese glyphs the site actually uses. -->
-    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=2">
+    <!-- The home opener is the largest thing on a first visit: fetch it with
+         the page, not after the scripts (same srcset as HomeV2Page). -->
+    <script>
+      if (location.pathname === '/') {
+        const l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
+        l.href = '/home/teapots-sepia.webp';
+        l.imageSrcset = '/home/teapots-sepia-640.webp 640w, /home/teapots-sepia-960.webp 960w, /home/teapots-sepia-1200.webp 1200w, /home/teapots-sepia.webp 1496w';
+        l.imageSizes = '(min-width: 1024px) 40vw, 100vw';
+        document.head.appendChild(l);
+      }
+    </script>
 </head>
   <body class="font-sans" style="scrollbar-gutter: stable; -webkit-font-smoothing: antialiased;">
     <!-- Skip to main content link for keyboard/screen reader users -->

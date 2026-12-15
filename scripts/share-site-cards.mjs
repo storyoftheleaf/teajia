@@ -57,8 +57,8 @@ const cardBody = (card) => `<div class="frame"></div>
 
 const page = (card) => `<!doctype html><html><head><meta charset="utf-8"><style>
 
-@font-face { font-family: 'Cormorant Garamond'; font-weight: 400; src: url(${font('cormorant-garamond-400-normal-latin.woff2')}); }
-@font-face { font-family: 'Cormorant Garamond'; font-weight: 500; font-style: italic; src: url(${font('cormorant-garamond-500-italic-latin.woff2')}); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 400; src: url(${font('cormorant-garamond-300-normal-latin.woff2')}); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 500; font-style: italic; src: url(${font('cormorant-garamond-300-italic-latin.woff2')}); }
 @font-face { font-family: 'Lora'; font-weight: 400; src: url(${font('lora-400-normal-latin.woff2')}); }
 @font-face { font-family: 'Jakarta'; src: url(${font('PlusJakartaSans-Regular.ttf')}); }
 * { margin: 0; box-sizing: border-box; }
