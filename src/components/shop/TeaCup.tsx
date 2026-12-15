@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { resolveTermLabel } from '../../data/tastingTaxonomy';
@@ -30,14 +31,17 @@ export function cupWords(item: Pick<InventoryItem, 'tasting' | 'tastingSource'>,
 }
 
 /**
- * The tasting place that closes a tea's facts box: what is in the cup, and the
- * way for anyone to add their own tasting.
+ * The tasting place that closes a tea's facts box: what is in the cup, then
+ * Add your tasting and Add to Favourites as one pair of equal buttons
+ * (Adrian, 2026-12-15: the two were not lined up).
  */
-export function TeaCup({ item, onTaste, written }: {
+export function TeaCup({ item, onTaste, written, favourite }: {
   item: InventoryItem;
   onTaste?: () => void;
   /** This reader already wrote a tasting for this tea: the button reopens it. */
   written?: boolean;
+  /** Add to Favourites (FavouriteButton), set beside Add your tasting. */
+  favourite?: ReactNode;
 }) {
   const { data } = useQuery({
     queryKey: ['people-found', item.id],
@@ -45,14 +49,19 @@ export function TeaCup({ item, onTaste, written }: {
     staleTime: 5 * 60_000,
   });
   const words = cupWords(item, data?.found ?? []);
-  if (!words.length && !onTaste) return null;
+  if (!words.length && !onTaste && !favourite) return null;
   return (
     <div className="tea-cup" data-testid="tea-cup">
       {words.length > 0 && <>
         <p className="tea-facts__label tea-cup__label">In the cup</p>
         <p className="tea-cup__words">{words.map((word, index) => <span key={word}>{index > 0 && <span aria-hidden="true" className="tea-cup__dot"> · </span>}{word}</span>)}</p>
       </>}
-      {onTaste && <Button variant="quiet" size="sm" className="tea-cup__add" onClick={onTaste}>{written ? 'Your tasting' : 'Add your tasting'}</Button>}
+      {(onTaste || favourite) && (
+        <div className="tea-product-ribbon tea-cup__actions" role="group" aria-label="Your tea actions">
+          {onTaste && <Button variant="quiet" onClick={onTaste}>{written ? 'Your tasting' : 'Add your tasting'}</Button>}
+          {favourite}
+        </div>
+      )}
     </div>
   );
 }

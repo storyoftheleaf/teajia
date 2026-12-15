@@ -31,6 +31,7 @@ import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import { TeaReference, type TeaReferenceProduct } from '../wisdom/TeaReference';
 import { useProductImpressions } from './ProductImpressions';
 import { TeaCup } from './TeaCup';
+import { FavouriteButton } from './FavouriteButton';
 import { resolveProductResearch } from '../../wisdom/productResearch';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
@@ -653,7 +654,8 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         tasting={characterBand}
         ownTasting={ownTasting}
         cup={item.category === 'tea' ? <TeaCup item={item} written={Boolean(tastingEntry)}
-          onTaste={wisdomPilot?.externalReference || !onTaste ? undefined : () => onTaste(item, 'notes')} /> : undefined}
+          onTaste={wisdomPilot?.externalReference || !onTaste ? undefined : () => onTaste(item, 'notes')}
+          favourite={wisdomPilot?.externalReference || privatePreview ? undefined : <FavouriteButton productId={item.id} />} /> : undefined}
         reading={reading}
         related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}

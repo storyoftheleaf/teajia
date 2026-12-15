@@ -236,7 +236,7 @@ when they are written.
 | Choosing leads and depths | The composer and the judge read this file whole and lead with the deepest one or two ladders; a coded `leadLadders()` in `composeInputs.ts` | prompt live; the coded choice is still to build |
 | What is missing, ranked by how many teas need it | `scripts/tea-wisdom-compose/needs.mjs` (`--ladders`: each tea on its ladders, rungs written per ladder, teas with no plant fact) | live at line depth; paragraph and why depths to add |
 | The entry's checks | `entryProblems` in `composeInputs.ts`: every valuable fact told, never hedged ("grower's word"), no keeping tips, no more than 400 words | live |
-| The page's first screen | `TeaFactsBox`: region, Chinese name, the year beside the plant (`plantFigure()`), one plain line | live (PR 968) |
+| The page's first screen | `TeaFactsBox`: region, Chinese name, the year beside the plant (`plantFigure()`), one plain line, most defining fact first (the tree), then wider (kind, family, place) | live (PR 968) |
 | Notes per kind as taste wheel words, offered when tasting | `notice-*` claims carry wheel word ids; the tasting wheel reads them | to build |
 | Plant kind, plant age and mountain, always said plainly as fact | `plant_kind`, `plant_age_years`, `place_mountain` and their `_source` on the Curate tea and the product (PRs 958, 960); `valuableFacts()` in `composeInputs.ts` hands them to the writer and `entryProblems` refuses an entry that leaves one out | live |
 | The facts a tea holds | Edit > Tea details (`ProductDetailsEditor`), one field per ladder | strain and "+" facts live (PR 946); bush, season and keeping to add |

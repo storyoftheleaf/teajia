@@ -10,7 +10,7 @@ import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/gene
 import { GENERATED_CLAIMS } from '../../../wisdom/reference/generatedClaims';
 import { passageAnchorId } from '../../../wisdom/reference/listingPassages';
 import type { ComposedEntry } from '../../../wisdom/reference/composedEntry';
-import { BODY, FIELD_GAP, LABEL } from '../../shared/typeRoles';
+import { BODY, LABEL, LABEL_GAP } from '../../shared/typeRoles';
 import { teaPageLabel } from '../../../wisdom/reference/noticeHeading';
 
 /**
@@ -77,7 +77,8 @@ export const AlcoveWisdomPassages: React.FC<{ listing: ListingPassages }> = ({ l
   if (listing.passages.length === 0) return null;
   return (
     <section
-      className="mx-4 mt-6 grid gap-6 border-t border-tea-border py-4"
+      // The same inset and rhythm as About this tea above it (Adrian, 2026-12-15: the spacing was off).
+      className="mx-5 mt-10 grid gap-9 border-t border-tea-border pt-9 pb-4 lg:mt-12 lg:gap-11"
       aria-label="From Tea Wisdom"
       data-wisdom-passages
     >
@@ -89,7 +90,7 @@ export const AlcoveWisdomPassages: React.FC<{ listing: ListingPassages }> = ({ l
           data-claim-id={claim.claimId}
           data-claim-rev={claim.rev ?? undefined}
         >
-          <h3 className={`${LABEL} ${FIELD_GAP} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h3>
+          <h3 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h3>
           <p className={`${BODY} m-0 whitespace-pre-line text-tea-text [overflow-wrap:anywhere]`}>{claim.text}</p>
           <TermsLine claim={claim} />
           {/* The knowledge stays on the page where the reader is choosing (Adrian, 2026-12-15: a link under
@@ -105,7 +106,7 @@ export const AlcoveWisdomStyleReferences: React.FC<{ listing: ListingPassages }>
   const [claim] = listing.styleReferences;
   if (!claim) return null;
   return (
-    <section className="mx-4 mt-8 grid gap-3 border-t border-tea-border py-4"
+    <section className="mx-5 mt-10 grid gap-3 border-t border-tea-border pt-9 pb-4 lg:mt-12"
       aria-labelledby="wisdom-style-reference-title" data-wisdom-style-references>
       <h2 id="wisdom-style-reference-title" className={`${LABEL} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h2>
       <p className={`${BODY} m-0 text-tea-text-sec [overflow-wrap:anywhere]`} data-claim-id={claim.claimId}>{claim.text}</p>
