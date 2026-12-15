@@ -82,7 +82,7 @@ describe('Wisdom in the shared product page', () => {
     const item: InventoryItem = { ...PILOT_FIXTURES['type-only'].item, id: 'cb7efd7b-9da6-4dc8-be76-3c7e69bdb02e',
       name: 'Y562', variant: 'Y562 (Jixing) Black Box', year: '1993', type: 'Shou', origin: 'Yunnan, China' };
     const markup = renderPage(item);
-    expect(markup).toMatch(/>Vintage<[^]*?>1993</);
+    expect(markup).toMatch(/>Vintage<\/dt><dd[^>]*>1993</);
     expect(markup).toContain('data-claim-id="shou:wet-piling"');
     expect(markup).not.toContain('/wisdom/named/y562');
     const facts = listingFactsFromInventoryItem(item);

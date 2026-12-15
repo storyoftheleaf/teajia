@@ -184,7 +184,7 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
         <p
           lang="zh"
           className={`m-0 font-calligraphy leading-none tracking-[0.3em] indent-[0.3em] lg:tracking-[0.32em] lg:indent-[0.32em] ${
-            onPlate ? 'plate-ink-han mt-[13px] text-ui-19 lg:mt-6 lg:text-[clamp(18px,1.9vw,27px)]' : 'mt-[7px] text-ui-17 text-tea-gold-lt'
+            onPlate ? 'plate-ink-han plate-han-rule mt-[14px] text-ui-15 lg:mt-6 lg:text-ui-19' : 'mt-[7px] text-ui-17 text-tea-gold-lt'
           }`}
         >
           {chineseCharacters}

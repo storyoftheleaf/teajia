@@ -4,8 +4,10 @@ import type { Fact } from '../wisdom/FactGrid';
 /**
  * The facts at the top of a product page (Adrian, 2026-11-24, proposal D).
  *
- * Three facts nearly every tea carries (Vintage, Form, Region) sit in a bar
- * of equal cells. Everything else is a ledger: one fact per line, labels in a
+ * Three facts nearly every tea carries sit on one ledger line between two
+ * hairlines: the year and the form small at the ends, the region wide in the
+ * middle, with no visible labels, because 2019 and Cake say what they are
+ * (Adrian, 2026-12-15, look B). Everything else is a ledger: one fact per line, labels in a
  * fixed column, the groups split by a hairline rather than a heading. On a
  * phone the bar sits above the box; from 768px it moves inside it, so a tea
  * with little recorded still fills its box.
@@ -13,7 +15,7 @@ import type { Fact } from '../wisdom/FactGrid';
  * Location is left out when the summary line above already says it, so the
  * same place is not printed twice.
  */
-const BAND = ['Vintage', 'Form', 'Region'];
+const BAND = ['Vintage', 'Region', 'Form'];
 const GROUPS: string[][] = [
   ['Tea family', 'Type', 'Grade', 'Leaf cultivar', 'Named tea'],
   ['Location', 'Elevation'],
@@ -43,8 +45,8 @@ export function TeaFactsBox({ facts, summary, title }: { facts: Fact[]; summary?
       {band.length > 0 && (
         <dl className="tea-facts__band">
           {band.map(fact => (
-            <div key={fact.label}>
-              <dt className="tea-facts__label">{fact.label}</dt>
+            <div key={fact.label} data-fact={fact.label.toLowerCase()}>
+              <dt className="sr-only">{fact.label}</dt>
               <dd className="tea-facts__band-value"><FactValue fact={fact} /></dd>
             </div>
           ))}

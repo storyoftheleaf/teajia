@@ -2350,10 +2350,13 @@ input[type="number"]::-webkit-outer-spin-button {
    the gold the way a printed label sets a second colour. */
 .plate-ink { color: var(--tea-text); }
 .plate-ink-sec { color: var(--tea-text-sec); }
-.plate-ink-han { color: var(--tea-gold-lt); }
+.plate-ink-han { color: rgb(var(--tea-text-rgb) / 0.62); font-weight: 300; }
+/* Look B (Adrian, 2026-12-15): the characters set small between two hairlines, like a seal line. */
+.plate-han-rule { display: flex; align-items: center; justify-content: center; gap: var(--space-3); }
+.plate-han-rule::before, .plate-han-rule::after { content: ""; flex: none; inline-size: var(--space-6); block-size: var(--border-w); background: var(--tea-keyline); }
 .light .plate-ink { color: #241d13; }
 .light .plate-ink-sec { color: #6b5636; }
-.light .plate-ink-han { color: #6b5636; }
+.light .plate-ink-han { color: rgb(107 86 54 / 0.8); }
 
 .alcove-band {
   background: rgb(var(--tea-text-rgb) / 0.04);
@@ -5515,16 +5518,20 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 }
 .tea-facts__band {
   order: -1;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  margin: 0 0 var(--space-4);
-  background: var(--tea-sunken);
-  border-block: var(--border-w) solid var(--tea-border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0 var(--space-1) var(--space-4);
+  padding: var(--space-3) var(--space-1);
+  border-block: var(--border-w) solid var(--tea-keyline);
 }
-.tea-facts__band > div { display: grid; gap: var(--space-1); min-inline-size: 0; padding: var(--space-3); }
-.tea-facts__band > div + div { border-inline-start: var(--border-w) solid var(--tea-border); }
-.tea-facts__band dd { margin: 0; font: var(--fs-ui-16)/1.45 var(--font-body); color: var(--tea-text); overflow-wrap: anywhere; }
+/* Year and form are short and quiet at the ends; the region takes the middle. */
+.tea-facts__band > div { min-inline-size: 0; flex: none; }
+.tea-facts__band > [data-fact="region"] { flex: 1 1 auto; text-align: center; }
+.tea-facts__band > [data-fact="form"]:last-child { text-align: end; }
+.tea-facts__band dd { margin: 0; font: var(--fs-ui-14)/1.35 var(--font-body); color: var(--tea-text-sec); overflow-wrap: anywhere; }
+.tea-facts__band > [data-fact="region"] dd { font: var(--fs-ui-19)/1.25 var(--font-display); color: var(--tea-text); text-wrap: balance; }
 .tea-facts__summary {
   margin: 0;
   padding: var(--space-4);
