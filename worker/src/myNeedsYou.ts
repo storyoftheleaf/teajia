@@ -55,10 +55,11 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
          FROM event_tea_requests r
          JOIN events e ON e.id = r.event_id AND e.account_id = r.account_id
         WHERE ${HOSTED} AND r.status = 'asked'
+          AND substr(COALESCE(e.event_end_date, e.event_date), 1, 10) >= substr(?, 1, 10)
         GROUP BY e.id
         ORDER BY min(r.created_at)
         LIMIT 6`,
-    ).bind(userId).all<MyNeedsYou['tea_asks'][number]>(),
+    ).bind(userId, at).all<MyNeedsYou['tea_asks'][number]>(),
   ]);
   return {
     seat_offers: offers.results ?? [],
