@@ -5860,11 +5860,6 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .gram-slider-num.gram-slider-mark { pointer-events: auto; top: -15px; min-width: var(--tap-min); min-height: var(--tap-min); justify-content: center; padding-inline: 0; line-height: 1; }
 /* The pair on a Library card takes the two cells Choose and Reject had. */
 /* The redesign's Source: camera, note box and mic on one row. */
-/* The redesign's one-page tea panel: the jump row stays at the top while scrolling. */
-.tea-panel-jump { position: sticky; top: 0; z-index: 2; background: var(--tea-bg); margin-inline: calc(var(--space-2) * -1); padding-inline: var(--space-2); }
-.tea-panel-section { padding-block: var(--space-4); border-bottom: var(--border-w) solid var(--tea-border); scroll-margin-top: var(--tap-min); }
-.tea-panel-section:last-child { border-bottom: 0; }
-.tea-panel-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ── The order bar's line ───────────────────────────────────────────────── */
 .alcove-dock-amount-text { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; justify-content: center; }
@@ -6064,7 +6059,6 @@ html[data-sheet-full] .edge-fade { opacity: 0; pointer-events: none; visibility:
 .bottom-sheet-slim-head { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding-inline: var(--space-2); min-height: var(--tap-min); }
 /* The quote's currency, small and raised at the number's upper right (Adrian, 2026-12-15). */
 .tea-record-figures strong .tea-record-figures__unit { align-self: flex-start; font-size: var(--fs-ui-10); letter-spacing: var(--ls-label); color: var(--tea-text-sec); }
-.tea-panel-figures.tea-panel-figures--four { grid-template-columns: 1.3fr 1fr 1fr 0.9fr; }
 /* Tea details, the words (2026-12-15): one talk line, your words kept as said, the description read as text. */
 .tea-talk-line { display: flex; }
 .tea-talk-line__button { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--space-12); padding-inline: var(--space-4); border-radius: var(--radius-control); background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-family: var(--font-display); font-size: var(--fs-ui-18); font-style: italic; text-align: left; }
@@ -6079,16 +6073,118 @@ html[data-sheet-full] .edge-fade { opacity: 0; pointer-events: none; visibility:
 .tea-reading__text.text-tea-gold-lt { color: var(--tea-gold-lt); }
 :is(.tea-reading__text, .tea-words__text) > button { display: block; width: 100%; color: inherit; font: inherit; text-align: left; }
 .tea-talk-line__button { justify-content: flex-start; }
-/* What a tea stands on, ladder by ladder (TeaLadders, 2026-12-15): rungs narrow to broad, gaps in gold. */
-.tea-ladders { display: flex; flex-direction: column; gap: var(--space-2); }
-.tea-ladders__count { font-size: var(--fs-ui-12); color: var(--tea-text-sec); }
-.tea-ladders__list { display: flex; flex-direction: column; border-top: var(--border-w) solid var(--tea-border); }
-.tea-ladder { display: grid; grid-template-columns: calc(var(--space-12) * 2) minmax(0, 1fr); align-items: baseline; gap: var(--space-3); padding-block: var(--space-2); border-bottom: var(--border-w) solid var(--tea-border); }
-.tea-ladder__name { font-size: var(--fs-ui-11); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-text-dim); }
-.tea-ladder__rungs { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); font-family: var(--font-display); font-size: var(--fs-ui-17); line-height: var(--lh-subtitle); color: var(--tea-text); }
+/* What a tea stands on (TeaLadders, 2026-12-15): Wisdom pages narrow to broad, gaps in gold. */
+.tea-ladder__pages { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); margin-top: var(--space-1); font-size: var(--fs-ui-14); color: var(--tea-text-sec); }
 .tea-ladder__rung[data-state='missing'], .tea-ladder__rung[data-state='record'] { color: var(--tea-gold-lt); }
 .tea-ladder__rung[data-state='drafted'] { color: var(--tea-text-sec); }
 a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--tea-border); text-underline-offset: 3px; }
-.tea-ladder__said { font-family: var(--font-body); font-size: var(--fs-ui-11); color: var(--tea-text-dim); }
 .tea-ladder__step { color: var(--tea-text-dim); }
 .tea-ladder__item { display: inline-flex; align-items: baseline; gap: var(--space-1); }
+
+/* ── The Tea details sheet as cards (Adrian, 2026-12-15: "2 needs three") ───
+   One tinted card per question, reading text in Lora, facts as tappable words.
+   Every digit in the sheet stands on the line: the sheet's own figures are
+   lining and tabular, and a digit inside serif words (.tea-fig, from
+   <Figures>) is set in the UI font, never Cormorant's old-style figures. */
+.tea-sheet { font-variant-numeric: lining-nums tabular-nums; }
+.tea-sheet .tea-fig { font-family: var(--font-sans); font-style: normal; font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0; }
+.tea-sheet :is(.tea-sheet-fact__read, .tea-sheet-meta, .tea-reading__text, .tea-words__text, .tea-sheet-names) .tea-fig { font-size: calc(1em * 0.94); }
+.tea-sheet [data-testid='tea-record-scroll'] { padding-inline: var(--space-2); }
+.library-details-sheet .tea-sheet [data-testid='tea-record-scroll'] { padding-inline: var(--space-2); }
+.tea-sheet-card { margin-bottom: var(--space-2); padding: var(--space-4); border-radius: var(--radius-md); background: var(--tea-surface); scroll-margin-top: var(--space-2); min-width: 0; }
+.tea-sheet-card--flush { padding-bottom: 0; }
+.tea-sheet-card__head { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); margin-top: calc(var(--space-3) * -1); }
+.tea-sheet-card__q { flex: 1; min-width: 0; font-family: var(--font-display); font-size: var(--fs-ui-19); font-style: italic; font-weight: var(--fw-normal); line-height: var(--lh-tight); letter-spacing: 0; text-transform: none; color: var(--tea-gold-lt); }
+.tea-sheet-card__aside { display: flex; flex-shrink: 0; align-items: center; margin-inline-end: calc(var(--space-3) * -1); }
+.tea-sheet-card__count { margin-inline-end: var(--space-3); font-size: var(--fs-ui-12); color: var(--tea-text-dim); }
+.tea-sheet-card__more { display: flex; flex-direction: column; gap: var(--space-2); padding-block: var(--space-3); }
+
+/* The first card: the names large and centred, then Type, Year and Grade as words. */
+.tea-record-top--card { padding-bottom: var(--space-1); }
+.tea-sheet-names { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tea-sheet-names .library-inline-value { display: block; width: 100%; }
+.tea-sheet-names .library-inline-value > button { display: inline-block; max-width: 100%; color: inherit; font: inherit; text-align: center; }
+.tea-sheet-names .library-inline-value :is(input, textarea) { width: 100%; text-align: center; }
+.tea-sheet-names__title { font-family: var(--font-display); font-size: var(--fs-ui-26); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--tea-text); }
+.tea-sheet-names__pinyin { font-family: var(--font-display); font-size: var(--fs-ui-16); font-style: italic; line-height: var(--lh-snug); color: var(--tea-text-sec); }
+.tea-sheet-names__han { font-family: var(--font-display); font-size: var(--fs-ui-15); letter-spacing: 0.22em; color: var(--tea-text-dim); }
+.tea-sheet-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 var(--space-2); margin-top: var(--space-1); font-family: var(--font-body); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+.tea-sheet-meta__sep { color: var(--tea-text-dim); }
+.tea-sheet-meta { min-height: var(--tap-min); }
+.tea-sheet-meta .library-inline-value { display: inline; }
+.tea-sheet .tea-sheet-meta .library-inline-value > button { position: relative; display: inline; width: auto; min-width: 0; min-height: 0; padding: 0; text-decoration: underline dotted var(--tea-gold-lt); text-underline-offset: 0.25em; }
+.tea-sheet-meta .tea-sheet-meta__year--add > button { color: var(--tea-gold-lt); }
+.tea-sheet-meta .library-inline-value input { width: calc(var(--space-12) * 2); }
+
+/* A word that can change: dotted; its Wisdom page written: solid; empty: a gold Add.
+   In the sentence's line; a frame around it widens the tap without moving the lines. */
+.tea-sheet :is(.tea-sheet-word, .tea-sheet-typed > button) { position: relative; display: inline; width: auto; min-width: 0; min-height: 0; padding: 0; margin: 0; color: inherit; font: inherit; text-align: inherit; text-decoration: underline dotted var(--tea-gold-lt); text-decoration-thickness: var(--border-w); text-underline-offset: 0.25em; cursor: pointer; }
+.tea-sheet :is(.tea-sheet-word, .tea-sheet-typed > button, .tea-sheet-meta .library-inline-value > button)::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
+.tea-sheet .tea-sheet-typed { display: inline; }
+.tea-sheet .tea-sheet-word--written { text-decoration-style: solid; text-decoration-color: var(--tea-text-sec); }
+.tea-sheet :is(.tea-sheet-word--add, .tea-sheet-typed--add > button) { color: var(--tea-gold-lt); }
+.tea-sheet-word__code { color: var(--tea-gold-lt); }
+.tea-sheet-word:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
+.tea-sheet-typed input { display: inline-block; width: calc(var(--space-12) * 3); max-width: 100%; font-family: var(--font-sans); font-size: var(--fs-ui-16); }
+.tea-sheet-checked { font-family: var(--font-sans); font-size: var(--fs-ui-11); color: var(--tea-text-dim); }
+.tea-sheet-list { display: inline; }
+.tea-sheet-list__sep { margin-inline: var(--space-2); color: var(--tea-text-dim); }
+
+/* Photos as a strip, with Scan at the right. */
+.tea-sheet-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.tea-sheet-strip__scan { display: flex; align-items: center; margin-inline-start: auto; }
+.tea-sheet-strip__scan [aria-label='Scan label'] { padding: 0; margin: 0; }
+.tea-sheet-strip__scan [aria-label='Scan label'] > .curate-compact-chrome { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding-inline: var(--space-2); border-color: transparent; color: var(--tea-gold-lt); font-family: var(--font-body); font-size: var(--fs-ui-15); }
+.tea-sheet-strip__scan [aria-label='Scan label'] .sr-only { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: nowrap; }
+
+/* His words: the talk line set as his quote, then the lot's words to read. */
+.tea-sheet-talk { display: flex; align-items: center; gap: var(--space-2); padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--tea-gold); }
+.tea-sheet .tea-talk-line__button { min-height: var(--tap-min); padding-inline: 0; background: transparent; font-size: var(--fs-ui-20); }
+.tea-sheet-talk__type { flex-shrink: 0; min-height: var(--tap-min); font-family: var(--font-body); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+.tea-sheet .tea-reading { margin-top: var(--space-3); }
+.tea-sheet .tea-reading__text { font-size: var(--fs-ui-16); line-height: var(--lh-reading); }
+.tea-sheet .tea-reading__text:not(.text-tea-gold-lt) > button { color: var(--tea-text); }
+.tea-sheet-provenance { font-family: var(--font-body); color: var(--tea-text-dim); }
+.tea-sheet-provenance:empty { display: none; }
+
+/* What happens next: the step, then the decision and the actions as ruled words. */
+.tea-sheet .tea-path-lead { margin-top: 0; }
+.tea-sheet .tea-path-now { font-family: var(--font-display); font-size: var(--fs-ui-20); font-weight: var(--fw-medium); }
+.tea-sheet .tea-path-next-word { display: none; }
+.tea-sheet-ruled { margin-inline: calc(var(--space-4) * -1); border-top: var(--border-w) solid var(--tea-border); }
+.tea-sheet-ruled .decision-pair[data-look] { border: 0; border-radius: 0; box-shadow: none; }
+.tea-sheet-ruled .decision-pair[data-look] > .decision-pair-word { min-height: var(--tap-min); font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: var(--fw-medium); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-text-sec); border: 0; border-radius: 0; }
+.tea-sheet-ruled .decision-pair[data-look] > .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-border); }
+.tea-sheet-ruled .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); box-shadow: inset 0 -2px var(--tea-gold); }
+.tea-sheet-ruled .decision-pair-line { padding: var(--space-2) var(--space-4); border-top: var(--border-w) solid var(--tea-border); }
+.tea-sheet-words { display: flex; flex-wrap: wrap; }
+.tea-sheet-words__word { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap-min); padding-inline: var(--space-2); font-family: var(--font-body); font-size: var(--fs-ui-14); color: var(--tea-text-sec); }
+.tea-sheet-words__word + .tea-sheet-words__word { border-inline-start: var(--border-w) solid var(--tea-border); }
+.tea-sheet-words__word:hover { color: var(--tea-text); }
+.tea-sheet-words__word:disabled { opacity: 0.5; }
+.tea-sheet-card--flush > .tea-sheet-card__more { border-top: var(--border-w) solid var(--tea-border); }
+
+/* The three figures: one grid row on one baseline, one size, in the UI font. */
+.tea-sheet-figures { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 0 var(--space-3); align-items: baseline; padding-bottom: var(--space-3); }
+.tea-sheet-figures--one { grid-template-columns: 1fr; }
+.tea-sheet-figure { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-width: 0; min-height: var(--tap-min); padding: 0; text-align: left; }
+.tea-sheet-figure__label { font-family: var(--font-sans); font-size: var(--fs-ui-10); font-weight: var(--fw-medium); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-text-dim); }
+.tea-sheet-figure__value { display: inline-flex; align-items: baseline; white-space: nowrap; font-family: var(--font-sans); font-size: var(--fs-ui-22); font-weight: var(--fw-normal); line-height: var(--lh-tight); color: var(--tea-text); }
+.tea-sheet-figure__value--add { color: var(--tea-gold-lt); }
+.tea-sheet-figure__unit { display: inline-block; margin-inline-start: var(--space-1); font-size: var(--fs-ui-10); font-weight: var(--fw-medium); letter-spacing: var(--ls-label); color: var(--tea-text-dim); transform: translateY(calc(var(--space-2) * -1)); }
+.tea-sheet-figure__g { margin-inline-start: 0.25em; color: var(--tea-text-sec); }
+
+/* A fact: the small capital label at the left, the sentence beside it. */
+.tea-sheet-fact { display: flex; align-items: baseline; gap: var(--space-2); padding-block: var(--space-2); border-top: var(--border-w) solid var(--tea-border); min-width: 0; }
+.tea-sheet-fact__label { flex: 0 0 calc(var(--space-12) + var(--space-6)); font-family: var(--font-sans); font-size: var(--fs-ui-10); font-weight: var(--fw-medium); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-text-dim); }
+.tea-sheet-fact--wide .tea-sheet-fact__label { flex-basis: auto; }
+.tea-sheet-fact__read { flex: 1; min-width: 0; font-family: var(--font-body); font-size: var(--fs-ui-15); line-height: var(--lh-reading); color: var(--tea-text-sec); overflow-wrap: anywhere; }
+.tea-sheet-fact__go { display: inline-flex; align-self: center; align-items: center; justify-content: flex-end; flex-shrink: 0; min-width: var(--space-6); min-height: var(--tap-min); margin-block: calc(var(--space-2) * -1); color: var(--tea-text-dim); }
+.tea-sheet-fact__go:hover { color: var(--tea-text); }
+.tea-sheet-fact .library-inline-value { display: inline; }
+.tea-sheet-sentence { display: inline; }
+
+/* Orders and files, then Delete at the foot. */
+.tea-sheet-orders { display: flex; flex-direction: column; gap: var(--space-2); padding-bottom: var(--space-2); }
+.tea-sheet-files { border-top: var(--border-w) solid var(--tea-border); padding-top: var(--space-2); }
+.tea-sheet-foot { display: flex; justify-content: flex-end; padding: var(--space-2) var(--space-4); }

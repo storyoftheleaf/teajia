@@ -1,30 +1,30 @@
 import { expect, type Page } from '@playwright/test';
 
 /**
- * The tea record's sections, and which one now holds each part of the record.
+ * The tea record's sections, and which card now holds each part of the record.
  *
  * Until the 2026-10-25 Library redesign each part was its own collapsible
- * section; Tea, Notes, Orders and Files tabs replaced them. Since the Curate
- * redesign (2026-12-01) the record is one page (CompassEntryDetailPanel,
- * onePagePanel): the four are sections of it, reached from its "Jump to" row.
- * A test that names a part still names the part: this jumps to the section it
- * lives in and hands back that section.
+ * section; Tea, Notes, Orders and Files tabs replaced them, then a "Jump to"
+ * row on one page. Since 2026-12-15 the Tea details sheet is tinted cards, one
+ * per question (CompassEntryDetailPanel, onePagePanel), and the jump row is
+ * gone. A test that names a part still names the part: this scrolls to the
+ * card it lives in and hands back that card.
  */
-const TAB_FOR_SECTION: Record<string, 'Tea' | 'Notes' | 'Orders' | 'Files'> = {
-  'About this tea': 'Tea',
-  'Tea photos': 'Tea',
-  'Story & description': 'Notes',
-  'Source material': 'Notes',
-  Purchasing: 'Orders',
-  'Files & history': 'Files',
+const CARD_FOR_SECTION: Record<string, string> = {
+  'About this tea': 'What is this tea',
+  'Tea photos': 'What is this tea',
+  'Story & description': 'Your words',
+  'Source material': 'Your words',
+  Purchasing: 'Orders and files',
+  'Files & history': 'Orders and files',
 };
 
 export async function openRecordSection(page: Page, name: string) {
-  const tab = TAB_FOR_SECTION[name];
-  if (!tab) throw new Error(`No tea record tab is known to hold "${name}"`);
+  const card = CARD_FOR_SECTION[name];
+  if (!card) throw new Error(`No tea record card is known to hold "${name}"`);
   const record = page.getByTestId('library-entry-detail').filter({ visible: true });
-  await record.getByRole('tablist', { name: 'Jump to' }).getByRole('tab', { name: tab, exact: true }).click();
-  const section = record.getByRole('region', { name: tab, exact: true });
+  const section = record.getByRole('region', { name: card, exact: true });
+  await section.scrollIntoViewIfNeeded();
   await expect(section).toBeVisible();
   return section;
 }
