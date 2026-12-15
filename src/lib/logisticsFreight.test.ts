@@ -43,7 +43,7 @@ describe('shipment freight accounting',()=>{
 });
 describe('packed-volume planning estimates',()=>{
  it('scales editable allowances by amount and always marks them as estimates',()=>{
-  expect(estimatePackedVolume({kind:'loose_tea',quantity:1000,unit:'g'})).toMatchObject({volume_m3:0.008,estimated:true});
+  expect(estimatePackedVolume({kind:'loose_tea',quantity:1000,unit:'g'})).toMatchObject({volume_m3:0.015,estimated:true});
   expect(estimatePackedVolume({kind:'gaiwan',quantity:4,unit:'unit'})).toMatchObject({volume_m3:0.012,estimated:true});
  });
  it('does not invent a size for unknown items or confuse grams with pieces',()=>{

@@ -24,9 +24,11 @@ export interface ShipmentFreightResult {
   issue: string | null;
 }
 
-/** Editable planning allowances, including ordinary packaging. Not measured product dimensions. */
+/** Editable planning allowances, including ordinary packaging. Not measured product dimensions.
+ * Loose tea is 15 litres a kilo (Adrian, 2026-12-15: "buffer the size a little bigger because there might be boxes
+ * around the tea"): the Dancong boxes on his 6 Nov boat bill measured 7 to 20 litres a kilo, about 11 on average. */
 const PLANNING_VOLUME = {
-  loose_tea: { unit: 'g', cubicMetresPerUnit: 0.000008 },
+  loose_tea: { unit: 'g', cubicMetresPerUnit: 0.000015 },
   pressed_tea: { unit: 'g', cubicMetresPerUnit: 0.000003 },
   gaiwan: { unit: 'unit', cubicMetresPerUnit: 0.003 },
   cup: { unit: 'unit', cubicMetresPerUnit: 0.0005 },
