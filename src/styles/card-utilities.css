@@ -5398,7 +5398,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .library-supplier-group[data-tone='1'] { background: linear-gradient(120deg,var(--tea-surface),color-mix(in srgb,var(--tea-elevated) 65%,var(--tea-bg))); }
 .library-supplier-header { display: flex; align-items: center; gap: 8px; padding: 0 6px 4px; }
 .library-supplier-heading { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; min-height: var(--tap-min); text-align: left; color: var(--tea-text); }
-.library-supplier-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: 'Cormorant Garamond', Georgia, serif; font-size: var(--fs-ui-20); line-height: 1.15; }
+.library-supplier-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: 'Cormorant Garamond', Georgia, serif; font-size: var(--fs-ui-20); line-height: var(--lh-page-title); }
 .library-supplier-heading > svg { flex-shrink: 0; color: var(--tea-text-dim); }
 .library-supplier-content { min-width: 0; }
 .library-tea-card { min-width: 0; overflow: hidden; padding: 0 10px; border: 1px solid var(--tea-border); border-radius: 8px; background: var(--tea-bg); box-shadow: 0 2px 0 var(--tea-border), inset 0 0 0 1px var(--tea-border); }
@@ -7982,7 +7982,7 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .supplier-line-face { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap-min); min-height: var(--tap-min); border-radius: 999px; flex: none; }
 .supplier-line-face:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
 .supplier-line-name { flex: 1; min-width: 0; display: flex; align-items: center; min-height: var(--tap-min); text-align: left; color: var(--tea-text); }
-.supplier-line-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: 'Cormorant Garamond', Georgia, serif; font-size: var(--fs-ui-20); line-height: 1.15; }
+.supplier-line-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: 'Cormorant Garamond', Georgia, serif; font-size: var(--fs-ui-20); line-height: var(--lh-page-title); }
 .supplier-line-meta { flex: none; color: var(--tea-text-sec); font-size: var(--fs-ui-12); white-space: nowrap; }
 .supplier-line-plain .supplier-line-name { flex:0 1 auto; }
 .supplier-line-code-link { display:inline-flex; align-items:center; justify-content:center; flex:none; }
@@ -8164,3 +8164,74 @@ body:has(.nav-storey) .edge-fade {
 @media (min-width: 1024px) {
   .site-footer-photo { height: var(--footer-photo-h-desk); object-position: 50% 55%; }
 }
+
+/* The top of Tea details (TeaRecordTop): the shop's label plate carries the
+   three names at reading size, not the shop's display size (Adrian,
+   2026-12-15: "The words don't have to be as big"), and boxes under it hold
+   what is chosen or typed. Every line and box is one tap to change. */
+.tea-record-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-6) var(--space-6) var(--space-4);
+  text-align: center;
+  border-radius: var(--radius-control);
+}
+.tea-record-plate .library-inline-value { width: 100%; }
+.tea-record-plate .library-inline-value > button {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-1);
+  text-align: center;
+  min-height: var(--tap-min);
+}
+.tea-record-plate__title { font-size: var(--fs-ui-20); line-height: var(--lh-page-title); }
+.tea-record-plate__pinyin { font-size: var(--fs-ui-14); line-height: var(--lh-card-title); }
+.tea-record-plate__han { font-size: var(--fs-ui-16); letter-spacing: 0.2em; }
+.tea-record-plate__cue { flex-shrink: 0; color: rgb(var(--tea-gold-rgb) / 0.7); }
+.tea-record-plate textarea, .tea-record-plate input { text-align: center; }
+
+.tea-record-fields { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) 0 var(--space-1); }
+.tea-record-fields__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.tea-record-field.btn-field,
+.tea-record-field--typed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: auto;
+  min-height: var(--space-12);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-w) solid var(--tea-border);
+  border-radius: var(--radius-control);
+  background: rgb(var(--tea-text-rgb) / 0.03);
+  white-space: normal;
+  text-align: left;
+}
+.tea-record-field--typed { flex-direction: column; align-items: stretch; gap: 0; justify-content: center; }
+.tea-record-field--typed:focus-within { border-color: var(--tea-gold); }
+.tea-record-field__label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui-10);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tea-text-sec);
+}
+.tea-record-field__value { display: block; font-size: var(--fs-ui-15); font-weight: var(--fw-normal); color: var(--tea-text); }
+.tea-record-field--typed .library-inline-value > button { display: inline-flex; align-items: baseline; gap: var(--space-1); min-height: var(--control-h-sm); }
+.tea-record-field__face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h-lg);
+  height: var(--control-h-lg);
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px dashed rgb(var(--tea-gold-rgb) / 0.5);
+  color: var(--tea-gold-lt);
+}
+/* The shared Button wraps its words in one span: lay that span out as the row. */
+.tea-record-field.btn-field > span { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-width: 0; }
