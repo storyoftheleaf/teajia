@@ -16,9 +16,13 @@ on:
 permissions:
   contents: read
 
+# Runs queue, never cancel: a cancelled run is recorded as this required
+# check's result and holds the PR (PR 999, 2026-12-15: a push and a body edit
+# a second apart left merge-danger "cancelled" and auto-merge stuck). The
+# check takes seconds, so the last run to finish reads the PR as it stands.
 concurrency:
   group: merge-danger-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   merge-danger:
