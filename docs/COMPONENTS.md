@@ -215,7 +215,7 @@ Never write `/signin?returnTo=...` by hand.
 
 | Need | Use | Lives in |
 |---|---|---|
-| A part the page can live without (search, background sync) that must never take the page down if its file fails to load | `QuietBoundary` around its `Suspense` | `src/components/shared/QuietBoundary.tsx` |
+| A part the page can live without (search, background sync) that must never take the page down if its file fails to load | `ErrorBoundary fallback={null}` (the shared one, not the admin one that reloads) around its `Suspense` | `src/components/shared/ErrorBoundary.tsx` |
 | Every style value (colours, sizes, corners, the seven button looks) | tokens | `src/styles/tokens.css` (read `docs/COLOR_RULES.md`) |
 | Heading and body text | `TYPOGRAPHY_CLASSES` | `src/designTokens.ts` |
 | A button | `Button` with `variant` | `src/components/shared/Button.tsx` |
