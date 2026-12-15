@@ -170,7 +170,7 @@ export function wordsOnTheTable(raw: unknown, sittingsAtShare: string | null, at
 type TastingRow = {
   id: string; at: string; sittings: string | null; tastings: string | null; author: string; product_id: string;
   page_id: string; person: string | null; tea: string | null; chinese_name: string | null; slug: string | null;
-  type: string | null; account_slug: string;
+  type: string | null; account_slug: string; photos: string | null;
 };
 type PhotoRow = {
   journal_entry_id: string; id: string; small_key: string; full_key: string; small_width: number; small_height: number;
@@ -182,40 +182,48 @@ function frameOf(text: string | null) {
   try { return readFamilyPhotographFrame(JSON.parse(text)) ?? null; } catch { return null; }
 }
 
+/**
+ * The photographs ride in the same query as their tastings (one trip to D1, not
+ * two; docs/claude/speed.md): the first six the member had shared by the moment
+ * the tasting went on the table.
+ */
+const TASTING_PHOTOS = `(
+  SELECT json_group_array(json_object(
+    'id', x.id, 'small_key', x.small_key, 'full_key', x.full_key, 'small_width', x.small_width,
+    'small_height', x.small_height, 'shape', x.shape, 'frame', x.frame))
+  FROM (
+    SELECT p.id, p.small_key, p.full_key, p.small_width, p.small_height, p.shape, p.frame
+      FROM member_photographs p
+     WHERE p.author_user_id = s.author_user_id AND p.product_id = s.product_id
+       AND p.share_state IN ('page', 'offered') AND p.removed_by_member_at IS NULL AND ${PHOTO_NOT_HIDDEN}
+       AND datetime(p.created_at) <= datetime(s.tea_table_at)
+     ORDER BY p.created_at, p.id LIMIT 6
+  ) x)`;
+
+function photographsOf(raw: string | null): FamilyPersonPhotograph[] {
+  let photos: unknown;
+  try { photos = JSON.parse(raw ?? '[]'); } catch { return []; }
+  if (!Array.isArray(photos)) return [];
+  return (photos as Array<Omit<PhotoRow, 'journal_entry_id'>>).map(photo => ({
+    id: photo.id, small_url: MEDIA_PREFIX + photo.small_key, full_url: MEDIA_PREFIX + photo.full_key,
+    small_width: Number(photo.small_width), small_height: Number(photo.small_height),
+    shape: isFamilyPhotographShape(photo.shape) ? photo.shape : 'square', frame: frameOf(photo.frame),
+  }));
+}
+
 async function readTastings(db: D1Database, filter: Filter): Promise<TeaTableTasting[]> {
   const binds: unknown[] = [];
   const conditions = where('tasting', 's.tea_table_at', 's.journal_entry_id', filter, binds);
   const { results } = await db.prepare(
     `SELECT s.journal_entry_id AS id, s.tea_table_at AS at, s.tea_table_sittings AS sittings, j.tastings,
             s.author_user_id AS author, s.product_id, c.id AS page_id, c.display_name AS person,
-            COALESCE(NULLIF(p.given_name, ''), p.product_name) AS tea, p.chinese_name, p.slug, p.type, a.slug AS account_slug
+            COALESCE(NULLIF(p.given_name, ''), p.product_name) AS tea, p.chinese_name, p.slug, p.type, a.slug AS account_slug,
+            ${TASTING_PHOTOS} AS photos
      ${TASTING_FROM}
      WHERE ${TASTING_ON_TABLE} AND COALESCE(NULLIF(p.given_name, ''), p.product_name) IS NOT NULL${conditions}
      ORDER BY datetime(s.tea_table_at) DESC, s.journal_entry_id DESC LIMIT ?`,
   ).bind(...binds, filter.limit).all<TastingRow>();
   const rows = results ?? [];
-  if (!rows.length) return [];
-  const ids = rows.map(row => row.id);
-  const photos = await db.prepare(
-    `SELECT s.journal_entry_id, p.id, p.small_key, p.full_key, p.small_width, p.small_height, p.shape, p.frame
-       FROM member_tasting_shares s
-       JOIN member_photographs p ON p.author_user_id = s.author_user_id AND p.product_id = s.product_id
-      WHERE s.journal_entry_id IN (${ids.map(() => '?').join(',')})
-        AND p.share_state IN ('page', 'offered') AND p.removed_by_member_at IS NULL AND ${PHOTO_NOT_HIDDEN}
-        AND datetime(p.created_at) <= datetime(s.tea_table_at)
-      ORDER BY p.created_at, p.id`,
-  ).bind(...ids).all<PhotoRow>();
-  const pictures = new Map<string, FamilyPersonPhotograph[]>();
-  for (const photo of photos.results ?? []) {
-    const list = pictures.get(photo.journal_entry_id) ?? [];
-    if (list.length >= 6) continue;
-    list.push({
-      id: photo.id, small_url: MEDIA_PREFIX + photo.small_key, full_url: MEDIA_PREFIX + photo.full_key,
-      small_width: Number(photo.small_width), small_height: Number(photo.small_height),
-      shape: isFamilyPhotographShape(photo.shape) ? photo.shape : 'square', frame: frameOf(photo.frame),
-    });
-    pictures.set(photo.journal_entry_id, list);
-  }
   return rows.filter(row => row.tea).map(row => ({
     kind: 'tasting' as const,
     id: row.id,
@@ -226,7 +234,7 @@ async function readTastings(db: D1Database, filter: Filter): Promise<TeaTableTas
       path: `/shop/product/${encodeURIComponent(row.slug || row.product_id)}?store=${encodeURIComponent(row.account_slug)}`,
     },
     words: wordsOnTheTable(row.tastings, row.sittings, row.at),
-    photographs: pictures.get(row.id) ?? [],
+    photographs: photographsOf(row.photos),
   }));
 }
 
@@ -285,11 +293,16 @@ async function readBoth(db: D1Database, show: TeaTableShow, filter: Filter): Pro
  * they are never held, and page by the same cursor.
  */
 export async function readTeaTable(db: D1Database, show: TeaTableShow, before: TeaTableCursor | null, questions = false): Promise<TeaTablePage> {
-  const heldItems = (await readBoth(db, show, { hold: 'only', limit: MOST_HELD })).slice(0, MOST_HELD);
-  const [pieces, asked] = await Promise.all([
-    readBoth(db, show, { before, except: heldItems, limit: PAGE + 1 }),
+  // The held pieces and the page are read side by side (docs/claude/speed.md):
+  // the page reads MOST_HELD more of each kind and leaves the held ones out here.
+  const [held, read, asked] = await Promise.all([
+    readBoth(db, show, { hold: 'only', limit: MOST_HELD }),
+    readBoth(db, show, { before, limit: PAGE + 1 + MOST_HELD }),
     questions && show === 'all' ? readTableQuestions(db, { before, limit: PAGE + 1 }) : Promise.resolve([]),
   ]);
+  const heldItems = held.slice(0, MOST_HELD);
+  const heldKeys = new Set(heldItems.map(teaTableKey));
+  const pieces = read.filter(item => !heldKeys.has(teaTableKey(item)));
   const rest: TeaTableStreamItem[] = [...pieces, ...asked].sort(newestFirst);
   const items = rest.slice(0, PAGE);
   return {
