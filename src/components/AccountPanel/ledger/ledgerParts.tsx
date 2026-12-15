@@ -202,30 +202,29 @@ const ACTION_MARK: Record<string, React.ComponentType<{ size?: number; strokeWid
   Pay: CreditCard, Look: Eye, Answer: MessageCircle, Begin: Play, Fix: Wrench,
 };
 
-/** The round one tap: a gold disc with its mark, its word small beneath. */
+/** The one tap: a round gold-ringed mark, its word small beneath; the row's yes. */
 function LedgerOneTap({ action, about }: { action: LedgerActionDef; about: string }) {
   const Mark = ACTION_MARK[action.label] ?? Check;
+  const className = 'group flex w-14 shrink-0 flex-col items-center gap-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold disabled:pointer-events-none disabled:opacity-50';
   const inner = (
     <>
-      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-tea-gold-lt text-tea-gold-lt transition-colors group-hover:bg-tea-gold group-hover:text-tea-bg">
-        <Mark size={18} strokeWidth={1.75} aria-hidden />
+      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-tea-gold-lt text-tea-gold-lt transition-colors group-hover:bg-tea-gold group-hover:text-tea-bg">
+        <Mark size={16} strokeWidth={1.75} aria-hidden />
       </span>
-      <span className="font-sans text-ui-11 uppercase tracking-[0.14em] text-tea-text-sec">{action.label}</span>
+      <span className="font-sans text-ui-11 leading-none text-tea-text-sec">{action.label}</span>
     </>
   );
-  const className = 'group flex w-16 shrink-0 flex-col items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold disabled:pointer-events-none disabled:opacity-50';
-  const name = `${action.label}: ${about}`;
   return action.to
-    ? <Link to={action.to} className={className} aria-label={name}>{inner}</Link>
-    : <button type="button" onClick={action.onClick} disabled={action.disabled} className={className} aria-label={name}>{inner}</button>;
+    ? <Link to={action.to} aria-label={`${action.label}: ${about}`} className={className}>{inner}</Link>
+    : <button type="button" onClick={action.onClick} disabled={action.disabled} aria-label={`${action.label}: ${about}`} className={className}>{inner}</button>;
 }
 
 /**
- * Something that waits on the person: the quiet hairline row with the one tap
- * (Adrian, 2026-12-15: "One tap meets quiet hairline", it is easier and takes
- * less room). The yes is one round tap on the right. When there is also a no,
- * a small chevron opens the row to show it, so it is there but never the
- * first thing to press.
+ * Something that waits on the person, in its own bubble and never more than
+ * two lines (Adrian, 2026-12-15: "One tap meets quiet hairline", contained
+ * like the bubbles, and "nothing should take up five lines"). What it is on
+ * the first line, when and where on the second, the yes as one pill on the
+ * right. A no waits behind the small chevron beside it.
  */
 export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId }: {
   tile: React.ReactNode;
@@ -240,41 +239,35 @@ export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId
   const [open, setOpen] = React.useState(false);
   const yes = actions.find(action => action.primary) ?? actions[0];
   const others = actions.filter(action => action !== yes);
+  const second = [meta, note, amount].filter(Boolean).join(' · ');
   const words = (
     <>
-      <span className="block font-display text-ui-18 font-medium leading-tight text-tea-text">{title}</span>
-      {(meta || amount) && (
-        <span className="mt-0.5 block font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">
-          {[meta, amount].filter(Boolean).join(' · ')}
-        </span>
-      )}
-      {note && <span className="mt-0.5 block font-body text-ui-13 italic leading-snug text-tea-text-sec">{note}</span>}
+      <span className="block truncate font-display text-ui-16 font-medium leading-snug text-tea-text">{title}</span>
+      {second && <span className="block truncate font-sans text-ui-12 text-tea-text-sec">{second}</span>}
     </>
   );
   return (
-    <li className="border-b border-tea-border py-3" data-testid={testId}>
+    <li className="mt-2 rounded-xl border border-tea-border bg-tea-surface px-3 py-2.5" data-testid={testId}>
       <div className="flex items-center gap-3">
         {tile}
-        <div className="min-w-0 flex-1">
-          {to
-            ? <Link to={to} className="block hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</Link>
-            : words}
-          {others.length > 0 && (
-            <button type="button" aria-expanded={open} onClick={() => setOpen(value => !value)}
-              className="tap-target -ml-1 mt-0.5 inline-flex items-center gap-1 px-1 font-sans text-ui-12 text-tea-text-dim hover:text-tea-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">
-              Other choices <ChevronDown size={12} aria-hidden="true" className={open ? 'rotate-180' : ''} />
-            </button>
-          )}
-          {open && others.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-2">
-              {others.map(action => action.to
-                ? <Link key={action.label} to={action.to} className="btn-secondary">{action.label}</Link>
-                : <button key={action.label} type="button" onClick={action.onClick} disabled={action.disabled} className="btn-secondary">{action.label}</button>)}
-            </div>
-          )}
-        </div>
+        {to
+          ? <Link to={to} className="min-w-0 flex-1 hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</Link>
+          : <div className="min-w-0 flex-1">{words}</div>}
+        {others.length > 0 && (
+          <button type="button" aria-expanded={open} aria-label="Other choices" onClick={() => setOpen(value => !value)}
+            className="tap-target -mx-1 inline-flex shrink-0 items-center justify-center text-tea-text-dim hover:text-tea-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">
+            <ChevronDown size={16} aria-hidden="true" className={open ? 'rotate-180' : ''} />
+          </button>
+        )}
         {yes && <LedgerOneTap action={yes} about={title} />}
       </div>
+      {open && others.length > 0 && (
+        <div className="mt-2 flex flex-wrap justify-end gap-2 border-t border-tea-border pt-2">
+          {others.map(action => action.to
+            ? <Link key={action.label} to={action.to} className="btn-secondary">{action.label}</Link>
+            : <button key={action.label} type="button" onClick={action.onClick} disabled={action.disabled} className="btn-secondary">{action.label}</button>)}
+        </div>
+      )}
     </li>
   );
 }
