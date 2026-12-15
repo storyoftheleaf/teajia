@@ -15,7 +15,7 @@
 import { tableWallTime } from './hostTable';
 import { readShownSpace } from './teaSpacePages';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from './sessionHost';
-import { canonicalCurrency } from '../../src/lib/currency';
+import { readPersonalTeaMoney } from '../../src/lib/personalTeaMoney';
 import type { PublicSessionTea } from '../../shared/sessionTea';
 
 type Refused = { refused: { status: number; code: string; error: string } };
@@ -307,10 +307,9 @@ export async function offerTea(db: D1Database, userId: string, pourerId: string,
     await db.prepare(`UPDATE gathering_pourer_teas SET offered = 0, price_amount = NULL, price_currency = NULL, price_grams = NULL WHERE id = ?`).bind(teaId).run();
     return { ok: true };
   }
-  const amount = typeof body.price_amount === 'number' && Number.isFinite(body.price_amount) && body.price_amount > 0 ? body.price_amount : null;
-  if (amount === null) return refuse('pourer_tea_price', 'Give a price above zero.');
-  const currency = canonicalCurrency(typeof body.price_currency === 'string' ? body.price_currency : null);
-  if (!currency || currency === 'UNK') return refuse('pourer_tea_currency', 'Say which currency the price is in.');
+  const money = readPersonalTeaMoney(body.price_amount, body.price_currency);
+  if (!money || money.amount <= 0) return refuse('pourer_tea_price', 'Give a price above zero, in a currency the site knows.');
+  const { amount, currency } = money;
   const grams = typeof body.price_grams === 'number' && Number.isFinite(body.price_grams) && body.price_grams > 0 && body.price_grams <= 10_000 ? body.price_grams : null;
   if (grams === null) return refuse('pourer_tea_grams', 'Say how many grams the price is for.');
   const whatsapp = clean(body.whatsapp, 32).replace(/[^\d+]/g, '');
