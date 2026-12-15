@@ -114,6 +114,10 @@ export async function installCompassHarness(page: Page, options?: { staffBundles
     if (requestKey === 'GET /api/me/tea-chest/account') return route.fulfill({ json: { account: null } });
     // The person icon's dot (PR 993) asks what waits on the signed-in person; nothing does here.
     if (requestKey === 'GET /api/me/needs-you') return route.fulfill({ json: { waiting: 0, seat_offers: [], guest_photos: [], tea_asks: [] } });
+    // A tea in stock asks for guests' sit photos that name it; none here.
+    if (route.request().method() === 'GET' && /^\/api\/products\/[^/]+\/photos-from-others$/.test(path)) {
+      return route.fulfill({ json: { photos: [] } });
+    }
     if (requestKey === 'GET /api/curate/ar-create/status') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ connected: false }) });
     if (requestKey === 'GET /api/curate/ar-create/links') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ links: [] }) });
     if (options?.contextFailOnce && requestKey === 'POST /api/curate/journeys' && counts.get(requestKey) === 1) {
