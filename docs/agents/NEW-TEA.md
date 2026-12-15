@@ -46,7 +46,7 @@ Adrian remembers sellers by face and by the Chinese name on their card, not by n
   pick the vendor, instead of asking me, give me the pop-up").** File the tea in
   Curate without a vendor, then send him one link that opens the tea with the
   faces up: `https://www.teajia.com/admin/compass?tab=library&entry=<curate id>&whose=1`
-  (`whoseTeaHref` in `src/components/curate/WhoseTeaButton.tsx`). His tap saves
+  (`WhoseTeaButton` in `src/components/curate/WhoseTeaButton.tsx` opens on `whose=1`). His tap saves
   the vendor on the tea; read it back with `curate_get_tea`.
 - **The V number shows big beside every name** ("so over time I remember it just
   through the words"), and in chat a vendor is always named with it: "V34 Pin Zhi Jia".
