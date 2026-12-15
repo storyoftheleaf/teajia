@@ -78,9 +78,10 @@ color:var(--lm-ink);font-family:var(--lm-fb);font-size:var(--lm-px-15);line-heig
 .lmx .lm-views button[aria-pressed=true]{color:var(--lm-ink);border-bottom-color:var(--lm-ink)}
 .lmx .lm-views .lm-vr{margin-left:auto;display:flex;gap:4px 18px}
 .lmx .lm-views .lm-zb{flex:0 0 44px;padding:0;font-size:var(--lm-px-20);color:var(--lm-ink)}
+@media(max-width:599px){.lmx .lm-views .lm-zb{display:none}}
 @media(min-width:1000px){
  .lmx{gap:36px}
- .lmx .lm-band{grid-template-columns:minmax(0,1fr) 400px;gap:36px;align-items:start}
+ .lmx .lm-band{grid-template-columns:minmax(0,1fr) 460px;gap:40px;align-items:start}
  .lmx .lm-stage{height:clamp(var(--lm-px-480),calc(100vh - 215px),760px)}
 }
 /* map ink */
@@ -105,16 +106,15 @@ color:var(--lm-ink);font-family:var(--lm-fb);font-size:var(--lm-px-15);line-heig
 .lmx .lm-q:hover>span:nth-child(2){color:var(--lm-gap)}
 .lmx .lm-qn{font-family:var(--lm-fd);font-style:italic;font-size:var(--lm-px-22);line-height:var(--lm-lh-1);color:var(--lm-gap)}
 .lmx .lm-qt{grid-column:2;font-size:var(--lm-px-12);color:var(--lm-sec)}
-@media(min-width:760px){.lmx .lm-q{grid-template-columns:34px minmax(0,1fr) auto}.lmx .lm-qt{grid-column:3;padding-left:var(--lm-px-16)}}
 .lmx .lm-split{display:flex;flex-direction:column;gap:0}
-@media(min-width:1100px){.lmx .lm-split{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:48px;align-items:start}}
+@media(min-width:1000px){.lmx .lm-split{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:40px;align-items:start}}
 .lmx .lm-dest{display:grid;grid-template-columns:minmax(0,1fr) 44px 122px;align-items:center;border-bottom:1px solid var(--lm-line);padding:var(--lm-px-16) 0}
 .lmx .lm-dests>.lm-dest:first-child{border-top:1px solid var(--lm-line2)}
 @media(min-width:760px){.lmx .lm-dest{grid-template-columns:minmax(0,1fr) 150px 240px}}
 .lmx .lm-or{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;width:100%;height:var(--lm-px-76);padding-right:var(--lm-px-10)}
 .lmx .lm-or-n{font-family:var(--lm-fd);font-style:italic;font-size:var(--lm-px-24);line-height:var(--lm-lh-1_1)}
 .lmx .lm-or-n sup{font-size:var(--lm-px-16);color:var(--lm-gap);margin-left:5px;vertical-align:8px;line-height:var(--lm-lh-0)}
-.lmx .lm-or-s{font-size:var(--lm-px-12_5);color:var(--lm-sec);margin-top:3px}
+.lmx .lm-or-s{font-size:var(--lm-px-12_5);color:var(--lm-sec);margin-top:3px;text-wrap:balance}
 .lmx .lm-or-s b{font-weight:400;color:var(--lm-ink)}
 .lmx .lm-or[data-s=unknown] .lm-or-n{color:var(--lm-sec)}
 .lmx .lm-or:hover .lm-or-n,.lmx .lm-or[aria-pressed=true] .lm-or-n{color:var(--lm-parcel)}
@@ -132,8 +132,9 @@ color:var(--lm-ink);font-family:var(--lm-fb);font-size:var(--lm-px-15);line-heig
 @media(min-width:1100px){.lmx .lm-pass{position:sticky;top:24px;padding:var(--lm-px-28) var(--lm-px-30) var(--lm-px-30)}}
 .lmx .lm-pass h3{font-family:var(--lm-fd);font-style:italic;font-weight:400;font-size:var(--lm-px-36);line-height:var(--lm-lh-1_05)}
 .lmx .lm-pass>.lm-sub{margin:6px 0 18px}
-.lmx .lm-brd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--lm-line2);border-bottom:1px solid var(--lm-line);padding:var(--lm-px-10) 0;margin-bottom:22px;font-size:var(--lm-px-14)}
+.lmx .lm-brd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;border-top:1px solid var(--lm-line2);border-bottom:1px solid var(--lm-line);padding:var(--lm-px-10) 0;margin-bottom:22px;font-size:var(--lm-px-14)}
 .lmx .lm-brd i{display:block;margin-bottom:3px}
+.lmx .lm-brd>div:first-child{grid-column:1/-1}
 .lmx .lm-leg{position:relative;padding:0 0 var(--lm-px-24) var(--lm-px-22);border-left:1px solid var(--lm-line2);margin-left:5px}
 .lmx .lm-leg.lm-end{border-left-color:transparent;padding-bottom:0}
 .lmx .lm-leg::before{content:"";position:absolute;left:-5.5px;top:2px;width:10px;height:var(--lm-px-10);border-radius:50%;background:var(--lm-panel);border:1px solid var(--lm-ink)}
@@ -148,8 +149,10 @@ color:var(--lm-ink);font-family:var(--lm-fb);font-size:var(--lm-px-15);line-heig
 .lmx .lm-tt-r [data-l=Days]::before,.lmx .lm-tt-r [data-l=Minimum]::before{content:attr(data-l) ": "}
 .lmx .lm-tt-r [data-l=Cost]{text-align:right}
 .lmx .lm-tt-r p{grid-column:1/-1;font-size:var(--lm-px-12_5);color:var(--lm-sec)}
-@media(min-width:760px){
- .lmx .lm-tt-h,.lmx .lm-tt-r{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:2px 12px}
+@media(min-width:340px){
+ .lmx .lm-tt-h,.lmx .lm-tt-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px}
+ .lmx .lm-tt-h span:first-child{display:none}
+ .lmx .lm-tt-r>span:first-child{grid-column:1/-1;margin-bottom:2px}
  .lmx .lm-tt-h{padding:0 0 var(--lm-px-6) var(--lm-px-12)}
  .lmx .lm-tt-h span{font-size:var(--lm-px-11_5);letter-spacing:.1em;text-transform:uppercase;color:var(--lm-sec)}
  .lmx .lm-tt-r [data-l]{grid-column:auto;font-size:var(--lm-px-14);color:var(--lm-ink);text-align:left}
@@ -315,8 +318,8 @@ export function mountLogisticsMap(el,data,opts){
  const root=document.createElement('div');root.className='lmx';
  root.innerHTML='<style>'+CSS+'</style>'+
  '<div class="lm-band"><div class="lm-col"><section aria-label="Map"><div class="lm-frame"><div class="lm-stage"><div data-lm="off"></div><svg class="lm-map" role="group" aria-label="Globe and chart of routes"><defs></defs><g data-l="a"></g><g data-l="fx" style="pointer-events:none"></g><g data-l="b"></g></svg></div></div><div class="lm-views" role="group" aria-label="Views"></div></section>'+
- '<section><h2 class="lm-h">Next to find out</h2><div data-lm="gaps"></div></section></div>'+
- '<div class="lm-col"><section><h2 class="lm-h">Weigh a parcel</h2><div data-lm="calc"></div></section></div></div>'+
+ '</div>'+
+ '<div class="lm-col lm-side"><section><h2 class="lm-h">Weigh a parcel</h2><div data-lm="calc"></div></section><section><h2 class="lm-h">Next to find out</h2><div data-lm="gaps"></div></section></div></div>'+
  '<section><h2 class="lm-h">Where a parcel can go</h2><div data-lm="lanes"></div></section>'+
  '<div class="lm-sh-wrap" hidden><div class="lm-sh-back"></div><section class="lm-sh" role="dialog" aria-modal="true"><button class="lm-sh-x" aria-label="Close">×</button><div class="lm-sh-body"></div></section></div>';
  el.appendChild(root);
