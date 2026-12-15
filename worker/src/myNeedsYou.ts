@@ -83,7 +83,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
       `SELECT e.id AS table_id, e.title, e.event_date, e.event_end_date, e.timezone,
               (SELECT count(*) FROM event_attendees a WHERE a.event_id = e.id AND a.account_id = e.account_id AND a.status = 'confirmed') AS count
          FROM events e
-        WHERE ${HOSTED} AND e.lifecycle_status IN ('published', 'registration_closed')
+        WHERE ${HOSTED} AND e.lifecycle_status IN ('published', 'registration_closed', 'completed') AND COALESCE(e.status, '') <> 'cancelled'
           AND substr(e.event_date, 1, 10) BETWEEN date(?, '-30 days') AND substr(?, 1, 10)
           AND EXISTS (SELECT 1 FROM event_attendees a WHERE a.event_id = e.id AND a.account_id = e.account_id AND a.status = 'confirmed')
           AND NOT EXISTS (SELECT 1 FROM event_attendees a WHERE a.event_id = e.id AND a.account_id = e.account_id
