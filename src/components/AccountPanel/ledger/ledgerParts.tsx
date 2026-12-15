@@ -5,7 +5,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { IconProps } from '@phosphor-icons/react';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ChevronRight, CreditCard, Eye, MessageCircle, Play, Wrench } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES } from '../../../designTokens';
 import { mediaUrl } from '../../../lib/mediaUrl';
 
@@ -197,20 +197,34 @@ export interface LedgerActionDef {
   disabled?: boolean;
 }
 
-const ACTION_CLASS = (primary?: boolean) => `${primary ? 'btn-primary' : 'btn-secondary'} btn-lg w-full`;
+/** The one tap's mark, by what it does; a plain yes is a tick. */
+const ACTION_MARK: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; 'aria-hidden'?: boolean }>> = {
+  Pay: CreditCard, Look: Eye, Answer: MessageCircle, Begin: Play, Fix: Wrench,
+};
 
-function LedgerAction({ action }: { action: LedgerActionDef }) {
-  const className = ACTION_CLASS(action.primary);
+/** The round one tap: a gold disc with its mark, its word small beneath. */
+function LedgerOneTap({ action }: { action: LedgerActionDef }) {
+  const Mark = ACTION_MARK[action.label] ?? Check;
+  const inner = (
+    <>
+      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-tea-gold-lt text-tea-gold-lt transition-colors group-hover:bg-tea-gold group-hover:text-tea-bg">
+        <Mark size={18} strokeWidth={1.75} aria-hidden />
+      </span>
+      <span className="font-sans text-ui-11 uppercase tracking-[0.14em] text-tea-text-sec">{action.label}</span>
+    </>
+  );
+  const className = 'group flex w-16 shrink-0 flex-col items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold disabled:opacity-50';
   return action.to
-    ? <Link to={action.to} className={className}>{action.label}</Link>
-    : <button type="button" onClick={action.onClick} disabled={action.disabled} className={className}>{action.label}</button>;
+    ? <Link to={action.to} className={className}>{inner}</Link>
+    : <button type="button" onClick={action.onClick} disabled={action.disabled} className={className}>{inner}</button>;
 }
 
 /**
- * Something that waits on the person, as the quiet hairline row (Adrian's
- * pick, 2026-12-15): the row's words, then one bar of two equal halves under
- * them, the no on the left and the yes on the right. One action takes the
- * right half, with the amount, if any, on the left.
+ * Something that waits on the person: the quiet hairline row with the one tap
+ * (Adrian, 2026-12-15: "One tap meets quiet hairline", it is easier and takes
+ * less room). The yes is one round tap on the right. When there is also a no,
+ * a small chevron opens the row to show it, so it is there but never the
+ * first thing to press.
  */
 export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId }: {
   tile: React.ReactNode;
@@ -222,32 +236,44 @@ export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId
   actions: ReadonlyArray<LedgerActionDef>;
   testId?: string;
 }) {
+  const [open, setOpen] = React.useState(false);
+  const yes = actions.find(action => action.primary) ?? actions[0];
+  const others = actions.filter(action => action !== yes);
   const words = (
     <>
       <span className="block font-display text-ui-18 font-medium leading-tight text-tea-text">{title}</span>
-      {meta && <span className="mt-0.5 block font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">{meta}</span>}
+      {(meta || amount) && (
+        <span className="mt-0.5 block font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">
+          {[meta, amount].filter(Boolean).join(' · ')}
+        </span>
+      )}
       {note && <span className="mt-0.5 block font-body text-ui-13 italic leading-snug text-tea-text-sec">{note}</span>}
     </>
   );
-  const [first, second] = actions;
   return (
-    <li className="border-b border-tea-border py-4" data-testid={testId}>
-      <div className="flex items-start gap-3">
+    <li className="border-b border-tea-border py-3" data-testid={testId}>
+      <div className="flex items-center gap-3">
         {tile}
-        {to
-          ? <Link to={to} className="min-w-0 flex-1 hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</Link>
-          : <div className="min-w-0 flex-1">{words}</div>}
-      </div>
-      {first && (
-        <div className="mt-3 grid grid-cols-2 items-center gap-2.5">
-          {second
-            ? <><LedgerAction action={first} /><LedgerAction action={second} /></>
-            : <>
-                <span className="num pl-0.5 font-display text-ui-18 text-tea-text">{amount ?? ''}</span>
-                <LedgerAction action={first} />
-              </>}
+        <div className="min-w-0 flex-1">
+          {to
+            ? <Link to={to} className="block hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</Link>
+            : words}
+          {others.length > 0 && (
+            <button type="button" aria-expanded={open} onClick={() => setOpen(value => !value)}
+              className="tap-target -ml-1 mt-0.5 inline-flex items-center gap-1 px-1 font-sans text-ui-12 text-tea-text-dim hover:text-tea-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">
+              Other choices <ChevronDown size={12} aria-hidden="true" className={open ? 'rotate-180' : ''} />
+            </button>
+          )}
+          {open && others.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {others.map(action => action.to
+                ? <Link key={action.label} to={action.to} className="btn-secondary">{action.label}</Link>
+                : <button key={action.label} type="button" onClick={action.onClick} disabled={action.disabled} className="btn-secondary">{action.label}</button>)}
+            </div>
+          )}
         </div>
-      )}
+        {yes && <LedgerOneTap action={yes} />}
+      </div>
     </li>
   );
 }

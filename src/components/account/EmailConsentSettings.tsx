@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { emailConsentApi, type MyEmailConsent } from '../../lib/emailConsentApi';
-import { ACCOUNT_EMAIL_HOSTS_HEADING, ACCOUNT_EMAIL_NEEDS_YOU_LABEL, ACCOUNT_EMAIL_TEAJIA_LABEL, ORDER_EMAILS_LINE } from '../../lib/emailConsent';
+import { ACCOUNT_EMAIL_HOSTS_HEADING, ACCOUNT_EMAIL_NEEDS_YOU_LABEL, ACCOUNT_EMAIL_NEEDS_YOU_OFF, ACCOUNT_EMAIL_TEAJIA_LABEL, ORDER_EMAILS_LINE } from '../../lib/emailConsent';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { EmailConsentBox } from '../shared/EmailConsentBox';
 
@@ -36,8 +36,7 @@ export function EmailConsentSettings() {
         <div className="mt-2">
           <EmailConsentBox id="email-teajia" checked={consent.data.teajia.consent} disabled={busy}
             onChange={value => teajia.mutate(value)} label={ACCOUNT_EMAIL_TEAJIA_LABEL} />
-          <EmailConsentBox id="email-needs-you" checked={consent.data.needs_you} disabled={busy}
-            onChange={value => needsYou.mutate(value)} label={ACCOUNT_EMAIL_NEEDS_YOU_LABEL} />
+          <NeedsYouEmails on={consent.data.needs_you} busy={busy} onChange={value => needsYou.mutate(value)} />
           {consent.data.hosts.length > 0 && (
             <fieldset className="mt-3 border-t border-tea-border pt-3">
               <legend className="label-caps text-tea-text-sec">{ACCOUNT_EMAIL_HOSTS_HEADING}</legend>
@@ -52,5 +51,32 @@ export function EmailConsentSettings() {
         </div>
       )}
     </section>
+  );
+}
+
+/**
+ * Your Table's emails: an option, never the thing to do (Adrian, 2026-12-15:
+ * "make take it off harder... we don't want people removing it"). On, it is a
+ * plain line with a quiet fold; stopping takes opening the fold and a second
+ * press. Off, turning them back on is one press.
+ */
+function NeedsYouEmails({ on, busy, onChange }: { on: boolean; busy: boolean; onChange: (value: boolean) => void }) {
+  if (!on) {
+    return (
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-tea-border pt-3">
+        <span className="text-ui-13 text-tea-text-sec">{ACCOUNT_EMAIL_NEEDS_YOU_OFF}</span>
+        <button type="button" className="btn-primary" disabled={busy} onClick={() => onChange(true)}>Turn them back on</button>
+      </div>
+    );
+  }
+  return (
+    <div className="mt-3 border-t border-tea-border pt-3" data-testid="needs-you-emails">
+      <p className="m-0 text-ui-13 text-tea-text">{ACCOUNT_EMAIL_NEEDS_YOU_LABEL}</p>
+      <details className="mt-1">
+        <summary className="tap-target min-h-tap cursor-pointer text-ui-12 text-tea-text-dim hover:text-tea-text">Stop these emails</summary>
+        <p className="mt-1 text-ui-12 text-tea-text-sec">You would only see seat asks, photos and teas when you open Your Table.</p>
+        <button type="button" className="btn-secondary mt-2" disabled={busy} onClick={() => onChange(false)}>Stop them</button>
+      </details>
+    </div>
   );
 }
