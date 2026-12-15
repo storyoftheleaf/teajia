@@ -50,7 +50,7 @@ import { MAX_WAY_FILM_BYTES, WAY_FILM_KEY, wayFilmExtension, wayFilmRange, wayFi
 import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } from './guestLinkHolders';
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
 import { readGatheringTiming, setGatheringTiming } from './gatheringTiming';
-import { answerPourInvite, invitePourer, listPourers, publicPourers, readMyPourings, readPourInvite, withdrawPourer } from './gatheringPourers';
+import { answerPourInvite, bringTea, dropTea, invitePourer, listPourers, offerTea, publicPourers, readMyPourings, readPourInvite, withdrawPourer } from './gatheringPourers';
 import { changeHostedTable, hostTableGuests, markWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
 import { approvedSeatSourceSql, createsCustomer, hasApprovedSeatSourceSql, linkDoorFullAnswer, looksUpByContact, photoConsentValue, seatContact, seatDoorRule, seatIdFromKey, seatKey, seatRequirement, seatStatusFor, usesSeatKey } from './seatRequest';
 import { guestNotesFor, saveGuestNote } from './hostGuestNotes';
@@ -18638,6 +18638,24 @@ const handleMyPourings: Handler = async (request, env) => {
   return hostTableJson({ pourings: await readMyPourings(env.DB, ctx.userId) });
 };
 
+// The teas a pourer brings: POST /api/me/pouring/:id/teas {name, cellar_item_id?},
+// DELETE .../teas/:teaId, PUT .../teas/:teaId/offer {offered, price_amount,
+// price_currency, price_grams, whatsapp}. Each answers with the caller's pourings.
+function pouringTeaHandler(act: (db: D1Database, userId: string, params: Record<string, string>, body: Record<string, unknown> | null) =>
+  Promise<{ ok: true } | { refused: { status: number; code: string; error: string } }>): Handler {
+  return async (request, env, params) => {
+    const ctx = await requireAuthenticatedUser(request, env);
+    if ('error' in ctx) return ctx.error;
+    const body = request.method === 'DELETE' ? null : await request.json().catch(() => null) as Record<string, unknown> | null;
+    const result = await act(env.DB, ctx.userId, params, body);
+    if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
+    return hostTableJson({ pourings: await readMyPourings(env.DB, ctx.userId) });
+  };
+}
+const handleBringTea = pouringTeaHandler((db, userId, params, body) => bringTea(db, userId, params.id, body));
+const handleDropTea = pouringTeaHandler((db, userId, params) => dropTea(db, userId, params.id, params.teaId));
+const handleOfferTea = pouringTeaHandler((db, userId, params, body) => offerTea(db, userId, params.id, params.teaId, body));
+
 // GET /api/pour/:token, the invite as its link shows it; POST .../answer, yes
 // with a window (signed in) or not this time. Never the address or the way in.
 const handlePourInvite: Handler = async (request, env, params) => {
@@ -35287,6 +35305,9 @@ const routes: [string, string, Handler][] = [
   ['POST',   '/api/me/tables/:id/pourers', handleHostedTablePourers],
   ['PUT',    '/api/me/tables/:id/pourers/:pourerId/withdraw', handleWithdrawPourer],
   ['GET',    '/api/me/pouring', handleMyPourings],
+  ['POST',   '/api/me/pouring/:id/teas', handleBringTea],
+  ['DELETE', '/api/me/pouring/:id/teas/:teaId', handleDropTea],
+  ['PUT',    '/api/me/pouring/:id/teas/:teaId/offer', handleOfferTea],
   ['GET',    '/api/pour/:token', handlePourInvite],
   ['POST',   '/api/pour/:token/answer', handleAnswerPourInvite],
   ['GET',    '/api/me/tables/:id', handleGetHostedTable],

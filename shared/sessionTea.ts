@@ -15,7 +15,14 @@ export type SessionTeaOffer = {
  * site path of its Wisdom page where one exists, `ask` the shop's WhatsApp
  * number for "Ask about this tea".
  */
-export type SessionTeaAsk = { wisdom?: string; ask?: string };
+export type SessionTeaAsk = {
+  wisdom?: string;
+  ask?: string;
+  /** Who brought it, for a tea a pourer brought to the gathering (worker/src/gatheringPourers.ts). */
+  by?: string;
+  /** A brought tea its pourer offered to this gathering's guests: the price, its currency and the grams it buys; `ask` is then the pourer's WhatsApp. */
+  price?: { amount: number; currency: string; grams: number };
+};
 
 /**
  * A name-only tea carries its name only. A real tea carries its page, year,

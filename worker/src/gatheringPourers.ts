@@ -15,6 +15,8 @@
 import { tableWallTime } from './hostTable';
 import { readShownSpace } from './teaSpacePages';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from './sessionHost';
+import { canonicalCurrency } from '../../src/lib/currency';
+import type { PublicSessionTea } from '../../shared/sessionTea';
 
 type Refused = { refused: { status: number; code: string; error: string } };
 const refuse = (code: string, error: string, status = 400): Refused => ({ refused: { status, code, error } });
@@ -223,21 +225,130 @@ export async function publicPourers(db: D1Database, eventId: string): Promise<Ar
     .map(row => ({ name: String(row.name).trim(), path: row.slug ? `/people/${encodeURIComponent(row.slug)}` : null }));
 }
 
+export type BroughtTea = {
+  id: string; name: string; cellar_item_id: string | null; offered: boolean;
+  price_amount: number | null; price_currency: string | null; price_grams: number | null;
+};
 export type MyPouring = {
-  title: string; slug: string; event_date: string; timezone: string | null; area: string | null;
-  arrive_from: string | null; arrive_until: string | null; host: string | null;
+  id: string; title: string; slug: string; event_date: string; timezone: string | null; area: string | null;
+  arrive_from: string | null; arrive_until: string | null; host: string | null; whatsapp: string | null;
+  teas: BroughtTea[];
 };
 
 /** The gatherings someone said yes to pour at, still to come, soonest first: the head of their place on Your Table. */
 export async function readMyPourings(db: D1Database, userId: string): Promise<MyPouring[]> {
-  return (await db.prepare(`
-    SELECT e.title, e.slug, e.event_date, e.timezone, NULLIF(TRIM(e.area_hint), '') AS area,
-           p.arrive_from, p.arrive_until, NULLIF(TRIM(u.name), '') AS host
+  const rows = (await db.prepare(`
+    SELECT p.id, e.title, e.slug, e.event_date, e.timezone, NULLIF(TRIM(e.area_hint), '') AS area,
+           p.arrive_from, p.arrive_until, NULLIF(TRIM(u.name), '') AS host,
+           COALESCE(p.whatsapp, (SELECT NULLIF(TRIM(me.phone), '') FROM users me WHERE me.id = p.user_id)) AS whatsapp
       FROM gathering_pourers p
       JOIN events e ON e.id = p.event_id AND e.account_id = p.event_account_id
       LEFT JOIN users u ON u.id = p.invited_by_user_id
      WHERE p.user_id = ? AND p.status = 'yes'
        AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'completed') AND COALESCE(e.status, '') != 'cancelled'
        AND COALESCE(e.event_end_date, e.event_date) >= datetime('now', '-1 day')
-     ORDER BY e.event_date ASC LIMIT 5`).bind(userId).all<MyPouring>()).results;
+     ORDER BY e.event_date ASC LIMIT 5`).bind(userId).all<Omit<MyPouring, 'teas'>>()).results;
+  if (rows.length === 0) return [];
+  const teas = (await db.prepare(`SELECT id, pourer_id, name, cellar_item_id, offered, price_amount, price_currency, price_grams
+      FROM gathering_pourer_teas WHERE pourer_id IN (${rows.map(() => '?').join(',')}) ORDER BY created_at ASC`)
+    .bind(...rows.map(row => row.id)).all<Omit<BroughtTea, 'offered'> & { pourer_id: string; offered: number }>()).results;
+  return rows.map(row => ({
+    ...row,
+    teas: teas.filter(tea => tea.pourer_id === row.id).map(({ pourer_id: _p, ...tea }) => ({ ...tea, offered: Number(tea.offered) === 1 })),
+  }));
+}
+
+/** The caller's own yes to pour, for a change to the teas they bring. */
+async function ownPouring(db: D1Database, userId: string, pourerId: string) {
+  return db.prepare(`SELECT p.id, p.event_id FROM gathering_pourers p
+      JOIN events e ON e.id = p.event_id AND e.account_id = p.event_account_id
+     WHERE p.id = ? AND p.user_id = ? AND p.status = 'yes'`).bind(pourerId, userId).first<{ id: string; event_id: string }>();
+}
+
+const TEA_NAME_MAX = 120;
+const TEAS_MAX = 12;
+
+/** A pourer says a tea they are bringing: by its name, and its Tea Chest entry when it has one of theirs. */
+export async function bringTea(db: D1Database, userId: string, pourerId: string, body: Record<string, unknown> | null): Promise<{ ok: true } | Refused> {
+  const pouring = await ownPouring(db, userId, pourerId);
+  if (!pouring) return refuse('pouring_missing', 'That gathering is not one you pour at.', 404);
+  const name = clean(body?.name, TEA_NAME_MAX);
+  if (!name) return refuse('pourer_tea_name', 'Give the tea a name.');
+  const count = await db.prepare('SELECT COUNT(*) AS n FROM gathering_pourer_teas WHERE pourer_id = ?').bind(pourerId).first<{ n: number }>();
+  if (Number(count?.n) >= TEAS_MAX) return refuse('pourer_tea_many', `Keep it to ${TEAS_MAX} teas.`);
+  const chestId = typeof body?.cellar_item_id === 'string' ? body.cellar_item_id : null;
+  const chest = chestId
+    ? await db.prepare('SELECT id FROM personal_cellar_items WHERE id = ? AND owner_user_id = ?').bind(chestId, userId).first<{ id: string }>()
+    : null;
+  await db.prepare(`INSERT INTO gathering_pourer_teas (id, pourer_id, event_id, cellar_item_id, name) VALUES (?, ?, ?, ?, ?)`)
+    .bind(crypto.randomUUID(), pourerId, pouring.event_id, chest?.id ?? null, name).run();
+  return { ok: true };
+}
+
+/** A pourer takes a tea off what they bring. */
+export async function dropTea(db: D1Database, userId: string, pourerId: string, teaId: string): Promise<{ ok: true } | Refused> {
+  if (!await ownPouring(db, userId, pourerId)) return refuse('pouring_missing', 'That gathering is not one you pour at.', 404);
+  await db.prepare('DELETE FROM gathering_pourer_teas WHERE id = ? AND pourer_id = ?').bind(teaId, pourerId).run();
+  return { ok: true };
+}
+
+/**
+ * The door on a tea (Adrian, 2026-12-15): "Would you like guests to be able
+ * to buy this?" Offered, it needs a price with its currency, the grams that
+ * price is for, and a WhatsApp number guests write to. Only this gathering's
+ * guests see it, after the sit; they pay the pourer directly. Not offered
+ * clears the price.
+ */
+export async function offerTea(db: D1Database, userId: string, pourerId: string, teaId: string, body: Record<string, unknown> | null): Promise<{ ok: true } | Refused> {
+  if (!await ownPouring(db, userId, pourerId)) return refuse('pouring_missing', 'That gathering is not one you pour at.', 404);
+  const tea = await db.prepare('SELECT id FROM gathering_pourer_teas WHERE id = ? AND pourer_id = ?').bind(teaId, pourerId).first();
+  if (!tea) return refuse('pourer_tea_missing', 'That tea is not one you are bringing.', 404);
+  if (body?.offered !== true) {
+    await db.prepare(`UPDATE gathering_pourer_teas SET offered = 0, price_amount = NULL, price_currency = NULL, price_grams = NULL WHERE id = ?`).bind(teaId).run();
+    return { ok: true };
+  }
+  const amount = typeof body.price_amount === 'number' && Number.isFinite(body.price_amount) && body.price_amount > 0 ? body.price_amount : null;
+  if (amount === null) return refuse('pourer_tea_price', 'Give a price above zero.');
+  const currency = canonicalCurrency(typeof body.price_currency === 'string' ? body.price_currency : null);
+  if (!currency || currency === 'UNK') return refuse('pourer_tea_currency', 'Say which currency the price is in.');
+  const grams = typeof body.price_grams === 'number' && Number.isFinite(body.price_grams) && body.price_grams > 0 && body.price_grams <= 10_000 ? body.price_grams : null;
+  if (grams === null) return refuse('pourer_tea_grams', 'Say how many grams the price is for.');
+  const whatsapp = clean(body.whatsapp, 32).replace(/[^\d+]/g, '');
+  if (whatsapp.replace(/\D/g, '').length < 7) return refuse('pourer_tea_whatsapp', 'Give the WhatsApp number guests can write to.');
+  await db.batch([
+    db.prepare(`UPDATE gathering_pourer_teas SET offered = 1, price_amount = ?, price_currency = ?, price_grams = ? WHERE id = ?`)
+      .bind(amount, currency, grams, teaId),
+    db.prepare('UPDATE gathering_pourers SET whatsapp = ? WHERE id = ?').bind(whatsapp, pourerId),
+  ]);
+  return { ok: true };
+}
+
+/**
+ * The teas pourers brought, for this gathering's after-sit page (its guests
+ * only): each tea by name with who brought it, and for an offered tea its
+ * price and the pourer's WhatsApp, so a guest asks them for it.
+ */
+export async function broughtTeasFor(db: D1Database, eventId: string): Promise<PublicSessionTea[]> {
+  const rows = (await db.prepare(`
+    SELECT t.id, t.name, t.offered, t.price_amount, t.price_currency, t.price_grams, p.whatsapp,
+           COALESCE(NULLIF(TRIM(u.name), ''), p.invited_name) AS by_name,
+           c.year, c.type, c.origin
+      FROM gathering_pourer_teas t
+      JOIN gathering_pourers p ON p.id = t.pourer_id AND p.status = 'yes'
+      LEFT JOIN users u ON u.id = p.user_id
+      LEFT JOIN personal_cellar_items c ON c.id = t.cellar_item_id AND c.owner_user_id = p.user_id
+     WHERE t.event_id = ?
+     ORDER BY p.answered_at ASC, t.created_at ASC`).bind(eventId).all<{
+      id: string; name: string; offered: number; price_amount: number | null; price_currency: string | null; price_grams: number | null;
+      whatsapp: string | null; by_name: string | null; year: number | null; type: string | null; origin: string | null;
+    }>()).results;
+  return rows.map(row => {
+    const offered = Number(row.offered) === 1 && row.price_amount != null && row.price_currency && row.price_grams && (row.whatsapp ?? '').replace(/\D/g, '').length >= 7;
+    return {
+      kind: 'tea' as const, id: `brought-${row.id}`, name: row.name, href: null,
+      year: row.year == null ? null : String(row.year), type: row.type?.trim() || null, place: row.origin?.trim() || null,
+      ...(row.by_name ? { by: row.by_name } : {}),
+      ...(offered ? { ask: String(row.whatsapp).replace(/\D/g, ''), price: { amount: Number(row.price_amount), currency: String(row.price_currency), grams: Number(row.price_grams) } } : {}),
+    };
+  });
 }
