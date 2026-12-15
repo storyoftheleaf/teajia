@@ -4,7 +4,7 @@ import { useStepParam } from '../../hooks/useStepParam';
 import { TEA_FORMS, TEA_TYPES } from '../../wisdom';
 import { getTeaVividColor } from '../../designTokens';
 import type { TeaCompassEntry, TeaForm, TeaType } from '../TeaCompass/types';
-import { FACT_SOURCES, PLANT_KINDS, PLANT_KIND_WORDS, type FactSource } from '../../lib/curateStructuredFields';
+import { PLANT_KINDS, PLANT_KIND_WORDS, type FactSource } from '../../lib/curateStructuredFields';
 
 /**
  * The fixed lists a tea's sorting words are picked from, one tap each: Type,
@@ -74,15 +74,12 @@ export function plantWords(entry: Pick<TeaCompassEntry, 'plantKind' | 'plantAgeY
     .filter(Boolean).join(' · ');
 }
 
-const SOURCE_WORDS: Record<FactSource, string> = { seller: 'Seller says', checked: 'Checked' };
-
-/** Seller says or Checked, for one fact. No answer reads as the seller's word. */
-const SourceToggle: React.FC<{ value: FactSource | null | undefined; label: string; onChange: (value: FactSource) => void }> = ({ value, label, onChange }) => (
-  <div role="group" aria-label={label} className="decision-pair decision-pair-full" data-look="1">
-    {FACT_SOURCES.map(source => <button key={source} type="button" className="decision-pair-word tap-target"
-      aria-pressed={(value ?? 'seller') === source} onClick={() => onChange(source)}>{SOURCE_WORDS[source]}</button>)}
-  </div>
-);
+/** One switch: a fact is the seller's word unless checked, which goes without saying (Adrian, 2026-12-15). */
+const SourceToggle: React.FC<{ value: FactSource | null | undefined; label: string; onChange: (value: FactSource) => void }> = ({ value, label, onChange }) => {
+  const checked = value === 'checked';
+  return <button type="button" role="switch" aria-checked={checked} aria-label={label} className="btn-quiet btn-sm tap-target"
+    onClick={() => onChange(checked ? 'seller' : 'checked')}>{checked ? 'Checked ✓' : 'Mark as checked'}</button>;
+};
 
 /** The grade pages for a type, loaded when the sheet first opens (the pages are large). */
 function useGradeChoices(type: string | undefined, enabled: boolean) {
@@ -150,7 +147,7 @@ export const TeaPickSheets: React.FC<{
             }} /></span>
         </label>
         {(entry.plantKind || entry.plantAgeYears) && <div className="px-3">
-          <SourceToggle label="Who says so" value={entry.plantKindSource ?? entry.plantAgeSource}
+          <SourceToggle label="Checked" value={entry.plantKindSource ?? entry.plantAgeSource}
             onChange={source => save({ ...(entry.plantKind ? { plantKindSource: source } : {}), ...(entry.plantAgeYears ? { plantAgeSource: source } : {}) })} />
         </div>}
       </div>
@@ -158,7 +155,7 @@ export const TeaPickSheets: React.FC<{
     <BottomSheet open={pick === 'place'} onOpenChange={open => { if (!open) close(); }} title="Mountain or area">
       <div className="space-y-1 px-2 pb-2">
         {entry.placeMountain && <div className="px-3 pb-2">
-          <SourceToggle label="Who says so" value={entry.placeMountainSource} onChange={source => save({ placeMountainSource: source })} />
+          <SourceToggle label="Checked" value={entry.placeMountainSource} onChange={source => save({ placeMountainSource: source })} />
         </div>}
         {!places && <p className="px-3 py-3 text-ui-14 text-tea-text-sec" role="status">Loading…</p>}
         {places?.map(page => <SheetOption key={page.id} label={page.label} hint={[page.nativeName, page.parentLabel].filter(Boolean).join(' · ') || undefined}

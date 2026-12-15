@@ -40,6 +40,8 @@ export interface TeaLadder {
 export interface TeaLadderFacts {
   /** The plant in words ("Mother tree"), with its source. */
   plant?: { label: string; source?: 'seller' | 'checked' | null } | null;
+  /** Name words the plant fact already explains (mu, shu for a mother tree), from `PLANT_NAME_WORDS`. */
+  plantWords?: readonly string[];
   /** The tree's age in years. */
   plantAgeYears?: number | null;
   plantAgeSource?: 'seller' | 'checked' | null;
@@ -48,6 +50,15 @@ export interface TeaLadderFacts {
   /** The lot's year. */
   year?: number | string | null;
 }
+
+/** The words a tea's name uses for each plant kind, so the plant fact covers them. */
+export const PLANT_NAME_WORDS: Record<string, readonly string[]> = {
+  mother_tree: ['mu', 'shu', 'mother', 'tree', '母', '樹', '树', '母樹', '母树'],
+  single_bush: ['dan', 'cong', 'single', 'bush'],
+  old_tree: ['gu', 'shu', 'gushu', 'old', 'tree', '古', '古树', '古樹'],
+  wild: ['ye', 'sheng', 'yesheng', 'wild', '野生'],
+  garden: ['garden'],
+};
 
 /** Which ladder a Wisdom need sits on. A grade page can be a plant (gushu, wild) or a note (sticky rice). */
 const GRADE_LADDER: Record<string, LadderId> = { gushu: 'plant', wild: 'plant', 'sticky-rice': 'flavor' };
@@ -84,7 +95,12 @@ export function teaLadders(needs: readonly WisdomNeed[], facts: TeaLadderFacts =
   if (facts.year != null && String(facts.year).trim()) add('time', { label: String(facts.year).trim(), state: 'fact' }, -1);
 
   const unplaced: Rung[] = [];
+  const kept: WisdomNeed[] = [];
+  const plantWords = new Set((facts.plantWords ?? []).map(word => word.toLowerCase()));
   for (const need of needs) {
+    // A name word the plant fact already says (Mu Shu for a mother tree) is not a gap.
+    if (need.kind === 'name' && plantWords.has(need.label.toLowerCase())) continue;
+    kept.push(need);
     const rung: Rung = { label: need.label, state: need.state, ...(need.pageId ? { pageId: need.pageId } : {}) };
     const ladder = ladderOfNeed(need);
     if (!ladder) { unplaced.push(rung); continue; }
@@ -100,7 +116,7 @@ export function teaLadders(needs: readonly WisdomNeed[], facts: TeaLadderFacts =
   return {
     ladders,
     unplaced,
-    written: needs.filter(need => need.state === 'written').length,
-    toWrite: needs.filter(need => need.state !== 'written').length,
+    written: kept.filter(need => need.state === 'written').length,
+    toWrite: kept.filter(need => need.state !== 'written').length,
   };
 }

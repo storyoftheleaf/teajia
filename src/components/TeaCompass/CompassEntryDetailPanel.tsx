@@ -37,7 +37,7 @@ import { useArrivalStep } from '../curate/ArrivalReview';
 import { TeaPathLine, type TeaPathActions } from '../curate/TeaPathLine';
 import { useWisdomWriteup, wisdomWriteupHint } from '../curate/useWisdomWriteup';
 import { TeaLadders } from '../curate/TeaLadders';
-import { teaLadders } from '../../wisdom/reference/ladders';
+import { PLANT_NAME_WORDS, teaLadders } from '../../wisdom/reference/ladders';
 import { PLANT_KIND_WORDS } from '../../lib/curateStructuredFields';
 import { useTeaPath } from '../curate/useTeaPath';
 import { TastingSession } from '../tasting/TastingSession';
@@ -124,6 +124,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const mountainLabel = usePlaceLabel(entry?.placeMountain);
   const ladders = useMemo(() => wisdom && entry ? teaLadders(wisdom.needs, {
     plant: entry.plantKind ? { label: PLANT_KIND_WORDS[entry.plantKind], source: entry.plantKindSource ?? 'seller' } : null,
+    plantWords: entry.plantKind ? PLANT_NAME_WORDS[entry.plantKind] : [],
     plantAgeYears: entry.plantAgeYears, plantAgeSource: entry.plantAgeSource ?? 'seller',
     mountain: entry.placeMountain ? { label: mountainLabel ?? entry.placeMountain, pageId: wisdom.hrefs[entry.placeMountain] ? entry.placeMountain : undefined, source: entry.placeMountainSource ?? 'seller' } : null,
     year: entry.year,
