@@ -1108,7 +1108,7 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
   /* The capsule's corner: half its height. */
   --bottom-nav-cap-r: calc(var(--bottom-nav-h) / 2);
   /* The bottom bar's upper storey on a phone (Adrian, 2026-12-07, "Dark
-     upper storey"): a tea page's order line, or the shop's search, sitting
+     upper storey"): a shop page's order line, sitting
      on the capsule as one object at its full width, in the price list's dark
      ground. h: the storey at rest (one tap target tall, plus its keyline).
      top: from the screen's foot to the top of the storey. --order-dock-h is
