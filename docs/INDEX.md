@@ -21,6 +21,7 @@ When an intake item becomes active, move it into Direction and remove the inbox 
 
 ## References by task
 
+- **Bring in a new tea** from its package to the shop. [New tea checklist](agents/NEW-TEA.md)
 - **Trace one tea** through intake, purchase, Stock and return. [Tea system map](agents/TEA-SYSTEM-MAP.md) · [Curate contract](CURATE_CONSUMER_CONTRACT.md) · [Receiving procedure](PURCHASE_LOGISTICS.md)
 - **Work with roles, accounts and money.** [Members and access](MEMBERS_AND_ACCESS_GUIDE.md) · [Architecture](ARCHITECTURE.md) · [Money rules](claude/money.md) · [Agent permissions](claude/mcp.md)
 - **Operate a shop.** [Daily workflows](STORE_OPERATOR_DAILY_WORKFLOWS.md) · [Opening stock](OPENING_STOCK_CSV_GUIDE.md) · [Australia operator guide](AUSTRALIA_LAUNCH_PLAYBOOK.md)

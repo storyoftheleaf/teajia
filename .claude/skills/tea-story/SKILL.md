@@ -44,46 +44,9 @@ shop's own, so any taste words go in first with `set_tasting`.
 
 ## 0. A new tea from its package
 
-Adrian (2026-12-15): "use this as an opportunity to create the whole workflow,
-as I will add other teas in the future this way. When it's finished, I want the
-tea to be published and good to go." He sends a photo of the package and says
-what he paid, how much he has and how it came. Run these steps, then steps 1 to 7.
-
-1. **Read the label.** Every mark on it: the name, red stamps, net weight, seals,
-   stickers. Characters go in the **Chinese name** field exactly as printed (that
-   field is the only place they show). Two names, both shown (Adrian, 2026-12-15):
-   the **English name** is the given name, the page's big title (*Aged Mother Tree
-   Dancong*), and the **pinyin** is the product name, shown in italics under it
-   (*Chen Nian Mu Shu Dancong*), word by word, keeping the shop's spelling of words
-   it already uses (Dancong, Shou). Give him the meaning of each word in one line. A seal or stamp that names no maker, place or year is
-   decoration; say what it says and leave it off the listing.
-2. **The vendor, by face, first.** The vendor sets the V code, the T number and the
-   currency, so it comes before anything is filed. Never ask him for a name: he
-   remembers sellers by face and by the Chinese name on their card. `curate_find`
-   the vendors, pick the two or three likely ones (same city or region as the tea,
-   the same kinds of tea in their Curate list) and ask "Was it X (中文, V34) or Y?"
-   with a face if they have one. In the admin the same choice is the Faces button
-   beside every vendor field (`VendorFaceSheet`), which shows each vendor's face,
-   Chinese name and V code and finds them by any of the three; all vendors with
-   their faces are at People > Suppliers > Faces
-   (`/admin/people?tab=sources&layout=faces`). A vendor with no face yet: ask for
-   a photo and put it on through the Faces tray (memory `vendor-faces`).
-3. **Money and stock, from his words only.** Cost with its currency, the grams the
-   cost bought, the grams he has now, and how it travelled. Carried in his suitcase
-   means the tea goes on the **My suitcase** logistics service (free by the kilo,
-   `set_tea_freight_service`), never a typed zero. Price = cost per gram ×3 plus
-   freight at cost, in USD per gram, rounded up to the cent.
-4. **File it in Curate** under that vendor (`curate_add_tea` with `bought`, state
-   `received`, `chinese_name`, the pinyin as `name`, the English as `shop_name`,
-   the quoted price), so it gets its V..T..
-   code, then `curate_promote_tea` for the shop product.
-5. **Wisdom before words.** Every word of the name is a need (`needs.mjs`); write
-   the missing pages through the `/tea-wisdom` chain. The listing's description
-   holds only this lot's facts and the label's words.
-6. **His story** (steps 2 to 4 below), then **ask for his photos** once everything
-   else is ready, so they are the last thing between the tea and the shop.
-7. **Publish** (step 6 below), send him the live link and keep the T code, total
-   and place in the reply.
+When he sends a package or label with what it cost, follow
+[docs/agents/NEW-TEA.md](../../../docs/agents/NEW-TEA.md) from the top: label and
+the three names, vendor by face, money, filing, Wisdom, then steps 2 to 7 here.
 
 ## 1. Find the tea
 

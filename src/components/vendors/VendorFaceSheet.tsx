@@ -21,7 +21,11 @@ export const VendorFaceSheet: React.FC<{
   /** The vendor already chosen, marked in the grid. */
   selectedName?: string;
   loading?: boolean;
-}> = ({ open, onClose, vendors, onPick, selectedName, loading }) => {
+  /** The question at the top; "Pick a vendor by face" when not given. */
+  title?: string;
+  /** A way on without a vendor ("Not sure yet"), for where a vendor can come later. */
+  skip?: { label: string; onSkip: () => void };
+}> = ({ open, onClose, vendors, onPick, selectedName, loading, title = 'Pick a vendor by face', skip }) => {
   const [query, setQuery] = useState('');
   useEffect(() => { if (open) setQuery(''); }, [open]);
 
@@ -52,7 +56,7 @@ export const VendorFaceSheet: React.FC<{
   };
 
   return (
-    <Modal isOpen={open} onClose={onClose} title="Pick a vendor by face" variant="sheet" className="sm:max-w-2xl" initialFocus="container">
+    <Modal isOpen={open} onClose={onClose} title={title} variant="sheet" className="sm:max-w-2xl" initialFocus="container">
       <div className="px-4 sm:px-6 pt-4 pb-nav-gap lg:pb-6 space-y-4">
         <input
           type="search"
@@ -79,6 +83,11 @@ export const VendorFaceSheet: React.FC<{
               </section>
             )}
           </>
+        )}
+        {skip && (
+          <div className="flex justify-end">
+            <Button type="button" variant="quiet" onClick={() => { skip.onSkip(); onClose(); }} data-testid="vendor-face-skip">{skip.label}</Button>
+          </div>
         )}
       </div>
     </Modal>

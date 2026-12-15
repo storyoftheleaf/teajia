@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
 import { useCurateRedesign } from './curateRedesign';
+import { VendorFaceSheet } from '../vendors/VendorFaceSheet';
+import { useFaceVendors, type FaceVendor } from '../vendors/vendorFaces';
 
 /** What the tea is when it comes in. "sample" opens Source's Sample record
  *  (a received sample, never weighed); "bought" opens its Buy record. */
@@ -25,13 +27,38 @@ export const BringInSheet: React.FC<{
   onNewTea: (kind: BringInKind) => void;
   onNewTeaware: (kind: BringInKind) => void;
   onImport: () => void;
+  /**
+   * Whose tea, asked before a new tea or piece opens (Adrian, 2026-12-15: "when
+   * I enter this, something pops up and I can pick the vendor"). He remembers a
+   * seller by face or the Chinese name on their card, not by name, so the faces
+   * come up first; the one he taps is given here, and becomes the new capture's
+   * vendor. "Not sure yet" gives null. Without it the capture opens straight away.
+   */
+  onPickVendor?: (vendor: FaceVendor | null) => void;
+  /** The vendor the last capture used, marked among the faces. */
+  lastVendorName?: string;
   children?: React.ReactNode;
-}> = ({ open, onOpenChange, onNewTea, onNewTeaware, onImport, children }) => {
+}> = ({ open, onOpenChange, onNewTea, onNewTeaware, onImport, onPickVendor, lastVendorName, children }) => {
   const [kind, setKind] = useState<BringInKind>('noted');
   const redesign = useCurateRedesign();
   const navigate = useNavigate();
   const close = () => onOpenChange(false);
+  // The capture waiting on the faces: what to open once a vendor is chosen.
+  const [waiting, setWaiting] = useState<(() => void) | null>(null);
+  const faces = useFaceVendors({ enabled: !!onPickVendor && !!waiting });
+  const begin = (open: () => void) => {
+    close();
+    if (onPickVendor) setWaiting(() => open); else open();
+  };
+  const settle = (vendor: FaceVendor | null) => {
+    const open = waiting;
+    setWaiting(null);
+    if (!open) return;
+    onPickVendor?.(vendor);
+    open();
+  };
   return (
+    <>
     <BottomSheet open={open} onOpenChange={onOpenChange} title="Bring in" description="A tea, a sample or a list" large>
       <p className="px-3 pt-1 text-ui-11 uppercase tracking-[0.08em] text-tea-text-sec" id="bring-in-kind">Sample, or bought?</p>
       <div role="group" aria-labelledby="bring-in-kind" data-testid="bring-in-kind">
@@ -40,14 +67,27 @@ export const BringInSheet: React.FC<{
         ))}
       </div>
       <p className="px-3 pt-3 text-ui-11 uppercase tracking-[0.08em] text-tea-text-sec">How it comes in</p>
-      <SheetOption label="New tea" hint="Capture it by typing a name, talking, or a photo of the package" onSelect={() => { close(); onNewTea(kind); }} />
-      <SheetOption label="New teaware" hint="Capture a piece and its provenance" onSelect={() => { close(); onNewTeaware(kind); }} />
+      <SheetOption label="New tea" hint="Whose it is, then a name, talking, or a photo of the package" onSelect={() => { const k = kind; begin(() => onNewTea(k)); }} />
+      <SheetOption label="New teaware" hint="Whose it is, then the piece and its provenance" onSelect={() => { const k = kind; begin(() => onNewTeaware(k)); }} />
       <SheetOption label="Several teas at once" hint="Talk them through, or paste a list; each one waits for you to confirm" onSelect={() => { close(); onImport(); }} />
       {/* The redesign's question 8: "Several teas at once" opens the same panel. */}
       {!redesign?.oneDoor && <SheetOption label="Import files" hint="A WeChat list, an invoice, a sheet or photos" onSelect={() => { close(); onImport(); }} />}
       <SheetOption label="At a fair" hint="Card, then one tap a bag; read, translated and filed as samples" onSelect={() => { close(); navigate(FAIR_CAPTURE_PATH); }} />
       {children}
     </BottomSheet>
+    {onPickVendor && (
+      <VendorFaceSheet
+        open={!!waiting}
+        onClose={() => setWaiting(null)}
+        title="Whose tea is it?"
+        vendors={faces.vendors}
+        loading={faces.isLoading}
+        selectedName={lastVendorName}
+        onPick={vendor => settle(vendor)}
+        skip={{ label: 'Not sure yet', onSkip: () => settle(null) }}
+      />
+    )}
+    </>
   );
 };
 
