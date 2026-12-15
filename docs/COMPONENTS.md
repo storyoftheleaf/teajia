@@ -220,7 +220,7 @@ Never write `/signin?returnTo=...` by hand.
 | Heading and body text | `TYPOGRAPHY_CLASSES` | `src/designTokens.ts` |
 | A button | `Button` with `variant` | `src/components/shared/Button.tsx` |
 | A centred dialog | `Modal` | `src/components/shared/Modal.tsx` |
-| A sheet from the bottom, its options (`quiet` leaves the page behind undimmed) | `BottomSheet`, `SheetOption`, `SheetRow` (label left, value and › right) | `src/components/shared/BottomSheet.tsx` |
+| A sheet from the bottom, its options (`quiet` leaves the page behind undimmed; `full` opens to the top of the screen and hides the bottom bars while open) | `BottomSheet`, `SheetOption`, `SheetRow` (label left, value and › right) | `src/components/shared/BottomSheet.tsx` |
 | A phone list's one row of controls: tabs or chips, then search (opens in place), view (gold when changed) and + as icons | `ListControls` | `src/components/shared/ListControls.tsx` |
 | A supplier as one wide line over their teas: code inside the face, name on one line, folds the group; `plain` drops the face and shows the code as a small tag beside the name (Stock) | `SupplierLine` (face is `VendorFace` with `label`) | `src/components/shared/SupplierLine.tsx` |
 | Picking a vendor by face: every vendor as a photo tile with the V code large beside the name, Chinese name and shop under, narrowed by name, Chinese name, shop, country or V code; `title` asks the question and `skip` gives a way on without one ("Not sure yet"). Used by the capture card and by Bring in ("Whose tea is it?") | `VendorFaceSheet` with `useFaceVendors`, `filterFaceVendors`, `faceVendorLine` | `src/components/vendors/` |

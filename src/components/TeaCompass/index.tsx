@@ -1516,7 +1516,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
       <ArCreatePairing />
       <ArTranscriptHandoff />
 
-      <BottomSheet open={mode === 'library' && !!tastingSelectedEntryId} onOpenChange={open => { if (!open) selectLibraryRecord(null); }} title="Tea details" large className="library-details-sheet">
+      <BottomSheet open={mode === 'library' && !!tastingSelectedEntryId} onOpenChange={open => { if (!open) selectLibraryRecord(null); }} title="Tea details" large full className="library-details-sheet">
         {tastingSelectedEntryId && <CompassEntryDetailPanel embedded entryId={tastingSelectedEntryId} onClose={() => selectLibraryRecord(null)} onAcquire={openLibraryAcquisition}
           onOpenInventory={(productId) => navigate(`/admin/stock?panel=${encodeURIComponent(productId)}`)}
           onShare={hasToken() ? (id) => { setActiveEntry(id); setShareModalOpen(true); } : undefined} />}

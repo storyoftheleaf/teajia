@@ -22,6 +22,8 @@ test('phone: the top of Tea details picks the vendor by face, the type from the 
   await page.getByTestId(`library-entry-${entryId}`).filter({ visible: true }).getByRole('button', { name: `Add information for ${source.name}`, exact: true }).click();
   const detail = page.getByTestId('library-entry-detail').filter({ visible: true });
   await expect(detail.getByTestId('tea-record-plate')).toBeVisible();
+  // Tea details opens full height and the bottom bar steps away while it is open.
+  await expect(page.getByTestId('bottom-tab-bar')).toBeHidden();
   if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}-top.png` });
 
   // The faces open above the Tea details sheet and a tap saves the vendor.
@@ -43,4 +45,7 @@ test('phone: the top of Tea details picks the vendor by face, the type from the 
   await detail.getByTestId('tea-record-top').getByRole('textbox', { name: 'Grade' }).press('Enter');
   await expect.poll(async () => (await current(page))?.grade).toBe('Reserve');
   if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}-picked.png` });
+  await page.keyboard.press('Escape');
+  await expect(detail).toHaveCount(0);
+  await expect(page.getByTestId('bottom-tab-bar')).toBeVisible();
 });
