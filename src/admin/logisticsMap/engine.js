@@ -564,7 +564,7 @@ export function mountLogisticsMap(el,data,opts){
    fwH+='<g class="lm-rt" opacity="'+(r&&dim(r)?.25:1)+'">'+hit('data-place="'+p.id+'"',p.name,x,y,'<g'+(c>.9&&!RM?' class="lm-bob"':'')+'><circle class="lm-ring" r="'+f1(lerp(9,12,c))+'" style="fill:var(--lm-bg);stroke:'+col+'" stroke-width="1.3"'+(k?'':' stroke-dasharray="2.5 2.5"')+'/><circle cx="-2.5" cy="-2" r="2" style="fill:'+col+'" opacity="'+f1(.6*(1-c))+'"/><circle cx="3" cy="3" r="1.1" style="fill:'+col+'" opacity="'+f1(.4*(1-c))+'"/><g opacity="'+f1(c)+'" transform="translate(-8.4,-8.6) scale(.7)" fill="none" style="stroke:'+col+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+iconInner('boat')+'</g></g><text class="lm-pl" x="'+side*16+'" y="1" text-anchor="'+anc+'" style="font-size:var(--lm-px-15)">'+esc(p.name)+'</text><text class="lm-pls" x="'+side*16+'" y="14" text-anchor="'+anc+'" style="fill:var(--lm-gap)!important">'+(hubK?'hub charted':'hub not charted')+'</text>',24)+'</g>'});
   a+=fwLinks;
   /* routes */
-  SPAN={};const w=lerp(2.1,3.6,c),meds=[];
+  SPAN={};const w=lerp(3.4,6,c),meds=[];
   Object.keys(GEOM).forEach(id=>{const r=Rt(id),G=GEOM[id];let d='',pen=false,span=0,last=null;
    const nn=b>.25?G.n*5:G.n;for(let i=0;i<=nn;i++){const p=rp(id,i/nn);if(p[3]){d+=(pen?'L':'M')+f1(p[0])+','+f1(p[1]);if(pen&&last)span+=Math.hypot(p[0]-last[0],p[1]-last[1]);pen=true;last=p}else{pen=false;last=null}}
    SPAN[id]=span;if(!d||span<14)return;
