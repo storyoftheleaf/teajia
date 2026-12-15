@@ -6056,3 +6056,17 @@ html[data-sheet-full] .edge-fade { opacity: 0; pointer-events: none; visibility:
 /* The quote's currency, small and raised at the number's upper right (Adrian, 2026-12-15). */
 .tea-record-figures strong .tea-record-figures__unit { align-self: flex-start; font-size: var(--fs-ui-10); letter-spacing: var(--ls-label); color: var(--tea-text-sec); }
 .tea-panel-figures.tea-panel-figures--four { grid-template-columns: 1.3fr 1fr 1fr 0.9fr; }
+/* Tea details, the words (2026-12-15): one talk line, your words kept as said, the description read as text. */
+.tea-talk-line { display: flex; }
+.tea-talk-line__button { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--space-12); padding-inline: var(--space-4); border-radius: var(--radius-control); background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-family: var(--font-display); font-size: var(--fs-ui-18); font-style: italic; text-align: left; }
+.tea-talk-line__button[aria-pressed='true'] { color: var(--tea-text); }
+.tea-words__note { display: flex; flex-direction: column; gap: var(--space-1); padding-left: var(--space-3); border-left: var(--border-w) solid var(--tea-gold); }
+.tea-words__text { font-family: var(--font-display); font-size: var(--fs-ui-18); font-style: italic; line-height: var(--lh-subtitle); color: var(--tea-text); white-space: pre-wrap; }
+.tea-words__meta { font-size: var(--fs-ui-11); color: var(--tea-text-dim); }
+.tea-integrate { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--fs-ui-13); color: var(--tea-gold-lt); }
+.tea-reading { display: flex; flex-direction: column; gap: var(--space-1); }
+.tea-reading__text { font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: var(--lh-body); white-space: pre-wrap; }
+.tea-reading__text, .tea-words__text { display: block; color: var(--tea-text); }
+.tea-reading__text.text-tea-gold-lt { color: var(--tea-gold-lt); }
+:is(.tea-reading__text, .tea-words__text) > button { display: block; width: 100%; color: inherit; font: inherit; text-align: left; }
+.tea-talk-line__button { justify-content: flex-start; }
