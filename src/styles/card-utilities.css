@@ -5526,7 +5526,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   color: var(--tea-text-dim);
 }
 .tea-facts__head { display: grid; justify-items: center; gap: var(--space-1); text-align: center; }
-.tea-facts__place { margin: 0; font-size: var(--fs-ui-22); line-height: 1.2; font-family: var(--font-display); color: var(--tea-text); text-wrap: balance; }
+.tea-facts__place { margin: 0; font-size: var(--fs-ui-22); line-height: 1.2; font-family: var(--font-display); color: var(--tea-text); text-wrap: balance; overflow-wrap: anywhere; }
 .tea-facts__area { margin: 0; }
 .tea-facts__han {
   margin: var(--space-2) 0 0;
