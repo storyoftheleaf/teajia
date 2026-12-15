@@ -835,7 +835,7 @@ const namedTeas = defineHolding<NamedTea>({
   placeholder: 'Search named teas by name, Chinese name, or collection',
   // Name, type, region and provenance are columns; the region column carries the
   // country. Where a named tea came from and what it belongs to are not columns.
-  beyondColumns: row => [row.chineseName, ...row.altNames, row.collection, row.vendor, row.tradition],
+  beyondColumns: row => [row.chineseName, ...row.altNames, row.collection, row.tradition],
   matchEntity: query => matchNamedTea(query),
   reach: 'Lets a tea that arrived already named resolve at import, and backs /wisdom/named.',
   publicRef: { index: '/wisdom/named', entry: row => `/wisdom/named/${row.id}` },
@@ -876,7 +876,6 @@ const namedTeas = defineHolding<NamedTea>({
       { label: 'Provenance', value: PROVENANCE_LABEL[row.provenance] },
       { label: 'Tradition', value: row.tradition },
       { label: 'Collection', value: row.collection },
-      { label: 'Obtained from', value: row.vendor },
     ],
     prose: row.description,
   }),

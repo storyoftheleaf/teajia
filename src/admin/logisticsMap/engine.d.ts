@@ -34,15 +34,17 @@ export interface MapData {
   views: Array<{ id: string; label: string; centre?: LonLat; bounds?: [number, number, number, number]; inset?: boolean }>;
   fx: Record<string, number>; currencies: string[];
   lanes: Lane[];
-  /** A likely place for a seller, from a word in their name; shown first, never saved by itself. */
-  hints: Record<string, string>;
+  /** Each seller's own page, where their city is set. */
+  sellerLinks: Record<string, string>;
   fills: MapFills;
 }
 export interface MapOptions {
   onFill?: (id: string, field: string, value: unknown, extra?: unknown) => void;
   onCounts?: (counts: { known: number; gaps: number }) => void;
-  /** A lane's notes slot opened (or every slot closed, with null): the page renders the note there. */
+  /** The open lane's notes slot (null when there is none): the page renders the note there. */
   onNote?: (slot: HTMLElement | null, laneId: string | null) => void;
+  /** A link inside the map was chosen (a seller's page): the page navigates. */
+  onGo?: (href: string) => void;
   reducedMotion?: boolean; view?: string;
 }
 export interface MapHandle { update(data: MapData): void; destroy(): void; flyTo(viewId: string): void }

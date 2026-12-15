@@ -49,6 +49,9 @@ A one-way door (row-rewriting migration, customer messages, a price a customer s
 ## What this is
 Professional tea infrastructure — sourcing, inventory, education, events, and multi-store management. This is NOT a wellness app, a traditional social network, or a franchise. Adrian's curation is the engine, and the point is bringing people together over tea, not keeping them active on a screen. WhatsApp checkout is intentional — every order is a personal conversation. The app never asks during a tea session: it sends nothing, prompts nothing and shows nothing to scroll while people are sitting. A photo is one tap. A tasting is the one kind of session where writing is the point, and the host chooses it. (Adrian, 2026-11-26; this replaces "never during".)
 
+## A tea's source is locked to its curator (Adrian, 2026-12-15)
+A tea's vendor or supplier is never shown to anyone but the owner or curate manager of the shop that owns it: not on public pages, the Wisdom Base, shared links, invoices, customers, sellers carrying the tea, other stores or the public connector. The hard block is `worker/src/sourceLock.ts` (every worker answer loses vendor*/supplier* keys unless that viewer asks); public field lists leave it out too. Guard: `worker/tests/source-lock.test.ts`.
+
 ## No fine print (Adrian, 2026-11-27)
 A page never carries a small-print paragraph: no disclaimers, no "this page does not…", no notes explaining how the page works or who keeps it up to date. Nobody reads them and they make the page heavier. If something must be said, say it once in the page's own words where it matters, or leave it out.
 

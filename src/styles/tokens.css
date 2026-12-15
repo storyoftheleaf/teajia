@@ -257,6 +257,8 @@
   --lm-lh-1_05: 1.05;
   --lm-lh-1_1: 1.1;
   --lm-lh-1_4: 1.4;
+  --lm-lh-1_25: 1.25;
+  --lm-lh-0: 0;
   --lm-px-1: 1px;
   --lm-px-2: 2px;
   --lm-px-4: 4px;
@@ -288,6 +290,9 @@
   --lm-px-52: 52px;
   --lm-px-56: 56px;
   --lm-px-72: 72px;
+  --lm-px-76: 76px;
+  --lm-px-36: 36px;
+  --lm-px-9: 9px;
   --lm-px-440: 440px;
   --lm-px-480: 480px;
   --lm-title: clamp(32px, 5vw, 46px);
@@ -591,6 +596,11 @@
   --footer-photo-h: 340px;
   --footer-photo-fade: linear-gradient(to bottom, rgb(20 16 11 / 0.15) 0%, rgb(20 16 11 / 0.55) 55%, var(--tea-footer-band) 100%);
   --footer-photo-h-desk: 460px;
+  /* Where the footer joins the page above it. A page whose end runs into the
+     footer names its own ground here (the tea page does, in the dark theme), and
+     the join becomes a slow darkening; everywhere else it is the band itself. */
+  --footer-join-from: var(--tea-footer-band);
+  --footer-join-depth: 200px;
 
   /* The Read section's own palette, 2026-09-20. src/pages/read/immersive.tsx
      used to own these as literal hex in a `C` object, deliberately outside the

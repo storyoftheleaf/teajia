@@ -60,3 +60,23 @@ it('counts everything that waits, seats asked for included, for the dot on the p
   expect((await call('ana')).body!.waiting).toBe(3);
   expect((await call('maya')).body!.waiting).toBe(0);
 });
+
+it('asks a host to save who came once a table with guests has ended, until it is saved', async () => {
+  db.exec(`
+    INSERT INTO events (id, account_id, slug, title, event_date, event_end_date, timezone, lifecycle_status, host_user_id) VALUES
+      ('ended', 'shop-a', 'ended', 'Rain tea', '2026-12-14T16:00:00Z', '2026-12-14T18:00:00Z', 'UTC', 'published', 'maya'),
+      ('empty', 'shop-a', 'empty', 'Nobody came', '2026-12-13T16:00:00Z', '2026-12-13T18:00:00Z', 'UTC', 'published', 'maya'),
+      ('done', 'shop-a', 'done', 'Closed by hand', '2026-12-12T16:00:00Z', '2026-12-12T18:00:00Z', 'UTC', 'completed', 'maya'),
+      ('later', 'shop-a', 'later', 'Tonight', '2026-12-15T16:00:00Z', '2026-12-15T18:00:00Z', 'UTC', 'published', 'maya');
+    INSERT INTO event_attendees (id, account_id, event_id, full_name, magic_token, status) VALUES
+      ('e1', 'shop-a', 'ended', 'Mei', 't6', 'confirmed'),
+      ('e2', 'shop-a', 'ended', 'Lin', 't7', 'confirmed'),
+      ('d1', 'shop-a', 'done', 'Kay', 't9', 'confirmed'),
+      ('l1', 'shop-a', 'later', 'Jo', 't8', 'confirmed');
+  `);
+  const { body } = await call('maya');
+  expect(body!.who_came).toEqual([expect.objectContaining({ table_id: 'ended', title: 'Rain tea', count: 2 }), expect.objectContaining({ table_id: 'done', count: 1 })]);
+  expect(body!.waiting).toBe(2);
+  db.exec(`UPDATE event_attendees SET attended = 1 WHERE id = 'e1'; UPDATE event_attendees SET attended = 0 WHERE id = 'e2';`);
+  expect((await call('maya')).body!.who_came.map(t => t.table_id)).toEqual(['done']);
+});
