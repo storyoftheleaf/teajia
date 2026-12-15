@@ -60,7 +60,7 @@ describe('tea_path', () => {
   });
 });
 
-describe('the vendor picked on a Curate tea reaches its Stock record (0185)', () => {
+describe('the vendor picked on a Curate tea reaches its Stock record (0186)', () => {
   it('fills an empty vendor, follows a change, and leaves a vendor set by hand', async () => {
     const db = setup();
     db.sqlite.prepare("INSERT INTO customers(id,account_id,name,type,tags) VALUES ('w','a','Lao Zhang','vendor','[\"vendor\"]'),('x','a','Someone else','vendor','[\"vendor\"]')").run();
