@@ -170,7 +170,7 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
       <h1
         id={`alcove-title-${item.id}`}
         className={`m-0 font-display font-normal leading-[1.02] tracking-[0.005em] [text-wrap:balance] lg:leading-none ${
-          onPlate ? 'plate-ink text-ui-40 lg:text-[clamp(32px,4vw,58px)]' : 'text-ui-28 leading-[1.12] text-tea-text'
+          onPlate ? 'plate-ink text-ui-32 lg:text-[clamp(30px,3.4vw,48px)]' : 'text-ui-28 leading-[1.12] text-tea-text'
         }`}
       >
         {title}
@@ -180,7 +180,8 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
           {plateKind}
         </p>
       )}
-      {chineseCharacters && (
+      {/* A tea's characters sit in the facts box under its place (look 1, 2026-12-15); teaware keeps them here. */}
+      {chineseCharacters && !(onPlate && item.category === 'tea') && (
         <p
           lang="zh"
           className={`m-0 font-calligraphy leading-none tracking-[0.3em] indent-[0.3em] lg:tracking-[0.32em] lg:indent-[0.32em] ${

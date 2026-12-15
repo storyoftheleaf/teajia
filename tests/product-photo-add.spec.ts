@@ -52,7 +52,7 @@ for (const width of [320, 390, 1280]) {
         expect(placement.width).toBeGreaterThanOrEqual(44);
       } else {
         await expect(page.locator('.alcove-gallery')).toHaveCount(0);
-        await expect(add).toHaveText('+ Add your own picture');
+        await expect(add).toHaveText('+ Add picture');
         // With no photos at all, the add button stands where the photos would be,
         // above the facts box (Adrian, 2026-11-24).
         const inPhotoPlace = await add.evaluate(button => {

@@ -45,7 +45,7 @@ const nakaWithoutApprovedEntry = { ...PILOT_FIXTURES.naka.item, id: 'naka-listin
 describe('Wisdom in the shared product page', () => {
   it('uses only the public registry by default and keeps the empty-gallery action', () => {
     const markup = renderPage(nakaWithoutApprovedEntry);
-    expect(markup).toContain('Add your own picture');
+    expect(markup).toContain('Add picture');
     const expected = resolveListingPassages(listingFactsFromInventoryItem(nakaWithoutApprovedEntry),
       GENERATED_CLAIMS, GENERATED_TEA_REFERENCE_REGISTRY.pages);
     const ids = [...markup.matchAll(/data-claim-id="([^"]+)"/g)].map(match => match[1]);
@@ -140,7 +140,7 @@ describe('Wisdom in the shared product page', () => {
       claims: PILOT_FIXTURE_CLAIMS, facts: fixture.facts, pilot: { externalReference: true },
     }, true);
     expect(markup).toContain('data-claim-id="gong-ting:definition"');
-    expect(markup).not.toMatch(/data-page-order|Add your own picture|View order|Your tea actions/i);
+    expect(markup).not.toMatch(/data-page-order|Add picture|View order|Your tea actions/i);
     expect(markup.indexOf('product-selected-by')).toBeGreaterThan(markup.indexOf('Follow the thread'));
     // What people notice follows the Wisdom passages and comes before the threads away (Adrian, 2026-12-15).
     expect(markup.indexOf('data-wisdom-style-references')).toBeGreaterThan(markup.indexOf('data-claim-id="gong-ting:definition"'));
