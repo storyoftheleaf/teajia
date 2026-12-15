@@ -320,17 +320,26 @@ export async function addGuestWhoCame(db: D1Database, table: OwnHostedTable, inp
   }
   const name = typeof input.name === 'string' ? input.name.trim().slice(0, 80) : '';
   if (!name) return refuse(400, 'hosted_table_guest_name', 'Write their name.');
-  const phone = typeof input.phone === 'string' && input.phone.trim() ? input.phone.trim().slice(0, 32) : null;
-  if (phone && !/^\+?[0-9 ()-]{6,32}$/.test(phone)) return refuse(400, 'hosted_table_guest_phone', 'Write the number with its country code, or leave it out.');
+  const typed = typeof input.phone === 'string' ? input.phone.trim().slice(0, 32) : '';
+  if (typed && (!/^\+?[0-9 ()-]{6,32}$/.test(typed) || typed.replace(/\D/g, '').length < 6)) {
+    return refuse(400, 'hosted_table_guest_phone', 'Write the number with its country code, or leave it out.');
+  }
+  // Spaces and dashes are not a different number: one form is stored and compared.
+  const phone = typed ? typed.replace(/[ ()-]/g, '') : null;
   if (phone) {
-    const held = await db.prepare(`SELECT 1 FROM event_attendees WHERE event_id = ? AND phone_number = ?`).bind(table.id, phone).first();
+    const held = await db.prepare(
+      `SELECT 1 FROM event_attendees WHERE event_id = ? AND REPLACE(REPLACE(REPLACE(REPLACE(phone_number, ' ', ''), '-', ''), '(', ''), ')', '') = ?`,
+    ).bind(table.id, phone).first();
     if (held) return refuse(409, 'hosted_table_guest_known', 'Someone at this table already has that number.');
   }
   const id = crypto.randomUUID();
   const token = [...crypto.getRandomValues(new Uint8Array(24))].map(byte => byte.toString(16).padStart(2, '0')).join('');
-  await db.prepare(
-    `INSERT INTO event_attendees (id, event_id, account_id, full_name, phone_number, status, attended, magic_token, source)
+  // INSERT OR IGNORE: a second tap with the same number lands on the unique
+  // (event, number) and is told so, never a failure.
+  const inserted = await db.prepare(
+    `INSERT OR IGNORE INTO event_attendees (id, event_id, account_id, full_name, phone_number, status, attended, magic_token, source)
      VALUES (?, ?, ?, ?, ?, 'confirmed', 1, ?, 'host_added')`,
   ).bind(id, table.id, table.account_id, name, phone, token).run();
+  if (!inserted.meta?.changes) return refuse(409, 'hosted_table_guest_known', 'Someone at this table already has that number.');
   return { ok: true as const, attendee_id: id };
 }

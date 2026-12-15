@@ -18838,7 +18838,7 @@ const handleHostAddsGuestWhoCame: Handler = async (request, env, params) => {
   const body = await request.json().catch(() => null) as { name?: unknown; phone?: unknown } | null;
   const added = await addGuestWhoCame(env.DB, own.table, body ?? {});
   if ('refused' in added) return restError(added.refused.status, added.refused.error, added.refused.code);
-  await buildActivityLog(env, 'attendee_added', `Host added ${String(body?.name ?? '').trim()} as came`,
+  await buildActivityLog(env, 'attendee_added', `Host added ${String(body?.name ?? '').trim().slice(0, 80)} as came`,
     getUserEmail(request), 'event_attendee', added.attendee_id, own.table.account_id).run();
   return hostTableJson(added, 201);
 };

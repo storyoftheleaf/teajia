@@ -30,8 +30,8 @@ it('adds someone who came, with their number, only once the table has ended', as
   expect(added).toMatchObject({ ok: true });
   const id = (added as { attendee_id: string }).attendee_id;
   expect(db.sqlite.prepare('SELECT full_name, phone_number, status, attended, source FROM event_attendees WHERE id = ?').get(id))
-    .toEqual({ full_name: 'Mei', phone_number: '+62 812 0000 1111', status: 'confirmed', attended: 1, source: 'host_added' });
-  expect(await addGuestWhoCame(d1(), table, { name: 'Mei again', phone: '+62 812 0000 1111' }, after))
+    .toEqual({ full_name: 'Mei', phone_number: '+6281200001111', status: 'confirmed', attended: 1, source: 'host_added' });
+  expect(await addGuestWhoCame(d1(), table, { name: 'Mei again', phone: '+62-812-0000-1111' }, after))
     .toMatchObject({ refused: { code: 'hosted_table_guest_known' } });
   expect(await addGuestWhoCame(d1(), table, { name: '  ' }, after)).toMatchObject({ refused: { code: 'hosted_table_guest_name' } });
 });
