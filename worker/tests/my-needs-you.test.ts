@@ -75,7 +75,7 @@ it('asks a host to save who came once a table with guests has ended, until it is
       ('l1', 'shop-a', 'later', 'Jo', 't8', 'confirmed');
   `);
   const { body } = await call('maya');
-  expect(body!.who_came).toEqual([expect.objectContaining({ table_id: 'done', count: 1 }), expect.objectContaining({ table_id: 'ended', title: 'Rain tea', count: 2 })]);
+  expect(body!.who_came).toEqual([expect.objectContaining({ table_id: 'ended', title: 'Rain tea', count: 2 }), expect.objectContaining({ table_id: 'done', count: 1 })]);
   expect(body!.waiting).toBe(2);
   db.exec(`UPDATE event_attendees SET attended = 1 WHERE id = 'e1'; UPDATE event_attendees SET attended = 0 WHERE id = 'e2';`);
   expect((await call('maya')).body!.who_came.map(t => t.table_id)).toEqual(['done']);

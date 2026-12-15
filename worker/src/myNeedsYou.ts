@@ -88,7 +88,7 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
           AND EXISTS (SELECT 1 FROM event_attendees a WHERE a.event_id = e.id AND a.account_id = e.account_id AND a.status = 'confirmed')
           AND NOT EXISTS (SELECT 1 FROM event_attendees a WHERE a.event_id = e.id AND a.account_id = e.account_id
                             AND a.status = 'confirmed' AND a.attended IS NOT NULL)
-        ORDER BY e.event_date
+        ORDER BY e.event_date DESC
         LIMIT 6`,
     ).bind(userId, at, at).all<MyNeedsYou['who_came'][number] & { event_end_date: string | null }>(),
   ]);
