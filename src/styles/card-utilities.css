@@ -6207,14 +6207,126 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 
 /* Orders and files, then Delete at the foot. */
 .tea-sheet-orders { display: flex; flex-direction: column; gap: var(--space-2); padding-bottom: var(--space-2); }
-.tea-sheet-files { border-top: var(--border-w) solid var(--tea-border); padding-top: var(--space-2); }
 .tea-sheet-foot { display: flex; justify-content: flex-end; padding: var(--space-2) var(--space-4); }
 /* Tea details cards, each in its own tone (Adrian, 2026-12-15: more diversity in sectioning, colour and clumping, still elegant). */
-.tea-sheet-card[data-tone='plate'] { background: var(--tea-elevated); border-top: var(--space-1) solid var(--tea-sheet-accent, var(--tea-gold)); border-radius: var(--radius-md) var(--radius-md) 0 0; margin-bottom: 0; }
-.tea-sheet-card[data-tone='words'] { background: var(--tea-accent-sub); border-radius: 0 0 var(--radius-md) var(--radius-md); box-shadow: inset var(--space-1) 0 0 var(--tea-gold); margin-bottom: var(--space-6); }
+.tea-sheet-card[data-tone='plate'] { background: var(--tea-elevated); border-top: var(--space-1) solid var(--tea-sheet-accent, var(--tea-gold)); margin-bottom: var(--space-4); }
+.tea-sheet-card[data-tone='words'] { background: transparent; border-radius: 0; box-shadow: inset 2px 0 0 var(--tea-gold); margin-bottom: var(--space-4); }
 .tea-sheet-card[data-tone='band'] { background: transparent; border-radius: 0; border-block: var(--border-w) solid var(--tea-border); margin-bottom: var(--space-6); }
 .tea-sheet-card[data-tone='ledger'] { background: var(--tea-surface); border: var(--border-w) solid var(--tea-border); margin-bottom: var(--space-3); }
 .tea-sheet-card[data-tone='sunken'] { background: var(--tea-bg); box-shadow: inset 0 0 0 var(--border-w) var(--tea-border); margin-bottom: var(--space-6); }
 .tea-sheet-card[data-tone='quiet'] { background: transparent; }
 .tea-sheet-card[data-tone='quiet'] .tea-sheet-card__q { font-size: var(--fs-ui-16); color: var(--tea-text-sec); }
 .tea-sheet-card[data-tone='sunken'] .tea-sheet-card__q { color: var(--tea-text-sec); }
+
+/* The photo strip as named places (Adrian, 2026-12-15): Label, Dry leaf, Cup,
+   then Other. A photo carries its place's word under it; an empty place is a
+   framed gap named in gold, the way an unwritten rung is. */
+.capture-photo-places { align-items: flex-start; gap: var(--space-3); }
+.capture-photo-place { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.capture-photo-place__word { min-height: 0; padding: 0; background: transparent; color: var(--tea-text-sec); font-family: var(--font-body); font-size: var(--fs-ui-12); line-height: 1.2; }
+button.capture-photo-place__word { min-height: var(--space-6); }
+.capture-photo-place--empty { background: transparent; padding: 0; color: var(--tea-gold-lt); cursor: pointer; }
+.capture-photo-place--empty .capture-photo-place__word { color: var(--tea-gold-lt); }
+.capture-photo-place__frame { display: flex; align-items: center; justify-content: center; inline-size: var(--capture-photo-height); block-size: var(--capture-photo-height); border: var(--border-w) dashed var(--tea-gold); border-radius: var(--radius-xl); }
+.capture-photo-place--empty:hover .capture-photo-place__frame, .capture-photo-place--empty:focus-visible .capture-photo-place__frame { background: var(--tea-accent-sub); }
+
+/* Two columns from laptop width (Adrian, 2026-12-15: "optimize it for desktop as
+   well as for mobile"); one column on a phone. */
+.tea-sheet-cols { display: block; }
+.tea-sheet-col { min-width: 0; }
+@media (min-width: 1024px) {
+  .library-details-sheet.bottom-sheet-full { max-width: 76rem; }
+  .tea-record-panel.tea-sheet { max-width: 72rem; }
+  .tea-sheet-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+}
+/* Files, change history and the Drive copy: one closed line. */
+.tea-sheet-files { margin-top: var(--space-3); border-top: var(--border-w) solid var(--tea-border); }
+.tea-sheet-files__summary { display: flex; align-items: center; min-height: var(--tap-min); cursor: pointer; color: var(--tea-text-sec); font-size: var(--fs-ui-13); list-style: none; }
+.tea-sheet-files__summary::-webkit-details-marker { display: none; }
+.tea-sheet-files__summary::after { content: '›'; margin-inline-start: var(--space-2); transition: transform var(--dur-micro) var(--ease-default); }
+.tea-sheet-files[open] > .tea-sheet-files__summary::after { transform: rotate(90deg); }
+.tea-sheet-card__aside > .tea-integrate { margin-top: 0; margin-inline-end: var(--space-3); }
+.tea-sheet-files__summary { justify-content: flex-start; }
+
+/* ── Tea details, made for one hand (Adrian, 2026-12-15, round 6) ──────────
+   Four sizes only: 24 the name and the shop price; 18 his words, the pinyin
+   and the talk line; 15 everything he reads or taps; 13 part names and quiet
+   notes. Part names are ordinary letters, not gold italic or small capitals. */
+.tea-sheet .tea-sheet-card__q { font-family: var(--font-sans); font-size: var(--fs-ui-13); font-style: normal; font-weight: var(--fw-normal); color: var(--tea-text-dim); }
+.tea-sheet-card[data-tone='quiet'] .tea-sheet-card__q { font-size: var(--fs-ui-13); }
+.tea-sheet .tea-sheet-card__count, .tea-sheet-label { font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-dim); }
+.tea-sheet :is(.tea-sheet-fact__label, .tea-sheet-figure__label) { font-size: var(--fs-ui-13); font-weight: var(--fw-normal); letter-spacing: 0; text-transform: none; }
+.tea-sheet :is(.tea-sheet-fact__read, .tea-sheet-sentence, .tea-reading__text, .tea-sheet-words__word, .tea-sheet-meta) { font-size: var(--fs-ui-15); }
+.tea-sheet .tea-sheet-figure__value { font-size: var(--fs-ui-15); }
+.tea-sheet .tea-words__text { font-size: var(--fs-ui-18); }
+.tea-sheet .tea-sheet-names__pinyin { font-size: var(--fs-ui-18); }
+.tea-sheet .tea-sheet-names__title { font-size: var(--fs-ui-24); }
+.tea-sheet .tea-sheet-names__han { font-size: var(--fs-ui-15); }
+
+/* The plate: no coloured edge; the type's colour is a short rule beside type and year. */
+.tea-sheet-card[data-tone='plate'] { border-top: 0; }
+.tea-sheet-head { display: flex; align-items: flex-start; gap: var(--space-4); }
+.tea-sheet-head__photo { flex: none; inline-size: calc(var(--space-12) * 2); block-size: calc(var(--space-12) * 2); overflow: hidden; border-radius: var(--radius-md); background: var(--tea-bg); }
+.tea-sheet-head .tea-sheet-names { align-items: flex-start; text-align: left; }
+.tea-sheet-head .tea-sheet-names .library-inline-value > button, .tea-sheet-head .tea-sheet-names .library-inline-value :is(input, textarea) { text-align: left; }
+.tea-sheet-head .tea-sheet-meta { justify-content: flex-start; }
+.tea-sheet-head--bare .tea-sheet-names, .tea-sheet-head--bare .tea-sheet-meta { align-items: center; justify-content: center; text-align: center; }
+
+/* Photo places as one quiet row: a small tile and its word, no dashed frames. */
+.tea-sheet .capture-photo-places { gap: var(--space-2); align-items: center; }
+.tea-sheet .capture-photo-place { flex-direction: row; gap: var(--space-2); }
+.tea-sheet .capture-photo-place .capture-photo-thumbnail { height: var(--space-8); border-radius: var(--radius-md); }
+.tea-sheet .capture-photo-place__frame { inline-size: var(--space-8); block-size: var(--space-8); border: 0; border-radius: var(--radius-md); background: var(--tea-elevated); color: var(--tea-text-sec); }
+.tea-sheet .capture-photo-place--empty, .tea-sheet .capture-photo-place--empty .capture-photo-place__word { color: var(--tea-text-sec); }
+.tea-sheet .capture-photo-place__word { font-size: var(--fs-ui-13); }
+.tea-sheet .capture-photo-add.btn-icon { block-size: var(--space-8); }
+.tea-sheet .capture-photo-remove { display: none; }
+.tea-sheet .capture-photo-place:hover .capture-photo-remove, .tea-sheet .capture-photo-place:focus-within .capture-photo-remove { display: inline-flex; }
+
+/* The shop price: the biggest figure, − and + under the thumb. */
+.tea-shop-price { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding-bottom: var(--space-3); }
+.tea-shop-price__read { display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left; }
+.tea-shop-price__figure { display: inline-flex; align-items: baseline; font-family: var(--font-sans); font-size: var(--fs-ui-24); color: var(--tea-text); font-variant-numeric: lining-nums tabular-nums; }
+.tea-shop-price__per { margin-inline-start: var(--space-1); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+.tea-shop-price__none { font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+.tea-shop-price__steps { display: inline-flex; gap: var(--space-2); }
+.tea-shop-price__step { display: inline-flex; align-items: center; justify-content: center; inline-size: calc(var(--tap-min) + var(--space-1)); block-size: calc(var(--tap-min) + var(--space-1)); border: var(--border-w) solid var(--tea-border); border-radius: 50%; color: var(--tea-text); }
+.tea-shop-price__step:hover:not(:disabled) { border-color: var(--tea-gold); }
+.tea-shop-price__step:disabled { opacity: 0.4; }
+.tea-shop-price__error { flex-basis: 100%; font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
+
+/* His words: the newest note, three lines, until he opens them all. The
+   description reads the same way. Nothing of his is cut: one tap shows it all. */
+.tea-words--newest .tea-words__text > button, .tea-reading--clamped .tea-reading__text > button { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.tea-sheet-more { display: inline-flex; align-items: center; margin-top: var(--space-1); font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
+.tea-sheet-more:hover { color: var(--tea-text); }
+
+/* Phone: one column in the order of the work (tea, price, next, his words,
+   description, what it stands on, orders); a row of the parts under the thumb. */
+@media (max-width: 1023px) {
+  .tea-sheet-cols { display: flex; flex-direction: column; }
+  .tea-sheet-col { display: contents; }
+  .tea-sheet-card[data-part='tea'] { order: 1; }
+  .tea-sheet-card[data-part='price'] { order: 2; }
+  .tea-sheet-card[data-part='next'] { order: 3; }
+  .tea-sheet-card[data-part='words'] { order: 4; }
+  .tea-sheet-card[data-part='description'] { order: 5; }
+  .tea-sheet-card[data-part='stands'] { order: 6; }
+  .tea-sheet-card[data-part='orders'] { order: 7; }
+}
+.tea-sheet-jump { position: sticky; bottom: 0; z-index: 1; display: flex; justify-content: space-between; gap: var(--space-1); margin-inline: calc(var(--space-2) * -1); padding: var(--space-1) var(--space-3) calc(var(--space-1) + env(safe-area-inset-bottom)); border-top: var(--border-w) solid var(--tea-border); background: var(--tea-surface); }
+.tea-sheet-jump__part { position: relative; display: inline-flex; align-items: center; min-height: var(--tap-min); padding-inline: var(--space-1); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+.tea-sheet-jump__part[aria-current='true'] { color: var(--tea-text); }
+.tea-sheet-jump__part[aria-current='true']::before { content: ''; position: absolute; top: 0; inset-inline: var(--space-1); block-size: 2px; background: var(--tea-gold); }
+@media (min-width: 1024px) { .tea-sheet-jump { display: none; } }
+
+.tea-sheet .tea-sheet-strip { flex-wrap: wrap; }
+.tea-sheet .capture-photo-places { flex: 1 1 100%; flex-wrap: wrap; }
+.tea-sheet .capture-photo-place .capture-photo-thumbnail { inline-size: var(--space-8) !important; }
+.tea-sheet .tea-sheet-card__aside .tea-sheet-strip__scan { margin-inline-start: 0; }
+.tea-sheet-head .tea-record-top--card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.tea-sheet-head .tea-sheet-meta { min-height: 0; margin-top: var(--space-2); }
+/* Parts sit closer: one gap between every part on the phone. */
+.tea-sheet .tea-sheet-card { margin-bottom: var(--space-3); }
+.tea-sheet .tea-sheet-foot { padding-block: var(--space-2); }
+.tea-sheet-card[data-tone='words'] { box-shadow: none; padding-inline-start: var(--space-4); }

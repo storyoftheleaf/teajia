@@ -1,5 +1,6 @@
 import type { FactSource, PlantKind, RouteQuote } from '../../lib/curateStructuredFields';
 import type { TastingData } from '../../types';
+import type { PhotoRoles } from '../../lib/photoPlaces';
 import type { Currency } from '../../admin/types';
 import {
   TEA_TYPES as WISDOM_TEA_TYPES,
@@ -172,6 +173,8 @@ export interface TeaCompassEntry {
   notes: string;
   tasting?: TastingData;
   photos: string[];
+  /** Which photo is the label, the dry leaf and the cup (src/lib/photoPlaces.ts); the rest are Other. */
+  photoRoles?: PhotoRoles | null;
   audioClips: { url: string; transcript?: string; timestamp: string }[];
 
   // Status & buying

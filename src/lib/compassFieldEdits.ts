@@ -44,6 +44,7 @@ export const CAMEL_TO_SNAKE: Record<string, string> = {
   shopName: 'shop_name',
   transportMode: 'transport_mode',
   linkedCustomerId: 'linked_customer_id',
+  photoRoles: 'photo_roles',
   // Server-owned (migration 0155): read back, never sent.
   vendorTeaNumber: 'vendor_tea_number',
   audioClips: 'audio_clips',
@@ -76,7 +77,7 @@ export const COMPASS_SYNC_COLUMNS = new Set<string>([
   'tea_key', 'price_amount', 'price_currency', 'price_per_unit_grams',
   'category', 'teaware_category', 'material', 'clay_type', 'material_note', 'sell_price', 'tasting_history', 'capacity_ml', 'quantity', 'era',
   'vendor_id', 'vendor_name', 'shop_name', 'transport_mode', 'linked_customer_id', 'notes',
-  'tasting', 'photos', 'audio_clips', 'status', 'buy_quantity_grams', 'buy_quantity_units',
+  'tasting', 'photos', 'photo_roles', 'audio_clips', 'status', 'buy_quantity_grams', 'buy_quantity_units',
   'buy_total', 'verdict', 'decision', 'sample_state', 'sample_set_id', 'session_id',
   'journey_id', 'visit_id', 'draft_product_id', 'source_entry_id', 'created_at', 'updated_at',
 ]);
@@ -98,7 +99,7 @@ export function editableSyncColumn(field: string): string | null {
 export function syncValue(column: string, value: unknown): unknown {
   // Route quotes remain arrays for strict worker validation.
   if (column === 'route_quotes') return value ?? [];
-  if (column === 'photos' || column === 'audio_clips' || column === 'tasting' || column === 'tasting_history') {
+  if (column === 'photos' || column === 'photo_roles' || column === 'audio_clips' || column === 'tasting' || column === 'tasting_history') {
     return value != null ? JSON.stringify(value) : null;
   }
   return value ?? null;

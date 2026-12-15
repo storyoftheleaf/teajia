@@ -593,11 +593,12 @@ test.describe('Curate Library decisions and retrieval', () => {
     const selectedRail = page.getByTestId('library-entry-selected').filter({ visible: true });
     await selectedRail.getByRole('button', { name: 'Add information for River Stone', exact: true }).click();
     const detail = page.getByTestId('library-entry-detail').filter({ visible: true });
-    // The one-page record: Taste, Photo, Talk; Sample, Order, Stock under the
-    // pair, Share at its head, Delete in Files. The Queue star is gone (Q5).
+    // The one-page record: Taste; Sample, Order, Stock under the pair (photos
+    // have their places by the name, talk its own line), Share at its head,
+    // Delete in Files. The Queue star is gone (Q5).
     const actions = detail.getByTestId('tea-panel-actions');
     await expect(actions.getByTestId('tea-panel-taste')).toHaveText('Tasted 5/10');
-    for (const name of ['Photo', 'Talk', 'Sample', 'Order', 'Stock']) await expect(actions.getByRole('button', { name, exact: true })).toBeVisible();
+    for (const name of ['Sample', 'Order', 'Stock']) await expect(actions.getByRole('button', { name, exact: true })).toBeVisible();
     await openRecordSection(page, 'Files & history');
     await expect(detail.getByRole('button', { name: 'Delete entry', exact: true })).toBeVisible();
     await expect(detail.getByRole('button', { name: 'Queue', exact: true })).toHaveCount(0);

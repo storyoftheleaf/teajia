@@ -399,17 +399,17 @@ type ColorSet = { card: string; vivid: string };
 // error. 'Teaware' and 'Misc' are the wisdom base's NON_TEA_TYPES, not teas,
 // but the same product records carry them.
 export const TEA_TYPE_COLORS: Record<WisdomTeaType | typeof NON_TEA_TYPES[number], ColorSet> = {
-  Green:   { card: '#859F85', vivid: '#86efac' },
-  Yellow:  { card: '#D4C586', vivid: '#fde047' },
-  White:   { card: '#D6D3CD', vivid: '#e5e5e5' },
-  Oolong:  { card: '#C4A484', vivid: '#6ee7b7' },
-  Red:     { card: '#A67B70', vivid: '#fda4af' },
-  Dark:    { card: '#8B8C89', vivid: '#a8a29e' },
-  Shou:    { card: '#5C544E', vivid: '#78716c' },
-  Sheng:   { card: '#98A67B', vivid: '#bef264' },
-  Herbal:  { card: '#BFA09E', vivid: '#f9a8d4' },
-  Teaware: { card: '#C4A484', vivid: '#fdba74' },
-  Misc:    { card: '#737373', vivid: '#a3a3a3' },
+  Green:   { card: '#859F85', vivid: '#a3ad7a' },
+  Yellow:  { card: '#D4C586', vivid: '#cdb769' },
+  White:   { card: '#D6D3CD', vivid: '#d3cab4' },
+  Oolong:  { card: '#C4A484', vivid: '#c2854a' },
+  Red:     { card: '#A67B70', vivid: '#c07257' },
+  Dark:    { card: '#8B8C89', vivid: '#a3806a' },
+  Shou:    { card: '#5C544E', vivid: '#a06a63' },
+  Sheng:   { card: '#98A67B', vivid: '#b3a561' },
+  Herbal:  { card: '#BFA09E', vivid: '#b88d8c' },
+  Teaware: { card: '#C4A484', vivid: '#a87f68' },
+  Misc:    { card: '#737373', vivid: '#958d80' },
 };
 
 export type TeaType = keyof typeof TEA_TYPE_COLORS;
@@ -422,7 +422,8 @@ const resolveColorKey = (type: string): TeaType => (normalizeTeaType(type) ?? ty
 export const getTeaColor = (type: string): string =>
   TEA_TYPE_COLORS[resolveColorKey(type)]?.card ?? '#737373';
 
-/** Get the vivid/illustration color for a tea type. Accepts any historical dialect. */
+/** The type's mark colour: muted, from what each tea brews or looks like (Adrian,
+ *  2026-12-15: the stock mint "is not tea colors"). Accepts any historical dialect. */
 export const getTeaVividColor = (type: string): string =>
   TEA_TYPE_COLORS[resolveColorKey(type)]?.vivid ?? '#a3a3a3';
 
