@@ -48,6 +48,7 @@ import { SampleChoice } from '../curate/SampleChoice';
 import { TastingEndQuestion } from '../curate/TastingEndQuestion';
 import { useStepParam } from '../../hooks/useStepParam';
 import { TeaRecordTop } from '../curate/TeaRecordTop';
+import { useTeaPick } from '../curate/TeaPickSheets';
 import { requestRecordOnOpen } from '../curate/recordOnOpen';
 import { useCommitAndPromote } from './useCommitAndPromote';
 import { useSampleCartStore } from '../../samples/sampleCartStore';
@@ -125,6 +126,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const [jumpAt, setJumpAt] = useStepParam('at', 'tea');
   const jumpIds = useTabsIds();
   const pickPhotos = useRef<(() => void) | null>(null);
+  const teaPick = useTeaPick();
   const [talkKey, setTalkKey] = useState(0);
   const [panelOpen, setPanelOpen] = useState<'sample' | null>(null);
   const [reasonOpen, setReasonOpen] = useState(false);
@@ -237,7 +239,15 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       <Button variant="secondary" type="button" className="min-w-0" onClick={onClick} {...extra}>{label}</Button>;
     // The pair, under the path line.
     const pairRow = <div className="tea-panel-pair-row py-2">
-      <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry)} label="Want or reject this tea" testId="tea-panel-pair"
+      <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry)} label="Want, reject or have this tea" testId="tea-panel-pair"
+        have={entry.category === 'tea' || entry.category === 'teaware' ? {
+          lit: !!stockProductId && stockProduct?.status !== 'Archived',
+          busy: promote.busy,
+          onOpen: () => {
+            if (linkedStockId) { if (onOpenInventory) onOpenInventory(linkedStockId); else navigate(sharedStockRecordHref(linkedStockId)); }
+            else if (!previewEntry) void promote.createInventoryRecord(entry.id);
+          },
+        } : undefined}
         onAddReason={() => setReasonOpen(true)}
         onChange={next => { if (next === 'reject' && !redesign!.rejectAtOnce) { setReasonOpen(true); return; } return savePatch(pairPatch(entry, next)); }} />
     </div>;
@@ -253,12 +263,16 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       </div>
       {!previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions} /> : null}
       {pairRow}
-      <div className="tea-record-figures tea-panel-figures" aria-label="Supplier quote figures">
+      <div className={`tea-record-figures tea-panel-figures${entry.category === 'tea' ? ' tea-panel-figures--four' : ''}`} aria-label="Supplier quote figures">
         <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.priceAmount != null ? `Supplier quote ${amounts.currency} ${amounts.quote}, edit` : 'Add supplier quote'}>
-          <strong className={entry.priceAmount != null ? undefined : 'text-tea-gold-lt'}>{entry.priceAmount != null ? <><small>{amounts.currency}</small>{amounts.quote}</> : 'Add'}</strong><span>{entry.category === 'teaware' ? 'Quote / piece' : 'Quote'}</span>
+          <strong className={entry.priceAmount != null ? undefined : 'text-tea-gold-lt'}>{entry.priceAmount != null ? <>{amounts.quote}<sup className="tea-record-figures__unit">{amounts.currency}</sup></> : 'Add'}</strong><span>{entry.category === 'teaware' ? 'Quote / piece' : 'Quote'}</span>
         </button>
         {entry.category === 'tea' && <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.pricePerUnitGrams != null ? `Quoted weight ${entry.pricePerUnitGrams} g, edit` : 'Add quoted weight'}>
           <strong className={entry.pricePerUnitGrams != null ? undefined : 'text-tea-gold-lt'}>{entry.pricePerUnitGrams != null ? `${entry.pricePerUnitGrams.toLocaleString()} g` : 'Add'}</strong><span>Weight</span>
+        </button>}
+        {/* Form beside the quote: it decides what the quoted weight buys (Adrian, 2026-12-15). */}
+        {entry.category === 'tea' && <button type="button" className="tap-target" onClick={() => teaPick.open('form')} aria-haspopup="dialog" aria-label={entry.form ? `Form: ${entry.form}. Change` : 'Choose the form'} data-testid="tea-panel-form">
+          <strong className={entry.form ? undefined : 'text-tea-gold-lt'}>{entry.form ?? 'Add'}</strong><span>Form</span>
         </button>}
         {entry.category === 'tea' && <div><strong>{amounts.perGram}</strong><span>Per gram</span></div>}
       </div>
@@ -300,9 +314,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
               ...(data.extraNotes ? { notes: [current.notes, data.extraNotes].filter(Boolean).join('\n\n') } : {}),
             }); }} />
         </div>
-        <TeaRecordFields key={`${entry.id}:identity`} entry={entry} section="attributes" flat onChange={patch => updateEntry(entry.id, patch)}
-          givenName={{ value: hasChosenName ? chosenName ?? '' : '', onCommit: value => { void saveGivenName(value).then(() => queryClient.invalidateQueries({ queryKey: ['products'] })).catch(() => undefined); } }} />
-        {entry.category === 'tea' && <StructuredTeaFields flat entry={{ ...entry, draftProductId: stockProductId ?? entry.draftProductId }} onChange={patch => updateEntry(entry.id, patch)} />}
+        <TeaRecordFields key={`${entry.id}:origin`} entry={entry} section="origin" onChange={patch => updateEntry(entry.id, patch)} />
+        {entry.category === 'tea' && <StructuredTeaFields flat gradePicked entry={{ ...entry, draftProductId: stockProductId ?? entry.draftProductId }} onChange={patch => updateEntry(entry.id, patch)} />}
       </section>
       <section id={panelElementId(jumpIds, 'notes')} aria-label="Notes" className="tea-panel-section">
         {sectionHead('Notes')}
@@ -390,7 +403,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         return !previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions}>{decision}</TeaPathLine> : <div className="tea-path-lead">{decision}</div>; })()}
       <div className="tea-record-figures" aria-label="Supplier quote figures">
         <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.priceAmount != null ? `Supplier quote ${amounts.currency} ${amounts.quote}, edit` : 'Add supplier quote'}>
-          <strong className={entry.priceAmount != null ? undefined : 'text-tea-gold-lt'}>{entry.priceAmount != null ? <><small>{amounts.currency}</small>{amounts.quote}</> : 'Add'}</strong><span>{entry.category === 'teaware' ? 'Quote / piece' : 'Quote'}</span>
+          <strong className={entry.priceAmount != null ? undefined : 'text-tea-gold-lt'}>{entry.priceAmount != null ? <>{amounts.quote}<sup className="tea-record-figures__unit">{amounts.currency}</sup></> : 'Add'}</strong><span>{entry.category === 'teaware' ? 'Quote / piece' : 'Quote'}</span>
         </button>
         {entry.category === 'tea' && <button type="button" className="tap-target" onClick={() => setQuoteOpen(true)} aria-label={entry.pricePerUnitGrams != null ? `Quoted weight ${entry.pricePerUnitGrams} g, edit` : 'Add quoted weight'}>
           <strong className={entry.pricePerUnitGrams != null ? undefined : 'text-tea-gold-lt'}>{entry.pricePerUnitGrams != null ? `${entry.pricePerUnitGrams.toLocaleString()} g` : 'Add'}</strong><span>Weight</span>
