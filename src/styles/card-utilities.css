@@ -507,6 +507,12 @@ input[type="number"]::-webkit-outer-spin-button {
 /* A page outline holds back for a moment, so a fast open shows nothing. */
 .outline-in { animation: outline-in 0.25s ease-out 0.15s backwards; }
 @keyframes outline-in { from { opacity: 0; } }
+/* What you touched comes with you (src/lib/pageLinks.ts): the tapped title
+   and photo move onto the new page, and the rest of the page fades across. */
+::view-transition-group(glide-title),
+::view-transition-group(glide-photo) { animation-duration: 0.34s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.2s; }
 @media (prefers-reduced-motion: reduce) {
   .shimmer-warm::after { animation: none; display: none; }
   .outline-in { animation: none; }
