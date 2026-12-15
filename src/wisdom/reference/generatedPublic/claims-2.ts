@@ -752,6 +752,44 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "dancong:aged",
+    "pageId": "dancong",
+    "sectionKey": "aged",
+    "label": "Aged Dancong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [
+      {
+        "original": "陈年",
+        "pinyin": "chénnián",
+        "gloss": "aged, kept for years"
+      },
+      {
+        "original": "陈香",
+        "pinyin": "chénxiāng",
+        "gloss": "aged aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Phoenix Dancong kept for years after making, as a kind. Says nothing about any one lot.",
+    "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made. Over that time the scent moves from flowers and fruit toward chen xiang, the aroma of age. The liquor deepens from amber toward red, and the cup turns rounder and fuller. How many years make a Dancong aged is not agreed: some people say about five, others wait for twenty. Keepers also differ on the roast. Some roast the tea again as it ages to drive out damp, and others leave it alone because a new roast covers what the years have brought.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dancong:ageing",
     "pageId": "dancong",
     "sectionKey": "ageing",
@@ -906,39 +944,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Phoenix Dancong style kit",
     "text": "Phoenix Dancong is the oolong of Phoenix Mountain, Fenghuang Shan, in Chao'an, Chaozhou, in eastern Guangdong. Wudong is the peak named most often as its heart. The dry leaf is a long strip, twisted tight, dark and glossy, not rolled into a ball.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:history",
-    "pageId": "dancong",
-    "sectionKey": "history",
-    "label": "The local tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "潮州工夫茶",
-        "pinyin": "cháozhōu gōngfu chá",
-        "gloss": "Chaozhou gongfu tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancong is the everyday tea of Chaozhou, and gongfu brewing is tied to Chaozhou, where Chaozhou gongfu tea is still made with small vessels, set ways of pouring, and three cups.",
     "sourceIds": [],
     "reviewState": "approved"
   }

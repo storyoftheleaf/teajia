@@ -31,7 +31,7 @@ Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of
 
 ## Zhi Lan Xiang {#zhi-lan-xiang}
 
-Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types and one of the most often praised. Its scent is likened to wild orchid: quiet, clear and long rather than loud. Ba Xian, eight immortals, is the line most often named for it. Other lines of the type carry their own names, among them Jilong Kan, chicken-coop cover, named for the shape of its old bush.
+Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one. Jilong Kan, chicken cage, is another. Its mother tree stands at Zhongping village on Phoenix Mountain, is put at about 300 years old, and was named for its shape, which people likened to the cages farmers keep chickens in.
 
 ## How Dancong is made {#making}
 
@@ -43,7 +43,7 @@ Old bushes, laocong, are prized for depth and a lasting sweetness, and give litt
 
 ## Mother tree {#mother-tree}
 
-Mu shu, mother tree, is the original bush a Dancong line was taken from. Since most named Dancong today grows from cuttings or grafts of a chosen bush, a whole grove can share one mother, and the trade uses the word to say the leaf came from that first bush, or from the oldest plants of the line, rather than from its younger clones. A mother tree gives little leaf, which is why the word is prized.
+Mu shu, mother tree, is the one plant a Dancong line was grown from. A grower picks out an outstanding bush and raises cuttings or grafts from it, so a whole grove can be the same plant repeated. Tea sold under a famous old bush's name usually comes from those descendants. Leaf from the mother tree itself comes from the first plant, and there is little of it, because one old tree gives only a few kilos of tea in a year.
 
 ## The local tea {#history}
 
@@ -55,7 +55,7 @@ Freshly roasted Dancong is rested for some months before it is at its best; how 
 
 ## Aged Dancong {#aged}
 
-Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep, and some keepers roast it again every few years to take up moisture the leaf has drawn in, while others leave it alone, saying a fresh roast covers the age. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years it takes is not agreed; one storage study found an orchid-scented Dancong best at about twenty years and a honey orchid one at about fifteen.
+Chen nian, aged, on a Dancong means tea kept for years after it was made. Over that time the scent moves from flowers and fruit toward chen xiang, the aroma of age. The liquor deepens from amber toward red, and the cup turns rounder and fuller. How many years make a Dancong aged is not agreed: some people say about five, others wait for twenty. Keepers also differ on the roast. Some roast the tea again as it ages to drive out damp, and others leave it alone because a new roast covers what the years have brought.
 
 ## Brewing Dancong {#brewing}
 
@@ -67,8 +67,8 @@ Flowers above all, a sweetness that comes back after swallowing, a high scent th
 
 ## What people often notice in aged Dancong {#notice-aged}
 
-A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood, dried fruit or roasted sweet potato, and a deeper amber to red liquor.
+People often describe a round, smooth cup with a sweetness that stays after swallowing. The flower scent is quieter than in a fresh Dancong, and an aged aroma comes forward. The liquor is darker too, from amber to a clear red.
 
 ## What people often notice in orchid-scented Dancong {#notice-zhi-lan-xiang}
 
-An orchid scent that is fine and lasting rather than heavy, a full, sweet cup with little astringency, a sweetness that returns strongly after swallowing, the mountain character the trade calls shan yun, and a bright orange-yellow liquor.
+People notice the orchid scent first, fine and long lasting. Many describe a full, smooth cup and a sweetness that stays after swallowing, and some find ripe or dried fruit under the flowers. The liquor runs from clear gold to orange.

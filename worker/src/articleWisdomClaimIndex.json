@@ -701,6 +701,17 @@
     ]
   },
   {
+    "id": "dancong:aged",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made. Over that time the scent moves from flowers and fruit toward chen xiang, the aroma of age. The liquor deepens from amber toward red, and the cup turns rounder and fuller. How many years make a Dancong aged is not agreed: some people say about five, others wait for twenty. Keepers also differ on the roast. Some roast the tea again as it ages to drive out damp, and others leave it alone because a new roast covers what the years have brought."
+      }
+    ]
+  },
+  {
     "id": "dancong:ageing",
     "public": true,
     "withdrawn": false,
@@ -793,6 +804,17 @@
     ]
   },
   {
+    "id": "dancong:mother-tree",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Mu shu, mother tree, is the one plant a Dancong line was grown from. A grower picks out an outstanding bush and raises cuttings or grafts from it, so a whole grove can be the same plant repeated. Tea sold under a famous old bush's name usually comes from those descendants. Leaf from the mother tree itself comes from the first plant, and there is little of it, because one old tree gives only a few kilos of tea in a year."
+      }
+    ]
+  },
+  {
     "id": "dancong:name",
     "public": true,
     "withdrawn": false,
@@ -800,6 +822,28 @@
       {
         "rev": 1,
         "text": "Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own."
+      }
+    ]
+  },
+  {
+    "id": "dancong:notice-aged",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People often describe a round, smooth cup with a sweetness that stays after swallowing. The flower scent is quieter than in a fresh Dancong, and an aged aroma comes forward. The liquor is darker too, from amber to a clear red."
+      }
+    ]
+  },
+  {
+    "id": "dancong:notice-zhi-lan-xiang",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People notice the orchid scent first, fine and long lasting. Many describe a full, smooth cup and a sweetness that stays after swallowing, and some find ripe or dried fruit under the flowers. The liquor runs from clear gold to orange."
       }
     ]
   },
@@ -822,6 +866,17 @@
       {
         "rev": 1,
         "text": "Ya Shi Xiang, duck dung aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck dung soil, and that duck droppings lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit."
+      }
+    ]
+  },
+  {
+    "id": "dancong:zhi-lan-xiang",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one. Jilong Kan, chicken cage, is another. Its mother tree stands at Zhongping village on Phoenix Mountain, is put at about 300 years old, and was named for its shape, which people likened to the cages farmers keep chickens in."
       }
     ]
   },

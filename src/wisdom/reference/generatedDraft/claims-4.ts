@@ -36,13 +36,22 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "aged aroma"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep, and some keepers roast it again every few years to take up moisture the leaf has drawn in, while others leave it alone, saying a fresh roast covers the age. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years it takes is not agreed; one storage study found an orchid-scented Dancong best at about twenty years and a honey orchid one at about fifteen.",
+    "rev": 1,
+    "scope": "Phoenix Dancong kept for years after making, as a kind. Says nothing about any one lot.",
+    "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made. Over that time the scent moves from flowers and fruit toward chen xiang, the aroma of age. The liquor deepens from amber toward red, and the cup turns rounder and fuller. How many years make a Dancong aged is not agreed: some people say about five, others wait for twenty. Keepers also differ on the roast. Some roast the tea again as it ages to drive out damp, and others leave it alone because a new roast covers what the years have brought.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep, and some keepers roast it again every few years to take up moisture the leaf has drawn in, while others leave it alone, saying a fresh roast covers the age. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years it takes is not agreed; one storage study found an orchid-scented Dancong best at about twenty years and a honey orchid one at about fifteen.",
-    "previousRevisions": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Phoenix Dancong kept for years after making, as a kind. Says nothing about any one lot.",
+        "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made. Over that time the scent moves from flowers and fruit toward chen xiang, the aroma of age. The liquor deepens from amber toward red, and the cup turns rounder and fuller. How many years make a Dancong aged is not agreed: some people say about five, others wait for twenty. Keepers also differ on the roast. Some roast the tea again as it ages to drive out damp, and others leave it alone because a new roast covers what the years have brought.",
+        "approvedAt": "2026-12-15",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-15: Every claim matches the research note's agreed statements 55 to 59: the scent moving toward an aged aroma, the liquor deepening from amber toward red, the rounder and fuller cup, no agreed number of years (five for some, twenty for others), and keepers differing on roasting again. It describes aged Dancong as a kind, promises nothing about any one lot, and follows the voice and page rules.",
+        "evidenceIds": []
+      }
+    ],
     "pageVisibility": "public"
   },
   {
@@ -426,13 +435,22 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "mother tree"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Mu shu, mother tree, is the original bush a Dancong line was taken from. Since most named Dancong today grows from cuttings or grafts of a chosen bush, a whole grove can share one mother, and the trade uses the word to say the leaf came from that first bush, or from the oldest plants of the line, rather than from its younger clones. A mother tree gives little leaf, which is why the word is prized.",
+    "rev": 1,
+    "scope": "What the word mother tree means for a Phoenix Dancong line. Says nothing about any one lot.",
+    "text": "Mu shu, mother tree, is the one plant a Dancong line was grown from. A grower picks out an outstanding bush and raises cuttings or grafts from it, so a whole grove can be the same plant repeated. Tea sold under a famous old bush's name usually comes from those descendants. Leaf from the mother tree itself comes from the first plant, and there is little of it, because one old tree gives only a few kilos of tea in a year.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Mu shu, mother tree, is the original bush a Dancong line was taken from. Since most named Dancong today grows from cuttings or grafts of a chosen bush, a whole grove can share one mother, and the trade uses the word to say the leaf came from that first bush, or from the oldest plants of the line, rather than from its younger clones. A mother tree gives little leaf, which is why the word is prized.",
-    "previousRevisions": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the word mother tree means for a Phoenix Dancong line. Says nothing about any one lot.",
+        "text": "Mu shu, mother tree, is the one plant a Dancong line was grown from. A grower picks out an outstanding bush and raises cuttings or grafts from it, so a whole grove can be the same plant repeated. Tea sold under a famous old bush's name usually comes from those descendants. Leaf from the mother tree itself comes from the first plant, and there is little of it, because one old tree gives only a few kilos of tea in a year.",
+        "approvedAt": "2026-12-15",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-15: Every claim matches the research note's agreed list: mother tree as the one plant a line was grown from by cuttings or grafts (statement 52, five places), named teas usually coming from descendants (statement 53, three places), and one old tree giving only a few kilos a year (statement 54, three places); it says nothing about any one lot and breaks no page rule or voice rule.",
+        "evidenceIds": []
+      }
+    ],
     "pageVisibility": "public"
   },
   {
@@ -506,13 +524,22 @@ export const PART: readonly DraftClaim[] = [
       ]
     },
     "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood, dried fruit or roasted sweet potato, and a deeper amber to red liquor.",
+    "rev": 1,
+    "scope": "What people often notice in aged Phoenix Dancong as a kind.",
+    "text": "People often describe a round, smooth cup with a sweetness that stays after swallowing. The flower scent is quieter than in a fresh Dancong, and an aged aroma comes forward. The liquor is darker too, from amber to a clear red.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood, dried fruit or roasted sweet potato, and a deeper amber to red liquor.",
-    "previousRevisions": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What people often notice in aged Phoenix Dancong as a kind.",
+        "text": "People often describe a round, smooth cup with a sweetness that stays after swallowing. The flower scent is quieter than in a fresh Dancong, and an aged aroma comes forward. The liquor is darker too, from amber to a clear red.",
+        "approvedAt": "2026-12-15",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-15: Every claim matches the research note's agreed list for aged Dancong: the round, smooth cup and the lasting sweetness (statement 57), the flower scent giving way to an aged aroma (statement 55) and the liquor going from amber to a clear red (statement 56). It describes the kind and not this lot, and it follows the house voice.",
+        "evidenceIds": []
+      }
+    ],
     "pageVisibility": "public"
   },
   {
@@ -534,13 +561,22 @@ export const PART: readonly DraftClaim[] = [
       ]
     },
     "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "An orchid scent that is fine and lasting rather than heavy, a full, sweet cup with little astringency, a sweetness that returns strongly after swallowing, the mountain character the trade calls shan yun, and a bright orange-yellow liquor.",
+    "rev": 1,
+    "scope": "What people often notice in the Zhi Lan Xiang aroma type only, not in Dancong as a whole. The Dancong page keeps each aroma type as its own section, and this one is shown only on teas whose name says Zhi Lan.",
+    "text": "People notice the orchid scent first, fine and long lasting. Many describe a full, smooth cup and a sweetness that stays after swallowing, and some find ripe or dried fruit under the flowers. The liquor runs from clear gold to orange.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "An orchid scent that is fine and lasting rather than heavy, a full, sweet cup with little astringency, a sweetness that returns strongly after swallowing, the mountain character the trade calls shan yun, and a bright orange-yellow liquor.",
-    "previousRevisions": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What people often notice in the Zhi Lan Xiang aroma type only, not in Dancong as a whole. The Dancong page keeps each aroma type as its own section, and this one is shown only on teas whose name says Zhi Lan.",
+        "text": "People notice the orchid scent first, fine and long lasting. Many describe a full, smooth cup and a sweetness that stays after swallowing, and some find ripe or dried fruit under the flowers. The liquor runs from clear gold to orange.",
+        "approvedAt": "2026-12-15",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-15: Every note matches the research note's Zhi Lan Xiang count: orchid (7 of 7 places), fine and lasting scent (3 each), full or smooth cup (4), sweetness that stays (3), ripe or dried fruit under the flowers (3) and a gold to orange liquor (5). It speaks only of the aroma type, never of one lot, and keeps to the house voice with no em dashes or superlatives.",
+        "evidenceIds": []
+      }
+    ],
     "pageVisibility": "public"
   },
   {
@@ -673,16 +709,25 @@ export const PART: readonly DraftClaim[] = [
       {
         "original": "鸡笼刊",
         "pinyin": "jīlóngkān",
-        "gloss": "chicken-coop cover"
+        "gloss": "chicken cage"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types and one of the most often praised. Its scent is likened to wild orchid: quiet, clear and long rather than loud. Ba Xian, eight immortals, is the line most often named for it. Other lines of the type carry their own names, among them Jilong Kan, chicken-coop cover, named for the shape of its old bush.",
+    "rev": 1,
+    "scope": "The Zhi Lan Xiang aroma type of Phoenix Dancong only, and two of its lines by name. Shown only on teas whose name says Zhi Lan.",
+    "text": "Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one. Jilong Kan, chicken cage, is another. Its mother tree stands at Zhongping village on Phoenix Mountain, is put at about 300 years old, and was named for its shape, which people likened to the cages farmers keep chickens in.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types and one of the most often praised. Its scent is likened to wild orchid: quiet, clear and long rather than loud. Ba Xian, eight immortals, is the line most often named for it. Other lines of the type carry their own names, among them Jilong Kan, chicken-coop cover, named for the shape of its old bush.",
-    "previousRevisions": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Zhi Lan Xiang aroma type of Phoenix Dancong only, and two of its lines by name. Shown only on teas whose name says Zhi Lan.",
+        "text": "Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one. Jilong Kan, chicken cage, is another. Its mother tree stands at Zhongping village on Phoenix Mountain, is put at about 300 years old, and was named for its shape, which people likened to the cages farmers keep chickens in.",
+        "approvedAt": "2026-12-15",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-15: Every specific is in the research note's agreed list: the orchid name and its place among the ten aroma types (46), the finer, more restrained and lasting scent next to Huangzhi Xiang (47), the many lines including Ba Xian (48), and Jilong Kan as a line (49). The cage-shape name (50) and the mother tree at Zhongping, about 300 years old (51), are also there. Type, line and tree are kept apart, the one number carries meaning, and there are no em dashes, superlatives or fragments.",
+        "evidenceIds": []
+      }
+    ],
     "pageVisibility": "public"
   },
   {
@@ -921,42 +966,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "Dark tea in general",
         "text": "The first records of dark tea by name are from the Ming dynasty, in Hunan around Anhua and in Sichuan, and in the late Ming it became a state-managed tea sent to the north-west in exchange for horses. In the Qing dynasty merchants carried the craft to more regions and more shapes, and some styles were made for new markets: Guangxi’s Liu Bao, for one, went to the tin mines of Southeast Asia. In the twentieth century state factories took over much of the making and settled the brick shapes that are sold today.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dark:making",
-    "pageId": "dark",
-    "sectionKey": "making",
-    "label": "How dark tea is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [
-      {
-        "original": "渥堆",
-        "pinyin": "wò duī",
-        "gloss": "piling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Most dark tea shares four steps, each with a reason. The leaf is heated first, the kill-green, to stop its own enzymes from browning it; coarse leaf is often sprinkled with a little water so it heats evenly. It is rolled gently, because the large, mature leaf used for dark tea is tough and breaks if it is worked hard. It is then piled, and in the pile warmth, moisture and microbes do the darkening and mellowing, so the heap is turned to keep its heat in range. Finally it is dried, which stops the change and makes the tea stable enough to keep. Many styles then steam the leaf and press it, or pack it into baskets, and let it age.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Most dark tea shares four steps, each with a reason. The leaf is heated first, the kill-green, to stop its own enzymes from browning it; coarse leaf is often sprinkled with a little water so it heats evenly. It is rolled gently, because the large, mature leaf used for dark tea is tough and breaks if it is worked hard. It is then piled, and in the pile warmth, moisture and microbes do the darkening and mellowing, so the heap is turned to keep its heat in range. Finally it is dried, which stops the change and makes the tea stable enough to keep. Many styles then steam the leaf and press it, or pack it into baskets, and let it age.",
         "approvedAt": "2026-11-24",
         "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
         "evidenceIds": []

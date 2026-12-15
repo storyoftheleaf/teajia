@@ -540,6 +540,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "zhi-lan-xiang",
+          "label": "Zhi Lan Xiang",
+          "text": "Zhi Lan Xiang, orchid aroma, is one of the traditional ten aroma types. Beside the gardenia type, Huangzhi Xiang, its scent is finer and more restrained, and it lasts. The name covers many lines, each traced to its own old bush. Ba Xian, eight immortals, is a well-known one. Jilong Kan, chicken cage, is another. Its mother tree stands at Zhongping village on Phoenix Mountain, is put at about 300 years old, and was named for its shape, which people likened to the cages farmers keep chickens in.",
+          "sourceIds": []
+        },
+        {
           "key": "making",
           "label": "How Dancong is made",
           "text": "The leaf is withered in the sun and cooled indoors, then shaken and rested in rounds; this is the step that bruises the leaf edge and builds the scent. It is fixed fast at high heat in a hot pan or drum, rolled into strips, dried, and roasted again as it is refined, sometimes over more than one round. Charcoal is the traditional fire. The roast is a main difference between teas: a light roast keeps the floral scent bright, a heavier one gives a deeper, sweeter cup with caramel in it.",
@@ -549,6 +555,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "old-bushes",
           "label": "Old bushes and Song tea",
           "text": "Old bushes, laocong, are prized for depth and a lasting sweetness, and give little leaf; no age is agreed for when a bush counts as old. Song variety, songzhong, is a market label for the oldest named lines, Huangzhi above all, not a proven age. A legend gives the old trees their name: the last Song emperor, fleeing as a boy, was given tea on the mountain by a phoenix.",
+          "sourceIds": []
+        },
+        {
+          "key": "mother-tree",
+          "label": "Mother tree",
+          "text": "Mu shu, mother tree, is the one plant a Dancong line was grown from. A grower picks out an outstanding bush and raises cuttings or grafts from it, so a whole grove can be the same plant repeated. Tea sold under a famous old bush's name usually comes from those descendants. Leaf from the mother tree itself comes from the first plant, and there is little of it, because one old tree gives only a few kilos of tea in a year.",
           "sourceIds": []
         },
         {
@@ -564,6 +576,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "aged",
+          "label": "Aged Dancong",
+          "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made. Over that time the scent moves from flowers and fruit toward chen xiang, the aroma of age. The liquor deepens from amber toward red, and the cup turns rounder and fuller. How many years make a Dancong aged is not agreed: some people say about five, others wait for twenty. Keepers also differ on the roast. Some roast the tea again as it ages to drive out damp, and others leave it alone because a new roast covers what the years have brought.",
+          "sourceIds": []
+        },
+        {
           "key": "brewing",
           "label": "Brewing Dancong",
           "text": "Dancong is brewed the Chaozhou way, with plenty of leaf, very hot water and fast pours. Use about 5 to 7 grams to 100 ml in a gaiwan or small clay pot, with water at or near the boil, 95 to 100°C, which lifts its aroma. Rinse quick and light, a few seconds. Then pour almost as soon as the vessel is full, about 5 to 10 seconds for the first few steeps, and lengthen slowly as the leaf opens; a good Dancong gives eight to fifteen. Long steeps and too much leaf are what turn it bitter, so if a cup bites, pour faster or use a little less leaf.",
@@ -573,6 +591,18 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "common-impressions",
           "label": "What people often notice",
           "text": "Flowers above all, a sweetness that comes back after swallowing, a high scent that lasts, honey, often ripe fruit such as peach, and what the trade calls mountain rhyme, shan yun; a liquor from golden to orange-red or amber.",
+          "sourceIds": []
+        },
+        {
+          "key": "notice-aged",
+          "label": "What people often notice in aged Dancong",
+          "text": "People often describe a round, smooth cup with a sweetness that stays after swallowing. The flower scent is quieter than in a fresh Dancong, and an aged aroma comes forward. The liquor is darker too, from amber to a clear red.",
+          "sourceIds": []
+        },
+        {
+          "key": "notice-zhi-lan-xiang",
+          "label": "What people often notice in orchid-scented Dancong",
+          "text": "People notice the orchid scent first, fine and long lasting. Many describe a full, smooth cup and a sweetness that stays after swallowing, and some find ripe or dried fruit under the flowers. The liquor runs from clear gold to orange.",
           "sourceIds": []
         }
       ]
