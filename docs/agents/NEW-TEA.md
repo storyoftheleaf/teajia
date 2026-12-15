@@ -126,6 +126,14 @@ the pinyin as `name`, the English as `shop_name`, the price as quoted), which gi
 it its V..T.. code; then `curate_promote_tea` for the shop product, and the names,
 cost and stock on the product (`update_tea_catalog`, `update_tea_pricing`).
 
+Then the tree and the mountain, every time the label or seller gives them:
+`curate_correct` (entity tea, action edit) with `plant_kind` (wild, old_tree,
+mother_tree, single_bush, garden), `plant_age_years`, `place_mountain` and their
+`*_source` (internal only, never shown). A trigger copies them to the product.
+The tea page's second figure (Wild trees, 300 year mother tree) and its one line
+read them; a tea filed without them shows its form instead, and has to be
+corrected later.
+
 ## 5. Wisdom before words
 
 Run `node scripts/tea-wisdom-compose/needs.mjs` for the tea: every name word, place
