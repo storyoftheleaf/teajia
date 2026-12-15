@@ -30,6 +30,23 @@ export default function ContactPage() {
     subject: 'Hello from teajia.com',
     message: 'Hello Teajia, ',
   });
+  const ways = (
+      <nav aria-label="Ways to reach Teajia" className="flex flex-wrap gap-3">
+          {channels.whatsapp && (
+            <a href={channels.whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg w-full gap-2">
+              <Icons.Message className="h-4 w-4" aria-hidden="true" />WhatsApp
+            </a>
+          )}
+          {channels.email && (
+            <a href={channels.email.href} className="btn-secondary btn-lg min-w-0 flex-1 gap-2">
+              <Icons.Mail className="h-4 w-4" aria-hidden="true" />Email
+            </a>
+          )}
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-lg min-w-0 flex-1 gap-2">
+            <Icons.Instagram className="h-4 w-4" aria-hidden="true" />Instagram
+          </a>
+      </nav>
+  );
   return (
     <div className="animate-[fadeIn_0.6s_ease-out] max-w-3xl mx-auto px-4 md:px-6 pt-12 pb-24 pb-nav-gap-lg">
       <Helmet>
@@ -40,26 +57,12 @@ export default function ContactPage() {
         <p className="label-caps mb-3">Contact</p>
         <h1 className="h1">Write to Teajia</h1>
       </header>
-      <nav aria-label="Ways to reach Teajia" className="flex flex-wrap gap-3">
-        {channels.whatsapp && (
-          <a href={channels.whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg w-full gap-2">
-            <Icons.Message className="h-4 w-4" aria-hidden="true" />WhatsApp
-          </a>
-        )}
-        {channels.email && (
-          <a href={channels.email.href} className="btn-secondary btn-lg min-w-0 flex-1 gap-2">
-            <Icons.Mail className="h-4 w-4" aria-hidden="true" />Email
-          </a>
-        )}
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-lg min-w-0 flex-1 gap-2">
-          <Icons.Instagram className="h-4 w-4" aria-hidden="true" />Instagram
-        </a>
-      </nav>
+      {ways}
       <section aria-label="Write here">
         <GroupHead label="Or write here" />
         <IndexRowButton onClick={() => setWriting(true)} title="Write to Teajia" dek="A note, without leaving the page." />
       </section>
-      <InquiryForm isOpen={writing} onClose={() => setWriting(false)} note />
+      <InquiryForm isOpen={writing} onClose={() => setWriting(false)} note elsewhere={ways} />
     </div>
   );
 }

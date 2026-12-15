@@ -24,7 +24,7 @@ function Line({ label, error, ...input }: { label: string; error?: string } & Re
   );
 }
 
-export function InquiryNote({ data, set, toggleTopic, errors, submitting, failure }: InquiryNoteProps) {
+export function InquiryNote({ data, set, toggleTopic, errors, submitting, failure, elsewhere }: InquiryNoteProps) {
   const [more, setMore] = useState(() => Boolean(data.whatsapp || data.location));
   return (
     <>
@@ -32,6 +32,13 @@ export function InquiryNote({ data, set, toggleTopic, errors, submitting, failur
         <p className={`${CAPS} text-tea-gold`}>A note</p>
         <h2 className="mt-3 font-display text-4xl font-light leading-none text-tea-text">Write to Teajia</h2>
       </header>
+
+      {elsewhere && (
+        <div className="mt-5">
+          <p className="mb-2.5 font-body text-ui-14 italic text-tea-text-sec">Rather use your own app?</p>
+          {elsewhere}
+        </div>
+      )}
 
       <GroupHead label="What it is about" />
       <p className="mb-3 font-body text-ui-14 italic text-tea-text-sec">Choose one or more.</p>

@@ -47,14 +47,14 @@ export const NOTE_TOPICS = [
   'Something else',
 ] as const;
 
-/** The line under each topic, so a person knows what it covers (Adrian, 2026-12-15). */
+/** The line under each topic: why someone would choose it, not the topic again (Adrian, 2026-12-15). */
 export const NOTE_TOPIC_LINES: Record<typeof NOTE_TOPICS[number], string> = {
-  'A tea or an order': 'A tea you saw, a sample, or an order.',
-  'A tea space': 'Opening one, or bringing tea to the one you have.',
-  'Hosting a table': 'Pouring for others, with Teajia behind you.',
-  'Tea for a business': 'Tea for a café, hotel, studio or shop.',
-  'Writing or photographs': 'A story or pictures to share here.',
-  'Something else': 'Anything at all.',
+  'A tea or an order': 'Ask how a tea tastes, find one you had at a table, or sort out an order.',
+  'A tea space': 'You want a room or a corner for tea, and help with its look, teas and teaware.',
+  'Hosting a table': 'You would like to pour for friends or guests, with the teas and tools to run it.',
+  'Tea for a business': 'A café, hotel or studio that wants a tea menu, sourcing, or staff who brew it well.',
+  'Writing or photographs': 'A tea story, an interview or pictures you would like to see in the magazine.',
+  'Something else': 'A question, an idea, or simply to say hello.',
 };
 
 export type InquiryOption = typeof INQUIRY_OPTIONS[number];

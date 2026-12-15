@@ -21,6 +21,8 @@ interface InquiryFormProps {
   preselect?: string;
   /** A note to Teajia (the contact page): what it is about, the words, who it is from. Drawn by InquiryNote. */
   note?: boolean;
+  /** On a note, the other ways to reach Teajia, shown at its top for anyone who would rather use their own app. */
+  elsewhere?: React.ReactNode;
 }
 
 /** What InquiryNote draws from; the form keeps the draft, the checks and the sending. */
@@ -32,6 +34,7 @@ export interface InquiryNoteProps {
   submitting: boolean;
   /** The line shown when a send did not arrive. */
   failure: React.ReactNode;
+  elsewhere?: React.ReactNode;
 }
 
 const isNoteTopic = (value: string) => (NOTE_TOPICS as readonly string[]).includes(value);
@@ -84,7 +87,7 @@ export function inquiryMailto(data: InquiryFormData): string {
   return `mailto:hello@teajia.com?subject=${encodeURIComponent(`Tea inquiry from ${data.name}`)}&body=${encodeURIComponent(body)}`;
 }
 
-export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, preselect, note }) => {
+export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, preselect, note, elsewhere }) => {
   const [formData, setFormData] = useState<InquiryFormData>(() => emptyInquiry(preselect));
   const [service, setService] = useState<ServiceKey | null>(() => serviceForInterest(preselect));
   const [guidanceAnswers, setGuidanceAnswers] = useState<GuidanceAnswers>({});
@@ -289,6 +292,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
         errors={errors}
         submitting={submitting}
         failure={failure}
+        elsewhere={elsewhere}
       />
     </form>
   );
