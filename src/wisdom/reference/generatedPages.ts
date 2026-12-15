@@ -509,7 +509,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "parentId": "oolong",
       "sourceIds": [
         "dancong-aroma-2020",
-        "oolong-storage-2021"
+        "herz-schooler-2002",
+        "oolong-storage-2021",
+        "phoenix-mountain-wiki",
+        "song-zhong-legend"
       ],
       "sections": [
         {
@@ -537,6 +540,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "mother-tree-history",
+          "label": "The Song emperor's tea",
+          "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
+          "sourceIds": [
+            "phoenix-mountain-wiki",
+            "song-zhong-legend"
+          ]
+        },
+        {
           "key": "aromas",
           "label": "The ten scents",
           "text": "A Dancong's scent is named for the flower, fruit or spice it recalls, never for anything added: an orchid or almond Dancong names a smell, not an ingredient. The name describes the tea rather than defines it, since the scent itself comes from the strain, the slope and the making. The trade speaks of ten. Nine turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.",
@@ -555,6 +567,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Zhi Lan Xiang",
           "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
           "sourceIds": []
+        },
+        {
+          "key": "zhi-lan-xiang-mind",
+          "label": "Why a scent stays with you",
+          "text": "Smell has a short road to memory. In a study by the psychologists Rachel Herz and Jonathan Schooler, memories brought back by a smell were rated more emotional than memories brought back by the same thing shown as a picture or given as a word. Of everything in the cup, the scent is what is most likely to bring a moment back.",
+          "sourceIds": [
+            "herz-schooler-2002"
+          ]
         },
         {
           "key": "ya-shi-xiang",
@@ -3832,6 +3852,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.gxdag.org.cn/show/338/17006"
     },
     {
+      "sourceId": "herz-schooler-2002",
+      "publisher": "American Journal of Psychology",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "A naturalistic study of autobiographical memories evoked by olfactory and visual cues: testing the Proustian hypothesis",
+      "author": "",
+      "publishedDate": "2002",
+      "url": "https://labs.psych.ucsb.edu/schooler/jonathan/node/1346"
+    },
+    {
       "sourceId": "ma-zhefeng-mahei-road",
       "publisher": "Aipu Tea",
       "publisherRoleLabel": "Photographic field survey by Ma Zhefeng",
@@ -3877,6 +3906,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8658923/"
     },
     {
+      "sourceId": "phoenix-mountain-wiki",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Phoenix Mountain (Chaozhou)",
+      "author": "",
+      "publishedDate": "2025",
+      "url": "https://en.wikipedia.org/wiki/Phoenix_Mountain_(Chaozhou)"
+    },
+    {
       "sourceId": "pu-erh-pile-microbiome-2025",
       "publisher": "Microorganisms (MDPI)",
       "publisherRoleLabel": "Peer-reviewed study",
@@ -3902,6 +3940,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Cheng Xin",
       "publishedDate": "2017-02",
       "url": "https://m.ipucha.com/show-24-7921.html"
+    },
+    {
+      "sourceId": "song-zhong-legend",
+      "publisher": "Rishi Tea",
+      "publisherRoleLabel": "Tea merchant",
+      "title": "Phoenix Dancong Song Zhong",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://www.rishi-tea.com/products/phoenix-dancong-song-zhong"
     },
     {
       "sourceId": "tea-shading-2022",

@@ -5,6 +5,72 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "shou:age-aged",
+    "pageId": "shou",
+    "sectionKey": "age-aged",
+    "label": "Ten years and more",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [
+      {
+        "original": "陈香",
+        "pinyin": "chén xiāng",
+        "gloss": "aged aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ripe pu'er at ten years and more",
+    "text": "After ten years or more, a well-kept ripe pu’er grows smooth and deep, with woody, date-like or medicinal notes the trade calls aged aroma. The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as age: dry, clean storage keeps it bright, and damp storage leaves it musty.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ripe pu'er at ten years and more",
+        "text": "After ten years or more, a well-kept ripe pu’er grows smooth and deep, with woody, date-like or medicinal notes the trade calls aged aroma. The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as age: dry, clean storage keeps it bright, and damp storage leaves it musty.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:age-settling",
+    "pageId": "shou",
+    "sectionKey": "age-settling",
+    "label": "Five to ten years",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Ripe pu'er at about five to ten years",
+    "text": "Between about five and ten years the pile note has usually aired away. With it gone, the cup turns cleaner and rounder, and its sweetness comes forward.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ripe pu'er at about five to ten years",
+        "text": "Between about five and ten years the pile note has usually aired away. With it gone, the cup turns cleaner and rounder, and its sweetness comes forward.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "shou:age-young",
     "pageId": "shou",
     "sectionKey": "age-young",
@@ -900,72 +966,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "In sticky rice ripe pu’er, almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
         "approvedAt": "2026-12-03",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Each claim matches the research note's drinking list: the cooked sticky rice smell (8 of 8), soft and sweet (5 of 8), creamy with coconut milk, pandan or vanilla (4 of 8), and the split on staying power (4 for, 3 against, 3 that it covers the tea). The wording says how many people notice each one without overclaiming. It talks only about ripe pu'er, so it gives no ripe taste to the green or raw teas the research says also carry the herb. It has no em dashes or superlatives and follows the house voice.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sticky-rice:definition",
-    "pageId": "sticky-rice",
-    "sectionKey": "definition",
-    "label": "What sticky rice means on a tea",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "sticky-rice"
-    },
-    "terms": [
-      {
-        "original": "糯米香",
-        "pinyin": "nuò mǐ xiāng",
-        "gloss": "sticky rice scent, the herb"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sticky rice",
-    "text": "Sticky rice on a tea’s name means the dried leaf of a southern Yunnan herb has been mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sticky rice",
-        "text": "Sticky rice on a tea’s name means the dried leaf of a southern Yunnan herb has been mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Each claim is in the research note's agreed list: the scent comes from a herb leaf and not from rice (6 of 8 sources), the herb grows in southern Yunnan (5 of 8), it smells of sticky rice when dried (5 of 8), and it is blended into the tea (5 of 8). The section also does not tie the word to ripe pu'er, which matches the research's finding that it is used across types (class: any).",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sticky-rice:the-herb",
-    "pageId": "sticky-rice",
-    "sectionKey": "the-herb",
-    "label": "The herb",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "sticky-rice"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sticky rice",
-    "text": "Nuo mi xiang is a plant of the acanthus family that grows in the forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea, and only a small share of herb goes in.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sticky rice",
-        "text": "Nuo mi xiang is a plant of the acanthus family that grows in the forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea, and only a small share of herb goes in.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim in the section is in the research note's agreed list: the acanthus family, the forest around Mengla in Xishuangbanna, the seller name Semnostachya menglaensis filed by Kew under Strobilanthes tonkinensis, the Dai habit of adding the leaf to tea, and the small share of herb in the blend. It also never ties the herb to one type of tea, which fits the research placing it as class any.",
         "evidenceIds": []
       }
     ],

@@ -590,6 +590,56 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "dancong:mother-tree-history",
+    "pageId": "dancong",
+    "sectionKey": "mother-tree-history",
+    "label": "The Song emperor's tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [
+      {
+        "original": "宋种",
+        "pinyin": "sòngzhǒng",
+        "gloss": "of the Song"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Song Zhong legend and the mountain's old trees",
+    "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
+    "sourceIds": [
+      "phoenix-mountain-wiki",
+      "song-zhong-legend"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Song Zhong legend and the mountain's old trees",
+        "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian, 2026-12-15 14:30 ('Okay, let's ship these') on the five chip kinds, thread Create a tea writing schema. History chip; legend told as legend (Rishi Tea), old-tree count from Wikipedia, Phoenix Mountain (Chaozhou).",
+        "evidenceIds": [
+          "EVIDENCE-79D84092FA38865C2B2573A5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "dancong:name",
     "pageId": "dancong",
     "sectionKey": "name",
@@ -869,109 +919,42 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "dark:ageing",
-    "pageId": "dark",
-    "sectionKey": "ageing",
-    "label": "Dark tea and age",
+    "claimId": "dancong:zhi-lan-xiang-mind",
+    "pageId": "dancong",
+    "sectionKey": "zhi-lan-xiang-mind",
+    "label": "Why a scent stays with you",
     "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
-      "type": "Dark"
+      "type": "Oolong",
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "name_includes": [
+        "zhi",
+        "lan"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea is made to be kept, and the trade values it more with age. Over years it turns darker and redder in the cup and grows mellower and sweeter. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, others warmer and more humid for a faster, deeper one. When a tea counts as young or aged differs from style to style, so each style sets its own measure.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Dark tea is made to be kept, and the trade values it more with age. Over years it turns darker and redder in the cup and grows mellower and sweeter. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, others warmer and more humid for a faster, deeper one. When a tea counts as young or aged differs from style to style, so each style sets its own measure.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
+    "scope": "Why a scent brings memory back",
+    "text": "Smell has a short road to memory. In a study by the psychologists Rachel Herz and Jonathan Schooler, memories brought back by a smell were rated more emotional than memories brought back by the same thing shown as a picture or given as a word. Of everything in the cup, the scent is what is most likely to bring a moment back.",
+    "sourceIds": [
+      "herz-schooler-2002"
     ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dark:brewing",
-    "pageId": "dark",
-    "sectionKey": "brewing",
-    "label": "Brewing dark tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Dark tea in general",
-    "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions.",
-    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Dark tea takes boiling water. Its leaf is mature and dense, so it gives up its flavour slowly and is hard to overbrew. Rinse it first with boiling water and pour that off within seconds: the rinse wakes the leaf and washes off dust and any stale smell from storage, and an old tea may take a second rinse. In a small pot use plenty of leaf, about 7 grams to 120 ml, then steep very briefly at first and a little longer each time; a good dark tea gives many cups.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dark:brewing-pressed",
-    "pageId": "dark",
-    "sectionKey": "brewing-pressed",
-    "label": "Breaking a pressed dark tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Dark tea in general",
-    "text": "From a brick, cake or basket, ease the leaf off with a pick along a natural crack between the layers, and lift it in flakes rather than snapping it. Crumbs release everything at once and cloud the cup.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "From a brick, cake or basket, ease the leaf off along the edge or from the top with a pick rather than snapping it. Whole pieces give up their flavour steadily; crumbs release it all at once and cloud the cup.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "From a brick, cake or basket, ease the leaf off with a pick along a natural crack between the layers, and lift it in flakes rather than snapping it. Crumbs release everything at once and cloud the cup.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
+        "scope": "Why a scent brings memory back",
+        "text": "Smell has a short road to memory. In a study by the psychologists Rachel Herz and Jonathan Schooler, memories brought back by a smell were rated more emotional than memories brought back by the same thing shown as a picture or given as a word. Of everything in the cup, the scent is what is most likely to bring a moment back.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian, 2026-12-15 14:30 ('Okay, let's ship these') on the five chip kinds, thread Create a tea writing schema. Mind chip; Herz and Schooler, Am J Psychol 2002, abstract.",
+        "evidenceIds": [
+          "EVIDENCE-CA684759650AB113D743028A"
+        ]
       }
     ],
     "pageVisibility": "public"

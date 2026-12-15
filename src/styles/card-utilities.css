@@ -6347,7 +6347,10 @@ button.capture-photo-place__word { min-height: var(--space-6); }
 }
 .tea-opener__chip:hover { color: var(--tea-text); border-color: var(--tea-gold); }
 .tea-opener__chip:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
-.tea-opener__chip--star { border-style: dashed; color: var(--tea-text); }
+.tea-opener__chip--tcm { color: var(--tea-text); background: var(--tea-surface); }
+.tea-opener__chip--history { color: var(--tea-text); border-style: dotted; }
+.tea-opener__chip--mind { color: var(--tea-text); border-style: double; border-width: 3px; }
+.tea-opener__chip--thought { color: var(--tea-text); border-style: dashed; }
 .tea-opener__mark { color: var(--tea-gold); }
 .tea-opener__body { margin-top: var(--space-3); padding-inline-start: var(--space-4); border-inline-start: var(--border-w) solid var(--tea-gold); }
 .tea-opener__card {

@@ -852,6 +852,17 @@
     ]
   },
   {
+    "id": "dancong:mother-tree-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old."
+      }
+    ]
+  },
+  {
     "id": "dancong:name",
     "public": true,
     "withdrawn": false,
@@ -914,6 +925,17 @@
       {
         "rev": 1,
         "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree."
+      }
+    ]
+  },
+  {
+    "id": "dancong:zhi-lan-xiang-mind",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Smell has a short road to memory. In a study by the psychologists Rachel Herz and Jonathan Schooler, memories brought back by a smell were rated more emotional than memories brought back by the same thing shown as a picture or given as a word. Of everything in the cup, the scent is what is most likely to bring a moment back."
       }
     ]
   },

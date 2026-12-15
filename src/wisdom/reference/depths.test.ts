@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PublicClaim } from './claims';
-import { deeperFor, depthBase, depthOf, isExtraDepth, isStarDepth } from './depths';
+import { deeperFor, depthBase, depthOf, isExtraDepth, isCardDepth, chipKindOf } from './depths';
 
 const claim = (claimId: string, text = 'Some words here.'): PublicClaim => {
   const [pageId, sectionKey] = claimId.split(':');
@@ -20,8 +20,13 @@ describe('depths', () => {
     expect(depthOf('aged-tcm')).toBe('tcm');
     expect(depthOf('name-thought')).toBe('thought');
     expect(isExtraDepth('name-thought')).toBe(true);
-    expect(isStarDepth('tcm')).toBe(true);
-    expect(isStarDepth('why')).toBe(false);
+    expect(isCardDepth('tcm')).toBe(true);
+    expect(isCardDepth('history')).toBe(true);
+    expect(isCardDepth('why')).toBe(false);
+    expect(isCardDepth('line')).toBe(false);
+    expect(chipKindOf('nanyang-trade-mind')).toBe('mind');
+    expect(chipKindOf('making-history')).toBe('history');
+    expect(chipKindOf('making')).toBeNull();
   });
 
   it('opens the full paragraph and its why under a marked term', () => {
@@ -31,9 +36,9 @@ describe('depths', () => {
     expect(deeperFor('shou:missing', claims)).toEqual([]);
   });
 
-  it('adds the thought and the Chinese medicine note after the why', () => {
-    const claims = [claim('dancong:aged'), claim('dancong:aged-tcm'), claim('dancong:aged-why'), claim('dancong:aged-thought')];
+  it('adds each chip kind after the paragraph, in order: science, Chinese medicine, history, mind, thought', () => {
+    const claims = ['thought', 'mind', 'tcm', 'history', 'why'].map(kind => claim(`dancong:aged-${kind}`)).concat(claim('dancong:aged'));
     expect(deeperFor('dancong:aged', claims).map(c => c.claimId))
-      .toEqual(['dancong:aged', 'dancong:aged-why', 'dancong:aged-thought', 'dancong:aged-tcm']);
+      .toEqual(['dancong:aged', 'dancong:aged-why', 'dancong:aged-tcm', 'dancong:aged-history', 'dancong:aged-mind', 'dancong:aged-thought']);
   });
 });

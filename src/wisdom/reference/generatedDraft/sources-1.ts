@@ -122,6 +122,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.gxdag.org.cn/show/338/17006"
   },
   {
+    "sourceId": "herz-schooler-2002",
+    "publisher": "American Journal of Psychology",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "A naturalistic study of autobiographical memories evoked by olfactory and visual cues: testing the Proustian hypothesis",
+    "author": "",
+    "publishedDate": "2002",
+    "url": "https://labs.psych.ucsb.edu/schooler/jonathan/node/1346"
+  },
+  {
     "sourceId": "ma-zhefeng-mahei-road",
     "publisher": "Aipu Tea",
     "publisherRoleLabel": "Photographic field survey by Ma Zhefeng",
@@ -167,6 +176,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8658923/"
   },
   {
+    "sourceId": "phoenix-mountain-wiki",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Phoenix Mountain (Chaozhou)",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://en.wikipedia.org/wiki/Phoenix_Mountain_(Chaozhou)"
+  },
+  {
     "sourceId": "pu-erh-pile-microbiome-2025",
     "publisher": "Microorganisms (MDPI)",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -192,6 +210,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Cheng Xin",
     "publishedDate": "2017-02",
     "url": "https://m.ipucha.com/show-24-7921.html"
+  },
+  {
+    "sourceId": "song-zhong-legend",
+    "publisher": "Rishi Tea",
+    "publisherRoleLabel": "Tea merchant",
+    "title": "Phoenix Dancong Song Zhong",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://www.rishi-tea.com/products/phoenix-dancong-song-zhong"
   },
   {
     "sourceId": "tea-shading-2022",

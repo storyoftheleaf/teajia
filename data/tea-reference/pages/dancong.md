@@ -9,6 +9,9 @@ visibility: public
 source_ids:
   - dancong-aroma-2020
   - oolong-storage-2021
+  - song-zhong-legend
+  - phoenix-mountain-wiki
+  - herz-schooler-2002
 ---
 
 ## What Phoenix Dancong is {#definition}
@@ -27,6 +30,10 @@ Every bush of a named strain is the same plant, cut and rooted again, sometimes 
 
 Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.
 
+## The Song emperor's tea {#mother-tree-history}
+
+The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old. [cite:song-zhong-legend] [cite:phoenix-mountain-wiki]
+
 ## The ten scents {#aromas}
 
 A Dancong's scent is named for the flower, fruit or spice it recalls, never for anything added: an orchid or almond Dancong names a smell, not an ingredient. The name describes the tea rather than defines it, since the scent itself comes from the strain, the slope and the making. The trade speaks of ten. Nine turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.
@@ -38,6 +45,10 @@ No flower is added. A 2020 study of nine kinds of Fenghuang Dancong found 122 ar
 ## Zhi Lan Xiang {#zhi-lan-xiang}
 
 Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.
+
+## Why a scent stays with you {#zhi-lan-xiang-mind}
+
+Smell has a short road to memory. In a study by the psychologists Rachel Herz and Jonathan Schooler, memories brought back by a smell were rated more emotional than memories brought back by the same thing shown as a picture or given as a word. Of everything in the cup, the scent is what is most likely to bring a moment back. [cite:herz-schooler-2002]
 
 ## Ya Shi Xiang {#ya-shi-xiang}
 

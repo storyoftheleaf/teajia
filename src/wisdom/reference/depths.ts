@@ -2,17 +2,35 @@
  * The depths of a Wisdom section (docs/TEA_LADDERS.md, sections 2 and 4).
  *
  * A section `{#key}` is the paragraph. `{#key-line}` is its one-sentence form,
- * `{#key-why}` the science behind it, `{#key-thought}` a reflection and
- * `{#key-tcm}` what Chinese medicine says. On a tea page every one stays closed
- * until tapped (Adrian, 2026-12-15: "we should not hit people with" them, they are
- * for whoever wants to learn more as they read). A why opens under a +, a thought
- * or Chinese medicine under a star, as a card he may share.
+ * `{#key-why}` the science behind it, `{#key-tcm}` what Chinese medicine says,
+ * `{#key-history}` its history, `{#key-mind}` what psychology says, and
+ * `{#key-thought}` a reflection. On a tea page every one stays closed until tapped
+ * (Adrian, 2026-12-15: "we should not hit people with" them, they are for whoever
+ * wants to learn more as they read). Each kind has its own mark and chip (Adrian,
+ * 14:27: "it could be psychology, it could be history... have it look different"),
+ * and every kind but science opens as a card he may share.
  */
 import type { PublicClaim } from './claims';
 
-export type Depth = 'line' | 'paragraph' | 'why' | 'thought' | 'tcm';
+export type Depth = 'line' | 'paragraph' | 'why' | 'tcm' | 'history' | 'mind' | 'thought';
 
-const SUFFIX = /-(line|why|thought|tcm)$/;
+const SUFFIX = /-(line|why|tcm|history|mind|thought)$/;
+
+/** The kinds of chip under a paragraph, in the order they sit: mark, name, and the word the chip's class carries. */
+export const CHIP_KINDS = {
+  why: { mark: '+', name: 'Science' },
+  tcm: { mark: '☯', name: 'Chinese medicine' },
+  history: { mark: '❦', name: 'History' },
+  mind: { mark: '◎', name: 'Mind' },
+  thought: { mark: '✦', name: 'Thought' },
+} as const;
+export type ChipKind = keyof typeof CHIP_KINDS;
+const CHIP_ORDER = Object.keys(CHIP_KINDS) as ChipKind[];
+
+export function chipKindOf(sectionKey: string): ChipKind | null {
+  const depth = depthOf(sectionKey);
+  return depth in CHIP_KINDS ? (depth as ChipKind) : null;
+}
 
 export function depthOf(sectionKey: string): Depth {
   const match = SUFFIX.exec(sectionKey);
@@ -32,22 +50,21 @@ export function isExtraDepth(sectionKey: string): boolean {
 const usable = (claim: PublicClaim | undefined): claim is PublicClaim =>
   Boolean(claim && claim.reviewState !== 'withdrawn' && claim.text.trim());
 
-/** A thought or a Chinese medicine note: shown under a star, as a card to share. */
-export function isStarDepth(depth: Depth): boolean {
-  return depth === 'thought' || depth === 'tcm';
+/** Every kind but science opens as a card to share. */
+export function isCardDepth(depth: Depth): boolean {
+  return depth in CHIP_KINDS && depth !== 'why';
 }
 
 /**
  * What a reader can open under a marked term: the section's paragraph in full
- * (the entry only drew a sentence from it), its why, then its thought and its
- * Chinese medicine note.
+ * (the entry only drew a sentence from it), then each chip kind in order.
  */
 export function deeperFor(claimId: string, claims: readonly PublicClaim[]): PublicClaim[] {
   const marked = claims.find(claim => claim.claimId === claimId);
   if (!marked) return [];
   const base = `${marked.pageId}:${depthBase(marked.sectionKey)}`;
   const find = (id: string) => claims.find(claim => claim.claimId === id);
-  return [find(base), find(`${base}-why`), find(`${base}-thought`), find(`${base}-tcm`)].filter(usable);
+  return [find(base), ...CHIP_ORDER.map(kind => find(`${base}-${kind}`))].filter(usable);
 }
 
 /**
