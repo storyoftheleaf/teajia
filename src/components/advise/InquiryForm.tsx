@@ -21,8 +21,6 @@ interface InquiryFormProps {
   preselect?: string;
   /** A note to Teajia (the contact page): what it is about, the words, who it is from. Drawn by InquiryNote. */
   note?: boolean;
-  /** The note set into the page itself, not a sheet over it. */
-  inline?: boolean;
 }
 
 /** What InquiryNote draws from; the form keeps the draft, the checks and the sending. */
@@ -86,7 +84,7 @@ export function inquiryMailto(data: InquiryFormData): string {
   return `mailto:hello@teajia.com?subject=${encodeURIComponent(`Tea inquiry from ${data.name}`)}&body=${encodeURIComponent(body)}`;
 }
 
-export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, preselect, note, inline }) => {
+export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, preselect, note }) => {
   const [formData, setFormData] = useState<InquiryFormData>(() => emptyInquiry(preselect));
   const [service, setService] = useState<ServiceKey | null>(() => serviceForInterest(preselect));
   const [guidanceAnswers, setGuidanceAnswers] = useState<GuidanceAnswers>({});
@@ -95,7 +93,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
   const [draftSaved, setDraftSaved] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const focusTrapRef = useFocusTrap<HTMLDivElement>(isOpen && !inline);
+  const focusTrapRef = useFocusTrap<HTMLDivElement>(isOpen);
   // Store trigger element to restore focus on close (#14)
   const triggerRef = useRef<HTMLElement | null>(null);
 
@@ -104,11 +102,10 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
   const sheetTouchStartY = useRef(0);
   const isDraggingSheet = useRef(false);
 
-  useScrollLock(isOpen && !inline);
+  useScrollLock(isOpen);
 
   // Escape key handler
   useEffect(() => {
-    if (inline) return;
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') handleClose();
@@ -260,7 +257,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
       if (!res.ok) throw new Error(`API responded ${res.status}`);
       setSubmitted(true);
       try { localStorage.removeItem('teajia_inquiry_draft'); } catch { /* delivery still succeeded */ }
-      if (!inline) setTimeout(handleClose, 1500);
+      setTimeout(handleClose, 1500);
     } catch (err) {
       console.warn('[InquiryForm] API submission failed, saving draft locally:', err);
       setDraftSaved(saveToLocalStorage(entry));
@@ -295,12 +292,6 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
       />
     </form>
   );
-  // Set into the page: the same form and sending, without the sheet around it.
-  if (inline) {
-    return submitted
-      ? <p role="status" className="py-16 text-center font-display text-ui-26 italic text-tea-text">Thank you. I'll be in touch soon.</p>
-      : <>{noteForm}</>;
-  }
 
   return (
     <div

@@ -1,23 +1,28 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useQuery } from '@tanstack/react-query';
-import { GroupHead, IndexRow } from '../components/people/immersive';
+import { GroupHead, IndexRowButton } from '../components/people/immersive';
 import { InquiryForm } from '../components/advise/InquiryForm';
 import { fetchStore } from '../lib/storefrontApi';
 import { DEFAULT_STORE_SLUG } from '../lib/publicCartDomain';
 import { resolveContactChannels } from '../lib/contact';
 import { INSTAGRAM_URL } from '../lib/siteMeta';
+import { Icons } from '../components/Icons';
 
 export const CONTACT_EMAIL = 'hello@teajia.com';
 
 /**
  * Every way to reach Teajia on one page, linked from the footer (Adrian,
  * 2026-12-15: "a contact page that has all the things linked in on that one
- * specific page"). WhatsApp's number is the house shop's own, so it changes in one place.
- * Writing here is the page itself: the shared InquiryForm set in as a letter,
- * landing with the shop's other inquiries in Manage (Adrian, 2026-12-15).
+ * specific page"). WhatsApp comes first because every conversation at Teajia
+ * happens there; its number is the house shop's own, so it changes in one place.
+ * Writing here, without leaving the site, uses the shared InquiryForm, which
+ * lands with the shop's other inquiries in Manage (Adrian, 2026-12-15).
+ * WhatsApp, email and Instagram are buttons at the top, one tap each, for
+ * people who would rather use their own app (Adrian, 2026-12-15).
  */
 export default function ContactPage() {
+  const [writing, setWriting] = useState(false);
   const store = useQuery({ queryKey: ['storefront', 'store', DEFAULT_STORE_SLUG], queryFn: () => fetchStore(DEFAULT_STORE_SLUG), retry: false });
   const channels = resolveContactChannels({
     whatsappNumber: store.data?.whatsapp_number,
@@ -35,13 +40,26 @@ export default function ContactPage() {
         <p className="label-caps mb-3">Contact</p>
         <h1 className="h1">Write to Teajia</h1>
       </header>
-      <InquiryForm isOpen onClose={() => {}} note inline />
-      <section aria-label="Other ways to reach Teajia">
-        <GroupHead label="Or reach us on" />
-        {channels.whatsapp && <IndexRow to={channels.whatsapp.href} external title="WhatsApp" dek="A message, a question about a tea, an order." />}
-        {channels.email && <IndexRow to={channels.email.href} external title="Email" dek={CONTACT_EMAIL} />}
-        <IndexRow to={INSTAGRAM_URL} external title="Instagram" dek="Tables, teas and spaces as they happen." />
+      <nav aria-label="Ways to reach Teajia" className="flex flex-wrap gap-3">
+        {channels.whatsapp && (
+          <a href={channels.whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg w-full gap-2">
+            <Icons.Message className="h-4 w-4" aria-hidden="true" />WhatsApp
+          </a>
+        )}
+        {channels.email && (
+          <a href={channels.email.href} className="btn-secondary btn-lg min-w-0 flex-1 gap-2">
+            <Icons.Mail className="h-4 w-4" aria-hidden="true" />Email
+          </a>
+        )}
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-lg min-w-0 flex-1 gap-2">
+          <Icons.Instagram className="h-4 w-4" aria-hidden="true" />Instagram
+        </a>
+      </nav>
+      <section aria-label="Write here">
+        <GroupHead label="Or write here" />
+        <IndexRowButton onClick={() => setWriting(true)} title="Write to Teajia" dek="A note, without leaving the page." />
       </section>
+      <InquiryForm isOpen={writing} onClose={() => setWriting(false)} note />
     </div>
   );
 }
