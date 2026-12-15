@@ -114,7 +114,7 @@ const GRID_FIELD: Partial<Record<ClaimAxis, ListingPassage['gridField']>> = {
   process: 'type',
 };
 
-/** Where "Read more in Wisdom" goes for a claim. */
+/** Where a claim lives in Wisdom (read by the tea link map and composed entries; the listing itself shows no link). */
 export function wisdomHrefFor(claim: Pick<PublicClaim, 'axis' | 'pageId' | 'sectionKey'>): string {
   const anchor = `#${encodeURIComponent(claim.sectionKey)}`;
   const page = encodeURIComponent(claim.pageId);
