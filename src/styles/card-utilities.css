@@ -4422,7 +4422,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   }
 }
 
-/* A tea's photo, laid under its row (a preview, /shop?look=2|4|5|6|7|8|9|10). In every
+/* A tea's photo, laid under its row (a preview, /shop?look=2|4|5|6|7|8|9|10|11|12|13|14). In every
    look the picture is gone before the name has got far, so the words sit on
    the ground and never on the picture, and the tile over it is dark glass.
    What differs is how one row's picture is kept off the next row's. */
@@ -4445,6 +4445,11 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to right, #000 0, #000 62px, rgb(0 0 0 / 0.26) 88px, rgb(0 0 0 / 0.1) 150px, transparent 100%);
   mask-image: linear-gradient(to right, #000 0, #000 62px, rgb(0 0 0 / 0.26) 88px, rgb(0 0 0 / 0.1) 150px, transparent 100%);
+}
+.tea-ledger-leaf {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .tea-ledger-underlay img {
   display: block;
@@ -4540,12 +4545,12 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
    is pulled to one exposure, darkened at its edges and closed by a hairline,
    so a full list is a set of swatches. A tea without a photo keeps the frame
    and fills it with its kind's tint. */
-.tea-ledger-row:is([data-photo-look="swatch"], [data-photo-look="plate"], [data-photo-look="graded"]) .tea-ledger-row-inner {
+.tea-ledger-row:is([data-photo-look="swatch"], [data-photo-look="plate"], [data-photo-look="graded"], [data-photo-look="stop"], [data-photo-look="tinted"], [data-photo-look="print"], [data-photo-look="feather"]) .tea-ledger-row-inner {
   min-height: 92px;
   padding-top: 10px;
   padding-bottom: 10px;
 }
-.tea-ledger-row:is([data-photo-look="swatch"], [data-photo-look="plate"], [data-photo-look="graded"]) .tea-ledger-underlay {
+.tea-ledger-row:is([data-photo-look="swatch"], [data-photo-look="plate"], [data-photo-look="graded"], [data-photo-look="stop"], [data-photo-look="tinted"], [data-photo-look="print"], [data-photo-look="feather"]) .tea-ledger-underlay {
   display: block;
   inset: 50% auto auto calc(7px - 1rem);
   height: 72px;
@@ -4555,14 +4560,14 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   -webkit-mask-image: none;
   mask-image: none;
 }
-.tea-ledger-row:is([data-photo-look="swatch"], [data-photo-look="plate"], [data-photo-look="graded"]) .tea-ledger-underlay img {
+.tea-ledger-row:is([data-photo-look="swatch"], [data-photo-look="plate"], [data-photo-look="graded"], [data-photo-look="stop"], [data-photo-look="tinted"], [data-photo-look="print"], [data-photo-look="feather"]) .tea-ledger-underlay img {
   filter: saturate(0.7) contrast(1.08) brightness(0.92);
 }
-.tea-ledger-row:is([data-photo-look="swatch"], [data-photo-look="plate"], [data-photo-look="graded"])[data-has-photo="false"] .tea-ledger-underlay img {
+.tea-ledger-row:is([data-photo-look="swatch"], [data-photo-look="plate"], [data-photo-look="graded"], [data-photo-look="stop"], [data-photo-look="tinted"], [data-photo-look="print"], [data-photo-look="feather"])[data-has-photo="false"] .tea-ledger-underlay img {
   display: none;
 }
 /* A photo of the leaf in its bowl: go in past the rim to the leaf. */
-.tea-ledger-row:is([data-photo-look="swatch"], [data-photo-look="plate"], [data-photo-look="graded"])[data-photo-tight] .tea-ledger-underlay img {
+.tea-ledger-row:is([data-photo-look="swatch"], [data-photo-look="plate"], [data-photo-look="graded"], [data-photo-look="stop"], [data-photo-look="tinted"], [data-photo-look="print"], [data-photo-look="feather"])[data-photo-tight] .tea-ledger-underlay img {
   transform: scale(3.1);
 }
 /* The edge of the frame: darker toward it, then one fine line. */
@@ -4626,6 +4631,124 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   background-color: rgb(var(--tea-bg-rgb) / 0.36) !important;
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
+}
+
+/* 11 to 14 grow from the graded band (Adrian, 2026-12-15: "leaning towards
+   number 10... create a few different variations"). What they share: the
+   leaf is cut by its own holder, so a bowl photo that is cropped into can no
+   longer trail under the name; every leaf is printed onto its kind's colour
+   rather than shown in its own, so a pale photo and a dark one land on one
+   tone; and the name sits on plain ground. (A mask reads only how solid its colour is, so the masks here are written in the ground colour.) A tea without a photo keeps the
+   same band in its kind's colour alone. */
+.tea-ledger-row:is([data-photo-look="stop"], [data-photo-look="tinted"], [data-photo-look="print"], [data-photo-look="feather"]) .tea-ledger-underlay {
+  background-image: none;
+  background-color: var(--tea-row-tint);
+}
+.tea-ledger-row:is([data-photo-look="stop"], [data-photo-look="tinted"], [data-photo-look="print"], [data-photo-look="feather"]) .tea-ledger-leaf {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 76px;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: color-mix(in srgb, var(--tea-row-ink) 46%, var(--tea-bg));
+  -webkit-mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) 40px, rgb(var(--tea-bg-rgb) / 0.45) 54px, transparent 66px);
+  mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) 40px, rgb(var(--tea-bg-rgb) / 0.45) 54px, transparent 66px);
+}
+.tea-ledger-row:is([data-photo-look="stop"], [data-photo-look="tinted"], [data-photo-look="print"], [data-photo-look="feather"]) .tea-ledger-underlay .tea-ledger-leaf img {
+  filter: grayscale(1) contrast(0.92) brightness(1.08);
+  mix-blend-mode: overlay;
+}
+.tea-ledger-row:is([data-photo-look="stop"], [data-photo-look="tinted"], [data-photo-look="print"], [data-photo-look="feather"])[data-has-photo="false"] .tea-ledger-leaf {
+  display: none;
+}
+.tea-ledger-row:is([data-photo-look="stop"], [data-photo-look="tinted"], [data-photo-look="print"], [data-photo-look="feather"])[data-has-photo="true"] .tea-save-tile.tea-save-tile-glass {
+  background-color: rgb(var(--tea-bg-rgb) / 0.42) !important;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+/* 11, the gold stop. The band runs a fixed length past the tile and ends on
+   one fine gold line, in the same place on every row; the name starts on
+   plain ground after it. */
+.tea-ledger-row[data-photo-look="stop"] .tea-ledger-underlay {
+  width: 78px;
+  border-radius: 2px 0 0 2px;
+  box-shadow: inset -1px 0 0 rgb(var(--tea-gold-rgb) / 0.55);
+}
+.tea-ledger-row[data-photo-look="stop"] .tea-save-tile {
+  margin-right: 14px;
+}
+
+/* 12, the tinted row. The band is the whole row: the kind's colour runs from
+   the leaf to the far edge, thinning as it goes, with dark ground above and
+   below. The leaf is its dense end and is gone before the name. */
+.tea-ledger-row[data-photo-look="tinted"] .tea-ledger-underlay {
+  right: calc(7px - 1rem);
+  width: auto;
+  background-color: transparent;
+  background-image: linear-gradient(to right, var(--tea-row-tint) 0, color-mix(in srgb, var(--tea-row-tint) 62%, transparent) 84px, color-mix(in srgb, var(--tea-row-tint) 34%, transparent) 100%);
+}
+.tea-ledger-row[data-photo-look="tinted"] .tea-ledger-leaf {
+  background-color: color-mix(in srgb, var(--tea-row-ink) 40%, var(--tea-bg));
+  -webkit-mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) 40px, rgb(var(--tea-bg-rgb) / 0.4) 58px, transparent 72px);
+  mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) 40px, rgb(var(--tea-bg-rgb) / 0.4) 58px, transparent 72px);
+}
+.tea-ledger-row[data-photo-look="tinted"] .tea-save-tile {
+  margin-right: 8px;
+}
+
+/* 13, the leaf print. The leaf is printed dark on the kind's colour, deep
+   and all one hue, and the tile is a pane of that same colour with no box of
+   its own, so tile and leaf are one piece. It ends soft at a fixed line. */
+.tea-ledger-row[data-photo-look="print"] .tea-ledger-underlay {
+  width: 96px;
+  background-color: transparent;
+  background-image: linear-gradient(to right, var(--tea-row-tint) 0, var(--tea-row-tint) 70px, transparent 100%);
+}
+.tea-ledger-row[data-photo-look="print"] .tea-ledger-leaf {
+  width: 92px;
+  background-color: color-mix(in srgb, var(--tea-row-ink) 62%, var(--tea-bg));
+  -webkit-mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) 66px, rgb(var(--tea-bg-rgb) / 0.35) 80px, transparent 92px);
+  mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) 66px, rgb(var(--tea-bg-rgb) / 0.35) 80px, transparent 92px);
+}
+.tea-ledger-row[data-photo-look="print"] .tea-ledger-underlay .tea-ledger-leaf img {
+  filter: grayscale(1) contrast(1.05) brightness(1.25);
+  mix-blend-mode: multiply;
+}
+.tea-ledger-row[data-photo-look="print"] .tea-save-tile {
+  margin-right: 16px;
+}
+.tea-ledger-row[data-photo-look="print"][data-has-photo="true"] .tea-save-tile.tea-save-tile-glass {
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--tea-row-tint) 80%, transparent) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* 14, the feathered leaf. More ground above and below each band, the leaf
+   kept nearer its own colour and darker at its edges, and a soft end just
+   past the tile with nothing at all under the name. */
+.tea-ledger-row[data-photo-look="feather"] .tea-ledger-row-inner {
+  min-height: 106px;
+}
+.tea-ledger-row[data-photo-look="feather"] .tea-ledger-underlay {
+  width: 92px;
+  background-color: transparent;
+  background-image: linear-gradient(to right, var(--tea-row-tint) 0, var(--tea-row-tint) 60px, transparent 100%);
+}
+.tea-ledger-row[data-photo-look="feather"] .tea-ledger-leaf {
+  width: 88px;
+  background-color: color-mix(in srgb, var(--tea-row-ink) 50%, var(--tea-bg));
+  box-shadow: inset 0 0 12px 2px rgb(var(--tea-bg-rgb) / 0.5);
+  -webkit-mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) 60px, rgb(var(--tea-bg-rgb) / 0.4) 74px, transparent 88px);
+  mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) 60px, rgb(var(--tea-bg-rgb) / 0.4) 74px, transparent 88px);
+}
+.tea-ledger-row[data-photo-look="feather"] .tea-ledger-underlay .tea-ledger-leaf img {
+  filter: saturate(0.5) contrast(0.95);
+  mix-blend-mode: hard-light;
+}
+.tea-ledger-row[data-photo-look="feather"] .tea-save-tile {
+  margin-right: 14px;
 }
 
 /* Name and origin sit together, centred on the save tile beside them.

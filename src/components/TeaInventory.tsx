@@ -300,8 +300,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const didHydrateFromUrl = useRef(false);
-  // Preview switch for the photo looks (?look=2|4|5|6|7|8|9|10); no value is today's shop.
-  const photoLook = ({ '2': 'underlay', '4': 'band', '5': 'pool', '6': 'duotone', '7': 'toplight', '8': 'swatch', '9': 'plate', '10': 'graded' } as const)[searchParams.get('look') ?? ''];
+  // Preview switch for the photo looks (?look=2|4|5|6|7|8|9|10|11|12|13|14); no value is today's shop.
+  const photoLook = ({ '2': 'underlay', '4': 'band', '5': 'pool', '6': 'duotone', '7': 'toplight', '8': 'swatch', '9': 'plate', '10': 'graded', '11': 'stop', '12': 'tinted', '13': 'print', '14': 'feather' } as const)[searchParams.get('look') ?? ''];
   // Local preview only (&fill=1): every tea without a photo borrows one, to see a full list.
   const fillPhotos = import.meta.env.DEV && Boolean(photoLook) && searchParams.get('fill') === '1';
 

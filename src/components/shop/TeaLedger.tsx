@@ -267,15 +267,17 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
         {(shown || framed) && (
           <span className="tea-ledger-underlay" aria-hidden="true">
             {shown && (
-              <img
-                src={shown}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                /* A photo that does not load leaves the row as a tea without one. */
-                onError={event => event.currentTarget.closest('[data-tea-ledger-row]')?.setAttribute('data-has-photo', 'false')}
-              />
+              <span className="tea-ledger-leaf">
+                <img
+                  src={shown}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                  /* A photo that does not load leaves the row as a tea without one. */
+                  onError={event => event.currentTarget.closest('[data-tea-ledger-row]')?.setAttribute('data-has-photo', 'false')}
+                />
+              </span>
             )}
           </span>
         )}
