@@ -1,0 +1,80 @@
+// What waits on a person that nothing else tells them about, for Your Table's
+// "Needs you" (Adrian, 2026-12-15: "there might be a handful of notifications
+// people may miss"). One read, three kinds, each only the person's own:
+//
+//  - a seat offered to them from a waiting list, live until its deadline
+//    (waitingList.ts makes the offer and tells nobody);
+//  - photographs guests offered to a table they host, still to include or pass
+//    (sessionGuestBookPhotos.ts);
+//  - teas guests asked for at a table they host, still unanswered
+//    (teaRequests.ts).
+//
+// Asks to host at one of their tea spaces have their own read already
+// (GET /api/me/space-asks), which Your Table calls beside this one. Nothing
+// here writes or sends anything. Only the public face of a sit is answered.
+import { attendeeIdentitySql } from './seatRequest';
+import type { MyNeedsYou } from '../../src/lib/myNeedsYouTypes';
+
+type Handler<E> = (request: Request, env: E, params: Record<string, string>) => Promise<Response>;
+type Authorization<E, Scope> = (request: Request, env: E) => Promise<Scope | { error: Response }>;
+
+const privateJson = (value: unknown) => {
+  const response = Response.json(value);
+  response.headers.set('Cache-Control', 'private, no-store');
+  return response;
+};
+
+/** A table the person hosts, that has not been called off. */
+const HOSTED = `e.host_user_id = ? AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'archived')`;
+
+export async function readMyNeedsYou(db: D1Database, userId: string, now: Date): Promise<MyNeedsYou> {
+  const at = now.toISOString();
+  const [offers, photos, teas] = await Promise.all([
+    db.prepare(
+      `SELECT a.id, e.title, e.slug, e.event_date, e.timezone, e.flyer_image_url AS photo, a.claim_expires_at AS until
+         FROM event_attendees a
+         JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
+        WHERE ${attendeeIdentitySql('a')}
+          AND a.status = 'waitlist' AND a.claim_expires_at IS NOT NULL
+          AND datetime(a.claim_expires_at) > datetime(?)
+          AND e.lifecycle_status = 'published'
+        ORDER BY a.claim_expires_at
+        LIMIT 6`,
+    ).bind(userId, userId, at).all<MyNeedsYou['seat_offers'][number]>(),
+    db.prepare(
+      `SELECT e.id AS table_id, e.title, e.event_date, e.timezone, count(*) AS count
+         FROM session_guest_book_photos g
+         JOIN events e ON e.id = g.event_id AND e.account_id = g.account_id
+        WHERE ${HOSTED} AND g.status = 'pending' AND g.revoked_at IS NULL
+        GROUP BY e.id
+        ORDER BY min(g.offered_at)
+        LIMIT 6`,
+    ).bind(userId).all<MyNeedsYou['guest_photos'][number]>(),
+    db.prepare(
+      `SELECT e.id AS table_id, e.title, e.event_date, e.timezone, count(*) AS count
+         FROM event_tea_requests r
+         JOIN events e ON e.id = r.event_id AND e.account_id = r.account_id
+        WHERE ${HOSTED} AND r.status = 'asked'
+        GROUP BY e.id
+        ORDER BY min(r.created_at)
+        LIMIT 6`,
+    ).bind(userId).all<MyNeedsYou['tea_asks'][number]>(),
+  ]);
+  return {
+    seat_offers: offers.results ?? [],
+    guest_photos: (photos.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
+    tea_asks: (teas.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
+  };
+}
+
+export function myNeedsYouRoutes<E extends { DB: D1Database }>(deps: {
+  requireUser: Authorization<E, { userId: string }>;
+  now?: () => Date;
+}): [string, string, Handler<E>][] {
+  const read: Handler<E> = async (request, env) => {
+    const user = await deps.requireUser(request, env);
+    if ('error' in user) return user.error;
+    return privateJson(await readMyNeedsYou(env.DB, user.userId, deps.now?.() ?? new Date()));
+  };
+  return [['GET', '/api/me/needs-you', read]];
+}
