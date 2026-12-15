@@ -13,6 +13,8 @@
 // myNeedsYou.ts reads it for one person. Each thing is remembered once per
 // person (needs_you_seen), so it is told about once, and only while it still
 // waits. A failed send is tried again on the next tick.
+import { hasApprovedSeatSourceSql } from './seatRequest';
+import { escape } from './hostSeatEmail';
 import { sessionInstant, sessionEndsAt } from '../../shared/sessionEnd';
 
 type Send = (to: string, subject: string, html: string) => Promise<boolean>;
@@ -36,6 +38,15 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
       WHERE a.user_id IS NOT NULL AND a.status = 'waitlist' AND a.claim_expires_at IS NOT NULL
         AND datetime(a.claim_expires_at) > datetime(?) AND e.lifecycle_status = 'published'
      UNION ALL
+     SELECT u.id, 'offer:' || a.id, 'offer', e.title
+       FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
+       JOIN users u ON u.email_verified_at IS NOT NULL AND lower(trim(u.email)) = lower(trim(a.email))
+      WHERE a.user_id IS NULL AND a.status = 'waitlist' AND a.claim_expires_at IS NOT NULL
+        AND datetime(a.claim_expires_at) > datetime(?) AND e.lifecycle_status = 'published'
+        AND 1 = (SELECT count(*) FROM event_attendees other WHERE other.event_id = a.event_id
+          AND other.account_id = a.account_id AND lower(trim(other.email)) = lower(trim(a.email))
+          AND ${hasApprovedSeatSourceSql('other')})
+     UNION ALL
      SELECT e.host_user_id, 'seat:' || a.id, 'seat', e.title
        FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
       WHERE ${live} AND a.status = 'requested' AND ${upcoming}
@@ -55,12 +66,9 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
       WHERE o.personal_inventory_user_id IS NOT NULL AND o.owner_user_id = o.personal_inventory_user_id
         AND o.status = 'active' AND s.status = 'asked' AND e.event_date >= datetime(?, '-1 day')
       LIMIT 2000`,
-  ).bind(at, at, at, at).all<{ user_id: string; key: string; kind: NeedKind; tbl: string | null }>();
+  ).bind(at, at, at, at, at).all<{ user_id: string; key: string; kind: NeedKind; tbl: string | null }>();
   return (results ?? []).map(row => ({ user_id: row.user_id, key: row.key, kind: row.kind, table: (row.tbl ?? '').trim() || 'your table' }));
 }
-
-const escape = (text: string) => text.replace(/[&<>"']/g, ch => (
-  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] as string));
 
 const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const count = (n: number) => NUMBER_WORDS[n] ?? String(n);
@@ -119,12 +127,18 @@ async function sittingNow(db: D1Database, userId: string, now: number): Promise<
 
 /** One tick: remember what is new, then write to whoever is due. */
 export async function sendNeedsYouMail(db: D1Database, send: Send, appUrl: string, now = new Date()): Promise<{ sent: number }> {
-  // A thing told long ago is not remembered for ever; it no longer waits by then.
-  if (now.getUTCMinutes() < 5) {
-    await db.prepare(`DELETE FROM needs_you_seen WHERE emailed_at IS NOT NULL AND emailed_at < ?`)
-      .bind(new Date(now.getTime() - 60 * 24 * HOUR_MS).toISOString()).run();
-  }
   const waiting = await readEveryoneWaiting(db, now);
+  // A thing told long ago is forgotten once it no longer waits; one that still
+  // waits is kept, so it is never told twice.
+  if (now.getUTCMinutes() < 5) {
+    const still = new Set(waiting.map(thing => `${thing.user_id}\u0000${thing.key}`));
+    const { results: old } = await db.prepare(`SELECT user_id, item_key FROM needs_you_seen WHERE emailed_at IS NOT NULL AND emailed_at < ? LIMIT 500`)
+      .bind(new Date(now.getTime() - 60 * 24 * HOUR_MS).toISOString()).all<{ user_id: string; item_key: string }>();
+    const gone = (old ?? []).filter(row => !still.has(`${row.user_id}\u0000${row.item_key}`));
+    for (let i = 0; i < gone.length; i += 50) {
+      await db.batch(gone.slice(i, i + 50).map(row => db.prepare(`DELETE FROM needs_you_seen WHERE user_id = ? AND item_key = ?`).bind(row.user_id, row.item_key)));
+    }
+  }
   if (waiting.length === 0) return { sent: 0 };
   for (let i = 0; i < waiting.length; i += 50) {
     await db.batch(waiting.slice(i, i + 50).map(thing => db.prepare(

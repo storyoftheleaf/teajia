@@ -16,7 +16,7 @@ export type SeatChange = 'asked' | 'waiting' | 'gave_back' | 'withdrew';
 export type HostSeatChange = { eventId: string; accountId: string; attendeeId: string; change: SeatChange };
 type Send = (to: string, subject: string, html: string) => Promise<boolean>;
 
-const escape = (text: string) => text.replace(/[&<>"']/g, ch => (
+export const escape = (text: string) => text.replace(/[&<>"']/g, ch => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] as string));
 
 // A typed name can carry line breaks; the subject line takes none.
