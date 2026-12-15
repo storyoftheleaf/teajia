@@ -18,6 +18,8 @@ interface InquiryFormProps {
   isOpen: boolean;
   onClose: () => void;
   preselect?: string;
+  /** A plain note to Teajia (the contact page): one message box, no services to choose. */
+  note?: boolean;
 }
 
 function emptyInquiry(preselect?: string): InquiryFormData {
@@ -68,7 +70,7 @@ export function inquiryMailto(data: InquiryFormData): string {
   return `mailto:hello@teajia.com?subject=${encodeURIComponent(`Tea inquiry from ${data.name}`)}&body=${encodeURIComponent(body)}`;
 }
 
-export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, preselect }) => {
+export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, preselect, note }) => {
   const [formData, setFormData] = useState<InquiryFormData>(() => emptyInquiry(preselect));
   const [service, setService] = useState<ServiceKey | null>(() => serviceForInterest(preselect));
   const [guidanceAnswers, setGuidanceAnswers] = useState<GuidanceAnswers>({});
@@ -207,7 +209,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
     if (!formData.name.trim()) newErrors.name = 'Name is required';
     if (!formData.email.trim()) newErrors.email = 'Email is required';
     const vision = buildInquiryVision(service, guidanceAnswers, formData.vision);
-    if (!vision) newErrors.vision = 'Choose a service or add a short note';
+    if (!vision) newErrors.vision = note ? 'Write a few words first' : 'Choose a service or add a short note';
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
@@ -302,10 +304,10 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="animate-[fadeIn_0.3s_ease-out]">
-              <h2 className={`${TYPOGRAPHY_CLASSES.h2} mb-2 text-tea-text`}>Find a place to begin.</h2>
-              <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mb-7 text-tea-text-sec`}>A few choices help us make the first conversation useful. “Not sure yet” is a good answer.</p>
+              <h2 className={`${TYPOGRAPHY_CLASSES.h2} mb-2 text-tea-text`}>{note ? 'Write to Teajia' : 'Find a place to begin.'}</h2>
+              {!note && <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mb-7 text-tea-text-sec`}>A few choices help us make the first conversation useful. “Not sure yet” is a good answer.</p>}
 
-              <fieldset className="mb-8">
+              {!note && <fieldset className="mb-8">
                 <legend className={`${TYPOGRAPHY_CLASSES.label} mb-3 text-tea-text-dim`}>What brings you here?</legend>
                 <div className="grid gap-2 sm:grid-cols-3">
                   {(Object.keys(SERVICE_GUIDANCE) as ServiceKey[]).map(key => (
@@ -320,9 +322,9 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
                     </button>
                   ))}
                 </div>
-              </fieldset>
+              </fieldset>}
 
-              {service && (
+              {!note && service && (
                 <section className="mb-8" aria-label={`${SERVICE_GUIDANCE[service].title} guidance`}>
                   <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mb-6 text-tea-text-sec`}>{SERVICE_GUIDANCE[service].intro}</p>
                   {SERVICE_GUIDANCE[service].questions.map(question => (
@@ -351,7 +353,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
               )}
 
               <FloatingField
-                label="Anything else you want Teajia to know? (optional)"
+                label={note ? 'Your message' : 'Anything else you want Teajia to know? (optional)'}
                 type="textarea"
                 value={formData.vision}
                 onChange={v => setFormData(p => ({ ...p, vision: v }))}
@@ -412,7 +414,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
                     />
 
                     {/* Interests checkboxes */}
-                    <fieldset className="mb-6">
+                    {!note && <fieldset className="mb-6">
                       <legend className="font-sans text-sm mb-4 text-tea-text-sec">
                         What brings you here?
                       </legend>
@@ -448,7 +450,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
                           </label>
                         ))}
                       </div>
-                    </fieldset>
+                    </fieldset>}
 
                     <FloatingField
                       label="How did you hear about us? (friend, article, Instagram…)"
