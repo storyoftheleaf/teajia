@@ -5548,6 +5548,22 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-facts__figures > div + div { border-inline-start: var(--border-w) solid var(--tea-border); }
 .tea-facts__figures > div:only-child { grid-column: 1 / -1; }
 .tea-facts__figure { margin: 0; font-size: var(--fs-ui-28); line-height: 1; font-family: var(--font-display); color: var(--tea-text); font-variant-numeric: lining-nums; }
+/* The tasting place that closes the facts box (TeaCup, Adrian 2026-12-15). */
+.tea-cup {
+  display: grid; justify-items: center; gap: var(--space-2);
+  margin-top: var(--space-4); padding-top: var(--space-4);
+  border-top: var(--border-w) solid var(--tea-keyline);
+  text-align: center;
+}
+.tea-cup__words {
+  margin: 0;
+  font-family: var(--font-display); font-style: italic; font-variant-numeric: lining-nums;
+  font-size: var(--fs-ui-20); line-height: 1.35;
+  color: var(--tea-text);
+  text-wrap: balance;
+}
+.tea-cup__dot { color: var(--tea-gold); font-style: normal; }
+.tea-cup__label { margin: 0; }
 .tea-facts__summary {
   margin: var(--space-4) 0 0;
   font-size: var(--fs-ui-15); line-height: 1.6; font-family: var(--font-body);
@@ -5613,8 +5629,6 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-notes__name { color: var(--tea-gold); text-decoration: none; }
 .tea-notes__name:hover { color: var(--tea-gold-lt); }
 .tea-notes__guests { display: grid; gap: var(--space-3); justify-items: start; padding-block-start: var(--space-3); border-block-start: var(--border-w) solid var(--tea-border); }
-.own-tasting-words { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); }
-.own-tasting-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); min-inline-size: 0; }
 
 .tea-product-provenance {
   display: grid;
