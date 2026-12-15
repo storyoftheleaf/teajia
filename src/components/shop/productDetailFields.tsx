@@ -8,7 +8,8 @@ import type { ListingPassage } from '../../wisdom/reference/claims';
 import { findProductOriginReference } from '../../wisdom/reference/catalogue';
 import type { TeaReferenceCatalogue } from '../../wisdom/reference/types';
 import { regionAncestors, regionElevationPresentation } from '../../wisdom/regions';
-import { namePagesFor, teaPlacement } from '../../wisdom/reference/teaPlacement';
+import { namePagesFor, teaPlacement, typesOfClass, type PlacementPage } from '../../wisdom/reference/teaPlacement';
+import { matchCultivar } from '../../wisdom/cultivars';
 import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/generatedPages';
 import { normalizeTeaForm, normalizeTeaType, TEA_TYPES } from '../../wisdom/vocabulary';
 import type { Fact } from '../wisdom/FactGrid';
@@ -77,6 +78,7 @@ export function teaFacts(item: InventoryItem, catalogue: TeaReferenceCatalogue |
   const names = [item.variant || item.name, item.chineseName];
   const placement = teaPlacement(names, recordedType ?? undefined);
   const own = placement.ownClass;
+  const kindPage = teaKindPage(item);
   // Every word in the name with a Wisdom page (a grade, a picking word, a named tea) gets its row and link.
   const nameWords = namePagesFor(names, GENERATED_TEA_REFERENCE_PAGES)
     .filter(page => page.kind === 'leaf_grade' && page.id !== own?.id && page.id !== wisdom?.grade);
@@ -88,6 +90,8 @@ export function teaFacts(item: InventoryItem, catalogue: TeaReferenceCatalogue |
     // Type goes when it only repeats the family, as Oolong under Oolong (wulong) (Adrian, 2026-12-11).
     ...(!own && !(family && !placement.conflict && sameName(family.name, known(item.type)))
       ? [{ label: 'Type', value: known(item.type), to: typeLink }] : []),
+    // A kind the name gives below the record's type: "Dancong" on an Oolong is Phoenix Dancong.
+    ...(!own && kindPage && !placement.conflict ? [{ label: 'Kind', value: kindPage.label.replace(/\s*\(.*?\)/g, ''), to: '/wisdom/type/' + encodeURIComponent(kindPage.id) }] : []),
     ...(gradeLink && wisdom?.grade ? [{
       label: 'Grade', value: wisdom.grade.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '), to: gradeLink,
     }] : []),
@@ -97,11 +101,20 @@ export function teaFacts(item: InventoryItem, catalogue: TeaReferenceCatalogue |
       state: { fromProduct: { id: item.id, slug: item.slug, name: item.variant || item.name, store, originId: reference.id } },
     } : { label: 'Region', value: regionName && regionName !== item.origin ? regionName : '' },
     { label: 'Location', value: known(item.origin), to: linkFor('location') },
-    { label: 'Leaf cultivar', value: known(item.cultivar ?? '') },
+    // Each word of the cultivar line opens its own Wisdom record when there is one.
+    ...cultivarFacts(item),
     { label: 'Form', value: known(item.form) },
     { label: 'Piece', value: pieceLabel(item) },
     ...(named ? [{ label: 'Named tea', value: named.label, to: '/wisdom/named/' + encodeURIComponent(named.id) }] : []),
   ];
+}
+
+/** "Jilong Kan, Zhi Lan Xiang aroma type": one fact per word, linked where Wisdom holds it. */
+function cultivarFacts(item: InventoryItem): Fact[] {
+  const words = nameWords(item);
+  if (!words.some(word => word.cultivar)) return [{ label: 'Leaf cultivar', value: known(item.cultivar ?? '') }];
+  return words.map(word => ({ label: word.role === 'aroma type' ? 'Aroma type' : 'Leaf cultivar', value: word.cultivar?.name ?? word.name,
+    to: word.cultivar ? '/wisdom/cultivar/' + encodeURIComponent(word.cultivar.id) : undefined }));
 }
 
 /** "Oolong (wulong)" and "Oolong" name the same thing. */
@@ -179,31 +192,95 @@ function listingOpening(item: InventoryItem, fallback: string, teaser = '') {
   };
 }
 
-function teaIntroduction(item: InventoryItem) {
+/**
+ * The box line on a tea's page (Adrian, 2026-12-15): what kind of tea this is
+ * before anything else, then where it grew and the plant, then what the words
+ * in its name mean. Built from the records, never the description, so it does
+ * not repeat About this tea or carry a claim only the lot paragraph can make.
+ * A name word with no Wisdom record is left unexplained here and shows up on
+ * the research list (needs.mjs) instead of being guessed.
+ */
+export function teaIntroduction(item: InventoryItem) {
   const form = normalizeTeaForm(item.form);
-  const names = { Loose: 'Loose leaf', Rolled: 'Rolled leaf', Cake: 'A tea cake', Brick: 'A tea brick',
-    Tuo: 'A tuo', Ball: 'A tea ball', Bag: 'Bagged tea' };
-  const origin = known(item.origin);
+  const pieces: Record<string, string> = { Cake: 'cake', Brick: 'brick', Tuo: 'tuo', Ball: 'ball' };
+  const place = teaPlace(item);
   // Without a place the line only repeats the Format row ("A tea cake."), so it is left out.
-  if (!origin) return '';
-  // The kind leads and the plant follows, said plainly (Adrian, 2026-12-15:
-  // "Sheng Puer ... Harvested from wild trees.").
-  const kind = known(item.type);
-  const plant = plantSentence(item);
-  const where = form ? `${kind ? names[form].charAt(0).toLowerCase() + names[form].slice(1) : names[form]} from ${origin}`
-    : kind ? `from ${origin}` : `This tea comes from ${origin}`;
-  return [kind ? `${kind}, ${where}.` : `${where}.`, plant].filter(Boolean).join(' ');
+  if (!place) return '';
+  const kind = teaKindPage(item);
+  const bare = (text: string) => text.replace(/\s*\(.*?\)/g, '').trim();
+  const kindName = kind ? bare(kind.label) : known(item.type);
+  const pages = GENERATED_TEA_REFERENCE_PAGES as readonly PlacementPage[];
+  const type = normalizeTeaType(item.type);
+  const typePage = kind ?? pages.find(page => page.kind === 'tea_type' && type && page.id === type.toLowerCase());
+  const familyLabel = typePage?.parentId && pages.find(page => page.id === typePage.parentId)?.label;
+  const plain = (text: string) => bare(text).toLowerCase().replace(/[’']/g, '');
+  // "an oolong", "a pu’er", "a red tea": the family in a few words, when the kind's name does not say it.
+  const family = familyLabel && (/^(oolong|pu.?er)$/i.test(bare(familyLabel)) ? bare(familyLabel).toLowerCase() : `${bare(familyLabel).toLowerCase()} tea`);
+  const noun = form ? pieces[form] : undefined;
+  // "Shou, a pu’er cake", "Phoenix Dancong, an oolong", "Sheng Puer, a tea cake".
+  const said = family && familyLabel && !plain(kindName).includes(plain(familyLabel)) ? [family, noun].filter(Boolean).join(' ')
+    : noun ? (noun === 'tuo' ? 'tuo' : `tea ${noun}`) : '';
+  const article = (words: string) => (/^[aeiou]/i.test(words) ? 'an' : 'a');
+  const plant = plantClause(item);
+  const opening = kindName ? `${kindName}${said ? `, ${article(said)} ${said}` : ''} from ${place}`
+    : `${noun ? `A ${noun === 'tuo' ? 'tuo' : `tea ${noun}`}` : 'This tea comes'} from ${place}`;
+  const words = nameWordsSentence(item);
+  return [`${opening}${plant ? `, ${plant}` : ''}.`, words].filter(Boolean).join(' ');
+}
+
+/** The Wisdom type page the tea's own names place it under: "Dancong" in the name is Phoenix Dancong. */
+function teaKindPage(item: InventoryItem): PlacementPage | undefined {
+  const pages = GENERATED_TEA_REFERENCE_PAGES as readonly PlacementPage[];
+  const type = normalizeTeaType(item.type);
+  // Sheng and Shou are record types themselves: the record already says them.
+  const belowType = (page: PlacementPage) => normalizeTeaType(page.id)?.toLowerCase() !== page.id;
+  const names = [item.variant, item.name, item.chineseName, item.type].map(name => name ?? '').join(' ').toLowerCase();
+  return pages.find(page => page.kind === 'tea_type' && page.parentId && belowType(page)
+    && (!type || typesOfClass(page.parentId, pages).includes(type))
+    && [page.id.replace(/-/g, ' '), page.nativeName].some(word => word && new RegExp(`(^|[^a-z])${word.toLowerCase()}($|[^a-z])`).test(names)));
+}
+
+/** "Phoenix Mountain in Chaozhou": the origin without its country. */
+function teaPlace(item: InventoryItem) {
+  const parts = known(item.origin).split(',').map(part => part.trim()).filter(Boolean);
+  if (parts.length > 1 && /^(china|taiwan|japan|india|vietnam|thailand|nepal|sri lanka|korea|south korea)$/i.test(parts[parts.length - 1])) parts.pop();
+  return parts.length ? parts[0] + (parts.length > 1 ? ` in ${parts.slice(1).join(', ')}` : '') : '';
+}
+
+/**
+ * What the words of the name are, from the cultivar line on the record:
+ * "In the name, Jilong Kan (chicken coop) is its cultivar and Zhi Lan Xiang
+ * (orchid fragrance) its aroma type." Only words the Wisdom Base holds.
+ */
+function nameWordsSentence(item: InventoryItem) {
+  const said = nameWords(item).filter(word => word.cultivar);
+  if (!said.length) return '';
+  const told = said.map((word, index) => {
+    const meaning = word.cultivar?.meaning ? ` (${word.cultivar.meaning.toLowerCase()})` : '';
+    return `${word.cultivar!.name}${meaning} ${index === 0 ? 'is ' : ''}its ${word.role}`;
+  });
+  return `In the name, ${told.length > 1 ? `${told.slice(0, -1).join(', ')} and ${told[told.length - 1]}` : told[0]}.`;
+}
+
+/** The cultivar line split into its words: "Zhi Lan Xiang aroma type" is Zhi Lan Xiang, an aroma type. */
+export function nameWords(item: Pick<InventoryItem, 'cultivar'>) {
+  return known(item.cultivar ?? '').split(/,(?![^(]*\))/).map(part => part.replace(/\s*[(（][^)）]*[)）]/g, '').trim()).filter(Boolean)
+    .map(part => {
+      const role = part.match(/\s+(aroma type|cultivar|strain|line)$/i)?.[1].toLowerCase() ?? 'cultivar';
+      const name = part.replace(/\s+(aroma type|cultivar|strain|line)$/i, '').trim();
+      return { name, role, cultivar: matchCultivar(name) };
+    });
 }
 
 /** The plant, said plainly as fact: we trust the grower (Adrian, 2026-12-15). */
-function plantSentence(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears'>) {
+function plantClause(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears'>) {
   const age = item.plantAgeYears;
   const aged = (noun: string) => (age ? `${noun} about ${age} years old` : noun);
   switch (item.plantKind) {
-    case 'mother_tree': return `Picked from ${aged('a mother tree')}.`;
-    case 'single_bush': return `Picked from ${aged('a single old bush')}.`;
-    case 'old_tree': return `Picked from ${age ? `old trees about ${age} years old` : 'old trees (gushu)'}.`;
-    case 'wild': return 'Harvested from wild trees.';
+    case 'mother_tree': return `picked from ${aged('a mother tree')}`;
+    case 'single_bush': return `picked from ${aged('a single old bush')}`;
+    case 'old_tree': return `picked from ${age ? `old trees about ${age} years old` : 'old trees (gushu)'}`;
+    case 'wild': return 'harvested from wild trees';
     default: return '';
   }
 }
@@ -223,13 +300,19 @@ export function plantFigure(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYea
 /** The places above a tea's region, nearest first, without the country: "Menghai · Yunnan". */
 export function teaArea(item: InventoryItem, regionName: string): string {
   const { region } = teaRegionFields(item);
+  const same = (left: string, right: string) => left.toLowerCase() === right.toLowerCase();
   const chain = [region, ...regionAncestors(region).reverse()]
     .filter((place): place is NonNullable<typeof place> => Boolean(place) && place?.level !== 'country')
     .map(place => place.name)
     // A flat record names only its province ("Bulang Mountain", Yunnan).
     .concat(region?.province ? [region.province] : [])
-    .filter(name => name.toLowerCase() !== regionName.toLowerCase());
-  return [...new Set(chain)].slice(0, 2).join(' · ');
+    .filter(name => !same(name, regionName));
+  // The origin can name a nearer place the region record does not hold:
+  // "Phoenix Mountain, Chaozhou, China" gives Chaozhou above Guangdong.
+  const country = region?.country ?? '';
+  const written = known(item.origin).split(',').map(part => part.trim())
+    .filter(part => part && !same(part, regionName) && !same(part, country) && !chain.some(name => same(name, part)));
+  return [...new Set([...written, ...chain])].slice(0, 2).join(' · ');
 }
 
 export function teaReading(item: InventoryItem, surface: 'card' | 'page'): ProductReading {
@@ -239,13 +322,15 @@ export function teaReading(item: InventoryItem, surface: 'card' | 'page'): Produ
   // gets its closing style reference from the reviewed Wisdom projection.
   const processing = page ? text.split(/(?:^|\n)\s*## Style aroma reference\s*\n/i, 1)[0] : text;
   const teaser = item.tasting?.teaser?.trim();
-  const opening = page ? listingOpening(item, teaIntroduction(item), item.tastingSource === 'owner' ? teaser : '') : undefined;
+  // The box line is built from the records (teaIntroduction); the description,
+  // lot paragraph first, stays whole in About this tea (Adrian, 2026-12-15).
+  const ownWords = page && item.tastingSource === 'owner' ? teaser : undefined;
   return {
     label: 'About this tea',
-    introduction: opening?.introduction,
+    introduction: page ? teaIntroduction(item) || undefined : undefined,
     teaser: page ? undefined : teaser,
     sections: [
-      passage('Introduction', opening?.remaining ?? item.description),
+      passage('Introduction', ownWords, item.description),
       passage('Lore', reviewedLotProse(item.id, 'lore', item.lore)),
       passage('Terroir', reviewedLotProse(item.id, 'terroir', item.terroir)),
       passage('Processing', processing),

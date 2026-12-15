@@ -21,6 +21,17 @@ the one part it belongs to, never twice.
 | 4 | About this tea | The reading: the lot, its name, its place and kind, its years, what people notice | below |
 | 5 | Wisdom | The pages behind every word, one tap away | [TEA_WISDOM_BASE.md](TEA_WISDOM_BASE.md) |
 
+The line in the facts box is written by the page from the records, never taken
+from the description (Adrian, 2026-12-15, "you need a little intro into what
+type of tea instead of just dropping it"): the kind first ("Phoenix Dancong, an
+oolong"), the place inside its region ("Phoenix Mountain in Chaozhou"), the
+plant, then what the words of the name mean, from their Wisdom records ("Jilong
+Kan (chicken coop) is its cultivar"). A name word with no Wisdom record is not
+explained there and lands on the research list (`needs.mjs`); a name someone
+made up stays the title only and is never told as a fact. The description's
+first paragraph opens About this tea, so a lot claim (how it was stored) is said
+once, in words that can be checked.
+
 ### Who we write for: someone who already drinks loose-leaf tea
 
 Adrian (2026-12-15), on the first sample: "you're speaking only to experts". On the
