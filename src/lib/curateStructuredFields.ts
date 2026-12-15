@@ -26,7 +26,24 @@ export interface CompassStructuredFields {
   discount_percent?: number | null;
   quote_id?: string | null;
   route_quotes?: RouteQuote[];
+  plant_kind?: PlantKind | null;
+  plant_kind_source?: FactSource | null;
+  plant_age_years?: number | null;
+  plant_age_source?: FactSource | null;
+  /** A Wisdom Base tea_area page id (the mountain or area). */
+  place_mountain?: string | null;
+  place_mountain_source?: FactSource | null;
 }
+/** The plant a tea comes from, narrowest first (docs/TEA_LADDERS.md, the Plant ladder):
+ *  gushu is an old tree; a single bush is the Dancong case. */
+export const PLANT_KINDS = ['mother_tree', 'single_bush', 'old_tree', 'wild', 'garden'] as const;
+export type PlantKind = typeof PLANT_KINDS[number];
+export const PLANT_KIND_WORDS: Record<PlantKind, string> = {
+  mother_tree: 'Mother tree', single_bush: 'Single bush', old_tree: 'Old tree (gushu)', wild: 'Wild', garden: 'Garden bush',
+};
+/** Who stands behind a fact: the seller's word until it is checked. */
+export const FACT_SOURCES = ['seller', 'checked'] as const;
+export type FactSource = typeof FACT_SOURCES[number];
 export interface VendorStructuredFields {
   contacts_mode?: 'merge' | 'replace';
   vendor_code?: string | null;
@@ -34,10 +51,13 @@ export interface VendorStructuredFields {
   addresses?: VendorAddress[];
   contacts?: VendorContactEndpoint[];
 }
-export const COMPASS_STRUCTURED_COLUMNS = ['age_quoted', 'grade', 'pack_size_grams', 'pack_size_label', 'vendor_item_number', 'discount_percent', 'quote_id', 'route_quotes'] as const;
+export const COMPASS_STRUCTURED_COLUMNS = ['age_quoted', 'grade', 'pack_size_grams', 'pack_size_label', 'vendor_item_number', 'discount_percent', 'quote_id', 'route_quotes',
+  'plant_kind', 'plant_kind_source', 'plant_age_years', 'plant_age_source', 'place_mountain', 'place_mountain_source'] as const;
 export const COMPASS_STRUCTURED_CAMEL = {
   age_quoted: 'ageQuoted', grade: 'grade', pack_size_grams: 'packSizeGrams', pack_size_label: 'packSizeLabel',
   vendor_item_number: 'vendorItemNumber', discount_percent: 'discountPercent', quote_id: 'quoteId', route_quotes: 'routeQuotes',
+  plant_kind: 'plantKind', plant_kind_source: 'plantKindSource', plant_age_years: 'plantAgeYears', plant_age_source: 'plantAgeSource',
+  place_mountain: 'placeMountain', place_mountain_source: 'placeMountainSource',
 } as const;
 export const VENDOR_STRUCTURED_COLUMNS = ['vendor_code', 'contact_people', 'addresses', 'contacts', 'contacts_mode'] as const;
 export const CONTACT_CHANNELS = ['phone', 'email', 'whatsapp', 'wechat', 'instagram', 'fax', 'facebook', 'website', 'telegram', 'signal', 'line', 'other'] as const;
@@ -93,7 +113,13 @@ export function readCompassStructuredPatch(raw: Record<string, unknown>, currenc
     if (key === 'pack_size_grams') {
       const grams = amount(raw[key], key); if (grams <= 0) throw new Error('pack_size_grams must be positive'); patch[key] = grams;
     } else if (key === 'discount_percent') patch[key] = amount(raw[key], key, 0, 100);
-    else (patch as Record<string, unknown>)[key] = text(raw[key], key);
+    else if (key === 'plant_age_years') {
+      const years = amount(raw[key], key, 1, 5000); if (!Number.isInteger(years)) throw new Error('plant_age_years must be whole years'); patch[key] = years;
+    } else if (key === 'plant_kind') {
+      if (!PLANT_KINDS.includes(raw[key] as PlantKind)) throw new Error(`plant_kind must be one of ${PLANT_KINDS.join(', ')}`); patch[key] = raw[key] as PlantKind;
+    } else if (key === 'plant_kind_source' || key === 'plant_age_source' || key === 'place_mountain_source') {
+      if (!FACT_SOURCES.includes(raw[key] as FactSource)) throw new Error(`${key} must be seller or checked`); patch[key] = raw[key] as FactSource;
+    } else (patch as Record<string, unknown>)[key] = text(raw[key], key);
   }
   return patch;
 }
@@ -137,7 +163,8 @@ export function mergeVendorContacts(existing: VendorContactEndpoint[], incoming:
   return result;
 }
 
-export interface CurateQuoteLine extends Omit<CompassStructuredFields, 'quote_id' | 'age_quoted' | 'grade' | 'pack_size_grams' | 'pack_size_label'> {
+export interface CurateQuoteLine extends Omit<CompassStructuredFields, 'quote_id' | 'age_quoted' | 'grade' | 'pack_size_grams' | 'pack_size_label'
+  | 'plant_kind' | 'plant_kind_source' | 'plant_age_years' | 'plant_age_source' | 'place_mountain' | 'place_mountain_source'> {
   id: string;
   compass_entry_id: string;
   price_amount?: number | null;
