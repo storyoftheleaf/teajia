@@ -26,6 +26,15 @@ const retail = (extra: Record<string, unknown>) => addPricingFields({ ...tea, ..
 const at = (freightPerKgUsd: number) => roundPriceUp(0.1 * 3 + freightPerKgUsd / 1000); // leaf x3, freight at cost, rounded up
 
 describe('freight from the logistics service', () => {
+  it('sends a tea with no service by the shop\'s default service, sized by its own form', () => {
+    const byBoat = { ...defaults, defaultServiceId: 'boat' };
+    expect(freightFor({ ...tea, freight_service_id: null }, byBoat)).toEqual({ perKgUsd: 100 * 0.015, source: 'service' });
+    expect(freightFor({ ...tea, form: 'Cake', freight_service_id: null }, byBoat).perKgUsd).toBeCloseTo(100 * 0.004, 12);
+    // A tea's own service still wins, and a default nobody set keeps the shop rate.
+    expect(freightFor({ ...tea, freight_service_id: 'air' }, byBoat).perKgUsd).toBe(10);
+    expect(freightFor({ ...tea, freight_service_id: null }, { ...defaults, defaultServiceId: null }).source).toBe('shop');
+  });
+
   it('keeps the shop rate for a tea with no service, so no price moves until one is picked', () => {
     expect(retail({ freight_service_id: null })).toBe(at(85 / 7));
     expect(addPricingFields(tea, rates, defaults).freight_source).toBe('shop');

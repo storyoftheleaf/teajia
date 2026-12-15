@@ -44,8 +44,8 @@ export async function freightDefaultsByAccount(env: { DB: D1Database }, accountI
   if (!ids.length) return out;
   const marks = ids.map(() => '?').join(', ');
   const accounts = await env.DB.prepare(
-    `SELECT id, default_shipping_rate_per_kg, default_shipping_rate_currency FROM accounts WHERE id IN (${marks})`,
-  ).bind(...ids).all<{ id: string; default_shipping_rate_per_kg?: number | null; default_shipping_rate_currency?: string | null }>();
+    `SELECT id, default_shipping_rate_per_kg, default_shipping_rate_currency, default_freight_service_id FROM accounts WHERE id IN (${marks})`,
+  ).bind(...ids).all<{ id: string; default_shipping_rate_per_kg?: number | null; default_shipping_rate_currency?: string | null; default_freight_service_id?: string | null }>();
   const services = await env.DB.prepare(
     `SELECT id, account_id, basis, rate, currency, active, name, logistics_company_name FROM logistics_services WHERE account_id IN (${marks})`,
   ).bind(...ids).all<ServiceRow & { account_id: string }>();
@@ -71,6 +71,7 @@ export async function freightDefaultsByAccount(env: { DB: D1Database }, accountI
       services: serviceRatesFromRows((services.results ?? []).filter(r => r.account_id === id), lookup),
       shipments: shipmentFreightFromRows(lineRows.filter(r => r.account_id === id), lookup),
       packing: await readPackingSizes(env, id),
+      defaultServiceId: (accounts.results ?? []).find(a => a.id === id)?.default_freight_service_id ?? null,
     });
   }
   return out;
