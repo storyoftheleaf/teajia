@@ -11,11 +11,14 @@ import {
   SpaceOwnerBar, SpacePhotoEditButton, SpacePhotos, SpaceWords, useSpacePhotoEdit, useTeaSpaceOwner,
 } from '../../components/host/TeaSpacePageEditor';
 import { LoadFailed } from '../../components/shared/LoadFailed';
+import { Button } from '../../components/shared/Button';
+import { PhotoSheet } from '../../components/teaTable/PhotoSheet';
+import { isBandFilm } from '../../components/teaSpace/TeaSpaceBands';
 import { PageOutline } from '../../components/shared/SectionSkeleton';
 import { useSignedIn } from '../../hooks/useMayHost';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
-import { isTeajiaWork, keeperLinkLabel, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
+import { isTeajiaWork, keeperLinkLabel, photosByPart, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
 
 /**
  * One tea space's own page, /tea-houses/space/:id (Adrian, 2026-12-04): "This
@@ -37,9 +40,9 @@ import { isTeajiaWork, keeperLinkLabel, useTeaSpace, type PublicTeaSpace } from 
  */
 
 const ANSWERS = [
-  { key: 'room', kicker: 'The room', drawing: <TeaTableDrawing />, hint: 'What it is made of, the light, what you see from where you sit.' },
-  { key: 'table', kicker: 'The table', drawing: <TwoCupsDrawing />, hint: 'The table itself, and what is always on it.' },
-  { key: 'pour', kicker: 'How tea is poured here', drawing: <KettleDrawing />, hint: 'The way a sit goes in this room.' },
+  { key: 'room', kicker: 'The room', short: 'The room', drawing: <TeaTableDrawing />, hint: 'What it is made of, the light, what you see from where you sit.' },
+  { key: 'table', kicker: 'The table', short: 'The table', drawing: <TwoCupsDrawing />, hint: 'The table itself, and what is always on it.' },
+  { key: 'pour', kicker: 'How tea is poured here', short: 'The pour', drawing: <KettleDrawing />, hint: 'The way a sit goes in this room.' },
 ] as const;
 
 export default function TeaSpacePage() {
@@ -83,7 +86,8 @@ export default function TeaSpacePage() {
   // in a row.
   const beside = rest.slice(0, answered.length);
   const after = rest.slice(answered.length);
-  const closing = after[after.length - 1] ?? cover ?? '/photos/tea-houses/cover.webp';
+  // Read top to bottom every photograph has its part, so the closing seat takes the cover, far from it.
+  const closing = (editing ? after[after.length - 1] : undefined) ?? cover ?? '/photos/tea-houses/cover.webp';
   const more = after.slice(0, -1);
   const served = space.served_by;
   // A space that is a house of its own (Adrian, 2026-12-06: the Intaaya
@@ -126,7 +130,9 @@ export default function TeaSpacePage() {
         </Band>
       )}
 
-      {answered.length > 0 && (
+      {!editing && <SpaceWalk space={space} parts={answered} photos={rest} />}
+
+      {editing && answered.length > 0 && (
         <BandRun>
           {answered.map((answer, i) => (
             <SplitBand
@@ -150,7 +156,7 @@ export default function TeaSpacePage() {
         </BandRun>
       )}
 
-      {more.length > 0 && (
+      {editing && more.length > 0 && (
         <Band label={`More of ${space.name}`} testId="tea-space-more">
           <ul className="tsp-gallery" aria-label={`Photographs of ${space.name}`}>
             {more.map(url => (
@@ -170,7 +176,7 @@ export default function TeaSpacePage() {
       )}
 
       {(keeper || served || hostHere) && (
-        <Band label={`Whose space ${space.name} is`} testId="tea-space-people">
+        <Band label={`Whose space ${space.name} is`} testId="tea-space-people" id="whose">
           <div className="tsp-people">
             {keeper ? (
               <div data-testid="tea-space-owner">
@@ -233,5 +239,58 @@ export default function TeaSpacePage() {
       )}
       {photoEdit.photoEditor}
     </TeaSpaceRoot>
+  );
+}
+
+type Part = (typeof ANSWERS)[number];
+
+
+/**
+ * The space read top to bottom (Adrian, 2026-12-15, round five "The plate and
+ * the walk-through"): a short row to jump to each part, then each part's words
+ * with its own photographs right under them, then where it is. Every
+ * photograph sits with the words about what it shows; none shows on its own.
+ */
+function SpaceWalk({ space, parts, photos }: { space: PublicTeaSpace; parts: readonly Part[]; photos: string[] }) {
+  const stills = photos.filter(src => !isBandFilm(src));
+  const shared = photosByPart(stills, parts.length);
+  const whose = Boolean(space.keeper || space.served_by);
+  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return (
+    <>
+      {(parts.length > 1 || whose) && (
+        <nav className="tsb-wrap tsp-walk-nav" aria-label={`Parts of ${space.name}`}>
+          {parts.map(part => (
+            <Button key={part.key} type="button" variant="chip" onClick={() => jump(`part-${part.key}`)}>{part.short}</Button>
+          ))}
+          {whose && <Button type="button" variant="chip" onClick={() => jump('whose')}>Whose space</Button>}
+        </nav>
+      )}
+      {parts.map((part, index) => (
+        <Band key={part.key} testId={`tea-space-part-${part.key}`} id={`part-${part.key}`}>
+          <h2 className="tsb-kicker">{part.kicker}</h2>
+          <BandLine>{space[part.key]}</BandLine>
+          {shared[index].length > 0 && (
+            <div className="tsp-walk-photos">
+              <PhotoSheet photos={shared[index].map(src => ({ id: src, src: mediaUrl(src), alt: `${part.kicker}, ${space.name}` }))}
+                label={`${part.kicker}, ${space.name}`} />
+            </div>
+          )}
+        </Band>
+      ))}
+      {parts.length === 0 && stills.length > 0 && (
+        <Band label={`Photographs of ${space.name}`} testId="tea-space-more">
+          <div className="tsp-walk-photos">
+            <PhotoSheet photos={stills.map(src => ({ id: src, src: mediaUrl(src), alt: space.name }))} label={`Photographs of ${space.name}`} />
+          </div>
+        </Band>
+      )}
+      {space.area && (
+        <Band testId="tea-space-where">
+          <h2 className="tsb-kicker">Where</h2>
+          <p className="tsb-heading">{space.area}</p>
+        </Band>
+      )}
+    </>
   );
 }
