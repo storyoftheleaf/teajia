@@ -73,11 +73,11 @@ export interface ComposeInputs {
 /** Kit sections that are not story: they fill the age, brewing and notice slots. */
 const AGE_KEYS = ['age-young', 'age-settling', 'age-aged'] as const;
 const SLOT_KEYS = new Set<string>([...AGE_KEYS, 'ageing', 'brewing', 'brewing-pressed', 'brewing-simmer', 'common-impressions', 'notice-aged']);
-/** A tea's own page's sections that are not story: brewing never goes in an entry, the notice has its own slot. */
 /** A variety's own "what people notice" section: `notice-zhi-lan-xiang` on the Dancong page. */
 const isVarietyNotice = (key: string) => key.startsWith('notice-') && key !== 'notice-aged';
 /** "notice-zhi-lan-xiang" reads "Zhi Lan Xiang". */
 const varietyLabel = (key: string) => key.slice('notice-'.length).split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+/** A tea's own page's sections that are not story: brewing never goes in an entry, the notice has its own slot. */
 const OWN_PAGE_SLOTS = new Set<string>(['brewing', 'common-impressions']);
 
 const PLACE_LEADS = new Set(['Taiwan', 'Yunnan', 'Fujian', 'Wuyi', 'Anxi', 'Phoenix', 'Guangdong', 'Anhua', 'Sichuan']);
@@ -182,7 +182,7 @@ export function composeInputs(
   // What people notice is said for the narrowest kind the tea is (Adrian, 2026-12-15: "ideally it's in
   // the specific variety, not all Dancong, because all of them are different"): a variety's own notice
   // (`notice-<variety>` on its type page, scoped like the variety's section) comes before the type's.
-  const varietyNotice = kitClaims.find(claim => isVarietyNotice(claim.sectionKey));
+  const varietyNotice = kitPages.flatMap(page => kitClaims.filter(claim => claim.pageId === page.id && isVarietyNotice(claim.sectionKey)))[0];
   const noticeClaim = ownPage ? ownNotice : varietyNotice ?? agedNotice ?? onType('common-impressions');
   if (allowNotice && noticeClaim) {
     const name = ownPage && noticeClaim === ownNotice ? ownPage.label
