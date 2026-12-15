@@ -59,7 +59,7 @@ async function findEntry(env: { DB: D1Database }, accountId: string, query: stri
   const product = await env.DB.prepare('SELECT * FROM products WHERE account_id = ? AND id = ?').bind(accountId, query).first<Row>();
   if (product) return { entry: null, product };
   // A name: one matching word is a candidate (Adrian, 2026-12-04), Library first, then Stock.
-  const words = query.toLowerCase().split(/\s+/).filter(word => word.length > 2);
+  const words = query.toLowerCase().split(/\s+/).filter(word => word.length > 2).slice(0, 8); // D1 binds 100 values a statement: 8 words x 3 + 1
   if (!words.length) return { entry: null, product: null };
   const like = words.map(() => `(LOWER(COALESCE(name,'')) LIKE ? OR LOWER(COALESCE(shop_name,'')) LIKE ? OR LOWER(COALESCE(chinese_name,'')) LIKE ?)`).join(' OR ');
   const entries = (await env.DB.prepare(
