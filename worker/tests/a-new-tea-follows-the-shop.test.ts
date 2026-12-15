@@ -78,6 +78,7 @@ function liveShapedDatabase() {
   // A tea can name the logistics service it travels by (0148), which pricing reads.
   db.exec(read('../migrations/0052_logistics_shipments.sql'));
   db.exec(read('../migrations/0148_freight_service.sql'));
+  db.exec(read('../migrations/0182_default_freight_service.sql'));
   seedIdentity(db, { userId: OWNER, accountId: ACCOUNT, role: 'owner', bundles: ['catalog', 'stock', 'publish', 'sell'] });
   db.sqlite.prepare(
     "INSERT OR IGNORE INTO exchange_rates (currency, rate_to_usd, last_updated) VALUES ('Yuan', 7.12, datetime('now'))",

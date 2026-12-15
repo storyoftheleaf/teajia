@@ -5957,6 +5957,8 @@ const ACCOUNT_SETTINGS_FIELDS = [
   // voice or by an agent from the shipping quote itself, which is where the
   // new number actually arrives. See worker/src/shippingRate.ts.
   'default_shipping_rate_per_kg', 'default_shipping_rate_currency',
+  // The service a tea with no service of its own travels by (migration 0182).
+  'default_freight_service_id',
 ] as const;
 type AccountSettingsField = typeof ACCOUNT_SETTINGS_FIELDS[number];
 
@@ -5968,6 +5970,7 @@ const ACCOUNT_FIELD_MAP: Record<AccountSettingsField, string> = {
   contact_phone: 'whatsapp_number',
   default_shipping_rate_per_kg: 'default_shipping_rate_per_kg',
   default_shipping_rate_currency: 'default_shipping_rate_currency',
+  default_freight_service_id: 'default_freight_service_id',
 };
 
 async function toolUpdateAccountSettings(env: Env, auth: McpAuth, args: any) {
@@ -6022,9 +6025,19 @@ async function toolUpdateAccountSettings(env: Env, auth: McpAuth, args: any) {
   }
 
   const account = await env.DB.prepare(
-    'SELECT id, name, currency_default, contact_email, whatsapp_number FROM accounts WHERE id = ?'
+    'SELECT id, name, currency_default, contact_email, whatsapp_number, default_shipping_rate_per_kg, default_shipping_rate_currency, default_freight_service_id FROM accounts WHERE id = ?'
   ).bind(targetAccountId).first() as Record<string, any> | null;
   if (!account) return { error: 'account_not_found' };
+  /* A default service has to be one of this shop's own active ones that can
+     price a gram, or every tea without a service would quietly fall back. */
+  const defaultService = requestedFields.default_freight_service_id;
+  if (defaultService) {
+    const service = await env.DB.prepare(
+      'SELECT id, basis, active FROM logistics_services WHERE id = ? AND account_id = ?'
+    ).bind(defaultService, targetAccountId).first<{ id: string; basis: string; active: unknown }>();
+    if (!service || !service.active) throw new Error('default_freight_service_id must be one of this shop\'s active logistics services (list_freight_rates)');
+    if (service.basis === 'fixed') throw new Error('A fixed-price service cannot price a gram; pick a per-kilo or per-cubic-metre service');
+  }
 
   const changes: Record<string, { old: any; new: any }> = {};
   for (const [f, val] of Object.entries(requestedFields) as [AccountSettingsField, string | null][]) {
@@ -7010,6 +7023,7 @@ const TOOL_DEFS: ToolDefinition[] = [
         contact_phone: { type: 'string', description: 'WhatsApp / primary phone number for the account.' },
         default_shipping_rate_per_kg: { type: 'number', description: 'Shop freight per kg, applied to every tea that has no rate of its own. Quoted in default_shipping_rate_currency and converted to USD live. Passed on at cost: added after the x3, never multiplied. Shop default is 85 Yuan/kg. list_freight_rates shows every rate.' },
         default_shipping_rate_currency: { type: 'string', description: 'Currency the freight rate is quoted in: Yuan, USD, HKD. Must exist in the exchange rate table.' },
+        default_freight_service_id: { type: ['string', 'null'], description: 'The logistics service (service_id from list_freight_rates) every tea with no service of its own travels by for pricing, priced by its own packed size. null goes back to default_shipping_rate_per_kg. Adrian, 2026-12-15: freight is the boat rate unless he quotes air.' },
         confirm: { type: 'string', description: 'Confirmation token from preview response.' },
       },
     },

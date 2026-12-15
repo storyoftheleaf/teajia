@@ -12,7 +12,7 @@ beforeEach(() => {
   db = new SqliteD1('migrations', '0140');
   db.exec(readFileSync(new URL('../migrations/0148_freight_service.sql', import.meta.url), 'utf8'));
   // The public product query selects the plant (mother tree, wild, its age).
-  for (const file of ['0180_tea_plant_place.sql', '0181_product_plant_place.sql']) {
+  for (const file of ['0180_tea_plant_place.sql', '0181_product_plant_place.sql', '0182_default_freight_service.sql']) {
     db.exec(readFileSync(new URL(`../migrations/${file}`, import.meta.url), 'utf8'));
   }
   photos.clear();
