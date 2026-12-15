@@ -78,6 +78,11 @@ const PIECE_PORTRAIT: PhotoVal = { url: HOME_PHOTO.bowl, crop: { scale: 1, x: 0.
  *  tried read as a low-quality photo on screen. A site file under
  *  public/home, so it ships with the build and never waits on the API. */
 const TABLE_PHOTO = HOME_PHOTO.pots;
+// A phone shows the opener about 390 px wide: it gets the 640 px copy, not the
+// 1496 px original (280 KB, the largest thing on a first visit, 2026-12-15).
+// index.html preloads the same choice before any script runs.
+const TABLE_SRCSET = '/home/teapots-sepia-640.webp 640w, /home/teapots-sepia-960.webp 960w, /home/teapots-sepia-1200.webp 1200w, /home/teapots-sepia.webp 1496w';
+const TABLE_SIZES = '(min-width: 1024px) 40vw, 100vw';
 
 /** The consult plate: Adrian pouring at the table, from his own library,
  *  cropped below the face to the hands, the pour and the cups. His call
@@ -197,7 +202,6 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={SITE_TITLE} />
-        <link rel="preload" as="image" href={TABLE_PHOTO} />
         <meta name="twitter:description" content={SITE_DESCRIPTION} />
       </Helmet>
 
@@ -246,7 +250,7 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
             alt="At the table"
             fill
             placeholderBg="var(--tea-surface)"
-            placeholder={<img src={TABLE_PHOTO} alt="" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-center lg:object-[50%_8%]" />}
+            placeholder={<img src={TABLE_PHOTO} srcSet={TABLE_SRCSET} sizes={TABLE_SIZES} alt="" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-center lg:object-[50%_8%]" />}
           />
         </div>
       </section>
