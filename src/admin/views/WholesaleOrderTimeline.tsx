@@ -1,9 +1,12 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { wholesaleCurrenciesMatch } from '../../lib/wholesaleQuote';
-import { api } from '../../lib/api';
+import { api, ApiError, isTokenScopedToAccount } from '../../lib/api';
+import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { useAppStore, selectHasBundle } from '../../lib/store';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
+import { Button } from '../../components/shared/Button';
 import type {
   WholesaleOrderDetail,
   WholesaleOrderItem,
@@ -17,7 +20,7 @@ import type {
 // Both buyer and supplier see this same page (role-adaptive action affordances).
 // Status is the heading. One sentence answers "what's happening?".
 // Diary-entry timeline. No pills, no progress bars, no toasts for routine actions.
-// Sell bundle required.
+// Buyer receipt uses Stock. Invoicing uses Sell.
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Helpers
@@ -138,14 +141,14 @@ function currentStateSentence(
           ) : null}
         </>
       ) : (
-        <>You marked this shipped on {formatDate(order.shipped_at)}. {buyerName} will mark received when it arrives.</>
+        <>You marked this shipped on {formatDate(order.shipped_at)}. {buyerName} will record receipt when it arrives.</>
       );
 
     case 'received':
       return role === 'buyer' ? (
-        <>You marked this received on {formatDate(order.received_at)}. Stock is in your inventory.</>
+        <>Receipt was recorded on {formatDate(order.received_at)}. Stock is in your inventory.</>
       ) : (
-        <>{buyerName} marked this received on {formatDate(order.received_at)}. Closed.</>
+        <>{buyerName} marked this received on {formatDate(order.received_at)}.</>
       );
 
     case 'cancelled': {
@@ -522,24 +525,30 @@ const SupplierShipArea: React.FC<SupplierShipAreaProps> = ({ orderId, onTransiti
 // Action area, buyer on shipped state (mark as received)
 // ─────────────────────────────────────────────────────────────────────────────
 
-interface BuyerReceiveAreaProps {
+interface BuyerReceiptActionProps {
   orderId: string;
-  onTransitioned: () => void;
+  accountId: string;
+  action: 'received' | 'invoiced';
+  onTransitioned: () => Promise<void>;
 }
 
-const BuyerReceiveArea: React.FC<BuyerReceiveAreaProps> = ({ orderId, onTransitioned }) => {
+const BuyerReceiptAction: React.FC<BuyerReceiptActionProps> = ({ orderId, accountId, action, onTransitioned }) => {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const receiving = action === 'received';
+  const label = receiving ? 'Record stock receipt' : 'Confirm invoicing';
 
-  const handleReceive = async () => {
+  const handleConfirm = async () => {
     setSubmitting(true);
     setError(null);
     try {
-      await api.wholesale.transition(orderId, { to: 'received' });
-      onTransitioned();
-    } catch (err: unknown) {
-      setError("Couldn't transition. Try again.");
+      if (!isTokenScopedToAccount(accountId)) throw new Error('Account switch is still completing.');
+      await api.wholesale.transition(orderId, { to: action });
+      setConfirmOpen(false);
+      await onTransitioned();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save. Try again.');
     } finally {
       setSubmitting(false);
     }
@@ -548,47 +557,26 @@ const BuyerReceiveArea: React.FC<BuyerReceiveAreaProps> = ({ orderId, onTransiti
   return (
     <div>
       <Divider />
-      {error && (
-        <p className="text-tea-text-sec italic text-ui-13 mb-4 leading-[1.6]">{error}</p>
-      )}
-      <p className="text-tea-text-sec text-ui-14 leading-[1.6] mb-5 italic">
-        Mark as received when it arrives.
-      </p>
-      {!confirmOpen ? (
-        <div className="flex justify-end">
-          <button
-            type="button"
-            onClick={() => setConfirmOpen(true)}
-            className="font-display tracking-[0.04em] text-ui-14 text-tea-text-sec hover:text-tea-gold transition-colors"
-          >
-            Mark as received
-          </button>
+      {error && <p role="alert" className="text-tea-text-sec text-ui-13 mb-4">{error}</p>}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-tea-text-sec text-ui-14 leading-[1.6]">
+          {receiving
+            ? confirmOpen ? 'Add all listed quantities to Stock?' : 'Record receipt once the whole shipment has arrived.'
+            : confirmOpen ? 'Create two unpaid invoices, one for each shop?' : 'Create invoices for this wholesale order.'}
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          {confirmOpen ? (
+            <>
+              <Button variant="quiet" disabled={submitting} onClick={() => setConfirmOpen(false)}>Cancel</Button>
+              <Button variant="primary" disabled={submitting} onClick={handleConfirm}>
+                {submitting ? 'Saving…' : receiving ? 'Confirm stock receipt' : 'Create invoices'}
+              </Button>
+            </>
+          ) : (
+            <Button variant="primary" onClick={() => setConfirmOpen(true)}>{label}</Button>
+          )}
         </div>
-      ) : (
-        <div className="space-y-3">
-          <p className="text-tea-text-sec italic text-ui-13 leading-[1.6]">
-            Confirm: mark as received? Stock will be in your inventory.
-          </p>
-          <div className="flex items-baseline justify-between gap-4">
-            <button
-              type="button"
-              onClick={() => setConfirmOpen(false)}
-              disabled={submitting}
-              className="text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              onClick={handleReceive}
-              disabled={submitting}
-              className="font-display tracking-[0.04em] text-ui-14 text-tea-text-sec hover:text-tea-gold transition-colors disabled:text-tea-text-dim"
-            >
-              {submitting ? 'Marking…' : 'Confirm'}
-            </button>
-          </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 };
@@ -821,6 +809,7 @@ function buildTimeline(
   order: WholesaleOrderDetail['order'],
   supplier: WholesaleOrderDetail['supplier'],
   buyer: WholesaleOrderDetail['buyer'],
+  showPrices: boolean,
 ): TimelineEvent[] {
   const events: TimelineEvent[] = [];
 
@@ -832,7 +821,7 @@ function buildTimeline(
     events.push({
       iso: order.cancelled_at,
       sentence: `${cancelledBy} cancelled this order.`,
-      note: order.cancel_reason || null,
+      note: showPrices ? order.cancel_reason : null,
     });
   }
 
@@ -851,20 +840,18 @@ function buildTimeline(
     events.push({
       iso: order.shipped_at,
       sentence: `${supplier.name} shipped this${carrierPart}.${trackingPart}`,
-      note: order.supplier_notes && order.confirmed_at && order.shipped_at > order.confirmed_at
-        ? null // supplier_notes attached to confirm event
-        : null,
+
     });
   }
 
   if (order.confirmed_at) {
-    const shippingPart = order.shipping_amount != null
+    const shippingPart = showPrices && order.shipping_amount != null
       ? ` Shipping estimated ${order.currency} ${order.shipping_amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`
       : '';
     events.push({
       iso: order.confirmed_at,
       sentence: `${supplier.name} confirmed.${shippingPart}`,
-      note: order.supplier_notes || null,
+      note: showPrices ? order.supplier_notes : null,
     });
   }
 
@@ -872,18 +859,18 @@ function buildTimeline(
     events.push({
       iso: order.replied_at,
       sentence: `${supplier.name} replied with adjustments.`,
-      note: order.supplier_notes || null,
+      note: showPrices ? order.supplier_notes : null,
     });
   }
 
   if (order.submitted_at) {
-    const subtotalPart = order.subtotal_amount != null
+    const subtotalPart = showPrices && order.subtotal_amount != null
       ? ` ${order.currency} ${order.subtotal_amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} + shipping.`
       : '';
     events.push({
       iso: order.submitted_at,
       sentence: `${buyer.name} submitted this order.${subtotalPart}`,
-      note: order.buyer_notes || null,
+      note: showPrices ? order.buyer_notes : null,
     });
   }
 
@@ -898,11 +885,12 @@ function buildTimeline(
 interface OrderSummaryProps {
   items: WholesaleOrderItem[];
   order: WholesaleOrderDetail['order'];
+  showPrices: boolean;
 }
 
-const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order }) => {
+const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order, showPrices }) => {
   const { currency, subtotal_amount, shipping_amount, total_amount } = order;
-  const hasMixedCurrency = items.some(item => !wholesaleCurrenciesMatch(item.unit_price_currency, currency));
+  const hasMixedCurrency = items.some(item => item.unit_price_currency && !wholesaleCurrenciesMatch(item.unit_price_currency, currency));
 
   return (
     <div>
@@ -918,13 +906,14 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order }) => {
                 {item.grams.toLocaleString()} g
               </span>
             </div>
-            <span className="font-mono text-ui-13 text-tea-text shrink-0">
+            {showPrices && <span className="font-mono text-ui-13 text-tea-text shrink-0">
               {formatAmount(item.line_total, item.unit_price_currency || currency)}
-            </span>
+            </span>}
           </div>
         ))}
       </div>
 
+      {showPrices && <>
       <Divider className="my-3" />
 
       <div className="space-y-1.5">
@@ -956,6 +945,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order }) => {
       <p className="text-tea-text-sec italic text-ui-11 mt-4 leading-[1.5]">
         Currency snapshot at submission: {currency}.
       </p>
+      </>}
     </div>
   );
 };
@@ -966,51 +956,40 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ items, order }) => {
 
 export const WholesaleOrderTimeline: React.FC = () => {
   const hasSell = useAppStore(s => selectHasBundle(s, 'sell'));
+  const hasStock = useAppStore(s => selectHasBundle(s, 'stock'));
   const accountId = useAppStore(s => s.activeAccountId ?? '');
   const navigate = useNavigate();
   const { orderId } = useParams<{ orderId: string }>();
 
-  const [detail, setDetail] = useState<WholesaleOrderDetail | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [notFound, setNotFound] = useState(false);
-
-  const load = useCallback(async () => {
-    if (!orderId) return;
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await api.wholesale.getOrder(orderId);
-      setDetail(data);
-      setNotFound(false);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (msg.includes('404') || msg.toLowerCase().includes('not found')) {
-        setNotFound(true);
-      } else {
-        setError("Couldn't reach the server. Try again.");
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, [orderId]);
-
-  useEffect(() => { void load(); }, [load]);
+  const scope = usePrivateQueryScope();
+  const queryClient = useQueryClient();
+  const { data: detail, error, isPending, refetch } = useQuery({
+    queryKey: ['wholesale-order', ...scope.key, hasSell, orderId],
+    queryFn: () => api.wholesale.getOrder(orderId!),
+    enabled: scope.ready && Boolean(orderId) && (hasSell || hasStock),
+    retry: false,
+  });
+  const load = async () => {
+    await Promise.all([
+      refetch(),
+      queryClient.invalidateQueries({ queryKey: ['wholesale-orders', ...scope.key] }),
+    ]);
+  };
 
   // Bundle gate
-  if (!hasSell) {
+  if (!hasSell && !hasStock) {
     return (
       <div className="px-4 md:px-6 pt-6 pb-nav-gap max-w-[640px] mx-auto">
         <p className="text-tea-text-sec italic text-ui-15 leading-[1.65]">
-          This page requires the Sell bundle. Ask your owner.
+          This page requires Stock or Sell access.
         </p>
       </div>
     );
   }
 
-  if (loading) return <Skeleton />;
+  if (!scope.ready || isPending) return <Skeleton />;
 
-  if (notFound) {
+  if (error instanceof ApiError && (error.status === 403 || error.status === 404)) {
     return (
       <div className="px-4 md:px-6 pt-6 pb-nav-gap max-w-[640px] mx-auto">
         <p className="text-tea-text-sec italic text-ui-15 leading-[1.65]">
@@ -1018,7 +997,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
         </p>
         <button
           type="button"
-          onClick={() => navigate('/admin/network?tab=wholesale')}
+          onClick={() => navigate('/admin/activity?tab=wholesale')}
           className="mt-4 text-ui-14 text-tea-text-sec hover:text-tea-text transition-colors font-display tracking-[0.04em]"
         >
           ← Back to wholesale orders
@@ -1030,7 +1009,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
   if (error && !detail) {
     return (
       <div className="px-4 md:px-6 pt-6 pb-nav-gap max-w-[640px] mx-auto">
-        <p className="text-tea-text-sec italic text-ui-15 leading-[1.65]">{error}</p>
+        <p className="text-tea-text-sec italic text-ui-15 leading-[1.65]">Could not load this wholesale order.</p>
       </div>
     );
   }
@@ -1043,6 +1022,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
     order.buyer_account_id === accountId ? 'buyer' : 'supplier';
 
   const status = order.status;
+  const invoiced = order.invoiced ?? Boolean(order.invoice_id_supplier && order.invoice_id_buyer);
 
   // Determine if buyer is stuck (submitted >7 days, no confirm)
   const isStuck = status === 'submitted' && role === 'buyer' && (() => {
@@ -1063,7 +1043,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
   if (order.received_at) timestampParts.push(`Received ${formatDate(order.received_at)}`);
   if (order.cancelled_at) timestampParts.push(`Cancelled ${formatDate(order.cancelled_at)}`);
 
-  const timelineEvents = buildTimeline(order, supplier, buyer);
+  const timelineEvents = buildTimeline(order, supplier, buyer, hasSell);
 
   return (
     <div className="px-4 md:px-6 pt-6 pb-nav-gap max-w-[640px] mx-auto">
@@ -1071,7 +1051,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
       {/* Back link */}
       <button
         type="button"
-        onClick={() => navigate('/admin/network?tab=wholesale')}
+        onClick={() => navigate('/admin/activity?tab=wholesale')}
         className="text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors mb-6 block font-display tracking-[0.04em]"
       >
         ← Wholesale
@@ -1105,7 +1085,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
       </p>
 
       {/* Draft defensive link for buyer */}
-      {status === 'draft' && role === 'buyer' && (
+      {hasSell && status === 'draft' && role === 'buyer' && (
         <button
           type="button"
           onClick={() => navigate(`/admin/network/wholesale/${orderId}`)}
@@ -1116,7 +1096,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
       )}
 
       {/* Replied, buyer link to draft view */}
-      {status === 'replied' && role === 'buyer' && (
+      {hasSell && status === 'replied' && role === 'buyer' && (
         <button
           type="button"
           onClick={() => navigate(`/admin/network/wholesale/${orderId}`)}
@@ -1127,34 +1107,42 @@ export const WholesaleOrderTimeline: React.FC = () => {
       )}
 
       {/* Action areas */}
-      {status === 'submitted' && role === 'supplier' && (
+      {hasSell && status === 'submitted' && role === 'supplier' && (
         <SupplierConfirmArea orderId={orderId!} currency={order.currency} onTransitioned={load} />
       )}
 
-      {status === 'confirmed' && role === 'supplier' && (
+      {hasSell && status === 'confirmed' && role === 'supplier' && (
         <SupplierShipArea orderId={orderId!} onTransitioned={load} />
       )}
 
       {status === 'shipped' && role === 'buyer' && (
-        <BuyerReceiveArea orderId={orderId!} onTransitioned={load} />
+        hasStock ? <BuyerReceiptAction key="received" orderId={orderId!} accountId={accountId} action="received" onTransitioned={load} />
+          : <p className="text-tea-text-sec text-ui-14">Waiting for someone with Stock access to record receipt.</p>
+      )}
+      {status === 'received' && role === 'buyer' && !invoiced && (
+        hasSell ? <BuyerReceiptAction key="invoiced" orderId={orderId!} accountId={accountId} action="invoiced" onTransitioned={load} />
+          : <p className="text-tea-text-sec text-ui-14">Waiting for someone with Sell access to confirm invoicing.</p>
+      )}
+      {status === 'received' && role === 'supplier' && !invoiced && (
+        <p className="text-tea-text-sec text-ui-14">Waiting for the buyer to confirm invoicing.</p>
       )}
 
-      {isStuck && (
+      {hasSell && isStuck && (
         <BuyerStuckArea orderId={orderId!} supplierName={supplier.name} onTransitioned={load} />
       )}
 
       {/* Cancel text-link: pre-ship states, not when stuck area already shows */}
-      {isCancellable && status !== 'cancelled' && !isStuck && !(status === 'submitted' && role === 'supplier') && (
+      {hasSell && isCancellable && status !== 'cancelled' && !isStuck && !(status === 'submitted' && role === 'supplier') && (
         <div className="mt-6">
           <CancelLink orderId={orderId!} onTransitioned={load} />
         </div>
       )}
 
       {/* Order summary */}
-      <OrderSummary items={items} order={order} />
+      <OrderSummary items={items} order={order} showPrices={hasSell} />
 
       {/* Shipping address */}
-      {order.shipping_address && (
+      {hasSell && order.shipping_address && (
         <>
           <Divider />
           <div className="text-tea-text-sec text-ui-11 uppercase tracking-[0.1em] mb-3">Shipping to</div>
@@ -1163,7 +1151,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
       )}
 
       {/* Buyer's note to supplier */}
-      {order.buyer_notes && (
+      {hasSell && order.buyer_notes && (
         <>
           <Divider />
           <div className="text-tea-text-sec text-ui-11 uppercase tracking-[0.1em] mb-3">
@@ -1176,7 +1164,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
       )}
 
       {/* Supplier confirmation note */}
-      {order.supplier_notes && (
+      {hasSell && order.supplier_notes && (
         <>
           <Divider />
           <div className="text-tea-text-sec text-ui-11 uppercase tracking-[0.1em] mb-3">
@@ -1212,7 +1200,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
       )}
 
       {/* Invoice references, only after received */}
-      {status === 'received' && (order.invoice_id_supplier || order.invoice_id_buyer) && (
+      {hasSell && status === 'received' && (order.invoice_id_supplier || order.invoice_id_buyer) && (
         <>
           <Divider />
           <div className="text-tea-text-sec text-ui-11 uppercase tracking-[0.1em] mb-5">Invoices</div>

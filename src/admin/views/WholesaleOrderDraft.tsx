@@ -480,17 +480,11 @@ export const WholesaleOrderDraft: React.FC = () => {
     setLoadError(false);
     try {
       const detail = await api.wholesale.getOrder(id);
-      setOrderDetail(detail);
-      setOrderStatus(detail.order.status);
-      setPersistedOrderId(detail.order.id);
-      setShippingAddress(detail.order.shipping_address ?? '');
-      setBuyerNotes(detail.order.buyer_notes ?? '');
-      setSupplierName(detail.supplier.name);
-      setSupplierAccountId(detail.supplier.id);
-
-      // Map order items to draft items
-      setItems(
-        detail.items.map(it => ({
+      const draftItems = detail.items.map(it => {
+        if (it.unit_price_amount == null || it.unit_price_currency == null) {
+          throw new Error('The wholesale order is missing a line price.');
+        }
+        return {
           key: it.id,
           profile_id: it.profile_id,
           supplier_listing_id: it.supplier_listing_id,
@@ -501,8 +495,16 @@ export const WholesaleOrderDraft: React.FC = () => {
           retail_amount: null,
           retail_currency: null,
           grams: it.grams,
-        })),
-      );
+        };
+      });
+      setOrderDetail(detail);
+      setOrderStatus(detail.order.status);
+      setPersistedOrderId(detail.order.id);
+      setShippingAddress(detail.order.shipping_address ?? '');
+      setBuyerNotes(detail.order.buyer_notes ?? '');
+      setSupplierName(detail.supplier.name);
+      setSupplierAccountId(detail.supplier.id);
+      setItems(draftItems);
     } catch {
       setLoadError(true);
     } finally {

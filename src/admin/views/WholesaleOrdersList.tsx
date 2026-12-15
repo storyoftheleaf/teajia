@@ -1,9 +1,11 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { useAppStore, selectHasBundle } from '../../lib/store';
 import { CapsTabs } from '../../components/shared/CapsTabs';
 import { useStepParam } from '../../hooks/useStepParam';
+import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { Figure, IndexFrame, IndexRow, Settled } from '../components/IndexRow';
 import { ActionWord, Trouble } from '../components/Sheet';
 import { Dot, NOTE, Waits } from '../components/sendType';
@@ -15,7 +17,7 @@ import type { WholesaleOrderStatus, WholesaleOrderSummary } from '../../types';
 // All orders where the caller is buyer or supplier.
 // Two filter dimensions: role (all / buyer / supplier) + state (open / closed).
 // Rows in the shared index (IndexRow). No pills, no status badges, type and space only.
-// Sell bundle required.
+// Stock operators see incoming wholesale orders.
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Helpers
@@ -40,8 +42,9 @@ function statusLabel(status: WholesaleOrderStatus): string {
 /** Placeholder tile word for an order with no date; naming is Adrian's. */
 const TILE_ORDER = 'Order';
 
-function isClosedStatus(status: WholesaleOrderStatus): boolean {
-  return status === 'received' || status === 'cancelled';
+function isClosed(order: WholesaleOrderSummary, hasSell: boolean): boolean {
+  const invoiced = order.invoiced ?? Boolean(order.invoice_id_supplier && order.invoice_id_buyer);
+  return order.status === 'cancelled' || (order.status === 'received' && (!hasSell || invoiced));
 }
 
 const SkeletonRow: React.FC = () => (
@@ -54,11 +57,12 @@ const SkeletonRow: React.FC = () => (
 interface OrderRowProps {
   order: WholesaleOrderSummary;
   callerAccountId: string;
+  hasSell: boolean;
   onClick: () => void;
 }
 
 /** One order as a line of the shared index: the day it was sent, who it is with, its total, and where it stands. */
-const OrderRow: React.FC<OrderRowProps> = ({ order, callerAccountId, onClick }) => {
+const OrderRow: React.FC<OrderRowProps> = ({ order, callerAccountId, hasSell, onClick }) => {
   const isBuyer = order.buyer_account_id === callerAccountId;
   const partnerName = isBuyer ? order.supplier_name : order.buyer_name;
   const when = order.submitted_at ?? order.created_at;
@@ -66,7 +70,7 @@ const OrderRow: React.FC<OrderRowProps> = ({ order, callerAccountId, onClick }) 
   const dated = date && !isNaN(date.getTime()) ? date : null;
   const dateLabel = formatDate(when);
 
-  const totalLine = order.total_amount != null
+  const totalLine = !hasSell ? null : order.total_amount != null
     ? `${formatAmount(order.total_amount, order.currency)} total`
     : order.subtotal_amount != null
       ? `${formatAmount(order.subtotal_amount, order.currency)} + shipping`
@@ -84,7 +88,7 @@ const OrderRow: React.FC<OrderRowProps> = ({ order, callerAccountId, onClick }) 
       figureUnder
       figure={totalLine ? <Figure>{totalLine}</Figure> : undefined}
       state={order.status
-        ? isClosedStatus(order.status) ? <Settled>{statusLabel(order.status)}</Settled> : <Waits>{statusLabel(order.status)}</Waits>
+        ? isClosed(order, hasSell) ? <Settled>{statusLabel(order.status)}</Settled> : <Waits>{order.status === 'received' ? 'Awaiting invoicing' : statusLabel(order.status)}</Waits>
         : undefined}
       onToggle={onClick}
     />
@@ -105,6 +109,7 @@ interface WholesaleOrdersListProps {
 
 export const WholesaleOrdersList: React.FC<WholesaleOrdersListProps> = ({ embedded = false }) => {
   const hasSell = useAppStore(s => selectHasBundle(s, 'sell'));
+  const hasStock = useAppStore(s => selectHasBundle(s, 'stock'));
   const accountId = useAppStore(s => s.activeAccountId ?? '');
   const navigate = useNavigate();
   const outerClass = embedded
@@ -113,56 +118,32 @@ export const WholesaleOrdersList: React.FC<WholesaleOrdersListProps> = ({ embedd
 
   const [roleParam, setRoleParam] = useStepParam('role', 'all');
   const [stateParam, setStateParam] = useStepParam('state', 'open');
-  const roleFilter: RoleFilter = roleParam === 'buyer' || roleParam === 'supplier' ? roleParam : 'all';
+  const roleFilter: RoleFilter = !hasSell ? 'buyer' : roleParam === 'buyer' || roleParam === 'supplier' ? roleParam : 'all';
   const stateFilter: StateFilter = stateParam === 'closed' ? 'closed' : 'open';
-  const [orders, setOrders] = useState<WholesaleOrderSummary[] | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const role: 'buyer' | 'supplier' | undefined =
-        roleFilter === 'buyer' ? 'buyer'
-        : roleFilter === 'supplier' ? 'supplier'
-        : undefined;
-      const data = await api.wholesale.listOrders({ role });
-      // Filter by state client-side (open vs closed)
-      const filtered = data.orders.filter(o =>
-        stateFilter === 'closed' ? isClosedStatus(o.status) : !isClosedStatus(o.status),
-      );
-      setOrders(filtered);
-    } catch (err: unknown) {
-      if (orders === null) setOrders([]);
-      setError("Couldn't reach the server. Showing the last known state.");
-    } finally {
-      setLoading(false);
-    }
-  }, [roleFilter, stateFilter]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => { void load(); }, [load]);
+  const scope = usePrivateQueryScope();
+  const { data, isError, isPending, refetch } = useQuery({
+    queryKey: ['wholesale-orders', ...scope.key, hasSell, roleFilter],
+    queryFn: async () => api.wholesale.listOrders({ role: roleFilter === 'all' ? undefined : roleFilter }),
+    enabled: scope.ready && (hasSell || hasStock),
+  });
+  const orders = scope.ready ? data?.orders.filter(order => (
+    stateFilter === 'closed' ? isClosed(order, hasSell) : !isClosed(order, hasSell)
+  )) : undefined;
 
   // Bundle gate
-  if (!hasSell) {
+  if (!hasSell && !hasStock) {
     return (
       <div className={outerClass}>
         <p className={`${NOTE} text-ui-15`}>
-          This page requires the Sell bundle. Ask your owner.
+          This page requires Stock or Sell access.
         </p>
       </div>
     );
   }
 
-  // Count summary for subtitle
-  const activeCount = orders?.filter(o => !isClosedStatus(o.status)).length ?? 0;
-  const closedCount = orders?.filter(o => isClosedStatus(o.status)).length ?? 0;
-
-  const subtitle =
-    orders == null ? null
-    : stateFilter === 'open'
-      ? activeCount === 1 ? '1 active order.' : activeCount > 0 ? `${activeCount} active orders.` : null
-      : closedCount === 1 ? '1 closed order.' : closedCount > 0 ? `${closedCount} closed orders.` : null;
+  const count = orders?.length ?? 0;
+  const stateLabel = stateFilter === 'open' ? 'active' : 'closed';
+  const subtitle = count ? `${count} ${stateLabel} ${count === 1 ? 'order' : 'orders'}.` : null;
 
   return (
     <div className={outerClass}>
@@ -173,17 +154,17 @@ export const WholesaleOrdersList: React.FC<WholesaleOrdersListProps> = ({ embedd
         </header>
 
         <div className="flex flex-wrap items-center justify-between gap-x-8 border-y border-tea-border">
-          <CapsTabs ariaLabel="Your role" active={roleFilter}
+          {hasSell && <CapsTabs ariaLabel="Your role" active={roleFilter}
             onChange={id => setRoleParam(id, { refine: true })} // history: refine
-            tabs={[{ id: 'all', label: 'All' }, { id: 'buyer', label: 'As buyer' }, { id: 'supplier', label: 'As supplier' }]} />
+            tabs={[{ id: 'all', label: 'All' }, { id: 'buyer', label: 'As buyer' }, { id: 'supplier', label: 'As supplier' }]} />}
           <CapsTabs ariaLabel="Open or closed" active={stateFilter}
             onChange={id => setStateParam(id, { refine: true })} // history: refine
             tabs={[{ id: 'open', label: 'Pending' }, { id: 'closed', label: 'Closed' }]} />
         </div>
 
-        {error && <Trouble className="mt-4" onRetry={() => { void load(); }}>{error}</Trouble>}
+        {isError && <Trouble className="mt-4" onRetry={() => { void refetch(); }}>Could not load wholesale orders.</Trouble>}
 
-        {loading && orders === null && (
+        {isPending && (
           <IndexFrame className="mt-6 w-full">
             <SkeletonRow />
             <SkeletonRow />
@@ -191,29 +172,29 @@ export const WholesaleOrdersList: React.FC<WholesaleOrdersListProps> = ({ embedd
           </IndexFrame>
         )}
 
-        {!loading && orders !== null && orders.length === 0 && (
+        {orders?.length === 0 && (
           <p className={`${NOTE} mt-6 text-ui-15`}>
-            No wholesale orders yet. Start one from a tea you carry, or from
-            the network catalog. The supplier sees it on submit.
+            {hasSell ? 'No wholesale orders in this view.' : stateFilter === 'open' ? 'No wholesale shipments to receive.' : 'No received wholesale shipments.'}
           </p>
         )}
 
-        {orders !== null && orders.length > 0 && (
+        {orders && orders.length > 0 && (
           <IndexFrame className="mt-6 w-full">
             {orders.map(o => (
               <OrderRow
                 key={o.id}
                 order={o}
                 callerAccountId={accountId}
+                hasSell={hasSell}
                 onClick={() => navigate(`/admin/network/wholesale/${o.id}/timeline`)}
               />
             ))}
           </IndexFrame>
         )}
 
-        <div className="mt-4">
+        {hasSell && <div className="mt-4">
           <ActionWord onClick={() => navigate('/admin/network/wholesale/new')}>Start a new order →</ActionWord>
-        </div>
+        </div>}
       </div>
     </div>
   );
