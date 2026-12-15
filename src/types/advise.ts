@@ -56,8 +56,8 @@ export const NOTE_TOPICS = [
  * "could be a whole design job").
  */
 export const NOTE_TOPIC_LINES: Record<typeof NOTE_TOPICS[number], string> = {
-  'Designing a tea space': 'From home tea room to resort: look, antiques, teas, team.',
-  'Tea for a business': 'Tea menu, stock and trained staff for a hotel, café or shop.',
+  'Designing a tea space': 'Home tea room to resort: look, antiques, teas, team.',
+  'Tea for a business': 'Tea menu, stock and trained staff for a hotel or café.',
   'A ceremony or gathering': 'Tea poured for a retreat, a dinner or a celebration.',
   'A journey to the source': 'The tea mountains of Taiwan, Yunnan or Fujian.',
   'Hosting a table': 'Pour for friends or guests, with the teas and tools.',
