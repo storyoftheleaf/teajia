@@ -3583,9 +3583,9 @@ input[type="number"]::-webkit-outer-spin-button {
    the same shape as the other bars"). Its own capsule, the navigation's
    shape to the value: the same width, the same round ends, the same keyline,
    a small gap above the navigation, which stays whole. It is the price
-   list's dark ground. A tea page's order bar is one (ProductDetailLayout),
-   the shop's search line another (ShopBar). Pages without one keep the
-   capsule alone. */
+   list's dark ground. A shop page's order bar is the one (ProductDetailLayout);
+   the shop list has none, its search and filters live in its top bar
+   (Adrian, 2026-12-15). Pages without one keep the capsule alone. */
 @media (max-width: 1023px) {
   .nav-storey {
     position: fixed;
@@ -3602,9 +3602,6 @@ input[type="number"]::-webkit-outer-spin-button {
   /* A teaware bar keeps its own controls; the storey gives them air off its
      round corners. */
   .commerce-dock[data-page-order]:not([data-tea-product-order]) { padding: var(--space-2) var(--space-3); }
-  /* The shop's line: search across, the filter glyph at the end. */
-  .shop-storey-search { padding-inline: var(--space-4) var(--space-2); }
-  .shop-storey-filter { margin-inline-end: var(--space-1); }
 }
 
 
@@ -5564,6 +5561,9 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 }
 .tea-cup__dot { color: var(--tea-gold); font-style: normal; }
 .tea-cup__label { margin: 0; }
+/* The pair closing the box sits on the cup's hairline, full width, no rule under it. */
+.tea-cup .tea-cup__actions { justify-self: stretch; margin: 0; border-block-end: 0; }
+.tea-cup .tea-cup__actions:first-child { border-block-start: 0; }
 .tea-facts__summary {
   margin: var(--space-4) 0 0;
   font-size: var(--fs-ui-15); line-height: 1.6; font-family: var(--font-body);
@@ -6076,6 +6076,26 @@ body:has(.nav-storey) .edge-fade {
 html[data-sheet-full] .bottom-nav-bar,
 html[data-sheet-full] .nav-storey,
 html[data-sheet-full] .edge-fade { opacity: 0; pointer-events: none; visibility: hidden; }
+/* A page hands its last links to the footer (FooterOpening). The ground
+   darkens from the page's own while they are read, and the photograph rises
+   out of it with no edge. */
+.site-footer-opening:empty { display: none; }
+.site-footer:has(.site-footer-opening:not(:empty)) {
+  border-top-width: 0;
+  background: linear-gradient(to bottom, var(--footer-join-from) 0, var(--tea-footer-band) var(--footer-join-depth));
+}
+.site-footer:has(.site-footer-opening:not(:empty)) .site-footer-photo-fade {
+  background: linear-gradient(to bottom, var(--tea-footer-band) 0%, transparent 42%), var(--footer-photo-fade);
+}
+/* The tea page's dark ground is the page's own, so the footer under it can
+   darken from it. The light page keeps its dark close. */
+html:not(.light) body:has(.tea-product-page) { --footer-join-from: var(--tea-bg); }
+
+/* Where the order bar is on the page the footer already ends above it (the
+   rule beside .commerce-dock), so its last line does not clear the bar twice. */
+@media (max-width: 1023px) {
+  body:has(.commerce-dock) .site-footer-last { padding-bottom: 0; }
+}
 /* The slim sheet head: X, drag handle and a spacer in one thin row (Tea details, 2026-12-15). */
 .bottom-sheet-slim-head { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding-inline: var(--space-2); min-height: var(--tap-min); }
 /* The quote's currency, small and raised at the number's upper right (Adrian, 2026-12-15). */

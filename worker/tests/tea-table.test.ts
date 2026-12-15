@@ -622,3 +622,23 @@ describe('closed', () => {
     }
   });
 });
+
+describe('a tea space page grows from use', () => {
+  it('lists the sits held at a space that are on the table, set there or at it on its owner\'s yes', async () => {
+    const { db, env } = setup();
+    db.sqlite.exec(`INSERT INTO saved_locations (id, account_id, name, address) VALUES ('space-1', '${SHOP}', 'The garden room', 'x'),
+      ('space-2', '${SHOP}', 'The hall', 'x')`);
+    db.sqlite.prepare(`UPDATE events SET location_id = 'space-1' WHERE id = 'event-1'`).run();
+    const atSpace = async (space: string) => (await ok(env, null, `/api/tea-spaces/${space}/sits`)).sits.map((sit: any) => sit.slug);
+    expect(await atSpace('space-1')).toEqual([]);
+    expect((await putRecap(env, HOST)).status).toBe(200);
+    expect((await putRecap(env, OTHER_HOST, 'event-2')).status).toBe(200);
+    expect(await atSpace('space-1')).toEqual(['autumn-sit']);
+    db.sqlite.prepare(`INSERT INTO tea_space_asks (id, space_id, space_account_id, event_id, event_account_id, host_user_id, status)
+      VALUES ('ask-1', 'space-1', '${SHOP}', 'event-2', '${OTHER}', 'other-host', 'yes')`).run();
+    expect((await atSpace('space-1')).sort()).toEqual(['autumn-sit', 'other-sit']);
+    expect(await atSpace('space-2')).toEqual([]);
+    await ok(env, PLATFORM, '/api/admin/tea-table/hide', { method: 'POST', body: { kind: 'recap', id: 'event-1', hidden: true } });
+    expect(await atSpace('space-1')).toEqual(['other-sit']);
+  });
+});

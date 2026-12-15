@@ -5,7 +5,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { IconProps } from '@phosphor-icons/react';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, CreditCard, Eye, MessageCircle, Play, Wrench } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES } from '../../../designTokens';
 import { mediaUrl } from '../../../lib/mediaUrl';
 
@@ -197,20 +197,27 @@ export interface LedgerActionDef {
   disabled?: boolean;
 }
 
-const ACTION_CLASS = (primary?: boolean) => `${primary ? 'btn-primary' : 'btn-secondary'} btn-lg w-full`;
+/** The one tap's mark, by what it does; a plain yes is a tick. */
+const ACTION_MARK: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; 'aria-hidden'?: boolean }>> = {
+  Pay: CreditCard, Look: Eye, Answer: MessageCircle, Begin: Play, Fix: Wrench,
+};
 
-function LedgerAction({ action }: { action: LedgerActionDef }) {
-  const className = ACTION_CLASS(action.primary);
+/** One narrow button with its mark and word: the yes solid, the no plain. */
+function LedgerAskButton({ action, about }: { action: LedgerActionDef; about: string }) {
+  const Mark = action.primary ? (ACTION_MARK[action.label] ?? Check) : null;
+  const className = `${action.primary ? 'btn-primary' : 'btn-secondary'} shrink-0 gap-1 px-2.5`;
+  const inner = <>{Mark && <Mark size={14} strokeWidth={2} aria-hidden />}{action.label}</>;
   return action.to
-    ? <Link to={action.to} className={className}>{action.label}</Link>
-    : <button type="button" onClick={action.onClick} disabled={action.disabled} className={className}>{action.label}</button>;
+    ? <Link to={action.to} aria-label={`${action.label}: ${about}`} className={className}>{inner}</Link>
+    : <button type="button" onClick={action.onClick} disabled={action.disabled} aria-label={`${action.label}: ${about}`} className={className}>{inner}</button>;
 }
 
 /**
- * Something that waits on the person, as the quiet hairline row (Adrian's
- * pick, 2026-12-15): the row's words, then one bar of two equal halves under
- * them, the no on the left and the yes on the right. One action takes the
- * right half, with the amount, if any, on the left.
+ * Something that waits on the person, in its own bubble and never more than
+ * two lines (Adrian, 2026-12-15: contained like the bubbles, "nothing should
+ * take up five lines", and buttons that look like buttons, kept narrow). What
+ * it is on the first line, where on the second, its buttons on the right: a
+ * yes-or-no ask shows both, side by side, the yes on the right.
  */
 export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId }: {
   tile: React.ReactNode;
@@ -222,30 +229,24 @@ export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId
   actions: ReadonlyArray<LedgerActionDef>;
   testId?: string;
 }) {
+  const yes = actions.find(action => action.primary) ?? actions[0];
+  const ordered = yes ? [...actions.filter(action => action !== yes), yes] : [];
+  const second = [meta, note, amount].filter(Boolean).join(' · ');
   const words = (
     <>
-      <span className="block font-display text-ui-18 font-medium leading-tight text-tea-text">{title}</span>
-      {meta && <span className="mt-0.5 block font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">{meta}</span>}
-      {note && <span className="mt-0.5 block font-body text-ui-13 italic leading-snug text-tea-text-sec">{note}</span>}
+      <span className="block truncate font-display text-ui-16 font-medium leading-snug text-tea-text">{title}</span>
+      {second && <span className="block truncate font-sans text-ui-12 text-tea-text-sec">{second}</span>}
     </>
   );
-  const [first, second] = actions;
   return (
-    <li className="border-b border-tea-border py-4" data-testid={testId}>
-      <div className="flex items-start gap-3">
-        {tile}
-        {to
-          ? <Link to={to} className="min-w-0 flex-1 hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</Link>
-          : <div className="min-w-0 flex-1">{words}</div>}
-      </div>
-      {first && (
-        <div className="mt-3 grid grid-cols-2 items-center gap-2.5">
-          {second
-            ? <><LedgerAction action={first} /><LedgerAction action={second} /></>
-            : <>
-                <span className="num pl-0.5 font-display text-ui-18 text-tea-text">{amount ?? ''}</span>
-                <LedgerAction action={first} />
-              </>}
+    <li className="mt-2 flex items-center gap-3 rounded-xl border border-tea-border bg-tea-surface px-3 py-2.5" data-testid={testId}>
+      {tile}
+      {to
+        ? <Link to={to} className="min-w-0 flex-1 hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</Link>
+        : <div className="min-w-0 flex-1">{words}</div>}
+      {ordered.length > 0 && (
+        <div className="flex shrink-0 items-center gap-1.5">
+          {ordered.map(action => <LedgerAskButton key={action.label} action={action} about={title} />)}
         </div>
       )}
     </li>

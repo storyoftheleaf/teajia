@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { LogoEmblem } from '../Logos';
 import { PUBLIC_REFERENCE_ROUTES } from '../navigationConnections';
@@ -10,7 +11,7 @@ import { INSTAGRAM_URL } from '../../lib/siteMeta';
 
 /**
  * The foot of every page but Home: a photograph, Teajia's line and one way to
- * a table (Adrian, 2026-12-07). On a phone the bar with the four sections sits
+ * the tea table (Adrian, 2026-12-07; 2026-12-15). On a phone the bar with the four sections sits
  * right under it, so the sections are not repeated there; on the desk the
  * pages the rail does not show stand beside the photograph in four columns.
  */
@@ -49,9 +50,9 @@ function sections(): { name: string; to: string; links: FooterLinkItem[] }[] {
 
 const HOUSE: FooterLinkItem[] = [
   { label: 'About', to: '/about' },
-  { label: 'Start here', to: OFFERINGS_PATH },
   { label: 'Instagram', href: INSTAGRAM_URL },
-  { label: 'Write to us', href: 'mailto:hello@teajia.com' },
+  // Every way to reach Teajia on one page (Adrian, 2026-12-15).
+  { label: 'Contact', to: '/contact' },
   // Privacy stands with the house's own pages, not in the copyright line (Adrian, 2026-12-13).
   { label: 'Privacy', to: '/privacy' },
 ];
@@ -72,10 +73,15 @@ function FooterLink({ label, to, href, className }: FooterLinkItem & { className
   );
 }
 
+/**
+ * The one invitation: what people have shared at the tables, not a calendar of
+ * what is coming (Adrian, 2026-12-15: "It's not really an event calendar. It's
+ * more of a toolkit."). Its words are a placeholder until he names them.
+ */
 function Invitation() {
   return (
-    <Link to="/events" className={`${TYPOGRAPHY_CLASSES.label} inline-flex min-h-tap items-center text-tea-gold ${focusRing}`}>
-      <span className="underline decoration-1 underline-offset-8">Come to a table</span>
+    <Link to={tableDoor()} className={`${TYPOGRAPHY_CLASSES.label} inline-flex min-h-tap items-center text-tea-gold ${focusRing}`}>
+      <span className="underline decoration-1 underline-offset-8">Visit the tea table</span>
     </Link>
   );
 }
@@ -88,12 +94,43 @@ function HouseRow({ className }: { className: string }) {
   );
 }
 
+/**
+ * The footer's opening: a page may hand its last links to the footer, which
+ * sets them in its own type above the photograph, so the page's end and the
+ * footer's start are one passage. The tea page's "Follow the thread" does.
+ */
+let openingNode: HTMLElement | null = null;
+const openingListeners = new Set<() => void>();
+function setOpeningNode(node: HTMLElement | null) {
+  openingNode = node;
+  openingListeners.forEach(listener => listener());
+}
+function subscribeOpening(listener: () => void) {
+  openingListeners.add(listener);
+  return () => { openingListeners.delete(listener); };
+}
+
+const openingWordClass = `font-display text-ui-22 inline-flex min-h-tap items-center text-[var(--tea-footer-ink)] transition-colors duration-200 hover:text-[var(--tea-footer-ink-bright)] ${focusRing}`;
+
+export function FooterOpening({ label, links }: { label: string; links: { label: string; to: string }[] }) {
+  const node = useSyncExternalStore(subscribeOpening, () => openingNode, () => null);
+  if (!node || links.length === 0) return null;
+  return createPortal(
+    <nav aria-label={label} className="flex flex-col items-center pb-9 pt-12 text-center lg:mb-14 lg:flex-row lg:flex-wrap lg:gap-x-10 lg:border-b lg:border-tea-border lg:pb-5 lg:pt-0 lg:text-left">
+      <span className={`${TYPOGRAPHY_CLASSES.label} pb-3 text-tea-gold lg:pb-0`}>{label}</span>
+      {links.map(link => <Link key={link.to} to={link.to} className={openingWordClass}>{link.label}</Link>)}
+    </nav>,
+    node,
+  );
+}
+
 export default function Footer() {
   // Manage shows only to someone with a room to manage (Adrian, 2026-12-07).
   const { hasManageRoom } = useManageNav();
   return (
     <footer className="site-footer border-t border-tea-border bg-[var(--tea-footer-band)] px-6 pb-8 sm:px-10 lg:px-14 lg:pt-20 lg:pb-10">
       <div className="mx-auto max-w-[1160px]">
+        <div ref={setOpeningNode} className="site-footer-opening" />
         <div className="lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
           <div className="relative -mx-6 overflow-hidden sm:-mx-10 lg:mx-0">
             <img src={PHOTO} alt="" loading="lazy" className="site-footer-photo w-full object-cover" />
@@ -129,7 +166,7 @@ export default function Footer() {
           <HouseRow className="" />
         </div>
 
-        <div className="pb-nav-gap mt-8 flex items-center justify-between gap-4 border-t border-tea-border pt-4 lg:mt-3">
+        <div className="site-footer-last pb-nav-gap mt-8 flex items-center justify-between gap-4 border-t border-tea-border pt-4 lg:mt-3">
           <span className="flex items-center gap-4">
             <span className={`${TYPOGRAPHY_CLASSES.label} text-[var(--tea-footer-ink-dim)]`}>&copy; {new Date().getFullYear()} Teajia</span>
           </span>

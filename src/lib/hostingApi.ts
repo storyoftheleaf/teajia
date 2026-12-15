@@ -333,6 +333,9 @@ export function createTablesApi({ apiUrl, authedFetch }: HostingApiDependencies)
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/guests/${encodeURIComponent(guestId)}/release`, { method: 'PUT', body: '{}' }),
     markWhoCame: (id: string, attendeeIds: string[]): Promise<{ ok: true }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/came`, { method: 'PUT', body: JSON.stringify({ attendee_ids: attendeeIds }) }),
+    /** After the table: someone who came without a seat, added by name (and the number they use). */
+    addGuestWhoCame: (id: string, guest: { name: string; phone?: string | null }): Promise<{ ok: true; attendee_id: string }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/guests`, { method: 'POST', body: JSON.stringify(guest) }),
     thanksLink: (id: string, guestId: string): Promise<{ credential: string; expires_at: string }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/guests/${encodeURIComponent(guestId)}/thanks-link`, { method: 'POST', body: '{}' }),
     // A tea for the table (slice H6). Teajia's shop first, the host's chest second.
@@ -396,7 +399,7 @@ export function createPlatformHostingApi({ apiUrl, authedFetch }: { apiUrl: stri
 }
 
 /** The words of a tea space's public page. */
-export type TeaSpacePageWords = { line: string | null; room: string | null; table: string | null; pour: string | null };
+export type TeaSpacePageWords = { line: string | null; room: string | null; table: string | null; pour: string | null; before?: string | null };
 export type TeaSpacePageAnswer = {
   page: TeaSpacePageWords & { photos: string[]; keeper?: string | null; keeper_links?: string[]; teajia?: string | null };
   shown: boolean; name: string; area: string | null;

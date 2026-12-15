@@ -12,6 +12,7 @@ import { anyoneHostsOpen } from '../../lib/anyoneHosts';
 import { teaTableOpen } from '../../lib/teaTable';
 import type { HostedTableGuest } from '../../lib/hostingApi';
 import { GuestBookPrivate } from './GuestBookPrivate';
+import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 import { sessionMoment } from '../../../shared/sessionEnd';
 import { hostSmallText, hostTablePath, hostTableQueryKey, thanksSends, hostText, tableHasBegun, type HostTablePartProps } from './hostTableParts';
 
@@ -59,8 +60,46 @@ export function RecapLine({ tableId }: { tableId: string }) {
 
 function WhoCame({ tableId, detail }: HostTablePartProps) {
   const coming = detail.guests.filter(guest => guest.status === 'confirmed');
-  if (coming.length === 0) return <p className={hostSmallText}>Nobody had a seat at this table.</p>;
-  return <MarkWhoCame key={coming.map(guest => `${guest.id}:${guest.attended}`).join(',')} tableId={tableId} title={detail.table.title} guests={coming} />;
+  return (
+    <div className="space-y-5">
+      {coming.length > 0 && <MarkWhoCame key={coming.map(guest => `${guest.id}:${guest.attended}`).join(',')} tableId={tableId} title={detail.table.title} guests={coming} />}
+      <AddWhoCame tableId={tableId} first={coming.length === 0} />
+    </div>
+  );
+}
+
+/**
+ * Someone came who never took a seat through the link (asked on WhatsApp, a
+ * friend at the door): the host adds them here, and they get their thank-you
+ * like everyone else (Adrian, 2026-12-15).
+ */
+function AddWhoCame({ tableId, first }: { tableId: string; first: boolean }) {
+  const queryClient = useQueryClient();
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const add = useMutation({
+    mutationFn: () => api.tables.addGuestWhoCame(tableId, { name: name.trim(), phone: phone || null }),
+    retry: false,
+    onSuccess: () => {
+      setName('');
+      setPhone('');
+      return queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) });
+    },
+  });
+  return (
+    <form className="space-y-3" onSubmit={event => { event.preventDefault(); if (name.trim()) add.mutate(); }} data-host-add-who-came>
+      <p className={hostText}>{first ? 'Who came? Add each guest, and send them their thank-you with the teas you poured.' : 'Someone came without a seat? Add them.'}</p>
+      <label className="block">
+        <span className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Name</span>
+        <input type="text" className="btn-field mt-1 block min-h-tap w-full min-w-0" value={name} maxLength={80} autoComplete="off" onChange={event => setName(event.target.value)} />
+      </label>
+      <PhoneNumberInput label="WhatsApp (to send their thank-you)" value={phone} onChange={setPhone} />
+      {add.isError && <p className={hostSmallText} role="alert">{add.error.message}</p>}
+      <div className="flex justify-end">
+        <Button type="submit" className="tap-target" disabled={add.isPending || !name.trim()}>{add.isPending ? 'Adding…' : 'Add who came'}</Button>
+      </div>
+    </form>
+  );
 }
 
 /** What the list starts from: everyone not saved as absent. */

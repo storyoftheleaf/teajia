@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { QUIET_LINK } from '../../../pages/wisdom/frame';
 import type { ProductReading } from '../productDetailFields';
 import { AlcoveSectionHeading } from './AlcoveSectionHeading';
+import { READING } from '../../shared/typeRoles';
 
 export function AlcoveAboutSection({
   reading, variant = 'card',
@@ -14,7 +15,7 @@ export function AlcoveAboutSection({
   // No text-wrap: pretty here. Safari evens out every line of the paragraph, so
   // on an iPhone the About text stopped well short of the right edge (Adrian, 2026-12-15).
   const paragraphClass = onPage
-    ? 'm-0 whitespace-pre-line font-body text-[16.5px] font-normal leading-[1.82] text-tea-text-sec [&+p]:mt-3 lg:text-ui-17'
+    ? `${READING} m-0 whitespace-pre-line text-tea-text-sec [&+p]:mt-3`
     : 'm-0 whitespace-pre-line font-body text-ui-14 font-normal leading-[1.75] text-tea-text-sec [&+p]:mt-[9px]';
 
   /*

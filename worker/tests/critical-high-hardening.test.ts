@@ -106,7 +106,7 @@ describe('critical and high hardening contracts', () => {
   });
 
   it('drains recording expiry in pages and keeps failed rows retryable', () => {
-    expect(wrangler).toContain('crons = ["0 * * * *"]');
+    expect(wrangler).toMatch(/crons = \["0 \* \* \* \*"/);
     expect(source).toMatch(/for \(let page = 0; page < 10; page \+= 1\)/);
     expect(source).toContain('Private recording expiry cleanup summary');
   });

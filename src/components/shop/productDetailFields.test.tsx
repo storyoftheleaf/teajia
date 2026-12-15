@@ -40,16 +40,20 @@ describe('product fields on the page and quick view', () => {
       .toBe('This tea comes from Wuzhou in Guangxi.');
     // The plant is said plainly, never as someone's word (Adrian, 2026-12-15).
     expect(teaReading({ ...item, type: 'Sheng Puer', description: '', form: 'Loose Leaf', origin: 'Bulang Mountain, China', plantKind: 'wild' }, 'page').introduction)
-      .toBe('Sheng Puer from Bulang Mountain, harvested from wild trees.');
+      .toBe('Harvested from wild trees: Sheng Puer from Bulang Mountain.');
     // Adrian, 2026-12-15: say what kind of tea it is first, place the mountain in Chaozhou,
     // and say what the words of the name mean. A description's claim never reaches the box.
     const dancong: InventoryItem = { ...item, type: 'Oolong', variant: 'Jilong Kan Mother Tree Dancong', form: 'Loose Leaf',
       origin: 'Phoenix Mountain, Chaozhou, China', plantKind: 'mother_tree', plantAgeYears: 300,
       cultivar: 'Jilong Kan (鸡笼刊), Zhi Lan Xiang aroma type', description: 'Made in 2006 and kept dry in Guangzhou ever since.' };
-    // Adrian, 2026-12-15: Phoenix said once; the cultivar and the aroma type each named plainly.
-    expect(teaReading(dancong, 'page').introduction).toBe('Dancong, an oolong from Phoenix Mountain in Chaozhou, '
-      + 'picked from a mother tree about 300 years old. Its cultivar is Jilong Kan (chicken coop) '
-      + 'and its aroma type is Zhi Lan Xiang (orchid fragrance).');
+    // Adrian, 2026-12-15: Phoenix said once, the tree is the Jilong Kan mother tree itself,
+    // and the line opens on the most defining fact, then widens: tree › aroma type › kind › family › place.
+    // The aroma type describes the scent and closes the line; it is not a rung.
+    expect(teaReading(dancong, 'page').introduction).toBe('Picked from the Jilong Kan (chicken coop) mother tree itself, '
+      + 'about 300 years old: Dancong, an oolong from Phoenix Mountain in Chaozhou, with a Zhi Lan Xiang (orchid fragrance) scent.');
+    expect(teaReading({ ...dancong, plantKind: 'old_tree', plantAgeYears: undefined }, 'page').introduction)
+      .toBe('Picked from old trees (gushu): Dancong, an oolong from Phoenix Mountain in Chaozhou. '
+        + 'Its strain is Jilong Kan (chicken coop), with a Zhi Lan Xiang (orchid fragrance) scent.');
     expect(teaReading(dancong, 'page').sections[0].paragraphs).toEqual(['Made in 2006 and kept dry in Guangzhou ever since.']);
   });
 

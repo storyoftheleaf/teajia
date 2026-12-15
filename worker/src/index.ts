@@ -21,6 +21,7 @@ import { teaRequestRoutes } from './teaRequests';
 import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
 import { myNeedsYouRoutes } from './myNeedsYou';
+import { NEEDS_YOU_MAIL_CRON, sendNeedsYouMail } from './needsYouMail';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
@@ -52,7 +53,7 @@ import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } fro
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
 import { readGatheringTiming, setGatheringTiming } from './gatheringTiming';
 import { answerPourInvite, bringTea, dropTea, invitePourer, listPourers, offerTea, publicPourers, readMyPourings, readPourInvite, withdrawPourer } from './gatheringPourers';
-import { changeHostedTable, hostTableGuests, markWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
+import { changeHostedTable, hostTableGuests, markWhoCame, addGuestWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
 import { approvedSeatSourceSql, createsCustomer, hasApprovedSeatSourceSql, linkDoorFullAnswer, looksUpByContact, photoConsentValue, seatContact, seatDoorRule, seatIdFromKey, seatKey, seatRequirement, seatStatusFor, usesSeatKey } from './seatRequest';
 import { guestNotesFor, saveGuestNote } from './hostGuestNotes';
 import { hostRecord, hostRecordFileName, hostsAnyTable } from './hostRecord';
@@ -282,6 +283,7 @@ import { workerReleaseResponse, type WorkerReleaseEnv } from './workerRelease';
 import { handleCurateWorkspace } from './curateWorkspaceRoutes';
 import { validateCompassQuoteLink } from './curateQuotes';
 import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutations';
+import { lockSource } from './sourceLock';
 import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
 import { RouteRefusal, listFreightBills, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
 import { teaPhotosFromOthers } from './teaPhotosFromOthers';
@@ -13510,6 +13512,10 @@ const handleListSignedInSessions: Handler = async (request, env) => {
 
 /** Email a table's host about one guest's seat change, after the answer when the worker can wait (worker/src/hostSeatEmail.ts). */
 async function tellHostAboutSeat(env: Env, ctx: ExecutionContext | undefined, seat: HostSeatChange): Promise<void> {
+  // Asks wait in Your Table and reach the host in one batched note
+  // (needsYouMail.ts), so sixteen asks are never sixteen emails (Adrian,
+  // 2026-12-15). Only a seat given back is still told on its own.
+  if (seat.change !== 'gave_back') return;
   const told = emailHostAboutSeat(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
     seat, { anyoneHosts: fewHostsAnyoneHosts(env) });
   if (ctx?.waitUntil) ctx.waitUntil(told); else await told;
@@ -18824,6 +18830,19 @@ const handleHostMarksWhoCame: Handler = async (request, env, params) => {
   const result = await markWhoCame(env.DB, own.table, ids as string[]);
   if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
   return hostTableJson({ ok: true });
+};
+
+// POST /api/me/tables/:id/guests {name, phone?}. After the table, the host adds
+// someone who came without a seat (hostTableGuests.ts addGuestWhoCame).
+const handleHostAddsGuestWhoCame: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  const body = await request.json().catch(() => null) as { name?: unknown; phone?: unknown } | null;
+  const added = await addGuestWhoCame(env.DB, own.table, body ?? {});
+  if ('refused' in added) return restError(added.refused.status, added.refused.error, added.refused.code);
+  await buildActivityLog(env, 'attendee_added', `Host added ${String(body?.name ?? '').trim().slice(0, 80)} as came`,
+    getUserEmail(request), 'event_attendee', added.attendee_id, own.table.account_id).run();
+  return hostTableJson(added, 201);
 };
 
 // POST /api/me/tables/:id/guests/:attendeeId/thanks-link. The same after-sit
@@ -35358,6 +35377,7 @@ const routes: [string, string, Handler][] = [
   ['PUT',    '/api/me/tables/:id/withdraw', handleWithdrawHostedTable],
   ['POST',   '/api/me/tables/:id/again', handleSameTableAgain],
   ['PUT',    '/api/me/tables/:id/came', handleHostMarksWhoCame],
+  ['POST',   '/api/me/tables/:id/guests', handleHostAddsGuestWhoCame],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/yes', handleHostSaysYes],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/no', handleHostSaysNo],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/release', handleHostReleasesSeat],
@@ -36310,6 +36330,12 @@ const requestHandler = {
   },
 
   async scheduled(event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
+    // The five-minute tick writes Your Table's Needs you emails and nothing else.
+    if (event.cron === NEEDS_YOU_MAIL_CRON) {
+      try { await sendNeedsYouMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com'); }
+      catch (error) { console.error('Needs you email tick failed', error); }
+      return;
+    }
     try { await retryKeptPhotoCleanup(env.DB, env.ATLAS_BUCKET); }
     catch (error) { console.error('Private setup photo cleanup failed', error); }
     // The scheduled jobs share one allowance. Record approval before cleanup or
@@ -36559,10 +36585,49 @@ const protectedHandler = {
 
 // Production config requires the shared gate. Unit route fixtures without runtime
 // bindings retain their own local budgets; the deployed configuration is tested.
+/**
+ * Who may read a tea's source (vendor, supplier) in an answer: an owner or
+ * curate manager of the shop asked about, or platform staff. The private
+ * connector at /mcp checks its own token scopes per tool, on its own shop.
+ * Everyone else (the public, a shared link, a customer, another store) gets
+ * the answer with the source taken out. See sourceLock.ts.
+ */
+async function mayViewSource(request: Request, env: Env): Promise<boolean> {
+  const path = new URL(request.url).pathname;
+  if (path.startsWith('/mcp/public')) return false;
+  if (path === '/mcp' || path.startsWith('/mcp/')) {
+    // The private connector's token may be a viewer's or a staff member's with
+    // read scopes, whose tools name vendors: decide by the token's own person.
+    const bearer = isAuthed(request)?.trim();
+    if (!bearer || !env.DB) return false;
+    const held = await env.DB.prepare(
+      `SELECT t.account_id, t.user_id, u.platform_role FROM mcp_tokens t JOIN users u ON u.id = t.user_id
+        WHERE t.token_hash = ? AND t.revoked_at IS NULL`
+    ).bind(await sha256Hex(bearer)).first<{ account_id: string; user_id: string; platform_role: string | null }>();
+    if (!held) return false;
+    if (held.platform_role === 'platform_owner' || held.platform_role === 'platform_admin') return true;
+    try { await requireCurateManager(env.DB, { accountId: held.account_id, userId: held.user_id }); return true; } catch { return false; }
+  }
+  const token = isAuthed(request);
+  if (!token || !env.DB) return false;
+  if (parseToken(token)?.sub === 'env-admin' && await classifyToken(token, env.JWT_SECRET) === 'valid') return true;
+  const ctx = await getActiveAccount(request, env);
+  if ('error' in ctx) return false;
+  if (ctx.isPlatform) return true;
+  try { await requireCurateManager(env.DB, { accountId: ctx.accountId, userId: ctx.userId }); return true; } catch { return false; }
+}
+
+const sourceLockedHandler = {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
+    const response = await protectedHandler.fetch(request, env, ctx);
+    return lockSource(response, () => mayViewSource(request, env));
+  },
+};
+
 export default {
   fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
-    if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return protectedHandler.fetch(request, env, ctx);
-    return guardFetch(request, env, ctx, protectedHandler, { project: 'teajia', classify: classifyTeajiaRequest }).then(response => noteAgentRefusal(request, response, env.DB, ctx));
+    if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return sourceLockedHandler.fetch(request, env, ctx);
+    return guardFetch(request, env, ctx, sourceLockedHandler, { project: 'teajia', classify: classifyTeajiaRequest }).then(response => noteAgentRefusal(request, response, env.DB, ctx));
   },
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
     if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return protectedHandler.scheduled(event, env, ctx);

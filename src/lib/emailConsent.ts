@@ -19,6 +19,10 @@ export const ACCOUNT_EMAIL_TEAJIA_LABEL = 'Teajia may email me about new teas an
 /** The account page: what a host's box means. */
 export const ACCOUNT_EMAIL_HOSTS_HEADING = 'Hosts who may email me';
 
+/** Your Table's Needs you notes: at most one an hour, never during a sit. */
+export const ACCOUNT_EMAIL_NEEDS_YOU_LABEL = 'Your Table emails you when something waits for you: at most one note an hour, never during a sit.';
+export const ACCOUNT_EMAIL_NEEDS_YOU_OFF = 'Your Table does not email you.';
+
 /** Said once on the account page, where it matters. */
 export const ORDER_EMAILS_LINE = 'Emails about orders and updates will always come to me.';
 

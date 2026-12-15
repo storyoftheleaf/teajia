@@ -237,11 +237,10 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         key={`offer-${offer.id}`}
         testId="ledger-ask-seat-offer"
         tile={<LedgerTile photo={offer.photo} mark={dayMark(offer.event_date, offer.timezone)} />}
-        title={`A seat has opened at ${offer.title}`}
-        meta={dayWords(offer.event_date, offer.timezone)}
-        note={`Held for you until ${heldUntil(offer.until, offer.timezone)}.`}
+        title={offer.title}
+        note={`Held till ${heldUntil(offer.until, offer.timezone)}`}
         to={pass}
-        actions={[{ label: 'Claim it', to: pass, primary: true }]}
+        actions={[{ label: 'Claim', to: pass, primary: true }]}
       />
     );
   });
@@ -252,7 +251,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         key={order.id}
         testId="ledger-ask-pay"
         tile={<LedgerTile mark={dayMark(order.created_at)} />}
-        title={`Order ${order.invoice_number} is waiting for your payment`}
+        title={`Order ${order.invoice_number} to pay`}
         meta={order.line_items_count > 0 ? `${order.line_items_count} ${order.line_items_count === 1 ? 'tea' : 'teas'}` : null}
         amount={formatOrderAmount(order.total_amount_usd, order.currency, rates ?? [])}
         to={path}
@@ -271,8 +270,8 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         key={`ask-${table.id}`}
         testId="ledger-ask-seat"
         tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
-        title={table.guests.requested === 1 ? 'One person asks for a seat' : cap(`${daysWord(table.guests.requested)} people ask for a seat`)}
-        meta={[table.title, dayWords(table.event_date, table.timezone), `${table.guests.confirmed} of ${table.seats} seats taken`].filter(Boolean).join(' · ')}
+        title={table.guests.requested === 1 ? 'A seat ask' : cap(`${daysWord(table.guests.requested)} seat asks`)}
+        meta={[table.title, `${table.guests.confirmed} of ${table.seats} taken`].filter(Boolean).join(' · ')}
         to={guestsPath(table.id)}
         actions={[{ label: 'Answer', to: guestsPath(table.id), primary: true }]}
       />
@@ -282,10 +281,10 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         key={`space-${ask.id}`}
         testId="ledger-ask-space"
         tile={<LedgerTile mark={dayMark(ask.date, ask.timezone)} />}
-        title={`${ask.host} asks to pour at ${ask.space}`}
-        meta={[ask.table, dayWords(ask.date, ask.timezone), `${ask.seats} ${ask.seats === 1 ? 'seat' : 'seats'}`].join(' · ')}
+        title={`${ask.host} asks to pour`}
+        meta={ask.space}
         actions={[
-          { label: 'Not this time', onClick: () => answerSpace.mutate({ id: ask.id, yes: false }), disabled: answerSpace.isPending },
+          { label: 'No', onClick: () => answerSpace.mutate({ id: ask.id, yes: false }), disabled: answerSpace.isPending },
           { label: 'Yes', onClick: () => answerSpace.mutate({ id: ask.id, yes: true }), disabled: answerSpace.isPending, primary: true },
         ]}
       />
@@ -297,10 +296,24 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
           key={`photos-${table.table_id}`}
           testId="ledger-ask-photos"
           tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
-          title={table.count === 1 ? 'A guest offered a photograph' : cap(`${daysWord(table.count)} photographs offered by guests`)}
-          meta={[table.title, dayWords(table.event_date, table.timezone)].join(' · ')}
+          title={table.count === 1 ? 'A guest photo' : cap(`${daysWord(table.count)} guest photos`)}
+          meta={table.title}
           to={path}
           actions={[{ label: 'Look', to: path, primary: true }]}
+        />
+      );
+    }),
+    ...(needsYou.data?.who_came ?? []).map(table => {
+      const path = `${HOST_TABLE_PATH}/${encodeURIComponent(table.table_id)}?part=after`;
+      return (
+        <LedgerAsk
+          key={`came-${table.table_id}`}
+          testId="ledger-ask-who-came"
+          tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
+          title="Save who came"
+          meta={[table.title, `${table.count} ${table.count === 1 ? 'guest' : 'guests'}`].join(' · ')}
+          to={path}
+          actions={[{ label: 'Save', to: path, primary: true }]}
         />
       );
     }),
@@ -311,8 +324,8 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
           key={`teas-${table.table_id}`}
           testId="ledger-ask-teas"
           tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
-          title={table.count === 1 ? 'A guest asked for a tea' : cap(`${daysWord(table.count)} teas asked for by guests`)}
-          meta={[table.title, dayWords(table.event_date, table.timezone)].join(' · ')}
+          title={table.count === 1 ? 'A tea asked for' : cap(`${daysWord(table.count)} teas asked for`)}
+          meta={table.title}
           to={path}
           actions={[{ label: 'Answer', to: path, primary: true }]}
         />
@@ -323,11 +336,11 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         key={grant.id}
         testId="pay-access-request"
         tile={<LedgerTile mark={[(grant.user_name || '·').charAt(0).toUpperCase()]} />}
-        title={`${grant.user_name} asked to see your payment details`}
+        title={`${grant.user_name} asks for pay details`}
         meta={sinceLine(grant)}
         actions={[
-          { label: 'Decline', onClick: () => onDeclinePayAccess?.(grant.id), disabled: payAccessBusy },
-          { label: 'Approve', onClick: () => onApprovePayAccess?.(grant.id), disabled: payAccessBusy, primary: true },
+          { label: 'No', onClick: () => onDeclinePayAccess?.(grant.id), disabled: payAccessBusy },
+          { label: 'Yes', onClick: () => onApprovePayAccess?.(grant.id), disabled: payAccessBusy, primary: true },
         ]}
       />
     )),

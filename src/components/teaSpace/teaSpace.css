@@ -379,6 +379,10 @@
   .tsp-walk-photos { margin: var(--space-6) 0 0; max-width: 48rem; }
 }
 
+/* The sits held at a space (TeaSpacePage "Sits here"): the Tea table's own pieces, the first with no gap above. */
+.tsp-sits { margin-top: var(--space-6); max-width: 48rem; }
+.tsp-sits > :first-child { padding-top: 0; }
+
 /* A tea space's other photographs (TeaSpacePage): two across on a phone, three on desktop. */
 .tsp-gallery {
   display: grid;
