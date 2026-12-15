@@ -240,6 +240,7 @@ import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
 const AdvisePage = lazyPreload(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })), PageOutline);
 const AboutPage = lazyPreload(() => import('./AboutPage'), PageOutline);
 import PrivacyPage from './pages/PrivacyPage';
+const ContactPage = lazyPreload(() => import('./pages/ContactPage'), PageOutline);
 import PhotographsPage from './pages/PhotographsPage';
 // The home page. Imported statically, as the page it replaced was: it is the
 // route most visitors land on, and behind lazy() the first paint is the shell
@@ -980,11 +981,8 @@ const AppContent = () => {
         <LeftSidebar activeSection={activeSection} onNavigate={setActiveSection} onAccountClick={handleOpenAccount} onCartClick={handleOpenCart} onSearchClick={() => { window.dispatchEvent(new CustomEvent('dismiss-tasting-overlay')); setShowAccountModal(false); setAccountInitialView(undefined); setShowGlobalSearch(true); }} cartItemCount={cart.length} />
       )}
 
-      {/* Main Content Area. Every route now clears the sidebar on the desk,
-          public included: it used to run full width under a floating bar, and
-          with the bar gone that left the content sitting under the sidebar.
-          Below lg the sidebar is not there and the bar is, which is what
-          pb-nav-gap-lg on main is for. */}
+      {/* Main Content Area. Every route clears the sidebar on the desk, public
+          included. Below lg the bar is there instead, which pb-nav-gap-lg on main is for. */}
       <div className={`flex-1 min-w-0 min-h-0 flex flex-col relative ${
         isFocusedShareRoute
           ? 'lg:ml-0 lg:max-w-none'
@@ -1263,6 +1261,7 @@ const AppContent = () => {
                 </Route>
                 <Route path="/about" element={<ErrorBoundary><AboutPage /></ErrorBoundary>} />
                 <Route path="/privacy" element={<ErrorBoundary><PrivacyPage /></ErrorBoundary>} />
+                <Route path="/contact" element={<ErrorBoundary><ContactPage /></ErrorBoundary>} />
                 <Route path="/photographs" element={<ErrorBoundary><PhotographsPage /></ErrorBoundary>} />
                 <Route path="/mcp" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><McpPage /></Suspense></ErrorBoundary>} />
                 {/* /compass is admin-only at /admin/compass, public route removed.

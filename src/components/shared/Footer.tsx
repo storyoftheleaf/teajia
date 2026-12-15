@@ -51,7 +51,8 @@ function sections(): { name: string; to: string; links: FooterLinkItem[] }[] {
 const HOUSE: FooterLinkItem[] = [
   { label: 'About', to: '/about' },
   { label: 'Instagram', href: INSTAGRAM_URL },
-  { label: 'Write to us', href: 'mailto:hello@teajia.com' },
+  // Every way to reach Teajia on one page (Adrian, 2026-12-15).
+  { label: 'Contact', to: '/contact' },
   // Privacy stands with the house's own pages, not in the copyright line (Adrian, 2026-12-13).
   { label: 'Privacy', to: '/privacy' },
 ];
