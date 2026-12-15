@@ -21,32 +21,39 @@ the one part it belongs to, never twice.
 | 4 | About this tea | The reading: the lot, its name, its place and kind, its years, what people notice | below |
 | 5 | Wisdom | The pages behind every word, one tap away | [TEA_WISDOM_BASE.md](TEA_WISDOM_BASE.md) |
 
-### Who we write for: someone just getting into tea
+### Who we write for: someone who already drinks loose-leaf tea
 
-Adrian (2026-12-15, on the first sample): "you're speaking only to experts, not
-people who are just getting into tea ... your goal is to not have every single
-thing on it, but the relevant things." Every line is written for a reader who
-knows what tea is and little more. Experts lose nothing by it.
+Adrian (2026-12-15), on the first sample: "you're speaking only to experts". On the
+second: "actually too newcomer ... Assume that they have some tea knowledge. This is
+a tea site ... not extremely advanced. But if you're saying stuff like that, it's
+going to turn away the more advanced people." The reader knows what oolong, pu'er
+and gongfu are, and has bought tea before. They don't know this tea's strain,
+place or story. That is what the page is for.
 
-- **The friend test.** If a sentence needs tea knowledge to follow, say it in
-  everyday words or cut it. "The original bush a line was grown from" fails;
-  "most Dancong is grown from cuttings of a few famous old bushes, and this leaf
-  is from one of those old bushes itself" passes.
+- **Never explain the basics of the family.** No "Dancong is an oolong", "made from
+  one bush and never mixed", "nothing is added", "pu'er is a fermented tea". If a
+  sentence is true of every tea of its family, it does not belong on this tea's page.
+- **This strain, not its family.** Spend the words on the narrowest thing the tea
+  is: the line, aroma type, village, bush, year. "Talk about this specific strain"
+  (Adrian, 2026-12-15).
+- **Plain words for what's particular.** A word only a specialist knows (mother
+  tree, a line's name, a grade word) gets one plain sentence. "The original bush a
+  line was grown from" fails; "the plant every Jilong Kan bush was grown from" passes.
 - **Say what kind of thing a name is, the first time.** A Chinese name read bare
-  could be a person, a place or a tea. Write "Zhi Lan Xiang, one of the
-  orchid-scented kinds of Dancong", "Wudong, a peak of Phoenix Mountain". Headings
-  too: a variety's notice is headed by its plain name ("orchid-scented Dancong in
-  general"), from the heading of its `notice-<variety>` section, which reads
-  "What people often notice in <plain name>".
+  could be a person, a place or a tea: "Zhi Lan Xiang, the orchid-scented Dancong",
+  "Wudong, a peak of Phoenix Mountain".
 - **The relevant things, not everything.** Keep what helps someone trust and
-  choose this tea: where it grew, how old the bush or the tea is, what makes it
-  rare, what kind of tea it is. Leave out the rest, even when it is true.
-- **Don't translate what the title already says.** The English title carries
-  the plain meaning (Aged, Mother Tree); the pinyin under it needs no glossing
-  word by word. Explain a name word only when it is not plain English and matters.
+  choose this tea. Don't translate what the English title already says (Aged,
+  Mother Tree).
+- **No care advice.** How to keep or brew a kind of tea is general and often wrong
+  for this lot (a fresh-roast resting tip on a 2006 tea). It is never on a tea's page.
 - **Not the packaging and not the trail back to the seller.** No wrapping,
   brushwork, stamps, seals or seller details. A mark's meaning can be said in plain
-  words ("put away as a treasured reserve") without describing the mark.
+  words ("put away as a treasured reserve").
+
+The knowledge stays on the page where the reader is choosing: no "Read more in
+Wisdom" under each part (Adrian, 2026-12-15), and the page reads in one order, the
+tea's own text, then its strain and place, then what people notice.
 
 ### About this tea, in order
 
@@ -70,8 +77,8 @@ the most, because it is what shows before Read more.
 4. **Its years** (`age`, aged or kept teas only). How long, and how it was kept
    when the record says. On an aged tea the keeping is what a careful buyer most
    wants to know; ask the seller for it (NEW-TEA.md step 2) rather than guess.
-5. **The kind** (`type`). The narrowest kind the tea is, enough to place it,
-   never the whole Wisdom page.
+5. **The kind** (`type`). The narrowest kind the tea is (aroma type, line), never
+   the family's basics, and only what is particular to it.
 6. **What people often notice in <the narrowest kind>.** Always last, always about
    the kind, never claimed for this lot (memory `tea-wisdom-type-knowledge`). The
    narrowest kind is the aroma type, line or variety, not the family (NEW-TEA.md
@@ -100,27 +107,21 @@ claim against a live page before quoting it.
 - **white2tea** sells on wit and withholds origin. Leave all of it: Teajia's
   trust comes from saying everything that is known, plainly.
 
-### A worked example (Aged Jilong Kan Mother Tree Dancong, 2026-12-15, second draft)
+### A worked example (Aged Jilong Kan Mother Tree Dancong, 2026-12-15, third draft)
 
-The first draft described the wrapping and the stamp, glossed every pinyin word
-and used "line", "cuttings" and "Zhi Lan Xiang" as if the reader knew them.
-Adrian's notes on it are the section above. The second:
+The first draft spoke to experts (packaging, every pinyin word glossed, "line" and
+"cuttings" unexplained). The second spoke to beginners ("Dancong is an oolong ...
+nothing is added") and the page under it gave a fresh-roast storage tip. The third:
 
-> This leaf comes from a single tea bush on Phoenix Mountain in Guangdong, about
-> 300 years old. It was made in 2006 and put away as a treasured reserve.
+> This leaf is from the Jilong Kan mother bush on Phoenix Mountain, the plant,
+> about 300 years old, that every Jilong Kan bush was grown from. It was made in
+> 2006 and put away as a treasured reserve.
 >
-> Most Dancong today is grown from cuttings of a few famous old bushes. This leaf
-> is from one of those old bushes itself, the one a whole family of younger bushes
-> was grown from, which is what mother tree means. The family is called Jilong Kan,
-> chicken-coop cover, after the shape of the old bush, and it is one of the
-> orchid-scented kinds of Dancong, known as Zhi Lan Xiang.
+> Jilong Kan, chicken-coop cover, is named for the old bush's shape. It is one of
+> the Zhi Lan Xiang lines, the orchid-scented Dancong.
 >
-> Dancong is an oolong from Phoenix Mountain, made from the leaf of one bush at a
-> time and never mixed. Each kind is named for the flower or fruit its scent
-> recalls; nothing is added to it.
->
-> **Orchid-scented Dancong in general.** People often notice a fine orchid scent
-> that lasts, a full, sweet cup, and a sweetness that comes back after swallowing.
+> **Zhi Lan Xiang in general.** A fine orchid scent that lasts, a full, sweet cup,
+> and a sweetness that comes back after swallowing.
 
 ## The voice (Adrian's house voice — this is the core rule)
 

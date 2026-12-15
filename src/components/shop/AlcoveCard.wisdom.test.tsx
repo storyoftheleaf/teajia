@@ -141,6 +141,8 @@ describe('Wisdom in the shared product page', () => {
     expect(markup).toContain('data-claim-id="gong-ting:definition"');
     expect(markup).not.toMatch(/data-page-order|Add your own picture|View order|Your tea actions/i);
     expect(markup.indexOf('product-selected-by')).toBeGreaterThan(markup.indexOf('Follow the thread'));
-    expect(markup.indexOf('data-wisdom-style-references')).toBeGreaterThan(markup.indexOf('product-selected-by'));
+    // What people notice follows the Wisdom passages and comes before the threads away (Adrian, 2026-12-15).
+    expect(markup.indexOf('data-wisdom-style-references')).toBeGreaterThan(markup.indexOf('data-claim-id="gong-ting:definition"'));
+    expect(markup.indexOf('data-wisdom-style-references')).toBeLessThan(markup.indexOf('Follow the thread'));
   });
 });

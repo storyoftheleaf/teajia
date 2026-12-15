@@ -16,7 +16,7 @@ describe('AlcoveWisdomPassages', () => {
     expect(render(<AlcoveWisdomStyleReferences listing={EMPTY_LISTING_PASSAGES} />)).toBe('');
   });
 
-  it('shows each passage with its text, terms and a Wisdom link, anchored for its grid row, and never its scope', () => {
+  it('shows each passage with its text and terms on the page, anchored for its grid row, with no link away and never its scope', () => {
     const listing = resolveListingPassages(PILOT_FIXTURES['gong-ting-external'].facts, PILOT_FIXTURE_CLAIMS);
     const markup = render(<AlcoveWisdomPassages listing={listing} />);
     expect(markup).toContain('id="wisdom-passage-gong-ting-definition"');
@@ -24,17 +24,11 @@ describe('AlcoveWisdomPassages', () => {
     // Scope is an editing note for the Wisdom record, never shown to customers.
     expect(markup).not.toContain('Scope');
     expect(markup).toContain('宫廷');
-    expect(markup).toContain('href="/wisdom/grade/gong-ting#definition"');
-    expect(markup).toContain('Read more in Wisdom');
-    expect(markup).toContain('tap-target');
+    // The reader stays where they are choosing (Adrian, 2026-12-15).
+    expect(markup).not.toContain('Read more in Wisdom');
+    expect(markup).not.toContain('href=');
     expect(markup).not.toContain('What people often notice');
     expect(markup).not.toContain('data-citation-line');
-  });
-
-  it('links a sourced passage to its evidence in Wisdom', () => {
-    const listing = resolveListingPassages(PILOT_FIXTURES['gong-ting-external'].facts, PILOT_FIXTURE_CLAIMS);
-    const cited = { ...listing, passages: [{ ...listing.passages[0], claim: { ...listing.passages[0].claim, basis: 'sourced', sourceIds: ['s'] } as PublicClaim }] };
-    expect(render(<AlcoveWisdomPassages listing={cited} />)).toContain('href="/wisdom/grade/gong-ting#definition"');
   });
 
   it('shows the taste sentence under "What people often notice", naming no source, framed as the style', () => {

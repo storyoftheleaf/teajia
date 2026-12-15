@@ -179,9 +179,12 @@ export function ProductDetailLayout({
             {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
             {tasting}
             {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
-            {history}
-            {journal}
+            {/* One reading, in order (Adrian, 2026-12-15): the tea's own words, then what Wisdom knows of
+                its kind, then what people notice in that kind, and only then the threads away. */}
             {reading && <AlcoveAboutSection reading={reading} variant="page" />}
+            {history}
+            {styleReference}
+            {journal}
             {related}
             {selectedBy.length > 0 && (
               <section aria-label="Selected by" className="mx-5 mt-4" data-testid="product-selected-by">
@@ -202,7 +205,6 @@ export function ProductDetailLayout({
                 ))}
               </section>
             )}
-            {styleReference}
           </div>
         </div>
         <div aria-hidden="true" className="h-40 lg:h-8" />
