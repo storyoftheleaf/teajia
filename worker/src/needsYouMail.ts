@@ -32,7 +32,9 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
   const at = now.toISOString();
   const upcoming = `substr(COALESCE(e.event_end_date, e.event_date), 1, 10) >= substr(?, 1, 10)`;
   const live = `e.host_user_id IS NOT NULL AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'archived')`;
-  const { results } = await db.prepare(
+  // D1 allows five terms in one compound SELECT, so offers and the rest are two reads in one batch.
+  type Row = { user_id: string; key: string; kind: NeedKind; tbl: string | null };
+  const [offers, rest] = await db.batch<Row>([db.prepare(
     `SELECT a.user_id, 'offer:' || a.id AS key, 'offer' AS kind, e.title AS tbl
        FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
       WHERE a.user_id IS NOT NULL AND a.status = 'waitlist' AND a.claim_expires_at IS NOT NULL
@@ -46,8 +48,9 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
         AND 1 = (SELECT count(*) FROM event_attendees other WHERE other.event_id = a.event_id
           AND other.account_id = a.account_id AND lower(trim(other.email)) = lower(trim(a.email))
           AND ${hasApprovedSeatSourceSql('other')})
-     UNION ALL
-     SELECT e.host_user_id, 'seat:' || a.id, 'seat', e.title
+      LIMIT 1000`,
+  ).bind(at, at), db.prepare(
+    `SELECT e.host_user_id AS user_id, 'seat:' || a.id AS key, 'seat' AS kind, e.title AS tbl
        FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
       WHERE ${live} AND a.status = 'requested' AND ${upcoming}
      UNION ALL
@@ -66,8 +69,8 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
       WHERE o.personal_inventory_user_id IS NOT NULL AND o.owner_user_id = o.personal_inventory_user_id
         AND o.status = 'active' AND s.status = 'asked' AND e.event_date >= datetime(?, '-1 day')
       LIMIT 2000`,
-  ).bind(at, at, at, at, at).all<{ user_id: string; key: string; kind: NeedKind; tbl: string | null }>();
-  return (results ?? []).map(row => ({ user_id: row.user_id, key: row.key, kind: row.kind, table: (row.tbl ?? '').trim() || 'your table' }));
+  ).bind(at, at, at)]);
+  return [...(offers.results ?? []), ...(rest.results ?? [])].map(row => ({ user_id: row.user_id, key: row.key, kind: row.kind, table: (row.tbl ?? '').trim() || 'your table' }));
 }
 
 const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
