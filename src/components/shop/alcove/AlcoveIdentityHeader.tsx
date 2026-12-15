@@ -63,7 +63,7 @@ interface AlcoveIdentityHeaderProps {
  * unused one costs nothing, since a filter def is only evaluated where a
  * `filter: url(...)` actually references it.
  */
-const LabelStockFilter: React.FC = () => (
+export const LabelStockFilter: React.FC = () => (
   <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
     <defs>
       <filter id="teajia-label-stock" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">

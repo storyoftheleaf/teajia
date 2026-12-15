@@ -4,6 +4,7 @@ import { shouldRetryQuery } from './lib/serviceAvailability';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { PageLinks } from './lib/pageLinks';
 import { QueryClient } from '@tanstack/react-query';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persister';
@@ -89,6 +90,7 @@ root.render(
         }}
       >
         <BrowserRouter>
+          <PageLinks />
           {LibraryPreviewPage && window.location.pathname === '/dev/library-preview'
             ? <ThemeProvider><React.Suspense fallback={<p>Loading Library preview…</p>}><LibraryPreviewPage /></React.Suspense></ThemeProvider>
             : <App />}

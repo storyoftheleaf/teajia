@@ -51,7 +51,7 @@ export function PourInvites({ tableId, detail }: HostTablePartProps) {
   return (
     <section aria-labelledby="host-part-pourers" className="space-y-3" data-testid="pour-invites">
       <h3 id="host-part-pourers" className={TYPOGRAPHY_CLASSES.h3}>Who pours with you</h3>
-      <p className={hostSmallText}>Ask someone to bring their teas. They choose the hours they’ll be there, and guests can buy what they pour.</p>
+      <p className={hostSmallText}>Ask someone to bring their teas. They choose the hours they’ll be there, and guests see what they poured.</p>
       {pourers.length > 0 && (
         <ul className="space-y-3">
           {pourers.map(pourer => (

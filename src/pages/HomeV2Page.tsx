@@ -512,6 +512,7 @@ const Plate: React.FC<PlateProps> = ({ label, to, title, body, meta, links, src,
   return (
     <Link
       to={to}
+      data-glide
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       className={`${shell} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/40`}

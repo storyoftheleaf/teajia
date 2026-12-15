@@ -507,6 +507,12 @@ input[type="number"]::-webkit-outer-spin-button {
 /* A page outline holds back for a moment, so a fast open shows nothing. */
 .outline-in { animation: outline-in 0.25s ease-out 0.15s backwards; }
 @keyframes outline-in { from { opacity: 0; } }
+/* What you touched comes with you (src/lib/pageLinks.ts): the tapped title
+   and photo move onto the new page, and the rest of the page fades across. */
+::view-transition-group(glide-title),
+::view-transition-group(glide-photo) { animation-duration: 0.34s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.2s; }
 @media (prefers-reduced-motion: reduce) {
   .shimmer-warm::after { animation: none; display: none; }
   .outline-in { animation: none; }
@@ -5816,16 +5822,7 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .list-controls-search-icon { flex: none; color: var(--tea-text-dim); }
 .list-controls-search-input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--tea-text); font-size: var(--fs-ui-16); }
 .list-controls-search-input::placeholder { color: var(--tea-text-dim); }
-.tea-summary-title { font-size: var(--fs-ui-22); line-height: var(--lh-card-title); }
-.tea-summary-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-2); row-gap: 0; min-width: 0; }
-.tea-summary-meta > * + *::before { content: '·'; margin-right: var(--space-2); color: var(--tea-text-sec); }
-.tea-summary-meta > * { display: inline-flex; align-items: center; width: auto; }
-.tea-summary-meta .library-inline-value > button, .tea-summary-meta .library-given-name > button { width: auto; }
-.tea-summary-plain .library-inline-value > button { min-height: var(--tap-min); }
 .tea-path-go { padding: 0; }
-.tea-summary-meta .tap-target { min-width: 0; }
-/* Header lines sit at text spacing; each tap area still reaches 44px, overlapping its neighbours' empty space. */
-.tea-summary-plain .tap-target { margin-block: calc((var(--control-h-sm) - var(--tap-min)) / 2); }
 /* Tea details: next step, Choose and Reject, and one compact action in one row. */
 .tea-path-lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); }
 .tea-path-toggle { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); min-width: 0; text-align: left; }
@@ -5972,3 +5969,74 @@ body:has(.nav-storey) .edge-fade {
 @media (min-width: 1024px) {
   .site-footer-photo { height: var(--footer-photo-h-desk); object-position: 50% 55%; }
 }
+
+/* The top of Tea details (TeaRecordTop): the shop's label plate carries the
+   three names at reading size, not the shop's display size (Adrian,
+   2026-12-15: "The words don't have to be as big"), and boxes under it hold
+   what is chosen or typed. Every line and box is one tap to change. */
+.tea-record-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-6) var(--space-6) var(--space-4);
+  text-align: center;
+  border-radius: var(--radius-control);
+}
+.tea-record-plate .library-inline-value { width: 100%; }
+.tea-record-plate .library-inline-value > button {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-1);
+  text-align: center;
+  min-height: var(--tap-min);
+}
+.tea-record-plate__title { font-size: var(--fs-ui-20); line-height: var(--lh-page-title); }
+.tea-record-plate__pinyin { font-size: var(--fs-ui-14); line-height: var(--lh-card-title); }
+.tea-record-plate__han { font-size: var(--fs-ui-16); letter-spacing: 0.2em; }
+.tea-record-plate__cue { flex-shrink: 0; color: rgb(var(--tea-gold-rgb) / 0.7); }
+.tea-record-plate textarea, .tea-record-plate input { text-align: center; }
+
+.tea-record-fields { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) 0 var(--space-1); }
+.tea-record-fields__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.tea-record-field.btn-field,
+.tea-record-field--typed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: auto;
+  min-height: var(--space-12);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-w) solid var(--tea-border);
+  border-radius: var(--radius-control);
+  background: rgb(var(--tea-text-rgb) / 0.03);
+  white-space: normal;
+  text-align: left;
+}
+.tea-record-field--typed { flex-direction: column; align-items: stretch; gap: 0; justify-content: center; }
+.tea-record-field--typed:focus-within { border-color: var(--tea-gold); }
+.tea-record-field__label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui-10);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tea-text-sec);
+}
+.tea-record-field__value { display: block; font-size: var(--fs-ui-15); font-weight: var(--fw-normal); color: var(--tea-text); }
+.tea-record-field--typed .library-inline-value > button { display: inline-flex; align-items: baseline; gap: var(--space-1); min-height: var(--control-h-sm); }
+.tea-record-field__face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h-lg);
+  height: var(--control-h-lg);
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px dashed rgb(var(--tea-gold-rgb) / 0.5);
+  color: var(--tea-gold-lt);
+}
+/* The shared Button wraps its words in one span: lay that span out as the row. */
+.tea-record-field.btn-field > span { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-width: 0; }

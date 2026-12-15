@@ -1,7 +1,7 @@
 // The pour invite (Adrian, 2026-12-13, look A, "the card stack"): someone a
 // host asked opens their own link. "You're invited to share your teas with
 // us. Will you join?" The gathering in a few small cards (day and place, how
-// it runs, that guests can buy what they pour), then the reply: the hours they
+// it runs, to bring a tea they love), then the reply: the hours they
 // will be there, locked in ("I'll be there sometime from 3 to 6"), never only
 // "when I'm free"; anything they need; an email and its code, which makes the
 // account. The invite only confirms. Setting up their place comes after.
@@ -100,8 +100,8 @@ function Invite({ token, invite }: { token: string; invite: PourInvite }) {
         </section>
       )}
       <section className={card} aria-label="Your teas">
-        <p className="font-body text-ui-15 text-tea-text">Guests can buy the teas you pour.</p>
-        <p className="mt-1 font-body text-ui-14 text-tea-text-sec">They pay you directly. After your yes you’ll have your own place on Teajia to keep your teas in.</p>
+        <p className="font-body text-ui-15 text-tea-text">Bring a tea you love.</p>
+        <p className="mt-1 font-body text-ui-14 text-tea-text-sec">Guests will see what you poured, and its story stays with the gathering. After your yes you’ll have your own place on Teajia to keep your teas in.</p>
       </section>
       {joined && !changing
         ? <Joined invite={invite} onChange={() => setChanging(true)} />
@@ -118,7 +118,7 @@ function Joined({ invite, onChange }: { invite: PourInvite; onChange: () => void
       <p className="font-body text-ui-15 text-tea-text">
         You’re joining{from && until ? <>, there from <span className="font-sans tabular-nums">{clockWords(from)}</span> to <span className="font-sans tabular-nums">{clockWords(until)}</span></> : null}.
       </p>
-      <p className="font-body text-ui-14 text-tea-text-sec">Next, add a tea you’ll pour. One name is enough to begin; a photo and a price can come later.</p>
+      <p className="font-body text-ui-14 text-tea-text-sec">Next, add a tea you’ll pour. One name is enough to begin; a photo and a few words can come later.</p>
       <div className="flex flex-wrap gap-2">
         <Link to="/account/cellar?add=1" className="btn-primary">Add a tea</Link>
         <Link to="/account" className="btn-secondary">Your Table</Link>

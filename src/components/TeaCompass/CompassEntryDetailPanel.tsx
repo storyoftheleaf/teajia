@@ -1,17 +1,13 @@
 import '../../styles/manage-rooms.css';
 import { useQueryClient } from '@tanstack/react-query';
 import { TeaCup } from '../TeaCupIcon';
-import { TeaPanelSummary } from '../tea/TeaPanelSummary';
 import { useProducts } from '../../admin/hooks/useAdminData';
 import { useSupplierCodes } from '../../admin/hooks/useTeaShortCode';
 import { teaShortCode } from '../../lib/shortCodes';
 import { sharedStockRecordId, sharedStockRecordHref } from '../../lib/sharedTeaRecord';
 import { CurateRecordTools } from '../curate/CurateRecordTools';
 import { syncCompassEntries, hydrateCompassEntries } from '../../lib/teaCompassSync';
-import { LibraryInlineValue } from './LibraryInlineValue';
-import { LibraryGivenName } from './LibraryGivenName';
-import { LibrarySupplierActions } from './LibrarySupplierActions';
-import { libraryIdentity, libraryInlinePatch, libraryCardAmounts, type LibraryInlineField } from './libraryCardWorkflow';
+import { libraryCardAmounts } from './libraryCardWorkflow';
 import { BottomSheet } from '../shared/BottomSheet';
 import { StructuredTeaFields } from './StructuredTeaFields';
 import { useTeaSupplier } from '../curate/TeaSourcingConnections';
@@ -51,7 +47,7 @@ import { RejectReasonSheet } from '../curate/RejectReasonSheet';
 import { SampleChoice } from '../curate/SampleChoice';
 import { TastingEndQuestion } from '../curate/TastingEndQuestion';
 import { useStepParam } from '../../hooks/useStepParam';
-import { WhoseTeaButton } from '../curate/WhoseTeaButton';
+import { TeaRecordTop } from '../curate/TeaRecordTop';
 import { requestRecordOnOpen } from '../curate/recordOnOpen';
 import { useCommitAndPromote } from './useCommitAndPromote';
 import { useSampleCartStore } from '../../samples/sampleCartStore';
@@ -212,7 +208,6 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     void syncNotes().catch(() => {});
   };
   const openMaterial = () => { setActiveSection('tea'); requestAnimationFrame(() => materialRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
-  const identity = libraryIdentity(entry);
   const rejected = entryIsRejected(entry);
   const shortCode = teaShortCode(supplierCodes.get(entry.linkedCustomerId || entry.vendorId || '') ?? null, entry.vendorTeaNumber, entry.category);
   const amounts = libraryCardAmounts(entry, 'source');
@@ -224,11 +219,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     if (current.accountScopeId !== accountScopeId || current.accountScopeRevision !== accountScopeRevision || !current.getEntry(entry.id)?.synced) throw new Error('Saved on this device; sync is pending. Retry.');
   };
   const saveGivenName = (value: string) => savePatch({ givenName: value.trim() || null, shopName: null });
-  const saveField = (field: LibraryInlineField) => (value: string) => savePatch(libraryInlinePatch(entry, field, value));
   const chosenName = (entry.givenName ?? entry.shopName)?.trim();
   const hasChosenName = !!chosenName && chosenName !== entry.name.trim();
-  const editChosenName = <LibraryGivenName entry={entry} emptyLabel="Add name" className={hasChosenName ? 'text-ui-17 font-medium text-tea-text' : 'text-tea-gold-lt'} onSave={saveGivenName} />;
-  const editSourceName = <LibraryInlineValue multiline value={identity.name} display={identity.name || 'Name this tea'} label="Tea name" onSave={saveField('name')} />;
   if (onePage) {
     const jumpTo = (id: string) => {
       setJumpAt(id === 'tea' ? null : id, { refine: true });
@@ -251,23 +243,13 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     </div>;
     return <div className="tea-record-panel tea-panel-one-page flex h-full min-w-0 flex-col" data-testid="library-entry-detail" data-arrangement="one-page">
     <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-nav-gap" data-testid="tea-record-scroll">
-      <div className="flex items-start gap-2 pt-1">
-        <div className="min-w-0 flex-1">
-          <TeaPanelSummary plain
-            title={hasChosenName ? editChosenName : editSourceName}
-            subtitle={hasChosenName ? editSourceName : undefined}
-            metadata={<>{linkedSupplier.name || entry.vendorName
-              ? <LibrarySupplierActions asName supplierId={linkedSupplier.id ?? entry.vendorId} supplierName={linkedSupplier.name || entry.vendorName || 'Supplier'} onRenamed={() => { if (accountScopeId) void hydrateCompassEntries(accountScopeId); }} />
-              : <WhoseTeaButton onPick={vendor => savePatch({ vendorId: vendor.id, vendorName: vendor.name })} />}</>}
-            facts={<>
-              {entry.type && <span>{entry.type}</span>}
-              <LibraryInlineValue value={identity.year} display={identity.year || 'Add year'} label="Year" onSave={saveField('year')} />
-              {shortCode && <span className="tabular-nums" data-testid="library-card-code">{shortCode}</span>}
-            </>}
-          />
-        </div>
-        {!previewEntry && <Button variant="icon" type="button" className={`tap-target shrink-0${tagCount ? ' text-tea-gold' : ''}`} aria-label={tagWords} title={tagWords} onClick={onTags}><Tag size={16} aria-hidden="true" /></Button>}
-        {onShare && <Button variant="icon" type="button" className="tap-target shrink-0" aria-label="Share" onClick={() => onShare(entryId)}><Share2 size={16} /></Button>}
+      <div className="pt-1">
+        <TeaRecordTop entry={entry} savePatch={savePatch} saveGivenName={saveGivenName} code={shortCode}
+          vendor={linkedSupplier.name || entry.vendorName ? { id: linkedSupplier.id ?? entry.vendorId, name: linkedSupplier.name || entry.vendorName || 'Supplier' } : null}
+          aside={<>
+            {!previewEntry && <Button variant="icon" type="button" className={`tap-target shrink-0${tagCount ? ' text-tea-gold' : ''}`} aria-label={tagWords} title={tagWords} onClick={onTags}><Tag size={16} aria-hidden="true" /></Button>}
+            {onShare && <Button variant="icon" type="button" className="tap-target shrink-0" aria-label="Share" onClick={() => onShare(entryId)}><Share2 size={16} /></Button>}
+          </>} />
       </div>
       {!previewEntry && !purchases.isLoading ? <TeaPathLine lead path={path} actions={pathActions} /> : null}
       {pairRow}
@@ -394,21 +376,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     </header>}
     <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-nav-gap" data-testid="tea-record-scroll">
       <div className="pt-1">
-        <TeaPanelSummary plain
-          title={hasChosenName ? editChosenName : editSourceName}
-          subtitle={hasChosenName ? editSourceName : undefined}
-          metadata={<>
-            {/* The supplier's name opens their shared record (no pencil). */}
-            {linkedSupplier.name || entry.vendorName
-              ? <LibrarySupplierActions asName supplierId={linkedSupplier.id ?? entry.vendorId} supplierName={linkedSupplier.name || entry.vendorName || 'Supplier'} onRenamed={() => { if (accountScopeId) void hydrateCompassEntries(accountScopeId); }} />
-              : <WhoseTeaButton onPick={vendor => savePatch({ vendorId: vendor.id, vendorName: vendor.name })} />}
-          </>}
-          facts={<>
-            {entry.type && <span>{entry.type}</span>}
-            <LibraryInlineValue value={identity.year} display={identity.year || 'Add year'} label="Year" onSave={saveField('year')} />
-            {shortCode && <span className="tabular-nums" data-testid="library-card-code">{shortCode}</span>}
-          </>}
-        />
+        <TeaRecordTop entry={entry} savePatch={savePatch} saveGivenName={saveGivenName} code={shortCode}
+          vendor={linkedSupplier.name || entry.vendorName ? { id: linkedSupplier.id ?? entry.vendorId, name: linkedSupplier.name || entry.vendorName || 'Supplier' } : null} />
       </div>
       {/* The next step is the record's one primary button; the whole path
           folds beneath it (Adrian, 2026-11-29). */}

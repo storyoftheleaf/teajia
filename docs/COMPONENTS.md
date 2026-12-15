@@ -80,7 +80,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | A tea's writing (types, places, producers) | the Wisdom Base, never text written on the page | `docs/TEA_WISDOM_BASE.md` |
 | A tea on a list or order | `TeaCard`, `TeaCardTitle`, `TeaCardMetric`, `TeaCardControlRow` | `src/components/tea/TeaCard.tsx` |
 | One quiet guide line on top of a tea card: what the tea waits for, and its one action as a gold word (a button or a link); `lead` lights the card's own Reject and Want pair or its cup as the action instead of adding a word. `TeaCard` takes it as `guide`; the Library card (`BrowseCard`) takes a `guide` step and draws it, which is how Waiting shows a tea as its real Library card. A step may carry `below` (choices drawn under the sentence) and `answer` (drawn where the card's own pair is) | `TeaCardGuide`, `TeaCardGuideStep` | `src/components/tea/TeaCard.tsx` |
-| Tea identity at the top of a detail panel (`plain`: no card frame, name in the tea name face, one metadata line; `facts` a second line under the supplier) | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
+| Tea identity as a framed card at the top of an admin panel | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
 
 A page that needs a tea's description opens the shop's own page through
 `LinkTeaPage` (or the card through `AlcoveModal`) and adds only its extra
@@ -224,7 +224,8 @@ Never write `/signin?returnTo=...` by hand.
 | A phone list's one row of controls: tabs or chips, then search (opens in place), view (gold when changed) and + as icons | `ListControls` | `src/components/shared/ListControls.tsx` |
 | A supplier as one wide line over their teas: code inside the face, name on one line, folds the group; `plain` drops the face and shows the code as a small tag beside the name (Stock) | `SupplierLine` (face is `VendorFace` with `label`) | `src/components/shared/SupplierLine.tsx` |
 | Picking a vendor by face: every vendor as a photo tile with the V code large beside the name, Chinese name and shop under, narrowed by name, Chinese name, shop, country or V code; `title` asks the question and `skip` gives a way on without one ("Not sure yet"). Used by the capture card and by Bring in ("Whose tea is it?") | `VendorFaceSheet` with `useFaceVendors`, `filterFaceVendors`, `faceVendorLine` | `src/components/vendors/` |
-| A tea with no vendor: "Whose tea is it?" opening the faces, and the link that lands on them (`?whose=1`) | `WhoseTeaButton` | `src/components/curate/WhoseTeaButton.tsx` |
+| A tea's vendor: "Whose tea is it?" opening the faces, and the link that lands on them (`?whose=1`); `look="field"` is the vendor box with face, V code and tea code | `WhoseTeaButton` | `src/components/curate/WhoseTeaButton.tsx` |
+| The top of Tea details: the shop's label plate with the three names (title, pinyin, characters), each one tap to change, and boxes for vendor, type (from the list), year and grade | `TeaRecordTop` | `src/components/curate/TeaRecordTop.tsx` |
 | A supplier's card (page, V code, face) found for a tea group by its link or, for shelf teas that carry only the name, by a name that belongs to one card | `useSupplierCards` | `src/admin/components/inventory/useSupplierCards.ts` |
 | Are you sure | `ConfirmDialog` | `src/components/shared/ConfirmDialog.tsx` |
 | A menu that opens from a button | `AnchoredMenu` | `src/components/shared/AnchoredMenu.tsx` |
@@ -234,6 +235,7 @@ Never write `/signin?returnTo=...` by hand.
 | Nothing here yet | `EmptyState` | `src/components/shared/EmptyState.tsx` |
 | Something didn't load | `LoadFailed` | `src/components/shared/LoadFailed.tsx` |
 | Loading | `PageOutline`, `TeaOutline`, `ArticleOutline` in `SectionSkeleton` (every page change and page-level wait: the outline of what is coming, softly shimmering, held back a moment so a fast open shows nothing; Adrian, 2026-12-15), `SectionSkeleton` (shop, list and grid outlines), `EmblemLoader` (only waits that are not a page: the cart, the photo editor, a tea-tag scan, Atlas), `LoadingSpinner`, `SkeletonLoader` | `src/components/shared/` |
+| Opening a page | `PageLinks` / `glideTo` in `src/lib/pageLinks.ts` (mounted once in `src/index.tsx`: a plain `<a href="/...">` opens inside the app instead of reloading the site; a link with `data-glide` carries its title, or the element marked `data-glide="title"`, and its photo onto the new page's h1 and first photo; Adrian, 2026-12-15) | `src/lib/` |
 | A page's code loaded on demand, fetched ahead of the tap | `lazyPreload` (a lazy page with `.preload()`), `preloadWhenIdle` (fetch only what is always in view, while idle) | `src/lib/lazyWithRetry.ts` |
 | A page's code loaded the moment someone reaches for its link (touch, press, focus, 65 ms hover) | `registerRoutePreloads`, `installIntentPreload`, `preloadRoute`; a button that navigates carries `data-preload="/path"` | `src/lib/routePreload.ts` |
 | A short message, with one `action` to press where it needs one; the `note` type is the quiet one. It stands above the cart's confirmation when both are up | `useToast`, `ToastContainer` | `src/hooks/useToast.ts`, `src/components/shared/Toast.tsx` |
