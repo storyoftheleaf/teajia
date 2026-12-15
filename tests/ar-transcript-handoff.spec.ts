@@ -80,7 +80,7 @@ for (const viewport of ['phone', 'desktop'] as const) {
     await page.goto(`/admin/compass?tab=library&arSource=${sourceId}`);
     const handoff = page.getByRole('dialog', { name: 'Link transcript to teas', exact: true });
     await handoff.getByRole('button', { name: 'Review Aged Shuixian workspace', exact: true }).click();
-    const workspace = page.getByRole('dialog', { name: 'Build this tea', exact: true });
+    const workspace = page.getByRole('dialog', { name: 'Integrate into description', exact: true });
     await expect(workspace.getByRole('heading', { name: 'Working material', exact: true })).toBeVisible();
     await expect(workspace.getByRole('heading', { name: 'Public description', exact: true })).toBeVisible();
     await workspace.getByRole('button', { name: 'Review full transcripts', exact: true }).click();

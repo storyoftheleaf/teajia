@@ -357,7 +357,8 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             <span className="tea-words__meta">{note.sourceType === 'voice' ? 'Said' : note.sourceType === 'tasting' ? 'Tasting' : note.sourceType === 'vendor' ? 'Supplier' : 'Written'} · {note.authorName} · {new Date(note.createdAt).toLocaleDateString()}</span>
           </li>)}
         </ul>}
-        {notes.length > 0 && !previewEntry && <button type="button" className="tea-integrate tap-target" onClick={() => setIntegrateSignal(count => count + 1)}>
+        {/* Always there: the review also reads the tea's sources and files, not only his words. */}
+        {!previewEntry && <button type="button" className="tea-integrate tap-target" onClick={() => setIntegrateSignal(count => count + 1)}>
           <Sparkles size={14} aria-hidden="true" />Integrate into description
         </button>}
         <TeaRecordAssistant entry={entry} openSignal={integrateSignal} hideButton />

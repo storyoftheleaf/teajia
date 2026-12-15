@@ -13,8 +13,8 @@ const originalNotes = 'Adrian noted a bright apricot aroma in the cup.';
 const originalDescription = 'A spring tea from Yunnan.';
 const entry = { id: entryId, name: 'Cloud Peak', category: 'tea', type: 'Sheng', form: 'Loose', year: 2024, status: 'noted', notes: originalNotes, description: originalDescription, draft_product_id: productId, photos: '[]', audio_clips: '[]', price_amount: 70, price_currency: 'Yuan', price_per_unit_grams: 100, created_at: '2026-10-01T00:00:00Z', updated_at: '2026-10-01T00:00:00Z' };
 const record = (page: Page) => page.getByTestId('library-entry-detail').filter({ visible: true });
-const assistant = (page: Page) => page.getByRole('dialog', { name: 'Build this tea', exact: true }).getByTestId('tea-record-assistant');
-async function openBuild(page: Page) { await openRecordSection(page, 'Source material'); await record(page).getByRole('button', { name: 'Build this tea', exact: true }).click(); }
+const assistant = (page: Page) => page.getByRole('dialog', { name: 'Integrate into description', exact: true }).getByTestId('tea-record-assistant');
+async function openBuild(page: Page) { await openRecordSection(page, 'Source material'); await record(page).getByRole('button', { name: 'Integrate into description', exact: true }).click(); }
 type Link = { id: string; entryId: string; sourceId: string; title: string; hash: string; text: string; start: number; end: number };
 
 async function install(page: Page) {
@@ -99,7 +99,7 @@ async function linkTalk(page: Page, update = false) {
   await linkAction.click();
   await expect(assistant(page).getByText('Passage ready for review. Nothing saved.', { exact: true })).toBeVisible();
   await assistant(page).getByRole('button', { name: 'Save accepted changes', exact: true }).click();
-  await expect(page.getByRole('dialog', { name: 'Build this tea', exact: true })).not.toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Integrate into description', exact: true })).not.toBeVisible();
   await openBuild(page);
 }
 async function counts(page: Page) {
@@ -174,7 +174,7 @@ test('unlink is staged and undoable until acceptance, then removes only the pass
   await assistant(page).getByRole('button', { name: 'Unlink', exact: true }).click();
   expect(state.deletions).toEqual([]);
   await assistant(page).getByRole('button', { name: 'Save accepted changes', exact: true }).click();
-  await expect(page.getByRole('dialog', { name: 'Build this tea', exact: true })).not.toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Integrate into description', exact: true })).not.toBeVisible();
   expect(state.links).toHaveLength(0);
   expect(state.deletions).toEqual(['canonical-cloud-talk-link']);
   const current = await counts(page);
