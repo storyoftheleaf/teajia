@@ -5,6 +5,168 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "fujian-white:making",
+    "pageId": "fujian-white",
+    "sectionKey": "making",
+    "label": "How Fujian white is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fujian white style kit",
+    "text": "Two steps make it: withering, then drying at low heat, with no fixing and no rolling for the classic grades. The leaf is withered in the sun, indoors in moving air, indoors with gentle warmth, or by a mix of these, as the weather and the leaf allow, usually for two to three days. It is then dried at low heat, over charcoal or by machine, until it keeps.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fujian white style kit",
+        "text": "Two steps make it: withering, then drying at low heat, with no fixing and no rolling for the classic grades. The leaf is withered in the sun, indoors in moving air, indoors with gentle warmth, or by a mix of these, as the weather and the leaf allow, usually for two to three days. It is then dried at low heat, over charcoal or by machine, until it keeps.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Fujian white kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fujian-white:notice-aged",
+    "pageId": "fujian-white",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged Fujian white",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fujian white style kit",
+    "text": "Jujube or dried dates, herbs and medicine, wood, honey and dried fruit, a deeper, redder liquor, a thicker, rounder body, and less lift in the scent than a young tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fujian white style kit",
+        "text": "Jujube or dried dates, herbs and medicine, wood, honey and dried fruit, a deeper, redder liquor, a thicker, rounder body, and less lift in the scent than a young tea.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Fujian white kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fujian:areas",
+    "pageId": "fujian",
+    "sectionKey": "areas",
+    "label": "The four areas, and how they differ",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "武夷山",
+        "pinyin": "Wǔyíshān",
+        "gloss": "Wuyi Mountains"
+      },
+      {
+        "original": "安溪",
+        "pinyin": "Ānxī",
+        "gloss": "Anxi"
+      },
+      {
+        "original": "福鼎",
+        "pinyin": "Fúdǐng",
+        "gloss": "Fuding"
+      },
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      }
+    ],
+    "rev": 1,
+    "scope": "A one-line contrast of Wuyi, Anxi, Fuding and Zhenghe; detail is on each area's page",
+    "text": "The Wuyi Mountains make heavily roasted rock oolong and the original smoked black tea. Anxi makes lighter, floral oolong, above all Tieguanyin. Fuding and Zhenghe make most of Fujian's white tea, Fuding on the cooler, damp coast and Zhenghe inland and colder in winter, and the two are usually described as having slightly different tastes. The trade treats these as separate worlds of tea that happen to share a province, with different cultivars, craft and cup.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A one-line contrast of Wuyi, Anxi, Fuding and Zhenghe; detail is on each area's page",
+        "text": "The Wuyi Mountains make heavily roasted rock oolong and the original smoked black tea. Anxi makes lighter, floral oolong, above all Tieguanyin. Fuding and Zhenghe make most of Fujian's white tea, Fuding on the cooler, damp coast and Zhenghe inland and colder in winter, and the two are usually described as having slightly different tastes. The trade treats these as separate worlds of tea that happen to share a province, with different cultivars, craft and cup.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fujian:history",
+    "pageId": "fujian",
+    "sectionKey": "history",
+    "label": "Where black tea and oolong began",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "正山小种",
+        "pinyin": "zhèngshān xiǎozhǒng",
+        "gloss": "Lapsang Souchong"
+      },
+      {
+        "original": "桐木",
+        "pinyin": "Tóngmù",
+        "gloss": "Tongmu village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fujian and Wuyi as the place black tea and oolong are traced to; dates are not claimed",
+    "text": "Fujian is widely named as the birthplace of black tea, and Lapsang Souchong, from Tongmu village in the Wuyi Mountains, is the tea usually given as the first. Oolong is also traced to the Wuyi area, and its making is said to have spread from there to Anxi in southern Fujian, to Guangdong and then to Taiwan. How early either began is not settled, and the dates given vary from one account to the next. What the sources agree on is the place, with Wuyi at the centre. Tea shipped from this area to Europe in the seventeenth and eighteenth centuries was sold as Bohea, a spelling of the local pronunciation of Wuyi.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fujian and Wuyi as the place black tea and oolong are traced to; dates are not claimed",
+        "text": "Fujian is widely named as the birthplace of black tea, and Lapsang Souchong, from Tongmu village in the Wuyi Mountains, is the tea usually given as the first. Oolong is also traced to the Wuyi area, and its making is said to have spread from there to Anxi in southern Fujian, to Guangdong and then to Taiwan. How early either began is not settled, and the dates given vary from one account to the next. What the sources agree on is the place, with Wuyi at the centre. Tea shipped from this area to Europe in the seventeenth and eighteenth centuries was sold as Bohea, a spelling of the local pronunciation of Wuyi.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "fujian:known-for",
     "pageId": "fujian",
     "sectionKey": "known-for",
@@ -774,204 +936,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gongjian:among-three-tips",
-    "pageId": "gongjian",
-    "sectionKey": "among-three-tips",
-    "label": "Where it sits among the three tips",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贡尖",
-        "pinyin": "gòngjiān",
-        "gloss": "tribute tip; the middle grade of the three Anhua tips"
-      },
-      {
-        "original": "天尖",
-        "pinyin": "tiānjiān",
-        "gloss": "heavenly tip, the finest of the three"
-      },
-      {
-        "original": "生尖",
-        "pinyin": "shēngjiān",
-        "gloss": "the coarsest of the three tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "Gongjian",
-    "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gongjian",
-        "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim (Gongjian as the middle of Anhua's three tips, made mainly from second grade leaf, with Tianjian more tender and Shengjian coarser) is in the research note's agreed list (point 3, 3 of 3 sources) and is common trade knowledge; it ties the grade to Anhua tea rather than mixing it with An Cha, and it contains no em-dashes or hype.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gongjian:definition",
-    "pageId": "gongjian",
-    "sectionKey": "definition",
-    "label": "What Gongjian means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian"
-    },
-    "terms": [
-      {
-        "original": "贡尖",
-        "pinyin": "gòngjiān",
-        "gloss": "tribute tip, a grade of basket dark tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Gongjian",
-    "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it turns up in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gongjian",
-        "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it turns up in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is in the research note's agreed list or is common trade knowledge: Gongjian means tribute tip, it is a tenderness grade on both Anhua and Qimen An Cha basket teas, and its rank differs between the two. Type, place and grade stay separate, the section matches class: any, and it follows the house voice with no em dashes.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gongjian:on-an-cha",
-    "pageId": "gongjian",
-    "sectionKey": "on-an-cha",
-    "label": "Gongjian on An Cha",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian",
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "特贡",
-        "pinyin": "tègòng",
-        "gloss": "special tribute, the grade above Gongjian on An Cha"
-      },
-      {
-        "original": "毛尖",
-        "pinyin": "máojiān",
-        "gloss": "the plain grade below Gongjian on An Cha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Gongjian",
-    "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gongjian",
-        "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is in the research note's agreed list: Gongjian is a grade on Qimen An Cha (3 of 3 full reads), it sits above Maojian (Chawang full read plus one educator snippet) and below Tegong, special tribute, which is made from more tender leaf (white2tea and Weee full reads), and the closing line honestly matches the note's finding that the order of the lower grades is unsettled; it keeps An Cha's ranking apart from Anhua's and follows the page rules and house voice.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "greater-yiwu:common-character",
-    "pageId": "greater-yiwu",
-    "sectionKey": "common-character",
-    "label": "Shared reputation, varied tea",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "attribution": {
-      "sourceId": "teadb-greater-yiwu",
-      "sourceRole": "specialist_editorial",
-      "sample": "Regional convention reported in specialist writing about Greater Yiwu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Greater Yiwu",
-    "text": "Greater Yiwu is often associated with a softer opening and a persistent sweet return when compared with the more forceful profiles linked to western Xishuangbanna. The area contains many growing places, however, and their material can vary substantially; this is a regional tendency, not a tasting promise for an individual tea.",
-    "sourceIds": [
-      "teadb-greater-yiwu"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Greater Yiwu",
-        "text": "Greater Yiwu is often associated with a softer opening and a persistent sweet return when compared with the more forceful profiles linked to western Xishuangbanna. The area contains many growing places, however, and their material can vary substantially; this is a regional tendency, not a tasting promise for an individual tea.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-063C59A9C3026FEBF80765F1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "greater-yiwu:history",
-    "pageId": "greater-yiwu",
-    "sectionKey": "history",
-    "label": "Trade history",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Greater Yiwu",
-    "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
-    "sourceIds": [
-      "teadb-greater-yiwu"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Greater Yiwu",
-        "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-A856667D478345A121C24FD6"
-        ]
       }
     ],
     "pageVisibility": "public"

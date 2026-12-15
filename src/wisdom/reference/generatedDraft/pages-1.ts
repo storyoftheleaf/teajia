@@ -581,6 +581,11 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "zhi-lan-xiang",
+        "label": "Zhi Lan Xiang",
+        "sourceIds": []
+      },
+      {
         "key": "making",
         "label": "How Dancong is made",
         "sourceIds": []
@@ -588,6 +593,11 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "old-bushes",
         "label": "Old bushes and Song tea",
+        "sourceIds": []
+      },
+      {
+        "key": "mother-tree",
+        "label": "Mother tree",
         "sourceIds": []
       },
       {
@@ -601,6 +611,11 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "aged",
+        "label": "Aged Dancong",
+        "sourceIds": []
+      },
+      {
         "key": "brewing",
         "label": "Brewing Dancong",
         "sourceIds": []
@@ -608,6 +623,16 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "common-impressions",
         "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Dancong",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-zhi-lan-xiang",
+        "label": "What people often notice in orchid-scented Dancong",
         "sourceIds": []
       }
     ]
@@ -926,39 +951,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "maker",
         "label": "Who Hengfengyuan is",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gong-jin",
-    "slug": "gong-jin",
-    "kind": "leaf_grade",
-    "label": "Gong Jin",
-    "visibility": "draft",
-    "nativeName": "贡金",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A selling name, not a grade",
-        "sourceIds": []
-      },
-      {
-        "key": "where-seen",
-        "label": "Where the word turns up",
-        "sourceIds": []
-      },
-      {
-        "key": "not-gong-ting",
-        "label": "Do not read it as Gong Ting",
-        "sourceIds": []
-      },
-      {
-        "key": "not-established",
-        "label": "What is not established",
         "sourceIds": []
       }
     ]

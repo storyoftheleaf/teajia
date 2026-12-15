@@ -5,6 +5,39 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "gong-jin",
+    "slug": "gong-jin",
+    "kind": "leaf_grade",
+    "label": "Gong Jin",
+    "visibility": "draft",
+    "nativeName": "贡金",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A selling name, not a grade",
+        "sourceIds": []
+      },
+      {
+        "key": "where-seen",
+        "label": "Where the word turns up",
+        "sourceIds": []
+      },
+      {
+        "key": "not-gong-ting",
+        "label": "Do not read it as Gong Ting",
+        "sourceIds": []
+      },
+      {
+        "key": "not-established",
+        "label": "What is not established",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "gong-ting",
     "slug": "gong-ting",
     "kind": "leaf_grade",
@@ -938,36 +971,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Muzha on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "nanqiao-ruigong-brick",
-    "slug": "nanqiao-ruigong-brick",
-    "kind": "named_tea",
-    "label": "Nanqiao Ruigong Brick",
-    "visibility": "public",
-    "nativeName": "南峤瑞贡金砖",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [
-      "ctma-nanqiao-company",
-      "dahonghua-ruigong-brick"
-    ],
-    "sections": [
-      {
-        "key": "malaysian-tea-fair",
-        "label": "A brick on the Malaysian tea market",
-        "sourceIds": [
-          "dahonghua-ruigong-brick"
-        ]
-      },
-      {
-        "key": "nanqiao-name",
-        "label": "Where the Nanqiao name comes from",
-        "sourceIds": [
-          "ctma-nanqiao-company"
-        ]
       }
     ]
   }

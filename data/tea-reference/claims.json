@@ -17185,6 +17185,155 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:mother-tree",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "母树",
+          "pinyin": "mǔshù",
+          "gloss": "mother tree"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:aged",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "陈年",
+          "pinyin": "chénnián",
+          "gloss": "aged, kept for years"
+        },
+        {
+          "original": "陈香",
+          "pinyin": "chénxiāng",
+          "gloss": "aged aroma"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:notice-aged",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:zhi-lan-xiang",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Oolong",
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "name_includes": [
+          "zhi",
+          "lan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "芝兰香",
+          "pinyin": "zhīlánxiāng",
+          "gloss": "orchid aroma"
+        },
+        {
+          "original": "八仙",
+          "pinyin": "bāxiān",
+          "gloss": "eight immortals"
+        },
+        {
+          "original": "鸡笼刊",
+          "pinyin": "jīlóngkān",
+          "gloss": "chicken-coop cover"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:notice-zhi-lan-xiang",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Oolong",
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "name_includes": [
+          "zhi",
+          "lan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
     }
   ]
 }
