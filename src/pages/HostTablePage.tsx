@@ -69,7 +69,7 @@ function HostingAccess() {
     content = (
       <>
         <p className={textClass}>New tables are paused on your account. Write to Teajia to talk it over.</p>
-        {hostTokensOpen() && <HostAssistantSection />}
+        {hostTokensOpen() && <HostAssistantSection onlyWithKeys />}
       </>
     );
   } else if (!view.data.doors?.length) {
@@ -86,7 +86,8 @@ function HostingAccess() {
         <MakeTable key={user?.email} doors={view.data.doors} />
         {yourTablePlaceOpen() && <YourTablePlaceSection />}
         {circlesOpen() && <HostCirclesSection />}
-        {hostTokensOpen() && <HostAssistantSection />}
+        {/* No assistant on the page to make a table (Adrian, 2026-12-15: "less is more"); a host who already made a key still sees it, to disconnect it. */}
+        {hostTokensOpen() && <HostAssistantSection onlyWithKeys />}
       </>
     );
   }

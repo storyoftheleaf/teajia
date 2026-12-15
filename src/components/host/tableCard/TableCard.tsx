@@ -5,7 +5,7 @@
 // open their choices in place. Sealed, the same card is the table as made.
 // Design: Fable's option 1, "The card writes itself"
 // (project files host-table-facelift/options.md).
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { DoorDrawing, SeatCup, TeaTableDrawing } from '../../teaSpace/drawings';
 import { mediaUrl } from '../../../lib/mediaUrl';
@@ -178,23 +178,80 @@ export function WarmHours({ value, onChange }: { value: string; onChange: (time:
   );
 }
 
-/** The seats as cups, one fewer and one more; `least` keeps it above the seats already taken. */
+/**
+ * Press and hold: one step at once, then steps that quicken, so forty seats is
+ * a moment's hold rather than forty taps. Lets go on release or leaving the button.
+ */
+function useHoldRepeat(step: () => void) {
+  const timer = useRef<number | null>(null);
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  const stop = () => {
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = null;
+  };
+  useEffect(() => stop, []);
+  const start = () => {
+    stop();
+    // A button that disables itself at the limit stops hearing the release.
+    window.addEventListener('pointerup', stop, { once: true });
+    stepRef.current();
+    let wait = 360;
+    const again = () => {
+      stepRef.current();
+      wait = Math.max(50, wait * 0.78);
+      timer.current = window.setTimeout(again, wait);
+    };
+    timer.current = window.setTimeout(again, wait);
+  };
+  return {
+    onPointerDown: (event: PointerEvent<HTMLButtonElement>) => { if (event.button === 0) start(); },
+    onPointerUp: stop, onPointerLeave: stop, onPointerCancel: stop,
+    // A keyboard press is one step; the pointer already stepped on its own.
+    onClick: (event: MouseEvent<HTMLButtonElement>) => { if (event.detail === 0) stepRef.current(); },
+    onContextMenu: (event: MouseEvent<HTMLButtonElement>) => event.preventDefault(),
+  };
+}
+
+/**
+ * The seats as cups: hold the minus or plus to run, or tap the number and type
+ * it. `least` keeps it above the seats already taken. The host's own cup is
+ * always there, filled: a host always has a seat.
+ */
 export function CupSeats({ value, onChange, least = SEATS_MIN }: { value: number; onChange: (seats: number) => void; least?: number }) {
   const [grew, setGrew] = useState(false);
+  const [typed, setTyped] = useState<string | null>(null);
   const floor = Math.max(SEATS_MIN, least);
+  const latest = useRef(value);
+  latest.current = value;
+  const fewer = useHoldRepeat(() => { setGrew(false); onChange(Math.max(floor, latest.current - 1)); });
+  const more = useHoldRepeat(() => { setGrew(true); onChange(Math.min(SEATS_MAX, latest.current + 1)); });
+  const settle = () => {
+    if (typed === null) return;
+    const n = Number.parseInt(typed, 10);
+    if (Number.isFinite(n)) { setGrew(false); onChange(Math.min(SEATS_MAX, Math.max(floor, n))); }
+    setTyped(null);
+  };
   return (
     <div className="htc-seats">
       <span className="htc-seats-cups"><CupRow seats={value} freshLast={grew} /></span>
-      <button type="button" className="htc-round tap-target" aria-label="One seat fewer" disabled={value <= floor}
-        onClick={() => { setGrew(false); onChange(Math.max(floor, value - 1)); }}>
+      <button type="button" className="htc-round tap-target" aria-label="One seat fewer, hold for more" disabled={value <= floor} {...fewer}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13" /></svg>
       </button>
       <span className="htc-seats-mid">
-        <span className="htc-seat-count" aria-live="polite"><b>{value}</b> {value === 1 ? 'seat' : 'seats'} for guests</span>
+        <span className="htc-seat-count">
+          <input className="htc-seat-n" type="text" inputMode="numeric" pattern="[0-9]*" name="seats" maxLength={2}
+            aria-label="Seats for guests" data-testid="table-card-seats-number"
+            value={typed ?? String(value)} size={Math.max(1, (typed ?? String(value)).length)}
+            onFocus={event => { setTyped(String(value)); event.target.select(); }}
+            onChange={event => setTyped(event.target.value.replace(/\D/g, ''))}
+            onBlur={settle}
+            onKeyDown={event => { if (event.key === 'Enter') { event.currentTarget.blur(); } }} />
+          {' '}<span aria-live="polite">{value === 1 ? 'seat' : 'seats'} for guests</span>
+        </span>
         <span className="htc-sub">and your own cup, the first</span>
       </span>
-      <button type="button" className="htc-round tap-target" aria-label="One seat more" disabled={value >= SEATS_MAX}
-        onClick={() => { setGrew(true); onChange(Math.min(SEATS_MAX, value + 1)); }}>
+      <button type="button" className="htc-round tap-target" aria-label="One seat more, hold for more" disabled={value >= SEATS_MAX} {...more}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M8 3V13" /></svg>
       </button>
     </div>
