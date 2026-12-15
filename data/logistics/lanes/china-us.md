@@ -13,6 +13,8 @@ days:
 cost:
 duty: China lost duty-free small parcels on 2 May 2025; China-made goods carry extra US duties. Check at booking
 paperwork: Tea is food: FDA prior notice
+way: post | China Post ePacket | | | Up to 2 kg a parcel | US duty on every parcel since May 2025
+way: warehouse | Fulfilment warehouse in China | | | Stock held there first | China-made goods carry the heaviest US duties
 next: Is it worth sending straight from sellers to US buyers, or always through Bali?
 ---
 

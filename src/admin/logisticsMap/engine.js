@@ -135,6 +135,9 @@ color:var(--lm-ink);font-family:var(--lm-fb);font-size:var(--lm-px-15);line-heig
 .lmx .lm-note *{color:inherit;border-color:var(--lm-line)}
 .lmx .lm-note a{color:var(--lm-gap)}
 .lmx .lm-gtop{margin-top:12px}
+.lmx .lm-lseg{margin-bottom:12px;max-width:340px}
+.lmx .lm-lane-ft .lm-st{white-space:nowrap;font-family:var(--lm-fb);font-size:var(--lm-px-12);color:var(--lm-sec);margin-left:8px}
+.lmx .lm-way small.lm-wc{color:var(--lm-gap)}
 .lmx .lm-cells{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .lmx .lm-cell{min-height:var(--lm-px-56);padding:var(--lm-px-8) var(--lm-px-10);border-radius:calc(var(--lm-r) * .7);text-align:left;display:flex;flex-direction:column;gap:1px;justify-content:center;border:1px solid var(--lm-line);min-width:0;overflow-wrap:anywhere}
 .lmx .lm-cell .lm-lbl{font-size:var(--lm-px-12);color:var(--lm-sec);font-style:normal}
@@ -225,6 +228,7 @@ const ICONS={
  hand:'<path d="M5 8h14c0 5.5-3 9-7 9s-7-3.5-7-9z"/><path d="M9.5 20h5"/><path d="M12 17v3"/>',
  post:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
  none:'<circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 3"/><path d="M9.8 9.8a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.8-1.1 1.700"/><path d="M12 16.4v.1"/>',
+ warehouse:'<path d="M3 10 12 4l9 6v10H3z"/><path d="M7 20v-6h10v6"/><path d="M7 17h10"/>',
  photo:'<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8 6l1.5-2h5L16 6"/>'
 };
 ICONS.courier=ICONS.box=ICONS.post;ICONS.none=ICONS.none.replace('1.700','1.7');
@@ -301,7 +305,7 @@ export function mountLogisticsMap(el,data,opts){
 
  /* ---------- data ---------- */
  let PLACES,ROUTES,BORDERS,PARCEL,GAPS,VIEWS,FX,CURS,F,LANES,HINTS;
- const ui={kg:1,m3:.15,mode:'all'};let uiInit=false;
+ const ui={kg:1,m3:.15,mode:'all',lanes:'status'};let uiInit=false;
  function load(d){
   PLACES=d.places||[];ROUTES=d.routes||[];BORDERS=d.borders||{};PARCEL=d.parcel||null;GAPS=d.gaps||[];LANES=d.lanes||[];HINTS=d.hints||{};
   VIEWS=d.views&&d.views.length?d.views:[{id:'globe',label:'Globe',centre:[120,6]}];
@@ -351,15 +355,22 @@ export function mountLogisticsMap(el,data,opts){
   if(!d)return'<button class="lm-cell lm-gapc" '+fill+'><i class="lm-lbl">'+LBL[f]+'</i><b>'+ASK[f]+'</b></button>';
   return'<button class="lm-cell" '+fill+'><i class="lm-lbl">'+LBL[f]+'</i><b>'+esc(d.t)+'</b>'+(d.s?'<small>'+esc(d.s)+'</small>':'')+(f==='rate'&&F.bills[r.id]?'<small>bill saved</small>':'')+'</button>';
  }
+ const WAYICON={post:'post',courier:'box',forwarder:'boat',warehouse:'warehouse',carry:'suitcase',hand:'hand'};
+ const WAYWORD={post:'Post',courier:'Courier',forwarder:'Forwarder',warehouse:'Fulfilment warehouse',carry:'Carried',hand:'By hand'};
  const GOODS={yes:'goes',maybe:'maybe',hard:'hard',unknown:'not known'};
  const STATUS={running:['Running','Goods move on it today'],possible:['Could open','Known to work, not used yet'],unknown:['Not charted','Nobody has tried it yet']};
  const gd=(w,a)=>'<span class="lm-gd" data-a="'+a+'">'+w+' '+(GOODS[a]||GOODS.unknown)+'</span>';
  const laneAns=l=>F.v['lane:'+l.id+':answer'];
+ function laneRow(l,ft){const sub=[l.carrier,l.days].filter(Boolean).join(' · ');
+  return'<button class="lm-lane" data-lane="'+l.id+'" data-s="'+l.status+'"><span class="lm-lane-ft">'+ft+'</span><span class="lm-goods">'+gd('Tea',l.tea)+gd('Teaware',l.teaware)+'</span>'+
+  (sub?'<small>'+esc(sub)+'</small>':l.next&&!laneAns(l)?'<small class="lm-g">'+esc(l.next)+'</small>':'')+'</button>'}
  function lanesHTML(){
-  return'<div class="lm-lanes">'+Object.keys(STATUS).map(st=>{const ls=LANES.filter(l=>l.status===st);if(!ls.length)return'';
-   return'<div class="lm-lgrp"><h3>'+STATUS[st][0]+' · '+ls.length+'</h3>'+ls.map(l=>{const sub=[l.carrier,l.days].filter(Boolean).join(' · ');
-    return'<button class="lm-lane" data-lane="'+l.id+'" data-s="'+st+'"><span class="lm-lane-ft">'+esc(l.from)+'<i>→</i>'+esc(l.to)+'</span><span class="lm-goods">'+gd('Tea',l.tea)+gd('Teaware',l.teaware)+'</span>'+
-    (sub?'<small>'+esc(sub)+'</small>':l.next&&!laneAns(l)?'<small class="lm-g">'+esc(l.next)+'</small>':'')+'</button>'}).join('')+'</div>'}).join('')+'</div>';
+  const seg='<div class="lm-seg lm-lseg" role="group" aria-label="Group lanes">'+[['status','By status'],['dest','Fulfil to']].map(x=>'<button data-laneview="'+x[0]+'" aria-pressed="'+(ui.lanes===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
+  if(ui.lanes==='dest'){const tos=[];LANES.forEach(l=>{if(tos.indexOf(l.to)<0)tos.push(l.to)});
+   return seg+'<div class="lm-lanes">'+tos.map(to=>{const ls=LANES.filter(l=>l.to===to);
+    return'<div class="lm-lgrp"><h3>'+esc(to)+'</h3>'+ls.map(l=>laneRow(l,'from '+esc(l.from)+'<i class="lm-st">'+STATUS[l.status][0]+'</i>')).join('')+'</div>'}).join('')+'</div>'}
+  return seg+'<div class="lm-lanes">'+Object.keys(STATUS).map(st=>{const ls=LANES.filter(l=>l.status===st);if(!ls.length)return'';
+   return'<div class="lm-lgrp"><h3>'+STATUS[st][0]+' · '+ls.length+'</h3>'+ls.map(l=>laneRow(l,esc(l.from)+'<i>→</i>'+esc(l.to))).join('')+'</div>'}).join('')+'</div>';
  }
  const sources=()=>PLACES.filter(p=>p.kind==='source');
  function toSort(){const out=[];PLACES.filter(p=>p.kind==='unknown'||p.kind==='region').forEach(p=>sellersOf(p.id).forEach(s=>out.push({s,p})));return out}
@@ -406,7 +417,8 @@ export function mountLogisticsMap(el,data,opts){
   sheet('<h2>'+esc(l.from)+' → '+esc(l.to)+'</h2><p class="lm-sub">'+st[0]+' · '+st[1]+'</p><div class="lm-goods lm-gtop">'+gd('Tea',l.tea)+gd('Teaware',l.teaware)+'</div>'+
   '<div class="lm-kv">'+kv.map(x=>'<div><i>'+x[0]+'</i><span>'+(x[1]?esc(x[1]):'<span class="lm-g">not known</span>')+'</span></div>').join('')+'</div>'+
   (l.next?'<button class="lm-next'+(ans?' lm-ok':'')+'" data-fillkey="lane:'+id+':answer"><small>'+(ans?'What you found out':'Next to find out')+'</small>'+esc(ans||l.next)+'</button>':'')+
-  (rs.length?'<h3>Ways along it</h3><div class="lm-opts">'+rs.map(r=>{const c=cost(r);return'<button class="lm-opt" data-route="'+r.id+'">'+icon(val(r,'mode'))+'<span>'+esc(r.name)+'<small>'+esc(val(r,'from')||'?')+' → '+esc(r.to)+'</small></span><span>'+(c?costText(c):'<span class="lm-g">rate?</span>')+'</span></button>'}).join('')+'</div>':'')+
+  (l.ways&&l.ways.length?'<h3>Ways to send</h3><div class="lm-opts">'+l.ways.map(w=>'<div class="lm-opt lm-way">'+icon(WAYICON[w.kind])+'<span>'+esc(w.name)+'<small>'+esc([WAYWORD[w.kind],w.cost,w.days,w.min&&'Minimum: '+w.min].filter(Boolean).join(' · '))+'</small>'+(w.challenge?'<small class="lm-wc">'+esc(w.challenge)+'</small>':'')+'</span><span></span></div>').join('')+'</div>':'')+
+  (rs.length?'<h3>On the map</h3><div class="lm-opts">'+rs.map(r=>{const c=cost(r);return'<button class="lm-opt" data-route="'+r.id+'">'+icon(val(r,'mode'))+'<span>'+esc(r.name)+'<small>'+esc(val(r,'from')||'?')+' → '+esc(r.to)+'</small></span><span>'+(c?costText(c):'<span class="lm-g">rate?</span>')+'</span></button>'}).join('')+'</div>':'')+
   (l.note?'<h3>Notes</h3><div class="lm-note" data-note></div>':''));
   const slot=body.querySelector('[data-note]');if(slot&&opts.onNote)opts.onNote(slot,id)}
  function openPlace(id){const p=Pl(id);if(!p)return;const sl=sellersOf(id);let h='<h2>'+esc(p.name)+'</h2><p class="lm-sub">'+esc(p.sub||'')+(p.cur?' · pays in '+esc(p.cur):'')+'</p>'+factsHTML(p.facts);
@@ -485,6 +497,7 @@ export function mountLogisticsMap(el,data,opts){
   else if(d.papersave){const n=body.querySelector('[data-in]').value.trim();set('border:'+d.papersave,'paper',{ok:true,note:n});changed();closeSheet()}
   else if(d.paperclear){set('border:'+d.paperclear,'paper',null);changed();closeSheet()}
   else if(d.mode&&t.closest('.lm-seg')){ui.mode=d.mode;changed()}
+  else if(d.laneview){ui.lanes=d.laneview;renderPanels()}
   else if(d.view)flyView(d.view);
   else if(d.zoom)step(+d.zoom);
  }

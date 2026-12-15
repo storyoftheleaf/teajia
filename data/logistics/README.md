@@ -19,8 +19,15 @@ The block between the two `---` lines is read by the map. Keep each value to one
 | `tea`, `teaware` | `yes`, `maybe`, `hard` or `unknown` |
 | `carrier`, `all_in`, `days`, `cost`, `duty`, `paperwork` | What is known, in plain words. Leave empty when nobody knows. |
 | `next` | The one question that would teach the most about this lane |
+| `way` | One way to send along the lane, one line each, parts split by a bar (\|): kind (`post`, `courier`, `forwarder`, `warehouse`, `carry`, `hand`), name, cost, days, minimum, challenge. Repeat the key for each way. |
 
 The body is the notes: what was learnt, from whom, and the sources for any rule. A rule that may have changed says when it was checked.
+
+## Ways and fulfilment
+
+The same lane can be sent several ways, each with its own costs and troubles: the official post (Pos Indonesia, China Post ePacket, Australia Post), a courier (DHL, FedEx), a forwarder or logistics company (often with a minimum, sometimes all in), a fulfilment warehouse that holds stock and sends each order, or a suitcase. Write each as a `way`.
+
+Orders can be fulfilled from more than one place: China (a seller or a warehouse there), Bali (the shop) or Australia (Teajia Australia). The map's Lanes switch to **Fulfil to** shows, for each destination, every place it can be served from.
 
 ## Adding a lane
 

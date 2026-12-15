@@ -14,6 +14,9 @@ days: About 12 days by EMS, one traveller's parcel
 cost:
 duty: Under A$1,000 no duty; 10% GST, collected by the seller once sales to Australia pass A$75,000 a year
 paperwork: Biosecurity: pure tea is low risk; clay, wood and bamboo teaware can be inspected
+way: post | Pos Indonesia EMS | | About 12 days, one traveller's parcel | | Avoid loose food in personal parcels
+way: courier | DHL or FedEx | | | |
+way: forwarder | A box of stock to Teajia Australia | | | | A commercial import: food inspection can apply
 next: Should Teajia Australia take a box of stock from Bali, or should Bali post each order?
 ---
 

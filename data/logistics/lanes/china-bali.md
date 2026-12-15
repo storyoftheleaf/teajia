@@ -15,6 +15,11 @@ days:
 cost: Air 85 Yuan a kilo. Boat about 36 Yuan a kilo on the 6 Nov bill
 duty: Indonesia charges import duty and 11% VAT on goods over USD 3
 paperwork: BPOM registration for food sold in Indonesia; ask the forwarder who holds it
+way: forwarder | Suibo Logistics, boat from Shenzhen | 5,112 Yuan a cubic metre | | None on the 6 Nov bill (0.746 m³) | Goods must reach the Shenzhen port first
+way: forwarder | Air freight at the shop rate | 85 Yuan a kilo | | | Nobody recorded who flies it
+way: forwarder | Bali Cargo | | | | Rate, days and hub not recorded
+way: forwarder | HK Platform | | | | Rate, days and hub not recorded
+way: carry | Suitcase | Free | The flight | The airline's baggage allowance | Declared at Bali customs
 next: Does Suibo's 5,112 Yuan a cubic metre include Indonesian duty and tax, door to Bali?
 ---
 

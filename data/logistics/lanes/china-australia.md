@@ -13,6 +13,9 @@ days:
 cost:
 duty: Under A$1,000 no duty; 10% GST
 paperwork: Biosecurity: pure tea is low risk; clay, wood and bamboo teaware can be inspected
+way: post | China Post ePacket | | | Up to 2 kg a parcel | Each order goes alone
+way: forwarder | China to Australia line, duty and GST paid | | | Often a minimum weight | Ask who clears biosecurity
+way: warehouse | Fulfilment warehouse in China | | | Stock held there first | Sends each order from China
 next: Which forwarder would take a seller's box straight to Teajia Australia?
 ---
 
