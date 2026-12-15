@@ -219,7 +219,7 @@ when they are written.
 
 | Part | File | State |
 |---|---|---|
-| The ladders, their rungs and which page kinds and record fields feed each | `src/wisdom/reference/ladders.ts` | to build |
+| The ladders, their rungs and which page kinds and record fields feed each | `src/wisdom/reference/ladders.ts` (`teaLadders()`: a tea's Wisdom needs and its own plant, mountain and year on the six ladders), shown by `TeaLadders` on the Curate Tea details sheet | live for one tea; the coverage report across shop teas still to build |
 | Opening depths in place, and the length span | `src/wisdom/reference/depths.ts`, `AlcoveComposedEntry` | live: terms open in place; whys open by themselves under 300 words |
 | The three depths | `{#key-line}` and `{#key-why}` sections in `data/tea-reference/pages/`, approved in `claims.json` | to build; paragraphs exist |
 | Flavor pages | `data/tea-reference/pages/<note>.md`, a new `flavor_note` kind with `class:` | to build: sticky rice (from `shou#rice-scent`), ginseng, betel nut, camphor, orchid |
@@ -230,7 +230,7 @@ when they are written.
 
 ## 9. Build order
 
-1. `ladders.ts` and the coverage report, so we can see every shop tea's rungs and
+1. The coverage report on `ladders.ts`, so we can see every shop tea's rungs and
    what is missing.
 2. Line and why sections for the rungs the most shop teas stand on, tree age and
    sticky rice first.

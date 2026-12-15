@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { WisdomNeedsProduct } from '../../wisdom/reference/wisdomNeeds';
+import type { WisdomNeed, WisdomNeedsProduct } from '../../wisdom/reference/wisdomNeeds';
 
 // The write-up step reads the one Wisdom Base check, wisdomNeeds(), the same
 // rules as the "Wisdom Base" fold on the tea in Stock (WisdomNeedsList). The
@@ -7,7 +7,8 @@ import type { WisdomNeedsProduct } from '../../wisdom/reference/wisdomNeeds';
 // separate writer (Adrian, 2026-11-27). The pages are large, so they load only
 // when a tea actually reaches this step.
 
-export type WisdomWriteup = { open: number } | null;
+/** `needs`: the check itself, for the ladders (TeaLadders); `hrefs`: where each written page is read. */
+export type WisdomWriteup = { open: number; needs: WisdomNeed[]; hrefs: Record<string, string> } | null;
 
 export function useWisdomWriteup(product: WisdomNeedsProduct, enabled: boolean): WisdomWriteup {
   const [state, setState] = useState<WisdomWriteup>(null);
@@ -19,10 +20,17 @@ export function useWisdomWriteup(product: WisdomNeedsProduct, enabled: boolean):
       import('../../wisdom/reference/wisdomNeeds'),
       import('../../wisdom/reference/generatedPages'),
       import('../../wisdom/reference/generatedClaims'),
-    ]).then(([needs, pages, claims]) => {
+      import('../../pages/wisdom/articleClaimUses'),
+    ]).then(([needs, pages, claims, uses]) => {
       if (!current) return;
-      const list = needs.wisdomNeeds(product, { published: { pages: pages.GENERATED_TEA_REFERENCE_PAGES, claims: claims.GENERATED_CLAIMS } });
-      setState({ open: list.filter(need => !need.covered).length });
+      const all = pages.GENERATED_TEA_REFERENCE_PAGES;
+      const list = needs.wisdomNeeds(product, { published: { pages: all, claims: claims.GENERATED_CLAIMS } });
+      const hrefs: Record<string, string> = {};
+      for (const page of all) {
+        const href = uses.wisdomPageHref(page.id, page.kind);
+        if (href) hrefs[page.id] = href;
+      }
+      setState({ open: list.filter(need => !need.covered).length, needs: list, hrefs });
     }).catch(() => { if (current) setState(null); });
     return () => { current = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
