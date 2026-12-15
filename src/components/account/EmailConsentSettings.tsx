@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { emailConsentApi, type MyEmailConsent } from '../../lib/emailConsentApi';
-import { ACCOUNT_EMAIL_HOSTS_HEADING, ACCOUNT_EMAIL_TEAJIA_LABEL, ORDER_EMAILS_LINE } from '../../lib/emailConsent';
+import { ACCOUNT_EMAIL_HOSTS_HEADING, ACCOUNT_EMAIL_NEEDS_YOU_LABEL, ACCOUNT_EMAIL_TEAJIA_LABEL, ORDER_EMAILS_LINE } from '../../lib/emailConsent';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { EmailConsentBox } from '../shared/EmailConsentBox';
 
@@ -18,8 +18,9 @@ export function EmailConsentSettings() {
     mutationFn: ({ hostUserId, allowed }: { hostUserId: string; allowed: boolean }) => emailConsentApi.setHost(hostUserId, allowed),
     onSuccess: saved,
   });
-  const busy = teajia.isPending || host.isPending;
-  const failed = teajia.isError || host.isError;
+  const needsYou = useMutation({ mutationFn: emailConsentApi.setNeedsYou, onSuccess: saved });
+  const busy = teajia.isPending || host.isPending || needsYou.isPending;
+  const failed = teajia.isError || host.isError || needsYou.isError;
 
   return (
     <section aria-labelledby="email-heading" className="border border-tea-border rounded-md bg-tea-surface p-4 md:p-5" data-testid="email-consent-settings">
@@ -35,6 +36,8 @@ export function EmailConsentSettings() {
         <div className="mt-2">
           <EmailConsentBox id="email-teajia" checked={consent.data.teajia.consent} disabled={busy}
             onChange={value => teajia.mutate(value)} label={ACCOUNT_EMAIL_TEAJIA_LABEL} />
+          <EmailConsentBox id="email-needs-you" checked={consent.data.needs_you} disabled={busy}
+            onChange={value => needsYou.mutate(value)} label={ACCOUNT_EMAIL_NEEDS_YOU_LABEL} />
           {consent.data.hosts.length > 0 && (
             <fieldset className="mt-3 border-t border-tea-border pt-3">
               <legend className="label-caps text-tea-text-sec">{ACCOUNT_EMAIL_HOSTS_HEADING}</legend>

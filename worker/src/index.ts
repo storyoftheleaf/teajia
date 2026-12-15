@@ -21,6 +21,7 @@ import { teaRequestRoutes } from './teaRequests';
 import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
 import { myNeedsYouRoutes } from './myNeedsYou';
+import { NEEDS_YOU_MAIL_CRON, sendNeedsYouMail } from './needsYouMail';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
@@ -13509,6 +13510,10 @@ const handleListSignedInSessions: Handler = async (request, env) => {
 
 /** Email a table's host about one guest's seat change, after the answer when the worker can wait (worker/src/hostSeatEmail.ts). */
 async function tellHostAboutSeat(env: Env, ctx: ExecutionContext | undefined, seat: HostSeatChange): Promise<void> {
+  // Asks wait in Your Table and reach the host in one batched note
+  // (needsYouMail.ts), so sixteen asks are never sixteen emails (Adrian,
+  // 2026-12-15). Only a seat given back is still told on its own.
+  if (seat.change !== 'gave_back') return;
   const told = emailHostAboutSeat(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
     seat, { anyoneHosts: fewHostsAnyoneHosts(env) });
   if (ctx?.waitUntil) ctx.waitUntil(told); else await told;
@@ -36298,6 +36303,12 @@ const requestHandler = {
   },
 
   async scheduled(event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
+    // The five-minute tick writes Your Table's Needs you emails and nothing else.
+    if (event.cron === NEEDS_YOU_MAIL_CRON) {
+      try { await sendNeedsYouMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com'); }
+      catch (error) { console.error('Needs you email tick failed', error); }
+      return;
+    }
     try { await retryKeptPhotoCleanup(env.DB, env.ATLAS_BUCKET); }
     catch (error) { console.error('Private setup photo cleanup failed', error); }
     // The scheduled jobs share one allowance. Record approval before cleanup or

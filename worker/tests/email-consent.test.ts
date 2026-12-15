@@ -91,4 +91,14 @@ describe('email about tea', () => {
     expect(other.hosts).toEqual([]);
     expect((await call('GET', '/api/me/email-consent', null)).status).toBe(401);
   });
+
+  it('keeps Your Table notes on until the person turns them off', async () => {
+    const before = await (await call('GET', '/api/me/email-consent', 'guest')).json() as any;
+    expect(before.needs_you).toBe(true);
+    const off = await (await call('PUT', '/api/me/email-consent/needs-you', 'guest', { allowed: false })).json() as any;
+    expect(off.needs_you).toBe(false);
+    expect((await call('PUT', '/api/me/email-consent/needs-you', 'guest', { allowed: 'no' })).status).toBe(400);
+    const on = await (await call('PUT', '/api/me/email-consent/needs-you', 'guest', { allowed: true })).json() as any;
+    expect(on.needs_you).toBe(true);
+  });
 });

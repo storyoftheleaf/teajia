@@ -5,6 +5,9 @@
 // time someone asks, and each time someone gives a seat back. One short email,
 // the guest's name and the table, and a link to the table's own page.
 // A failed email never fails the seat change.
+// Since 2026-12-15 only a seat given back is sent from here: asks wait in Your
+// Table and go out batched (needsYouMail.ts; Adrian: "if you have 16 slots,
+// you're going to get 16 emails").
 // Guard: worker/tests/host-seat-email.test.ts.
 
 import { hostDoorSql } from './hostApproval';

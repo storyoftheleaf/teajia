@@ -7,6 +7,8 @@ export type EmailConsentHost = { host_user_id: string; name: string; allowed: bo
 export type MyEmailConsent = {
   teajia: { consent: boolean; decided_at: string | null };
   hosts: EmailConsentHost[];
+  /** Your Table may email when something waits for me (on unless turned off). */
+  needs_you: boolean;
 };
 
 const mine = () => `${API_URL}/api/me/email-consent`;
@@ -20,6 +22,7 @@ function readConsent(body: Partial<MyEmailConsent> | null): MyEmailConsent {
       decided_at: typeof teajia?.decided_at === 'string' ? teajia.decided_at : null,
     },
     hosts: Array.isArray(body?.hosts) ? body.hosts : [],
+    needs_you: body?.needs_you !== false,
   };
 }
 
@@ -40,6 +43,8 @@ export const emailConsentApi = {
     readConsent(await authedFetch(mine(), { method: 'PUT', body: JSON.stringify({ consent }) })),
   finishSignup: async (consent: boolean, by: 'google' | 'code' = 'google'): Promise<MyEmailConsent> =>
     readConsent(await authedFetch(`${mine()}/signup`, { method: 'POST', body: JSON.stringify({ consent, by }) })),
+  setNeedsYou: async (allowed: boolean): Promise<MyEmailConsent> =>
+    readConsent(await authedFetch(`${mine()}/needs-you`, { method: 'PUT', body: JSON.stringify({ allowed }) })),
   setHost: async (hostUserId: string, allowed: boolean): Promise<MyEmailConsent> =>
     readConsent(await authedFetch(`${mine()}/hosts/${encodeURIComponent(hostUserId)}`, { method: 'PUT', body: JSON.stringify({ allowed }) })),
 };
