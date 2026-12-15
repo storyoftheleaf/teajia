@@ -4450,11 +4450,9 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   --price-hold: var(--control-h-sm);
   --weigh-gap: 6px;
 }
-.tea-ledger-row-inner {
+.tea-ledger-row[data-photo-look] .tea-ledger-row-inner {
   position: relative;
   z-index: 0;
-}
-.tea-ledger-row[data-photo-look] .tea-ledger-row-inner {
   min-height: calc(var(--row-hold) + 2 * (var(--plate-pad) + var(--plate-gap)));
   padding-top: calc(var(--plate-pad) + var(--plate-gap));
   padding-bottom: calc(var(--plate-pad) + var(--plate-gap));

@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Leaf } from 'lucide-react';
 import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
-import { leafPhotoOf } from '../../lib/photoPlaces';
+import { shopLeafPhoto } from '../../lib/photoPlaces';
 import { getTeaLedgerTones } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { TeaWeighControl, type WeighOption } from './TeaWeighControl';
@@ -154,7 +154,7 @@ export function TeaLedger({
 
               const tastingCount = tastingCounts.get(item.id) || 0;
               /* Only leaves: a photo not known to be the dry leaf is not shown at all. */
-              const leaf = photoLook ? leafPhotoOf(item.image, item.additionalImages) : null;
+              const leaf = photoLook ? shopLeafPhoto(item.image, item.additionalImages) : null;
 
               return (
                 <TeaLedgerRow
