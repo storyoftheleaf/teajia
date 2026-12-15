@@ -44,10 +44,10 @@ export const CAMEL_TO_SNAKE: Record<string, string> = {
   shopName: 'shop_name',
   transportMode: 'transport_mode',
   linkedCustomerId: 'linked_customer_id',
+  photoRoles: 'photo_roles',
   // Server-owned (migration 0155): read back, never sent.
   vendorTeaNumber: 'vendor_tea_number',
   audioClips: 'audio_clips',
-  photoRoles: 'photo_roles',
   buyQuantityGrams: 'buy_quantity_grams',
   buyQuantityUnits: 'buy_quantity_units',
   buyTotal: 'buy_total',

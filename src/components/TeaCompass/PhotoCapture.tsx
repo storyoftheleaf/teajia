@@ -1051,7 +1051,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   const scanButton = (
           <button
             type="button"
-            onClick={split ? () => { if (places && !photoInPlace(places.roles, validPhotos, 'label')) pendingPlaceRef.current = 'label'; setChooseScanSource(true); } : openScanner}
+            onClick={split ? () => { pendingPlaceRef.current = places && !photoInPlace(places.roles, validPhotos, 'label') ? 'label' : null; setChooseScanSource(true); } : openScanner}
             disabled={retryingScan}
             className={`${btnCls} curate-action shrink-0`}
             aria-label="Scan label"
