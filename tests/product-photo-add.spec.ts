@@ -30,7 +30,7 @@ for (const width of [320, 390, 1280]) {
     for (const product of products) {
       const href = `/shop/product/${product.slug}?store=the-test-shop#gallery`;
       await page.goto(href, { waitUntil: 'domcontentloaded' });
-      const add = page.getByRole('button', { name: /^Add your (own picture|photo)$/ });
+      const add = page.getByRole('button', { name: /^Add (picture|your photo)$/ });
       // The product page loads behind a short Loading screen; give it the time a cold page takes.
       await expect(add).toHaveCount(1, { timeout: 15_000 });
       await expect(add).toBeVisible();
@@ -82,7 +82,7 @@ test('members can start a private photo upload from tea and teaware listings', a
     await page.goto(`/shop/product/${product.id}?store=the-test-shop`);
     await expect(page.getByRole('button', { name: 'Reader' })).toBeVisible();
     const chooser = page.waitForEvent('filechooser');
-    await page.getByRole('button', { name: /^Add your (own picture|photo)$/ }).click();
+    await page.getByRole('button', { name: /^Add (picture|your photo)$/ }).click();
     const upload = page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname === '/api/family/photographs');
     const png = await page.evaluate(() => document.createElement('canvas').toDataURL().split(',')[1]);
     await (await chooser).setFiles({ name: 'sample.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
