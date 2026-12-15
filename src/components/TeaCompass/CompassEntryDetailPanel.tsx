@@ -148,6 +148,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
   const [wordsOpen, setWordsOpen] = useStepParam('words');
   // history: refine
   const [descOpen, setDescOpen] = useStepParam('desc');
+  // The pack sheet is a step: opening and closing it are history entries.
   const [packOpen, setPackOpen] = useStepParam('pack');
   const sheetId = `tea-sheet-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const [scanSlot, setScanSlot] = useState<HTMLElement | null>(null);
@@ -435,7 +436,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
           </button>
         </TeaSheetFact>}
       </TeaSheetCard>
-      {isTea && <BottomSheet open={!!packOpen} onOpenChange={open => { if (!open) setPackOpen(null, { refine: true }); /* history: refine */ }} title="Pack">
+      {isTea && <BottomSheet open={!!packOpen} onOpenChange={open => { if (!open) setPackOpen(null); }} title="Pack">
         <div className="tea-sheet px-3 pb-3" data-testid="tea-pack-sheet">
           <TeaSheetFact label="Weight">{typed('Pack weight (g)', entry.packSizeGrams != null ? String(entry.packSizeGrams) : '', <><Figures>{entry.packSizeGrams?.toLocaleString()}</Figures> g</>, value => {
             const text = value.trim();
