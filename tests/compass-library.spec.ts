@@ -305,7 +305,7 @@ test.describe('Curate Library decisions and retrieval', () => {
     });
     await page.getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).filter({ visible: true }).click();
     // Reject and Want are the same two words as the card; neither pressed is considering.
-    const decision = page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('group', { name: 'Want or reject this tea' });
+    const decision = page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('group', { name: /^Want(,| or) reject/ });
     const read = () => page.evaluate(async () => {
       // @ts-expect-error Vite source import.
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
