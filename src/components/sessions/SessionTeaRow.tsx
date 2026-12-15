@@ -31,6 +31,12 @@ export function sessionOfferItem(product: Record<string, unknown>): InventoryIte
 
 type RowIdentity = Pick<InventoryItem, 'name' | 'year' | 'type' | 'origin'>;
 
+/** The WhatsApp link behind every "Ask" on a poured tea (the row and the Tea table card). */
+export function askAboutTeaUrl(ask: string, name: string, by: string | undefined, priced: boolean): string {
+  const first = by?.split(/\s+/)[0];
+  return buildWhatsAppUrl(ask, priced ? `Hello${first ? ` ${first}` : ''}, I would like to buy ${name}.` : `Hello, I would like to ask about ${name}.`);
+}
+
 /**
  * "Ask about this tea": WhatsApp to the shop, for a tea with no price on the
  * row. A tea a pourer brought and offered to the gathering's guests (`price`,
@@ -41,7 +47,7 @@ export function AskAboutTea({ name, ask, by, price }: {
 }) {
   const first = by?.split(/\s+/)[0];
   const link = (
-    <a href={buildWhatsAppUrl(ask, price ? `Hello${first ? ` ${first}` : ''}, I would like to buy ${name}.` : `Hello, I would like to ask about ${name}.`)}
+    <a href={askAboutTeaUrl(ask, name, by, !!price)}
       target="_blank" rel="noreferrer" data-testid="ask-about-tea"
       className="tap-target shrink-0 whitespace-nowrap text-ui-13 text-tea-text-sec underline underline-offset-4 hover:text-tea-text">
       {price && first ? `Ask ${first}` : 'Ask about this tea'}
@@ -158,7 +164,7 @@ export function SessionTeaCard({ tea, onOpen, onTaste }: { tea: PublicSessionTea
     ? <button type="button" className={CARD_ACTION} onClick={onOpen} data-testid="session-tea-order"><ShoppingBag aria-hidden="true" className="h-4 w-4 text-tea-gold" strokeWidth={1.5} />Order</button>
     : tea.ask
       ? <a className={CARD_ACTION} target="_blank" rel="noreferrer" data-testid="ask-about-tea"
-          href={buildWhatsAppUrl(tea.ask, tea.price ? `Hello${first ? ` ${first}` : ''}, I would like to buy ${tea.name}.` : `Hello, I would like to ask about ${tea.name}.`)}>
+          href={askAboutTeaUrl(tea.ask, tea.name, tea.by, !!tea.price)}>
           <ShoppingBag aria-hidden="true" className="h-4 w-4 text-tea-gold" strokeWidth={1.5} />{first ? `Ask ${first}` : 'Ask about it'}
         </a>
       : null;
