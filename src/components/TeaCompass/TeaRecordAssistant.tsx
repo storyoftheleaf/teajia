@@ -35,8 +35,8 @@ function currentScope(entryId: string): TeaRecordAssistantScope {
 }
 
 /** A review of existing evidence, embedded in the record. Extraction is read
- * only; applying selected missing facts uses the record's existing sync path. */
-/** `openSignal`: a count another button raises to open the review (Tea details'
+ * only; applying selected missing facts uses the record's existing sync path.
+ *  `openSignal`: a count another button raises to open the review (Tea details'
  *  "Integrate into description"); with `hideButton` the review has no button of its own. */
 export function TeaRecordAssistant({ entry, compact = false, openSignal = 0, hideButton = false }: { entry: TeaCompassEntry; compact?: boolean; openSignal?: number; hideButton?: boolean }) {
   const accountId = useAppStore(state => state.activeAccountId);
