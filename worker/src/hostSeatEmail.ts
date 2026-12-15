@@ -5,6 +5,9 @@
 // time someone asks, and each time someone gives a seat back. One short email,
 // the guest's name and the table, and a link to the table's own page.
 // A failed email never fails the seat change.
+// Since 2026-12-15 only a seat given back is sent from here: asks wait in Your
+// Table and go out batched (needsYouMail.ts; Adrian: "if you have 16 slots,
+// you're going to get 16 emails").
 // Guard: worker/tests/host-seat-email.test.ts.
 
 import { hostDoorSql } from './hostApproval';
@@ -13,7 +16,7 @@ export type SeatChange = 'asked' | 'waiting' | 'gave_back' | 'withdrew';
 export type HostSeatChange = { eventId: string; accountId: string; attendeeId: string; change: SeatChange };
 type Send = (to: string, subject: string, html: string) => Promise<boolean>;
 
-const escape = (text: string) => text.replace(/[&<>"']/g, ch => (
+export const escape = (text: string) => text.replace(/[&<>"']/g, ch => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] as string));
 
 // A typed name can carry line breaks; the subject line takes none.
