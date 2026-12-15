@@ -29,10 +29,10 @@ describe('shipment planning', () => {
 
   it('plans cubic metres for mixed items and prices the volume, never converting tea grams into packed kg', () => {
     const result = shipmentPlanningSummary(shipment({ lines: [line(), line({ id: 'cup', product_name: 'Porcelain cups', unit: 'unit', quantity: 4 })] }));
-    expect(result.volume).toMatchObject({ total: 0.01, estimated: true, suggestedCount: 2, missingCount: 0 });
+    expect(result.volume).toMatchObject({ total: 0.017, estimated: true, suggestedCount: 2, missingCount: 0 });
     expect(result.weight).toMatchObject({ total: null, missingCount: 2 });
-    expect(result.freight).toMatchObject({ amount: 18, quantity: 0.01, basis: 'm3', rate: 1800, status: 'estimate', source: 'planning' });
-    expect(formatPlanningMeasure(result.volume, 'm³')).toBe('0.01 m³ planning');
+    expect(result.freight).toMatchObject({ amount: 30.6, quantity: 0.017, basis: 'm3', rate: 1800, status: 'estimate', source: 'planning' });
+    expect(formatPlanningMeasure(result.volume, 'm³')).toBe('0.017 m³ planning');
   });
 
   it('keeps a partial measurement out of the total and refuses a partial freight estimate', () => {
