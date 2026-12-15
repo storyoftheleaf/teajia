@@ -3583,9 +3583,9 @@ input[type="number"]::-webkit-outer-spin-button {
    the same shape as the other bars"). Its own capsule, the navigation's
    shape to the value: the same width, the same round ends, the same keyline,
    a small gap above the navigation, which stays whole. It is the price
-   list's dark ground. A tea page's order bar is one (ProductDetailLayout),
-   the shop's search line another (ShopBar). Pages without one keep the
-   capsule alone. */
+   list's dark ground. A shop page's order bar is the one (ProductDetailLayout);
+   the shop list has none, its search and filters live in its top bar
+   (Adrian, 2026-12-15). Pages without one keep the capsule alone. */
 @media (max-width: 1023px) {
   .nav-storey {
     position: fixed;
@@ -3602,9 +3602,6 @@ input[type="number"]::-webkit-outer-spin-button {
   /* A teaware bar keeps its own controls; the storey gives them air off its
      round corners. */
   .commerce-dock[data-page-order]:not([data-tea-product-order]) { padding: var(--space-2) var(--space-3); }
-  /* The shop's line: search across, the filter glyph at the end. */
-  .shop-storey-search { padding-inline: var(--space-4) var(--space-2); }
-  .shop-storey-filter { margin-inline-end: var(--space-1); }
 }
 
 

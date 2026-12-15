@@ -49,7 +49,7 @@ const MICRO_LABEL = 'font-sans text-ui-10 uppercase tracking-[0.2em]';
  *
  * Vertical placement stays in CSS (`.cart-toast` in card-utilities.css), where
  * a `:has(.nav-storey)` rule already lifts the band clear of the bottom bar's
- * upper storey (a tea page's order bar, the shop's search line) on a phone.
+ * upper storey (a shop page's order bar) on a phone.
  */
 export const CartToast: React.FC<CartToastProps> = ({
   itemName,
