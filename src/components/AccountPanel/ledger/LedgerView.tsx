@@ -13,6 +13,9 @@ import { api, type HostedTableSummary } from '../../../lib/api';
 import { MY_SEATS_KEY, type MySeat } from '../../../lib/mySeatsTypes';
 import { fetchMySeats } from '../../../lib/mySeatsApi';
 import { useMyNeedsYou, NEEDS_YOU_POLL_MS } from '../../../hooks/useNeedsYouWaiting';
+import { markTaggedSeen } from '../../../lib/myNeedsYouApi';
+import { MY_NEEDS_YOU_KEY } from '../../../lib/myNeedsYouTypes';
+import { recapPath } from '../../../lib/publicSitConnections';
 import { yourTablePlaceOpen } from '../../../lib/yourTablePlace';
 import { MY_FAVOURITES_KEY } from '../../../lib/favouritesTypes';
 import { ADD_CHEST_TEA_PATH, tasteChestTeaPath, type CellarItem } from '../../../lib/teaChestTypes';
@@ -260,7 +263,21 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       />
     );
   });
-  const forYou = [...seatOffers, ...payAsks];
+  const taggedAsks = (needsYou.data?.tagged ?? []).map(photo => {
+    const path = recapPath(photo.slug);
+    const seen = () => { void markTaggedSeen(photo.id).then(() => queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY })).catch(() => undefined); };
+    return (
+      <LedgerAsk
+        key={`tagged-${photo.id}`}
+        testId="ledger-ask-tagged"
+        tile={<LedgerTile mark={dayMark(photo.event_date, photo.timezone)} />}
+        title={`${photo.by} put you in a photo`}
+        meta={photo.title}
+        actions={[{ label: 'Look', to: path, onClick: seen, primary: true }]}
+      />
+    );
+  });
+  const forYou = [...seatOffers, ...taggedAsks, ...payAsks];
 
   const atTables = [
     ...(setupNext && readiness ? [

@@ -8,6 +8,8 @@
 //    (sessionGuestBookPhotos.ts);
 //  - teas guests asked for at a table they host, still unanswered
 //    (teaRequests.ts);
+//  - a guest's photograph they were tagged in, until they look at it
+//    (sitTablePhotos.ts writes the tag; seen_at is set by the seen route);
 //  - a table they hosted that has ended, with confirmed guests and nobody
 //    saved as come or not yet: guests reach the after-sit page only once the
 //    host saves who came (afterSitAccess.ts), so it waits on the host.
@@ -36,7 +38,7 @@ const HOSTED = `e.host_user_id = ? AND COALESCE(e.lifecycle_status, '') NOT IN (
 
 export async function readMyNeedsYou(db: D1Database, userId: string, now: Date): Promise<MyNeedsYou> {
   const at = now.toISOString();
-  const [offers, photos, teas, counts, unsaved] = await Promise.all([
+  const [offers, photos, teas, counts, unsaved, tagged] = await Promise.all([
     db.prepare(
       `SELECT a.id, e.title, e.slug, e.event_date, e.timezone, e.flyer_image_url AS photo, a.claim_expires_at AS until
          FROM event_attendees a
@@ -91,17 +93,30 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
         ORDER BY e.event_date DESC
         LIMIT 6`,
     ).bind(userId, at, at).all<MyNeedsYou['who_came'][number] & { event_end_date: string | null }>(),
+    db.prepare(
+      `SELECT t.permission_id AS id, pp.credit AS by, e.title, e.slug, e.event_date, e.timezone
+         FROM sit_photo_tags t
+         JOIN sit_photo_public_permissions pp ON pp.id = t.permission_id AND pp.account_id = t.account_id AND pp.event_id = t.event_id
+         JOIN event_attendees a ON a.id = t.ref AND a.event_id = t.event_id AND a.account_id = t.account_id
+         JOIN events e ON e.id = t.event_id AND e.account_id = t.account_id
+        WHERE t.kind = 'person' AND t.seen_at IS NULL AND pp.revoked_at IS NULL AND pp.user_id <> ?
+          AND ${attendeeIdentitySql('a')}
+          AND t.created_at >= datetime(?, '-60 days')
+        ORDER BY t.created_at DESC
+        LIMIT 6`,
+    ).bind(userId, userId, userId, at).all<MyNeedsYou['tagged'][number]>(),
   ]);
   const whoCame = (unsaved.results ?? [])
     .filter(row => sessionHasEnded(row, now.getTime()))
     .map(({ event_end_date: _end, ...row }) => ({ ...row, count: Number(row.count) }));
   const others = Number(counts?.seat_asks ?? 0) + Number(counts?.space_asks ?? 0);
   return {
-    waiting: (offers.results?.length ?? 0) + (photos.results?.length ?? 0) + (teas.results?.length ?? 0) + whoCame.length + others,
+    waiting: (offers.results?.length ?? 0) + (photos.results?.length ?? 0) + (teas.results?.length ?? 0) + whoCame.length + (tagged.results?.length ?? 0) + others,
     seat_offers: offers.results ?? [],
     guest_photos: (photos.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
     tea_asks: (teas.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
     who_came: whoCame,
+    tagged: tagged.results ?? [],
   };
 }
 
@@ -114,5 +129,18 @@ export function myNeedsYouRoutes<E extends { DB: D1Database }>(deps: {
     if ('error' in user) return user.error;
     return privateJson(await readMyNeedsYou(env.DB, user.userId, deps.now?.() ?? new Date()));
   };
-  return [['GET', '/api/me/needs-you', read]];
+  // The tagged person looked: every person tag of theirs on that photograph is seen.
+  const seen: Handler<E> = async (request, env, params) => {
+    const user = await deps.requireUser(request, env);
+    if ('error' in user) return user.error;
+    await env.DB.prepare(
+      `UPDATE sit_photo_tags SET seen_at = ?
+        WHERE permission_id = ? AND kind = 'person' AND seen_at IS NULL
+          AND EXISTS (SELECT 1 FROM event_attendees a WHERE a.id = sit_photo_tags.ref
+                        AND a.event_id = sit_photo_tags.event_id AND a.account_id = sit_photo_tags.account_id
+                        AND ${attendeeIdentitySql('a')})`,
+    ).bind((deps.now?.() ?? new Date()).toISOString(), params.permissionId, user.userId, user.userId).run();
+    return privateJson({ ok: true });
+  };
+  return [['GET', '/api/me/needs-you', read], ['POST', '/api/me/tagged/:permissionId/seen', seen]];
 }

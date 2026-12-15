@@ -208,7 +208,7 @@ function LedgerAskButton({ action, about }: { action: LedgerActionDef; about: st
   const className = `${action.primary ? 'btn-primary' : 'btn-secondary'} shrink-0 gap-1 px-2.5`;
   const inner = <>{Mark && <Mark size={14} strokeWidth={2} aria-hidden />}{action.label}</>;
   return action.to
-    ? <Link to={action.to} aria-label={`${action.label}: ${about}`} className={className}>{inner}</Link>
+    ? <Link to={action.to} onClick={action.onClick} aria-label={`${action.label}: ${about}`} className={className}>{inner}</Link>
     : <button type="button" onClick={action.onClick} disabled={action.disabled} aria-label={`${action.label}: ${about}`} className={className}>{inner}</button>;
 }
 
