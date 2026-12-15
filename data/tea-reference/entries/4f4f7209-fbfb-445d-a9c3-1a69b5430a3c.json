@@ -39,11 +39,6 @@
         "text": "[Phoenix Mountain](phoenix-mountain:mist-and-climate) is valued for its weather. Cloud and mist sit on the upper slopes much of the year, the light is soft and the nights are cool, so the leaf grows slowly. The trade links that slow growth to a thicker leaf and a scent that lasts, the quality it calls mountain rhyme, shan yun."
       },
       {
-        "layer": "age",
-        "label": "The years",
-        "text": "Dancong is [roasted well enough to keep](dancong:aged). With age the high flower scent of a young Dancong settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in."
-      },
-      {
         "layer": "type",
         "label": "The scent",
         "text": "[Zhi Lan Xiang](dancong:zhi-lan-xiang), orchid fragrance, is the trade's name for this scent: quiet, clear and long rather than loud, likened to wild orchid. It describes the tea rather than defines it; the scent itself comes from the strain, the slope and the making.",
@@ -51,6 +46,11 @@
           "dancong:aromas-why",
           "dancong:aromas"
         ]
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "Dancong is [roasted well enough to keep](dancong:aged). With age the high flower scent of a young Dancong settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in."
       }
     ],
     "notice": {
@@ -110,5 +110,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-15T14:32:37.749Z"
+  "approvedAt": "2026-12-15T14:41:16.463Z"
 }
