@@ -79,8 +79,10 @@ test('members can start a private photo upload from tea and teaware listings', a
   await page.route('**/api/family/photographs', route => route.fulfill({ status: 201, json: {} }));
 
   for (const product of products.filter(p => !p.id.startsWith('single-photo'))) {
+    // Signed in once the member is known; a signed-out tap would go to /signup and the chooser below would never open.
+    const known = page.waitForResponse(response => new URL(response.url()).pathname === '/api/auth/me');
     await page.goto(`/shop/product/${product.id}?store=the-test-shop`);
-    await expect(page.getByText('Reader', { exact: true }).first()).toBeVisible();
+    await known;
     const chooser = page.waitForEvent('filechooser');
     await page.getByRole('button', { name: /^Add (picture|your photo)$/ }).click();
     const upload = page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname === '/api/family/photographs');
