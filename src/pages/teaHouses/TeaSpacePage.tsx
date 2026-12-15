@@ -244,7 +244,6 @@ export default function TeaSpacePage() {
 
 type Part = (typeof ANSWERS)[number];
 
-
 /**
  * The space read top to bottom (Adrian, 2026-12-15, round five "The plate and
  * the walk-through"): a short row to jump to each part, then each part's words

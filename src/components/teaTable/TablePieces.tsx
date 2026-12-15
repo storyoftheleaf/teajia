@@ -118,7 +118,6 @@ export function TastingPiece({ item, actions }: { item: TeaTableTasting; actions
   );
 }
 
-/** A tea space, while the table is still quiet: its photographs as a sheet, its line, and its page. */
 /**
  * A tea space on the table as one framed plate (Adrian, 2026-12-15, round five
  * "The plate and the walk-through"): its lead photograph, three more beneath,
