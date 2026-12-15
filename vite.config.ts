@@ -57,7 +57,6 @@ export default defineConfig(({ command, mode }) => {
   return {
     base: '/',
     define: {
-      __BUILD_ID__: JSON.stringify(BUILD_ID),
       __API_SAME_ORIGIN__: JSON.stringify(Boolean(apiProxyTarget)),
     },
     server: {
@@ -188,6 +187,15 @@ export default defineConfig(({ command, mode }) => {
         },
         manifest: false,
       }),
+      {
+        // The build stamp goes in the page, never in a script: a stamp in the
+        // entry script renames every chunk that imports it on every build
+        // (src/lib/versionCheck.ts thisBuild()).
+        name: 'teajia-build-meta',
+        transformIndexHtml() {
+          return [{ tag: 'meta', attrs: { name: 'teajia-build', content: BUILD_ID }, injectTo: 'head-prepend' }];
+        },
+      },
       {
         name: 'copy-cloudflare-files',
         writeBundle() {
