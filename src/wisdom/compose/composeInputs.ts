@@ -21,6 +21,7 @@ import { noticeSubject } from '../reference/noticeHeading';
 import { reviewedLotProse } from '../reference/namedTeaLots';
 import { lotNameNotes, unknownNameWords } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
+import { PLANT_KINDS, type FactSource, type PlantKind } from '../../lib/curateStructuredFields';
 
 /** The public product fields the writer may see. Mirrors /api/products/public. */
 export interface ComposeProduct {
@@ -38,6 +39,51 @@ export interface ComposeProduct {
   lore?: string | null;
   terroir?: string | null;
   processing_notes?: string | null;
+  /** The plant and the mountain, each with whose word it is (null reads as the seller's). */
+  plant_kind?: string | null;
+  plant_kind_source?: string | null;
+  plant_age_years?: number | null;
+  plant_age_source?: string | null;
+  place_mountain?: string | null;
+  place_mountain_source?: string | null;
+}
+
+/** A fact that makes a tea worth more: always told, with whose word it is (docs/TEA_LADDERS.md). */
+export interface ValuableFact {
+  ladder: 'plant' | 'place';
+  fact: string;
+  source: FactSource;
+  /** What the entry must contain for the fact to count as told. */
+  mustSay: RegExp;
+}
+
+/** How a plant kind is told in an entry, and the words that show it was. */
+const PLANT_KIND_TOLD: Record<PlantKind, { fact: string; mustSay: RegExp }> = {
+  mother_tree: { fact: 'a mother tree, the plant a line of tea bushes was grown from', mustSay: /mother (tea )?(tree|bush)/i },
+  single_bush: { fact: 'a single bush, picked and made on its own', mustSay: /single[- ](tea )?(bush|tree)|one bush/i },
+  old_tree: { fact: 'old tea trees (gushu), not plantation bushes', mustSay: /old([- ]tea)?[- ](tree|bush)|gushu/i },
+  wild: { fact: 'wild tea trees', mustSay: /\bwild\b/i },
+  garden: { fact: 'garden bushes', mustSay: /\bgarden\b/i },
+};
+
+const sourceOf = (value?: string | null): FactSource => (value === 'checked' ? 'checked' : 'seller');
+
+/** The tea's plant kind, plant age and mountain, as facts the entry must tell. */
+export function valuableFacts(product: ComposeProduct, pages: readonly WisdomPageRef[]): ValuableFact[] {
+  const facts: ValuableFact[] = [];
+  const kind = PLANT_KINDS.find(entry => entry === product.plant_kind);
+  if (kind) facts.push({ ladder: 'plant', ...PLANT_KIND_TOLD[kind], source: sourceOf(product.plant_kind_source) });
+  const age = Number(product.plant_age_years);
+  if (Number.isFinite(age) && age > 0) {
+    facts.push({ ladder: 'plant', fact: `the plant is about ${age} years old`, source: sourceOf(product.plant_age_source), mustSay: new RegExp(`\\b${age}\\b`) });
+  }
+  const mountain = product.place_mountain && pages.find(page => page.id === product.place_mountain);
+  if (mountain) {
+    const word = mountain.label.split(/[\s(]/)[0];
+    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (escaped) facts.push({ ladder: 'place', fact: `grown on ${mountain.label}`, source: sourceOf(product.place_mountain_source), mustSay: new RegExp(`\\b${escaped}\\b`, 'i') });
+  }
+  return facts;
 }
 
 export type AgeBand = 'age-young' | 'age-settling' | 'age-aged';
@@ -58,7 +104,14 @@ export interface ComposeInputs {
     nameNotes?: string[];
     /** The record's own prose. May hold unverified detail; the writer keeps only lot history. */
     notes: string[];
+    /**
+     * Plant kind, plant age and mountain: never left out. A seller's fact is told plainly
+     * with whose word it is ("a tree the grower puts at about 300 years old"); a checked one plainly.
+     */
+    valuable?: { fact: string; source: FactSource }[];
   };
+  /** The same facts with the words the entry must contain; checked by entryProblems. */
+  valuable: ValuableFact[];
   /** Claims the writer may use, by layer. */
   /** `named`: the sourced history of this exact tea, when its lot is a confirmed named tea. It leads. */
   layers: Partial<Record<'named' | 'grade' | 'place' | 'age' | 'type', PublicClaim[]>>;
@@ -201,6 +254,9 @@ export function composeInputs(
     fixed.notice = { layer: 'notice', styleName: noticeClaim === agedNotice ? `aged ${name}` : name, text: noticeClaim.text };
     fixed.claimIds.push(noticeClaim.claimId);
   }
+  const valuable = valuableFacts(product, options.pages);
+  if (!valuable.some(fact => fact.ladder === 'plant')) missing.push('The plant it came from (mother tree, single bush, old tree, wild or garden) and its age, even as the seller says');
+  if (!valuable.some(fact => fact.ladder === 'place')) missing.push('The mountain or area it grew on, picked from Wisdom');
   missing.push('A voice note from you on this lot', 'Photos');
 
   return {
@@ -225,7 +281,9 @@ export function composeInputs(
         reviewedLotProse(product.id, 'processingNotes', product.processing_notes),
         ...lotNameNotes(product.id),
       ].map(text => text?.trim()).filter((text): text is string => Boolean(text)),
+      ...(valuable.length ? { valuable: valuable.map(({ fact, source }) => ({ fact, source })) } : {}),
     },
+    valuable,
     layers,
     fixed,
     allowNotice,
@@ -251,6 +309,7 @@ export function entryProblems(entry: ComposedEntry, inputs: ComposeInputs): Entr
     inputs.fixed.notice?.text ?? '',
     ...inputs.record.notes,
     inputs.record.name, inputs.record.year ?? '', inputs.record.origin ?? '', String(inputs.record.ageYears ?? ''),
+    ...inputs.valuable.map(fact => fact.fact),
   ].join(' ');
   const numbers = new Set(sourceText.match(/\d+/g) ?? []);
   const parts = [
@@ -279,6 +338,10 @@ export function entryProblems(entry: ComposedEntry, inputs: ComposeInputs): Entr
     for (const number of plain.match(/\d+/g) ?? []) {
       if (!numbers.has(number)) problems.push({ where: part.where, problem: `the number ${number} is in no input` });
     }
+  }
+  const story = entry.paragraphs.map(paragraph => entrySegments(paragraph.text).map(segment => segment.text).join('')).join(' ');
+  for (const fact of inputs.valuable) {
+    if (!fact.mustSay.test(story)) problems.push({ where: 'entry', problem: `leaves out "${fact.fact}"; mother tree, old tree, plant age and mountain are always told` });
   }
   return problems;
 }

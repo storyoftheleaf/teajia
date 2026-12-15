@@ -226,6 +226,7 @@ when they are written.
 | Choosing leads and depths | `leadLadders()` in `src/wisdom/compose/composeInputs.ts`, read by `scripts/tea-wisdom-compose/compose.mjs` | to build; today's layer order is the fallback |
 | What is missing, ranked by how many teas need it | `scripts/tea-wisdom-compose/needs.mjs`, one row per rung and depth | to extend |
 | Notes per kind as taste wheel words, offered when tasting | `notice-*` claims carry wheel word ids; the tasting wheel reads them | to build |
+| Plant kind, plant age and mountain, always told with whose word | `plant_kind`, `plant_age_years`, `place_mountain` and their `_source` on the Curate tea and the product (PRs 958, 960); `valuableFacts()` in `composeInputs.ts` hands them to the writer and `entryProblems` refuses an entry that leaves one out | live |
 | The facts a tea holds | Edit > Tea details (`ProductDetailsEditor`), one field per ladder | strain and "+" facts live (PR 946); bush, season and keeping to add |
 
 ## 9. Build order
