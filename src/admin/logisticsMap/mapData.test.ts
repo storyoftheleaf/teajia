@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildMapData, placeOfVendor, placeSave } from './mapData';
+import { LANES, parseLane } from './lanes';
 import type { LogisticsTracking } from '../../lib/logisticsTypes';
 
 const tracking = {
@@ -28,13 +29,15 @@ const build = () => buildMapData({
   bills: [{ leg: 'Shenzhen to Bali by boat', mode: 'sea', total_amount: 3813, currency: 'Yuan', weight_kg: 105.1, transit_days: null, observed_on: '2026-11-06' }],
   shelfVendorCounts: { 'Bali Cargo': 88 },
   usdPer: { Yuan: 0.14, USD: 1 },
+  lanes: LANES,
 });
 
 describe('logistics map data', () => {
   it('places a seller by the city on their contact, and leaves the rest unplaced', () => {
     expect(placeOfVendor({ id: '1', name: 'X', city: 'Kunming', country: 'China' })).toBe('kunming');
     expect(placeOfVendor({ id: '2', name: 'Y', city: null, country: 'Taiwan' })).toBe('taiwan');
-    expect(placeOfVendor({ id: '3', name: 'Z', city: null, country: 'China' })).toBe('unknown');
+    expect(placeOfVendor({ id: '3', name: 'Z', city: null, country: 'China' })).toBe('china');
+    expect(placeOfVendor({ id: '4', name: 'W', city: null, country: null })).toBe('unknown');
     expect(placeSave('guangzhou')).toEqual({ city: 'Guangzhou', country: 'China' });
     expect(placeSave('unknown')).toBeNull();
   });
@@ -65,5 +68,30 @@ describe('logistics map data', () => {
 
   it('only converts money the shop has a rate for', () => {
     expect(build().fx).toEqual({ Yuan: 0.14, USD: 1 });
+  });
+
+  it('reads every lane note, with a destination and a status', () => {
+    expect(LANES.length).toBeGreaterThanOrEqual(8);
+    for (const l of LANES) {
+      expect(l.b, l.id).toBeTruthy();
+      expect(['running', 'possible', 'unknown']).toContain(l.status);
+    }
+    expect(parseLane('no head block')).toBeNull();
+    expect(parseLane('---\nid: x\nb: us\ntea: perhaps\n---\nNotes')).toMatchObject({ id: 'x', tea: 'unknown', status: 'unknown', note: 'Notes' });
+  });
+
+  it('puts each route on its lane, and draws lanes nobody ships on yet', () => {
+    const d = build();
+    expect(d.routes.find(r => r.id === 'cn-air')?.lane).toBe('china-bali');
+    expect(d.routes.find(r => r.id === 'svc:s1')?.lane).toBe('china-bali');
+    expect(d.routes.find(r => r.id === 'au')?.lane).toBe('bali-australia');
+    expect(d.routes.find(r => r.id === 'lane:china-australia')).toMatchObject({ a: 'guangzhou', b: 'australia', border: 'au' });
+    expect(d.routes.every(r => r.lane)).toBe(true);
+  });
+
+  it('asks where the sellers are second, and keeps China-only sellers apart', () => {
+    const d = build();
+    expect(d.gaps[1].go).toEqual({ panel: 'sortsec' });
+    expect(d.places.find(p => p.id === 'china')?.sellers).toEqual(['Lidia V8']);
   });
 });

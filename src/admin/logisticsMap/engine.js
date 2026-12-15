@@ -97,20 +97,44 @@ color:var(--lm-ink);font-family:var(--lm-fb);font-size:var(--lm-px-15);line-heig
 @keyframes lm-bob{50%{transform:translateY(-2.5px)}}
 .lmx .lm-bob{animation:lm-bob 4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.lmx .lm-twk,.lmx .lm-bob{animation:none}}
-/* ledger */
-.lmx .lm-lg{display:grid;gap:10px}
-.lmx .lm-lg-head{display:none}
-.lmx .lm-lg-row{--lc:var(--lm-none);position:relative;background:linear-gradient(180deg,var(--lm-wash),transparent),var(--lm-panel);border:1px solid var(--lm-line);border-radius:var(--lm-r);padding:var(--lm-px-10) var(--lm-px-12) var(--lm-px-12) var(--lm-px-20)}
-.lmx .lm-lg-row::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:4px;border-radius:2px;background:var(--lc)}
-.lmx .lm-lg-row[data-mode=none]::before{background:repeating-linear-gradient(180deg,var(--lm-none) 0 4px,transparent 4px 9px)}
-.lmx .lm-lg-row[data-mode=air]{--lc:var(--lm-air)}.lmx .lm-lg-row[data-mode=boat]{--lc:var(--lm-boat)}.lmx .lm-lg-row[data-mode=suitcase]{--lc:var(--lm-suitcase)}.lmx .lm-lg-row[data-mode=hand]{--lc:var(--lm-hand)}.lmx .lm-lg-row[data-mode=post],.lmx .lm-lg-row[data-mode=courier]{--lc:var(--lm-post)}
-.lmx .lm-lg-route{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--lm-px-48);text-align:left}
-.lmx .lm-lg-route .lm-ico{color:var(--lc)}
-.lmx .lm-lg-ft{display:flex;flex-wrap:wrap;gap:2px 7px;align-items:baseline;font-family:var(--lm-fd);font-style:italic;font-size:var(--lm-px-20);flex:1;min-width:0}
-.lmx .lm-lg-ft .lm-arr{color:var(--lm-sec);font-style:normal}
-.lmx .lm-lg-ft .lm-q{color:var(--lm-gap)}
-.lmx .lm-lg-name{font-family:var(--lm-fb);font-style:normal;font-size:var(--lm-px-13);color:var(--lm-sec);flex-basis:100%}
-.lmx .lm-lg-n{font-size:var(--lm-px-12);color:var(--lm-sec);white-space:nowrap}
+/* lanes */
+.lmx .lm-lanes{display:grid;gap:22px}
+@media(min-width:1000px){.lmx .lm-lanes{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}}
+.lmx .lm-lgrp h3{font-family:var(--lm-fb);font-size:var(--lm-px-12);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--lm-sec);margin-bottom:4px}
+.lmx .lm-lane{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 10px;align-items:center;width:100%;min-height:var(--lm-px-56);padding:var(--lm-px-8) var(--lm-px-2);border-top:1px solid var(--lm-line);text-align:left}
+.lmx .lm-lane:hover .lm-lane-ft{color:var(--lm-gap)}
+@media(min-width:520px){.lmx .lm-lane{grid-template-columns:minmax(0,1fr) auto}}
+.lmx .lm-lane-ft{font-family:var(--lm-fd);font-style:italic;font-size:var(--lm-px-20)}
+.lmx .lm-lane-ft i{font-style:normal;color:var(--lm-sec);margin:0 6px}
+.lmx .lm-lane small{grid-column:1/-1;font-size:var(--lm-px-12);color:var(--lm-sec)}
+.lmx .lm-lane small.lm-g{color:var(--lm-gap)}
+.lmx .lm-goods{display:flex;flex-wrap:wrap;gap:6px}
+.lmx .lm-gd{font-size:var(--lm-px-12);padding:var(--lm-px-2) var(--lm-px-8);border-radius:999px;border:1px solid var(--lm-line2);color:var(--lm-sec);white-space:nowrap}
+.lmx .lm-gd[data-a=yes]{border-color:var(--lm-boat);color:var(--lm-boat)}
+.lmx .lm-gd[data-a=maybe]{border-color:var(--lm-hand);color:var(--lm-hand)}
+.lmx .lm-gd[data-a=hard]{border-color:var(--lm-suitcase);color:var(--lm-suitcase)}
+.lmx .lm-gd[data-a=unknown]{border-style:dashed}
+/* sellers to place */
+.lmx .lm-srow{display:grid;gap:8px;padding:var(--lm-px-10) 0;border-top:1px solid var(--lm-line)}
+@media(min-width:760px){.lmx .lm-srow{grid-template-columns:220px minmax(0,1fr);align-items:center}}
+.lmx .lm-srow b{font-weight:500;font-size:var(--lm-px-15)}
+.lmx .lm-srow b small{display:block;font-weight:400;font-size:var(--lm-px-12);color:var(--lm-sec)}
+.lmx .lm-put{display:flex;flex-wrap:wrap;gap:6px}
+.lmx .lm-put button{min-height:var(--lm-px-44);padding:0 var(--lm-px-12);border:1px solid var(--lm-line);border-radius:999px;font-size:var(--lm-px-13);color:var(--lm-sec)}
+.lmx .lm-put button:hover{border-color:var(--lm-ink);color:var(--lm-ink)}
+.lmx .lm-put button.lm-hint{border-color:var(--lm-gap);color:var(--lm-gap);background:var(--lm-gapbg)}
+/* lane sheet */
+.lmx .lm-kv{display:grid;margin-top:14px}
+.lmx .lm-kv div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:var(--lm-px-8) 0;border-top:1px solid var(--lm-line);font-size:var(--lm-px-14)}
+.lmx .lm-kv i{font-style:normal;color:var(--lm-sec);font-size:var(--lm-px-12)}
+.lmx .lm-kv .lm-g{font-size:var(--lm-px-14)}
+.lmx .lm-next{display:block;width:100%;margin-top:14px;padding:var(--lm-px-10) var(--lm-px-12);border:1px dashed var(--lm-gap);border-radius:var(--lm-r);color:var(--lm-gap);background:var(--lm-gapbg);font-size:var(--lm-px-14);text-align:left}
+.lmx .lm-next.lm-ok{border-style:solid;border-color:var(--lm-line);color:var(--lm-ink);background:none}
+.lmx .lm-next small{display:block;font-size:var(--lm-px-12);color:var(--lm-sec)}
+.lmx .lm-note{margin-top:8px;font-size:var(--lm-px-14)}
+.lmx .lm-note *{color:inherit;border-color:var(--lm-line)}
+.lmx .lm-note a{color:var(--lm-gap)}
+.lmx .lm-gtop{margin-top:12px}
 .lmx .lm-cells{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .lmx .lm-cell{min-height:var(--lm-px-56);padding:var(--lm-px-8) var(--lm-px-10);border-radius:calc(var(--lm-r) * .7);text-align:left;display:flex;flex-direction:column;gap:1px;justify-content:center;border:1px solid var(--lm-line);min-width:0;overflow-wrap:anywhere}
 .lmx .lm-cell .lm-lbl{font-size:var(--lm-px-12);color:var(--lm-sec);font-style:normal}
@@ -121,25 +145,6 @@ color:var(--lm-ink);font-family:var(--lm-fb);font-size:var(--lm-px-15);line-heig
 .lmx .lm-cell.lm-tc{border:1px dashed var(--lm-gap)}
 .lmx .lm-cell.lm-tc small{color:var(--lm-gap)}
 .lmx button.lm-cell:hover{border-color:var(--lm-gap)}
-@media(min-width:1000px){
- .lmx .lm-lg{gap:0}
- .lmx .lm-lg-head,.lmx .lm-lg-row{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(6,minmax(0,1fr));gap:8px;align-items:stretch}
- .lmx .lm-lg-head{padding:0 var(--lm-px-12) var(--lm-px-8) var(--lm-px-20);font-size:var(--lm-px-12);color:var(--lm-sec);letter-spacing:.08em;text-transform:uppercase}
- .lmx .lm-lg-row{border-radius:0;border-width:1px 0 0;background:none;padding:var(--lm-px-8) var(--lm-px-12) var(--lm-px-8) var(--lm-px-20)}
- .lmx .lm-lg-row::before{top:8px;bottom:8px}
- .lmx .lm-lg-row .lm-cells{display:contents}
- .lmx .lm-lg-row .lm-cell .lm-lbl{display:none}
- .lmx .lm-lg-ft{font-size:var(--lm-px-18)}
-}
-/* paperwork */
-.lmx .lm-pw{display:grid;gap:10px}
-@media(min-width:760px){.lmx .lm-pw{grid-template-columns:repeat(3,1fr)}}
-.lmx .lm-pw-card{text-align:left;border:1px dashed var(--lm-gap);border-radius:var(--lm-r);padding:var(--lm-px-14);display:flex;flex-direction:column;gap:6px;min-height:var(--lm-px-44);background:var(--lm-panel)}
-.lmx .lm-pw-card.lm-ok{border-style:solid;border-color:var(--lm-line)}
-.lmx .lm-pw-card h3{font-size:var(--lm-px-21);font-style:italic}
-.lmx .lm-pw-card p{font-size:var(--lm-px-14);color:var(--lm-sec)}
-.lmx .lm-pw-tag{align-self:flex-start;font-size:var(--lm-px-12);letter-spacing:.06em;text-transform:uppercase;color:var(--lm-gap)}
-.lmx .lm-pw-card.lm-ok .lm-pw-tag{color:var(--lm-ink)}
 /* gaps */
 .lmx .lm-gaps{display:flex;flex-wrap:wrap;gap:8px}
 .lmx .lm-gapchip{min-height:var(--lm-px-44);padding:var(--lm-px-8) var(--lm-px-14);border:1px dashed var(--lm-gap);border-radius:999px;color:var(--lm-gap);background:var(--lm-gapbg);font-size:var(--lm-px-14);text-align:left}
@@ -284,10 +289,10 @@ export function mountLogisticsMap(el,data,opts){
  const root=document.createElement('div');root.className='lmx';
  root.innerHTML='<style>'+CSS+'</style>'+
  '<div class="lm-band"><div class="lm-col"><section aria-label="Map"><div class="lm-frame"><div class="lm-stage"><svg class="lm-map" role="group" aria-label="Globe and chart of routes"><defs></defs><g data-l="a"></g><g data-l="fx" style="pointer-events:none"></g><g data-l="b"></g></svg></div></div><div class="lm-views" role="group" aria-label="Views"></div></section>'+
- '<section><h2 class="lm-h">Uncharted</h2><div data-lm="gaps"></div></section></div>'+
+ '<section><h2 class="lm-h">Next to find out</h2><div data-lm="gaps"></div></section></div>'+
  '<div class="lm-col"><section><h2 class="lm-h">Weigh a parcel</h2><div data-lm="calc"></div></section></div></div>'+
- '<section><h2 class="lm-h">The log</h2><div data-lm="ledger"></div></section>'+
- '<section><h2 class="lm-h">Papers at each border</h2><div data-lm="paper"></div></section>'+
+ '<section><h2 class="lm-h">Lanes</h2><div data-lm="lanes"></div></section>'+
+ '<section data-lm="sortsec"><h2 class="lm-h">Where are these sellers?</h2><div data-lm="sort"></div></section>'+
  '<div class="lm-sh-wrap" hidden><div class="lm-sh-back"></div><section class="lm-sh" role="dialog" aria-modal="true"><button class="lm-sh-x" aria-label="Close">×</button><div class="lm-sh-body"></div></section></div>';
  el.appendChild(root);
  const $=s=>root.querySelector(s);
@@ -295,16 +300,16 @@ export function mountLogisticsMap(el,data,opts){
  let dead=false;
 
  /* ---------- data ---------- */
- let PLACES,ROUTES,BORDERS,PARCEL,GAPS,VIEWS,FX,CURS,F;
+ let PLACES,ROUTES,BORDERS,PARCEL,GAPS,VIEWS,FX,CURS,F,LANES,HINTS;
  const ui={kg:1,m3:.15,mode:'all'};let uiInit=false;
  function load(d){
-  PLACES=d.places||[];ROUTES=d.routes||[];BORDERS=d.borders||{};PARCEL=d.parcel||null;GAPS=d.gaps||[];
+  PLACES=d.places||[];ROUTES=d.routes||[];BORDERS=d.borders||{};PARCEL=d.parcel||null;GAPS=d.gaps||[];LANES=d.lanes||[];HINTS=d.hints||{};
   VIEWS=d.views&&d.views.length?d.views:[{id:'globe',label:'Globe',centre:[120,6]}];
   FX=d.fx||{Yuan:12.68/85,USD:1};CURS=d.currencies||['Yuan','USD','IDR','HKD','NT','AUD'];
   F=Object.assign(emptyFills(),d.fills||{});
   if(!uiInit){uiInit=true;if(PARCEL)ui.kg=PARCEL.kg}
  }
- const Rt=id=>ROUTES.find(r=>r.id===id),Pl=id=>PLACES.find(p=>p.id===id);
+ const Rt=id=>ROUTES.find(r=>r.id===id),Pl=id=>PLACES.find(p=>p.id===id),Ln=id=>LANES.find(l=>l.id===id);
  const pin=id=>{const p=Pl(id);return p?(p.pin||p.ll||null):null};
  function set(id,field,value,extra){F=applyFill(F,id,field,value);if(opts.onFill)opts.onFill(id,field,value,extra)}
  function setKey(key,value){const i=key.lastIndexOf(':');set(key.slice(0,i),key.slice(i+1),value)}
@@ -328,16 +333,15 @@ export function mountLogisticsMap(el,data,opts){
   return{t:v,s:''};
  }
  function counts(){let k=0,g=0;ROUTES.forEach(r=>{FIELDS.forEach(f=>known(r,f)?k++:g++);known(r,'from')?k++:g++});return{known:k,gaps:g}}
- const rknown=r=>FIELDS.filter(f=>known(r,f)).length;
  function sellersOf(id){const out=[];PLACES.forEach(p=>p.sellers&&p.sellers.forEach(s=>{if((F.sellers[s]||p.id)===id)out.push(s)}));return out}
  const unplacedId=()=>{const p=PLACES.find(p=>p.kind==='unknown');return p&&p.id};
  const dim=r=>ui.mode!=='all'&&val(r,'mode')!==ui.mode;
  function gapDone(g){return(g.done||[]).every(t=>{
-  if(t==='sellers-placed')return !unplacedId()||sellersOf(unplacedId()).length===0;
+  if(t==='sellers-placed')return toSort().length===0;
   if(t==='paperwork')return Object.keys(BORDERS).every(k=>F.paper[k]&&F.paper[k].ok);
   if(t.indexOf('key:')===0)return !!F.v[t.slice(4)];
   const i=t.lastIndexOf(':'),r=Rt(t.slice(0,i));return !!r&&known(r,t.slice(i+1))})}
- const gapLabel=g=>{const n=unplacedId()?sellersOf(unplacedId()).length:0;return g.label.replace('{unplaced}',n+' seller'+(n===1?'':'s'))};
+ const gapLabel=g=>{const n=toSort().length;return g.label.replace('{unplaced}',n+' seller'+(n===1?'':'s'))};
 
  /* ---------- panels ---------- */
  function cellHTML(r,f){
@@ -347,17 +351,27 @@ export function mountLogisticsMap(el,data,opts){
   if(!d)return'<button class="lm-cell lm-gapc" '+fill+'><i class="lm-lbl">'+LBL[f]+'</i><b>'+ASK[f]+'</b></button>';
   return'<button class="lm-cell" '+fill+'><i class="lm-lbl">'+LBL[f]+'</i><b>'+esc(d.t)+'</b>'+(d.s?'<small>'+esc(d.s)+'</small>':'')+(f==='rate'&&F.bills[r.id]?'<small>bill saved</small>':'')+'</button>';
  }
- function ftHTML(r){const fr=val(r,'from');return'<span class="'+(fr?'':'lm-q')+'">'+(fr?esc(fr):'From where?')+'</span><i class="lm-arr">→</i><span>'+esc(r.to)+'</span>'}
- function ledgerHTML(){
-  return'<div class="lm-lg"><div class="lm-lg-head"><span>From → To</span><span>Mode</span><span>Carrier</span><span>Cost</span><span>Days</span><span>Paperwork</span><span>Challenges</span></div>'+
-  ROUTES.map(r=>'<div class="lm-lg-row" data-mode="'+(val(r,'mode')||'none')+'"><button class="lm-lg-route" data-route="'+r.id+'">'+icon(val(r,'mode'))+'<span class="lm-lg-ft">'+ftHTML(r)+'<span class="lm-lg-name">'+esc(r.name)+'</span></span><span class="lm-lg-n">'+rknown(r)+' of 6</span></button><div class="lm-cells">'+FIELDS.map(f=>cellHTML(r,f)).join('')+'</div></div>').join('')+'</div>';
+ const GOODS={yes:'goes',maybe:'maybe',hard:'hard',unknown:'not known'};
+ const STATUS={running:['Running','Goods move on it today'],possible:['Could open','Known to work, not used yet'],unknown:['Not charted','Nobody has tried it yet']};
+ const gd=(w,a)=>'<span class="lm-gd" data-a="'+a+'">'+w+' '+(GOODS[a]||GOODS.unknown)+'</span>';
+ const laneAns=l=>F.v['lane:'+l.id+':answer'];
+ function lanesHTML(){
+  return'<div class="lm-lanes">'+Object.keys(STATUS).map(st=>{const ls=LANES.filter(l=>l.status===st);if(!ls.length)return'';
+   return'<div class="lm-lgrp"><h3>'+STATUS[st][0]+' · '+ls.length+'</h3>'+ls.map(l=>{const sub=[l.carrier,l.days].filter(Boolean).join(' · ');
+    return'<button class="lm-lane" data-lane="'+l.id+'" data-s="'+st+'"><span class="lm-lane-ft">'+esc(l.from)+'<i>→</i>'+esc(l.to)+'</span><span class="lm-goods">'+gd('Tea',l.tea)+gd('Teaware',l.teaware)+'</span>'+
+    (sub?'<small>'+esc(sub)+'</small>':l.next&&!laneAns(l)?'<small class="lm-g">'+esc(l.next)+'</small>':'')+'</button>'}).join('')+'</div>'}).join('')+'</div>';
  }
- function paperHTML(){return'<div class="lm-pw">'+Object.keys(BORDERS).map(k=>{const b=BORDERS[k],st=F.paper[k]||{};return'<button class="lm-pw-card'+(st.ok?' lm-ok':'')+'" data-paper="'+k+'"><span class="lm-pw-tag">'+(st.ok?'Confirmed':'To confirm')+'</span><h3>'+esc(b.name)+'</h3><p>'+esc(st.note||b.what)+'</p></button>'}).join('')+'</div>'}
- function gapsHTML(){return'<div class="lm-gaps">'+GAPS.map((g,i)=>'<button class="lm-gapchip'+(gapDone(g)?' lm-done':'')+'" data-gap="'+i+'">'+esc(gapLabel(g))+'</button>').join('')+'</div>'}
+ const sources=()=>PLACES.filter(p=>p.kind==='source');
+ function toSort(){const out=[];PLACES.filter(p=>p.kind==='unknown'||p.kind==='region').forEach(p=>sellersOf(p.id).forEach(s=>out.push({s,p})));return out}
+ function sortHTML(){return toSort().map(o=>{const hint=HINTS[o.s],opts=sources().filter(q=>!o.p.country||q.country===o.p.country).sort((x,y)=>(y.id===hint)-(x.id===hint));
+  return'<div class="lm-srow"><b>'+esc(o.s)+'<small>'+esc(o.p.kind==='region'?o.p.name:'Nothing recorded')+'</small></b><div class="lm-put">'+opts.map(q=>'<button class="'+(q.id===hint?'lm-hint':'')+'" data-put="'+q.id+'" data-s="'+esc(o.s)+'">'+esc(q.name)+'</button>').join('')+'</div></div>'}).join('')}
+ function gapsHTML(){const open=GAPS.map((g,i)=>[g,i]).filter(x=>!gapDone(x[0])).slice(0,3);
+  return'<div class="lm-gaps">'+(open.map(x=>'<button class="lm-gapchip" data-gap="'+x[1]+'">'+esc(gapLabel(x[0]))+'</button>').join('')||'<span class="lm-g">Nothing waiting. Open a lane to learn more about it.</span>')+'</div>'}
  function resHTML(){
-  return ROUTES.filter(r=>ui.mode==='all'||val(r,'mode')===ui.mode).map(r=>{const c=cost(r),d=show(r,'days'),fr=val(r,'from');
+  const all=ROUTES.filter(r=>ui.mode==='all'||val(r,'mode')===ui.mode),rs=all.filter(r=>known(r,'rate')),more=all.length-rs.length;
+  return rs.map(r=>{const c=cost(r),d=show(r,'days'),fr=val(r,'from');
    return'<button data-route="'+r.id+'">'+icon(val(r,'mode'))+'<span class="lm-rn">'+esc(r.name)+'<small>'+esc(fr||'?')+' → '+esc(r.to)+'</small></span>'+
-   (c?'<span class="lm-rc">'+costText(c)+'<small>'+(usdText(c)||(d?esc(d.t):''))+'</small></span>':'<span class="lm-rc lm-g">'+(basis(r)==='m3'?'rate per m³?':'rate?')+'<small>'+(d?esc(d.t):'days?')+'</small></span>')+'</button>'}).join('')||'<button disabled><span></span><span class="lm-rn"><small>Nothing travels this way yet</small></span><span></span></button>';
+   (c?'<span class="lm-rc">'+costText(c)+'<small>'+(usdText(c)||(d?esc(d.t):''))+'</small></span>':'<span class="lm-rc lm-g">'+(basis(r)==='m3'?'rate per m³?':'rate?')+'<small>'+(d?esc(d.t):'days?')+'</small></span>')+'</button>'}).join('')+(more?'<button data-panel="lanes"><span></span><span class="lm-rn lm-g">'+more+' more '+(more===1?'way has':'ways have')+' no rate yet</span><span></span></button>':'')||'<button disabled><span></span><span class="lm-rn"><small>Nothing travels this way yet</small></span><span></span></button>';
  }
  function calcHTML(){
   const seg=[['all','All'],['air','Air'],['boat','Boat'],['suitcase','Suitcase'],['hand','Hand']];
@@ -367,7 +381,7 @@ export function mountLogisticsMap(el,data,opts){
   '<div class="lm-res">'+resHTML()+'</div></div>';
  }
  function renderPanels(){
-  $('[data-lm=ledger]').innerHTML=ledgerHTML();$('[data-lm=paper]').innerHTML=paperHTML();$('[data-lm=gaps]').innerHTML=gapsHTML();
+  $('[data-lm=lanes]').innerHTML=lanesHTML();const so=sortHTML();$('[data-lm=sort]').innerHTML=so;$('[data-lm=sortsec]').hidden=!so;$('[data-lm=gaps]').innerHTML=gapsHTML();
   const c=$('[data-lm=calc]');
   if(!c.firstChild||c.dataset.m!==ui.mode){c.innerHTML=calcHTML();c.dataset.m=ui.mode;
    c.querySelectorAll('input[type=range]').forEach(i=>{i.oninput=()=>{const k=i.dataset.i;ui[k]=+i.value;c.querySelector('[data-o='+k+']').textContent=num(ui[k])+(k==='kg'?' kg':' m³');c.querySelector('.lm-res').innerHTML=resHTML();render()}})}
@@ -378,13 +392,23 @@ export function mountLogisticsMap(el,data,opts){
 
  /* ---------- sheet ---------- */
  let lastFocus=null,fillCtx=null;
- function sheet(html){if(wrap.hidden)lastFocus=document.activeElement;body.innerHTML=html;wrap.hidden=false;wrap.querySelector('.lm-sh').scrollTop=0}
- function closeSheet(){if(!wrap.hidden){wrap.hidden=true;fillCtx=null;if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus()}}
+ function sheet(html){if(wrap.hidden)lastFocus=document.activeElement;if(opts.onNote)opts.onNote(null,null);body.innerHTML=html;wrap.hidden=false;wrap.querySelector('.lm-sh').scrollTop=0}
+ function closeSheet(){if(!wrap.hidden){wrap.hidden=true;fillCtx=null;if(opts.onNote)opts.onNote(null,null);if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus()}}
  const factsHTML=a=>(a=a&&a.filter(Boolean))&&a.length?'<div class="lm-facts">'+a.map(f=>'<span>'+esc(f)+'</span>').join('')+'</div>':'';
  function openRoute(id){const r=Rt(id);if(!r)return;const c=cost(r),fr=val(r,'from');
   sheet('<h2>'+esc(r.name)+'</h2><p class="lm-sub">'+(fr?esc(fr):'<button class="lm-link" data-fill="'+r.id+':from">From where?</button>')+' → '+esc(r.to)+'</p>'+factsHTML(r.facts)+
   '<div class="lm-cells">'+FIELDS.map(f=>cellHTML(r,f)).join('')+'</div>'+
-  '<h3>A '+num(ui.kg)+' kg parcel</h3><div class="lm-opts"><div class="lm-opt">'+icon(val(r,'mode'))+'<span>'+(c?costText(c):'<span class="lm-g">Needs a rate</span>')+'<small>'+(c?usdText(c):'')+'</small></span><span>'+((show(r,'days')||{}).t||'<span class="lm-g">days?</span>')+'</span></div></div>')}
+  '<h3>A '+num(ui.kg)+' kg parcel</h3><div class="lm-opts"><div class="lm-opt">'+icon(val(r,'mode'))+'<span>'+(c?costText(c):'<span class="lm-g">Needs a rate</span>')+'<small>'+(c?usdText(c):'')+'</small></span><span>'+((show(r,'days')||{}).t||'<span class="lm-g">days?</span>')+'</span></div></div>'+
+  (Ln(r.lane)?'<div class="lm-acts"><span></span><button class="lm-btn" data-lane="'+r.lane+'">'+esc(Ln(r.lane).from)+' → '+esc(Ln(r.lane).to)+': duty, papers, notes</button></div>':''))}
+ function openLane(id){const l=Ln(id);if(!l)return;const st=STATUS[l.status]||STATUS.unknown,ans=laneAns(l);
+  const kv=[['Who carries',l.carrier],['All in',l.allIn],['Days',l.days],['Cost',l.cost],['Duty',l.duty],['Papers',l.paperwork]];
+  const rs=ROUTES.filter(r=>r.lane===id);
+  sheet('<h2>'+esc(l.from)+' → '+esc(l.to)+'</h2><p class="lm-sub">'+st[0]+' · '+st[1]+'</p><div class="lm-goods lm-gtop">'+gd('Tea',l.tea)+gd('Teaware',l.teaware)+'</div>'+
+  '<div class="lm-kv">'+kv.map(x=>'<div><i>'+x[0]+'</i><span>'+(x[1]?esc(x[1]):'<span class="lm-g">not known</span>')+'</span></div>').join('')+'</div>'+
+  (l.next?'<button class="lm-next'+(ans?' lm-ok':'')+'" data-fillkey="lane:'+id+':answer"><small>'+(ans?'What you found out':'Next to find out')+'</small>'+esc(ans||l.next)+'</button>':'')+
+  (rs.length?'<h3>Ways along it</h3><div class="lm-opts">'+rs.map(r=>{const c=cost(r);return'<button class="lm-opt" data-route="'+r.id+'">'+icon(val(r,'mode'))+'<span>'+esc(r.name)+'<small>'+esc(val(r,'from')||'?')+' → '+esc(r.to)+'</small></span><span>'+(c?costText(c):'<span class="lm-g">rate?</span>')+'</span></button>'}).join('')+'</div>':'')+
+  (l.note?'<h3>Notes</h3><div class="lm-note" data-note></div>':''));
+  const slot=body.querySelector('[data-note]');if(slot&&opts.onNote)opts.onNote(slot,id)}
  function openPlace(id){const p=Pl(id);if(!p)return;const sl=sellersOf(id);let h='<h2>'+esc(p.name)+'</h2><p class="lm-sub">'+esc(p.sub||'')+(p.cur?' · pays in '+esc(p.cur):'')+'</p>'+factsHTML(p.facts);
   if(p.kind==='forwarder'){const r=Rt(p.route),hub=F.v['place:'+id+':hub'];
    h+='<div class="lm-cells"><button class="lm-cell'+(hub?'':' lm-gapc')+'" data-fillkey="place:'+id+':hub"><i class="lm-lbl">Hub address</i><b>'+(hub?esc(hub):'Where do sellers send to?')+'</b></button>'+(r?['mode','rate','days','chal'].map(f=>cellHTML(r,f)).join(''):'')+'</div>';
@@ -428,33 +452,36 @@ export function mountLogisticsMap(el,data,opts){
   sheet('<h2>'+esc(c.title)+'</h2><p class="lm-sub">'+esc(c.sub||'')+'</p>'+f+(c.photo?dropHTML(c.photo,'Drop a photo of the bill'):'')+
   '<div class="lm-acts"><button class="lm-btn lm-quiet" data-close="1">Cancel</button><div class="lm-rt2">'+(has(c.key)?'<button class="lm-btn" data-clear="1">Clear</button>':'')+(c.type==='mode'?'':'<button class="lm-btn lm-pri" data-save="1">Save</button>')+'</div></div>');
   wireDrop();const i=body.querySelector('[data-in]');if(i){if(matchMedia('(min-width:760px)').matches)i.focus();i.onkeydown=e=>{if(e.key==='Enter')saveFill()}}}
- function after(){const c=fillCtx;fillCtx=null;changed();if(c&&c.back)openRoute(c.back);else if(c&&c.key.indexOf('place:')===0)openPlace(c.key.split(':')[1]);else if(c&&c.key==='parcel:tracking')openParcel();else closeSheet()}
+ function after(){const c=fillCtx;fillCtx=null;changed();if(c&&c.lane)openLane(c.lane);else if(c&&c.back)openRoute(c.back);else if(c&&c.key.indexOf('place:')===0)openPlace(c.key.split(':')[1]);else if(c&&c.key==='parcel:tracking')openParcel();else closeSheet()}
  function saveFill(){const c=fillCtx;if(!c)return;const i=body.querySelector('[data-in]'),raw=i.value.trim();
   if(raw===''){i.focus();return}
   let v=raw;
   if(c.type==='rate'){const n=Number(raw);if(!isFinite(n)||n<0){i.focus();return}v={n,cur:body.querySelector('[data-cur]').value,basis:body.querySelector('[data-basis]').value}}
   else if(c.type==='days'){const n=Number(raw);if(!isFinite(n)||n<0){i.focus();return}v=n}
   setKey(c.key,v);after()}
+ function jumpSort(){const e=$('[data-lm=sortsec]');if(e&&!e.hidden)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
  function runGap(g){const go=g.go||{};
-  if(go.route&&go.field)fill(go.route,go.field);else if(go.route)openRoute(go.route);else if(go.place)openPlace(go.place);
+  if(go.lane)openLane(go.lane);else if(go.route&&go.field)fill(go.route,go.field);else if(go.route)openRoute(go.route);else if(go.place)openPlace(go.place);
   else if(go.key)fillKey(go.key,{title:go.title||g.label,sub:go.sub||'',type:'text',ph:go.ph||''});
   else if(go.panel){const e=$('[data-lm='+go.panel+']');if(e)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}}
  function onClick(e){const t=e.target.closest('button,[data-fill]');if(!t||!root.contains(t))return;const d=t.dataset;
   if(t.classList.contains('lm-sh-x')){closeSheet();return}
   if(d.fill){const i=d.fill.lastIndexOf(':');fill(d.fill.slice(0,i),d.fill.slice(i+1))}
-  else if(d.fillkey){const k=d.fillkey;if(k==='parcel:tracking')fillKey(k,{title:'Tracking',sub:num(PARCEL.kg)+' kg from '+PARCEL.seller,type:'text',ph:'Tracking number',photo:'parcel'});else{const p=Pl(k.split(':')[1]);fillKey(k,{title:'Hub address · '+p.name,sub:'Where sellers send goods',type:'text',ph:'Address'})}}
+  else if(d.fillkey){const k=d.fillkey;if(k==='parcel:tracking')fillKey(k,{title:'Tracking',sub:num(PARCEL.kg)+' kg from '+PARCEL.seller,type:'text',ph:'Tracking number',photo:'parcel'});else if(k.indexOf('lane:')===0){const l=Ln(k.split(':')[1]);fillKey(k,{title:l.from+' → '+l.to,sub:l.next||'',type:'text',ph:'What you found out',lane:l.id})}else{const p=Pl(k.split(':')[1]);fillKey(k,{title:'Hub address · '+p.name,sub:'Where sellers send goods',type:'text',ph:'Address'})}}
+  else if(d.lane)openLane(d.lane);
+  else if(d.panel)runGap({go:{panel:d.panel}});
   else if(d.route)openRoute(d.route);
   else if(d.place)openPlace(d.place);
   else if(d.parcel)openParcel();
   else if(d.paper)openPaper(d.paper);
   else if(d.gap)runGap(GAPS[+d.gap]);
   else if(d.seller)placeSeller(d.seller);
-  else if(d.put){set('seller:'+d.s,'place',d.put);changed();openPlace(unplacedId())}
+  else if(d.put){const inSheet=!wrap.hidden;set('seller:'+d.s,'place',d.put);changed();if(inSheet)openPlace(unplacedId())}
   else if(d.via!==undefined){set('parcel','via',d.via||null);changed();openParcel()}
   else if(d.setmode){setKey(fillCtx.key,d.setmode);after()}
   else if(d.save)saveFill();
   else if(d.clear){setKey(fillCtx.key,null);after()}
-  else if(d.close){const c=fillCtx;fillCtx=null;if(c&&c.back)openRoute(c.back);else closeSheet()}
+  else if(d.close){const c=fillCtx;fillCtx=null;if(c&&c.lane)openLane(c.lane);else if(c&&c.back)openRoute(c.back);else closeSheet()}
   else if(d.papersave){const n=body.querySelector('[data-in]').value.trim();set('border:'+d.papersave,'paper',{ok:true,note:n});changed();closeSheet()}
   else if(d.paperclear){set('border:'+d.paperclear,'paper',null);changed();closeSheet()}
   else if(d.mode&&t.closest('.lm-seg')){ui.mode=d.mode;changed()}
@@ -603,10 +630,10 @@ export function mountLogisticsMap(el,data,opts){
   /* above the moving tokens: corner pieces, inset, frame */
   const tb=PLACES.find(p=>p.kind==='online');
   if(tb){const x=lerp(46,wide()?150:136,c),y=lerp(H-34,32,c);bh+=hit('data-place="'+tb.id+'"',tb.name,x,y,'<rect class="lm-ring" x="-34" y="-17" width="68" height="34" rx="17" style="fill:var(--lm-bg);stroke:var(--lm-cobalt)" stroke-opacity=".7"/><text class="lm-pl" text-anchor="middle" y="1" style="font-size:var(--lm-px-15);stroke:none">'+esc(tb.name)+'</text><text text-anchor="middle" y="12" style="font-size:var(--lm-px-11);fill:var(--lm-sec)">online</text>',26)}
-  const unId=unplacedId(),un=unId?sellersOf(unId).length:0;
+  const un=toSort().length;
   if(un){const x=lerp(W-52,50,c),y=lerp(H-40,34,c);let s=11,st='';const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
    for(let i=0;i<un;i++){const sx=(rnd()-.5)*64,sy=-6-rnd()*20;st+='<path'+(RM?'':' class="lm-twk" style="animation-delay:'+(-rnd()*3).toFixed(1)+'s;fill:var(--lm-gap)"')+' transform="translate('+f1(sx)+','+f1(sy)+') scale('+(0.7+rnd()*.7).toFixed(2)+')" d="M0,-3.2L.8,-.8L3.2,0L.8,.8L0,3.2L-.8,.8L-3.2,0L-.8,-.8Z" style="fill:var(--lm-gap)"/>'}
-   bh+=hit('data-place="'+unId+'"','Sellers not placed yet',x,y,'<rect class="lm-ring" x="-42" y="-31" width="84" height="50" rx="3" style="fill:var(--lm-bg);stroke:var(--lm-gap)" fill-opacity="'+f1(c)+'" stroke-opacity="'+f1(.85*c)+'" stroke-dasharray="3 3"/>'+st+'<text text-anchor="middle" y="12" style="font-size:var(--lm-px-12);fill:var(--lm-gap);paint-order:stroke;stroke:var(--lm-bg);stroke-width:3px">'+un+' not placed</text>',34)}
+   bh+=hit('data-sortjump="1"','Sellers not placed yet',x,y,'<rect class="lm-ring" x="-42" y="-31" width="84" height="50" rx="3" style="fill:var(--lm-bg);stroke:var(--lm-gap)" fill-opacity="'+f1(c)+'" stroke-opacity="'+f1(.85*c)+'" stroke-dasharray="3 3"/>'+st+'<text text-anchor="middle" y="12" style="font-size:var(--lm-px-12);fill:var(--lm-gap);paint-order:stroke;stroke:var(--lm-bg);stroke-width:3px">'+un+' not placed</text>',34)}
   const io=c*(1-b);
   if(homeIsle&&io>.02)bh+=insetHTML(io,hp);
   if(c>.02)bh+='<g opacity="'+c.toFixed(2)+'" style="pointer-events:none"><rect x=".5" y=".5" width="'+(W-1)+'" height="'+(H-1)+'" fill="none" style="stroke:var(--lm-cobalt)" stroke-opacity=".55" stroke-width=".8"/><rect x="4" y="4" width="'+(W-8)+'" height="'+(H-8)+'" fill="none" style="stroke:var(--lm-cobalt)" stroke-opacity=".22" stroke-width=".5"/>'+deg+'</g>';
@@ -678,7 +705,7 @@ export function mountLogisticsMap(el,data,opts){
    const cs=VIEWS.filter(inB).map(v=>({id:v.id,t:target(v)})).filter(o=>o.t.R>V.R*1.3).sort((x,y)=>x.t.R-y.t.R);
    if(cs.length){const o=p.kind==='home'?cs[cs.length-1]:cs[0];flyTo(o.t,o.id);return}}
   openPlace(id)}
- function act(t){const d=t.dataset;if(d.view)flyView(d.view);else if(d.parcel)openParcel();else if(d.route)openRoute(d.route);else if(d.place)placeTap(d.place)}
+ function act(t){const d=t.dataset;if(d.view)flyView(d.view);else if(d.sortjump)jumpSort();else if(d.parcel)openParcel();else if(d.route)openRoute(d.route);else if(d.place)placeTap(d.place)}
  const pts=new Map();let down=null,pinch=null;
  const local=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
  function pDown(e){if(e.button>0)return;pts.set(e.pointerId,[e.clientX,e.clientY]);try{svg.setPointerCapture(e.pointerId)}catch(_){}

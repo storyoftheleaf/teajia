@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
@@ -10,12 +11,20 @@ import { useToast } from '../components/Toast';
 import { useShopDefaultAccount } from '../components/inventory/ShopFreightDefault';
 import { mountLogisticsMap, applyFill, type MapFills, type MapHandle } from '../logisticsMap/engine';
 import { buildMapData, placeSave, sellerLabel, type MapVendor } from '../logisticsMap/mapData';
+import { LANES } from '../logisticsMap/lanes';
+import { MarkdownView } from '../../components/shared/MarkdownView';
 
 // Purchases > Map (Adrian, 2026-12-15): how the tea travels, as a globe that
-// zooms into a sea chart, with the route log, a parcel to weigh and every gap
-// to fill. Where a seller is saves to their contact. A rate typed here is a
+// zooms into a sea chart, with the lanes (data/logistics/lanes: what each can
+// carry, duty, papers, notes), a parcel to weigh and the next questions. Where a seller is saves to their contact. A rate typed here is a
 // what-if on this device: shelf prices change only in Shipping rates. Days,
 // paperwork and hubs stay on this device until the shop has a place for them.
+
+const laneCount = {
+  running: LANES.filter(l => l.status === 'running').length,
+  possible: LANES.filter(l => l.status === 'possible').length,
+  unknown: LANES.filter(l => l.status === 'unknown').length,
+};
 
 const EMPTY: MapFills = { v: {}, bills: {}, sellers: {}, via: null, paper: {} };
 const storeKey = (accountId: string | null) => `teajia-logistics-map-v1:${accountId ?? 'none'}`;
@@ -40,7 +49,7 @@ export const LogisticsMapPage: React.FC = () => {
   const { data: customers = [] } = useCustomers();
   const { data: products = [] } = useProducts();
   const { data: rates = [] } = useRates();
-  const [counts, setCounts] = useState<{ known: number; gaps: number } | null>(null);
+  const [note, setNote] = useState<{ slot: HTMLElement; laneId: string } | null>(null);
 
   const vendors: MapVendor[] = useMemo(() => customers.filter(c => c.tags?.includes('vendor')).map(c => ({
     id: c.id, name: c.name, city: c.city ?? null, country: c.country ?? null, code: c.vendorShortCode ?? c.vendorCode ?? null,
@@ -56,6 +65,7 @@ export const LogisticsMapPage: React.FC = () => {
     }
     return buildMapData({
       tracking: tracking.data, vendors, bills: bills.data ?? [], shelfVendorCounts, usdPer,
+      lanes: LANES,
       shopRate: shop.data ? { rate: shop.data.default_shipping_rate_per_kg ?? null, currency: shop.data.default_shipping_rate_currency ?? null } : null,
     });
   }, [tracking.data, bills.data, shop.data, vendors, products, rates]);
@@ -97,7 +107,7 @@ export const LogisticsMapPage: React.FC = () => {
           showToast('Saved to the shop', 'success');
         }).catch((cause: unknown) => showToast(cause instanceof Error ? cause.message : 'Could not save to the shop. Kept on this device.', 'error'));
       },
-      onCounts: setCounts,
+      onNote: (slot, laneId) => setNote(slot && laneId ? { slot, laneId } : null),
     });
     return () => { map.current?.destroy(); map.current = null; };
     // Mounted once the logistics read lands; later reads go through update().
@@ -110,10 +120,13 @@ export const LogisticsMapPage: React.FC = () => {
     <div className="logistics-map-page h-full overflow-y-auto pb-nav">
       <header className="logistics-map-head">
         <h1 className="logistics-map-title">How the tea travels</h1>
-        {counts && <p className="logistics-map-count"><b>{counts.known}</b> known · <b className="logistics-map-gap">{counts.gaps}</b> to fill</p>}
+        <p className="logistics-map-count">
+          <b>{laneCount.running}</b> running · <b>{laneCount.possible}</b> could open · <b className="logistics-map-gap">{laneCount.unknown}</b> not charted
+        </p>
       </header>
       {!ready && <p className="logistics-map-wait">{tracking.isError ? 'The logistics records did not load. Try again in a moment.' : 'Opening the map…'}</p>}
       <div ref={el} />
+      {note && createPortal(<MarkdownView source={LANES.find(l => l.id === note.laneId)?.note ?? ''} />, note.slot)}
     </div>
   );
 };

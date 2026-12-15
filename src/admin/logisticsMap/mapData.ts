@@ -1,12 +1,14 @@
 import type { FreightBill, LogisticsService, LogisticsTracking } from '../../lib/logisticsTypes';
 import type { MapData, MapPlace, MapRoute, MapGap } from './engine';
+import type { Lane } from './lanes';
 
 // What the logistics map draws, built from the shop's own records: sellers and
 // where they are (contacts tagged vendor), the logistics services and the shop
 // freight rate, recorded freight bills, purchases still waiting at a seller.
 // Only the drawing (where a city sits, how a line bends) and the border notes
 // are written here. Nothing is invented: a figure nobody has given stays null,
-// and the map shows it as a gap to fill (Adrian, 2026-12-15).
+// and the map shows it as a gap to fill (Adrian, 2026-12-15). What each lane
+// can carry, its duty and papers come from the lane notes (lanes.ts).
 
 export interface MapVendor { id: string; name: string; city?: string | null; country?: string | null; code?: string | null }
 export interface MapInputs {
@@ -18,6 +20,8 @@ export interface MapInputs {
   shelfVendorCounts: Readonly<Record<string, number>>;
   /** USD for one unit of each currency, only for currencies the shop has a rate for. */
   usdPer: Readonly<Record<string, number>>;
+  /** The lane notes in data/logistics/lanes. */
+  lanes: readonly Lane[];
 }
 
 const SHOP: [number, number] = [115.3, -8.45];
@@ -29,6 +33,7 @@ const CITIES: City[] = [
   { id: 'kunming', name: 'Kunming', sub: 'Yunnan, China', ll: [102.7, 25.0], label: 't', cur: 'Yuan', match: /kunming/i, save: { city: 'Kunming', country: 'China' } },
   { id: 'guangzhou', name: 'Guangzhou', sub: 'Fangcun tea market, China', ll: [113.3, 23.1], pin: GZ, label: 'bl', cur: 'Yuan', match: /guangzhou|fangcun/i, save: { city: 'Guangzhou', country: 'China' } },
   { id: 'chaozhou', name: 'Chaozhou', sub: 'Guangdong, China', ll: [116.6, 23.65], pin: [117, 24.1], label: 't', cur: 'Yuan', match: /chaozhou|chao zhou|phoenix/i, save: { city: 'Chaozhou', country: 'China' } },
+  { id: 'wuyi', name: 'Wuyi Mountain', sub: 'Fujian, China', ll: [118.0, 27.75], label: 'r', cur: 'Yuan', match: /wuyi/i, save: { city: 'Wuyishan, Fujian', country: 'China' } },
   { id: 'qimen', name: 'Qimen', sub: 'Anhui, China', ll: [117.7, 29.85], label: 'r', cur: 'USD', match: /qimen|anhui/i, save: { city: 'Qimen County, Anhui', country: 'China' } },
   { id: 'hongkong', name: 'Hong Kong', sub: '', ll: [114.17, 22.3], pin: [114.7, 21.7], label: 'br', cur: 'HKD', match: /hong ?kong/i, save: { city: 'Hong Kong', country: 'Hong Kong' } },
   { id: 'taiwan', name: 'Taiwan', sub: 'Taipei and around', ll: [121.5, 25.05], pin: [121.2, 24.4], label: 'br', cur: 'NT', match: /taiwan|taipei/i, save: { city: null, country: 'Taiwan' } },
@@ -46,8 +51,17 @@ export const sellerLabel = (v: MapVendor) => [v.name, v.code].filter(Boolean).jo
 export function placeOfVendor(v: MapVendor): string {
   if (/taobao/i.test(v.name)) return 'taobao';
   const where = `${v.city ?? ''} ${v.country ?? ''}`;
-  return CITIES.find(c => c.match.test(where))?.id ?? 'unknown';
+  return CITIES.find(c => c.match.test(where))?.id ?? (/china/i.test(v.country ?? '') ? 'china' : 'unknown');
 }
+
+/** A place a word in the seller's name points to (Wuyi, Guangdong), offered first; Adrian taps to say yes. */
+function hintOf(v: MapVendor): string | null {
+  if (/guangdong|guangzhou|fangcun/i.test(v.name)) return 'guangzhou';
+  return CITIES.find(c => c.match.test(v.name))?.id ?? null;
+}
+
+const countryOf = (placeId: string | null) => placeId === 'taobao' ? 'China' : CITIES.find(c => c.id === placeId)?.save.country ?? null;
+const BORDER_INTO: Record<string, string> = { 'bali-shop': 'id', us: 'us', australia: 'au' };
 
 /** The city and country to save on a seller's contact when placed on the map. */
 export const placeSave = (placeId: string) => CITIES.find(c => c.id === placeId)?.save ?? null;
@@ -83,14 +97,18 @@ export function buildMapData(input: MapInputs): Omit<MapData, 'fills'> {
   const sellers = input.vendors.filter(v => !companyIds.has(v.id) && !NOT_SELLERS.test(v.name));
 
   const byPlace = new Map<string, string[]>();
+  const hints: Record<string, string> = {};
   for (const v of sellers) {
     const at = placeOfVendor(v);
     byPlace.set(at, [...(byPlace.get(at) ?? []), sellerLabel(v)]);
+    const hint = at === 'unknown' || at === 'china' ? hintOf(v) : null;
+    if (hint) hints[sellerLabel(v)] = hint;
   }
 
   const places: MapPlace[] = [
-    ...CITIES.map(c => ({ id: c.id, name: c.name, sub: c.sub, kind: 'source', cur: c.cur, ll: c.ll, pin: c.pin, label: c.label, sellers: byPlace.get(c.id) ?? [] })),
+    ...CITIES.map(c => ({ id: c.id, name: c.name, sub: c.sub, kind: 'source', country: c.save.country, cur: c.cur, ll: c.ll, pin: c.pin, label: c.label, sellers: byPlace.get(c.id) ?? [] })),
     { id: 'taobao', name: 'Taobao', sub: 'Online, China', kind: 'online', sellers: byPlace.get('taobao') ?? [], facts: ['Objects and teaware', 'Sent through a forwarder'] },
+    { id: 'china', name: 'In China, city not known', sub: 'Sellers whose city is not recorded', kind: 'region', country: 'China', sellers: byPlace.get('china') ?? [] },
     { id: 'unknown', name: 'Not placed yet', sub: 'Sellers with no place recorded', kind: 'unknown', sellers: byPlace.get('unknown') ?? [] },
     ...FORWARDERS.map(f => {
       const seen = input.shelfVendorCounts[f.name] ?? 0;
@@ -162,22 +180,25 @@ export function buildMapData(input: MapInputs): Omit<MapData, 'fills'> {
     options: routes.filter(r => r.a === 'guangzhou' || FORWARDERS.some(f => f.id === r.id)).map(r => r.id),
   } : null;
 
-  const boat = routes.find(r => r.mode === 'boat');
-  const gaps: MapGap[] = [
-    ...(boat && !boat.days ? [{ label: 'Boat: how many days door to door', go: { route: boat.id, field: 'days' }, done: [`${boat.id}:days`] }] : []),
-    ...(!boat ? [{ label: 'A boat service, and one real bill', go: { panel: 'services' }, done: [] }] : []),
-    { label: 'Who flies the air freight, and how many days', go: { route: 'cn-air' }, done: ['cn-air:carrier', 'cn-air:days'] },
-    { label: 'Bali Cargo and HK Platform: rate, days, hub', go: { place: 'bali-cargo' }, done: ['bali-cargo:rate', 'bali-cargo:days', 'hk-platform:rate', 'hk-platform:days', 'key:place:bali-cargo:hub', 'key:place:hk-platform:hub'] },
-    { label: 'How Taiwan and Hong Kong goods reach Bali', go: { route: 'tw' }, done: ['tw:mode', 'hk:mode'] },
-    { label: 'Postage from Bali to the US', go: { route: 'us' }, done: ['us:rate'] },
-    { label: 'Where customers live', go: { key: 'misc:customers', title: 'Where customers live', sub: 'Countries your buyers are in', ph: 'Countries, as you know them' }, done: ['key:misc:customers'] },
-    { label: '{unplaced} with no place', go: { place: 'unknown' }, done: ['sellers-placed'] },
-    { label: 'Paperwork at each border', go: { panel: 'paper' }, done: ['paperwork'] },
-  ];
+  // Each lane note belongs to the shop routes on it; a lane with none is drawn from the note alone.
+  const lanes = [...input.lanes];
+  for (const r of routes) {
+    r.lane = lanes.find(l => l.covers.includes(r.id) || (l.fromCountry != null && l.b === r.b && countryOf(r.a) === l.fromCountry))?.id;
+  }
+  for (const l of lanes) {
+    if (routes.some(r => r.lane === l.id)) continue;
+    routes.push({ id: `lane:${l.id}`, lane: l.id, from: l.from, to: l.to, a: l.a, b: l.b, name: `${l.from} to ${l.to}`, mode: null, basis: 'kg', rate: null, carrier: null, days: null, chal: null, border: BORDER_INTO[l.b] ?? null, facts: [] });
+  }
+
+  // The questions that would teach the most, running lanes first; the map shows three.
+  // Bringing tea home comes before sending it out.
+  const asked = lanes.filter(l => l.next).sort((x, y) => Number(y.b === 'bali-shop' && y.status === 'running') - Number(x.b === 'bali-shop' && x.status === 'running'));
+  const gaps: MapGap[] = asked.map(l => ({ label: l.next as string, go: { lane: l.id }, done: [`key:lane:${l.id}:answer`] }));
+  gaps.splice(1, 0, { label: 'Where {unplaced} are', go: { panel: 'sortsec' }, done: ['sellers-placed'] });
 
   const currencies = ['Yuan', 'USD', 'IDR', 'HKD', 'NT', 'AUD'];
   return {
-    places, routes, parcel, gaps,
+    places, routes, parcel, gaps, lanes, hints,
     borders: {
       id: { name: 'Into Indonesia', what: 'Customs (Bea Cukai) on parcels and cargo. Duty and tax on imported goods.' },
       us: { name: 'Into the US', what: 'Tea counts as food: commercial shipments need FDA prior notice. Small parcels pay duty since 2025.' },
