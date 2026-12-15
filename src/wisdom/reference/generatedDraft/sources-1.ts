@@ -104,6 +104,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.mmr.my/2022/eBook.pdf#page=9"
   },
   {
+    "sourceId": "dancong-aroma-2020",
+    "publisher": "PLoS ONE",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Identification and similarity analysis of aroma substances in main types of Fenghuang Dancong tea",
+    "author": "",
+    "publishedDate": "2020",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7751878/"
+  },
+  {
     "sourceId": "guangxi-archives-liubao",
     "publisher": "Guangxi Zhuang Autonomous Region Archives",
     "publisherRoleLabel": "Regional archive",
@@ -149,6 +158,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/748abf88616c408a9790ed760bfca3dd"
   },
   {
+    "sourceId": "oolong-storage-2021",
+    "publisher": "Molecules",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Widely Targeted Metabolomics Analysis Reveals Great Changes in Nonvolatile Metabolites of Oolong Teas during Long-Term Storage",
+    "author": "",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8658923/"
+  },
+  {
     "sourceId": "pu-erh-pile-microbiome-2025",
     "publisher": "Microorganisms (MDPI)",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -174,6 +192,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Cheng Xin",
     "publishedDate": "2017-02",
     "url": "https://m.ipucha.com/show-24-7921.html"
+  },
+  {
+    "sourceId": "tea-shading-2022",
+    "publisher": "International Journal of Molecular Sciences",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Effect of Shading on the Morphological, Physiological, and Biochemical Characteristics as Well as the Transcriptome of Matcha Green Tea",
+    "author": "",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9696345/"
   },
   {
     "sourceId": "teadb-greater-yiwu",

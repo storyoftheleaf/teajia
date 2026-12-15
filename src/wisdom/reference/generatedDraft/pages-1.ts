@@ -553,7 +553,10 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "凤凰单丛",
     "parentId": "oolong",
-    "sourceIds": [],
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "oolong-storage-2021"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -566,8 +569,30 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "name-thought",
+        "label": "One plant, many bushes",
+        "sourceIds": []
+      },
+      {
+        "key": "mother-tree",
+        "label": "Mother tree",
+        "sourceIds": []
+      },
+      {
         "key": "aromas",
-        "label": "Aroma types",
+        "label": "The ten scents",
+        "sourceIds": []
+      },
+      {
+        "key": "aromas-why",
+        "label": "Where the flower scent comes from",
+        "sourceIds": [
+          "dancong-aroma-2020"
+        ]
+      },
+      {
+        "key": "zhi-lan-xiang",
+        "label": "Zhi Lan Xiang",
         "sourceIds": []
       },
       {
@@ -598,6 +623,28 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "ageing",
         "label": "Keeping Dancong",
+        "sourceIds": []
+      },
+      {
+        "key": "aged",
+        "label": "Aged Dancong",
+        "sourceIds": []
+      },
+      {
+        "key": "aged-why",
+        "label": "What the years change in the leaf",
+        "sourceIds": [
+          "oolong-storage-2021"
+        ]
+      },
+      {
+        "key": "aged-tcm",
+        "label": "Warmer with age",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Dancong",
         "sourceIds": []
       },
       {
@@ -926,39 +973,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "maker",
         "label": "Who Hengfengyuan is",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gong-jin",
-    "slug": "gong-jin",
-    "kind": "leaf_grade",
-    "label": "Gong Jin",
-    "visibility": "draft",
-    "nativeName": "贡金",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A selling name, not a grade",
-        "sourceIds": []
-      },
-      {
-        "key": "where-seen",
-        "label": "Where the word turns up",
-        "sourceIds": []
-      },
-      {
-        "key": "not-gong-ting",
-        "label": "Do not read it as Gong Ting",
-        "sourceIds": []
-      },
-      {
-        "key": "not-established",
-        "label": "What is not established",
         "sourceIds": []
       }
     ]

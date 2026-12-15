@@ -6428,3 +6428,37 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-choice--next .tea-path-toggle, .tea-sheet-choice--next .tea-path-hint { display: none; }
 .tea-sheet-choice--next .tea-path-lead, .tea-sheet-choice--next .tea-path-actions, .tea-sheet-choice--next .tea-path-go { display: block; inline-size: 100%; }
 .tea-sheet-choice--next .tea-path-go .btn-face { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-height: var(--tap-min); font-size: var(--fs-ui-15); }
+/* What opens under a paragraph of About this tea, closed until tapped (Adrian, 2026-12-15):
+   a + for knowledge and science, a star for a thought or Chinese medicine, opened as a card to share. */
+.tea-openers { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.tea-opener { min-inline-size: 0; }
+.tea-opener--open { flex-basis: 100%; }
+.tea-opener__chip {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-block-size: var(--tap-min); padding-inline: var(--space-4);
+  border: var(--border-w) solid var(--tea-keyline); border-radius: 999px;
+  background: transparent; color: var(--tea-gold-lt);
+  font-family: var(--font-sans); font-size: var(--fs-ui-13); text-align: start;
+  cursor: pointer;
+}
+.tea-opener__chip:hover { color: var(--tea-text); border-color: var(--tea-gold); }
+.tea-opener__chip:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
+.tea-opener__chip--star { border-style: dashed; color: var(--tea-text); }
+.tea-opener__mark { color: var(--tea-gold); }
+.tea-opener__body { margin-top: var(--space-3); padding-inline-start: var(--space-4); border-inline-start: var(--border-w) solid var(--tea-gold); }
+.tea-opener__card {
+  display: grid; justify-items: start; gap: var(--space-3);
+  margin-top: var(--space-3); padding: var(--space-4) var(--space-6);
+  border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-lg);
+  background: var(--tea-surface);
+  font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-20); line-height: 1.5; color: var(--tea-text);
+}
+.tea-opener__copy {
+  min-block-size: var(--tap-min); padding-inline: var(--space-4);
+  border: var(--border-w) solid var(--tea-keyline); border-radius: 999px; background: transparent;
+  color: var(--tea-gold-lt); font-family: var(--font-sans); font-style: normal; font-size: var(--fs-ui-13); cursor: pointer;
+}
+.tea-opener__copy:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
+.tea-opener__body, .tea-opener__card { animation: tea-opener-in 220ms ease; }
+@keyframes tea-opener-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tea-opener__body, .tea-opener__card { animation: none; } }
