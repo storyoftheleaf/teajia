@@ -10,17 +10,20 @@ A first visit to `/` on an iPhone-sized page with a slow 4G link (1.6 Mbit/s, 15
 |---|---|---|---|---|---|
 | 2026-12-15, before | 7.4 s | 18 files, 540 KB | 630 KB | 350 KB | 86 KB |
 | 2026-12-15, after fonts and photos | 3.3 s | 8 files, 250 KB | 245 KB | 350 KB | 86 KB |
+| 2026-12-15, after the first script cut | 3.1 s | 8 files, 250 KB | 245 KB | 300 KB (entry 183 to 136 KB) | 83 KB |
+| 2026-12-15, after Manage's styles left | 3.0 s (first paint 2.0 s) | 8 files, 250 KB | 245 KB | 300 KB | 62 KB |
 
 ## Rules
 
 - **Fonts are downloaded once per family, style and subset.** Google serves one variable file for every weight; `scripts/dedupe-fonts.mjs` (run after `build-fonts.mjs`) folds the faces into one with a weight range. `fonts.css` is cached for a year under a fixed name, so a change to it bumps the `?v=` on its link in `index.html`, and the font files it names are never renamed in place.
 - **A photo is sent at the size it is shown.** The home opener has 640, 960 and 1200 px copies in a `srcset`, and `index.html` preloads the same choice on `/` before any script runs. Small pictures (the home doors show at 84 to 120 px) are stored at about twice that size.
+- **A room's styles arrive with the room.** A new class family for one area goes in that area's stylesheet, imported where the classes are used, never in `card-utilities.css`.
 - **The first download holds only what the first page draws.** Search, editors and owner tools load in their own files (`lazyPreload` / `lazyWithRetry`), and an owner-only part renders only for the owner. See "A section opens without waiting on its code" in [layout.md](layout.md).
 - **Startup never shows Reload for someone else's error.** Only a failure of Teajia's own scripts, or 20 s with nothing, brings up Reload (`index.html`); in-app browsers and extensions throw their own errors.
 
 ## Still to do, biggest saving first
 
-1. **Scripts, 350 KB.** The entry file (about 180 KB) still carries Read's story editing, Wisdom's frame, the tea compass, samples and ledger stores and Manage data hooks; the icons (38 KB) and motion (44 KB) files load on the home page too. Move each behind its first use.
-2. **Styles, 86 KB compressed.** One stylesheet holds every page's rules (`card-utilities.css` alone is over 3,000 lines). Split section styles out with their sections.
+1. **Scripts, 300 KB.** Moved out so far: search, the home editor bar, the Curate stores' sync (`CompassSync`, behind the shared `ErrorBoundary fallback={null}`), About, the room bands and the rate hook (`useRates.ts`). Still on the first page: Wisdom's frame (`WisdomFallback` in `App.tsx`), the icons (38 KB) and motion (44 KB) files, and `api.ts`. Find what pulls a module in with a graph dump (a Rollup plugin writing `getModuleInfo(id).importedIds`) and a breadth-first path from `src/index.tsx`.
+2. **Styles.** Manage's rooms (Stock, Library, Curate, Purchases, Logistics) now live in `src/styles/manage-rooms.css`, imported by each file that uses those classes (and `AdminApp.tsx`), so they arrive with the room. `card-utilities.css` still holds the shop's alcove, tasting and Read rules (about 240 KB raw); split those the same way: move rules whose classes start with one prefix, then import the new file in every file that uses one of its classes, and check none of those files is in the entry graph.
 3. **Data waits.** The home page asks `/api/products/public` (35 KB) and five small reads after the scripts run; API calls from the edge take 0.5 to 1.6 s. Cache public reads at the edge and try Smart Placement.
 4. **Fonts, 250 KB.** Two serif families (Cormorant Garamond and Lora) plus Plus Jakarta Sans, each with an extended-Latin file. Subsetting to the letters used, or one serif instead of two, is a look decision for Adrian.

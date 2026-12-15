@@ -32,7 +32,8 @@ export class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.hasError) {
-      if (this.props.fallback) {
+      // `fallback={null}` is an answer: draw nothing (a part the page can live without).
+      if (this.props.fallback !== undefined) {
         return this.props.fallback;
       }
 

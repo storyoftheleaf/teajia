@@ -26,7 +26,8 @@ import { AskAboutATea, AskForm, QuestionPage, QuestionPiece } from '../component
 import { useHeldTitle } from '../hooks/useHeldTitle';
 import { HOST_TABLE_PATH, hostedTablesOpen } from '../hooks/useMayHost';
 import { ActionBand, CoverBand, TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
-import { TeaSpaceRoomCards, useTeaSpaceRooms } from '../components/teaSpace/TeaSpaceRooms';
+import { TeaSpaceRoomCards } from '../components/teaSpace/TeaSpaceRooms';
+import { useTeaSpaceRooms } from '../components/teaSpace/useTeaSpaceRooms';
 import { teaSpacesDoor } from '../components/navSections';
 import { TEA_SPACES_TITLE } from '../lib/teaHouses';
 

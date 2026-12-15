@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../lib/api', () => ({ api: {}, ApiError: class extends Error {}, hasToken: () => true }));
+vi.mock('../admin/hooks/useRates', () => ({ useRates: () => ({ data: [] }) }));
 vi.mock('../admin/hooks/useAdminData', () => ({ useRates: () => ({ data: [] }) }));
 
 import { AskAboutTea } from './OrderDetailPage';

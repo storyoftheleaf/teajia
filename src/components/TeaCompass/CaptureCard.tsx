@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { useCaptureSave } from '../curate/useCaptureSave';
 import { TeaCup } from '../TeaCupIcon';
 import { TeawareSheets } from '../curate/TeawareSheets';

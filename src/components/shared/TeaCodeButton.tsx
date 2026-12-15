@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import type { MouseEvent } from 'react';
 import { Button } from './Button';
 

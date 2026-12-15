@@ -20,7 +20,7 @@ const StoryEditorBar = lazyWithRetry(() => import('./read/StoryEditorBar'));
 import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
 import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip } from './home/HomeLaunchFour';
-import { useTeaSpaceRooms } from '../components/teaSpace/TeaSpaceRooms';
+import { useTeaSpaceRooms } from '../components/teaSpace/useTeaSpaceRooms';
 import { mediaUrl } from '../lib/mediaUrl';
 import { OFFERINGS_PATH } from '../lib/routes';
 import { BAR_WORDS } from '../components/navSections';

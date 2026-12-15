@@ -140,7 +140,7 @@ describe('the daily rate refresh', () => {
     // stops reading useRates, the shop is converting through something else.
     const shopPrice = read('../../src/components/shop/shopPrice.ts');
     expect(shopPrice, 'the storefront no longer reads the shared rate table').toContain('useRates');
-    const hook = read('../../src/admin/hooks/useAdminData.ts');
+    const hook = read('../../src/admin/hooks/useRates.ts');
     expect(hook, 'useRates no longer reads /api/rates').toContain('api.rates.list()');
   });
 
@@ -180,7 +180,7 @@ describe('the daily rate refresh', () => {
     expect(sources, 'the feed module must never write to the rate table')
       .not.toMatch(/exchange_rates/i);
 
-    const hook = read('../../src/admin/hooks/useAdminData.ts');
+    const hook = read('../../src/admin/hooks/useRates.ts');
     expect(hook, 'a failed rate read must fall back to the last known rates')
       .toContain('loadLastKnownRates');
     expect(hook, 'a successful read must be remembered for the next bad minute')

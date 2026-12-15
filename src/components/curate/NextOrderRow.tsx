@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { useEffect, useState } from 'react';
 import { BottomSheet } from '../shared/BottomSheet';
 import { Button } from '../shared/Button';

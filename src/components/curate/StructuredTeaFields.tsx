@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useEffect, useId, useState } from 'react';
 import { readRouteQuotes, type RouteQuote } from '../../lib/curateStructuredFields';
 import type { TeaCompassEntry } from './types';

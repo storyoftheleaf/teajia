@@ -1,6 +1,7 @@
 // The redesign's Source panel pieces (todo/ux-upgrade/curate-redesign.md,
 // Source rows 7 to 9), each a small part CaptureCard draws when the redesign
 // is on, so a different look is a swap of one part.
+import '../../styles/manage-rooms.css';
 import React, { useRef, useState } from 'react';
 import { Button } from '../shared/Button';
 import { DecisionPair, pairAnswerOf, pairPatch, rejectReasonNotes } from './DecisionControl';

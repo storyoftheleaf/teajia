@@ -13,6 +13,7 @@
 // its Stock and price columns. While a shelf is open the tiles stay above it
 // as a strip, the open one marked, so another seller is one tap and All is
 // always the first cell.
+import '../../styles/manage-rooms.css';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { useLocation, useSearchParams } from 'react-router-dom';

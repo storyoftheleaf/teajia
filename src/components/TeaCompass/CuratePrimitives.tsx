@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useId } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircle, ChevronDown } from 'lucide-react';

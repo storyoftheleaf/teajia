@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { VendorFace } from '../vendors/VendorFace';

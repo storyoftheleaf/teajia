@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useState } from 'react';
 import { Pencil } from 'lucide-react';
 import { SupplierSheet } from '../shared/SupplierSheet';

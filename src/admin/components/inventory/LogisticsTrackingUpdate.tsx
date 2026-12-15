@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React, { useState } from 'react';
 import type { LogisticsTrackingUpdate as LogisticsTrackingSnapshot } from '../../../lib/logisticsTrackingUpdate';
 import { TYPOGRAPHY_CLASSES as T } from '../../../designTokens';
