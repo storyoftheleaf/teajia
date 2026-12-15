@@ -39,7 +39,7 @@ export interface ComposeProduct {
   lore?: string | null;
   terroir?: string | null;
   processing_notes?: string | null;
-  /** The plant and the mountain, each with whose word it is (null reads as the seller's). */
+  /** The plant and the mountain, each with its source for our records (null reads as the seller's); the page never says it. */
   plant_kind?: string | null;
   plant_kind_source?: string | null;
   plant_age_years?: number | null;
@@ -48,7 +48,7 @@ export interface ComposeProduct {
   place_mountain_source?: string | null;
 }
 
-/** A fact that makes a tea worth more: always told, with whose word it is (docs/TEA_LADDERS.md). */
+/** A fact that makes a tea worth more: always told, plainly, as fact (docs/TEA_LADDERS.md). */
 export interface ValuableFact {
   ladder: 'plant' | 'place';
   fact: string;
@@ -105,8 +105,8 @@ export interface ComposeInputs {
     /** The record's own prose. May hold unverified detail; the writer keeps only lot history. */
     notes: string[];
     /**
-     * Plant kind, plant age and mountain: never left out. A seller's fact is told plainly
-     * with whose word it is ("a tree the grower puts at about 300 years old"); a checked one plainly.
+     * Plant kind, plant age and mountain: never left out, always said plainly as fact
+     * ("a mother tree about 300 years old"). Adrian trusts the grower: no "grower's word".
      */
     valuable?: { fact: string; source: FactSource }[];
   };
@@ -255,7 +255,7 @@ export function composeInputs(
     fixed.claimIds.push(noticeClaim.claimId);
   }
   const valuable = valuableFacts(product, options.pages);
-  if (!valuable.some(fact => fact.ladder === 'plant')) missing.push('The plant it came from (mother tree, single bush, old tree, wild or garden) and its age, even as the seller says');
+  if (!valuable.some(fact => fact.ladder === 'plant')) missing.push('The plant it came from (mother tree, single bush, old tree, wild or garden) and its age');
   if (!valuable.some(fact => fact.ladder === 'place')) missing.push('The mountain or area it grew on, picked from Wisdom');
   missing.push('A voice note from you on this lot', 'Photos');
 
