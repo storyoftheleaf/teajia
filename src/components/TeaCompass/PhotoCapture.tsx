@@ -15,6 +15,7 @@ import { compressImage } from '../../lib/imageCompressor';
 import { SquareCropModal } from '../shared/SquareCropModal';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
 import { Button } from '../shared/Button';
+import { PHOTO_PLACES, PHOTO_PLACE_WORDS, photoInPlace, type PhotoPlace, type PhotoRoles } from '../../lib/photoPlaces';
 
 export interface ExtractedTeaData {
   name?: string;
@@ -63,6 +64,11 @@ interface PhotoCaptureProps {
    *  the photo spot itself, each with its frame tap and corner X, then the
    *  camera to add another. Pass no `stripTarget`. */
   iconButton?: boolean;
+  /** With `iconButton`: the photos drawn as named places, Label, Dry leaf and
+   *  Cup, then the rest as Other with the camera (Adrian, 2026-12-15). An empty
+   *  place is named in gold; tapping it adds that photo (Label scans it). The
+   *  word under a photo moves it to another place. */
+  places?: { roles: PhotoRoles | null | undefined; onPlace: (url: string, place: PhotoPlace | null) => void };
 }
 
 interface PendingPreview {
@@ -138,12 +144,21 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   onViewerClose,
   pickerRef,
   iconButton = false,
+  places,
 }) => {
   const canScan = useAppStore(selectIsOwnerTier);
   const split = scanTarget !== undefined;
   // The viewer carries its own controls (add a photo; edit and delete where the
   // form can remove one) in the 'flow' form and in the Library's viewer.
   const viewerOnly = variant === 'viewer';
+  // The place a photo being added goes to (a tapped empty place, or Label for a scan).
+  const pendingPlaceRef = useRef<PhotoPlace | null>(null);
+  const [movingUrl, setMovingUrl] = useState<string | null>(null);
+  const photoTaken = (url: string) => {
+    onPhotoTaken(url);
+    const place = pendingPlaceRef.current;
+    if (place && places) { pendingPlaceRef.current = null; places.onPlace(url, place); }
+  };
   const viewerTools = split || viewerOnly;
   const uploadPhoto = useCapturePhotoUpload(entryId);
   const isLg = size === 'lg';
@@ -412,13 +427,13 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
         const blob = await (await fetch(dataUrl)).blob();
         const file = new File([blob], 'capture.jpg', { type: 'image/jpeg' });
         const url = await uploadPhoto(file);
-        if (url) onPhotoTaken(url);
+        if (url) photoTaken(url);
       } catch { /* connection still down, fields are applied, photo lost this round */ }
     })();
   };
 
   const handleApply = () => {
-    if (capturedImageUrl) onPhotoTaken(capturedImageUrl);
+    if (capturedImageUrl) photoTaken(capturedImageUrl);
     else if (capturedDataUrl) retryUploadFromDataUrl(capturedDataUrl);
     if (extractedPreview) onExtracted(extractedPreview);
     closeScanner();
@@ -430,7 +445,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   // bag + leaves is a complete-enough capture on its own, no name required.
   const handleUsePhotoOnly = () => {
     if (capturedImageUrl) {
-      onPhotoTaken(capturedImageUrl);
+      photoTaken(capturedImageUrl);
       setJustExtracted(true);
     } else if (capturedDataUrl) {
       retryUploadFromDataUrl(capturedDataUrl);
@@ -461,7 +476,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
       const imageUrl = await uploadPhoto(compressedFile).catch(() => null);
 
       if (imageUrl) {
-        onPhotoTaken(imageUrl);
+        photoTaken(imageUrl);
         if (onPhotoReplaced) onPhotoReplaced(localUrl, imageUrl);
         setPendingPreviews((prev) => prev.filter((p) => p.localUrl !== localUrl));
         URL.revokeObjectURL(localUrl);
@@ -866,11 +881,12 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
 
   // Photo thumbnails, each opening the photo menu (view, edit, delete), with
   // uploads in flight beside them. The hero leaves out the photo it shows big.
-  const renderThumbs = (skipUrl: string | null, skipPending: PendingPreview | null) => (
+  const renderThumbs = (skipUrl: string | null, skipPending: PendingPreview | null,
+    only?: { photo: (url: string) => boolean; caption: (url: string) => React.ReactNode; noPending?: boolean }) => (
     <>
           {validPhotos.map((url, i) =>
-            url === skipUrl ? null : (
-              <div key={url} className="relative shrink-0">
+            url === skipUrl || (only && !only.photo(url)) ? null : (
+              <div key={url} className={`relative shrink-0${only ? ' capture-photo-place' : ''}`}>
                 <button
                   type="button"
                   onClick={(event) => {
@@ -893,11 +909,12 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
                     onClick={() => onRemovePhoto(photos.indexOf(url))}
                   ><X aria-hidden /></button>
                 )}
+                {only?.caption(url)}
               </div>
             )
           )}
           {pendingPreviews.map((preview, i) =>
-            preview === skipPending ? null : (
+            preview === skipPending || only?.noPending ? null : (
               <div key={preview.localUrl} className="relative shrink-0">
                 <img
                   src={preview.localUrl}
@@ -1034,7 +1051,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   const scanButton = (
           <button
             type="button"
-            onClick={split ? () => setChooseScanSource(true) : openScanner}
+            onClick={split ? () => { if (places && !photoInPlace(places.roles, validPhotos, 'label')) pendingPlaceRef.current = 'label'; setChooseScanSource(true); } : openScanner}
             disabled={retryingScan}
             className={`${btnCls} curate-action shrink-0`}
             aria-label="Scan label"
@@ -1144,7 +1161,37 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   // The redesign's Source: the photos sit on the photo spot itself, each
   // framed on a tap with its corner X to delete it, then the camera to add
   // another (before the first photo, the camera alone). No second strip.
-  const photoButton = iconButton ? (
+  // With places: Label, Dry leaf and Cup first, each its photo or an empty
+  // place named in gold, then the rest as Other beside the camera.
+  const placeOf = (url: string) => places?.roles?.[url];
+  const placeCaption = (url: string) => {
+    const place = placeOf(url);
+    const word = place ? PHOTO_PLACE_WORDS[place] : 'Other';
+    return <button type="button" className="capture-photo-place__word tap-target" aria-label={`${word}: move this photo`} onClick={() => setMovingUrl(url)}>{word}</button>;
+  };
+  const placedTiles = places ? PHOTO_PLACES.map(place => {
+    const url = photoInPlace(places.roles, validPhotos, place);
+    if (url) return <React.Fragment key={place}>{renderThumbs(null, null, { photo: photo => photo === url, caption: placeCaption, noPending: true })}</React.Fragment>;
+    const word = PHOTO_PLACE_WORDS[place];
+    return <button key={place} type="button" className="capture-photo-place capture-photo-place--empty" data-testid={`curate-photo-place-${place}`}
+      aria-label={place === 'label' ? 'Scan the label' : `Add the ${word.toLowerCase()} photo`}
+      onClick={() => { pendingPlaceRef.current = place; if (place === 'label' && split) setChooseScanSource(true); else fileInputRef.current?.click(); }}>
+      <span className="capture-photo-place__frame">{place === 'label' ? <Sparkles size={btnIcon} strokeWidth={1.5} aria-hidden /> : <Camera size={btnIcon} strokeWidth={1.5} aria-hidden />}</span>
+      <span className="capture-photo-place__word">{word}</span>
+    </button>;
+  }) : null;
+  const photoButton = iconButton && places ? (
+    <span className="capture-photo-tiles capture-photo-places" data-testid="curate-photo-strip">
+      {placedTiles}
+      {renderThumbs(null, null, { photo: url => !placeOf(url), caption: placeCaption })}
+      <span className="capture-photo-place">
+        <button type="button" onClick={() => { pendingPlaceRef.current = null; fileInputRef.current?.click(); }} className="btn-icon tap-target capture-photo-add" aria-label={addPhotoLabel} title={addPhotoLabel} data-testid="curate-photo-slot">
+          <Camera size={btnIcon} strokeWidth={1.5} />
+        </button>
+        <span className="capture-photo-place__word" aria-hidden="true">{validPhotos.some(url => !placeOf(url)) ? 'Add' : 'Other'}</span>
+      </span>
+    </span>
+  ) : iconButton ? (
     <span className="capture-photo-tiles" data-testid="curate-photo-strip">
       {renderThumbs(null, null)}
       <button type="button" onClick={() => fileInputRef.current?.click()} className="btn-icon tap-target capture-photo-add" aria-label={addPhotoLabel} title={addPhotoLabel} data-testid="curate-photo-slot">
@@ -1212,6 +1259,11 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
           <SheetOption label="Use camera" leading={<Camera size={16} />}
             onSelect={() => { setChooseScanSource(false); openScanner(); }} />
         </BottomSheet>
+        {places && <BottomSheet open={!!movingUrl} onOpenChange={open => { if (!open) setMovingUrl(null); }} title="This photo is the">
+          {[...PHOTO_PLACES, null].map(place => <SheetOption key={place ?? 'other'} label={place ? PHOTO_PLACE_WORDS[place] : 'Other'}
+            selected={!!movingUrl && (placeOf(movingUrl) ?? null) === place}
+            onSelect={() => { if (movingUrl) places.onPlace(movingUrl, place); setMovingUrl(null); }} />)}
+        </BottomSheet>}
       </>}
 
       {variant === 'picker' ? pickerStatus : viewerOnly ? null : variant === 'hero' ? heroArea : stripRow}

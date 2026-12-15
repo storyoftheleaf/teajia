@@ -6218,3 +6218,15 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-card[data-tone='quiet'] { background: transparent; }
 .tea-sheet-card[data-tone='quiet'] .tea-sheet-card__q { font-size: var(--fs-ui-16); color: var(--tea-text-sec); }
 .tea-sheet-card[data-tone='sunken'] .tea-sheet-card__q { color: var(--tea-text-sec); }
+
+/* The photo strip as named places (Adrian, 2026-12-15): Label, Dry leaf, Cup,
+   then Other. A photo carries its place's word under it; an empty place is a
+   framed gap named in gold, the way an unwritten rung is. */
+.capture-photo-places { align-items: flex-start; gap: var(--space-3); }
+.capture-photo-place { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.capture-photo-place__word { min-height: 0; padding: 0; background: transparent; color: var(--tea-text-sec); font-family: var(--font-body); font-size: var(--fs-ui-12); line-height: 1.2; }
+button.capture-photo-place__word { min-height: var(--space-6); }
+.capture-photo-place--empty { background: transparent; padding: 0; color: var(--tea-gold-lt); cursor: pointer; }
+.capture-photo-place--empty .capture-photo-place__word { color: var(--tea-gold-lt); }
+.capture-photo-place__frame { display: flex; align-items: center; justify-content: center; inline-size: var(--capture-photo-height); block-size: var(--capture-photo-height); border: var(--border-w) dashed var(--tea-gold); border-radius: var(--radius-xl); }
+.capture-photo-place--empty:hover .capture-photo-place__frame, .capture-photo-place--empty:focus-visible .capture-photo-place__frame { background: var(--tea-accent-sub); }

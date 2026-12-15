@@ -1116,6 +1116,7 @@ CREATE TABLE IF NOT EXISTS tea_compass_entries (
   plant_age_source TEXT CHECK (plant_age_source IS NULL OR plant_age_source IN ('seller', 'checked')),
   place_mountain TEXT,
   place_mountain_source TEXT CHECK (place_mountain_source IS NULL OR place_mountain_source IN ('seller', 'checked')),
+  photo_roles TEXT,
   journey_id TEXT,
   visit_id TEXT,
   import_item_id TEXT,

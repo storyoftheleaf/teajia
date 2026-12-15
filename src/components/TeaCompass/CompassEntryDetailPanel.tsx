@@ -15,6 +15,7 @@ import { TeaRecordFields, RecordVoice } from './TeaRecordFields';
 import { TeaRecordAssistant } from './TeaRecordAssistant';
 import { LibraryInlineValue } from './LibraryInlineValue';
 import { PhotoCapture } from './PhotoCapture';
+import { carryPhotoPlace, placePhoto } from '../../lib/photoPlaces';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { useNavigate } from 'react-router-dom';
 import { CollectionPill } from '../../admin/components/collections/CollectionPill';
@@ -322,8 +323,9 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         <TeaRecordTop look="card" entry={entry} savePatch={savePatch} saveGivenName={saveGivenName} pageHref={id => wisdom?.hrefs[id]} />
         <div className="tea-sheet-strip">
           <PhotoCapture entryId={entry.id} allowShopReview={!!stockProductId && !previewEntry} photos={validPhotos} iconButton scanTarget={scanSlot}
+            places={{ roles: entry.photoRoles, onPlace: (url, place) => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photoRoles: placePhoto(current.photoRoles, current.photos, url, place) }); } }}
             onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: [...current.photos, url] }); }}
-            onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: current.photos.map(url => url === oldUrl ? newUrl : url) }); }}
+            onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: current.photos.map(url => url === oldUrl ? newUrl : url), ...(current.photoRoles?.[oldUrl] ? { photoRoles: carryPhotoPlace(current.photoRoles, oldUrl, newUrl) } : {}) }); }}
             onRemovePhoto={index => updateEntry(entry.id, { photos: validPhotos.filter((_, i) => i !== index) })}
             onExtracted={data => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, {
               ...(!current.name && data.name ? { name: data.name } : {}), ...(!current.chineseName && data.chineseName ? { chineseName: data.chineseName } : {}),
