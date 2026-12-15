@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import type { InventoryItem } from '../../types';
 import { AlcoveAboutSection } from './alcove/AlcoveAboutSection';
-import { productGallery, teaReading, teawareFacts, teawareReading } from './productDetailFields';
+import { plantFigure, productGallery, teaReading, teawareFacts, teawareReading } from './productDetailFields';
 
 const item: InventoryItem = {
   id: 'test', category: 'tea', type: 'Shou', name: 'Test', variant: '', year: '', origin: '',
@@ -32,10 +32,24 @@ describe('product fields on the page and quick view', () => {
   it('opens on supported detail and leaves a name-and-type-only listing without a lead', () => {
     expect(teaReading({ ...item, name: 'Test', description: 'Test.' }, 'page').introduction).toBeUndefined();
     expect(teaReading({ ...item, description: '', form: 'Loose Leaf', origin: 'Wuzhou, Guangxi' }, 'page').introduction)
+      .toBe('Shou, loose leaf from Wuzhou, Guangxi.');
+    expect(teaReading({ ...item, type: '', description: '', form: 'Loose Leaf', origin: 'Wuzhou, Guangxi' }, 'page').introduction)
       .toBe('Loose leaf from Wuzhou, Guangxi.');
+    // The plant is said plainly, never as someone's word (Adrian, 2026-12-15).
+    expect(teaReading({ ...item, type: 'Sheng Puer', description: '', form: 'Loose Leaf', origin: 'Bulang Mountain', plantKind: 'wild' }, 'page').introduction)
+      .toBe('Sheng Puer, loose leaf from Bulang Mountain. Harvested from wild trees.');
+    expect(teaReading({ ...item, description: '', form: 'Loose Leaf', origin: 'Phoenix Mountain', plantKind: 'mother_tree', plantAgeYears: 300 }, 'page').introduction)
+      .toBe('Shou, loose leaf from Phoenix Mountain. Picked from a mother tree about 300 years old.');
     const tea = teaReading({ ...item, description: 'A small hollow tuo.\n\nThe longer account.' }, 'page');
     expect(tea.introduction).toBe('A small hollow tuo.');
     expect(tea.sections[0].paragraphs).toEqual(['The longer account.']);
+  });
+
+  it('sets the defining plant beside the year', () => {
+    expect(plantFigure({ plantKind: 'wild' })).toEqual({ value: 'Wild', label: 'trees' });
+    expect(plantFigure({ plantKind: 'mother_tree', plantAgeYears: 300 })).toEqual({ value: '300', label: 'year mother tree' });
+    expect(plantFigure({ plantKind: 'garden' })).toBeUndefined();
+    expect(plantFigure({})).toBeUndefined();
   });
 
   it('leads the object facts with its form, capacity and condition', () => {

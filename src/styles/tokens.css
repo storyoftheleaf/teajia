@@ -221,32 +221,32 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* ---- Logistics map (Purchases > Map) ------------------------------- */
-  /* Its own world: porcelain cobalt on night indigo, one line colour per
-     way of shipping (Adrian, 2026-12-15: the Tea Lines' colours on the
-     Blue-and-White Chart, on the globe). Read by src/admin/logisticsMap. */
-  --lm-bg: #0a1430;
-  --lm-sea: #081027;
-  --lm-sea2: #12265a;
-  --lm-land: #0f2150;
-  --lm-coast: #b9cdf6;
-  --lm-cobalt: #7fa6f0;
-  --lm-panel: #0e1b3e;
-  --lm-panel2: #101f47;
-  --lm-ink: #e9effb;
-  --lm-sec: #a3b3d6;
-  --lm-line: #263a6e;
-  --lm-line2: #3b5596;
-  --lm-gap: #ecd08f;
-  --lm-gapbg: rgba(236, 208, 143, 0.07);
-  --lm-wash: rgba(127, 166, 240, 0.05);
-  --lm-scrim: rgba(3, 7, 20, 0.62);
-  --lm-air: #93c6ff;
+  /* Adrian, 2026-12-15: the Tea Lines' colours throughout (warm charcoal,
+     cream ink, orange gaps, one line colour per way of shipping), drawn as
+     the Blue-and-White Chart, on the globe. Read by src/admin/logisticsMap. */
+  --lm-bg: #161512;
+  --lm-sea: #12110f;
+  --lm-sea2: #1d1c18;
+  --lm-land: #22211c;
+  --lm-coast: #d8d0bf;
+  --lm-cobalt: #aba596;
+  --lm-panel: #1d1c18;
+  --lm-panel2: #22211c;
+  --lm-ink: #f1ebde;
+  --lm-sec: #aba596;
+  --lm-line: #35332c;
+  --lm-line2: #4a473e;
+  --lm-gap: #e9a36b;
+  --lm-gapbg: rgba(233, 163, 107, 0.07);
+  --lm-wash: rgba(241, 235, 222, 0.03);
+  --lm-scrim: rgba(10, 9, 7, 0.66);
+  --lm-air: #8ebcf0;
   --lm-boat: #79cdb0;
   --lm-suitcase: #ef8f6b;
   --lm-hand: #e2c464;
-  --lm-post: #e9effb;
-  --lm-none: #9aa6c6;
-  --lm-parcel: #e2c464;
+  --lm-post: #f1ebde;
+  --lm-none: #8d887b;
+  --lm-parcel: #d9bd6a;
   --lm-fd: var(--font-display);
   --lm-fb: var(--font-sans);
   --lm-r: 6px;

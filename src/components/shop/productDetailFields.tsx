@@ -7,7 +7,7 @@ import { passageAnchorId } from '../../wisdom/reference/listingPassages';
 import type { ListingPassage } from '../../wisdom/reference/claims';
 import { findProductOriginReference } from '../../wisdom/reference/catalogue';
 import type { TeaReferenceCatalogue } from '../../wisdom/reference/types';
-import { regionElevationPresentation } from '../../wisdom/regions';
+import { regionAncestors, regionElevationPresentation } from '../../wisdom/regions';
 import { namePagesFor, teaPlacement } from '../../wisdom/reference/teaPlacement';
 import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/generatedPages';
 import { normalizeTeaForm, normalizeTeaType, TEA_TYPES } from '../../wisdom/vocabulary';
@@ -186,8 +186,50 @@ function teaIntroduction(item: InventoryItem) {
   const origin = known(item.origin);
   // Without a place the line only repeats the Format row ("A tea cake."), so it is left out.
   if (!origin) return '';
-  if (form) return `${names[form]} from ${origin}.`;
-  return `This tea comes from ${origin}.`;
+  // The kind leads and the plant follows, said plainly (Adrian, 2026-12-15:
+  // "Sheng Puer ... Harvested from wild trees.").
+  const kind = known(item.type);
+  const plant = plantSentence(item);
+  const where = form ? `${kind ? names[form].charAt(0).toLowerCase() + names[form].slice(1) : names[form]} from ${origin}`
+    : kind ? `from ${origin}` : `This tea comes from ${origin}`;
+  return [kind ? `${kind}, ${where}.` : `${where}.`, plant].filter(Boolean).join(' ');
+}
+
+/** The plant, said plainly as fact: we trust the grower (Adrian, 2026-12-15). */
+function plantSentence(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears'>) {
+  const age = item.plantAgeYears;
+  const aged = (noun: string) => (age ? `${noun} about ${age} years old` : noun);
+  switch (item.plantKind) {
+    case 'mother_tree': return `Picked from ${aged('a mother tree')}.`;
+    case 'single_bush': return `Picked from ${aged('a single old bush')}.`;
+    case 'old_tree': return `Picked from ${age ? `old trees about ${age} years old` : 'old trees (gushu)'}.`;
+    case 'wild': return 'Harvested from wild trees.';
+    default: return '';
+  }
+}
+
+/** The second figure beside the year: what sets this tea apart, when the record says (look 1, 2026-12-15). */
+export function plantFigure(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears'>): { value: string; label: string } | undefined {
+  const age = item.plantAgeYears ? String(item.plantAgeYears) : '';
+  switch (item.plantKind) {
+    case 'mother_tree': return age ? { value: age, label: 'year mother tree' } : { value: 'Mother', label: 'tree' };
+    case 'single_bush': return age ? { value: age, label: 'year single bush' } : { value: 'Single', label: 'bush' };
+    case 'old_tree': return age ? { value: age, label: 'year old trees' } : { value: 'Gushu', label: 'old trees' };
+    case 'wild': return { value: 'Wild', label: 'trees' };
+    default: return undefined;
+  }
+}
+
+/** The places above a tea's region, nearest first, without the country: "Menghai · Yunnan". */
+export function teaArea(item: InventoryItem, regionName: string): string {
+  const { region } = teaRegionFields(item);
+  const chain = [region, ...regionAncestors(region).reverse()]
+    .filter((place): place is NonNullable<typeof place> => Boolean(place) && place?.level !== 'country')
+    .map(place => place.name)
+    // A flat record names only its province ("Bulang Mountain", Yunnan).
+    .concat(region?.province ? [region.province] : [])
+    .filter(name => name.toLowerCase() !== regionName.toLowerCase());
+  return [...new Set(chain)].slice(0, 2).join(' · ');
 }
 
 export function teaReading(item: InventoryItem, surface: 'card' | 'page'): ProductReading {

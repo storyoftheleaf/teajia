@@ -1,9 +1,9 @@
 
-// Tea type vocabulary lives in the shared wisdom base (src/wisdom) — re-exported
-// here so existing consumers keep working without importing from ../wisdom
-// directly. Do not redeclare this list.
+// Tea type vocabulary lives in the shared wisdom base (src/wisdom), re-exported here so
+// existing consumers keep working without importing from ../wisdom. Do not redeclare it.
 import { NON_TEA_TYPES, type TeaType } from './wisdom/vocabulary';
 import type { NoteEntry } from './lib/noteEntries';
+import type { PlantFacts } from './lib/plantFacts';
 export type { NoteEntry } from './lib/noteEntries';
 import type { FamilyPageTier, FamilyPersonTasting } from './lib/familyContract';
 export { TEA_TYPES, type TeaType, NON_TEA_TYPES } from './wisdom/vocabulary';
@@ -732,7 +732,7 @@ export interface TeawareDetails {
   is_yixing?: boolean;
 }
 
-export interface InventoryItem {
+export interface InventoryItem extends PlantFacts {
   ordersPaused?: boolean;
   teawareDetails?: TeawareDetails;
   id: string;
@@ -817,7 +817,7 @@ export interface InventoryItem {
 // Public-safe product type (no cost/vendor fields)
 export type PublicProductType = TeaType | typeof NON_TEA_TYPES[number];
 
-export interface PublicProduct {
+export interface PublicProduct extends PlantFacts {
   ordersPaused?: boolean;
   teawareDetails?: TeawareDetails;
   id: string;
