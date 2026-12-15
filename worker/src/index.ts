@@ -26361,7 +26361,8 @@ const handlePreparePurchaseReceipt:Handler=async(request,env,params)=>{
 // own freight rate on the same screen.
 
 const handleListFreightBills: Handler = async (request, env) => {
-  const ctx = await requireBundle(request, env, 'stock');
+  // The logistics map is the owner's alone (Adrian, 2026-12-15).
+  const ctx = await requireOwnerTier(request, env);
   if ('error' in ctx) return ctx.error;
   return json(await listFreightBills(env.DB, ctx.accountId));
 };
