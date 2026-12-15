@@ -155,6 +155,7 @@ function TableFoot({ questions, onAsk }: { questions: boolean; onAsk: () => void
       </nav>
       <p className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 font-body text-ui-15">
         {questions && <AskAboutATea onAsk={onAsk} />}
+        <Link to="/account/sits" className={quietLink}>Your sits</Link>
         <Link to="/account/journal" className={quietLink}>Your own tastings</Link>
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={quietLink}>@{INSTAGRAM_HANDLE} on Instagram</a>
       </p>

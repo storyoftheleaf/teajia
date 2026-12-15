@@ -6,15 +6,14 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { GuestBookReview } from '../../admin/components/GuestBookReview';
 import { Button } from '../shared/Button';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
-import { Link } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
-import { teaTableOpen } from '../../lib/teaTable';
 import type { HostedTableGuest } from '../../lib/hostingApi';
 import { GuestBookPrivate } from './GuestBookPrivate';
 import { PhoneNumberInput } from '../shared/PhoneNumberInput';
+import { HostTableRecap } from './HostTableRecap';
 import { sessionMoment } from '../../../shared/sessionEnd';
-import { hostSmallText, hostTablePath, hostTableQueryKey, thanksSends, hostText, tableHasBegun, type HostTablePartProps } from './hostTableParts';
+import { hostSmallText, hostTableQueryKey, thanksSends, hostText, tableHasBegun, type HostTablePartProps } from './hostTableParts';
 
 export function HostTableAfter(props: HostTablePartProps) {
   const { detail } = props;
@@ -29,7 +28,7 @@ export function HostTableAfter(props: HostTablePartProps) {
     <section aria-labelledby="host-part-after" data-host-part="after" className="space-y-5">
       <h2 id="host-part-after" className={TYPOGRAPHY_CLASSES.h2}>After</h2>
       {ended ? <WhoCame {...props} /> : <p className={hostText}>When the table has ended, mark who came here.</p>}
-      {ended && <RecapLine tableId={props.tableId} />}
+      {ended && <HostTableRecap tableId={props.tableId} />}
       {anyoneHostsOpen() && ['completed', 'archived'].includes(detail.table.lifecycle_status) &&
         <GuestBookReview eventId={props.tableId} reviewer="host" />}
       {begun && <GuestBookPrivate {...props} />}
@@ -44,20 +43,6 @@ export function HostTableAfter(props: HostTablePartProps) {
  * come. Recording one absence is untick and Save; a link is Save and Copy.
  * Who gets a link is unchanged: only a guest the worker has as having come.
  */
-/**
- * The way to the recap from the table's own page (review W2-7): it is written
- * on that table's page in Manage. The Tea Table is named only while it is open.
- */
-export function RecapLine({ tableId }: { tableId: string }) {
-  const words = teaTableOpen() ? 'Write the recap and share it on the Tea Table' : 'Write the recap';
-  return (
-    <p className={hostText} data-host-recap-line>
-      <Link className="btn-quiet tap-target" to={`/admin/events/${encodeURIComponent(tableId)}?tab=post-session`}
-        state={{ backTo: hostTablePath(tableId) }}>{words}</Link>
-    </p>
-  );
-}
-
 function WhoCame({ tableId, detail }: HostTablePartProps) {
   const coming = detail.guests.filter(guest => guest.status === 'confirmed');
   return (

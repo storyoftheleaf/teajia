@@ -44,7 +44,6 @@ const COVER_PHOTO = '/photos/tea-houses/cover.webp';
 const DOOR_PICTURES: Record<string, BandDoorPicture> = {
   '/tea-houses/visit': { photo: '/start/open-a-space-cover.webp', position: '50% 45%' },
   '/spaces': { drawing: <TwoCupsDrawing /> },
-  '/find-a-table': { photo: '/read/porcelain-and-tea/cup-on-wood.jpg', position: '50% 50%' },
   '/tea-houses/ideas': { photo: '/start/new-to-tea-row-3.webp', position: '50% 55%' },
   [OFFERINGS_PATH]: { photo: '/start/hosts-cover.webp', position: '50% 50%' },
   '/advise': { drawing: <RoomPlan kind="quiet" /> },
@@ -81,7 +80,6 @@ export default function TeaHousesOverviewPage() {
       doors: [
         { to: '/tea-houses/visit', label: 'Visit a tea space' },
         { to: '/spaces', label: 'Places to sit with tea' },
-        { to: '/find-a-table', label: 'Find a table near you' },
       ],
     },
     {

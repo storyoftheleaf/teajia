@@ -17,6 +17,8 @@ import { ORDER_NOTICE_ACCOUNT_SQL, orderNoticeRecipient, recordMissingSellerAddr
 import { servePrivateSubjectPhotos } from './privateSubjectPhotos';
 import { createMemberPrivateSitsHandler } from './memberPrivateSits';
 import { afterSitRoutes, issueAfterSitLink } from './afterSitAccess';
+import { readHostTableRecap, readRecapChange, saveHostTableRecap } from './hostTableRecap';
+import { readHostTableReading, setHostTableReading } from './hostTableReading';
 import { teaRequestRoutes } from './teaRequests';
 import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
@@ -38,7 +40,7 @@ import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
 import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes, withdrawAsk } from './teaSpaceAsks';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
-import { teaTableRoutes } from './teaTable';
+import { setTeaTableRecap, teaTableRoutes } from './teaTable';
 import { knowThisTeaRoutes } from './knowThisTea';
 import { circlesRoutes, publicSeries, seriesForCopy } from './circles';
 import { hostTokensRoutes } from './hostTokens';
@@ -217,6 +219,7 @@ import {
   type ReservePartySeatsInput,
   type ReservePartySeatsResult,
   readableArticleFor,
+  shownReadingFor,
 } from './eventDomain';
 import { candidateToApi, impressionToApi, journalContainsExcerpt, parseCandidateInput, parseExcerptOffer } from './tastingNoteCuration';
 import {
@@ -13209,8 +13212,8 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   // The contribution line opens with Launch 3; while it is closed the page answers as main does.
   const contribution = anyoneMayHost(env) ? { contribution_kind: contributionKind ?? null, contribution_note: contributionNote ?? null } : {};
   const privateHost = Number(privateHostFlag) === 1;
-  // A reading is shown only while it is still a published article of this shop.
-  const reading = readingId ? await readableArticleFor(env.DB, String(event.account_id), String(readingId)) : null;
+  // A reading is shown only while it is still published (the shop's own, or the one a host picked for their table).
+  const reading = readingId ? await shownReadingFor(env.DB, String(event.account_id), String(readingId)) : null;
   const host = await publicSessionHost(env, hostUserId ? String(hostUserId) : null, event);
   const pouring = hosts
     .filter(person => person.role === 'co_host' || person.role === 'guest_host')
@@ -18826,6 +18829,36 @@ async function releaseHostedGuest(env: Env, table: OwnHostedTable,
     email, 'event_attendee', attendee.id, table.account_id).run();
   return hostTableJson({ ok: true, status: 'cancelled', seats_released: released.seats, offered: offered.length });
 }
+
+// GET, PUT /api/me/tables/:id/recap {words, publish}. The host's recap, written
+// on the table's own page. Publishing also offers it to the Tea Table, which
+// takes it only where its own rule allows (teaTable.ts RECAP_ELIGIBLE).
+const handleHostedTableRecap: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (request.method === 'GET') return hostTableJson(await readHostTableRecap(env.DB, own.table));
+  const change = readRecapChange(await request.json().catch(() => null));
+  if ('refused' in change) return restError(change.refused.status, change.refused.error, change.refused.code);
+  const saved = await saveHostTableRecap(env.DB, own.table, change);
+  if ('refused' in saved) return restError(saved.refused.status, saved.refused.error, saved.refused.code);
+  await setTeaTableRecap(env.DB, own.table.account_id, own.host.userId, own.table.id, change.publish);
+  return hostTableJson(saved);
+};
+
+// GET, PUT /api/me/tables/:id/reading {article_id}. The piece a host asks
+// guests to read before coming; null takes it off. The invitation shows it.
+const handleHostedTableReading: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (request.method === 'PUT') {
+    const body = await request.json().catch(() => null) as { article_id?: unknown } | null;
+    const wanted = body?.article_id;
+    if (wanted !== null && typeof wanted !== 'string') return restError(400, 'Choose a piece, or none.', 'hosted_table_reading');
+    const set = await setHostTableReading(env.DB, own.table, wanted);
+    if (!set) return restError(404, 'That piece is no longer published.', 'hosted_table_reading_gone');
+  }
+  return hostTableJson(await readHostTableReading(env.DB, own.table));
+};
 
 // PUT /api/me/tables/:id/came {attendee_ids}. Once the table has begun, the
 // host marks who came; the table is then finished, so thank-you links open.
@@ -35389,6 +35422,10 @@ const routes: [string, string, Handler][] = [
   ['POST',   '/api/me/tables/:id/again', handleSameTableAgain],
   ['PUT',    '/api/me/tables/:id/came', handleHostMarksWhoCame],
   ['POST',   '/api/me/tables/:id/guests', handleHostAddsGuestWhoCame],
+  ['GET',    '/api/me/tables/:id/reading', handleHostedTableReading],
+  ['PUT',    '/api/me/tables/:id/reading', handleHostedTableReading],
+  ['GET',    '/api/me/tables/:id/recap', handleHostedTableRecap],
+  ['PUT',    '/api/me/tables/:id/recap', handleHostedTableRecap],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/yes', handleHostSaysYes],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/no', handleHostSaysNo],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/release', handleHostReleasesSeat],

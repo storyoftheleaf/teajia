@@ -73,7 +73,7 @@ export function teaSpacesDoor(): string | null {
 }
 
 const READ_LIGHTS = ['/read', '/article', '/craft', '/learn', '/wisdom', '/magazine'] as const;
-const TABLE_LIGHTS = ['/tea-table', '/tea-feed', '/events', '/event', '/people', '/sits', '/session', '/tea-houses', '/spaces', '/find-a-table'] as const;
+const TABLE_LIGHTS = ['/tea-table', '/tea-feed', '/events', '/event', '/people', '/sits', '/session', '/tea-houses', '/spaces'] as const;
 const OFFERINGS_LIGHTS = [OFFERINGS_PATH, '/start', '/advise', '/consult', '/for-your-space', '/store-launch-playbook', '/discover'] as const;
 
 function launchFour(): readonly BarSection[] {

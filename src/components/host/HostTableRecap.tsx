@@ -1,0 +1,53 @@
+// The recap, written on the table's own page (Adrian, 2026-12-15). A host
+// outside a shop had only a link into Manage, which they cannot open. One box
+// of words: the guests who came read them on their after-sit page as soon as
+// they are saved; "Publish" also makes them the table's public recap, where
+// the table is one that may be shown.
+import { useEffect, useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
+import { Button } from '../shared/Button';
+import { TYPOGRAPHY_CLASSES } from '../../designTokens';
+import { api } from '../../lib/api';
+import { recapPath } from '../../lib/publicSitConnections';
+import { hostSmallText, hostText } from './hostTableParts';
+
+export function HostTableRecap({ tableId }: { tableId: string }) {
+  const queryClient = useQueryClient();
+  const key = ['hosted-table-recap', tableId];
+  const recap = useQuery({ queryKey: key, queryFn: () => api.tables.recap(tableId) });
+  const [words, setWords] = useState('');
+  const saved = recap.data?.words ?? '';
+  useEffect(() => { setWords(saved); }, [saved]);
+  const save = useMutation({
+    mutationFn: (publish: boolean) => api.tables.saveRecap(tableId, words, publish),
+    retry: false,
+    onSuccess: data => queryClient.setQueryData(key, data),
+  });
+  if (!recap.data) return null;
+  if (!recap.data.finished) return <p className={hostSmallText} data-host-recap="early">Save who came, and the recap opens here.</p>;
+  const published = recap.data.published;
+  const changed = words.trim() !== saved.trim();
+  const empty = !words.trim();
+  return (
+    <form className="space-y-3" data-host-recap onSubmit={event => { event.preventDefault(); save.mutate(published); }}>
+      <label htmlFor="host-recap-words" className={`${TYPOGRAPHY_CLASSES.label} block text-tea-text-sec`}>The recap</label>
+      <textarea id="host-recap-words" value={words} onChange={event => setWords(event.target.value)} rows={5} maxLength={12000}
+        placeholder="What was poured, and what stayed with you."
+        className="w-full rounded-md border border-tea-border bg-tea-surface px-3 py-3 font-body text-ui-15 leading-relaxed text-tea-text focus:border-tea-gold focus:outline-none" />
+      <p className={hostSmallText}>Your guests who came read this on their own page. Publish it to show it with the table.</p>
+      {save.isError && <p className={hostSmallText} role="alert">{save.error.message}</p>}
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {published && !changed && <Link className={`${hostText} tap-target mr-auto underline`} to={recapPath(recap.data.slug)}>See the recap</Link>}
+        {!published && !changed && saved && !save.isPending && <p className={`${hostSmallText} mr-auto`} role="status">Saved.</p>}
+        {published
+          ? <Button type="button" variant="quiet" className="tap-target" disabled={save.isPending || empty} onClick={() => save.mutate(false)}>Take it back</Button>
+          : <Button type="submit" variant="secondary" className="tap-target" disabled={save.isPending || empty || !changed}>Save</Button>}
+        <Button type={published ? 'submit' : 'button'} className="tap-target" disabled={save.isPending || empty || (published && !changed)}
+          onClick={published ? undefined : () => save.mutate(true)}>
+          {save.isPending ? 'Saving…' : published ? 'Save changes' : 'Publish'}
+        </Button>
+      </div>
+    </form>
+  );
+}
