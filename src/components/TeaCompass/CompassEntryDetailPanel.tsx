@@ -11,7 +11,7 @@ import { libraryCardAmounts } from './libraryCardWorkflow';
 import { BottomSheet } from '../shared/BottomSheet';
 import { StructuredTeaFields } from './StructuredTeaFields';
 import { useTeaSupplier } from '../curate/TeaSourcingConnections';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { TeaRecordFields, RecordVoice } from './TeaRecordFields';
 import { TeaRecordAssistant } from './TeaRecordAssistant';
 import { LibraryInlineValue } from './LibraryInlineValue';
@@ -36,6 +36,9 @@ import { LeafUsedAfterTasting } from '../curate/LeafUsedAfterTasting';
 import { useArrivalStep } from '../curate/ArrivalReview';
 import { TeaPathLine, type TeaPathActions } from '../curate/TeaPathLine';
 import { useWisdomWriteup, wisdomWriteupHint } from '../curate/useWisdomWriteup';
+import { TeaLadders } from '../curate/TeaLadders';
+import { teaLadders } from '../../wisdom/reference/ladders';
+import { PLANT_KIND_WORDS } from '../../lib/curateStructuredFields';
 import { useTeaPath } from '../curate/useTeaPath';
 import { TastingSession } from '../tasting/TastingSession';
 import { curateTastingUpdate } from '../../lib/curateTastingSave';
@@ -49,7 +52,7 @@ import { SampleChoice } from '../curate/SampleChoice';
 import { TastingEndQuestion } from '../curate/TastingEndQuestion';
 import { useStepParam } from '../../hooks/useStepParam';
 import { TeaRecordTop } from '../curate/TeaRecordTop';
-import { useTeaPick } from '../curate/TeaPickSheets';
+import { usePlaceLabel, useTeaPick } from '../curate/TeaPickSheets';
 import { requestRecordOnOpen } from '../curate/recordOnOpen';
 import { useCommitAndPromote } from './useCommitAndPromote';
 import { useSampleCartStore } from '../../samples/sampleCartStore';
@@ -117,6 +120,14 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     given_name: entry?.givenName ?? null, chinese_name: entry?.chineseName ?? null,
     origin_region: entry?.originRegion ?? null, origin_country: entry?.originCountry ?? null, year: entry?.year ?? null,
   }, !!entry && entry.category === 'tea' && !previewEntry);
+  // The ladders the tea stands on, its own plant, mountain and year among them (TEA_LADDERS.md).
+  const mountainLabel = usePlaceLabel(entry?.placeMountain);
+  const ladders = useMemo(() => wisdom && entry ? teaLadders(wisdom.needs, {
+    plant: entry.plantKind ? { label: PLANT_KIND_WORDS[entry.plantKind], source: entry.plantKindSource ?? 'seller' } : null,
+    plantAgeYears: entry.plantAgeYears, plantAgeSource: entry.plantAgeSource ?? 'seller',
+    mountain: entry.placeMountain ? { label: mountainLabel ?? entry.placeMountain, pageId: wisdom.hrefs[entry.placeMountain] ? entry.placeMountain : undefined, source: entry.placeMountainSource ?? 'seller' } : null,
+    year: entry.year,
+  }) : null, [wisdom, entry, mountainLabel]);
   const stockProductId = entry ? sharedStockRecordId(entry, stockProducts.data || []) : undefined;
   const stockProduct = stockProducts.data?.find(product => product.id === stockProductId);
   const teaPathResult = useTeaPath(entry, stockProduct, !previewEntry);
@@ -319,6 +330,10 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         </div>
         <TeaRecordFields key={`${entry.id}:origin`} entry={entry} section="origin" onChange={patch => updateEntry(entry.id, patch)} />
         {entry.category === 'tea' && <StructuredTeaFields flat gradePicked entry={{ ...entry, draftProductId: stockProductId ?? entry.draftProductId }} onChange={patch => updateEntry(entry.id, patch)} />}
+        {ladders && <div className="pt-3">
+          <h4 className={`${T.label} mb-2 text-tea-text-sec`}>What it stands on</h4>
+          <TeaLadders ladders={ladders} hrefs={wisdom!.hrefs} />
+        </div>}
       </section>
       <section id={panelElementId(jumpIds, 'notes')} aria-label="Notes" className="tea-panel-section">
         {sectionHead('Notes')}
