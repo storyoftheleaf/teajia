@@ -53,7 +53,7 @@ import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } fro
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
 import { readGatheringTiming, setGatheringTiming } from './gatheringTiming';
 import { answerPourInvite, bringTea, dropTea, invitePourer, listPourers, offerTea, publicPourers, readMyPourings, readPourInvite, withdrawPourer } from './gatheringPourers';
-import { changeHostedTable, hostTableGuests, markWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
+import { changeHostedTable, hostTableGuests, markWhoCame, addGuestWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
 import { approvedSeatSourceSql, createsCustomer, hasApprovedSeatSourceSql, linkDoorFullAnswer, looksUpByContact, photoConsentValue, seatContact, seatDoorRule, seatIdFromKey, seatKey, seatRequirement, seatStatusFor, usesSeatKey } from './seatRequest';
 import { guestNotesFor, saveGuestNote } from './hostGuestNotes';
 import { hostRecord, hostRecordFileName, hostsAnyTable } from './hostRecord';
@@ -18830,6 +18830,19 @@ const handleHostMarksWhoCame: Handler = async (request, env, params) => {
   return hostTableJson({ ok: true });
 };
 
+// POST /api/me/tables/:id/guests {name, phone?}. After the table, the host adds
+// someone who came without a seat (hostTableGuests.ts addGuestWhoCame).
+const handleHostAddsGuestWhoCame: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  const body = await request.json().catch(() => null) as { name?: unknown; phone?: unknown } | null;
+  const added = await addGuestWhoCame(env.DB, own.table, body ?? {});
+  if ('refused' in added) return restError(added.refused.status, added.refused.error, added.refused.code);
+  await buildActivityLog(env, 'attendee_added', `Host added ${String(body?.name ?? '').trim()} as came`,
+    getUserEmail(request), 'event_attendee', added.attendee_id, own.table.account_id).run();
+  return hostTableJson(added, 201);
+};
+
 // POST /api/me/tables/:id/guests/:attendeeId/thanks-link. The same after-sit
 // link the shop's Sessions room copies, for a guest who came.
 const handleHostThanksLink: Handler = async (request, env, params) => {
@@ -35351,6 +35364,7 @@ const routes: [string, string, Handler][] = [
   ['PUT',    '/api/me/tables/:id/withdraw', handleWithdrawHostedTable],
   ['POST',   '/api/me/tables/:id/again', handleSameTableAgain],
   ['PUT',    '/api/me/tables/:id/came', handleHostMarksWhoCame],
+  ['POST',   '/api/me/tables/:id/guests', handleHostAddsGuestWhoCame],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/yes', handleHostSaysYes],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/no', handleHostSaysNo],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/release', handleHostReleasesSeat],
