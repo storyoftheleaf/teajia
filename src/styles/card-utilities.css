@@ -7987,16 +7987,7 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .supplier-line-plain .supplier-line-name { flex:0 1 auto; }
 .supplier-line-code-link { display:inline-flex; align-items:center; justify-content:center; flex:none; }
 .supplier-line-code { display:inline-flex; align-items:center; flex:none; padding:0 var(--space-2); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-3xl); color:var(--tea-gold-lt); font-size:var(--fs-ui-11); line-height:1.6; font-variant-numeric:tabular-nums; }
-.tea-summary-title { font-size: var(--fs-ui-22); line-height: var(--lh-card-title); }
-.tea-summary-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-2); row-gap: 0; min-width: 0; }
-.tea-summary-meta > * + *::before { content: '·'; margin-right: var(--space-2); color: var(--tea-text-sec); }
-.tea-summary-meta > * { display: inline-flex; align-items: center; width: auto; }
-.tea-summary-meta .library-inline-value > button, .tea-summary-meta .library-given-name > button { width: auto; }
-.tea-summary-plain .library-inline-value > button { min-height: var(--tap-min); }
 .tea-path-go { padding: 0; }
-.tea-summary-meta .tap-target { min-width: 0; }
-/* Header lines sit at text spacing; each tap area still reaches 44px, overlapping its neighbours' empty space. */
-.tea-summary-plain .tap-target { margin-block: calc((var(--control-h-sm) - var(--tap-min)) / 2); }
 /* Tea details: next step, Choose and Reject, and one compact action in one row. */
 .tea-path-lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); }
 .tea-path-toggle { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); min-width: 0; text-align: left; }

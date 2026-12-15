@@ -80,7 +80,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | A tea's writing (types, places, producers) | the Wisdom Base, never text written on the page | `docs/TEA_WISDOM_BASE.md` |
 | A tea on a list or order | `TeaCard`, `TeaCardTitle`, `TeaCardMetric`, `TeaCardControlRow` | `src/components/tea/TeaCard.tsx` |
 | One quiet guide line on top of a tea card: what the tea waits for, and its one action as a gold word (a button or a link); `lead` lights the card's own Reject and Want pair or its cup as the action instead of adding a word. `TeaCard` takes it as `guide`; the Library card (`BrowseCard`) takes a `guide` step and draws it, which is how Waiting shows a tea as its real Library card. A step may carry `below` (choices drawn under the sentence) and `answer` (drawn where the card's own pair is) | `TeaCardGuide`, `TeaCardGuideStep` | `src/components/tea/TeaCard.tsx` |
-| Tea identity at the top of a detail panel (`plain`: no card frame, name in the tea name face, one metadata line; `facts` a second line under the supplier) | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
+| Tea identity as a framed card at the top of an admin panel | `TeaPanelSummary` | `src/components/tea/TeaPanelSummary.tsx` |
 
 A page that needs a tea's description opens the shop's own page through
 `LinkTeaPage` (or the card through `AlcoveModal`) and adds only its extra
