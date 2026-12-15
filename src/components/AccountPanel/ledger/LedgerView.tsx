@@ -303,6 +303,20 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         />
       );
     }),
+    ...(needsYou.data?.who_came ?? []).map(table => {
+      const path = `${HOST_TABLE_PATH}/${encodeURIComponent(table.table_id)}?part=after`;
+      return (
+        <LedgerAsk
+          key={`came-${table.table_id}`}
+          testId="ledger-ask-who-came"
+          tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
+          title="Save who came"
+          meta={[table.title, `${table.count} ${table.count === 1 ? 'guest' : 'guests'}`].join(' · ')}
+          to={path}
+          actions={[{ label: 'Save', to: path, primary: true }]}
+        />
+      );
+    }),
     ...(needsYou.data?.tea_asks ?? []).map(table => {
       const path = inRoom ? `/admin/events/${encodeURIComponent(table.table_id)}` : `${HOST_TABLE_PATH}/${encodeURIComponent(table.table_id)}?part=teas`;
       return (
