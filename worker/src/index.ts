@@ -3056,6 +3056,9 @@ const PUBLIC_FIELDS = [
   // it. The maker is deliberately absent, because the base resolves that from
   // the tea's own name and the shop does not store it.
   'cultivar',
+  // The plant and the place (mother tree, its age, the mountain), each with who
+  // stands behind it, so the page can say a seller's word as the seller's word.
+  'plant_kind', 'plant_kind_source', 'plant_age_years', 'plant_age_source', 'place_mountain', 'place_mountain_source',
 ] as const;
 
 function maskCountPendingCommerce(publicRow: Record<string, unknown>, accountId: unknown, product: Record<string, unknown>) {

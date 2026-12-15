@@ -124,6 +124,8 @@ export async function promoteCompassEntry(db:D1Database, accountId:string, entry
   // Preserve durable capture identity while keeping vendor validation and shop-only tasting.
   const captured = capturedHoldingFields(entry);
   for (const field of ['origin_country', 'season', 'storage', 'producer', 'classification', 'cultivar', 'clay_type', 'material_note']) cols[field] = captured[field];
+  // The plant and the place, with who stands behind each (0181); later changes follow by trigger.
+  for (const field of ['plant_kind', 'plant_kind_source', 'plant_age_years', 'plant_age_source', 'place_mountain', 'place_mountain_source']) cols[field] = entry[field] ?? null;
   const retail = await capturedRetailUsd({ DB: db }, entry);
   if (retail != null) cols.fixed_retail_price_usd = retail;
 
