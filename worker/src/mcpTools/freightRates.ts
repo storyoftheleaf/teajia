@@ -19,6 +19,7 @@
  */
 import { canonicalCurrency } from '../../../src/lib/currency';
 import { resolveShopFreightDefault } from '../shippingRate';
+import { listRoutes } from '../shippingRoutes';
 import type { ToolAuth, ToolEnv, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope, type TicketPayload } from './tickets';
 
@@ -60,6 +61,13 @@ async function listFreightRates(env: ToolEnv, auth: ToolAuth) {
   const activeIds = new Set((services.results ?? []).map(s => s.id));
   // A tea pointing at an archived service follows the shop default too.
   const onArchived = (counts.results ?? []).filter(row => row.freight_service_id && !activeIds.has(row.freight_service_id)).reduce((sum, row) => sum + Number(row.n), 0);
+  // Adrian, 2026-12-15: "Don't you have a whole built section around the shipping and the boat stuff?"
+  // The routes (Settings) and every freight bill he reported live outside the services, so an agent
+  // pricing by boat read only "Suitcase" and asked him. They are shown here, read only.
+  const routes = await listRoutes(env.DB, auth.accountId);
+  const bills = await env.DB.prepare(
+    'SELECT vendor_id, leg, mode, total_amount, currency, weight_kg, transit_days, observed_on, note FROM curate_freight_costs WHERE account_id = ? ORDER BY observed_on DESC, created_at DESC LIMIT 50',
+  ).bind(auth.accountId).all<{ vendor_id: string | null; leg: string; mode: string | null; total_amount: number; currency: string; weight_kg: number; transit_days: number | null; observed_on: string; note: string | null }>();
   return {
     shop_default: {
       rate_per_kg: shop.perKg, currency: shop.currency, per_kg_usd: shop.perKgUsd,
@@ -71,6 +79,18 @@ async function listFreightRates(env: ToolEnv, auth: ToolAuth) {
       service_id: s.id, company: s.logistics_company_name, name: s.name, mode: s.mode, basis: s.basis,
       rate: s.rate, currency: s.currency, label: rateText(s), teas_following: countFor(s.id),
       how_to_change: 'update_logistics_service with service_id',
+    })),
+    routes: routes.map(r => ({
+      mode: r.mode, carrier: r.carrier, destination: r.destination,
+      old_rate_unread: r.rate_per_kg == null ? null : `${r.rate_per_kg} ${r.rate_currency}/kg`,
+      packing_percent: r.packing_percent, billing_step_kg: r.billing_step_kg, minimum_kg: r.minimum_kg,
+      learned_from_bills: r.learned,
+    })),
+    freight_bills: (bills.results ?? []).map(b => ({
+      shared_leg: b.vendor_id == null, vendor_id: b.vendor_id, leg: b.leg, mode: b.mode,
+      total: `${b.total_amount} ${b.currency}`, weight_kg: b.weight_kg,
+      per_kg: Math.round((Number(b.total_amount) / Number(b.weight_kg)) * 100) / 100,
+      transit_days: b.transit_days, observed_on: b.observed_on, note: b.note,
     })),
     teas_with_own_rate: (own.results ?? []).map(t => ({ product_id: t.id, name: t.name, rate_per_kg: t.shipping_rate_per_kg, currency: t.cost_currency })),
     note: 'Freight is passed on at cost: shelf price is tea cost x3 plus freight. A tea\'s own older rate wins until cleared with update_tea_pricing clear_fields ["shipping_rate_per_kg"]. Put a tea on a service, or back on the shop default, with set_tea_freight_service.',
@@ -119,7 +139,7 @@ export const freightRateTools: ToolModule = {
   defs: [
     {
       name: 'list_freight_rates', scope: 'inventory:read',
-      description: 'Every freight rate in the shop in one read: the shop default (rate, currency, USD a kilo, how many teas follow it), each active logistics service with its rate and how many teas travel by it, and teas still carrying an older rate of their own. Says which tool changes each.',
+      description: 'Every freight rate in the shop in one read: the shop default (rate, currency, USD a kilo, how many teas follow it), each active logistics service with its rate and how many teas travel by it, the shipping routes (air and boat, with carrier and what past bills say a kilo), every freight bill reported (shared legs like the boat home included), and teas still carrying an older rate of their own. Says which tool changes each.',
       inputSchema: { type: 'object', properties: {} },
       annotations: { readOnlyHint: true },
     },
