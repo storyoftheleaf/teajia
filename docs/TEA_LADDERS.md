@@ -42,6 +42,15 @@ gives it, the tree's age is at least a line, and its why (what old roots and slo
 growth change in the leaf) is the first why the page opens on its own. It counts as
 a Plant rung of its own, so a gushu tea with no strain leads from the tree.
 
+**Valuable facts are never dropped (Adrian, 2026-12-15).** Mother tree, single old
+bush, old tree or gushu, wild, a tree's age, and a named mountain or area are what
+make a tea worth more, so whenever the seller, the label or the record gives one, it
+is on the page, even when we cannot check it. Each lives in its own field on the tea
+(plant kind, plant age, mountain, each with a source: seller or checked; built in the
+Tea details sheet), never only in the name or the description. Unchecked, it is said
+plainly with whose word it is ("a tree the grower puts at about 300 years old"), never
+hedged into doubt and never left out.
+
 Two things sit outside the ladders and always come first: **this lot** (the
 tea's own facts, its `description`) and **Adrian's note** (his words, at the top of
 the page).
