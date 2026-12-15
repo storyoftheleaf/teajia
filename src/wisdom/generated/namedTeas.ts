@@ -12,7 +12,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Loose",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming",
     "description": "This tea arrived already named by the private mainland-China collection that stored it. The province is known but the mountain, village and vintage are unrecorded; the name marks what the tea meant to the collector who kept it, not a growing origin."
@@ -26,7 +25,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Brick",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "undocumented export or trade-route naming",
     "description": "Named for a possible French-market, French Indochina export, or French storage history that is not documented. Production is placed in Yunnan, but the route the tea traveled, its mountain, village and vintage are unrecorded."
@@ -41,7 +39,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "type": "Oolong",
     "form": "Loose",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming",
     "description": "Galaxy (Yin He) means silver river, the Chinese name for the Milky Way, a cosmic name given to an oolong whose terroir and vintage are unrecorded; only the country of production is stated."
@@ -55,7 +52,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Loose",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming",
     "description": "Named for a quality the collector found in the cup beyond ordinary flavor. Mountain, village and vintage are unrecorded."
@@ -91,7 +87,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Loose",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming",
     "description": "Carries a Buddhist-resonant name chosen by whoever stored it. Mountain, village and vintage are unrecorded."
@@ -107,7 +102,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Loose",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming",
     "description": "Qi yuan carries the sense of a destined, unexpected encounter. The collector who stored it named it for the circumstance of finding it, not for its origin, which is unrecorded beyond the Yunnan province."
@@ -135,7 +129,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Loose",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming, paired naming",
     "description": "The younger half of a paired new and old naming with Old Rainbow, from the same undocumented source. Mountain, village and vintage are unrecorded."
@@ -149,7 +142,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Loose",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming, paired naming",
     "description": "The aged half of the Rainbow pair, from the same source as New Rainbow. Mountain, village and vintage are unrecorded."
@@ -161,7 +153,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "type": "Oolong",
     "form": "Loose",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "anonymous or packaging-only naming",
     "description": "Known only by the orange box it arrived in. No Chinese name, cultivar, origin or vintage is recorded; the tea's sole identity is its container and the word master printed on it."
@@ -175,7 +166,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Loose",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming",
     "description": "A bold personal name within the same private collection as Courage, Wisdom and Mercy. Mountain, village and vintage are unrecorded."
@@ -202,7 +192,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Cake",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming",
     "description": "Whether the name refers to a brand, a maker's tribute, or a quality grade is undocumented. Mountain, village and vintage are unrecorded beyond the Yunnan province."
@@ -216,7 +205,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Loose",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming",
     "description": "The most direct of the personal names in this private collection, given by whoever stored and kept this sheng. Mountain, village and vintage are unrecorded."
@@ -230,7 +218,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Loose",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming",
     "description": "Carries the True Love name as a younger shou companion to the sheng of the same name. The write-up treats the two as likely connected in source, but that link, along with mountain, village and vintage, is undocumented."
@@ -243,7 +230,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "type": "Oolong",
     "form": "Loose",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming",
     "description": "An oolong named for the impression it made on whoever kept it. Terroir, cultivar and vintage are entirely unrecorded; only the country of production is stated."
@@ -257,7 +243,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Loose",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "HangJia",
     "provenance": "undisclosed",
     "tradition": "Chinese private-collection naming",
     "description": "Named by the collector who stored it for a quality the tea seemed to carry beyond flavor. Origin beyond the Yunnan province and vintage are unrecorded."
@@ -290,7 +275,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Cake",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "Yunan Fam",
     "provenance": "partial",
     "tradition": "Chinese proverbial tea-naming (an aging-potential aphorism used across pu-erh and white tea culture)",
     "description": "A phrase used across Chinese tea culture meaning the older, the more fragrant, applied here as the tea's name to signal it was made and stored with long aging in mind. The exact garden and vintage are unrecorded."
@@ -306,7 +290,6 @@ export const NAMED_TEAS: NamedTea[] = [
     "form": "Cake",
     "region": "Yunnan",
     "country": "China",
-    "vendor": "Yunan Fam",
     "provenance": "partial",
     "tradition": "Chinese poetic tea-naming (named for the feeling of origin rather than a technical specification)",
     "description": "Named for the high-altitude, mist-shrouded forests it evokes rather than a specific garden. The write-up describes this as the Chinese tradition of naming a tea for the feeling of its origin; the exact garden and vintage are unrecorded."

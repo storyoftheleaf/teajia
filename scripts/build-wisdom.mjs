@@ -209,7 +209,8 @@ const namedTeas = optional('named-teas.csv')
     region: row.region || undefined,
     country: row.country || undefined,
     collection: row.collection || undefined,
-    vendor: row.vendor || undefined,
+    // No vendor: a tea's source is the curator's alone and never reaches a
+    // public page (Adrian, 2026-12-15). Guard: worker/tests/source-lock.test.ts.
     // An unstated provenance is undisclosed, which is the honest default here.
     provenance: PROVENANCE.has(row.provenance) ? row.provenance : 'undisclosed',
     tradition: row.tradition || undefined,

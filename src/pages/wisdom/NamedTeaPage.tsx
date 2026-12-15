@@ -135,7 +135,6 @@ const NamedTeaPage: React.FC = () => {
         <Fact label="Country">{tea.country}</Fact>
         <Fact label="Province">{tea.region}</Fact>
         <Fact label="Collection">{tea.collection}</Fact>
-        <Fact label="Source">{tea.vendor}</Fact>
       </div>
 
       {history ? <NamedTeaHistory page={history} /> : (
