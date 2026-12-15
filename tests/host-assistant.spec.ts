@@ -62,7 +62,12 @@ async function openHostPage(page: Page) {
     }
     return route.fulfill({ json: {} });
   });
+  // The page to make a table does not offer an assistant unasked (Adrian, 2026-12-15).
   await page.goto('/account/host');
+  await expect(page.getByTestId('table-card')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your assistant' })).toHaveCount(0);
+  // Asked for by its address, it opens.
+  await page.goto('/account/host?assistant=new');
   await expect(page.getByRole('heading', { name: 'Your assistant', level: 2 })).toBeVisible();
   return state;
 }
@@ -71,7 +76,6 @@ test('a host makes a key for their assistant, sees it once, and disconnects it',
   const state = await openHostPage(page);
   const section = page.getByTestId('host-assistant');
 
-  await section.getByRole('button', { name: 'Connect an assistant' }).click();
   await expect(page).toHaveURL(/[?&]assistant=new/);
   // Back closes the form: it is a step in the address.
   await page.goBack();
@@ -82,7 +86,8 @@ test('a host makes a key for their assistant, sees it once, and disconnects it',
   await expect(form).toContainText(MCP_URL);
 
   const make = form.getByRole('button', { name: 'Make the key' });
-  await expect(make).toBeDisabled();
+  // W6-7: the name opens as "My assistant", so the common case types nothing.
+  await expect(form.getByRole('textbox', { name: 'Name it' })).toHaveValue('My assistant');
   await form.getByRole('textbox', { name: 'Name it' }).fill('ChatGPT on my phone');
   await noSideScroll(page);
   await make.click();
@@ -121,5 +126,6 @@ test('a host makes a key for their assistant, sees it once, and disconnects it',
   expect(state.revoked).toEqual(['k-1']);
   await expect(section.getByTestId('host-assistant-key')).toHaveCount(0);
   await expect(page).not.toHaveURL(/assistant=/);
-  await expect(section.getByRole('button', { name: 'Connect an assistant' })).toBeVisible();
+  // With no key left, the section leaves the page.
+  await expect(section).toHaveCount(0);
 });

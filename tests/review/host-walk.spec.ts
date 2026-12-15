@@ -438,9 +438,9 @@ for (const who of ['ana', 'jun'] as const) {
     }
 
     // ── 11. An assistant key: made, seen once, disconnected (2) ─────────────
-    await w.page.goto('/account/host');
-    await step(w, '11a', 'make an assistant key', 2, async () => {
-      await w.page.getByRole('button', { name: 'Connect an assistant' }).click();
+    // The page to make a table offers no assistant unasked (Adrian, 2026-12-15); its address opens the form.
+    await w.page.goto('/account/host?assistant=new');
+    await step(w, '11a', 'make an assistant key', 1, async () => {
       // W6-7: "Name it" opens as "My assistant", so the common case types nothing.
       await expect(w.page.getByLabel('Name it')).toHaveValue('My assistant');
       await w.page.getByRole('button', { name: 'Make the key' }).click();

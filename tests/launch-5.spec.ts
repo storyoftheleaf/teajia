@@ -387,11 +387,9 @@ for (const [index, size] of SIZES.entries()) {
       const ana = await login(await probe.newPage(), 'ana', 'ana');
       await probe.close();
       const { context, page, errors } = await signedInPage(browser, size, ON_URL, ana);
-      await page.goto('/account/host');
+      await page.goto('/account/host?assistant=new');
       const section = page.getByTestId('host-assistant');
       await expect(section.getByRole('heading', { name: 'Your assistant', level: 2 })).toBeVisible();
-      await section.getByRole('button', { name: 'Connect an assistant' }).click();
-      await expect(page).toHaveURL(/[?&]assistant=new/);
       const label = `Claude ${RUN} ${index}`;
       const form = section.getByTestId('host-assistant-new');
       await expect(form).toContainText('/mcp');
