@@ -68,8 +68,11 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
          (SELECT count(*) FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
            WHERE ${HOSTED} AND a.status = 'requested'
              AND substr(COALESCE(e.event_end_date, e.event_date), 1, 10) >= substr(?, 1, 10)) AS seat_asks,
-         (SELECT count(*) FROM tea_space_asks s JOIN accounts o ON o.id = s.space_account_id
-           WHERE o.owner_user_id = ? AND s.status = 'asked') AS space_asks`,
+         (SELECT count(*) FROM tea_space_asks s
+            JOIN accounts o ON o.id = s.space_account_id
+            JOIN events se ON se.id = s.event_id AND se.account_id = s.event_account_id
+           WHERE o.personal_inventory_user_id = ? AND o.owner_user_id = o.personal_inventory_user_id AND o.status = 'active'
+             AND s.status = 'asked' AND se.event_date >= datetime('now', '-1 day')) AS space_asks`,
     ).bind(userId, at, userId).first<{ seat_asks: number; space_asks: number }>(),
   ]);
   const others = Number(counts?.seat_asks ?? 0) + Number(counts?.space_asks ?? 0);

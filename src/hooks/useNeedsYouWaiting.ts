@@ -10,9 +10,10 @@ import { useAuth } from './useAuth';
 
 export const NEEDS_YOU_POLL_MS = 30_000;
 
-export function useNeedsYouWaiting(): boolean {
+/** The one read of what waits on the person; Your Table's Needs you and the dot share it. */
+export function useMyNeedsYou() {
   const { user, isSessionReady } = useAuth();
-  const { data } = useQuery({
+  return useQuery({
     queryKey: MY_NEEDS_YOU_KEY,
     queryFn: fetchMyNeedsYou,
     enabled: Boolean(user) && isSessionReady && hasToken(),
@@ -21,5 +22,9 @@ export function useNeedsYouWaiting(): boolean {
     staleTime: 15_000,
     retry: false,
   });
+}
+
+export function useNeedsYouWaiting(): boolean {
+  const { data } = useMyNeedsYou();
   return (data?.waiting ?? 0) > 0;
 }
