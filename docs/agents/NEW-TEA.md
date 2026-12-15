@@ -10,6 +10,13 @@ Adrian's part: a photo of the package, what he paid and for how much, how much h
 has, how it travelled, his words about it, his photos, and his yes. Everything
 else is looked up. Ask at most three plain questions at a time, no option lists.
 
+**You decide the naming and the write-up (Adrian, 2026-12-15: "You need to be the
+one to recommend how to do it and how to write it up. And all these decisions
+should be in the thing that can be applied to each tea for the future").** Make
+each call by the rules below, say what you chose in one line, and write any new
+rule here in the same change. Ask him only for what only he or the seller knows:
+the cost, the amount, his words, his photos, and the seller's answers.
+
 | Step | What happens | Owner |
 |---|---|---|
 | 1 Read the label | Every mark: name, stamps, net weight, seals, stickers | below |
@@ -34,6 +41,20 @@ else is looked up. Ask at most three plain questions at a time, no option lists.
 - Net weight is the pack size. A stamp such as 珍藏 (reserve) is a lot fact. A seal
   that names no maker, place or year (a scholar's phrase) is decoration: say what
   it says and leave it off the listing.
+- **Ask the seller, through him, in one message:** the year it was made, the
+  aroma type (香型), the line or named bush (名丛), the village or micro-area
+  (产区), and the tree's age (树龄). For the first tea the seller answered
+  是微小产区鸡笼刊的母树 / 香型属于芝兰香 树龄300年左右: line Jilong Kan, aroma
+  type Zhi Lan Xiang, tree about 300 years.
+- **The line goes in the name when the seller names it** (Adrian, 2026-12-15): the
+  English title and the pinyin both carry it (*Aged Jilong Kan Mother Tree Dancong*,
+  *Chen Nian Jilong Kan Mu Shu Dancong*); the characters stay exactly as printed.
+  Seller's facts go in the Curate record (`cultivar` for line and aroma type,
+  `age_quoted` for tree age, with "(seller)").
+- **A word on the label is a source description, not a variety, until research
+  says otherwise.** Mu shu, mother tree, is the first bush a line was grown from;
+  every line has its own, so it names no aroma type. Research each word (Chinese
+  and English, three places agreeing) before filing it as a variety.
 - Never read a year, place, aroma type or style into the label that it does not
   print (memory `gongfu-brewing-rule`: never infer a style from a region).
 
@@ -42,6 +63,9 @@ else is looked up. Ask at most three plain questions at a time, no option lists.
 The vendor comes first: it sets the V code, the tea's T number and the currency.
 Adrian remembers sellers by face and by the Chinese name on their card, not by name.
 
+- **The picker goes up at once whenever he has not named the vendor**, before
+  any other step or question (Adrian, 2026-12-15: "if I don't say the source name,
+  you just pop it up and I click it").
 - **Never ask in words; send the faces (Adrian, 2026-12-15: "If you want me to
   pick the vendor, instead of asking me, give me the pop-up").** File the tea in
   Curate without a vendor, then send him one link that opens the tea with the
@@ -65,8 +89,19 @@ he has now, where they are kept, and how the tea travelled.
 
 - Price per gram = cost per gram ×3 plus freight at cost, in USD, rounded up to
   the cent. A price he sets wins.
-- Carried in his suitcase: put the tea on the **Suitcase** logistics service
-  (0 a kilo) with `set_tea_freight_service`, never a typed zero.
+- **A tea he carried in his suitcase is still priced at the boat rate**
+  (Adrian, 2026-12-15: "put the shipping cost at the cost to ship via boat"), so
+  its price matches what the next lot will cost to bring. Put it on the shop's
+  boat (sea) logistics service with `set_tea_freight_service`; if no boat service
+  exists yet, ask him its rate per kilo once, create it (`create_logistics_service`,
+  mode sea), and meanwhile leave the tea on the shop default. Never the Suitcase
+  service's zero, and never a typed rate.
+- Write the description from the label and the seller's facts only: each name
+  word explained in one plain sentence, then year, tree age and how it came.
+  What the kind of tea is stays in Wisdom.
+- Main photo: the dry leaf whole (in a bowl or on a cloth), then the liquor, then
+  close-ups. Copy each to the shop (`set_tea_image`, `add_tea_images` with
+  `copy_to_shop`).
 - Repeat back T code, total and place for every number he gives.
 
 ## 4. File it
