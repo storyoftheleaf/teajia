@@ -48,7 +48,7 @@ import { isFamilyPhotographShape, readFamilyPhotographFrame, type FamilyPersonPh
 import { recapPath } from '../../src/lib/publicSitConnections';
 import { teaTableOpen } from '../../src/lib/teaTable';
 import { withdrawTastingShare } from './tastingWithdrawal';
-import { ownQuestionKeys, questionsOpen, readTableQuestions } from './knowThisTea';
+import { ownQuestionKeys, questionsOpen, tableQuestionsRead } from './knowThisTea';
 import {
   TEA_TABLE_HOLD_DAYS, TEA_TABLE_SHOWS, teaTableKey, teaTableMoment,
   type TeaTableItem, type TeaTableKind, type TeaTableManageItem, type TeaTableMine, type TeaTablePage,
@@ -207,10 +207,24 @@ function photographsOf(raw: string | null): FamilyPersonPhotograph[] {
   }));
 }
 
-async function readTastings(db: D1Database, filter: Filter): Promise<TeaTableTasting[]> {
+/**
+ * A read made ready but not yet sent: its statement and how its rows become
+ * pieces. Every read of one request goes to D1 in one batch (`runReads`),
+ * because D1 answers a request's queries one after another even when they are
+ * awaited side by side (docs/claude/speed.md).
+ */
+export type TableRead<T> = { statement: D1PreparedStatement; pieces: (rows: unknown[]) => T[] };
+
+async function runReads<T>(db: D1Database, reads: Array<TableRead<T>>): Promise<T[][]> {
+  if (!reads.length) return [];
+  const answers = await db.batch(reads.map(read => read.statement));
+  return reads.map((read, index) => read.pieces(answers[index]?.results ?? []));
+}
+
+function tastingsRead(db: D1Database, filter: Filter): TableRead<TeaTableTasting> {
   const binds: unknown[] = [];
   const conditions = where('tasting', 's.tea_table_at', 's.journal_entry_id', filter, binds);
-  const { results } = await db.prepare(
+  const statement = db.prepare(
     `SELECT s.journal_entry_id AS id, s.tea_table_at AS at, s.tea_table_sittings AS sittings, j.tastings,
             s.author_user_id AS author, s.product_id, c.id AS page_id, c.display_name AS person,
             COALESCE(NULLIF(p.given_name, ''), p.product_name) AS tea, p.chinese_name, p.slug, p.type, a.slug AS account_slug,
@@ -218,9 +232,8 @@ async function readTastings(db: D1Database, filter: Filter): Promise<TeaTableTas
      ${TASTING_FROM}
      WHERE ${TASTING_ON_TABLE} AND COALESCE(NULLIF(p.given_name, ''), p.product_name) IS NOT NULL${conditions}
      ORDER BY datetime(s.tea_table_at) DESC, s.journal_entry_id DESC LIMIT ?`,
-  ).bind(...binds, filter.limit).all<TastingRow>();
-  const rows = results ?? [];
-  return rows.filter(row => row.tea).map(row => ({
+  ).bind(...binds, filter.limit);
+  return { statement, pieces: rows => (rows as TastingRow[]).filter(row => row.tea).map(row => ({
     kind: 'tasting' as const,
     id: row.id,
     at: row.at,
@@ -231,21 +244,21 @@ async function readTastings(db: D1Database, filter: Filter): Promise<TeaTableTas
     },
     words: wordsOnTheTable(row.tastings, row.sittings, row.at),
     photographs: photographsOf(row.photos),
-  }));
+  })) };
 }
 
 type RecapRow = SessionCardRow & { id: string; at: string };
 
-async function readRecaps(db: D1Database, filter: Filter): Promise<TeaTableRecap[]> {
+function recapsRead(db: D1Database, filter: Filter): TableRead<TeaTableRecap> {
   const binds: unknown[] = [];
   const conditions = where('recap', 'e.tea_table_at', 'e.id', filter, binds);
-  const { results } = await db.prepare(
+  const statement = db.prepare(
     `SELECT e.id, e.tea_table_at AS at, ${formalSessionCardColumns}, a.name AS host
        FROM events e JOIN accounts a ON a.id = e.account_id
       WHERE ${RECAP_ON_TABLE}${conditions}
       ORDER BY datetime(e.tea_table_at) DESC, e.id DESC LIMIT ?`,
-  ).bind(...binds, filter.limit).all<RecapRow>();
-  return (sessionCards(results ?? [], false) as Array<ReturnType<typeof sessionCards>[number] & { id: string; at: string }>).map(card => ({
+  ).bind(...binds, filter.limit);
+  return { statement, pieces: rows => (sessionCards(rows as RecapRow[], false) as Array<ReturnType<typeof sessionCards>[number] & { id: string; at: string }>).map(card => ({
     kind: 'recap' as const,
     id: card.id,
     at: card.at,
@@ -256,7 +269,7 @@ async function readRecaps(db: D1Database, filter: Filter): Promise<TeaTableRecap
     writing: card.writing,
     teas: card.teas.map(tea => tea.name),
     tea_type: card.teas[0]?.type ?? null,
-  }));
+  })) };
 }
 
 const second = (at: string) => Math.floor(teaTableMoment(at).getTime() / 1000);
@@ -272,12 +285,12 @@ const newestFirst = (a: TeaTableStreamItem, b: TeaTableStreamItem) => {
 const cursorAfter = (item: TeaTableStreamItem) =>
   `${teaTableMoment(item.at).toISOString().slice(0, 19).replace('T', ' ')}~${teaTableKey(item)}`;
 
-async function readBoth(db: D1Database, show: TeaTableShow, filter: Filter): Promise<TeaTableItem[]> {
-  const [tastings, recaps] = await Promise.all([
-    show === 'sessions' ? [] : readTastings(db, filter),
-    show === 'tastings' ? [] : readRecaps(db, filter),
-  ]);
-  return [...tastings, ...recaps].sort(newestFirst);
+/** The tastings and recaps a view shows, as reads to send (none for the kind the view leaves out). */
+function bothReads(db: D1Database, show: TeaTableShow, filter: Filter): Array<TableRead<TeaTableItem>> {
+  return [
+    ...(show === 'sessions' ? [] : [tastingsRead(db, filter)]),
+    ...(show === 'tastings' ? [] : [recapsRead(db, filter)]),
+  ];
 }
 
 /**
@@ -289,13 +302,16 @@ async function readBoth(db: D1Database, show: TeaTableShow, filter: Filter): Pro
  * they are never held, and page by the same cursor.
  */
 export async function readTeaTable(db: D1Database, show: TeaTableShow, before: TeaTableCursor | null, questions = false): Promise<TeaTablePage> {
-  // The held pieces and the page are read side by side (docs/claude/speed.md):
-  // the page reads MOST_HELD more of each kind and leaves the held ones out here.
-  const [held, read, asked] = await Promise.all([
-    readBoth(db, show, { hold: 'only', limit: MOST_HELD }),
-    readBoth(db, show, { before, limit: PAGE + 1 + MOST_HELD }),
-    questions && show === 'all' ? readTableQuestions(db, { before, limit: PAGE + 1 }) : Promise.resolve([]),
-  ]);
+  // The held pieces, the page and the questions go to D1 in one batch
+  // (docs/claude/speed.md): the page reads MOST_HELD more of each kind and
+  // leaves the held ones out here.
+  const heldReads = bothReads(db, show, { hold: 'only', limit: MOST_HELD });
+  const pageReads = bothReads(db, show, { before, limit: PAGE + 1 + MOST_HELD });
+  const questionReads: Array<TableRead<TeaTableStreamItem>> = questions && show === 'all' ? [tableQuestionsRead(db, { before, limit: PAGE + 1 })] : [];
+  const answers = await runReads<TeaTableStreamItem>(db, [...heldReads, ...pageReads, ...questionReads]);
+  const held = (answers.slice(0, heldReads.length).flat() as TeaTableItem[]).sort(newestFirst);
+  const read = answers.slice(heldReads.length, heldReads.length + pageReads.length).flat() as TeaTableItem[];
+  const asked = answers.slice(heldReads.length + pageReads.length).flat();
   const heldItems = held.slice(0, MOST_HELD);
   const heldKeys = new Set(heldItems.map(teaTableKey));
   const pieces = read.filter(item => !heldKeys.has(teaTableKey(item)));
@@ -311,11 +327,11 @@ export async function readTeaTable(db: D1Database, show: TeaTableShow, before: T
 /** Pieces still on the table, by kind and id, in the order given. A withdrawn or hidden one is simply missing. */
 async function readByIds(db: D1Database, keys: Array<{ kind: TeaTableKind; id: string }>): Promise<TeaTableItem[]> {
   const ids = (kind: TeaTableKind) => keys.filter(key => key.kind === kind).map(key => key.id);
-  const [tastings, recaps] = await Promise.all([
-    ids('tasting').length ? readTastings(db, { ids: ids('tasting'), limit: MOST_KEPT }) : [],
-    ids('recap').length ? readRecaps(db, { ids: ids('recap'), limit: MOST_KEPT }) : [],
+  const answers = await runReads<TeaTableItem>(db, [
+    ...(ids('tasting').length ? [tastingsRead(db, { ids: ids('tasting'), limit: MOST_KEPT })] : []),
+    ...(ids('recap').length ? [recapsRead(db, { ids: ids('recap'), limit: MOST_KEPT })] : []),
   ]);
-  const found = new Map([...tastings, ...recaps].map(item => [teaTableKey(item), item]));
+  const found = new Map(answers.flat().map(item => [teaTableKey(item), item]));
   return keys.flatMap(key => found.get(teaTableKey(key)) ?? []);
 }
 
