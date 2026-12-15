@@ -10,7 +10,7 @@ import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/gene
 import { GENERATED_CLAIMS } from '../../../wisdom/reference/generatedClaims';
 import { passageAnchorId } from '../../../wisdom/reference/listingPassages';
 import type { ComposedEntry } from '../../../wisdom/reference/composedEntry';
-import { BODY, LABEL, LABEL_GAP } from '../../shared/typeRoles';
+import { BODY, LABEL, LABEL_GAP, READING } from '../../shared/typeRoles';
 import { teaPageLabel } from '../../../wisdom/reference/noticeHeading';
 
 /**
@@ -91,7 +91,7 @@ export const AlcoveWisdomPassages: React.FC<{ listing: ListingPassages }> = ({ l
           data-claim-rev={claim.rev ?? undefined}
         >
           <h3 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h3>
-          <p className={`${BODY} m-0 whitespace-pre-line text-tea-text [overflow-wrap:anywhere]`}>{claim.text}</p>
+          <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{claim.text}</p>
           <TermsLine claim={claim} />
           {/* The knowledge stays on the page where the reader is choosing (Adrian, 2026-12-15: a link under
               every section takes them away to buy nothing). No Read more, no sources line, no scope. */}
@@ -109,7 +109,7 @@ export const AlcoveWisdomStyleReferences: React.FC<{ listing: ListingPassages }>
     <section className="mx-5 mt-10 grid gap-3 border-t border-tea-border pt-9 pb-4 lg:mt-12"
       aria-labelledby="wisdom-style-reference-title" data-wisdom-style-references>
       <h2 id="wisdom-style-reference-title" className={`${LABEL} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h2>
-      <p className={`${BODY} m-0 text-tea-text-sec [overflow-wrap:anywhere]`} data-claim-id={claim.claimId}>{claim.text}</p>
+      <p className={`${READING} m-0 text-tea-text-sec [overflow-wrap:anywhere]`} data-claim-id={claim.claimId}>{claim.text}</p>
       {claim.scope && <p className={`${BODY} m-0 text-tea-text-sec`}>{claim.scope}</p>}
     </section>
   );

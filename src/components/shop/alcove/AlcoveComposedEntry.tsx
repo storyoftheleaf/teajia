@@ -2,7 +2,7 @@ import React, { useId, useMemo, useState } from 'react';
 import type { PublicClaim } from '../../../wisdom/reference/claims';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../../../wisdom/reference/composedEntry';
 import { deeperFor, depthOf, openOnLoad, wordCount } from '../../../wisdom/reference/depths';
-import { BODY, LABEL, LABEL_GAP } from '../../shared/typeRoles';
+import { LABEL, LABEL_GAP, READING } from '../../shared/typeRoles';
 import { styleInGeneral } from '../../../wisdom/reference/noticeHeading';
 
 /** The deeper sections under each marked term, once per claim, in reading order. */
@@ -31,7 +31,7 @@ function useDeeper(entry: ComposedEntry, claims: readonly PublicClaim[]) {
 const Deeper: React.FC<{ claim: PublicClaim; id?: string }> = ({ claim, id }) => (
   <div id={id} className="min-w-0 border-l border-tea-border pl-3" data-depth={depthOf(claim.sectionKey)} data-claim-id={claim.claimId}>
     <h4 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{claim.label}</h4>
-    <p className={`${BODY} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{claim.text}</p>
+    <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{claim.text}</p>
   </div>
 );
 
@@ -48,7 +48,7 @@ const Paragraph: React.FC<{
   const shown = marks.flatMap(mark => byMark.get(mark)!.filter(claim => open.has(claim.claimId)));
   return (
     <div className="grid min-w-0 gap-3">
-      <p className={`${BODY} m-0 [overflow-wrap:anywhere] ${className}`} data-entry-layer={paragraph.layer}>
+      <p className={`${READING} m-0 [overflow-wrap:anywhere] ${className}`} data-entry-layer={paragraph.layer}>
         {segments.map((segment, index) => {
           const deeper = segment.claimId ? byMark.get(segment.claimId) : undefined;
           if (!deeper) return <React.Fragment key={index}>{segment.text}</React.Fragment>;

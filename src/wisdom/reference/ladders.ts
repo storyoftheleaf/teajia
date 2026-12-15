@@ -4,7 +4,7 @@
 // facts (the plant, the mountain, the year) and puts each on its ladder, so a
 // screen can show what the tea stands on and which rungs are still to write.
 // The tea's own facts are rungs too: valuable facts are never dropped, and a
-// seller's word is said as theirs (Adrian, 2026-12-15).
+// fact's source is kept for our records, never said on the page (Adrian, 2026-12-15).
 import type { WisdomNeed, WisdomNeedKind, WisdomNeedState } from './wisdomNeeds';
 
 export type LadderId = 'plant' | 'place' | 'making' | 'time' | 'flavor' | 'story';

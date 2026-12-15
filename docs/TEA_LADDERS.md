@@ -29,11 +29,11 @@ written once, in the Wisdom Base, and every tea on that rung uses it.
 
 | Ladder | Rungs, narrow to broad | Where the rung's knowledge lives today | The tea's fact that puts it there |
 |---|---|---|---|
-| **Plant** | this tree and its age (the Jilong Kan mother tree, 300 years; old tree or gushu, big tree, plantation bush) › the strain or cultivar (Jilong Kan, Rou Gui, Tieguanyin) › the aroma type the strain belongs to (Zhi Lan Xiang) › the kind (Dancong) › the family (oolong). Each is its own rung: a strain is never told as an aroma type, and a mother tree is the strain's own tree, said in one clause ("picked from the Jilong Kan mother tree itself"; Adrian, 2026-12-15) | variety sections on type pages (`dancong.md#mi-lan-xiang`), cultivar records and stories, grade pages with `class: any` (gushu, wild) | `cultivar`, name words |
+| **Plant** | this tree and its age (the Jilong Kan mother tree, 300 years; old tree or gushu, big tree, plantation bush) › the strain or cultivar (Jilong Kan, Rou Gui, Tieguanyin) › the kind (Dancong) › the family (oolong). Each is its own rung, and a mother tree is the strain's own tree, said in one clause ("picked from the Jilong Kan mother tree itself"; Adrian, 2026-12-15). An aroma type is not a rung here: it is on the Flavor ladder | variety sections on type pages (`dancong.md#mi-lan-xiang`), cultivar records and stories, grade pages with `class: any` (gushu, wild) | `cultivar`, name words |
 | **Place** | garden or village › mountain › area › region | `tea_area` and `major_region` pages, origin records | `origin_region`, `origin_country`, name words |
 | **Picking and making** | a named recipe or process (7572, GABA, charcoal roast, Pre-Qingming, tender bud, Palace) › how the kind is made › how the family is made | `leaf_grade` pages, process sections, `TEA_PROCESSES`, marks | name words, `processing_notes` |
 | **Age** (Adrian, 2026-12-15: "It's age, not time") | this lot's years and keeping › the kind's age band (`age-young`, `age-aged`) › how the family ages | age-band and `notice-aged` sections on type pages | `year`, the lot's keeping |
-| **Flavor** | a named note (sticky rice, ginseng, betel nut, orchid) › its family of notes › what people notice in the kind | `notice-*` sections; flavor pages (to build, section 8) | name words, Adrian's own tasting |
+| **Flavor** | a named note (sticky rice, ginseng, betel nut, orchid) › the aroma type the trade files that scent under (Zhi Lan Xiang, orchid fragrance) › its family of notes › what people notice in the kind. An aroma type describes a tea, it does not define it: the scent comes from the strain, the slope and the making (Adrian, 2026-12-15), so it is said after the plant and place, as the scent ("with a Zhi Lan Xiang scent"), never as what the tea is or how it is sold | `notice-*` sections; flavor pages (to build, section 8) | name words, Adrian's own tasting |
 | **Story** | a named tea or a maker's lot (San He, Amitabha) › its maker or factory | `named_tea` pages, producer pages, `lotNames.ts` | name words, record |
 
 **The tree's age always gets said (Adrian, 2026-12-15: "the type of tree, like how
@@ -146,8 +146,8 @@ Nothing is added to fill space. When the words run out, broad rungs drop first.
 One sentence that can be dropped into another paragraph without breaking it.
 Name, kind of thing, the one fact that matters.
 
-> Zhi Lan Xiang is the orchid-scented family of Dancong, one of the traditional ten
-> aroma types.
+> Zhi Lan Xiang, orchid fragrance, is the aroma type a Dancong is filed under when
+> its scent recalls orchid.
 
 ### Paragraph
 
@@ -178,9 +178,9 @@ promise about this lot.
 
 ### Each ladder
 
-- **Plant.** Name the plant and what kind of plant it is (a line, an aroma type, a
-  cultivar). A bush's age only as the seller or a source gives it, and say whose
-  word it is. Mother bush means the plant a line was grown from; say so plainly.
+- **Plant.** Name the plant and what kind of plant it is (a strain or cultivar, a
+  mother tree, old trees). Its age as the record gives it, said plainly as fact. A
+  mother tree is the plant every bush of its strain was grown from; say so once.
 - **Place.** Why people value the place: the forest, the weather, the soil, the old
   trees, more than coordinates. Altitude only when it tells the story.
 - **Picking and making.** What the word or step means for the leaf, and why it
@@ -221,9 +221,9 @@ when they are written.
 
 | Tea | What we know | Lead | The rest, one line each | Notice |
 |---|---|---|---|---|
-| A Mi Lan Xiang Dancong, no year | aroma type | Plant: Mi Lan Xiang paragraph and why | Phoenix Mountain | Mi Lan Xiang |
+| A Mi Lan Xiang Dancong, no year | aroma type | Flavor: the Mi Lan Xiang scent and where it comes from | Phoenix Mountain | Mi Lan Xiang |
 | Wuliangshan Sticky Rice Shou | place, flavor in the name, type | Flavor: sticky rice paragraph and why (the pile compound) | Wuliang Mountain; ripe pu'er's making | ripe pu'er |
-| Jilong Kan Mother Tree Dancong, 2006 | bush, line, aroma type, mountain, year | Plant: the mother bush and Jilong Kan | Zhi Lan Xiang; Phoenix Mountain; nineteen years kept | Zhi Lan Xiang |
+| Jilong Kan Mother Tree Dancong, 2006 | mother tree, strain, aroma type, mountain, year | Plant: the Jilong Kan mother tree | Phoenix Mountain; aged since 2006; the Zhi Lan Xiang scent | Zhi Lan Xiang |
 
 ## 8. Where each part lives
 
