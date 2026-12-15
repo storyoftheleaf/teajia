@@ -74,7 +74,11 @@ describe('list_freight_rates', () => {
     const preview = await call(db, 'update_account_settings', { default_freight_service_id: 'svc-air' });
     expect(preview.preview.changes.default_freight_service_id).toEqual({ old: null, new: 'svc-air' });
     await call(db, 'update_account_settings', { default_freight_service_id: 'svc-air', confirm: preview.confirmation_token });
-    expect((await call(db, 'list_freight_rates', {})).shop_default.default_service_id).toBe('svc-air');
+    const after = await call(db, 'list_freight_rates', {});
+    expect(after.shop_default.default_service_id).toBe('svc-air');
+    // The one tea with no service now travels by the default service, so it is counted there and not on the shop rate.
+    expect(after.shop_default.teas_following).toBe(0);
+    expect(after.services[0]).toMatchObject({ service_id: 'svc-air', teas_following: 2, is_shop_default_service: true });
     const archived = await call(db, 'update_account_settings', { default_freight_service_id: 'svc-old' });
     expect(JSON.stringify(archived)).toMatch(/active logistics services/);
   });

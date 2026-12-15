@@ -61,6 +61,10 @@ async function listFreightRates(env: ToolEnv, auth: ToolAuth) {
   const activeIds = new Set((services.results ?? []).map(s => s.id));
   // A tea pointing at an archived service follows the shop default too.
   const onArchived = (counts.results ?? []).filter(row => row.freight_service_id && !activeIds.has(row.freight_service_id)).reduce((sum, row) => sum + Number(row.n), 0);
+  // With a default service named (migration 0182) a tea with none of its own travels by it, as freightFor prices it; an archived one prices nothing, so those teas stay on the shop rate.
+  const defaultServiceId = account?.default_freight_service_id && activeIds.has(account.default_freight_service_id) ? account.default_freight_service_id : null;
+  const followingShopRate = (defaultServiceId ? 0 : countFor(null)) + onArchived;
+  const followingService = (id: string) => countFor(id) + (id === defaultServiceId ? countFor(null) : 0);
   // Adrian, 2026-12-15: "Don't you have a whole built section around the shipping and the boat stuff?"
   // The routes (Settings) and every freight bill he reported live outside the services, so an agent
   // pricing by boat read only "Suitcase" and asked him. They are shown here, read only.
@@ -72,14 +76,14 @@ async function listFreightRates(env: ToolEnv, auth: ToolAuth) {
     shop_default: {
       rate_per_kg: shop.perKg, currency: shop.currency, per_kg_usd: shop.perKgUsd,
       set_by_shop: account?.default_shipping_rate_per_kg != null,
-      teas_following: countFor(null) + onArchived,
+      teas_following: followingShopRate,
       // A named default service takes these teas instead of the per-kilo rate (migration 0182).
       default_service_id: account?.default_freight_service_id ?? null,
       how_to_change: 'update_account_settings with default_freight_service_id (a service every tea without one travels by), or default_shipping_rate_per_kg and default_shipping_rate_currency',
     },
     services: (services.results ?? []).map(s => ({
       service_id: s.id, company: s.logistics_company_name, name: s.name, mode: s.mode, basis: s.basis,
-      rate: s.rate, currency: s.currency, label: rateText(s), teas_following: countFor(s.id),
+      rate: s.rate, currency: s.currency, label: rateText(s), teas_following: followingService(s.id), is_shop_default_service: s.id === defaultServiceId,
       how_to_change: 'update_logistics_service with service_id',
     })),
     routes: routes.map(r => ({
