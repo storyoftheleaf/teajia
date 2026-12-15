@@ -282,7 +282,7 @@ import { handleCurateWorkspace } from './curateWorkspaceRoutes';
 import { validateCompassQuoteLink } from './curateQuotes';
 import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutations';
 import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
-import { RouteRefusal, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
+import { RouteRefusal, listFreightBills, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
 import { serveCatalogTeaReading } from './catalogTeaReading';
 import { applyReviewedWordingFallback, hideUnconfirmedProvenance, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
 import { serveStockGalleryProposal } from './stockGalleryProposal';
@@ -26374,6 +26374,12 @@ const handlePreparePurchaseReceipt:Handler=async(request,env,params)=>{
 // Read by anyone who buys stock; changed only by the owner, like the shop's
 // own freight rate on the same screen.
 
+const handleListFreightBills: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'stock');
+  if ('error' in ctx) return ctx.error;
+  return json(await listFreightBills(env.DB, ctx.accountId));
+};
+
 const handleListShippingRoutes: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'stock');
   if ('error' in ctx) return ctx.error;
@@ -35021,6 +35027,7 @@ const routes: [string, string, Handler][] = [
 
   // Shipping routes
   ['GET', '/api/shipping-routes', handleListShippingRoutes],
+  ['GET', '/api/freight-bills', handleListFreightBills],
   ['POST', '/api/shipping-routes', handleSaveShippingRoute],
   ['PUT', '/api/shipping-routes/:id', handleSaveShippingRoute],
   ['DELETE', '/api/shipping-routes/:id', handleRemoveShippingRoute],

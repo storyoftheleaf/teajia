@@ -2,7 +2,7 @@
  * Packed sizes that learn from every shipment (Adrian, 2026-11-27: "like is
  * with like, self improving").
  *
- * The planning allowances in logisticsFreight.ts (8 litres a kilo of loose tea,
+ * The planning allowances in logisticsFreight.ts (15 litres a kilo of loose tea,
  * 3 a kilo pressed, a gaiwan 3 litres...) are where every estimate starts. Each
  * shipment then teaches two things:
  *

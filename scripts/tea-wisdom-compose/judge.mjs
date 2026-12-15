@@ -31,6 +31,8 @@ const log = (line) => process.stdout.write(`${new Date().toISOString().slice(11,
 const rules = {
   pages: await fs.readFile(path.join(ROOT, 'docs', 'WISDOM_PAGE_STYLE.md'), 'utf8'),
   voice: await fs.readFile(path.join(ROOT, 'docs', 'PRODUCT_DESCRIPTION_STYLE.md'), 'utf8'),
+  // How a tea is told: ladders, depths, the span, plain facts (Adrian, 2026-12-15).
+  ladders: await fs.readFile(path.join(ROOT, 'docs', 'TEA_LADDERS.md'), 'utf8'),
 };
 const scopes = await readJson(path.join(ROOT, '.tea-wisdom-review', 'scopes.json'), {});
 const items = await reviewItems(ROOT, { scopes, pages: args.pages ? new Set(args.pages.split(',')) : null, entries: args['no-entries'] !== 'true' });
