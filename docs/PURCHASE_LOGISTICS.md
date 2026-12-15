@@ -33,6 +33,10 @@ When size is missing, `estimate_logistics_volume` provides the same planning all
 
 Supplier cost and freight retain their own currencies. A landed total appears only when both use the same currency; different currencies remain separate. This accounting does **not** silently replace the shop's existing retail freight rate or markup. Changing retail pricing remains an explicit separate operation.
 
+## The map
+
+Purchases > Map (`/admin/purchase-orders/map`) draws every way goods travel: sellers by the city on their contact, each active logistics service and the shop freight rate as a route, recorded freight bills (`GET /api/freight-bills`) as each route's facts and days, and the biggest purchase still waiting at a seller with no forwarder. It opens as a globe and zooms into a sea chart, China to Bali, then Bali itself. A seller's place saves to their contact, as on the vendor page. A rate typed on the map is a what-if kept on that device: shelf prices change only in Shipping rates. Days, carriers without a service, hubs, paperwork and customers' countries are kept on that device until the shop has a field for them. Engine: `src/admin/logisticsMap/engine.js`; data: `mapData.ts`.
+
 ## The tracking screen
 
 Purchases opens on compact supplier and shipment summaries. Filters show To logistics, At logistics, To studio, Received and Needs attention. A purchase split between locations shows both quantities. Unmanaged older deliveries retain their existing Coming/Received behavior.
