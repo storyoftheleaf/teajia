@@ -80,3 +80,41 @@ it('asks a host to save who came once a table with guests has ended, until it is
   db.exec(`UPDATE event_attendees SET attended = 1 WHERE id = 'e1'; UPDATE event_attendees SET attended = 0 WHERE id = 'e2';`);
   expect((await call('maya')).body!.who_came.map(t => t.table_id)).toEqual(['done']);
 });
+
+it('tells a person they were tagged in a guest photo until they look', async () => {
+  db.exec(`
+    PRAGMA foreign_keys = OFF;
+    INSERT INTO event_attendees (id, account_id, event_id, full_name, magic_token, status, user_id) VALUES
+      ('ana-seat', 'shop-a', 'bonsai', 'Ana', 't9', 'confirmed', 'ana'),
+      ('maya-seat', 'shop-a', 'bonsai', 'Maya', 't10', 'confirmed', 'maya');
+    UPDATE event_attendees SET attended = 1 WHERE id IN ('ana-seat', 'maya-seat');
+    UPDATE events SET lifecycle_status = 'completed', recap_status = 'published', public_visibility = 'public' WHERE id = 'bonsai';
+    UPDATE accounts SET status = 'active', public_enabled = 1 WHERE id = 'shop-a';
+    INSERT INTO event_post_session (id, account_id, event_id) VALUES ('ps1', 'shop-a', 'bonsai');
+    INSERT INTO sit_photo_public_permissions (id, account_id, user_id, event_id, photo_id, attendee_id, audience, credit, offered_at) VALUES
+      ('pp1', 'shop-a', 'maya', 'bonsai', 'ph1', 'maya-seat', 'public_recap', 'Maya', '2026-12-15T08:00:00Z'),
+      ('pp2', 'shop-a', 'maya', 'bonsai', 'ph2', 'maya-seat', 'public_recap', 'Maya', '2026-12-15T08:00:00Z');
+    INSERT INTO sit_photo_tags (account_id, event_id, permission_id, kind, ref, created_at) VALUES
+      ('shop-a', 'bonsai', 'pp1', 'person', 'ana-seat', '2026-12-15T08:00:00Z'),
+      ('shop-a', 'bonsai', 'pp1', 'person', 'maya-seat', '2026-12-15T08:00:00Z'),
+      ('shop-a', 'bonsai', 'pp2', 'tea', 'ana-seat', '2026-12-15T08:00:00Z');
+    INSERT INTO session_guest_book_photos (id, account_id, event_id, attendee_id, user_id, photo_id, alt_text, status, offered_at, show_name) VALUES
+      ('g1', 'shop-a', 'bonsai', 'maya-seat', 'maya', 'ph1', 'x', 'included', '2026-12-15T08:00:00Z', 1),
+      ('g2', 'shop-a', 'bonsai', 'maya-seat', 'maya', 'ph2', 'x', 'included', '2026-12-15T08:00:00Z', 1);
+  `);
+  db.exec(`UPDATE events SET recap_status = 'draft' WHERE id = 'bonsai'`);
+  expect((await call('ana')).body!.tagged, 'nothing to look at until the recap is published').toEqual([]);
+  db.exec(`UPDATE events SET recap_status = 'published' WHERE id = 'bonsai'`);
+  const ana = await call('ana');
+  expect(ana.body!.tagged).toEqual([expect.objectContaining({ id: 'pp1', by: 'Maya', title: 'Bonsai Heart', slug: 'bonsai' })]);
+  expect((await call('maya')).body!.tagged, 'never for the one who took it').toEqual([]);
+
+  const [, [, , seen]] = myNeedsYouRoutes<{ DB: D1Database }>({
+    requireUser: async request => ({ userId: request.headers.get('Test-User')! }),
+    now: () => new Date('2026-12-15T09:00:00Z'),
+  });
+  await seen(new Request('https://teajia.test/api/me/tagged/pp1/seen', { method: 'POST', headers: { 'Test-User': 'maya' } }), { DB: db as unknown as D1Database }, { permissionId: 'pp1' });
+  expect((await call('ana')).body!.tagged, 'someone else cannot mark it seen').toHaveLength(1);
+  await seen(new Request('https://teajia.test/api/me/tagged/pp1/seen', { method: 'POST', headers: { 'Test-User': 'ana' } }), { DB: db as unknown as D1Database }, { permissionId: 'pp1' });
+  expect((await call('ana')).body!.tagged).toEqual([]);
+});

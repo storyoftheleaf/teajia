@@ -6,3 +6,8 @@ import type { MyNeedsYou } from './myNeedsYouTypes';
 export function fetchMyNeedsYou(): Promise<MyNeedsYou> {
   return authedFetch(`${API_URL}/api/me/needs-you`);
 }
+
+/** The tagged person looked at the photograph, so its ask leaves Needs you. */
+export function markTaggedSeen(permissionId: string): Promise<{ ok: true }> {
+  return authedFetch(`${API_URL}/api/me/tagged/${encodeURIComponent(permissionId)}/seen`, { method: 'POST' });
+}
