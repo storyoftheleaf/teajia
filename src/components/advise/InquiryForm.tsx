@@ -305,12 +305,12 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
     >
       <div
         ref={focusTrapRef}
-        onTouchStart={handleSheetTouchStart}
-        onTouchMove={handleSheetTouchMove}
-        onTouchEnd={handleSheetTouchEnd}
+        onTouchStart={note ? undefined : handleSheetTouchStart}
+        onTouchMove={note ? undefined : handleSheetTouchMove}
+        onTouchEnd={note ? undefined : handleSheetTouchEnd}
         className={`
-          w-full md:max-w-[620px] md:rounded-xl rounded-t-xl
-          max-h-[90vh] md:max-h-[85vh] overflow-y-auto overscroll-contain
+          w-full md:max-w-[620px] md:rounded-xl
+          ${note ? 'h-dvh md:h-auto' : 'rounded-t-xl max-h-[90vh]'} md:max-h-[85vh] overflow-y-auto overscroll-contain
           bg-tea-bg
           transition-all ${reducedMotion ? '' : 'duration-250 ease-out'}
           ${isVisible
@@ -320,16 +320,24 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
         `}
         style={{ transform: isVisible ? `translateY(${sheetDragY}px)` : undefined }}
       >
-        {/* Mobile drag handle */}
-        <div className="md:hidden sheet-drag-handle flex justify-center pt-3 pb-2 cursor-grab active:cursor-grabbing">
+        {/* Mobile drag handle. A note opens full height on a phone, a page of its own with Back (Adrian, 2026-12-15). */}
+        <div className={`${note ? 'hidden' : 'md:hidden'} sheet-drag-handle flex justify-center pt-3 pb-2 cursor-grab active:cursor-grabbing`}>
           <div className="w-10 h-1 bg-tea-border rounded-full" />
         </div>
 
-        {/* Close button. On a note it floats over the corner, so the heading starts level with it. */}
-        <div className={note ? 'sticky top-0 z-10 flex h-0 justify-end pr-3' : 'sticky top-0 z-10 flex justify-end p-4 pb-0 bg-tea-bg'}>
+        {/* Close. A note on a phone gets Back top-left (it fills the screen); centred modals keep the X top-right. */}
+        {note && (
+          <div className="sticky top-0 z-10 flex items-center bg-tea-bg px-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:hidden">
+            <button type="button" onClick={handleClose} className="flex min-h-tap items-center gap-1 pr-3 font-body text-ui-16 text-tea-text-sec transition-colors hover:text-tea-text">
+              <Icons.Back className="h-5 w-5" aria-hidden="true" />
+              Back
+            </button>
+          </div>
+        )}
+        <div className={note ? 'sticky top-0 z-10 hidden h-0 justify-end pr-3 md:flex' : 'sticky top-0 z-10 flex justify-end p-4 pb-0 bg-tea-bg'}>
           <button
             onClick={handleClose}
-            className={`p-2 min-w-tap min-h-tap flex items-center justify-center rounded-full hover:bg-tea-surface transition-colors ${note ? 'mt-1 shrink-0 bg-tea-bg md:mt-3' : ''}`}
+            className={`p-2 min-w-tap min-h-tap flex items-center justify-center rounded-full hover:bg-tea-surface transition-colors ${note ? 'mt-3 shrink-0 bg-tea-bg' : ''}`}
             aria-label={note ? 'Close' : 'Close inquiry form'}
           >
             <Icons.Close className="w-5 h-5 text-tea-text-sec" />

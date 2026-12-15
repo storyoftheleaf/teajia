@@ -28,9 +28,8 @@ export function InquiryNote({ data, set, toggleTopic, errors, submitting, failur
   const [more, setMore] = useState(() => Boolean(data.whatsapp || data.location));
   return (
     <>
-      <header className="pt-2 md:pt-9">
-        <p className={`${CAPS} text-tea-gold`}>A note</p>
-        <h2 className="mt-3 font-display text-4xl font-light leading-none text-tea-text">Write to Teajia</h2>
+      <header className="pt-3 md:pt-9">
+        <h2 className="font-display text-4xl font-light leading-none text-tea-text">Write to Teajia</h2>
       </header>
 
       {elsewhere && (
