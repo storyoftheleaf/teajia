@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS accounts (
     -- worker/src/shippingRate.ts and migration 0009.
     default_shipping_rate_per_kg REAL,
     default_shipping_rate_currency TEXT,
+    default_freight_service_id TEXT,
     -- BYOK: per-account OpenAI API key. Encrypted with AES-GCM in the worker
     -- via KEY_ENCRYPTION_SECRET (see migration 065). Plaintext is never stored.
     openai_api_key_encrypted TEXT,

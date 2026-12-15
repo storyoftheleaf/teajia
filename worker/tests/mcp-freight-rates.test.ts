@@ -41,7 +41,7 @@ async function makeDb() {
   db.sqlite.prepare(`INSERT INTO mcp_tokens
     (id,account_id,user_id,user_email,label,token_hash,token_prefix,scopes,creator_tier)
     VALUES ('tok-freight',?,?,?,'freight',?,?,?,'account_owner')`)
-    .run(SHOP, 'adrian', 'adrian@test.dev', await tokenHash(TOKEN), TOKEN.slice(0, 8), JSON.stringify(['inventory:read', 'stock:write']));
+    .run(SHOP, 'adrian', 'adrian@test.dev', await tokenHash(TOKEN), TOKEN.slice(0, 8), JSON.stringify(['inventory:read', 'stock:write', 'admin:write']));
   db.sqlite.prepare("UPDATE accounts SET default_shipping_rate_per_kg = 85, default_shipping_rate_currency = 'Yuan' WHERE id = ?").run(SHOP);
   db.sqlite.prepare("INSERT OR REPLACE INTO exchange_rates (currency, rate_to_usd, last_updated) VALUES ('Yuan', 7, datetime('now'))").run();
   db.sqlite.prepare("INSERT INTO customers (id, account_id, name) VALUES ('co-1', ?, 'Fast Freight')").run(SHOP);
@@ -69,6 +69,16 @@ async function call(db: SqliteD1, name: string, args: Record<string, unknown>) {
 const serviceOf = (db: SqliteD1, id: string) => (db.sqlite.prepare('SELECT freight_service_id FROM products WHERE id = ?').get(id) as any).freight_service_id;
 
 describe('list_freight_rates', () => {
+  it('names a default service every tea without one travels by, and refuses one that cannot price a gram', async () => {
+    const db = await makeDb();
+    const preview = await call(db, 'update_account_settings', { default_freight_service_id: 'svc-air' });
+    expect(preview.preview.changes.default_freight_service_id).toEqual({ old: null, new: 'svc-air' });
+    await call(db, 'update_account_settings', { default_freight_service_id: 'svc-air', confirm: preview.confirmation_token });
+    expect((await call(db, 'list_freight_rates', {})).shop_default.default_service_id).toBe('svc-air');
+    const archived = await call(db, 'update_account_settings', { default_freight_service_id: 'svc-old' });
+    expect(JSON.stringify(archived)).toMatch(/active logistics services/);
+  });
+
   it('shows the shop default, each active service, and teas with their own rate', async () => {
     const db = await makeDb();
     const read = await call(db, 'list_freight_rates', {});

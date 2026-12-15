@@ -45,8 +45,8 @@ const rateText = (s: Pick<ServiceRow, 'rate' | 'currency' | 'basis'>) =>
   `${s.rate} ${s.currency}${s.basis === 'fixed' ? ' fixed a shipment' : s.basis === 'm3' ? '/m³' : '/kg'}`;
 
 async function listFreightRates(env: ToolEnv, auth: ToolAuth) {
-  const account = await env.DB.prepare('SELECT default_shipping_rate_per_kg, default_shipping_rate_currency FROM accounts WHERE id = ?')
-    .bind(auth.accountId).first<{ default_shipping_rate_per_kg: number | null; default_shipping_rate_currency: string | null }>();
+  const account = await env.DB.prepare('SELECT default_shipping_rate_per_kg, default_shipping_rate_currency, default_freight_service_id FROM accounts WHERE id = ?')
+    .bind(auth.accountId).first<{ default_shipping_rate_per_kg: number | null; default_shipping_rate_currency: string | null; default_freight_service_id: string | null }>();
   const shop = resolveShopFreightDefault(account, await rateLookup(env));
   const services = await env.DB.prepare(
     'SELECT id, logistics_company_name, name, mode, basis, rate, currency, active FROM logistics_services WHERE account_id = ? AND active = 1 ORDER BY logistics_company_name, name',
@@ -73,7 +73,9 @@ async function listFreightRates(env: ToolEnv, auth: ToolAuth) {
       rate_per_kg: shop.perKg, currency: shop.currency, per_kg_usd: shop.perKgUsd,
       set_by_shop: account?.default_shipping_rate_per_kg != null,
       teas_following: countFor(null) + onArchived,
-      how_to_change: 'update_account_settings with default_shipping_rate_per_kg and default_shipping_rate_currency',
+      // A named default service takes these teas instead of the per-kilo rate (migration 0182).
+      default_service_id: account?.default_freight_service_id ?? null,
+      how_to_change: 'update_account_settings with default_freight_service_id (a service every tea without one travels by), or default_shipping_rate_per_kg and default_shipping_rate_currency',
     },
     services: (services.results ?? []).map(s => ({
       service_id: s.id, company: s.logistics_company_name, name: s.name, mode: s.mode, basis: s.basis,
