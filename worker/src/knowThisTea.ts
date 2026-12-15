@@ -26,7 +26,7 @@
  * served by /api/media only while the question is on the table (familyMedia.ts).
  */
 import { checkPhoto, sameShape } from './familyRoutes';
-import { isTeaTablePlatformOwner } from './teaTable';
+import { isTeaTablePlatformOwner, type TableRead } from './teaTable';
 import { QUESTION_PHOTO_KEY_PREFIX } from './familyMedia';
 import { teaTableOpen } from '../../src/lib/teaTable';
 import { KNOW_THIS_TEA_LIMITS, KNOW_THIS_TEA_MOST, knowThisTeaOpen } from '../../src/lib/knowThisTea';
@@ -144,7 +144,7 @@ function toQuestion(row: QuestionRow): TeaTableQuestion {
 // ── Reading ─────────────────────────────────────────────────────────────────
 
 /** Questions on the table, newest first, as a read teaTable.ts sends in its one batch and merges into its time order. */
-export function tableQuestionsRead(db: D1Database, filter: { before?: { at: string; key: string | null } | null; limit: number }): { statement: D1PreparedStatement; pieces: (rows: unknown[]) => TeaTableQuestion[] } {
+export function tableQuestionsRead(db: D1Database, filter: { before?: { at: string; key: string | null } | null; limit: number }): TableRead<TeaTableQuestion> {
   const binds: unknown[] = [];
   let before = '';
   // The Tea Table's cursor (teaTable.ts, TeaTableCursor): older moments, and at the same moment a lower key.

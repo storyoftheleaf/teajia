@@ -215,7 +215,7 @@ function photographsOf(raw: string | null): FamilyPersonPhotograph[] {
  */
 export type TableRead<T> = { statement: D1PreparedStatement; pieces: (rows: unknown[]) => T[] };
 
-export async function runReads<T>(db: D1Database, reads: Array<TableRead<T>>): Promise<T[][]> {
+async function runReads<T>(db: D1Database, reads: Array<TableRead<T>>): Promise<T[][]> {
   if (!reads.length) return [];
   const answers = await db.batch(reads.map(read => read.statement));
   return reads.map((read, index) => read.pieces(answers[index]?.results ?? []));
