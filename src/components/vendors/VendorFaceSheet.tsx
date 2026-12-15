@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScanFace } from 'lucide-react';
-import { Modal } from '../shared/Modal';
+import { BottomSheet } from '../shared/BottomSheet';
 import { Button } from '../shared/Button';
 import { VendorFace } from './VendorFace';
 import { faceVendorLine, filterFaceVendors, orderFaceVendors, type FaceVendor } from './vendorFaces';
@@ -59,8 +59,10 @@ export const VendorFaceSheet: React.FC<{
   };
 
   return (
-    <Modal isOpen={open} onClose={onClose} title={title} variant="sheet" className="sm:max-w-2xl" initialFocus="container">
-      <div className="px-4 sm:px-6 pt-4 pb-nav-gap lg:pb-6 space-y-4">
+    // The shared sheet, so it stacks above another sheet (Tea details) and takes
+    // taps there: a separate body dialog sat behind it on the phone (Adrian, 2026-12-15).
+    <BottomSheet open={open} onOpenChange={next => { if (!next) onClose(); }} title={title} large>
+      <div className="mx-auto w-full max-w-2xl px-2 sm:px-4 pt-2 space-y-4">
         <input
           type="search"
           value={query}
@@ -93,7 +95,7 @@ export const VendorFaceSheet: React.FC<{
           </div>
         )}
       </div>
-    </Modal>
+    </BottomSheet>
   );
 };
 
