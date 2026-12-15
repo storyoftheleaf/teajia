@@ -39,7 +39,13 @@ export type PublicSessionTea =
 
 export type SessionSignature = { name: string; part: 'host' | 'guest'; slug?: string };
 export type SessionPerson = { slug: string; name: string; role: string };
-export type SessionPhotograph = { src: string; alt: string; by: SessionSignature | null };
+export type SessionPhotograph = {
+  src: string; alt: string; by: SessionSignature | null;
+  /** A guest's one line on their own photograph. */
+  words?: string;
+  /** What the guest said is in it, as shown: the tea, the space, the people by first name. */
+  tags?: string[];
+};
 export type SessionGuestItem =
-  | { kind: 'photo'; src: string; alt: string; by: SessionSignature }
+  | { kind: 'photo'; src: string; alt: string; by: SessionSignature; words?: string; tags?: string[] }
   | { kind: 'note'; text: string; by: SessionSignature };

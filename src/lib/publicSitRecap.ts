@@ -47,8 +47,17 @@ export function usePublicSitRecap(slug: string) {
   });
 }
 
+/** What a guest may name on a photograph of a sit they were at (worker/src/sitTablePhotos.ts). */
+export type SitTagOptions = {
+  teas: { id: string; name: string }[];
+  space: { id: string; name: string } | null;
+  people: { id: string; name: string }[];
+};
+export type SitTag = { kind: 'tea' | 'space' | 'person'; ref: string };
+
 export type RecapSeat = {
   seated: boolean;
+  tags?: SitTagOptions;
   teas?: { id: string; name: string }[];
   own?: { note: string; status: string; tea_id: string | null; public_recap: number } | null;
 };
@@ -72,5 +81,30 @@ export function useSendRecapNote(slug: string) {
     mutationFn: (input: { note: string; teaId: string | null; publicRecap: boolean }) =>
       authedFetch(seatPath(slug), { method: 'PUT', body: JSON.stringify(input) }),
     onSuccess: () => client.invalidateQueries({ queryKey: ['recap-seat', slug] }),
+  });
+}
+
+/**
+ * Put photographs on a sit you were at, each with the same words and tags.
+ * They show at once (Adrian, 2026-12-15); the recap is read again after.
+ */
+export function useAddSitPhotos(slug: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: { photos: Blob[]; words: string; tags: SitTag[] }) => {
+      for (const photo of input.photos) {
+        const body = new FormData();
+        body.append('image', photo, 'sit-photo.jpg');
+        body.append('photo_id', crypto.randomUUID());
+        if (input.words) body.append('words', input.words);
+        body.append('tags', JSON.stringify(input.tags));
+        await authedFetch(`${API_URL}/api/me/sit-recaps/${encodeURIComponent(slug)}/photos`,
+          { method: 'POST', body, cache: 'no-store', retryTimeouts: true });
+      }
+    },
+    onSettled: () => {
+      void client.invalidateQueries({ queryKey: ['public-sit-recap', slug] });
+      void client.invalidateQueries({ queryKey: ['tea-table'] });
+    },
   });
 }

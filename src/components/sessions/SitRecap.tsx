@@ -1,7 +1,8 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { SessionGuestItem, SessionPhotograph } from '../../../shared/sessionTea';
-import { sessionPhotoSrc, useRecapSeat, useSendRecapNote, type PublicRecapTea, type PublicSitRecap } from '../../lib/publicSitRecap';
+import { sessionPhotoSrc, useRecapSeat, useSendRecapNote, type PublicRecapTea, type PublicSitRecap, type SitTagOptions } from '../../lib/publicSitRecap';
+import { AddSitPhotoButton } from './AddSitPhoto';
 import { Button } from '../shared/Button';
 import { PeopleNav, StickyChrome, useReadingProgress } from '../people/immersive';
 import { pouredLabel, SectionRule, sessionDate, SessionBlock, SessionHead, SessionNote } from './SessionBlocks';
@@ -53,7 +54,7 @@ function TeaBlock({ tea }: { tea: PublicRecapTea }) {
   );
 }
 
-function AddYours({ slug, teas }: { slug: string; teas: { id: string; name: string }[] }) {
+function AddYours({ slug, teas, tags }: { slug: string; teas: { id: string; name: string }[]; tags?: SitTagOptions }) {
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState('');
   const [teaId, setTeaId] = useState('');
@@ -70,8 +71,9 @@ function AddYours({ slug, teas }: { slug: string; teas: { id: string; name: stri
           <p className="m-0 font-display text-ui-20 leading-tight text-tea-text">What stayed with you?</p>
           <p className="m-0 font-sans text-ui-13 text-tea-text-sec">Add a note or a photograph, and say which tea</p>
         </div>
-        {!open && <Button type="button" variant="secondary" size="sm" onClick={() => setOpen(true)}>Add yours</Button>}
+        {!open && <Button type="button" variant="secondary" size="sm" onClick={() => setOpen(true)}>Add a note</Button>}
       </div>
+      <AddSitPhotoButton slug={slug} options={tags} className="mt-3" />
       {open && (send.isSuccess ? (
         <p role="status" className="mt-3 text-ui-13 text-tea-text-sec">Sent to the host. It appears here once they include it.</p>
       ) : (
@@ -92,7 +94,6 @@ function AddYours({ slug, teas }: { slug: string; teas: { id: string; name: stri
             <input type="checkbox" className="h-4 w-4 shrink-0 accent-tea-gold" checked={publicRecap} onChange={event => setPublicRecap(event.target.checked)} />
             <span>If the host includes it, show it on this public recap under my first name.</span>
           </label>
-          <p className="m-0 text-ui-12 text-tea-text-dim">To add a photograph, open the after-sit link your host sent.</p>
           {send.isError && <p role="alert" className="m-0 text-ui-13 text-tea-text-sec">Could not send your note. Try again.</p>}
           <div className="flex items-center justify-between gap-2">
             <Button type="button" variant="quiet" size="sm" onClick={() => setOpen(false)}>Cancel</Button>
@@ -176,7 +177,7 @@ export function SitRecap({ recap, photo, guestBook = true }: {
         </>
       )}
 
-      {seat.data?.seated && <AddYours slug={recap.slug} teas={seat.data.teas ?? []} />}
+      {seat.data?.seated && <AddYours slug={recap.slug} teas={seat.data.teas ?? []} tags={seat.data.tags} />}
 
       {host && (
         <p className="mt-8 text-center">
