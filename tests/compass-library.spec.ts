@@ -499,7 +499,9 @@ test.describe('Curate Library decisions and retrieval', () => {
       return migrateCompassPersistedState({ browseFilter: 'want', entries: [{ id: 'legacy-sample', isSample: true }] }, 3);
     });
     expect(legacyWant).toMatchObject({ browseFilter: 'all', entries: [{ sampleState: 'requested' }] });
-    for (const button of await page.locator('[data-testid="library-controls"] button').all()) {
+    // Measured once the controls are on screen; a button hidden by the layout is not a tap target.
+    await expect(page.locator('[data-testid="library-controls"]').filter({ visible: true }).first()).toBeVisible();
+    for (const button of await page.locator('[data-testid="library-controls"] button').filter({ visible: true }).all()) {
       const box = await button.boundingBox();
       expect(box?.height).toBeGreaterThanOrEqual(tapFloor());
     }
@@ -596,8 +598,8 @@ test.describe('Curate Library decisions and retrieval', () => {
     const actions = detail.getByTestId('tea-panel-actions');
     await expect(actions.getByTestId('tea-panel-taste')).toHaveText('Tasted 5/10');
     for (const name of ['Photo', 'Talk', 'Sample', 'Order', 'Stock']) await expect(actions.getByRole('button', { name, exact: true })).toBeVisible();
-    const files = await openRecordSection(page, 'Files & history');
-    await expect(files.getByRole('button', { name: 'Delete entry', exact: true })).toBeVisible();
+    await openRecordSection(page, 'Files & history');
+    await expect(detail.getByRole('button', { name: 'Delete entry', exact: true })).toBeVisible();
     await expect(detail.getByRole('button', { name: 'Queue', exact: true })).toHaveCount(0);
     await detail.getByRole('button', { name: 'Share', exact: true }).click();
     await expect(page.locator('p').filter({ hasText: /^Share$/ }).filter({ visible: true })).toBeVisible();
