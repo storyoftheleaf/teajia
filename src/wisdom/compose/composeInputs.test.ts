@@ -359,6 +359,15 @@ describe('composeInputs', () => {
       .map(problem => problem.problem)).toContain('the notice speaks of this lot ("it", "this"); describe the style instead');
     expect(entryProblems({ productId: 'brick', missing: [], paragraphs: [{ layer: 'lot', text: 'A [ripe pu’er](shou:definition) brick from 1990, kept in Guangzhou.' }] }, inputs)).toEqual([]);
   });
+
+  it('holds the schema: plain facts, no keeping tips, within the span', () => {
+    const inputs = composeInputs(brick, claims, { thisYear: 2026, pages });
+    const say = (text: string) => entryProblems({ productId: 'brick', missing: [], paragraphs: [{ layer: 'lot', text }] }, inputs).map(problem => problem.problem);
+    expect(say('A brick from 1990, the grower’s word.')).toContain('"grower’s word": say it plainly, Adrian trusts the grower');
+    expect(say('A brick from 1990, said to be from old trees.').some(problem => problem.includes('said to be'))).toBe(true);
+    expect(say('A brick from 1990. Keep it in a sealed jar.').some(problem => problem.includes('no keeping'))).toBe(true);
+    expect(say(Array.from({ length: 410 }, () => 'brick').join(' ')).some(problem => problem.includes('words; About this tea stays within 200 to 400'))).toBe(true);
+  });
 });
 
 describe('valuable facts are always told', () => {

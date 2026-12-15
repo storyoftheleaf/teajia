@@ -32,13 +32,16 @@ tea page above the facts, three lines then Read more, signed with his name
 paragraph is one note, in order (`set_curator_notes`). It is not the "About this
 tea" description, which holds only this lot's own facts, and not Wisdom, which holds
 what a kind of tea is. The page shows curator's notes only when the tasting is the
-shop's own, so any taste words go in first with `set_tasting`.
+shop's own, so any taste words go in first with `set_tasting`. His note is a bonus
+on top of the page: it never counts toward About this tea's 200 to 400 words, and
+nothing he says is cut to fit ([TEA_LADDERS.md](../../../docs/TEA_LADDERS.md) section 4).
 
 | What he says | Where it goes | Tool |
 |---|---|---|
 | How it tastes, smells, feels, what it did to him, where he drank it, who with | His note | `set_curator_notes` |
 | Taste, body, finish, feeling or liquor words he actually used | The tasting, as taxonomy ids | `set_tasting` |
 | Facts of this lot (year, where picked, roast, how long stored, who made it) | Lot facts | `update_tea_catalog`, `update_tea_pricing` (`description`, `processing_notes`) |
+| The plant and the mountain (mother tree, wild, old trees, the tree's age, a named mountain) | The tea's plant fields, said plainly on the page, never "the grower says" | `curate_correct` edit `plant_kind`, `plant_age_years`, `place_mountain` (+ `_source`) |
 | What the kind of tea is, what a name word means | Wisdom, never the listing | `/tea-wisdom` chain |
 | Cost, price, how much he has, where it is kept | Money and stock | `update_tea_pricing`, `add_stock`, `curate_update_tea` |
 

@@ -36,7 +36,11 @@ ${rules.pages}
 <house-voice>
 ${rules.voice}
 </house-voice>
-
+${rules.ladders ? `
+<schema>
+${rules.ladders}
+</schema>
+` : ''}
 The item:
 ${body}
 

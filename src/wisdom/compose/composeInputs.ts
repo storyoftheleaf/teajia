@@ -18,6 +18,7 @@ import { appliesTo } from '../reference/listingPassages';
 import { listingFacts } from '../reference/listingFacts';
 import { gradeIdsFor, kitPagesFor, teaNames, type WisdomPageRef } from '../reference/teaMatching';
 import { noticeSubject } from '../reference/noticeHeading';
+import { ABOUT_WORDS, wordCount } from '../reference/depths';
 import { reviewedLotProse } from '../reference/namedTeaLots';
 import { lotNameNotes, unknownNameWords } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
@@ -301,6 +302,11 @@ export interface EntryProblem { where: string; problem: string }
  * Mechanical checks on a draft. A draft with any problem is not saved as ready;
  * the second, model-run pass checks the sentences against the inputs.
  */
+/** Attribution that doubts a fact (Adrian, 2026-12-15: "Never say stuff like grower's word"). */
+const HEDGE = /\b(grower['’]s word|seller['’]s word|the (seller|grower|vendor) (says|puts|tells|claims)|we['’]re told|said to be|reportedly|allegedly|according to the (seller|grower|vendor))\b/i;
+/** Keeping tips are not the page's to give (Adrian, 2026-12-15). */
+const KEEPING = /\b(store|keep) (it|this tea|the tea|them) (in|away|sealed|airtight)\b|\bairtight\b/i;
+
 export function entryProblems(entry: ComposedEntry, inputs: ComposeInputs): EntryProblem[] {
   const problems: EntryProblem[] = [];
   const allowed = new Set(Object.values(inputs.layers).flat().map(claim => claim!.claimId));
@@ -340,6 +346,15 @@ export function entryProblems(entry: ComposedEntry, inputs: ComposeInputs): Entr
     }
   }
   const story = entry.paragraphs.map(paragraph => entrySegments(paragraph.text).map(segment => segment.text).join('')).join(' ');
+  // The schema (docs/TEA_LADDERS.md): facts said plainly, never as someone's word;
+  // no keeping tips; the page stays within its span (a thin one is filled by whys, not padding).
+  const whole = [story, entry.notice ? entrySegments(entry.notice.text).map(segment => segment.text).join('') : ''].join(' ');
+  const hedge = HEDGE.exec(whole);
+  if (hedge) problems.push({ where: 'entry', problem: `"${hedge[0]}": say it plainly, Adrian trusts the grower` });
+  const keeping = KEEPING.exec(whole);
+  if (keeping) problems.push({ where: 'entry', problem: `"${keeping[0]}": no keeping or storage tips` });
+  const words = wordCount(whole);
+  if (words > ABOUT_WORDS.ceiling) problems.push({ where: 'entry', problem: `${words} words; About this tea stays within ${ABOUT_WORDS.floor} to ${ABOUT_WORDS.ceiling}` });
   for (const fact of inputs.valuable) {
     if (!fact.mustSay.test(story)) problems.push({ where: 'entry', problem: `leaves out "${fact.fact}"; mother tree, old tree, plant age and mountain are always told` });
   }

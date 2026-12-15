@@ -8,6 +8,8 @@ The chain is run by the `/tea-wisdom` command (`.claude/commands/tea-wisdom.md`)
 
 ## The rules every step keeps
 
+0. **The schema decides how a tea is told.** Every page and entry follows [TEA_LADDERS.md](../TEA_LADDERS.md) (six ladders, three depths per rung: line, paragraph, why; the 200 to 400 word span; each ladder's style) and the listing schema in [PRODUCT_DESCRIPTION_STYLE.md](../PRODUCT_DESCRIPTION_STYLE.md#the-listing-part-by-part-the-schema). The composer reads both; `entryProblems` refuses an entry that leaves out a valuable fact, hedges one ("grower's word"), gives keeping tips or passes 400 words. A thin tea is never padded: its missing rungs are step 2's research list, deepest-value first.
+
 1. **Nothing is invented.** No fact, date, year, cost, price, altitude or grade that the tea's record or an approved claim does not give. A fact that is missing goes into a Wisdom page first, never straight into an entry.
 2. **No agent reads facts out of the tea's name.** A place or an age is used only when the record holds it; the name may confirm a recorded place, but never supply one. A grade or mark in the name (Palace Grade is Gong Ting) counts only when the shared matcher finds it (`gradeIdsIn` in `src/wisdom/reference/teaMatching.ts`, which the check and the composer both use), never by an agent's own reading.
 3. **Nothing goes to the live shop.** No step writes to the shop's database or calls a Teajia write tool. Everything is files in this repo, plus the review page.
@@ -58,7 +60,7 @@ A page's id is always the id of its record. If the record row does not exist (st
 
 **Kits come only through this chain (Adrian, 2026-11-27).** A type or style kit is drafted here, by `/tea-wisdom`, when the check reports it missing, and it stops at Adrian's review like any page. No separate session, folder or batch writes kits. The 15 approved kits on main are the models; the sections every kit has are in [the kit template](../../todo/plans/tea-wisdom-all-teas.md#the-kit-template).
 
-**Read first:** this file; [WISDOM_PAGE_STYLE.md](../WISDOM_PAGE_STYLE.md), the rules for how every page reads, which grow from Adrian's review notes; one approved page of the same kind (`shou.md` for a style, `banzhang.md` for a place, `y562.md` for a named tea); [the claims contract](../_notes/tea-wisdom-claims.md).
+**Read first:** this file; [TEA_LADDERS.md](../TEA_LADDERS.md) sections 2 and 5 (every section is written at three depths, a line, a paragraph and a geeky why with its compound, number or study); [WISDOM_PAGE_STYLE.md](../WISDOM_PAGE_STYLE.md), the rules for how every page reads, which grow from Adrian's review notes; one approved page of the same kind (`shou.md` for a style, `banzhang.md` for a place, `y562.md` for a named tea); [the claims contract](../_notes/tea-wisdom-claims.md).
 
 **Research method.** It used to live in the vault at `Teajia/Research/tea-wisdom/HOW-TO-RESEARCH.md`; this section now holds it.
 
@@ -121,7 +123,7 @@ Run this once the drafted pages and composed entries are all in (steps 2, 4 and 
 
 ## Step 4. Write the entry (Opus)
 
-- **Run:** `node scripts/tea-wisdom-compose/compose.mjs --products <file> --ids <id>`. It reads the record, the approved claims that match it, [PRODUCT_DESCRIPTION_STYLE.md](../PRODUCT_DESCRIPTION_STYLE.md), `rules.json` and `examples.md`, and writes `data/tea-reference/entries/<productId>.json`.
+- **Run:** `node scripts/tea-wisdom-compose/compose.mjs --products <file> --ids <id>`. It reads the record (with its plant, plant age and mountain from Curate), the approved claims that match it, [PRODUCT_DESCRIPTION_STYLE.md](../PRODUCT_DESCRIPTION_STYLE.md), [TEA_LADDERS.md](../TEA_LADDERS.md), `rules.json` and `examples.md`, and writes `data/tea-reference/entries/<productId>.json`. It leads with the tea's deepest one or two ladders.
 - Each tea takes two or three Opus calls, about 3 minutes.
 - **Never** hand-edit an entry's text to add a fact.
 
