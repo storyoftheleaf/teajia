@@ -3113,3 +3113,31 @@
 .library-tea-card .library-tea-actions > .decision-pair-wrap { grid-column: span 2; }
 
 [data-form-layout='flow'] .curate-panel-note-row { display: flex; flex-direction: row; align-items: center; gap: var(--space-2); }
+
+/* Order-line overrides of the tea card actions: kept after the card rules above so they still win. */
+.tea-order-line .library-tea-actions,
+.tea-order-line .tea-card-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 8px;
+  min-height: var(--tap-min);
+  padding: 0 10px;
+  margin: 0;
+}
+.tea-order-line .library-tea-actions > span {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  white-space: normal;
+}
+.tea-order-line .library-tea-actions > button {
+  min-height: var(--tap-min);
+  margin-left: auto;
+}
+.tea-order-line .tea-card-action-row > button {
+  margin-left: auto;
+  font-size: var(--fs-ui-12);
+}

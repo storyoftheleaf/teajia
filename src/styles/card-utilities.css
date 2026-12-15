@@ -5264,32 +5264,6 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   gap: 4px 12px;
   padding-block: 0 8px;
 }
-.tea-order-line .library-tea-actions,
-.tea-order-line .tea-card-action-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 8px;
-  min-height: var(--tap-min);
-  padding: 0 10px;
-  margin: 0;
-}
-.tea-order-line .library-tea-actions > span {
-  display: inline-flex;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  white-space: normal;
-}
-.tea-order-line .library-tea-actions > button {
-  min-height: var(--tap-min);
-  margin-left: auto;
-}
-.tea-order-line .tea-card-action-row > button {
-  margin-left: auto;
-  font-size: var(--fs-ui-12);
-}
 .tea-order-record-links {
   min-width: 0;
   justify-content: center;
@@ -5817,7 +5791,7 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .list-controls-icons { display: flex; align-items: center; flex: none; }
 .list-controls-icon { display: inline-flex; align-items: center; justify-content: center; width: var(--tap-min); min-height: var(--tap-min); color: var(--tea-text-sec); }
 .list-controls-icon:hover { color: var(--tea-text); }
-.list-controls-icon.text-tea-gold { color: var(--tea-gold); }
+.list-controls-icon.list-controls-icon.text-tea-gold { color: var(--tea-gold); }
 .list-controls-icon:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: -2px; }
 .list-controls-search { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding-left: var(--space-3); border: 1px solid var(--tea-gold); border-radius: var(--space-2); background: var(--tea-surface); }
 .list-controls-search-icon { flex: none; color: var(--tea-text-dim); }

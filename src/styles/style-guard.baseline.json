@@ -943,12 +943,12 @@
     },
     "src/styles/card-utilities.css": {
       "colors": 170,
-      "sizes": 215,
+      "sizes": 214,
       "fonts": 15
     },
     "src/styles/manage-rooms.css": {
       "colors": 4,
-      "sizes": 412,
+      "sizes": 413,
       "fonts": 4
     },
     "src/styles/reader-animations.css": {
