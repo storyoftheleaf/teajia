@@ -71,6 +71,16 @@ describe('how a gathering runs', () => {
     expect(mine.table).toMatchObject({ timing_kind: 'free_flow', pourers_by: '14:30' });
   });
 
+  it('a table can simply end, with no plan (Adrian, 2026-12-15)', async () => {
+    const { id, slug } = await (await call('/api/me/tables', { method: 'POST', body: {
+      date: day(), time: '16:00', timezone: 'UTC', timing: { until: '18:00', pourers_by: '15:30' },
+    } })).json();
+    expect(row(id)).toMatchObject({ timing_kind: null, pourers_by: '15:30', session_flow: null, event_end_date: `${day()}T18:00:00.000Z` });
+    const page = await (await call(`/api/events/${slug}/public`, { signedOut: true })).json();
+    expect(page).toMatchObject({ timing_kind: null });
+    expect(readGatheringTiming({ kind: null, until: '15:00' }, '16:00')).toMatchObject({ refused: { code: 'gathering_timing_until' } });
+  });
+
   it('a table made without timing says nothing of it', async () => {
     const { id } = await (await call('/api/me/tables', { method: 'POST', body: { date: day(), time: '15:00', timezone: 'UTC' } })).json();
     expect(row(id)).toMatchObject({ timing_kind: null, pourers_by: null });

@@ -94,7 +94,7 @@ async function openHostPage(page: Page, places: Place[]) {
     return route.fulfill({ json: {} });
   });
   await page.goto('/account/host');
-  await expect(page.getByRole('heading', { name: 'Your tea space', level: 2 })).toBeVisible();
+  await expect(page.getByTestId('table-card')).toBeVisible();
   return state;
 }
 
@@ -104,7 +104,7 @@ test('a host chooses a saved place as their table, writes its area, and undoes i
     { id: 'p-studio', name: 'Studio', area_hint: null, is_table: false },
   ]);
   const section = page.getByTestId('your-table');
-  await expect(section.getByText('It stays private: people see only the area you write.')).toBeVisible();
+  await expect(section.getByText('Name one of your places as your tea space.', { exact: false })).toBeVisible();
 
   await section.getByRole('button', { name: 'Add your tea space' }).click();
   await expect(page).toHaveURL(/[?&]your-table=choose/);
@@ -124,8 +124,8 @@ test('a host chooses a saved place as their table, writes its area, and undoes i
 
   expect(state.puts).toEqual([{ place_id: 'p-studio', area_hint: 'Ubud, near the market' }]);
   const chosen = section.getByTestId('your-table-chosen');
-  await expect(chosen.getByText('Studio is your tea space.')).toBeVisible();
-  await expect(chosen.getByText(/see only “Ubud, near the market”/)).toBeVisible();
+  await expect(chosen.getByTestId('tea-space-card')).toContainText('Studio');
+  await expect(chosen.getByTestId('tea-space-card')).toContainText('Ubud, near the market');
   await expect(page).not.toHaveURL(/your-table=/);
   await noSideScroll(page);
 
@@ -135,16 +135,16 @@ test('a host chooses a saved place as their table, writes its area, and undoes i
   await expect(section.getByTestId('your-table-chosen')).toHaveCount(0);
 });
 
-test('a host with no saved place adds a tea space by its name and area', async ({ page }) => {
+test('a host with no saved place names a tea space inside the card, and the table is set in it', async ({ page }) => {
   const state = await openHostPage(page, []);
-  const section = page.getByTestId('your-table');
-  await expect(section.getByText('Add your tea space by its name and the area it is in.', { exact: false })).toBeVisible();
-  await expect(section.getByRole('button', { name: 'Add your tea space' })).toHaveCount(0);
+  // Nothing under the card until there is a space: the card's space tray is where it is named.
+  await expect(page.getByTestId('your-table')).toHaveCount(0);
+  const card = page.getByTestId('table-card');
 
-  await section.getByTestId('tea-space-add').click();
-  await expect(page).toHaveURL(/[?&]your-table=add/);
-  const form = section.getByTestId('tea-space-add-form');
-  const save = form.getByRole('button', { name: 'Add this tea space' });
+  await card.getByRole('button', { name: 'A space' }).click();
+  await card.getByTestId('table-card-add-space').click();
+  const form = card.getByTestId('table-card-space-form');
+  const save = form.getByRole('button', { name: 'Keep this space' });
   await expect(save).toBeDisabled();
   await form.getByLabel('Its name').fill('The garden room');
   await form.getByLabel('The area people see').fill('Ubud, near the market');
@@ -152,25 +152,28 @@ test('a host with no saved place adds a tea space by its name and area', async (
   await save.click();
 
   expect(state.adds).toEqual([{ name: 'The garden room', area_hint: 'Ubud, near the market' }]);
-  await expect(section.getByTestId('your-table-chosen').getByText('The garden room is your tea space.')).toBeVisible();
-  await expect(page).not.toHaveURL(/your-table=/);
+  await expect(card.getByText('at The garden room')).toBeVisible();
+  await expect(page.getByLabel('Area', { exact: true })).toHaveValue('Ubud, near the market');
 
-  // Off the tea spaces page until the host turns it on, on its own page.
-  const card = section.getByTestId('tea-space').getByTestId('tea-space-card');
-  await expect(card).toContainText('Not shown yet');
-  await expect(card).toHaveAttribute('href', '/tea-houses/space/p-new-1');
+  // Under the card, off the tea spaces page until the host turns it on, on its own page.
+  const section = page.getByTestId('your-table');
+  const space = section.getByTestId('tea-space').getByTestId('tea-space-card');
+  await expect(space).toContainText('not shown yet');
+  await expect(space).toHaveAttribute('href', '/tea-houses/space/p-new-1');
 
   // A second space sits beside the first.
-  await section.getByTestId('tea-space-add').click();
+  await card.getByRole('button', { name: 'Other spaces' }).click();
+  await card.getByTestId('table-card-add-space').click();
   await form.getByLabel('Its name').fill('The tea room');
   await form.getByLabel('The area people see').fill('Ubud, near the market');
-  await form.getByRole('button', { name: 'Add this tea space' }).click();
+  await form.getByRole('button', { name: 'Keep this space' }).click();
+  await expect(card.getByText('at The tea room')).toBeVisible();
   await expect(section.getByTestId('tea-space')).toHaveCount(2);
 
   // Undo takes off only that one.
   await section.getByTestId('tea-space').filter({ hasText: 'The tea room' }).getByRole('button', { name: 'Undo' }).click();
   await expect(section.getByTestId('tea-space')).toHaveCount(1);
-  await expect(section.getByText('The garden room is your tea space.')).toBeVisible();
+  await expect(section.getByTestId('tea-space-card')).toContainText('The garden room');
 });
 
 test('a new table is made in the tea space picked', async ({ page }) => {

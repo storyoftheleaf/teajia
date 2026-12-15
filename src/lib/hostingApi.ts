@@ -22,7 +22,8 @@ export interface HostingStatus {
   record_only?: true;
 }
 export interface GatheringTimingInput {
-  kind: 'timetable' | 'free_flow';
+  /** None: the table simply ends at `until`, with no plan (Adrian, 2026-12-15). */
+  kind: 'timetable' | 'free_flow' | null;
   /** HH:MM the gathering closes, on the table's clock. */
   until: string;
   pourers_by?: string | null;

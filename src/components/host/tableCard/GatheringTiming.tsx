@@ -1,11 +1,15 @@
-// How a gathering runs, on the table card (Adrian, 2026-12-13): "something
+// The plan of a gathering, on the table card. Adrian, 2026-12-13: "something
 // that works well as a structured as well as something that does not, that's
 // free flow, should both be held inside of here. There might even be a
-// requirement for the tea person to arrive before the event."
-// The host picks one of two kinds, the close, the moments of a timetable,
-// and, if they like, when those pouring arrive by. The guest page shows the
-// kind and its window (GatheringTimingShown). Words: src/lib/tableWords.ts.
-import { clockWords, type GatheringFlow, type GatheringMoment } from '../../../lib/tableWords';
+// requirement for the tea person to arrive before the event." And 2026-12-15:
+// "It is important that there can be a structure if someone wants to enter
+// it. But it should be done in less of a complicated way."
+// So the plan is optional and asks no kind: a few written lines (a time and a
+// few words each) make a timetable, "Guests may come and go" makes free flow,
+// and neither is a table that simply ends. The end itself is the hour's own
+// (TableCard's hour tray). The guest page shows the kind and its window
+// (GatheringTimingShown). Words: src/lib/tableWords.ts.
+import { clockPlus, clockWords, type GatheringFlow, type GatheringMoment } from '../../../lib/tableWords';
 
 export interface GatheringTimingValue {
   flow: GatheringFlow | '';
@@ -14,69 +18,81 @@ export interface GatheringTimingValue {
   pourersBy: string;
 }
 
-const KINDS: { flow: GatheringFlow; name: string; happens: string }[] = [
-  { flow: 'free_flow', name: 'Free flow', happens: 'People come and go within a window.' },
-  { flow: 'timetable', name: 'A timetable', happens: 'A few set moments, from start to close.' },
-];
+const MOMENTS_MAX = 8;
 
-/** The tray under the card's "How it runs" line. */
-export function GatheringTimingTray({ value, start, onChange }: {
+/** The plan's first lines, already written and spaced across the hours, so a host changes words rather than starting from blank. */
+export function readyMoments(start: string, until: string): GatheringMoment[] {
+  if (!start) return [];
+  const lines: GatheringMoment[] = [{ at: start, words: 'Arrive and settle' }];
+  const first = clockPlus(start, 30);
+  const last = until ? clockPlus(until, -20) : '';
+  if (first && (!until || first < until)) lines.push({ at: first, words: 'First tea' });
+  if (last && first && last > first) lines.push({ at: last, words: 'A last cup' });
+  return lines;
+}
+
+/** The plan in a few words, for its line on the card; '' when there is none. */
+export function planWords(value: GatheringTimingValue): string {
+  if (value.flow === 'free_flow') return 'Guests come and go';
+  const words = value.moments.map(moment => moment.words.trim()).filter(Boolean);
+  if (!words.length) return '';
+  return words.map((word, i) => (i === 0 ? word : word.charAt(0).toLowerCase() + word.slice(1))).join(', ');
+}
+
+/** A time shown as the card writes it ("4:00"), set with the device's own picker laid over it. */
+function ClockField({ value, label, onChange, testId, empty = '' }: {
+  value: string; label: string; onChange: (time: string) => void; testId?: string; empty?: string;
+}) {
+  return (
+    <label className={`htc-clock${value ? '' : ' htc-clock-empty'}`}>
+      <span aria-hidden="true">{value ? clockWords(value) : empty}</span>
+      <input type="time" value={value} aria-label={label} data-testid={testId} onChange={event => onChange(event.target.value)} />
+    </label>
+  );
+}
+
+/** The tray under the card's "A plan, if you like" line. */
+export function PlanTray({ value, start, onChange }: {
   value: GatheringTimingValue; start: string; onChange: (next: Partial<GatheringTimingValue>) => void;
 }) {
   const setMoment = (index: number, next: Partial<GatheringMoment>) =>
     onChange({ moments: value.moments.map((moment, i) => (i === index ? { ...moment, ...next } : moment)) });
+  const comeAndGo = value.flow === 'free_flow';
   return (
-    <div className="htc-timing" data-testid="table-card-timing">
-      <div className="htc-doors" role="radiogroup" aria-label="How it runs">
-        {KINDS.map(kind => (
-          <button key={kind.flow} type="button" role="radio" aria-checked={value.flow === kind.flow} className="htc-door htc-door-plain"
-            data-testid={`timing-${kind.flow}`}
-            onClick={() => onChange({
-              flow: kind.flow,
-              moments: kind.flow === 'timetable' && value.moments.length === 0 && start ? [{ at: start, words: 'Arrive and settle' }] : value.moments,
-            })}>
-            <span>{kind.name}<i>{kind.happens}</i></span>
-          </button>
-        ))}
-      </div>
-      {value.flow && (
-        <div className="htc-timing-rows">
-          <label className="htc-timing-row">
-            <span>{start ? `From ${clockWords(start)} until` : 'Until'}</span>
-            <input type="time" value={value.until} aria-label="It closes at" data-testid="timing-until"
-              onChange={event => onChange({ until: event.target.value })} />
-          </label>
-          {value.flow === 'timetable' && (
-            <ol className="htc-moments" aria-label="The moments">
-              {value.moments.map((moment, index) => (
-                <li key={index} className="htc-moment">
-                  <input type="time" value={moment.at} aria-label={`Moment ${index + 1} time`}
-                    onChange={event => setMoment(index, { at: event.target.value })} />
-                  <input type="text" value={moment.words} maxLength={60} placeholder="What happens" aria-label={`Moment ${index + 1} words`}
-                    onChange={event => setMoment(index, { words: event.target.value })} />
-                  <button type="button" className="htc-moment-off tap-target" aria-label={`Take off moment ${index + 1}`}
-                    onClick={() => onChange({ moments: value.moments.filter((_, i) => i !== index) })}>
-                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" /></svg>
-                  </button>
-                </li>
-              ))}
-              {value.moments.length < 8 && (
-                <li>
-                  <button type="button" className="btn-quiet tap-target" data-testid="timing-add-moment"
-                    onClick={() => onChange({ moments: [...value.moments, { at: value.moments.at(-1)?.at ?? start, words: '' }] })}>
-                    Add a moment
-                  </button>
-                </li>
-              )}
-            </ol>
+    <div className="htc-plan" data-testid="table-card-plan">
+      {!comeAndGo && (
+        <ol className="htc-moments" aria-label="The plan">
+          {value.moments.map((moment, index) => (
+            <li key={index} className="htc-moment">
+              <ClockField value={moment.at} label={`Line ${index + 1} time`} onChange={at => setMoment(index, { at })} />
+              <input type="text" className="htc-moment-words" value={moment.words} maxLength={60} placeholder="What happens" aria-label={`Line ${index + 1} words`}
+                onChange={event => setMoment(index, { words: event.target.value })} />
+              <button type="button" className="htc-moment-off tap-target" aria-label={`Take off line ${index + 1}`}
+                onClick={() => onChange({ moments: value.moments.filter((_, i) => i !== index) })}>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" /></svg>
+              </button>
+            </li>
+          ))}
+          {value.moments.length < MOMENTS_MAX && (
+            <li>
+              <button type="button" className="htc-moment-add tap-target" data-testid="plan-add-line"
+                onClick={() => onChange({ moments: [...value.moments, { at: value.moments.at(-1)?.at ?? start, words: '' }] })}>
+                <span aria-hidden="true">+</span><i>Another moment</i>
+              </button>
+            </li>
           )}
-          <label className="htc-timing-row">
-            <span>Those pouring arrive by <i>(if you like)</i></span>
-            <input type="time" value={value.pourersBy} aria-label="Those pouring arrive by" data-testid="timing-pourers"
-              onChange={event => onChange({ pourersBy: event.target.value })} />
-          </label>
-        </div>
+        </ol>
       )}
+      <label className="htc-tick">
+        <input type="checkbox" checked={comeAndGo} data-testid="plan-come-and-go"
+          onChange={event => onChange({ flow: event.target.checked ? 'free_flow' : '' })} />
+        <span>Guests may come and go</span>
+      </label>
+      <div className="htc-plan-row">
+        <span>Those pouring arrive by</span>
+        <ClockField value={value.pourersBy} label="Those pouring arrive by" testId="timing-pourers" empty="a time, if you like"
+          onChange={pourersBy => onChange({ pourersBy })} />
+      </div>
     </div>
   );
 }
@@ -90,7 +106,7 @@ export function GatheringTimingShown({ flow, start, until, moments, pourer = fal
   flow: GatheringFlow; start: string; until: string; moments: GatheringMoment[]; pourer?: boolean; pourersBy?: string | null;
 }) {
   return (
-    <section className="mt-4 rounded-card border border-tea-border bg-tea-surface p-4" data-testid="session-timing" aria-label="How it runs">
+    <section className="mt-4 rounded-card border border-tea-border bg-tea-surface p-4" data-testid="session-timing" aria-label="The plan">
       {flow === 'free_flow' ? (
         <>
           <p className="label-caps text-tea-gold">Free flow</p>
@@ -124,13 +140,19 @@ export function GatheringTimingShown({ flow, start, until, moments, pourer = fal
   );
 }
 
-/** The card's timing as the table's create or change call sends it, or null when not chosen. */
+/**
+ * The card's timing as the table's create or change call sends it, or null
+ * with no end. The kind is worked out, never asked: come and go is free flow,
+ * written lines are a timetable, and neither is a table that simply ends.
+ */
 export function timingPayload(value: GatheringTimingValue) {
-  if (!value.flow || !value.until) return null;
+  if (!value.until) return null;
+  const moments = value.moments.filter(moment => moment.at && moment.words.trim());
+  const kind = value.flow === 'free_flow' ? 'free_flow' as const : moments.length ? 'timetable' as const : null;
   return {
-    kind: value.flow,
+    kind,
     until: value.until,
     pourers_by: value.pourersBy || null,
-    moments: value.flow === 'timetable' ? value.moments.filter(moment => moment.at && moment.words.trim()) : [],
+    moments: kind === 'timetable' ? moments : [],
   };
 }

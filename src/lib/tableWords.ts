@@ -54,11 +54,36 @@ export function clockWords(time: string): string {
 
 /** "16:00" as "4:00 in the afternoon". */
 export function hourWords(time: string): string {
+  return `${clockWords(time)} ${dayPart(time)}`;
+}
+
+function dayPart(time: string): string {
   const [h, m] = time.split(':').map(Number);
   const at = h + (m || 0) / 60;
-  const part = at < 12 ? 'in the morning' : at < 13 ? 'at midday' : at < 17 ? 'in the afternoon' : at < 19 ? 'at dusk' : 'in the evening';
-  return `${clockWords(time)} ${part}`;
+  return at < 12 ? 'in the morning' : at < 13 ? 'at midday' : at < 17 ? 'in the afternoon' : at < 19 ? 'at dusk' : 'in the evening';
 }
+
+/** "16:00" to "18:00" as "4:00 to 6:00 in the afternoon"; across midday, each end says its own part of the day. */
+export function rangeWords(start: string, until: string): string {
+  if (!until) return hourWords(start);
+  const morning = (time: string) => Number(time.slice(0, 2)) < 12;
+  return morning(start) === morning(until)
+    ? `${clockWords(start)} to ${clockWords(until)} ${dayPart(start)}`
+    : `${hourWords(start)} to ${hourWords(until)}`;
+}
+
+/** "HH:MM" moved by minutes, or '' past the end of the day. */
+export function clockPlus(time: string, minutes: number): string {
+  const [h, m] = time.split(':').map(Number);
+  const at = h * 60 + (m || 0) + minutes;
+  if (at < 0 || at > 23 * 60 + 59) return '';
+  return `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`;
+}
+
+/** How long a table usually lasts, offered as its end. */
+export const TABLE_LENGTHS: { minutes: number; word: string }[] = [
+  { minutes: 60, word: '1 hour' }, { minutes: 90, word: '1½ hours' }, { minutes: 120, word: '2 hours' }, { minutes: 180, word: '3 hours' },
+];
 
 /** The six hours a table is usually poured at, with their word. */
 export const WARM_HOURS: { time: string; word: string }[] = [
