@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "ancient-tea-plantations-2022",
+    "publisher": "BMC Plant Biology",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "HPLC and high-throughput sequencing revealed higher tea-leaves quality, soil fertility and microbial community diversity in ancient tea plantations: compared with modern tea plantations",
+    "author": "",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9097118/"
+  },
+  {
     "sourceId": "china-coop-san-he-baskets",
     "publisher": "All China Federation of Supply and Marketing Cooperatives",
     "publisherRoleLabel": "Cooperative federation",
@@ -228,6 +237,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
+  },
+  {
+    "sourceId": "two-ap-foods-review-2017",
+    "publisher": "Food Chemistry",
+    "publisherRoleLabel": "Peer-reviewed review",
+    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
+    "author": "",
+    "publishedDate": "2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
   },
   {
     "sourceId": "white2tea-ripe-puer",

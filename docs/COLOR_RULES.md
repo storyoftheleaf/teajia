@@ -16,9 +16,9 @@ These are the ONLY color tokens that should be used in new code. They all use CS
 | `tea-text` | Primary text | `#ede4d4` cream | `#18130e` espresso |
 | `tea-text-sec` | Secondary/muted text | `#ddd2bd` | `#332b20` |
 | `tea-text-dim` | Captions, labels, hints | `#b3a283` warm brown (outdoor-tuned) | `#564a37` (outdoor-tuned) |
-| `tea-gold` | Accent, links, active states | `#a8874d` | `#8e6d2e` |
-| `tea-gold-lt` | Hover/highlight gold | `#bfa06a` | `#a88340` |
-| `tea-border` | All borders and dividers | `rgba(168,135,77,0.14)` warm gold | `rgba(142,109,46,0.16)` |
+| `tea-gold` | Accent, links, active states | `#a58e63` | `#8e6d2e` |
+| `tea-gold-lt` | Hover/highlight gold | `#baa581` | `#a88340` |
+| `tea-border` | All borders and dividers | `rgba(165,142,99,0.14)` warm gold | `rgba(142,109,46,0.16)` |
 | `tea-accent-sub` | Subtle accent backgrounds | `rgba(184,146,78,0.1)` | `rgba(142,109,46,0.07)` |
 
 ### Fixed-value tokens (non-adaptive, use sparingly)
@@ -343,7 +343,7 @@ One thing round nine found while clearing `src/components/reader/`, worth repeat
 
 | Mode | Pair | Ratio |
 |---|---|---|
-| Dark | `#ede4d4`-adjacent cream on `#a8874d` | 4.84:1, passes |
+| Dark | `#ede4d4`-adjacent cream on `#a58e63` | 5.15:1, passes |
 | Light | `#f4ece0` on `#8e6d2e` | **4.10:1, fails** |
 
 Light mode is the mode a customer is most likely reading in outdoors, and this is the pairing on primary actions across the app.

@@ -430,13 +430,13 @@
   /* Raised well above WCAG AA for outdoor legibility */
   --tea-text-dim: #b3a283;
   --tea-text-dim-rgb: 179 162 131;
-  --tea-gold: #a8874d;
-  --tea-gold-rgb: 168 135 77;
-  --tea-gold-lt: #bfa06a;
-  --tea-gold-lt-rgb: 191 160 106;
+  --tea-gold: #a58e63;
+  --tea-gold-rgb: 165 142 99;
+  --tea-gold-lt: #baa581;
+  --tea-gold-lt-rgb: 186 165 129;
   /* Warm gold pinned for text, keeps reading gold even if --tea-gold shifts toward aged brass */
-  --tea-readgold: #a8874d;
-  --tea-readgold-rgb: 168 135 77;
+  --tea-readgold: #a58e63;
+  --tea-readgold-rgb: 165 142 99;
   /* Derived from --tea-gold-rgb at canonical alpha, keeps border/glow in sync with accent */
   --tea-border: rgb(var(--tea-gold-rgb) / 0.14);
   --tea-accent-sub: rgb(var(--tea-gold-rgb) / 0.16);
@@ -515,12 +515,12 @@
   --tea-text-sec-rgb: 221 210 189;
   --tea-text-dim: #b3a283;
   --tea-text-dim-rgb: 179 162 131;
-  --tea-gold: #a8874d;
-  --tea-gold-rgb: 168 135 77;
-  --tea-gold-lt: #bfa06a;
-  --tea-gold-lt-rgb: 191 160 106;
-  --tea-readgold: #a8874d;
-  --tea-readgold-rgb: 168 135 77;
+  --tea-gold: #a58e63;
+  --tea-gold-rgb: 165 142 99;
+  --tea-gold-lt: #baa581;
+  --tea-gold-lt-rgb: 186 165 129;
+  --tea-readgold: #a58e63;
+  --tea-readgold-rgb: 165 142 99;
   --tea-border: rgb(var(--tea-gold-rgb) / 0.14);
   --tea-accent-sub: rgb(var(--tea-gold-rgb) / 0.16);
   --tea-keyline: rgb(var(--tea-gold-rgb) / 0.28);
@@ -615,9 +615,9 @@
      which marks the key words in a large quote (Adrian, 2026-10-01). 11:1 on the ground. */
   --tj-read-voice: #d8c39b;
   --tj-read-dim: #8c7f6a; /* 4.83:1 on the ground, 4.50:1 on a card. Was #80735f, 4.09:1, until 2026-09-29. */
-  --tj-read-gold-default: #a8874d;
-  --tj-read-gold-lt-default: #c6a667;
-  --tj-read-gold-rgb: 168 135 77;
+  --tj-read-gold-default: #a58e63;
+  --tj-read-gold-lt-default: #c1ad8a;
+  --tj-read-gold-rgb: 165 142 99;
 
   /* The reader's recurring card and plate gradients (bordered inset panels,
      photo placeholders). Structural chrome, not art direction, so they follow
@@ -711,8 +711,8 @@
   --admin-surface:      #322e29;  /* = --tea-surface */
   --admin-elevated:     #423d36;  /* = --tea-elevated (hover / active) */
   --admin-input-bg:     #4d473e;  /* one notch above elevated so inputs read raised, same warm family */
-  --admin-border:       rgb(168 135 77 / 0.14);  /* = --tea-border (gold-tinted, not cream) */
-  --admin-border-hover: rgb(168 135 77 / 0.24);
+  --admin-border:       rgb(165 142 99 / 0.14);  /* = --tea-border (gold-tinted, not cream) */
+  --admin-border-hover: rgb(165 142 99 / 0.24);
   --admin-text:         #ede4d4;  /* = --tea-text */
   --admin-text-sec:     #ddd2bd;  /* = --tea-text-sec */
   --admin-text-dim:     #b3a283;  /* = --tea-text-dim (raised above AA for outdoor legibility) */

@@ -71,11 +71,11 @@ All colors are stored as CSS variables that switch with mode. Components referen
 | `--tea-text` | `#ede4d4` | Primary text — cream white |
 | `--tea-text-sec` | `#cdc0a8` | Secondary text — **raised floor** for outdoor / low-light legibility (was `#b5a892`) |
 | `--tea-text-dim` | `#80735f` | Dimmed text — eyebrow labels, helper text, meta |
-| `--tea-gold` | `#a8874d` | **Structural** accent — primary buttons, active borders, focus rings, dots, button fills |
-| `--tea-gold-lt` | `#bfa06a` | Light gold — hover states only |
-| `--tea-readgold` | `#a8874d` | **Reading** gold — pinned for text. Type token names, eyebrow `§` markers, inline code, hover links |
-| `--tea-border` | `rgb(var(--tea-gold-rgb) / 0.08)` ≈ `rgba(168,135,77,0.08)` | Subtle gold borders — derived from tea-gold so they shift with accent palette |
-| `--tea-accent-sub` | `rgb(var(--tea-gold-rgb) / 0.10)` ≈ `rgba(168,135,77,0.10)` | Subtle gold backgrounds — pill backgrounds, focus glows |
+| `--tea-gold` | `#a58e63` | **Structural** accent — primary buttons, active borders, focus rings, dots, button fills |
+| `--tea-gold-lt` | `#baa581` | Light gold — hover states only |
+| `--tea-readgold` | `#a58e63` | **Reading** gold — pinned for text. Type token names, eyebrow `§` markers, inline code, hover links |
+| `--tea-border` | `rgb(var(--tea-gold-rgb) / 0.08)` ≈ `rgba(165,142,99,0.08)` | Subtle gold borders — derived from tea-gold so they shift with accent palette |
+| `--tea-accent-sub` | `rgb(var(--tea-gold-rgb) / 0.10)` ≈ `rgba(165,142,99,0.10)` | Subtle gold backgrounds — pill backgrounds, focus glows |
 | `--tea-leaf` | `#5A6E5A` | Success — never decorative |
 | `--tea-error` | `#c46a5a` | Error — **warm terracotta**, reads on espresso (was `#8a3a32` oxblood — too dim on brown) |
 

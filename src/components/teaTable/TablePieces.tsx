@@ -8,6 +8,7 @@ import type { PublicTeaSpace } from '../../lib/teaHousesApi';
 import type { ContributorListItem } from '../../types';
 import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
 import { isBandFilm } from '../teaSpace/TeaSpaceBands';
+import { Icons } from '../Icons';
 import { ContributorIdentityMark } from '../shared/ContributorIdentityMark';
 import { SessionTeas, byPourer } from '../sessions/SessionTeas';
 import { AddSitPhoto } from '../sessions/AddSitPhoto';
@@ -134,19 +135,47 @@ export function TastingPiece({ item, actions }: { item: TeaTableTasting; actions
   );
 }
 
-/** A tea space, while the table is still quiet: its photographs as a sheet, its line, and its page. */
+/**
+ * A tea space on the table as one framed plate (Adrian, 2026-12-15, round five
+ * "The plate and the walk-through"): its lead photograph, three more beneath,
+ * its area, name and own line, and the door to it as the plate's own foot. The
+ * whole plate opens the space's page, where each photograph sits with the words
+ * about what it shows; nothing here pops up on its own.
+ */
 export function SpacePiece({ space }: { space: PublicTeaSpace }) {
-  const photos = space.photos.filter(src => !isBandFilm(src)).map((src, index) => ({ id: `${space.id}-${index}`, src: mediaUrl(src), alt: space.name }));
+  const photos = space.photos.filter(src => !isBandFilm(src));
+  const [lead, ...more] = photos;
+  const row = more.slice(0, 3);
+  const path = teaSpacePath(space.id);
   return (
-    <TablePiece testId="tea-table-space"
-      kicker={<>A tea space{space.area ? <> · {space.area}</> : null}</>}
-      title={<Link to={teaSpacePath(space.id)} className="hover:text-tea-gold">{space.name}</Link>}
-      sheet={<PhotoSheet photos={photos} label={`Photographs of ${space.name}`} />}
-      actions={<Link to={teaSpacePath(space.id)} className="btn-secondary btn-sm tap-target">See the space</Link>}>
-      {space.line && <PieceLine>{space.line}</PieceLine>}
-    </TablePiece>
+    <article className="pt-12" data-testid="tea-table-space">
+      <Link to={path} className="group block overflow-hidden rounded-md border border-tea-border bg-tea-surface"
+        aria-label={`${space.name}: see the space`}>
+        {lead && (
+          <img src={mediaUrl(lead)} alt="" loading="lazy" className="block aspect-[3/2] w-full object-cover" />
+        )}
+        {row.length > 0 && (
+          <span className={`mt-0.5 grid gap-0.5 ${ROW_COLUMNS[row.length]}`} aria-hidden="true">
+            {row.map(src => <img key={src} src={mediaUrl(src)} alt="" loading="lazy" className="block aspect-square w-full object-cover" />)}
+          </span>
+        )}
+        <span className="block px-4 pb-4 pt-4">
+          <span className="block font-sans text-ui-11 font-medium uppercase tracking-[0.12em] text-tea-gold" data-testid="tea-table-kicker">
+            A tea space{space.area ? <> · {space.area}</> : null}
+          </span>
+          <span className="mt-1.5 block break-words font-display text-ui-28 leading-tight text-tea-text group-hover:text-tea-gold-lt">{space.name}</span>
+          {space.line && <span className="mt-2 block font-display text-ui-20 italic leading-snug text-tea-text-sec">{space.line}</span>}
+        </span>
+        <span className="flex min-h-tap items-center justify-between border-t border-tea-border px-4 py-3 font-sans text-ui-14 font-medium text-tea-text group-hover:text-tea-gold-lt">
+          See the space
+          <Icons.Next className="h-4 w-4 text-tea-text-sec" aria-hidden="true" />
+        </span>
+      </Link>
+    </article>
   );
 }
+
+const ROW_COLUMNS = ['', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3'];
 
 /** The people who pour, side by side: portrait, name, their own line. */
 export function PeoplePiece({ people }: { people: ContributorListItem[] }) {
