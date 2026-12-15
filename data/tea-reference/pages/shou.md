@@ -8,6 +8,7 @@ parent: puer
 visibility: public
 source_ids:
   - pu-erh-pile-microbiome-2025
+  - two-ap-foods-review-2017
   - white2tea-ripe-puer
 ---
 
@@ -46,6 +47,10 @@ After ten years or more, a well-kept ripe pu’er grows smooth and deep, with wo
 ## A sticky rice scent {#rice-scent}
 
 A ripe pu’er can smell of cooked sticky rice with nothing added to it. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. [cite:pu-erh-pile-microbiome-2025] So the rice smell can come from the pile itself.
+
+## Why it smells of sticky rice {#rice-scent-why}
+
+The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. It forms in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars under heat. [cite:two-ap-foods-review-2017] A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. [cite:pu-erh-pile-microbiome-2025] So the rice scent can come from the pile with nothing added.
 
 ## Brewing ripe pu’er {#brewing}
 

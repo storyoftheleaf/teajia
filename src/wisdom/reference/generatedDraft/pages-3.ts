@@ -545,6 +545,7 @@ export const PART: readonly DraftReferencePage[] = [
     "parentId": "puer",
     "sourceIds": [
       "pu-erh-pile-microbiome-2025",
+      "two-ap-foods-review-2017",
       "white2tea-ripe-puer"
     ],
     "sections": [
@@ -595,6 +596,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A sticky rice scent",
         "sourceIds": [
           "pu-erh-pile-microbiome-2025"
+        ]
+      },
+      {
+        "key": "rice-scent-why",
+        "label": "Why it smells of sticky rice",
+        "sourceIds": [
+          "pu-erh-pile-microbiome-2025",
+          "two-ap-foods-review-2017"
         ]
       },
       {
