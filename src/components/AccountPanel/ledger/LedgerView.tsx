@@ -18,6 +18,7 @@ import type { AttentionItem } from '../../../lib/api';
 import type { CustomerTasting } from '../../../types';
 import type { TeaMasterReadiness } from '../../readiness/teaMasterReadiness';
 import type { PayAccessTable } from '../../profile/types';
+import { sinceLine } from '../../profile/PayAccessPanel';
 import { favouritesPath } from '../../../lib/favouritesOpen';
 import { HOST_TABLE_PATH, hostedTablesOpen, useMayHost } from '../../../hooks/useMayHost';
 import { formatCredit } from '../../../lib/hostCreditApi';
@@ -235,7 +236,8 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         key={grant.id}
         testId="pay-access-request"
         tile={<LedgerTile mark={[(grant.user_name || '·').charAt(0).toUpperCase()]} />}
-        title={`${grant.user_name} asks for your pay details`}
+        title={`${grant.user_name} asked to see your payment details`}
+        meta={sinceLine(grant)}
         actions={[
           { label: 'Decline', onClick: () => onDeclinePayAccess?.(grant.id), disabled: payAccessBusy },
           { label: 'Approve', onClick: () => onApprovePayAccess?.(grant.id), disabled: payAccessBusy, primary: true },
