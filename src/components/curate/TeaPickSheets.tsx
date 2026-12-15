@@ -77,7 +77,7 @@ export function plantWords(entry: Pick<TeaCompassEntry, 'plantKind' | 'plantAgeY
 /** One switch: a fact is the seller's word unless checked, which goes without saying (Adrian, 2026-12-15). */
 const SourceToggle: React.FC<{ value: FactSource | null | undefined; label: string; onChange: (value: FactSource) => void }> = ({ value, label, onChange }) => {
   const checked = value === 'checked';
-  return <button type="button" role="switch" aria-checked={checked} aria-label={label} className="btn-quiet btn-sm tap-target"
+  return <button type="button" role="switch" aria-checked={checked} title={label} className="btn-quiet btn-sm tap-target"
     onClick={() => onChange(checked ? 'seller' : 'checked')}>{checked ? 'Checked ✓' : 'Mark as checked'}</button>;
 };
 
