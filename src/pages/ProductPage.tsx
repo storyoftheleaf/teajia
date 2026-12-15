@@ -12,7 +12,7 @@ import { cultivarPath, resolveLineage } from '../components/wisdom/TeaLineage';
 import type { TeaReferenceProduct } from '../components/wisdom/TeaReference';
 import type { TastingItem } from '../components/tasting/TastingSession';
 import { lazyWithRetry } from '../lib/lazyWithRetry';
-import { EmblemLoader } from '../components/shared/EmblemLoader';
+import { TeaOutline } from '../components/shared/SectionSkeleton';
 import type { InventoryItem } from '../types';
 import type { Product } from '../admin/types';
 import { useAppStore } from '../lib/store';
@@ -245,9 +245,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
 
   if (!item && (checkingSeller || linkedProduct.isLoading)) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <EmblemLoader />
-      </div>
+      <TeaOutline />
     );
   }
 
@@ -530,7 +528,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
       </ProductDetailPageContext.Provider>
 
       {/* Tasting session (customers) */}
-      <React.Suspense fallback={<EmblemLoader />}>
+      <React.Suspense fallback={null}>
         <AnimatePresence>
           {tastingItem && (
             <TastingSession

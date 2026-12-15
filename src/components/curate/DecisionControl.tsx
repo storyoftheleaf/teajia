@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import type { CompassDecision, TeaCompassEntry } from './types';

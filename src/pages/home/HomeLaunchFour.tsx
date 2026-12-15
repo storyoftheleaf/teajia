@@ -67,10 +67,11 @@ export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = ''
         <Row
           key={door.accent}
           to={door.to}
+          data-glide
           className="group grid grid-cols-[1.75rem_minmax(0,1fr)_5.25rem] lg:grid-cols-[2.25rem_minmax(0,1fr)_7.5rem] items-center gap-x-3 border-b border-tea-border py-5 lg:py-7 [counter-increment:door] before:content-[counter(door,lower-roman)] before:font-display before:italic before:text-ui-18 before:text-tea-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg"
         >
           <span className="min-w-0">
-            <span className="type-door-title block text-tea-text transition-colors duration-300 group-hover:text-tea-gold">{door.accent}</span>{' '}
+            <span data-glide="title" className="type-door-title block text-tea-text transition-colors duration-300 group-hover:text-tea-gold">{door.accent}</span>{' '}
             <span className="type-door-words mt-1 block break-words text-tea-text-sec">{door.words}</span>
           </span>
           <span

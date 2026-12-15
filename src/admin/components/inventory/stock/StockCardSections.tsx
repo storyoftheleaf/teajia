@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import { Fragment, useCallback, useMemo, useState } from 'react';
 import { useNavigate, type SetURLSearchParams } from 'react-router-dom';
 import { readInventoryFold, withInventoryFold } from '../helpers';

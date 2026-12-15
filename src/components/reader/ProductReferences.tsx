@@ -118,10 +118,11 @@ export function ProductReferenceList({ label, references, className = '' }: {
           <li key={id}>
             <a
               href={href}
+              data-glide
               onClick={e => e.stopPropagation()}
               className="tap-target group inline-flex flex-wrap items-baseline gap-x-2 font-serif text-ui-13 leading-snug text-tea-text hover:text-tea-gold transition-colors"
             >
-              <span className="italic">{name}</span>
+              <span className="italic" data-glide="title">{name}</span>
               {detail && (
                 <>
                   <span className="text-tea-text-dim">&middot;</span>

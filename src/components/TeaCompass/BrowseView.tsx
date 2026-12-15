@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { CapturePhotoImage } from '../curate/CapturePhotoImage';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Search, X, Trash2 } from 'lucide-react';

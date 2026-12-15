@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import React, { useState, useSyncExternalStore } from 'react';
 import { Camera, MapPin, MoreHorizontal } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES as T } from '../../../../designTokens';

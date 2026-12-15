@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { CapturePhotoThumbnail } from '../curate/CapturePhotoImage';
 import { Button } from '../shared/Button';
 import { TeaCodeButton } from '../shared/TeaCodeButton';

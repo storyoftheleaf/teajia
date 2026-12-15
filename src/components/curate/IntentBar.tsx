@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useEffect, useState } from 'react';
 import type { TeaCompassEntry } from './types';
 import { canonicalCurrency } from '../../lib/currency';

@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useEffect, useState } from 'react';
 import { BottomSheet } from './CurateSheet';
 import { api, hasToken } from '../../lib/api';

@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';

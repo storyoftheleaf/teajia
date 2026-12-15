@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import { enteredYear } from '../../enteredYear';
 import React, { useEffect, useState } from 'react';
 import { Check, X } from 'lucide-react';

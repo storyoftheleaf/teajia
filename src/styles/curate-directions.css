@@ -304,11 +304,8 @@ html[data-curate-dir='B'] .tasting-end-question > div > div { background: var(--
    Sizes step down from the name to the small labels, and each family does one
    job: the display serif for the name, figures and headings, the italic serif
    for the quiet facts, the sans for words you tap (Adrian, 2026-11-29). */
-html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-title { font-family: var(--font-display); font-size: var(--fs-ui-30); line-height: var(--lh-tight); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-meta { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
 /* "Next: Want it?" says what the pair right under it already asks, so it is not drawn. */
 html[data-curate-dir='B'][data-curate-wait] .tea-panel-one-page .tea-path-lead[data-next='decide'] { display: none; }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-plain { padding-bottom: var(--space-3); }
 /* Any other next step: a small gold word, then the step in the display serif. */
 html[data-curate-dir='B'] .tea-panel-one-page .tea-path-lead { margin: 0 calc(var(--space-4) * -1); padding-inline: var(--space-4); border-top: var(--border-w) solid var(--tea-border); background: var(--cd-ground-2); }
 html[data-curate-dir='B'] .tea-panel-one-page .tea-path-now { font-family: var(--font-display); font-size: var(--fs-ui-18); }

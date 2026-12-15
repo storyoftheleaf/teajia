@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { Button } from '../shared/Button';
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { isoCurrencyCode } from '../../lib/currency';

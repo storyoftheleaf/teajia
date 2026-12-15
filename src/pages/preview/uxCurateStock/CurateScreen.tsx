@@ -7,6 +7,7 @@
 // record and the reorder, as index.tsx does. The cards are put in the shop's
 // own Curate store; the preview's in-memory storage (installStub) keeps them
 // off the device's real Library.
+import '../../../styles/manage-rooms.css';
 import { useState } from 'react';
 import { BrowseView } from '../../../components/TeaCompass/BrowseView';
 import { CompassEntryDetailPanel } from '../../../components/TeaCompass/CompassEntryDetailPanel';

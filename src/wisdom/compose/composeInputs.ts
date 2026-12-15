@@ -17,6 +17,7 @@ import type { PublicClaim } from '../reference/claims';
 import { appliesTo } from '../reference/listingPassages';
 import { listingFacts } from '../reference/listingFacts';
 import { gradeIdsFor, kitPagesFor, teaNames, type WisdomPageRef } from '../reference/teaMatching';
+import { noticeSubject } from '../reference/noticeHeading';
 import { reviewedLotProse } from '../reference/namedTeaLots';
 import { lotNameNotes, unknownNameWords } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
@@ -77,6 +78,15 @@ const SLOT_KEYS = new Set<string>([...AGE_KEYS, 'ageing', 'brewing', 'brewing-pr
 const isVarietyNotice = (key: string) => key.startsWith('notice-') && key !== 'notice-aged';
 /** "notice-zhi-lan-xiang" reads "Zhi Lan Xiang". */
 const varietyLabel = (key: string) => key.slice('notice-'.length).split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+/**
+ * The plain name a variety's notice is headed by on a tea's page. A newcomer cannot tell a variety
+ * from a person's name (Adrian, 2026-12-15: "Some people might not know that is a strain"), so the
+ * section's own heading wins ("What people often notice in orchid-scented Dancong"), and without one
+ * the variety is followed by its kind ("Zhi Lan Xiang Dancong").
+ */
+const varietyNoticeName = (claim: PublicClaim, kind: string) =>
+  noticeSubject(claim.label)
+    ?? [varietyLabel(claim.sectionKey), kind].filter(Boolean).join(' ');
 /** A tea's own page's sections that are not story: brewing never goes in an entry, the notice has its own slot. */
 const OWN_PAGE_SLOTS = new Set<string>(['brewing', 'common-impressions']);
 
@@ -186,7 +196,7 @@ export function composeInputs(
   const noticeClaim = ownPage ? ownNotice : varietyNotice ?? agedNotice ?? onType('common-impressions');
   if (allowNotice && noticeClaim) {
     const name = ownPage && noticeClaim === ownNotice ? ownPage.label
-      : noticeClaim === varietyNotice ? varietyLabel(noticeClaim.sectionKey)
+      : noticeClaim === varietyNotice ? varietyNoticeName(noticeClaim, styleName(kinds.get(noticeClaim.pageId)?.label ?? mainKit?.label ?? ''))
       : styleName(kinds.get(noticeClaim.pageId)?.label ?? mainKit?.label ?? '');
     fixed.notice = { layer: 'notice', styleName: noticeClaim === agedNotice ? `aged ${name}` : name, text: noticeClaim.text };
     fixed.claimIds.push(noticeClaim.claimId);
