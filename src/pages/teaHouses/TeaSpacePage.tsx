@@ -17,7 +17,8 @@ import { PageOutline } from '../../components/shared/SectionSkeleton';
 import { useSignedIn } from '../../hooks/useMayHost';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
-import { isTeajiaWork, keeperLinkLabel, photosByPart, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
+import { isTeajiaWork, keeperLinkLabel, photosByPart, useSitsAtSpace, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
+import { SitPiece } from '../../components/teaTable/TablePieces';
 
 /**
  * One tea space's own page, /tea-houses/space/:id (Adrian, 2026-12-04): "This
@@ -26,8 +27,9 @@ import { isTeajiaWork, keeperLinkLabel, photosByPart, useTeaSpace, type PublicTe
  * is." The cover photograph with its name and one line on its look; then the
  * owner's answers, each beside one of their photographs (the room and the
  * table; how tea is poured belongs to each sit, not the space: Adrian,
- * 2026-12-15, "It can change every time"); the rest of the photographs; whose space it
- * is; and a seat. Its area shows ("It's the area, not the point"); never an
+ * 2026-12-15, "It can change every time"); the rest of the photographs; what
+ * a guest should know before coming; the sits held here that are on the Tea
+ * table, so the page grows from use; whose space it is; and a way to host here. Its area shows ("It's the area, not the point"); never an
  * address or a map, which stay with guests the host says yes to.
  *
  * Its owner edits it here, on the page as people will see it (Adrian,
@@ -48,6 +50,7 @@ export default function TeaSpacePage() {
   const { id = '' } = useParams();
   const [params] = useSearchParams();
   const query = useTeaSpace(id);
+  const sits = useSitsAtSpace(id).data?.sits ?? [];
   const signedIn = useSignedIn();
   const owner = useTeaSpaceOwner(id, signedIn);
   const editing = owner.owned && params.get('as') !== 'guest';
@@ -131,6 +134,23 @@ export default function TeaSpacePage() {
 
       {!editing && <SpaceWalk space={space} parts={answered} photos={rest} />}
 
+      {editing && (
+        <Band testId="tea-space-edit-before">
+          <h2 className="tsb-kicker">Before you come</h2>
+          <SpaceWords owner={owner} field="before" value={space.before ?? null} label="Before you come" max={200}
+            placeholder="What is always true here: shoes off, no scent." className="tsb-line" testId="tea-space-edit-before-words" />
+        </Band>
+      )}
+
+      {sits.length > 0 && (
+        <Band testId="tea-space-sits">
+          <h2 className="tsb-kicker">Sits here</h2>
+          <div className="tsp-sits">
+            {sits.map(item => <SitPiece key={item.id} item={item} />)}
+          </div>
+        </Band>
+      )}
+
       {editing && answered.length > 0 && (
         <BandRun>
           {answered.map((answer, i) => (
@@ -174,7 +194,7 @@ export default function TeaSpacePage() {
         </Band>
       )}
 
-      {(keeper || served || hostHere) && (
+      {(keeper || served) && (
         <Band label={`Whose space ${space.name} is`} testId="tea-space-people">
           <div className="tsp-people">
             {keeper ? (
@@ -200,18 +220,6 @@ export default function TeaSpacePage() {
                 </p>
               </div>
             )}
-            {hostHere && (
-              <div data-testid="tea-space-host-here">
-                <BandKicker>Host here</BandKicker>
-                <h2 className="tsb-heading">Pour at this space</h2>
-                <p className="tsb-meta">
-                  <Link to={`/account/host?space=${encodeURIComponent(id)}`} className="tap-target inline-flex items-center underline underline-offset-4">
-                    Host a table here
-                  </Link>
-                </p>
-                <p className="tsb-meta">It opens once {served?.name ?? 'its owner'} says yes.</p>
-              </div>
-            )}
           </div>
         </Band>
       )}
@@ -226,13 +234,22 @@ export default function TeaSpacePage() {
           to="/advise"
           testId="tea-space-work"
         />
+      ) : hostHere ? (
+        <ActionBand
+          src={mediaUrl(closing)}
+          title="Host a table"
+          italic="here"
+          line={`Set a sit at ${space.name}. It opens once ${served?.name ?? 'its owner'} says yes.`}
+          to={`/account/host?space=${encodeURIComponent(id)}`}
+          testId="tea-space-host-here"
+        />
       ) : (
         <ActionBand
           src={mediaUrl(closing)}
-          title="Ask for a"
-          italic="seat"
-          line="The next sits, and how to ask for one."
-          to="/events"
+          title="Sit at the"
+          italic="tea table"
+          line="What people have poured, photographed and kept."
+          to="/tea-table"
           testId="tea-space-seat"
         />
       )}
@@ -277,6 +294,12 @@ function SpaceWalk({ space, parts, photos }: { space: PublicTeaSpace; parts: rea
         <Band testId="tea-space-where">
           <h2 className="tsb-kicker">Where</h2>
           <p className="tsb-heading">{space.area}</p>
+        </Band>
+      )}
+      {space.before && (
+        <Band testId="tea-space-before">
+          <h2 className="tsb-kicker">Before you come</h2>
+          <BandLine>{space.before}</BandLine>
         </Band>
       )}
     </>
