@@ -193,6 +193,8 @@ function useHoldRepeat(step: () => void) {
   useEffect(() => stop, []);
   const start = () => {
     stop();
+    // A button that disables itself at the limit stops hearing the release.
+    window.addEventListener('pointerup', stop, { once: true });
     stepRef.current();
     let wait = 360;
     const again = () => {
