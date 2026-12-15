@@ -20,6 +20,10 @@ import { useNavigate, type NavigateFunction } from 'react-router-dom';
 //    found when it has drawn. Without the API, or with reduced motion, the
 //    link opens as it always did.
 
+// Addresses the worker or a static file answers, or that index.tsx picks by
+// pathname when the page first loads: the browser must load these itself.
+const NOT_IN_APP = /^\/(?:oauth|i|media|mcp\/public|tasting-v[23]|preview\/tea-ui)(?:\/|$)|^\/dev\/library-preview\/?$/;
+
 const TITLE = 'glide-title';
 const PHOTO = 'glide-photo';
 
@@ -43,6 +47,7 @@ export function inAppAddress(anchor: HTMLAnchorElement, here: Location = window.
   if (url.origin !== here.origin) return null;
   // The API, and files such as a feed or a PDF, are not pages of the app.
   if (url.pathname.startsWith('/api/') || /\.[a-z0-9]{2,5}$/i.test(url.pathname)) return null;
+  if (NOT_IN_APP.test(url.pathname)) return null;
   // Same page, another place on it: let the browser scroll there.
   if (url.pathname === here.pathname && url.search === here.search && url.hash) return null;
   return url.pathname + url.search + url.hash;

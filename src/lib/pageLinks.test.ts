@@ -28,6 +28,10 @@ describe('inAppAddress', () => {
     expect(inAppAddress(link('/api/auth/google'), here)).toBeNull();
     expect(inAppAddress(link('/shop', { download: '' }), here)).toBeNull();
     expect(inAppAddress(link('/shop', { 'data-reload': '' }), here)).toBeNull();
+    expect(inAppAddress(link('/oauth/authorize?x=1'), here)).toBeNull();
+    expect(inAppAddress(link('/dev/library-preview'), here)).toBeNull();
+    expect(inAppAddress(link('/tasting-v3/'), here)).toBeNull();
+    expect(inAppAddress(link('/dev/library-preview/authorize'), here)).toBe('/dev/library-preview/authorize');
     expect(inAppAddress(link('#notes'), here)).toBeNull();
     expect(inAppAddress(link('/read?x=1#notes'), here)).toBeNull();
   });
