@@ -1,6 +1,7 @@
 import React from 'react';
 import { Drawer } from 'vaul';
 import { Check, ChevronRight, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 /**
  * BottomSheet, a Vaul-backed sheet that slides up from the bottom of the
@@ -189,12 +190,19 @@ export const SheetOption: React.FC<SheetOptionProps> = ({
   </button>
 );
 
-/** A plain line inside a sheet that opens something else: label left, value and a chevron right. */
-export const SheetRow: React.FC<{ label: string; value?: string; onSelect: () => void; ariaLabel?: string }> = ({ label, value, onSelect, ariaLabel }) => (
-  <button type="button" onClick={onSelect} aria-label={ariaLabel} className="tap-target flex min-h-tap w-full items-center justify-between gap-3 border-b border-tea-border py-2 text-left text-ui-14 text-tea-text">
-    <span>{label}</span>
-    <span className="flex items-center gap-1 text-ui-13 text-tea-text-sec">{value}<ChevronRight size={14} aria-hidden="true" /></span>
-  </button>
-);
+/** A plain line that opens something else: label left, value and a chevron right. `to` makes it a link; `hint` is a small second line under the value. */
+export const SheetRow: React.FC<{ label: string; value?: React.ReactNode; hint?: React.ReactNode; onSelect?: () => void; to?: string; ariaLabel?: string; testId?: string }> = ({ label, value, hint, onSelect, to, ariaLabel, testId }) => {
+  const className = 'tap-target flex min-h-tap w-full items-center justify-between gap-3 border-b border-tea-border py-2 text-left text-ui-14 text-tea-text';
+  const body = <>
+    <span className="shrink-0">{label}</span>
+    <span className="flex min-w-0 items-center gap-1 text-right text-ui-13 text-tea-text-sec">
+      <span className="min-w-0">{value}{hint ? <span className="block text-ui-11 text-tea-text-dim">{hint}</span> : null}</span>
+      <ChevronRight size={14} aria-hidden="true" className="shrink-0" />
+    </span>
+  </>;
+  return to
+    ? <Link to={to} aria-label={ariaLabel} className={className} data-testid={testId}>{body}</Link>
+    : <button type="button" onClick={onSelect} aria-label={ariaLabel} className={className} data-testid={testId}>{body}</button>;
+};
 
 export default BottomSheet;
