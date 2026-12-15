@@ -118,6 +118,9 @@ export async function installCompassHarness(page: Page, options?: { staffBundles
     if (route.request().method() === 'GET' && /^\/api\/products\/[^/]+\/photos-from-others$/.test(path)) {
       return route.fulfill({ json: { photos: [] } });
     }
+    // The site search (GlobalSearch) reads the spaces and people lists.
+    if (requestKey === 'GET /api/tea-spaces') return route.fulfill({ json: { houses: [], spaces: [] } });
+    if (requestKey === 'GET /api/people') return route.fulfill({ json: { contributors: [] } });
     if (requestKey === 'GET /api/curate/ar-create/status') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ connected: false }) });
     if (requestKey === 'GET /api/curate/ar-create/links') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ links: [] }) });
     if (options?.contextFailOnce && requestKey === 'POST /api/curate/journeys' && counts.get(requestKey) === 1) {
