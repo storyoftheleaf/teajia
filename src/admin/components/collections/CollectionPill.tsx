@@ -147,7 +147,7 @@ export const CollectionPill: React.FC<CollectionPillProps> = ({ productId }) => 
           disabled={busy}
           aria-label="Choose a collection"
           aria-haspopup="dialog"
-          className="inline-flex items-center pl-1 border-l border-admin-border/60 disabled:opacity-50"
+          className="inline-flex items-center pl-1 border-l border-admin-border/60 disabled:opacity-50 tap-target"
         >
           <ChevronDown size={11} />
         </button>
