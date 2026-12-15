@@ -17,11 +17,6 @@ import { StoryEditProvider, useStoryEditOptional, type PhotoVal } from './read/s
 import EditablePhoto from './read/EditablePhoto';
 // The editor bar is the owner's; visitors never download it.
 const StoryEditorBar = lazyWithRetry(() => import('./read/StoryEditorBar'));
-
-function OwnerEditorBar() {
-  if (!useStoryEditOptional()?.isOwner) return null;
-  return <Suspense fallback={null}><StoryEditorBar corner /></Suspense>;
-}
 import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
 import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip } from './home/HomeLaunchFour';
@@ -33,6 +28,11 @@ import { HomeFind } from './home/HomeFind';
 import { HomeYourTeas, type AddToOrder } from './home/HomeWelcomeBack';
 import { PORCELAIN_PIECE } from './home/magazinePiece';
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
+
+function OwnerEditorBar() {
+  if (!useStoryEditOptional()?.isOwner) return null;
+  return <Suspense fallback={null}><StoryEditorBar corner /></Suspense>;
+}
 
 /**
  * The home page. Cover C from the 2026-09-20 round, built beside the old page
