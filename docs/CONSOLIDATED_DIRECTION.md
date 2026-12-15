@@ -46,8 +46,6 @@ Adrian is ready to run his own sits now. He books them by talking to an assistan
 **Finish line:** Adrian says the day, time, space and teas; an assistant makes the sit and gives him the link; guests from WhatsApp take a seat, sit with nothing asked of them, then open the after page on their own phones, keep a tea, add a photo or a word, and find the sit again later.
 
 - One after page for every kind of sit, replacing the six guest pages a sit can produce today (`/m`, `/after-sit`, `/sit`, `/session`, `/t`, recap).
-- Your sits reachable from Tea table.
-- A host writes the sit's recap from the table's own page; today the only recap editor is in Manage, so hosts who are not staff have none.
 - Before a weighed pour, repeat and interrupt a 5 g pour and its reversal on a 100 g holding; until then record the sit unweighted.
 
 ## 4. Before the table: arriving prepared

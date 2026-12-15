@@ -147,6 +147,9 @@ export interface HostedTableSummary {
   guests: { confirmed: number; requested: number; waitlist: number };
   link: string;
 }
+export interface HostedTableReading { reading: { id: string; slug: string; title: string } | null; pieces: { id: string; title: string }[] }
+export interface HostedTableRecap { words: string; published: boolean; finished: boolean; slug: string }
+
 export interface HostedTableGuest {
   id: string;
   full_name: string;
@@ -336,6 +339,16 @@ export function createTablesApi({ apiUrl, authedFetch }: HostingApiDependencies)
     /** After the table: someone who came without a seat, added by name (and the number they use). */
     addGuestWhoCame: (id: string, guest: { name: string; phone?: string | null }): Promise<{ ok: true; attendee_id: string }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/guests`, { method: 'POST', body: JSON.stringify(guest) }),
+    /** The piece guests are asked to read before coming, and what can be chosen. */
+    reading: (id: string): Promise<HostedTableReading> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/reading`),
+    setReading: (id: string, articleId: string | null): Promise<HostedTableReading> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/reading`, { method: 'PUT', body: JSON.stringify({ article_id: articleId }) }),
+    /** The host's recap of a finished table: words, and whether it is published. */
+    recap: (id: string): Promise<HostedTableRecap> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/recap`),
+    saveRecap: (id: string, words: string, publish: boolean): Promise<HostedTableRecap> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/recap`, { method: 'PUT', body: JSON.stringify({ words, publish }) }),
     thanksLink: (id: string, guestId: string): Promise<{ credential: string; expires_at: string }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/guests/${encodeURIComponent(guestId)}/thanks-link`, { method: 'POST', body: '{}' }),
     // A tea for the table (slice H6). Teajia's shop first, the host's chest second.

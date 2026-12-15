@@ -89,8 +89,8 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
         hint="What's inside"
         icon={<Sparkles {...ICON_PROPS} />}
         links={[
-          { label: 'Journal your sessions', onClick: onOpenSignUp },
-          { label: 'Attend a session', onClick: onOpenEvents },
+          { label: 'Keep the teas you taste', onClick: onOpenSignUp },
+          { label: 'Sit at a table', onClick: onOpenEvents },
         ]}
       />
 
@@ -109,7 +109,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
         hint="For your space"
         icon={<Building2 {...ICON_PROPS} />}
         links={[
-          { label: 'Tea for hotels, studios & retreats', onClick: () => go('/for-your-space') },
+          { label: 'Tea for your business', onClick: () => go('/for-your-space') },
         ]}
       />
 

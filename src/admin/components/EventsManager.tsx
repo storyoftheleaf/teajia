@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { sessionClock } from '../../../shared/sessionClock';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '../../components/shared/Button';
 import { Plus, Calendar, Copy, Bell, Search, X } from 'lucide-react';
@@ -280,9 +281,12 @@ function SessionsList({ linkedSearch, onClearLinkedSearch }: { linkedSearch: str
             const isFull = seatsRemaining <= 0;
             const isPast = new Date(event.eventDate) < new Date();
 
+            // The table's own clock, named, as the invitation shows it.
             const d = new Date(event.eventDate);
-            const dateLabel = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-            const timeStr = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            const clock = sessionClock(event.eventDate, event.timezone);
+            const tableZone = clock && event.timezone ? event.timezone : undefined;
+            const dateLabel = d.toLocaleDateString('en-US', { timeZone: tableZone, weekday: 'short', month: 'short', day: 'numeric' });
+            const timeStr = clock ? (event.timezone ? clock.time : clock.hour) : d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
             const variant = statusToVariant(event.status);
             const location = event.areaHint || event.locationName;
 

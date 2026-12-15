@@ -255,7 +255,7 @@ Never write `/signin?returnTo=...` by hand.
 | A tooltip | `Tooltip` | `src/components/shared/Tooltip.tsx` |
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |
 | Every other icon | `Icons` or `lucide-react` | `src/components/Icons.tsx` |
-| Search across the site (the desktop rail, Cmd+K, and Home's find row `HomeFind`, which opens App's one instance with `?find=1` through `useFindStep`) | `GlobalSearch` | `src/components/shared/GlobalSearch.tsx` |
+| Search across the site (the desktop rail, Cmd+K, and Home's find row `HomeFind`, which opens App's one instance with `?find=1` through `useFindStep`); it finds teas and teaware, articles, sessions, tea spaces, people and Wisdom entries (the Wisdom Base's own `searchHoldings`) | `GlobalSearch` | `src/components/shared/GlobalSearch.tsx` |
 | The account glyph on the rail and the phone bar (the person's head and shoulders) | `AccountMark` | `src/components/AccountMark.tsx` |
 | Notes with voice | `NoteThread`, `useVoiceRecorder` | `src/components/shared/NoteThread.tsx`, `src/hooks/useVoiceRecorder.ts` |
 | "Record a note": one tap starts, the same tap stops, drawn from a recorder's state (`useVoiceRecorder`); used by Source's notes and the Reject sheet | `RecordNoteButton` | `src/components/shared/RecordNoteButton.tsx` |

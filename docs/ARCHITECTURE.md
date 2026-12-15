@@ -30,7 +30,7 @@ This was chosen over:
 | Direct share from Bali | `/store/teajia-bali` | Bali's shop only. Zero trace of Australia. |
 | Direct share from Australia | `/store/teajia-australia` | Australia's shop only. |
 | Google search "teajia" | `/` | Home + magazine + network directory strip |
-| "Find a table" | `/find-a-table` | Grid of all public stores |
+| Tea spaces | `/tea-houses/visit` | The public houses, each opening its storefront (`/find-a-table` opens `/tea-houses`) |
 | Legacy `/shop` bookmark | `/shop` | Still works — aliased to Bali via `/api/products/public` |
 | Sample QR | `/s/:sampleId` | Sample page (unchanged; that's why storefront lives at `/store/:slug`, not `/s/:slug`) |
 

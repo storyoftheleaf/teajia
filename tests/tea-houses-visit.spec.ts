@@ -85,7 +85,7 @@ test('no spaces: one plain sentence, then the ways to sit', async ({ page }) => 
   const empty = page.getByTestId('visit-empty');
   await expect(empty).toContainText('No tea spaces are listed yet.');
   await expect(page.getByRole('heading', { name: 'Ways to sit' })).toBeVisible();
-  await expect(page.getByTestId('visit-take-a-seat')).toHaveAttribute('href', '/find-a-table');
+  await expect(page.getByTestId('visit-take-a-seat')).toHaveAttribute('href', '/events');
   await expect(page.getByRole('list', { name: 'Tea spaces' })).toHaveCount(0);
   await noHorizontalOverflow(page);
 });
