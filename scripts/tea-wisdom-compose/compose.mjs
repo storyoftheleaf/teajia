@@ -24,6 +24,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const ENTRIES = path.join(ROOT, 'data', 'tea-reference', 'entries');
 const RULES = JSON.parse(await fs.readFile(path.join(ROOT, 'scripts', 'tea-wisdom-compose', 'rules.json'), 'utf8'));
 const STYLE = await fs.readFile(path.join(ROOT, 'docs', 'PRODUCT_DESCRIPTION_STYLE.md'), 'utf8');
+// The schema: six ladders, three depths, the span, each ladder's style (Adrian, 2026-12-15).
+const LADDERS = await fs.readFile(path.join(ROOT, 'docs', 'TEA_LADDERS.md'), 'utf8');
 const EXAMPLES = await fs.readFile(path.join(ROOT, 'scripts', 'tea-wisdom-compose', 'examples.md'), 'utf8');
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, index, all) => (
@@ -74,6 +76,9 @@ function writePrompt(inputs, fixes = []) {
 THE HOUSE STYLE GUIDE
 ${STYLE}
 
+THE SCHEMA: HOW A TEA IS TOLD (six ladders, three depths, the span)
+${LADDERS}
+
 HOW AN ENTRY IS BUILT
 - Story paragraphs (one to three), most specific layer first: lot (from the record notes), named, grade, place, age, type.
 - The named layer, when present, is the sourced history of this exact tea. Lead with it, keep its facts exactly as given (names, dates, places, people), and do not add to them. Use only the layers supplied. Skip a missing layer; never guess.
@@ -98,6 +103,9 @@ HOW AN ENTRY IS BUILT
 - Every word in the name that sets the tea apart and that a layer explains (its grade and picking words, its place) is explained, with why it matters: for the place, use the section on why people value it when one is supplied (Adrian, 2026-11-29).
 - leftOutNameWords in the record are words in the name that neither research nor Adrian could explain. Say nothing about them: do not translate, explain or mention them (Adrian, 2026-11-30).
 - The age layer describes how the type usually keeps. Never say or suggest that this lot has gone flat, faded or is past its best; the record does not say how it has aged.
+- Lead with this tea's deepest one or two ladders, as the schema's section 3 chooses them (a mother tree, wild trees, a named mountain, a long age), told in full; give every other ladder one line at most.
+- Write for someone who already drinks loose-leaf tea and is getting into this kind: only what matters for this tea, in everyday words. No keeping or storage tips, no wrapping, stamps or seller trail.
+- Stay inside the span in the schema's section 4: the story and the notice together never pass 400 words. A thin tea is not padded; its whys fill the page and its gaps go to research.
 - Let the story flow: one to two paragraphs usually, joined by sense rather than by layer label. Write ages and counts in words ("thirty-six years").
 
 APPROVED ENTRIES, FOR THE VOICE ONLY (they are ripe pu’er; do not reuse their facts or their process for another kind of tea)
