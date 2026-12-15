@@ -17,7 +17,7 @@ export function HostTableBar({ slug, ended }: { slug: string; ended: boolean }) 
     retry: false,
     staleTime: 60_000,
   });
-  const mine = tables.data?.tables.find(table => table.slug === slug);
+  const mine = tables.data?.tables?.find(table => table.slug === slug);
   if (!mine) return null;
   const to = (part: string) => `${hostTablePath(mine.id)}?part=${part}`;
   return (

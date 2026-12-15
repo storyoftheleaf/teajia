@@ -105,10 +105,10 @@ export const Storefront: React.FC<StorefrontProps> = ({
           It may have moved, or the link may be mistyped.
         </p>
         <Link
-          to="/find-a-table"
+          to="/tea-houses"
           className="btn-primary"
         >
-          Browse the network
+          See the tea spaces
         </Link>
       </div>
     );
@@ -221,13 +221,13 @@ export const Storefront: React.FC<StorefrontProps> = ({
       {/* Network footer */}
       <footer className="border-t border-tea-border mt-8 pt-8 pb-6 text-center">
         <p className="label-caps text-tea-text-dim mb-2">
-          Part of the Teajia network
+          Teajia
         </p>
         <Link
-          to="/find-a-table"
+          to="/tea-houses"
           className="link-text hover:text-tea-text transition-colors"
         >
-          Find another table &rarr;
+          See the tea spaces &rarr;
         </Link>
       </footer>
     </div>

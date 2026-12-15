@@ -4,6 +4,7 @@ import { CartItem as AdminCartItem, Currency, Product } from '../admin/types';
 import { Account, AccountMembership, CartItem as PublicCartItem, CustomerTasting, PlatformRole } from '../types';
 import type { TeaDiscoveryProfile } from '../components/TeaDiscovery/types';
 import { canAddToStoreCart } from './publicCartDomain';
+import { firstVisitCurrency } from './firstVisitCurrency';
 import { minimumOrderGrams, quoteGrams } from './teaPricing';
 import { capTastingJournal } from './tastingJournalCap';
 import { matchesEventTastingEntry } from './tastingAccessors';
@@ -477,9 +478,12 @@ const createdAppStore = create<AppState>()(
       currency: 'USD',
       hasCurrencyPreference: false,
       setCurrency: (currency) => set({ currency, hasCurrencyPreference: true }),
+      // Until a person picks a currency, the shop quotes by where they are,
+      // the same on every page: rupiah in Indonesia, dollars anywhere else.
+      // It used to turn on the first page opened (home kept dollars for good,
+      // a tea link gave rupiah), so one tea had two prices (2026-12-15).
       initializeShopCurrency: (storeSlug) => set((state) => state.hasCurrencyPreference ? state : {
-        currency: storeSlug === 'teajia-bali' ? 'IDR' : state.currency,
-        hasCurrencyPreference: true,
+        currency: storeSlug === 'teajia-bali' ? firstVisitCurrency() : state.currency,
       }),
 
       // Admin State
@@ -771,7 +775,11 @@ const createdAppStore = create<AppState>()(
         // the old implicit "stage groups" default, never a choice, so it moves to
         // the new default; Stage and None are now explicit, remembered values.
         const inventoryGroupBy = saved?.inventoryGroupBy == null ? current.inventoryGroupBy : saved.inventoryGroupBy;
-        return { ...current, ...saved, inventoryGroupBy, hasCurrencyPreference: !!saved?.currency };
+        // Only a picked currency is a preference. Storage written before the
+        // pick was saved holds the default every page wrote; a third currency
+        // there can only have been chosen, dollars and rupiah cannot be told.
+        const pickedCurrency = saved?.hasCurrencyPreference ?? (!!saved?.currency && saved.currency !== 'USD' && saved.currency !== 'IDR');
+        return { ...current, ...saved, inventoryGroupBy, hasCurrencyPreference: pickedCurrency };
       },
       partialize: (state) => ({
         cart: state.cart,
@@ -779,6 +787,7 @@ const createdAppStore = create<AppState>()(
         cartVendorName: state.cartVendorName,
         publicCart: state.publicCart,
         currency: state.currency,
+        hasCurrencyPreference: state.hasCurrencyPreference,
         aiPromptTemplate: state.aiPromptTemplate,
         favoriteTeas: state.favoriteTeas,
         tastingJournal: state.tastingJournal,

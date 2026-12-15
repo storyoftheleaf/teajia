@@ -87,7 +87,6 @@ const GuestInviteClaimPage = lazyWithRetry(() => import('./pages/GuestInviteClai
 const SamplePage = lazyWithRetry(() => import('./pages/SamplePage'));
 const ShareCardPage = lazyWithRetry(() => import('./pages/ShareCardPage'));
 const Storefront = lazyWithRetry(() => import('./components/storefront/Storefront').then(m => ({ default: m.Storefront })));
-const FindATable = lazyWithRetry(() => import('./components/storefront/FindATable').then(m => ({ default: m.FindATable })));
 const TabStyleDemo = lazyWithRetry(() => import('./pages/TabStyleDemo'));
 const PalettePreviewPage = lazyWithRetry(() => import('./pages/PalettePreviewPage'));
 const ArticleEditorHarness = lazyWithRetry(() => import('./pages/ArticleEditorHarness'));
@@ -403,9 +402,8 @@ const AppContent = () => {
   });
   const checkoutContactStore = activeStore?.slug === contactStoreSlug ? activeStore : undefined;
 
-  useEffect(() => {
-    if (isCommerceRoute) useAppStore.getState().initializeShopCurrency(browsingStoreSlug);
-  }, [isCommerceRoute, browsingStoreSlug]);
+  // Every page, not only the shop: the first page opened must not decide the currency.
+  useEffect(() => { useAppStore.getState().initializeShopCurrency(browsingStoreSlug); }, [browsingStoreSlug]);
 
   const [magazineDefaultTab, setMagazineDefaultTab] = useState<'articles' | 'visual' | 'tea-inspire'>('articles');
 
@@ -1338,10 +1336,10 @@ const AppContent = () => {
                 <Route path="/q/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TeaTagScanPage /></Suspense></ErrorBoundary>} />
                 {/* Stock spine step 5: standalone public shelf. /u/ avoids the /t/:token collision. */}
                 <Route path="/u/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ShelfPage /></Suspense></ErrorBoundary>} />
-                <Route path="/find-a-table" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><FindATable /></Suspense></ErrorBoundary>} />
+                <Route path="/find-a-table" element={<Navigate to="/tea-houses" replace />} />
                 {teaHouseRoutes()}
                 {/* Legacy community URL now points to the network directory. */}
-                <Route path="/community" element={<Navigate to="/find-a-table" replace />} />
+                <Route path="/community" element={<Navigate to="/tea-houses" replace />} />
                 <Route path="/store/:slug" element={
                   <ErrorBoundary>
                     <Suspense fallback={<PageOutline />}>

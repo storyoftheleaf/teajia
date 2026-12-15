@@ -161,11 +161,9 @@ export default function TeaHousesVisitPage() {
         position="50% 50%"
         title="Take a"
         italic="seat"
-        to="/find-a-table"
+        to="/events"
         testId="visit-take-a-seat"
-      >
-        <Link to="/events" className={`${T.link} tap-target inline-flex items-center`}>Every date at the table</Link>
-      </ActionBand>
+      />
     </TeaSpaceRoot>
   );
 }

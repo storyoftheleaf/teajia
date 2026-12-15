@@ -71,7 +71,7 @@ export const START_WAYS: StartWay[] = [
     id: 'hosts',
     // Adrian, 2026-12-12: named for what it opens, and no "free" in its lede.
     title: 'Host a table',
-    line: 'Tools for sourcing, stock, and events',
+    line: 'A table of your own, in a space you choose',
     lede: 'Your record is yours. Keep your teas, your tables and your guests in one place.',
     action: 'Host a table',
     to: HOST_TABLE_PATH,

@@ -10,17 +10,41 @@ import { useStepParam } from '../hooks/useStepParam';
 import { teaTableApi } from '../lib/teaTableApi';
 import { teaTableOpen } from '../lib/teaTable';
 import { recapPath } from '../lib/publicSitConnections';
+import { sessionClock } from '../../shared/sessionClock';
+import { SpacePiece } from '../components/teaTable/TablePieces';
+import { useTeaSpaceRooms } from '../components/teaSpace/useTeaSpaceRooms';
+
+const ASK_FOR_A_SEAT = `mailto:hello@teajia.com?subject=${encodeURIComponent('A seat at a table')}`;
 
 // ── Date helpers ─────────────────────────────────────────────────────────────
-function formatDate(dateStr: string) {
+// The table's own clock, the one the invitation shows (shared/sessionClock.ts).
+// The list used to print the viewer's clock with no name, so a guest abroad
+// read one hour here and another on the invitation.
+function formatDate(dateStr: string, timeZone?: string) {
+  const clock = sessionClock(dateStr, timeZone);
   const d = new Date(dateStr);
-  return {
-    day:   d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase(),
-    num:   d.getDate(),
-    month: d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
-    full:  d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
-    time:  d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }),
+  const zone = clock && timeZone ? timeZone : undefined;
+  const part = (options: Intl.DateTimeFormatOptions) => {
+    try { return new Intl.DateTimeFormat('en-US', { timeZone: zone, ...options }).format(d); }
+    catch { return new Intl.DateTimeFormat('en-US', options).format(d); }
   };
+  return {
+    num:   part({ day: 'numeric' }),
+    month: part({ month: 'short' }).toUpperCase(),
+    time:  clock?.hour ?? part({ hour: 'numeric', minute: '2-digit', hour12: true }),
+    // Named only when it is not the viewer's own clock.
+    zone:  clock && viewerClockDiffers(d, timeZone) ? clock.zone : null,
+  };
+}
+
+function viewerClockDiffers(at: Date, timeZone?: string): boolean {
+  if (!timeZone) return false;
+  try {
+    const wall = (zone?: string) => new Intl.DateTimeFormat('en-US', { timeZone: zone, dateStyle: 'short', timeStyle: 'short' }).format(at);
+    return wall(timeZone) !== wall();
+  } catch {
+    return false;
+  }
 }
 
 // ── List row card (§8, divide-y list rows) ──────────────────────────────────
@@ -33,7 +57,7 @@ interface EventRowProps {
 
 const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast, to }) => {
   const navigate = useNavigate();
-  const { num, month, time } = formatDate(event.eventDate);
+  const { num, month, time, zone } = formatDate(event.eventDate, event.timezone);
   const seats = event.seatsRemaining ?? (event.totalCapacity - (event.confirmedCount ?? 0));
   const isFull = !isPast && seats <= 0;
 
@@ -54,7 +78,8 @@ const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast, to }) => 
         >
           {num}
         </span>
-        <span className="text-ui-10 text-tea-text-dim mt-1">{time}</span>
+        <span className="num text-ui-10 text-tea-text-dim mt-1 whitespace-nowrap">{time}</span>
+        {zone && <span className="text-ui-10 text-tea-text-dim whitespace-nowrap">{zone}</span>}
       </div>
 
       {/* Body column */}
@@ -234,6 +259,7 @@ const EventsPage: React.FC = () => {
 
   const visible = filter === 'upcoming' ? upcoming : past;
   const isPastView = filter === 'past';
+  const { rooms } = useTeaSpaceRooms();
 
   return (
     <div
@@ -271,18 +297,28 @@ const EventsPage: React.FC = () => {
               </Button>
             </div>
           ) : visible.length === 0 ? (
-            <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
+            <div className="flex flex-col items-center text-center max-w-sm mx-auto py-14 px-6" data-testid="sessions-empty">
               <p
-                className="text-ui-17 text-tea-text mb-2"
+                className="text-ui-22 text-tea-text mb-2"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
-                {isPastView ? 'No past sessions yet' : 'No upcoming sessions'}
+                {isPastView ? 'No past sessions yet' : 'No table is open right now'}
               </p>
-              <p className="text-ui-12 text-tea-text-dim leading-relaxed">
+              <p className="text-ui-14 text-tea-text-sec leading-relaxed">
                 {isPastView
                   ? 'Past sessions will appear here once they have wrapped.'
-                  : 'New events are announced through the Teajia community. Check back soon.'}
+                  : 'Ask for a seat and we will write back.'}
               </p>
+              {/* "Come to a table" at the foot of every page lands here, so a
+                  quiet day still has a way forward: ask, or see what happened. */}
+              {!isPastView && (
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <a className="btn-primary" href={ASK_FOR_A_SEAT}>Ask for a seat</a>
+                  {past.length > 0
+                    ? <Button type="button" variant="secondary" onClick={() => setFilter('past')}>Tables that happened</Button>
+                    : teaTableOpen() && <Link className="btn-secondary" to="/tea-table">The Tea Table</Link>}
+                </div>
+              )}
             </div>
           ) : (
             visible.map((ev) => (
@@ -291,6 +327,13 @@ const EventsPage: React.FC = () => {
             ))
           )}
         </div>
+
+        {/* While no table is open, the rooms where tables are set. */}
+        {!isPending && !isError && !isPastView && visible.length === 0 && rooms.some(space => space.photos.length > 0) && (
+          <section aria-label="Where tables are set" data-testid="sessions-empty-spaces">
+            {rooms.filter(space => space.photos.length > 0).slice(0, 3).map(space => <SpacePiece key={space.id} space={space} />)}
+          </section>
+        )}
 
         {/* The join screen takes the six-digit code a host reads out at a
             session. It had no door; this is it. */}

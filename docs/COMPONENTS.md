@@ -160,6 +160,7 @@ There is one cart. A collection's or invoice's Add goes into it.
 | A session's invitation as one pass: photo, when, where, host, seats taken, the ask under a tear line | `InvitationPass`, `SeatDots` | `src/components/events/InvitationPass.tsx` |
 | The ask for a seat on a page, not in a sheet (name, WhatsApp, opt-in, sign-in) | `RSVPFormSheet` with `inline` | `src/components/events/RSVPFormSheet.tsx` |
 | The host's strip on their own table's public page (`/event/:slug`): before it, Guests and Teas; after it, Who came and thank-yous and Teas poured, opening `/account/host/:id?part=` | `HostTableBar` | `src/components/events/HostTableBar.tsx` |
+| Two things a host does on their own table's page, not in Manage (Adrian, 2026-12-15): write the recap (Save, Publish, Take it back; the guests who came read it at once, Publish also offers it to the Tea Table), and choose the piece guests read before coming (one choice, saved as made) | `HostTableRecap`, `HostTableReading` | `src/components/host/HostTableRecap.tsx`, `src/components/host/HostTableReading.tsx`; server `worker/src/hostTableRecap.ts`, `hostTableReading.ts` |
 | A phone number a person types (country picker, then the number; value is the whole number) | `PhoneNumberInput` | `src/components/shared/PhoneNumberInput.tsx` |
 | Country calling codes for a phone field (list, the browser's region) | `DIAL_COUNTRIES`, `guessDialCountry`, `dialCountryFor` | `src/lib/dialCodes.ts` |
 | The guest's own pass once asked: seat state, bring someone, keep it in the account | `YourPass` | `src/components/events/YourPass.tsx` |
@@ -256,7 +257,7 @@ Never write `/signin?returnTo=...` by hand.
 | A tooltip | `Tooltip` | `src/components/shared/Tooltip.tsx` |
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |
 | Every other icon | `Icons` or `lucide-react` | `src/components/Icons.tsx` |
-| Search across the site (the desktop rail, Cmd+K, and Home's find row `HomeFind`, which opens App's one instance with `?find=1` through `useFindStep`) | `GlobalSearch` | `src/components/shared/GlobalSearch.tsx` |
+| Search across the site (the desktop rail, Cmd+K, and Home's find row `HomeFind`, which opens App's one instance with `?find=1` through `useFindStep`); it finds teas and teaware, articles, sessions, tea spaces, people and Wisdom entries (the Wisdom Base's own `searchHoldings`) | `GlobalSearch` | `src/components/shared/GlobalSearch.tsx` |
 | The account glyph on the rail and the phone bar (the person's head and shoulders) | `AccountMark` | `src/components/AccountMark.tsx` |
 | Notes with voice | `NoteThread`, `useVoiceRecorder` | `src/components/shared/NoteThread.tsx`, `src/hooks/useVoiceRecorder.ts` |
 | "Record a note": one tap starts, the same tap stops, drawn from a recorder's state (`useVoiceRecorder`); used by Source's notes and the Reject sheet | `RecordNoteButton` | `src/components/shared/RecordNoteButton.tsx` |

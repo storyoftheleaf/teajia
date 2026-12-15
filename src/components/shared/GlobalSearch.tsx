@@ -10,12 +10,17 @@ import { useInventory } from '../../context/InventoryContext';
 import { ContentType } from '../../types';
 import { api } from '../../lib/api';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
+import { useTeaSpaceRooms } from '../teaSpace/useTeaSpaceRooms';
+import { isBandFilm } from '../teaSpace/TeaSpaceBands';
+import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
+import { mediaUrl } from '../../lib/mediaUrl';
+import { useContributors } from '../../hooks/useContributor';
 
 // ── Result types ──────────────────────────────────────────────
 
 interface SearchResult {
   id: string;
-  type: 'product' | 'article' | 'story' | 'dbarticle' | 'event';
+  type: 'product' | 'article' | 'story' | 'dbarticle' | 'event' | 'space' | 'person' | 'wisdom';
   title: string;
   subtitle: string;
   category?: string;
@@ -55,6 +60,12 @@ interface PublicEventLite {
   hero_image?: string;
   venue_name?: string;
 }
+
+/** A space's first still photograph, ready to show. */
+const stillOf = (photos: string[]): string | undefined => {
+  const still = photos.find(src => !isBandFilm(src));
+  return still ? mediaUrl(still) : undefined;
+};
 
 // ── Component ─────────────────────────────────────────────────
 
@@ -134,6 +145,20 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
     return (d.events || []) as PublicEventLite[];
   }, [publicEventsRaw]);
 
+  // Tea spaces and people come from the lists their own pages already hold.
+  const { rooms, work } = useTeaSpaceRooms();
+  const spaces = useMemo(() => [...rooms, ...work], [rooms, work]);
+  const { data: people = [] } = useContributors();
+
+  // The Wisdom Base answers with its own search, fetched only once search is
+  // open so its records stay out of the first download.
+  const { data: searchWisdom } = useQuery({
+    queryKey: ['wisdom', 'search-holdings'],
+    queryFn: () => import('../../pages/wisdom/wisdomShared').then(m => m.searchHoldings),
+    staleTime: Infinity,
+    enabled: isOpen,
+  });
+
   // Build fuse indexes
   const productFuse = useMemo(
     () =>
@@ -196,6 +221,38 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
         ignoreLocation: true,
       }),
     [publicEvents]
+  );
+
+  const spaceFuse = useMemo(
+    () =>
+      new Fuse(spaces, {
+        keys: [
+          { name: 'name', weight: 2 },
+          { name: 'line', weight: 1 },
+          { name: 'area', weight: 0.8 },
+        ],
+        threshold: 0.35,
+        includeScore: true,
+        ignoreLocation: true,
+      }),
+    [spaces]
+  );
+
+  const personFuse = useMemo(
+    () =>
+      new Fuse(people, {
+        keys: [
+          { name: 'display_name', weight: 2 },
+          { name: 'chinese_name', weight: 2 },
+          { name: 'business_name', weight: 1 },
+          { name: 'role', weight: 0.8 },
+          { name: 'own_line', weight: 0.5 },
+        ],
+        threshold: 0.3,
+        includeScore: true,
+        ignoreLocation: true,
+      }),
+    [people]
   );
 
   const navigateAndClose = useCallback(
@@ -275,8 +332,43 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
       };
     });
 
-    return [...productHits, ...dbArticleHits, ...storyHits, ...eventHits];
-  }, [query, productFuse, storyFuse, dbArticleFuse, eventFuse, navigateAndClose, navigate, onClose]);
+    const spaceHits = spaceFuse.search(query, { limit: 4 }).map(r => {
+      const space = r.item;
+      return {
+        id: `space-${space.id}`,
+        type: 'space' as const,
+        title: space.name,
+        subtitle: space.line || '',
+        category: 'Tea space',
+        image: stillOf(space.photos),
+        action: () => navigateAndClose(teaSpacePath(space.id)),
+      };
+    });
+
+    const personHits = personFuse.search(query, { limit: 4 }).map(r => {
+      const person = r.item;
+      return {
+        id: `person-${person.id}`,
+        type: 'person' as const,
+        title: person.display_name,
+        subtitle: [person.chinese_name, person.role || person.business_name].filter(Boolean).join(' · '),
+        category: 'People',
+        image: person.avatar_url || person.card_image_url || undefined,
+        action: () => navigateAndClose(`/people/${encodeURIComponent(person.id)}`),
+      };
+    });
+
+    const wisdomHits = (searchWisdom?.(query, 5) ?? []).map(hit => ({
+      id: `wisdom-${hit.to}`,
+      type: 'wisdom' as const,
+      title: hit.name,
+      subtitle: [hit.chineseName, hit.holding, hit.where].filter(Boolean).join(' · '),
+      category: 'Wisdom',
+      action: () => navigateAndClose(hit.to),
+    }));
+
+    return [...productHits, ...dbArticleHits, ...storyHits, ...eventHits, ...spaceHits, ...personHits, ...wisdomHits];
+  }, [query, productFuse, storyFuse, dbArticleFuse, eventFuse, spaceFuse, personFuse, searchWisdom, navigateAndClose, navigate, onClose]);
 
   // Group results by type. Legacy localStorage Stories are surfaced under their
   // own heading so it is clear they aren't synced with the server.
@@ -290,6 +382,10 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
     if (products.length > 0) groups.push({ label: 'Products', items: products });
     if (dbArticles.length > 0) groups.push({ label: 'Articles', items: dbArticles });
     if (events.length > 0) groups.push({ label: 'Sessions', items: events });
+    const of = (type: SearchResult['type']) => results.filter(r => r.type === type);
+    if (of('space').length > 0) groups.push({ label: 'Tea spaces', items: of('space') });
+    if (of('person').length > 0) groups.push({ label: 'People', items: of('person') });
+    if (of('wisdom').length > 0) groups.push({ label: 'Wisdom', items: of('wisdom') });
     if (stories.length > 0) groups.push({ label: 'Your journal', items: stories });
     return groups;
   }, [results]);

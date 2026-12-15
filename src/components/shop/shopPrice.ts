@@ -166,9 +166,23 @@ export function useShopPrice(): ShopPrice {
   const quotedIn = localised && rateToUsd(rates, currency) !== null ? isoCurrencyCode(currency) : 'USD';
   const symbol = CURRENCY_SYMBOLS[quotedIn as CostCurrency] ?? quotedIn;
 
-  const total = useCallback(
+  // One spelling for a price across the shop (Adrian, 2026-12-15): the short
+  // symbol touching the figure, "Rp554k" as "$30". The list wrote it that way
+  // while the tea page and the order total led with the code ("IDR 554k"), so
+  // one tea read as two prices on the way to the order.
+  const codedTotal = useCallback(
     (usd: number) => (localised ? formatCurrency(Math.ceil(usd), currency, rates) : fmtShopPrice(usd)),
     [localised, currency, rates],
+  );
+  const total = useCallback(
+    (usd: number) => {
+      const plain = stripCode(codedTotal(usd));
+      const lead = /^[~-]/.test(plain) ? plain[0] : '';
+      // A currency with no symbol of its own (AUD) keeps its code, set off by a space.
+      const glue = /^[A-Z]{3}$/.test(symbol) ? ' ' : '';
+      return lead + symbol + glue + plain.slice(lead.length);
+    },
+    [codedTotal, symbol],
   );
 
   // A rate needs its precision. formatCurrency rounds up and drops decimals,
@@ -188,16 +202,8 @@ export function useShopPrice(): ShopPrice {
     [total],
   );
 
-  // A leading "~" (a rate we do not hold) or minus stays in front of the
-  // symbol, because both change what the figure means.
-  const symbolTotal = useCallback(
-    (usd: number) => {
-      const plain = plainTotal(usd);
-      const lead = /^[~-]/.test(plain) ? plain[0] : '';
-      return lead + symbol + plain.slice(lead.length);
-    },
-    [plainTotal, symbol],
-  );
+  // `total` is already the symbol form; the name stays for the lists that ask for it.
+  const symbolTotal = total;
 
   const rate = useCallback(
     (usdPerGram: number) => ({

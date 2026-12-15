@@ -199,7 +199,7 @@ test('old Craft addresses open where each piece went', async ({ page }) => {
 });
 
 test('old addresses keep working', async ({ page }) => {
-  for (const path of ['/advise', '/tea-houses', '/spaces', '/find-a-table', '/people', '/events', '/wisdom', '/wisdom/glossary']) {
+  for (const path of ['/advise', '/tea-houses', '/spaces', '/people', '/events', '/wisdom', '/wisdom/glossary']) {
     await page.goto(path);
     await expect(page).toHaveURL(new RegExp(`${path.replace(/\//g, '\\/')}(\\?.*)?$`));
     await expect(page.getByRole('heading', { name: '404', exact: true })).toHaveCount(0);

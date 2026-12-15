@@ -18,8 +18,7 @@
  * Built in the exact frame `ReadIndex.tsx` established (ImmersiveRoot, the
  * masthead, the two-column contents + sticky cover rail, the same reveal and
  * owner-draft behaviour). Every row answers to `lessonsLive.ts`: a visitor
- * sees live rows as links, soon rows as a title with no way in, and never a
- * draft. Photos: the page keeps StoryEditProvider slug="craft" on purpose, so
+ * sees live rows as links, and never a soon row or a draft (2026-12-15). Photos: the page keeps StoryEditProvider slug="craft" on purpose, so
  * every photograph Adrian already placed on Craft's covers stays where it is.
  */
 import React, { useMemo, useState } from 'react';
@@ -59,7 +58,9 @@ function lessonEffectiveState(item: LessonItem, states?: ReadPublishOverrides): 
   return state;
 }
 function lessonItemVisible(item: LessonItem, isOwner: boolean, states?: ReadPublishOverrides): boolean {
-  return isOwner || lessonEffectiveState(item, states) !== 'draft';
+  // A lesson not yet written is shown to nobody but its editors (Adrian,
+  // 2026-12-15): a visitor sees what can be opened and nothing else.
+  return isOwner || lessonEffectiveState(item, states) === 'live';
 }
 
 // ── Data ──────────────────────────────────────────────────────────────────
@@ -411,7 +412,7 @@ const LessonsIndex: React.FC = () => {
   );
 
   const piecesLabel = `${numberWord(liveCount)} ${liveCount === 1 ? 'piece' : 'pieces'}`;
-  const eyebrowLabel = soonCount > 0 ? `${piecesLabel} · ${numberWord(soonCount)} coming` : piecesLabel;
+  const eyebrowLabel = isOwner && soonCount > 0 ? `${piecesLabel} · ${numberWord(soonCount)} coming` : piecesLabel;
 
   // The rail shows only covers the viewer can open (a soon or draft row
   // never earns a photographed cover), lead first, in the order COVERS
@@ -505,9 +506,8 @@ const LessonsIndex: React.FC = () => {
               </div>
             )}
 
-            {/* COMING SOON: an image of what will be built, then "coming
-                soon", never a link. */}
-            <div style={{ marginTop: 28 }}>
+            {/* COMING SOON: what is being built, shown to its editors only. */}
+            {isOwner && <div style={{ marginTop: 28 }}>
               <div style={{ fontFamily: F.ui, fontSize: 'var(--fs-ui-10)', fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 14 }}>
                 Coming soon
               </div>
@@ -526,7 +526,7 @@ const LessonsIndex: React.FC = () => {
                   );
                 })}
               </div>
-            </div>
+            </div>}
           </aside>
         </div>
 
