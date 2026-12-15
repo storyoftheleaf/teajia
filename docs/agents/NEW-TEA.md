@@ -24,19 +24,26 @@ the cost, the amount, his words, his photos, and the seller's answers.
 | 3 Money and stock | Cost, grams, freight, price | [money.md](../claude/money.md) |
 | 4 File it | Curate record, V..T.. code, shop product | [Curate intake](../claude/curate-intake.md) |
 | 5 Wisdom first | Every word of the name has its page; what people notice | [TEA-WISDOM-AGENTS.md](TEA-WISDOM-AGENTS.md) |
-| 5b The writing | The page's five parts and About this tea in layer order | [the schema](../PRODUCT_DESCRIPTION_STYLE.md#the-listing-part-by-part-the-schema) |
+| 5b The writing | The tea's ladders, leads and depths | [TEA_LADDERS.md](../TEA_LADDERS.md) |
 | 6 His words | Three versions of his story, tasting words | [tea-story skill](../../.claude/skills/tea-story/SKILL.md) |
 | 7 Photos | Asked for last, once everything else is ready | tea-story step 5 |
 | 8 Publish | On his yes; live link back with T code, total and place | tea-story step 6 |
 
 ## 1. Read the label
 
-- **Three names, each in its place (Adrian, 2026-12-15).** The English name is the
-  given name, the page's big title (*Aged Mother Tree Dancong*). The pinyin is the
-  product name, in italics under it (*Chen Nian Mu Shu Dancong*), word by word,
-  keeping the shop's spelling of words it already uses (Dancong, Shou). The
-  characters go in the Chinese name field exactly as printed (陳年母樹單丛), and
-  that is the only place they show.
+- **Three names, one job each (Adrian, 2026-12-15).**
+  1. **Title, English** (`given_name`, the big line): what sets this lot apart,
+     most specific word first, ending with the kind of tea: line or place, then
+     the word that sets it apart, then the kind. Three to five words. No age or
+     praise words (aged, vintage, premium, old): the year shows beside it
+     ("We don't need things like aged written on it"). *Jilong Kan Mother Tree Dancong*.
+  2. **Pinyin** (`product_name`, italic under it): the label read aloud, exactly as
+     printed, word by word, keeping the shop's spelling of words it already uses
+     (Dancong, Shou). Nothing added, nothing dropped. The kind may repeat here only
+     because the label prints it: this line is how the label sounds, not a second
+     title. *Chen Nian Mu Shu Dancong*.
+  3. **Characters** (`chinese_name`): exactly as printed (陳年母樹單丛), and that
+     is the only place they show.
 - Give him each word's meaning in one line. Every word that sets the tea apart
   becomes a Wisdom need in step 5.
 - Net weight is the pack size. A stamp such as 珍藏 (reserve) is a lot fact. A seal
@@ -47,9 +54,8 @@ the cost, the amount, his words, his photos, and the seller's answers.
   (产区), and the tree's age (树龄). For the first tea the seller answered
   是微小产区鸡笼刊的母树 / 香型属于芝兰香 树龄300年左右: line Jilong Kan, aroma
   type Zhi Lan Xiang, tree about 300 years.
-- **The line goes in the name when the seller names it** (Adrian, 2026-12-15): the
-  English title and the pinyin both carry it (*Aged Jilong Kan Mother Tree Dancong*,
-  *Chen Nian Jilong Kan Mu Shu Dancong*); the characters stay exactly as printed.
+- **The line goes in the title when the seller names it** (Adrian, 2026-12-15):
+  *Jilong Kan Mother Tree Dancong*. The pinyin and the characters stay as printed.
   Seller's facts go in the Curate record (`cultivar` for line and aroma type,
   `age_quoted` for tree age, with "(seller)").
 - **A word on the label is a source description, not a variety, until research
@@ -133,12 +139,11 @@ type or variety through its own `notice-<variety>` section on the type page
 comes before the type's own lines. When a variety has no notice yet, write one
 through the chain before composing. The type's general line is the last resort.
 
-**Write it to the schema.** The lot's `description` and the composed About this
-tea follow [the listing schema](../PRODUCT_DESCRIPTION_STYLE.md#the-listing-part-by-part-the-schema):
-this lot, the name word by word, place, its years, the kind, then what people
-notice. For an aged tea, how and where it was kept is the fact a careful buyer
-most wants: take it from the vendor's record first (step 2), and ask only when
-the record is empty.
+**Write it to the ladders.** Which ladders the tea stands on, which one leads and
+how deep each goes decide what its page says: [TEA_LADDERS.md](../TEA_LADDERS.md).
+For an aged tea, how and where it was kept is the fact a careful buyer most wants:
+take it from the vendor's record first (step 2), and ask only when the record is
+empty.
 
 ## 6 to 8. His words, photos, publish
 

@@ -55,37 +55,13 @@ The knowledge stays on the page where the reader is choosing: no "Read more in
 Wisdom" under each part (Adrian, 2026-12-15), and the page reads in one order, the
 tea's own text, then its strain and place, then what people notice.
 
-### About this tea, in order
+### About this tea: the ladders
 
-Two to five short paragraphs with the notice, 120 to 220 words, in the composer's
-layer order (`scripts/tea-wisdom-compose/compose.mjs`: lot, named, grade, place,
-age, type, then the notice). Skip any layer the record cannot support; never fill
-one with guesses. Join layers by sense, not by label. The first sentence carries
-the most, because it is what shows before Read more.
-
-1. **This lot** (`lot`). What this leaf is and where it came from, most specific
-   fact first: the bush, village or maker, the year. Only
-   this lot's own facts; this is the tea's `description`. A true small number
-   builds more trust than any adjective ("about 300 years old", "made in 2006").
-2. **The name, in plain words** (`named`, `grade`). The words of the name that set
-   the tea apart and are not already plain in the English title (memory
-   `tea-description-voice`), each told in everyday words: what it means for this
-   leaf, not a definition. Most specific first. The meaning comes from that word's
-   Wisdom page; a name one maker gave one lot comes from
-   `src/wisdom/reference/lotNames.ts`.
-3. **The place** (`place`). The narrowest place, in a sentence or two from Wisdom.
-4. **Its years** (`age`, aged or kept teas only). How long, and how it was kept
-   when the record says. On an aged tea the keeping is what a careful buyer most
-   wants to know; ask the seller for it (NEW-TEA.md step 2) rather than guess.
-5. **The kind** (`type`). The narrowest kind the tea is (aroma type, line), never
-   the family's basics, and only what is particular to it.
-6. **What people often notice in <the narrowest kind>.** Always last, always about
-   the kind, never claimed for this lot (memory `tea-wisdom-type-knowledge`). The
-   narrowest kind is the aroma type, line or variety, not the family (NEW-TEA.md
-   step 5). Shown under "<kind> in general".
-
-No brewing on the page (brewing lives on the Wisdom type page, gongfu only). No
-price, stock, freight or vendor names. No paragraph about the description itself.
+What About this tea talks about, how deep, and in which order is
+[TEA_LADDERS.md](TEA_LADDERS.md): this lot first, then the ladder the tea stands
+deepest on in full, every other ladder in one line, and what people notice in the
+narrowest kind last. No brewing, price, stock, freight or vendor names, and no
+paragraph about the description itself.
 
 ### What we take from other tea writers (2026-12-15)
 
@@ -106,22 +82,6 @@ claim against a live page before quoting it.
   the name explained word by word. Leave: the brewing guide on the listing.
 - **white2tea** sells on wit and withholds origin. Leave all of it: Teajia's
   trust comes from saying everything that is known, plainly.
-
-### A worked example (Aged Jilong Kan Mother Tree Dancong, 2026-12-15, third draft)
-
-The first draft spoke to experts (packaging, every pinyin word glossed, "line" and
-"cuttings" unexplained). The second spoke to beginners ("Dancong is an oolong ...
-nothing is added") and the page under it gave a fresh-roast storage tip. The third:
-
-> This leaf is from the Jilong Kan mother bush on Phoenix Mountain, the plant,
-> about 300 years old, that every Jilong Kan bush was grown from. It was made in
-> 2006 and put away as a treasured reserve.
->
-> Jilong Kan, chicken-coop cover, is named for the old bush's shape. It is one of
-> the Zhi Lan Xiang lines, the orchid-scented Dancong.
->
-> **Zhi Lan Xiang in general.** A fine orchid scent that lasts, a full, sweet cup,
-> and a sweetness that comes back after swallowing.
 
 ## The voice (Adrian's house voice — this is the core rule)
 

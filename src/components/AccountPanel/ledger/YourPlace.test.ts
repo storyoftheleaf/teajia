@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { placeSteps, pouringMeta } from './YourPlace';
 
 describe('your place', () => {
-  it('offers a tea first, then who they are, then how guests pay', () => {
+  it('offers a tea first, then who they are, and never asks how they are paid', () => {
     const none = { hasProfile: false, identityReady: false, isPublished: false, publishedPaymentMethods: 0 };
     const done = { hasProfile: true, identityReady: true, isPublished: true, publishedPaymentMethods: 1 };
-    expect(placeSteps({ hasTea: false, person: none }).map(step => step.id)).toEqual(['tea', 'you', 'pay']);
+    expect(placeSteps({ hasTea: false, person: none }).map(step => step.id)).toEqual(['tea', 'you']);
     expect(placeSteps({ hasTea: true, person: { ...done, identityReady: false } }).map(step => step.id)).toEqual(['you']);
     expect(placeSteps({ hasTea: true, person: done })).toEqual([]);
   });
