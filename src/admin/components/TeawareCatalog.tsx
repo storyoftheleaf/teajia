@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Loader2, Plus, Search, ArrowUpDown, ArrowUp, ArrowDown, Pencil, EyeOff, Sparkles,  LayoutGrid, LayoutList } from 'lucide-react';
+import { Plus, Search, ArrowUpDown, ArrowUp, ArrowDown, Pencil, EyeOff, Sparkles,  LayoutGrid, LayoutList } from 'lucide-react';
 import { TeaCup } from '../../components/TeaCupIcon';
 import { motion } from 'framer-motion';
 import Fuse from 'fuse.js';
