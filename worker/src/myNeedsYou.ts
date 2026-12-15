@@ -10,7 +10,10 @@
 //    (teaRequests.ts).
 //
 // Asks to host at one of their tea spaces have their own read already
-// (GET /api/me/space-asks), which Your Table calls beside this one. Nothing
+// (GET /api/me/space-asks), which Your Table calls beside this one; `waiting`
+// counts them, and seats asked for at their tables, so the dot on the person
+// icon lights for anything that waits (Adrian, 2026-12-15: "inside the app you
+// should get alerts right away"). Nothing
 // here writes or sends anything. Only the public face of a sit is answered.
 import { attendeeIdentitySql } from './seatRequest';
 import type { MyNeedsYou } from '../../src/lib/myNeedsYouTypes';
@@ -29,7 +32,7 @@ const HOSTED = `e.host_user_id = ? AND COALESCE(e.lifecycle_status, '') NOT IN (
 
 export async function readMyNeedsYou(db: D1Database, userId: string, now: Date): Promise<MyNeedsYou> {
   const at = now.toISOString();
-  const [offers, photos, teas] = await Promise.all([
+  const [offers, photos, teas, counts] = await Promise.all([
     db.prepare(
       `SELECT a.id, e.title, e.slug, e.event_date, e.timezone, e.flyer_image_url AS photo, a.claim_expires_at AS until
          FROM event_attendees a
@@ -60,8 +63,21 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
         ORDER BY min(r.created_at)
         LIMIT 6`,
     ).bind(userId, at).all<MyNeedsYou['tea_asks'][number]>(),
+    db.prepare(
+      `SELECT
+         (SELECT count(*) FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
+           WHERE ${HOSTED} AND a.status = 'requested'
+             AND substr(COALESCE(e.event_end_date, e.event_date), 1, 10) >= substr(?, 1, 10)) AS seat_asks,
+         (SELECT count(*) FROM tea_space_asks s
+            JOIN accounts o ON o.id = s.space_account_id
+            JOIN events se ON se.id = s.event_id AND se.account_id = s.event_account_id
+           WHERE o.personal_inventory_user_id = ? AND o.owner_user_id = o.personal_inventory_user_id AND o.status = 'active'
+             AND s.status = 'asked' AND se.event_date >= datetime('now', '-1 day')) AS space_asks`,
+    ).bind(userId, at, userId).first<{ seat_asks: number; space_asks: number }>(),
   ]);
+  const others = Number(counts?.seat_asks ?? 0) + Number(counts?.space_asks ?? 0);
   return {
+    waiting: (offers.results?.length ?? 0) + (photos.results?.length ?? 0) + (teas.results?.length ?? 0) + others,
     seat_offers: offers.results ?? [],
     guest_photos: (photos.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
     tea_asks: (teas.results ?? []).map(row => ({ ...row, count: Number(row.count) })),

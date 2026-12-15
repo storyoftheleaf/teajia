@@ -12,8 +12,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type HostedTableSummary } from '../../../lib/api';
 import { MY_SEATS_KEY, type MySeat } from '../../../lib/mySeatsTypes';
 import { fetchMySeats } from '../../../lib/mySeatsApi';
-import { MY_NEEDS_YOU_KEY } from '../../../lib/myNeedsYouTypes';
-import { fetchMyNeedsYou } from '../../../lib/myNeedsYouApi';
+import { useMyNeedsYou, NEEDS_YOU_POLL_MS } from '../../../hooks/useNeedsYouWaiting';
 import { yourTablePlaceOpen } from '../../../lib/yourTablePlace';
 import { MY_FAVOURITES_KEY } from '../../../lib/favouritesTypes';
 import { ADD_CHEST_TEA_PATH, tasteChestTeaPath, type CellarItem } from '../../../lib/teaChestTypes';
@@ -174,7 +173,9 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
     queryKey: ['me-tables', user?.email],
     queryFn: () => api.tables.list().catch(() => ({ tables: [] as HostedTableSummary[] })),
     enabled: signedIn && tablesOpen,
-    staleTime: 60_000,
+    staleTime: 15_000,
+    // Who is coming, as it changes (Adrian, 2026-12-15).
+    refetchInterval: NEEDS_YOU_POLL_MS,
     retry: false,
   });
   const chest = useQuery({ queryKey: ['cellar'], queryFn: () => api.cellar.list(), enabled: signedIn, staleTime: 60_000, retry: false });
@@ -182,7 +183,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   // What waits on the person that nothing else tells them about: a seat offered
   // to them, guests' photographs and tea asks at their tables, and hosts asking
   // to pour at their tea space (answered here, in place).
-  const needsYou = useQuery({ queryKey: MY_NEEDS_YOU_KEY, queryFn: fetchMyNeedsYou, enabled: signedIn, staleTime: 60_000, retry: false });
+  const needsYou = useMyNeedsYou();
   const queryClient = useQueryClient();
   const spaceAsksKey = ['space-asks', user?.email] as const;
   const spaceAsks = useQuery({ queryKey: spaceAsksKey, queryFn: () => api.hosting.spaceAsks(), enabled: signedIn && yourTablePlaceOpen(), staleTime: 60_000, retry: false });

@@ -28,7 +28,8 @@ beforeEach(() => {
       ('offer', 'shop-a', 'bonsai', 'Ana', 't1', 'waitlist', 'ana', '2026-12-15T11:00:00Z'),
       ('lapsed', 'shop-b', 'anas', 'Maya', 't2', 'waitlist', 'maya', '2026-12-15T08:00:00Z'),
       ('guest', 'shop-b', 'anas', 'Mei', 't3', 'confirmed', NULL, NULL),
-      ('guest2', 'shop-b', 'gone', 'Mei', 't4', 'confirmed', NULL, NULL);
+      ('guest2', 'shop-b', 'gone', 'Mei', 't4', 'confirmed', NULL, NULL),
+      ('asker', 'shop-b', 'anas', 'Lin', 't5', 'requested', NULL, NULL);
     INSERT INTO event_tea_requests (id, account_id, event_id, attendee_id, tea_name, status) VALUES
       ('r1', 'shop-b', 'anas', 'guest', 'Rolled oolong', 'asked'),
       ('r2', 'shop-b', 'anas', 'guest', 'Liu Bao', 'asked'),
@@ -53,4 +54,9 @@ it('gives a host the teas guests asked for at their live tables, unanswered only
   expect(body!.tea_asks).toEqual([expect.objectContaining({ table_id: 'anas', count: 2 })]);
   expect((await call('maya')).body!.tea_asks).toEqual([]);
   expect(body!.guest_photos).toEqual([]);
+});
+
+it('counts everything that waits, seats asked for included, for the dot on the person icon', async () => {
+  expect((await call('ana')).body!.waiting).toBe(3);
+  expect((await call('maya')).body!.waiting).toBe(0);
 });

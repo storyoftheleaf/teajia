@@ -18,6 +18,7 @@ vi.mock('../lib/store', () => ({
 }));
 vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAdmin: false, isAuthenticated: false, user: null }) }));
 vi.mock('../lib/useSiteIncidents', () => ({ useSiteProblemCount: () => 0 }));
+vi.mock('../hooks/useNeedsYouWaiting', () => ({ useNeedsYouWaiting: () => false }));
 vi.mock('../context/ThemeContext', () => ({ useTheme: () => ({ theme: 'light' }) }));
 vi.mock('../samples/sampleCartStore', () => ({ useSampleCartStore: (select: (s: { items: unknown[] }) => unknown) => select({ items: [] }) }));
 vi.mock('./manageNav', () => ({
