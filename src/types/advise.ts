@@ -56,14 +56,14 @@ export const NOTE_TOPICS = [
  * "could be a whole design job").
  */
 export const NOTE_TOPIC_LINES: Record<typeof NOTE_TOPICS[number], string> = {
-  'Designing a tea space': 'A whole space made for tea, from a home tea room to a resort tea house: its purpose, its look, antique teaware found across Asia, the teas, and a team that can serve them.',
-  'Tea for a business': 'A hotel, retreat, café or studio that wants a tea menu sourced for its guests, kept in stock, and staff trained to brew, serve and teach it. Or a tea shop of your own.',
-  'A ceremony or gathering': 'Tea poured for a retreat, a private dinner or a celebration, for a few guests or forty.',
-  'A journey to the source': 'Travel to the tea mountains of Taiwan, Yunnan or Fujian: the farms, the makers, and teas that never reach export.',
-  'Hosting a table': 'You would like to pour for friends or guests, with the teas and tools to run it.',
-  'A tea or an order': 'Ask how a tea tastes, find one you had at a table, or sort out an order.',
-  'Writing or photographs': 'A tea story, an interview or pictures you would like to see in the magazine.',
-  'Something else': 'A question, an idea, or simply to say hello.',
+  'Designing a tea space': 'From home tea room to resort: look, antiques, teas, team.',
+  'Tea for a business': 'Tea menu, stock and trained staff for a hotel, café or shop.',
+  'A ceremony or gathering': 'Tea poured for a retreat, a dinner or a celebration.',
+  'A journey to the source': 'The tea mountains of Taiwan, Yunnan or Fujian.',
+  'Hosting a table': 'Pour for friends or guests, with the teas and tools.',
+  'A tea or an order': 'How a tea tastes, one you had at a table, or an order.',
+  'Writing or photographs': 'A story, an interview or pictures for the magazine.',
+  'Something else': 'A question, an idea, or simply hello.',
 };
 
 export type InquiryOption = typeof INQUIRY_OPTIONS[number];
