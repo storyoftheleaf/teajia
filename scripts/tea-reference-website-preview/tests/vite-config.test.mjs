@@ -240,7 +240,6 @@ test('client-rendered preview home withholds Types while loading and after a bou
     mode: 'tea-reference-preview',
     plugins: [react()],
     resolve: { alias: { '@': path.join(REPO_ROOT, 'src'), '@preview-home': previewModule } },
-    define: { __BUILD_ID__: JSON.stringify('client-state-test') },
     build: { outDir, emptyOutDir: true },
     logLevel: 'silent',
   });
