@@ -60,9 +60,9 @@ const Paragraph: React.FC<{
               key={index}
               role="button"
               tabIndex={0}
-              className="cursor-pointer underline decoration-tea-border decoration-dotted underline-offset-4 hover:decoration-tea-gold focus-visible:decoration-tea-gold"
+              className="cursor-pointer underline decoration-tea-border decoration-dotted underline-offset-4 hover:decoration-tea-gold rounded-md outline-none focus-visible:decoration-tea-gold focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg"
               aria-expanded={expanded}
-              aria-controls={ids.map(id => `${uid}-${id}`).join(' ')}
+              aria-controls={ids.filter(id => open.has(id)).map(id => `${uid}-${id}`).join(' ') || undefined}
               data-claim-id={segment.claimId}
               onClick={() => toggle(ids)}
               onKeyDown={event => {
