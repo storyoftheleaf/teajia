@@ -82,9 +82,9 @@ test('while anyone may host, the sit door makes a table by request and Journey l
   // Newest first: the table in December, then the old sit in November.
   await expect(items.nth(0)).toContainText("Friday at Bo's table");
   await expect(items.nth(0)).toContainText('1 guest coming, 2 asking');
-  await expect(items.nth(0)).toContainText('2026-12-11');
+  await expect(items.nth(0)).toContainText('Fri 11 Dec');
   await expect(items.nth(1)).toContainText('Morning by the window');
-  await expect(items.nth(1)).toContainText('2026-11-20');
+  await expect(items.nth(1)).toContainText('20 Nov');
   await expect(list.getByRole('link', { name: /Friday at Bo's table/ })).toHaveAttribute('href', '/account/host/table-1');
   await noSidewaysScroll(page);
 
