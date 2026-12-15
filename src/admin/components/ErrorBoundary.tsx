@@ -2,6 +2,8 @@ import React from 'react';
 import { recoverAndReload } from '../../lib/recoverFromChunkError';
 import { isChunkLoadError, reloadIntoNewerBuild } from '../../lib/versionCheck';
 
+const RELOAD_WAIT_MS = 6_000;
+
 interface Props {
   children: React.ReactNode;
 }
@@ -31,6 +33,9 @@ export class ErrorBoundary extends React.Component<Props, State> {
       void reloadIntoNewerBuild().then((reloaded) => {
         if (!reloaded) this.setState({ reloading: false });
       });
+      // A reload that has not left the page in a few seconds is not coming:
+      // show the screen with its button rather than an empty page.
+      window.setTimeout(() => this.setState({ reloading: false }), RELOAD_WAIT_MS);
     }
   }
 

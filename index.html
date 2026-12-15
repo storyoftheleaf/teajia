@@ -92,6 +92,11 @@
     <script>
       // Until React mounts, its route timeout and error boundary cannot help.
       // Let a late download finish and never start a reload loop.
+      // Only Teajia's own files count: in-app browsers (WhatsApp, Instagram),
+      // extensions and blockers throw their own errors and rejections, and
+      // answering those put "Reload" in front of people whose page was a
+      // moment from opening (Adrian, 2026-12-15). The words stay; the button
+      // joins them.
       function offerBootRetry() {
         const el = document.getElementById('app-loading');
         if (!el || el.querySelector('button')) return;
@@ -99,14 +104,19 @@
         retry.className = 'btn-secondary';
         retry.type = 'button';
         retry.textContent = 'Reload Teajia';
+        retry.style.marginTop = '16px';
         retry.addEventListener('click', () => window.location.reload());
-        el.replaceChildren(retry);
+        el.style.flexDirection = 'column';
+        el.appendChild(retry);
+      }
+      function isTeajiaFile(url) {
+        return typeof url === 'string' && (url.indexOf(location.origin + '/assets/') === 0 || url.indexOf(location.origin + '/src/') === 0);
       }
       window.setTimeout(offerBootRetry, 20000);
       window.addEventListener('error', event => {
-        if (event.target === window || event.target instanceof HTMLScriptElement) offerBootRetry();
+        const target = event.target;
+        if (target instanceof HTMLScriptElement ? isTeajiaFile(target.src) : isTeajiaFile(event.filename)) offerBootRetry();
       }, true);
-      window.addEventListener('unhandledrejection', offerBootRetry);
     </script>
     <script type="module" src="/src/index.tsx"></script>
   </body>
