@@ -8597,7 +8597,7 @@ function publicProductSummary(accountId: string, p: PublicProductRow, prices?: M
 
 const PUBLIC_PRODUCT_COLS =
   `id, slug, given_name, product_name, chinese_name, type, form, year,
-   origin_country, origin_region, vendor, stock_grams, quantity_units,
+   origin_country, origin_region, stock_grams, quantity_units,
    low_stock_threshold, fixed_retail_price_usd, status, stock_known_at, stock_verified_at`;
 const PUBLIC_SHOP_FLAGS = 'is_public = 1 AND shown_in_shop = 1';
 

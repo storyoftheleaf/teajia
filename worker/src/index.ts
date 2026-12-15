@@ -283,6 +283,7 @@ import { workerReleaseResponse, type WorkerReleaseEnv } from './workerRelease';
 import { handleCurateWorkspace } from './curateWorkspaceRoutes';
 import { validateCompassQuoteLink } from './curateQuotes';
 import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutations';
+import { lockSource } from './sourceLock';
 import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
 import { RouteRefusal, listFreightBills, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
 import { serveCatalogTeaReading } from './catalogTeaReading';
@@ -36572,10 +36573,49 @@ const protectedHandler = {
 
 // Production config requires the shared gate. Unit route fixtures without runtime
 // bindings retain their own local budgets; the deployed configuration is tested.
+/**
+ * Who may read a tea's source (vendor, supplier) in an answer: an owner or
+ * curate manager of the shop asked about, or platform staff. The private
+ * connector at /mcp checks its own token scopes per tool, on its own shop.
+ * Everyone else (the public, a shared link, a customer, another store) gets
+ * the answer with the source taken out. See sourceLock.ts.
+ */
+async function mayViewSource(request: Request, env: Env): Promise<boolean> {
+  const path = new URL(request.url).pathname;
+  if (path.startsWith('/mcp/public')) return false;
+  if (path === '/mcp' || path.startsWith('/mcp/')) {
+    // The private connector's token may be a viewer's or a staff member's with
+    // read scopes, whose tools name vendors: decide by the token's own person.
+    const bearer = isAuthed(request)?.trim();
+    if (!bearer || !env.DB) return false;
+    const held = await env.DB.prepare(
+      `SELECT t.account_id, t.user_id, u.platform_role FROM mcp_tokens t JOIN users u ON u.id = t.user_id
+        WHERE t.token_hash = ? AND t.revoked_at IS NULL`
+    ).bind(await sha256Hex(bearer)).first<{ account_id: string; user_id: string; platform_role: string | null }>();
+    if (!held) return false;
+    if (held.platform_role === 'platform_owner' || held.platform_role === 'platform_admin') return true;
+    try { await requireCurateManager(env.DB, { accountId: held.account_id, userId: held.user_id }); return true; } catch { return false; }
+  }
+  const token = isAuthed(request);
+  if (!token || !env.DB) return false;
+  if (parseToken(token)?.sub === 'env-admin' && await classifyToken(token, env.JWT_SECRET) === 'valid') return true;
+  const ctx = await getActiveAccount(request, env);
+  if ('error' in ctx) return false;
+  if (ctx.isPlatform) return true;
+  try { await requireCurateManager(env.DB, { accountId: ctx.accountId, userId: ctx.userId }); return true; } catch { return false; }
+}
+
+const sourceLockedHandler = {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
+    const response = await protectedHandler.fetch(request, env, ctx);
+    return lockSource(response, () => mayViewSource(request, env));
+  },
+};
+
 export default {
   fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
-    if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return protectedHandler.fetch(request, env, ctx);
-    return guardFetch(request, env, ctx, protectedHandler, { project: 'teajia', classify: classifyTeajiaRequest }).then(response => noteAgentRefusal(request, response, env.DB, ctx));
+    if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return sourceLockedHandler.fetch(request, env, ctx);
+    return guardFetch(request, env, ctx, sourceLockedHandler, { project: 'teajia', classify: classifyTeajiaRequest }).then(response => noteAgentRefusal(request, response, env.DB, ctx));
   },
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
     if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return protectedHandler.scheduled(event, env, ctx);
