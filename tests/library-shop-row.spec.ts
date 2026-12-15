@@ -141,6 +141,6 @@ test.describe('Library compact row and shared tea record', () => {
     await page.getByRole('button', { name: 'Add to Library', exact: true }).filter({ visible: true }).click();
     // Several teas at once opens Import, the one door for lists and files.
     await expect(page.getByRole('button', { name: /Several teas at once/ })).toBeVisible();
-    await expect(page.getByRole('button', { name: /New tea Capture/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^New tea Whose it is/ })).toBeVisible();
   });
 });
