@@ -207,7 +207,7 @@ export function ProductDetailLayout({
             )}
           </div>
         </div>
-        <div aria-hidden="true" className="h-40 lg:h-8" />
+        <div aria-hidden="true" className="h-2 lg:h-8" />
         <ImageOverlayModal open={Boolean(expandedImage)} expandedImageUrl={expandedImage} itemName={item.name} onClose={() => setExpandedImage(null)} />
         {modals}
       </article>

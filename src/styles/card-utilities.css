@@ -6049,3 +6049,23 @@ body:has(.nav-storey) .edge-fade {
 html[data-sheet-full] .bottom-nav-bar,
 html[data-sheet-full] .nav-storey,
 html[data-sheet-full] .edge-fade { opacity: 0; pointer-events: none; visibility: hidden; }
+/* A page hands its last links to the footer (FooterOpening). The ground
+   darkens from the page's own while they are read, and the photograph rises
+   out of it with no edge. */
+.site-footer-opening:empty { display: none; }
+.site-footer:has(.site-footer-opening:not(:empty)) {
+  border-top-width: 0;
+  background: linear-gradient(to bottom, var(--footer-join-from) 0, var(--tea-footer-band) var(--footer-join-depth));
+}
+.site-footer:has(.site-footer-opening:not(:empty)) .site-footer-photo-fade {
+  background: linear-gradient(to bottom, var(--tea-footer-band) 0%, transparent 42%), var(--footer-photo-fade);
+}
+/* The tea page's dark ground is the page's own, so the footer under it can
+   darken from it. The light page keeps its dark close. */
+html:not(.light) body:has(.tea-product-page) { --footer-join-from: var(--tea-bg); }
+
+/* Where the order bar is on the page the footer already ends above it (the
+   rule beside .commerce-dock), so its last line does not clear the bar twice. */
+@media (max-width: 1023px) {
+  body:has(.commerce-dock) .site-footer-last { padding-bottom: 0; }
+}

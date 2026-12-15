@@ -517,6 +517,11 @@
   --footer-photo-h: 340px;
   --footer-photo-fade: linear-gradient(to bottom, rgb(20 16 11 / 0.15) 0%, rgb(20 16 11 / 0.55) 55%, var(--tea-footer-band) 100%);
   --footer-photo-h-desk: 460px;
+  /* Where the footer joins the page above it. A page whose end runs into the
+     footer names its own ground here (the tea page does, in the dark theme), and
+     the join becomes a slow darkening; everywhere else it is the band itself. */
+  --footer-join-from: var(--tea-footer-band);
+  --footer-join-depth: 200px;
 
   /* The Read section's own palette, 2026-09-20. src/pages/read/immersive.tsx
      used to own these as literal hex in a `C` object, deliberately outside the
