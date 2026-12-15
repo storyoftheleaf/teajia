@@ -5,14 +5,92 @@
 > copy — the voice of the shop — so it reads like a knowledgeable tea friend,
 > not like a database or an internal note.
 
-## Purpose of a description
+## The listing, part by part (the schema)
 
-The storefront "About This Tea" section is the **only** product copy a customer
-reads before deciding. It must make them feel the tea: where it comes from,
-what kind of leaf it is, how it drinks. It answers:
-- **Where** is it from (origin / terroir — real place, real elevations only).
-- **What** it is (processing/craft — ripe vs raw, whole-leaf vs loose, cake vs brick).
-- **How** it drinks (character — body, sweetness, texture, finish).
+Adrian (2026-12-15): "I want it to feel very nice when you read about it.
+Informative. Just enough to have people trust buying the tea and feeling educated
+to the fullest extent of the information that I have." A tea page reads top to
+bottom in five parts. Each part has one owner and one job, and a fact is told in
+the one part it belongs to, never twice.
+
+| # | Part | What it holds | Owner |
+|---|---|---|---|
+| 1 | The three names | English title, pinyin under it, characters in their field | [NEW-TEA.md](agents/NEW-TEA.md) step 1 |
+| 2 | His note | Adrian's own words, first person, signed: how it drank, where, with whom | [tea-story skill](../.claude/skills/tea-story/SKILL.md) |
+| 3 | The facts | Year, narrowest place, line or cultivar, tree age, harvest, roast, how it was kept, pack | the record (`update_tea_catalog`) |
+| 4 | About this tea | The reading: the lot, its name, its place and kind, its years, what people notice | below |
+| 5 | Wisdom | The pages behind every word, one tap away | [TEA_WISDOM_BASE.md](TEA_WISDOM_BASE.md) |
+
+### About this tea, in order
+
+Two to five short paragraphs with the notice, 120 to 220 words, in the composer's
+layer order (`scripts/tea-wisdom-compose/compose.mjs`: lot, named, grade, place,
+age, type, then the notice). Skip any layer the record cannot support; never fill
+one with guesses. Join layers by sense, not by label. The first sentence carries
+the most, because it is what shows before Read more.
+
+1. **This lot** (`lot`). What this leaf is and where it came from, most specific
+   fact first: the bush, village or maker, the year, the pack and its marks. Only
+   this lot's own facts; this is the tea's `description`. A true small number
+   builds more trust than any adjective ("about 300 years old", "made in 2006").
+2. **The name, word by word** (`named`, `grade`). Every word that sets the tea
+   apart (memory `tea-description-voice`), each in one plain sentence: what it
+   means and what it tells the reader about this leaf. Most specific word first.
+   The meaning comes from that word's Wisdom page; a name one maker gave one lot
+   comes from `src/wisdom/reference/lotNames.ts`.
+3. **The place** (`place`). The narrowest place, in a sentence or two from Wisdom.
+4. **Its years** (`age`, aged or kept teas only). How long, and how it was kept
+   when the record says. On an aged tea the keeping is what a careful buyer most
+   wants to know; ask the seller for it (NEW-TEA.md step 2) rather than guess.
+5. **The kind** (`type`). The narrowest kind the tea is, enough to place it,
+   never the whole Wisdom page.
+6. **What people often notice in <the narrowest kind>.** Always last, always about
+   the kind, never claimed for this lot (memory `tea-wisdom-type-knowledge`). The
+   narrowest kind is the aroma type, line or variety, not the family (NEW-TEA.md
+   step 5). Shown under "<kind> in general".
+
+No brewing on the page (brewing lives on the Wisdom type page, gongfu only). No
+price, stock, freight or vendor names. No paragraph about the description itself.
+
+### What we take from other tea writers (2026-12-15)
+
+Read against Global Tea Hut, Yunnan Sourcing, Essence of Tea, Tea Urchin, Seven
+Cups and white2tea. The cloud session could not open their sites, so this is drawn
+from search excerpts of their listings and their well-known practice; check a
+claim against a live page before quoting it.
+
+- **Global Tea Hut** tells one tea at length through the farmer, the place and
+  the making, in a warm first person. Take: provenance as a relationship, told in
+  his note. Leave: the length, the sermon and the brewing.
+- **Yunnan Sourcing** gives the hard facts (village, altitude, tree age, harvest
+  month, roast, "8 kilograms a season") in a few plain lines. Take: the facts part
+  and true small numbers. Leave: the spec-sheet dryness and taste claimed for the lot.
+- **Essence of Tea** and **Tea Urchin** write from having stood in the garden, and
+  on aged tea say where and how it was stored. Take: the "Its years" paragraph.
+- **Seven Cups** names the maker and the cultivar and teaches as it goes. Take:
+  the name explained word by word. Leave: the brewing guide on the listing.
+- **white2tea** sells on wit and withholds origin. Leave all of it: Teajia's
+  trust comes from saying everything that is known, plainly.
+
+### A worked example (Aged Jilong Kan Mother Tree Dancong, 2026-12-15)
+
+> This leaf comes from one bush on Wudong, the peak at the heart of Phoenix
+> Mountain, and was made in 2006. The seller puts the bush at about 300 years old.
+> It came in plain paper, its name brushed on by hand and stamped zhen cang,
+> treasured reserve.
+>
+> Mu shu, mother tree, is the original bush a line was first grown from: the
+> younger Jilong Kan bushes on the mountain are its cuttings, so this is the
+> source rather than a copy. Jilong Kan, chicken-coop cover, is a name taken from
+> the old bush's shape, and the line belongs to Zhi Lan Xiang, the orchid aroma
+> type. Chen nian, aged, means it was kept rather than drunk in its first season.
+>
+> Dancong means single bush: the leaf of one bush, made on its own and never
+> mixed. Each is known by the scent it gives, named for a flower or fruit it
+> recalls, and nothing is added; orchid names a smell, not an ingredient.
+>
+> **Zhi Lan Xiang in general.** What people often notice is a fine orchid scent
+> that lasts, a full, sweet cup, and a sweetness that comes back after swallowing.
 
 ## The voice (Adrian's house voice — this is the core rule)
 
@@ -41,20 +119,6 @@ what kind of leaf it is, how it drinks. It answers:
   something about the leaf"). Start with the first real fact. Every sentence
   gives the reader information, and the breakdown of the name's words is the
   education: explain each one plainly, why it matters, and move on.
-
-## Structure
-
-Write 2–4 short paragraphs. If the repo file uses `## Terroir / Processing /
-Mood / Experience`, the **customer-facing description is a tight synthesis** of
-these — not the raw sections and not the internal notes.
-
-1. **Open with the place or the tea.** One line naming the origin/village and
-   what the tea is. (e.g. "Mahei (麻黑) is the ancient-tree village at the heart
-   of the Yiwu region." / "Wuliang Mountain, in Jingdong County, Pu'er City…")
-2. **One line on the leaf/process** — ancient-tree, large-leaf, wo dui fermented,
-   compressed into a cake, etc.
-3. **One line on how it sits** — body, weight, general nature (a full-bodied red,
-   a quiet settled shou). Use honest, specific sensory terms sparingly.
 
 ## The core rule — AI writes objective fact only; the subjective parts are human
 
