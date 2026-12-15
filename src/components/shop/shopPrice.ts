@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { useAppStore } from '../../lib/store';
-import { useRates } from '../../admin/hooks/useAdminData';
+import { useRates } from '../../admin/hooks/useRates';
 import { formatCurrency } from '../../admin/utils';
 import type { Currency, ExchangeRate } from '../../admin/types';
 import { fmtShopPrice, fmtShopPricePerGram } from '../../utils/formatNumber';

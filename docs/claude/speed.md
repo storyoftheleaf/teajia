@@ -10,6 +10,7 @@ A first visit to `/` on an iPhone-sized page with a slow 4G link (1.6 Mbit/s, 15
 |---|---|---|---|---|---|
 | 2026-12-15, before | 7.4 s | 18 files, 540 KB | 630 KB | 350 KB | 86 KB |
 | 2026-12-15, after fonts and photos | 3.3 s | 8 files, 250 KB | 245 KB | 350 KB | 86 KB |
+| 2026-12-15, after the first script cut | 3.1 s | 8 files, 250 KB | 245 KB | 300 KB (entry 183 to 136 KB) | 83 KB |
 
 ## Rules
 
@@ -20,7 +21,7 @@ A first visit to `/` on an iPhone-sized page with a slow 4G link (1.6 Mbit/s, 15
 
 ## Still to do, biggest saving first
 
-1. **Scripts, 350 KB.** The entry file (about 180 KB) still carries Read's story editing, Wisdom's frame, the tea compass, samples and ledger stores and Manage data hooks; the icons (38 KB) and motion (44 KB) files load on the home page too. Move each behind its first use.
+1. **Scripts, 300 KB.** Moved out so far: search, the home editor bar, the Curate stores' sync (`CompassSync`, behind a `QuietBoundary`), About, the room bands and the rate hook (`useRates.ts`). Still on the first page: Wisdom's frame (`WisdomFallback` in `App.tsx`), the icons (38 KB) and motion (44 KB) files, and `api.ts`. Find what pulls a module in with a graph dump (a Rollup plugin writing `getModuleInfo(id).importedIds`) and a breadth-first path from `src/index.tsx`.
 2. **Styles, 86 KB compressed.** One stylesheet holds every page's rules (`card-utilities.css` alone is over 3,000 lines). Split section styles out with their sections.
 3. **Data waits.** The home page asks `/api/products/public` (35 KB) and five small reads after the scripts run; API calls from the edge take 0.5 to 1.6 s. Cache public reads at the edge and try Smart Placement.
 4. **Fonts, 250 KB.** Two serif families (Cormorant Garamond and Lora) plus Plus Jakarta Sans, each with an extended-Latin file. Subsetting to the letters used, or one serif instead of two, is a look decision for Adrian.

@@ -7,7 +7,7 @@ import { LogoEmblem } from '../components/Logos/LogoEmblem';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { ROMAN_LOWER, START_WAYS, type StartWay } from './start/startWays';
 import { BandImage, CoverBand, TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
-import { useTeaSpaceRooms } from '../components/teaSpace/TeaSpaceRooms';
+import { useTeaSpaceRooms } from '../components/teaSpace/useTeaSpaceRooms';
 import { BAR_WORDS } from '../components/navSections';
 import { OFFERINGS_PATH } from '../lib/routes';
 import { mediaUrl } from '../lib/mediaUrl';

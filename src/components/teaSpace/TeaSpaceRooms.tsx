@@ -4,7 +4,8 @@ import { BandDrawing, BandImage, BandKicker, BandLine, BandPhoto, BandRun, Split
 import { PhotoCard, PHOTO_CARD_IMG } from '../shared/PhotoCard';
 import { ROMAN_LOWER } from '../../pages/start/startWays';
 import { SpaceGlyph } from './drawings';
-import { isTeajiaWork, useTeaSpaces, type PublicTeaSpace } from '../../lib/teaHousesApi';
+import { type PublicTeaSpace } from '../../lib/teaHousesApi';
+import { useTeaSpaceRooms } from './useTeaSpaceRooms';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
 
@@ -17,19 +18,6 @@ import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
  * the spaces Teajia set up (Offerings at /advise). No words of its own beyond
  * the two short links: every line is the space's record.
  */
-
-/** What the shown spaces split into: rooms to sit in, and Teajia's work at houses of their own. */
-export function useTeaSpaceRooms() {
-  const spaces = useTeaSpaces();
-  const shown = spaces.data?.spaces ?? [];
-  return {
-    /** Rooms where tables happen. Teajia's own work is not a place to ask for a seat. */
-    rooms: shown.filter(space => !isTeajiaWork(space)),
-    /** Teajia's work at houses of their own (Intaaya first). */
-    work: shown.filter(isTeajiaWork),
-    settled: spaces.isFetched,
-  };
-}
 
 const TeaSpaceRoomBand: React.FC<{ space: PublicTeaSpace; work?: boolean }> = ({ space, work }) => {
   const line = work ? space.teajia ?? space.line : space.line;

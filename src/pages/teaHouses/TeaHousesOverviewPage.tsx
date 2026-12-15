@@ -4,7 +4,8 @@ import { BAR_WORDS } from '../../components/navSections';
 import {
   ActionBand, Band, BandDoors, BandImage, BandRows, CoverBand, TeaSpaceRoot, type BandDoorPicture,
 } from '../../components/teaSpace/TeaSpaceBands';
-import { TeaSpaceRoomBands, useTeaSpaceRooms } from '../../components/teaSpace/TeaSpaceRooms';
+import { TeaSpaceRoomBands } from '../../components/teaSpace/TeaSpaceRooms';
+import { useTeaSpaceRooms } from '../../components/teaSpace/useTeaSpaceRooms';
 import { KettleDrawing, RoomPlan, ShelfDrawing, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
 import { useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
 import { mediaUrl } from '../../lib/mediaUrl';
