@@ -26390,7 +26390,7 @@ const handleTeaPhotosFromOthers: Handler = async (request, env, params) => {
   if ('error' in ctx) return ctx.error;
   const owned = await env.DB.prepare('SELECT 1 FROM products WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first();
   if (!owned) return json({ error: 'Tea not found.' }, 404);
-  return json({ photos: await teaPhotosFromOthers(env.DB, params.id) });
+  return json({ photos: await teaPhotosFromOthers(env.DB, ctx.accountId, params.id) });
 };
 
 const handleListShippingRoutes: Handler = async (request, env) => {

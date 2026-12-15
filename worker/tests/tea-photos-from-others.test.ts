@@ -70,6 +70,14 @@ describe('other people’s photographs of a tea', () => {
     expect((await call(env, null, photos[0].src)).status).toBe(200);
   });
 
+  it('leaves out a sit whose recap is not published', async () => {
+    const { db, env } = setup();
+    await addPhoto(env, [{ kind: 'tea', ref: 'm1' }]);
+    db.sqlite.exec("UPDATE events SET recap_status = 'draft'");
+    const { photos } = await (await call(env, 'host', '/api/products/tea-1/photos-from-others')).json() as { photos: any[] };
+    expect(photos).toHaveLength(0);
+  });
+
   it('is the owner’s alone, and only for the shop’s own teas', async () => {
     const { env } = setup();
     expect((await call(env, 'ana', '/api/products/tea-1/photos-from-others')).status).toBeGreaterThanOrEqual(400);

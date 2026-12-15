@@ -6,6 +6,7 @@
 // sit's menu is read once to find which shop tea each one is. The owner sees
 // them and picks; nothing is copied until he does.
 import { readSessionServedTeas } from './sessionServedTeas';
+import { publishedSitRecap } from './publicSitConnections';
 
 export type TeaPhotoFromOthers = { id: string; src: string; alt: string; by: string; sit: string; words: string | null; at: string };
 
@@ -17,7 +18,7 @@ type Row = {
 /** The most photographs read before matching; the newest first. */
 const READ_AT_MOST = 400;
 
-export async function teaPhotosFromOthers(db: D1Database, productId: string, limit = 48): Promise<TeaPhotoFromOthers[]> {
+export async function teaPhotosFromOthers(db: D1Database, accountId: string, productId: string, limit = 48): Promise<TeaPhotoFromOthers[]> {
   const { results } = await db.prepare(
     `SELECT perm.id, perm.account_id, perm.event_id, e.slug, e.title, g.alt_text, g.words, perm.credit, p.tea_id, g.offered_at
      FROM session_guest_book_photos g
@@ -28,11 +29,12 @@ export async function teaPhotosFromOthers(db: D1Database, productId: string, lim
      JOIN sit_photo_public_permissions perm ON perm.account_id = p.account_id AND perm.user_id = p.user_id
        AND perm.event_id = p.event_id AND perm.photo_id = p.id AND perm.audience = 'public_recap' AND perm.revoked_at IS NULL
      JOIN events e ON e.id = g.event_id AND e.account_id = g.account_id
-     WHERE g.status = 'included' AND g.revoked_at IS NULL AND e.slug IS NOT NULL
+     WHERE g.account_id = ? AND g.status = 'included' AND g.revoked_at IS NULL AND e.slug IS NOT NULL
+       AND e.id IN (SELECT e.id FROM events e JOIN accounts a ON a.id = e.account_id WHERE ${publishedSitRecap})
        AND (p.tea_id IS NOT NULL OR EXISTS (SELECT 1 FROM sit_photo_tags t WHERE t.permission_id = perm.id AND t.kind = 'tea'))
      ORDER BY g.offered_at DESC, perm.id
      LIMIT ${READ_AT_MOST}`,
-  ).all<Row>();
+  ).bind(accountId).all<Row>();
   const rows = results ?? [];
   if (rows.length === 0) return [];
   const tagged = new Map<string, string[]>();
