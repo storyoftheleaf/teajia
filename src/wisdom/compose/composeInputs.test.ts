@@ -164,6 +164,19 @@ describe('composeInputs for any kit', () => {
     expect(mlx.fixed.claimIds).toEqual(['dancong:common-impressions']);
   });
 
+  it('says what people notice in the variety itself when its section carries a notice, never in it alone', () => {
+    const mlxSection = claims.find(claim => claim.claimId === 'dancong:mi-lan-xiang')!;
+    const variety = { ...mlxSection, claimId: 'dancong:notice-mi-lan-xiang', sectionKey: 'notice-mi-lan-xiang', text: 'Honey and orchid.' } as PublicClaim;
+    const withVariety = [...claims, variety];
+    const mlx = { id: 'mlx', product_name: 'Mi Lan Xiang Dancong', type: 'Oolong', form: 'Loose', year: null, origin_region: 'Phoenix Mountain, Guangdong', origin_country: 'China' };
+    const inputs = composeInputs(mlx, withVariety, { thisYear: 2026, pages });
+    expect(inputs.fixed.claimIds).toEqual(['dancong:notice-mi-lan-xiang']);
+    expect(inputs.fixed.notice?.styleName).toBe('Mi Lan Xiang');
+    expect(ids(inputs.layers.type)).not.toContain('dancong:notice-mi-lan-xiang');
+    const ysx = composeInputs({ ...mlx, id: 'ysx', product_name: 'Ya Shi Xiang Dancong' }, withVariety, { thisYear: 2026, pages });
+    expect(ysx.fixed.claimIds).toEqual(['dancong:common-impressions']);
+  });
+
   it('gives a Fujian white cake the Fujian kit, and a Yunnan white the Yunnan one', () => {
     const fuding = { id: 'fd', product_name: 'Fuding Eco', type: 'White', form: 'Cake', year: 2009, origin_region: 'Fuding, Fujian', origin_country: 'China' };
     const inputs = composeInputs(fuding, claims, { thisYear: 2026, pages });

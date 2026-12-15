@@ -86,8 +86,10 @@ description holds only this lot's facts; what a kind of tea is lives in Wisdom.
 2026-12-15):** "ideally it's in the specific variety, not all Dancong, because all
 of them are different." A tea of its own speaks through its own page's notice
 (`composeInputs.ts`); an aged tea through its type's `notice-aged`; a named aroma
-type or variety through that variety's own notice once its section carries one.
-The type's general line is the last resort, never the first.
+type or variety through its own `notice-<variety>` section on the type page
+(`notice-zhi-lan-xiang` on `dancong.md`, scoped like the variety's section), which
+comes before the type's own lines. When a variety has no notice yet, write one
+through the chain before composing. The type's general line is the last resort.
 
 ## 6 to 8. His words, photos, publish
 
