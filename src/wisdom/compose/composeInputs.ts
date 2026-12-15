@@ -17,6 +17,7 @@ import type { PublicClaim } from '../reference/claims';
 import { appliesTo } from '../reference/listingPassages';
 import { listingFacts } from '../reference/listingFacts';
 import { gradeIdsFor, kitPagesFor, teaNames, type WisdomPageRef } from '../reference/teaMatching';
+import { noticeSubject } from '../reference/noticeHeading';
 import { reviewedLotProse } from '../reference/namedTeaLots';
 import { lotNameNotes, unknownNameWords } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
@@ -84,7 +85,7 @@ const varietyLabel = (key: string) => key.slice('notice-'.length).split('-').map
  * the variety is followed by its kind ("Zhi Lan Xiang Dancong").
  */
 const varietyNoticeName = (claim: PublicClaim, kind: string) =>
-  /^what people often notice in\s+(.+)$/i.exec(claim.label.trim())?.[1]?.trim()
+  noticeSubject(claim.label)
     ?? [varietyLabel(claim.sectionKey), kind].filter(Boolean).join(' ');
 /** A tea's own page's sections that are not story: brewing never goes in an entry, the notice has its own slot. */
 const OWN_PAGE_SLOTS = new Set<string>(['brewing', 'common-impressions']);
