@@ -91,7 +91,7 @@ export function teaFacts(item: InventoryItem, catalogue: TeaReferenceCatalogue |
     ...(!own && !(family && !placement.conflict && sameName(family.name, known(item.type)))
       ? [{ label: 'Type', value: known(item.type), to: typeLink }] : []),
     // A kind the name gives below the record's type: "Dancong" on an Oolong is Phoenix Dancong.
-    ...(!own && kindPage && !placement.conflict ? [{ label: 'Kind', value: kindPage.label.replace(/\s*\(.*?\)/g, ''), to: '/wisdom/type/' + encodeURIComponent(kindPage.id) }] : []),
+    ...(!own && kindPage && !placement.conflict ? [{ label: 'Kind', value: kindNameBeside(kindPage, teaPlace(item)), to: '/wisdom/type/' + encodeURIComponent(kindPage.id) }] : []),
     ...(gradeLink && wisdom?.grade ? [{
       label: 'Grade', value: wisdom.grade.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '), to: gradeLink,
     }] : []),
@@ -208,7 +208,7 @@ export function teaIntroduction(item: InventoryItem) {
   if (!place) return '';
   const kind = teaKindPage(item);
   const bare = (text: string) => text.replace(/\s*\(.*?\)/g, '').trim();
-  const kindName = kind ? bare(kind.label) : known(item.type);
+  const kindName = kind ? kindNameBeside(kind, place) : known(item.type);
   const pages = GENERATED_TEA_REFERENCE_PAGES as readonly PlacementPage[];
   const type = normalizeTeaType(item.type);
   const typePage = kind ?? pages.find(page => page.kind === 'tea_type' && type && page.id === type.toLowerCase());
@@ -226,6 +226,14 @@ export function teaIntroduction(item: InventoryItem) {
     : `${noun ? `A ${noun === 'tuo' ? 'tuo' : `tea ${noun}`}` : 'This tea comes'} from ${place}`;
   const words = nameWordsSentence(item);
   return [`${opening}${plant ? `, ${plant}` : ''}.`, words].filter(Boolean).join(' ');
+}
+
+/** A word the place already says is not said twice: Phoenix Dancong from Phoenix Mountain reads "Dancong". */
+function kindNameBeside(kind: PlacementPage, place: string) {
+  const placeWords = new Set(place.toLowerCase().split(/[^a-z’']+/));
+  const words = kind.label.replace(/\s*\(.*?\)/g, '').trim().split(' ');
+  while (words.length > 1 && placeWords.has(words[0].toLowerCase())) words.shift();
+  return words.join(' ');
 }
 
 /** The Wisdom type page the tea's own names place it under: "Dancong" in the name is Phoenix Dancong. */
@@ -249,17 +257,18 @@ function teaPlace(item: InventoryItem) {
 
 /**
  * What the words of the name are, from the cultivar line on the record:
- * "In the name, Jilong Kan (chicken coop) is its cultivar and Zhi Lan Xiang
- * (orchid fragrance) its aroma type." Only words the Wisdom Base holds.
+ * "Its cultivar is Jilong Kan (chicken coop) and its aroma type is Zhi Lan
+ * Xiang (orchid fragrance)." Only words the Wisdom Base holds.
  */
 function nameWordsSentence(item: InventoryItem) {
   const said = nameWords(item).filter(word => word.cultivar);
   if (!said.length) return '';
-  const told = said.map((word, index) => {
+  const told = said.map(word => {
     const meaning = word.cultivar?.meaning ? ` (${word.cultivar.meaning.toLowerCase()})` : '';
-    return `${word.cultivar!.name}${meaning} ${index === 0 ? 'is ' : ''}its ${word.role}`;
+    return `its ${word.role} is ${word.cultivar!.name}${meaning}`;
   });
-  return `In the name, ${told.length > 1 ? `${told.slice(0, -1).join(', ')} and ${told[told.length - 1]}` : told[0]}.`;
+  const line = told.length > 1 ? `${told.slice(0, -1).join(', ')} and ${told[told.length - 1]}` : told[0];
+  return `${line.charAt(0).toUpperCase()}${line.slice(1)}.`;
 }
 
 /** The cultivar line split into its words: "Zhi Lan Xiang aroma type" is Zhi Lan Xiang, an aroma type. */
