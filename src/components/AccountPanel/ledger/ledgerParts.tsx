@@ -203,7 +203,7 @@ const ACTION_MARK: Record<string, React.ComponentType<{ size?: number; strokeWid
 };
 
 /** The round one tap: a gold disc with its mark, its word small beneath. */
-function LedgerOneTap({ action }: { action: LedgerActionDef }) {
+function LedgerOneTap({ action, about }: { action: LedgerActionDef; about: string }) {
   const Mark = ACTION_MARK[action.label] ?? Check;
   const inner = (
     <>
@@ -213,10 +213,11 @@ function LedgerOneTap({ action }: { action: LedgerActionDef }) {
       <span className="font-sans text-ui-11 uppercase tracking-[0.14em] text-tea-text-sec">{action.label}</span>
     </>
   );
-  const className = 'group flex w-16 shrink-0 flex-col items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold disabled:opacity-50';
+  const className = 'group flex w-16 shrink-0 flex-col items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold disabled:pointer-events-none disabled:opacity-50';
+  const name = `${action.label}: ${about}`;
   return action.to
-    ? <Link to={action.to} className={className}>{inner}</Link>
-    : <button type="button" onClick={action.onClick} disabled={action.disabled} className={className}>{inner}</button>;
+    ? <Link to={action.to} className={className} aria-label={name}>{inner}</Link>
+    : <button type="button" onClick={action.onClick} disabled={action.disabled} className={className} aria-label={name}>{inner}</button>;
 }
 
 /**
@@ -272,7 +273,7 @@ export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId
             </div>
           )}
         </div>
-        {yes && <LedgerOneTap action={yes} />}
+        {yes && <LedgerOneTap action={yes} about={title} />}
       </div>
     </li>
   );

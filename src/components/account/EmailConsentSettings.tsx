@@ -73,7 +73,7 @@ function NeedsYouEmails({ on, busy, onChange }: { on: boolean; busy: boolean; on
     <div className="mt-3 border-t border-tea-border pt-3" data-testid="needs-you-emails">
       <p className="m-0 text-ui-13 text-tea-text">{ACCOUNT_EMAIL_NEEDS_YOU_LABEL}</p>
       <details className="mt-1">
-        <summary className="tap-target min-h-tap cursor-pointer text-ui-12 text-tea-text-dim hover:text-tea-text">Stop these emails</summary>
+        <summary className="tap-target cursor-pointer text-ui-12 text-tea-text-dim hover:text-tea-text">Stop these emails</summary>
         <p className="mt-1 text-ui-12 text-tea-text-sec">You would only see seat asks, photos and teas when you open Your Table.</p>
         <button type="button" className="btn-secondary mt-2" disabled={busy} onClick={() => onChange(false)}>Stop them</button>
       </details>
