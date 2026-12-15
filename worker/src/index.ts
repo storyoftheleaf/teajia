@@ -36568,7 +36568,20 @@ const protectedHandler = {
  */
 async function mayViewSource(request: Request, env: Env): Promise<boolean> {
   const path = new URL(request.url).pathname;
-  if ((path === '/mcp' || path.startsWith('/mcp/')) && !path.startsWith('/mcp/public')) return true;
+  if (path.startsWith('/mcp/public')) return false;
+  if (path === '/mcp' || path.startsWith('/mcp/')) {
+    // The private connector's token may be a viewer's or a staff member's with
+    // read scopes, whose tools name vendors: decide by the token's own person.
+    const bearer = isAuthed(request)?.trim();
+    if (!bearer || !env.DB) return false;
+    const held = await env.DB.prepare(
+      `SELECT t.account_id, t.user_id, u.platform_role FROM mcp_tokens t JOIN users u ON u.id = t.user_id
+        WHERE t.token_hash = ? AND t.revoked_at IS NULL`
+    ).bind(await sha256Hex(bearer)).first<{ account_id: string; user_id: string; platform_role: string | null }>();
+    if (!held) return false;
+    if (held.platform_role === 'platform_owner' || held.platform_role === 'platform_admin') return true;
+    try { await requireCurateManager(env.DB, { accountId: held.account_id, userId: held.user_id }); return true; } catch { return false; }
+  }
   const token = isAuthed(request);
   if (!token || !env.DB) return false;
   if (parseToken(token)?.sub === 'env-admin' && await classifyToken(token, env.JWT_SECRET) === 'valid') return true;

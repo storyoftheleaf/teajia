@@ -46,7 +46,7 @@ export function withoutSource<T>(value: T): T {
  */
 export async function lockSource(response: Response, mayViewSource: () => Promise<boolean>): Promise<Response> {
   const type = response.headers.get('Content-Type') || '';
-  if (!type.includes('application/json') || response.status === 204 || response.status === 304) return response;
+  if (!/json/i.test(type) || response.status === 204 || response.status === 304) return response;
   const text = await response.clone().text();
   if (!jsonMentionsSource(text)) return response;
   if (await mayViewSource().catch(() => false)) return response;
