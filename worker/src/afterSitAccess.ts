@@ -16,6 +16,7 @@ import { firstTableOpen } from '../../src/lib/firstTable';
 import { anyoneHostsOpen } from '../../src/lib/anyoneHosts';
 import { keptSessionTeaIds, keepSessionTea } from './chestKeep';
 import { journalTeasOf } from './sessionTasting';
+import { broughtTeasFor } from './gatheringPourers';
 
 type AfterSitEnv = { DB: D1Database; ATLAS_BUCKET?: R2Bucket; FIRST_TABLE_OPEN?: string; ANYONE_HOSTS_OPEN?: string };
 type LinkInput = GuestBookPhotoInput & { credential?: unknown; note?: unknown; photo?: unknown; teaId?: unknown; publicRecap?: unknown };
@@ -284,7 +285,9 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
     };
     // The same teas as the shop's own rows (year, type, place, price and the
     // tea's page), as the sit link and the public recap show them.
-    if (resolved.length > 0) body.served = resolved;
+    // And the teas pourers brought, each with who brought it and, when offered, its price (gatheringPourers.ts).
+    const brought = await broughtTeasFor(env.DB, id);
+    if (resolved.length > 0 || brought.length > 0) body.served = [...resolved, ...brought];
     // J8: a tasting's recap offers to add notes written on paper, one journal link per tea that has a record.
     // Launch 3 only (A3): with its switch off no recap is a tasting.
     body.is_tasting = anyoneHostsOpen(env) && Number(extra?.is_tasting) === 1;

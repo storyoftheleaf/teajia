@@ -4,6 +4,7 @@ import { publicProductToInventoryItem } from '../../lib/adapters';
 import { useAppStore } from '../../lib/store';
 import { normalizeProduct } from '../../lib/storefrontApi';
 import { buildWhatsAppUrl } from '../../lib/whatsapp';
+import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import type { InventoryItem } from '../../types';
 import { useShopPrice } from '../shop/shopPrice';
 import { TeaLedgerRow } from '../shop/TeaLedger';
@@ -26,19 +27,33 @@ export function sessionOfferItem(product: Record<string, unknown>): InventoryIte
 
 type RowIdentity = Pick<InventoryItem, 'name' | 'year' | 'type' | 'origin'>;
 
-/** "Ask about this tea": WhatsApp to the shop, for a tea with no price on the row. */
-export function AskAboutTea({ name, ask }: { name: string; ask: string }) {
-  return (
-    <a href={buildWhatsAppUrl(ask, `Hello, I would like to ask about ${name}.`)} target="_blank" rel="noreferrer"
-      data-testid="ask-about-tea"
+/**
+ * "Ask about this tea": WhatsApp to the shop, for a tea with no price on the
+ * row. A tea a pourer brought and offered to the gathering's guests (`price`,
+ * gatheringPourers.ts) shows its price and asks the pourer by name instead.
+ */
+export function AskAboutTea({ name, ask, by, price }: {
+  name: string; ask: string; by?: string; price?: { amount: number; currency: string; grams: number };
+}) {
+  const first = by?.split(/\s+/)[0];
+  const link = (
+    <a href={buildWhatsAppUrl(ask, price ? `Hello${first ? ` ${first}` : ''}, I would like to buy ${name}.` : `Hello, I would like to ask about ${name}.`)}
+      target="_blank" rel="noreferrer" data-testid="ask-about-tea"
       className="tap-target shrink-0 whitespace-nowrap text-ui-13 text-tea-text-sec underline underline-offset-4 hover:text-tea-text">
-      Ask about this tea
+      {price && first ? `Ask ${first}` : 'Ask about this tea'}
     </a>
+  );
+  if (!price) return link;
+  return (
+    <span className="flex shrink-0 flex-col items-end" data-testid="brought-tea-price">
+      <span className="font-sans text-ui-13 tabular-nums text-tea-text">{formatPersonalTeaMoney(price.amount, price.currency)} · {price.grams} g</span>
+      {link}
+    </span>
   );
 }
 
 /** A real tea in the shop's row; for sale when `sale` carries the product. */
-export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask }: {
+export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask, by, price }: {
   identity: RowIdentity;
   sale?: InventoryItem | null;
   href: string | null;
@@ -47,8 +62,11 @@ export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask }
   onOpen?: () => void;
   /** Opens the tea's page at its tasting: a quiet Taste under the place line. */
   onTaste?: () => void;
-  /** The shop's WhatsApp number, for a tea that is not for sale here. */
+  /** The shop's WhatsApp number, for a tea that is not for sale here; a pourer's for a tea they offered. */
   ask?: string;
+  /** Who brought it, and its price for this gathering's guests (SessionTeaAsk). */
+  by?: string;
+  price?: { amount: number; currency: string; grams: number };
 }) {
   const navigate = useNavigate();
   const shopPrice = useShopPrice();
@@ -70,11 +88,13 @@ export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask }
             className="tap-target -my-2 justify-start text-left font-sans text-ui-12 tracking-[0.02em] text-tea-gold hover:text-tea-gold-lt">
             Taste
           </button>
+        ) : by ? (
+          <span className="font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec" data-testid="brought-by">Brought by {by}</span>
         ) : undefined}
         trailing={sale && href ? (
           <TeaWeighControl item={{ ...sale, name: identity.name }} preferredGrams={50} formatPrice={shopPrice.symbolTotal}
             href={href} count={count ?? (sale.exactPackPriceUsd == null ? 'weigh' : 'pack')} />
-        ) : ask ? <AskAboutTea name={identity.name} ask={ask} /> : undefined}
+        ) : ask ? <AskAboutTea name={identity.name} ask={ask} by={by} price={price} /> : undefined}
       />
     </div>
   );
@@ -106,6 +126,8 @@ export function SessionTeaRow({ tea, onOpen, onTaste }: { tea: PublicSessionTea;
       onOpen={onOpen}
       onTaste={onTaste}
       ask={tea.offer ? undefined : tea.ask}
+      by={tea.by}
+      price={tea.offer ? undefined : tea.price}
     />
   );
 }

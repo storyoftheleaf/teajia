@@ -6,6 +6,7 @@
 // 2026-12-15: "many of the people might not even have tea businesses or want
 // to sell their tea"): it is a door a person opens on a tea of their own. Plan:
 // todo/plans/pour-invite-and-your-place.md, slice 3.
+import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../../lib/api';
 import type { MyPouring } from '../../../lib/hostingApi';
@@ -13,6 +14,7 @@ import { clockWords } from '../../../lib/tableWords';
 import { ADD_CHEST_TEA_PATH } from '../../../lib/teaChestTypes';
 import { buildTeaMasterReadiness, type PersonReadinessInput, type TeaMasterStepId } from '../../readiness/teaMasterReadiness';
 import { usePersonReadiness } from '../../readiness/usePersonReadiness';
+import { POURINGS_KEY, PouringTeas } from './PouringTeas';
 import { LedgerBlock, LedgerGo, LedgerRow, LedgerTile, dayMark, dayWords } from './ledgerParts';
 
 export type PlaceStep = { id: 'tea' | 'you'; title: string; why: string; to: string };
@@ -35,7 +37,7 @@ export function pouringMeta(pouring: MyPouring): string {
 }
 
 export function YourPlace({ signedIn, hasTea }: { signedIn: boolean; hasTea: boolean }) {
-  const pourings = useQuery({ queryKey: ['me', 'pouring'], queryFn: () => api.tables.myPourings(), enabled: signedIn, staleTime: 60_000, retry: false });
+  const pourings = useQuery({ queryKey: POURINGS_KEY, queryFn: () => api.tables.myPourings(), enabled: signedIn, staleTime: 60_000, retry: false });
   const list = pourings.data?.pourings ?? [];
   const person = usePersonReadiness(signedIn && list.length > 0);
   if (list.length === 0) return null;
@@ -46,12 +48,15 @@ export function YourPlace({ signedIn, hasTea }: { signedIn: boolean; hasTea: boo
         {list.map(pouring => {
           const path = `/event/${encodeURIComponent(pouring.slug)}`;
           return (
-            <LedgerRow key={pouring.slug} testId="your-place-pouring"
+            <React.Fragment key={pouring.slug}>
+            <LedgerRow testId="your-place-pouring"
               tile={<LedgerTile mark={dayMark(pouring.event_date, pouring.timezone)} />}
               title={`You’re pouring at ${pouring.title}`}
               meta={pouringMeta(pouring)}
               to={path}
               end={<LedgerGo to={path}>Open</LedgerGo>} />
+            <PouringTeas pouring={pouring} />
+            </React.Fragment>
           );
         })}
         {steps.map((step, index) => (
