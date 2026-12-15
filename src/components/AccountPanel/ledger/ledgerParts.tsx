@@ -4,7 +4,8 @@
 // the row; LedgerView decides who sees which block.
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import type { IconProps } from '@phosphor-icons/react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES } from '../../../designTokens';
 import { mediaUrl } from '../../../lib/mediaUrl';
 
@@ -40,16 +41,6 @@ export function LedgerBlock({ id, label, line, to, onOpen, children }: {
       </div>
       {children}
     </section>
-  );
-}
-
-/** A group's name, said once above its blocks when a column holds more than one group. */
-export function LedgerGroup({ name, children }: { name: string; children: React.ReactNode }) {
-  return (
-    <div className="pt-4" data-group={name}>
-      <h2 className="m-0 font-display text-ui-24 font-normal text-tea-text">{name}</h2>
-      {children}
-    </div>
   );
 }
 
@@ -177,4 +168,121 @@ export function dayWords(iso: string, timeZone?: string | null): string {
   } catch {
     return date.toDateString();
   }
+}
+
+/**
+ * One of the page's four parts (Adrian chose "Today first", 2026-12-15):
+ * Needs you, Coming up, Yours, Doors, each under its own serif name.
+ */
+export function LedgerSection({ id, title, children, className = '' }: { id: string; title: string; children: React.ReactNode; className?: string }) {
+  return (
+    <section className={`min-w-0 ${className}`} data-section={id} aria-label={title}>
+      <h2 className="m-0 pb-1 pt-8 font-display text-ui-28 font-normal leading-none text-tea-text">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+/** A small spaced gold label over a run of asks or rows. */
+export function LedgerSub({ children }: { children: React.ReactNode }) {
+  return <h3 className={`${LEDGER_LABEL} m-0 border-b border-tea-border pb-2 pt-5`}>{children}</h3>;
+}
+
+export interface LedgerActionDef {
+  label: string;
+  to?: string;
+  onClick?: () => void;
+  /** The yes: solid, and always on the right. */
+  primary?: boolean;
+  disabled?: boolean;
+}
+
+const ACTION_CLASS = (primary?: boolean) => `${primary ? 'btn-primary' : 'btn-secondary'} btn-lg w-full`;
+
+function LedgerAction({ action }: { action: LedgerActionDef }) {
+  const className = ACTION_CLASS(action.primary);
+  return action.to
+    ? <Link to={action.to} className={className}>{action.label}</Link>
+    : <button type="button" onClick={action.onClick} disabled={action.disabled} className={className}>{action.label}</button>;
+}
+
+/**
+ * Something that waits on the person, as the quiet hairline row (Adrian's
+ * pick, 2026-12-15): the row's words, then one bar of two equal halves under
+ * them, the no on the left and the yes on the right. One action takes the
+ * right half, with the amount, if any, on the left.
+ */
+export function LedgerAsk({ tile, title, meta, note, to, amount, actions, testId }: {
+  tile: React.ReactNode;
+  title: string;
+  meta?: string | null;
+  note?: string | null;
+  to?: string;
+  amount?: string | null;
+  actions: ReadonlyArray<LedgerActionDef>;
+  testId?: string;
+}) {
+  const words = (
+    <>
+      <span className="block font-display text-ui-18 font-medium leading-tight text-tea-text">{title}</span>
+      {meta && <span className="mt-0.5 block font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">{meta}</span>}
+      {note && <span className="mt-0.5 block font-body text-ui-13 italic leading-snug text-tea-text-sec">{note}</span>}
+    </>
+  );
+  const [first, second] = actions;
+  return (
+    <li className="border-b border-tea-border py-4" data-testid={testId}>
+      <div className="flex items-start gap-3">
+        {tile}
+        {to
+          ? <Link to={to} className="min-w-0 flex-1 hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">{words}</Link>
+          : <div className="min-w-0 flex-1">{words}</div>}
+      </div>
+      {first && (
+        <div className="mt-3 grid grid-cols-2 items-center gap-2.5">
+          {second
+            ? <><LedgerAction action={first} /><LedgerAction action={second} /></>
+            : <>
+                <span className="num pl-0.5 font-display text-ui-18 text-tea-text">{amount ?? ''}</span>
+                <LedgerAction action={first} />
+              </>}
+        </div>
+      )}
+    </li>
+  );
+}
+
+/** The Manage rooms and other doors as a hairline grid of three, each a word under its mark. */
+export function LedgerDoorGrid({ doors }: { doors: ReadonlyArray<{ id: string; label: string; to: string; Icon?: React.ComponentType<IconProps> }> }) {
+  return (
+    <ul className="m-0 grid list-none grid-cols-3 border-t border-tea-border p-0">
+      {doors.map(door => (
+        <li key={door.id} className="min-w-0 border-b border-r border-tea-border [&:nth-child(3n)]:border-r-0">
+          <Link
+            to={door.to}
+            className="flex h-20 flex-col items-center justify-center gap-2 text-tea-text hover:bg-tea-accent-sub focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold"
+          >
+            {door.Icon && <door.Icon size={20} weight="light" className="text-tea-gold-lt" />}
+            <span className="font-display text-ui-16 leading-none">{door.label}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A plain row that goes somewhere, with a chevron: for what is coming and the doors that begin something. */
+export function LedgerLine({ tile, title, meta, to }: { tile?: React.ReactNode; title: string; meta?: string | null; to: string }) {
+  return (
+    <li className="border-b border-tea-border">
+      <Link to={to} className="flex min-h-16 items-center gap-3 py-3 hover:text-tea-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">
+        {tile}
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-ui-18 font-medium leading-tight text-tea-text">{title}</span>
+          {meta && <span className="mt-0.5 block font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">{meta}</span>}
+        </span>
+        <ChevronRight size={16} aria-hidden="true" className="shrink-0 text-tea-text-sec" />
+      </Link>
+    </li>
+  );
 }
