@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BottomSheet, SheetOption } from '../shared/BottomSheet';
+import { BottomSheet, SheetOption, SheetRow } from '../shared/BottomSheet';
 import { useStepParam } from '../../hooks/useStepParam';
 import { TEA_FORMS, TEA_TYPES } from '../../wisdom';
 import { getTeaVividColor } from '../../designTokens';
@@ -99,8 +99,12 @@ function useGradeChoices(type: string | undefined, enabled: boolean) {
 export const TeaPickSheets: React.FC<{
   entry: TeaCompassEntry;
   savePatch: (patch: Partial<TeaCompassEntry>) => Promise<void>;
-}> = ({ entry, savePatch }) => {
+  /** The written Wisdom page for a place id: the place sheet opens it. */
+  pageHref?: (id: string) => string | undefined;
+}> = ({ entry, savePatch, pageHref }) => {
   const { pick, close } = useTeaPick();
+  const placeLabel = usePlaceLabel(entry.placeMountain);
+  const placeHref = entry.placeMountain ? pageHref?.(entry.placeMountain) : undefined;
   const grades = useGradeChoices(entry.type, pick === 'grade');
   const places = usePlaceChoices(pick === 'place');
   const save = (patch: Partial<TeaCompassEntry>) => { void savePatch(patch).catch(() => {}); };
@@ -154,6 +158,7 @@ export const TeaPickSheets: React.FC<{
     </BottomSheet>
     <BottomSheet open={pick === 'place'} onOpenChange={open => { if (!open) close(); }} title="Mountain or area">
       <div className="space-y-1 px-2 pb-2">
+        {placeHref && <div className="px-1"><SheetRow label={`Read about ${placeLabel ?? 'this place'}`} to={placeHref} /></div>}
         {entry.placeMountain && <div className="px-3 pb-2">
           <SourceToggle label="Checked" value={entry.placeMountainSource} onChange={source => save({ placeMountainSource: source })} />
         </div>}

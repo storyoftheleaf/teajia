@@ -7,6 +7,7 @@ import { TeaPickSheets, TeaTypeDot as Dot, plantWords, usePlaceLabel, useTeaPick
 import { LibraryGivenName } from '../TeaCompass/LibraryGivenName';
 import { LibraryInlineValue } from '../TeaCompass/LibraryInlineValue';
 import { libraryIdentity, libraryInlinePatch, type LibraryInlineField } from '../TeaCompass/libraryCardWorkflow';
+import { Figures, TeaSheetWord } from './TeaSheetCard';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 
 const cue = <Pencil size={11} strokeWidth={1.5} aria-hidden="true" className="tea-record-plate__cue" />;
@@ -18,6 +19,11 @@ const cue = <Pencil size={11} strokeWidth={1.5} aria-hidden="true" className="te
  * change: the English title, the pinyin as the label reads, and the
  * characters. Under it, boxes: the vendor by face, the type and the grade picked
  * from fixed lists (TeaPickSheets), and the tea's year. Every one saves to the tea.
+ *
+ * `look="card"` is the first card of the Tea details sheet (Adrian,
+ * 2026-12-15, look 2 with the feeling of 3): no plate, the three names set
+ * large and centred, and Type, Year and Grade as one line of tappable words.
+ * The vendor, plant and mountain then read as sentences further down.
  */
 export const TeaRecordTop: React.FC<{
   entry: TeaCompassEntry;
@@ -27,7 +33,10 @@ export const TeaRecordTop: React.FC<{
   code?: string | null;
   /** The tag and share buttons, beside the plate. */
   aside?: React.ReactNode;
-}> = ({ entry, savePatch, saveGivenName, vendor, code, aside }) => {
+  look?: 'boxes' | 'card';
+  /** The written Wisdom page for a place id, offered in the place sheet. */
+  pageHref?: (id: string) => string | undefined;
+}> = ({ entry, savePatch, saveGivenName, vendor, code, aside, look = 'boxes', pageHref }) => {
   const pick = useTeaPick();
   const identity = libraryIdentity(entry);
   const saveField = (field: LibraryInlineField) => (value: string) => savePatch(libraryInlinePatch(entry, field, value));
@@ -37,6 +46,33 @@ export const TeaRecordTop: React.FC<{
   // A fact is the seller's word unless marked checked (Adrian, 2026-12-15: "it's assumed that it's coming from the seller").
   const said = (source: string | null | undefined, has: boolean) => has && source === 'checked'
     ? <span className="tea-record-field__said"> · checked</span> : null;
+  if (look === 'card') return (
+    <div className="tea-record-top tea-record-top--card" data-testid="tea-record-top">
+      <div className="tea-sheet-names">
+        <LibraryGivenName entry={entry} emptyLabel="Add a name" onSave={saveGivenName} className="tea-sheet-names__title" />
+        <LibraryInlineValue value={identity.name} display={identity.name || 'Add the pinyin'} label="Pinyin name"
+          className="tea-sheet-names__pinyin" onSave={saveField('name')} />
+        <LibraryInlineValue value={entry.chineseName ?? ''} display={entry.chineseName?.trim() || 'Add 中文'} label="Chinese name"
+          className="tea-sheet-names__han" onSave={value => savePatch({ chineseName: value.trim() })} />
+      </div>
+      <p className="tea-sheet-meta">
+        {!isTeaware && <>
+          {entry.type && <Dot type={entry.type} />}
+          <TeaSheetWord empty="Add type" onSelect={() => pick.open('type')} testId="tea-record-type"
+            ariaLabel={entry.type ? `Type: ${entry.type}. Change` : 'Choose the type'}>{entry.type}</TeaSheetWord>
+          <span className="tea-sheet-meta__sep" aria-hidden="true">·</span>
+        </>}
+        <LibraryInlineValue value={identity.year} display={identity.year ? <Figures>{identity.year}</Figures> : 'Add year'} label="Year" numeric
+          className={`tea-sheet-meta__year${identity.year ? '' : ' tea-sheet-meta__year--add'}`} onSave={saveField('year')} />
+        {!isTeaware && <>
+          <span className="tea-sheet-meta__sep" aria-hidden="true">·</span>
+          <TeaSheetWord empty="Add grade" onSelect={() => pick.open('grade')} testId="tea-record-grade"
+            ariaLabel={entry.grade?.trim() ? `Grade: ${entry.grade.trim()}. Change` : 'Choose the grade'}>{entry.grade?.trim()}</TeaSheetWord>
+        </>}
+      </p>
+      <TeaPickSheets entry={entry} savePatch={savePatch} pageHref={pageHref} />
+    </div>
+  );
   return (
     <div className="tea-record-top" data-testid="tea-record-top">
       <div className="flex items-start gap-2">
