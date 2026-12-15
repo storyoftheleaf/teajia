@@ -100,7 +100,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
 
   // Outside the shop every price box reads the same way, in the visitor's chosen currency.
   const priceText = item.exactPackPriceUsd == null || href ? formatPrice(current.totalUsd) : formatPersonalTeaMoney(current.totalUsd, 'USD');
-  const priceBox = 'flex h-9 items-baseline justify-center gap-2 whitespace-nowrap rounded-md border border-tea-border px-1 pt-[10px] transition-colors focus-visible:outline focus-visible:outline-tea-gold';
+  const priceBox = 'tea-weigh-price flex h-9 items-baseline justify-center gap-2 whitespace-nowrap rounded-md border border-tea-border px-1 pt-[10px] transition-colors focus-visible:outline focus-visible:outline-tea-gold';
   const countClass = 'rounded px-1.5 py-2 -my-1 focus-visible:outline focus-visible:outline-tea-gold';
   const countWord = (count ?? (item.exactPackPriceUsd == null ? 'weigh' : 'pack')) === 'pack' ? 'Pack' : 'Weigh';
 
@@ -108,7 +108,9 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
     // 92px on a phone, what its widest line (the steps either side of Weigh)
     // needs, so the name beside it gets the rest of the row. The two lines sit
     // close so the price and the steps that change it read as one control.
-    <div className="flex w-[92px] flex-col items-stretch gap-0.5 sm:w-[116px] sm:gap-1.5">
+    // `tea-weigh`, `tea-weigh-price` and `tea-weigh-steps` carry no style of their own: they are
+    // the names a row's photo look reseats the price by (card-utilities.css).
+    <div className="tea-weigh flex w-[92px] flex-col items-stretch gap-0.5 sm:w-[116px] sm:gap-1.5">
       {href ? (
         <Link to={href} onClick={event => event.stopPropagation()} onKeyDown={stopKeys}
           aria-label={`${item.name}, ${current.label ?? `${current.grams}g`} for ${priceText}`} className={`${priceBox} hover:border-tea-gold hover:bg-tea-accent-sub`}>
@@ -149,7 +151,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
       </button>}
 
       {(href || (item.exactPackPriceUsd == null && (options.length > 1 || onChooseAmount))) && (
-        <div className="flex items-center justify-between">
+        <div className="tea-weigh-steps flex items-center justify-between">
           <button type="button" aria-label="Weigh less" disabled={atMin} onClick={step(-1)} onKeyDown={stopKeys} className={`${stepClass} text-tea-text-dim enabled:hover:border-tea-gold`}>
             &minus;
           </button>

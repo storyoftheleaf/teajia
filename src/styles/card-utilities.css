@@ -4422,6 +4422,109 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   }
 }
 
+/* A tea's leaf on its row's own plate (Adrian, 2026-12-15, after six rounds:
+   the tinted row, slightly rounded, no rule beneath, the leaf wide and
+   stretched out, only leaves, the price seated evenly). Every row of the
+   shop list is a plate of its kind's colour with dark ground between it and
+   the next. The leaf is the plate's dense end: drained and printed onto the
+   kind's colour, so a pale photo and a dark one land on one tone; full
+   strength behind the tile, a quiet print under the name, thinned to
+   nothing past half the plate. A tea without a leaf photo, or whose photo
+   fails, keeps the plate alone. The plate is as tall as what it holds plus
+   one padding, and the tile as tall as the price and weigh, so both ends of
+   the row start and stop on the same lines. (A mask reads only how solid
+   its colour is, so the masks are written in the ground colour.) */
+.tea-ledger-row[data-photo-look] {
+  position: relative;
+  overflow: hidden;
+  border-bottom-color: transparent;
+  --row-hold: 58px;
+  --plate-gap: 5px;
+  --plate-pad: 8px;
+  --plate-inset: 7px;
+  --leaf-reach: clamp(190px, 56%, 380px);
+  --leaf-full: 62px;
+  --leaf-thin: 84px;
+  --leaf-calm: 0.3;
+  --step-hold: 24px;
+  --price-hold: var(--control-h-sm);
+  --weigh-gap: 6px;
+}
+.tea-ledger-row-inner {
+  position: relative;
+  z-index: 0;
+}
+.tea-ledger-row[data-photo-look] .tea-ledger-row-inner {
+  min-height: calc(var(--row-hold) + 2 * (var(--plate-pad) + var(--plate-gap)));
+  padding-top: calc(var(--plate-pad) + var(--plate-gap));
+  padding-bottom: calc(var(--plate-pad) + var(--plate-gap));
+}
+/* The plate hangs from the row's inner box, so the "Saved" line opening
+   below never stretches it; -1rem reaches back across the row's gutter. */
+.tea-ledger-underlay {
+  position: absolute;
+  inset: var(--plate-gap) calc(var(--plate-inset) - 1rem);
+  z-index: -1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-image: linear-gradient(to right, var(--tea-row-tint) 0, color-mix(in srgb, var(--tea-row-tint) 62%, transparent) 84px, color-mix(in srgb, var(--tea-row-tint) 34%, transparent) 100%);
+  pointer-events: none;
+}
+.tea-ledger-leaf {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--leaf-reach);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: color-mix(in srgb, var(--tea-row-ink) 40%, var(--tea-bg));
+  -webkit-mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) var(--leaf-full), rgb(var(--tea-bg-rgb) / var(--leaf-calm)) var(--leaf-thin), rgb(var(--tea-bg-rgb) / calc(var(--leaf-calm) * 0.7)) 60%, transparent 100%);
+  mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) var(--leaf-full), rgb(var(--tea-bg-rgb) / var(--leaf-calm)) var(--leaf-thin), rgb(var(--tea-bg-rgb) / calc(var(--leaf-calm) * 0.7)) 60%, transparent 100%);
+}
+.tea-ledger-leaf img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(0.92) brightness(1.08);
+  mix-blend-mode: overlay;
+}
+/* A photo that did not load: the row is a tea without one. */
+.tea-ledger-row[data-has-photo="false"] .tea-ledger-leaf {
+  display: none;
+}
+.tea-ledger-row[data-has-photo="true"] .tea-save-tile.tea-save-tile-glass {
+  background-color: rgb(var(--tea-bg-rgb) / 0.42) !important;
+  border-color: rgb(var(--tea-gold-rgb) / 0.42);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.tea-ledger-row[data-photo-look] .tea-save-tile {
+  margin-right: 8px;
+  align-self: stretch;
+  height: auto;
+}
+.tea-ledger-row[data-photo-look] .tea-weigh {
+  gap: var(--weigh-gap);
+}
+/* The steps' row is as tall as the boxes drawn in it; the word between them
+   keeps its taller place to tap and simply overhangs. */
+.tea-ledger-row[data-photo-look] .tea-weigh-steps {
+  height: var(--step-hold);
+}
+/* The price keeps a full-height place to tap above its shorter box. */
+.tea-ledger-row[data-photo-look] .tea-weigh-price {
+  position: relative;
+  height: var(--price-hold);
+  align-items: center;
+  padding-top: 0;
+  line-height: 1;
+}
+.tea-ledger-row[data-photo-look] .tea-weigh-price::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--plate-pad)) 0 0;
+}
+
 /* Name and origin sit together, centred on the save tile beside them.
    space-between used to pin them to the tile's top and bottom edges,
    which opened a 21px gap between two lines that belong to each other. */

@@ -801,6 +801,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
              <TeaLedger
                groups={groupedInventory}
+               photoLook="leaf"
                activeType={activeType}
                specialFilter={specialFilter}
                tastingCounts={tastingCounts}
