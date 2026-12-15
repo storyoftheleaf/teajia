@@ -238,9 +238,9 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         testId="ledger-ask-seat-offer"
         tile={<LedgerTile photo={offer.photo} mark={dayMark(offer.event_date, offer.timezone)} />}
         title={offer.title}
-        note={`Seat held till ${heldUntil(offer.until, offer.timezone)}`}
+        note={`Held till ${heldUntil(offer.until, offer.timezone)}`}
         to={pass}
-        actions={[{ label: 'Claim it', to: pass, primary: true }]}
+        actions={[{ label: 'Claim', to: pass, primary: true }]}
       />
     );
   });
@@ -284,7 +284,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         title={`${ask.host} asks to pour`}
         meta={ask.space}
         actions={[
-          { label: 'Not this time', onClick: () => answerSpace.mutate({ id: ask.id, yes: false }), disabled: answerSpace.isPending },
+          { label: 'No', onClick: () => answerSpace.mutate({ id: ask.id, yes: false }), disabled: answerSpace.isPending },
           { label: 'Yes', onClick: () => answerSpace.mutate({ id: ask.id, yes: true }), disabled: answerSpace.isPending, primary: true },
         ]}
       />
@@ -339,8 +339,8 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         title={`${grant.user_name} asks for pay details`}
         meta={sinceLine(grant)}
         actions={[
-          { label: 'Decline', onClick: () => onDeclinePayAccess?.(grant.id), disabled: payAccessBusy },
-          { label: 'Approve', onClick: () => onApprovePayAccess?.(grant.id), disabled: payAccessBusy, primary: true },
+          { label: 'No', onClick: () => onDeclinePayAccess?.(grant.id), disabled: payAccessBusy },
+          { label: 'Yes', onClick: () => onApprovePayAccess?.(grant.id), disabled: payAccessBusy, primary: true },
         ]}
       />
     )),
