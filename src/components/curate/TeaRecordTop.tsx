@@ -34,9 +34,9 @@ export const TeaRecordTop: React.FC<{
   const isTeaware = entry.category === 'teaware';
   const placeLabel = usePlaceLabel(entry.placeMountain);
   const plant = plantWords(entry);
-  // The seller's word is said beside the fact until it is checked.
-  const said = (source: string | null | undefined, has: boolean) => has && source !== 'checked'
-    ? <span className="tea-record-field__said"> · seller says</span> : null;
+  // A fact is the seller's word unless marked checked (Adrian, 2026-12-15: "it's assumed that it's coming from the seller").
+  const said = (source: string | null | undefined, has: boolean) => has && source === 'checked'
+    ? <span className="tea-record-field__said"> · checked</span> : null;
   return (
     <div className="tea-record-top" data-testid="tea-record-top">
       <div className="flex items-start gap-2">

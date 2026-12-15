@@ -11,7 +11,9 @@ describe('teaLadders', () => {
       need('style', 'Phoenix Dancong', 'written', 'dancong'),
       need('place', 'Phoenix Mountain', 'written', 'phoenix-mountain'),
       need('name', 'Jilong Kan', 'missing'),
+      need('name', 'Mu', 'missing'),
     ], {
+      plantWords: ['mu', 'shu'],
       plant: { label: 'Mother tree', source: 'seller' },
       plantAgeYears: 300, plantAgeSource: 'seller',
       mountain: { label: 'Phoenix Mountain', pageId: 'phoenix-mountain', source: 'seller' },

@@ -1,7 +1,12 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
-import { useCustomers, useShopFreightDefault } from '../../admin/hooks/useAdminData';
+import React, { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCustomers, useProducts, useShopFreightDefault } from '../../admin/hooks/useAdminData';
+import { shippingRatesHref, shopDefaultHref } from '../../admin/components/inventory/logisticsLinks';
+import { serviceRateLabel } from '../../admin/components/inventory/LogisticsServices';
+import { BottomSheet, SheetOption, SheetRow } from '../shared/BottomSheet';
+import { useStepParam } from '../../hooks/useStepParam';
+import { refreshCommerceQueries } from '../../lib/refreshCommerce';
+import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { usePrivateQueryScope } from '../../admin/hooks/usePrivateQueryScope';
 import { useLibraryPurchases } from '../../lib/libraryPurchaseState';
 import { teaSourcingConnections } from '../../lib/teaSourcingConnections';
@@ -30,40 +35,65 @@ export function useTeaSupplierQuote(entry: ConnectedTea) {
   return { quote, quoteLine };
 }
 
-/** Operational facts come from their shared records, never a second tea form. */
+/** The tea's shipping, picked from the shop's logistics services in one tap (Adrian, 2026-12-15: "if I want to change it, make it easy to change"). */
+function FreightRow({ productId }: { productId?: string | null }) {
+  const freight = useShopFreightDefault();
+  const products = useProducts({ enabled: !!productId });
+  const product = productId ? products.data?.find(candidate => candidate.id === productId) : undefined;
+  const services = useQuery({ queryKey: ['logistics-tracking'], queryFn: () => api.logistics.tracking(), staleTime: 60_000, enabled: !!productId });
+  const queryClient = useQueryClient();
+  const [open, setOpen] = useStepParam('freight');
+  const close = () => setOpen(null, { refine: true }); // history: refine
+  const [busy, setBusy] = useState(false);
+  const active = (services.data?.services ?? []).filter(service => service.active);
+  const chosen = active.find(service => service.id === product?.freightServiceId) ?? null;
+  const shopWords = `${freight.perKg.toLocaleString()} ${isoCurrencyCode(freight.currency)}/kg`;
+  const ownRate = product?.shippingRatePerKg != null;
+  const value = chosen ? `${chosen.logistics_company_name} · ${chosen.name}` : ownRate ? 'Its own rate' : 'Shop default';
+  const hint = chosen ? serviceRateLabel(chosen) : ownRate ? undefined : shopWords;
+  // A tea not yet in Stock follows the shop default: the row opens where that is set.
+  if (!productId) return <SheetRow label="Freight" value="Shop default" hint={shopWords} to={shopDefaultHref} testId="tea-freight-row" />;
+  const choose = async (serviceId: string | null) => {
+    setBusy(true);
+    try {
+      await api.products.updateCommercial(productId, { freight_service_id: serviceId });
+      await refreshCommerceQueries(queryClient, undefined, { changedProductIds: [productId] });
+      close();
+    } finally { setBusy(false); }
+  };
+  return <>
+    <SheetRow label="Freight" value={value} hint={hint} onSelect={() => setOpen('open')} ariaLabel={`Freight: ${value}. Change`} testId="tea-freight-row" />
+    <BottomSheet open={open === 'open'} onOpenChange={next => { if (!next) close(); }} title="How this tea travels">
+      <div className="space-y-1 pb-2">
+        <SheetOption label="Shop default" hint={shopWords} selected={!chosen && !ownRate} onSelect={() => { if (!busy) void choose(null); }} />
+        {active.map(service => <SheetOption key={service.id} label={`${service.logistics_company_name} · ${service.name}`} hint={serviceRateLabel(service)}
+          selected={chosen?.id === service.id} onSelect={() => { if (!busy) void choose(service.id); }} />)}
+        <SheetRow label="Edit rates and services" to={shippingRatesHref} />
+      </div>
+    </BottomSheet>
+  </>;
+}
+
+/** Operational facts come from their shared records, never a second tea form: one row each, all alike, each opening its own record. */
 export function TeaSourcingConnections({ entry }: { entry: ConnectedTea }) {
   const vendor = useTeaSupplier(entry);
   const purchases = useLibraryPurchases();
-  const freight = useShopFreightDefault();
   const linked = teaSourcingConnections(entry, purchases.orders, purchases.receipts);
   const { quote, quoteLine } = useTeaSupplierQuote(entry);
   const supplierHref = vendor.id ? `/admin/vendors/${encodeURIComponent(vendor.id)}` : undefined;
-  return <section className="space-y-3 border-t border-tea-border pt-3" aria-label="Connected sourcing">
-    <h3 className="text-ui-14 font-medium text-tea-text">Sourcing</h3>
-    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-      <div className="min-w-0 text-ui-13 text-tea-text-sec">
-        <span className="block text-ui-11">Supplier</span>
-        <span>{vendor.name || 'Choose the supplier above'}</span>
-        {vendor.supplier?.company && vendor.supplier.company !== vendor.name && <span className="block">{vendor.supplier.company}</span>}
-        {vendor.supplier && <span className="block">{[vendor.supplier.city, vendor.supplier.country].filter(Boolean).join(', ')}</span>}
-      </div>
-      {supplierHref && <Link className="btn-quiet btn-sm tap-target" to={supplierHref}>Supplier record</Link>}
-    </div>
-    <section aria-label="Shipping from orders" className="space-y-2 text-ui-13 text-tea-text-sec">
-      <h4 className="text-ui-11">Orders & shipping</h4>
-      {purchases.isLoading ? <p role="status">Checking linked orders…</p> : purchases.isError ? <p>Order details could not refresh.</p>
-        : !linked.orders.length && !linked.receipts.length ? <p>Shipping is set on the supplier order when you purchase.</p> : null}
-      {linked.orders.map(order => <div key={order.id} className="flex flex-wrap items-center justify-between gap-2">
-        <div><span>{order.vendorName} · {order.status.replace(/_/g, ' ')}</span>
-          <span className="block">{modeName(order.shipMode) || 'Shipping not set on this order'}{order.trackingNumber ? ` · ${order.trackingNumber}` : ''}</span>
-        </div>
-        <Link className="btn-quiet btn-sm tap-target" to={`/admin/purchase-orders?purchaseId=${encodeURIComponent(order.id)}`}>Open order</Link>
-      </div>)}
-      {linked.receipts.filter(receipt => receipt.transport_mode).map(receipt => <p key={receipt.id}>Receipt · {modeName(receipt.transport_mode)}{receipt.eta ? ` · ETA ${receipt.eta}` : ''}</p>)}
-    </section>
-    <div className="flex flex-wrap items-center justify-between gap-2 text-ui-13 text-tea-text-sec">
-      <p><span className="block text-ui-11">Store freight default</span>{freight.perKg.toLocaleString()} {isoCurrencyCode(freight.currency)} / kg</p>
-      <Link className="btn-quiet btn-sm tap-target" to="/admin/account-settings">Store settings</Link>
+  const place = vendor.supplier ? [vendor.supplier.city, vendor.supplier.country].filter(Boolean).join(', ') : '';
+  return <section className="space-y-3 pt-3" aria-label="Connected sourcing">
+    <h3 className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Sourcing</h3>
+    <div className="border-t border-tea-border">
+      {supplierHref
+        ? <SheetRow label="Supplier" value={vendor.name || 'Supplier'} hint={place || undefined} to={supplierHref} />
+        : <p className="border-b border-tea-border py-2 text-ui-13 text-tea-text-sec">Choose the supplier above</p>}
+      {linked.orders.map(order => <SheetRow key={order.id} label="Order" value={`${order.vendorName} · ${order.status.replace(/_/g, ' ')}`}
+        hint={[modeName(order.shipMode) || 'Shipping not set', order.trackingNumber].filter(Boolean).join(' · ')}
+        to={`/admin/purchase-orders?purchaseId=${encodeURIComponent(order.id)}`} />)}
+      {linked.receipts.filter(receipt => receipt.transport_mode).map(receipt => <p key={receipt.id} className="border-b border-tea-border py-2 text-ui-13 text-tea-text-sec">Arriving · {modeName(receipt.transport_mode)}{receipt.eta ? ` · ETA ${receipt.eta}` : ''}</p>)}
+      {purchases.isError && <p className="border-b border-tea-border py-2 text-ui-13 text-tea-text-sec">Order details could not refresh.</p>}
+      <FreightRow productId={entry.draftProductId} />
     </div>
     {!quoteLine && (entry.discountPercent != null || (entry.routeQuotes?.length ?? 0) > 0) && <section aria-label="Recorded quote evidence" className="space-y-1 text-ui-12 text-tea-text-sec">
       <h4 className="font-medium">Recorded source quote</h4>
