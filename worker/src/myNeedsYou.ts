@@ -20,6 +20,7 @@
 // icon lights for anything that waits (Adrian, 2026-12-15: "inside the app you
 // should get alerts right away"). Nothing
 // here writes or sends anything. Only the public face of a sit is answered.
+import { publishedSitRecap } from './publicSitConnections';
 import { attendeeIdentitySql } from './seatRequest';
 import { sessionHasEnded } from '../../shared/sessionEnd';
 import type { MyNeedsYou } from '../../src/lib/myNeedsYouTypes';
@@ -99,7 +100,13 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
          JOIN sit_photo_public_permissions pp ON pp.id = t.permission_id AND pp.account_id = t.account_id AND pp.event_id = t.event_id
          JOIN event_attendees a ON a.id = t.ref AND a.event_id = t.event_id AND a.account_id = t.account_id
          JOIN events e ON e.id = t.event_id AND e.account_id = t.account_id
-        WHERE t.kind = 'person' AND t.seen_at IS NULL AND pp.revoked_at IS NULL AND pp.user_id <> ?
+         JOIN session_guest_book_photos g ON g.account_id = pp.account_id AND g.user_id = pp.user_id
+           AND g.event_id = pp.event_id AND g.photo_id = pp.photo_id AND g.status = 'included' AND g.revoked_at IS NULL
+         JOIN event_attendees taker ON taker.id = g.attendee_id AND taker.account_id = g.account_id
+           AND taker.event_id = g.event_id AND taker.status = 'confirmed' AND taker.attended = 1
+        WHERE t.kind = 'person' AND t.seen_at IS NULL AND pp.revoked_at IS NULL AND pp.audience = 'public_recap'
+          AND pp.user_id <> ? AND a.status = 'confirmed' AND a.attended = 1
+          AND e.id IN (SELECT e.id FROM events e JOIN accounts a ON a.id = e.account_id WHERE ${publishedSitRecap})
           AND ${attendeeIdentitySql('a')}
           AND t.created_at >= datetime(?, '-60 days')
         ORDER BY t.created_at DESC
