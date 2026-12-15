@@ -34,6 +34,16 @@ const HOW: Record<TeaPathStepId, { tools: string[]; screen: string; say: string 
   entry: { tools: ['/tea-wisdom'], screen: '/admin/stock?panel={product}', say: 'Its Tea Wisdom entry.' },
 };
 
+/** The five stops Adrian sees (Adrian, 2026-12-15: "can any steps be reduced
+ *  or simplified"; the path page https://claude.ai/artifact/AMSyceE1rW8aDRebRLqvVw).
+ *  Each of the Library's steps belongs to one. A tea starts wherever it is: a
+ *  tea already bought, and teaware, never meet stop 2. */
+const STOPS = ['Bring it in', 'Taste and pick', 'In your hands', 'Words and photos', 'On the shop'] as const;
+const STOP_OF: Record<TeaPathStepId, number> = {
+  taste: 2, decide: 2, arrival: 3, stock: 3, amount: 3, cost: 3, writeup: 4, photo: 4, entry: 4, priced: 5, public: 5,
+};
+const stopOf = (id: TeaPathStepId) => ({ stop: STOP_OF[id], stop_name: STOPS[STOP_OF[id] - 1] });
+
 function purchaseStatusOf(status: string | null | undefined): TeaPurchaseStatus {
   if (status === 'in_stock') return 'received';
   if (status === 'incoming') return 'ordered';
@@ -182,7 +192,13 @@ const handler: ToolHandler = async (env, auth, args) => {
       on_the_shop: steps.find(step => step.id === 'public')?.done ?? false,
       shop_page: product.slug || product.id ? `https://www.teajia.com/shop/product/${encodeURIComponent(product.slug || product.id)}` : null,
     } : null,
+    stops: STOPS.map((name, i) => {
+      const mine = steps.filter(step => STOP_OF[step.id] === i + 1);
+      const done = i === 0 ? !!vendor : mine.every(step => step.done);
+      return { stop: i + 1, name, done, skipped: i > 0 && !mine.length };
+    }),
     steps: steps.map(step => ({
+      ...stopOf(step.id),
       step: step.id,
       done: step.done,
       label: step.done ? step.doneLabel : step.todoLabel,
@@ -192,7 +208,7 @@ const handler: ToolHandler = async (env, auth, args) => {
     next: path.passed
       ? { said: 'Rejected. Nothing more to do unless he changes his mind.' }
       : next
-        ? { step: next.id, said: HOW[next.id].say, tools: HOW[next.id].tools, open: `https://www.teajia.com${fill(HOW[next.id].screen, teaId, productId)}` }
+        ? { ...stopOf(next.id), step: next.id, said: HOW[next.id].say, tools: HOW[next.id].tools, open: `https://www.teajia.com${fill(HOW[next.id].screen, teaId, productId)}` }
         : { said: 'All the way through: on the shop and buyable.' },
     rules: 'Every write previews first; confirm only after Adrian says yes to the read-back. Freight is the boat rate unless he quotes air. Repeat back the code, total and place for any stock number he gives.',
   };
@@ -203,7 +219,7 @@ export const teaPathTools: ToolModule = {
   defs: [{
     name: 'tea_path',
     scope: 'inventory:read',
-    description: 'Where one tea stands on its way from intake to buyable, and what to do next. Give a code (V1T12), a Curate or Stock id, or a word of its name. Returns the three names, vendor with V code, stock by place, cost, freight, shop price, every step done or still to do (arrival, taste, want it, in Stock, amount, cost, write-up, priced, photo, on the shop, Tea Wisdom entry), and for each step to do the tool that does it and the screen link for Adrian. Start here whenever Adrian names a tea and asks what it needs, or after any write to check what is left. Reads only.',
+    description: 'Where one tea stands on its way from intake to buyable, and what to do next. Give a code (V1T12), a Curate or Stock id, or a word of its name. Returns the three names, vendor with V code, stock by place, cost, freight, shop price, the five stops Adrian knows (Bring it in, Taste and pick, In your hands, Words and photos, On the shop; a bought tea or teaware skips Taste and pick) and every step inside them done or still to do (arrival, taste, want it, in Stock, amount, cost, write-up, priced, photo, on the shop, Tea Wisdom entry), and for each step to do the tool that does it and the screen link for Adrian. Start here whenever Adrian names a tea and asks what it needs, or after any write to check what is left. Reads only.',
     inputSchema: { type: 'object', properties: { tea: { type: 'string', description: 'V1T12, a Curate or Stock id, or the tea\'s name.' } }, required: ['tea'], additionalProperties: false },
   }],
   handlers: { tea_path: handler },
