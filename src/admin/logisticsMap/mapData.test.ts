@@ -93,9 +93,11 @@ describe('logistics map data', () => {
     expect(d.routes.some(r => r.lane === 'australia-australia')).toBe(false);
   });
 
-  it('asks where the sellers are second, and keeps China-only sellers apart', () => {
+  it('asks only lane questions, home lanes first, and links each seller to their page', () => {
     const d = build();
-    expect(d.gaps[1].go).toEqual({ panel: 'sortsec' });
+    expect(d.gaps[0].go).toEqual({ lane: 'china-bali' });
+    expect(d.gaps.every(g => 'lane' in g.go)).toBe(true);
     expect(d.places.find(p => p.id === 'china')?.sellers).toEqual(['Lidia V8']);
+    expect(d.sellerLinks['Lidia V8']).toBe('/admin/vendors/v8');
   });
 });
