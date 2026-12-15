@@ -1,6 +1,7 @@
 import { Fragment, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Leaf } from 'lucide-react';
-import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
+import { FRAMED_PHOTO_LOOKS, TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
+import { leafPhotoOf } from '../../lib/photoPlaces';
 import { getTeaLedgerTones } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { TeaWeighControl, type WeighOption } from './TeaWeighControl';
@@ -152,6 +153,7 @@ export function TeaLedger({
               const soldOut = item.category === 'tea' && stockG <= 0;
 
               const tastingCount = tastingCounts.get(item.id) || 0;
+              const leaf = photoLook && FRAMED_PHOTO_LOOKS.has(photoLook) ? leafPhotoOf(item.image, item.additionalImages) : null;
 
               return (
                 <TeaLedgerRow
@@ -165,7 +167,8 @@ export function TeaLedger({
                   tastingCount={tastingCount}
                   bought={boughtFor?.(item)}
                   photoLook={photoLook}
-                  photo={photoLook ? item.image : undefined}
+                  photo={photoLook ? leaf?.url ?? item.image : undefined}
+                  photoTight={leaf?.tight}
                   recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
                   trailing={purchase ? (
                     <TeaWeighControl item={item} preferredGrams={priceWeight} formatPrice={formatPrice}
@@ -217,15 +220,19 @@ interface TeaLedgerRowProps {
   photoLook?: TeaPhotoLook;
   /** The tea's photo, drawn only when `photoLook` is set. */
   photo?: string | null;
+  /** The photo is not a leaf close-up: crop into its middle, where the leaf sits. */
+  photoTight?: boolean;
 }
 
 /** The shop's tea row, shared verbatim with Library; actions belong to the caller. */
-export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, tileAction, below, collectId, photoLook, photo }: TeaLedgerRowProps) {
+export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, tileAction, below, collectId, photoLook, photo, photoTight }: TeaLedgerRowProps) {
   const { theme } = useTheme();
   const rowTones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
   const lead = curatorLine(item);
   const shown = photoLook && photo ? photo : null;
+  /* A framed look draws its frame on every row; without a photo it holds the kind's tint. */
+  const framed = Boolean(photoLook && FRAMED_PHOTO_LOOKS.has(photoLook));
   const leading = label ?? (showType ? item.type : null);
   return (
     <div
@@ -242,6 +249,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
       } as CSSProperties}
       data-photo-look={photoLook}
       data-has-photo={photoLook ? Boolean(shown) : undefined}
+      data-photo-tight={shown && photoTight ? true : undefined}
       className={`tea-ledger-row -mx-4 px-4 border-b border-tea-border transition-colors${onOpen ? ' cursor-pointer hover:bg-tea-text/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/30' : ''}${selected ? ' bg-tea-accent-sub' : ''}`}
       onClick={onOpen}
       /* The ground and the rule reach back across the shop's
@@ -255,22 +263,24 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
         }
       }}
     >
-      {shown && (
-        <span className="tea-ledger-underlay" aria-hidden="true">
-          <img
-            src={shown}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            /* A photo that does not load leaves the row as a tea without one. */
-            onError={event => event.currentTarget.closest('[data-tea-ledger-row]')?.setAttribute('data-has-photo', 'false')}
-          />
-        </span>
-      )}
       <div className="tea-ledger-row-inner flex items-center gap-2 py-3 sm:gap-2.5">
+        {(shown || framed) && (
+          <span className="tea-ledger-underlay" aria-hidden="true">
+            {shown && (
+              <img
+                src={shown}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                /* A photo that does not load leaves the row as a tea without one. */
+                onError={event => event.currentTarget.closest('[data-tea-ledger-row]')?.setAttribute('data-has-photo', 'false')}
+              />
+            )}
+          </span>
+        )}
         <TeaSaveTile
-          glass={Boolean(shown)}
+          glass={Boolean(shown) && photoLook !== 'swatch'}
           year={item.year}
           name={item.name}
           saved={saved}

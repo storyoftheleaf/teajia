@@ -41,3 +41,13 @@ export function carryPhotoPlace(roles: PhotoRoles | null | undefined, oldUrl: st
   if (next[oldUrl]) { next[newUrl] = next[oldUrl]; delete next[oldUrl]; }
   return next;
 }
+
+/** The shot a shop row shows for a tea: its dry leaf. A photo whose file name says
+ *  leaf wins (`…-leaf.webp`); failing that the lead photo, which is usually the
+ *  leaf in a bowl, so `tight` asks the row to crop into its middle, past the rim. */
+export function leafPhotoOf(image: string | null | undefined, more?: readonly string[] | null): { url: string; tight: boolean } | null {
+  const photos = [image, ...(more ?? [])].filter((url): url is string => Boolean(url));
+  const leaf = photos.find(url => /(^|[-_/.])leaf([-_.]|$)/i.test(url.split('?')[0].split('/').pop() ?? ''));
+  if (leaf) return { url: leaf, tight: false };
+  return photos[0] ? { url: photos[0], tight: true } : null;
+}

@@ -3,8 +3,10 @@ import { Check } from '@phosphor-icons/react';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { SaveCollectionPicker } from './SaveCollectionPicker';
 
-/** How a tea row lays its photo under itself, behind a glass tile: `underlay` bleeds it in at full height; `band` mats it with dark gutters; `pool` fades it on every side; `duotone` prints it in the kind's own tint; `toplight` lets it fall from the rule and die before the next. */
-export type TeaPhotoLook = 'underlay' | 'band' | 'pool' | 'duotone' | 'toplight';
+/** How a tea row lays its photo under itself, behind a glass tile: `underlay` bleeds it in at full height; `band` mats it with dark gutters; `pool` fades it on every side; `duotone` prints it in the kind's own tint; `toplight` lets it fall from the rule and die before the next. The last three hold the leaf in one fixed frame, the same on every row: `swatch` stands it beside the tile, `plate` frames it behind the tile, `graded` melts it into the kind's tint. */
+export type TeaPhotoLook = 'underlay' | 'band' | 'pool' | 'duotone' | 'toplight' | 'swatch' | 'plate' | 'graded';
+/** The looks that keep one fixed frame on every row and show the leaf only. */
+export const FRAMED_PHOTO_LOOKS: ReadonlySet<TeaPhotoLook> = new Set(['swatch', 'plate', 'graded']);
 
 interface TeaSaveTileProps {
   year?: string | number | null;

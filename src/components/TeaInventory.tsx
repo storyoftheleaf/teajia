@@ -24,6 +24,7 @@ import { TeaQuantityPicker } from './shop/TeaQuantityPicker';
 import { TeaShopViewRegion, TeaShopViewTabs } from './shop/TeaShopViewTabs';
 import { BODY, LINK } from './shared/typeRoles';
 import { SendAsCollection } from './shop/SendAsCollection';
+import { FRAMED_PHOTO_LOOKS } from './shop/TeaSaveTile';
 import { boughtAmount, boughtTeaItem, useMyBoughtTeas } from '../lib/myBoughtTeas';
 import {
   applyFinderIntent,
@@ -138,11 +139,17 @@ const STAND_IN_PHOTOS = [
   '/photos/shop-teas/liu-bao-grade-4-leaf.webp', '/photos/shop-teas/jilong-kan-dancong-bowl.webp', '/read/essay/dark-cup.jpg',
   '/photos/shop-teas/liu-bao-grade-5-bowl.webp',
 ];
-function withStandInPhotos<G extends { items: TeaItem[] }>(groups: G[]): G[] {
+/** The same loan for the looks that show the leaf only: leaf close-ups, and bowl shots the row crops into. */
+const STAND_IN_LEAF_PHOTOS = [
+  '/photos/shop-teas/wild-bulang-1990-leaf.webp', '/photos/shop-teas/jilong-kan-dancong-bowl.webp', '/photos/shop-teas/liu-bao-grade-4-leaf.webp',
+  '/photos/shop-teas/jilong-kan-dancong-leaf.webp', '/photos/shop-teas/liu-bao-grade-5-bowl.webp', '/photos/shop-teas/liu-bao-grade-5-leaf.webp',
+  '/photos/shop-teas/wild-bulang-1990-bowl.webp',
+];
+function withStandInPhotos<G extends { items: TeaItem[] }>(groups: G[], photos: string[]): G[] {
   let n = 0;
   return groups.map(group => ({
     ...group,
-    items: group.items.map(item => (item.image ? item : { ...item, image: STAND_IN_PHOTOS[n++ % STAND_IN_PHOTOS.length] })),
+    items: group.items.map(item => (item.image ? item : { ...item, image: photos[n++ % photos.length] })),
   }));
 }
 
@@ -293,8 +300,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const didHydrateFromUrl = useRef(false);
-  // Preview switch for the photo looks (?look=2|4|5|6|7); no value is today's shop.
-  const photoLook = ({ '2': 'underlay', '4': 'band', '5': 'pool', '6': 'duotone', '7': 'toplight' } as const)[searchParams.get('look') ?? ''];
+  // Preview switch for the photo looks (?look=2|4|5|6|7|8|9|10); no value is today's shop.
+  const photoLook = ({ '2': 'underlay', '4': 'band', '5': 'pool', '6': 'duotone', '7': 'toplight', '8': 'swatch', '9': 'plate', '10': 'graded' } as const)[searchParams.get('look') ?? ''];
   // Local preview only (&fill=1): every tea without a photo borrows one, to see a full list.
   const fillPhotos = import.meta.env.DEV && Boolean(photoLook) && searchParams.get('fill') === '1';
 
@@ -820,7 +827,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              <>
              {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
              <TeaLedger
-               groups={fillPhotos ? withStandInPhotos(groupedInventory) : groupedInventory}
+               groups={fillPhotos ? withStandInPhotos(groupedInventory, photoLook && FRAMED_PHOTO_LOOKS.has(photoLook) ? STAND_IN_LEAF_PHOTOS : STAND_IN_PHOTOS) : groupedInventory}
                photoLook={photoLook}
                activeType={activeType}
                specialFilter={specialFilter}
