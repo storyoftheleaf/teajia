@@ -145,10 +145,11 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
     return (d.events || []) as PublicEventLite[];
   }, [publicEventsRaw]);
 
-  // Tea spaces and people come from the lists their own pages already hold.
-  const { rooms, work } = useTeaSpaceRooms();
+  // Tea spaces and people come from the lists their own pages already hold,
+  // read only once search is open so a page load does not fetch them.
+  const { rooms, work } = useTeaSpaceRooms(isOpen);
   const spaces = useMemo(() => [...rooms, ...work], [rooms, work]);
-  const { data: people = [] } = useContributors();
+  const { data: people = [] } = useContributors(isOpen);
 
   // The Wisdom Base answers with its own search, fetched only once search is
   // open so its records stay out of the first download.

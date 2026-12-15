@@ -96,9 +96,11 @@ export const useContributor = (slug: string | undefined) => {
 // The card grid needs the image, the two names, the role, and the two facts
 // the filter row reads (host, writer).
 
-export const useContributors = () => {
+/** `wanted` false holds the read until it is needed (site search reads it only once open). */
+export const useContributors = (wanted = true) => {
   return useQuery({
     queryKey: ['contributors', 'public'],
+    enabled: wanted,
     queryFn: async (): Promise<ContributorListItem[]> => {
       const data = await api.people.list();
       const rows = arrayOf<Record<string, any>>(data?.contributors);
