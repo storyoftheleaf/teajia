@@ -10,6 +10,8 @@
 // - free flow: an open window from the start to the close, nothing more.
 // Either may say when those pouring arrive by (events.pourers_by). The close
 // is events.event_end_date, the same instant every "has it ended" check reads.
+// A table may also simply end (Adrian, 2026-12-15: "you don't have start and
+// end time"): no kind, only the close and, if given, when those pouring arrive.
 //
 // Columns: migration 0177. Guard: worker/tests/gathering-timing.test.ts.
 
@@ -17,7 +19,7 @@ import { tableInstant } from './hostTable';
 
 export type TimingKind = 'timetable' | 'free_flow';
 export type TimingMoment = { at: string; words: string };
-export type GatheringTiming = { kind: TimingKind; until: string; moments: TimingMoment[]; pourers_by: string | null };
+export type GatheringTiming = { kind: TimingKind | null; until: string; moments: TimingMoment[]; pourers_by: string | null };
 
 type Refused = { refused: { status: number; code: string; error: string } };
 const refuse = (code: string, error: string): Refused => ({ refused: { status: 400, code, error } });
@@ -35,8 +37,9 @@ export function readGatheringTiming(raw: unknown, start: string): GatheringTimin
   if (raw === undefined || raw === null) return null;
   if (typeof raw !== 'object' || Array.isArray(raw)) return refuse('gathering_timing', 'Say how the gathering runs.');
   const body = raw as Record<string, unknown>;
-  const kind = body.kind;
-  if (kind !== 'timetable' && kind !== 'free_flow') return refuse('gathering_timing_kind', 'A gathering runs to a timetable or flows freely.');
+  // No kind is a table that simply has an end: no plan.
+  const kind = body.kind === undefined || body.kind === null || body.kind === '' ? null : body.kind;
+  if (kind !== null && kind !== 'timetable' && kind !== 'free_flow') return refuse('gathering_timing_kind', 'A gathering runs to a timetable or flows freely.');
   const until = typeof body.until === 'string' ? body.until.trim() : '';
   if (!CLOCK.test(until)) return refuse('gathering_timing_until', 'Give the time it closes as hours and minutes.');
   if (minutes(until) <= minutes(start)) return refuse('gathering_timing_until', 'It closes after it begins.');

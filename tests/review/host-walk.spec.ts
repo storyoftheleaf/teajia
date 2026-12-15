@@ -278,7 +278,7 @@ for (const who of ['ana', 'jun'] as const) {
       note(w, 'form', `area people see, before typing: "${await area.inputValue()}"`);
       await area.fill('Ubud, near the market');
       await w.page.getByRole('button', { name: 'Make this my table' }).click();
-      await expect(w.page.getByText('Ubud house is your tea space.')).toBeVisible();
+      await expect(w.page.getByTestId('tea-space-card').filter({ hasText: 'Ubud house' })).toBeVisible();
     });
 
     // ── 6. A request, the waiting list, a freed seat (1 each from the table's page) ──

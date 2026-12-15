@@ -98,7 +98,7 @@ test('while anyone may host, the sit door makes a table by request and Journey l
   await section.getByRole('link', { name: 'Host a table' }).click();
   await expect(page).toHaveURL(/\/account\/host$/);
   await expect(page.getByRole('heading', { name: 'Host a table' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Download my record' })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Keep a copy of your record' })).toHaveCount(1);
   await expect(page.getByRole('radio', { name: 'I say yes to each guest' })).toBeChecked();
   await expect(page.getByRole('radio', { name: 'Anyone with the link has a seat' })).toHaveCount(0);
   await noSidewaysScroll(page);
@@ -127,7 +127,7 @@ test('a stopped host can download their record from Journey and cannot make a ta
 
   await page.goto('/account/host');
   await expect(page.getByText(/New tables are paused/)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Download my record' })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Keep a copy of your record' })).toHaveCount(1);
 });
 
 test('with the Launch 3 switch off, Journey keeps the private sit door and lists sits only', async ({ page }) => {
