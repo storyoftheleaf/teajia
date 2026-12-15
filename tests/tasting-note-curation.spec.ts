@@ -208,7 +208,7 @@ test('a guest excerpt requires approval and an independent public placement', as
   await page.goto(productPath);
   const feelingNote = page.getByRole('textbox', { name: 'Your experience with this tea' });
   await expect(feelingNote).toHaveCount(0);
-  await page.getByRole('group', { name: 'Your tea actions' }).getByRole('button', { name: 'Add your tasting', exact: true }).click();
+  await page.getByTestId('tea-cup').getByRole('button', { name: 'Add your tasting', exact: true }).click();
   const overlay = page.locator('[data-tasting-session-overlay]');
   await expect(overlay.getByRole('button', { name: 'All tastings', exact: true })).toHaveCount(0);
   const photos = overlay.getByRole('group', { name: 'Your photographs' });
@@ -291,7 +291,7 @@ test('a guest excerpt requires approval and an independent public placement', as
   await showPublic('listing', false);
   await showPublic('homepage', true);
   await page.goto(productPath);
-  await page.getByRole('group', { name: 'Your tea actions' }).getByRole('button', { name: 'Add your tasting', exact: true }).click();
+  await page.getByTestId('tea-cup').getByRole('button', { name: 'Add your tasting', exact: true }).click();
   await page.getByRole('button', { name: 'Withdraw offer' }).click();
   await expect(page.getByRole('button', { name: 'Send for approval' })).toBeVisible();
   await showPublic('homepage', false);

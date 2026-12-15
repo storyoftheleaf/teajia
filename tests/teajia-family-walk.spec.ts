@@ -140,9 +140,9 @@ function locationData(jpg: Buffer): { exif: boolean; gps: boolean } {
 /** The same-origin address the site uses for a stored file (src/lib/mediaUrl.ts). */
 const localMedia = (url: string) => url.replace(/^https:\/\/media\.teajia\.co\//, '/api/media/');
 
-/** Opens the member's own tasting from the tea page: Add your tasting in the tea's ribbon. */
+/** Opens the member's own tasting from the tea page: Add your tasting in the tea's facts box. */
 async function openMyTasting(p: Page) {
-  await p.getByRole('group', { name: 'Your tea actions' }).getByRole('button', { name: 'Add your tasting', exact: true }).click({ timeout: 30_000 });
+  await p.getByTestId('tea-cup').getByRole('button', { name: 'Add your tasting', exact: true }).click({ timeout: 30_000 });
   await expect(p.locator('.tasting-header-controls')).toBeVisible({ timeout: 20_000 });
 }
 

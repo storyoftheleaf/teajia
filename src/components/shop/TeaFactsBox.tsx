@@ -10,10 +10,11 @@ import type { Fact } from '../wisdom/FactGrid';
  * between hairlines: the year, and what sets this tea apart (wild trees, a
  * mother tree and its age), or the form when the record names no plant. Then
  * one plain line, then the ledger: one fact per line, labels in a fixed
- * column, groups split by a hairline rather than a heading.
+ * column, groups split by a hairline rather than a heading. The tasting place
+ * closes the box (`cup`, see TeaCup).
  *
- * Location is left out when the summary line already says it, so the same
- * place is not printed twice.
+ * Location and Form are left out when the summary line already says them, so
+ * the same thing is not printed twice.
  */
 const GROUPS: string[][] = [
   ['Tea family', 'Type', 'Grade', 'Leaf cultivar', 'Named tea'],
@@ -34,10 +35,12 @@ function FactValue({ fact }: { fact: Fact }) {
   return <>{fact.content ?? fact.value}</>;
 }
 
-export function TeaFactsBox({ facts, summary, title, head = {} }: {
+export function TeaFactsBox({ facts, summary, title, head = {}, cup }: {
   facts: Fact[]; summary?: string; title: string; head?: TeaFactsHead;
+  /** The tasting place under the facts: what is in the cup, and Add your tasting. */
+  cup?: ReactNode;
 }) {
-  const sayOnce = (fact: Fact) => !(fact.label === 'Location' && summary && fact.value
+  const sayOnce = (fact: Fact) => !((fact.label === 'Location' || fact.label === 'Form') && summary && fact.value
     && summary.toLowerCase().includes(fact.value.toLowerCase()));
   const find = (label: string) => facts.find(fact => fact.label === label);
   const vintage = find('Vintage');
@@ -55,7 +58,7 @@ export function TeaFactsBox({ facts, summary, title, head = {} }: {
   const others = rest.filter(fact => !GROUPS.flat().includes(fact.label));
   const groups = [...grouped, others].filter(group => group.length > 0);
   const hasHead = Boolean(region || head.area || head.chinese);
-  if (!hasHead && !figures.length && !groups.length && !summary) return null;
+  if (!hasHead && !figures.length && !groups.length && !summary && !cup) return null;
 
   return (
     <section className="tea-facts" aria-label={title} data-testid="tea-facts">
@@ -92,6 +95,7 @@ export function TeaFactsBox({ facts, summary, title, head = {} }: {
           ))}
         </div>
       )}
+      {cup}
     </section>
   );
 }

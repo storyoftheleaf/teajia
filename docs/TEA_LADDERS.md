@@ -205,6 +205,15 @@ Xiang suggests honey and orchid, an aged ripe pu'er dates and wood. So the same
 hierarchy that tells the tea also teaches the words to taste it with, and each tasting
 someone writes adds to what people notice in that kind.
 
+**The tasting place on the page** (Adrian, 2026-12-15). The tea's facts box closes with
+"In the cup" (`TeaCup`): the shop's own tasting first, unsigned because it is the tea's
+own, standing until it is changed; then the words other tasters keep finding that it does
+not already hold, joining once two different people chose one (`worker/src/tastingFound.ts`,
+`GET /api/products/:id/people-found`, no names, no counts); then "Add your tasting" for
+anyone. Still to build: before anyone tastes, the kind's usual notes in that place; a note
+most tasters do not find flagged back to Adrian; words found again and again across one
+strain fed into that strain's "what people often notice".
+
 ## 7. Three teas, three shapes
 
 These show the shape each tea's page takes. The words come from approved sections
