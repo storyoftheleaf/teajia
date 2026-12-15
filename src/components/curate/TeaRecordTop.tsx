@@ -3,7 +3,7 @@ import { ChevronDown, Pencil } from 'lucide-react';
 import { Button } from '../shared/Button';
 import { LabelStockFilter } from '../shop/alcove/AlcoveIdentityHeader';
 import { WhoseTeaButton } from './WhoseTeaButton';
-import { TeaPickSheets, TeaTypeDot as Dot, useTeaPick } from './TeaPickSheets';
+import { TeaPickSheets, TeaTypeDot as Dot, plantWords, usePlaceLabel, useTeaPick } from './TeaPickSheets';
 import { LibraryGivenName } from '../TeaCompass/LibraryGivenName';
 import { LibraryInlineValue } from '../TeaCompass/LibraryInlineValue';
 import { libraryIdentity, libraryInlinePatch, type LibraryInlineField } from '../TeaCompass/libraryCardWorkflow';
@@ -32,6 +32,11 @@ export const TeaRecordTop: React.FC<{
   const identity = libraryIdentity(entry);
   const saveField = (field: LibraryInlineField) => (value: string) => savePatch(libraryInlinePatch(entry, field, value));
   const isTeaware = entry.category === 'teaware';
+  const placeLabel = usePlaceLabel(entry.placeMountain);
+  const plant = plantWords(entry);
+  // The seller's word is said beside the fact until it is checked.
+  const said = (source: string | null | undefined, has: boolean) => has && source !== 'checked'
+    ? <span className="tea-record-field__said"> · seller says</span> : null;
   return (
     <div className="tea-record-top" data-testid="tea-record-top">
       <div className="flex items-start gap-2">
@@ -80,6 +85,24 @@ export const TeaRecordTop: React.FC<{
             </Button>
           )}
         </div>
+        {!isTeaware && <div className="tea-record-fields__row tea-record-fields__row--two">
+          <Button type="button" variant="field" className="tea-record-field" onClick={() => pick.open('plant')}
+            aria-haspopup="dialog" aria-label={plant ? `Plant: ${plant}. Change` : 'Choose the plant'} data-testid="tea-record-plant">
+            <span className="min-w-0 flex-1 text-left">
+              <span className="tea-record-field__label">Plant{said(entry.plantKindSource ?? entry.plantAgeSource, !!plant)}</span>
+              <span className="tea-record-field__value">{plant || <span className="text-tea-gold-lt">Choose</span>}</span>
+            </span>
+            <ChevronDown size={14} aria-hidden="true" className="shrink-0 text-tea-text-sec" />
+          </Button>
+          <Button type="button" variant="field" className="tea-record-field" onClick={() => pick.open('place')}
+            aria-haspopup="dialog" aria-label={placeLabel ? `Mountain: ${placeLabel}. Change` : 'Choose the mountain or area'} data-testid="tea-record-place">
+            <span className="min-w-0 flex-1 text-left">
+              <span className="tea-record-field__label">Mountain{said(entry.placeMountainSource, !!entry.placeMountain)}</span>
+              <span className="tea-record-field__value">{placeLabel || <span className="text-tea-gold-lt">Choose</span>}</span>
+            </span>
+            <ChevronDown size={14} aria-hidden="true" className="shrink-0 text-tea-text-sec" />
+          </Button>
+        </div>}
       </div>
       <TeaPickSheets entry={entry} savePatch={savePatch} />
     </div>
