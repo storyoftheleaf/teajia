@@ -433,7 +433,7 @@ export const SourcesView = () => {
 
   // Fuse search
   const fuse = useMemo(() => new Fuse(allSources, {
-    keys: ['name', 'company', 'country', 'email'],
+    keys: ['name', 'chinese_name', 'vendorShortCode', 'vendorCode', 'company', 'country', 'email'],
     threshold: 0.3,
     ignoreLocation: true,
   }), [allSources]);

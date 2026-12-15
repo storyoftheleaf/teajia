@@ -10,6 +10,7 @@ import {
   restoreVendorFace,
   saveVendorFace,
   suggestVendorForFile,
+  faceVendorLine,
   useRefreshVendorFaces,
   type FaceVendor,
   type LooseFace,
@@ -176,6 +177,7 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
           name={v.name}
           photo={v.photo}
           shape="tile"
+          label={v.code}
           className={overVendor === v.id || hint?.id === v.id ? 'border-tea-gold ring-2 ring-tea-gold/60' : 'group-hover:border-tea-gold'}
         />
         {savingOn === v.id && (
@@ -185,7 +187,7 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
         )}
       </span>
       <span className="mt-1.5 block truncate text-ui-14 text-tea-text">{v.name}</span>
-      <span className="block truncate text-ui-12 text-tea-text-sec">{[v.company, v.country].filter(Boolean).join(' · ') || 'Vendor'}</span>
+      <span className="block truncate text-ui-12 text-tea-text-sec">{faceVendorLine(v) || 'Vendor'}</span>
     </>
   );
 

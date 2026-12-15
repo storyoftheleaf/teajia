@@ -222,6 +222,7 @@ Never write `/signin?returnTo=...` by hand.
 | A sheet from the bottom, its options (`quiet` leaves the page behind undimmed) | `BottomSheet`, `SheetOption`, `SheetRow` (label left, value and › right) | `src/components/shared/BottomSheet.tsx` |
 | A phone list's one row of controls: tabs or chips, then search (opens in place), view (gold when changed) and + as icons | `ListControls` | `src/components/shared/ListControls.tsx` |
 | A supplier as one wide line over their teas: code inside the face, name on one line, folds the group; `plain` drops the face and shows the code as a small tag beside the name (Stock) | `SupplierLine` (face is `VendorFace` with `label`) | `src/components/shared/SupplierLine.tsx` |
+| Picking a vendor by face: every vendor as a photo tile with V code inside, Chinese name and shop under, narrowed by name, Chinese name, shop, country or V code; `title` asks the question and `skip` gives a way on without one ("Not sure yet"). Used by the capture card and by Bring in ("Whose tea is it?") | `VendorFaceSheet` with `useFaceVendors`, `filterFaceVendors`, `faceVendorLine` | `src/components/vendors/` |
 | A supplier's card (page, V code, face) found for a tea group by its link or, for shelf teas that carry only the name, by a name that belongs to one card | `useSupplierCards` | `src/admin/components/inventory/useSupplierCards.ts` |
 | Are you sure | `ConfirmDialog` | `src/components/shared/ConfirmDialog.tsx` |
 | A menu that opens from a button | `AnchoredMenu` | `src/components/shared/AnchoredMenu.tsx` |

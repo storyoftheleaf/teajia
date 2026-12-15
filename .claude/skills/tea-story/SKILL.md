@@ -1,6 +1,6 @@
 ---
 name: tea-story
-description: Turn Adrian's spoken or written story about a tea (and any photo he sends) into its shop listing. Three versions of his own words to pick from, then every other field looked up, a few plain questions, and the listing published on his word. Use when Adrian talks about a new or existing tea, sends a voice transcript or a tea photo with words, or says /tea-story.
+description: Turn a new tea (a photo of its package, what it cost) or Adrian's spoken or written story about a tea into its shop listing. Label read and named, vendor picked by face, priced, Wisdom pages written, three versions of his own words to pick from, a few plain questions, and the listing published on his word. Use when Adrian sends a tea's package or label, talks about a new or existing tea, sends a voice transcript or a tea photo with words, or says /tea-story.
 ---
 
 # A tea told in Adrian's words, put on the shop
@@ -41,6 +41,12 @@ shop's own, so any taste words go in first with `set_tasting`.
 | Facts of this lot (year, where picked, roast, how long stored, who made it) | Lot facts | `update_tea_catalog`, `update_tea_pricing` (`description`, `processing_notes`) |
 | What the kind of tea is, what a name word means | Wisdom, never the listing | `/tea-wisdom` chain |
 | Cost, price, how much he has, where it is kept | Money and stock | `update_tea_pricing`, `add_stock`, `curate_update_tea` |
+
+## 0. A new tea from its package
+
+When he sends a package or label with what it cost, follow
+[docs/agents/NEW-TEA.md](../../../docs/agents/NEW-TEA.md) from the top: label and
+the three names, vendor by face, money, filing, Wisdom, then steps 2 to 7 here.
 
 ## 1. Find the tea
 
