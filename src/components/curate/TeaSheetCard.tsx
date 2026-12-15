@@ -19,7 +19,7 @@ import { Link } from 'react-router-dom';
  * money and travel (the default); `sunken` what it stands on, set into the page;
  * `quiet` orders and files, plain rows with a small title.
  */
-export type TeaSheetTone = 'plate' | 'words' | 'band' | 'ledger' | 'sunken' | 'quiet' | 'fold';
+export type TeaSheetTone = 'plate' | 'words' | 'band' | 'ledger' | 'sunken' | 'quiet';
 
 /**
  * A folded part (round 8, "One screen"): closed, the card is one line, its name

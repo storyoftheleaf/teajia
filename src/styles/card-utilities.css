@@ -6127,7 +6127,6 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-names .library-inline-value > button { display: inline-block; max-width: 100%; color: inherit; font: inherit; text-align: center; }
 .tea-sheet-names .library-inline-value :is(input, textarea) { width: 100%; text-align: center; }
 .tea-sheet-names__title { font-family: var(--font-display); font-size: var(--fs-ui-26); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--tea-text); }
-.tea-sheet-names__pinyin { font-family: var(--font-display); font-size: var(--fs-ui-16); font-style: italic; line-height: var(--lh-snug); color: var(--tea-text-sec); }
 .tea-sheet-names__han { font-family: var(--font-display); font-size: var(--fs-ui-15); letter-spacing: 0.22em; color: var(--tea-text-dim); }
 .tea-sheet-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 var(--space-2); margin-top: var(--space-1); font-family: var(--font-body); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
 .tea-sheet-meta__sep { color: var(--tea-text-dim); }
