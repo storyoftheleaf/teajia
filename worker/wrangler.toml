@@ -69,7 +69,9 @@ binding = "ATLAS_BUCKET"
 bucket_name = "teajia-atlas-private"
 
 [triggers]
-crons = ["0 * * * *"]
+# The hourly tick runs the shop's jobs; the five-minute tick only writes
+# Your Table's Needs you emails (worker/src/needsYouMail.ts).
+crons = ["0 * * * *", "*/5 * * * *"]
 
 # Edge rate limiter for the public, unauthenticated MCP (/mcp/public).
 # Native Cloudflare Workers rate limiting — works on *.workers.dev (no zone /
