@@ -18,14 +18,11 @@ describe('query disk persistence', () => {
     expect(shouldPersistQueryKey(['events', 'public', 'search'])).toBe(true);
   });
 
-  it('keeps the public reads a return visit paints first, and nothing personal beside them', () => {
+  it('keeps the stores a return visit paints first, and nothing personal or revocable beside them', () => {
+    expect(shouldPersistQueryKey(['network', 'stores'])).toBe(true);
     for (const key of [
-      ['tea-spaces'], ['tea-table', 'page', 'all', null], ['tea-table', 'home'], ['tea-houses', 'work'], ['network', 'stores'],
-      ['main-tasting-excerpts', 'teajia-bali'],
-    ]) expect(shouldPersistQueryKey(key)).toBe(true);
-    for (const key of [
-      ['tea-table', 'me'], ['tea-table', 'manage'], ['tea-houses', 'manage'], ['tea-houses', 'work', 'intaaya', 'draft'],
-      ['network', 'adoption-queue'], ['tea-spaces', 'mine'], ['story-content', 'porcelain-and-tea', 'published'],
+      ['tea-table', 'page', 'all', null], ['tea-table', 'home'], ['tea-table', 'me'], ['tea-houses', 'work'], ['tea-spaces'],
+      ['main-tasting-excerpts', 'teajia-bali'], ['network', 'adoption-queue'], ['story-content', 'porcelain-and-tea', 'published'],
     ]) expect(shouldPersistQueryKey(key)).toBe(false);
   });
 });

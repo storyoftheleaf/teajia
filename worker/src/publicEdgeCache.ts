@@ -2,7 +2,7 @@
  * Public reads answered from the nearest Cloudflare edge (2026-12-15, docs/claude/speed.md).
  *
  * Each public read below went to D1 on every visit: half a second to two
- * seconds from the edge, before a visitor saw the tea table, the spaces or a
+ * seconds from the edge, before a visitor saw the spaces, the stores or a
  * price. These answers are the same for every visitor, so the edge keeps a copy.
  *
  * - Fresh: answered from the copy straight away.
@@ -12,7 +12,8 @@
  *
  * Any signed-in write bumps this edge location's generation, so whoever just
  * changed something (and anyone near them) reads the new answer at once. Other
- * locations catch up within the fresh window on their next visit.
+ * locations catch up within the stale window, never longer than the handler's
+ * own max-age.
  */
 
 type Cache = { match(key: Request): Promise<Response | undefined>; put(key: Request, response: Response): Promise<void> };
@@ -32,19 +33,20 @@ export type PublicEdgeRule = {
 
 const MINUTE = 60;
 const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
 
+// A copy is never served older than the handler already lets any cache keep
+// it (its own public max-age), so a place, a person or a store taken off is
+// gone as fast as before. Reads a person can take back and the handler marks
+// no-store (the Tea Table, tastings, Teajia's work: A4 review, findings 4 and
+// 13) are not listed: keepable() would refuse them anyway.
 export const PUBLIC_EDGE_RULES: readonly PublicEdgeRule[] = [
-  // Rates refresh once a day.
-  { pattern: /^\/api\/rates$/, fresh: 10 * MINUTE, stale: DAY },
-  // People's own pieces: a piece taken off leaves every location within minutes.
-  { pattern: /^\/api\/tea-table$/, fresh: 30, stale: 10 * MINUTE },
-  { pattern: /^\/api\/s\/[^/]+\/tasting-excerpts$/, fresh: 30, stale: 10 * MINUTE },
-  // Places, work and stores change by hand, rarely.
-  { pattern: /^\/api\/tea-spaces$/, fresh: MINUTE, stale: DAY },
-  { pattern: /^\/api\/tea-houses\/work$/, fresh: MINUTE, stale: DAY },
-  { pattern: /^\/api\/network\/stores$/, fresh: MINUTE, stale: DAY },
-  { pattern: /^\/api\/s\/[^/]+$/, fresh: MINUTE, stale: DAY },
+  // Rates refresh once a day; the handler lets a cache keep them an hour.
+  { pattern: /^\/api\/rates$/, fresh: 10 * MINUTE, stale: HOUR },
+  // Shown tea spaces: an owner can take one off at any moment (max-age 120).
+  { pattern: /^\/api\/tea-spaces$/, fresh: 30, stale: 2 * MINUTE },
+  // The stores and a store's page with its people (max-age 300).
+  { pattern: /^\/api\/network\/stores$/, fresh: MINUTE, stale: 5 * MINUTE },
+  { pattern: /^\/api\/s\/[^/]+$/, fresh: MINUTE, stale: 5 * MINUTE },
   // A published story's words and photographs. A draft, or a reader the
   // story's publication state lets in by sign-in, always reads fresh.
   { pattern: /^\/api\/story-content\/[^/]+$/, fresh: MINUTE, stale: HOUR, anonymousOnly: true, skipSearch: search => search.has('state') },
@@ -79,7 +81,7 @@ export async function bumpPublicEdgeGeneration(origin: string): Promise<void> {
   const body = `${Date.now()}`;
   await cache.put(
     new Request(`${origin}${GENERATION_PATH}`),
-    new Response(body, { headers: { 'Cache-Control': `public, max-age=${7 * DAY}` } }),
+    new Response(body, { headers: { 'Cache-Control': `public, max-age=${7 * 24 * HOUR}` } }),
   ).catch(() => undefined);
 }
 

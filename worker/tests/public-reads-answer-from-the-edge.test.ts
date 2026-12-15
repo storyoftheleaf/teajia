@@ -51,32 +51,32 @@ describe('public reads answer from the edge', () => {
   });
 
   it('past fresh, answers at once from the copy and reads a new one behind it', async () => {
-    const table = reader();
-    await visit('/api/tea-table', table.read);
-    clock += 60_000;
-    expect(await (await visit('/api/tea-table', table.read)).json()).toEqual({ read: 1 });
-    expect(table.reads()).toBe(2);
-    expect(await (await visit('/api/tea-table', table.read)).json()).toEqual({ read: 2 });
+    const stores = reader();
+    await visit('/api/network/stores', stores.read);
+    clock += 2 * 60_000;
+    expect(await (await visit('/api/network/stores', stores.read)).json()).toEqual({ read: 1 });
+    expect(stores.reads()).toBe(2);
+    expect(await (await visit('/api/network/stores', stores.read)).json()).toEqual({ read: 2 });
   });
 
-  it('past stale, reads before answering', async () => {
-    const table = reader();
-    await visit('/api/tea-table', table.read);
-    clock += 11 * 60_000;
-    expect(await (await visit('/api/tea-table', table.read)).json()).toEqual({ read: 2 });
+  it('past stale, never longer than the handler lets a cache keep it, reads before answering', async () => {
+    const store = reader('public, max-age=300');
+    await visit('/api/s/teajia-bali', store.read);
+    clock += 301_000;
+    expect(await (await visit('/api/s/teajia-bali', store.read)).json()).toEqual({ read: 2 });
   });
 
   it('keeps each query string apart', async () => {
-    const table = reader();
-    await visit('/api/tea-table?show=sessions', table.read);
-    expect(await (await visit('/api/tea-table?show=tastings', table.read)).json()).toEqual({ read: 2 });
+    const rates = reader();
+    await visit('/api/rates?a=1', rates.read);
+    expect(await (await visit('/api/rates?a=2', rates.read)).json()).toEqual({ read: 2 });
   });
 
   it('reads fresh at this location after a signed-in write', async () => {
-    const work = reader();
-    await visit('/api/tea-houses/work', work.read);
+    const spaces = reader();
+    await visit('/api/tea-spaces', spaces.read);
     await bumpPublicEdgeGeneration('https://www.teajia.com');
-    expect(await (await visit('/api/tea-houses/work', work.read)).json()).toEqual({ read: 2 });
+    expect(await (await visit('/api/tea-spaces', spaces.read)).json()).toEqual({ read: 2 });
   });
 
   it('never keeps a private answer, a story draft or a signed-in story read', async () => {
@@ -91,7 +91,7 @@ describe('public reads answer from the edge', () => {
     expect(home.reads()).toBe(3);
   });
 
-  it('keeps nothing that is not a plain success and touches no other route', async () => {
+  it('keeps nothing that is not a plain success and touches no other route, nor any a person can take back', async () => {
     let reads = 0;
     const missing = async () => { reads += 1; return Response.json({ error: 'Not found' }, { status: 404 }); };
     await visit('/api/tea-spaces', missing);
@@ -102,6 +102,10 @@ describe('public reads answer from the edge', () => {
     await visit('/api/tea-table/me', other.read);
     await visit('/api/s/teajia-bali/products', other.read);
     await visit('/api/tea-spaces', other.read, { method: 'POST' });
-    expect(other.reads()).toBe(4);
+    for (const path of ['/api/tea-table', '/api/s/teajia-bali/tasting-excerpts', '/api/tea-houses/work']) {
+      await visit(path, other.read);
+      await visit(path, other.read);
+    }
+    expect(other.reads()).toBe(10);
   });
 });

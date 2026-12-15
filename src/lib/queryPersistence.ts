@@ -1,13 +1,13 @@
-/** Public reads the same for every visitor: kept on the device so a return visit paints them at once (docs/claude/speed.md). */
-const PUBLIC_FAMILIES = new Set(['rates', 'public-catalogue', 'tea-spaces', 'main-tasting-excerpts']);
-
-/** Only these query families may survive a browser restart. Private admin data stays in memory. */
+/**
+ * Only these query families may survive a browser restart: public reads the same
+ * for every visitor, so a return visit paints them at once (docs/claude/speed.md).
+ * Private admin data stays in memory, and so does anything a person can take back
+ * (the Tea Table, tastings, tea houses and spaces: REVOCABLE_QUERY, A4 review).
+ */
 export function shouldPersistQueryKey(queryKey: readonly unknown[]): boolean {
   const [family, audience] = queryKey;
   if (family === 'products') return audience === 'public';
   if (family === 'events') return audience === 'public';
-  if (family === 'tea-table') return audience === 'page' || audience === 'home';
-  if (family === 'tea-houses') return audience === 'work' && queryKey.length === 2;
   if (family === 'network') return audience === 'stores';
-  return typeof family === 'string' && PUBLIC_FAMILIES.has(family) && (family !== 'tea-spaces' || queryKey.length === 1);
+  return family === 'rates' || family === 'public-catalogue';
 }
