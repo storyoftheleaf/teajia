@@ -569,12 +569,6 @@ export async function reservePartySeats(
 export type SessionReading = { id: string; slug: string; title: string };
 
 /**
- * An article a host may set as a session's reading: it exists, is published,
- * and belongs to the session's own account. Anything else is null, and the
- * event update refuses it. The same check decides whether a reading picked
- * earlier is still shown, so an article unpublished later stops appearing.
- */
-/**
  * A reading as a guest is shown it. A shop's session reads from its own
  * published articles; a host's own table has no articles of its own, so it
  * may point at any published article, which anyone can already open at
@@ -591,6 +585,12 @@ export async function publishedArticleFor(db: D1Database, articleId: string): Pr
   ).bind(articleId.trim()).first<SessionReading>() ?? null;
 }
 
+/**
+ * An article a host may set as a session's reading: it exists, is published,
+ * and belongs to the session's own account. Anything else is null, and the
+ * event update refuses it. The same check decides whether a reading picked
+ * earlier is still shown, so an article unpublished later stops appearing.
+ */
 export async function readableArticleFor(db: D1Database, accountId: string, articleId: string): Promise<SessionReading | null> {
   if (typeof articleId !== 'string' || !articleId.trim()) return null;
   return await db.prepare(
