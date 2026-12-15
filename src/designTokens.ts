@@ -1038,7 +1038,7 @@ export const SURFACE_TREATMENTS = {
  * Color contrast targets:
  *   Dark mode:  #ede4d4 on #18130e = 13.3:1 (AAA)
  *               #b5a892 on #18130e = 6.7:1  (AA)
- *               #a8874d on #18130e = 5.2:1  (AA)
+ *               #a58e63 on #18130e = 5.8:1  (AA)
  *   Light mode: #18130e on #f4ece0 = 13.3:1 (AAA)
  *               #5e5342 on #f4ece0 = 6.1:1  (AA)
  *               #8e6d2e on #f4ece0 = 4.7:1  (AA for large text)
