@@ -310,6 +310,7 @@ import { countAtPlace, describeSplit, isRefusal, listStockPlaces, movementGuardF
 import { stockPlaceRoutes } from './stockPlaceRoutes';
 import { guestWhatsAppUrl } from './guestWhatsApp';
 import { uploadImageKey } from './uploadImageKey';
+import { bumpPublicEdgeGeneration, publicEdgeRule, servePublicEdge } from './publicEdgeCache';
 
 interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv {
   DB: D1Database;
@@ -36229,7 +36230,12 @@ const requestHandler = {
     }
 
     try {
-      const response = await match.handler(request, env, match.params, ctx);
+      const edgeRule = publicEdgeRule(request.method, url, request);
+      const { handler, params } = match;
+      const response = edgeRule
+        ? await servePublicEdge(request, edgeRule, ctx, () => handler(request, env, params, ctx))
+        : await handler(request, env, params, ctx);
+      if (response.ok && request.method !== 'GET' && request.headers.has('Authorization')) await bumpPublicEdgeGeneration(url.origin);
       if(response.ok&&['POST','PUT','DELETE'].includes(request.method)&&/^\/api\/(products|inventory|compass|curate|rpc|invoices|invoice-payments|listings|wholesale|accounts|rates)(?:\/|$)/.test(url.pathname)){try{await invalidatePublicCatalogue(request,env);}catch(error){console.error('Catalogue invalidation failed after saved mutation',error);}}
       return cors(response, corsOrigin);
     } catch (err: any) {
