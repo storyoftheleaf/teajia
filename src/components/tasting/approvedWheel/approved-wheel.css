@@ -24,7 +24,7 @@
 .approved-taste-wheel .approved-wheel-journey .tea-wheel .center-context{font-size: var(--fs-ui-10);color:var(--muted);line-height:1.1}
 .approved-taste-wheel .approved-wheel-journey .tea-wheel .center-hint{font-size: var(--fs-ui-10);color:var(--gold);border-bottom:1px solid #bfa67a;line-height:1.5}
 .approved-taste-wheel .approved-wheel-journey .tea-wheel .radial-center:disabled .center-hint{border:0}
-.approved-taste-wheel .approved-wheel-journey .tea-wheel .radial-caption{font-style: italic; font-size: var(--fs-ui-13); font-family: 'ApprovedWheelLora',serif;text-align:center;color:var(--muted);margin:0 0 12px}
+.approved-taste-wheel .approved-wheel-journey .tea-wheel .radial-caption{font-style: italic; font-size: var(--fs-ui-13); line-height: normal; font-family: 'ApprovedWheelLora',serif;text-align:center;color:var(--muted);margin:0 0 12px}
 .approved-taste-wheel .approved-wheel-journey .tea-wheel .radial-action{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 9px;padding:5px 0 10px}
 .approved-taste-wheel .approved-wheel-journey .tea-wheel .radial-action-copy{font-size: var(--fs-ui-12); line-height: 1.45; font-family: 'ApprovedWheelLora',serif;color:var(--muted);flex:1;min-width:0}
 .approved-taste-wheel .approved-wheel-journey .tea-wheel .radial-record{background:var(--ink);color:var(--paper);border:1px solid var(--ink);font-size: var(--fs-ui-12);max-width:64%;min-height:46px;line-height:1.25}
