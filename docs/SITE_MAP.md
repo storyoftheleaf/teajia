@@ -85,7 +85,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/account/favourites` | FavouritesPage | `FAVOURITES_OPEN`, off by default; signed-in list |
 | `/account/journal` | JournalPage |  |
 | `/account/collection` | CollectionPage |  |
-| `/account/cellar` | CellarPage |  |
+| `/account/cellar` | CellarPage | A tea the shop shows opens the shop's own page over the chest; "Bought" opens the order, "From <sit>" the sit |
 | `/account/collections` | SharedCollectionsPage |  |
 | `/account/sits` | YourSitsPage | Where you sat; `/account/sits/:id` a private sit, `/account/sits/invite` its invitation |
 | `/account/journey` | redirect | To `/account/sits`, query and hash kept (also `/account/journey/sits/:id`, `/account/journey/sit-invite`) |
@@ -94,7 +94,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/account/settings` | AccountSettingsPage | Steps You and, for the owner tier, Your shop (`?step=shop`) |
 | `/account/profile` | redirect | To `/account/settings#your-page`, query kept |
 | `/account/orders` | OrderHistoryPage |  |
-| `/account/orders/:id` | OrderDetailPage |  |
+| `/account/orders/:id` | OrderDetailPage | Each tea's name opens its shop page while the shop has it |
 | `/account/samples` | SampleHistoryPage |  |
 | `/account/docs` | DeveloperDocsPage |  |
 | `/account/briefing` | BriefingPage |  |
@@ -116,7 +116,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/s/:sampleId` | SamplePage |  |
 | `/share/:token` | ShareCardPage |  |
 | `/c/:slug` | PublicCollectionPage |  |
-| `/session/:id` | SessionPage |  |
+| `/session/:id` | SessionPage | Once completed, a link to Your tastings (`/account/journal`); nothing is added while people sit |
 | `/join` | JoinPage |  |
 | `/join/:code` | JoinPage |  |
 | `/t/:token` | TableCardPage |  |
@@ -323,7 +323,7 @@ Member records require sign-in. Your Table itself can show a visitor view.
 
 ### /account/sits (was /account/journey)
 - Where you sat (`GET /api/me/seats`), private sits and hosted tables, saved setups, private reflections
-- Your words at the table, teas you marked there, the kinds and places of tea you have met (no counts, no marks)
+- Your words at the table, teas you marked there, the kinds and places of tea you have met (no counts, no marks). Each tea opens its shop page (only a tea the shop shows to anyone), each sit its own page, each kind and place its Wisdom page where one is written
 - **Status:** WIRED
 
 ### /account/orders

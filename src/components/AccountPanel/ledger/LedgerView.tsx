@@ -182,6 +182,9 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
     refetchInterval: NEEDS_YOU_POLL_MS,
     retry: false,
   });
+  // The person's own page, read as Settings reads it, for the "Your page" door once it is published.
+  const ownPage = useQuery({ queryKey: ['profile', 'self'], queryFn: api.profile.getSelf, enabled: signedIn, staleTime: 1000 * 60 * 5, retry: false });
+  const ownPageSlug = ownPage.data?.profile?.is_published ? ownPage.data.profile.slug : null;
   const chest = useQuery({ queryKey: ['cellar'], queryFn: () => api.cellar.list(), enabled: signedIn, staleTime: 60_000, retry: false });
   const { data: rates } = useRates();
   // What waits on the person that nothing else tells them about: a seat offered
@@ -553,6 +556,8 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       <footer className="mt-4" data-block="foot">
         <LedgerDoors doors={[
           ...(membershipsCount > 1 ? [{ label: 'All your tables', onClick: onOpenLocationSwitcher }] : []),
+          ...(ownPageSlug ? [{ label: 'Your page', to: `/people/${encodeURIComponent(ownPageSlug)}` }] : []),
+          ...((orders.data?.orders?.length ?? 0) > 0 ? [{ label: 'Orders', to: '/account/orders' }] : []),
           { label: 'Settings', to: '/account/settings' },
           { label: 'Sign out', onClick: onSignOut },
         ]} />
