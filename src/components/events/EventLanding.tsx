@@ -1080,12 +1080,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
           {!myAttendee && (canRSVP || showWaitlist) && (
             <p className="text-center text-ui-12 text-tea-text-sec py-2">
-              Already registered?{' '}
+              Asked already?{' '}
               <button
                 onClick={() => setShowFindRSVP(true)}
                 className="tap-target text-tea-readgold hover:text-tea-gold-lt transition-colors font-semibold"
               >
-                Find my RSVP
+                Find my seat
               </button>
             </p>
           )}
