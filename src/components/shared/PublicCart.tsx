@@ -19,7 +19,7 @@ import { CartItemRow } from './CartItem';
 import { api } from '../../lib/api';
 import { useMyTeaCredit } from '../../hooks/useMyTeaCredit';
 import { formatCredit, hostCreditApi, type TeaCreditUse } from '../../lib/hostCreditApi';
-import { agreedItemForDisplay } from '../../lib/orderTrackingDomain';
+import { receiptItems } from '../../lib/orderTrackingDomain';
 import { createHumanOrderRef, createInquiryPayloadKey, createTrackingToken, validateStoreCart } from '../../lib/publicCartDomain';
 import { checkoutLocation, isUsDelivery, readCheckoutDetails, validateCheckoutDetails, type CheckoutDetails, type DeliveryChoice, type ReplyChannel } from '../../lib/checkoutDetails';
 import { readRecentOrderRequests, rememberRecentOrderRequest, recentOrderRequestPath, type RecentOrderRequest } from '../../lib/recentOrderRequests';
@@ -276,10 +276,9 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
       const result = await api.inquiries.create({ tracking_token: identity.trackingToken, ref_number: identity.ref, store_slug: storeSlug, customer_name: details.name.trim(), customer_contact: contact, whatsapp_handoff: channel === 'whatsapp-chat', whatsapp_confirmation_consent: requestWhatsApp, update_email: channel === 'whatsapp' ? updateEmailForRequest(whatsappConsent, updateEmail) : undefined, customer_location: location, delivery_address: deliveryAddress || undefined, delivery_city: isBaliStore && isUsDelivery(details) ? details.location.trim() : undefined, delivery_state: isBaliStore && isUsDelivery(details) ? details.state.trim().toUpperCase() : undefined, pickup: details.delivery === 'bali-pickup' || undefined, us_shipping_postcode: usShippingPostcode, delivery_country: isUsDelivery(details) ? 'US' : undefined, notes: details.notes.trim() || undefined, items_json: JSON.stringify(cart), total_estimate_usd: subtotal, currency: orderCurrency, source: 'website', via: currentOrderVia() });
       forgetOrderVia();
       const trackingUrl = `${window.location.origin}/order/${result.tracking_token}`;
-      const savedItems: PublicCartItem[] = result.invoice_items ? result.invoice_items.map(line => {
-        const original = cart.find(item => item.id === line.product_id && item.quantityGrams === line.quantity);
-        return { ...original, ...agreedItemForDisplay(line), variant: original?.variant || '', storeSlug, storeName };
-      }) : [...cart];
+      const savedItems: PublicCartItem[] = result.invoice_items
+        ? receiptItems(cart, result.invoice_items).map(item => ({ ...item, storeSlug, storeName }))
+        : [...cart];
       const savedSubtotal = result.total_estimate_usd ?? savedItems.reduce((sum, item) => sum + item.totalPrice, 0);
       const shipping = result.shipping_checkout ?? result.shipping_quote;
       const total = savedSubtotal + (shipping?.shipping_usd ?? 0);
@@ -294,7 +293,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         type: 'inquiry', ref: result.ref_number, invoiceNumber: result.invoice_number, trackingUrl,
         customerName: details.name.trim(), customerContact: contact, customerLocation: location,
         notes: details.notes.trim(), currency: orderCurrency,
-        items: savedItems.map(item => ({ name: item.name, variant: item.variant, quantity: item.packGrams ?? item.quantityGrams, packs: item.packs ?? 1, unit: item.category === 'tea' ? 'g' : ' pcs', price: formatTotal(item.totalPrice / (item.packs ?? 1)), total: formatTotal(item.totalPrice) })),
+        items: savedItems.map(item => ({ name: item.name, variant: item.variant?.trim().toLowerCase() === item.name.trim().toLowerCase() ? undefined : item.variant, quantity: item.packGrams ?? item.quantityGrams, packs: item.packs ?? 1, unit: item.category === 'tea' ? 'g' : ' pcs', price: formatTotal(item.totalPrice / (item.packs ?? 1)), total: formatTotal(item.totalPrice) })),
         subtotal: formatTotal(savedSubtotal), total: formatTotal(total),
       });
       const request: RecentOrderRequest = { trackingToken: result.tracking_token, reference: result.ref_number, storeSlug, createdAt: new Date().toISOString() };

@@ -3402,6 +3402,8 @@ export const api = {
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
+        // The limiter answers "Too many requests", which tells a reader nothing they can do.
+        if (res.status === 429) throw new Error('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.');
         throw new Error(error?.error || 'Your order request could not be saved. Please try again.');
       }
       const saved = await res.json();
