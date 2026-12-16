@@ -97,7 +97,7 @@ describe('Wisdom in the shared product page', () => {
     const publicMarkup = renderPage(item, undefined, false, client);
     expect(publicMarkup).toContain('data-composed-entry="' + item.id + '"');
     expect(publicMarkup).toContain('Jixing is the brand mark on its front, a tiger coming downhill');
-    expect(publicMarkup).toContain('This tea is from 1993, twenty years after 1973');
+    expect(publicMarkup).toContain('This tea is from 1993, which puts it in the style');
     // Marked terms read as plain words; what lies deeper sits in closed chips under the paragraph.
     expect(publicMarkup).toContain('data-entry-layer="named"');
   });
