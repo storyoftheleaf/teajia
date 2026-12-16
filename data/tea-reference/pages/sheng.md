@@ -7,6 +7,9 @@ native_name: 生普洱
 parent: puer
 visibility: public
 source_ids:
+  - global-tea-hut-2012-11-p26
+  - global-tea-hut-2017-05-p17
+  - global-tea-hut-2021-07-p27
   - teaguardian-raw-cooked-puer
   - marshaln-young-puer-2013
   - raw-puer-ageing-markers-2025
@@ -52,6 +55,14 @@ Under about three to five years a raw pu’er is young. Its cup is pale, yellow-
 
 With years, a well-kept raw pu’er turns from pale gold toward amber and then red in the cup, and its bitterness and astringency soften as it grows smoother and sweeter. How fast depends on how it is pressed and stored. The trade does not agree where aged begins: some say ten years, many wait for twenty or more.
 
+## The quiet of old tea {#ageing-mind}
+
+A teacher once brewed a very old pu'er for a chatty family of visitors. Within minutes they fell quiet, and stayed that way together for two hours. Old tea is often described this way: it slows a room down. [cite:global-tea-hut-2012-11-p26]
+
+## From cold to warm {#ageing-tcm}
+
+Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine. [cite:global-tea-hut-2017-05-p17]
+
 ## Turning points at three and eight {#ageing-why}
 
 A 2025 study in Foods followed raw pu'er stored 1 to 10 years, all from one origin, one maker and one store in Wenshan Prefecture. Samples sorted into three ageing stages, with turning points in the third and eighth years. Colour moved from green to orange or brown, astringency fell, and sweetness and mellowness rose. Theophylline marked tea of 1 to 3 years; catechin gallate, gallocatechin gallate, quercetin and rutin marked 9 to 10. The change comes in steps. [cite:raw-puer-ageing-markers-2025]
@@ -67,6 +78,10 @@ Ease the leaf off a cake or brick with a pick, sliding it between the layers fro
 ## What people often notice {#common-impressions}
 
 In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste.
+
+## Three mouths {#common-impressions-mind}
+
+At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn. [cite:global-tea-hut-2021-07-p27]
 
 ## What people often notice in aged raw pu’er {#notice-aged}
 

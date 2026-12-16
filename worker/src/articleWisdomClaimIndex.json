@@ -532,6 +532,17 @@
     ]
   },
   {
+    "id": "bulang-mountain:people-thought",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations."
+      }
+    ]
+  },
+  {
     "id": "bulang-mountain:where-it-is",
     "public": true,
     "withdrawn": false,
@@ -830,6 +841,17 @@
     ]
   },
   {
+    "id": "dancong:history-tcm",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough."
+      }
+    ]
+  },
+  {
     "id": "dancong:making",
     "public": true,
     "withdrawn": false,
@@ -1117,6 +1139,17 @@
     ]
   },
   {
+    "id": "dian-hong:definition-tcm",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer."
+      }
+    ]
+  },
+  {
     "id": "dian-hong:history",
     "public": true,
     "withdrawn": false,
@@ -1124,6 +1157,17 @@
       {
         "rev": 1,
         "text": "When the war cut China off from its eastern tea regions, the country needed a new red tea to sell abroad, and the national tea company looked to Yunnan’s large leaf. Feng Shaoqiu reached Shunning, now Fengqing, in late 1938 and made a trial batch from one bud and two leaves. An experimental factory followed there in 1939, the start of today’s Fengqing factory. For decades nearly all Dian Hong went abroad; it was sold widely at home only from the 1980s."
+      }
+    ]
+  },
+  {
+    "id": "dian-hong:history-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region."
       }
     ]
   },
@@ -2256,6 +2300,17 @@
     ]
   },
   {
+    "id": "lapsang:smoke-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style."
+      }
+    ]
+  },
+  {
     "id": "lapsang:smoke-why",
     "public": true,
     "withdrawn": false,
@@ -2539,6 +2594,17 @@
     ]
   },
   {
+    "id": "liu-bao:definition-tcm",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In Chinese medicine Liu Bao is a tea that clears heat and drives out damp. Writers do not all agree on its nature: some call it cooling, some warming, and some say it does both as it ages."
+      }
+    ]
+  },
+  {
     "id": "liu-bao:history",
     "public": true,
     "withdrawn": false,
@@ -2546,6 +2612,17 @@
       {
         "rev": 1,
         "text": "From the late 1930s war and blockade cut the river trade, and in the decades that followed production fell further as the planned economy changed who could buy and sell tea, and later as farmers left tea for other work. When the Malaysian tin mines declined, much old stock was left sitting in warehouses in Malaysia and Hong Kong. That forgotten stock is where most very old Liu Bao comes from today."
+      }
+    ]
+  },
+  {
+    "id": "liu-bao:history-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Liu Bao left its valley by water. Small boats carried it down from Hekou, wooden galleys and later motorboats took it on to Guangzhou, and from there it went to Hong Kong and Kuala Lumpur. People called the route the Tea-Boat Road."
       }
     ]
   },
@@ -2605,6 +2682,17 @@
       {
         "rev": 2,
         "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas."
+      }
+    ]
+  },
+  {
+    "id": "liu-bao:nanyang-trade-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade."
       }
     ]
   },
@@ -3653,6 +3741,28 @@
     ]
   },
   {
+    "id": "sheng:ageing-mind",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A teacher once brewed a very old pu'er for a chatty family of visitors. Within minutes they fell quiet, and stayed that way together for two hours. Old tea is often described this way: it slows a room down."
+      }
+    ]
+  },
+  {
+    "id": "sheng:ageing-tcm",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine."
+      }
+    ]
+  },
+  {
     "id": "sheng:ageing-why",
     "public": true,
     "withdrawn": false,
@@ -3712,6 +3822,17 @@
       {
         "rev": 1,
         "text": "In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste."
+      }
+    ]
+  },
+  {
+    "id": "sheng:common-impressions-mind",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn."
       }
     ]
   },
@@ -5243,6 +5364,17 @@
     ]
   },
   {
+    "id": "yancha:history-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In 1786 the poet Yuan Mei came to Wuyi disliking its tea, which he found tasted like medicine. The monks there served it in tiny cups from a tiny pot and had him smell it first, then sip slowly. He left a convert."
+      }
+    ]
+  },
+  {
     "id": "yancha:making",
     "public": true,
     "withdrawn": false,
@@ -5250,6 +5382,17 @@
       {
         "rev": 1,
         "text": "Wuyi tea follows the oolong steps: it is withered in the sun and then cooled indoors, shaken and rested, fixed in a hot pan or drum, rolled into strips and given a first drying. Much of it is now made with machines guided by hand judgement, and fully hand-made tea is rare. What sets it apart is the roast: over charcoal, in several rounds with rests of weeks or months between them, not in one pass. The roast dries the tea so it keeps, and it takes away the raw, grassy taste, deepens the tea and adds fruit and a charcoal fragrance. The roast is matched to the leaf: thick, mature leaf takes a stronger roast, thin and aromatic leaf a lighter one."
+      }
+    ]
+  },
+  {
+    "id": "yancha:making-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Wuyi tea factories once kept a seat of honour for a tea god, Yang Taibo. A workers' song teases that a god sits in the weighing basket while another leans on the scales, a joke about foremen short-changing the owners."
       }
     ]
   },
@@ -5316,6 +5459,17 @@
       {
         "rev": 1,
         "text": "The quality the trade prizes in Wuyi tea is called rock rhyme, yan yun. It is described as something felt in the mouth as much as tasted: aroma, taste and body together, with a lasting sweet, mouth-watering aftertaste, and it is tied to the rocky ground the tea grows in. The Chinese phrase paired with it is yan gu hua xiang, rock bone and floral fragrance."
+      }
+    ]
+  },
+  {
+    "id": "yancha:rock-rhyme-thought",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Drinking a hard-won Wuyi tea in silence, one writer felt small beside the mountain it came from. Good tea, one writer concluded, takes a good heart as well as good leaf."
       }
     ]
   },

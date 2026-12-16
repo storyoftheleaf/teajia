@@ -7,6 +7,9 @@ native_name: 六堡茶
 parent: dark
 visibility: public
 source_ids:
+  - global-tea-hut-2014-02-p7
+  - global-tea-hut-2016-12-p43
+  - global-tea-hut-2017-12-p29
   - liupao-golden-flower-wu-2023
   - liupao-aspergillus-cristatus-wang-2022
   - liupao-piling-du-2022
@@ -16,9 +19,17 @@ source_ids:
 
 Liu Bao is a dark tea from Cangwu County, near Wuzhou in Guangxi, named for the town of Liubao where it began. Like every dark tea, its leaf is piled after it is made, so that warmth, moisture and microbes turn it darker and softer, and then it is packed and left to age.
 
+## Clearing heat and damp {#definition-tcm}
+
+In Chinese medicine Liu Bao is a tea that clears heat and drives out damp. Writers do not all agree on its nature: some call it cooling, some warming, and some say it does both as it ages. [cite:global-tea-hut-2014-02-p7]
+
 ## Who drank it, and why {#nanyang-trade}
 
 Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.
+
+## Tea for the tin mines {#nanyang-trade-history}
+
+Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade. [cite:global-tea-hut-2017-12-p29]
 
 ## The farmhouse way {#making-traditional}
 
@@ -39,6 +50,10 @@ In a 2022 study of Liu Bao piling, Du Jinjie and colleagues sampled tea made wit
 ## How the trade fell and returned {#history}
 
 From the late 1930s war and blockade cut the river trade, and in the decades that followed production fell further as the planned economy changed who could buy and sell tea, and later as farmers left tea for other work. When the Malaysian tin mines declined, much old stock was left sitting in warehouses in Malaysia and Hong Kong. That forgotten stock is where most very old Liu Bao comes from today.
+
+## The Tea-Boat Road {#history-history}
+
+Liu Bao left its valley by water. Small boats carried it down from Hekou, wooden galleys and later motorboats took it on to Guangzhou, and from there it went to Hong Kong and Kuala Lumpur. People called the route the Tea-Boat Road. [cite:global-tea-hut-2016-12-p43]
 
 ## Young Liu Bao {#age-young}
 

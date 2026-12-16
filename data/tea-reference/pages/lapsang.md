@@ -7,6 +7,7 @@ native_name: 正山小种
 parent: red
 visibility: public
 source_ids:
+  - global-tea-hut-2017-06-p33
   - souchong-smoking-stages-2024
   - lapsang-enwiki
 ---
@@ -18,6 +19,10 @@ Zhengshan Xiaozhong is the red tea of Tongmu, in the Wuyi mountains of northern 
 ## Smoked and unsmoked {#smoke}
 
 The traditional tea is dried over a fire of local pine, and the pine smoke gives it its main aroma, with longan fruit said to sit in the same note. The work is done in a qinglou, a wooden house of several floors with the fire at the bottom and the leaf on bamboo mats above, so the heat and smoke rise through the leaf. The strongly smoked style was made for export and never took hold in China. An unsmoked Tongmu red tea now sits beside it, built up from about 2005 and made widely for the Chinese market. Cheap Lapsang from outside Tongmu is often flavoured or smoked by a shortcut rather than made in a qinglou.
+
+## Smoke by accident {#smoke-history}
+
+Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style. [cite:global-tea-hut-2017-06-p33]
 
 ## What the pine smoke leaves behind {#smoke-why}
 

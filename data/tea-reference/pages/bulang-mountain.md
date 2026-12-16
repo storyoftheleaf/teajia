@@ -7,6 +7,7 @@ native_name: 布朗山
 parent: menghai-county
 visibility: public
 source_ids:
+  - global-tea-hut-2021-07-p23
   - bulang-sun-dried-puer-jzus-2019
 ---
 
@@ -17,6 +18,10 @@ Bulang Mountain lies in the south of Menghai County in Xishuangbanna, Yunnan, ne
 ## Who lives there {#people}
 
 The mountain takes its name from the Bulang people, who have grown and drunk tea here for a very long time. Lao Man’e is often described as one of their oldest villages, at about fourteen hundred years. Hani villages such as the Banzhang settlements sit in the same mountains.
+
+## Pa'aileng's gift {#people-thought}
+
+The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations. [cite:global-tea-hut-2021-07-p23]
 
 ## The tea it is known for {#known-for}
 

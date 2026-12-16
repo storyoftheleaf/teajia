@@ -5,6 +5,251 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ya-bao",
+    "slug": "ya-bao",
+    "kind": "leaf_grade",
+    "label": "Ya Bao",
+    "visibility": "public",
+    "nativeName": "芽苞",
+    "classOf": "own",
+    "sourceIds": [
+      "camellia-purine-alkaloids-foods-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ya Bao is",
+        "sourceIds": []
+      },
+      {
+        "key": "how-made-and-sold",
+        "label": "Where it comes from and how it is made",
+        "sourceIds": []
+      },
+      {
+        "key": "which-plant",
+        "label": "Which plant it comes from",
+        "sourceIds": []
+      },
+      {
+        "key": "caffeine",
+        "label": "Caffeine",
+        "sourceIds": []
+      },
+      {
+        "key": "caffeine-why",
+        "label": "Does the plant have caffeine?",
+        "sourceIds": [
+          "camellia-purine-alkaloids-foods-2022"
+        ]
+      },
+      {
+        "key": "what-it-tells",
+        "label": "What the name does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "yancha",
+    "slug": "yancha",
+    "kind": "tea_type",
+    "label": "Wuyi rock tea (yancha)",
+    "visibility": "public",
+    "nativeName": "武夷岩茶",
+    "parentId": "oolong",
+    "sourceIds": [
+      "dahongpao-enwiki",
+      "dahongpao-zhwiki",
+      "dahongpao-zhwiki-carving",
+      "global-tea-hut-2018-10-p35",
+      "global-tea-hut-2019-09-p29",
+      "global-tea-hut-2019-09-p79",
+      "qidan-roast-aroma-2024",
+      "rougui-cinnamon-sensomics-2026",
+      "wuyi-roast-levels-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Wuyi rock tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "rock-rhyme",
+        "label": "Rock rhyme",
+        "sourceIds": []
+      },
+      {
+        "key": "rock-rhyme-thought",
+        "label": "A good heart",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p79"
+        ]
+      },
+      {
+        "key": "growing-areas",
+        "label": "Where in Wuyi it grows",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Wuyi rock tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "making-history",
+        "label": "The tea god in the factory",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p29"
+        ]
+      },
+      {
+        "key": "making-why",
+        "label": "What the roast takes away",
+        "sourceIds": [
+          "wuyi-roast-levels-2021"
+        ]
+      },
+      {
+        "key": "roast-levels",
+        "label": "Light, medium and full roast",
+        "sourceIds": []
+      },
+      {
+        "key": "roast-levels-why",
+        "label": "Roast and the smell of baking",
+        "sourceIds": [
+          "qidan-roast-aroma-2024"
+        ]
+      },
+      {
+        "key": "da-hong-pao",
+        "label": "Da Hong Pao",
+        "sourceIds": []
+      },
+      {
+        "key": "da-hong-pao-history",
+        "label": "Two stories for a name",
+        "sourceIds": [
+          "dahongpao-enwiki",
+          "dahongpao-zhwiki",
+          "dahongpao-zhwiki-carving"
+        ]
+      },
+      {
+        "key": "rougui",
+        "label": "Rougui",
+        "sourceIds": []
+      },
+      {
+        "key": "rougui-why",
+        "label": "Where the cinnamon comes from",
+        "sourceIds": [
+          "rougui-cinnamon-sensomics-2026"
+        ]
+      },
+      {
+        "key": "shui-xian",
+        "label": "Shui Xian",
+        "sourceIds": []
+      },
+      {
+        "key": "zhuangyuan-hong",
+        "label": "Zhuangyuan Hong",
+        "sourceIds": []
+      },
+      {
+        "key": "meizhan",
+        "label": "Meizhan",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Wuyi rock tea began",
+        "sourceIds": []
+      },
+      {
+        "key": "history-history",
+        "label": "How Yuan Mei changed his mind",
+        "sourceIds": [
+          "global-tea-hut-2018-10-p35"
+        ]
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Wuyi rock tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Wuyi rock tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Wuyi rock tea",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "yellow-label",
+    "slug": "yellow-label",
+    "kind": "leaf_grade",
+    "label": "Yellow Label",
+    "visibility": "draft",
+    "nativeName": "黄标",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yellow Label means",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "yi-ji",
+    "slug": "yi-ji",
+    "kind": "leaf_grade",
+    "label": "Yi Ji",
+    "visibility": "draft",
+    "nativeName": "一级",
+    "parentId": "anhua-dark",
+    "classOf": "anhua-dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yi Ji means",
+        "sourceIds": []
+      },
+      {
+        "key": "grade-and-quality",
+        "label": "What a grade does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "other-meanings",
+        "label": "A plain word, used in more than one place",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "yuchi",
     "slug": "yuchi",
     "kind": "tea_area",

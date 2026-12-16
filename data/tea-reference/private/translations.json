@@ -2620,6 +2620,454 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-12-p29",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "History of Liu Bao, by Peng Qing Zhong, Global Tea Hut, December 2017",
+        "url": "https://globalteahut.org",
+        "published_date": "2017-12"
+      },
+      "original_title": "History of Liu Bao",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4654BE661CDCCFC88C8A7FB1",
+          "locator": {
+            "heading": "History of Liu Bao",
+            "section": "Article from page 29",
+            "page": 29,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4654be661cdccfc88c8a7fb1cf3fee1c1300afa512b5dba4ef7aa4f5f2499d95",
+          "uses": [
+            {
+              "page_id": "liu-bao",
+              "section_key": "nanyang-trade-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2016-12-p43",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "Tracing the History of Liu Bao, by He Zhiqiang, Global Tea Hut, December 2016",
+        "url": "https://globalteahut.org",
+        "published_date": "2016-12"
+      },
+      "original_title": "Tracing the History of Liu Bao",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-CC51B464F54730C9177CD639",
+          "locator": {
+            "heading": "Tracing the History of Liu Bao",
+            "section": "Article from page 43",
+            "page": 43,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cc51b464f54730c9177cd63960b8b7befed987c834dc5419d51bee06f4b6441e",
+          "uses": [
+            {
+              "page_id": "liu-bao",
+              "section_key": "history-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2014-02-p7",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "Liu Bao Cha, by Luo Ying Yin, Global Tea Hut, February 2014",
+        "url": "https://globalteahut.org",
+        "published_date": "2014-02"
+      },
+      "original_title": "Liu Bao Cha",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-7C013193568B73E5D3BBD16E",
+          "locator": {
+            "heading": "Liu Bao Cha",
+            "section": "Article from page 7",
+            "page": 7,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7c013193568b73e5d3bbd16e303d38d1f50ef5ba881a9e36ce0ec1427e46ee8f",
+          "uses": [
+            {
+              "page_id": "liu-bao",
+              "section_key": "definition-tcm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2022-06-p11",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "Brief History of Phoenix Mountain, by Huang Bai Zi, Global Tea Hut, June 2022",
+        "url": "https://globalteahut.org",
+        "published_date": "2022-06"
+      },
+      "original_title": "Brief History of Phoenix Mountain",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-80B9310848F6D1F14AFFF9A0",
+          "locator": {
+            "heading": "Brief History of Phoenix Mountain",
+            "section": "Article from page 11",
+            "page": 11,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "80b9310848f6d1f14afff9a0011b9db061c51448d5badd998f6800e69859aed3",
+          "uses": [
+            {
+              "page_id": "dancong",
+              "section_key": "history-tcm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2018-10-p35",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "Gongfu Teapot: Martial Arts & Gongfu Tea, by Shen Su, Global Tea Hut, October 2018",
+        "url": "https://globalteahut.org",
+        "published_date": "2018-10"
+      },
+      "original_title": "Gongfu Teapot: Martial Arts & Gongfu Tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-0AA5283DA3A51D05E51B2F93",
+          "locator": {
+            "heading": "Gongfu Teapot: Martial Arts & Gongfu Tea",
+            "section": "Article from page 35",
+            "page": 35,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0aa5283da3a51d05e51b2f938c5843f11d2ea018c15ef3b13e86064a57300403",
+          "uses": [
+            {
+              "page_id": "yancha",
+              "section_key": "history-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2019-09-p29",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "The Majesty of Wuyi Tea, by Huang Xian Geng, Global Tea Hut, September 2019",
+        "url": "https://globalteahut.org",
+        "published_date": "2019-09"
+      },
+      "original_title": "The Majesty of Wuyi Tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D5E2DDCA22B68134606E33B1",
+          "locator": {
+            "heading": "The Majesty of Wuyi Tea",
+            "section": "Article from page 29",
+            "page": 29,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d5e2ddca22b68134606e33b1665c264f20aa29a327b9d34f335713cca370cc62",
+          "uses": [
+            {
+              "page_id": "yancha",
+              "section_key": "making-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2019-09-p79",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "Rock Bones & Floral Fragrance, by Tsai Yizhe, Global Tea Hut, September 2019",
+        "url": "https://globalteahut.org",
+        "published_date": "2019-09"
+      },
+      "original_title": "Rock Bones & Floral Fragrance",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-05A78BA6D7D771D5D02EEBBF",
+          "locator": {
+            "heading": "Rock Bones & Floral Fragrance",
+            "section": "Article from page 79",
+            "page": 79,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "05a78ba6d7d771d5d02eebbf941f37f0f7210ac736dc2268457eb8835bcc6461",
+          "uses": [
+            {
+              "page_id": "yancha",
+              "section_key": "rock-rhyme-thought"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-06-p33",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "Expansion Pack III: Gongfu Red Tea, Global Tea Hut, June 2017",
+        "url": "https://globalteahut.org",
+        "published_date": "2017-06"
+      },
+      "original_title": "Expansion Pack III: Gongfu Red Tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F812DDAC3174A78AF144321F",
+          "locator": {
+            "heading": "Expansion Pack III: Gongfu Red Tea",
+            "section": "Article from page 33",
+            "page": 33,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f812ddac3174a78af144321f24288f931a9eb9919e5cadedcb10f551d69d0f8c",
+          "uses": [
+            {
+              "page_id": "lapsang",
+              "section_key": "smoke-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2021-07-p23",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "The Bulang People, by Yan Jie, Global Tea Hut, July 2021",
+        "url": "https://globalteahut.org",
+        "published_date": "2021-07"
+      },
+      "original_title": "The Bulang People",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3B8C8D072F8126D7337AEACF",
+          "locator": {
+            "heading": "The Bulang People",
+            "section": "Article from page 23",
+            "page": 23,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3b8c8d072f8126d7337aeacf9939724ecad35f094f787e8744a6cdf360c97814",
+          "uses": [
+            {
+              "page_id": "bulang-mountain",
+              "section_key": "people-thought"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2021-07-p27",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "Lao Man'e, by Luo Yingyin, Global Tea Hut, July 2021",
+        "url": "https://globalteahut.org",
+        "published_date": "2021-07"
+      },
+      "original_title": "Lao Man'e",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-337B85578E607A076DBCB744",
+          "locator": {
+            "heading": "Lao Man'e",
+            "section": "Article from page 27",
+            "page": 27,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "337b85578e607a076dbcb74489a858b15047a0e2eebd04db2fd25a56eb3cdd4b",
+          "uses": [
+            {
+              "page_id": "sheng",
+              "section_key": "common-impressions-mind"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-05-p17",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "The Changes of Time, by Huang Chanfang, Global Tea Hut, May 2017",
+        "url": "https://globalteahut.org",
+        "published_date": "2017-05"
+      },
+      "original_title": "The Changes of Time",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-61BD2B0BE08E147F8A59453B",
+          "locator": {
+            "heading": "The Changes of Time",
+            "section": "Article from page 17",
+            "page": 17,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "61bd2b0be08e147f8a59453b7f73657d1c45745ffd5d5397c43dc0a9c25c432e",
+          "uses": [
+            {
+              "page_id": "sheng",
+              "section_key": "ageing-tcm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2012-11-p26",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "A Handful of Leaves, by Wu De, Global Tea Hut, November 2012",
+        "url": "https://globalteahut.org",
+        "published_date": "2012-11"
+      },
+      "original_title": "A Handful of Leaves",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B9EB8585AAB743526C5B21FB",
+          "locator": {
+            "heading": "A Handful of Leaves",
+            "section": "Article from page 26",
+            "page": 26,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b9eb8585aab743526c5b21fb1cbb1600bb12161d4079c916b24bc2f8c22171ca",
+          "uses": [
+            {
+              "page_id": "sheng",
+              "section_key": "ageing-mind"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-08-p21",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "A Tour of Dehong, by Luo Yingyin, Global Tea Hut, August 2017",
+        "url": "https://globalteahut.org",
+        "published_date": "2017-08"
+      },
+      "original_title": "A Tour of Dehong",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-08615F010F08D6430BF7ADA4",
+          "locator": {
+            "heading": "A Tour of Dehong",
+            "section": "Article from page 21",
+            "page": 21,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "08615f010f08d6430bf7ada43c2a55c5c96625a031138b31b3d01719a9cea264",
+          "uses": [
+            {
+              "page_id": "dian-hong",
+              "section_key": "history-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-02-p3",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "Tea of the Month: Vitality, Global Tea Hut, February 2017",
+        "url": "https://globalteahut.org",
+        "published_date": "2017-02"
+      },
+      "original_title": "Tea of the Month: Vitality",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A8A14A5B1D64363EB2E0F477",
+          "locator": {
+            "heading": "Tea of the Month: Vitality",
+            "section": "Article from page 3",
+            "page": 3,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a8a14a5b1d64363eb2e0f4770e1992fd6515ad1a8cb46163380e56de6577feba",
+          "uses": [
+            {
+              "page_id": "dian-hong",
+              "section_key": "definition-tcm"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [

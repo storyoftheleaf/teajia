@@ -338,7 +338,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "布朗山",
       "parentId": "menghai-county",
       "sourceIds": [
-        "bulang-sun-dried-puer-jzus-2019"
+        "bulang-sun-dried-puer-jzus-2019",
+        "global-tea-hut-2021-07-p23"
       ],
       "sections": [
         {
@@ -352,6 +353,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Who lives there",
           "text": "The mountain takes its name from the Bulang people, who have grown and drunk tea here for a very long time. Lao Man’e is often described as one of their oldest villages, at about fourteen hundred years. Hani villages such as the Banzhang settlements sit in the same mountains.",
           "sourceIds": []
+        },
+        {
+          "key": "people-thought",
+          "label": "Pa'aileng's gift",
+          "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
+          "sourceIds": [
+            "global-tea-hut-2021-07-p23"
+          ]
         },
         {
           "key": "known-for",
@@ -519,6 +528,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "parentId": "oolong",
       "sourceIds": [
         "dancong-aroma-2020",
+        "global-tea-hut-2022-06-p11",
         "herz-schooler-2002",
         "oolong-storage-2021",
         "phoenix-mountain-wiki",
@@ -615,6 +625,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "The local tea",
           "text": "The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancong is the everyday tea of Chaozhou, and gongfu brewing is tied to Chaozhou, where Chaozhou gongfu tea is still made with small vessels, set ways of pouring, and three cups.",
           "sourceIds": []
+        },
+        {
+          "key": "history-tcm",
+          "label": "What the old Bird Beak tea was for",
+          "text": "On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p11"
+          ]
         },
         {
           "key": "ageing",
@@ -740,7 +758,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "滇红",
       "parentId": "red",
       "sourceIds": [
-        "black-tea-assamica-processing-metabolomics-2024"
+        "black-tea-assamica-processing-metabolomics-2024",
+        "global-tea-hut-2017-02-p3",
+        "global-tea-hut-2017-08-p21"
       ],
       "sections": [
         {
@@ -748,6 +768,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What Dian Hong is",
           "text": "Dian Hong is red tea from Yunnan, made from the province’s large-leaf tea trees. Its home is Fengqing County in Lincang, in the south-west of the province, and it is also made in other parts of Lincang and in Menghai, Pu’er, Baoshan and Dehong. Golden buds through the dry leaf are the mark of the style.",
           "sourceIds": []
+        },
+        {
+          "key": "definition-tcm",
+          "label": "Yang to pu'er's yin",
+          "text": "In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer.",
+          "sourceIds": [
+            "global-tea-hut-2017-02-p3"
+          ]
         },
         {
           "key": "large-leaf",
@@ -760,6 +788,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How Dian Hong began",
           "text": "When the war cut China off from its eastern tea regions, the country needed a new red tea to sell abroad, and the national tea company looked to Yunnan’s large leaf. Feng Shaoqiu reached Shunning, now Fengqing, in late 1938 and made a trial batch from one bud and two leaves. An experimental factory followed there in 1939, the start of today’s Fengqing factory. For decades nearly all Dian Hong went abroad; it was sold widely at home only from the 1980s.",
           "sourceIds": []
+        },
+        {
+          "key": "history-history",
+          "label": "The first batch to London",
+          "text": "In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region.",
+          "sourceIds": [
+            "global-tea-hut-2017-08-p21"
+          ]
         },
         {
           "key": "making",
@@ -1505,6 +1541,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "正山小种",
       "parentId": "red",
       "sourceIds": [
+        "global-tea-hut-2017-06-p33",
         "lapsang-enwiki",
         "souchong-smoking-stages-2024"
       ],
@@ -1520,6 +1557,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Smoked and unsmoked",
           "text": "The traditional tea is dried over a fire of local pine, and the pine smoke gives it its main aroma, with longan fruit said to sit in the same note. The work is done in a qinglou, a wooden house of several floors with the fire at the bottom and the leaf on bamboo mats above, so the heat and smoke rise through the leaf. The strongly smoked style was made for export and never took hold in China. An unsmoked Tongmu red tea now sits beside it, built up from about 2005 and made widely for the Chinese market. Cheap Lapsang from outside Tongmu is often flavoured or smoked by a shortcut rather than made in a qinglou.",
           "sourceIds": []
+        },
+        {
+          "key": "smoke-history",
+          "label": "Smoke by accident",
+          "text": "Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
+          "sourceIds": [
+            "global-tea-hut-2017-06-p33"
+          ]
         },
         {
           "key": "smoke-why",
@@ -1737,6 +1782,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "六堡茶",
       "parentId": "dark",
       "sourceIds": [
+        "global-tea-hut-2014-02-p7",
+        "global-tea-hut-2016-12-p43",
+        "global-tea-hut-2017-12-p29",
         "liupao-aspergillus-cristatus-wang-2022",
         "liupao-golden-flower-wu-2023",
         "liupao-piling-du-2022"
@@ -1749,10 +1797,26 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "definition-tcm",
+          "label": "Clearing heat and damp",
+          "text": "In Chinese medicine Liu Bao is a tea that clears heat and drives out damp. Writers do not all agree on its nature: some call it cooling, some warming, and some say it does both as it ages.",
+          "sourceIds": [
+            "global-tea-hut-2014-02-p7"
+          ]
+        },
+        {
           "key": "nanyang-trade",
           "label": "Who drank it, and why",
           "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
           "sourceIds": []
+        },
+        {
+          "key": "nanyang-trade-history",
+          "label": "Tea for the tin mines",
+          "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade.",
+          "sourceIds": [
+            "global-tea-hut-2017-12-p29"
+          ]
         },
         {
           "key": "making-traditional",
@@ -1788,6 +1852,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How the trade fell and returned",
           "text": "From the late 1930s war and blockade cut the river trade, and in the decades that followed production fell further as the planned economy changed who could buy and sell tea, and later as farmers left tea for other work. When the Malaysian tin mines declined, much old stock was left sitting in warehouses in Malaysia and Hong Kong. That forgotten stock is where most very old Liu Bao comes from today.",
           "sourceIds": []
+        },
+        {
+          "key": "history-history",
+          "label": "The Tea-Boat Road",
+          "text": "Liu Bao left its valley by water. Small boats carried it down from Hekou, wooden galleys and later motorboats took it on to Guangzhou, and from there it went to Hong Kong and Kuala Lumpur. People called the route the Tea-Boat Road.",
+          "sourceIds": [
+            "global-tea-hut-2016-12-p43"
+          ]
         },
         {
           "key": "age-young",
@@ -2638,6 +2710,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "生普洱",
       "parentId": "puer",
       "sourceIds": [
+        "global-tea-hut-2012-11-p26",
+        "global-tea-hut-2017-05-p17",
+        "global-tea-hut-2021-07-p27",
         "marshaln-young-puer-2013",
         "raw-puer-ageing-markers-2025",
         "teaguardian-raw-cooked-puer"
@@ -2710,6 +2785,22 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "ageing-mind",
+          "label": "The quiet of old tea",
+          "text": "A teacher once brewed a very old pu'er for a chatty family of visitors. Within minutes they fell quiet, and stayed that way together for two hours. Old tea is often described this way: it slows a room down.",
+          "sourceIds": [
+            "global-tea-hut-2012-11-p26"
+          ]
+        },
+        {
+          "key": "ageing-tcm",
+          "label": "From cold to warm",
+          "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
+          "sourceIds": [
+            "global-tea-hut-2017-05-p17"
+          ]
+        },
+        {
           "key": "ageing-why",
           "label": "Turning points at three and eight",
           "text": "A 2025 study in Foods followed raw pu'er stored 1 to 10 years, all from one origin, one maker and one store in Wenshan Prefecture. Samples sorted into three ageing stages, with turning points in the third and eighth years. Colour moved from green to orange or brown, astringency fell, and sweetness and mellowness rose. Theophylline marked tea of 1 to 3 years; catechin gallate, gallocatechin gallate, quercetin and rutin marked 9 to 10. The change comes in steps.",
@@ -2734,6 +2825,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice",
           "text": "In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste.",
           "sourceIds": []
+        },
+        {
+          "key": "common-impressions-mind",
+          "label": "Three mouths",
+          "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
+          "sourceIds": [
+            "global-tea-hut-2021-07-p27"
+          ]
         },
         {
           "key": "notice-aged",
@@ -3698,6 +3797,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "dahongpao-enwiki",
         "dahongpao-zhwiki",
         "dahongpao-zhwiki-carving",
+        "global-tea-hut-2018-10-p35",
+        "global-tea-hut-2019-09-p29",
+        "global-tea-hut-2019-09-p79",
         "qidan-roast-aroma-2024",
         "rougui-cinnamon-sensomics-2026",
         "wuyi-roast-levels-2021"
@@ -3716,6 +3818,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "rock-rhyme-thought",
+          "label": "A good heart",
+          "text": "Drinking a hard-won Wuyi tea in silence, one writer felt small beside the mountain it came from. Good tea, one writer concluded, takes a good heart as well as good leaf.",
+          "sourceIds": [
+            "global-tea-hut-2019-09-p79"
+          ]
+        },
+        {
           "key": "growing-areas",
           "label": "Where in Wuyi it grows",
           "text": "The trade sorts Wuyi tea by where it grew. Zheng yan, true rock, is the core rocky area and the most prized, its best-known part called the three pits and two streams. Ban yan, half rock, is the ring of edges and foothills around it, whose tea has some rock rhyme but less, and is often the better value. Zhou cha is tea from the river banks and flat land, not from rock.",
@@ -3726,6 +3836,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How Wuyi rock tea is made",
           "text": "Wuyi tea follows the oolong steps: it is withered in the sun and then cooled indoors, shaken and rested, fixed in a hot pan or drum, rolled into strips and given a first drying. Much of it is now made with machines guided by hand judgement, and fully hand-made tea is rare. What sets it apart is the roast: over charcoal, in several rounds with rests of weeks or months between them, not in one pass. The roast dries the tea so it keeps, and it takes away the raw, grassy taste, deepens the tea and adds fruit and a charcoal fragrance. The roast is matched to the leaf: thick, mature leaf takes a stronger roast, thin and aromatic leaf a lighter one.",
           "sourceIds": []
+        },
+        {
+          "key": "making-history",
+          "label": "The tea god in the factory",
+          "text": "Wuyi tea factories once kept a seat of honour for a tea god, Yang Taibo. A workers' song teases that a god sits in the weighing basket while another leans on the scales, a joke about foremen short-changing the owners.",
+          "sourceIds": [
+            "global-tea-hut-2019-09-p29"
+          ]
         },
         {
           "key": "making-why",
@@ -3802,6 +3920,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How Wuyi rock tea began",
           "text": "Northern Fujian made tribute tea for the court in the Song dynasty. Early in the Ming dynasty the emperor ended the tribute of pressed tea cakes in favour of loose leaf, and tea making in the region turned to loose leaf. Oolong, partly oxidised tea, took shape in the Wuyi area between the sixteenth and seventeenth centuries, around the end of the Ming and the start of the Qing.",
           "sourceIds": []
+        },
+        {
+          "key": "history-history",
+          "label": "How Yuan Mei changed his mind",
+          "text": "In 1786 the poet Yuan Mei came to Wuyi disliking its tea, which he found tasted like medicine. The monks there served it in tiny cups from a tiny pot and had him smell it first, then sip slowly. He left a convert.",
+          "sourceIds": [
+            "global-tea-hut-2018-10-p35"
+          ]
         },
         {
           "key": "ageing",
@@ -4208,6 +4334,132 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2023-12-12",
       "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2023.1287802/full"
+    },
+    {
+      "sourceId": "global-tea-hut-2012-11-p26",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "A Handful of Leaves, by Wu De, Global Tea Hut, November 2012",
+      "author": "",
+      "publishedDate": "2012-11",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2014-02-p7",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "Liu Bao Cha, by Luo Ying Yin, Global Tea Hut, February 2014",
+      "author": "",
+      "publishedDate": "2014-02",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2016-12-p43",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "Tracing the History of Liu Bao, by He Zhiqiang, Global Tea Hut, December 2016",
+      "author": "",
+      "publishedDate": "2016-12",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2017-02-p3",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "Tea of the Month: Vitality, Global Tea Hut, February 2017",
+      "author": "",
+      "publishedDate": "2017-02",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2017-05-p17",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "The Changes of Time, by Huang Chanfang, Global Tea Hut, May 2017",
+      "author": "",
+      "publishedDate": "2017-05",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2017-06-p33",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "Expansion Pack III: Gongfu Red Tea, Global Tea Hut, June 2017",
+      "author": "",
+      "publishedDate": "2017-06",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2017-08-p21",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "A Tour of Dehong, by Luo Yingyin, Global Tea Hut, August 2017",
+      "author": "",
+      "publishedDate": "2017-08",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2017-12-p29",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "History of Liu Bao, by Peng Qing Zhong, Global Tea Hut, December 2017",
+      "author": "",
+      "publishedDate": "2017-12",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2018-10-p35",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "Gongfu Teapot: Martial Arts & Gongfu Tea, by Shen Su, Global Tea Hut, October 2018",
+      "author": "",
+      "publishedDate": "2018-10",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2019-09-p29",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "The Majesty of Wuyi Tea, by Huang Xian Geng, Global Tea Hut, September 2019",
+      "author": "",
+      "publishedDate": "2019-09",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2019-09-p79",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "Rock Bones & Floral Fragrance, by Tsai Yizhe, Global Tea Hut, September 2019",
+      "author": "",
+      "publishedDate": "2019-09",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2021-07-p23",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "The Bulang People, by Yan Jie, Global Tea Hut, July 2021",
+      "author": "",
+      "publishedDate": "2021-07",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2021-07-p27",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "Lao Man'e, by Luo Yingyin, Global Tea Hut, July 2021",
+      "author": "",
+      "publishedDate": "2021-07",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2022-06-p11",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "Brief History of Phoenix Mountain, by Huang Bai Zi, Global Tea Hut, June 2022",
+      "author": "",
+      "publishedDate": "2022-06",
+      "url": "https://globalteahut.org"
     },
     {
       "sourceId": "guangxi-archives-liubao",
