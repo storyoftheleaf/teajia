@@ -378,6 +378,13 @@ describe('website order requests', () => {
     })).toBe(40);
   });
 
+  it('charges a piece of teaware the whole dollar the shop shows for it', () => {
+    const pieces = (n: number) => ({ ...payload().items[0], category: 'ware', packGrams: n, packs: 1, quantityGrams: n });
+    expect(quoteInquiryLine(pieces(3), { type: 'Teaware', fixed_retail_price_usd: 0.45 })).toBe(3);
+    expect(quoteInquiryLine(pieces(1), { type: 'Teaware', fixed_retail_price_usd: 122.94 })).toBe(123);
+    expect(quoteInquiryLine(pieces(2), { type: 'Teaware', fixed_retail_price_usd: 40 })).toBe(80);
+  });
+
   it('carries one website request through the real admin, payment and fulfillment routes', async () => {
     const db = seed();
     // No live network, email provider, accounts or orders participate in this rehearsal.

@@ -1,4 +1,5 @@
 import type { PublicProduct, InventoryItem } from '../types';
+import { warePieceUsd } from './teaPricing';
 
 /**
  * Converts a PublicProduct (from D1 API) to an InventoryItem shape
@@ -7,7 +8,8 @@ import type { PublicProduct, InventoryItem } from '../types';
 export function publicProductToInventoryItem(p: PublicProduct): InventoryItem {
   const isTea = p.type !== 'Teaware' && p.type !== 'Misc';
   const retail = p.fixedRetailPriceUSD ?? p.pricePerGramUSD;
-  const price = retail == null ? undefined : String(retail);
+  // A piece is priced at the whole dollar the shop shows and the order charges.
+  const price = retail == null ? undefined : String(isTea ? retail : warePieceUsd(retail));
   return {
     id: p.id,
     ordersPaused: p.ordersPaused,

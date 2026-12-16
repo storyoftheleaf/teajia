@@ -29,6 +29,28 @@ const tea = (grams: number): CartItem => ({
 
 const cart = () => useAppStore.getState().publicCart;
 
+describe('teaware in the order', () => {
+  beforeEach(() => {
+    useAppStore.getState().clearPublicCart();
+  });
+
+  const ware = (price: number, pieces: number): CartItem => ({
+    id: 'mat', name: 'Bamboo mat', variant: '', category: 'ware', storeSlug: 'teajia-bali', storeName: 'Teajia Bali',
+    quantityGrams: pieces, packGrams: pieces, packs: 1, pricePerGram: price, totalPrice: 0,
+  });
+
+  it('charges each piece the whole dollar the shop shows for it', () => {
+    useAppStore.getState().addToPublicCart(ware(0.45, 3));
+    expect(cart()[0].totalPrice).toBe(3);
+    useAppStore.getState().clearPublicCart();
+    useAppStore.getState().addToPublicCart(ware(122.94, 1));
+    expect(cart()[0].totalPrice).toBe(123);
+    useAppStore.getState().clearPublicCart();
+    useAppStore.getState().addToPublicCart(ware(40, 2));
+    expect(cart()[0].totalPrice).toBe(80);
+  });
+});
+
 describe('packing an order line', () => {
   beforeEach(() => {
     useAppStore.getState().clearPublicCart();
