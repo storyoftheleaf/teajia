@@ -1,11 +1,12 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { CartItem as AdminCartItem, Currency, Product } from '../admin/types';
-import { Account, AccountMembership, CartItem as PublicCartItem, CustomerTasting, PlatformRole } from '../types';
+import { Account, AccountMembership, CartItem as PublicCartItem, CustomerTasting, InventoryItem, PlatformRole } from '../types';
+import { cartPricingOf, catalogueCanPrice } from './cartPricing';
 import type { TeaDiscoveryProfile } from '../components/TeaDiscovery/types';
 import { canAddToStoreCart } from './publicCartDomain';
 import { firstVisitCurrency } from './firstVisitCurrency';
-import { minimumOrderGrams, quoteGrams } from './teaPricing';
+import { minimumOrderGrams, quoteGrams, warePieceUsd } from './teaPricing';
 import { capTastingJournal } from './tastingJournalCap';
 import { matchesEventTastingEntry } from './tastingAccessors';
 import { listenForOtherTabJournal } from './tastingJournalTabs';
@@ -17,7 +18,7 @@ import { listenForOtherTabJournal } from './tastingJournalTabs';
  * the curve folds a handling fee into everything except an unbroken piece, so
  * the shop quoted $42 for 200g and the cart stored $40, and a second add or a
  * quantity change silently rewrote a correct total into a wrong one. Teaware is
- * priced per piece and has no curve, so it keeps the multiplication.
+ * priced per piece and has no curve: each piece at its whole-dollar price.
  */
 /**
  * What one pack of this tea costs, at that pack's weight.
@@ -28,7 +29,7 @@ import { listenForOtherTabJournal } from './tastingJournalTabs';
  * what quietly turned a two-pack order into a one-pack price.
  */
 function packTotal(item: PublicCartItem, packGrams: number): number {
-  if (item.category !== 'tea') return item.pricePerGram * packGrams;
+  if (item.category !== 'tea') return warePieceUsd(item.pricePerGram) * packGrams;
   // A tea from a collection link that quoted its own price keeps that rate, to
   // the cent, exactly as the order prices it (worker/src/collectionCart.ts).
   if (item.collectionSlug && item.linkQuoted) return Math.round(item.pricePerGram * packGrams * 100) / 100;
@@ -136,6 +137,13 @@ interface AppState {
   /** Sets the PACK size on a line, leaving the number of packs alone. */
   updatePublicCartQuantity: (key: string, grams: number) => void;
   clearPublicCart: () => void;
+  /**
+   * Prices every line again from the shop's catalogue as it stands now, and
+   * answers with the ids of the teas whose line total moved. The basket lives
+   * in the browser, so without this a line keeps the price of the day it was
+   * added while the order is charged at today's.
+   */
+  repricePublicCart: (catalogue: InventoryItem[]) => string[];
   setIsPublicCartOpen: (isOpen: boolean) => void;
 
   // Global Settings
@@ -472,6 +480,24 @@ const createdAppStore = create<AppState>()(
         })),
 
       clearPublicCart: () => set({ publicCart: [] }),
+      repricePublicCart: (catalogue) => {
+        const moved = new Set<string>();
+        set((state) => {
+          const byId = new Map(catalogue.map((entry) => [entry.id, entry]));
+          const repriced = state.publicCart.map((line) => {
+            const entry = byId.get(line.id);
+            // A tea from a link that quoted its own price keeps that price; a
+            // tea the catalogue no longer lists or prices is the order's to refuse.
+            if (!entry || (line.collectionSlug && line.linkQuoted) || !catalogueCanPrice(entry)) return line;
+            const next = withPacking({ ...line, ...cartPricingOf(entry) }, packSizeOf(line), packCountOf(line));
+            if (Math.abs(next.totalPrice - line.totalPrice) < 0.005 && next.quantityGrams === line.quantityGrams) return line;
+            moved.add(line.id);
+            return next;
+          });
+          return moved.size ? { publicCart: repriced } : state;
+        });
+        return [...moved];
+      },
       setIsPublicCartOpen: (isOpen) => set({ isPublicCartOpen: isOpen }),
 
       // Global Settings

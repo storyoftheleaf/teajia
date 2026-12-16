@@ -25,6 +25,7 @@ and it sits on the read itself, not on the page that renders it; migration `0022
   never shows transfer details or an amount to send, and the pay page says that sentence. An account the link
   already approved stays approved and opens the person's page without the old link (`resolvePayAccess`;
   `worker/tests/a-cancelled-invoice-link-asks-for-nothing.test.ts`).
+- **An invoice's pay page adds up, and waits once the buyer has spoken (Adrian, 2026-12-16).** `pay-access` sends the invoice's `shipping_usd`, `total_usd`, `paid_usd`, `credit_usd` and `claims_pending` from the ledger. The sheet shows Shipping, Total, Paid and Still to pay under the teas (`payInvoiceSums.ts`), so the lines reach the amount the page asks for. After "I've paid", a reload reads "Waiting for the seller to confirm" and offers no second report (`PayInvoicePaid`). When the seller marks the order paid or records a payment, the buyer gets the same payment-received email a confirmed report sends (`sendPaymentConfirmedEmail`; guard `worker/tests/order-emails.test.ts`). The agent tools (`mark_invoice_paid`, `record_payment`, `confirm_payment`) do not send it yet.
 - Mark paid and the discount on the seller's own pay link need what Manage needs: the invoice's seller or payee,
   the page's contributor, the owner, or staff who hold Sell (`sellsPayLinkInvoice`).
 - The token is stored as typed, not hashed: the orders list has to print the same link on every read, and what

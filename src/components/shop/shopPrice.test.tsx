@@ -54,6 +54,15 @@ describe('shop price roles', () => {
     expect(fmtShopPricePerGram(0.15)).toBe('$0.15/g');
   });
 
+  it('keeps an exact cent exact and still rounds a part cent up', () => {
+    // 0.55 * 100 is 55.00000000000001; a bare ceil printed $0.56.
+    for (let cents = 1; cents <= 300; cents += 1) {
+      expect(fmtShopPricePerGram(cents / 100)).toBe(`$${(cents / 100).toFixed(2)}/g`);
+    }
+    expect(fmtShopPricePerGram(0.551)).toBe('$0.56/g');
+    expect(fmtShopPricePerGram(0.1925)).toBe('$0.20/g');
+  });
+
   it('renders a complete per-gram rate exactly once', () => {
     const html = renderToStaticMarkup(
       <AlcoveCommerceFooter {...footerProps} rateLabel="$0.15/g" />,

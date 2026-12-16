@@ -1,4 +1,4 @@
-import { quoteGrams, sellUnitOf, wholePieceOf } from '../../src/lib/teaPricing';
+import { quoteGrams, sellUnitOf, warePieceUsd, wholePieceOf } from '../../src/lib/teaPricing';
 import { canonicalCurrency, isoCurrencyCode } from '../../src/lib/currency';
 
 const TRACKING_TOKEN_PATTERN = /^[A-Za-z0-9_-]{32,128}$/;
@@ -44,7 +44,8 @@ export function quoteInquiryLine(item: Record<string, any>, product: Record<stri
   if (rawPrice == null) throw new Error('Product price is unavailable');
   const price = Number(rawPrice);
   if (!Number.isFinite(price) || price < 0) throw new Error('Product price is unavailable');
-  if (isWare) return price * packing.packGrams * packing.packs;
+  // A piece is charged at the whole-dollar figure the shop shows for it.
+  if (isWare) return warePieceUsd(price) * packing.packGrams * packing.packs;
   const unit = sellUnitOf(product.form ?? undefined, product.piece_weight_g ?? undefined, Boolean(product.sold_in_whole_units));
   if (unit && packing.packGrams % unit.grams !== 0) throw new Error('This tea must be ordered in whole units');
   const whole = unit ?? wholePieceOf(product.form ?? undefined, product.piece_weight_g ?? undefined);
