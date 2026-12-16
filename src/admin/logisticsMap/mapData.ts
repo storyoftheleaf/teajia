@@ -112,6 +112,8 @@ export function buildMapData(input: MapInputs): Omit<MapData, 'fills'> {
     { id: 'pickup', name: 'Bali pickup', sub: 'Handed over in Bali', kind: 'dest', near: true, pin: [114.74, -8.72], label: 'b' },
     { id: 'us', name: 'United States', to: 'to the United States', sub: 'Where the flagship checkout ships', kind: 'dest', ll: [-118.2, 34], label: 'l' },
     { id: 'australia', name: 'Australia', to: 'to Australia', sub: 'Teajia Australia, its own operator', kind: 'dest', ll: [151.2, -33.9], label: 'r' },
+    { id: 'uk', name: 'United Kingdom', to: 'to the United Kingdom', sub: 'Buyers in Britain', kind: 'dest', ll: [-0.1, 51.5], label: 'l' },
+    { id: 'eu', name: 'European Union', to: 'to the European Union', sub: 'Buyers across the EU', kind: 'dest', ll: [8.7, 50.1], label: 'r' },
   ];
 
   const billsBy = (mode: string) => input.bills.filter(b => billMode(b) === mode);

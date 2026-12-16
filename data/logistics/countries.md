@@ -17,7 +17,7 @@ On the Bali side, a parcel leaves as a "barang kiriman" export through the post 
 
 ## US, UK and EU: small parcels of Chinese tea (Adrian, 2026-12-16)
 
-Adrian: the buyers that matter are the US, UK and EU; small amounts, no certificates, better packaging; the tea is Chinese tea from his supply, not Bali tea. The tea's origin is China wherever it is posted from, so Bali gives no duty or paperwork advantage for these three, and China posts cheaper and faster to them. So US, UK and EU are served from China; Bali keeps Bali, Australia and nearby Asia.
+Adrian: the buyers that matter are the US, UK and EU; small amounts, no certificates, better packaging; the tea is Chinese tea from his supply, not Bali tea. The tea's origin is China wherever it is posted from, so Bali gives no duty or paperwork advantage for these three, and China posts cheaper and faster to them. Adrian then (11:40): most stock is in Bali where he lives and sells locally, and he likes it on hand; a China base may come later for teas he finds there. So every buyer country is weighed both ways, Bali stock and China, side by side (lanes bali-us, bali-uk, bali-eu, china-us, china-uk, china-eu). Bali serves teas he holds; China serves teas still there.
 
 - **United States:** no certificate. Prior notice for each food parcel (couriers file it; mail tracking numbers required from May 2027). De minimis is suspended for every country, so every parcel pays duty. Chinese tea (0902) carries the Section 301 List 4A rate of 7.5% (third-party lookups, check HTSUS). Tea was taken off the reciprocal tariffs on 14 Nov 2025, the Supreme Court struck the IEEPA tariffs on 20 Feb 2026, and the 10% Section 122 surcharge that replaced them was reported to end 24 Jul 2026 (check CBP for the rate today).
 - **United Kingdom:** no duty on consignments up to £135, but an overseas seller selling to UK people must register for UK VAT from the first sale and charge 20% at checkout. Chinese tea sits on Great Britain's higher-risk list (official certificate and pre-export lab results for commercial loads, since 18 Dec 2024). The rules exempt non-commercial parcels to people not placed on the market up to 30 kg; a sale to a drinker is a grey zone, rarely stopped but it can be held.
@@ -64,9 +64,11 @@ Sources: [US agricultural exemption, Nov 2025](https://www.cmtradelaw.com/2025/1
 
 ## What to do first
 
-1. Find China shippers with small "tax paid" parcels to the US, UK and EU, then post one test parcel to each and write here the real cost, the days, and any bill at the door.
-2. Ask at the Pos Indonesia counter in Bali: loose tea by EMS, any paper needed? Write the answer here with the date.
-3. Leave Singapore, Malaysia and Korea until a buyer there asks.
+1. Bali stays home: Bali, Indonesia, Australia, and US orders for teas he holds.
+2. Ask the Pos Indonesia counter once: EMS to the US, UK and Germany, 500 g of tea: price, and is any paper needed? Write the answer here with the date.
+3. Post one test parcel each to the US, UK and EU from Bali, and write the real cost, the days and any bill at the door.
+4. A China base when he finds teas there: one seller who posts single orders on a tax-paid line.
+5. Tax numbers (UK VAT, EU IOSS) once a few orders a month go there.
 
 ## Sources (checked 16 Dec 2026)
 

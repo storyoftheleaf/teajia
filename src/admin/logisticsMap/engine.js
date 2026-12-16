@@ -391,7 +391,7 @@ export function mountLogisticsMap(el,data,opts){
  const laneAns=l=>F.v['lane:'+l.id+':answer'];
  const tick='<i class="lm-tick" role="img" aria-label="not known"></i>';
  const what=l=>l.tea==='unknown'&&l.teaware==='unknown'?'nothing known yet':'tea <b>'+(GOODS[l.tea]||GOODS.unknown)+'</b>, teaware <b>'+(GOODS[l.teaware]||GOODS.unknown)+'</b>';
- const DRANK=['bali-shop','pickup','australia','us'];
+ const DRANK=['bali-shop','pickup','australia','us','uk','eu'];
  function dests(){const g=[];LANES.forEach(l=>{let x=g.find(d=>d.b===l.b);if(!x){x={b:l.b,to:l.to,ls:[]};g.push(x)}x.ls.push(l)});
   const rk=b=>{const i=DRANK.indexOf(b);return i<0?99:i};return g.sort((x,y)=>rk(x.b)-rk(y.b))}
  function openQs(){return GAPS.map((g,i)=>[g,i]).filter(x=>!gapDone(x[0])).slice(0,3)}

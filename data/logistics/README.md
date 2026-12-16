@@ -30,7 +30,7 @@ The body is the notes: what was learnt, from whom, and the sources for any rule.
 
 ## Lane names join regions
 
-A lane's `id` is `<from>-<to>`, using the region ids in `shared/shipRegions.ts` (bali, australia, china, hongkong, taiwan, us, pickup). Each stock place says which region it is in (Edit places in a tea's stock panel, or `save_stock_place` with `region`), and a seller's region comes from their contact's country. So a tea finds every lane that leaves where it physically is: the stock panel's **Where it can go** lists, for each place a buyer can be, the places holding it and the seller, with the lane's lead way, cost, days and smallest order (`src/admin/logisticsMap/teaReach.ts`). A new lane must keep this naming, or it is never offered.
+A lane's `id` is `<from>-<to>`, using the region ids in `shared/shipRegions.ts` (bali, australia, china, hongkong, taiwan, us, uk, eu, pickup). Each stock place says which region it is in (Edit places in a tea's stock panel, or `save_stock_place` with `region`), and a seller's region comes from their contact's country. So a tea finds every lane that leaves where it physically is: the stock panel's **Where it can go** lists, for each place a buyer can be, the places holding it and the seller, with the lane's lead way, cost, days and smallest order (`src/admin/logisticsMap/teaReach.ts`). A new lane must keep this naming, or it is never offered.
 
 ## Who has been used, and how it went
 
