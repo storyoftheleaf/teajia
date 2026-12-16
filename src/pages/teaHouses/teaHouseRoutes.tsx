@@ -12,7 +12,7 @@ import { teaHousesOpen } from '../../lib/teaHouses';
  * none is registered, so each address answers exactly as an address that
  * does not exist (A4 review, finding 12).
  */
-const TeaHousesVisitPage = lazyPreload(() => import('../TeaHousesVisitPage'), PageOutline);
+const TeaHousesVisitPage = lazyPreload(() => import('./TeaHousesVisitPage'), PageOutline);
 export const TeaHousesOverviewPage = lazyPreload(() => import('./TeaHousesOverviewPage'), PageOutline);
 const TeaHousesBuildPage = lazyPreload(() => import('./TeaHousesBuildPage'), PageOutline);
 const TeaHousesWorkPage = lazyPreload(() => import('./TeaHousesWorkPage'), PageOutline);

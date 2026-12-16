@@ -6,8 +6,8 @@ import type {
   PublicClaim,
 } from '../../../wisdom/reference/claims';
 import type { PublicTeaReferencePage } from '../../../wisdom/reference/types';
-import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/generatedPages';
-import { GENERATED_CLAIMS } from '../../../wisdom/reference/generatedClaims';
+import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/wisdomData';
+import { GENERATED_CLAIMS } from '../../../wisdom/reference/wisdomData';
 import { passageAnchorId } from '../../../wisdom/reference/listingPassages';
 import type { ComposedEntry } from '../../../wisdom/reference/composedEntry';
 import { BODY, LABEL, LABEL_GAP, READING } from '../../shared/typeRoles';
@@ -33,7 +33,9 @@ export interface WisdomListingContextValue {
 }
 
 const WisdomListingContext = createContext<WisdomListingContextValue>({
-  claims: GENERATED_CLAIMS, publicPages: GENERATED_TEA_REFERENCE_REGISTRY.pages,
+  // Read when used: the data arrives after the page (wisdomData.ts).
+  get claims() { return GENERATED_CLAIMS; },
+  get publicPages() { return GENERATED_TEA_REFERENCE_REGISTRY.pages; },
 });
 
 export const WisdomListingProvider = WisdomListingContext.Provider;
@@ -90,7 +92,7 @@ export const AlcoveWisdomPassages: React.FC<{ listing: ListingPassages }> = ({ l
           data-claim-id={claim.claimId}
           data-claim-rev={claim.rev ?? undefined}
         >
-          <h3 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h3>
+          <h2 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h2>
           <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{claim.text}</p>
           <TermsLine claim={claim} />
           {/* The knowledge stays on the page where the reader is choosing (Adrian, 2026-12-15: a link under

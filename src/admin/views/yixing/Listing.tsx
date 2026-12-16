@@ -6,6 +6,8 @@ import { BASE, EMPTY, guidePath, KINDS, potPath, shapeEvidenceName, type Auth, t
 import { useReviewPhotos } from './Photos';
 import { shapeEvidencePath } from './shapeData';
 import { ownerClayReading } from './clayReading';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../../wisdom/reference/wisdomDataEager';
 
 export function Listing({ board, pot, auth }: { board: Board; pot: Pot; auth: Auth }) {
   const { urls, failed } = useReviewPhotos(pot.photos.map(photo => photo.sha256), auth);

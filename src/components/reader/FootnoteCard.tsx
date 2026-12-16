@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { X } from '@phosphor-icons/react';
+import { X } from '@phosphor-icons/react/dist/csr/X';
 
 export interface FootnoteAnchor { left: number; top: number; bottom: number; width: number }
 

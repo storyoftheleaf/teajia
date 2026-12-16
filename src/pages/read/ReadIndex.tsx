@@ -5,7 +5,7 @@
 /**
  * The Art of Tea: Read-section index.
  * "The Reading Room", magazine layout ported from the Claude Design mockup
- * (saved at docs/_design-import/tea-article-redesign/).
+ * (saved at docs/design/tea-article-redesign/).
  *
  * Two-column layout: LEFT = curated 14-piece contents index (4 themed groups);
  * RIGHT = sticky cover rail (lead cover + 2 secondary covers).
@@ -134,7 +134,7 @@ const IndexRow: React.FC<{ item: IndexItem; draft?: boolean }> = ({ item, draft 
         </span>
       </span>
       <span className="tj-index-rubric" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 5, paddingTop: 6 }}>
-        <span style={{ fontFamily: F.ui, fontSize: 9, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>
+        <span style={{ fontFamily: F.ui, fontSize: 11, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>
           {item.rubric}
         </span>
         {draft && (
@@ -162,11 +162,11 @@ const GroupBlock: React.FC<{ group: IndexGroup; isAdmin: boolean; states: ReadPu
         <span style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 24, color: C.gold, lineHeight: 1 }}>
           {group.glyph}
         </span>
-        <span style={{ fontFamily: F.ui, fontSize: 9.5, fontWeight: 500, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tj-read-dim)' }}>
+        <span style={{ fontFamily: F.ui, fontSize: 11, fontWeight: 500, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tj-read-dim)' }}>
           {group.label}
         </span>
         <span style={{ flex: 1, height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.14)' }} />
-        <span style={{ fontFamily: F.mono, fontSize: 10, color: C.dim }}>
+        <span style={{ fontFamily: F.mono, fontSize: 11, color: C.dim }}>
           {String(visible.length).padStart(2, '0')}
         </span>
       </div>
@@ -209,7 +209,7 @@ const LeadCover: React.FC = () => {
         />
       </div>
       <div style={{ position: 'relative', padding: 'clamp(22px,3vw,30px)' }}>
-        <div style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold, marginBottom: 14 }}>
+        <div style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold, marginBottom: 14 }}>
           The Lead · Conversations over tea
         </div>
         <div style={{ fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(34px,4.4vw,46px)', lineHeight: 0.98, color: 'var(--tj-read-cream)' }}>
@@ -375,9 +375,9 @@ const ReadIndex: React.FC = () => {
           {/* LEFT: CONTENTS INDEX */}
           <section>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
-              <span style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim }}>Contents</span>
+              <span style={{ fontFamily: F.ui, fontSize: 11, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim }}>Contents</span>
               <span style={{ flex: 1, height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.18)' }} />
-              <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>
+              <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>
             </div>
             {ready && INDEX_GROUPS.map((group) => (
               <GroupBlock key={group.label} group={group} isAdmin={isAdmin} states={states} />
@@ -396,7 +396,7 @@ const ReadIndex: React.FC = () => {
               a visitor has no live featured pieces, the rail hides entirely so
               the page never shows a broken or empty feature. */}
           <aside className="tj-rail" style={{ position: 'sticky', top: 88, display: (placedStory || canSee('/read/porcelain-and-tea') || canSee('/read/legend') || canSee('/read/tea-house')) ? 'block' : 'none' }}>
-            <div style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 18 }}>
+            <div style={{ fontFamily: F.ui, fontSize: 11, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 18 }}>
               This issue
             </div>
 
@@ -457,9 +457,9 @@ const ReadIndex: React.FC = () => {
           <section style={{ position: 'relative', borderTop: '1px dashed rgb(var(--tj-read-gold-rgb) / 0.4)', background: 'var(--tj-read-bg)', backgroundImage: 'linear-gradient(rgb(var(--tj-read-gold-rgb) / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--tj-read-gold-rgb) / 0.04) 1px, transparent 1px)', backgroundSize: '26px 26px' }}>
             <div style={{ maxWidth: 1240, margin: '0 auto', padding: 'clamp(40px,6vw,72px) clamp(24px,5vw,56px) clamp(48px,7vw,88px)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 8 }}>
-                <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold }}>Owner only · Unpublished</span>
+                <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold }}>Owner only · Unpublished</span>
                 <span style={{ flex: 1, borderTop: '1px dashed rgb(var(--tj-read-gold-rgb) / 0.3)' }} />
-                <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.1em', color: C.dim }}>Not on the public page</span>
+                <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.1em', color: C.dim }}>Not on the public page</span>
               </div>
               <h2 style={{ fontFamily: F.display, fontWeight: 400, fontStyle: 'italic', fontSize: 'clamp(28px,4vw,42px)', lineHeight: 1, color: 'var(--tj-read-dim)', margin: '0 0 8px' }}>
                 The Templates Room

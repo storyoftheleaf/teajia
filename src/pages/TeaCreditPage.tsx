@@ -71,7 +71,7 @@ export const CreditBalanceCard: React.FC<{ balance: HostCreditBalanceView; showS
 };
 
 const LineRow: React.FC<{ line: HostCreditLine; showShop: boolean }> = ({ line, showShop }) => {
-  const from = [line.event_title ? `From ${line.event_title}` : 'From a session you hosted', showShop ? line.shop_name : null, formatDay(line.created_at)]
+  const from = [line.event_title ? `From ${line.event_title}` : 'From a table you hosted', showShop ? line.shop_name : null, formatDay(line.created_at)]
     .filter(Boolean).join(' · ');
   return (
     <li className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 rounded-md border border-tea-border bg-tea-surface px-3.5 py-3">
@@ -164,7 +164,7 @@ export default function TeaCreditPage() {
       <header className="mb-6">
         <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text mb-2`}>Tea credit</h1>
         <p className="text-ui-14 leading-relaxed text-tea-text-sec">
-          When a guest orders tea from a session you hosted, a share comes back to you as credit. It is for tea from the shop, kept for as long as you like.
+          When a guest orders tea from a table you hosted, a share comes back to you as credit. It is for tea from the shop, kept for as long as you like.
         </p>
       </header>
 

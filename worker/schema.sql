@@ -4792,7 +4792,17 @@ CREATE TABLE IF NOT EXISTS ar_handoffs (
 CREATE INDEX IF NOT EXISTS idx_ar_handoffs_teajia ON ar_handoffs(teajia_kind, teajia_id);
 CREATE INDEX IF NOT EXISTS idx_ar_handoffs_source ON ar_handoffs(ar_source_id);
 
--- 0191: "Write it now" requests for a tea's About this tea (Tea Wisdom entry).
+-- Migration 0191: what the owner fills in on the logistics map (not rates).
+CREATE TABLE IF NOT EXISTS logistics_map_fills (
+  account_id TEXT NOT NULL,
+  fill_key TEXT NOT NULL,
+  value_json TEXT NOT NULL,
+  updated_by TEXT,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (account_id, fill_key)
+);
+
+-- 0192: "Write it now" requests for a tea's About this tea (Tea Wisdom entry).
 CREATE TABLE IF NOT EXISTS wisdom_entry_requests (
   account_id TEXT NOT NULL,
   product_id TEXT NOT NULL,

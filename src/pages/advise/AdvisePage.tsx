@@ -1,12 +1,12 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { PageHeader } from './shared/PageHeader';
-import { AdviseView } from '../types/advise';
-import { adviseProjects } from '../data/adviseProjects';
-import { InquiryForm } from './advise/InquiryForm';
-import { Projects } from './advise/Projects';
-import { ProjectDetail } from './advise/ProjectDetail';
-import AdviseIndex from '../pages/advise/AdviseIndex';
+import { PageHeader } from '../../components/shared/PageHeader';
+import { AdviseView } from '../../types/advise';
+import { adviseProjects } from '../../data/adviseProjects';
+import { InquiryForm } from '../../components/advise/InquiryForm';
+import { Projects } from '../../components/advise/Projects';
+import { ProjectDetail } from '../../components/advise/ProjectDetail';
+import AdviseIndex from './AdviseIndex';
 
 /* =====================================================
    AdvisePage, main shell

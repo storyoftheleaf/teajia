@@ -22,6 +22,8 @@ import {
   SectionHead,
 } from './wisdomShared';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 interface FactGroup {
   label: string;

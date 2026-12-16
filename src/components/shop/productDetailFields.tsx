@@ -12,7 +12,7 @@ import { countryForRegion, regionAncestors, regionElevationPresentation } from '
 import { namePagesFor, teaPlacement, typesOfClass, type PlacementPage } from '../../wisdom/reference/teaPlacement';
 import { matchCultivar } from '../../wisdom/cultivars';
 import { ladderOfNeed } from '../../wisdom/reference/ladders';
-import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/generatedPages';
+import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/wisdomData';
 import { normalizeTeaForm, normalizeTeaType, TEA_TYPES } from '../../wisdom/vocabulary';
 import type { Fact } from '../wisdom/FactGrid';
 

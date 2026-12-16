@@ -2,17 +2,17 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { LoadFailed } from '../components/shared/LoadFailed';
-import type { Account, NetworkNextSession } from '../types';
-import { fetchNetworkStores } from '../lib/storefrontApi';
-import { SectionSkeleton } from '../components/shared/SectionSkeleton';
-import { TYPOGRAPHY_CLASSES as T } from '../designTokens';
-import { useTeaHouseWork } from '../lib/teaHousesApi';
-import { teaHousePagePath, visitPlacePath } from '../lib/teaHousesContract';
+import { LoadFailed } from '../../components/shared/LoadFailed';
+import type { Account, NetworkNextSession } from '../../types';
+import { fetchNetworkStores } from '../../lib/storefrontApi';
+import { SectionSkeleton } from '../../components/shared/SectionSkeleton';
+import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
+import { useTeaHouseWork } from '../../lib/teaHousesApi';
+import { teaHousePagePath, visitPlacePath } from '../../lib/teaHousesContract';
 import {
   ActionBand, Band, BandDrawing, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
-} from '../components/teaSpace/TeaSpaceBands';
-import { TwoCupsDrawing } from '../components/teaSpace/drawings';
+} from '../../components/teaSpace/TeaSpaceBands';
+import { TwoCupsDrawing } from '../../components/teaSpace/drawings';
 
 /**
  * Visit a tea space (one of the four ways inside "Your tea space", Adrian
@@ -121,7 +121,7 @@ export default function TeaHousesVisitPage() {
         <title>Visit a tea space · Teajia</title>
         <meta
           name="description"
-          content="Places to sit for tea, each kept by its own host. Open sits, private sessions, practice setup and gatherings."
+          content="Places to sit for tea, each kept by its own host. Open tables, private visits, practice setup and gatherings."
         />
       </Helmet>
 

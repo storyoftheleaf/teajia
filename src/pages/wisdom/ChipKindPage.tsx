@@ -15,6 +15,8 @@ import { sectionHref } from '../../wisdom/reference/composedEntry';
 import { CHIP_KINDS, chipKindOf, type ChipKind } from '../../wisdom/reference/depths';
 import { ChipKindRow } from './ChipKindRow';
 import { HoldingRow, IndexList, NoMatch, PAGE, PageHead, SPACE, WisdomSubNav, WisdomToolbar } from './wisdomShared';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 const PAGE_LABEL = new Map<string, string>(GENERATED_TEA_REFERENCE_PAGES.map(page => [page.id, page.label]));
 

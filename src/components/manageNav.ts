@@ -1,8 +1,12 @@
 import type { ComponentType } from 'react';
 import type { IconProps } from '@phosphor-icons/react';
-import {
-  CalendarBlank, Receipt, AddressBook, BookOpen, Package, Compass, GearSix,
-} from '@phosphor-icons/react';
+import { CalendarBlank } from '@phosphor-icons/react/dist/csr/CalendarBlank';
+import { Receipt } from '@phosphor-icons/react/dist/csr/Receipt';
+import { AddressBook } from '@phosphor-icons/react/dist/csr/AddressBook';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { Package } from '@phosphor-icons/react/dist/csr/Package';
+import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
+import { GearSix } from '@phosphor-icons/react/dist/csr/GearSix';
 import { useAuth } from '../hooks/useAuth';
 import { useAppStore, selectHasBundle, selectIsOwnerTier } from '../lib/store';
 import { ADMIN_CONNECTION_ROUTES, getVisibleAdminItemIds } from './navigationConnections';
