@@ -8,6 +8,9 @@ parent: yunnan
 visibility: public
 source_ids:
   - teadb-greater-yiwu
+  - six-tea-mountains-names-enwiki
+  - six-tea-mountains-enwiki
+  - yiwu-tribute-tea-enwiki
 ---
 
 ## A name at several scales {#scope}
@@ -21,6 +24,10 @@ Greater Yiwu is often associated with a softer opening and a persistent sweet re
 ## Trade history {#history}
 
 Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms. [cite:teadb-greater-yiwu]
+
+## The six mountains and a legend {#history-history}
+
+English Wikipedia lists the Six Great Tea Mountains as Gedeng, Yiwu, Mangzhi, Manzhuan, Yibang and Youle, and notes the list has been changed or given differently over time. A Qing record of Pu'er prefecture is said to explain the oldest names as six items Zhuge Liang left in the hills, a tale to be read as legend. It also says a large pumpkin-ribbed pressed shape was made for the Qing emperors from the best Yiwu leaf. [cite:six-tea-mountains-names-enwiki] [cite:six-tea-mountains-enwiki] [cite:yiwu-tribute-tea-enwiki]
 
 ## Where Yiwu is {#where-it-is}
 

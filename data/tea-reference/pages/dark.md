@@ -7,6 +7,8 @@ native_name: 黑茶
 parent: none
 visibility: public
 source_ids:
+  - ecristatum-black-tea-2023
+  - wikipedia-dark-tea
 ---
 
 ## What dark tea is {#definition}
@@ -20,6 +22,10 @@ Dark tea was made for people who lived far from where tea grows: Tibet, Mongolia
 ## How dark tea is made {#making}
 
 Most dark tea shares four steps, each with a reason. The leaf is heated first, the kill-green, to stop its own enzymes from browning it; coarse leaf is often sprinkled with a little water so it heats evenly. It is rolled gently, because the large, mature leaf used for dark tea is tough and breaks if it is worked hard. It is then piled, and in the pile warmth, moisture and microbes do the darkening and mellowing, so the heap is turned to keep its heat in range. Finally it is dried, which stops the change and makes the tea stable enough to keep. Many styles then steam the leaf and press it, or pack it into baskets, and let it age.
+
+## What the golden flower does {#making-why}
+
+Many dark teas are aged where the air is humid, to let a yellow fungus called the golden flower grow on them. Its best-known form is Eurotium cristatum. A 2023 Frontiers in Microbiology study from Fujian put it on black tea to see what changes. Catechin, EGCG and ECG, the bitter, astringent polyphenols, fell by different degrees after inoculation, while caffeine and gallocatechin rose. The authors began from the view that black tea's traditional fermentation limits its quality. [cite:ecristatum-black-tea-2023] [cite:wikipedia-dark-tea]
 
 ## How the trade grew {#history}
 

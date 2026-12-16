@@ -5,6 +5,48 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "gaba",
+    "slug": "gaba",
+    "kind": "tea_type",
+    "label": "GABA oolong",
+    "visibility": "public",
+    "nativeName": "佳葉龍茶",
+    "parentId": "oolong",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What GABA oolong is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How GABA oolong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How GABA tea began",
+        "sourceIds": []
+      },
+      {
+        "key": "threshold",
+        "label": "The 150 milligram line",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing GABA oolong",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "golden-bull",
     "slug": "golden-bull",
     "kind": "leaf_grade",
@@ -139,7 +181,10 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "易武",
     "parentId": "yunnan",
     "sourceIds": [
-      "teadb-greater-yiwu"
+      "six-tea-mountains-enwiki",
+      "six-tea-mountains-names-enwiki",
+      "teadb-greater-yiwu",
+      "yiwu-tribute-tea-enwiki"
     ],
     "sections": [
       {
@@ -161,6 +206,15 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Trade history",
         "sourceIds": [
           "teadb-greater-yiwu"
+        ]
+      },
+      {
+        "key": "history-history",
+        "label": "The six mountains and a legend",
+        "sourceIds": [
+          "six-tea-mountains-enwiki",
+          "six-tea-mountains-names-enwiki",
+          "yiwu-tribute-tea-enwiki"
         ]
       },
       {
@@ -279,7 +333,9 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Guangxi",
     "visibility": "public",
     "nativeName": "广西",
-    "sourceIds": [],
+    "sourceIds": [
+      "hengzhou-zhwiki"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -305,6 +361,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "hengzhou-jasmine",
         "label": "Hengzhou jasmine tea",
         "sourceIds": []
+      },
+      {
+        "key": "hengzhou-jasmine-history",
+        "label": "China's jasmine capital",
+        "sourceIds": [
+          "hengzhou-zhwiki"
+        ]
       },
       {
         "key": "on-a-label",
@@ -504,7 +567,10 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "正山小种",
     "parentId": "red",
-    "sourceIds": [],
+    "sourceIds": [
+      "lapsang-enwiki",
+      "souchong-smoking-stages-2024"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -517,6 +583,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "smoke-why",
+        "label": "What the pine smoke leaves behind",
+        "sourceIds": [
+          "souchong-smoking-stages-2024"
+        ]
+      },
+      {
         "key": "making",
         "label": "How Lapsang is made",
         "sourceIds": []
@@ -525,6 +598,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "history",
         "label": "How Lapsang began",
         "sourceIds": []
+      },
+      {
+        "key": "history-history",
+        "label": "Two stories and a name",
+        "sourceIds": [
+          "lapsang-enwiki"
+        ]
       },
       {
         "key": "ageing",
@@ -594,6 +674,8 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "临沧",
     "parentId": "yunnan",
     "sourceIds": [
+      "puerh-origin-isotopes-foods-2024",
+      "puerh-origin-isotopes-sites-2024",
       "teadb-lincang"
     ],
     "sections": [
@@ -609,6 +691,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A broad regional tendency",
         "sourceIds": [
           "teadb-lincang"
+        ]
+      },
+      {
+        "key": "common-character-why",
+        "label": "Does origin leave a mark?",
+        "sourceIds": [
+          "puerh-origin-isotopes-foods-2024",
+          "puerh-origin-isotopes-sites-2024"
         ]
       },
       {
@@ -685,7 +775,11 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "六堡茶",
     "parentId": "dark",
-    "sourceIds": [],
+    "sourceIds": [
+      "liupao-aspergillus-cristatus-wang-2022",
+      "liupao-golden-flower-wu-2023",
+      "liupao-piling-du-2022"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -703,9 +797,24 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "making-traditional-why",
+        "label": "Which golden flower",
+        "sourceIds": [
+          "liupao-aspergillus-cristatus-wang-2022",
+          "liupao-golden-flower-wu-2023"
+        ]
+      },
+      {
         "key": "making-factory",
         "label": "The factory way",
         "sourceIds": []
+      },
+      {
+        "key": "making-factory-why",
+        "label": "What piling changes",
+        "sourceIds": [
+          "liupao-piling-du-2022"
+        ]
       },
       {
         "key": "history",
@@ -864,107 +973,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "How older tea found its way back",
         "sourceIds": [
           "cns-malaysia-liubao-trade"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "menghai-county",
-    "slug": "menghai-county",
-    "kind": "tea_area",
-    "label": "Menghai County",
-    "visibility": "public",
-    "nativeName": "勐海县",
-    "parentId": "yunnan",
-    "sourceIds": [
-      "teadb-menghai-county"
-    ],
-    "sections": [
-      {
-        "key": "why-people-value-it",
-        "label": "Why people value Menghai",
-        "sourceIds": []
-      },
-      {
-        "key": "scope",
-        "label": "Western Xishuangbanna",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "common-character",
-        "label": "A forceful reputation",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Why the name is so well known",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "mengsong-naka",
-        "label": "Mengsong and Naka",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "ripe-origins",
-        "label": "Where ripe pu’er began",
-        "sourceIds": []
-      },
-      {
-        "key": "peoples",
-        "label": "Who tends the mountains",
-        "sourceIds": []
-      },
-      {
-        "key": "county-and-factory",
-        "label": "Menghai the place, Menghai Tea Factory the maker",
-        "sourceIds": []
-      },
-      {
-        "key": "old-gardens",
-        "label": "Old trees, left to grow",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "menghai-tea-mountain-circuit",
-    "slug": "menghai-tea-mountain-circuit",
-    "kind": "reference_topic",
-    "label": "Menghai Tea Mountain Circuit",
-    "visibility": "draft",
-    "parentId": "menghai-county",
-    "sourceIds": [
-      "ctma-menghai-seven-mountains-2025"
-    ],
-    "sections": [
-      {
-        "key": "editorial-boundary",
-        "label": "An itinerary, not an origin",
-        "sourceIds": [
-          "ctma-menghai-seven-mountains-2025"
-        ]
-      },
-      {
-        "key": "seven-mountain-route",
-        "label": "Seven mountain stops",
-        "sourceIds": [
-          "ctma-menghai-seven-mountains-2025"
-        ]
-      },
-      {
-        "key": "reading-the-circuit",
-        "label": "Reading the circuit",
-        "sourceIds": [
-          "ctma-menghai-seven-mountains-2025"
         ]
       }
     ]

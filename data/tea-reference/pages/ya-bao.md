@@ -7,6 +7,8 @@ native_name: 芽苞
 parent: none
 class: own
 visibility: public
+source_ids:
+  - camellia-purine-alkaloids-foods-2022
 ---
 
 ## What Ya Bao is {#definition}
@@ -23,7 +25,11 @@ A ya bao bud is not the slender bud of the ordinary tea plant. It is a sheaf of 
 
 ## Caffeine {#caffeine}
 
-How much caffeine a ya bao has depends on its plant. Buds of Camellia crassicolumna are reported to have none, and some sellers describe their ya bao as having extremely little. Camellia taliensis does contain caffeine. A seller's word for the plant is the best guide you will get.
+How much caffeine a ya bao has depends on its plant. Ya bao is often sold as having very little, and buds of Camellia crassicolumna are sometimes said to have none, though its leaf has been measured with plenty. Camellia taliensis does contain caffeine. Knowing which plant the buds came from is the best guide you will get.
+
+## Does the plant have caffeine? {#caffeine-why}
+
+Buds of Camellia crassicolumna are reported to have no caffeine, but its leaf tells a different story. A 2022 study in Foods ran HPLC, a method that separates and measures a leaf's compounds, on 38 C. crassicolumna accessions from Wenshan, Yunnan. Caffeine and theobromine made up over 95% of its purine alkaloids, at 1.93% and 1.83% of leaf dry weight. That was leaf, from one site, not winter buds, so a bud may differ. [cite:camellia-purine-alkaloids-foods-2022]
 
 ## What the name does and does not tell you {#what-it-tells}
 

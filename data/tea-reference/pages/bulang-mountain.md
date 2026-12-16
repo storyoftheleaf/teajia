@@ -6,6 +6,8 @@ label: Bulang Mountain
 native_name: 布朗山
 parent: menghai-county
 visibility: public
+source_ids:
+  - bulang-sun-dried-puer-jzus-2019
 ---
 
 ## Where Bulang Mountain is {#where-it-is}
@@ -19,6 +21,10 @@ The mountain takes its name from the Bulang people, who have grown and drunk tea
 ## The tea it is known for {#known-for}
 
 Bulang Mountain is known for raw pu’er from old tea gardens. The trade describes the tea as forceful: a strong, bitter start that turns sweet, thick liquor and a strong feel in the throat. It is often set against the softer, sweeter style of Yiwu. Villages differ a good deal. Lao Man’e is known for bitterness, and some other villages make sweeter tea.
+
+## Bitter and sweet, measured {#known-for-why}
+
+A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had the most polyphenols, 102.1 mg/g, and the least caffeine, 27.3 mg/g. Laobanzhang ran the other way, with 88.0 mg/g of polyphenols and 38.1 mg/g of caffeine. Within one mountain, the two compounds behind bitterness and astringency did not rise together. [cite:bulang-sun-dried-puer-jzus-2019]
 
 ## A newer famous mountain {#history}
 

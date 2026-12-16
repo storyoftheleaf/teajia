@@ -337,7 +337,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Bulang Mountain",
       "nativeName": "布朗山",
       "parentId": "menghai-county",
-      "sourceIds": [],
+      "sourceIds": [
+        "bulang-sun-dried-puer-jzus-2019"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -356,6 +358,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "The tea it is known for",
           "text": "Bulang Mountain is known for raw pu’er from old tea gardens. The trade describes the tea as forceful: a strong, bitter start that turns sweet, thick liquor and a strong feel in the throat. It is often set against the softer, sweeter style of Yiwu. Villages differ a good deal. Lao Man’e is known for bitterness, and some other villages make sweeter tea.",
           "sourceIds": []
+        },
+        {
+          "key": "known-for-why",
+          "label": "Bitter and sweet, measured",
+          "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had the most polyphenols, 102.1 mg/g, and the least caffeine, 27.3 mg/g. Laobanzhang ran the other way, with 88.0 mg/g of polyphenols and 38.1 mg/g of caffeine. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
+          "sourceIds": [
+            "bulang-sun-dried-puer-jzus-2019"
+          ]
         },
         {
           "key": "history",
@@ -658,7 +668,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "tea_family",
       "label": "Dark tea (hei cha)",
       "nativeName": "黑茶",
-      "sourceIds": [],
+      "sourceIds": [
+        "ecristatum-black-tea-2023",
+        "wikipedia-dark-tea"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -677,6 +690,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How dark tea is made",
           "text": "Most dark tea shares four steps, each with a reason. The leaf is heated first, the kill-green, to stop its own enzymes from browning it; coarse leaf is often sprinkled with a little water so it heats evenly. It is rolled gently, because the large, mature leaf used for dark tea is tough and breaks if it is worked hard. It is then piled, and in the pile warmth, moisture and microbes do the darkening and mellowing, so the heap is turned to keep its heat in range. Finally it is dried, which stops the change and makes the tea stable enough to keep. Many styles then steam the leaf and press it, or pack it into baskets, and let it age.",
           "sourceIds": []
+        },
+        {
+          "key": "making-why",
+          "label": "What the golden flower does",
+          "text": "Many dark teas are aged where the air is humid, to let a yellow fungus called the golden flower grow on them. Its best-known form is Eurotium cristatum. A 2023 Frontiers in Microbiology study from Fujian put it on black tea to see what changes. Catechin, EGCG and ECG, the bitter, astringent polyphenols, fell by different degrees after inoculation, while caffeine and gallocatechin rose. The authors began from the view that black tea's traditional fermentation limits its quality.",
+          "sourceIds": [
+            "ecristatum-black-tea-2023",
+            "wikipedia-dark-tea"
+          ]
         },
         {
           "key": "history",
@@ -717,7 +739,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Dian Hong (Yunnan red)",
       "nativeName": "滇红",
       "parentId": "red",
-      "sourceIds": [],
+      "sourceIds": [
+        "black-tea-assamica-processing-metabolomics-2024"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -742,6 +766,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How Dian Hong is made",
           "text": "Dian Hong follows the steps of every red tea: the leaf is withered, then rolled to break its cells so oxidation can begin, then left to oxidise until it turns from green to reddish brown, and then dried with heat, which fixes it and keeps the leaf golden. It is then sorted into grades. There are two broad kinds: gongfu, whole or strip leaf, and broken. The gongfu grades use one bud with one to three leaves, and teas of buds alone, sold as golden bud or golden needle, sit at the top. A grade name says nothing about where the leaf grew or how old the trees were.",
           "sourceIds": []
+        },
+        {
+          "key": "making-why",
+          "label": "What the leaf does while it is made",
+          "text": "A 2024 study in Food Chemistry: X followed a large-leaf black tea, the assamica cultivar Yunkang 10, through withering and fermentation. Fragrant compounds such as linalool oxides, geraniol and methyl salicylate rose, giving rose and honey notes, while 80 grassy-smelling volatiles fell and 24 new compounds appeared. Catechins decreased, and theaflavins rose at first and then declined. The red leaf is a different chemistry from the green one it started as.",
+          "sourceIds": [
+            "black-tea-assamica-processing-metabolomics-2024"
+          ]
         },
         {
           "key": "old-tree-and-sun-dried",
@@ -1071,7 +1103,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "易武",
       "parentId": "yunnan",
       "sourceIds": [
-        "teadb-greater-yiwu"
+        "six-tea-mountains-enwiki",
+        "six-tea-mountains-names-enwiki",
+        "teadb-greater-yiwu",
+        "yiwu-tribute-tea-enwiki"
       ],
       "sections": [
         {
@@ -1096,6 +1131,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
           "sourceIds": [
             "teadb-greater-yiwu"
+          ]
+        },
+        {
+          "key": "history-history",
+          "label": "The six mountains and a legend",
+          "text": "English Wikipedia lists the Six Great Tea Mountains as Gedeng, Yiwu, Mangzhi, Manzhuan, Yibang and Youle, and notes the list has been changed or given differently over time. A Qing record of Pu'er prefecture is said to explain the oldest names as six items Zhuge Liang left in the hills, a tale to be read as legend. It also says a large pumpkin-ribbed pressed shape was made for the Qing emperors from the best Yiwu leaf.",
+          "sourceIds": [
+            "six-tea-mountains-enwiki",
+            "six-tea-mountains-names-enwiki",
+            "yiwu-tribute-tea-enwiki"
           ]
         },
         {
@@ -1228,7 +1273,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Guangxi",
       "nativeName": "广西",
-      "sourceIds": [],
+      "sourceIds": [
+        "hengzhou-zhwiki"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -1259,6 +1306,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Hengzhou jasmine tea",
           "text": "The other tea Guangxi is known for is jasmine tea from Hengzhou, a county-level city. Hengzhou is described as the largest jasmine growing area in China, and a very large part of the country's jasmine flowers are picked there, which is why so much scented tea starts from its flowers. This is a scented tea of a different kind from Liu Bao, and the two share nothing but the province.",
           "sourceIds": []
+        },
+        {
+          "key": "hengzhou-jasmine-history",
+          "label": "China's jasmine capital",
+          "text": "Hengzhou is known in the tea trade and the press as China's capital of jasmine flowers. Chinese Wikipedia puts its jasmine tea at about 80 percent of China's output, the first in the country, and notes that it also scents tea made elsewhere into jasmine tea. Such shares move from year to year and with what is counted, so read it as a scale, not an exact figure.",
+          "sourceIds": [
+            "hengzhou-zhwiki"
+          ]
         },
         {
           "key": "on-a-label",
@@ -1449,7 +1504,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Lapsang Souchong (Zhengshan Xiaozhong)",
       "nativeName": "正山小种",
       "parentId": "red",
-      "sourceIds": [],
+      "sourceIds": [
+        "lapsang-enwiki",
+        "souchong-smoking-stages-2024"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -1464,6 +1522,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "smoke-why",
+          "label": "What the pine smoke leaves behind",
+          "text": "A 2024 study in Food Chemistry: X made Souchong black tea with smoke added at different stages and compared it with traditional Lapsang. Guaiacol, nerolidol, beta-caryophyllene and alpha-terpineol, all known for woody or smoky smells, stood out in the traditional tea. Smoke added only at the drying stage, with a special fuel rod in place of pinewood, gave the same compounds at significantly lower levels and a softer smell. How much smoke a Lapsang carries is a matter of how and when it is made.",
+          "sourceIds": [
+            "souchong-smoking-stages-2024"
+          ]
+        },
+        {
           "key": "making",
           "label": "How Lapsang is made",
           "text": "The leaf is withered, rolled and left to oxidise in covered baskets or cloth bags for some hours, until it turns reddish-brown to copper. It then goes into a hot pan, guo hong guo, which stops the oxidation fast, lifts the aroma and gives a sweeter, rounder cup, and is rolled again while hot, which shapes the strip and helps it take up smoke. In the traditional way the leaf is withered with pine heat in the qinglou and dried over the pine fire for most of a day.",
@@ -1474,6 +1540,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How Lapsang began",
           "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, born in Tongmu; the dates given for it differ. The usual story is of soldiers camped among the picked leaf in the harvest season: the leaf spoiled, the villagers dried it over pine fire, and the smoky tea was sold to Dutch buyers. The story is told, not recorded. The tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
           "sourceIds": []
+        },
+        {
+          "key": "history-history",
+          "label": "Two stories and a name",
+          "text": "Wikipedia gives two origin stories for Lapsang, both told as stories. In one, villagers fled Qing soldiers in 1646 and dried their leaf quickly over fire, and Dutch buyers asked for more of the smoky tea. In the other, soldiers in the Taiping Rebellion, 1850 to 1864, slept on sacks of picked leaf, and the delayed drying was hurried over pine fires. Its name is given as Fuzhou speech for pine wood.",
+          "sourceIds": [
+            "lapsang-enwiki"
+          ]
         },
         {
           "key": "ageing",
@@ -1550,6 +1624,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "临沧",
       "parentId": "yunnan",
       "sourceIds": [
+        "puerh-origin-isotopes-foods-2024",
+        "puerh-origin-isotopes-sites-2024",
         "teadb-lincang"
       ],
       "sections": [
@@ -1567,6 +1643,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Young single-origin Lincang sheng is often described as green, firm, and bitter. This reputation is useful as a starting point only: Lincang is a large prefecture, and material from its counties, mountains, and villages should not be collapsed into one tasting profile.",
           "sourceIds": [
             "teadb-lincang"
+          ]
+        },
+        {
+          "key": "common-character-why",
+          "label": "Does origin leave a mark?",
+          "text": "Lincang is a large place, and its origin does leave a mark. A 2024 study in Foods looked at 53 pu'er leaf samples from three Yunnan areas, Jinggu, Ning'er and Bangdong in Lincang, at three tree ages. Stable carbon and nitrogen isotopes and 25 elements differed with origin, and the area could be told apart every time using just six of them. Tree age mattered less. It measured chemistry, not taste, so it shows that origin is real, not what the tea tastes like.",
+          "sourceIds": [
+            "puerh-origin-isotopes-foods-2024",
+            "puerh-origin-isotopes-sites-2024"
           ]
         },
         {
@@ -1651,7 +1736,11 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Liu Bao",
       "nativeName": "六堡茶",
       "parentId": "dark",
-      "sourceIds": [],
+      "sourceIds": [
+        "liupao-aspergillus-cristatus-wang-2022",
+        "liupao-golden-flower-wu-2023",
+        "liupao-piling-du-2022"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -1672,10 +1761,27 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "making-traditional-why",
+          "label": "Which golden flower",
+          "text": "Fu brick tea is known for its golden flower, a fungus, and Liu Bao is sometimes assumed to use the same one. Studies of Liu Bao piling find a mix. A 2023 Food Science study isolated four golden flower strains and named them Penicillium manginii, Aspergillus ruber, A. intermedius and A. amstelodami. A 2022 study in Foods found A. cristatus, also in Fu brick tea, in Liu Bao as well. The golden flower of Liu Bao is not one species.",
+          "sourceIds": [
+            "liupao-aspergillus-cristatus-wang-2022",
+            "liupao-golden-flower-wu-2023"
+          ]
+        },
+        {
           "key": "making-factory",
           "label": "The factory way",
           "text": "In the 1950s the Wuzhou tea factory worked out cold-water piling, around 1958: the leaf is wetted and heaped at a modest warmth and turned until it has darkened, a steadier route than the farmhouse steaming. Factory tea, too, is packed in baskets and aged before sale.",
           "sourceIds": []
+        },
+        {
+          "key": "making-factory-why",
+          "label": "What piling changes",
+          "text": "In a 2022 study of Liu Bao piling, Du Jinjie and colleagues sampled tea made with cold-water piling in Cangwu County as it fermented. Tea polyphenols, thearubigin (the red pigment of black tea), free amino acids and flavonoids fell, while theabrownin, a brown pigment, rose. The taste moved from strong and irritant to mellow and smooth. Theabrownin extracts from the 40 and 60 day samples also scavenged free radicals in the lab better than the 20 day sample.",
+          "sourceIds": [
+            "liupao-piling-du-2022"
+          ]
         },
         {
           "key": "history",
@@ -1860,7 +1966,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "勐海县",
       "parentId": "yunnan",
       "sourceIds": [
-        "teadb-menghai-county"
+        "menghai-factory-zhwiki",
+        "menghai-factory-zhwiki-wetpile",
+        "teadb-menghai-county",
+        "wodui-menghai-enwiki"
       ],
       "sections": [
         {
@@ -1906,6 +2015,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Where ripe pu’er began",
           "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year the recipe began, 7 for the main leaf grade in the blend, 2 for the Menghai factory.",
           "sourceIds": []
+        },
+        {
+          "key": "ripe-origins-history",
+          "label": "A factory before a name",
+          "text": "Sources disagree on dates. Chinese Wikipedia says the Fohai experimental tea factory, forerunner of Menghai Tea Factory, was founded in 1940, that wet-pile fermentation tests began in 1964 and a basic process was finished in 1966. English Wikipedia says Menghai and Kunming first developed wo dui, the wet piling, in 1973, with mass production of ripe tea from 1975. Either way, the work on ripe tea came decades after the factory began.",
+          "sourceIds": [
+            "menghai-factory-zhwiki",
+            "menghai-factory-zhwiki-wetpile",
+            "wodui-menghai-enwiki"
+          ]
         },
         {
           "key": "peoples",
@@ -2057,7 +2176,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "slug": "northern-vietnam-highlands",
       "kind": "major_region",
       "label": "Northern Vietnam highlands",
-      "sourceIds": [],
+      "sourceIds": [
+        "vietnam-wild-ancient-teas-molecules-2023"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -2070,6 +2191,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Shan Tuyet old trees",
           "text": "Shan Tuyet means snow mountain, a name that comes from the fine white down on the buds. It names a family of large-leaf Shan tea trees and not one single cultivar. Many of the trees are old, with some said to be several hundred years, though ages are mostly local estimates and not measured. Mông and Dao communities look after many of the groves, and a number of old stands have been listed as Vietnam heritage trees. People value the tea for these old, lightly managed trees on forested slopes, in the same way they value old-tree leaf in Yunnan.",
           "sourceIds": []
+        },
+        {
+          "key": "old-trees-why",
+          "label": "Old trees and what is in the cup",
+          "text": "A 2023 study in Molecules measured 28 Vietnamese teas from north and south. Raw pu'er-style teas and green teas from wild or ancient trees in the north had higher total polyphenols and flavonoids than oolong from the south or black tea from the north. The authors add that caffeine, gallic acid and catechins depended on processing, origin and tea variety together, so tree age alone does not decide what a cup holds.",
+          "sourceIds": [
+            "vietnam-wild-ancient-teas-molecules-2023"
+          ]
         },
         {
           "key": "beside-yunnan",
@@ -2097,7 +2226,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "tea_family",
       "label": "Oolong (wulong)",
       "nativeName": "乌龙茶",
-      "sourceIds": [],
+      "sourceIds": [
+        "oolong-shaking-2016",
+        "oolong-yunnan-fujian-2016"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -2112,6 +2244,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "making-why",
+          "label": "What shaking does",
+          "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then climbed back to their starting level before the next one. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+          "sourceIds": [
+            "oolong-shaking-2016"
+          ]
+        },
+        {
           "key": "oxidation-and-roast",
           "label": "Oxidation and roast",
           "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or lightly oxidised and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
@@ -2122,6 +2262,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "The four families",
           "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
           "sourceIds": []
+        },
+        {
+          "key": "families-why",
+          "label": "Same making, different leaf",
+          "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
+          "sourceIds": [
+            "oolong-yunnan-fujian-2016"
+          ]
         },
         {
           "key": "history",
@@ -2323,7 +2471,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "tea_family",
       "label": "Red tea (hong cha)",
       "nativeName": "红茶",
-      "sourceIds": [],
+      "sourceIds": [
+        "black-tea-aroma-stress-2018",
+        "tea-catechin-oxidation-2022"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -2336,6 +2487,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How red tea is made",
           "text": "Red tea is made in four steps, each with a reason. The fresh leaf is withered, spread out until it loses water and goes soft enough to work. It is rolled, twisted and bruised so its juices and enzymes meet and the change can begin. It is left to oxidise in warmth and damp air, and the maker judges it by smell and colour, as the grassy smell turns floral or fruity and the leaf turns reddish brown. Then it is dried with hot air, which ends the change and makes the tea stable. Graded teas are then sorted and blended.",
           "sourceIds": []
+        },
+        {
+          "key": "making-why",
+          "label": "What oxidation builds",
+          "text": "A 2022 review in Molecules explains that black tea's main pigments, theaflavins and thearubigins, form when the leaf's catechins oxidise and join together during fermentation in manufacture. Theaflavins are well mapped. Thearubigins can make up as much as 60% of the dry weight of black tea extract, yet the review says their chemistry is still unclear. So much of the red in a red tea is a substance chemists have not fully pinned down.",
+          "sourceIds": [
+            "tea-catechin-oxidation-2022"
+          ]
         },
         {
           "key": "whole-and-broken",
@@ -2366,6 +2525,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice",
           "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep.",
           "sourceIds": []
+        },
+        {
+          "key": "common-impressions-mind",
+          "label": "Smelling black tea under pressure",
+          "text": "In a 2018 study in the Journal of Physiological Anthropology, 18 healthy young volunteers did a series of arithmetic tasks while smelling Darjeeling, Assam or plain warm water on separate days. After 30 minutes of the mental load, salivary chromogranin-A, a stress marker, was lower with either tea aroma than with water. It tested scent, not drinking, in a small group, so it says little about a cup. Still, the smell of tea alone changed a measured stress response.",
+          "sourceIds": [
+            "black-tea-aroma-stress-2018"
+          ]
         }
       ]
     },
@@ -2380,6 +2547,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "china-coop-san-he-baskets",
         "cns-wuzhou-aging-warehouse",
         "guangxi-archives-liubao",
+        "liupao-piling-du-2022",
         "mofcom-three-cranes"
       ],
       "sections": [
@@ -2405,6 +2573,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Wuzhou Tea Factory dates its cold-water piling method to 1958. Workers moisten the leaves and heap them for fermentation. Zhou Mingliang was among the first technicians to practise it. In 1963, Qin Jiquan joined the factory and learned it on shift. When He Meizhen joined the factory in 1988, Qin was one of the senior technicians who taught her.",
           "sourceIds": [
             "mofcom-three-cranes"
+          ]
+        },
+        {
+          "key": "cold-water-piling-why",
+          "label": "What the pile does",
+          "text": "Cold-water piling is a way of managing a pile, and what a pile does has been measured in Liu Bao generally. In a 2022 study, Du Jinjie and colleagues, working with tea from Cangwu County, sampled it as it fermented: polyphenols, thearubigin and flavonoids fell, theabrownin rose, and the taste changed from strong and irritant to mellow and smooth. The study covers Liu Bao piling, not this factory's method in particular.",
+          "sourceIds": [
+            "liupao-piling-du-2022"
           ]
         },
         {
@@ -2463,6 +2639,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "parentId": "puer",
       "sourceIds": [
         "marshaln-young-puer-2013",
+        "raw-puer-ageing-markers-2025",
         "teaguardian-raw-cooked-puer"
       ],
       "sections": [
@@ -2533,6 +2710,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "ageing-why",
+          "label": "Turning points at three and eight",
+          "text": "A 2025 study in Foods followed raw pu'er stored 1 to 10 years, all from one origin, one maker and one store in Wenshan Prefecture. Samples sorted into three ageing stages, with turning points in the third and eighth years. Colour moved from green to orange or brown, astringency fell, and sweetness and mellowness rose. Theophylline marked tea of 1 to 3 years; catechin gallate, gallocatechin gallate, quercetin and rutin marked 9 to 10. The change comes in steps.",
+          "sourceIds": [
+            "raw-puer-ageing-markers-2025"
+          ]
+        },
+        {
           "key": "brewing",
           "label": "Brewing raw pu’er",
           "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
@@ -2566,7 +2751,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "熟普洱",
       "parentId": "puer",
       "sourceIds": [
+        "pu-erh-microbiome-metabolites-2016",
         "pu-erh-pile-microbiome-2025",
+        "pu-erh-pile-multiomics-2025",
         "two-ap-foods-review-2017",
         "white2tea-ripe-puer"
       ],
@@ -2583,6 +2770,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.",
           "sourceIds": [
             "white2tea-ripe-puer"
+          ]
+        },
+        {
+          "key": "wet-piling-why",
+          "label": "Who lives in the pile",
+          "text": "The pile is a living mass, and researchers have counted who is in it. A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Six strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation. Ripe pu'er is the work of a changing community.",
+          "sourceIds": [
+            "pu-erh-microbiome-metabolites-2016",
+            "pu-erh-pile-multiomics-2025"
           ]
         },
         {
@@ -2742,7 +2938,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Sticky rice",
       "nativeName": "糯米香",
       "classOf": "any",
-      "sourceIds": [],
+      "sourceIds": [
+        "strobilanthes-black-tea-2022"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -2755,6 +2953,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "The herb",
           "text": "Nuo mi xiang is a plant of the acanthus family that grows in the forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea, and only a small share of herb goes in.",
           "sourceIds": []
+        },
+        {
+          "key": "the-herb-why",
+          "label": "What the leaf contains",
+          "text": "The herb has been put through the lab. In a 2022 study in Foods, researchers added Strobilanthes tonkinensis leaf to rolled black tea leaves and listed the leaf's volatile compounds, 141 in all, which they reported as the first such list. They were mostly alcohols, esters and ketones. The best blend was 20 g of leaf to 1500 g of tea, about 1 part in 75, and its flavour was described as sweet and glutinous rice.",
+          "sourceIds": [
+            "strobilanthes-black-tea-2022"
+          ]
         },
         {
           "key": "common-impressions",
@@ -3239,7 +3445,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Wuyi Mountains",
       "nativeName": "武夷山",
-      "sourceIds": [],
+      "sourceIds": [
+        "wuyi-rock-zones-microbes-2025"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -3258,6 +3466,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "The core, the edge and the river banks",
           "text": "The trade sorts Wuyi tea by how stony the ground is and how close it is to the scenic core. Zheng yan, true rock, is the core of about 70 square kilometres, with steep rocky ground. Its best-known part is the three pits and two streams, among them Niulan Keng and Huiyuan Keng. Ban yan, half rock, is the ring around the core, with less rock in the soil. Zhou cha is tea from the flat, sandy ground along the river. Wai shan, outer mountain, is tea from farther away still. Most buyers and growers say the stony character fades with distance from the core, though the zones are a trade habit and not a guarantee of any one cup. The shop's page on Wuyi rock tea covers how these teas are made and judged.",
           "sourceIds": []
+        },
+        {
+          "key": "zones-why",
+          "label": "Do the zones show in the leaf?",
+          "text": "A 2025 study in Frontiers in Microbiology compared tea from the true rock, half rock and flat-land zones of Wuyi. Catechin, theanine and caffeine levels fell in that order, highest in the true rock zone and lowest in the flat land, and the soil microbes around the roots differed too. Two microbial genera rose and fell with the tea's quality figures. The zone names the trade uses track a real difference in the ground and in the leaf.",
+          "sourceIds": [
+            "wuyi-rock-zones-microbes-2025"
+          ]
         },
         {
           "key": "two-teas",
@@ -3280,7 +3496,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Wuzhou",
       "nativeName": "梧州",
       "parentId": "guangxi",
-      "sourceIds": [],
+      "sourceIds": [
+        "liubao-zhwiki"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -3305,6 +3523,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How the trade fell and came back",
           "text": "Liu Bao sales were strong in the 1930s, then fell sharply after war reached the south in 1937 and the sea trade was cut. Later the planned economy and farmers leaving tea for other crops pushed output very low, and by the end of the 1980s very little was being made. Since the 1990s, and above all in the last fifteen years, Wuzhou has rebuilt the tea as a large local industry, with the city government backing it, new plantings, and a regional brand. Figures for output differ from one report to the next, so the size of the industry today is not settled here.",
           "sourceIds": []
+        },
+        {
+          "key": "history-history",
+          "label": "Heritage and a law",
+          "text": "The rebuilding of Liu Bao has since been written down in official terms. Chinese Wikipedia lists the Liubao tea making craft among China's national intangible cultural heritage, with its entry dated 2014, and records that in November 2025 the Guangxi regional people's congress committee passed a regulation on developing Liubao tea, aimed at higher quality growth of the industry. A craft first named for a single town now has the weight of regional law behind it.",
+          "sourceIds": [
+            "liubao-zhwiki"
+          ]
         },
         {
           "key": "on-a-label",
@@ -3411,7 +3637,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Ya Bao",
       "nativeName": "芽苞",
       "classOf": "own",
-      "sourceIds": [],
+      "sourceIds": [
+        "camellia-purine-alkaloids-foods-2022"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -3438,6 +3666,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "caffeine-why",
+          "label": "Does the plant have caffeine?",
+          "text": "Buds of Camellia crassicolumna are reported to have no caffeine, but its leaf tells a different story. A 2022 study in Foods ran HPLC, a method that separates and measures a leaf's compounds, on 38 C. crassicolumna accessions from Wenshan, Yunnan. Caffeine and theobromine made up over 95% of its purine alkaloids, at 1.93% and 1.83% of leaf dry weight. That was leaf, from one site, not winter buds, so a bud may differ.",
+          "sourceIds": [
+            "camellia-purine-alkaloids-foods-2022"
+          ]
+        },
+        {
           "key": "what-it-tells",
           "label": "What the name does and does not tell you",
           "text": "Ya bao tells you the tea is winter buds from wild Yunnan trees, sun dried. It does not tell you which plant they came from, which village or mountain, how old the trees are, or how the buds were kept since.",
@@ -3458,7 +3694,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Wuyi rock tea (yancha)",
       "nativeName": "武夷岩茶",
       "parentId": "oolong",
-      "sourceIds": [],
+      "sourceIds": [
+        "dahongpao-enwiki",
+        "dahongpao-zhwiki",
+        "dahongpao-zhwiki-carving",
+        "qidan-roast-aroma-2024",
+        "rougui-cinnamon-sensomics-2026",
+        "wuyi-roast-levels-2021"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -3485,10 +3728,26 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "making-why",
+          "label": "What the roast takes away",
+          "text": "A 2021 study in RSC Advances looked at 12 Wuyi rock teas roasted to three levels, made from four cultivars. Roasting left total polyphenols and soluble solids much the same, but it remarkably reduced catechins, the bitter and astringent compounds, and free amino acids. The ratio of polyphenols to amino acids, which the authors use as a negative sign of freshness and briskness, rose with the roast. So the fire changes the leaf's chemistry, not only its dryness.",
+          "sourceIds": [
+            "wuyi-roast-levels-2021"
+          ]
+        },
+        {
           "key": "roast-levels",
           "label": "Light, medium and full roast",
           "text": "Wuyi tea is labelled by its roast. Light roast keeps bright floral notes and is for drinking early. Medium roast is the balanced middle, floral and fruity together. Full roast shows the clearest charcoal and fire notes and keeps the longest. A freshly roasted tea is rested so the fire note settles, and the heavier the roast, the longer the rest.",
           "sourceIds": []
+        },
+        {
+          "key": "roast-levels-why",
+          "label": "Roast and the smell of baking",
+          "text": "The nutty, toasted note of a roasted tea comes partly from Maillard reactions, the same browning between amino acids and sugars that colours bread crust. A 2024 study in Foods followed Qidan, a Wuyi cultivar, through roasting and detected 92 aroma-active compounds. Products of that browning, among them 2-methylbutanal, 3-methylbutanal and 2-methylpyrazine, rose as roasting time grew. Roast level on a label is partly a measure of how far that browning has gone.",
+          "sourceIds": [
+            "qidan-roast-aroma-2024"
+          ]
         },
         {
           "key": "da-hong-pao",
@@ -3497,10 +3756,28 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "da-hong-pao-history",
+          "label": "Two stories for a name",
+          "text": "Da Hong Pao, Big Red Robe, has two accounts of its name. Chinese Wikipedia says one reads it from the purple-red of the mother tree's spring buds. The other is a folk tale: a scholar fell ill on the road to the capital exam, a Tianxin Temple monk gave him tea, and he later hung an imperial red robe on the bushes. Told as a legend, the name is also cut in stone: Chinese Wikipedia says a monk carved it into the cliff in 1927.",
+          "sourceIds": [
+            "dahongpao-enwiki",
+            "dahongpao-zhwiki",
+            "dahongpao-zhwiki-carving"
+          ]
+        },
+        {
           "key": "rougui",
           "label": "Rougui",
           "text": "Rougui, cassia, is a Wuyi cultivar named for the cinnamon-bark smell of its finished tea. It dates from the Qing dynasty and is now one of the most widely planted and best-selling Wuyi teas.",
           "sourceIds": []
+        },
+        {
+          "key": "rougui-why",
+          "label": "Where the cinnamon comes from",
+          "text": "A 2026 study in Food Chemistry: X took apart Rougui's cinnamon-like smell, using cinnamon bark as its reference. Of seven aroma compounds tested, benzenepropanal and alpha-terpineol were the main contributors. Linalool, a floral compound, cut the cinnamon-like intensity of a rebuilt mixture from 5.83 to 2.00, so the note depends on what sits beside it. The authors also point out that the tea's cinnamon note differs from true cinnamon bark, which owes much to cinnamaldehyde.",
+          "sourceIds": [
+            "rougui-cinnamon-sensomics-2026"
+          ]
         },
         {
           "key": "shui-xian",
@@ -3600,6 +3877,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Yunnan Pu’er Regions",
       "nativeName": "云南",
       "sourceIds": [
+        "assamica-ancient-trees-plant-diversity-2024",
         "teadb-yunnan-overview"
       ],
       "sections": [
@@ -3609,6 +3887,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Pu’er is unusually place-bound for a broad tea family. Yunnan is the central geographic frame, while comparable processing outside the province does not by itself make a tea Yunnan Pu’er.",
           "sourceIds": [
             "teadb-yunnan-overview"
+          ]
+        },
+        {
+          "key": "geographic-frame-why",
+          "label": "Tea trees, read by their genes",
+          "text": "Yunnan's large-leaf tea, var. assamica, has been looked at closely by geneticists. A 2024 study in Plant Diversity read 16 DNA markers across 469 ancient trees from 26 Yunnan populations. The trees fell into three gene pools that matched where they grow, and the authors suggest Chinese Assam tea was domesticated separately in three of them: Puer, Lincang and Xishuangbanna. So the province's tea has more than one root.",
+          "sourceIds": [
+            "assamica-ancient-trees-plant-diversity-2024"
           ]
         },
         {
@@ -3771,6 +4057,51 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9097118/"
     },
     {
+      "sourceId": "assamica-ancient-trees-plant-diversity-2024",
+      "publisher": "Plant Diversity",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Genetic analyses of ancient tea trees provide insights into the breeding history and dissemination of Chinese Assam tea (Camellia sinensis var. assamica) (Li, Meegahakumbura, Wambulwa et al.)",
+      "author": "",
+      "publishedDate": "2024-03",
+      "url": "https://doaj.org/article/442a9c0f8737442f9b3dd1698ea50483"
+    },
+    {
+      "sourceId": "black-tea-aroma-stress-2018",
+      "publisher": "Journal of Physiological Anthropology",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Black tea aroma inhibited increase of salivary chromogranin-A after arithmetic tasks (Yoto et al.)",
+      "author": "",
+      "publishedDate": "2018-01-24",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5781314/"
+    },
+    {
+      "sourceId": "black-tea-assamica-processing-metabolomics-2024",
+      "publisher": "Food Chemistry: X",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Metabolomics reveals a differential attitude in phytochemical profile of black tea (Camellia Sinensis Var. assamica) during processing (Aaqil, Kamil, Kamal et al.)",
+      "author": "",
+      "publishedDate": "2024-10-16",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11539724/"
+    },
+    {
+      "sourceId": "bulang-sun-dried-puer-jzus-2019",
+      "publisher": "Journal of Zhejiang University Science B",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Comparison of volatile profiles and bioactive components of sun-dried Pu-erh tea leaves from ancient tea plants on Bulang Mountain measured by GC-MS and HPLC (Zhang, Liu, Yang, Zheng, Zhao, Ma, Yan)",
+      "author": "",
+      "publishedDate": "2019-07",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6586998/"
+    },
+    {
+      "sourceId": "camellia-purine-alkaloids-foods-2022",
+      "publisher": "Foods (MDPI)",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Comparative Analysis of Purine Alkaloids and Main Quality Components of the Three Camellia Species in China (Zeng, Zeng, Teng et al.)",
+      "author": "",
+      "publishedDate": "2022-02-22",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8909160/"
+    },
+    {
       "sourceId": "china-coop-san-he-baskets",
       "publisher": "All China Federation of Supply and Marketing Cooperatives",
       "publisherRoleLabel": "Cooperative federation",
@@ -3834,6 +4165,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.mmr.my/2022/eBook.pdf#page=9"
     },
     {
+      "sourceId": "dahongpao-enwiki",
+      "publisher": "English Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Da Hong Pao",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://en.wikipedia.org/wiki/Da_Hong_Pao"
+    },
+    {
+      "sourceId": "dahongpao-zhwiki",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Da Hong Pao",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%BA%A2%E8%A2%8D"
+    },
+    {
+      "sourceId": "dahongpao-zhwiki-carving",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Da Hong Pao",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%BA%A2%E8%A2%8D"
+    },
+    {
       "sourceId": "dancong-aroma-2020",
       "publisher": "PLoS ONE",
       "publisherRoleLabel": "Peer-reviewed study",
@@ -3841,6 +4199,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2020",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7751878/"
+    },
+    {
+      "sourceId": "ecristatum-black-tea-2023",
+      "publisher": "Frontiers in Microbiology",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Metabolic improvements of novel microbial fermentation on black tea by Eurotium cristatum",
+      "author": "",
+      "publishedDate": "2023-12-12",
+      "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2023.1287802/full"
     },
     {
       "sourceId": "guangxi-archives-liubao",
@@ -3852,6 +4219,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.gxdag.org.cn/show/338/17006"
     },
     {
+      "sourceId": "hengzhou-zhwiki",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Hengzhou",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E6%A8%AA%E5%B7%9E%E5%B8%82"
+    },
+    {
       "sourceId": "herz-schooler-2002",
       "publisher": "American Journal of Psychology",
       "publisherRoleLabel": "Peer-reviewed study",
@@ -3859,6 +4235,51 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2002",
       "url": "https://labs.psych.ucsb.edu/schooler/jonathan/node/1346"
+    },
+    {
+      "sourceId": "lapsang-enwiki",
+      "publisher": "English Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Lapsang souchong",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://en.wikipedia.org/wiki/Lapsang_souchong"
+    },
+    {
+      "sourceId": "liubao-zhwiki",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Liupao tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E8%8C%B6"
+    },
+    {
+      "sourceId": "liupao-aspergillus-cristatus-wang-2022",
+      "publisher": "Foods",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Multiplex PCR Identification of Aspergillus cristatus and Aspergillus chevalieri in Liupao Tea Based on Orphan Genes",
+      "author": "",
+      "publishedDate": "2022-07",
+      "url": "https://www.mdpi.com/2304-8158/11/15/2217"
+    },
+    {
+      "sourceId": "liupao-golden-flower-wu-2023",
+      "publisher": "Shipin Kexue (Food Science)",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Identification of “Golden Flower” Fungi and Quality Changes of Fermented Liupao Tea Inoculated with Them",
+      "author": "",
+      "publishedDate": "2023-11",
+      "url": "https://www.spkx.net.cn/fileup/1002-6630/PDF/2023-44-22-030.pdf"
+    },
+    {
+      "sourceId": "liupao-piling-du-2022",
+      "publisher": "Science and Technology of Food Industry",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Quality Component Analysis and Antioxidant Function of Theabrownins from Liupao Tea during Fermentation Process",
+      "author": "",
+      "publishedDate": "2022-03-15 (vol. 43, no. 6, pp. 50-55; doi 10.13386/j.issn1002-0306.2021070198)",
+      "url": "https://www.spgykj.com/cn/article/doi/10.13386/j.issn1002-0306.2021070198"
     },
     {
       "sourceId": "ma-zhefeng-mahei-road",
@@ -3879,6 +4300,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://marshaln.com/2013/09/really-young-puerh-is-not-really-puerh/"
     },
     {
+      "sourceId": "menghai-factory-zhwiki",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Menghai Tea Factory",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8B%90%E6%B5%B7%E8%8C%B6%E5%8E%82"
+    },
+    {
+      "sourceId": "menghai-factory-zhwiki-wetpile",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Menghai Tea Factory",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8B%90%E6%B5%B7%E8%8C%B6%E5%8E%82"
+    },
+    {
       "sourceId": "mengla-mahei-spring",
       "publisher": "The Paper",
       "publisherRoleLabel": "Local harvest report carried by The Paper",
@@ -3897,6 +4336,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/748abf88616c408a9790ed760bfca3dd"
     },
     {
+      "sourceId": "oolong-shaking-2016",
+      "publisher": "Journal of Food and Drug Analysis",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Effect of shaking process on correlations between catechins and volatiles in oolong tea (Lin, Lo, Chen, Chen)",
+      "author": "",
+      "publishedDate": "2016-04-12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9336668/"
+    },
+    {
       "sourceId": "oolong-storage-2021",
       "publisher": "Molecules",
       "publisherRoleLabel": "Peer-reviewed study",
@@ -3904,6 +4352,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8658923/"
+    },
+    {
+      "sourceId": "oolong-yunnan-fujian-2016",
+      "publisher": "SpringerPlus",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Oolong tea made from tea plants from different locations in Yunnan and Fujian, China showed similar aroma but different taste characteristics (Wang, Lv, Wu, Gao et al.)",
+      "author": "",
+      "publishedDate": "2016-05-10",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4864747/"
     },
     {
       "sourceId": "phoenix-mountain-wiki",
@@ -3915,6 +4372,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Phoenix_Mountain_(Chaozhou)"
     },
     {
+      "sourceId": "pu-erh-microbiome-metabolites-2016",
+      "publisher": "PLoS ONE",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "The Microbiome and Metabolites in Fermented Pu-erh Tea as Revealed by High-Throughput Sequencing and Quantitative Multiplex Metabolite Analysis",
+      "author": "",
+      "publishedDate": "2016-06-23",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4918958/"
+    },
+    {
       "sourceId": "pu-erh-pile-microbiome-2025",
       "publisher": "Microorganisms (MDPI)",
       "publisherRoleLabel": "Peer-reviewed study",
@@ -3922,6 +4388,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2025",
       "url": "https://www.mdpi.com/2076-2607/13/8/1857"
+    },
+    {
+      "sourceId": "pu-erh-pile-multiomics-2025",
+      "publisher": "Microorganisms",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Integrated Microbiome–Metabolome Analysis and Functional Strain Validation Reveal Key Biochemical Transformations During Pu-erh Tea Pile Fermentation",
+      "author": "",
+      "publishedDate": "2025-08-08",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12388847/"
     },
     {
       "sourceId": "puer-magazine-export-cartons",
@@ -3942,6 +4417,69 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://m.ipucha.com/show-24-7921.html"
     },
     {
+      "sourceId": "puerh-origin-isotopes-foods-2024",
+      "publisher": "Foods (MDPI)",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Effects of Geographical Origin and Tree Age on the Stable Isotopes and Multi-Elements of Pu-erh Tea (Chen, Liao, Qian, Zou et al.)",
+      "author": "",
+      "publishedDate": "2024-02-02",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10855849/"
+    },
+    {
+      "sourceId": "puerh-origin-isotopes-sites-2024",
+      "publisher": "Foods (MDPI)",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Effects of Geographical Origin and Tree Age on the Stable Isotopes and Multi-Elements of Pu-erh Tea (Chen, Liao, Qian, Zou et al.)",
+      "author": "",
+      "publishedDate": "2024-02-02",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10855849/"
+    },
+    {
+      "sourceId": "qidan-roast-aroma-2024",
+      "publisher": "Foods (MDPI)",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Dynamic Changes in Qidan Aroma during Roasting: Characterization of Aroma Compounds and Their Kinetic Fitting (Wang, Duan, Song)",
+      "author": "",
+      "publishedDate": "2024-05-22",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11172064/"
+    },
+    {
+      "sourceId": "raw-puer-ageing-markers-2025",
+      "publisher": "Foods",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Characteristic Changes and Potential Markers of Flavour in Raw Pu-Erh Tea with Different Ageing Cycles Analysed by HPLC, HS-SPME-GC-MS, and OAV",
+      "author": "",
+      "publishedDate": "2025-02-27",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898670/"
+    },
+    {
+      "sourceId": "rougui-cinnamon-sensomics-2026",
+      "publisher": "Food Chemistry: X",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Sensomics-based characterization of cinnamon-like aroma in Rougui Wuyi Rock Tea: core odorants, perceptual masking, and thermal modulation (Deng, Luo, Tao)",
+      "author": "",
+      "publishedDate": "2026-07-22",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13487601/"
+    },
+    {
+      "sourceId": "six-tea-mountains-enwiki",
+      "publisher": "English Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Pu'er tea (Six Great Tea Mountains; Tribute tea)",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+    },
+    {
+      "sourceId": "six-tea-mountains-names-enwiki",
+      "publisher": "English Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Pu'er tea (Six Great Tea Mountains)",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+    },
+    {
       "sourceId": "song-zhong-legend",
       "publisher": "Rishi Tea",
       "publisherRoleLabel": "Tea merchant",
@@ -3949,6 +4487,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2024",
       "url": "https://www.rishi-tea.com/products/phoenix-dancong-song-zhong"
+    },
+    {
+      "sourceId": "souchong-smoking-stages-2024",
+      "publisher": "Food Chemistry: X",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Different smoking processes with the special fuel rods: Impart a smoky aroma to Souchong black tea (Tian, Feng, Wang et al.)",
+      "author": "",
+      "publishedDate": "2024-12-29",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754824/"
+    },
+    {
+      "sourceId": "strobilanthes-black-tea-2022",
+      "publisher": "Foods",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Effect of Strobilanthes tonkinensis Lindau Addition on Black Tea Flavor Quality and Volatile Metabolite Content",
+      "author": "",
+      "publishedDate": "2022-06-07",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222377/"
+    },
+    {
+      "sourceId": "tea-catechin-oxidation-2022",
+      "publisher": "Molecules (MDPI)",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Enzymatic Oxidation of Tea Catechins and Its Mechanism (Abudureheman, Yu, Fang, Zhang)",
+      "author": "",
+      "publishedDate": "2022-01-29",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840101/"
     },
     {
       "sourceId": "tea-shading-2022",
@@ -4032,6 +4597,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
     },
     {
+      "sourceId": "vietnam-wild-ancient-teas-molecules-2023",
+      "publisher": "Molecules (MDPI)",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Characteristics and Relationships between Total Polyphenol and Flavonoid Contents, Antioxidant Capacities, and the Content of Caffeine, Gallic Acid, and Major Catechins in Wild/Ancient and Cultivated Teas in Vietnam (Nhu-Trang, Nguyen, Cong-Hau, Anh-Dao et al.)",
+      "author": "",
+      "publishedDate": "2023-04-14",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10142074/"
+    },
+    {
       "sourceId": "white2tea-ripe-puer",
       "publisher": "white2tea",
       "publisherRoleLabel": "Tea producer",
@@ -4039,6 +4613,51 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://white2tea.com/blogs/blog/ripe-puer-tea-a-beginners-guide-to-appreciating-shou"
+    },
+    {
+      "sourceId": "wikipedia-dark-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Dark tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Dark_tea"
+    },
+    {
+      "sourceId": "wodui-menghai-enwiki",
+      "publisher": "English Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Pu'er tea (ripe pu'er)",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+    },
+    {
+      "sourceId": "wuyi-roast-levels-2021",
+      "publisher": "RSC Advances",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Chemical characterization of Wuyi rock tea with different roasting degrees and their discrimination based on volatile profiles (Liu, Liu, Li, Yang, Wang, Kim, Wu, He, Li, Tu)",
+      "author": "",
+      "publishedDate": "2021-03-25",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8696517/"
+    },
+    {
+      "sourceId": "wuyi-rock-zones-microbes-2025",
+      "publisher": "Frontiers in Microbiology",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Differences in abundance and functional intensity of characteristic microorganisms of tea plant rhizosphere soils contribute to the differentiation of tea quality in different rocky zones (Jia et al.)",
+      "author": "",
+      "publishedDate": "2025-11-14",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660103/"
+    },
+    {
+      "sourceId": "yiwu-tribute-tea-enwiki",
+      "publisher": "English Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Pu'er tea (Tribute tea)",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
     }
   ]
 } as const satisfies TeaReferencePageRegistry;

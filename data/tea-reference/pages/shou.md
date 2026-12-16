@@ -7,9 +7,11 @@ native_name: 熟普洱
 parent: puer
 visibility: public
 source_ids:
+  - white2tea-ripe-puer
+  - pu-erh-pile-multiomics-2025
+  - pu-erh-microbiome-metabolites-2016
   - pu-erh-pile-microbiome-2025
   - two-ap-foods-review-2017
-  - white2tea-ripe-puer
 ---
 
 ## What ripe pu’er is {#definition}
@@ -19,6 +21,10 @@ Ripe pu’er is pu’er whose leaf is fermented in a warm, damp pile before it i
 ## Wet piling {#wet-piling}
 
 Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. [cite:white2tea-ripe-puer] Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.
+
+## Who lives in the pile {#wet-piling-why}
+
+The pile is a living mass, and researchers have counted who is in it. A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Six strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation. Ripe pu'er is the work of a changing community. [cite:pu-erh-pile-multiomics-2025] [cite:pu-erh-microbiome-metabolites-2016]
 
 ## How piling came to be {#piling-history}
 

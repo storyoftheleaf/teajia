@@ -5,6 +5,173 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "suan-gan-cha",
+    "slug": "suan-gan-cha",
+    "kind": "leaf_grade",
+    "label": "Suan Gan Cha",
+    "visibility": "public",
+    "nativeName": "酸柑茶",
+    "classOf": "own",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Suan Gan Cha is",
+        "sourceIds": []
+      },
+      {
+        "key": "how-made",
+        "label": "How it is made",
+        "sourceIds": []
+      },
+      {
+        "key": "what-it-tells",
+        "label": "What the name does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "taiwan",
+    "slug": "taiwan",
+    "kind": "major_region",
+    "label": "Taiwan",
+    "visibility": "public",
+    "nativeName": "台湾",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Taiwan is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "What Taiwan is known for in tea",
+        "sourceIds": []
+      },
+      {
+        "key": "areas",
+        "label": "How the tea areas sit on the island",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How tea came to Taiwan",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Taiwan on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "taiwan-oolong",
+    "slug": "taiwan-oolong",
+    "kind": "tea_type",
+    "label": "Taiwan oolong",
+    "visibility": "public",
+    "nativeName": "台灣烏龍茶",
+    "parentId": "oolong",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Taiwan oolong is",
+        "sourceIds": []
+      },
+      {
+        "key": "high-mountain",
+        "label": "High mountain tea",
+        "sourceIds": []
+      },
+      {
+        "key": "dong-ding",
+        "label": "Dong Ding",
+        "sourceIds": []
+      },
+      {
+        "key": "baozhong",
+        "label": "Baozhong",
+        "sourceIds": []
+      },
+      {
+        "key": "oriental-beauty",
+        "label": "Oriental Beauty",
+        "sourceIds": []
+      },
+      {
+        "key": "muzha",
+        "label": "Muzha Tieguanyin",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Taiwan oolong grew",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Taiwan oolong",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Taiwan oolong",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Taiwan oolong",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "tea-heads",
+    "slug": "tea-heads",
+    "kind": "tea_type",
+    "label": "Tea heads",
+    "visibility": "public",
+    "nativeName": "老茶头",
+    "parentId": "puer",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What tea heads are",
+        "sourceIds": []
+      },
+      {
+        "key": "formation",
+        "label": "How they form",
+        "sourceIds": []
+      },
+      {
+        "key": "old",
+        "label": "Why \"old\"",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "tender-bud",
     "slug": "tender-bud",
     "kind": "leaf_grade",
@@ -294,7 +461,9 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Wuyi Mountains",
     "visibility": "public",
     "nativeName": "武夷山",
-    "sourceIds": [],
+    "sourceIds": [
+      "wuyi-rock-zones-microbes-2025"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -310,6 +479,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "zones",
         "label": "The core, the edge and the river banks",
         "sourceIds": []
+      },
+      {
+        "key": "zones-why",
+        "label": "Do the zones show in the leaf?",
+        "sourceIds": [
+          "wuyi-rock-zones-microbes-2025"
+        ]
       },
       {
         "key": "two-teas",
@@ -331,7 +507,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "梧州",
     "parentId": "guangxi",
-    "sourceIds": [],
+    "sourceIds": [
+      "liubao-zhwiki"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -352,6 +530,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "history",
         "label": "How the trade fell and came back",
         "sourceIds": []
+      },
+      {
+        "key": "history-history",
+        "label": "Heritage and a law",
+        "sourceIds": [
+          "liubao-zhwiki"
+        ]
       },
       {
         "key": "on-a-label",
@@ -446,7 +631,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "draft",
     "parentId": "yunnan",
     "sourceIds": [
-      "ctma-xishuangbanna-twelve-mountains-2025"
+      "ctma-xishuangbanna-twelve-mountains-2025",
+      "jingmai-ancient-teagardens-jee-2023",
+      "jingmai-bulang-dai-jee-2023"
     ],
     "sections": [
       {
@@ -468,6 +655,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Living tea culture",
         "sourceIds": [
           "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "living-culture-why",
+        "label": "What old tea gardens shelter",
+        "sourceIds": [
+          "jingmai-ancient-teagardens-jee-2023",
+          "jingmai-bulang-dai-jee-2023"
         ]
       }
     ]
@@ -563,7 +758,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "芽苞",
     "classOf": "own",
-    "sourceIds": [],
+    "sourceIds": [
+      "camellia-purine-alkaloids-foods-2022"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -586,6 +783,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "caffeine-why",
+        "label": "Does the plant have caffeine?",
+        "sourceIds": [
+          "camellia-purine-alkaloids-foods-2022"
+        ]
+      },
+      {
         "key": "what-it-tells",
         "label": "What the name does and does not tell you",
         "sourceIds": []
@@ -605,7 +809,14 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "武夷岩茶",
     "parentId": "oolong",
-    "sourceIds": [],
+    "sourceIds": [
+      "dahongpao-enwiki",
+      "dahongpao-zhwiki",
+      "dahongpao-zhwiki-carving",
+      "qidan-roast-aroma-2024",
+      "rougui-cinnamon-sensomics-2026",
+      "wuyi-roast-levels-2021"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -628,9 +839,23 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "making-why",
+        "label": "What the roast takes away",
+        "sourceIds": [
+          "wuyi-roast-levels-2021"
+        ]
+      },
+      {
         "key": "roast-levels",
         "label": "Light, medium and full roast",
         "sourceIds": []
+      },
+      {
+        "key": "roast-levels-why",
+        "label": "Roast and the smell of baking",
+        "sourceIds": [
+          "qidan-roast-aroma-2024"
+        ]
       },
       {
         "key": "da-hong-pao",
@@ -638,9 +863,25 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "da-hong-pao-history",
+        "label": "Two stories for a name",
+        "sourceIds": [
+          "dahongpao-enwiki",
+          "dahongpao-zhwiki",
+          "dahongpao-zhwiki-carving"
+        ]
+      },
+      {
         "key": "rougui",
         "label": "Rougui",
         "sourceIds": []
+      },
+      {
+        "key": "rougui-why",
+        "label": "Where the cinnamon comes from",
+        "sourceIds": [
+          "rougui-cinnamon-sensomics-2026"
+        ]
       },
       {
         "key": "shui-xian",
@@ -726,254 +967,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "other-meanings",
         "label": "A plain word, used in more than one place",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yuchi",
-    "slug": "yuchi",
-    "kind": "tea_area",
-    "label": "Yuchi",
-    "visibility": "public",
-    "nativeName": "魚池",
-    "parentId": "nantou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Yuchi is",
-        "sourceIds": []
-      },
-      {
-        "key": "why-red-tea",
-        "label": "Why red tea grew here",
-        "sourceIds": []
-      },
-      {
-        "key": "assam-planting",
-        "label": "The Assam planting",
-        "sourceIds": []
-      },
-      {
-        "key": "research-station",
-        "label": "The research station",
-        "sourceIds": []
-      },
-      {
-        "key": "decline-and-return",
-        "label": "Decline and return",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yunnan",
-    "slug": "yunnan",
-    "kind": "major_region",
-    "label": "Yunnan Pu’er Regions",
-    "visibility": "public",
-    "nativeName": "云南",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "sections": [
-      {
-        "key": "geographic-frame",
-        "label": "The geographic frame",
-        "sourceIds": [
-          "teadb-yunnan-overview"
-        ]
-      },
-      {
-        "key": "regional-map",
-        "label": "A map of regions",
-        "sourceIds": [
-          "teadb-yunnan-overview"
-        ]
-      },
-      {
-        "key": "reading-labels",
-        "label": "Read labels with care",
-        "sourceIds": [
-          "teadb-yunnan-overview"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yunnan-mountain-names",
-    "slug": "yunnan-mountain-names",
-    "kind": "reference_topic",
-    "label": "Reading Yunnan Mountain Names",
-    "visibility": "draft",
-    "parentId": "yunnan",
-    "sourceIds": [
-      "ctma-yunnan-108-mountains-2026"
-    ],
-    "sections": [
-      {
-        "key": "market-names",
-        "label": "Names in the tea market",
-        "sourceIds": [
-          "ctma-yunnan-108-mountains-2026"
-        ]
-      },
-      {
-        "key": "reading-the-list",
-        "label": "What a list can tell us",
-        "sourceIds": [
-          "ctma-yunnan-108-mountains-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yunnan-white",
-    "slug": "yunnan-white",
-    "kind": "tea_type",
-    "label": "Yunnan white",
-    "visibility": "public",
-    "nativeName": "云南白茶",
-    "parentId": "white",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yunnan white is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Yunnan white is made",
-        "sourceIds": []
-      },
-      {
-        "key": "moonlight-white",
-        "label": "Moonlight White",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Yunnan white began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping Yunnan white",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Yunnan white",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "zhen-pin",
-    "slug": "zhen-pin",
-    "kind": "leaf_grade",
-    "label": "Zhen Pin",
-    "visibility": "draft",
-    "nativeName": "珍品",
-    "parentId": "tieguanyin",
-    "classOf": "tieguanyin",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhen Pin means",
-        "sourceIds": []
-      },
-      {
-        "key": "how-graded",
-        "label": "How Tieguanyin is graded",
-        "sourceIds": []
-      },
-      {
-        "key": "where-it-sits",
-        "label": "Where Zhen Pin sits",
-        "sourceIds": []
-      },
-      {
-        "key": "names-vary",
-        "label": "Grade names vary by seller",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "zhenghe",
-    "slug": "zhenghe",
-    "kind": "major_region",
-    "label": "Zhenghe",
-    "visibility": "public",
-    "nativeName": "政和",
-    "parentId": "fujian",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Zhenghe is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Zhenghe is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "zhenghe-and-fuding",
-        "label": "Zhenghe and Fuding",
-        "sourceIds": []
-      },
-      {
-        "key": "zhenghe-gongfu",
-        "label": "Zhenghe Gongfu",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Zhenghe's tea story is told",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "zhong-cha-pai",
-    "slug": "zhong-cha-pai",
-    "kind": "leaf_grade",
-    "label": "Zhong Cha Pai",
-    "visibility": "public",
-    "nativeName": "中茶牌",
-    "parentId": "shou",
-    "classOf": "any",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhong Cha Pai means on a cake",
-        "sourceIds": []
-      },
-      {
-        "key": "era",
-        "label": "Ask when it was made",
-        "sourceIds": []
-      },
-      {
-        "key": "ripe-cakes",
-        "label": "Ripe tea under the mark",
-        "sourceIds": []
-      },
-      {
-        "key": "reading-the-label",
-        "label": "Look past the wrapper",
         "sourceIds": []
       }
     ]

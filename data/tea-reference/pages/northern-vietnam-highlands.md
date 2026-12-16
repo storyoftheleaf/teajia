@@ -6,6 +6,8 @@ label: Northern Vietnam highlands
 native_name:
 parent: none
 visibility: public
+source_ids:
+  - vietnam-wild-ancient-teas-molecules-2023
 ---
 
 ## Where the northern highlands are {#where-it-is}
@@ -15,6 +17,10 @@ The northern Vietnam highlands are the mountain provinces along and near the bor
 ## Shan Tuyet old trees {#old-trees}
 
 Shan Tuyet means snow mountain, a name that comes from the fine white down on the buds. It names a family of large-leaf Shan tea trees and not one single cultivar. Many of the trees are old, with some said to be several hundred years, though ages are mostly local estimates and not measured. Mông and Dao communities look after many of the groves, and a number of old stands have been listed as Vietnam heritage trees. People value the tea for these old, lightly managed trees on forested slopes, in the same way they value old-tree leaf in Yunnan.
+
+## Old trees and what is in the cup {#old-trees-why}
+
+A 2023 study in Molecules measured 28 Vietnamese teas from north and south. Raw pu'er-style teas and green teas from wild or ancient trees in the north had higher total polyphenols and flavonoids than oolong from the south or black tea from the north. The authors add that caffeine, gallic acid and catechins depended on processing, origin and tea variety together, so tree age alone does not decide what a cup holds. [cite:vietnam-wild-ancient-teas-molecules-2023]
 
 ## Why it is set beside Yunnan {#beside-yunnan}
 

@@ -1355,6 +1355,1271 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "bulang-sun-dried-puer-jzus-2019",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Journal of Zhejiang University Science B",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Comparison of volatile profiles and bioactive components of sun-dried Pu-erh tea leaves from ancient tea plants on Bulang Mountain measured by GC-MS and HPLC (Zhang, Liu, Yang, Zheng, Zhao, Ma, Yan)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6586998/",
+        "published_date": "2019-07"
+      },
+      "original_title": "Comparison of volatile profiles and bioactive components of sun-dried Pu-erh tea leaves from ancient tea plants on Bulang Mountain measured by GC-MS and HPLC (Zhang, Liu, Yang, Zheng, Zhao, Ma, Yan)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F5CE84937D82C1B1048C5DD3",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f5ce84937d82c1b1048c5dd344c8e30d3389125618a592a3a74734282396dd0e",
+          "uses": [
+            {
+              "page_id": "bulang-mountain",
+              "section_key": "known-for-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ecristatum-black-tea-2023",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Frontiers in Microbiology",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Metabolic improvements of novel microbial fermentation on black tea by Eurotium cristatum",
+        "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2023.1287802/full",
+        "published_date": "2023-12-12"
+      },
+      "original_title": "Metabolic improvements of novel microbial fermentation on black tea by Eurotium cristatum",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-329F43650DA174B3A281CD0D",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "329f43650da174b3a281cd0dfb14a4166174c102cdeb7ae150661a3b6f6eee2f",
+          "uses": [
+            {
+              "page_id": "dark",
+              "section_key": "making-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-dark-tea",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Dark tea",
+        "url": "https://en.wikipedia.org/wiki/Dark_tea",
+        "published_date": "2026"
+      },
+      "original_title": "Dark tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2879E0C59C2FAAD3EED8AAAD",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2879e0c59c2faad3eed8aaad5a2e37d696f9dfc670669707470ba29317a250db",
+          "uses": [
+            {
+              "page_id": "dark",
+              "section_key": "making-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "black-tea-assamica-processing-metabolomics-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Metabolomics reveals a differential attitude in phytochemical profile of black tea (Camellia Sinensis Var. assamica) during processing (Aaqil, Kamil, Kamal et al.)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11539724/",
+        "published_date": "2024-10-16"
+      },
+      "original_title": "Metabolomics reveals a differential attitude in phytochemical profile of black tea (Camellia Sinensis Var. assamica) during processing (Aaqil, Kamil, Kamal et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-317F214DD9A6BCD69B41227D",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "317f214dd9a6bcd69b41227daee8906e605f03e55bd725adfcd1fe751d99e394",
+          "uses": [
+            {
+              "page_id": "dian-hong",
+              "section_key": "making-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "six-tea-mountains-names-enwiki",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "English Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Pu'er tea (Six Great Tea Mountains)",
+        "url": "https://en.wikipedia.org/wiki/Pu-erh_tea",
+        "published_date": ""
+      },
+      "original_title": "Pu'er tea (Six Great Tea Mountains)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8AACFB833A32A48615590FD8",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8aacfb833a32a48615590fd8dda89c2e7908f9f25923ea40f8f70445248c126c",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "history-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "six-tea-mountains-enwiki",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "English Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Pu'er tea (Six Great Tea Mountains; Tribute tea)",
+        "url": "https://en.wikipedia.org/wiki/Pu-erh_tea",
+        "published_date": ""
+      },
+      "original_title": "Pu'er tea (Six Great Tea Mountains; Tribute tea)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-86784FB567A3C00058E14AF5",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "86784fb567a3c00058e14af56cad1e0c3b1da0965a757c8681353f33e8af7dbd",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "history-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "yiwu-tribute-tea-enwiki",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "English Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Pu'er tea (Tribute tea)",
+        "url": "https://en.wikipedia.org/wiki/Pu-erh_tea",
+        "published_date": ""
+      },
+      "original_title": "Pu'er tea (Tribute tea)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6EBB4DA993E3F2B3D286DB5A",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6ebb4da993e3f2b3d286db5a5b4be8033c3022ac15b226f12f892635442730ff",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "history-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "hengzhou-zhwiki",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Hengzhou",
+        "url": "https://zh.wikipedia.org/wiki/%E6%A8%AA%E5%B7%9E%E5%B8%82",
+        "published_date": "2026"
+      },
+      "original_title": "横州市",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-EF3E121D027FCC7AC43195AE",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ef3e121d027fcc7ac43195aeb1ce870e1260e03e61670ae9fa847230482f586d",
+          "uses": [
+            {
+              "page_id": "guangxi",
+              "section_key": "hengzhou-jasmine-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "souchong-smoking-stages-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Different smoking processes with the special fuel rods: Impart a smoky aroma to Souchong black tea (Tian, Feng, Wang et al.)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754824/",
+        "published_date": "2024-12-29"
+      },
+      "original_title": "Different smoking processes with the special fuel rods: Impart a smoky aroma to Souchong black tea (Tian, Feng, Wang et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6B15F345472A3A63DF551D44",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6b15f345472a3a63df551d440f44a5aa3ef90c50385c2cafc5d6682b3c5c1be0",
+          "uses": [
+            {
+              "page_id": "lapsang",
+              "section_key": "smoke-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "lapsang-enwiki",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "English Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Lapsang souchong",
+        "url": "https://en.wikipedia.org/wiki/Lapsang_souchong",
+        "published_date": ""
+      },
+      "original_title": "Lapsang souchong",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-048CB779D6EC40947BF52DB5",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "048cb779d6ec40947bf52db5bd90851d36465058030962d8cc3a00f294d839c6",
+          "uses": [
+            {
+              "page_id": "lapsang",
+              "section_key": "history-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "puerh-origin-isotopes-foods-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods (MDPI)",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Effects of Geographical Origin and Tree Age on the Stable Isotopes and Multi-Elements of Pu-erh Tea (Chen, Liao, Qian, Zou et al.)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10855849/",
+        "published_date": "2024-02-02"
+      },
+      "original_title": "Effects of Geographical Origin and Tree Age on the Stable Isotopes and Multi-Elements of Pu-erh Tea (Chen, Liao, Qian, Zou et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C120C00BD3B6E9C74952D308",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c120c00bd3b6e9c74952d308fb291804b44fae01d74a1b70b7ace622a5eae995",
+          "uses": [
+            {
+              "page_id": "lincang",
+              "section_key": "common-character-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "puerh-origin-isotopes-sites-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods (MDPI)",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Effects of Geographical Origin and Tree Age on the Stable Isotopes and Multi-Elements of Pu-erh Tea (Chen, Liao, Qian, Zou et al.)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10855849/",
+        "published_date": "2024-02-02"
+      },
+      "original_title": "Effects of Geographical Origin and Tree Age on the Stable Isotopes and Multi-Elements of Pu-erh Tea (Chen, Liao, Qian, Zou et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-BE590F343000FA710CFB138B",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "be590f343000fa710cfb138b896e43537d9f04f630dc5573df53d4a7336e71ce",
+          "uses": [
+            {
+              "page_id": "lincang",
+              "section_key": "common-character-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "liupao-piling-du-2022",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Science and Technology of Food Industry",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Quality Component Analysis and Antioxidant Function of Theabrownins from Liupao Tea during Fermentation Process",
+        "url": "https://www.spgykj.com/cn/article/doi/10.13386/j.issn1002-0306.2021070198",
+        "published_date": "2022-03-15 (vol. 43, no. 6, pp. 50-55; doi 10.13386/j.issn1002-0306.2021070198)"
+      },
+      "original_title": "Quality Component Analysis and Antioxidant Function of Theabrownins from Liupao Tea during Fermentation Process",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-DDE65D2733D262E27C2F8FCC",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "dde65d2733d262e27c2f8fcc4643bb41685d909dda0605dd4e69db066fd4aa34",
+          "uses": [
+            {
+              "page_id": "liu-bao",
+              "section_key": "making-factory-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5E3FD8D65B077CC345B3F2AC",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5e3fd8d65b077cc345b3f2ac2688a971a35ffa713cbdac00a4289c21f7d27360",
+          "uses": [
+            {
+              "page_id": "san-he-liu-bao",
+              "section_key": "cold-water-piling-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "liupao-golden-flower-wu-2023",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shipin Kexue (Food Science)",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Identification of “Golden Flower” Fungi and Quality Changes of Fermented Liupao Tea Inoculated with Them",
+        "url": "https://www.spkx.net.cn/fileup/1002-6630/PDF/2023-44-22-030.pdf",
+        "published_date": "2023-11"
+      },
+      "original_title": "Identification of “Golden Flower” Fungi and Quality Changes of Fermented Liupao Tea Inoculated with Them",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-793752D6CB454CC852D3E17D",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "793752d6cb454cc852d3e17d4d2bfd47d1ecf9c4256715cf9fd89f0eba5e4916",
+          "uses": [
+            {
+              "page_id": "liu-bao",
+              "section_key": "making-traditional-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "liupao-aspergillus-cristatus-wang-2022",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Multiplex PCR Identification of Aspergillus cristatus and Aspergillus chevalieri in Liupao Tea Based on Orphan Genes",
+        "url": "https://www.mdpi.com/2304-8158/11/15/2217",
+        "published_date": "2022-07"
+      },
+      "original_title": "Multiplex PCR Identification of Aspergillus cristatus and Aspergillus chevalieri in Liupao Tea Based on Orphan Genes",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F74A8299A0072A3EAEA6FFA6",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f74a8299a0072a3eaea6ffa6992ae80da3fc77778c3c6c547f1e56f053aca7f0",
+          "uses": [
+            {
+              "page_id": "liu-bao",
+              "section_key": "making-traditional-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "menghai-factory-zhwiki",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Menghai Tea Factory",
+        "url": "https://zh.wikipedia.org/wiki/%E5%8B%90%E6%B5%B7%E8%8C%B6%E5%8E%82",
+        "published_date": ""
+      },
+      "original_title": "勐海茶厂 (Menghai Tea Factory)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-503E1D7D855B907E18C912A1",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "503e1d7d855b907e18c912a10b9722e542a543e65b18f90db6921b1b02a29af1",
+          "uses": [
+            {
+              "page_id": "menghai-county",
+              "section_key": "ripe-origins-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "menghai-factory-zhwiki-wetpile",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Menghai Tea Factory",
+        "url": "https://zh.wikipedia.org/wiki/%E5%8B%90%E6%B5%B7%E8%8C%B6%E5%8E%82",
+        "published_date": ""
+      },
+      "original_title": "勐海茶厂 (Menghai Tea Factory)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1648FA6B47A86589010F23DE",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1648fa6b47a86589010f23debffa2de541a904f8af7e04edf9c07067c95f3f49",
+          "uses": [
+            {
+              "page_id": "menghai-county",
+              "section_key": "ripe-origins-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wodui-menghai-enwiki",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "English Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Pu'er tea (ripe pu'er)",
+        "url": "https://en.wikipedia.org/wiki/Pu-erh_tea",
+        "published_date": ""
+      },
+      "original_title": "Pu'er tea (ripe pu'er)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-82D63DD77B6FB343677C886E",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "82d63dd77b6fb343677c886e3a4b8706dab18448db962eec23c50991b5b06716",
+          "uses": [
+            {
+              "page_id": "menghai-county",
+              "section_key": "ripe-origins-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "vietnam-wild-ancient-teas-molecules-2023",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Molecules (MDPI)",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Characteristics and Relationships between Total Polyphenol and Flavonoid Contents, Antioxidant Capacities, and the Content of Caffeine, Gallic Acid, and Major Catechins in Wild/Ancient and Cultivated Teas in Vietnam (Nhu-Trang, Nguyen, Cong-Hau, Anh-Dao et al.)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10142074/",
+        "published_date": "2023-04-14"
+      },
+      "original_title": "Characteristics and Relationships between Total Polyphenol and Flavonoid Contents, Antioxidant Capacities, and the Content of Caffeine, Gallic Acid, and Major Catechins in Wild/Ancient and Cultivated Teas in Vietnam (Nhu-Trang, Nguyen, Cong-Hau, Anh-Dao et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F4C7E8A9A5284E804EA2C3D8",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f4c7e8a9a5284e804ea2c3d8559abcaca5685d7300da537d16f60176ac522464",
+          "uses": [
+            {
+              "page_id": "northern-vietnam-highlands",
+              "section_key": "old-trees-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "oolong-shaking-2016",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Journal of Food and Drug Analysis",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Effect of shaking process on correlations between catechins and volatiles in oolong tea (Lin, Lo, Chen, Chen)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9336668/",
+        "published_date": "2016-04-12"
+      },
+      "original_title": "Effect of shaking process on correlations between catechins and volatiles in oolong tea (Lin, Lo, Chen, Chen)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-741C62F27E911582672232EE",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "741c62f27e911582672232eee5e2204fa2d0568db75b04a17b89e843bcb53234",
+          "uses": [
+            {
+              "page_id": "oolong",
+              "section_key": "making-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "oolong-yunnan-fujian-2016",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "SpringerPlus",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Oolong tea made from tea plants from different locations in Yunnan and Fujian, China showed similar aroma but different taste characteristics (Wang, Lv, Wu, Gao et al.)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4864747/",
+        "published_date": "2016-05-10"
+      },
+      "original_title": "Oolong tea made from tea plants from different locations in Yunnan and Fujian, China showed similar aroma but different taste characteristics (Wang, Lv, Wu, Gao et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B1FC216970CF4FDE25A6204A",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b1fc216970cf4fde25a6204acf38f614851356f80e5637b982efdfbf87ba7115",
+          "uses": [
+            {
+              "page_id": "oolong",
+              "section_key": "families-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "tea-catechin-oxidation-2022",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Molecules (MDPI)",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Enzymatic Oxidation of Tea Catechins and Its Mechanism (Abudureheman, Yu, Fang, Zhang)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840101/",
+        "published_date": "2022-01-29"
+      },
+      "original_title": "Enzymatic Oxidation of Tea Catechins and Its Mechanism (Abudureheman, Yu, Fang, Zhang)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4B77400F448A521BC0D1A168",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4b77400f448a521bc0d1a168b8cd8749301bf4b87ac164a9a5d0a5cae8b6e0d8",
+          "uses": [
+            {
+              "page_id": "red",
+              "section_key": "making-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "black-tea-aroma-stress-2018",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Journal of Physiological Anthropology",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Black tea aroma inhibited increase of salivary chromogranin-A after arithmetic tasks (Yoto et al.)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5781314/",
+        "published_date": "2018-01-24"
+      },
+      "original_title": "Black tea aroma inhibited increase of salivary chromogranin-A after arithmetic tasks (Yoto et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-927BE4C72A8A3672A0C5BF1A",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "927be4c72a8a3672a0c5bf1aad932b0fa47ed666342b215796f4934f2610d1ad",
+          "uses": [
+            {
+              "page_id": "red",
+              "section_key": "common-impressions-mind"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "raw-puer-ageing-markers-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Characteristic Changes and Potential Markers of Flavour in Raw Pu-Erh Tea with Different Ageing Cycles Analysed by HPLC, HS-SPME-GC-MS, and OAV",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898670/",
+        "published_date": "2025-02-27"
+      },
+      "original_title": "Characteristic Changes and Potential Markers of Flavour in Raw Pu-Erh Tea with Different Ageing Cycles Analysed by HPLC, HS-SPME-GC-MS, and OAV",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A6B02E8E700AC029E42840C2",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a6b02e8e700ac029e42840c2d31dad2c1ce1858be69b59d978dbaeb7757092f7",
+          "uses": [
+            {
+              "page_id": "sheng",
+              "section_key": "ageing-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "pu-erh-pile-multiomics-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Microorganisms",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Integrated Microbiome–Metabolome Analysis and Functional Strain Validation Reveal Key Biochemical Transformations During Pu-erh Tea Pile Fermentation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12388847/",
+        "published_date": "2025-08-08"
+      },
+      "original_title": "Integrated Microbiome–Metabolome Analysis and Functional Strain Validation Reveal Key Biochemical Transformations During Pu-erh Tea Pile Fermentation",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-CC4F3DBD9F1AB0CFBEDC2D81",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cc4f3dbd9f1ab0cfbedc2d813c59eb8e109ee526e7afb8f680a384e4fc5b3917",
+          "uses": [
+            {
+              "page_id": "shou",
+              "section_key": "wet-piling-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "pu-erh-microbiome-metabolites-2016",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "PLoS ONE",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "The Microbiome and Metabolites in Fermented Pu-erh Tea as Revealed by High-Throughput Sequencing and Quantitative Multiplex Metabolite Analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4918958/",
+        "published_date": "2016-06-23"
+      },
+      "original_title": "The Microbiome and Metabolites in Fermented Pu-erh Tea as Revealed by High-Throughput Sequencing and Quantitative Multiplex Metabolite Analysis",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-99884FA18BB2DBEDA0E5C319",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "99884fa18bb2dbeda0e5c319ee801c3fea4781d3145b9f89670c4de29812d8c6",
+          "uses": [
+            {
+              "page_id": "shou",
+              "section_key": "wet-piling-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "strobilanthes-black-tea-2022",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Effect of Strobilanthes tonkinensis Lindau Addition on Black Tea Flavor Quality and Volatile Metabolite Content",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222377/",
+        "published_date": "2022-06-07"
+      },
+      "original_title": "Effect of Strobilanthes tonkinensis Lindau Addition on Black Tea Flavor Quality and Volatile Metabolite Content",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-75E69C94838CD259080CEB6F",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "75e69c94838cd259080ceb6fc078b180fd9e98b25222423324726d95fadeac6d",
+          "uses": [
+            {
+              "page_id": "sticky-rice",
+              "section_key": "the-herb-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wuyi-rock-zones-microbes-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Frontiers in Microbiology",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Differences in abundance and functional intensity of characteristic microorganisms of tea plant rhizosphere soils contribute to the differentiation of tea quality in different rocky zones (Jia et al.)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660103/",
+        "published_date": "2025-11-14"
+      },
+      "original_title": "Differences in abundance and functional intensity of characteristic microorganisms of tea plant rhizosphere soils contribute to the differentiation of tea quality in different rocky zones (Jia et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6928F59C6174C0B52815FAC5",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6928f59c6174c0b52815fac59b514126dd03cda7c152a62479a6d042dd0bfbdb",
+          "uses": [
+            {
+              "page_id": "wuyi-mountains",
+              "section_key": "zones-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "liubao-zhwiki",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Liupao tea",
+        "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E8%8C%B6",
+        "published_date": "2026"
+      },
+      "original_title": "六堡茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-913EB0EBD040B1D407821524",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "913eb0ebd040b1d40782152415185a477c4f6011d965c10d4c44eaf3cd0b9ccb",
+          "uses": [
+            {
+              "page_id": "wuzhou",
+              "section_key": "history-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "jingmai-ancient-teagardens-jee-2023",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Journal of Ethnobiology and Ethnomedicine",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Traditional management of ancient Pu'er teagardens in Jingmai Mountains in Yunnan of China, a designated Globally Important Agricultural Heritage Systems site (Li, Zhang, Fan, Cheng et al.)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10314514/",
+        "published_date": "2023-07-01"
+      },
+      "original_title": "Traditional management of ancient Pu'er teagardens in Jingmai Mountains in Yunnan of China, a designated Globally Important Agricultural Heritage Systems site (Li, Zhang, Fan, Cheng et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6DF69629BFF54286D1BB22E8",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6df69629bff54286d1bb22e861b89b8a24df5a87a263896a7be228b6ed978425",
+          "uses": [
+            {
+              "page_id": "xishuangbanna-tea-mountains",
+              "section_key": "living-culture-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "jingmai-bulang-dai-jee-2023",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Journal of Ethnobiology and Ethnomedicine",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Traditional management of ancient Pu'er teagardens in Jingmai Mountains in Yunnan of China, a designated Globally Important Agricultural Heritage Systems site (Li, Zhang, Fan, Cheng et al.)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10314514/",
+        "published_date": "2023-07-01"
+      },
+      "original_title": "Traditional management of ancient Pu'er teagardens in Jingmai Mountains in Yunnan of China, a designated Globally Important Agricultural Heritage Systems site (Li, Zhang, Fan, Cheng et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-073B9A7A812A56A935617AE9",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "073b9a7a812a56a935617ae9d57d9f2ab13dfa447e793f594c662a51d21eee4f",
+          "uses": [
+            {
+              "page_id": "xishuangbanna-tea-mountains",
+              "section_key": "living-culture-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "camellia-purine-alkaloids-foods-2022",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods (MDPI)",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Comparative Analysis of Purine Alkaloids and Main Quality Components of the Three Camellia Species in China (Zeng, Zeng, Teng et al.)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8909160/",
+        "published_date": "2022-02-22"
+      },
+      "original_title": "Comparative Analysis of Purine Alkaloids and Main Quality Components of the Three Camellia Species in China (Zeng, Zeng, Teng et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8450CC542F3495A70819B571",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8450cc542f3495a70819b5712e6bb1aeae199423fdc6814554f816440fcf4113",
+          "uses": [
+            {
+              "page_id": "ya-bao",
+              "section_key": "caffeine-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wuyi-roast-levels-2021",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "RSC Advances",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Chemical characterization of Wuyi rock tea with different roasting degrees and their discrimination based on volatile profiles (Liu, Liu, Li, Yang, Wang, Kim, Wu, He, Li, Tu)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8696517/",
+        "published_date": "2021-03-25"
+      },
+      "original_title": "Chemical characterization of Wuyi rock tea with different roasting degrees and their discrimination based on volatile profiles (Liu, Liu, Li, Yang, Wang, Kim, Wu, He, Li, Tu)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C914733625A88320D404F754",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c914733625a88320d404f75442f55e3874f28bc2a771364c1b25ea3b0fe2ef49",
+          "uses": [
+            {
+              "page_id": "yancha",
+              "section_key": "making-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "qidan-roast-aroma-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods (MDPI)",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Dynamic Changes in Qidan Aroma during Roasting: Characterization of Aroma Compounds and Their Kinetic Fitting (Wang, Duan, Song)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11172064/",
+        "published_date": "2024-05-22"
+      },
+      "original_title": "Dynamic Changes in Qidan Aroma during Roasting: Characterization of Aroma Compounds and Their Kinetic Fitting (Wang, Duan, Song)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-138E6BF5CFCF951E4606F6BD",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "138e6bf5cfcf951e4606f6bd252c519e5421281838d38661bbc008ca23bbfa7e",
+          "uses": [
+            {
+              "page_id": "yancha",
+              "section_key": "roast-levels-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "rougui-cinnamon-sensomics-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Sensomics-based characterization of cinnamon-like aroma in Rougui Wuyi Rock Tea: core odorants, perceptual masking, and thermal modulation (Deng, Luo, Tao)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13487601/",
+        "published_date": "2026-07-22"
+      },
+      "original_title": "Sensomics-based characterization of cinnamon-like aroma in Rougui Wuyi Rock Tea: core odorants, perceptual masking, and thermal modulation (Deng, Luo, Tao)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6A9F3343B58098DA80BF3862",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6a9f3343b58098da80bf3862c8771d6c5b6d9a4e53d2722041512f6ebc51b2ab",
+          "uses": [
+            {
+              "page_id": "yancha",
+              "section_key": "rougui-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "dahongpao-zhwiki",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Da Hong Pao",
+        "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%BA%A2%E8%A2%8D",
+        "published_date": ""
+      },
+      "original_title": "大红袍 (Da Hong Pao)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6D790B5813EECD9D2A672F70",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6d790b5813eecd9d2a672f701c1ade11a603c95a532becbb66124748d4e8f6ee",
+          "uses": [
+            {
+              "page_id": "yancha",
+              "section_key": "da-hong-pao-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "dahongpao-enwiki",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "English Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Da Hong Pao",
+        "url": "https://en.wikipedia.org/wiki/Da_Hong_Pao",
+        "published_date": ""
+      },
+      "original_title": "Da Hong Pao",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-DF204855DFA292616D20E752",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "df204855dfa292616d20e7522e6e32080240b59a831792148146d1ec6cadac13",
+          "uses": [
+            {
+              "page_id": "yancha",
+              "section_key": "da-hong-pao-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "dahongpao-zhwiki-carving",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Da Hong Pao",
+        "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%BA%A2%E8%A2%8D",
+        "published_date": ""
+      },
+      "original_title": "大红袍 (Da Hong Pao)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F13F5B830E56FCA611F3F399",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f13f5b830e56fca611f3f399541ffcbc79bd45917f337075e76f24a8d53d4b0b",
+          "uses": [
+            {
+              "page_id": "yancha",
+              "section_key": "da-hong-pao-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "assamica-ancient-trees-plant-diversity-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Plant Diversity",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Genetic analyses of ancient tea trees provide insights into the breeding history and dissemination of Chinese Assam tea (Camellia sinensis var. assamica) (Li, Meegahakumbura, Wambulwa et al.)",
+        "url": "https://doaj.org/article/442a9c0f8737442f9b3dd1698ea50483",
+        "published_date": "2024-03"
+      },
+      "original_title": "Genetic analyses of ancient tea trees provide insights into the breeding history and dissemination of Chinese Assam tea (Camellia sinensis var. assamica) (Li, Meegahakumbura, Wambulwa et al.)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-BF6825EEF9857817ABCC9727",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bf6825eef9857817abcc972710eee7ff5fd44965dc9b3702de587302ad978c92",
+          "uses": [
+            {
+              "page_id": "yunnan",
+              "section_key": "geographic-frame-why"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -2046,6 +3311,108 @@
       "translator": "OpenAI Codex",
       "version": "2026-11",
       "translated_date": "2026-11-23"
+    },
+    {
+      "evidence_id": "EVIDENCE-EF3E121D027FCC7AC43195AE",
+      "source_id": "hengzhou-zhwiki",
+      "locator": {
+        "heading": "Abstract",
+        "section": "Abstract",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "橫州工業以甘蔗製糖以及食品產業為大宗，茉莉花茶產量佔全中國80%，居全國第一位。 橫州被茶業界和新聞界譽為「中國茉莉花之都」。 且有製茶產業，將其他地區產製的茶葉加工製成茉莉花茶。",
+      "english": "Hengzhou's industry is mainly sugar from sugarcane and food production; its jasmine tea output is 80% of China's, first in the country. The tea trade and the press call Hengzhou \"China's capital of jasmine\". It also has a tea industry that makes tea grown in other regions into jasmine tea.",
+      "method": "machine_translation",
+      "translator": "Claude",
+      "version": "Opus 5.5",
+      "translated_date": "2026-12-16"
+    },
+    {
+      "evidence_id": "EVIDENCE-503E1D7D855B907E18C912A1",
+      "source_id": "menghai-factory-zhwiki",
+      "locator": {
+        "heading": "Abstract",
+        "section": "Abstract",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1940年，创建佛海实验茶厂，由范和钧担任厂长。",
+      "english": "In 1940 the Fohai Experimental Tea Factory was founded, with Fan Hejun as its director.",
+      "method": "machine_translation",
+      "translator": "Claude",
+      "version": "Opus 5.5",
+      "translated_date": "2026-12-16"
+    },
+    {
+      "evidence_id": "EVIDENCE-1648FA6B47A86589010F23DE",
+      "source_id": "menghai-factory-zhwiki-wetpile",
+      "locator": {
+        "heading": "Abstract",
+        "section": "Abstract",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1964年，开始渥堆发酵测试，并于1966年完成基本渥堆工艺。",
+      "english": "In 1964 it began testing wet-pile fermentation, and in 1966 it completed the basic wet-pile process.",
+      "method": "machine_translation",
+      "translator": "Claude",
+      "version": "Opus 5.5",
+      "translated_date": "2026-12-16"
+    },
+    {
+      "evidence_id": "EVIDENCE-913EB0EBD040B1D407821524",
+      "source_id": "liubao-zhwiki",
+      "locator": {
+        "heading": "Abstract",
+        "section": "Abstract",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "六堡茶为中国地理标志产品、国家级非物质文化遗产。2025年11月，广西壮族自治区十四届人大常委会第二十一次会议通过了《广西壮族自治区六堡茶发展条例》，旨在促进六堡茶产业高质量发展。",
+      "english": "Liupao tea is a Chinese geographical indication product and a national intangible cultural heritage. In November 2025 the 21st session of the Standing Committee of the 14th Guangxi Zhuang Autonomous Region People's Congress passed the Regulations on the Development of Liupao Tea, to promote the high-quality development of the Liupao tea industry.",
+      "method": "machine_translation",
+      "translator": "Claude",
+      "version": "Opus 5.5",
+      "translated_date": "2026-12-16"
+    },
+    {
+      "evidence_id": "EVIDENCE-6D790B5813EECD9D2A672F70",
+      "source_id": "dahongpao-zhwiki",
+      "locator": {
+        "heading": "Abstract",
+        "section": "Abstract",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "關於大紅袍此名的來歷有兩個說法： 大紅袍此名來自該樹 清明 時節嫩芽紫紅的顏色。",
+      "english": "There are two accounts of where the name Da Hong Pao comes from: the name Da Hong Pao comes from the purplish-red colour of the tree's young buds at Qingming.",
+      "method": "machine_translation",
+      "translator": "Claude",
+      "version": "Opus 5.5",
+      "translated_date": "2026-12-16"
+    },
+    {
+      "evidence_id": "EVIDENCE-F13F5B830E56FCA611F3F399",
+      "source_id": "dahongpao-zhwiki-carving",
+      "locator": {
+        "heading": "Abstract",
+        "section": "Abstract",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "岩壁上至今仍保留着1927年天心寺和尚所作的“大红袍”石刻。",
+      "english": "The cliff face still bears the \"Da Hong Pao\" stone carving made in 1927 by a monk of Tianxin Temple.",
+      "method": "machine_translation",
+      "translator": "Claude",
+      "version": "Opus 5.5",
+      "translated_date": "2026-12-16"
     }
   ]
 }

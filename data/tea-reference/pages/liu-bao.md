@@ -7,6 +7,9 @@ native_name: 六堡茶
 parent: dark
 visibility: public
 source_ids:
+  - liupao-golden-flower-wu-2023
+  - liupao-aspergillus-cristatus-wang-2022
+  - liupao-piling-du-2022
 ---
 
 ## What Liu Bao is {#definition}
@@ -21,9 +24,17 @@ Liu Bao was made for a market far from home. Chinese miners and labourers in Mal
 
 The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is steamed to soften it, then heaped damp so it darkens and loses its bitterness, and in most accounts it is steamed again before it is pressed. It is dried slowly over a wood or pine fire, which can leave a faint smoke and keeps the leaf sound enough to age. Then it is packed tight into bamboo baskets and rested in a cool, damp, dark store for one to three years before it is sold.
 
+## Which golden flower {#making-traditional-why}
+
+Fu brick tea is known for its golden flower, a fungus, and Liu Bao is sometimes assumed to use the same one. Studies of Liu Bao piling find a mix. A 2023 Food Science study isolated four golden flower strains and named them Penicillium manginii, Aspergillus ruber, A. intermedius and A. amstelodami. A 2022 study in Foods found A. cristatus, also in Fu brick tea, in Liu Bao as well. The golden flower of Liu Bao is not one species. [cite:liupao-golden-flower-wu-2023] [cite:liupao-aspergillus-cristatus-wang-2022]
+
 ## The factory way {#making-factory}
 
 In the 1950s the Wuzhou tea factory worked out cold-water piling, around 1958: the leaf is wetted and heaped at a modest warmth and turned until it has darkened, a steadier route than the farmhouse steaming. Factory tea, too, is packed in baskets and aged before sale.
+
+## What piling changes {#making-factory-why}
+
+In a 2022 study of Liu Bao piling, Du Jinjie and colleagues sampled tea made with cold-water piling in Cangwu County as it fermented. Tea polyphenols, thearubigin (the red pigment of black tea), free amino acids and flavonoids fell, while theabrownin, a brown pigment, rose. The taste moved from strong and irritant to mellow and smooth. Theabrownin extracts from the 40 and 60 day samples also scavenged free radicals in the lab better than the 20 day sample. [cite:liupao-piling-du-2022]
 
 ## How the trade fell and returned {#history}
 

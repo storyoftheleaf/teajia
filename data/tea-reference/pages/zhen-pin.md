@@ -19,7 +19,7 @@ Anxi Tieguanyin has a national standard that sorts the tea by how the dry leaf l
 
 ## Where Zhen Pin sits {#where-it-sits}
 
-Where Zhen Pin falls between special grade and first grade is not established. It is a seller's word, so it is not fixed by the standard, and no firm ranking of it against the standard grades could be found. Read it as the seller's signal of a better lot, and compare the style, the harvest and the price rather than the word.
+Where Zhen Pin falls between special grade and first grade is not established. It is a seller's own grade name, not one fixed by the standard, and no firm ranking of it against the standard grades could be found. Read it as the seller's signal of a better lot, and compare the style, the harvest and the price rather than the word.
 
 ## Grade names vary by seller {#names-vary}
 
