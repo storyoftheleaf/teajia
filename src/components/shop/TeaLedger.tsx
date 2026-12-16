@@ -58,7 +58,9 @@ interface TeaLedgerProps {
  * spot and its province, and the tea's own page carries the full origin.
  */
 export function splitOrigin(origin: string): { near: string; mid: string } {
-  let parts = origin.split(',').map(p => p.trim()).filter(Boolean);
+  // A piece with no recorded place is stored with the word "Unknown"; a row
+  // says nothing there, as it does for a tea with no place at all.
+  let parts = origin.split(',').map(p => p.trim()).filter(p => p && p.toLowerCase() !== 'unknown');
   if (parts.length > 1) parts = parts.filter(p => p.toLowerCase() !== 'china');
   if (parts.length > 2) parts = [parts[0], parts[parts.length - 1]];
   return { near: parts[0] ?? '', mid: parts[1] ?? '' };
