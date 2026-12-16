@@ -14,7 +14,7 @@
    opts  { onFill(id, field, value, extra), onCounts({known, gaps}), onSheet(id|null), reducedMotion }
          onSheet names each sheet as it opens (route:<id>, place:<id>, parcel, paper:<key>,
          seller:<name>, fill:<route>:<field>, key:<fill key>) and null when it closes, so the
-         page can make each one a history step; handle.show(id|null) opens one without reporting.
+         page can make each one a history step; handle.show(id|null) opens one without reporting (openStep).
          onFill is the only way out: the engine never touches storage.
          id is a route id for route fields (mode, carrier, rate, days, chal, from); otherwise
          'place:<id>' (hub), 'parcel' (via, tracking), 'border:<key>' (paper), 'seller:<name>' (place),
@@ -515,7 +515,7 @@ export function mountLogisticsMap(el,data,opts){
   else if(go.panel){const e=$('[data-lm='+go.panel+']');if(e)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}}
  function openKey(k){if(k==='parcel:tracking'){if(PARCEL)fillKey(k,{title:'Tracking',sub:num(PARCEL.kg)+' kg from '+PARCEL.seller,type:'text',ph:'Tracking number',photo:'parcel'})}else if(k.indexOf('lane:')===0){const l=Ln(k.split(':')[1]);if(l)fillKey(k,{title:l.from+' → '+l.to,sub:l.next||'',type:'text',ph:'What you found out',lane:l.id})}else{const p=Pl(k.split(':')[1]);if(p)fillKey(k,{title:'Hub address · '+p.name,sub:'Where sellers send goods',type:'text',ph:'Address'})}}
  /** Opens the sheet a history step names, without reporting it back. */
- function show(id){quiet=true;try{if(!id){closeSheet();return}if(id===cur&&!wrap.hidden)return;const i=id.indexOf(':'),kind=i<0?id:id.slice(0,i),rest=i<0?'':id.slice(i+1);
+ function openStep(id){quiet=true;try{if(!id){closeSheet();return}if(id===cur&&!wrap.hidden)return;const i=id.indexOf(':'),kind=i<0?id:id.slice(0,i),rest=i<0?'':id.slice(i+1);
   if(kind==='route')openRoute(rest);else if(kind==='place')openPlace(rest);else if(kind==='parcel')openParcel();else if(kind==='paper')openPaper(rest);else if(kind==='seller')placeSeller(rest);
   else if(kind==='fill'){const j=rest.lastIndexOf(':');fill(rest.slice(0,j),rest.slice(j+1))}else if(kind==='key')openKey(rest)}finally{quiet=false}}
  function onClick(e){const t=e.target.closest('button,[data-fill]');if(!t||!root.contains(t))return;const d=t.dataset;
@@ -799,7 +799,7 @@ export function mountLogisticsMap(el,data,opts){
  return{
   update(d){if(dead)return;load(d||{});viewsHTML();measure();buildGeom();renderPanels();render()},
   flyTo(id){flyView(id)},
-  show,
+  show:openStep,
   destroy(){dead=true;cancelAnimationFrame(flyRaf);cancelAnimationFrame(loopRaf);if(ro)ro.disconnect();document.removeEventListener('keydown',onKey);if(root.parentNode)root.parentNode.removeChild(root)}
  };
 }
