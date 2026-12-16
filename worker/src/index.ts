@@ -307,6 +307,7 @@ import { anyoneHostsOpen } from '../../src/lib/anyoneHosts';
 import { articleWisdomClaimUseRoutes, moveClaimUsesWithBlocks, publicArticleClaimUses } from './articleWisdomClaimUses';
 import { applyFamilyProfileWrite, familyPageAllowsPay, familyPageRoutes, familyPageTierOf, pageWord } from './familyPages'; import { FAMILY_LAST_ACTIVE_COLUMN, FAMILY_PAGE_NOT_HIDDEN_SQL, QUOTE_TASTING_NOT_HIDDEN, personTastings } from './familyPersonTastings'; import { PEOPLE_LIST_COLUMNS, arrangePeopleList } from './peopleList'; import { familyMediaVerdict } from './familyMedia'; import { acknowledgementOpen } from './photographCredit';
 import { normalizeShelfWhatsApp } from '../../shared/shelfContact';
+import { passwordProblem } from '../../shared/passwordStrength';
 import { invoiceShortPath, parseInvoiceShortCode, shortLinkOrigin } from '../../shared/invoiceShortLink';
 import { UNDO_MESSAGES, UNDO_REASON, undoMovement, undoRefusal } from '../../shared/stockUndo';
 import { chooseInvoiceLinePlace, readInvoiceStockPlaces } from './invoiceStockPlaces';
@@ -351,7 +352,6 @@ interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, Shippin
       | Array<{ name?: string; format?: string; data?: string; error?: string }>
     >;
   };
-  ADMIN_PASSWORD_HASH: string;
   JWT_SECRET: string;
   VERIFICATION_CODE_SECRET?: string;
   ANTHROPIC_API_KEY: string;
@@ -381,7 +381,6 @@ interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, Shippin
   // → Register `${OAUTH_REDIRECT_ORIGIN}/api/auth/google/callback` in Google Cloud.
   OAUTH_REDIRECT_ORIGIN?: string;
   // Optional — set to 'true' to enable hard-coded dev admin credentials
-  ENABLE_DEV_ADMIN?: string;
   // Optional — set to 'true' to echo verification codes in /api/verify/request
   // responses (local dev only; WhatsApp/email delivery is not built yet).
   // NEVER set in production: echoing the code lets anyone verify as any contact.
@@ -611,20 +610,6 @@ async function verifyTokenAllowingGrace(token: string, secret: string): Promise<
   } catch {
     return false;
   }
-}
-
-// Simple bcrypt-style comparison using stored hash
-// Since Workers don't have bcrypt, we compare using a SHA-256 approach
-// The auth endpoint accepts the password and compares against stored hash
-async function checkPassword(password: string, storedHash: string): Promise<boolean> {
-  // For bcrypt hashes, we can't verify in Workers without a library.
-  // Instead, we'll use a SHA-256 comparison. The ADMIN_PASSWORD_HASH secret
-  // should be set to the SHA-256 hex of the password.
-  const encoder = new TextEncoder();
-  const data = encoder.encode(password);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-  return hashHex === storedHash;
 }
 
 function isAuthed(request: Request): string | null {
@@ -1596,7 +1581,7 @@ async function validateSessionToken(token: string, env: Env): Promise<Response |
   if (status !== 'valid') return restError(401, 'Unauthorized', `auth_${status}`);
   const claims = parseToken(token);
   if (!claims) return restError(401, 'Unauthorized', 'auth_invalid');
-  if (claims.sub === 'env-admin') return null;
+  if (claims.sub === 'env-admin') return restError(401, 'Unauthorized', 'auth_retired_admin');
   try {
     const user = await env.DB.prepare('SELECT session_version FROM users WHERE id = ?').bind(claims.sub).first()
       || await env.DB.prepare('SELECT platform_role FROM users WHERE id = ?').bind(claims.sub).first();
@@ -1916,8 +1901,6 @@ const handleLogin: Handler = async (request, env) => {
     return json({ error: 'Too many login attempts. Please try again in a minute.' }, 429);
   }
 
-  const computedHash = await hashPassword(password);
-
   // Try DB-based auth (users table) — match on email OR username (case-insensitive)
   try {
     const user = await env.DB.prepare(
@@ -1965,69 +1948,9 @@ const handleLogin: Handler = async (request, env) => {
     return json({ error: 'Sign-in is unavailable for a moment. Try again shortly.', code: 'signin_unavailable' }, 503);
   }
 
-  // Dev backdoor — only active when ENABLE_DEV_ADMIN=true
-  if (env.ENABLE_DEV_ADMIN === 'true' && identifier === 'aaa' && computedHash === '5c80565db6f29da0b01aa12522c37b32f121cbe47a861ef7f006cb22922dffa1') {
-    // Ensure user exists in DB for consistency, and ensure they have a
-    // membership in the Bali account with owner role.
-    try {
-      await env.DB.prepare(
-        "INSERT OR IGNORE INTO users (id, email, name, password_hash, role) VALUES ('dev-admin-aaa', 'aaa', 'Dev Admin', '5c80565db6f29da0b01aa12522c37b32f121cbe47a861ef7f006cb22922dffa1', 'owner')"
-      ).run();
-      await env.DB.prepare(
-        `INSERT OR IGNORE INTO account_members (id, account_id, user_id, role, joined_at, status)
-         VALUES (lower(hex(randomblob(16))), ?, 'dev-admin-aaa', 'owner', datetime('now'), 'active')`
-      ).bind(BALI_ACCOUNT_ID).run();
-    } catch { /* table may not exist yet */ }
-    const memberships = await loadMemberships(env, 'dev-admin-aaa');
-    const activeAccountId = memberships[0]?.account_id || BALI_ACCOUNT_ID;
-    const token = await createToken(env.JWT_SECRET, {
-      sub: 'dev-admin-aaa',
-      email: 'aaa',
-      role: 'owner',
-      name: 'Dev Admin',
-      memberships,
-      active_account_id: activeAccountId,
-      session_version: 0,
-    });
-    return json({
-      token,
-      user: { id: 'dev-admin-aaa', email: 'aaa', name: 'Dev Admin', role: 'owner' },
-      memberships,
-      active_account_id: activeAccountId,
-    });
-  }
-
-  // Fallback: check against env var hash (single admin)
-  const storedHash = env.ADMIN_PASSWORD_HASH?.trim();
-  if (storedHash && computedHash === storedHash) {
-    // env-admin is mapped to Bali for legacy single-tenant behaviour.
-    // Include account_kind and bundles so the frontend can render role-adaptive
-    // UI without a second fetch even when this legacy path is used.
-    const memberships: AccountMembership[] = [{
-      account_id: BALI_ACCOUNT_ID,
-      role: 'owner',
-      slug: 'teajia-bali',
-      account_name: 'Teajia Bali',
-      account_kind: 'platform',
-      bundles: [...ALL_BUNDLES],
-    }];
-    const token = await createToken(env.JWT_SECRET, {
-      sub: 'env-admin',
-      email: identifier,
-      role: 'admin',
-      name: 'Admin',
-      memberships,
-      active_account_id: BALI_ACCOUNT_ID,
-      session_version: 0,
-    });
-    return json({
-      token,
-      user: { id: 'env-admin', email: identifier, name: 'Admin', role: 'admin' },
-      memberships,
-      active_account_id: BALI_ACCOUNT_ID,
-    });
-  }
-
+  // The old shared admin password (ADMIN_PASSWORD_HASH, any username) and the
+  // dev "aaa" door were removed 2026-12-16: every sign-in is a person's own
+  // account. Local admin checks use the sandbox (sandbox/sandbox).
   console.warn(`[auth] failed login: ip=${loginIp} identifier=${identifier}`);
   // One sentence for both halves on purpose: saying which one was wrong tells
   // a stranger which emails and usernames have accounts here.
@@ -2047,7 +1970,8 @@ const handleSignup: Handler = async (request, env) => {
   const username = body.username?.trim() || null;
 
   if (!email || !password) return json({ error: 'Email and password required' }, 400);
-  if (password.length < 6) return json({ error: 'Password must be at least 6 characters' }, 400);
+  const weakSignup = passwordProblem(password, { email, username, name });
+  if (weakSignup) return json({ error: weakSignup, code: 'weak_password' }, 400);
   if (username !== null && !USERNAME_PATTERN.test(username)) {
     return json({ error: 'Username must be 3–32 chars, letters/numbers/._- only' }, 400);
   }
@@ -2352,10 +2276,11 @@ const handleChangePassword: Handler = async (request, env) => {
 
   const { currentPassword, newPassword } = await request.json() as { currentPassword?: string; newPassword?: string };
   if (!newPassword) return json({ error: 'New password required' }, 400);
-  if (newPassword.length < 6) return json({ error: 'New password must be at least 6 characters' }, 400);
 
-  const user = await env.DB.prepare('SELECT id, password_hash FROM users WHERE id = ?').bind(claims.sub).first();
+  const user = await env.DB.prepare('SELECT id, email, username, name, password_hash FROM users WHERE id = ?').bind(claims.sub).first();
   if (!user) return json({ error: 'User not found' }, 404);
+  const weakChange = passwordProblem(newPassword, user as { email?: string; username?: string; name?: string });
+  if (weakChange) return json({ error: weakChange, code: 'weak_password' }, 400);
 
   // Google-linked accounts start with NO password_hash. Requiring the current
   // password unconditionally locked those users out twice over: they can't
@@ -2754,13 +2679,15 @@ const handleForgotPassword: Handler = async (request, env) => {
 const handleResetPassword: Handler = async (request, env) => {
   const { token, newPassword } = await request.json() as { token?: string; newPassword?: string };
   if (!token || !newPassword) return json({ error: 'Token and new password required' }, 400);
-  if (newPassword.length < 6) return json({ error: 'Password must be at least 6 characters' }, 400);
 
   const resetRecord = await env.DB.prepare(
     "SELECT * FROM password_reset_tokens WHERE token = ? AND used = 0 AND expires_at > datetime('now')"
   ).bind(token).first();
 
   if (!resetRecord) return json({ error: 'Invalid or expired reset token' }, 400);
+  const resetUser = await env.DB.prepare('SELECT email, username, name FROM users WHERE id = ?').bind(resetRecord.user_id).first();
+  const weakReset = passwordProblem(newPassword, (resetUser ?? {}) as { email?: string; username?: string; name?: string });
+  if (weakReset) return json({ error: weakReset, code: 'weak_password' }, 400);
 
   const newHash = await hashPasswordPBKDF2(newPassword);
   await env.DB.batch([
@@ -36664,7 +36591,6 @@ async function mayViewSource(request: Request, env: Env): Promise<boolean> {
   }
   const token = isAuthed(request);
   if (!token || !env.DB) return false;
-  if (parseToken(token)?.sub === 'env-admin' && await classifyToken(token, env.JWT_SECRET) === 'valid') return true;
   const ctx = await getActiveAccount(request, env);
   if ('error' in ctx) return false;
   if (ctx.isPlatform) return true;

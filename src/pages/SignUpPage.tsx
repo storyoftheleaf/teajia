@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { authPagePath, authReturnTo } from '../lib/authNavigation';
 import { Icons } from '../components/Icons';
+import { passwordProblem, PASSWORD_HINT } from '../../shared/passwordStrength';
 import { API_URL, clearPendingSignup, restorePendingSignup, type PendingSignup } from '../lib/api';
 import { useHeldTitle } from '../hooks/useHeldTitle';
 import { keepTeaserFor } from '../lib/keepTeaser';
@@ -61,7 +62,8 @@ export default function SignUpPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    if (password.length < 6) { setError('Password must be at least 6 characters.'); return; }
+    const weak = passwordProblem(password, { email, name });
+    if (weak) { setError(weak); return; }
     setLoading(true);
     try {
       const pending = await auth.signup(email, password, name, null, emailUpdates);
@@ -277,7 +279,7 @@ export default function SignUpPage() {
               {showPassword ? <Icons.EyeSlash className="w-4 h-4" /> : <Icons.Eye className="w-4 h-4" />}
             </button>
           </div>
-          <p className="text-ui-12 text-tea-text-dim mt-1">Must be at least 6 characters.</p>
+          <p className="text-ui-12 text-tea-text-dim mt-1">{PASSWORD_HINT}</p>
         </div>
 
         {error && (
