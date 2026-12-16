@@ -1,13 +1,14 @@
-// Dev-only build of the home page's closing section ("The house"), round 3:
-// the Hanging Scroll Adrian picked. /preview/footer-meaning (desktop), and on a
-// phone ?phone=a|b|c for the three ways the scroll could sit in a narrow window.
+// Dev-only build of the home page's closing section ("The house"), round 4:
+// the Hanging Scroll as a photograph. The sheet, its brocade and its rollers are
+// photographs in /public/home/scroll; the ink is the photograph's own, laid back
+// over an unlit copy in stroke order. /preview/footer-meaning (desktop), and on
+// a phone ?phone=a|b|c for three ways the scroll could sit in a narrow window.
 // Mounted from App.tsx inside the import.meta.env.DEV block only. Throwaway:
 // the chosen build moves into HomeV2Page and this folder is deleted.
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { LogoText } from '../../../components/Logos/LogoText';
 import { INSTAGRAM_URL } from '../../../lib/siteMeta';
-import { STROKE_MAPS } from './strokeMaps';
 
 // The same column edge the home page uses: clear of the desktop rail.
 const EDGE = 'px-6 sm:px-10 lg:pl-[calc(var(--teajia-sidebar-w)+4rem)] lg:pr-16';
@@ -27,81 +28,55 @@ const MOTTO = 'Honor the past. Live in the present. Create for the future.';
 
 type Layout = 'desk' | 'a' | 'b' | 'c';
 
-/* ── Paper, silk and light, all drawn in code ─────────────────────────── */
-const svgUrl = (body: string, w: number, h: number) =>
-  `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${body}</svg>`)}")`;
-const noise = (id: string, turb: string, matrix: string, extra = '') =>
-  `<filter id='${id}' x='0' y='0' width='100%' height='100%'>${turb}${extra}<feColorMatrix values='${matrix}'/></filter><rect width='100%' height='100%' filter='url(#${id})'/>`;
-// Fine tooth of the sheet.
-const PAPER_GRAIN = svgUrl(noise('g', `<feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/>`, '0 0 0 0 .34  0 0 0 0 .24  0 0 0 0 .12  0 0 0 1.5 -.56'), 300, 300);
-// Short strands lying in the pulp, in three directions so the sheet has no weave.
-const strands = (seed: number, f: string, rgb: string, cut: string, turn: number, size: number) =>
-  `<filter id='s' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' seed='${seed + 7}' result='w'/><feTurbulence type='fractalNoise' baseFrequency='${f}' numOctaves='2' seed='${seed}'/><feDisplacementMap in2='w' scale='26' xChannelSelector='R' yChannelSelector='G'/><feColorMatrix values='0 0 0 0 ${rgb.split(' ')[0]}  0 0 0 0 ${rgb.split(' ')[1]}  0 0 0 0 ${rgb.split(' ')[2]}  ${cut}'/></filter><rect x='-50%' y='-50%' width='200%' height='200%' filter='url(#s)' transform='rotate(${turn} ${size / 2} ${size / 2})'/>`;
-const PAPER_FIBRE_DARK = svgUrl(strands(3, '.016 .62', '.36 .25 .12', '0 0 0 13 -8.3', 0, 620) + strands(21, '.014 .7', '.36 .25 .12', '0 0 0 13 -8.5', 58, 620).replace(/id='s'/, "id='t'").replace('url(#s)', 'url(#t)'), 620, 620);
-const PAPER_FIBRE_PALE = svgUrl(strands(12, '.013 .6', '1 .98 .9', '0 0 0 13 -8.1', -34, 540) + strands(31, '.012 .66', '1 .98 .9', '0 0 0 13 -8.3', 81, 540).replace(/id='s'/, "id='t'").replace('url(#s)', 'url(#t)'), 540, 540);
-// Creases where the sheet was once handled, and slow unevenness in its colour.
-const PAPER_VEIN = svgUrl(noise('v', `<feTurbulence type='turbulence' baseFrequency='.011' numOctaves='3' seed='8' stitchTiles='stitch'/>`, '0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  -16 0 0 0 .62'), 720, 720);
-const PAPER_MOTTLE = svgUrl(noise('m', `<feTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='3' seed='5' stitchTiles='stitch'/>`, '0 0 0 0 .42  0 0 0 0 .3  0 0 0 0 .14  0 0 0 2.2 -.92'), 800, 800);
-
-// Silk damask: a small flower and a vine, half-dropped, used as a mask over gold.
-const petals = (cx: number, cy: number) => [0, 60, 120, 180, 240, 300]
-  .map(a => `<path transform='translate(${cx} ${cy}) rotate(${a})' d='M0-3C5-8 5-14 0-17C-5-14-5-8 0-3Z'/>`).join('') + `<circle cx='${cx}' cy='${cy}' r='2.4' fill='white'/>`;
-const vine = (x: number, y: number) => `<path d='M${x} ${y}c-9 6-10 15-2 22s9 15 1 22M${x - 6} ${y + 12}c-6-1-10 2-11 7c6 1 10-2 11-7ZM${x + 3} ${y + 33}c6-2 11 0 13 5c-6 2-11 0-13-5Z'/>`;
-const DAMASK = svgUrl(`<g fill='none' stroke='white' stroke-width='1.25' stroke-linecap='round'>${petals(20, 24)}${vine(20, 46)}${petals(56, 78)}${vine(56, 100)}${vine(56, -8)}</g>`, 72, 108);
-const SILK_WEAVE = svgUrl(noise('w', `<feTurbulence type='fractalNoise' baseFrequency='.9 .08' numOctaves='2' stitchTiles='stitch'/>`, '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.55'), 200, 200);
-const WALL_GRAIN = svgUrl(noise('n', `<feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/>`, '0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .6 0'), 240, 240);
+/* ── The photographs ──────────────────────────────────────────────────── */
+const DIR = '/home/scroll';
+// The sheet is 1024 x 1434. Each character: its box on the sheet (left, top, right, bottom).
+const SHEET_W = 1024, SHEET_H = 1434;
+const BOXES = [[239, 19, 791, 451], [294, 464, 814, 924], [261, 926, 759, 1404]];
+const MID_X = BOXES.map(b => ((b[0] + b[2]) / 2 / SHEET_W) * 100);
+const MID_Y = BOXES.map(b => ((b[1] + b[3]) / 2 / SHEET_H) * 100);
+const WALL_GRAIN = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>")}")`;
 
 const CSS = `
-.fm-root { --fm-night: color-mix(in srgb, var(--tea-bg) 52%, black);
-  /* Local to this preview: the sheet, its shaded side, sumi ink and the brown the small type is set in. */
-  --fm-paper: rgb(238 229 207); --fm-paper-lo: rgb(214 200 170); --fm-sumi: rgb(22 16 11); --fm-sumi-soft: rgb(66 50 34);
-  --fm-silk: color-mix(in srgb, rgb(var(--tea-gold-rgb)) 58%, rgb(58 40 18));
-  --fm-wood: color-mix(in srgb, rgb(var(--tea-gold-rgb)) 14%, rgb(24 15 8));
-  --fm-spot-y: 30%; --fm-spot-a: 0; --fm-pos: 0; }
+/* Local to this preview: the wall the photographs were taken against, and the lamp. */
+.fm-root { --fm-night: rgb(20 14 9); --fm-lamp: 255 206 150;
+  --fm-spot-x: 50%; --fm-spot-y: 16%; --fm-spot-a: 0; --fm-pos: 0; }
+/* The sheet is --fm-w wide; its height and the rollers' follow from the photographs. */
+.fm-desk, .fm-pa, .fm-pb, .fm-pc { --fm-h: calc(var(--fm-w) * 1.4004); --fm-top: calc(var(--fm-w) * .3213); --fm-bot: calc(var(--fm-w) * .248); }
 .fm-wall { position: relative; background: var(--fm-night); }
-.fm-grain { position: absolute; inset: 0; pointer-events: none; background-image: ${WALL_GRAIN}; opacity: .06; }
+.fm-grain { position: absolute; inset: 0; pointer-events: none; background-image: ${WALL_GRAIN}; opacity: .05; }
 .fm-rule { display: block; height: 1px; background: var(--tea-keyline); }
 
 /* Lines that rise in once, when their block comes into view. */
 .fm-rise > * { opacity: 0; transform: translateY(.45em); transition: opacity 1.1s ease, transform 1.3s cubic-bezier(.2,.7,.2,1); }
 .fm-rise.fm-in > * { opacity: 1; transform: none; }
 
-/* ── The hanging scroll ── */
-.fm-hang { position: relative; --fm-side: 34px;
-  background: var(--fm-silk);
-  box-shadow: 0 50px 110px 10px rgb(0 0 0 / .62), -26px 30px 60px rgb(0 0 0 / .42), 0 0 0 1px rgb(0 0 0 / .35); }
-.fm-silk, .fm-silk::before, .fm-silk::after { position: absolute; inset: 0; pointer-events: none; content: ''; }
-.fm-silk::before { background: rgb(var(--tea-gold-lt-rgb)); opacity: .6; -webkit-mask-image: ${DAMASK}; mask-image: ${DAMASK}; -webkit-mask-size: 54px 81px; mask-size: 54px 81px; }
-.fm-silk::after { background-image: ${SILK_WEAVE}, linear-gradient(to bottom, transparent 30%, rgb(0 0 0 / .4)); mix-blend-mode: multiply; opacity: .55; }
-.fm-sheet { position: absolute; inset: 0 var(--fm-side); overflow: hidden;
-  background: linear-gradient(to right, var(--fm-paper-lo), var(--fm-paper) 9%, var(--fm-paper) 88%, var(--fm-paper-lo));
-  box-shadow: 0 0 0 1px rgb(40 26 10 / .55), 0 0 0 3px color-mix(in srgb, rgb(var(--tea-gold-lt-rgb)) 62%, rgb(60 42 18)), 0 0 0 4px rgb(40 26 10 / .5); }
-.fm-tex, .fm-tex i { position: absolute; inset: 0; pointer-events: none; display: block; }
-.fm-tex i:nth-child(1) { background-image: ${PAPER_MOTTLE}; mix-blend-mode: multiply; opacity: .5; }
-.fm-tex i:nth-child(2) { background-image: ${PAPER_VEIN}; mix-blend-mode: multiply; opacity: .2; }
-.fm-tex i:nth-child(3) { background-image: ${PAPER_FIBRE_DARK}; mix-blend-mode: multiply; opacity: .42; }
-.fm-tex i:nth-child(4) { background-image: ${PAPER_FIBRE_PALE}; opacity: .55; }
-.fm-tex i:nth-child(5) { background-image: ${PAPER_GRAIN}; mix-blend-mode: multiply; opacity: .5; }
-/* Gallery light: falls from above, and the sheet is a little brighter around the character being lit. */
-.fm-light, .fm-dim { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
-.fm-light { background: linear-gradient(to bottom, transparent, rgb(120 92 56 / .08) 45%, rgb(76 54 30 / .36)); }
-.fm-dim { background: rgb(140 112 76 / .3);
-  -webkit-mask-image: radial-gradient(130% var(--fm-spot-r, 21vh) at 50% var(--fm-spot-y), rgb(0 0 0 / calc(1 - var(--fm-spot-a))) 20%, black 100%);
-  mask-image: radial-gradient(130% var(--fm-spot-r, 21vh) at 50% var(--fm-spot-y), rgb(0 0 0 / calc(1 - var(--fm-spot-a))) 20%, black 100%); }
-.fm-band { position: absolute; left: 0; right: 0; height: var(--fm-band, 56px); background: var(--fm-silk); box-shadow: 0 1px 0 rgb(0 0 0 / .5), 0 -1px 0 rgb(0 0 0 / .5); }
-.fm-rod { position: absolute; left: -14px; right: -14px; height: 13px; border-radius: 7px;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--fm-wood) 70%, rgb(var(--tea-gold-rgb))), var(--fm-wood) 45%, rgb(8 5 3));
-  box-shadow: 0 10px 22px rgb(0 0 0 / .6); }
-.fm-rod::before, .fm-rod::after { content: ''; position: absolute; top: -2px; width: 9px; height: 17px; border-radius: 3px;
-  background: linear-gradient(to bottom, rgb(var(--tea-gold-rgb)), color-mix(in srgb, rgb(var(--tea-gold-rgb)) 40%, black)); }
-.fm-rod::before { left: 0; } .fm-rod::after { right: 0; }
-.fm-cord { position: absolute; top: -78px; height: 78px; width: 2px; background: color-mix(in srgb, rgb(var(--tea-gold-rgb)) 60%, rgb(20 12 6)); }
+/* ── The hanging scroll: three photographs joined at the brocade seams ── */
+.fm-scroll { position: relative; width: var(--fm-w); height: var(--fm-h); }
+.fm-scroll img { display: block; max-width: none; user-select: none; }
+.fm-cap { position: absolute; pointer-events: none; }
+.fm-cap-top { bottom: calc(100% - 1px); left: calc(var(--fm-w) * -.2507); width: calc(var(--fm-w) * 1.5044); filter: brightness(.96); }
+.fm-cap-bot { top: calc(100% - 1px); left: calc(var(--fm-w) * -.175); width: calc(var(--fm-w) * 1.3509); filter: brightness(.9); }
+/* Lamp light on the wall above the scroll, and the shadow the scroll throws below itself. */
+.fm-halo { position: absolute; left: -90%; right: -90%; top: calc(var(--fm-top) * -3.6); height: calc(var(--fm-w) * 2.3); pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(var(--fm-lamp) / .2), rgb(var(--fm-lamp) / .07) 55%, transparent 100%); }
+.fm-pa .fm-halo, .fm-pb .fm-halo, .fm-pc .fm-halo { display: none; }
+.fm-sheet { position: absolute; inset: 0; overflow: hidden; background: rgb(203 180 142);
+  box-shadow: 0 calc(var(--fm-w) * .07) calc(var(--fm-w) * .16) rgb(0 0 0 / .7), calc(var(--fm-w) * -.03) calc(var(--fm-w) * .04) calc(var(--fm-w) * .09) rgb(0 0 0 / .5), 0 0 2px rgb(0 0 0 / .8); }
+.fm-sheet > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The room is dim; the lamp opens on the character being written and moves on with the brush. */
+.fm-dim, .fm-fall, .fm-pool { position: absolute; inset: 0; pointer-events: none; }
+.fm-dim { background: rgb(126 100 72); mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(78% 27% at var(--fm-spot-x) var(--fm-spot-y), rgb(0 0 0 / calc(.56 - .56 * var(--fm-spot-a))) 18%, rgb(0 0 0 / .56) 100%);
+  mask-image: radial-gradient(78% 27% at var(--fm-spot-x) var(--fm-spot-y), rgb(0 0 0 / calc(.56 - .56 * var(--fm-spot-a))) 18%, rgb(0 0 0 / .56) 100%); }
+.fm-fall { background: linear-gradient(to bottom, rgb(var(--fm-lamp) / .1), transparent 16%, transparent 55%, rgb(40 24 10 / .24)); mix-blend-mode: multiply; }
+.fm-pool { mix-blend-mode: soft-light; opacity: var(--fm-spot-a);
+  background: radial-gradient(60% 21% at var(--fm-spot-x) var(--fm-spot-y), rgb(var(--fm-lamp) / .5), transparent 100%); }
 
-/* The characters: live text for readers, drawn stroke by stroke on a canvas. */
-.fm-zi { position: relative; display: block; width: 1em; height: 1em; line-height: 1; font-family: 'Ma Shan Zheng', cursive; color: var(--fm-sumi); }
-.fm-zi canvas { position: absolute; left: -.15em; top: -.15em; width: 1.3em; height: 1.3em; pointer-events: none; }
-.fm-zi .fm-inkc { mix-blend-mode: multiply; }
-.fm-zi .fm-glow { filter: blur(.022em); opacity: .95; }
+/* A character: live text for readers; the photograph's ink arrives on a canvas. */
+.fm-zi { position: absolute; display: block; }
+.fm-zi canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fm-zi .fm-glow { mix-blend-mode: screen; filter: blur(calc(var(--fm-w) * .012)); }
 
 /* A meaning arrives while its character is being lit. */
 .fm-mean > * { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
@@ -111,146 +86,161 @@ const CSS = `
 .fm-motto-line { opacity: 0; transform: translateY(10px); transition: opacity 1.4s ease, transform 1.6s ease; }
 [data-motto='true'] .fm-motto-line { opacity: 1; transform: none; }
 
-/* ── Desktop: sticky stage, the scroll right of centre, words to its left ── */
-.fm-track { position: relative; height: 430vh; }
-.fm-stage { position: sticky; top: 0; height: 100vh; }
-.fm-stage-light { position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(52% 70% at 72% 0%, rgb(var(--tea-gold-rgb) / .2), transparent 72%); }
-.fm-desk { --fm-w: clamp(340px, 54vh, 540px); --fm-right: clamp(40px, 9vw, 170px); }
-.fm-desk .fm-hang { position: absolute; top: -16vh; bottom: -30vh; right: var(--fm-right); width: var(--fm-w); --fm-side: clamp(26px, 3.6vh, 38px); }
-.fm-desk .fm-zi { position: absolute; left: 50%; margin-left: -.5em; font-size: clamp(190px, 27.5vh, 300px); }
-.fm-desk .fm-mean { position: absolute; right: calc(var(--fm-right) + var(--fm-w) + clamp(36px, 4vw, 72px)); width: min(23vw, 330px); transform: translateY(-50%); text-align: right; }
+.fm-track { position: relative; }
+.fm-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+
+/* ── Desktop: the scroll hangs right of centre and is drawn slowly up past the window ── */
+.fm-desk { --fm-w: min(66vh, 40vw, 720px); --fm-right: clamp(96px, 8.5vw, 190px); }
+.fm-desk .fm-track { height: 440vh; }
+.fm-desk .fm-scroll { position: absolute; top: 0; right: var(--fm-right); will-change: transform;
+  transform: translate3d(0, calc((5vh + var(--fm-top)) * (1 - var(--fm-pos)) + (95vh - var(--fm-bot) - var(--fm-h)) * var(--fm-pos)), 0); }
+.fm-desk .fm-lines { transition: opacity .9s ease; }
+@media (max-width: 1679px) { [data-lit='true'] .fm-desk .fm-lines { opacity: 0; } }
+.fm-desk .fm-mean { position: absolute; right: calc(100% + var(--fm-w) * .13 + clamp(20px, 2.4vw, 48px)); width: min(22vw, 310px); transform: translateY(-50%); }
 .fm-desk .fm-mean[data-now='false'] h3 { color: var(--tea-text-sec); }
 
-/* ── Phone a: the whole scroll in the column, words on the paper ── */
-.fm-pa .fm-hang { margin: 0 24px; --fm-side: 11px; --fm-band: 40px; --fm-spot-r: 240px; }
-.fm-pa .fm-zi { font-size: 208px; margin-left: auto; margin-right: 2px; }
-.fm-pa .fm-mean h3 { color: var(--fm-sumi); }
-.fm-pa .fm-mean p { color: var(--fm-sumi-soft); }
+/* ── Phone a: the whole scroll, its meanings beneath on the dark ── */
+.fm-pa { --fm-w: min(70vw, 31svh); }
+.fm-pa .fm-track { height: 430svh; }
+.fm-pa .fm-stage { padding-top: calc(var(--fm-top) + 2svh); }
+.fm-pa .fm-scroll { margin: 0 auto; }
+.fm-pa .fm-means { display: grid; margin: calc(var(--fm-bot) + 2.2svh) 24px 0; }
+.fm-pa .fm-mean { grid-area: 1 / 1; }
+.fm-pa .fm-mean:not([data-on='true']) > * { transition-duration: .45s; transform: translateY(-10px); }
 
-/* ── Phone b: one character at a time under the light, its meaning beneath on the dark ── */
+/* ── Phone b: close to the paper, one character at a time under the lamp ── */
+.fm-pb { --fm-w: min(118vw, 60svh); }
 .fm-pb .fm-track { height: 470svh; }
-.fm-pb .fm-stage { height: 100svh; overflow: hidden; }
-.fm-pb .fm-window { position: absolute; top: 0; left: 50%; width: 286px; margin-left: -143px; height: 61svh;
-  -webkit-mask-image: linear-gradient(to bottom, black 62%, transparent 99%); mask-image: linear-gradient(to bottom, black 62%, transparent 99%); }
-.fm-pb .fm-hang { position: absolute; left: 0; right: 0; top: 9px; height: 190svh; --fm-side: 13px; --fm-band: 30px; --fm-spot-r: 24svh; box-shadow: none;
-  transform: translate3d(0, calc(var(--fm-pos) * -50svh), 0); will-change: transform; }
-.fm-pb .fm-zi { position: absolute; left: 50%; margin-left: -.5em; font-size: min(236px, 30svh); }
+.fm-pb .fm-window { position: absolute; inset: 0 0 auto; height: 61svh; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, black 66%, transparent 99%); mask-image: linear-gradient(to bottom, black 66%, transparent 99%); }
+.fm-pb .fm-scroll { position: absolute; top: 0; left: calc(50% - var(--fm-w) * .52); will-change: transform;
+  transform: translate3d(0, calc(29svh - var(--fm-h) * (.164 + .324 * var(--fm-pos))), 0); }
+.fm-pb .fm-sheet { box-shadow: none; }
 .fm-pb .fm-means { position: absolute; left: 24px; right: 24px; top: 62svh; display: grid; }
 .fm-pb .fm-mean { grid-area: 1 / 1; }
 .fm-pb .fm-mean:not([data-on='true']) > * { transition-duration: .45s; transform: translateY(-10px); }
 
-/* ── Phone c: a narrow scroll down the right edge, the meanings large on the dark ── */
+/* ── Phone c: a small scroll hung at the right, the three meanings down the left ── */
+/* The rollers' ends would run off the screen here, so the photographs are trimmed to the cloth. */
+.fm-pc { --fm-w: min(40vw, 22svh); }
 .fm-pc .fm-track { height: 420svh; }
-.fm-pc .fm-stage { height: 100svh; }
-.fm-pc .fm-hang { position: absolute; top: 5svh; bottom: -16svh; right: 16px; width: 126px; --fm-side: 9px; --fm-band: 26px; --fm-spot-r: 13svh;
-  box-shadow: 0 30px 60px rgb(0 0 0 / .6), -14px 16px 34px rgb(0 0 0 / .4); }
-.fm-pc .fm-zi { position: absolute; left: 50%; margin-left: -.5em; font-size: 98px; }
-.fm-pc .fm-mean { position: absolute; left: 24px; right: 164px; transform: translateY(-50%); }
+.fm-pc .fm-hung { position: absolute; right: 16px; top: calc(46svh - var(--fm-h) * .5); filter: drop-shadow(0 18px 26px rgb(0 0 0 / .7)) drop-shadow(-8px 8px 14px rgb(0 0 0 / .45)); }
+.fm-pc .fm-scroll { clip-path: inset(calc(var(--fm-top) * -.485) 0 calc(var(--fm-bot) * -.7) 0); }
+
+.fm-pc .fm-mean { position: absolute; left: 24px; right: calc(var(--fm-w) + 34px); transform: translateY(-50%); }
 .fm-pc .fm-mean[data-now='false'] h3 { color: var(--tea-text-sec); }
 
+/* With motion reduced nothing is pinned: every character is lit and every meaning shown. */
 .fm-still .fm-track { height: auto; }
+.fm-still .fm-dim { -webkit-mask-image: none; mask-image: none; opacity: .28; }
+.fm-still .fm-pool { display: none; }
 .fm-still .fm-stage { position: relative; }
+.fm-still.fm-wall .fm-pa .fm-stage { height: auto; padding-bottom: 8svh; }
+.fm-still .fm-pa .fm-means { display: block; }
+.fm-still .fm-pa .fm-mean + .fm-mean { margin-top: 28px; }
 @media (prefers-reduced-motion: reduce) {
   .fm-rise > *, .fm-mean > *, .fm-motto-line { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 `;
 
 /* ── Stroke-by-stroke ink ─────────────────────────────────────────────── */
-const MAP_N = 256;
-const SIDE = 1.3; // the canvas is 1.3em square, the glyph's em box starts .15em in
-const maps: Record<string, Promise<Uint16Array>> = {};
-/** When the brush reaches each pixel of a character (0..65534), 65535 where there is no ink. */
-function strokeMap(zi: string): Promise<Uint16Array> {
-  maps[zi] ??= new Promise(resolve => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = c.height = MAP_N;
-      const cx = c.getContext('2d', { willReadFrequently: true })!;
-      cx.drawImage(img, 0, 0);
-      const d = cx.getImageData(0, 0, MAP_N, MAP_N).data;
-      const out = new Uint16Array(MAP_N * MAP_N);
-      for (let i = 0; i < out.length; i++) out[i] = d[i * 4 + 2] ? Math.min(65534, (d[i * 4] << 8) | d[i * 4 + 1]) : 65535;
-      resolve(out);
-    };
-    img.src = STROKE_MAPS[zi];
+const loadImage = (src: string) => new Promise<HTMLImageElement>((resolve, reject) => {
+  const img = new Image();
+  img.onload = () => (img.decode ? img.decode().catch(() => undefined) : Promise.resolve()).then(() => resolve(img));
+  img.onerror = reject;
+  img.src = src;
+});
+type Ink = { photo: HTMLImageElement; w: number; h: number; when: Uint16Array; cover: Uint8Array; dark: Uint8Array };
+const inks: Record<number, Promise<Ink>> = {};
+/** A character's own ink, cut from the photograph, and its time map at half size: when the brush reaches each
+ *  pixel (0..65534 through the strokes in order) and how much of the pixel belongs to the brushwork. */
+function loadInk(n: number): Promise<Ink> {
+  inks[n] ??= Promise.all([loadImage(`${DIR}/ink-${n}.webp`), loadImage(`${DIR}/ink-${n}-map.png`)]).then(([photo, map]) => {
+    const c = document.createElement('canvas');
+    const w = c.width = map.naturalWidth, h = c.height = map.naturalHeight;
+    const cx = c.getContext('2d', { willReadFrequently: true })!;
+    cx.drawImage(map, 0, 0);
+    const d = cx.getImageData(0, 0, w, h).data;
+    const when = new Uint16Array(w * h), cover = new Uint8Array(w * h);
+    for (let i = 0; i < when.length; i++) { cover[i] = d[i * 4 + 2]; when[i] = cover[i] ? Math.min(65534, (d[i * 4] << 8) | d[i * 4 + 1]) : 65535; }
+    // How dark the photograph is at each pixel, so the brush's warmth sits in the ink and not on the paper.
+    cx.drawImage(photo, 0, 0, w, h);
+    const ph = cx.getImageData(0, 0, w, h).data;
+    const dark = new Uint8Array(w * h);
+    for (let i = 0; i < dark.length; i++) dark[i] = Math.max(0, Math.min(255, (190 - ph[i * 4 + 1]) * 1.7));
+    return { photo, w, h, when, cover, dark };
   });
-  return maps[zi];
+  return inks[n];
 }
 
 const painters = new WeakMap<Element, (lit: number) => void>();
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
-/** One character. Unlit it is a pale wash on the paper; `lit` 0..1 runs the brush through its strokes in order,
- *  each one glowing warm as it is laid and settling to black. */
-const InkZi: React.FC<{ zi: string; index: number; style?: React.CSSProperties }> = ({ zi, index, style }) => {
+/** One character. Unlit it is the grey ghost already in the sheet's photograph; `lit` 0..1 runs the brush through
+ *  its strokes in order, laying the photograph's own ink back. The brush front glows warm and cools to the black. */
+const InkZi: React.FC<{ zi: string; index: number }> = ({ zi, index }) => {
   const host = useRef<HTMLSpanElement>(null);
   const inkRef = useRef<HTMLCanvasElement>(null);
   const glowRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const el = host.current, ink = inkRef.current, glow = glowRef.current;
     if (!el || !ink || !glow) return;
-    let map: Uint16Array | null = null;
+    let src: Ink | null = null;
     let lit = 0;
     let dead = false;
-    const small = document.createElement('canvas');
-    small.width = small.height = glow.width = glow.height = MAP_N;
-    const sx = small.getContext('2d')!;
-    const gx = glow.getContext('2d')!;
-    const frame = sx.createImageData(MAP_N, MAP_N);
-    const halo = gx.createImageData(MAP_N, MAP_N);
     const css = getComputedStyle(el);
     const rgb = (v: string, fallback: number[]) => { const n = v.match(/[\d.]+/g)?.slice(0, 3).map(Number); return n?.length === 3 ? n : fallback; };
-    const sumi = rgb(css.getPropertyValue('--fm-sumi'), [22, 16, 11]);
     const ember = rgb(css.getPropertyValue('--tea-gold-rgb'), [176, 141, 87]);
-    const flare = rgb(css.getPropertyValue('--tea-gold-lt-rgb'), [212, 184, 150]);
-    const WASH = 0.115;
+    const flare = rgb(css.getPropertyValue('--fm-lamp'), [255, 206, 150]);
+    const layer = () => document.createElement('canvas');
+    const cut = layer(), warmth = layer();
+    let cutD: ImageData, warmD: ImageData, haloD: ImageData;
     const paint = () => {
-      if (!map || dead) return;
-      const size = Math.min(1000, Math.round(el.getBoundingClientRect().width * SIDE * Math.min(3, window.devicePixelRatio || 1)));
-      if (size < 8) return;
-      if (ink.width !== size) ink.width = ink.height = size;
+      if (!src || dead) return;
+      const { w, h, when, cover, dark, photo } = src;
       // The brush overruns the end a little so the last stroke also cools.
-      const p = lit * 1.09;
-      const f = frame.data, h = halo.data;
-      for (let i = 0; i < map.length; i++) {
-        const o = i * 4;
-        if (map[i] === 65535) { f[o + 3] = 0; h[o + 3] = 0; continue; }
-        const dt = p - map[i] / 65535;
-        const on = clamp(dt * 55);
-        const warm = on * (1 - clamp((dt - 0.012) * 13));
-        f[o] = sumi[0] + (ember[0] - sumi[0]) * warm * 0.9;
-        f[o + 1] = sumi[1] + (ember[1] - sumi[1]) * warm * 0.9;
-        f[o + 2] = sumi[2] + (ember[2] - sumi[2]) * warm * 0.9;
-        f[o + 3] = 255 * (WASH + (0.97 - WASH) * on);
-        h[o] = flare[0]; h[o + 1] = flare[1]; h[o + 2] = flare[2];
-        h[o + 3] = 255 * warm * warm;
+      const p = lit * 1.1;
+      const c = cutD.data, t = warmD.data, g = haloD.data;
+      for (let i = 0; i < when.length; i++) {
+        const o = i * 4 + 3;
+        if (when[i] === 65535) { c[o] = 0; t[o] = 0; g[o] = 0; continue; }
+        const dt = p - when[i] / 65535;
+        const on = clamp(dt * 42);
+        const warm = on * (1 - clamp((dt - 0.012) * 10));
+        c[o] = on * cover[i];
+        t[o] = 0.75 * dark[i] * warm;
+        g[o] = 70 * warm * warm;
       }
-      sx.putImageData(frame, 0, 0);
-      gx.putImageData(halo, 0, 0);
+      cut.getContext('2d')!.putImageData(cutD, 0, 0);
+      warmth.getContext('2d')!.putImageData(warmD, 0, 0);
+      glow.getContext('2d')!.putImageData(haloD, 0, 0);
       const cx = ink.getContext('2d')!;
-      cx.globalCompositeOperation = 'source-over';
-      cx.clearRect(0, 0, size, size);
       cx.imageSmoothingQuality = 'high';
-      cx.drawImage(small, 0, 0, size, size);
-      // Keep only the glyph itself, cut at full sharpness from the live font.
-      const em = size / SIDE;
+      cx.globalCompositeOperation = 'copy';
+      cx.drawImage(photo, 0, 0);
+      cx.globalCompositeOperation = 'lighter';
+      cx.drawImage(warmth, 0, 0, w, h, 0, 0, ink.width, ink.height);
       cx.globalCompositeOperation = 'destination-in';
-      cx.font = `${em}px 'Ma Shan Zheng'`;
-      cx.textBaseline = 'alphabetic';
-      cx.fillText(zi, 0.15 * em, 1.01 * em);
+      cx.drawImage(cut, 0, 0, w, h, 0, 0, ink.width, ink.height);
     };
-    painters.set(el, v => { if (Math.abs(v - lit) > 0.0004 || v === 0 || v === 1) { lit = v; paint(); } });
-    Promise.all([strokeMap(zi), document.fonts.load(`100px 'Ma Shan Zheng'`, zi)]).then(([m]) => { map = m; paint(); });
-    const ro = new ResizeObserver(paint);
-    ro.observe(el);
-    return () => { dead = true; ro.disconnect(); painters.delete(el); };
-  }, [zi]);
+    painters.set(el, v => { if (Math.abs(v - lit) > 0.0004 || ((v === 0 || v === 1) && v !== lit)) { lit = v; paint(); } });
+    loadInk(index + 1).then(s => {
+      if (dead) return;
+      src = s;
+      ink.width = s.photo.naturalWidth; ink.height = s.photo.naturalHeight;
+      cut.width = warmth.width = glow.width = s.w; cut.height = warmth.height = glow.height = s.h;
+      const fill = (c: number[]) => { const d = new ImageData(s.w, s.h); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = c[0]; d.data[i + 1] = c[1]; d.data[i + 2] = c[2]; } return d; };
+      cutD = fill([255, 255, 255]); warmD = fill(ember); haloD = fill(flare);
+      paint();
+    }).catch(() => undefined);
+    return () => { dead = true; painters.delete(el); };
+  }, [index]);
+  const [x0, y0, x1, y1] = BOXES[index];
   return (
-    <span ref={host} lang="zh" className="fm-zi" data-zi={index} style={style}>
+    <span ref={host} lang="zh" className="fm-zi" data-zi={index}
+      style={{ left: `${(x0 / SHEET_W) * 100}%`, top: `${(y0 / SHEET_H) * 100}%`, width: `${((x1 - x0) / SHEET_W) * 100}%`, height: `${((y1 - y0) / SHEET_H) * 100}%` }}>
       <span className="sr-only">{zi}</span>
-      <canvas ref={inkRef} aria-hidden className="fm-inkc" />
+      <canvas ref={inkRef} aria-hidden />
       <canvas ref={glowRef} aria-hidden className="fm-glow" />
     </span>
   );
@@ -267,14 +257,15 @@ function useReducedMotion() {
   return reduced;
 }
 
-// Where in the sticky track each character is lit, and (phone b) where the paper travels on to the next.
+// Where in the sticky track each character is lit.
 const SPANS: Record<Layout, number[][]> = {
-  desk: [[0.04, 0.3], [0.36, 0.62], [0.68, 0.93]],
-  c: [[0.04, 0.3], [0.36, 0.62], [0.68, 0.93]],
+  desk: [[0.06, 0.3], [0.38, 0.62], [0.7, 0.93]],
+  a: [[0.04, 0.3], [0.36, 0.62], [0.68, 0.93]],
   b: [[0.03, 0.25], [0.38, 0.6], [0.73, 0.95]],
-  a: [],
+  c: [[0.04, 0.3], [0.36, 0.62], [0.68, 0.93]],
 };
 const smooth = (v: number) => v * v * (3 - 2 * v);
+const ONE_AT_A_TIME: Layout[] = ['a', 'b'];
 
 /** Lights the three characters from the scroll position. Each follows the scroll but never faster than a calm hand
  *  would write it, so a flick of the wheel still shows the strokes being laid. */
@@ -285,47 +276,48 @@ function useLighting(root: React.RefObject<HTMLDivElement | null>, layout: Layou
     const zis = Array.from(host.querySelectorAll<HTMLElement>('[data-zi]'));
     const means = Array.from(host.querySelectorAll<HTMLElement>('[data-mean]'));
     const track = host.querySelector<HTMLElement>('.fm-track');
-    const sheet = host.querySelector<HTMLElement>('.fm-sheet');
     const cur = zis.map(() => 0);
     const said = new Map<string, string>();
     const say = (el: HTMLElement, key: string, name: string, v: string) => { if (said.get(key) !== v) { said.set(key, v); el.setAttribute(name, v); } };
-    const apply = (want: number[], pos: number, motto: boolean) => {
+    const put = (name: string, v: string) => { if (said.get(name) !== v) { said.set(name, v); host.style.setProperty(name, v); } };
+    const apply = (want: number[], motto: boolean) => {
       zis.forEach((el, i) => painters.get(el)?.(cur[i]));
       const now = want[2] > 0.02 ? 2 : want[1] > 0.02 ? 1 : 0;
       means.forEach(el => {
         const i = Number(el.dataset.mean);
-        const on = want[i] > 0.03 && (layout !== 'b' || Math.round(pos) === i);
+        let on = reduced || (want[i] > 0.03 && (!ONE_AT_A_TIME.includes(layout) || i === now));
+        // Desktop: a meaning that has been carried up beside the logo steps back.
+        if (on && !reduced && layout === 'desk' && i !== now && el.getBoundingClientRect().top < 150) on = false;
         say(el, `on${i}`, 'data-on', String(on));
-        say(el, `now${i}`, 'data-now', String(i === now));
+        say(el, `now${i}`, 'data-now', String(reduced || i === now));
       });
       say(host, 'motto', 'data-motto', String(motto));
-      if (sheet && zis.length === 3) {
-        // The brighter patch of paper moves on as soon as the next character starts.
-        const f = clamp(cur[1] * 5) + clamp(cur[2] * 5);
-        const top = sheet.getBoundingClientRect().top;
-        const mid = zis.map(z => { const r = z.getBoundingClientRect(); return r.top + r.height / 2 - top; });
-        const y = f <= 1 ? mid[0] + (mid[1] - mid[0]) * smooth(f) : mid[1] + (mid[2] - mid[1]) * smooth(f - 1);
-        host.style.setProperty('--fm-spot-y', `${y.toFixed(1)}px`);
-        host.style.setProperty('--fm-spot-a', clamp(cur[0] * 5).toFixed(3));
-      }
+      // On a narrower desktop the opening lines step back so the first meaning has the wall to itself.
+      say(host, 'lit', 'data-lit', String(cur[0] > 0.02));
+      // The lamp moves on as soon as the next character starts.
+      const f = clamp(cur[1] * 5) + clamp(cur[2] * 5);
+      const at = (v: number[]) => (f <= 1 ? v[0] + (v[1] - v[0]) * smooth(f) : v[1] + (v[2] - v[1]) * smooth(f - 1));
+      put('--fm-spot-x', `${at(MID_X).toFixed(2)}%`);
+      put('--fm-spot-y', `${at(MID_Y).toFixed(2)}%`);
+      put('--fm-spot-a', clamp(cur[0] * 5).toFixed(3));
     };
     if (reduced) {
       cur.fill(1);
-      const t = window.setTimeout(() => apply([1, 1, 1], 0, true), 0);
-      const t2 = window.setTimeout(() => apply([1, 1, 1], 0, true), 600);
-      return () => { clearTimeout(t); clearTimeout(t2); };
+      put('--fm-pos', layout === 'desk' ? '0.5' : '0');
+      apply([1, 1, 1], true);
+      // The ink photographs may still be loading; painters register and then paint lit.
+      const t = window.setInterval(() => zis.forEach(el => painters.get(el)?.(1)), 300);
+      const stop = window.setTimeout(() => clearInterval(t), 4000);
+      return () => { clearInterval(t); clearTimeout(stop); };
     }
     const targets = (): { want: number[]; pos: number; motto: boolean } => {
-      const vh = window.innerHeight;
-      if (layout === 'a' || !track) {
-        const want = zis.map(z => clamp((vh * 0.8 - z.getBoundingClientRect().top) / (vh * 0.5)));
-        return { want, pos: 0, motto: want[2] >= 1 };
-      }
+      if (!track) return { want: [0, 0, 0], pos: 0, motto: false };
       const r = track.getBoundingClientRect();
-      const p = clamp(-r.top / Math.max(1, r.height - vh));
-      const spans = SPANS[layout];
-      const want = spans.map(([a, b]) => clamp((p - a) / (b - a)));
+      const p = clamp(-r.top / Math.max(1, r.height - window.innerHeight));
+      const want = SPANS[layout].map(([a, b]) => clamp((p - a) / (b - a)));
       let pos = 0;
+      // Desktop: the scroll is drawn up steadily. Phone b: the paper travels from one character to the next.
+      if (layout === 'desk') pos = clamp((p - 0.02) / 0.94);
       if (layout === 'b') pos = smooth(clamp((p - 0.265) / 0.105)) + smooth(clamp((p - 0.615) / 0.105));
       return { want, pos, motto: p > 0.955 };
     };
@@ -337,8 +329,8 @@ function useLighting(root: React.RefObject<HTMLDivElement | null>, layout: Layou
       last = now;
       const { want, pos, motto } = targets();
       cur.forEach((c, i) => { cur[i] = c + clamp(want[i] - c, -dt * 0.62, dt * 0.62); });
-      host.style.setProperty('--fm-pos', pos.toFixed(4));
-      apply(want, pos, motto);
+      put('--fm-pos', pos.toFixed(4));
+      apply(want, motto);
       if (seen) raf = requestAnimationFrame(tick);
     };
     const io = new IntersectionObserver(([e]) => {
@@ -365,18 +357,20 @@ const Rise: React.FC<{ className?: string; children: React.ReactNode }> = ({ cla
   return <div ref={ref} className={`fm-rise ${seen ? 'fm-in' : ''} ${className}`}>{children}</div>;
 };
 
-/** The mounted scroll: silk border, the sheet with its fibres and light, and whatever is brushed on it. */
-const Hanging: React.FC<{ top?: boolean; bottom?: boolean; cords?: boolean; className?: string; children: React.ReactNode }> = ({ top = true, bottom = true, cords = false, className = '', children }) => (
-  <div className={`fm-hang ${className}`}>
-    <span aria-hidden className="fm-silk" />
-    <div className="fm-sheet" style={{ top: top ? 'var(--fm-band, 56px)' : 0, bottom: bottom ? 'var(--fm-band, 56px)' : 0 }}>
-      <span aria-hidden className="fm-tex"><i /><i /><i /><i /><i /></span>
+/** The hanging scroll: the roller photographs above and below the sheet, the unlit sheet, the three characters
+ *  and the lamp. `sizes` tells the browser how wide the sheet is shown so a phone takes the small file. */
+const Hanging: React.FC<{ sizes: string; children?: React.ReactNode }> = ({ sizes, children }) => (
+  <div className="fm-scroll">
+    <span aria-hidden className="fm-halo" />
+    <img aria-hidden alt="" className="fm-cap fm-cap-top" src={`${DIR}/scroll-top.webp`} width={1536} height={328} />
+    <img aria-hidden alt="" className="fm-cap fm-cap-bot" src={`${DIR}/scroll-bottom.webp`} width={1536} height={282} />
+    <div className="fm-sheet">
+      <img alt="" src={`${DIR}/scroll-unlit.webp`} srcSet={`${DIR}/scroll-unlit-640.webp 640w, ${DIR}/scroll-unlit.webp 1024w`} sizes={sizes} width={SHEET_W} height={SHEET_H} />
+      {FACETS.map((c, i) => <InkZi key={c.zi} zi={c.zi} index={i} />)}
       <span aria-hidden className="fm-dim" />
-      <span aria-hidden className="fm-light" />
+      <span aria-hidden className="fm-pool" />
+      <span aria-hidden className="fm-fall" />
     </div>
-    {top && <span aria-hidden className="fm-rod" style={{ top: -6 }} />}
-    {top && cords && <><span aria-hidden className="fm-cord" style={{ left: 18 }} /><span aria-hidden className="fm-cord" style={{ right: 18 }} /></>}
-    {bottom && <span aria-hidden className="fm-rod" style={{ bottom: -7, height: 16 }} />}
     {children}
   </div>
 );
@@ -396,9 +390,11 @@ const Dictionary: React.FC<{ className?: string }> = ({ className = '' }) => (
 const House: React.FC<{ className?: string; logo?: string }> = ({ className = '', logo = 'h-[60px]' }) => (
   <div className={className}>
     <LogoText size="panel" color="var(--tea-text)" className={`${logo} w-auto`} />
-    <p className={`${BODY} mt-7 text-tea-text`}>{HOME_LINE}</p>
-    <Dictionary className="mt-6" />
-    <p className={`${META} mt-3 text-tea-text-sec`}>{JIA_LINE}</p>
+    <div className="fm-lines">
+      <p className={`${BODY} mt-7 text-tea-text`}>{HOME_LINE}</p>
+      <Dictionary className="mt-6" />
+      <p className={`${META} mt-3 text-tea-text-sec`}>{JIA_LINE}</p>
+    </div>
   </div>
 );
 
@@ -455,40 +451,35 @@ const PhoneMotto: React.FC<{ className?: string }> = ({ className = '' }) => (
   </Rise>
 );
 
-/* ── Desktop ── the characters sit at 18, 47.5 and 77 percent of the window. */
-const DESK_Y = [18, 47.5, 77];
+/* ── Desktop ── */
 const Desktop: React.FC = () => (
   <div className="fm-desk">
     <div className="fm-track">
       <div className="fm-stage">
-        <div aria-hidden className="fm-stage-light" />
-        <Hanging>
-          {FACETS.map((c, i) => <InkZi key={c.zi} zi={c.zi} index={i} style={{ top: `calc(16vh + ${DESK_Y[i]}vh - .5em)` }} />)}
+        <Hanging sizes="40vw">
+          {FACETS.map((c, i) => <Meaning key={c.zi} index={i} title={68} style={{ top: `${MID_Y[i]}%` }} line="font-body text-ui-18 leading-[1.55] text-tea-text-sec" />)}
         </Hanging>
-        <House className={`${EDGE} absolute left-0 top-[7vh] box-content w-[min(20vw,290px)] !pr-0`} logo="h-[64px]" />
-        {FACETS.map((c, i) => <Meaning key={c.zi} index={i} title={64} style={{ top: `${DESK_Y[i]}vh` }} line="font-body text-ui-18 leading-[1.55] text-tea-text-sec" />)}
+        <House className={`${EDGE} absolute left-0 top-[7vh] box-content w-[min(19vw,270px)] !pr-0`} logo="h-[64px]" />
         <p className={`${EDGE} ${DISPLAY} fm-motto-line absolute bottom-[5vh] left-0 italic text-tea-text`} style={{ fontSize: 26 }}>{MOTTO}</p>
       </div>
     </div>
-    <QuietEnding className="pt-[38vh]" />
+    <QuietEnding className="pt-[30vh]" />
   </div>
 );
 
 /* ── Phone a ── */
 const PhoneA: React.FC = () => (
   <div className="fm-pa">
-    <House className={`${EDGE} pt-20 pb-[150px]`} logo="h-[64px]" />
-    <Hanging cords>
-      <div className="relative px-[30px] pb-[70px] pt-[86px]">
-        {FACETS.map((c, i) => (
-          <div key={c.zi} className={i ? 'mt-[96px]' : ''}>
-            <InkZi zi={c.zi} index={i} />
-            <Meaning index={i} title={44} className="mt-1" line="font-body text-ui-18 leading-[1.5] max-w-[22ch]" />
-          </div>
-        ))}
+    <House className={`${EDGE} pt-20 pb-20`} logo="h-[64px]" />
+    <div className="fm-track">
+      <div className="fm-stage">
+        <Hanging sizes="70vw" />
+        <div className="fm-means">
+          {FACETS.map((c, i) => <Meaning key={c.zi} index={i} title={44} line="font-body text-ui-18 leading-[1.5] text-tea-text-sec max-w-[28ch]" />)}
+        </div>
       </div>
-    </Hanging>
-    <PhoneMotto className="pt-28 pb-24" />
+    </div>
+    <PhoneMotto className="pt-24 pb-24" />
     <QuietEnding />
   </div>
 );
@@ -500,9 +491,7 @@ const PhoneB: React.FC = () => (
     <div className="fm-track">
       <div className="fm-stage">
         <div className="fm-window">
-          <Hanging bottom={false}>
-            {FACETS.map((c, i) => <InkZi key={c.zi} zi={c.zi} index={i} style={{ top: `calc(${30 + i * 50}svh - .5em)` }} />)}
-          </Hanging>
+          <Hanging sizes="118vw" />
         </div>
         <div className="fm-means">
           {FACETS.map((c, i) => <Meaning key={c.zi} index={i} title={54} line="font-body text-ui-18 leading-[1.5] text-tea-text-sec max-w-[26ch]" />)}
@@ -515,19 +504,17 @@ const PhoneB: React.FC = () => (
 );
 
 /* ── Phone c ── */
-const C_Y = [20, 46, 72];
+const C_Y = [17, 43, 69];
 const PhoneC: React.FC = () => (
   <div className="fm-pc">
     <House className={`${EDGE} pt-20 pb-24`} logo="h-[64px]" />
     <div className="fm-track">
       <div className="fm-stage">
-        <Hanging>
-          {FACETS.map((c, i) => <InkZi key={c.zi} zi={c.zi} index={i} style={{ top: `calc(${C_Y[i] - 5}svh - .5em)` }} />)}
-        </Hanging>
-        {FACETS.map((c, i) => <Meaning key={c.zi} index={i} title={40} style={{ top: `${C_Y[i]}svh` }} line="font-body text-ui-16 leading-[1.5] text-tea-text-sec" />)}
+        <div className="fm-hung"><Hanging sizes="40vw" /></div>
+        {FACETS.map((c, i) => <Meaning key={c.zi} index={i} title={32} style={{ top: `${C_Y[i]}svh` }} line="font-body text-ui-16 leading-[1.45] text-tea-text-sec" />)}
       </div>
     </div>
-    <PhoneMotto className="pt-[26svh] pb-24" />
+    <PhoneMotto className="pt-24 pb-24" />
     <QuietEnding />
   </div>
 );
