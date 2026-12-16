@@ -5,7 +5,27 @@
 // The code is sealed and only turns into a session with the app's own secret
 // (PKCE: the sheet carried sha256 of it), so another app that grabs the
 // teajia:// link gets nothing. Adrian, 2026-12-16: "Do it now".
-import { decryptSecret, encryptSecret } from './secretSeal';
+
+// The code is sealed with its own key: HKDF of JWT_SECRET under an info string used nowhere else.
+async function sealKey(secret: string): Promise<CryptoKey> {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(secret), 'HKDF', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'HKDF', hash: 'SHA-256', salt: enc.encode('teajia/app-sign-in/v1'), info: enc.encode('app-sign-in-code') },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'],
+  );
+}
+const toB64url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const fromB64url = (text: string) => Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function seal(secret: string, plain: string): Promise<string> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await sealKey(secret), new TextEncoder().encode(plain)));
+  return toB64url(Uint8Array.from([...iv, ...ct]));
+}
+async function unseal(secret: string, code: string): Promise<string> {
+  const buf = fromB64url(code);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, await sealKey(secret), buf.slice(12)));
+}
 
 export const APP_SCHEME_CALLBACK = 'teajia://signed-in';
 const MARK = '/app-sign-in|';
@@ -34,7 +54,7 @@ export function appSignInError(error: string): Response {
 
 /** Back to the app with a sealed, two-minute code that holds the session. */
 export async function appSignInDone(secret: string, challenge: string, returnPath: string, token: string, now = Date.now()): Promise<Response> {
-  const code = await encryptSecret(JSON.stringify({ token, challenge, returnPath, exp: now + CODE_LIFE_MS }), { KEY_ENCRYPTION_SECRET: secret });
+  const code = await seal(secret, JSON.stringify({ token, challenge, returnPath, exp: now + CODE_LIFE_MS }));
   return Response.redirect(`${APP_SCHEME_CALLBACK}?${new URLSearchParams({ code })}`, 302);
 }
 
@@ -52,11 +72,11 @@ export async function exchangeAppSignIn(request: Request, secret: string, now = 
   const refuse = () => Response.json({ error: 'Sign-in expired. Try again.' }, { status: 400 });
   if (!code || verifier.length < 43 || verifier.length > 128) return refuse();
   let sealed: { token?: string; challenge?: string; returnPath?: string; exp?: number };
-  try { sealed = JSON.parse(await decryptSecret(code, { KEY_ENCRYPTION_SECRET: secret })); } catch { return refuse(); }
+  try { sealed = JSON.parse(await unseal(secret, code)); } catch { return refuse(); }
   if (!sealed.token || !sealed.challenge || typeof sealed.exp !== 'number' || now > sealed.exp) return refuse();
   const hashed = base64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
   if (hashed !== sealed.challenge) return refuse();
-  const response = Response.json({ token: sealed.token, return: sealed.returnPath ?? '/' });
+  const response = Response.json({ token: sealed.token, return: typeof sealed.returnPath === 'string' && sealed.returnPath.startsWith('/') && !sealed.returnPath.startsWith('//') ? sealed.returnPath : '/' });
   response.headers.set('Cache-Control', 'no-store');
   return response;
 }

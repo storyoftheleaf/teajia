@@ -726,6 +726,8 @@ async function verifyOAuthState(state: string, secret: string): Promise<string |
   let path: string;
   try { path = fromHex(ret); } catch { return null; }
   if (path.startsWith('/curate-drive|')) return path;
+  // An app sign-in keeps its marker; appSignIn.ts validates the challenge and the return was already checked at the start.
+  if (readAppSignIn(path)) return path;
   return googleSignInPath(path);
 }
 
