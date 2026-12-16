@@ -4,6 +4,7 @@ import { Loader2, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../../components/shared/Button';
 import { api } from '../../../lib/api';
+import { selectIsOwnerTier, useAppStore } from '../../../lib/store';
 import type { StockPlacesSplit } from '../../../lib/stockPlacesApi';
 import { useCustomers } from '../../hooks/useAdminData';
 import { LANES } from '../../logisticsMap/lanes';
@@ -200,6 +201,8 @@ const WhereItCanGo: React.FC<{
   word: string;
   onPlace: () => void;
 }> = ({ split, regionOf, seller, word, onPlace }) => {
+  // The logistics map is the owner's (AdminApp route): others read the line without the link.
+  const ownerTier = useAppStore(selectIsOwnerTier);
   const result = teaReach({
     held: split.places.map(place => ({ name: place.name, amount: place.amount, region: regionOf.get(place.id) ?? null })),
     notPlaced: split.not_placed,
@@ -221,11 +224,14 @@ const WhereItCanGo: React.FC<{
           <div className="text-tea-text">{dest.name}</div>
           {options.length ? options.map(option => {
             const lane = option.lanes[option.lanes.length - 1];
+            const from = option.kind === 'held' ? `From ${(option.at ?? []).map(place => `${place.name} ${place.amount}${word}`).join(', ')}` : option.kind === 'seller' ? `Seller posts it from ${option.from}` : `Seller in ${option.from}, through Bali`;
             return (
               <p key={`${option.kind}-${option.from}-${lane.id}`} className="text-ui-12 text-tea-text-sec">
-                <Link to={`/admin/purchase-orders/map?lane=${encodeURIComponent(lane.id)}`} className="text-tea-text underline decoration-tea-border underline-offset-2">
-                  {option.kind === 'held' ? `From ${(option.at ?? []).map(place => `${place.name} ${place.amount}${word}`).join(', ')}` : option.kind === 'seller' ? `Seller posts it from ${option.from}` : `Seller in ${option.from}, through Bali`}
-                </Link>{' · '}{optionLine(option)}
+                {ownerTier ? <Link to={`/admin/purchase-orders/map?lane=${encodeURIComponent(lane.id)}`} className="text-tea-text underline decoration-tea-border underline-offset-2">
+                  {from}
+                </Link> : <span className="text-tea-text">
+                  {from}
+                </span>}{' · '}{optionLine(option)}
               </p>
             );
           }) : <p className="text-ui-12 text-tea-text-sec">No way charted from where this tea is.</p>}
