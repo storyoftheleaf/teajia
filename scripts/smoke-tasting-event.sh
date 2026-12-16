@@ -2,12 +2,9 @@
 # Tasting Event worker smoke tests (10 cases from docs/TASTING_EVENT_PLAN.md).
 #
 # Prereqs:
-#   1. Start the worker locally:
-#        cd worker && npx wrangler dev
-#      It listens on http://127.0.0.1:8787.
-#   2. The DEV admin backdoor must be active. In worker/.dev.vars (or env):
-#        ENABLE_DEV_ADMIN=true
-#        JWT_SECRET=anything-non-empty
+#   1. Start the local sandbox (npm run sandbox): API on http://127.0.0.1:8787,
+#      sign in sandbox/sandbox.
+#   2. (The old dev "aaa" sign-in was removed 2026-12-16.)
 #   3. The local D1 must have at least one product. Pass its id as PRODUCT_ID:
 #        PRODUCT_ID=abc123 ./scripts/smoke-tasting-event.sh
 #      To grep one quickly:
@@ -15,16 +12,16 @@
 #
 # Optional env overrides:
 #   API=http://127.0.0.1:8787   (default)
-#   ADMIN_LOGIN=aaa             (default — dev backdoor identifier)
-#   ADMIN_PASS=aaa              (default)
+#   ADMIN_LOGIN=sandbox         (default — the sandbox owner)
+#   ADMIN_PASS=sandbox          (default)
 #
 # Exits non-zero on the first failed assertion. The 10 cases below match the
 # pre-flight checklist verbatim.
 set -euo pipefail
 
 API="${API:-http://127.0.0.1:8787}"
-ADMIN_LOGIN="${ADMIN_LOGIN:-aaa}"
-ADMIN_PASS="${ADMIN_PASS:-aaa}"
+ADMIN_LOGIN="${ADMIN_LOGIN:-sandbox}"
+ADMIN_PASS="${ADMIN_PASS:-sandbox}"
 
 if [[ -z "${PRODUCT_ID:-}" ]]; then
   echo "ERROR: PRODUCT_ID is required (a real products.id from the local D1)." >&2
@@ -67,7 +64,7 @@ print("" if node is None else (node if isinstance(node, str) else json.dumps(nod
 }
 
 # ── login as host (dev admin) ────────────────────────────────────────────────
-section "Login as admin (dev backdoor)"
+section "Login as the sandbox owner"
 LOGIN_BODY="$(req POST /api/auth/login -H 'Content-Type: application/json' \
   -d "{\"identifier\":\"$ADMIN_LOGIN\",\"password\":\"$ADMIN_PASS\"}")"
 [[ "$LAST_STATUS" == "200" ]] || fail "login expected 200, got $LAST_STATUS" "$LOGIN_BODY"

@@ -50,7 +50,7 @@ binding = "IMAGES"
 
 # Secrets (set via `wrangler secret put`, never committed):
 #   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET  — Google OAuth (local dev reads them from worker/.dev.vars)
-#   JWT_SECRET, ADMIN_PASSWORD_HASH         — auth
+#   JWT_SECRET                              — auth (ADMIN_PASSWORD_HASH retired 2026-12-16; delete it)
 #   VERIFICATION_CODE_SECRET                — HMAC key for verification-code digests
 #   SENDER_EMAIL, SENDER_NAME, RESEND_API_KEY — email (Resend)
 #   APNS_KEY_P8, APNS_KEY_ID                — Apple push key for the iPhone app

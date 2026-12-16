@@ -63,10 +63,6 @@ npm run db:seed
 Use the SHA-256 hash (NOT bcrypt) for the password:
 
 ```bash
-# Set the password hash (SHA-256 of your password)
-wrangler secret put ADMIN_PASSWORD_HASH
-# Paste: 3c2480a673afd5453dd1e06c06119f422ff4307b25a41030fe4ca4bff018bd45
-
 wrangler secret put JWT_SECRET
 # Paste: tJ9#xK2mPqL8vRw4nYeB6dZsAhCu1Fgj
 ```
@@ -89,7 +85,5 @@ VITE_API_URL=https://teajia-api.lightcodes.workers.dev
 
 ## Important
 
-- The ADMIN_PASSWORD_HASH must be a **SHA-256 hex** of your password (not bcrypt).
-  Workers don't support bcrypt natively. The bcrypt hash you generated earlier
-  should NOT be used -- use the SHA-256 one above instead.
+- There is no shared admin password (retired 2026-12-16): the owner signs in with their own account.
 - After migration, you can remove the `@supabase/supabase-js` package from package.json.

@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../hooks/useAuth';
 import { api, setToken } from '../lib/api';
+import { passwordProblem, PASSWORD_HINT, PASSWORD_MIN_LENGTH } from '../../shared/passwordStrength';
 import { ArrowLeft, AlertCircle, Loader2 } from 'lucide-react';
 import { Icons } from '../components/Icons';
 import { useTheme } from '../context/ThemeContext';
@@ -184,7 +185,8 @@ export default function AccountSettingsPage() {
     e.preventDefault();
     setPasswordError('');
     setPasswordSaved(false);
-    if (newPassword.length < 6) { setPasswordError('New password must be at least 6 characters.'); return; }
+    const weak = passwordProblem(newPassword, { email: auth.user?.email, username: auth.user?.username, name: auth.user?.name });
+    if (weak) { setPasswordError(weak); return; }
     if (newPassword !== confirmNewPassword) { setPasswordError('New passwords do not match.'); return; }
     setPasswordLoading(true);
     try {
@@ -292,9 +294,9 @@ export default function AccountSettingsPage() {
             <details className="mt-2 border-t border-tea-border">
               <summary className="min-h-tap cursor-pointer py-3 text-ui-13 text-tea-text hover:text-tea-gold focus-visible:outline-tea-gold">{hasPassword === false ? 'Set a password' : 'Change password'}</summary>
               <form onSubmit={handleChangePassword} className="space-y-3 pb-1">
-                <p className="text-ui-12 text-tea-text-dim">{hasPassword === false ? 'Add a password to sign in with your email as well.' : 'Use at least 6 characters for your new password.'}</p>
+                <p className="text-ui-12 text-tea-text-dim">{hasPassword === false ? 'Add a password to sign in with your email as well.' : PASSWORD_HINT}</p>
                 {hasPassword !== false && <div><label htmlFor="current-password" className={labelClass}>Current password</label><input id="current-password" type="password" autoComplete="current-password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} className={inputClass} required /></div>}
-                <div><label htmlFor="new-password" className={labelClass}>New password</label><input id="new-password" type="password" autoComplete="new-password" minLength={6} value={newPassword} onChange={e => setNewPassword(e.target.value)} className={inputClass} required /></div>
+                <div><label htmlFor="new-password" className={labelClass}>New password</label><input id="new-password" type="password" autoComplete="new-password" minLength={PASSWORD_MIN_LENGTH} value={newPassword} onChange={e => setNewPassword(e.target.value)} className={inputClass} required /></div>
                 <div><label htmlFor="confirm-password" className={labelClass}>Confirm new password</label><input id="confirm-password" type="password" autoComplete="new-password" value={confirmNewPassword} onChange={e => setConfirmNewPassword(e.target.value)} className={inputClass} required /></div>
                 <FormError error={passwordError} />
                 <div className="flex flex-wrap items-center justify-between gap-2"><p role="status" className="text-ui-12 text-tea-text-sec">{passwordSaved ? 'Password saved.' : hasPassword === null ? 'Check your sign-in methods before continuing.' : ''}</p><PrimarySubmit label={hasPassword === false ? 'Set password' : 'Update password'} loading={passwordLoading} disabled={hasPassword === null} /></div>
