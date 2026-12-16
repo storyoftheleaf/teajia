@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:53:52.834Z",
+  "composedAt": "2026-12-16T15:34:26.179Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,20 +11,37 @@
     "form": "Rolled",
     "year": 1990,
     "origin": "Anxi, Fujian, China",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
+    "stockGrams": 120,
+    "pricePerGramUsd": 1.01,
+    "tags": [
+      "roasted honey",
+      "dried longan",
+      "charcoal sweetness",
+      "warm spice"
+    ]
   },
   "entry": {
     "productId": "cba00fb7-dd94-411f-b807-eee6bc1270a1",
     "paragraphs": [
       {
         "layer": "type",
-        "text": "This is [Tieguanyin](tieguanyin:definition), the [oolong](oolong:definition) that shares its name with the cultivar it is made from, grown in [Anxi](anxi:where-it-is), a county of hills and ridges in southern Fujian, inland from Xiamen. The leaf was rolled into tight balls by [wrapping it in cloth](tieguanyin:making), pressing it and drying it a little, again and again, each round drawing it tighter. It was made in 1990, just as the [Tieguanyin boom](anxi:history) was about to change a county that had been among the poorer in the province."
+        "label": "The strain",
+        "text": "[Tieguanyin](tieguanyin:definition) is the name of a tea cultivar and of the oolong made from it, and this lot was made in 1990. The name joins iron and Guanyin, the bodhisattva of mercy. Two [folk stories](tieguanyin:history) tell how it began, both set in Xiping township in the 1700s: in one a farmer named Wei is led to the plant in a dream of Guanyin, and in the other a scholar named Wang presents its tea to the Qianlong emperor, who names it."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "The leaf grew in [Anxi](anxi:where-it-is), a county in southern Fujian, inland from the coast and north of Xiamen, on the southern side of the Daiyun mountains. Tieguanyin fills most of the county's tea land, and Anxi Tieguanyin is a protected name. People value the place for its [weather and ground](anxi:why-tea): warm, wet and misty, with mild winters, on weathered granite that breaks down into acidic, free draining red and yellow soil. Families from Anxi carried the tea and its trade to Southeast Asia, where they opened tea houses."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Tieguanyin leaf is withered in the late afternoon sun, then shaken and rested in rounds, and the shaking bruises its edges red while the middle stays green. It is fixed in a hot pan or drum and then given [cloth wrap rolling](tieguanyin:making): wrapped in cloth, rolled and pressed, dried a little and wrapped again, several times over. Each round tightens the leaf until it holds the rolled shape that opens slowly in the cup."
       },
       {
         "layer": "age",
-        "text": "At thirty-six years it falls in the third kind the trade sorts Tieguanyin into, [chenxiang, or old Tie](tieguanyin:styles): tea kept for years, not drunk fresh. The [light style](tieguanyin:ageing) goes stale quickly, so the heavier roasted kind is the one usually put away, and it is rested until the fire of the roast has settled."
+        "label": "The years",
+        "text": "Thirty-six years have passed since 1990. Anxi Tieguanyin is sorted into a light fragrance kind, a strong fragrance kind, and a third kind for tea kept for years, called chenxiang or [old Tie](tieguanyin:styles). The roasted style is the older of the first two, and the light green style is the newer one that took over in Anxi during the 1990s."
       }
     ],
     "notice": {
@@ -33,6 +50,8 @@
       "text": "A smoother, rounder, softer cup with the fire gone, a liquor turned orange-red or reddish-brown, and often a soft fruity sourness."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -43,7 +62,7 @@
       "rev": 1
     },
     {
-      "claimId": "oolong:definition",
+      "claimId": "tieguanyin:history",
       "rev": 1
     },
     {
@@ -51,19 +70,15 @@
       "rev": 1
     },
     {
+      "claimId": "anxi:why-tea",
+      "rev": 1
+    },
+    {
       "claimId": "tieguanyin:making",
       "rev": 1
     },
     {
-      "claimId": "anxi:history",
-      "rev": 1
-    },
-    {
       "claimId": "tieguanyin:styles",
-      "rev": 1
-    },
-    {
-      "claimId": "tieguanyin:ageing",
       "rev": 1
     },
     {
@@ -73,5 +88,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:52.024Z"
+  "approvedAt": "2026-12-16T15:34:53.125Z"
 }

@@ -1,6 +1,6 @@
 {
-  "status": "approved",
-  "composedAt": "2026-11-25T15:43:13.940Z",
+  "status": "draft",
+  "composedAt": "2026-12-16T15:34:26.194Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 1997,
     "origin": "Yunnan, China",
     "stockGrams": 280,
-    "pricePerGramUsd": 1.57,
+    "pricePerGramUsd": 1.53,
     "tags": [
       "dense earth",
       "dark chocolate",
@@ -24,12 +24,19 @@
     "productId": "88774ca9-5550-4abc-9d50-a60d71775b40",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "An iron cake, or tie bing, of [ripe pu’er](shou:definition) from Yunnan, made in 1997 and pressed with a hydraulic press rather than in a stone mould. The press packs the leaf far harder and denser than stone does, and that density slows the cake’s ageing, so the outside of the cake changes faster than its heart."
+        "layer": "grade",
+        "label": "The grade",
+        "text": "This is a cake of ripe pu’er from Yunnan, made in 1997. [Yellow Label](yellow-label:definition) is a trade name taken from a label’s colour, not the mark of one maker, and cakes sold under it come from different factories and different years, in both ripe and raw tea and in several shapes. So the name places this cake in a family of trade names, and its year, 1997, tells you more about it than the colour does."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Its leaf was fermented in a warm, damp pile before it was pressed, the step that makes a tea [ripe pu’er](shou:definition). The pile was developed to give in weeks what Hong Kong and Guangdong drinkers had known only from raw pu’er kept for years. In [wet piling](shou:wet-piling), sun-dried leaf is wetted and heaped, and because the microbes make the heat themselves, the heap is covered, turned about once a week to let air in, and kept below about 65°C so the leaf does not char. After one to two months the leaf is dried, and each maker decides [how far to take the pile](shou:piling-today), from a light fermentation to a heavy one."
       },
       {
         "layer": "age",
-        "text": "It comes from the style’s third decade, twenty-four years after the [wet-pile method](shou:wet-piling) reached production in 1973. At twenty-nine years the cake counts as [aged ripe pu’er](shou:age-aged), where storage shapes it as much as the years do."
+        "label": "The years",
+        "text": "Yunnan learned the method recently. In 1973 a team of seven from the Kunming, Menghai and Xiaguan factories went to the Guangzhou tea factory to [study its piling](shou:piling-1973), and by 1975 Menghai’s way had settled into the ripe pu’er made today. A cake from 1997 came twenty-four years after that trip, in the style’s third decade. At twenty-nine years old, it is far past the ten years after which the trade counts a ripe pu’er as [aged](shou:age-aged), and its leaf keeps changing slowly with the air and moisture around it, so where a cake has spent its years shapes it as much as how many years it has."
       }
     ],
     "notice": {
@@ -39,11 +46,17 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
+    {
+      "claimId": "yellow-label:definition",
+      "rev": null
+    },
     {
       "claimId": "shou:definition",
       "rev": 1
@@ -51,6 +64,14 @@
     {
       "claimId": "shou:wet-piling",
       "rev": 2
+    },
+    {
+      "claimId": "shou:piling-today",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:piling-1973",
+      "rev": 1
     },
     {
       "claimId": "shou:age-aged",
@@ -62,6 +83,5 @@
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:47.381Z"
+  "unsupported": []
 }

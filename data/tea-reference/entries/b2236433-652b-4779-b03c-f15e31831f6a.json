@@ -1,0 +1,86 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-16T15:34:26.196Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "b2236433-652b-4779-b03c-f15e31831f6a",
+    "name": "Liao Fu",
+    "chineseName": "廖福甲级",
+    "type": "Dark",
+    "form": "Loose",
+    "year": 1980,
+    "origin": "Northern Vietnam wild tea trees, on the Yunnan border, Vietnam",
+    "stockGrams": 65,
+    "pricePerGramUsd": 0.92,
+    "tags": [
+      "earthy sweetness",
+      "betel nut",
+      "smooth wood",
+      "light cooling"
+    ]
+  },
+  "entry": {
+    "productId": "b2236433-652b-4779-b03c-f15e31831f6a",
+    "paragraphs": [
+      {
+        "layer": "lot",
+        "label": "The tree",
+        "text": "This leaf was picked from wild tea trees in northern Vietnam, on the border with Yunnan, and made into a loose [dark tea](dark:definition) in 1980. That puts it among the teas whose made leaf is left to change in warmth and moisture, where microbes and the leaf's own chemistry slowly darken and mellow it."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Most dark tea is heated first and then [rolled gently](dark:making), because the large, mature leaf it uses is tough and breaks if it is worked hard. It is then piled, and the heap is turned to keep its heat in range while warmth, moisture and microbes do the darkening, before drying stops the change and makes the tea steady enough to keep. Dark tea grew up as [border tea](dark:why), carried for months to Tibet, Mongolia and China's northwest, which is why so much of it was pressed into bricks, cakes and logs. Some is still sold loose, as this one is."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "Forty-six years have passed since 1980. Dark tea is [made to be kept](dark:ageing), and the trade values it more as the years go on. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, and others warmer and more humid for a faster, deeper one."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "dark tea",
+      "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker."
+    },
+    "missing": [
+      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:making",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:why",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [
+    {
+      "sentence": "Some has always been sold loose, as this one is.",
+      "words": "Some has always been sold loose",
+      "why": "The claim says only that some dark tea is still sold loose; 'always' (a historical claim) is not supported."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:54.679Z"
+}
