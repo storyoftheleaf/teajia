@@ -70,7 +70,7 @@ import { hostRecord, hostRecordFileName, hostsAnyTable } from './hostRecord';
 import { advanceWaitingLists, cancelGuestSeat, NEXT_WAITLIST_POSITION_SQL, offerFreedSeats, offerNextAsMain, offerOn, offerShownUntil, recordSeatNotice, releaseSeats, seatNoticesFor, sessionHasBegun } from './waitingList';
 import { hostTableTeas, menuProductJoins, readTableTeas, saveTableTeas, searchTableTeas, shopTeaAddressColumns, shopTeaPath, tableTeaPhotoPrefix } from './hostTableTeas';
 import { guardGuideWrite, keepTableWay, readTableWay, readTableWayInput, saveTableWay, signWayForHost } from './hostTableWay';
-import { addTeaSpace, chooseYourTable, findTeaSpace, readNewTableSpace, readYourTable, setTableTeaSpace, setTeaSpacePhoto, undoYourTable, withYourTable, yourTableAreaSql, type YourTablePlace } from './yourTablePlace';
+import { addTeaSpace, chooseYourTable, findTeaSpace, readNewTableSpace, readYourTable, setTableTeaSpace, setTeaSpacePhoto, teaSpaceTimeZone, undoYourTable, withYourTable, yourTableAreaSql, type YourTablePlace } from './yourTablePlace';
 import { yourTablePlaceOpen } from '../../src/lib/yourTablePlace';
 import { teaHousesOpen } from '../../src/lib/teaHouses';
 import { launch4RouteClosed, openRoutes } from './launch4Closed';
@@ -18572,8 +18572,12 @@ const handleCreateHostedTable: Handler = async (request, env) => {
   // Someone else's shown space (Adrian, 2026-12-05): the table waits for its owner's yes.
   const otherSpace = 'refused' in space && space.refused.status === 404 && !input.past ? await readOtherSpace(env.DB, account.id, body?.place_id) : null;
   if ('refused' in space && !otherSpace) return restError(space.refused.status, space.refused.error, space.refused.code);
+  // The table keeps its tea space's hour, not the hour of the device it was made on (C4).
+  const spaceId = otherSpace ? otherSpace.id : 'refused' in space ? null : space.place_id;
+  const spaceZone = spaceId ? await teaSpaceTimeZone(env.DB, spaceId) : null;
   const table = await createHostedTable(env.DB, {
-    ...input, area: otherSpace ? otherSpace.area : area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),
+    ...input, ...(spaceZone && validTimeZone(spaceZone) ? { timezone: spaceZone } : {}),
+    area: otherSpace ? otherSpace.area : area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),
     held: Boolean(otherSpace),
   });
   // The stub (hostTable.ts) returns null until slice H3 builds it.
