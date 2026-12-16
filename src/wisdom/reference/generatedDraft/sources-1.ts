@@ -194,6 +194,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2023.1287802/full"
   },
   {
+    "sourceId": "ginseng-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Ginseng",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Ginseng"
+  },
+  {
     "sourceId": "global-tea-hut-2012-11-p26",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Tea magazine",
@@ -230,6 +239,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://globalteahut.org"
   },
   {
+    "sourceId": "global-tea-hut-2017-03-p41",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Tasting Aged Liu An, by Zhang Yaoyue, Global Tea Hut, March 2017",
+    "author": "",
+    "publishedDate": "2017",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2017-05-p17",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Tea magazine",
@@ -254,6 +272,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "A Tour of Dehong, by Luo Yingyin, Global Tea Hut, August 2017",
     "author": "",
     "publishedDate": "2017-08",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-11-p49",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Shou Puerh Culture in Hong Kong, by Chen Ganbang, Global Tea Hut, November 2017",
+    "author": "",
+    "publishedDate": "2017",
     "url": "https://globalteahut.org"
   },
   {

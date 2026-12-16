@@ -2970,6 +2970,69 @@
               "section_key": "ageing-tcm"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D75CD715E4EF55C5AF85829E",
+          "locator": {
+            "heading": "The Changes of Time",
+            "section": "The Changes of Time",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d75cd715e4ef55c5af85829edbc03621ad881600df66722ca5abc69083abbb2b",
+          "uses": [
+            {
+              "page_id": "shen-xiang",
+              "section_key": "taste"
+            },
+            {
+              "page_id": "shen-xiang",
+              "section_key": "definition-tcm"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D6C9A29779D98B88632E90D2",
+          "locator": {
+            "heading": "The Changes of Time",
+            "section": "The Changes of Time",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d6c9a29779d98b88632e90d26ff109aefc6d0e21ec82c67dbfb42b3e6bdeb19b",
+          "uses": [
+            {
+              "page_id": "shen-xiang",
+              "section_key": "taste"
+            },
+            {
+              "page_id": "shen-xiang",
+              "section_key": "definition-tcm"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4EBF7A5E33245A1EFC9C64B3",
+          "locator": {
+            "heading": "The Changes of Time",
+            "section": "The Changes of Time",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4ebf7a5e33245a1efc9c64b37939ad3a93482e7fe68b8f8f539b5fe1599c15d2",
+          "uses": [
+            {
+              "page_id": "shen-xiang",
+              "section_key": "taste"
+            },
+            {
+              "page_id": "shen-xiang",
+              "section_key": "definition-tcm"
+            }
+          ]
         }
       ]
     },
@@ -3113,6 +3176,153 @@
             {
               "page_id": "shen-xiang",
               "section_key": "where-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-11-p49",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "Shou Puerh Culture in Hong Kong, by Chen Ganbang, Global Tea Hut, November 2017",
+        "url": "https://globalteahut.org",
+        "published_date": "2017"
+      },
+      "original_title": "Shou Puerh Culture in Hong Kong",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6D272391AFD21C2783F726CF",
+          "locator": {
+            "heading": "Shou Puerh Cakes From 1992",
+            "section": "Shou Puerh Cakes From 1992",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6d272391afd21c2783f726cf3dd97ccbcaa8edd87e024891216c06dc51c415b6",
+          "uses": [
+            {
+              "page_id": "shen-xiang",
+              "section_key": "where-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-87B34ADDB34568CB04DCDEDE",
+          "locator": {
+            "heading": "Shou Puerh Cakes From 1992",
+            "section": "Shou Puerh Cakes From 1992",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "87b34addb34568cb04dcdedefe27b7335d2bf6e1e95979875b401812923beee8",
+          "uses": [
+            {
+              "page_id": "shen-xiang",
+              "section_key": "where-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2EF24952B7D7977B16590579",
+          "locator": {
+            "heading": "Shou Puerh Cakes From 1992",
+            "section": "Shou Puerh Cakes From 1992",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2ef24952b7d7977b165905791fdf7e95977287608defe2ed23913fdac5329ea8",
+          "uses": [
+            {
+              "page_id": "shen-xiang",
+              "section_key": "where-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2017-03-p41",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Tea magazine",
+        "title": "Tasting Aged Liu An, by Zhang Yaoyue, Global Tea Hut, March 2017",
+        "url": "https://globalteahut.org",
+        "published_date": "2017"
+      },
+      "original_title": "Tasting Aged Liu An",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3982A7F6EA8D76DED7E7FC31",
+          "locator": {
+            "heading": "Tasting Liu An Tea",
+            "section": "Tasting Liu An Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3982a7f6ea8d76ded7e7fc319bcb517b9f490f9608df9475e47900b2460b306b",
+          "uses": [
+            {
+              "page_id": "shen-xiang",
+              "section_key": "infusions"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5ADB3C41B178E79D7ABC13A3",
+          "locator": {
+            "heading": "Tasting Liu An Tea",
+            "section": "Tasting Liu An Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5adb3c41b178e79d7abc13a3138fdeecffbedb957dcaab36a00e09a1858159a9",
+          "uses": [
+            {
+              "page_id": "shen-xiang",
+              "section_key": "infusions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ginseng-enwiki",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "English Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Ginseng",
+        "url": "https://en.wikipedia.org/wiki/Ginseng",
+        "published_date": ""
+      },
+      "original_title": "Ginseng",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-470FFF6F248C9E0A9F3FDE9C",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "470fff6f248c9e0a9f3fde9c58d12ade283ca842dd9c70a2cdca272eaf0dbf9b",
+          "uses": [
+            {
+              "page_id": "shen-xiang",
+              "section_key": "definition-tcm"
             }
           ]
         }

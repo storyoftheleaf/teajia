@@ -839,6 +839,10 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "参香",
     "classOf": "any",
     "sourceIds": [
+      "ginseng-enwiki",
+      "global-tea-hut-2017-03-p41",
+      "global-tea-hut-2017-05-p17",
+      "global-tea-hut-2017-11-p49",
       "raw-puer-storage-volatiles-2025"
     ],
     "sections": [
@@ -853,10 +857,39 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "taste",
+        "label": "In the cup",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p17"
+        ]
+      },
+      {
+        "key": "infusions",
+        "label": "Across the steeps",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p41"
+        ]
+      },
+      {
         "key": "where-why",
         "label": "What the years do to the scent",
         "sourceIds": [
           "raw-puer-storage-volatiles-2025"
+        ]
+      },
+      {
+        "key": "where-history",
+        "label": "Hong Kong's ginseng teas",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p49"
+        ]
+      },
+      {
+        "key": "definition-tcm",
+        "label": "A tonic, slowly",
+        "sourceIds": [
+          "ginseng-enwiki",
+          "global-tea-hut-2017-05-p17"
         ]
       },
       {

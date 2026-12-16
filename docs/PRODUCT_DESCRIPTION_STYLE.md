@@ -82,7 +82,7 @@ tea's own text, then its strain and place, then what people notice.
 
 What About this tea talks about, how deep, and in which order is
 [TEA_LADDERS.md](TEA_LADDERS.md): a short paragraph for each step the tea stands
-on, labelled and in order (the tree, the strain, the place, the scent, the making
+on, labelled and in order (the tree, the strain, the place, the aroma (a flavour too), the making
 and years), each saying only what the box didn't, then what people notice in the
 narrowest kind last. The years sit just above the notice, so an aged tea's years
 and "aged ... in general" read together (Adrian, 2026-12-15 14:40). No brewing, price, stock, freight or vendor names, and no
