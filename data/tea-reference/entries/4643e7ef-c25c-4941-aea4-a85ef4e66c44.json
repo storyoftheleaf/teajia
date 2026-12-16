@@ -24,7 +24,7 @@
       {
         "layer": "place",
         "label": "The place",
-        "text": "This tea comes from Guangxi, the region of southern China whose famous dark tea is Liu Bao. The name belongs to Liubao, a town in [Cangwu, a county under Wuzhou](guangxi:wuzhou-and-cangwu), the city in eastern Guangxi that anchors the trade. Wuzhou sits near the Tropic of Cancer in warm, wet hills and forest, and the trade ties that [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages, because the microbes that shape a dark tea like it. For generations the tea went down the river and out by sea to [the tin mines of Malaya](liu-bao:nanyang-trade), where Chinese miners drank it far from home."
+        "text": "This tea comes from Guangxi, the region of southern China whose famous dark tea is Liu Bao. The name belongs to Liubao, a town in [Cangwu, a county under Wuzhou](guangxi:wuzhou-and-cangwu), the city in eastern Guangxi that anchors the trade. Wuzhou sits near the Tropic of Cancer in warm, wet hills and forest, and the trade ties that [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages, because the microbes that shape a dark tea do well in it. For generations the tea went down the river and out by sea to [the tin mines of Malaya](liu-bao:nanyang-trade), where Chinese miners drank it far from home."
       },
       {
         "layer": "type",
@@ -34,7 +34,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "66 years have passed since this puck was pressed. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten, and the trade holds that how a tea was kept matters as much as how long. It was made in hard years for the style. From the late 1930s [war and blockade cut the river trade](liu-bao:history), and in the decades after, production fell further as the planned economy changed who could buy and sell tea."
+        "text": "Sixty-six years have passed since this puck was pressed. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten, and how a tea was kept matters as much as how long. It was made in hard years for the style. From the late 1930s [war and blockade cut the river trade](liu-bao:history), and in the decades after, production fell further as the planned economy changed who could buy and sell tea."
       }
     ],
     "notice": {
