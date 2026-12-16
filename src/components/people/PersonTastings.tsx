@@ -83,6 +83,7 @@ function PhotographGrid({ tasting }: { tasting: FamilyPersonTasting }) {
     height: photo.small_height,
     shape: photo.shape,
     frame: photo.frame,
+    film: photo.film ?? null,
     alt: `Photograph of ${tasting.name}`,
   });
   const open = tasting.photographs.find(photo => photo.id === openId) ?? null;

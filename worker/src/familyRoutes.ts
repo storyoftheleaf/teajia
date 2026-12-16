@@ -40,7 +40,7 @@ import { PHOTO_TASTING_NOT_HIDDEN } from './familyPersonTastings';
 import { teaTableOpen } from '../../src/lib/teaTable';
 import { ensureFamilyPage } from './familyPages';
 import { describeReports, familyFeedbackRoutes } from './familyFeedback';
-import { signPhotograph } from './familyMedia';
+import { filmOfRow, signPhotograph } from './familyMedia';
 import { acknowledgementOpen, photographBy } from './photographCredit';
 import { yourTablePageOpen } from '../../src/lib/yourTablePage';
 import { fixTeaVoiceText, hasTeaVoiceProvider, transcribeTeaVoice, TeaVoiceTranscriptionError, type TeaVoiceEnvironment } from './curateVoiceTranscription';
@@ -135,6 +135,7 @@ type PhotoRow = {
   small_width: number; small_height: number; share_state: FamilyShareState; offered_at: string | null;
   shop_use: FamilyOfferedPhotograph['shop_use']; removed_by_member_at: string | null; created_at: string;
   shape?: string | null; frame?: string | null; credit_name_shown?: number | null;
+  film_youtube_id?: string | null; film_key?: string | null;
 };
 
 /** The photographer said yes to "photograph by <first name>". Absent or anything else is no. */
@@ -154,7 +155,7 @@ function ownPhoto(row: PhotoRow): FamilyPhotograph {
     full_url: mediaUrl(row.full_key), small_url: mediaUrl(row.small_key),
     full_width: Number(row.full_width), full_height: Number(row.full_height),
     small_width: Number(row.small_width), small_height: Number(row.small_height),
-    share_state: row.share_state, shape: shapeOf(row), frame: frameOf(row), credit_name_shown: nameShown(row), created_at: row.created_at,
+    share_state: row.share_state, shape: shapeOf(row), frame: frameOf(row), credit_name_shown: nameShown(row), film: filmOfRow(row), created_at: row.created_at,
   };
 }
 
@@ -165,6 +166,7 @@ function photoParts(row: AuthoredRow) {
     id: row.id, full_url: mediaUrl(row.full_key), small_url: mediaUrl(row.small_key),
     full_width: Number(row.full_width), full_height: Number(row.full_height),
     small_width: Number(row.small_width), small_height: Number(row.small_height), shape: shapeOf(row), frame: frameOf(row),
+    film: filmOfRow(row),
   };
 }
 

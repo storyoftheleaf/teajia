@@ -4801,3 +4801,6 @@ CREATE TABLE IF NOT EXISTS logistics_map_fills (
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (account_id, fill_key)
 );
+-- A film a member photograph carries: a YouTube id or a file beside it (migration 0192, worker/src/familyPhotoStore.ts).
+ALTER TABLE member_photographs ADD COLUMN film_youtube_id TEXT;
+ALTER TABLE member_photographs ADD COLUMN film_key TEXT;
