@@ -118,3 +118,29 @@ it('tells a person they were tagged in a guest photo until they look', async () 
   await seen(new Request('https://teajia.test/api/me/tagged/pp1/seen', { method: 'POST', headers: { 'Test-User': 'ana' } }), { DB: db as unknown as D1Database }, { permissionId: 'pp1' });
   expect((await call('ana')).body!.tagged).toEqual([]);
 });
+
+it("tells a shop's owner of teas asked back and article offers, and anyone of a connection ask", async () => {
+  db.exec(`
+    PRAGMA foreign_keys = OFF;
+    UPDATE account_members SET role = 'owner' WHERE account_id = 'shop-b' AND user_id = 'ana';
+    UPDATE account_members SET role = 'staff' WHERE account_id = 'shop-a' AND user_id = 'maya';
+    INSERT INTO products (id, account_id, product_name, given_name, type) VALUES ('liubao', 'shop-b', 'Liu Bao 2008', 'Old Liu Bao', 'Dark');
+    INSERT INTO restock_requests (id, account_id, product_id, requester_user_id, status, created_at) VALUES
+      ('rs1', 'shop-b', 'liubao', 'maya', 'open', '2026-12-14 08:00:00'),
+      ('rs2', 'shop-b', 'liubao', 'ana', 'open', '2026-12-14 09:00:00');
+    INSERT INTO host_article_offers (id, account_id, writer_user_id, submission_id, title, body, photo_ids, credit, author_name, status) VALUES
+      ('ao1', 'shop-b', 'maya', 's1', 'Rain on the roof', 'x', '[]', 1, 'Maya', 'offered'),
+      ('ao2', 'shop-b', 'maya', 's2', 'Old news', 'x', '[]', 0, NULL, 'declined');
+    INSERT INTO connection_invites (id, from_user_id, to_user_id, status, created_at) VALUES
+      ('ci1', 'ana', 'maya', 'pending', '2026-12-15T08:00:00Z'),
+      ('ci2', 'ana', 'maya', 'accepted', '2026-12-14T08:00:00Z');
+  `);
+  const ana = (await call('ana')).body!;
+  expect(ana.restock).toEqual([expect.objectContaining({ product_id: 'liubao', name: 'Old Liu Bao', count: 2 })]);
+  expect(ana.article_offers).toEqual([expect.objectContaining({ id: 'ao1', title: 'Rain on the roof', by: 'Maya' })]);
+  expect(ana.connect_asks).toEqual([]);
+  const maya = (await call('maya')).body!;
+  expect(maya.restock, 'staff are not the owner').toEqual([]);
+  expect(maya.connect_asks).toEqual([expect.objectContaining({ id: 'ci1', name: 'ana' })]);
+  expect(maya.waiting).toBe(1);
+});

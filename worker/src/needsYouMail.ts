@@ -13,10 +13,12 @@
 // myNeedsYou.ts reads it for one person. Each thing is remembered once per
 // person (needs_you_seen), so it is told about once, and only while it still
 // waits. A failed send is tried again on the next tick. The host also hears,
-// half a day after a table ends, to save who came; a guest, of a photograph they are in.
+// half a day after a table ends, to save who came; a guest, of a photograph they
+// are in; a shop's owner, of a tea asked back or an article offered; anyone, of
+// someone asking to connect.
 import { hasApprovedSeatSourceSql } from './seatRequest';
 import { escape } from './hostSeatEmail';
-import { NOBODY_SAVED, TAGGED_SHOWN } from './myNeedsYou';
+import { ARTICLE_OFFERED, CONNECT_PENDING, NOBODY_SAVED, RESTOCK_OPEN, TAGGED_SHOWN } from './myNeedsYou';
 import { sessionInstant, sessionEndsAt } from '../../shared/sessionEnd';
 import type { PushDevice, PushNote, PushResult } from './apnsPush';
 
@@ -29,7 +31,7 @@ const HOUR_MS = 60 * 60 * 1000;
 /** How many people one tick writes to, at most. */
 const PEOPLE_PER_TICK = 25;
 
-export type NeedKind = 'offer' | 'seat' | 'photo' | 'tea' | 'space' | 'came' | 'tagged';
+export type NeedKind = 'offer' | 'seat' | 'photo' | 'tea' | 'space' | 'came' | 'tagged' | 'restock' | 'article' | 'connect';
 export interface WaitingThing { user_id: string; key: string; kind: NeedKind; table: string }
 
 /** Everything that waits on anyone just now, each with whose it is. */
@@ -39,7 +41,7 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
   const live = `e.host_user_id IS NOT NULL AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'archived')`;
   // D1 allows five terms in one compound SELECT, so offers and the rest are two reads in one batch.
   type Row = { user_id: string; key: string; kind: NeedKind; tbl: string | null };
-  const [offers, rest] = await db.batch<Row>([db.prepare(
+  const [offers, rest, shop] = await db.batch<Row>([db.prepare(
     `SELECT a.user_id, 'offer:' || a.id AS key, 'offer' AS kind, e.title AS tbl
        FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
       WHERE a.user_id IS NOT NULL AND a.status = 'waitlist' AND a.claim_expires_at IS NOT NULL
@@ -85,8 +87,19 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
         AND datetime(COALESCE(e.event_end_date, e.event_date)) BETWEEN datetime(?, '-30 days') AND datetime(?, '-12 hours')
         AND ${NOBODY_SAVED}
       LIMIT 2000`,
-  ).bind(at, at, at, at, at)]);
-  return [...(offers.results ?? []), ...(rest.results ?? [])].map(row => ({ user_id: row.user_id, key: row.key, kind: row.kind, table: (row.tbl ?? '').trim() || 'your table' }));
+  ).bind(at, at, at, at, at), db.prepare(
+    `SELECT m.user_id AS user_id, 'restock:' || r.id AS key, 'restock' AS kind,
+            COALESCE(NULLIF(p.given_name, ''), p.product_name, 'a tea') AS tbl
+         ${RESTOCK_OPEN}
+     UNION ALL
+     SELECT m.user_id, 'article:' || h.id, 'article', h.title
+         ${ARTICLE_OFFERED}
+     UNION ALL
+     SELECT c.to_user_id, 'connect:' || c.id, 'connect', COALESCE(NULLIF(f.name, ''), f.username, 'Someone')
+         ${CONNECT_PENDING}
+      LIMIT 1000`,
+  )]);
+  return [...(offers.results ?? []), ...(rest.results ?? []), ...(shop.results ?? [])].map(row => ({ user_id: row.user_id, key: row.key, kind: row.kind, table: (row.tbl ?? '').trim() || 'your table' }));
 }
 
 const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
@@ -108,6 +121,9 @@ function lines(things: WaitingThing[]): string[] {
     if (kind === 'photo') return n === 1 ? `A guest offered a photograph to ${table}.` : `Guests offered ${count(n)} photographs to ${table}.`;
     if (kind === 'tea') return n === 1 ? `A guest asked for a tea at ${table}.` : `Guests asked for ${count(n)} teas at ${table}.`;
     if (kind === 'came') return `Save who came at ${table}, so your guests can open their after-sit page.`;
+    if (kind === 'restock') return n === 1 ? `Someone asks for ${table} to come back.` : `${cap(count(n))} people ask for ${table} to come back.`;
+    if (kind === 'article') return `A host offered an article: ${table}.`;
+    if (kind === 'connect') return `${table} asks to connect with you on Teajia.`;
     if (kind === 'tagged') return n === 1 ? `You are in a photograph from ${table}.` : `You are in ${count(n)} photographs from ${table}.`;
     return n === 1 ? `A host asks to pour ${table} at your tea space.` : `${cap(count(n))} hosts ask to pour at your tea space.`;
   });

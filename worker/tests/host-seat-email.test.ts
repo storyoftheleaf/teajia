@@ -145,6 +145,26 @@ describe('after the table', () => {
     expect(sent[0].subject).toBe('Save who came at Rain tea, so your guests can open their after-sit page');
   });
 
+  it("tells a shop's owner of a tea asked back and an article offered, and a person of a connection ask", async () => {
+    seedIdentity(db, { userId: 'mei', accountId: 'mei-unused', publicEnabled: false });
+    db.sqlite.prepare('UPDATE users SET email = ?, name = ? WHERE id = ?').run('mei@guest.test', 'Mei', 'mei');
+    db.sqlite.exec(`
+      PRAGMA foreign_keys = OFF;
+      INSERT INTO products (id, account_id, product_name, type) VALUES ('liubao', 'cy-home', 'Liu Bao 2008', 'Dark');
+      INSERT INTO restock_requests (id, account_id, product_id, requester_user_id, status) VALUES ('rs1', 'cy-home', 'liubao', 'mei', 'open');
+      INSERT INTO host_article_offers (id, account_id, writer_user_id, submission_id, title, body, photo_ids, credit, status)
+        VALUES ('ao1', 'cy-home', 'mei', 's1', 'Rain on the roof', 'x', '[]', 0, 'offered');
+      INSERT INTO connection_invites (id, from_user_id, to_user_id, status, created_at) VALUES ('ci1', 'cy', 'mei', 'pending', '2026-12-11T08:00:00Z');
+    `);
+    await tick(new Date('2026-12-11T09:00:00Z'));
+    const cy = sent.filter(mail => mail.to === 'cy@host.test');
+    expect(cy).toHaveLength(1);
+    expect(cy[0].html).toContain('Someone asks for Liu Bao 2008 to come back.');
+    expect(cy[0].html).toContain('A host offered an article: Rain on the roof.');
+    const mei = sent.filter(mail => mail.to === 'mei@guest.test');
+    expect(mei.map(mail => mail.subject)).toEqual(['Cy asks to connect with you on Teajia']);
+  });
+
   it('tells a guest once of a photograph from the sit they are in', async () => {
     seedIdentity(db, { userId: 'mei', accountId: 'mei-unused', publicEnabled: false });
     db.sqlite.prepare('UPDATE users SET email = ? WHERE id = ?').run('mei@guest.test', 'mei');
