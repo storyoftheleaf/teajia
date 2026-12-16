@@ -1,0 +1,159 @@
+/* The home page's closing section: the hanging scroll (src/pages/home/HangingScroll.tsx).
+   Loaded with that component, only as the section comes near. Colours and the odd type sizes are the
+   --hs-* entries in tokens.css; the layout lengths below are this section's own. */
+
+.hs-root { --hs-spot-x: 50%; --hs-spot-y: 16%; --hs-spot-a: 0; --hs-pos: 0; --hs-out: 0; --hs-dim: .56;
+  /* The page's bottom padding under the bar is undone on a phone, so the wall runs to the window's end; the ending
+     puts it back (pb-nav-gap-lg). */
+  margin-bottom: calc(-2rem - 80px - env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 1024px) { .hs-root { margin-bottom: 0; } }
+/* The sheet is --hs-w wide; the rollers' sizes follow from the photographs. */
+.hs-desk, .hs-ph { --hs-top: calc(var(--hs-w) * .3213); --hs-bot: calc(var(--hs-w) * .248); --hs-h: calc(var(--hs-w) * var(--hs-ratio)); }
+.hs-wall { position: relative; overflow: clip; background: rgb(var(--hs-wall-rgb)); }
+.hs-grain { position: absolute; inset: 0; z-index: 20; pointer-events: none; background-image: var(--hs-grain); opacity: .05; }
+
+/* ── Type: one 28px line on desktop, 26px on the phone; everything sits on it or on its half ── */
+.hs-desk { --hs-l: 28px; }
+.hs-ph { --hs-l: 26px; }
+.hs-body { font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: var(--hs-l); text-wrap: pretty; }
+.hs-say { font-family: var(--font-display); font-style: italic; font-weight: 400; }
+/* Small capitals in the display face, opened up. */
+.hs-sc { font-family: var(--font-display); font-weight: 500; font-variant-caps: all-small-caps; font-variant-numeric: lining-nums;
+  font-size: var(--fs-ui-20); line-height: var(--hs-l); letter-spacing: .16em; }
+.hs-sc.hs-label { font-size: var(--fs-ui-18); letter-spacing: .2em; }
+.hs-ph .hs-links.hs-sc { font-size: var(--fs-ui-17); letter-spacing: .14em; }
+
+/* The house: the mark, what it is, the entry for its two halves, and the line that opens the scroll. */
+.hs-house { color: var(--tea-text-sec); }
+.hs-house .hs-logo { display: block; height: calc(var(--hs-l) * 2); width: auto; }
+.hs-house .hs-what { margin-top: var(--hs-l); }
+.hs-house .hs-entry { margin-top: var(--hs-l); font-family: var(--font-display); font-size: var(--hs-fs-entry); line-height: var(--hs-l); color: var(--tea-text);
+  display: grid; grid-template-columns: max-content max-content 1fr; column-gap: .42em; }
+.hs-house .hs-entry dt { grid-column: 1; }
+.hs-house .hs-entry dd { display: contents; }
+.hs-house .hs-entry .hs-dot { color: var(--tea-text-dim); }
+.hs-house .hs-entry i { color: var(--tea-text-sec); }
+.hs-house .hs-entry .hs-gold { color: var(--tea-gold-lt); }
+.hs-house .hs-entry .hs-gold ~ dd i { color: var(--tea-text); }
+.hs-house .hs-three { margin-top: calc(var(--hs-l) * .5); color: var(--tea-text-sec); }
+
+/* ── The hanging scroll: three photographs joined at the brocade seams ── */
+.hs-scroll { position: relative; width: var(--hs-w); height: var(--hs-h); }
+.hs-scroll img { display: block; max-width: none; user-select: none; }
+.hs-cap { position: absolute; pointer-events: none; height: auto; }
+.hs-cap-top { bottom: calc(100% - 1px); left: calc(var(--hs-w) * -.1939); width: calc(var(--hs-w) * 1.3908); filter: brightness(.96); }
+.hs-cap-bot { top: calc(100% - 1px); left: calc(var(--hs-w) * -.131); width: calc(var(--hs-w) * 1.263); filter: brightness(.9); }
+/* Lamp light on the wall above the scroll. */
+.hs-halo { position: absolute; left: -110%; right: -110%; top: calc(var(--hs-top) * -3.6); height: calc(var(--hs-w) * 2.9); pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(var(--hs-lamp-rgb) / .2), rgb(var(--hs-lamp-rgb) / .07) 55%, transparent 100%); }
+.hs-sheet { position: absolute; inset: 0; overflow: hidden; background: rgb(var(--hs-sheet-rgb));
+  box-shadow: 0 calc(var(--hs-w) * .07) calc(var(--hs-w) * .16) rgb(var(--tea-shadow-rgb) / .7), calc(var(--hs-w) * -.03) calc(var(--hs-w) * .04) calc(var(--hs-w) * .09) rgb(var(--tea-shadow-rgb) / .5), 0 0 2px rgb(var(--tea-shadow-rgb) / .8); }
+.hs-sheet > img { position: absolute; left: 0; top: 0; inline-size: 100%; block-size: 100%; }
+/* The room is dim; the lamp opens on the character being written and moves on with the brush. */
+.hs-dim, .hs-fall, .hs-pool { position: absolute; inset: 0; pointer-events: none; }
+.hs-dim { background: rgb(var(--hs-shade-rgb)); mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(var(--hs-spot-size) at var(--hs-spot-x) var(--hs-spot-y), rgb(var(--tea-shadow-rgb) / calc(var(--hs-dim) - var(--hs-dim) * var(--hs-spot-a))) 8%, rgb(var(--tea-shadow-rgb) / var(--hs-dim)) 100%);
+  mask-image: radial-gradient(var(--hs-spot-size) at var(--hs-spot-x) var(--hs-spot-y), rgb(var(--tea-shadow-rgb) / calc(var(--hs-dim) - var(--hs-dim) * var(--hs-spot-a))) 8%, rgb(var(--tea-shadow-rgb) / var(--hs-dim)) 100%); }
+.hs-fall { background: linear-gradient(to bottom, rgb(var(--hs-light-rgb) / .16), transparent 14%, transparent 60%, rgb(var(--hs-umber-rgb) / .3)), linear-gradient(to right, rgb(var(--hs-umber-rgb) / .16), transparent 12%, transparent 88%, rgb(var(--hs-umber-rgb) / .16)); mix-blend-mode: hard-light; }
+.hs-pool { mix-blend-mode: soft-light; opacity: var(--hs-spot-a);
+  background: radial-gradient(var(--hs-pool-size) at var(--hs-spot-x) var(--hs-spot-y), rgb(var(--hs-lamp-rgb) / .5), transparent 100%); }
+
+/* A character: live text for readers; the photograph's ink arrives on a canvas. */
+.hs-zi { position: absolute; display: block; }
+.hs-zi canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
+.hs-zi .hs-glow { mix-blend-mode: screen; filter: blur(calc(var(--hs-w) * .012)); }
+
+.hs-track { position: relative; }
+.hs-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+
+/* ══ Desktop ══ the scroll in the middle of the page, the house in the left column, the meanings in the right.
+   The house stays upper left; the scroll is drawn slowly up past the window and every meaning rides with it, level
+   with its own character. --hs-x is the scroll's left edge, --hs-tail the wall kept under its roller. */
+.hs-desk { --hs-L: calc(var(--teajia-sidebar-w, 0px) + 4rem); --hs-w: min(31vw, 54vh, 540px); --hs-ratio: 2.5985;
+  --hs-x: calc((100% + var(--hs-L) - 4rem) / 2 - var(--hs-w) / 2); --hs-tail: calc(var(--hs-l) * 3);
+  --hs-gap: clamp(48px, 5.4vw, 84px); --hs-house-w: min(21vw, 300px); --hs-col: min(22vw, 310px);
+  --hs-y0: calc(5vh + var(--hs-top)); --hs-y1: calc(100vh - var(--hs-tail) - var(--hs-bot) - var(--hs-h));
+  --hs-spot-size: 110% 27%; --hs-pool-size: 80% 17%; }
+.hs-desk .hs-track { height: 440vh; }
+.hs-desk .hs-scroll { position: absolute; top: 0; left: var(--hs-x); will-change: transform;
+  transform: translate3d(0, calc(var(--hs-y0) + (var(--hs-y1) - var(--hs-y0)) * var(--hs-pos)), 0); }
+.hs-desk .hs-house { position: absolute; left: var(--hs-L); top: calc(var(--hs-l) * 2); width: var(--hs-house-w); opacity: calc(1 - var(--hs-out)); }
+.hs-desk .hs-rail { position: absolute; top: 0; bottom: 0; left: calc(100% + var(--hs-gap)); width: var(--hs-col); }
+.hs-desk .hs-mean { position: absolute; left: 0; right: 0; transform: translateY(-50%); }
+.hs-desk .hs-mean-in { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline;
+  opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1.3s cubic-bezier(.2,.7,.2,1); }
+.hs-desk .hs-mean[data-on='true'] .hs-mean-in { opacity: 1; transform: none; }
+.hs-rail .hs-mean[data-on='true'][data-now='false'] .hs-mean-in { opacity: .5; }
+.hs-rail .hs-mean h3 { display: contents; }
+.hs-rail .hs-mean .hs-title { grid-column: 2; grid-row: 1; font-family: var(--font-display); font-size: var(--hs-fs-title); line-height: calc(var(--hs-l) * 2); letter-spacing: .005em;
+  color: var(--tea-text-sec); transition: color 1s ease; }
+.hs-rail .hs-mean .hs-say { grid-column: 1; grid-row: 1; font-size: var(--fs-ui-20); line-height: calc(var(--hs-l) * 2); color: var(--tea-text-sec); transition: color 1s ease; }
+.hs-rail .hs-mean p { grid-column: 2; max-width: 15.5em; color: var(--tea-text-sec); transition: color 1s ease; text-wrap: balance; }
+.hs-rail .hs-mean[data-now='true'] .hs-title, .hs-rail .hs-mean[data-now='true'] p { color: var(--tea-text); }
+.hs-rail .hs-mean[data-now='true'] .hs-say { color: var(--tea-gold-lt); }
+/* The ending is on the same wall, on the scroll's own axis, one line under its roller. */
+.hs-desk .hs-end { position: relative; z-index: 5; margin-top: calc(var(--hs-l) - var(--hs-tail)); padding: 0 0 calc(var(--hs-l) * 3) var(--teajia-sidebar-w, 0px); }
+
+/* ══ Phone ══ one long scroll that moves with the page. */
+.hs-ph { --hs-w: min(82vw, 420px); --hs-ratio: 3.1389; --hs-dim: .46; --hs-spot-size: 125% 21%; --hs-pool-size: 95% 13%; }
+.hs-ph .hs-house { padding: calc(var(--hs-l) * 3) var(--space-6) calc(var(--hs-l) * 2); }
+.hs-ph .hs-house .hs-entry { font-size: var(--fs-ui-24); line-height: calc(var(--hs-l) * 1.25); }
+.hs-ph .hs-scroll { margin: calc(var(--hs-top) + var(--hs-l)) auto 0; }
+.hs-ph .hs-end { padding-top: calc(var(--hs-bot) + var(--hs-l) * .5); padding-left: var(--space-6); padding-right: var(--space-6); }
+/* A meaning written on the paper directly under its character and centred on it, over the ghost of the next:
+   ink over a breath of clean paper. The characters sit on the sheet's middle, so the words centre on it too. */
+.hs-over { position: absolute; left: 11.5%; right: 11.5%; opacity: 0; transition: opacity .9s ease; text-align: center; }
+.hs-over[data-on='true'] { opacity: 1; transition: opacity 1.4s ease .15s; }
+.hs-veil { position: absolute; inset: calc(var(--hs-w) * -.03) calc(var(--hs-w) * -.05) calc(var(--hs-w) * -.06); border-radius: 30%;
+  background: rgb(var(--hs-paper-rgb) / .52); filter: blur(calc(var(--hs-w) * .05)); }
+.hs-ink { position: relative; color: rgb(var(--hs-ink-rgb)); mix-blend-mode: multiply; }
+.hs-ink h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.1; letter-spacing: .005em;
+  font-size: calc(var(--hs-w) * .128); }
+.hs-ink p { font-family: var(--font-body); font-weight: 500; font-size: calc(var(--hs-w) * .0505); line-height: 1.5; margin: calc(var(--hs-w) * .026) auto 0; max-width: 17em; text-wrap: balance; }
+
+/* ── The ending ── the closing inscription of the house, the invitation, the ways on, all on the scroll's axis. */
+.hs-foot { position: relative; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hs-motto { font-family: var(--font-display); font-style: italic; font-weight: 400; color: var(--tea-text); letter-spacing: .035em;
+  font-size: var(--fs-ui-22); line-height: calc(var(--hs-l) * 1.25); margin-top: calc(var(--hs-l) * .5); }
+.hs-motto > span { display: block; opacity: 0; transform: translateY(.4em); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.hs-motto > span:nth-child(2) { transition-delay: .45s; }
+.hs-motto > span:nth-child(3) { transition-delay: .9s; }
+.hs-motto.hs-in > span { opacity: 1; transform: none; }
+.hs-desk .hs-motto > span { display: inline-block; margin: 0 .5em; }
+.hs-hair { display: block; width: 56px; height: var(--border-w); margin: calc(var(--hs-l) * 1.5) 0; background: rgb(var(--tea-gold-rgb) / .75); }
+.hs-invite { display: flex; flex-direction: column; align-items: center; }
+.hs-invite .hs-label { color: var(--tea-text-dim); }
+.hs-invite .hs-line { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: var(--hs-fs-invite); line-height: calc(var(--hs-l) * 1.5); color: var(--tea-text); }
+.hs-invite form { position: relative; width: min(300px, 100%); margin-top: calc(var(--hs-l) * .5); }
+.hs-invite input { font-family: var(--font-display); font-size: var(--fs-ui-19); line-height: var(--hs-l); letter-spacing: .03em; width: 100%; background: transparent; color: var(--tea-text);
+  text-align: center; outline: none; border: 0; border-bottom: var(--border-w) solid var(--tea-border); border-radius: 0; padding: 0 3rem calc(var(--hs-l) * .25); }
+.hs-invite input::placeholder { font-style: italic; color: var(--tea-text-dim); opacity: 1; }
+.hs-invite input:focus { border-bottom-color: var(--tea-gold); }
+.hs-invite input:disabled, .hs-invite button:disabled { opacity: .5; }
+/* The word join sits on the field's own line: its touch area grows upward, never lifting the word. */
+.hs-invite button { position: absolute; right: 0; bottom: 0; align-items: flex-end; justify-content: flex-end; padding-bottom: calc(var(--hs-l) * .25);
+  font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-19); line-height: var(--hs-l);
+  color: var(--tea-text-sec); background: transparent; border: 0; cursor: pointer; transition: color .3s; }
+.hs-invite button:hover, .hs-invite button:focus-visible { color: var(--tea-gold-lt); }
+.hs-invite .hs-done { margin-top: calc(var(--hs-l) * .5); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-19); line-height: var(--hs-l); color: var(--tea-gold-lt); }
+.hs-invite .hs-err { margin-top: calc(var(--hs-l) * .25); font-family: var(--font-display); font-size: var(--fs-ui-16); line-height: var(--hs-l); letter-spacing: .02em; color: var(--tea-text-dim); }
+.hs-invite .hs-acct { margin-top: calc(var(--hs-l) * .75); font-family: var(--font-display); font-size: var(--fs-ui-18); line-height: var(--hs-l); letter-spacing: .02em; color: var(--tea-text-dim); }
+.hs-foot a { color: var(--tea-text-sec); transition: color .3s; }
+.hs-foot a:hover { color: var(--tea-text); }
+.hs-foot a:focus-visible { color: var(--tea-gold-lt); outline: none; }
+.hs-links { margin-top: calc(var(--hs-l) * 1.5); color: var(--tea-text-dim); display: flex; flex-wrap: wrap; justify-content: center; column-gap: .9em; }
+.hs-links .hs-brk { display: inline; }
+.hs-ph .hs-links .hs-brk { flex-basis: 100%; height: 0; overflow: hidden; }
+
+/* With motion reduced nothing is pinned or animated. Desktop: every character lit and every meaning shown.
+   Phone: a character and its words change at once as it comes to the light. */
+.hs-still .hs-track { height: auto; }
+.hs-still .hs-dim { -webkit-mask-image: none; mask-image: none; opacity: .28; }
+.hs-still .hs-pool { display: none; }
+.hs-still .hs-stage { position: relative; }
+.hs-still .hs-desk .hs-stage { height: calc(var(--hs-y0) + var(--hs-h) + var(--hs-bot) + var(--hs-tail)); min-height: 100vh; }
+.hs-still .hs-over { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hs-motto > span, .hs-desk .hs-mean-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hs-over { transition: none !important; }
+}

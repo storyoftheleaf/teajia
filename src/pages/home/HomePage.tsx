@@ -1,4 +1,4 @@
-import React, { Suspense, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { lazyWithRetry } from '../../lib/lazyWithRetry';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -10,14 +10,14 @@ import { useShopPrice } from '../../components/shop/shopPrice';
 import { quoteForDisplay } from '../../lib/teaPricing';
 import { usePublicProducts } from '../../hooks/usePublicProducts';
 import { HOST_TABLE_PATH, useMayHost, useSignedIn } from '../../hooks/useMayHost';
-import { useSectionReveal } from '../../hooks/useSectionReveal';
-import { LogoText } from '../../components/Logos/LogoText';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { StoryEditProvider, useStoryEditOptional, type PhotoVal } from '../read/storyEdit';
 import EditablePhoto from '../read/EditablePhoto';
 // The editor bar is the owner's; visitors never download it.
 const StoryEditorBar = lazyWithRetry(() => import('../read/StoryEditorBar'));
 // Below the fold: its table pieces stay out of the first load (loading budget).
+// The closing section is far below the fold: its code, styles and photographs load only as it comes near.
+const HangingScroll = lazyWithRetry(() => import('./HangingScroll'));
 const WhatThereIs = lazyWithRetry(() => import('../../components/teaTable/WhatThereIs').then(m => ({ default: m.WhatThereIs })));
 import type { PublicProduct } from '../../types';
 import { homeBarOpen } from '../../lib/homeBar';
@@ -29,7 +29,7 @@ import { BAR_WORDS } from '../../components/navSections';
 import { HomeFind } from './HomeFind';
 import { HomeYourTeas, type AddToOrder } from './HomeWelcomeBack';
 import { PORCELAIN_PIECE } from './magazinePiece';
-import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../../lib/siteMeta';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../lib/siteMeta';
 
 function OwnerEditorBar() {
   if (!useStoryEditOptional()?.isOwner) return null;
@@ -52,9 +52,10 @@ function OwnerEditorBar() {
  *   The table: three plates of equal width, the piece to read, the tea on
  *   the table, the consult. Each is a photograph with its words under it.
  *
- *   The house: on the surface tone, the four grounding lines and the email
- *   down the left, the three characters large on the right as the house's
- *   own picture. Identity as image, not decoration.
+ *   The house: a hanging scroll on a night wall (Adrian approved it,
+ *   2026-12-16). The three characters are written stroke by stroke as the
+ *   reader comes to them, each with its meaning; the scroll ends in the motto,
+ *   the invitation and the ways on (src/pages/home/HangingScroll.tsx).
  *
  * Every line of text starts at the same left edge, four rems past the
  * sidebar. Three sizes of type: display for titles, body for sentences and
@@ -107,8 +108,7 @@ const HOME_SLUG = 'home';
  *  between the rail and the window's edge (Adrian, 2026-11-29). */
 const EDGE = 'lg:pl-[calc(var(--teajia-sidebar-w)+4rem)] lg:pr-16';
 
-/** The three sizes. */
-const DISPLAY = 'font-display font-normal text-[clamp(26px,2.5vw,36px)] leading-[1.1] tracking-[0.01em]';
+/** The sizes. */
 /** A plate's title: one step up from display, since a plate is a cover. */
 const TITLE = 'font-display font-normal text-[clamp(28px,2.9vw,42px)] leading-[1.06] tracking-[0.005em]';
 const BODY = 'font-body text-ui-16 leading-[1.65]';
@@ -340,63 +340,37 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
         </section>
       )}
 
-      {/* The house keeps each character beside its complete meaning on mobile.
-          On wider screens the three meanings return to one editorial row. */}
-      <section aria-label="The house" className={MOVEMENT}>
-        {/* The band runs from one edge of the window to the other, behind the rail; its words keep the page's column. */}
-        <div className={`bg-tea-elevated px-6 sm:px-10 ${EDGE} pt-16 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 lg:pb-20 flex flex-col items-center text-center`}>
-          <LogoText size="panel" color="var(--tea-text)" className="h-[clamp(67px,8.4vw,123px)] w-auto" />
-          <p className={`${BODY} mt-6 max-w-[46ch] text-tea-text-sec`}>
-            Teajia is a home for tea. A place to source, study, and share with those who gather around the leaf.
-          </p>
-          <p className={`${BODY} italic mt-8 tracking-[0.06em] text-tea-text-sec`}>
-            <span className="not-italic font-semibold text-tea-text">tea</span> · leaf and water
-          </p>
-          <p className={`${BODY} italic tracking-[0.06em] text-tea-text-sec`}>
-            <span className="not-italic font-semibold text-tea-text">jiā</span> · one sound, three pillars…
-          </p>
-          <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-5 max-w-[34ch] text-tea-text-sec`}>
-            The jiā in Teajia brings together three Chinese characters, each pronounced jiā.
-          </p>
-          <div className="mt-12 sm:mt-14 w-full max-w-[980px]">
-            <div className="grid grid-cols-1 gap-y-0 sm:grid-cols-3 sm:gap-x-6">
-              {FACETS.map((c, i) => (
-                <Facet key={c.zi} {...c} index={i} />
-              ))}
-            </div>
-            <p className={`${TYPOGRAPHY_CLASSES.subtitle} mt-12 sm:mt-16 tracking-[0.04em] text-tea-text-sec`}>
-              Honor the past. Live in the present. Create for the future.
-            </p>
-          </div>
-          {!signedIn && <div className="mt-16 sm:mt-20 w-full max-w-[360px]">
-            <p className={`${TYPOGRAPHY_CLASSES.subtitle} tracking-[0.04em] text-tea-text-sec`}>stay connected</p>
-            <p className={`${DISPLAY} italic mt-1 text-tea-text`}>it&apos;s nothing without you</p>
-            <div className="mt-6">
-              <EmailField />
-            </div>
-            <p className={`${META} mt-6 text-tea-text-sec`}>
-              <Link to="/signup" className="inline-block py-3 -my-3 text-tea-text-sec hover:text-tea-text transition-colors duration-300">Create an account</Link>
-              {' · '}
-              <Link to="/signin" className="inline-block py-3 -my-3 text-tea-text-sec hover:text-tea-text transition-colors duration-300">Sign in</Link>
-            </p>
-          </div>}
-          {/* The footer is hidden on this page, so the way out is the panel's last line. */}
-          <nav aria-label="More from Teajia" className={`${META} mt-14 pt-7 border-t border-tea-border w-full max-w-[680px] grid grid-cols-3 gap-x-3 gap-y-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-6 text-tea-text-sec`}>
-            <Link to="/events" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">tables</Link>
-            <Link to="/people" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">people</Link>
-            <Link to="/tea-houses" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">spaces</Link>
-            <Link to="/about" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">about</Link>
-            <a href={INSTAGRAM_URL} className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">instagram</a>
-            <a href="mailto:hello@teajia.com" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">contact</a>
-          </nav>
-        </div>
-      </section>
+      {/* The house: the hanging scroll, the page's closing section (HangingScroll). */}
+      <TheHouse signedIn={signedIn} />
       {/* The trigger sits tucked in the window's corner here, off the opener photograph. */}
       <OwnerEditorBar />
     </div>
     </StoryEditProvider>
   );
 };
+
+/**
+ * The house, at the page's end: the hanging scroll (src/pages/home/HangingScroll.tsx). Until the reader is about
+ * two screens away it is an empty stretch of the scroll's own night wall, so a first visit downloads none of it.
+ */
+function TheHouse({ signedIn }: { signedIn: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return undefined;
+    if (typeof IntersectionObserver === 'undefined') { setNear(true); return undefined; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '200% 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+  const wall = <div aria-hidden className="min-h-screen" style={{ background: 'rgb(var(--hs-wall-rgb))' }} />;
+  return (
+    <div ref={ref} className={MOVEMENT}>
+      {near ? <Suspense fallback={wall}><HangingScroll signedIn={signedIn} /></Suspense> : wall}
+    </div>
+  );
+}
 
 function HostTablePlate() {
   const { mayHost, showSignIn } = useMayHost();
@@ -417,37 +391,6 @@ function HostTablePlate() {
     </Link>
   );
 }
-
-/** The three facets of jiā, in Adrian's words (2026-09-22), paired with their shared pronunciation. */
-const FACETS = [
-  { zi: '佳', title: 'Excellence', text: 'The commitment to doing everything we do, well.', enter: 'left' as const, delay: 260 },
-  { zi: '家', title: 'Home', text: 'The place we live physically and inside of ourselves. Devoted to authenticity.', enter: 'fade' as const, delay: 0 },
-  { zi: '嘉', title: 'Celebration', text: 'The act of sharing, giving and receiving, in reverence.', enter: 'right' as const, delay: 420 },
-];
-
-const Facet: React.FC<(typeof FACETS)[number] & { index: number }> = ({ zi, title, text, enter, delay }) => {
-  const reveal = useSectionReveal(enter);
-  return (
-    <div
-      ref={reveal.ref}
-      className={`grid grid-cols-[76px_minmax(0,1fr)] gap-x-5 items-center text-left py-8 border-t border-tea-border first:border-t-0 sm:border-0 sm:py-0 sm:flex sm:flex-col sm:items-center sm:text-center ${reveal.className}`}
-      style={reveal.style ? { ...reveal.style, transitionDelay: `${delay}ms` } : undefined}
-    >
-      <div className="row-span-2 flex flex-col items-center text-tea-gold">
-        <span
-          lang="zh"
-          className="leading-none text-[64px] sm:text-[108px] lg:text-[clamp(88px,7.8vw,150px)]"
-          style={{ fontFamily: "'Ma Shan Zheng', cursive" }}
-        >
-          {zi}
-        </span>
-        <span className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2 italic`}>jiā</span>
-      </div>
-      <h3 className={`${TYPOGRAPHY_CLASSES.h3} sm:mt-4 sm:text-ui-26 sm:leading-[1.1] lg:text-[clamp(26px,2.5vw,36px)] text-tea-text`}>{title}</h3>
-      <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 sm:mt-2 max-w-[34ch] text-tea-text-sec`}>{text}</p>
-    </div>
-  );
-};
 
 /** Origin, year and the last-of-the-lot note, in one line under the tea's name. */
 const teaLine = (tea: PublicProduct): string => {
@@ -536,55 +479,6 @@ const Plate: React.FC<PlateProps> = ({ label, to, title, body, meta, links, src,
         {meta && <p className={`${META} mt-auto pt-4 text-tea-text-sec`}>{meta}</p>}
       </div>
     </Link>
-  );
-};
-
-/** The live page's email field: underline only, the word join at the end. */
-const EmailField: React.FC = () => {
-  const [email, setEmail] = useState('');
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) { setState('error'); return; }
-    setState('sending');
-    try {
-      await api.newsletter.subscribe(trimmed);
-      setEmail('');
-      setState('done');
-    } catch {
-      setState('error');
-    }
-  };
-
-  if (state === 'done') {
-    return <p className={`${BODY} text-tea-gold`}>you&apos;re on the list.</p>;
-  }
-
-  return (
-    <form onSubmit={submit} className="relative w-full">
-      <input
-        type="email"
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-        placeholder="your email"
-        disabled={state === 'sending'}
-        aria-label="Email address"
-        className={`font-display w-full bg-transparent text-base tracking-[0.04em] text-tea-text outline-none pb-2.5 pr-10 placeholder:italic placeholder:text-tea-text-dim disabled:opacity-50 border-0 border-b border-tea-border rounded-none focus:border-tea-gold text-center pl-7`}
-      />
-      <button
-        type="submit"
-        disabled={state === 'sending'}
-        aria-label="Subscribe"
-        className="tap-target absolute right-0 bottom-1 font-display italic text-ui-12 text-tea-text-sec hover:text-tea-gold transition-colors bg-transparent border-0 cursor-pointer disabled:opacity-50"
-      >
-        join
-      </button>
-      {state === 'error' && (
-        <p className="font-display mt-2 text-xs tracking-[0.04em] text-tea-text-dim">please enter a valid email.</p>
-      )}
-    </form>
   );
 };
 

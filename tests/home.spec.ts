@@ -69,11 +69,35 @@ test('home carries its three movements and the tea on the table', async ({ page 
   // The year sits in the tea's own year slot, never in its name (splitNameYear).
   await expect(page.getByText('50 g ·')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Twenty years in tea culture.' })).toBeVisible();
-  // The house: the name split into tea and jiā, three characters, three facets, the way to stay.
-  await expect(page.getByText('one sound, three pillars')).toBeVisible();
-  for (const zi of ['佳', '家', '嘉']) await expect(page.getByText(zi, { exact: true })).toBeVisible();
-  for (const title of ['Excellence', 'Home', 'Celebration']) await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
-  await expect(page.getByLabel('Email address')).toBeVisible();
+  // The house, the hanging scroll: it loads only as it comes near, so go to the page's end first.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const house = page.getByRole('region', { name: 'The house' });
+  await expect(house.getByText('one sound, three pillars')).toBeVisible();
+  // The name split into tea and jiā, three characters, three meanings, the motto, the way to stay and the ways on.
+  for (const zi of ['佳', '家', '嘉']) await expect(house.getByText(zi, { exact: true })).toHaveCount(1);
+  for (const title of ['Excellence', 'Home', 'Celebration']) await expect(house.getByText(title, { exact: true })).toHaveCount(1);
+  await expect(house.getByText('Live in the present.')).toBeAttached();
+  await expect(house.getByLabel('Email address')).toBeVisible();
+  const more = house.getByRole('navigation', { name: 'More from Teajia' });
+  for (const [name, href] of [['tables', '/events'], ['people', '/people'], ['tea spaces', '/tea-houses'], ['about', '/about'], ['contact', 'mailto:hello@teajia.com']]) {
+    await expect(more.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+  }
+});
+
+test('the house email field subscribes and says so', async ({ page }) => {
+  let sent: unknown = null;
+  await page.route('**/api/newsletter**', async route => { sent = route.request().postDataJSON(); await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+  await open(page, []);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const house = page.getByRole('region', { name: 'The house' });
+  const field = house.getByLabel('Email address');
+  await field.fill('not an email');
+  await house.getByRole('button', { name: 'Subscribe' }).click();
+  await expect(house.getByText('please enter a valid email.')).toBeVisible();
+  await field.fill('reader@example.com');
+  await house.getByRole('button', { name: 'Subscribe' }).click();
+  await expect(house.getByText("you're on the list.")).toBeVisible();
+  expect(JSON.stringify(sent)).toContain('reader@example.com');
 });
 
 test('the magazine plate shows Porcelain and Tea, the featured piece, even when newer stories are published', async ({ page }) => {

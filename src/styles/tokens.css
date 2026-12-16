@@ -303,6 +303,13 @@
   --lm-px-480: 480px;
   --lm-title: clamp(32px, 5vw, 46px);
   --lm-page-pad: 20px clamp(16px, 3vw, 40px) 40px;
+
+  /* ---- The hanging scroll (home's closing section) ---------------------- */
+  /* src/pages/home/HangingScroll.tsx: the entry for tea and jiā, a meaning's
+     word beside the scroll on desktop, and the invitation's line. */
+  --hs-fs-entry: 23px;
+  --hs-fs-title: clamp(36px, 3.2vw, 46px);
+  --hs-fs-invite: 29px;
 }
 
 /* Outdoor-legibility weight floor: text runs one step heavier than the bare
@@ -616,6 +623,21 @@
      the join becomes a slow darkening; everywhere else it is the band itself. */
   --footer-join-from: var(--tea-footer-band);
   --footer-join-depth: 200px;
+
+  /* The hanging scroll at the end of the home page (src/pages/home/HangingScroll.tsx),
+     the same in both themes: the night wall the photographs were taken against,
+     the lamp, the paper, the shade the room lays over it, and the brown and rust
+     of ink on it. rgb triplets; the caller keeps the alpha. */
+  --hs-wall-rgb: 20 14 9;
+  --hs-lamp-rgb: 255 206 150;
+  --hs-ink-rgb: 46 31 18;
+  --hs-rust-rgb: 128 74 32;
+  --hs-paper-rgb: 217 191 157;
+  --hs-sheet-rgb: 203 180 142;
+  --hs-shade-rgb: 126 100 72;
+  --hs-light-rgb: 255 236 200;
+  --hs-umber-rgb: 40 24 10;
+  --hs-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* The Read section's own palette, 2026-09-20. src/pages/read/immersive.tsx
      used to own these as literal hex in a `C` object, deliberately outside the
