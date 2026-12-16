@@ -5,6 +5,33 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "zhen-pin:where-it-sits",
+    "pageId": "zhen-pin",
+    "sectionKey": "where-it-sits",
+    "label": "Where Zhen Pin sits",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhen-pin"
+    },
+    "terms": [
+      {
+        "original": "珍品",
+        "pinyin": "zhēnpǐn",
+        "gloss": "precious item; used as a grade name"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Where Zhen Pin falls between special grade and first grade is not established. It is a seller's own grade name, not one fixed by the standard, and no firm ranking of it against the standard grades could be found. Read it as the seller's signal of a better lot, and compare the style, the harvest and the price rather than the word.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Where Zhen Pin falls between special grade and first grade is not established. It is a seller's own grade name, not one fixed by the standard, and no firm ranking of it against the standard grades could be found. Read it as the seller's signal of a better lot, and compare the style, the harvest and the price rather than the word.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
     "claimId": "zhenghe:history",
     "pageId": "zhenghe",
     "sectionKey": "history",

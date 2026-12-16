@@ -3068,6 +3068,55 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "raw-puer-storage-volatiles-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods (MDPI)",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "Characterization of Volatile Substances in Pu-erh Tea (Raw Tea) at Different Storage Times, by Yang Liu, Zhixia Wang and others",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898881/",
+        "published_date": "2025"
+      },
+      "original_title": "Characterization of Volatile Substances in Pu-erh Tea (Raw Tea) at Different Storage Times",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-27792F0886D3A1618D7BDB52",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "27792f0886d3a1618d7bdb522a90efcb418340a9e47fd40584b2597f3aed7e89",
+          "uses": [
+            {
+              "page_id": "shen-xiang",
+              "section_key": "where-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0A9C415FA0FA18689FEDBA13",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0a9c415fa0fa18689fedba139065f0300075f8a52f53c243e551fdf3d88c68a8",
+          "uses": [
+            {
+              "page_id": "shen-xiang",
+              "section_key": "where-why"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [

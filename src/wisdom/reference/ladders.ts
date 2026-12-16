@@ -63,7 +63,7 @@ export const PLANT_NAME_WORDS: Record<string, readonly string[]> = {
 
 /** Which ladder a Wisdom need sits on. A grade page can be a plant (every plant kind's page) or a note (sticky rice). */
 const GRADE_LADDER: Record<string, LadderId> = {
-  ...Object.fromEntries(Object.values(PLANT_KIND_PAGE).map(page => [page, 'plant' as const])), 'sticky-rice': 'flavor',
+  ...Object.fromEntries(Object.values(PLANT_KIND_PAGE).map(page => [page, 'plant' as const])), 'sticky-rice': 'flavor', 'shen-xiang': 'flavor',
 };
 const NEED_LADDER: Record<Exclude<WisdomNeedKind, 'name'>, LadderId> = {
   style: 'making', place: 'place', grade: 'making', process: 'making', producer: 'story', named: 'story',

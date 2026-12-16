@@ -581,6 +581,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898670/"
   },
   {
+    "sourceId": "raw-puer-storage-volatiles-2025",
+    "publisher": "Foods (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Characterization of Volatile Substances in Pu-erh Tea (Raw Tea) at Different Storage Times, by Yang Liu, Zhixia Wang and others",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898881/"
+  },
+  {
     "sourceId": "rougui-cinnamon-sensomics-2026",
     "publisher": "Food Chemistry: X",
     "publisherRoleLabel": "Peer-reviewed study",

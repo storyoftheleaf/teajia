@@ -228,6 +228,7 @@ describe('sellable Tea Reference catalogue', () => {
       'red',
       'san-he-liu-bao',
       'shai-hong',
+      'shen-xiang',
       'sheng',
       'shou',
       'sichuan-dark',
