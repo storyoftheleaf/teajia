@@ -29930,6 +29930,16 @@ async function resolvePayAccess(
          FROM payment_share_links WHERE token = ? AND contributor_id = ?`
     ).bind(rawToken, contributor.id).first<PayShareLinkRow>();
   }
+  // An invoice's link asks for that invoice's money. Once the invoice is
+  // deleted the link opens nothing, and once it is cancelled it says so:
+  // neither may go on handing out transfer details and an amount to send.
+  let cancelled = false;
+  if (link?.invoice_id) {
+    const state = await env.DB.prepare('SELECT status, deleted_at FROM invoices WHERE id = ? AND account_id = ?')
+      .bind(link.invoice_id, link.account_id).first<{ status: string | null; deleted_at: string | null }>();
+    if (!state || state.deleted_at) link = null;
+    else cancelled = state.status === 'Void';
+  }
   let grant: { id: string; status: 'pending' | 'approved' } | null = null;
   if (viewer) {
     grant = await env.DB.prepare(
@@ -29941,9 +29951,11 @@ async function resolvePayAccess(
     hasApprovedGrant: grant?.status === 'approved',
     hasValidLink: Boolean(link),
   });
-  const refusal = link?.invoice_id
-    ? checkoutPaymentRefusal((await loadCheckoutPaymentHolds(env, [link.invoice_id])).get(link.invoice_id))
-    : null;
+  const refusal = cancelled
+    ? { error: 'This order has been cancelled', code: 'invoice_void' }
+    : link?.invoice_id
+      ? checkoutPaymentRefusal((await loadCheckoutPaymentHolds(env, [link.invoice_id])).get(link.invoice_id))
+      : null;
   return { decision, link, grant, refusal };
 }
 
