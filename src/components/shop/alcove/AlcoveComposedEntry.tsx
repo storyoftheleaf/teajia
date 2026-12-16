@@ -34,7 +34,7 @@ const Paragraph: React.FC<{
   const opened = openers.find(claim => claim.claimId === openId);
   return (
     <div className="grid min-w-0 gap-1">
-      {paragraph.label && <h3 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{paragraph.label}</h3>}
+      {paragraph.label && <h2 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{paragraph.label}</h2>}
       <p className={`${READING} m-0 [overflow-wrap:anywhere] ${className}`} data-entry-layer={paragraph.layer}>
         {entrySegments(paragraph.text).map((segment, index) => <React.Fragment key={index}>{segment.text}</React.Fragment>)}
       </p>
@@ -60,7 +60,7 @@ const Paragraph: React.FC<{
             <span className="tea-opener__kind">{kindWord(opened)}</span>
             <button type="button" className="tea-opener__close" onClick={() => { const id = opened.claimId; setOpen(undefined); requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-claim-id="${CSS.escape(id)}"] button`)?.focus()); }}>Close</button>
           </div>
-          <h4 className="tea-opener__title">{opened.label}</h4>
+          <h3 className="tea-opener__title">{opened.label}</h3>
           <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{opened.text}</p>
         </div>
       )}

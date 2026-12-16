@@ -79,7 +79,7 @@ export interface ShopBarHead {
 /** Shop.tsx provides the head; the shelf that is showing reads it and draws the bar. */
 export const ShopBarHeadContext = createContext<ShopBarHead | null>(null);
 
-const CAPS = 'text-ui-10 uppercase tracking-[0.15em]';
+const CAPS = 'text-ui-11 uppercase tracking-[0.15em]';
 const tone = (on: boolean) => (on ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text');
 const count = (n: number) => (
   <span className="cta-solid absolute right-0 top-2 flex h-4 w-4 items-center justify-center rounded-full text-ui-9 font-bold">{n > 9 ? '9+' : n}</span>
@@ -235,7 +235,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
               aria-pressed={option.code === currency}
               title={option.label}
               onClick={() => setCurrency(option.code)}
-              className={`relative inline-flex h-11 shrink-0 items-center text-ui-10 uppercase tracking-[0.12em] transition-colors ${tone(option.code === currency)}`}
+              className={`relative inline-flex h-11 shrink-0 items-center text-ui-11 uppercase tracking-[0.12em] transition-colors ${tone(option.code === currency)}`}
             >
               {option.code}
               {option.code === currency && <span aria-hidden="true" className="absolute inset-x-0 bottom-2 h-px bg-tea-gold" />}
@@ -266,7 +266,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
                 type="button"
                 aria-pressed={filters.weight.value === grams}
                 onClick={() => filters.weight.set(grams)}
-                className={`num min-h-tap px-2.5 text-ui-10 uppercase tracking-wider transition-colors ${
+                className={`num min-h-tap px-2.5 text-ui-11 uppercase tracking-wider transition-colors ${
                   filters.weight.value === grams ? 'bg-tea-gold/10 text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
                 }`}
               >
@@ -319,7 +319,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
                   role="tab"
                   aria-selected={on}
                   onClick={() => head.onTab(tab.id)}
-                  className={`min-w-0 shrink-0 px-1 text-ui-9 uppercase tracking-[0.06em] transition-colors min-[360px]:px-1.5 min-[390px]:text-ui-10 min-[390px]:tracking-[0.08em] sm:px-4 lg:px-6 ${index > 0 ? 'border-l border-tea-border' : ''} ${
+                  className={`min-w-0 shrink-0 px-0.5 text-ui-11 uppercase tracking-[0.02em] transition-colors min-[360px]:px-1.5 min-[390px]:tracking-[0.08em] sm:px-4 lg:px-6 ${index > 0 ? 'border-l border-tea-border' : ''} ${
                     on ? 'bg-tea-gold/10 text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
                   }`}
                 >
@@ -353,7 +353,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
           className="group ml-0.5 inline-flex h-11 shrink-0 items-center"
         >
           <span
-            className={`num inline-flex h-8 items-center gap-1 rounded-md border px-1.5 text-ui-10 uppercase tracking-[0.04em] transition-colors sm:px-2.5 ${
+            className={`num inline-flex h-8 items-center gap-1 rounded-md border px-1.5 text-ui-11 uppercase tracking-[0.04em] transition-colors sm:px-2.5 ${
               drawer === 'price' ? 'border-tea-gold bg-tea-gold/10 text-tea-gold' : 'border-tea-border text-tea-text group-hover:border-tea-gold'
             }`}
           >

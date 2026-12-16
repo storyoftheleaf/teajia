@@ -90,7 +90,7 @@ export const AlcoveWisdomPassages: React.FC<{ listing: ListingPassages }> = ({ l
           data-claim-id={claim.claimId}
           data-claim-rev={claim.rev ?? undefined}
         >
-          <h3 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h3>
+          <h2 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h2>
           <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{claim.text}</p>
           <TermsLine claim={claim} />
           {/* The knowledge stays on the page where the reader is choosing (Adrian, 2026-12-15: a link under
