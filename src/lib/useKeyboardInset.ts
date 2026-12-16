@@ -98,7 +98,7 @@ export function isOverscrolled(
   viewportOffsetTop: number,
 ): boolean {
   if (scrollY < 0 || viewportOffsetTop < 0) return true;
-  return scrollY + innerHeight > scrollHeight + 1;
+  return scrollY > Math.max(0, scrollHeight - innerHeight) + 1;
 }
 
 /**

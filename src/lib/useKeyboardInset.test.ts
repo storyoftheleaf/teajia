@@ -44,5 +44,6 @@ describe('isOverscrolled', () => {
   it('is false at rest, the page end included', () => {
     expect(isOverscrolled(1156, 844, 2000, 0)).toBe(false);
     expect(isOverscrolled(0, 844, 2000, 0)).toBe(false);
+    expect(isOverscrolled(0, 844, 600, 0)).toBe(false);
   });
 });
