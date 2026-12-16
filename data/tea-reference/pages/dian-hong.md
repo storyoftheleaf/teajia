@@ -7,12 +7,18 @@ native_name: 滇红
 parent: red
 visibility: public
 source_ids:
+  - global-tea-hut-2017-02-p3
+  - global-tea-hut-2017-08-p21
   - black-tea-assamica-processing-metabolomics-2024
 ---
 
 ## What Dian Hong is {#definition}
 
 Dian Hong is red tea from Yunnan, made from the province’s large-leaf tea trees. Its home is Fengqing County in Lincang, in the south-west of the province, and it is also made in other parts of Lincang and in Menghai, Pu’er, Baoshan and Dehong. Golden buds through the dry leaf are the mark of the style.
+
+## Yang to pu'er's yin {#definition-tcm}
+
+In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer. [cite:global-tea-hut-2017-02-p3]
 
 ## Why the large leaf matters {#large-leaf}
 
@@ -21,6 +27,10 @@ Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. 
 ## How Dian Hong began {#history}
 
 When the war cut China off from its eastern tea regions, the country needed a new red tea to sell abroad, and the national tea company looked to Yunnan’s large leaf. Feng Shaoqiu reached Shunning, now Fengqing, in late 1938 and made a trial batch from one bud and two leaves. An experimental factory followed there in 1939, the start of today’s Fengqing factory. For decades nearly all Dian Hong went abroad; it was sold widely at home only from the 1980s.
+
+## The first batch to London {#history-history}
+
+In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region. [cite:global-tea-hut-2017-08-p21]
 
 ## How Dian Hong is made {#making}
 

@@ -7,6 +7,7 @@ native_name: 凤凰单丛
 parent: oolong
 visibility: public
 source_ids:
+  - global-tea-hut-2022-06-p11
   - dancong-aroma-2020
   - oolong-storage-2021
   - song-zhong-legend
@@ -69,6 +70,10 @@ Old bushes, laocong, are prized for depth and a lasting sweetness, and give litt
 ## The local tea {#history}
 
 The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancong is the everyday tea of Chaozhou, and gongfu brewing is tied to Chaozhou, where Chaozhou gongfu tea is still made with small vessels, set ways of pouring, and three cups.
+
+## What the old Bird Beak tea was for {#history-tcm}
+
+On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough. [cite:global-tea-hut-2022-06-p11]
 
 ## Keeping Dancong {#ageing}
 

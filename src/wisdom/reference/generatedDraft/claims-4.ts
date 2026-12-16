@@ -5,6 +5,44 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "dali:where-it-is",
+    "pageId": "dali",
+    "sectionKey": "where-it-is",
+    "label": "Where Dali is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大理",
+        "pinyin": "Dàlǐ",
+        "gloss": "Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dali Prefecture as a place in tea; Xiaguan's position.",
+    "text": "Dali is a prefecture in western Yunnan, north of Lincang and well north of the pu’er mountains of Xishuangbanna. Its best known tea place is the town of Xiaguan, which sits between the Cang mountains and Erhai lake. Dali is a place in tea mostly because of what was pressed and traded there, and much less because of what grows there.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dali Prefecture as a place in tea; Xiaguan's position.",
+        "text": "Dali is a prefecture in western Yunnan, north of Lincang and well north of the pu’er mountains of Xishuangbanna. Its best known tea place is the town of Xiaguan, which sits between the Cang mountains and Erhai lake. Dali is a place in tea mostly because of what was pressed and traded there, and much less because of what grows there.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "dancong:aged",
     "pageId": "dancong",
     "sectionKey": "aged",
@@ -463,6 +501,49 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "dancong:history-tcm",
+    "pageId": "dancong",
+    "sectionKey": "history-tcm",
+    "label": "What the old Bird Beak tea was for",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What the old Bird Beak tea was for",
+    "text": "On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p11"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the old Bird Beak tea was for",
+        "text": "On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+        "evidenceIds": [
+          "EVIDENCE-80B9310848F6D1F14AFFF9A0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "dancong:making",
     "pageId": "dancong",
     "sectionKey": "making",
@@ -861,100 +942,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:zhi-lan-xiang",
-    "pageId": "dancong",
-    "sectionKey": "zhi-lan-xiang",
-    "label": "Zhi Lan Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_includes": [
-        "zhi",
-        "lan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芝兰香",
-        "pinyin": "zhīlánxiāng",
-        "gloss": "orchid aroma"
-      },
-      {
-        "original": "八仙",
-        "pinyin": "bāxiān",
-        "gloss": "eight immortals"
-      },
-      {
-        "original": "鸡笼刊",
-        "pinyin": "jīlóngkān",
-        "gloss": "chicken-coop cover"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhi Lan Xiang, the orchid scent of Dancong",
-    "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Zhi Lan Xiang, the orchid scent of Dancong",
-        "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft; 'line' made 'strain', aroma type said as scent; Jilong Kan as a Zhi Lan Xiang strain per the Chaozhou standard T/CZTTBZ 002-2021.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:zhi-lan-xiang-mind",
-    "pageId": "dancong",
-    "sectionKey": "zhi-lan-xiang-mind",
-    "label": "Why a scent stays with you",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_includes": [
-        "zhi",
-        "lan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Why a scent brings memory back",
-    "text": "Smell has a short road to memory. In a study by the psychologists Rachel Herz and Jonathan Schooler, memories brought back by a smell were rated more emotional than memories brought back by the same thing shown as a picture or given as a word. Of everything in the cup, the scent is what is most likely to bring a moment back.",
-    "sourceIds": [
-      "herz-schooler-2002"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why a scent brings memory back",
-        "text": "Smell has a short road to memory. In a study by the psychologists Rachel Herz and Jonathan Schooler, memories brought back by a smell were rated more emotional than memories brought back by the same thing shown as a picture or given as a word. Of everything in the cup, the scent is what is most likely to bring a moment back.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:30 ('Okay, let's ship these') on the five chip kinds, thread Create a tea writing schema. Mind chip; Herz and Schooler, Am J Psychol 2002, abstract.",
-        "evidenceIds": [
-          "EVIDENCE-CA684759650AB113D743028A"
-        ]
       }
     ],
     "pageVisibility": "public"

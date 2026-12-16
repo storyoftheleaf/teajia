@@ -5,6 +5,125 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "lugu",
+    "slug": "lugu",
+    "kind": "tea_area",
+    "label": "Lugu",
+    "visibility": "public",
+    "nativeName": "鹿谷",
+    "parentId": "nantou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Lugu is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "Why people value Lugu tea",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How tea came to Lugu",
+        "sourceIds": []
+      },
+      {
+        "key": "dong-ding-and-dalunshan",
+        "label": "Dong Ding and the higher gardens",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Lugu on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "mahei",
+    "slug": "mahei",
+    "kind": "tea_area",
+    "label": "Mahei",
+    "visibility": "public",
+    "nativeName": "麻黑",
+    "parentId": "greater-yiwu",
+    "sourceIds": [
+      "ma-zhefeng-mahei-road",
+      "mengla-mahei-spring"
+    ],
+    "sections": [
+      {
+        "key": "village-road-and-harvest",
+        "label": "The road through Mahei",
+        "sourceIds": [
+          "ma-zhefeng-mahei-road",
+          "mengla-mahei-spring"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mahei-gushu-red",
+    "slug": "mahei-gushu-red",
+    "kind": "named_tea",
+    "label": "Mahei Gushu Red",
+    "visibility": "public",
+    "nativeName": "麻黑古树红茶",
+    "classOf": "red",
+    "sourceIds": [
+      "teajia-mahei-red"
+    ],
+    "sections": [
+      {
+        "key": "tea-name",
+        "label": "Reading the tea’s name",
+        "sourceIds": [
+          "teajia-mahei-red"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "malaysian-returned-liu-bao",
+    "slug": "malaysian-returned-liu-bao",
+    "kind": "named_tea",
+    "label": "Malaysian Returned Liu Bao",
+    "visibility": "public",
+    "nativeName": "马来回流六堡茶",
+    "classOf": "liu-bao",
+    "sourceIds": [
+      "cns-malaysia-liubao-trade",
+      "guangxi-archives-liubao",
+      "teajia-malaysian-returned"
+    ],
+    "sections": [
+      {
+        "key": "returned",
+        "label": "Why the tea is called “returned”",
+        "sourceIds": [
+          "cns-malaysia-liubao-trade",
+          "teajia-malaysian-returned"
+        ]
+      },
+      {
+        "key": "river-trade",
+        "label": "The river route to Malaya",
+        "sourceIds": [
+          "guangxi-archives-liubao"
+        ]
+      },
+      {
+        "key": "tea-came-back",
+        "label": "How older tea found its way back",
+        "sourceIds": [
+          "cns-malaysia-liubao-trade"
+        ]
+      }
+    ]
+  },
+  {
     "id": "menghai-county",
     "slug": "menghai-county",
     "kind": "tea_area",
@@ -693,6 +812,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "生普洱",
     "parentId": "puer",
     "sourceIds": [
+      "global-tea-hut-2012-11-p26",
+      "global-tea-hut-2017-05-p17",
+      "global-tea-hut-2021-07-p27",
       "marshaln-young-puer-2013",
       "raw-puer-ageing-markers-2025",
       "teaguardian-raw-cooked-puer"
@@ -755,6 +877,20 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "ageing-mind",
+        "label": "The quiet of old tea",
+        "sourceIds": [
+          "global-tea-hut-2012-11-p26"
+        ]
+      },
+      {
+        "key": "ageing-tcm",
+        "label": "From cold to warm",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p17"
+        ]
+      },
+      {
         "key": "ageing-why",
         "label": "Turning points at three and eight",
         "sourceIds": [
@@ -777,209 +913,15 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
-        "key": "notice-aged",
-        "label": "What people often notice in aged raw pu’er",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "shou",
-    "slug": "shou",
-    "kind": "tea_type",
-    "label": "Shou (ripe pu’er)",
-    "visibility": "public",
-    "nativeName": "熟普洱",
-    "parentId": "puer",
-    "sourceIds": [
-      "pu-erh-microbiome-metabolites-2016",
-      "pu-erh-pile-microbiome-2025",
-      "pu-erh-pile-multiomics-2025",
-      "two-ap-foods-review-2017",
-      "white2tea-ripe-puer"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What ripe pu’er is",
-        "sourceIds": []
-      },
-      {
-        "key": "wet-piling",
-        "label": "Wet piling",
+        "key": "common-impressions-mind",
+        "label": "Three mouths",
         "sourceIds": [
-          "white2tea-ripe-puer"
+          "global-tea-hut-2021-07-p27"
         ]
-      },
-      {
-        "key": "wet-piling-why",
-        "label": "Who lives in the pile",
-        "sourceIds": [
-          "pu-erh-microbiome-metabolites-2016",
-          "pu-erh-pile-multiomics-2025"
-        ]
-      },
-      {
-        "key": "piling-history",
-        "label": "How piling came to be",
-        "sourceIds": []
-      },
-      {
-        "key": "piling-1973",
-        "label": "Yunnan learns the pile",
-        "sourceIds": []
-      },
-      {
-        "key": "piling-today",
-        "label": "Piling today",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young ripe pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "age-settling",
-        "label": "Five to ten years",
-        "sourceIds": []
-      },
-      {
-        "key": "age-aged",
-        "label": "Ten years and more",
-        "sourceIds": []
-      },
-      {
-        "key": "rice-scent",
-        "label": "A sticky rice scent",
-        "sourceIds": [
-          "pu-erh-pile-microbiome-2025"
-        ]
-      },
-      {
-        "key": "rice-scent-why",
-        "label": "Why it smells of sticky rice",
-        "sourceIds": [
-          "pu-erh-pile-microbiome-2025",
-          "two-ap-foods-review-2017"
-        ]
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing ripe pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing-pressed",
-        "label": "Breaking a pressed tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       },
       {
         "key": "notice-aged",
-        "label": "What people often notice in aged ripe pu’er",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "sichuan-dark",
-    "slug": "sichuan-dark",
-    "kind": "tea_type",
-    "label": "Sichuan border tea",
-    "visibility": "public",
-    "nativeName": "南路边茶",
-    "parentId": "dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Sichuan border tea is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Sichuan border tea is made",
-        "sourceIds": []
-      },
-      {
-        "key": "kangzhuan-jinjian",
-        "label": "Kangzhuan and Jinjian",
-        "sourceIds": []
-      },
-      {
-        "key": "tea-horse-road",
-        "label": "The Tea Horse Road",
-        "sourceIds": []
-      },
-      {
-        "key": "packing",
-        "label": "Strip packs and yak hide",
-        "sourceIds": []
-      },
-      {
-        "key": "butter-tea",
-        "label": "Butter tea",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Sichuan border tea",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Sichuan border tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in Sichuan border tea kept for years",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "sticky-rice",
-    "slug": "sticky-rice",
-    "kind": "leaf_grade",
-    "label": "Sticky rice",
-    "visibility": "public",
-    "nativeName": "糯米香",
-    "classOf": "any",
-    "sourceIds": [
-      "strobilanthes-black-tea-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What sticky rice means on a tea",
-        "sourceIds": []
-      },
-      {
-        "key": "the-herb",
-        "label": "The herb",
-        "sourceIds": []
-      },
-      {
-        "key": "the-herb-why",
-        "label": "What the leaf contains",
-        "sourceIds": [
-          "strobilanthes-black-tea-2022"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
+        "label": "What people often notice in aged raw pu’er",
         "sourceIds": []
       }
     ]

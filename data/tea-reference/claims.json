@@ -18537,6 +18537,476 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "liu-bao:nanyang-trade-history",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Tea for the tin mines",
+          "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-4654BE661CDCCFC88C8A7FB1"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "liu-bao:history-history",
+      "basis": "trade_knowledge",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Tea-Boat Road",
+          "text": "Liu Bao left its valley by water. Small boats carried it down from Hekou, wooden galleys and later motorboats took it on to Guangzhou, and from there it went to Hong Kong and Kuala Lumpur. People called the route the Tea-Boat Road.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-CC51B464F54730C9177CD639"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "liu-bao:definition-tcm",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Clearing heat and damp",
+          "text": "In Chinese medicine Liu Bao is a tea that clears heat and drives out damp. Writers do not all agree on its nature: some call it cooling, some warming, and some say it does both as it ages.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-7C013193568B73E5D3BBD16E"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:history-tcm",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What the old Bird Beak tea was for",
+          "text": "On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-80B9310848F6D1F14AFFF9A0"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yancha:history-history",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "How Yuan Mei changed his mind",
+          "text": "In 1786 the poet Yuan Mei came to Wuyi disliking its tea, which he found tasted like medicine. The monks there served it in tiny cups from a tiny pot and had him smell it first, then sip slowly. He left a convert.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-0AA5283DA3A51D05E51B2F93"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yancha:making-history",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The tea god in the factory",
+          "text": "Wuyi tea factories once kept a seat of honour for a tea god, Yang Taibo. A workers' song teases that a god sits in the weighing basket while another leans on the scales, a joke about foremen short-changing the owners.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-D5E2DDCA22B68134606E33B1"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yancha:rock-rhyme-thought",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "A good heart",
+          "text": "Drinking a hard-won Wuyi tea in silence, one writer felt small beside the mountain it came from. Good tea, one writer concluded, takes a good heart as well as good leaf.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-05A78BA6D7D771D5D02EEBBF"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lapsang:smoke-history",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Red",
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "name_any": [
+          "lapsang",
+          "zhengshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Smoke by accident",
+          "text": "Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-F812DDAC3174A78AF144321F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "bulang-mountain:people-thought",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "bulang mountain"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Pa'aileng's gift",
+          "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-3B8C8D072F8126D7337AEACF"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sheng:common-impressions-mind",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Sheng"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Three mouths",
+          "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-337B85578E607A076DBCB744"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sheng:ageing-tcm",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Sheng"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "From cold to warm",
+          "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-61BD2B0BE08E147F8A59453B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sheng:ageing-mind",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Sheng"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The quiet of old tea",
+          "text": "A teacher once brewed a very old pu'er for a chatty family of visitors. Within minutes they fell quiet, and stayed that way together for two hours. Old tea is often described this way: it slows a room down.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-B9EB8585AAB743526C5B21FB"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dian-hong:history-history",
+      "basis": "trade_knowledge",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The first batch to London",
+          "text": "In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-08615F010F08D6430BF7ADA4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dian-hong:definition-tcm",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Yang to pu'er's yin",
+          "text": "In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-A8A14A5B1D64363EB2E0F477"
+          ]
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }

@@ -7,6 +7,9 @@ native_name: 武夷岩茶
 parent: oolong
 visibility: public
 source_ids:
+  - global-tea-hut-2019-09-p79
+  - global-tea-hut-2019-09-p29
+  - global-tea-hut-2018-10-p35
   - wuyi-roast-levels-2021
   - qidan-roast-aroma-2024
   - dahongpao-zhwiki
@@ -23,6 +26,10 @@ Wuyi rock tea, yan cha, is the oolong of the Wuyi mountains around Wuyishan City
 
 The quality the trade prizes in Wuyi tea is called rock rhyme, yan yun. It is described as something felt in the mouth as much as tasted: aroma, taste and body together, with a lasting sweet, mouth-watering aftertaste, and it is tied to the rocky ground the tea grows in. The Chinese phrase paired with it is yan gu hua xiang, rock bone and floral fragrance.
 
+## A good heart {#rock-rhyme-thought}
+
+Drinking a hard-won Wuyi tea in silence, one writer felt small beside the mountain it came from. Good tea, one writer concluded, takes a good heart as well as good leaf. [cite:global-tea-hut-2019-09-p79]
+
 ## Where in Wuyi it grows {#growing-areas}
 
 The trade sorts Wuyi tea by where it grew. Zheng yan, true rock, is the core rocky area and the most prized, its best-known part called the three pits and two streams. Ban yan, half rock, is the ring of edges and foothills around it, whose tea has some rock rhyme but less, and is often the better value. Zhou cha is tea from the river banks and flat land, not from rock.
@@ -30,6 +37,10 @@ The trade sorts Wuyi tea by where it grew. Zheng yan, true rock, is the core roc
 ## How Wuyi rock tea is made {#making}
 
 Wuyi tea follows the oolong steps: it is withered in the sun and then cooled indoors, shaken and rested, fixed in a hot pan or drum, rolled into strips and given a first drying. Much of it is now made with machines guided by hand judgement, and fully hand-made tea is rare. What sets it apart is the roast: over charcoal, in several rounds with rests of weeks or months between them, not in one pass. The roast dries the tea so it keeps, and it takes away the raw, grassy taste, deepens the tea and adds fruit and a charcoal fragrance. The roast is matched to the leaf: thick, mature leaf takes a stronger roast, thin and aromatic leaf a lighter one.
+
+## The tea god in the factory {#making-history}
+
+Wuyi tea factories once kept a seat of honour for a tea god, Yang Taibo. A workers' song teases that a god sits in the weighing basket while another leans on the scales, a joke about foremen short-changing the owners. [cite:global-tea-hut-2019-09-p29]
 
 ## What the roast takes away {#making-why}
 
@@ -74,6 +85,10 @@ Meizhan is a Fujian cultivar that came from Anxi, and it is also made as Wuyi ro
 ## How Wuyi rock tea began {#history}
 
 Northern Fujian made tribute tea for the court in the Song dynasty. Early in the Ming dynasty the emperor ended the tribute of pressed tea cakes in favour of loose leaf, and tea making in the region turned to loose leaf. Oolong, partly oxidised tea, took shape in the Wuyi area between the sixteenth and seventeenth centuries, around the end of the Ming and the start of the Qing.
+
+## How Yuan Mei changed his mind {#history-history}
+
+In 1786 the poet Yuan Mei came to Wuyi disliking its tea, which he found tasted like medicine. The monks there served it in tiny cups from a tiny pot and had him smell it first, then sip slowly. He left a convert. [cite:global-tea-hut-2018-10-p35]
 
 ## Keeping and ageing Wuyi rock tea {#ageing}
 

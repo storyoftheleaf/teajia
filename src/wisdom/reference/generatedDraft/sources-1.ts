@@ -194,6 +194,132 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2023.1287802/full"
   },
   {
+    "sourceId": "global-tea-hut-2012-11-p26",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "A Handful of Leaves, by Wu De, Global Tea Hut, November 2012",
+    "author": "",
+    "publishedDate": "2012-11",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2014-02-p7",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Liu Bao Cha, by Luo Ying Yin, Global Tea Hut, February 2014",
+    "author": "",
+    "publishedDate": "2014-02",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-12-p43",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Tracing the History of Liu Bao, by He Zhiqiang, Global Tea Hut, December 2016",
+    "author": "",
+    "publishedDate": "2016-12",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-02-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Tea of the Month: Vitality, Global Tea Hut, February 2017",
+    "author": "",
+    "publishedDate": "2017-02",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-05-p17",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "The Changes of Time, by Huang Chanfang, Global Tea Hut, May 2017",
+    "author": "",
+    "publishedDate": "2017-05",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-06-p33",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Expansion Pack III: Gongfu Red Tea, Global Tea Hut, June 2017",
+    "author": "",
+    "publishedDate": "2017-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-08-p21",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "A Tour of Dehong, by Luo Yingyin, Global Tea Hut, August 2017",
+    "author": "",
+    "publishedDate": "2017-08",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-12-p29",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "History of Liu Bao, by Peng Qing Zhong, Global Tea Hut, December 2017",
+    "author": "",
+    "publishedDate": "2017-12",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2018-10-p35",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Gongfu Teapot: Martial Arts & Gongfu Tea, by Shen Su, Global Tea Hut, October 2018",
+    "author": "",
+    "publishedDate": "2018-10",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2019-09-p29",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "The Majesty of Wuyi Tea, by Huang Xian Geng, Global Tea Hut, September 2019",
+    "author": "",
+    "publishedDate": "2019-09",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2019-09-p79",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Rock Bones & Floral Fragrance, by Tsai Yizhe, Global Tea Hut, September 2019",
+    "author": "",
+    "publishedDate": "2019-09",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-07-p23",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "The Bulang People, by Yan Jie, Global Tea Hut, July 2021",
+    "author": "",
+    "publishedDate": "2021-07",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-07-p27",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Lao Man'e, by Luo Yingyin, Global Tea Hut, July 2021",
+    "author": "",
+    "publishedDate": "2021-07",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2022-06-p11",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Brief History of Phoenix Mountain, by Huang Bai Zi, Global Tea Hut, June 2022",
+    "author": "",
+    "publishedDate": "2022-06",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "guangxi-archives-liubao",
     "publisher": "Guangxi Zhuang Autonomous Region Archives",
     "publisherRoleLabel": "Regional archive",

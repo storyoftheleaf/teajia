@@ -365,7 +365,8 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "布朗山",
     "parentId": "menghai-county",
     "sourceIds": [
-      "bulang-sun-dried-puer-jzus-2019"
+      "bulang-sun-dried-puer-jzus-2019",
+      "global-tea-hut-2021-07-p23"
     ],
     "sections": [
       {
@@ -377,6 +378,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "people",
         "label": "Who lives there",
         "sourceIds": []
+      },
+      {
+        "key": "people-thought",
+        "label": "Pa'aileng's gift",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p23"
+        ]
       },
       {
         "key": "known-for",
@@ -564,6 +572,7 @@ export const PART: readonly DraftReferencePage[] = [
     "parentId": "oolong",
     "sourceIds": [
       "dancong-aroma-2020",
+      "global-tea-hut-2022-06-p11",
       "herz-schooler-2002",
       "oolong-storage-2021",
       "phoenix-mountain-wiki",
@@ -646,6 +655,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "history",
         "label": "The local tea",
         "sourceIds": []
+      },
+      {
+        "key": "history-tcm",
+        "label": "What the old Bird Beak tea was for",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p11"
+        ]
       },
       {
         "key": "ageing",
@@ -757,13 +773,22 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "滇红",
     "parentId": "red",
     "sourceIds": [
-      "black-tea-assamica-processing-metabolomics-2024"
+      "black-tea-assamica-processing-metabolomics-2024",
+      "global-tea-hut-2017-02-p3",
+      "global-tea-hut-2017-08-p21"
     ],
     "sections": [
       {
         "key": "definition",
         "label": "What Dian Hong is",
         "sourceIds": []
+      },
+      {
+        "key": "definition-tcm",
+        "label": "Yang to pu'er's yin",
+        "sourceIds": [
+          "global-tea-hut-2017-02-p3"
+        ]
       },
       {
         "key": "large-leaf",
@@ -774,6 +799,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "history",
         "label": "How Dian Hong began",
         "sourceIds": []
+      },
+      {
+        "key": "history-history",
+        "label": "The first batch to London",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p21"
+        ]
       },
       {
         "key": "making",
@@ -888,73 +920,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "on-a-label",
         "label": "Fujian on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "fujian-white",
-    "slug": "fujian-white",
-    "kind": "tea_type",
-    "label": "Fujian white",
-    "visibility": "public",
-    "nativeName": "福建白茶",
-    "parentId": "white",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Fujian white is",
-        "sourceIds": []
-      },
-      {
-        "key": "cultivars",
-        "label": "The bushes",
-        "sourceIds": []
-      },
-      {
-        "key": "fuding-and-zhenghe",
-        "label": "Fuding and Zhenghe",
-        "sourceIds": []
-      },
-      {
-        "key": "grades",
-        "label": "Grades",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Fujian white is made",
-        "sourceIds": []
-      },
-      {
-        "key": "cakes",
-        "label": "White tea cakes",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Fujian white began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Fujian white",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Fujian white",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Fujian white",
         "sourceIds": []
       }
     ]
