@@ -224,7 +224,10 @@ export default defineConfig(({ command, mode }) => {
     build: {
       manifest: true,
       outDir: 'dist',
-      sourcemap: 'hidden',
+      // No source maps in dist: 'hidden' still wrote every .js.map into the
+      // deployed site, where anyone could read all of src with its comments,
+      // and comments quote vendors by name (worker/tests/source-lock.test.ts).
+      sourcemap: false,
       minify: 'terser',
       terserOptions: {
         compress: {
