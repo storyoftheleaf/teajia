@@ -47,3 +47,40 @@ describe('the public session answer', () => {
     expect(await response.text()).not.toContain('their-door');
   });
 });
+
+// No public attendee lists: first names at a table are for the others at it.
+describe('the first names at a table', () => {
+  const seed = () => {
+    const db = new SqliteD1('migrations'); databases.push(db);
+    seedIdentity(db, { userId: 'host', accountId: 'shop' });
+    db.sqlite.exec(`
+      UPDATE accounts SET public_enabled = 1, status = 'active' WHERE id = 'shop';
+      INSERT INTO events (id, account_id, slug, title, event_date, status, public_visibility, total_capacity)
+      VALUES ('sit', 'shop', 'courtyard', 'Tea in the courtyard', '2026-12-01T18:00', 'active', 'unlisted', 8);
+      INSERT INTO event_attendees (id, event_id, account_id, full_name, status, magic_token, show_in_guest_list)
+      VALUES ('a1', 'sit', 'shop', 'Wira Walker', 'confirmed', 'seat-wira', 1),
+             ('a2', 'sit', 'shop', 'Sari Asked', 'requested', 'seat-sari', 1);
+    `);
+    return db;
+  };
+  const names = async (db: SqliteD1, query = '') => {
+    const response = await worker.fetch(new Request(`https://app.test/api/events/courtyard/public${query}`),
+      { DB: db } as never, { waitUntil: () => undefined } as never);
+    expect(response.status).toBe(200);
+    return (await response.json() as { confirmed_names: string[] }).confirmed_names;
+  };
+
+  it('are not in the answer anyone with the link gets', async () => {
+    expect(await names(seed())).toEqual([]);
+  });
+
+  it('are not given for a seat still waiting on the host, or a made-up one', async () => {
+    const db = seed();
+    expect(await names(db, '?seat=seat-sari')).toEqual([]);
+    expect(await names(db, '?seat=nobody')).toEqual([]);
+  });
+
+  it('are given to a guest with a confirmed seat at this table', async () => {
+    expect(await names(seed(), '?seat=seat-wira')).toEqual(['Wira']);
+  });
+});

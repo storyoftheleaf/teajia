@@ -13088,7 +13088,7 @@ async function shownTeaSpaceOf(db: D1Database, locationId: string | null) {
 // way to it: the address, the map link and the photographed way in are read
 // only by a confirmed guest, on their own page (handleGetRSVP's
 // projection). Guard: worker/tests/public-session-no-address.test.ts.
-const handleGetEventBySlug: Handler = async (_request, env, params) => {
+const handleGetEventBySlug: Handler = async (request, env, params) => {
   const event = await env.DB.prepare(
     `SELECT e.id, e.account_id, e.slug, e.title, e.subtitle, e.description, e.flyer_image_url, e.event_date, e.event_end_date,
             e.location_name, e.guidelines_text, e.total_capacity, e.timezone, e.status,
@@ -13121,14 +13121,24 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   const confirmedCount = Number(count?.accepted || 0);
   const offeredCount = Number(count?.offered || 0);
 
-  // First names of guests who opted in to the public guest list.
+  // First names at the table are for the others at it, never for anyone who
+  // holds the link (no public attendee lists): they are read only when the
+  // request carries a confirmed seat at this table (?seat=<the guest's link>).
   // Ordered by created_at: event_attendees has no updated_at, and never has,
   // in this repo or in production. Asking for it made this whole page 500.
-  const guestListRows = await env.DB.prepare(
-    `SELECT full_name FROM event_attendees
-     WHERE event_id = ? AND status = 'confirmed' AND show_in_guest_list = 1
-     ORDER BY created_at ASC LIMIT 20`
-  ).bind(event.id).all();
+  const seat = new URL(request.url).searchParams.get('seat');
+  const seated = seat
+    ? await env.DB.prepare(
+      `SELECT 1 FROM event_attendees WHERE event_id = ? AND magic_token = ? AND status = 'confirmed'`,
+    ).bind(event.id, seat).first()
+    : null;
+  const guestListRows = seated
+    ? await env.DB.prepare(
+      `SELECT full_name FROM event_attendees
+       WHERE event_id = ? AND status = 'confirmed' AND show_in_guest_list = 1
+       ORDER BY created_at ASC LIMIT 20`
+    ).bind(event.id).all()
+    : { results: [] as Record<string, unknown>[] };
   const confirmedNames = (guestListRows.results ?? []).map(
     (r) => (r.full_name as string).split(' ')[0]
   );

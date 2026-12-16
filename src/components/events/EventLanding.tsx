@@ -247,7 +247,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
   const { data: event, isLoading, isError, error } = useQuery<PublicEvent>({
     queryKey: ['event-public', slug],
-    queryFn: () => api.events.getPublic(slug!),
+    // First names at the table come only with a confirmed seat taken on this device.
+    queryFn: () => {
+      let seat: string | null = null;
+      try { seat = localStorage.getItem(`teajia_rsvp_${slug}`); } catch { /* private mode */ }
+      return api.events.getPublic(slug!, seat);
+    },
     enabled: !!slug,
   });
 

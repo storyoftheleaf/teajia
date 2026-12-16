@@ -2800,8 +2800,9 @@ export const api = {
       const res = await fetchWithTimeout(`${API_URL}/api/events`);
       return handleResponse(res);
     },
-    getPublic: async (slug: string) => {
-      const res = await fetchWithTimeout(`${API_URL}/api/events/${slug}/public`);
+    /** `seat` is this device's own guest link for the table: with a confirmed seat the answer adds the first names at it. */
+    getPublic: async (slug: string, seat?: string | null) => {
+      const res = await fetchWithTimeout(`${API_URL}/api/events/${slug}/public${seat ? `?seat=${encodeURIComponent(seat)}` : ''}`);
       return handleResponse(res);
     },
     /** Fetch the public post-session recap for a completed event (no auth required). */
