@@ -18,8 +18,11 @@ import { hasApprovedSeatSourceSql } from './seatRequest';
 import { escape } from './hostSeatEmail';
 import { NOBODY_SAVED, TAGGED_SHOWN } from './myNeedsYou';
 import { sessionInstant, sessionEndsAt } from '../../shared/sessionEnd';
+import type { PushDevice, PushNote, PushResult } from './apnsPush';
 
 type Send = (to: string, subject: string, html: string) => Promise<boolean>;
+/** One alert to one phone (apnsPush.ts); 'gone' forgets the phone. */
+export type Push = (device: PushDevice, note: PushNote) => Promise<PushResult>;
 
 export const NEEDS_YOU_MAIL_CRON = '*/5 * * * *';
 const HOUR_MS = 60 * 60 * 1000;
@@ -143,8 +146,64 @@ async function sittingNow(db: D1Database, userId: string, now: number): Promise<
   });
 }
 
-/** One tick: remember what is new, then write to whoever is due. */
-export async function sendNeedsYouMail(db: D1Database, send: Send, appUrl: string, now = new Date()): Promise<{ sent: number }> {
+/** SQLite's datetime('now') text is UTC without a zone. */
+const sqlTime = (text: string) => Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(text) ? text : `${text.replace(' ', 'T')}Z`);
+
+/** The phone alert: the one line, or how many things wait and the first of them. */
+export function needsYouPushNote(things: WaitingThing[]): PushNote {
+  const said = lines(things);
+  if (said.length === 1) return { title: 'Teajia', body: said[0], path: '/account' };
+  return { title: `${cap(count(said.length))} things wait for you`, body: said[0], path: '/account' };
+}
+
+/**
+ * The phone side: right away on the next tick, no hour's hold (Adrian,
+ * 2026-12-15: "inside the app you should get alerts right away"), still
+ * nothing while the person sits. Only what turned up after the phone was
+ * signed in is pushed, so a new phone is not flooded with the past.
+ */
+async function pushToPhones(db: D1Database, push: Push, open: Map<string, WaitingThing[]>, now: Date): Promise<number> {
+  const { results: devices } = await db.prepare(
+    `SELECT d.token, d.environment, d.user_id, d.created_at FROM push_devices d
+      WHERE EXISTS (SELECT 1 FROM needs_you_seen s WHERE s.user_id = d.user_id AND s.pushed_at IS NULL)
+      LIMIT 500`,
+  ).all<PushDevice & { user_id: string; created_at: string }>();
+  const phones = new Map<string, Array<PushDevice & { created_at: string }>>();
+  for (const device of devices ?? []) phones.set(device.user_id, [...(phones.get(device.user_id) ?? []), device]);
+  let pushed = 0;
+  for (const [userId, theirPhones] of phones) {
+    const theirs = open.get(userId) ?? [];
+    const { results: unpushed } = await db.prepare(
+      `SELECT item_key, first_seen_at FROM needs_you_seen WHERE user_id = ? AND pushed_at IS NULL`,
+    ).bind(userId).all<{ item_key: string; first_seen_at: string }>();
+    const since = Math.min(...theirPhones.map(phone => sqlTime(phone.created_at)));
+    const fresh = new Set((unpushed ?? [])
+      .filter(row => sqlTime(row.first_seen_at) >= since)
+      .map(row => row.item_key));
+    const things = theirs.filter(thing => fresh.has(thing.key));
+    if (things.length > 0) {
+      if (await sittingNow(db, userId, now.getTime())) continue;
+      const note = needsYouPushNote(things);
+      let sentHere = 0;
+      let failedHere = 0;
+      for (const phone of theirPhones) {
+        const result = await push(phone, note);
+        if (result === 'gone') await db.prepare(`DELETE FROM push_devices WHERE token = ?`).bind(phone.token).run();
+        if (result === 'sent') sentHere += 1;
+        if (result === 'failed') failedHere += 1;
+      }
+      pushed += sentHere;
+      // A hiccup at Apple is tried again on the next tick, for an hour; then it is let go.
+      const oldest = Math.min(...things.map(thing => sqlTime(unpushed?.find(row => row.item_key === thing.key)?.first_seen_at ?? '')));
+      if (sentHere === 0 && failedHere > 0 && now.getTime() - oldest < HOUR_MS) continue;
+    }
+    await db.prepare(`UPDATE needs_you_seen SET pushed_at = ? WHERE user_id = ? AND pushed_at IS NULL`).bind(now.toISOString(), userId).run();
+  }
+  return pushed;
+}
+
+/** One tick: remember what is new, push it to phones, then write to whoever is due. */
+export async function sendNeedsYouMail(db: D1Database, send: Send, appUrl: string, now = new Date(), push?: Push): Promise<{ sent: number; pushed: number }> {
   const waiting = await readEveryoneWaiting(db, now);
   // A thing told long ago is forgotten once it no longer waits; one that still
   // waits is kept, so it is never told twice.
@@ -157,7 +216,7 @@ export async function sendNeedsYouMail(db: D1Database, send: Send, appUrl: strin
       await db.batch(gone.slice(i, i + 50).map(row => db.prepare(`DELETE FROM needs_you_seen WHERE user_id = ? AND item_key = ?`).bind(row.user_id, row.item_key)));
     }
   }
-  if (waiting.length === 0) return { sent: 0 };
+  if (waiting.length === 0) return { sent: 0, pushed: 0 };
   for (let i = 0; i < waiting.length; i += 50) {
     await db.batch(waiting.slice(i, i + 50).map(thing => db.prepare(
       `INSERT OR IGNORE INTO needs_you_seen (user_id, item_key) VALUES (?, ?)`,
@@ -165,6 +224,7 @@ export async function sendNeedsYouMail(db: D1Database, send: Send, appUrl: strin
   }
   const open = new Map<string, WaitingThing[]>();
   for (const thing of waiting) open.set(thing.user_id, [...(open.get(thing.user_id) ?? []), thing]);
+  const pushed = push ? await pushToPhones(db, push, open, now) : 0;
   let sent = 0;
   for (const [userId, theirs] of open) {
     if (sent >= PEOPLE_PER_TICK) break;
@@ -193,5 +253,5 @@ export async function sendNeedsYouMail(db: D1Database, send: Send, appUrl: strin
                   ON CONFLICT(user_id) DO UPDATE SET last_sent_at = excluded.last_sent_at`).bind(userId, stamp),
     ]);
   }
-  return { sent };
+  return { sent, pushed };
 }

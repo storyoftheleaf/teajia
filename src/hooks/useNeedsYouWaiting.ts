@@ -7,6 +7,7 @@ import { MY_NEEDS_YOU_KEY } from '../lib/myNeedsYouTypes';
 import { fetchMyNeedsYou } from '../lib/myNeedsYouApi';
 import { hasToken } from '../lib/api';
 import { useAuth } from './useAuth';
+import { usePhonePush } from './usePhonePush';
 
 export const NEEDS_YOU_POLL_MS = 30_000;
 
@@ -24,7 +25,9 @@ export function useMyNeedsYou() {
   });
 }
 
+/** The dot on the person icon; inside the iPhone app it also signs the phone up for alerts. */
 export function useNeedsYouWaiting(): boolean {
+  usePhonePush();
   const { data } = useMyNeedsYou();
   return (data?.waiting ?? 0) > 0;
 }
