@@ -79,8 +79,9 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
     contactMethod: defaultContact,
     guests: [],
     notes: '',
-    // A guest at the table is seen by the others at it: their first name, to confirmed guests.
-    show_in_guest_list: true,
+    // A new seat starts off the first-name list the other confirmed guests read;
+    // the guest turns it on, on their pass (guest walk, 2026-12-16, C3).
+    show_in_guest_list: false,
   }));
   // "Let this host tell me about future sits", asked on the pass only. Unticked sends no.
   const [futureSits, setFutureSits] = useState(false);
