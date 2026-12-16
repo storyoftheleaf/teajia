@@ -35,6 +35,11 @@ export function sharedStockRecordId(
     ?? linked[0]?.id
     ?? products.find(product => product.id === entry.draftProductId && !source(product))?.id;
 }
-export function sharedStockRecordHref(productId: string): string {
-  return `/admin/stock?panel=${encodeURIComponent(productId)}`;
+/** The part of a Stock tea's page a link can open at: one of the page's
+ *  parts, or `story`, the Introduction itself, where the write-up is typed. */
+export type StockRecordPart = 'tea' | 'price' | 'stock' | 'listed' | 'later' | 'story';
+export const STOCK_RECORD_PARTS: readonly StockRecordPart[] = ['tea', 'price', 'stock', 'listed', 'later', 'story'];
+
+export function sharedStockRecordHref(productId: string, part?: StockRecordPart): string {
+  return `/admin/stock?panel=${encodeURIComponent(productId)}${part ? `&part=${part}` : ''}`;
 }

@@ -1,4 +1,5 @@
 import { inventoryTeaType } from '../../wisdom/vocabulary';
+import { STOCK_RECORD_PARTS, type StockRecordPart } from '../../lib/sharedTeaRecord';
 import { StockHeadingStudy } from './inventory/stock/StockHeadingStudy';
 import type { InventoryFacetFilter } from './inventory/domain';
 import { renderedRowIds, shiftRangeIds } from './inventory/selectionRange';
@@ -212,6 +213,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const batchFilter = searchParams.get('batch') || '';
   const panelParam = searchParams.get('panel') || '';
   const listingFromLink = searchParams.get('listing') === '1' ? panelParam : '';
+  const partParam = searchParams.get('part');
+  const partFromLink = (STOCK_RECORD_PARTS as readonly string[]).includes(partParam ?? '') ? partParam as StockRecordPart : null;
   const teaDecisionReturn = typeof navigationState?.teaDecisionReturn === 'string' &&
     /^\/admin\/catalog-review\/teas(?:\/[a-z0-9-]+)?(?:\?|$)/.test(navigationState.teaDecisionReturn)
     ? navigationState.teaDecisionReturn as string : undefined;
@@ -3262,6 +3265,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         products={panelGroup ? panelGroup.products : processedProducts}
         onNavigate={(p) => { setPanelProduct(p); setListingReviewProductId(null); }}
         openListingReview={(listingReviewProductId || listingFromLink) === livePanelProduct?.id}
+        openPart={panelParam && panelParam === livePanelProduct?.id ? partFromLink : null}
         listingReturnTo={teaDecisionReturn}
         onListingReviewOpened={() => {
           setListingReviewProductId(null);

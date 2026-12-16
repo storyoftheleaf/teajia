@@ -177,8 +177,10 @@ Each names what to merge or add, where, its size, and whether Adrian would see a
 11. **A collection in the same yes.** At publish, the agent names the collections the tea fits and adds it on his word; the Stock page's Listed part already has the control. Files: tea-story step 6, NEW-TEA.md step 8. Size: small. Visible: no.
 12. **Fold the two Curate folders.** Move what is live into `src/components/curate/` and delete the twins in `src/components/TeaCompass/`, file by file. Size: large. Visible: no.
 
-## Open questions for Adrian
+## Adrian's answers (2026-12-16)
 
-1. When a tea is written up but still has no price, no photos or is not on the shop yet, do you want it to keep showing in Waiting, or stay quiet as it does now?
-2. Should the List in Shop button on the Stock page refuse a tea with no Tea Wisdom entry, the way the agent does, unless you say to list it anyway?
-3. When you have already talked about a tea into your phone at the stand, may those words be shaped into your note for the shop page, or do you want to tell it fresh once you have tasted it at home?
+1. **Waiting holds a tea until it is live** ("Waiting is where things live until it's published"). Built: after its write-up a tea in Stock waits under About this tea to write, To price, Needs photos and Ready to publish, each with its one link into the Stock page's part (`?part=`).
+2. **List in Shop waits for the entry, but starting it must be easy** ("it needs to be easy to activate and write it out rather than waiting forever"). The button offers to start the writing in one tap, and "list it anyway" stays the way through.
+3. **His note starts from words he already spoke** (he went with the recommendation). The tea-story skill reads the tea's spoken notes first; he still picks the version.
+
+Shipped from the ranked builds: 2 ("Write it up" now opens the Stock page's Introduction with the cursor in it, `?part=story`).

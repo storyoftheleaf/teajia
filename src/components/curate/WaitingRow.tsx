@@ -5,7 +5,7 @@ import { CardImage } from '../shared/CardImage';
 import { TeaCard, TeaCardTitle, type TeaCardGuideStep } from '../tea/TeaCard';
 import { Button } from '../shared/Button';
 import { GROUP_TITLES, type WaitingGroupId } from '../../../shared/needsYou/kinds';
-import { sharedStockRecordHref } from '../../lib/sharedTeaRecord';
+import { sharedStockRecordHref, type StockRecordPart } from '../../lib/sharedTeaRecord';
 import type { TeaCompassEntry } from '../TeaCompass/types';
 import { plainFailure } from './plainFailure';
 import { saveCompassEntry } from './saveCompassEntry';
@@ -49,6 +49,10 @@ export function waitingFact(group: WaitingGroupId, entry: TeaCompassEntry, conte
       ? `${entry.priceCurrency} ${entry.priceAmount} for ${entry.pricePerUnitGrams} g` : 'Chosen';
     case 'amount': return 'No amount counted yet';
     case 'cost': return context.stockCost == null ? 'No cost yet' : 'Cost in, no bag weight';
+    case 'entry': return 'No About this tea yet';
+    case 'priced': return 'No price yet';
+    case 'photo': return 'No photos yet';
+    case 'public': return 'Not on the shop yet';
     default: return '';
   }
 }
@@ -73,6 +77,7 @@ export function waitingGuide({ entry, shown, now, context, handlers, sentence }:
   if (entry.decision === 'passed_on' || entry.status === 'pass') return { fact: [context.supplier, 'Rejected'].filter(Boolean).join(' · ') };
   if (!now) return { fact: 'Nothing more waits on this tea' };
   const stockHref = context.stockProductId ? sharedStockRecordHref(context.stockProductId) : undefined;
+  const partHref = (part: StockRecordPart) => context.stockProductId ? sharedStockRecordHref(context.stockProductId, part) : undefined;
   switch (now) {
     case 'arrival': return { fact: who(), word: 'Review arrival', onAct: handlers.onReview && (() => handlers.onReview!(entry.id)) };
     case 'taste': return { fact: who(waitingFact('taste', entry, context)), word: 'Taste it', onAct: () => handlers.onTaste(entry.id), lead: 'cup' };
@@ -80,8 +85,11 @@ export function waitingGuide({ entry, shown, now, context, handlers, sentence }:
     case 'stock': return { fact: who(), word: 'Add to Stock', onAct: () => handlers.onOpen(entry) };
     case 'amount': return { fact: who(), word: 'Count it', href: stockHref };
     case 'cost': return { fact: who(waitingFact('cost', entry, context)), word: 'Add the cost', href: stockHref };
-    case 'writeup': return { fact: who(), word: 'Write it up', href: context.stockProductId ? `/admin/products/${encodeURIComponent(context.stockProductId)}/story` : undefined };
+    case 'writeup': return { fact: who(), word: 'Write it up', href: partHref('story') };
     case 'entry': return { fact: who(), word: 'See Tea Wisdom', href: stockHref };
+    case 'priced': return { fact: who(), word: 'Price it', href: partHref('price') };
+    case 'photo': return { fact: who(), word: 'Add photos', href: partHref('tea') };
+    case 'public': return { fact: who(), word: 'Publish', href: partHref('listed') };
     default: return { fact: who() };
   }
 }
@@ -101,6 +109,7 @@ function waitingSentence(entry: TeaCompassEntry, now: WaitingGroupId | null, con
   if (entry.decision === 'passed_on' || entry.status === 'pass') return line('You rejected it.');
   if (!now) return line('Nothing more waits on this tea.');
   const stockHref = context.stockProductId ? sharedStockRecordHref(context.stockProductId) : undefined;
+  const partHref = (part: StockRecordPart) => context.stockProductId ? sharedStockRecordHref(context.stockProductId, part) : undefined;
   switch (now) {
     case 'arrival': return line('An arrival is waiting for your yes.', { word: 'Review it.', onAct: handlers.onReview && (() => handlers.onReview!(entry.id)) });
     case 'taste': {
@@ -129,8 +138,11 @@ function waitingSentence(entry: TeaCompassEntry, now: WaitingGroupId | null, con
     case 'cost': return context.stockCost == null
       ? line('In Stock with no cost yet.', { word: 'Add the cost.', href: stockHref })
       : line('In Stock with no bag weight yet.', { word: 'Add it.', href: stockHref });
-    case 'writeup': return line('In Stock with no description.', { word: 'Write it up.', href: context.stockProductId ? `/admin/products/${encodeURIComponent(context.stockProductId)}/story` : undefined });
-    case 'entry': return line('On the site with no Tea Wisdom entry.', { word: 'See it.', href: stockHref });
+    case 'writeup': return line('In Stock with no description.', { word: 'Write it up.', href: partHref('story') });
+    case 'entry': return line('Written up, no About this tea yet.', { word: 'See it.', href: stockHref });
+    case 'priced': return line('Written up, no price yet.', { word: 'Price it.', href: partHref('price') });
+    case 'photo': return line('Priced, no photos yet.', { word: 'Add photos.', href: partHref('tea') });
+    case 'public': return line('Ready, not on the shop yet.', { word: 'Publish it.', href: partHref('listed') });
     default: return line('');
   }
 }
@@ -176,6 +188,7 @@ export function WaitingRow({ entry, shown, now, context, handlers, fact, action:
 
   const step = now ?? shown;
   const stockHref = context.stockProductId ? sharedStockRecordHref(context.stockProductId) : undefined;
+  const partHref = (part: StockRecordPart) => context.stockProductId ? sharedStockRecordHref(context.stockProductId, part) : undefined;
   let action: ReactNode = null;
   if (givenAction !== undefined && !undo) action = givenAction;
   else if (undo) {
@@ -207,8 +220,11 @@ export function WaitingRow({ entry, shown, now, context, handlers, fact, action:
     if (step === 'stock') action = <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={() => handlers.onOpen(entry)}>Add to Stock</Button>;
     if (step === 'amount' && stockHref) action = <Link to={stockHref} className={linkClass}>Count</Link>;
     if (step === 'cost' && stockHref) action = <Link to={stockHref} className={linkClass}>Add cost</Link>;
-    if (step === 'writeup' && context.stockProductId) action = <Link to={`/admin/products/${encodeURIComponent(context.stockProductId)}/story`} className={linkClass}>Write it up</Link>;
+    if (step === 'writeup' && context.stockProductId) action = <Link to={partHref('story')!} className={linkClass}>Write it up</Link>;
     if (step === 'entry' && stockHref) action = <Link to={stockHref} className={linkClass}>See</Link>;
+    if (step === 'priced' && stockHref) action = <Link to={partHref('price')!} className={linkClass}>Price</Link>;
+    if (step === 'photo' && stockHref) action = <Link to={partHref('tea')!} className={linkClass}>Photos</Link>;
+    if (step === 'public' && stockHref) action = <Link to={partHref('listed')!} className={linkClass}>Publish</Link>;
   }
 
   // Each part is its own span, so a narrow row can shorten the supplier and keep the fact whole.

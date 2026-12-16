@@ -27,10 +27,10 @@ const HOW: Record<TeaPathStepId, { tools: string[]; screen: string; say: string 
   stock: { tools: ['curate_update_tea (bought: received)', 'curate_promote_tea'], screen: '/admin/compass?tab=library&entry={tea}', say: 'Bring it into Stock: bought and here, or a private draft first.' },
   amount: { tools: ['count_stock', 'add_stock'], screen: '/admin/stock?panel={product}', say: 'Say how much is there and where it is kept.' },
   cost: { tools: ['update_tea_pricing'], screen: '/admin/stock?panel={product}', say: 'What it cost, in its currency, and how much that bought.' },
-  writeup: { tools: ['update_tea_catalog', 'tea-story skill'], screen: '/admin/products/{product}/story', say: 'Write it up: the lot facts and his words.' },
-  priced: { tools: ['update_tea_pricing', 'set_tea_freight_service'], screen: '/admin/stock?panel={product}', say: 'A shop price: cost x3 plus boat freight, or his own price.' },
-  photo: { tools: ['set_tea_image', 'add_tea_images'], screen: '/admin/stock?panel={product}', say: 'The main photo: dry leaf in its bowl, then leaf, then cup.' },
-  public: { tools: ['set_tea_visibility'], screen: '/admin/stock?panel={product}', say: 'Put it on the shop.' },
+  writeup: { tools: ['update_tea_catalog', 'tea-story skill'], screen: '/admin/stock?panel={product}&part=story', say: 'Write it up: the lot facts and his words.' },
+  priced: { tools: ['update_tea_pricing', 'set_tea_freight_service'], screen: '/admin/stock?panel={product}&part=price', say: 'A shop price: cost x3 plus boat freight, or his own price.' },
+  photo: { tools: ['set_tea_image', 'add_tea_images'], screen: '/admin/stock?panel={product}&part=tea', say: 'The main photo: dry leaf in its bowl, then leaf, then cup.' },
+  public: { tools: ['set_tea_visibility'], screen: '/admin/stock?panel={product}&part=listed', say: 'Put it on the shop.' },
   entry: { tools: ['/tea-wisdom'], screen: '/admin/stock?panel={product}', say: 'Its Tea Wisdom entry.' },
 };
 
