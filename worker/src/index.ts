@@ -294,7 +294,7 @@ import { workerReleaseResponse, type WorkerReleaseEnv } from './workerRelease';
 import { handleCurateWorkspace } from './curateWorkspaceRoutes';
 import { validateCompassQuoteLink } from './curateQuotes';
 import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutations';
-import { lockSource } from './sourceLock';
+import { lockSource, sourceNeverShown } from './sourceLock';
 import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
 import { RouteRefusal, listFreightBills, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
 import { teaPhotosFromOthers } from './teaPhotosFromOthers';
@@ -36751,7 +36751,7 @@ const protectedHandler = {
  */
 async function mayViewSource(request: Request, env: Env): Promise<boolean> {
   const path = new URL(request.url).pathname;
-  if (path.startsWith('/mcp/public')) return false;
+  if (sourceNeverShown(path)) return false;
   if (path === '/mcp' || path.startsWith('/mcp/')) {
     // The private connector's token may be a viewer's or a staff member's with
     // read scopes, whose tools name vendors: decide by the token's own person.
