@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
@@ -25,7 +25,8 @@ import { teaSpacesDoor } from '../components/navSections';
 import { TEA_SPACES_TITLE } from '../lib/teaHouses';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/siteMeta';
 import { useContributors } from '../hooks/useContributor';
-import { PeoplePiece, SitPiece, SpacePiece, TastingPiece, quietLink } from '../components/teaTable/TablePieces';
+import { SitPiece, TastingPiece, quietLink } from '../components/teaTable/TablePieces';
+import { WhatThereIs } from '../components/teaTable/WhatThereIs';
 
 // The Tea Table (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md; the rule is "The Tea Table" in
 // CLAUDE.md). What people chose to put on the table, newest first: sits their
@@ -189,8 +190,9 @@ export default function TeaTablePage() {
   const { rooms } = useTeaSpaceRooms();
   const people = useContributors().data ?? [];
   const asideOpen = questions && (questionId || asking);
-  // While the table is quiet, the rooms and the people fill it, on its front only.
-  const quiet = !!data && !before && show === 'all' && pieces < QUIET_BELOW && !asideOpen;
+  // While the table is quiet, the rooms and the people fill it: on its front,
+  // and on any view of it that holds nothing, which says so by showing them.
+  const quiet = !!data && !asideOpen && (pieces === 0 || (!before && show === 'all' && pieces < QUIET_BELOW));
 
   // Open on the site, not yet on the worker: the address is what it was before
   // the Tea Table, the site's not-found page (A10-3).
@@ -220,10 +222,6 @@ export default function TeaTablePage() {
 
         {page.isPending && <p role="status" className="mt-8 text-ui-14 text-tea-text-sec">Opening the table…</p>}
         {view.state === 'failed' && <LoadFailed className="mt-8" sentence="Could not open the Tea Table." onRetry={view.retry} />}
-        {data && pieces === 0 && (before || show !== 'all') && (
-          <p className={`${TYPOGRAPHY_CLASSES.body} mt-8 text-tea-text-sec`} data-testid="tea-table-empty">Nothing {before ? 'earlier ' : ''}on the table.</p>
-        )}
-
         {data && data.held.length > 0 && (
           <section aria-label="Held at the top for now" data-testid="tea-table-held">
             {data.held.map(item => <Piece key={teaTableKey(item)} item={item} kept={kept} mine={mine} />)}
@@ -236,17 +234,7 @@ export default function TeaTablePage() {
           </section>
         )}
 
-        {quiet && (
-          <section aria-label="Where tables are set, and who pours" data-testid="tea-table-quiet">
-            {rooms.filter(space => space.photos.length > 0).map((space, index) => (
-              <Fragment key={space.id}>
-                <SpacePiece space={space} />
-                {index === 0 && <PeoplePiece people={people.slice(0, 3)} />}
-              </Fragment>
-            ))}
-            {rooms.length === 0 && <PeoplePiece people={people.slice(0, 3)} />}
-          </section>
-        )}
+        {quiet && <WhatThereIs rooms={Infinity} testId="tea-table-quiet" />}
 
         {data && (data.earlier || before) && (
           <div className="mt-10 flex flex-wrap items-center justify-between gap-3">

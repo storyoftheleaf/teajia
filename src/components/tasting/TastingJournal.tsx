@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Archive, RotateCcw, BookOpen, Calendar, Filter, Search, X, Mic, Pencil, Share2 } from 'lucide-react';
+import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
 import { TastingCardModal } from './TastingCard';
 import { motion, AnimatePresence } from 'framer-motion';
 import Fuse from 'fuse.js';
@@ -278,9 +279,9 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onBack, onOrderT
             <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zm20 0h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
           </svg>
           <h2 className="font-serif text-base font-normal text-tea-text flex-1">Tasting Journal</h2>
-          <span className="text-ui-10 text-tea-text-dim tabular-nums">
+          {tastingJournal.some(e => !e.archived) && <span className="text-ui-10 text-tea-text-dim tabular-nums">
             {tastingJournal.filter(e => !e.archived).length} {tastingJournal.filter(e => !e.archived).length === 1 ? 'tea' : 'teas'}
-          </span>
+          </span>}
         </div>
       </header>
 
@@ -341,14 +342,11 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onBack, onOrderT
 
         {/* Empty states */}
         {tastingJournal.length === 0 ? (
-          <div className="text-center py-20 animate-[fadeIn_0.4s_ease-out]">
-            <div className="w-20 h-20 rounded-full bg-tea-gold/8 flex items-center justify-center mx-auto mb-5 shadow-[0_0_30px_var(--tea-accent-sub)]">
-              <BookOpen className="w-9 h-9 text-tea-gold/30" />
-            </div>
-            <h3 className="font-serif text-lg text-tea-text mb-1.5 tracking-wide">No teas yet</h3>
-            <p className="text-ui-13 text-tea-text-sec text-center max-w-[240px] mx-auto leading-relaxed font-serif">
-              The teas you taste will show up here. Come back to write what you noticed.
+          <div className="animate-[fadeIn_0.4s_ease-out]" data-testid="journal-onward">
+            <p className="text-ui-14 text-tea-text-sec leading-relaxed">
+              The teas you taste will show up here.
             </p>
+            <WhatThereIs rooms={1} doors={tableDoors()} />
           </div>
         ) : filteredEntries.length === 0 ? (
           <div className="text-center py-12">

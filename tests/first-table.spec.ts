@@ -303,7 +303,7 @@ for (const size of SIZES) {
       await page.goto('/account/cellar');
       await chestLoaded;
       // Wait for the rows (or the empty line) to draw, so the absences below mean something.
-      await expect(page.getByText('Private', { exact: true }).first().or(page.getByText('Your Tea Chest is empty.'))).toBeVisible();
+      await expect(page.getByText('Private', { exact: true }).first().or(page.getByTestId('tea-chest-onward'))).toBeVisible();
       await expect(page.getByRole('heading', { name: /Tea Chest/ }).or(page.getByText('Add tea you own')).first()).toBeVisible();
       await expect(page.getByRole('button', { name: 'Taste this' })).toHaveCount(0);
       await expect(page.getByText(`From ${SESSION_TITLE}`)).toHaveCount(0);

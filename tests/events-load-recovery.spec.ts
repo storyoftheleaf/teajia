@@ -70,13 +70,16 @@ test('the calendar shows loading, failure and recovered sessions as distinct sta
   await expect(page.getByRole('button', { name: 'Find my seat' })).toBeVisible();
 });
 
-test('a genuinely empty calendar keeps both tab empty states', async ({ page }) => {
+test('a genuinely empty calendar says nothing about being empty, on either address', async ({ page }) => {
   await stubApp(page);
   await page.route(calendarAPI, route => route.fulfill({ json: [] }));
   await page.goto('/events');
-  await expect(page.getByText('No table is open right now')).toBeVisible();
-  await page.getByRole('button', { name: 'Past', exact: true }).click();
-  await expect(page.getByText('No past tables yet')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ask for a seat' })).toBeVisible();
+  await expect(page.getByText('No table is open right now')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Past', exact: true })).toHaveCount(0);
+  await page.goto('/events?show=past');
+  await expect(page.getByRole('link', { name: 'Ask for a seat' })).toBeVisible();
+  await expect(page.getByText('No past tables yet')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
 });
 

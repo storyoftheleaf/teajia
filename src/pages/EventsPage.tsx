@@ -7,13 +7,13 @@ import type { TeaEvent } from '../types/events';
 import { PageHeader } from '../components/shared/PageHeader';
 import { Button } from '../components/shared/Button';
 import { useStepParam } from '../hooks/useStepParam';
-import { teaTableApi } from '../lib/teaTableApi';
-import { teaTableOpen } from '../lib/teaTable';
 import { recapPath } from '../lib/publicSitConnections';
 import { sessionClock } from '../../shared/sessionClock';
-import { SpacePiece } from '../components/teaTable/TablePieces';
-import { useTeaSpaceRooms } from '../components/teaSpace/useTeaSpaceRooms';
+import { SitPiece } from '../components/teaTable/TablePieces';
+import { WhatThereIs, tableDoors, useSitsOnTheTable } from '../components/teaTable/WhatThereIs';
 
+/** With no table ahead, this many of the newest sits lead as whole pieces. */
+const LEAD_SITS = 3;
 const ASK_FOR_A_SEAT = `mailto:hello@teajia.com?subject=${encodeURIComponent('A seat at a table')}`;
 
 // ── Date helpers ─────────────────────────────────────────────────────────────
@@ -220,22 +220,7 @@ const EventsPage: React.FC = () => {
 
   // Past sessions are the ones with a published recap, read from the Tea
   // Table's own list, and each opens its recap (home board, events-3).
-  const { data: recapPage } = useQuery({
-    queryKey: ['tea-table', 'page', 'sessions', null],
-    queryFn: ({ signal }) => teaTableApi.page('sessions', null, signal),
-    enabled: teaTableOpen(),
-    staleTime: 5 * 60_000,
-    retry: false,
-  });
-  const recaps = useMemo(() => {
-    const items = [...(recapPage?.held ?? []), ...(recapPage?.items ?? [])];
-    const seen = new Set<string>();
-    return items.flatMap(item => {
-      if (item.kind !== 'recap' || seen.has(item.slug)) return [];
-      seen.add(item.slug);
-      return [item];
-    });
-  }, [recapPage]);
+  const recaps = useSitsOnTheTable();
 
   const { upcoming, past, recapSlugs } = useMemo(() => {
     const now = Date.now();
@@ -257,9 +242,18 @@ const EventsPage: React.FC = () => {
     return { upcoming: up, past: pastRows, recapSlugs };
   }, [events, recaps]);
 
-  const visible = filter === 'upcoming' ? upcoming : past;
-  const isPastView = filter === 'past';
-  const { rooms } = useTeaSpaceRooms();
+  // Adrian, 2026-12-16: "if you go to tables upcoming and there's nothing
+  // upcoming, that's kind of sad... This is not an event calendar." With no
+  // table ahead there is nothing to switch between, so the tab row and any
+  // empty sentence go, and the page opens on what happened: the newest sits
+  // as they stand on the Tea table, the rest of the past tables as rows, then
+  // the rooms and the people. `?show=past` still opens, on the same page.
+  const settled = !isPending && !isError;
+  const quiet = settled && upcoming.length === 0;
+  const isPastView = filter === 'past' || quiet;
+  const led = quiet ? recaps.slice(0, LEAD_SITS) : [];
+  const ledSlugs = new Set(led.map(item => item.slug));
+  const visible = (isPastView ? past : upcoming).filter(ev => !ledSlugs.has(ev.slug));
 
   return (
     <div
@@ -270,16 +264,24 @@ const EventsPage: React.FC = () => {
 
       <div className="px-4 md:px-6 lg:px-10 max-w-3xl mx-auto">
         {/* Filter tabs */}
-        <div className="mb-2">
-          <FilterTabs
-            active={filter}
-            onChange={setFilter}
-            counts={{ upcoming: upcoming.length, past: past.length }}
-          />
-        </div>
+        {!quiet && (
+          <div className="mb-2">
+            <FilterTabs
+              active={filter}
+              onChange={setFilter}
+              counts={{ upcoming: upcoming.length, past: past.length }}
+            />
+          </div>
+        )}
+
+        {led.length > 0 && (
+          <section aria-label="Tables that happened" data-testid="sessions-happened">
+            {led.map(item => <SitPiece key={item.slug} item={item} />)}
+          </section>
+        )}
 
         {/* List */}
-        <div className="divide-y divide-tea-border">
+        <div className={`divide-y divide-tea-border ${led.length > 0 && visible.length > 0 ? 'mt-10' : ''}`}>
           {isPending ? (
             <div role="status">
               <span className="sr-only">Loading sessions</span>
@@ -296,30 +298,6 @@ const EventsPage: React.FC = () => {
                 Try again
               </Button>
             </div>
-          ) : visible.length === 0 ? (
-            <div className="flex flex-col items-center text-center max-w-sm mx-auto py-14 px-6" data-testid="sessions-empty">
-              <p
-                className="text-ui-22 text-tea-text mb-2"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                {isPastView ? 'No past tables yet' : 'No table is open right now'}
-              </p>
-              <p className="text-ui-14 text-tea-text-sec leading-relaxed">
-                {isPastView
-                  ? 'Past tables will appear here once they have poured.'
-                  : 'Ask for a seat and we will write back.'}
-              </p>
-              {/* "Come to a table" at the foot of every page lands here, so a
-                  quiet day still has a way forward: ask, or see what happened. */}
-              {!isPastView && (
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                  <a className="btn-primary" href={ASK_FOR_A_SEAT}>Ask for a seat</a>
-                  {past.length > 0
-                    ? <Button type="button" variant="secondary" onClick={() => setFilter('past')}>Tables that happened</Button>
-                    : teaTableOpen() && <Link className="btn-secondary" to="/tea-table">The Tea Table</Link>}
-                </div>
-              )}
-            </div>
           ) : (
             visible.map((ev) => (
               <EventRow key={ev.slug} event={ev} isPast={isPastView}
@@ -328,11 +306,15 @@ const EventsPage: React.FC = () => {
           )}
         </div>
 
-        {/* While no table is open, the rooms where tables are set. */}
-        {!isPending && !isError && !isPastView && visible.length === 0 && rooms.some(space => space.photos.length > 0) && (
-          <section aria-label="Where tables are set" data-testid="sessions-empty-spaces">
-            {rooms.filter(space => space.photos.length > 0).slice(0, 3).map(space => <SpacePiece key={space.id} space={space} />)}
-          </section>
+        {/* Nothing ahead, or nothing behind: the rooms where tables are set and who pours. */}
+        {settled && (quiet || visible.length === 0) && <WhatThereIs testId="sessions-what-there-is" doors={tableDoors()} />}
+
+        {/* "Come to a table" at the foot of every page lands here, so a quiet
+            day still has a way forward. */}
+        {quiet && (
+          <p className="mt-12 text-center">
+            <a className="btn-primary" href={ASK_FOR_A_SEAT}>Ask for a seat</a>
+          </p>
         )}
 
         {/* The join screen takes the six-digit code a host reads out at a
