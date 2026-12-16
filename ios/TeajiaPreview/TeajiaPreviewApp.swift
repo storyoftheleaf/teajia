@@ -67,6 +67,7 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
     private let home: URL
     @Published private(set) var failed = false
     private let refresher = UIRefreshControl()
+    private var pageEndHold: NSKeyValueObservation?
     private lazy var googleSignIn = GoogleSignIn(webView: webView)
 
     init(url: URL) {
@@ -74,6 +75,7 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
         let configuration = WKWebViewConfiguration()
         configuration.allowsInlineMediaPlayback = true
         configuration.userContentController.add(PushMessageHandler(), name: PushCenter.messageName)
+        configuration.userContentController.addUserScript(Self.noToolbarLift)
         webView = WKWebView(frame: .zero, configuration: configuration)
         super.init()
         webView.navigationDelegate = self
@@ -87,10 +89,40 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
         refresher.tintColor = UIColor(red: 168 / 255, green: 135 / 255, blue: 77 / 255, alpha: 1)
         refresher.addTarget(self, action: #selector(pulledToRefresh), for: .valueChanged)
         webView.scrollView.refreshControl = refresher
+        pageEndHold = webView.scrollView.observe(\.contentOffset) { scrollView, _ in
+            MainActor.assumeIsolated { Self.holdAtPageEnd(scrollView) }
+        }
         if let page = PushCenter.shared.attach(webView) {
             webView.load(URLRequest(url: page))
         } else {
             reload()
+        }
+    }
+
+    /// The site raises its bottom bar (`--vv-lift`) to clear Safari's toolbar.
+    /// The app has no toolbar, and a pull to refresh looks like one to that
+    /// code, so here the lift is always zero.
+    private static let noToolbarLift = WKUserScript(
+        source: """
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(':root { --vv-lift: 0px !important; }');
+        document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+        """,
+        injectionTime: .atDocumentStart,
+        forMainFrameOnly: true
+    )
+
+    /// Stops the page from bouncing past its end, which would carry the site's
+    /// fixed bottom bar up with it. The top still bounces for pull to refresh.
+    /// Only a finger or a flick is held, so WebKit can still scroll a field
+    /// clear of the keyboard.
+    private static func holdAtPageEnd(_ scrollView: UIScrollView) {
+        guard scrollView.isTracking || scrollView.isDragging || scrollView.isDecelerating else { return }
+        let inset = scrollView.adjustedContentInset
+        let end = max(-inset.top, scrollView.contentSize.height - scrollView.bounds.height + inset.bottom)
+        // Half a point of slack, since UIKit rounds offsets to whole pixels.
+        if scrollView.contentOffset.y > end + 0.5 {
+            scrollView.contentOffset.y = end
         }
     }
 
