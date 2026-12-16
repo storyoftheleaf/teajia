@@ -3,291 +3,6 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "shou:wet-piling-why",
-    "pageId": "shou",
-    "sectionKey": "wet-piling-why",
-    "label": "Who lives in the pile",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Who lives in the pile",
-    "text": "The pile is a living mass, and researchers have counted who is in it. A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Six strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation. Ripe pu'er is the work of a changing community.",
-    "sourceIds": [
-      "pu-erh-microbiome-metabolites-2016",
-      "pu-erh-pile-multiomics-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:ageing",
-    "pageId": "sichuan-dark",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Sichuan border tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "Sichuan border tea is kept for years, and the trade values older bricks more. With age the liquor turns redder and the cup grows milder and rounder, and a medicinal edge often appears, which sellers read as a sign of good storage. Keep the brick dry, clean and away from strong smells and direct sun. Do not drink a brick that smells musty or shows mould. How fast it changes depends on storage, and the trade does not agree on one best way to keep it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:brewing",
-    "pageId": "sichuan-dark",
-    "sectionKey": "brewing",
-    "label": "Brewing Sichuan border tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Sichuan border tea style kit",
-    "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water, plenty of leaf, about 5 to 7 grams to 100 ml, and a clay pot that holds the heat, because the coarse leaf gives up its flavour slowly. Steep in short pours, starting around 15 to 30 seconds and a little longer each time; late steeps can run well over a minute. It gives many infusions; if a cup runs heavy, pour sooner or use less leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:butter-tea",
-    "pageId": "sichuan-dark",
-    "sectionKey": "butter-tea",
-    "label": "Butter tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "酥油茶",
-        "pinyin": "sū yóu chá",
-        "gloss": "butter tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "In Tibet the brick is broken up and boiled for a long time, often for hours, until the liquor is very dark. The tea is strained and kept as a concentrate. A little is poured into a tall wooden churn with yak butter and salt and churned until the three are blended. It is served hot, in many bowls a day, and offered to every guest. Sichuan border tea has long been sent to Tibet for this.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:common-impressions",
-    "pageId": "sichuan-dark",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "A smooth, mellow cup with a red to dark brown liquor and a gentle sweetness, often with wood or earth.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:definition",
-    "pageId": "sichuan-dark",
-    "sectionKey": "definition",
-    "label": "What Sichuan border tea is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南路边茶",
-        "pinyin": "nán lù biān chá",
-        "gloss": "southern-route border tea"
-      },
-      {
-        "original": "藏茶",
-        "pinyin": "zàng chá",
-        "gloss": "Tibetan tea"
-      },
-      {
-        "original": "边销茶",
-        "pinyin": "biān xiāo chá",
-        "gloss": "border-sale tea"
-      },
-      {
-        "original": "红苔",
-        "pinyin": "hóng tái",
-        "gloss": "red moss, reddish stem and shoot pieces"
-      },
-      {
-        "original": "康砖",
-        "pinyin": "kāng zhuān",
-        "gloss": "Kang brick"
-      },
-      {
-        "original": "金尖",
-        "pinyin": "jīn jiān",
-        "gloss": "Jinjian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "Sichuan border tea is a dark tea made around Ya'an in western Sichuan and pressed into dense bricks for the Tibetan highlands. The trade has called it southern-route border tea, border-sale tea and, today, Ya'an Tibetan tea. It is made from mature leaf and red moss, the reddish stem and shoot pieces that come with the leaf, not from young buds. Coarse leaf was the choice for a tea that had to survive months on the road and then be boiled for hours. Two brick styles are sold today, Kangzhuan and Jinjian.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:kangzhuan-jinjian",
-    "pageId": "sichuan-dark",
-    "sectionKey": "kangzhuan-jinjian",
-    "label": "Kangzhuan and Jinjian",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "康砖",
-        "pinyin": "kāng zhuān",
-        "gloss": "Kang brick"
-      },
-      {
-        "original": "金尖",
-        "pinyin": "jīn jiān",
-        "gloss": "Jinjian"
-      },
-      {
-        "original": "康尖",
-        "pinyin": "kāng jiān",
-        "gloss": "Kangjian"
-      },
-      {
-        "original": "红苔",
-        "pinyin": "hóng tái",
-        "gloss": "red moss"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "Kangzhuan and Jinjian are the two bricks sold today, and some Chinese pages list a third, Kangjian. Both use mature leaf and red moss, and the usual way to tell them apart is the blend. Kangzhuan carries more leaf, and Jinjian carries more red moss and stem. The two names are for the blend, so they say nothing by themselves about where a brick was made or how old it is.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:making",
-    "pageId": "sichuan-dark",
-    "sectionKey": "making",
-    "label": "How Sichuan border tea is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "渥堆",
-        "pinyin": "wò duī",
-        "gloss": "wet piling"
-      },
-      {
-        "original": "拼配",
-        "pinyin": "pīn pèi",
-        "gloss": "blending"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "The making has two stages. First comes rough tea. The mature leaf is heated to stop its own enzymes, then steamed, rolled and piled in repeated rounds, so that warmth, moisture and microbes darken and mellow it. Accounts count the steps differently, from about 18 to more than 30. Then comes the brick. The rough tea is sorted and blended for the style, steamed, pressed and dried, and rested in a pile so that it keeps changing around the pressing. Accounts differ on whether the rest comes before or after the press. The steam softens the coarse leaf so that it holds together as a brick, and the blend is how the maker sets how much leaf and how much red moss go in.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:notice-aged",
-    "pageId": "sichuan-dark",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in Sichuan border tea kept for years",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "A redder, browner liquor, a rounder body and a medicinal edge, often with wood and a dark sweetness.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sichuan-dark:packing",
-    "pageId": "sichuan-dark",
-    "sectionKey": "packing",
-    "label": "Strip packs and yak hide",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "条包",
-        "pinyin": "tiáo bāo",
-        "gloss": "strip pack"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "The bricks did not travel loose. They were bound into long packs of woven bamboo strips, called strip packs, and several were tied together for the road. At Kangding, tea going far into Tibet was sewn into yak hide. The hide was soaked, sewn around the load and hardened as it dried, which kept the tea dry and tight on a long journey.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
     "claimId": "sichuan-dark:tea-horse-road",
     "pageId": "sichuan-dark",
     "sectionKey": "tea-horse-road",
@@ -429,26 +144,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Sticky rice",
     "text": "Nuo mi xiang is a plant of the acanthus family that grows in the forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea, and only a small share of herb goes in.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sticky-rice:the-herb-why",
-    "pageId": "sticky-rice",
-    "sectionKey": "the-herb-why",
-    "label": "What the leaf contains",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "sticky-rice"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What the leaf contains",
-    "text": "The herb has been put through the lab. In a 2022 study in Foods, researchers added Strobilanthes tonkinensis leaf to rolled black tea leaves and listed the leaf's volatile compounds, 141 in all, which they reported as the first such list. They were mostly alcohols, esters and ketones. The best blend was 20 g of leaf to 1500 g of tea, about 1 part in 75, and its flavour was described as sweet and glutinous rice.",
-    "sourceIds": [
-      "strobilanthes-black-tea-2022"
-    ],
     "reviewState": "approved"
   },
   {
@@ -941,6 +636,319 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "A short account of how tea reached and grew on Taiwan; no founding dates asserted",
     "text": "Tea came with settlers from Fujian, who brought plants and the craft of making oolong, and it grew into a trade for sale abroad in the nineteenth century, when oolong was sold overseas as Formosa Oolong. Under Japanese rule the island also turned to black tea, and in the late twentieth century more attention went to quality and to tea drunk at home, which is when high mountain oolong became so prized.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "taiwan:known-for",
+    "pageId": "taiwan",
+    "sectionKey": "known-for",
+    "label": "What Taiwan is known for in tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "taiwan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "烏龍茶",
+        "pinyin": "wūlóng chá",
+        "gloss": "oolong tea"
+      },
+      {
+        "original": "高山茶",
+        "pinyin": "gāoshān chá",
+        "gloss": "high mountain tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Taiwan's tea trade is known for across the island; not any one tea or style",
+    "text": "Taiwan is known above all for oolong. Its trade is built on rolled, bead-shaped oolong, much of it lightly oxidised, and on the high mountain teas grown above about 1,000 metres, where cool air, fog and short hours of direct sun slow the leaf and the tea tastes sweet and low in bitterness. Taiwan is also known for how many distinct styles it makes on one small island: roasted Dong Ding, the long-strip Baozhong, the heavily oxidised Oriental Beauty, and traditional Tieguanyin from Muzha. Black tea, green tea and newer oolong styles are made as well, but oolong is what the name Taiwan stands for.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "taiwan:on-a-label",
+    "pageId": "taiwan",
+    "sectionKey": "on-a-label",
+    "label": "Taiwan on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "taiwan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What a bare origin of Taiwan does and does not tell a buyer",
+    "text": "Taiwan on its own is a country, not a mountain, a county or a style. It tells you the tea was grown on the island and nothing more about where, at what height, from which cultivar or in which style. Two teas that both say Taiwan can be a roasted lowland oolong and a light high mountain oolong. Where a seller names a mountain or township, that is the fuller claim, and a bare Taiwan is the weaker one. The kind of tea, such as oolong, red tea or green tea, is a separate fact again.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "taiwan:where-it-is",
+    "pageId": "taiwan",
+    "sectionKey": "where-it-is",
+    "label": "Where Taiwan is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "taiwan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "台灣",
+        "pinyin": "Táiwān",
+        "gloss": "Taiwan"
+      }
+    ],
+    "rev": 1,
+    "scope": "The island's position, its central mountain range and why gardens sit on the west side; true of Taiwan as a whole",
+    "text": "Taiwan is an island off the coast of Fujian, across the strait from mainland China, and its tea came from Fujian. A tall mountain range runs down the middle and the east, with many peaks above 2,000 metres, and the tea gardens are mostly on the western side. The range shelters that side from ocean storms, the climate is warm and wet, and the higher gardens sit in cloud and mist for much of the day.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tea-heads:common-impressions",
+    "pageId": "tea-heads",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou",
+      "process_in_name": [
+        "heads",
+        "head"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "tea-heads",
+    "text": "Because of the pectin, tea heads give many infusions and a thick, smooth, sweet cup with little bitterness. Sellers name date and woody notes. They are brewed with a rinse first, and they often do not open fully.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tea-heads:definition",
+    "pageId": "tea-heads",
+    "sectionKey": "definition",
+    "label": "What tea heads are",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Shou",
+      "process_in_name": [
+        "heads",
+        "head"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老茶头",
+        "pinyin": "lǎo chátóu",
+        "gloss": "old tea heads"
+      },
+      {
+        "original": "茶头",
+        "pinyin": "chátóu",
+        "gloss": "tea heads"
+      },
+      {
+        "original": "自然沱",
+        "pinyin": "zìrán tuó",
+        "gloss": "natural tuo, a trade name"
+      }
+    ],
+    "rev": 1,
+    "scope": "tea-heads",
+    "text": "Tea heads are dense clumps of leaf that stick together while ripe pu’er is wet piled. They are sorted out after piling and sold on their own, loose or pressed, apart from the numbered grades of loose ripe tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tea-heads:formation",
+    "pageId": "tea-heads",
+    "sectionKey": "formation",
+    "label": "How they form",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Shou",
+      "process_in_name": [
+        "heads",
+        "head"
+      ]
+    },
+    "terms": [
+      {
+        "original": "果胶",
+        "pinyin": "guǒjiāo",
+        "gloss": "pectin"
+      }
+    ],
+    "rev": 1,
+    "scope": "tea-heads",
+    "text": "Pectin from the leaf, with heat and the weight of the pile, glues leaf into lumps, and microbes keep working inside them. After piling, workers pick the lumps out and try to loosen them. Lumps too tight to break without crushing the leaf are set aside as tea heads. They are about 0.8 to 1.5 percent of a batch.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tea-heads:old",
+    "pageId": "tea-heads",
+    "sectionKey": "old",
+    "label": "Why \"old\"",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou",
+      "process_in_name": [
+        "heads",
+        "head"
+      ]
+    },
+    "terms": [
+      {
+        "original": "堆味",
+        "pinyin": "duī wèi",
+        "gloss": "pile taste"
+      }
+    ],
+    "rev": 1,
+    "scope": "tea-heads",
+    "text": "The word old does not mean old raw leaf. Fresh tea heads smell strongly of the pile, so they are usually left some years before drinking, until that smell fades, and then they are called old tea heads.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tender-bud:common-impressions",
+    "pageId": "tender-bud",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tender-bud"
+    },
+    "terms": [
+      {
+        "original": "嫩芽",
+        "pinyin": "nèn yá",
+        "gloss": "tender bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bud-heavy ripe pu'er is described as sweet, smooth and soft, with golden down on the dry leaf.",
+    "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tender-bud:definition",
+    "pageId": "tender-bud",
+    "sectionKey": "definition",
+    "label": "What tender bud means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tender-bud"
+    },
+    "terms": [
+      {
+        "original": "嫩芽",
+        "pinyin": "nèn yá",
+        "gloss": "tender bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Tender bud means and where single bud, one bud one leaf and one bud two leaves sit on the picking ladder. Tea generally.",
+    "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tender-bud:on-pu-er",
+    "pageId": "tender-bud",
+    "sectionKey": "on-pu-er",
+    "label": "What it means on pu'er",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tender-bud"
+    },
+    "terms": [
+      {
+        "original": "嫩芽",
+        "pinyin": "nèn yá",
+        "gloss": "tender bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bud words on ripe pu'er (Gong Ting, golden bud) name sorted-out fine grades with golden tips, market names rather than picking standards.",
+    "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tender-bud:what-it-tells-you",
+    "pageId": "tender-bud",
+    "sectionKey": "what-it-tells-you",
+    "label": "What the word does and does not tell you",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tender-bud"
+    },
+    "terms": [
+      {
+        "original": "嫩芽",
+        "pinyin": "nèn yá",
+        "gloss": "tender bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tender bud states leaf tenderness only, not place, age or quality.",
+    "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tender-bud:why-bud-is-valued",
+    "pageId": "tender-bud",
+    "sectionKey": "why-bud-is-valued",
+    "label": "Why the trade values bud",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tender-bud"
+    },
+    "terms": [
+      {
+        "original": "嫩芽",
+        "pinyin": "nèn yá",
+        "gloss": "tender bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
+    "text": "Young shoots hold more of the free amino acids that taste soft and sweet, and less of the harsh astringency that older leaf carries, so bud-heavy tea tends to drink sweeter and smoother. It also carries a fine coat of white or golden down, which shows in the dry leaf. The down is for looks and for the name; it is not what makes the cup sweet. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
     "sourceIds": [],
     "reviewState": "approved"
   }

@@ -5,82 +5,6 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "liu-an:southern-trade",
-    "pageId": "liu-an",
-    "sectionKey": "southern-trade",
-    "label": "The southern trade",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "luan",
-        "an"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Liu An basket tea style kit",
-    "text": "Basket tea went south to Guangdong, Hong Kong, Macau and the overseas Chinese of Southeast Asia, and that is where it was known and drunk. It was kept in homes and medicine shops, added to herbal remedies, and older drinkers in the south still call it a cooling tea in the traditional Chinese sense. Production stopped in the 1930s and 1940s, as war cut the southern trade, and the tea was nearly gone for decades. In 1983 tea people from Hong Kong sent an aged basket to Anhui and asked for it to be made again, and commercial making returned in the early 1990s.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu An basket tea style kit",
-        "text": "Basket tea went south to Guangdong, Hong Kong, Macau and the overseas Chinese of Southeast Asia, and that is where it was known and drunk. It was kept in homes and medicine shops, added to herbal remedies, and older drinkers in the south still call it a cooling tea in the traditional Chinese sense. Production stopped in the 1930s and 1940s, as war cut the southern trade, and the tea was nearly gone for decades. In 1983 tea people from Hong Kong sent an aged basket to Anhui and asked for it to be made again, and commercial making returned in the early 1990s.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:age-aged",
-    "pageId": "liu-bao",
-    "sectionKey": "age-aged",
-    "label": "Ten years and more",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Liu Bao of ten years and more",
-    "text": "After about ten years the trade counts a Liu Bao as aged. The cup turns amber to deep red-brown, thick and smooth, with woody and herbal notes, and decades-old tea is often said to take on ginseng and camphor. How it was stored matters as much as how long, and the trade does not agree whether it keeps improving for decades or peaks sooner.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao of ten years and more",
-        "text": "After about ten years the trade counts a Liu Bao as aged. The cup turns amber to deep red-brown, thick and smooth, with woody and herbal notes, and decades-old tea is often said to take on ginseng and camphor. How it was stored matters as much as how long, and the trade does not agree whether it keeps improving for decades or peaks sooner.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "liu-bao:age-settling",
     "pageId": "liu-bao",
     "sectionKey": "age-settling",
@@ -297,48 +221,6 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "liu-bao:definition-tcm",
-    "pageId": "liu-bao",
-    "sectionKey": "definition-tcm",
-    "label": "Clearing heat and damp",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Clearing heat and damp",
-    "text": "In Chinese medicine Liu Bao is a tea that clears heat and drives out damp. Writers do not all agree on its nature: some call it cooling, some warming, and some say it does both as it ages.",
-    "sourceIds": [
-      "global-tea-hut-2014-02-p7"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Clearing heat and damp",
-        "text": "In Chinese medicine Liu Bao is a tea that clears heat and drives out damp. Writers do not all agree on its nature: some call it cooling, some warming, and some say it does both as it ages.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-7C013193568B73E5D3BBD16E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "liu-bao:history",
     "pageId": "liu-bao",
     "sectionKey": "history",
@@ -372,48 +254,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-24",
         "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:history-history",
-    "pageId": "liu-bao",
-    "sectionKey": "history-history",
-    "label": "The Tea-Boat Road",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The Tea-Boat Road",
-    "text": "Liu Bao left its valley by water. Small boats carried it down from Hekou, wooden galleys and later motorboats took it on to Guangzhou, and from there it went to Hong Kong and Kuala Lumpur. People called the route the Tea-Boat Road.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p43"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Tea-Boat Road",
-        "text": "Liu Bao left its valley by water. Small boats carried it down from Hekou, wooden galleys and later motorboats took it on to Guangzhou, and from there it went to Hong Kong and Kuala Lumpur. People called the route the Tea-Boat Road.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-CC51B464F54730C9177CD639"
-        ]
       }
     ],
     "pageVisibility": "public"
@@ -466,7 +306,7 @@ export const PART: readonly DraftClaim[] = [
     "claimId": "liu-bao:making-factory-why",
     "pageId": "liu-bao",
     "sectionKey": "making-factory-why",
-    "label": "What piling changes",
+    "label": "What piling does to the taste",
     "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
@@ -482,9 +322,9 @@ export const PART: readonly DraftClaim[] = [
       ]
     },
     "terms": [],
-    "rev": 1,
+    "rev": 2,
     "scope": "What piling changes",
-    "text": "In a 2022 study of Liu Bao piling, Du Jinjie and colleagues sampled tea made with cold-water piling in Cangwu County as it fermented. Tea polyphenols, thearubigin (the red pigment of black tea), free amino acids and flavonoids fell, while theabrownin, a brown pigment, rose. The taste moved from strong and irritant to mellow and smooth. Theabrownin extracts from the 40 and 60 day samples also scavenged free radicals in the lab better than the 20 day sample.",
+    "text": "A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth.",
     "sourceIds": [
       "liupao-piling-du-2022"
     ],
@@ -497,6 +337,17 @@ export const PART: readonly DraftClaim[] = [
         "text": "In a 2022 study of Liu Bao piling, Du Jinjie and colleagues sampled tea made with cold-water piling in Cangwu County as it fermented. Tea polyphenols, thearubigin (the red pigment of black tea), free amino acids and flavonoids fell, while theabrownin, a brown pigment, rose. The taste moved from strong and irritant to mellow and smooth. Theabrownin extracts from the 40 and 60 day samples also scavenged free radicals in the lab better than the 20 day sample.",
         "approvedAt": "2026-12-16",
         "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source.",
+        "evidenceIds": [
+          "EVIDENCE-DDE65D2733D262E27C2F8FCC"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "What piling changes",
+        "text": "A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
         "evidenceIds": [
           "EVIDENCE-DDE65D2733D262E27C2F8FCC"
         ]
@@ -544,49 +395,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-24",
         "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:making-traditional-why",
-    "pageId": "liu-bao",
-    "sectionKey": "making-traditional-why",
-    "label": "Which golden flower",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Which golden flower",
-    "text": "Fu brick tea is known for its golden flower, a fungus, and Liu Bao is sometimes assumed to use the same one. Studies of Liu Bao piling find a mix. A 2023 Food Science study isolated four golden flower strains and named them Penicillium manginii, Aspergillus ruber, A. intermedius and A. amstelodami. A 2022 study in Foods found A. cristatus, also in Fu brick tea, in Liu Bao as well. The golden flower of Liu Bao is not one species.",
-    "sourceIds": [
-      "liupao-aspergillus-cristatus-wang-2022",
-      "liupao-golden-flower-wu-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Which golden flower",
-        "text": "Fu brick tea is known for its golden flower, a fungus, and Liu Bao is sometimes assumed to use the same one. Studies of Liu Bao piling find a mix. A 2023 Food Science study isolated four golden flower strains and named them Penicillium manginii, Aspergillus ruber, A. intermedius and A. amstelodami. A 2022 study in Foods found A. cristatus, also in Fu brick tea, in Liu Bao as well. The golden flower of Liu Bao is not one species.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Shipin Kexue (Food Science) 2023-11, Foods 2022-07).",
-        "evidenceIds": [
-          "EVIDENCE-F74A8299A0072A3EAEA6FFA6"
-        ]
       }
     ],
     "pageVisibility": "public"
@@ -969,6 +777,186 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mahei-gushu-red:tea-name",
+    "pageId": "mahei-gushu-red",
+    "sectionKey": "tea-name",
+    "label": "Reading the tea’s name",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "mahei-gushu-red"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The recorded name and its meaning. It supplies no tree measurement.",
+    "text": "Mahei names the village in Yiwu. Gushu means “old tree,” the description on this tea’s label. Hong cha, the last two words, means “red tea.” Together the words give a place, a description of the trees and a style of tea.",
+    "sourceIds": [
+      "teajia-mahei-red"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The recorded name and its meaning. It supplies no tree measurement.",
+        "text": "Mahei names the village in Yiwu. Gushu means “old tree,” the description on this tea’s label. Hong cha, the last two words, means “red tea.” Together the words give a place, a description of the trees and a style of tea.",
+        "approvedAt": "2026-11-23",
+        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
+        "evidenceIds": [
+          "EVIDENCE-D2D75741CFD44DE469A12F65"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mahei:village-road-and-harvest",
+    "pageId": "mahei",
+    "sectionKey": "village-road-and-harvest",
+    "label": "The road through Mahei",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mahei",
+        "yiwu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The documented Mahei road and one grower’s 2024 field account.",
+    "text": "A section of the old Tea Horse Road passes through Mahei. Ma Zhefeng photographed it while tracing the route through Yiwu. In April 2024, local reporters met Mahei farmer Ding Wanchun picking spring tea with his crew. He said his family needed more than twenty pickers a day.",
+    "sourceIds": [
+      "ma-zhefeng-mahei-road",
+      "mengla-mahei-spring"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The documented Mahei road and one grower’s 2024 field account.",
+        "text": "A section of the old Tea Horse Road passes through Mahei. Ma Zhefeng photographed it while tracing the route through Yiwu. In April 2024, local reporters met Mahei farmer Ding Wanchun picking spring tea with his crew. He said his family needed more than twenty pickers a day.",
+        "approvedAt": "2026-11-23",
+        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
+        "evidenceIds": [
+          "EVIDENCE-44151BAAF5BCA58F985D91EE",
+          "EVIDENCE-80742578E49E9441F6CC59CF",
+          "EVIDENCE-7D86F61C923CB5E76CC2CCD4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "malaysian-returned-liu-bao:returned",
+    "pageId": "malaysian-returned-liu-bao",
+    "sectionKey": "returned",
+    "label": "Why the tea is called “returned”",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "malaysian-returned-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Meaning of the trade name.",
+    "text": "Huiliu means “returned.” On a Malaysian Returned Liu Bao label, Malaysia names a stop in the life of the tea. Liu Bao made in Guangxi travelled overseas, and older tea later found buyers back in China.",
+    "sourceIds": [
+      "cns-malaysia-liubao-trade",
+      "teajia-malaysian-returned"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Meaning of the trade name.",
+        "text": "Huiliu means “returned.” On a Malaysian Returned Liu Bao label, Malaysia names a stop in the life of the tea. Liu Bao made in Guangxi travelled overseas, and older tea later found buyers back in China.",
+        "approvedAt": "2026-11-23",
+        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
+        "evidenceIds": [
+          "EVIDENCE-25C675AC1B3373D804FFE518",
+          "EVIDENCE-3D052B7C680B4561B8BEB047"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "malaysian-returned-liu-bao:river-trade",
+    "pageId": "malaysian-returned-liu-bao",
+    "sectionKey": "river-trade",
+    "label": "The river route to Malaya",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "malaysian-returned-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The commercial route in the 1951 trade account.",
+    "text": "A trade account published in 1951 follows Liu Bao downstream. At Libu the tea changed to a larger wooden boat for Fengkai, then to a powered vessel for Guangzhou. The account names Ipoh and Kuala Lumpur among its final markets.",
+    "sourceIds": [
+      "guangxi-archives-liubao"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The commercial route in the 1951 trade account.",
+        "text": "A trade account published in 1951 follows Liu Bao downstream. At Libu the tea changed to a larger wooden boat for Fengkai, then to a powered vessel for Guangzhou. The account names Ipoh and Kuala Lumpur among its final markets.",
+        "approvedAt": "2026-11-23",
+        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
+        "evidenceIds": [
+          "EVIDENCE-94FBED6771030379C4352AC1",
+          "EVIDENCE-374E11CAC771CEE17ACA52B9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "malaysian-returned-liu-bao:tea-came-back",
+    "pageId": "malaysian-returned-liu-bao",
+    "sectionKey": "tea-came-back",
+    "label": "How older tea found its way back",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "malaysian-returned-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Lin Hengyi’s account of Malaysian trade and a proposal reported in 2024.",
+    "text": "On a visit to Wuzhou in 2024, Malaysian trade representative Lin Hengyi saw a 1973 import order linking a Malaysian firm and a Wuzhou tea company. His family still kept tea from the 1970s. During the visit, merchants asked him about bringing older Liu Bao back to the Chinese market.",
+    "sourceIds": [
+      "cns-malaysia-liubao-trade"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lin Hengyi’s account of Malaysian trade and a proposal reported in 2024.",
+        "text": "On a visit to Wuzhou in 2024, Malaysian trade representative Lin Hengyi saw a 1973 import order linking a Malaysian firm and a Wuzhou tea company. His family still kept tea from the 1970s. During the visit, merchants asked him about bringing older Liu Bao back to the Chinese market.",
+        "approvedAt": "2026-11-23",
+        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
+        "evidenceIds": [
+          "EVIDENCE-A3F7299E9399CE865CCF9A5D",
+          "EVIDENCE-3D052B7C680B4561B8BEB047"
+        ]
       }
     ],
     "pageVisibility": "public"

@@ -64,7 +64,7 @@
     },
     {
       "claimId": "bulang-mountain:known-for-why",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "sheng:identity",
@@ -76,10 +76,6 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:ageing-why",
       "rev": 1
     },
     {

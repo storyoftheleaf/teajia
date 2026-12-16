@@ -30,9 +30,9 @@ Tea people who drink old pu'er describe what the decades leave behind in the sam
 
 A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. [cite:global-tea-hut-2017-03-p41] With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.
 
-## What the years do to the scent {#where-why}
+## How the scent of raw pu'er changes with age {#where-why}
 
-A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on, and the researchers named the compounds behind each stage, among them methoxybenzenes such as 1,2,3-trimethoxybenzene for the later, fragrant scent. [cite:raw-puer-storage-volatiles-2025] No study yet names ginseng itself; what the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.
+A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on. No study yet names ginseng itself. What the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to. [cite:raw-puer-storage-volatiles-2025]
 
 ## Hong Kong's ginseng teas {#where-history}
 

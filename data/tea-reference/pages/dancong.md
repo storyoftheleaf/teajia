@@ -12,7 +12,6 @@ source_ids:
   - oolong-storage-2021
   - song-zhong-legend
   - phoenix-mountain-wiki
-  - herz-schooler-2002
 ---
 
 ## What Phoenix Dancong is {#definition}
@@ -22,10 +21,6 @@ Phoenix Dancong is the oolong of Phoenix Mountain, Fenghuang Shan, in Chao'an, C
 ## Single bush {#name}
 
 Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own.
-
-## One plant, many bushes {#name-thought}
-
-Every bush of a named strain is the same plant, cut and rooted again, sometimes for centuries. A cup from the mother tree itself is the oldest form of a plant that now lives on across a whole mountain.
 
 ## Mother tree {#mother-tree}
 
@@ -39,17 +34,13 @@ The mountain tells one story about its oldest trees. The last Song emperor, Zhao
 
 A Dancong's scent is named for the flower, fruit or spice it recalls, never for anything added: an orchid or almond Dancong names a smell, not an ingredient. The name describes the tea rather than defines it, since the scent itself comes from the strain, the slope and the making. The trade speaks of ten. Nine turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.
 
-## Where the flower scent comes from {#aromas-why}
+## Why each strain smells different {#aromas-why}
 
-No flower is added. A 2020 study of nine kinds of Fenghuang Dancong found 122 aroma compounds in the leaf. Geraniol, nerol and dehydrolinalool, compounds also found in flowers, were among the main ones behind the scent, and linalool and its oxides ran through most of the teas. A handful, nerolidol and linalool oxide among them, did most to set one kind apart from another. [cite:dancong-aroma-2020] So a Dancong's flower is the leaf's own chemistry, and each strain strikes its own balance.
+In a 2020 study of nine kinds of Fenghuang Dancong, some aroma compounds ran through most of the teas, and a handful did most to set one kind apart from another. So a Dancong's flower is the leaf's own chemistry, and each strain strikes its own balance. [cite:dancong-aroma-2020]
 
 ## Zhi Lan Xiang {#zhi-lan-xiang}
 
 Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.
-
-## Why a scent stays with you {#zhi-lan-xiang-mind}
-
-Smell has a short road to memory. In a study by the psychologists Rachel Herz and Jonathan Schooler, memories brought back by a smell were rated more emotional than memories brought back by the same thing shown as a picture or given as a word. Of everything in the cup, the scent is what is most likely to bring a moment back. [cite:herz-schooler-2002]
 
 ## Ya Shi Xiang {#ya-shi-xiang}
 

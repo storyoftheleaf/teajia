@@ -27,7 +27,7 @@
       {
         "layer": "grade",
         "label": "The tree",
-        "text": "[Gushu](gushu:definition) means old tree, and on this cake it says the leaf came from old tea trees rather than plantation bushes. The line most often drawn is [100 years](gushu:age-and-plantation); plantation tea sits at the other end, low clipped bushes set in rows from about the 1970s and picked for yield. Old trees give little leaf, so there is far less of it, which is part of [why the trade values it](gushu:why-valued). A [2022 study in Lincang](gushu:age-and-plantation-why) found leaf from gardens over 100 years old carried more free amino acids than plantation leaf, 3.43% against 2.81%, and that the old gardens grew in richer soil."
+        "text": "[Gushu](gushu:definition) means old tree, and on this cake it says the leaf came from old tea trees rather than plantation bushes. The line most often drawn is 100 years; plantation tea sits at the other end, low clipped bushes set in rows from about the 1970s and picked for yield. Old trees give little leaf, so there is far less of it, which is part of [why the trade values it](gushu:why-valued). A [2022 study in Lincang](gushu:age-and-plantation-why) found leaf from gardens over 100 years old carried more free amino acids than plantation leaf, 3.43% against 2.81%, and that the old gardens grew in richer soil."
       },
       {
         "layer": "place",
@@ -72,7 +72,7 @@
     },
     {
       "claimId": "gushu:age-and-plantation-why",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "greater-yiwu:where-it-is",

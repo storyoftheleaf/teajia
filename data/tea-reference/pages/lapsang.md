@@ -9,7 +9,6 @@ visibility: public
 source_ids:
   - global-tea-hut-2017-06-p33
   - souchong-smoking-stages-2024
-  - lapsang-enwiki
 ---
 
 ## What Lapsang Souchong is {#definition}
@@ -35,10 +34,6 @@ The leaf is withered, rolled and left to oxidise in covered baskets or cloth bag
 ## How Lapsang began {#history}
 
 Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, born in Tongmu; the dates given for it differ. The usual story is of soldiers camped among the picked leaf in the harvest season: the leaf spoiled, the villagers dried it over pine fire, and the smoky tea was sold to Dutch buyers. The story is told, not recorded. The tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.
-
-## Two stories and a name {#history-history}
-
-Wikipedia gives two origin stories for Lapsang, both told as stories. In one, villagers fled Qing soldiers in 1646 and dried their leaf quickly over fire, and Dutch buyers asked for more of the smoky tea. In the other, soldiers in the Taiping Rebellion, 1850 to 1864, slept on sacks of picked leaf, and the delayed drying was hurried over pine fires. Its name is given as Fuzhou speech for pine wood. [cite:lapsang-enwiki]
 
 ## Keeping and ageing Lapsang {#ageing}
 

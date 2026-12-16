@@ -277,7 +277,7 @@ export const PART: readonly PublicClaim[] = [
     "claimId": "bulang-mountain:known-for-why",
     "pageId": "bulang-mountain",
     "sectionKey": "known-for-why",
-    "label": "Bitter and sweet, measured",
+    "label": "Bitterness differs from village to village",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -287,9 +287,9 @@ export const PART: readonly PublicClaim[] = [
       ]
     },
     "terms": [],
-    "rev": 1,
+    "rev": 2,
     "scope": "Bitter and sweet, measured",
-    "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had the most polyphenols, 102.1 mg/g, and the least caffeine, 27.3 mg/g. Laobanzhang ran the other way, with 88.0 mg/g of polyphenols and 38.1 mg/g of caffeine. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
+    "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had more polyphenols and less caffeine, and Laobanzhang ran the other way. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
     "sourceIds": [
       "bulang-sun-dried-puer-jzus-2019"
     ],

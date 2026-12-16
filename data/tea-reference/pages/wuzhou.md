@@ -7,7 +7,6 @@ native_name: 梧州
 parent: guangxi
 visibility: public
 source_ids:
-  - liubao-zhwiki
 ---
 
 ## Where Wuzhou is {#where-it-is}
@@ -25,10 +24,6 @@ Liu Bao is named for the town of Liubao, which lies in Cangwu County under Wuzho
 ## How the trade fell and came back {#history}
 
 Liu Bao sales were strong in the 1930s, then fell sharply after war reached the south in 1937 and the sea trade was cut. Later the planned economy and farmers leaving tea for other crops pushed output very low, and by the end of the 1980s very little was being made. Since the 1990s, and above all in the last fifteen years, Wuzhou has rebuilt the tea as a large local industry, with the city government backing it, new plantings, and a regional brand. Figures for output differ from one report to the next, so the size of the industry today is not settled here.
-
-## Heritage and a law {#history-history}
-
-The rebuilding of Liu Bao has since been written down in official terms. Chinese Wikipedia lists the Liubao tea making craft among China's national intangible cultural heritage, with its entry dated 2014, and records that in November 2025 the Guangxi regional people's congress committee passed a regulation on developing Liubao tea, aimed at higher quality growth of the industry. A craft first named for a single town now has the weight of regional law behind it. [cite:liubao-zhwiki]
 
 ## Wuzhou on a label {#on-a-label}
 

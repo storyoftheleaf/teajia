@@ -32,7 +32,7 @@
       {
         "layer": "place",
         "label": "The place",
-        "text": "[Phoenix Mountain](phoenix-mountain:where-it-is), Fenghuang Shan, is a range in Chao'an district of Chaozhou in eastern Guangdong, with tea growing from the foothills up to roughly 1,100 metres. People value it for its [weather](phoenix-mountain:mist-and-climate): cloud and mist sit on the upper slopes for much of the year, the light is soft and the nights are cool, so the bushes grow slowly. Cloud cuts the light the way a grower's shade cloth does, and a [2022 shading trial](phoenix-mountain:mist-and-climate-why) found shaded leaf carried more theanine and fewer catechins. The mountain is also the home of [Chaozhou gongfu tea](phoenix-mountain:people), the small cup way of brewing the region is known for."
+        "text": "[Phoenix Mountain](phoenix-mountain:where-it-is), Fenghuang Shan, is a range in Chao'an district of Chaozhou in eastern Guangdong, with tea growing from the foothills up to roughly 1,100 metres. People value it for its weather: cloud and mist sit on the upper slopes for much of the year, the light is soft and the nights are cool, so the bushes grow slowly. Cloud cuts the light the way a grower's shade cloth does, and a [2022 shading trial](phoenix-mountain:mist-and-climate-why) found shaded leaf carried more theanine and fewer catechins. The mountain is also the home of [Chaozhou gongfu tea](phoenix-mountain:people), the small cup way of brewing the region is known for."
       },
       {
         "layer": "type",
@@ -64,10 +64,6 @@
       "rev": 1
     },
     {
-      "claimId": "dancong:name-thought",
-      "rev": 1
-    },
-    {
       "claimId": "phoenix-mountain:where-it-is",
       "rev": 1
     },
@@ -93,7 +89,7 @@
     },
     {
       "claimId": "dancong:aromas-why",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "dancong:making",

@@ -21,7 +21,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "This brick is [ripe pu’er](shou:definition), leaf fermented in a warm, damp pile before it was pressed, so that it was ready to drink soon after it was made instead of waiting years like raw pu’er. In [wet piling](shou:wet-piling), sun dried leaf is wetted and heaped, covered to hold in the heat the microbes make, and turned about once a week. The pile is kept below about 65°C, because hotter than that the leaf starts to char, and after one to two months the leaf is dried. A [2025 study](shou:wet-piling-why) followed one pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among the main organisms doing the work."
+        "text": "This brick is [ripe pu’er](shou:definition), leaf fermented in a warm, damp pile before it was pressed, so that it was ready to drink soon after it was made instead of waiting years like raw pu’er. In wet piling, sun dried leaf is wetted and heaped, covered to hold in the heat the microbes make, and turned about once a week. The pile is kept below about 65°C, because hotter than that the leaf starts to char, and after one to two months the leaf is dried. A [2025 study](shou:wet-piling-why) followed one pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among the main organisms doing the work."
       },
       {
         "layer": "type",
@@ -54,7 +54,7 @@
     },
     {
       "claimId": "shou:wet-piling-why",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "shou:piling-1973",
@@ -62,7 +62,7 @@
     },
     {
       "claimId": "shou:piling-history",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "shou:common-impressions",
