@@ -313,7 +313,7 @@ const CultivarPage: React.FC = () => {
       )}
 
       {/* Growing and making. */}
-      {(loading || story) && (
+      {(loading || (story && (story.processing || story.oxidation || story.roasting))) && (
         <section className={`${SPACE.section} ${GROUND} py-6`}>
           <SectionHead label="Grown and made" />
           {loading && (
