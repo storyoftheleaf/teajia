@@ -164,7 +164,7 @@ export default function TeaCreditPage() {
       <header className="mb-6">
         <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text mb-2`}>Tea credit</h1>
         <p className="text-ui-14 leading-relaxed text-tea-text-sec">
-          When a guest orders tea from a session you hosted, a share comes back to you as credit. It is for tea from the shop, kept for as long as you like.
+          When a guest orders tea from a table you hosted, a share comes back to you as credit. It is for tea from the shop, kept for as long as you like.
         </p>
       </header>
 

@@ -73,7 +73,7 @@ test('while anyone may host, the sit door makes a table by request and Journey l
   await page.goto(journey);
 
   const section = page.locator('section[aria-labelledby="member-sits-title"]');
-  await expect(section.getByRole('heading', { name: 'Sits and tables' })).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'Tables', exact: true })).toBeVisible();
   await expect(section.getByRole('button', { name: 'Download my record' })).toHaveCount(0);
   await expect(section.getByRole('button', { name: 'Start a sit' })).toHaveCount(0);
   const list = section.getByTestId('journey-sits-and-tables');
@@ -136,7 +136,7 @@ test('with the Launch 3 switch off, Journey keeps the private sit door and lists
   const asked = await mockApi(page, { approved: true, account_id: 'bo-chest', doors: ['request', 'link'] });
   await page.goto(journey);
   const section = page.locator('section[aria-labelledby="member-sits-title"]');
-  await expect(section.getByRole('heading', { name: 'Private sits' })).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'Private tables' })).toBeVisible();
   await expect(section.getByRole('button', { name: 'Start a sit' })).toBeVisible();
   await expect(section.getByRole('link', { name: 'Host a table' })).toHaveCount(0);
   await expect(section.getByTestId('journey-sits-and-tables').getByRole('listitem')).toHaveCount(1);
