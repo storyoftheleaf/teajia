@@ -185,8 +185,8 @@ export const HOST_TOOL_GROUP: ToolGroup = {
 /** Tools any signed-in person may use on their own seat and pieces. */
 export const PERSONAL_TOOL_GROUP: ToolGroup = {
   title: 'Anyone signed in',
-  copy: 'Read your own orders, Tea Chest and journal, give back a seat, keep a favourite, put a recap on the Tea Table or take a tasting off it, report a problem.',
-  tools: ['list_my_orders', 'buy_again', 'list_sessions', 'list_my_tea_chest', 'list_my_journal', 'release_my_seat', 'set_my_favourite', 'set_my_recap_on_tea_table', 'take_my_tasting_off_tea_table', 'report', 'set_my_payment_details'],
+  copy: 'Keep what you share for AR Create and see what waits; offer a photograph of a tea to the shop; read your own orders, Tea Chest and journal, give back a seat, keep a favourite, put a recap on the Tea Table or take a tasting off it, report a problem.',
+  tools: ['keep_this', 'list_kept', 'mark_kept_taken', 'offer_photograph', 'list_my_orders', 'buy_again', 'list_sessions', 'list_my_tea_chest', 'list_my_journal', 'release_my_seat', 'set_my_favourite', 'set_my_recap_on_tea_table', 'take_my_tasting_off_tea_table', 'report', 'set_my_payment_details'],
 };
 
 /** The read-only connector for shoppers, at MCP_PUBLIC_URL. */
