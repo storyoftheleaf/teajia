@@ -5,6 +5,7 @@ The one map of how a tea moves through Teajia, from the moment Adrian meets it t
 Related diagrams from the November 27 review:
 
 - [The tea system, end to end](https://claude.ai/artifact/RE2RbTsE1SJAMZoy8UdvhS): this map.
+- [A tea's whole path, walked as Adrian](TEA-PATH-WALK.md): his moments, what he cannot see, the redundancies and the simpler path. This map owns the code facts per step; that walk owns his side.
 - [Teajia, section by section](https://claude.ai/artifact/VmvoJCULgNWbmerUqiVY5i): the whole site. Each section carries a card to its detailed board.
 - Section boards, one per part of the site: [Read](https://claude.ai/artifact/ScMi5emjDXfuChAQDaTjNC), [Tea Table, sessions and people](https://claude.ai/artifact/8TLB9JJKRuU8grsi4KTkVo), [Tea Houses](https://claude.ai/artifact/8t3JqANYy58JP4reJ2kJrc), [Your Table](https://claude.ai/artifact/MySjydyn6bxEfK9D6moVr2). Shop and Manage open this map's board.
 - [Home page, link by link](https://claude.ai/artifact/NrhRcA15R1gTsGPGiMTmTQ): every link on home, each with its own board (purpose, contents, use, live state, what is missing, missing photographs).
@@ -35,7 +36,7 @@ Every step exists and works on its own. What is missing are the joins between st
 
 ## Around every step
 
-- **Money.** Shop price is cost x3 plus freight at cost, 85 yuan a kilo (Adrian, 2026-11-27; live since PR 588). The arithmetic lives only in `worker/src/shippingRate.ts` and `worker/src/markup.ts`. Nothing entered is NULL, a typed 0 is 0, every cost says its currency. Rules: [money.md](../claude/money.md).
+- **Money.** Shop price is cost x3 plus freight at cost (Adrian, 2026-11-27; live since PR 588), by the boat service unless Adrian quotes air (Adrian, 2026-12-15; `accounts.default_freight_service_id`); 85 yuan a kilo is the per-kilo fallback when no default service is set. The arithmetic lives only in `worker/src/shippingRate.ts` and `worker/src/markup.ts`. Nothing entered is NULL, a typed 0 is 0, every cost says its currency. Rules: [money.md](../claude/money.md).
 - **Suppliers.** One vendor record per supplier. The Library heading and the vendor page read the same record. The vendor picked on a Curate tea follows it to its Stock record, unless that record was given another vendor by hand (trigger `curate_vendor_to_product`, migration 0186).
 - **Photos.** Every photo opens in the one photo editor first (`usePhotoEditor()`).
 - **Where a tea stands.** `tea_path` on the connector reads one tea (its code such as V1T12, an id or a word of its name) through the five stops Adrian sees (Bring it in, Taste and pick, In your hands, Words and photos, On the shop; [the path page](https://claude.ai/artifact/AMSyceE1rW8aDRebRLqvVw)) and the eleven steps inside them that the Library's Waiting uses (`shared/needsYou/teaPath.ts`), with its three names, vendor and V code, stock by place, cost, freight, shop price, and for each step still to do the tool that does it and the screen Adrian opens (`worker/src/mcpTools/teaPathTool.ts`).
