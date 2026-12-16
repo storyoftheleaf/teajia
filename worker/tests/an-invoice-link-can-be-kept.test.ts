@@ -115,6 +115,16 @@ describe('Save to my account keeps the invoice', () => {
     expect((named.sqlite.prepare("SELECT name FROM users WHERE id = 'tia-user'").get() as any).name).toBe('tia-user');
   });
 
+  it('says on the link itself that the order was sent, with the day and the tracking number, account or not', async () => {
+    const db = seed();
+    const read = async () => (await (await as(db, null, `/api/public/people/kenji-tanaka/pay-access?t=${TOKEN}`)).json() as any).invoice.sent;
+    expect(await read()).toBeNull();
+    db.sqlite.exec("UPDATE invoices SET fulfilled_at = '2026-12-15T04:00:00.000Z', tracking_number = ' JNE-4471 ' WHERE id = 'inv-1'");
+    expect(await read()).toEqual({ at: '2026-12-15T04:00:00.000Z', tracking_number: 'JNE-4471' });
+    db.sqlite.exec("UPDATE invoices SET tracking_number = NULL WHERE id = 'inv-1'");
+    expect(await read()).toEqual({ at: '2026-12-15T04:00:00.000Z', tracking_number: null });
+  });
+
   it('names every tea on the invoice, counted stock or not, and says which line cannot be kept', async () => {
     const db = seed();
     db.sqlite.prepare(`INSERT INTO products (id, account_id, type, product_name, given_name) VALUES

@@ -274,6 +274,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     // Who it is to and the day it was written (Adrian, 2026-11-27).
     const invoiceTo = firstName(access.invoice?.customer_name ?? '') || null;
     const invoiceDate = invoiceDay(access.invoice?.date);
+    const sentDay = invoiceDay(access.invoice?.sent?.at);
     // Paid in full, the same link is the buyer's receipt: it says so and asks for nothing.
     const receipt = access.invoice?.paid === true && !access.invoice?.yours_to_send;
     return (
@@ -316,6 +317,12 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : heading}
           </h1>
           {visibleCount > 0 && !receipt && <p className="mt-1.5 font-body text-ui-14 italic leading-[1.5] text-tea-text-sec">{waysLine}</p>}
+          {/* Once the order is sent, the link says so, for a buyer who never made an account (Adrian, 2026-12-16). */}
+          {sentDay && (
+            <p className="mt-1.5 break-words font-body text-ui-14 lining-nums text-tea-text-sec" data-testid="pay-sheet-sent">
+              {['Sent ' + sentDay, access.invoice?.sent?.tracking_number && `Tracking ${access.invoice.sent.tracking_number}`].filter(Boolean).join(' · ')}
+            </p>
+          )}
           <PayInvoiceGift from={firstName(access.contributor.display_name)} discount={access.invoice?.discount} />
         </header>
         <div className="mt-2">
