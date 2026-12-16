@@ -5,6 +5,8 @@ import { ChevronRight } from 'lucide-react';
 import { api } from '../../lib/api';
 import { usePrivateQueryScope } from '../../admin/hooks/usePrivateQueryScope';
 import { vendorLinks } from './vendorLinks';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 /** The fields of a Curate record this card reads (GET /api/compass/entries?vendor_id=). */
 export interface VendorCurateTea {

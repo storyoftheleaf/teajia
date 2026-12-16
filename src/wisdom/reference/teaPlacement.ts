@@ -12,7 +12,7 @@
 // is used until someone researches which is right. Read by listingFacts, so the shop,
 // the composer and the needs check all follow the one rule.
 import { findMarkById, matchNamedIn } from '../producers';
-import { GENERATED_TEA_REFERENCE_PAGES } from './generatedPages';
+import { GENERATED_TEA_REFERENCE_PAGES } from './wisdomData';
 
 export interface PlacementPage {
   id: string;

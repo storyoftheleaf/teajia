@@ -34,7 +34,7 @@ import { CollectionPill } from './collections/CollectionPill';
 import { AutocompleteInput } from '../../components/TeaCompass/AutocompleteInput';
 import { buildVarietyDataMap, getTeaVarietySuggestions } from '../../data/teaVarieties';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
-import { sharedTeaRecordId, sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
+import { sharedTeaRecordId, sharedTeaRecordHref, type StockRecordPart } from '../../lib/sharedTeaRecord';
 import { StockPathLine } from '../../components/curate/StockPathLine';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { useLedgerStore } from '../../lib/ledgerStore';
@@ -1023,6 +1023,9 @@ export interface ProductEditPanelProps {
   publicationProblem?: string | null;
   /** Open the focused Shop listing review when arriving from a Stock card. */
   openListingReview?: boolean;
+  /** Open at this part of the page, from a link (`?part=`): `story` puts the
+   *  cursor in the Introduction, where the write-up is typed. */
+  openPart?: StockRecordPart | null;
   listingReturnTo?: string;
   onListingReviewOpened?: () => void;
   /** The row's own tools (list in shop, Photo, Taste, next step), shown on the Shelf tab. */
@@ -1061,6 +1064,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
   canShowWhileCountPending,
   publicationProblem,
   openListingReview = false,
+  openPart = null,
   listingReturnTo,
   onListingReviewOpened,
   shelfTools,
@@ -1080,6 +1084,21 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
   }, []);
   const jumpTo = useCallback((target: TeaPageSection) => { setSection(target); scrollToSection(target, 'smooth'); }, [scrollToSection]);
   useEffect(() => { if (openListingReview) setSection('listed'); }, [openListingReview]);
+  // A link that names a part opens the tea there; "Write it up" lands in the
+  // Introduction with the cursor in it (Adrian, 2026-12-16: it used to open a
+  // page that cannot be written on).
+  useEffect(() => {
+    if (!openPart || !product?.id) return;
+    const timer = window.setTimeout(() => {
+      if (openPart !== 'story') { jumpTo(openPart); return; }
+      const root = scrollRef.current;
+      const story = root?.querySelector<HTMLElement>('#tea-section-story');
+      if (!root || !story) return;
+      root.scrollTo({ top: Math.max(0, story.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 72), behavior: 'smooth' });
+      story.querySelector<HTMLTextAreaElement>('textarea')?.focus({ preventScroll: true });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [openPart, product?.id, jumpTo]);
   useEffect(() => {
     const show = (event: Event) => {
       const target = ROOM_TAB_TO_SECTION[(event as CustomEvent<string>).detail];

@@ -1,6 +1,6 @@
 
 import React, { useEffect } from 'react';
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
 import { Person } from '../types';
 import { Icons } from './Icons';
 import { ContributorIdentityMark } from './shared/ContributorIdentityMark';

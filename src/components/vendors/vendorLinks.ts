@@ -1,4 +1,4 @@
-import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/generatedPages';
+import { GENERATED_TEA_REFERENCE_PAGES, wisdomDerived } from '../../wisdom/reference/wisdomData';
 import { findRegion } from '../../wisdom/regions';
 import { normalizeTeaType } from '../../wisdom/vocabulary';
 
@@ -19,14 +19,14 @@ export const vendorLinks = {
   person: (id: string) => `/admin/people/${encodeURIComponent(id)}`,
 };
 
-const WRITTEN_TYPES = new Set<string>(GENERATED_TEA_REFERENCE_PAGES.filter(page => page.kind === 'tea_type').map(page => page.id));
+const writtenTypes = wisdomDerived(() => new Set<string>(GENERATED_TEA_REFERENCE_PAGES.filter(page => page.kind === 'tea_type').map(page => page.id)));
 
 /** The Wisdom Base page for a recorded tea type, only when that page is written. */
 export function wisdomTypeLink(type: string | null | undefined): { label: string; href: string } | null {
   const normal = normalizeTeaType(type);
   if (!normal) return null;
   const id = normal.toLowerCase().replace(/\s+/g, '-');
-  return WRITTEN_TYPES.has(id) ? { label: type!, href: `/wisdom/type/${encodeURIComponent(id)}` } : null;
+  return writtenTypes().has(id) ? { label: type!, href: `/wisdom/type/${encodeURIComponent(id)}` } : null;
 }
 
 /** The Wisdom Base place a written origin names, most specific part first; null when the base holds none. */

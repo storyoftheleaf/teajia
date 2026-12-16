@@ -302,11 +302,11 @@ const EventsPage: React.FC = () => {
                 className="text-ui-22 text-tea-text mb-2"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
-                {isPastView ? 'No past sessions yet' : 'No table is open right now'}
+                {isPastView ? 'No past tables yet' : 'No table is open right now'}
               </p>
               <p className="text-ui-14 text-tea-text-sec leading-relaxed">
                 {isPastView
-                  ? 'Past sessions will appear here once they have wrapped.'
+                  ? 'Past tables will appear here once they have poured.'
                   : 'Ask for a seat and we will write back.'}
               </p>
               {/* "Come to a table" at the foot of every page lands here, so a
@@ -338,7 +338,7 @@ const EventsPage: React.FC = () => {
         {/* The join screen takes the six-digit code a host reads out at a
             session. It had no door; this is it. */}
         <p className="mt-10 text-center text-ui-13 text-tea-text-sec">
-          At a session?{' '}
+          At a table?{' '}
           <Link to="/join" className="inline-block py-3 -my-3 text-tea-gold hover:text-tea-gold-lt transition-colors">
             Enter its code
           </Link>

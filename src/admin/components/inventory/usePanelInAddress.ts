@@ -34,7 +34,7 @@ export function usePanelInAddress(products: Product[]) {
       return;
     }
     if (product?.id === panelParam) return;
-    setSearchParams(previous => withParam(previous, 'panel', product?.id ?? null), { replace: true, state: navigationState }); // history: refine (next / previous record)
+    setSearchParams(previous => withParam(withParam(previous, 'part', null), 'panel', product?.id ?? null), { replace: true, state: navigationState }); // history: refine (next / previous record)
   }, [panelParam, panelOpenedHere, navigationState, navigate, setSearchParams]);
   return { panelProduct, setPanelProduct, setSelectedPanelProduct: setSelected };
 }

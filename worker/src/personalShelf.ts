@@ -73,9 +73,9 @@ export const personalInventoryAccessSql = `(personal_inventory_user_id IS NULL O
     AND m.user_id = accounts.personal_inventory_user_id AND m.role = 'owner' AND m.status = 'active')
 ))`;
 
-export async function getOrderableShelfSlug(db: D1Database, userId: string | null | undefined): Promise<string | null> {
-  if (!userId) return null;
-  const seller = await db.prepare(`
+/** The person's orderable shelf slug (shelf_slug), read inside the person page's one batch. */
+export function orderableShelfSlugStatement(db: D1Database, userId: string): D1PreparedStatement {
+  return db.prepare(`
     SELECT u.shelf_slug FROM users u
     WHERE u.id = ? AND u.shelf_enabled = 1 AND u.shelf_slug <> '' AND (${shelfContactSql})
       AND NOT EXISTS (SELECT 1 FROM accounts WHERE personal_inventory_user_id = u.id)
@@ -83,8 +83,7 @@ export async function getOrderableShelfSlug(db: D1Database, userId: string | nul
         SELECT 1 FROM personal_cellar_items c
         WHERE c.owner_user_id = u.id AND (${approvedShelfOfferSql})
       )
-  `).bind(userId).first<{ shelf_slug: string }>();
-  return seller?.shelf_slug ?? null;
+  `).bind(userId);
 }
 
 export async function getPublicShelf(db: D1Database, slug: string) {

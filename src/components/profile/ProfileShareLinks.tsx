@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { ArrowSquareOut, Check, CopySimple } from '@phosphor-icons/react';
+import { ArrowSquareOut } from '@phosphor-icons/react/dist/csr/ArrowSquareOut';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { CopySimple } from '@phosphor-icons/react/dist/csr/CopySimple';
 import { buildPaymentPageUrl } from './profileDomain';
 
 export function CopyPublicLinkButton({ value, label }: { value: string; label: string }) {

@@ -27,7 +27,7 @@ describe('one Waiting row', () => {
     expect(html).toContain('>Taste<');
     expect(row({ shown: 'decide', now: 'decide' })).toMatch(/>Reject<.*>Want</);
     expect(row({ shown: 'cost', now: 'cost', context: { stockProductId: 'p 1', stockCost: null } })).toContain('href="/admin/stock?panel=p%201"');
-    expect(row({ shown: 'writeup', now: 'writeup', context: { stockProductId: 'p1' } })).toContain('/admin/products/p1/story');
+    expect(row({ shown: 'writeup', now: 'writeup', context: { stockProductId: 'p1' } })).toContain('/admin/stock?panel=p1&amp;part=story');
   });
 
   it('once a tea has moved on, the row says what is next in the same place', () => {

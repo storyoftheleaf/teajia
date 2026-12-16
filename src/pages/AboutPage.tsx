@@ -35,7 +35,7 @@ function AboutContent() {
   /** What people do here, each a real page on the site (Adrian, 2026-11-30: "the function of it"). */
   const ways = [
     { title: 'Learn deeper', line: 'Stories, lessons, and every tea, place and word explained.', to: '/read' },
-    { title: 'Sit down together', line: 'What happened at the tables, and the sessions coming up.', to: tableDoor() },
+    { title: 'Sit down together', line: 'What happened at the tables, and the ones coming up.', to: tableDoor() },
     { title: 'Find a space', line: 'Places to sit with tea, and a corner of your own.', to: '/tea-houses' },
     { title: 'Find a tea', line: 'Teas and teaware, found by hand and shared from the shelf.', to: '/shop' },
   ];

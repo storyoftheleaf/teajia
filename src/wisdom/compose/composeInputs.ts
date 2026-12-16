@@ -23,6 +23,8 @@ import { reviewedLotProse } from '../reference/namedTeaLots';
 import { lotNameNotes, unknownNameWords } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
 import { PLANT_KINDS, type FactSource, type PlantKind } from '../../lib/curateStructuredFields';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../reference/wisdomDataEager';
 
 /** The public product fields the writer may see. Mirrors /api/products/public. */
 export interface ComposeProduct {

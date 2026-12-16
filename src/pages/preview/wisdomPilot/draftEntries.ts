@@ -2,6 +2,8 @@
 // the dev-only preview at /preview/wisdom-pilot/drafts/:productId.
 import type { InventoryItem } from '../../../types';
 import type { ComposedEntry } from '../../../wisdom/reference/composedEntry';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../../wisdom/reference/wisdomDataEager';
 
 export interface DraftEntryFile {
   status: 'draft' | 'needs_review';
