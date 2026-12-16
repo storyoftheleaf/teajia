@@ -7551,7 +7551,9 @@ const handleShipInvoice: Handler = async (request, env) => {
   if (!priced || settledUsd(ledger.get(invoiceId)) < priced.total_usd - PAYMENT_EPSILON) {
     return restError(409, 'The current balance must be paid before shipping', 'balance_due');
   }
-  if (invoice.status !== 'Pending') return restError(409, 'The order is not ready to ship', 'not_ready_to_ship');
+  // A paid order whose stock is already out can ship from Draft too: an order
+  // recorded as paid by hand never passed through Pending (TJB-00009).
+  if (invoice.status !== 'Pending' && !(invoice.status === 'Draft' && invoice.inventory_deducted)) return restError(409, 'The order is not ready to ship', 'not_ready_to_ship');
   if (!invoice.inventory_deducted && priced.total_usd <= 0) {
     const freeStock = await deductStockForPaidInvoice(env, {
       accountId: ctx.accountId, invoiceId, actorUserId: ctx.userId,
@@ -7567,7 +7569,7 @@ const handleShipInvoice: Handler = async (request, env) => {
   const shippedAt = new Date().toISOString();
   const shipment=env.DB.prepare(
     `UPDATE invoices SET status='Filled',fulfilled_at=?,tracking_number=COALESCE(?,tracking_number)
-     WHERE id=? AND account_id=? AND status='Pending' AND inventory_deducted=1
+     WHERE id=? AND account_id=? AND status IN ('Draft','Pending') AND inventory_deducted=1
        AND COALESCE(shipping_quote_status,'confirmed')!='requested'
        AND fulfillment_claim_token IS NULL
        AND ${settledUsdSql('invoices')}
