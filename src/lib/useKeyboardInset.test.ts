@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keyboardCover, toolbarCover } from './useKeyboardInset';
+import { isOverscrolled, keyboardCover, toolbarCover } from './useKeyboardInset';
 
 describe('keyboardCover', () => {
   it('reads the keyboard as what the visual viewport lost at the bottom', () => {
@@ -32,5 +32,17 @@ describe('toolbarCover', () => {
   it('reads more than a toolbar is tall as a keyboard on its way out, and leaves it', () => {
     expect(toolbarCover(844, { height: 400, offsetTop: 0, scale: 1 }, false)).toBe(0);
     expect(toolbarCover(844, { height: 684, offsetTop: 0, scale: 1 }, false)).toBe(160);
+  });
+});
+
+describe('isOverscrolled', () => {
+  it('is true while the page bounces past its end or top', () => {
+    expect(isOverscrolled(1260, 844, 2000, 0)).toBe(true);
+    expect(isOverscrolled(-40, 844, 2000, 0)).toBe(true);
+    expect(isOverscrolled(900, 844, 2000, -12)).toBe(true);
+  });
+  it('is false at rest, the page end included', () => {
+    expect(isOverscrolled(1156, 844, 2000, 0)).toBe(false);
+    expect(isOverscrolled(0, 844, 2000, 0)).toBe(false);
   });
 });
