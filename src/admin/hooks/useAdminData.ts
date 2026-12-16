@@ -5,6 +5,8 @@ import { useAppStore } from '../../lib/store';
 import { Customer } from '../types';
 import { shopFreightDefaultFrom, type ShopFreightDefault } from '../../lib/shippingRate';
 import { rateToUsd } from '../../lib/currency';
+import { useLogisticsServices } from '../../components/shared/useLogisticsServices';
+import { freightFor, serviceRatesFromRows, type ServiceRow } from '../../lib/freightSource';
 import { mapAdminProduct } from '../productAdapter';
 import { createProductReconciler } from '../productQueries';
 import { registerShelfReconciler } from '../../lib/refreshCommerce';
@@ -104,7 +106,24 @@ export const useShopFreightDefault = (): ShopFreightDefault => {
     },
   });
 
-  return shopFreightDefaultFrom(account, lookup);
+  return { ...shopFreightDefaultFrom(account, lookup), defaultServiceId: (account as { default_freight_service_id?: string | null } | null)?.default_freight_service_id ?? null };
+};
+
+/**
+ * The freight a new tea will be priced with, USD a kilo, before it has a Stock
+ * record: the shop's default service when one is named (Adrian, 2026-12-15:
+ * the boat unless he quotes air), else the shop rate. The same rule the shelf
+ * prices by (src/lib/freightSource.ts), so Curate's preview at the stand and
+ * the shop's price agree.
+ */
+export const useNewTeaFreight = (form?: string | null): ShopFreightDefault => {
+  const shop = useShopFreightDefault();
+  const { data: rates } = useRates();
+  const { data } = useLogisticsServices();
+  if (!shop.defaultServiceId || !data) return shop;
+  const services = serviceRatesFromRows((data.services ?? []) as ServiceRow[], currency => rateToUsd(rates, currency));
+  const answer = freightFor({ form }, { shopPerKgUsd: shop.perKgUsd, services, shipments: {}, defaultServiceId: shop.defaultServiceId });
+  return answer.source === 'service' ? { ...shop, perKgUsd: answer.perKgUsd } : shop;
 };
 
 /**

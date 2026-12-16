@@ -4804,3 +4804,15 @@ CREATE TABLE IF NOT EXISTS logistics_map_fills (
 -- A film a member photograph carries: a YouTube id or a file beside it (migration 0192, worker/src/familyPhotoStore.ts).
 ALTER TABLE member_photographs ADD COLUMN film_youtube_id TEXT;
 ALTER TABLE member_photographs ADD COLUMN film_key TEXT;
+
+-- 0193: "Write it now" requests for a tea's About this tea (Tea Wisdom entry).
+CREATE TABLE IF NOT EXISTS wisdom_entry_requests (
+  account_id TEXT NOT NULL,
+  product_id TEXT NOT NULL,
+  requested_by TEXT,
+  requested_at TEXT NOT NULL DEFAULT (datetime('now')),
+  list_when_ready INTEGER NOT NULL DEFAULT 1,
+  done_at TEXT,
+  PRIMARY KEY (account_id, product_id)
+);
+CREATE INDEX IF NOT EXISTS idx_wisdom_entry_requests_open ON wisdom_entry_requests(account_id, done_at);

@@ -28,7 +28,7 @@ the cost, the amount, his words, his photos, and the seller's answers.
 | 4 File it | Curate record, V..T.. code, shop product | [Curate intake](../claude/curate-intake.md) |
 | 5 Wisdom first | Every word of the name has its page; what people notice | [TEA-WISDOM-AGENTS.md](TEA-WISDOM-AGENTS.md) |
 | 5b The writing | The tea told through the schema: its composed entry, its ladders, chips and box | [TEA_LADDERS.md](../TEA_LADDERS.md), [the schema](../PRODUCT_DESCRIPTION_STYLE.md#the-listing-part-by-part-the-schema) |
-| 6 His words | Three versions of his story, tasting words | [tea-story skill](../../.claude/skills/tea-story/SKILL.md) |
+| 6 His words | Three versions of his story, built first from what he already said about it (Curate notes from the stand or the tasting), tasting words | [tea-story skill](../../.claude/skills/tea-story/SKILL.md) |
 | 7 Photos | Every photo he sent of the tea, never the seller's bag | tea-story step 5 |
 | 8 Publish | Only once its entry is shipped; on his yes; live link back with T code, total and place | tea-story step 6 |
 
