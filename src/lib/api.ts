@@ -3048,9 +3048,6 @@ export const api = {
 
   // Verification codes power both event identity and passwordless sign-in.
   verify: {
-    // `passwordFirst`: an address that already signs in with a password is
-    // answered `{ password: true }` and sent no code, so the page can offer
-    // the password box. Asking again without it sends the code.
     requestCode: async (contact: string, purpose: 'signin' | 'event' = 'event', options: { passwordFirst?: boolean } = {}) => {
       const res = await fetchWithTimeout(`${API_URL}/api/verify/request`, {
         method: 'POST',
