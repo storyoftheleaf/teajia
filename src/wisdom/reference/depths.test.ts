@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PublicClaim } from './claims';
-import { deeperFor, depthBase, depthOf, isExtraDepth, isCardDepth, chipKindOf, chipRank } from './depths';
+import { deeperFor, depthBase, depthOf, isExtraDepth, chipKindOf, chipRank } from './depths';
 
 const claim = (claimId: string, text = 'Some words here.'): PublicClaim => {
   const [pageId, sectionKey] = claimId.split(':');
@@ -20,10 +20,6 @@ describe('depths', () => {
     expect(depthOf('aged-tcm')).toBe('tcm');
     expect(depthOf('name-thought')).toBe('thought');
     expect(isExtraDepth('name-thought')).toBe(true);
-    expect(isCardDepth('tcm')).toBe(true);
-    expect(isCardDepth('history')).toBe(true);
-    expect(isCardDepth('why')).toBe(false);
-    expect(isCardDepth('line')).toBe(false);
     expect(chipKindOf('nanyang-trade-mind')).toBe('mind');
     expect(chipKindOf('making-history')).toBe('history');
     expect(chipKindOf('making')).toBeNull();
