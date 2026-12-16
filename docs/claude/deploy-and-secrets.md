@@ -93,6 +93,8 @@ Worker secrets live in Infisical (project: Teajia, env: dev). The repo no longer
 **Production (Cloudflare Worker):**
 - Still uses `wrangler secret put` — not yet wired to Infisical. When ready, the path is `infisical run --env=prod -- wrangler secret put X` or a Machine Identity in CI.
 
+**`TEAJIA_PROXY_KEY` (worker secret and Pages secret on `teajiafinal`, the same value):** the site's API proxy (`functions/api/[[path]].ts`) reaches the worker as one Cloudflare address for every visitor, so it passes the visitor's own address beside this key and the worker trusts it only with the key (`worker/src/visitorAddress.ts`). Unset on either side, every visitor through www.teajia.com shares one rate-limit bucket. Set both by piping a fresh random value, never printing it: `openssl rand -hex 32 | tee >(npx wrangler secret put TEAJIA_PROXY_KEY) | npx wrangler pages secret put TEAJIA_PROXY_KEY --project-name teajiafinal`; a Pages secret takes effect on the next deploy.
+
 **Frontend (`.env.local`):**
 - Was untracked from git in commit `6eb75fc` (was on disk + tracked despite `.gitignore` listing it). Not yet wired to Infisical because Teajia's frontend only reads `VITE_API_URL` (a public URL) and dev-only seed credentials. Migrate when adding real `VITE_*` secrets.
 
