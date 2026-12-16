@@ -823,6 +823,24 @@ function publicStoreIdentitySql(alias: string): string {
 const PUBLIC_PRODUCT_BASE_SQL =
   'p.is_public = 1 AND p.shown_in_shop = 1 AND p.personal_offer_withdrawn_at IS NULL';
 const PUBLIC_PRODUCT_DETAIL_STATUS_SQL = "p.status IN ('Active', 'Sold Out')";
+/**
+ * 1 when the shop's public reader would answer for product `p`, else 0: the
+ * same rule as fetchPublicProductsForAccount, so a member's own records link a
+ * tea only when its page opens for anyone (a draft or hidden tea gets no link).
+ */
+const PUBLIC_PRODUCT_LINK_SQL = `(CASE WHEN p.id IS NOT NULL AND ${PUBLIC_PRODUCT_BASE_SQL} AND ${PUBLIC_PRODUCT_DETAIL_STATUS_SQL}
+  AND EXISTS (SELECT 1 FROM accounts shop WHERE shop.id = p.account_id AND shop.status = 'active'
+    AND shop.public_enabled = 1 AND ${personalSellerApprovedSql('shop')}) THEN 1 ELSE 0 END)`;
+const PUBLIC_PRODUCT_SHOP_SLUG_SQL = '(SELECT shop.slug FROM accounts shop WHERE shop.id = p.account_id)';
+
+/** A product's public id and shop path from a row read with the two columns above; both null when it is not public. */
+function publicProductLink(row: Record<string, any>): { productId: string | null; teaPath: string | null } {
+  if (!row.product_id || Number(row.product_public) !== 1) return { productId: null, teaPath: null };
+  return {
+    productId: String(row.product_id),
+    teaPath: buildPublicProductHref({ id: String(row.product_id), slug: row.product_slug ?? null, account_slug: row.shop_slug ?? null }),
+  };
+}
 
 async function getPublicStoreIdentity(env: Env, slug: string) {
   try {
@@ -17354,6 +17372,8 @@ function cellarSourceToApi(row: any) {
     fromName: row.source_from_name ?? null,
     eventId: row.source_event_id ?? null,
     eventTitle: row.source_event_title ?? null,
+    // The sit's own page (/event/:slug), for the Tea Chest's "From <sit>" link.
+    eventSlug: row.source_event_slug ?? null,
     invoiceId: row.source_invoice_id ?? null,
   };
 }
@@ -17398,6 +17418,8 @@ function ownedCellarItemToApi(row: any, favourites: boolean) {
     costCurrency: row.chest_cost_currency ?? null,
     shelfNeedsReview: !!row.shelf_published && (row.shelf_offer_name == null || row.shelf_offer_price_amount == null),
     source: cellarSourceToApi(row),
+    // The shop tea this chest tea is, only while the shop's public reader would open it (the list read sets it).
+    publicProductId: row.public_product_id ?? null,
     ...(favourites ? { favourite: row.favourite === 1 } : {}),
     shelfOffer: row.shelf_offer_name == null ? null : {
       name: row.shelf_offer_name,
@@ -17430,8 +17452,12 @@ const handleListCellar: Handler = async (request, env) => {
 /** A person's own Tea Chest, for the route above and the agent's list_my_tea_chest. */
 async function listMyTeaChest(env: Env, userId: string) {
   const { results } = await env.DB.prepare(
-    `SELECT c.*, e.title AS source_event_title FROM personal_cellar_items c
+    `SELECT c.*, e.title AS source_event_title, e.slug AS source_event_slug,
+            (CASE WHEN ${PUBLIC_PRODUCT_LINK_SQL} = 1 THEN p.id END) AS public_product_id
+     FROM personal_cellar_items c
      LEFT JOIN events e ON e.id = c.source_event_id
+     LEFT JOIN invoice_line_items bought ON bought.id = c.source_invoice_line_id AND bought.invoice_id = c.source_invoice_id
+     LEFT JOIN products p ON p.id = COALESCE(c.linked_product_id, bought.product_id)
      WHERE c.owner_user_id = ? ORDER BY c.created_at DESC`
   ).bind(userId).all();
   return (results as any[]).map(row => ownedCellarItemToApi(row, favouritesOpen(env)));
@@ -27206,7 +27232,9 @@ const handleGetMyJourney: Handler = async (request, env) => {
   let teaTypeMap: Record<string, number> = {};
   let regionMap: Record<string, number> = {};
   let favorites: string[] = [];
-  let impressions: Array<{ text: string; teaName: string; eventTitle: string; date: string }> = [];
+  // The same marked teas with where each opens (Your tables links them); `favorites` stays the plain names.
+  let favoriteTeas: Array<{ name: string; productId: string | null; teaPath: string | null; eventSlug: string | null }> = [];
+  let impressions: Array<{ text: string; teaName: string; eventTitle: string; date: string; productId: string | null; teaPath: string | null; eventSlug: string | null }> = [];
   let totalTeas = 0;
 
   if (sessions.results.length > 0) {
@@ -27218,7 +27246,9 @@ const handleGetMyJourney: Handler = async (request, env) => {
               COALESCE(etm.custom_name, p.given_name, p.product_name) as tea_name,
               p.type,
               p.origin_region,
-              e.title as event_title, e.event_date
+              p.id as product_id, p.slug as product_slug,
+              ${PUBLIC_PRODUCT_LINK_SQL} as product_public, ${PUBLIC_PRODUCT_SHOP_SLUG_SQL} as shop_slug,
+              e.title as event_title, e.event_date, e.slug as event_slug
        FROM event_tasting_notes etn
        LEFT JOIN event_tea_menu etm ON etm.id = etn.tea_menu_id
        LEFT JOIN products p ON p.id = etm.product_id
@@ -27231,13 +27261,19 @@ const handleGetMyJourney: Handler = async (request, env) => {
     for (const n of notes.results as Record<string, any>[]) {
       if (n.type) teaTypeMap[n.type] = (teaTypeMap[n.type] || 0) + 1;
       if (n.origin_region) regionMap[n.origin_region] = (regionMap[n.origin_region] || 0) + 1;
-      if (n.is_favorite) favorites.push(n.tea_name || 'Unknown tea');
+      // Where the tea and the sit open: the tea only through the public reader's rule, the sit by its own page.
+      const links = { ...publicProductLink(n), eventSlug: (n.event_slug as string | null) || null };
+      if (n.is_favorite) {
+        favorites.push(n.tea_name || 'Unknown tea');
+        favoriteTeas.push({ name: n.tea_name || 'Unknown tea', ...links });
+      }
       if (n.impression) {
         impressions.push({
           text: n.impression,
           teaName: n.tea_name || 'Unknown tea',
           eventTitle: n.event_title,
           date: n.event_date,
+          ...links,
         });
       }
     }
@@ -27273,6 +27309,7 @@ const handleGetMyJourney: Handler = async (request, env) => {
     teaTypeMap,
     regionMap,
     favorites,
+    favoriteTeas,
     impressions,
     seals,
     samples,

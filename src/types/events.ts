@@ -317,6 +317,19 @@ export interface JourneyImpression {
   teaName: string;
   eventTitle: string;
   date: string;
+  /** The tea's shop page, only when the shop shows it to anyone. */
+  teaPath?: string | null;
+  productId?: string | null;
+  /** The sit's own page, /event/:slug. */
+  eventSlug?: string | null;
+}
+
+/** A tea marked at a table, with where it opens. */
+export interface JourneyMarkedTea {
+  name: string;
+  teaPath?: string | null;
+  productId?: string | null;
+  eventSlug?: string | null;
 }
 
 export interface JourneyData {

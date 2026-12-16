@@ -134,7 +134,12 @@ export default function OrderDetailPage() {
               {order.items.map(item => (
                 <li key={item.id} className="py-4 grid grid-cols-[minmax(0,1fr)_auto] gap-3">
                   <div className="min-w-0">
-                    <p className="text-ui-14 text-tea-text break-words">{item.name}</p>
+                    <p className="text-ui-14 text-tea-text break-words">
+                      {/* The name opens the tea's shop page, as Buy again does, while the shop still has it. */}
+                      {item.product_id && item.available !== false
+                        ? <Link to={buildPublicProductHref({ id: item.product_id }, order.shop_slug)} className="tap-target hover:text-tea-gold-lt">{item.name}</Link>
+                        : item.name}
+                    </p>
                     <p className="text-ui-12 text-tea-text-sec mt-1">
                       {item.quantity}{item.quantity_unit === 'unit' ? ' pieces' : 'g'} × {formatOrderAmount(item.unit_price_usd, order.currency, rates)}
                     </p>

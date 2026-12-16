@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ApiError, hasToken } from '../lib/api';
 import { Icons } from '../components/Icons';
 import { Button } from '../components/shared/Button';
@@ -8,6 +8,7 @@ import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { historyIndex } from '../admin/components/adminHistory';
 import { formatCredit, hostCreditApi, type CreditLineStatus, type HostCreditBalanceView, type HostCreditLine, type OwnCreditOrder, type OwnSpendRequest } from '../lib/hostCreditApi';
 import { hostCreditOpen } from '../lib/hostCredit';
+import { fewHostsOpen } from '../lib/fewHosts';
 import { TEA_CREDIT_PATH, hasTeaCredit, useMyTeaCredit } from '../hooks/useMyTeaCredit';
 import { isNotHereYet } from '../lib/closedPart';
 import { SiteNotFound } from '../components/SiteNotFound';
@@ -71,13 +72,18 @@ export const CreditBalanceCard: React.FC<{ balance: HostCreditBalanceView; showS
 };
 
 const LineRow: React.FC<{ line: HostCreditLine; showShop: boolean }> = ({ line, showShop }) => {
-  const from = [line.event_title ? `From ${line.event_title}` : 'From a session you hosted', showShop ? line.shop_name : null, formatDay(line.created_at)]
-    .filter(Boolean).join(' · ');
+  const table = line.event_title ? `From ${line.event_title}` : 'From a session you hosted';
+  const rest = [showShop ? line.shop_name : null, formatDay(line.created_at)].filter(Boolean).join(' · ');
+  // The host's own page for the table, only for a table that page opens (one hosted from their own account).
+  const tableTo = line.own_table && line.event_id && fewHostsOpen() ? `/account/host/${encodeURIComponent(line.event_id)}` : null;
   return (
     <li className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 rounded-md border border-tea-border bg-tea-surface px-3.5 py-3">
       <div className="min-w-0 flex-1">
         <div className="font-serif text-ui-16 text-tea-text break-words">{line.tea_name || 'Tea'}</div>
-        <div className="text-ui-12 text-tea-text-sec mt-0.5 break-words">{from}</div>
+        <div className="text-ui-12 text-tea-text-sec mt-0.5 break-words">
+          {tableTo ? <Link to={tableTo} className="tap-target underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt">{table}</Link> : table}
+          {rest && ` · ${rest}`}
+        </div>
       </div>
       <div className="text-right shrink-0">
         <div className="num text-ui-14 text-tea-text">{formatCredit(line.credit_amount, line.credit_currency)}</div>

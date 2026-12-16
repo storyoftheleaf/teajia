@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronLeft, Check, Send } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
@@ -247,9 +247,16 @@ export default function SessionPage() {
           })}
         </ul>
 
-        <p className="mt-6 text-center text-ui-11 text-tea-text-sec">
-          Stay on this screen until you save.
-        </p>
+        {/* Once the session is over, the way on: nothing is added while people are sitting. */}
+        {session.status === 'completed' ? (
+          <p className="mt-6 text-center">
+            <Link to="/account/journal" className="tap-target text-ui-13 text-tea-text-sec underline hover:text-tea-text">Your tastings</Link>
+          </p>
+        ) : (
+          <p className="mt-6 text-center text-ui-11 text-tea-text-sec">
+            Stay on this screen until you save.
+          </p>
+        )}
       </main>
 
       {tastedCount > 0 && (

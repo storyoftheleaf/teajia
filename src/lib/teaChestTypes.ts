@@ -11,6 +11,8 @@ export interface CellarItem {
   placementStatus: 'private' | 'requested' | 'placed';
   placementAccountId?: string | null;
   linkedProductId?: string | null;
+  /** The shop tea this is, only while the shop shows it to anyone: its name opens the shop's page. */
+  publicProductId?: string | null;
   label?: string | null;
   costAmount?: number | null;
   costCurrency?: string | null;
@@ -36,6 +38,8 @@ export interface CellarSource {
   fromName?: string | null;
   eventId?: string | null;
   eventTitle?: string | null;
+  /** The sit's own page, /event/:slug. */
+  eventSlug?: string | null;
   invoiceId?: string | null;
 }
 
