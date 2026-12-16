@@ -186,7 +186,7 @@ The interactive reference for cards, panels and tasting is `/preview/tea-ui/`
 |---|---|---|
 | A link to sign in or sign up that brings the person back | `authPagePath('signin' \| 'signup', returnTo)` | `src/lib/authNavigation.ts` |
 | Coming back to the tasting after joining | `tastingReturnPath` | same file |
-| Continue with Google | `${API_URL}/api/auth/google?return=<path>` | `SignInPage.tsx`, `SignUpPage.tsx` |
+| Continue with Google | `googleSignInHref(`${API_URL}/api/auth/google?return=<path>`)` adds this tab's nonce; `App.tsx` accepts the returned token only through `googleSignInWasStartedHere` | `SignInPage.tsx`, `SignUpPage.tsx`, `src/lib/googleSignInNonce.ts` |
 | Who is signed in | `useAuth()` | `src/hooks/useAuth.ts` |
 | The teas an invoice sent someone to keep, at the head of sign-in and sign-up | `KeepTeaserHead` with `keepTeaserFor(destination)` | `src/components/auth/KeepTeaserHead.tsx`, `src/lib/keepTeaser.ts` |
 | An invoice's teas as one row a tea (two packs added up) | `invoiceKeepTeas(lines)` | `src/components/profile/PayInvoiceGuide.tsx` |

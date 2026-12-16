@@ -21,7 +21,7 @@ describe('the short door', () => {
   });
 
   it('keeps Continue with Google exactly as it was', () => {
-    expect(signUp).toContain('href={`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath(\'signin\', destination))}`}');
+    expect(signUp).toContain('googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath(\'signin\', destination))}`)');
     expect(signUp).toContain('Continue with Google');
   });
 

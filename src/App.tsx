@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback, Suspense } from 'react';
+import { googleSignInWasStartedHere } from './lib/googleSignInNonce';
 import { PageOutline, TeaOutline, ArticleOutline } from './components/shared/SectionSkeleton';
 import { lazyPreload, lazyWithRetry } from './lib/lazyWithRetry';
 import { installIntentPreload, registerRoutePreloads } from './lib/routePreload';
@@ -824,7 +825,14 @@ const AppContent = () => {
     const params = new URLSearchParams(window.location.search);
 
     if (hash.includes('oauth_token=')) {
-      const oauthToken = new URLSearchParams(hash.slice(1)).get('oauth_token');
+      const fragment = new URLSearchParams(hash.slice(1));
+      const oauthToken = fragment.get('oauth_token');
+      if (oauthToken && !googleSignInWasStartedHere(fragment.get('oauth_nonce'))) {
+        // A token from a Google sign-in this tab did not start (a crafted link) is dropped unused.
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        showToast('Google sign-in did not finish here. Please try again.', 5000);
+        return;
+      }
       if (oauthToken) {
         completeSignIn(oauthToken);
         const backToTable = params.get('account') === '1';
