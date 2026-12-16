@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { Check } from 'lucide-react';
 
@@ -190,6 +190,11 @@ export default function JoinPage() {
               Continue
             </button>
           </div>
+          {/* Someone who came here without a code is not left at a closed door. */}
+          <p className="mt-8 text-center text-ui-14 text-tea-text-sec">
+            No code?{' '}
+            <Link to="/events" className="text-tea-text underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt">Ask for a seat</Link>
+          </p>
         </div>
       )}
 

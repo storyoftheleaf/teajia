@@ -74,9 +74,14 @@ export function splitOrigin(origin: string): { near: string; mid: string } {
  * fallback, then whatever personal note exists.
  */
 function curatorLine(item: TeaLedgerIdentity): string {
+  // A terroir that only names the place ("Wuyi Mountains, Fujian.") says
+  // again what the origin line above it already says, so it is passed over.
+  const words = (value: string) => value.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const place = new Set(words(item.origin || ''));
+  const restatesOrigin = (line: string) => place.size > 0 && words(line).every(word => place.has(word));
   const source = [item.terroir, item.processingNotes, item.description]
     .map(v => (v || '').trim())
-    .find(Boolean);
+    .find(line => line && !restatesOrigin(line));
   if (!source) return '';
   const end = source.search(/[.!?](\s|$)/);
   return end === -1 ? source : source.slice(0, end + 1);

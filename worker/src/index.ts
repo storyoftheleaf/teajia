@@ -29042,36 +29042,17 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   ).bind(slug).first() as Record<string, any> | null;
   if (!row) return json({ error: 'Contributor not found' }, 404);
 
-  // "Words": articles this person authored, published only. Each row
-  // carries the article's own pull_quote (if it has one) and a stable
-  // per-quote anchor derived from pull_quote_subject -- the plan's
-  // quote-<contributor_id> DOM id (Data changes #4) -- so a card in this
-  // list can link straight to the highlighted spot inside the article
-  // instead of just the top of the piece. Kept on the existing 'articles'
-  // key rather than a new 'words' key: the already-shipped page reads
-  // data.articles for its Words section today (ContributorProfilePage.tsx),
-  // and a second, parallel array with the same rows would just be a second
-  // thing to keep in sync.
-  const articlesRes = await env.DB.prepare(
+  // Every read below needs only the slug and the row, so they start together
+  // and are awaited where they are used: one round of D1 waits, not ten.
+  const subjectMatch = `%"${slug}"%`; const [nameNeedle, scriptNeedle] = mentionNeedles(row);
+  const articlesResP = env.DB.prepare(
     `SELECT slug, title, subtitle, published_at, cover_image_url, pull_quote, pull_quote_subject, reading_time_mins
      FROM articles
      WHERE author_id = ? AND status = 'published'
      ORDER BY published_at DESC
      LIMIT 24`
   ).bind(slug).all();
-  const words = (articlesRes.results as Array<Record<string, any>> ?? []).map(article => ({
-    slug: article.slug,
-    title: article.title,
-    subtitle: article.subtitle ?? null,
-    published_at: article.published_at,
-    cover_image_url: article.cover_image_url ?? null,
-    reading_time_mins: article.reading_time_mins ?? null,
-    pull_quote: article.pull_quote ?? null,
-    quote_anchor: article.pull_quote_subject ? `quote-${article.pull_quote_subject}` : null,
-  }));
-  const hasPublishedArticle = words.length > 0;
-
-  const pullQuotesRes = await env.DB.prepare(
+  const pullQuotesResP = env.DB.prepare(
     `SELECT pull_quote, author_id, published_at, slug AS article_slug, title AS article_title,
             subtitle AS article_subtitle, cover_image_url, reading_time_mins
      FROM articles
@@ -29082,15 +29063,7 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
      ORDER BY published_at DESC
      LIMIT 2`
   ).bind(slug).all();
-  const pullQuotes = (pullQuotesRes.results as Array<Record<string, any>> ?? []).map(quote => ({
-    ...quote,
-    // pull_quote_subject === slug for every row this query can return, so
-    // the anchor is the same "jump to their spot" id on every entry.
-    quote_anchor: `quote-${slug}`,
-  }));
-
-  const subjectMatch = `%"${slug}"%`; const [nameNeedle, scriptNeedle] = mentionNeedles(row);
-  const featuredInRes = await env.DB.prepare(
+  const featuredInResP = env.DB.prepare(
     `SELECT slug, title, subtitle, author_id, published_at, cover_image_url, reading_time_mins,
             pull_quote, pull_quote_subject
      FROM articles
@@ -29099,29 +29072,14 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
      ORDER BY published_at DESC
      LIMIT 12`
   ).bind(subjectMatch, nameNeedle, nameNeedle, nameNeedle, nameNeedle, scriptNeedle, scriptNeedle, scriptNeedle, slug).all();
-  // "Featured in" rows land on the passage about this person when the article
-  // quotes them, and on the top of the piece when it only names them.
-  const featuredIn = (featuredInRes.results as Array<Record<string, any>> ?? []).map(article => ({
-    slug: article.slug,
-    title: article.title,
-    subtitle: article.subtitle ?? null,
-    author_id: article.author_id ?? null,
-    published_at: article.published_at,
-    cover_image_url: article.cover_image_url ?? null,
-    reading_time_mins: article.reading_time_mins ?? null,
-    pull_quote: article.pull_quote_subject === slug ? (article.pull_quote ?? null) : null,
-    quote_anchor: article.pull_quote_subject === slug && article.pull_quote ? `quote-${slug}` : null,
-  }));
-
-  const hostAccount = await env.DB.prepare(
+  const hostAccountP = env.DB.prepare(
     `SELECT a.id, a.slug, a.name, a.tagline, a.public_shop_path, a.location_city, a.location_country
        FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
       WHERE ca.contributor_id = ? AND ca.is_host = 1
         AND a.kind = 'master' AND a.public_enabled = 1 AND a.status = 'active'
       ORDER BY ca.display_order, a.name LIMIT 1`
-  ).bind(slug).first() as Record<string, any> | null;
-
-  const productsRes = await env.DB.prepare(
+  ).bind(slug).first();
+  const productsResP = env.DB.prepare(
     `SELECT DISTINCT p.id, p.product_name, p.given_name, p.chinese_name, p.image_url,
             a.slug AS account_slug,
             '/shop/product/' || COALESCE(p.slug, p.id) || '?store=' || a.slug AS public_path
@@ -29136,16 +29094,7 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
       ORDER BY ca.display_order, pl.updated_at DESC, p.product_name
       LIMIT 24`
   ).bind(slug).all();
-
-  // Tea selection: profile_favorites (the notes-per-tea table the plan
-  // names for this) joined to a live, publicly purchasable listing of that
-  // tea profile -- same eligibility filters handleGetPublicProfileFavorites
-  // already applies (published tea, active/public/shown listing and
-  // product, public/active account) so nothing shown here can 404 on
-  // click. Simpler tie-break than that endpoint's full ranking (curated
-  // first, freshest listing next) since this is a compact embed, not the
-  // full favorites page -- five to eight teas per the plan's ceiling.
-  const teaSelectionRes = await env.DB.prepare(
+  const teaSelectionResP = env.DB.prepare(
     `WITH ranked AS (
        SELECT pf.tea_profile_id, pf.note, pf.position AS favorite_position,
               tp.slug AS tea_slug, tp.name AS tea_name, tp.image_url AS tea_image_url,
@@ -29183,6 +29132,98 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
       ORDER BY favorite_position
       LIMIT 8`
   ).bind(slug).all();
+  const personCollectionP = personCollectionForUser(env, row.user_id as string | null, { live: true });
+  const hostingRowP = env.DB.prepare(
+    `SELECT e.slug, e.title, e.subtitle, e.event_date, e.location_name, e.flyer_image_url,
+            a.slug AS account_slug, a.name AS account_name
+       FROM event_contributors ec
+       JOIN events e ON e.id = ec.event_id AND e.account_id = ec.account_id
+       JOIN accounts a ON a.id = e.account_id
+      WHERE ec.contributor_id = ?
+        AND ec.is_public = 1
+        AND ec.role IN ('lead_host', 'co_host')
+        AND e.status = 'active'
+        AND e.lifecycle_status = 'published'
+        AND e.public_visibility = 'public'
+        AND e.event_date >= datetime('now')
+        AND a.public_enabled = 1 AND a.status = 'active'
+      ORDER BY e.event_date ASC
+      LIMIT 1`
+  ).bind(slug).first();
+  const associationsResP = env.DB.prepare(
+    `SELECT a.id AS account_id, a.slug, a.name, a.kind AS account_kind,
+            a.tagline, a.public_shop_path, a.location_city, a.location_country,
+            ca.public_role, ca.is_host, ca.display_order
+       FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
+      WHERE ca.contributor_id = ? AND a.public_enabled = 1 AND a.status = 'active'
+      ORDER BY ca.display_order, a.name`
+  ).bind(slug).all();
+  const galleryResP = env.DB.prepare(
+    `SELECT id, contributor_id, image_url, caption, focus, position
+       FROM contributor_gallery_images
+      WHERE contributor_id = ?
+      ORDER BY position ASC`
+  ).bind(slug).all();
+
+  // "Words": articles this person authored, published only. Each row
+  // carries the article's own pull_quote (if it has one) and a stable
+  // per-quote anchor derived from pull_quote_subject -- the plan's
+  // quote-<contributor_id> DOM id (Data changes #4) -- so a card in this
+  // list can link straight to the highlighted spot inside the article
+  // instead of just the top of the piece. Kept on the existing 'articles'
+  // key rather than a new 'words' key: the already-shipped page reads
+  // data.articles for its Words section today (ContributorProfilePage.tsx),
+  // and a second, parallel array with the same rows would just be a second
+  // thing to keep in sync.
+  const articlesRes = await articlesResP;
+  const words = (articlesRes.results as Array<Record<string, any>> ?? []).map(article => ({
+    slug: article.slug,
+    title: article.title,
+    subtitle: article.subtitle ?? null,
+    published_at: article.published_at,
+    cover_image_url: article.cover_image_url ?? null,
+    reading_time_mins: article.reading_time_mins ?? null,
+    pull_quote: article.pull_quote ?? null,
+    quote_anchor: article.pull_quote_subject ? `quote-${article.pull_quote_subject}` : null,
+  }));
+  const hasPublishedArticle = words.length > 0;
+
+  const pullQuotesRes = await pullQuotesResP;
+  const pullQuotes = (pullQuotesRes.results as Array<Record<string, any>> ?? []).map(quote => ({
+    ...quote,
+    // pull_quote_subject === slug for every row this query can return, so
+    // the anchor is the same "jump to their spot" id on every entry.
+    quote_anchor: `quote-${slug}`,
+  }));
+
+  const featuredInRes = await featuredInResP;
+  // "Featured in" rows land on the passage about this person when the article
+  // quotes them, and on the top of the piece when it only names them.
+  const featuredIn = (featuredInRes.results as Array<Record<string, any>> ?? []).map(article => ({
+    slug: article.slug,
+    title: article.title,
+    subtitle: article.subtitle ?? null,
+    author_id: article.author_id ?? null,
+    published_at: article.published_at,
+    cover_image_url: article.cover_image_url ?? null,
+    reading_time_mins: article.reading_time_mins ?? null,
+    pull_quote: article.pull_quote_subject === slug ? (article.pull_quote ?? null) : null,
+    quote_anchor: article.pull_quote_subject === slug && article.pull_quote ? `quote-${slug}` : null,
+  }));
+
+  const hostAccount = await hostAccountP as Record<string, any> | null;
+
+  const productsRes = await productsResP;
+
+  // Tea selection: profile_favorites (the notes-per-tea table the plan
+  // names for this) joined to a live, publicly purchasable listing of that
+  // tea profile -- same eligibility filters handleGetPublicProfileFavorites
+  // already applies (published tea, active/public/shown listing and
+  // product, public/active account) so nothing shown here can 404 on
+  // click. Simpler tie-break than that endpoint's full ranking (curated
+  // first, freshest listing next) since this is a compact embed, not the
+  // full favorites page -- five to eight teas per the plan's ceiling.
+  const teaSelectionRes = await teaSelectionResP;
   const teaSelection = (teaSelectionRes.results as Array<Record<string, any>> ?? []).map(tea => ({
     tea_profile_id: tea.tea_profile_id,
     why: tea.why ?? null,
@@ -29203,7 +29244,7 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   // at. A collection this person curated (created or named as curator), still
   // active, with a live open publication. Newest publication wins. Absent
   // (null) when there is none, and the page falls back to the favorites list.
-  const personCollection: Record<string, any> | null = await personCollectionForUser(env, row.user_id as string | null, { live: true });
+  const personCollection: Record<string, any> | null = await personCollectionP;
 
   // Hosting: the next upcoming, fully public event where this person is a
   // lead or co-host (event_contributors.is_public gates it separately from
@@ -29213,39 +29254,11 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   // the account's own public gate. Absent (null), not an empty object, when
   // there is no such event -- matches host_account's existing
   // null-when-absent shape below rather than inventing a second convention.
-  const hostingRow = await env.DB.prepare(
-    `SELECT e.slug, e.title, e.subtitle, e.event_date, e.location_name, e.flyer_image_url,
-            a.slug AS account_slug, a.name AS account_name
-       FROM event_contributors ec
-       JOIN events e ON e.id = ec.event_id AND e.account_id = ec.account_id
-       JOIN accounts a ON a.id = e.account_id
-      WHERE ec.contributor_id = ?
-        AND ec.is_public = 1
-        AND ec.role IN ('lead_host', 'co_host')
-        AND e.status = 'active'
-        AND e.lifecycle_status = 'published'
-        AND e.public_visibility = 'public'
-        AND e.event_date >= datetime('now')
-        AND a.public_enabled = 1 AND a.status = 'active'
-      ORDER BY e.event_date ASC
-      LIMIT 1`
-  ).bind(slug).first() as Record<string, any> | null;
+  const hostingRow = await hostingRowP as Record<string, any> | null;
 
-  const associationsRes = await env.DB.prepare(
-    `SELECT a.id AS account_id, a.slug, a.name, a.kind AS account_kind,
-            a.tagline, a.public_shop_path, a.location_city, a.location_country,
-            ca.public_role, ca.is_host, ca.display_order
-       FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
-      WHERE ca.contributor_id = ? AND a.public_enabled = 1 AND a.status = 'active'
-      ORDER BY ca.display_order, a.name`
-  ).bind(slug).all();
+  const associationsRes = await associationsResP;
 
-  const galleryRes = await env.DB.prepare(
-    `SELECT id, contributor_id, image_url, caption, focus, position
-       FROM contributor_gallery_images
-      WHERE contributor_id = ?
-      ORDER BY position ASC`
-  ).bind(slug).all();
+  const galleryRes = await galleryResP;
   const galleryImages = (galleryRes.results as GalleryImageRow[] ?? []).map(projectPublicGalleryImage);
 
   let seasonalLine: string | null = null;

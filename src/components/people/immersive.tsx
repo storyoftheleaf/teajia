@@ -108,13 +108,13 @@ export function HubCells({ cells, testId }: { cells: HubCell[]; testId?: string 
 export function GroupHead({ label }: { label: string }) {
   return (
     <div className="mb-1.5 mt-[38px] flex items-center gap-3.5">
-      <h2 className="font-sans text-[9.5px] font-medium uppercase tracking-[0.24em] text-tea-text-dim">{label}</h2>
+      <h2 className="font-sans text-ui-11 font-medium uppercase tracking-[0.24em] text-tea-text-dim">{label}</h2>
       <span aria-hidden="true" className="h-px flex-1 bg-tea-border" />
     </div>
   );
 }
 
-export function Kicker({ children, className = '', size = 10, dim = false }: { children: ReactNode; className?: string; size?: number; dim?: boolean }) {
+export function Kicker({ children, className = '', size = 11, dim = false }: { children: ReactNode; className?: string; size?: number; dim?: boolean }) {
   return <span className={`block font-sans uppercase tracking-[0.26em] ${dim ? 'text-tea-text-dim' : 'text-tea-readgold'} ${className}`} style={{ fontSize: size, letterSpacing: size < 10 ? '0.22em' : undefined }}>{children}</span>;
 }
 
@@ -144,7 +144,7 @@ export function RowBody({ title, dek, rubric }: { title: ReactNode; dek?: ReactN
         <span className="tj-people-title block font-display text-ui-24 leading-[1.08] transition-colors">{title}</span>
         {dek && <Dek className="mt-1">{dek}</Dek>}
       </span>
-      {rubric ? <span className="whitespace-nowrap pt-1.5 text-right font-sans text-ui-9 font-medium uppercase tracking-[0.18em] text-tea-text-dim">{rubric}</span> : <span />}
+      {rubric ? <span className="whitespace-nowrap pt-1.5 text-right font-sans text-ui-11 font-medium uppercase tracking-[0.18em] text-tea-text-dim">{rubric}</span> : <span />}
     </>
   );
 }

@@ -3868,6 +3868,12 @@ body:has(.commerce-dock) .site-footer {
   /* Add keeps its own small radius here: it is a control inside the bar now,
      not the bar's right-hand end. */
   .commerce-dock .alcove-dock-add:last-child { margin-right: 14px; }
+  /* On a desk the tea's bar is as wide as what it holds: the amount takes the
+     width of its words, not 470px of empty field, and the bar stops covering
+     the reading column beside it. */
+  .commerce-dock[data-tea-product-order] { width: fit-content; max-width: min(760px, calc(100vw - var(--teajia-sidebar-w, 0px) - 64px)); }
+  .commerce-dock[data-tea-product-order] .alcove-dock-decision { flex: 0 1 auto; }
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount { flex: 0 1 auto; min-width: 8.5rem; }
 }
 
 /* The confirmation has to clear the order bar as well as the navigation.
@@ -4491,10 +4497,14 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   display: none;
 }
 .tea-ledger-row[data-has-photo="true"] .tea-save-tile.tea-save-tile-glass {
-  background-color: rgb(var(--tea-bg-rgb) / 0.42) !important;
+  background-color: rgb(var(--tea-bg-rgb) / 0.66) !important;
   border-color: rgb(var(--tea-gold-rgb) / 0.42);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
+}
+/* Words that sit over the leaf keep a soft shadow of the ground, so they read in daylight. */
+.tea-ledger-row[data-has-photo="true"] .tea-ledger-identity {
+  text-shadow: 0 1px 3px rgb(var(--tea-bg-rgb) / 0.85);
 }
 .tea-ledger-row[data-photo-look] .tea-save-tile {
   margin-right: 8px;
@@ -5618,7 +5628,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 }
 .tea-facts__label {
   margin: 0;
-  font-weight: var(--fw-medium); font-size: var(--fs-ui-10); line-height: 1.4; font-family: var(--font-sans);
+  font-weight: var(--fw-medium); font-size: var(--fs-ui-11); line-height: 1.4; font-family: var(--font-sans);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--tea-text-dim);
