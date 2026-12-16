@@ -11,7 +11,7 @@ import { Icons } from '../Icons';
 import { Button } from '../shared/Button';
 import { FavouriteButton } from './FavouriteButton';
 import type { Fact } from '../wisdom/FactGrid';
-import { TeaFactsBox } from './TeaFactsBox';
+import { TeaFactsBox, TeaLine, type TeaFactsHead } from './TeaFactsBox';
 import { definingFigure, teaArea } from './productDetailFields';
 import { AlcoveGallery } from './alcove/AlcoveGallery';
 import { AlcoveIdentityHeader, hasOwnGivenName } from './alcove/AlcoveIdentityHeader';
@@ -130,15 +130,18 @@ export function ProductDetailLayout({
       inline={inline} addPhoto={inline || hasShopPhotos ? undefined : addPhoto} />
   );
   const visibleFacts = facts.filter(fact => fact.value?.trim() || fact.content);
-  // A tea's Chinese name moves from the plate into the facts box, under the place (Adrian, 2026-12-15, look 1).
+  // Folio (Adrian, 2026-12-16): a tea's plate carries its names and its one
+  // line; the row under the photos keeps the place, the figures and the cup.
   const isTea = item.category === 'tea';
-  const factsHead = isTea ? {
-    chinese: identity.chineseCharacters || undefined,
-    // The name read aloud sits just above its characters, off the plate, when the plate's title is the name Adrian gave it (2026-12-16).
-    name: hasOwnGivenName(identity.givenName, identity.productName) ? identity.productName : undefined,
+  const factsHead: TeaFactsHead | undefined = isTea ? {
     area: teaArea(item, visibleFacts.find(fact => fact.label === 'Region')?.value ?? ''),
     plant: definingFigure(item),
   } : undefined;
+  const plateLine = isTea && reading?.introduction
+    ? <TeaLine facts={visibleFacts} head={factsHead} summary={reading.introduction} className="tea-plate__line plate-ink-body" />
+    : undefined;
+  // The name read aloud sits under the title when the title is the name Adrian gave it.
+  const pinyin = isTea && hasOwnGivenName(identity.givenName, identity.productName) ? identity.productName : undefined;
   return (
     <>
       {ownerPreviewNavigation ?? <div className="tea-product-nav mb-1 flex w-full items-center justify-between gap-4 border-b border-tea-border px-5 max-[383px]:gap-2 max-[383px]:px-3 lg:px-10">
@@ -169,13 +172,14 @@ export function ProductDetailLayout({
       {underNav}
 
       <article className="tea-product-page mx-auto w-full max-w-screen-xl" data-sold-out={soldOut || undefined}>
-        <div className="tea-product-layout">
+        {/* Folio (Adrian, 2026-12-16): on a laptop the photos fill the left half and
+            the plate the right; on a phone the plate comes first and the photos
+            under it, where tapping a small one still swaps it into the large place. */}
+        <div className="tea-product-layout" data-photos={emptyGallery ? undefined : ''}>
           <div className="tea-product-plaque">
-            <div className="relative lg:h-full">
-              <AlcoveIdentityHeader {...identity} variant="plate" />
-            </div>
+            <AlcoveIdentityHeader {...identity} variant="plate" pinyin={pinyin} line={plateLine} />
           </div>
-          <div className="tea-product-reading">
+          <div className="tea-product-photos">
             <AlcoveGallery key={`gallery-${item.id}`} {...gallery} layout="page" onExpandImage={setExpandedImage}
               trailing={joinStrip ? memberRow(true) : undefined}
               addPhoto={hasShopPhotos ? addPhoto : undefined} />
@@ -191,40 +195,44 @@ export function ProductDetailLayout({
               if (files.length) upload.mutate(files);
             }} />}
             {upload.isError && <span role="alert">{upload.error.message || 'The photo could not be added. Try again.'}</span>}
-            {ownTasting}
-            <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={cup} />
-            {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
-            {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
-            {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
-            {tasting}
-            {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
-            {/* One reading, in order (Adrian, 2026-12-15): the tea's own words, then what Wisdom knows of
-                its kind, then what people notice in that kind, and only then the threads away. */}
-            {reading && <AlcoveAboutSection reading={reading} variant="page" />}
-            {history}
-            {styleReference}
-            {journal}
-            {related}
-            {selectedBy.length > 0 && (
-              <section aria-label="Selected by" className="mx-5 mt-4" data-testid="product-selected-by">
-                {/* The profile page's own row (2026-09-21): the spaced-caps divider,
-                    the name with its italic gold surname, the tea master's own note
-                    as the dek, a hairline under. It reads as the person's voice on
-                    the tea, which is the whole point of the line. */}
-                <GroupHead label="Selected by" />
-                {selectedBy.map(creator => (
-                  <IndexRow
-                    key={creator.slug}
-                    to={`/people/${encodeURIComponent(creator.slug)}`}
-                    title={<SplitName name={creator.display_name} />}
-                    dek={creator.why ?? (creator.business_name ? `At ${creator.business_name}.` : undefined)}
-                    testId="product-selected-by-row"
-                    ariaLabel={`${creator.display_name}, who selected this item`}
-                  />
-                ))}
-              </section>
-            )}
           </div>
+        </div>
+        <div className="tea-product-facts">
+          {ownTasting}
+          <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={cup} />
+          {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
+          {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
+        </div>
+        <div className="tea-product-reading">
+          {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
+          {tasting}
+          {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
+          {/* One reading, in order (Adrian, 2026-12-15): the tea's own words, then what Wisdom knows of
+              its kind, then what people notice in that kind, and only then the threads away. */}
+          {reading && <AlcoveAboutSection reading={reading} variant="page" />}
+          {history}
+          {styleReference}
+          {journal}
+          {related}
+          {selectedBy.length > 0 && (
+            <section aria-label="Selected by" className="mx-5 mt-4" data-testid="product-selected-by">
+              {/* The profile page's own row (2026-09-21): the spaced-caps divider,
+                  the name with its italic gold surname, the tea master's own note
+                  as the dek, a hairline under. It reads as the person's voice on
+                  the tea, which is the whole point of the line. */}
+              <GroupHead label="Selected by" />
+              {selectedBy.map(creator => (
+                <IndexRow
+                  key={creator.slug}
+                  to={`/people/${encodeURIComponent(creator.slug)}`}
+                  title={<SplitName name={creator.display_name} />}
+                  dek={creator.why ?? (creator.business_name ? `At ${creator.business_name}.` : undefined)}
+                  testId="product-selected-by-row"
+                  ariaLabel={`${creator.display_name}, who selected this item`}
+                />
+              ))}
+            </section>
+          )}
         </div>
         <div aria-hidden="true" className="h-2 lg:h-8" />
         <ImageOverlayModal open={Boolean(expandedImage)} expandedImageUrl={expandedImage} itemName={item.name} onClose={() => setExpandedImage(null)} />

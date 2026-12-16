@@ -18,8 +18,9 @@ const Shape: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ 
  * Every box here wears the class the real page wears (ProductDetailLayout,
  * AlcoveIdentityHeader, AlcoveGallery, TeaFactsBox), so each lands exactly
  * where the tea will and nothing moves when it arrives: the row with Shop,
- * the dark plate with its hairline frame, the large photo with two small
- * ones beside it (under it on a phone), and the facts box under the photos.
+ * the dark plate with its hairline frame and its line, the large photo with
+ * two small ones under it (Folio: beside the plate on a laptop, under it on a
+ * phone), and the ruled facts row under them.
  *
  * The plate and its frame draw at once, with the tea's name if this device
  * has opened the tea before (src/lib/pageTitles.ts); the shapes inside hold
@@ -38,40 +39,43 @@ export const TeaPageOutline: React.FC<{ title?: string | null }> = ({ title: giv
         </span>
       </div>
       <div className="tea-product-page mx-auto w-full max-w-screen-xl">
-        <div className="tea-product-layout">
+        <div className="tea-product-layout" data-photos="">
           <div className="tea-product-plaque">
-            <div className="relative lg:h-full">
-              <div
-                data-tea-class=""
-                data-tea-vintage=""
-                className={`${TEA_PLATE_CLASS} label-plate--tea`}
-              >
-                <LabelStockFilter />
-                <span aria-hidden="true" className="label-plate__stock" />
-                <span aria-hidden="true" className="label-plate__veil" />
-                {title ? (
-                  <p className={TEA_PLATE_TITLE_CLASS}>
-                    {title}
-                  </p>
-                ) : (
-                  <div className="flex w-full flex-col items-center gap-3 lg:gap-4">
-                    <Shape className="h-8 w-3/4 lg:h-11" />
-                    <Shape className="h-8 w-1/2 lg:h-11" />
-                  </div>
-                )}
-                <p className="label-plate__edge label-plate__edge--class" aria-hidden="true">
-                  <Shape className="h-2 w-14" />
-                  <span className="label-plate__rule" />
+            <div
+              data-tea-class=""
+              data-tea-vintage=""
+              className={`${TEA_PLATE_CLASS} label-plate--tea`}
+            >
+              <LabelStockFilter />
+              <span aria-hidden="true" className="label-plate__stock" />
+              <span aria-hidden="true" className="label-plate__veil" />
+              {title ? (
+                <p className={TEA_PLATE_TITLE_CLASS}>
+                  {title}
                 </p>
-                <p className="label-plate__edge label-plate__edge--vintage" aria-hidden="true">
-                  <span className="label-plate__rule" />
-                  <Shape className="h-2 w-9" />
-                </p>
+              ) : (
+                <div className="flex w-full flex-col gap-3">
+                  <Shape className="h-8 w-3/4 lg:h-10" />
+                  <Shape className="h-8 w-1/2 lg:h-10" />
+                </div>
+              )}
+              <div className="mt-6 flex w-full flex-col gap-3" aria-hidden="true">
+                <Shape className="h-3 w-[92%]" />
+                <Shape className="h-3 w-[86%]" />
+                <Shape className="h-3 w-[58%]" />
               </div>
+              <p className="label-plate__edge label-plate__edge--class" aria-hidden="true">
+                <Shape className="h-2 w-14" />
+                <span className="label-plate__rule" />
+              </p>
+              <p className="label-plate__edge label-plate__edge--vintage" aria-hidden="true">
+                <span className="label-plate__rule" />
+                <Shape className="h-2 w-9" />
+              </p>
             </div>
           </div>
-          <div className="tea-product-reading" aria-hidden="true">
-            <div className="alcove-gallery px-3 pt-3">
+          <div className="tea-product-photos" aria-hidden="true">
+            <div className="alcove-gallery">
               <div className="alcove-page-lead alcove-page-lead--with-side">
                 <Shape className="aspect-square w-full min-w-0" />
                 {/* The real small photos are buttons, which the side grid sets one to a cell. */}
@@ -81,22 +85,18 @@ export const TeaPageOutline: React.FC<{ title?: string | null }> = ({ title: giv
                 </div>
               </div>
             </div>
-            <div className="tea-facts">
+          </div>
+        </div>
+        <div className="tea-product-facts" aria-hidden="true">
+          <div className="tea-facts tea-facts--row">
+            <div className="tea-facts__top">
               <div className="tea-facts__head">
-                <Shape className="h-5 w-32" />
+                <Shape className="h-6 w-40" />
                 <Shape className="mt-1 h-2 w-44" />
-                <Shape className="mt-3 h-6 w-36" />
-                <Shape className="mt-1 h-6 w-28" />
-                <Shape className="mt-3 h-4 w-24" />
               </div>
               <div className="tea-facts__figures">
-                <div><Shape className="h-7 w-16" /><Shape className="h-2 w-12" /></div>
-                <div><Shape className="h-7 w-14" /><Shape className="h-2 w-24" /></div>
-              </div>
-              <div className="mt-4 flex flex-col items-center gap-3">
-                <Shape className="h-3 w-[92%]" />
-                <Shape className="h-3 w-[86%]" />
-                <Shape className="h-3 w-[58%]" />
+                <div><Shape className="h-8 w-16" /><Shape className="h-2 w-12" /></div>
+                <div><Shape className="h-8 w-14" /><Shape className="h-2 w-24" /></div>
               </div>
             </div>
           </div>

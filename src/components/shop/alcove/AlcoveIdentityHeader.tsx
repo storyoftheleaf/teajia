@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { LabelStockFilter } from '../../shared/LabelStockFilter';
 import { TEA_PLATE_CLASS, TEA_PLATE_TITLE_CLASS } from '../../shared/teaPlate';
 import type { InventoryItem } from '../../../types';
@@ -30,6 +30,10 @@ interface AlcoveIdentityHeaderProps {
   variant?: 'plain' | 'plate';
   /** How the tea is sold, at the foot of the plate. */
   footNote?: string;
+  /** A tea's name read aloud, under its title on the plate, when the title is the name Adrian gave it. */
+  pinyin?: string;
+  /** A tea's one line (TeaLine), last on the plate. */
+  line?: ReactNode;
 }
 
 /** True when the name Adrian gave a tea is a real name apart from its product name (not empty, "unknown" or the same). */
@@ -53,6 +57,8 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
   onNavigateSource,
   variant = 'plain',
   footNote,
+  pinyin,
+  line,
 }) => {
   const onPlate = variant === 'plate';
   const onProductPlate = onPlate && (item.category === 'tea' || item.category === 'ware');
@@ -74,8 +80,8 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
   // that kind in Chinese. Its class ("Dark") is set into the head of the
   // plaque's border line and its year into the foot. No photograph ever sits in
   // the plaque.
-  // On a tea's own page the name read aloud sits in the facts box, just above
-  // its characters, so the plate carries only the name Adrian gave it (2026-12-16).
+  // Folio (Adrian, 2026-12-16): a tea's plate carries its name, the name read
+  // aloud, its characters and its one line, all upright, set to the left.
   const plateKind = title === productName || (onProductPlate && item.category === 'tea') ? '' : productName.trim();
 
   return (
@@ -103,12 +109,15 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
         {title}
       </h1>
       {onPlate && plateKind && (
-        <p className="plate-ink-body m-0 mt-3 font-display text-ui-20 italic leading-[1.2] [text-wrap:balance] lg:mt-5 lg:text-ui-24" data-testid="plate-kind">
+        <p className="tea-plate__kind plate-ink-body" data-testid="plate-kind">
           {plateKind}
         </p>
       )}
-      {/* A tea's characters sit in the facts box under its place (look 1, 2026-12-15); teaware keeps them here. */}
-      {chineseCharacters && !(onPlate && item.category === 'tea') && (
+      {onProductPlate && pinyin && <p className="tea-plate__pinyin plate-ink-sec" data-testid="plate-pinyin">{pinyin}</p>}
+      {onProductPlate && chineseCharacters && (
+        <p lang="zh" className="tea-plate__han plate-ink-han font-calligraphy">{chineseCharacters}</p>
+      )}
+      {chineseCharacters && !onProductPlate && (
         <p
           lang="zh"
           className={`m-0 font-calligraphy leading-none tracking-[0.3em] indent-[0.3em] lg:tracking-[0.32em] lg:indent-[0.32em] ${
@@ -134,6 +143,7 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
           <span>{subLine}</span>
         </p>
       )}
+      {onProductPlate && line}
       {onProductPlate && plateClass && (
         <p className="label-plate__edge label-plate__edge--class" data-testid="tea-classification">
           <span>{plateClass}</span>

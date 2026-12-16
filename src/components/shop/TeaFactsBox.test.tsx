@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { TeaFactsBox } from './TeaFactsBox';
+import { TeaFactsBox, TeaLine } from './TeaFactsBox';
 
 const facts = [
   { label: 'Vintage', value: '1990' },
@@ -12,9 +12,10 @@ const facts = [
   { label: 'Form', value: 'Loose leaf' },
   { label: 'Leaf cultivar', value: 'Da Ye' },
 ];
+const SUMMARY = 'Sheng Puer, loose leaf from Bulang Mountain. Harvested from wild trees.';
 const render = (head?: object) => renderToStaticMarkup(<MemoryRouter>
-  <TeaFactsBox facts={facts} title="Provenance" head={head}
-    summary="Sheng Puer, loose leaf from Bulang Mountain. Harvested from wild trees." />
+  <TeaFactsBox facts={facts} title="Provenance" head={head} summary={SUMMARY} />
+  {head && <TeaLine facts={facts} head={head} summary={SUMMARY} />}
 </MemoryRouter>);
 
 describe('TeaFactsBox', () => {
@@ -32,9 +33,10 @@ describe('TeaFactsBox', () => {
   });
 
   it('opens a plant kind’s own Wisdom page from the figure and the line (Adrian, 2026-12-16)', () => {
+    const head = { plant: { value: '300', label: 'year mother tree', to: '/wisdom/grade/mother-tree', words: 'mother tree' } };
     const html = renderToStaticMarkup(<MemoryRouter>
-      <TeaFactsBox facts={facts} title="Provenance" head={{ plant: { value: '300', label: 'year mother tree', to: '/wisdom/grade/mother-tree', words: 'mother tree' } }}
-        summary="Picked from the Jilong Kan mother tree itself: Dancong, an oolong from Phoenix Mountain." />
+      <TeaFactsBox facts={facts} title="Provenance" head={head} />
+      <TeaLine facts={facts} head={head} summary="Picked from the Jilong Kan mother tree itself: Dancong, an oolong from Phoenix Mountain." />
     </MemoryRouter>);
     expect(html).toMatch(/tea-facts__figure"><a[^>]*href="\/wisdom\/grade\/mother-tree"[^>]*>300<\/a>/);
     expect(html).toMatch(/href="\/wisdom\/grade\/mother-tree"[^>]*>mother tree<\/a> itself/);
@@ -42,5 +44,13 @@ describe('TeaFactsBox', () => {
 
   it('keeps the ledger for a piece that is not a tea', () => {
     expect(render()).toContain('tea-facts__ledger');
+  });
+
+  it('leaves a tea’s line to the plate, so the row holds only place, figures and cup (Folio, 2026-12-16)', () => {
+    const html = renderToStaticMarkup(<MemoryRouter>
+      <TeaFactsBox facts={facts} title="Provenance" head={{ plant: { value: 'Wild', label: 'trees' } }} summary={SUMMARY} />
+    </MemoryRouter>);
+    expect(html).toContain('tea-facts--row');
+    expect(html).not.toContain('Harvested from wild trees');
   });
 });
