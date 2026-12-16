@@ -265,6 +265,27 @@ export function normalizeCartInquiry(body: Record<string, unknown>): CartInquiry
   };
 }
 
+/**
+ * What to say when a basket names a tea the shop no longer offers.
+ *
+ * The basket lives in the reader's browser, so a tea can sell out or be taken
+ * down between the day it was added and the day the order is sent. Refusing
+ * with "Store or items not found" left them with a basket that failed every
+ * time and no way to tell which line to take out.
+ */
+export function unavailableLinesMessage(items: unknown[], offeredIds: ReadonlySet<string>): string {
+  const names = [...new Set(items
+    .filter((item): item is Record<string, unknown> => !!item && typeof item === 'object')
+    .filter(item => item.custom !== true && typeof item.id === 'string' && !offeredIds.has(item.id))
+    .map(item => String(item.name ?? '').trim().slice(0, INQUIRY_MAX_ITEM_NAME))
+    .filter(Boolean))];
+  if (names.length === 0) return 'A tea in your order is no longer offered here. Take it out and send the rest.';
+  const listed = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  return names.length === 1
+    ? `${listed} is no longer offered here. Take it out of your order and send the rest.`
+    : `${listed} are no longer offered here. Take them out of your order and send the rest.`;
+}
+
 /** The product ids among these lines. Custom lines contribute none. */
 export function catalogProductIds(items: unknown[]): string[] {
   const ids = items

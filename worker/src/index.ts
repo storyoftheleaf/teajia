@@ -286,7 +286,7 @@ import {
   INQUIRY_MAX_LOCATION, INQUIRY_MAX_NAME, INQUIRY_MAX_NOTE, INQUIRY_MAX_PHONE, INQUIRY_MAX_REF_NUMBER,
   INQUIRY_MAX_REFERRAL, INQUIRY_MAX_REQUEST_BYTES, INQUIRY_MAX_VISION, inquiryFieldTooLong,
   inquiryRequestFingerprint, isValidTrackingToken, NEWSLETTER_MAX_EMAIL, NEWSLETTER_MAX_REQUEST_BYTES,
-  normalizeCartInquiry, redactPublicInquiry, sha256Hex, withoutPausedLines,
+  normalizeCartInquiry, redactPublicInquiry, sha256Hex, unavailableLinesMessage, withoutPausedLines,
 } from './inquiryDomain';
 import { hasTeaAtlasTick, serveAtlas, withTeaAtlasTick } from './atlas';
 import { serveAtlasAdmin } from './atlasAdmin';
@@ -16523,12 +16523,15 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
     ).bind(accountId, ...linkIds, ...productIds).all() : Promise.resolve({ results: [] }),
     env.DB.prepare('SELECT currency,rate_to_usd FROM exchange_rates').all(),
   ]);
-  if ((productRows.results ?? []).length !== productIds.length) throw new Error('Store or items not found');
+  // A basket is kept in the browser, so it can hold a tea the shop has since
+  // sold out of or taken down. Say which one, so the reader can take it out.
+  const found = new Set(((productRows.results ?? []) as Array<Record<string, any>>)
+    .filter(row => !(sellerUserId && row.owner_user_id && row.owner_user_id !== sellerUserId)).map(row => String(row.id)));
+  if (found.size !== productIds.length) throw new Error(unavailableLinesMessage(items, found));
   const rates = new Map<string, number>((rateRows.results as any[]).map(row => [row.currency, row.rate_to_usd]));
   const freightDefaults = await accountFreightDefaults(env, accountId, rates);
   const products = new Map<string, Record<string, any>>();
   for (const row of (productRows.results ?? []) as Array<Record<string, any>>) {
-    if (sellerUserId && row.owner_user_id && row.owner_user_id !== sellerUserId) throw new Error('Store or items not found');
     const priced = addPricingFields(row, rates, freightDefaults);
     const currency = String(row.cost_currency || '').trim();
     if (row.fixed_retail_price_usd == null && (row.cost_amount == null || (currency && currency.toUpperCase() !== 'UNK' && !lookupRateToUsd(rates, currency)))) {
@@ -16557,9 +16560,21 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
       quantity_unit: product?.type === 'Teaware' ? 'unit' as const : 'g' as const,
       price_at_sale: !product ? 0
         : linkRate != null ? collectionLineTotal(linkRate, quantity) / quantity
-        : quoteInquiryLine(item, product) / quantity,
+        : quoteNamedInquiryLine(item, product, name) / quantity,
     };
   });
+}
+
+/** The same quote, with the tea named in the refusal: a basket of five needs to know which one. */
+function quoteNamedInquiryLine(item: Record<string, any>, product: Record<string, any>, name: string): number {
+  try {
+    return quoteInquiryLine(item, product);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : 'Could not price this request';
+    throw new Error(reason === 'Product price is unavailable'
+      ? `We cannot price ${name} right now. Take it out of your order to send the rest, or ask us about it.`
+      : `${name}: ${reason}`);
+  }
 }
 
 // POST /api/inquiries. An order request that began from a session's thank-you
