@@ -340,7 +340,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
           </form>
 
           <div className="mt-3">
-            <StockPlacesSection productId={product.id} total={current} unit={movementUnit} />
+            <StockPlacesSection productId={product.id} total={current} unit={movementUnit} vendorId={product.vendorId} />
           </div>
 
           {showHistory && (

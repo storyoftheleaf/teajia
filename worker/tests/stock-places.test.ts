@@ -171,3 +171,26 @@ describe('the Aged Ripe Pu-erh, through the connector', () => {
     expect((await call(db, 'list_stock_places', { product_id: 'theirs' })).error).toBe('not_found');
   });
 });
+
+describe('where a place is in the world', () => {
+  // Adrian, 2026-12-16: shipping "has to be connected to the logistics routes
+  // and where the tea physically is". A place's region names its lanes.
+  it('saves a holding region on confirm, refuses anywhere tea is not kept, and clears it', async () => {
+    const db = await makeDb();
+    seedTea(db, 'puerh', { grams: 100, knownAt: '2026-11-28' });
+    await both(db, 'move_stock_between_places', { product_id: 'puerh', amount: 100, to: 'The shop' });
+    const preview = await call(db, 'save_stock_place', { place: 'The shop', region: 'Bali' });
+    expect(preview.preview.read_back).toBe('Keep The shop, kept in Bali.');
+    expect((await call(db, 'list_stock_places', {})).places).toEqual([expect.objectContaining({ name: 'The shop', region: null })]);
+    await call(db, 'save_stock_place', { confirm: preview.confirmation_token });
+    expect((await call(db, 'list_stock_places', {})).places).toEqual([expect.objectContaining({ name: 'The shop', region: 'bali' })]);
+    expect((await call(db, 'save_stock_place', { place: 'The shop', region: 'us' })).error).toBe('unknown_region');
+    expect((await call(db, 'save_stock_place', { place: 'The shop', region: 'mars' })).error).toBe('unknown_region');
+    await both(db, 'save_stock_place', { place: 'The shop', region: '' });
+    expect((await call(db, 'list_stock_places', {})).places).toEqual([expect.objectContaining({ region: null })]);
+    // A rename alone keeps the region.
+    await both(db, 'save_stock_place', { place: 'The shop', region: 'bali' });
+    await both(db, 'save_stock_place', { place: 'The shop', rename_to: 'The studio' });
+    expect((await call(db, 'list_stock_places', {})).places).toEqual([expect.objectContaining({ name: 'The studio', region: 'bali' })]);
+  });
+});

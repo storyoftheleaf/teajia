@@ -47,6 +47,8 @@ export interface MapOptions {
   onGo?: (href: string) => void;
   /** A sheet opened (its id, e.g. route:cn-air) or closed (null): the page makes each a history step. */
   onSheet?: (id: string | null) => void;
+  /** The lane to open in the lanes panel first (its id, e.g. bali-us). */
+  lane?: string | null;
   reducedMotion?: boolean; view?: string;
 }
 export interface MapHandle { update(data: MapData): void; destroy(): void; flyTo(viewId: string): void; /** Open the sheet a history step names (null closes), without onSheet. */ show(id: string | null): void }
