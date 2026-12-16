@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '../../../components/shared/Button';
 import { api } from '../../../lib/api';
 import { selectIsOwnerTier, useAppStore } from '../../../lib/store';
-import type { StockPlacesSplit } from '../../../lib/stockPlacesApi';
+import { stockPlacesKey, type StockPlacesSplit } from '../../../lib/stockPlacesApi';
 import { useCustomers } from '../../hooks/useAdminData';
 import { LANES } from '../../logisticsMap/lanes';
 import { optionLine, teaReach } from '../../logisticsMap/teaReach';
@@ -17,7 +17,7 @@ import { HOLDING_REGIONS, regionFromCountry, shipRegion } from '../../../../shar
  * total is not changed here: whatever is not given a place reads as "not
  * placed yet", and a split larger than the total is refused.
  */
-export const stockPlacesKey = (productId: string) => ['stock_places', productId] as const;
+export { stockPlacesKey };
 
 export const StockPlacesSection: React.FC<{ productId: string; total: number; unit: 'g' | 'unit'; vendorId?: string }> = ({ productId, total, unit, vendorId }) => {
   const queryClient = useQueryClient();

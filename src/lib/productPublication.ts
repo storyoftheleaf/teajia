@@ -19,6 +19,14 @@ type PublicationFacts = {
   retailPrice?: unknown;
   onHand?: unknown;
   stockKnownAt?: unknown;
+  /**
+   * When the tea was last counted by hand (`stock_verified_at`). A tea goes
+   * into the public shop only once it has been counted (Adrian, 2026-12-16:
+   * "these I need to count ... the day that I inventory ... is very
+   * important"). A number that arrived some other way (an arrival, an import)
+   * is not a count. Left out, as for teaware, only a recorded number is needed.
+   */
+  countedAt?: unknown;
 };
 
 export function publicationRequirements(product: PublicationFacts): PublicationRequirement[] {
@@ -26,7 +34,7 @@ export function publicationRequirements(product: PublicationFacts): PublicationR
   if (!hasProductName(product.givenName) && !hasProductName(product.supplierName)) missing.push('name');
   if (typeof product.type !== 'string' || !product.type.trim() || ['Misc', 'MISSING_TYPE'].includes(product.type.trim())) missing.push('type');
   if (typeof product.retailPrice !== 'number' || !Number.isFinite(product.retailPrice) || product.retailPrice < 0) missing.push('price');
-  if (!product.stockKnownAt || typeof product.onHand !== 'number' || !Number.isFinite(product.onHand) || product.onHand < 0) missing.push('stock');
+  if (!product.stockKnownAt || ('countedAt' in product && !product.countedAt) || typeof product.onHand !== 'number' || !Number.isFinite(product.onHand) || product.onHand < 0) missing.push('stock');
   return missing;
 }
 

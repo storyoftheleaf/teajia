@@ -54,6 +54,15 @@ if (dropped.length) {
   for (const { name, refusals } of dropped) console.error(`${name}: ${refusals.join('; ')}`);
   throw new Error(`${dropped.length} approved tea entries would drop off the shop; update their claimUses or recompose them`);
 }
+// When each tea was written to the schema (every paragraph carries its label),
+// keyed by product id: Stock's written mark and sort read it (Adrian, 2026-12-16:
+// "a little ding ... that says they were written, and ... when").
+const writtenOn = Object.fromEntries((await readEntries(ENTRIES_DIRECTORY))
+  .filter(({ file }) => entries[file.entry?.productId] && file.entry.paragraphs?.length
+    && file.entry.paragraphs.every(paragraph => typeof paragraph.label === 'string' && paragraph.label.trim()))
+  .map(({ file }) => [file.entry.productId, (file.composedAt ?? file.approvedAt ?? '').slice(0, 10)])
+  .filter(([, at]) => at)
+  .sort(([left], [right]) => left.localeCompare(right)));
 const wordingPackets = JSON.parse(await fs.readFile(path.join(REPO_ROOT, 'worker/src/wisdomWordingReview.json'), 'utf8'));
 const reviewedWording = Object.fromEntries(wordingPackets.flatMap(({ id }) => {
   const entry = entries[id];
@@ -71,6 +80,7 @@ const outputs = [
   ['generatedEntryOpeners.ts', renderGeneratedEntryOpeners(entries)],
   [path.join(REPO_ROOT, 'worker/src/wisdomWordingEntries.json'), JSON.stringify(reviewedWording, null, 2) + '\n'],
   [path.join(REPO_ROOT, 'shared/needsYou/wisdomEntryIds.json'), JSON.stringify(Object.keys(entries).sort(), null, 2) + '\n'],
+  [path.join(REPO_ROOT, 'shared/needsYou/wisdomWrittenOn.json'), JSON.stringify(writtenOn, null, 2) + '\n'],
 ];
 
 for (const [fileName, output] of outputs) {

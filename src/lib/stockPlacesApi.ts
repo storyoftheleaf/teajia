@@ -3,6 +3,9 @@
 // tea's split (api.stockPlaces, worker/src/stockPlaces.ts).
 
 /** One tea's stock split by place, as the worker reads it: the total, each place, and what is not placed yet. */
+/** The query key for one tea's split between places, shared by every reader. */
+export const stockPlacesKey = (productId: string) => ['stock_places', productId] as const;
+
 export interface StockPlacesSplit { total: number; unit: 'g' | 'pieces'; places: Array<{ id: string; name: string; amount: number }>; not_placed: number }
 export interface StockPlace { id: string; name: string; position: number; region?: string | null }
 

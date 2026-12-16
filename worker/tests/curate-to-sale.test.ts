@@ -46,6 +46,14 @@ describe.each(['schema', 'migrations'] as const)('Curate through completed sale 
     expect(product().shipping_rate_per_kg).toBeNull();
     expect((await request('/api/s/flow-shop/products', undefined, 'GET', '')).some((row: any) => row.id === productId)).toBe(false);
     await request(`/api/products/${productId}/publication`, { status: 'Active' }, 'PUT');
+    // Received is not counted: the tea goes live only after a count by hand (Adrian, 2026-12-16).
+    const uncounted = await worker.fetch(new Request(`https://app.test/api/products/${productId}/publication`, { method: 'PUT', headers: {
+      'Content-Type': 'application/json', Authorization: `Bearer ${owner}`, 'X-Teajia-Account': 'flow-shop',
+    }, body: JSON.stringify({ is_public: true }) }), env as never, { waitUntil() {} } as never);
+    expect(uncounted.status).toBe(409);
+    await request(`/api/products/${productId}/movements`, {
+      movement_type: 'recount', balance: 500, expected_balance: 500, unit: 'g', idempotency_key: 'flow-first-count',
+    });
     await request(`/api/products/${productId}/publication`, { is_public: true }, 'PUT');
     await request(`/api/products/${productId}/shown`, { shown_in_shop: true, without_entry: true }, 'PUT');
     const shelf = await request('/api/s/flow-shop/products', undefined, 'GET', '');
