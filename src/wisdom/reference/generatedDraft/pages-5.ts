@@ -5,6 +5,262 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "yuchi",
+    "slug": "yuchi",
+    "kind": "tea_area",
+    "label": "Yuchi",
+    "visibility": "public",
+    "nativeName": "魚池",
+    "parentId": "nantou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Yuchi is",
+        "sourceIds": []
+      },
+      {
+        "key": "why-red-tea",
+        "label": "Why red tea grew here",
+        "sourceIds": []
+      },
+      {
+        "key": "assam-planting",
+        "label": "The Assam planting",
+        "sourceIds": []
+      },
+      {
+        "key": "research-station",
+        "label": "The research station",
+        "sourceIds": []
+      },
+      {
+        "key": "decline-and-return",
+        "label": "Decline and return",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "yunnan",
+    "slug": "yunnan",
+    "kind": "major_region",
+    "label": "Yunnan Pu’er Regions",
+    "visibility": "public",
+    "nativeName": "云南",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "teadb-yunnan-overview"
+    ],
+    "sections": [
+      {
+        "key": "geographic-frame",
+        "label": "The geographic frame",
+        "sourceIds": [
+          "teadb-yunnan-overview"
+        ]
+      },
+      {
+        "key": "geographic-frame-why",
+        "label": "Tea trees, read by their genes",
+        "sourceIds": [
+          "assamica-ancient-trees-plant-diversity-2024"
+        ]
+      },
+      {
+        "key": "regional-map",
+        "label": "A map of regions",
+        "sourceIds": [
+          "teadb-yunnan-overview"
+        ]
+      },
+      {
+        "key": "reading-labels",
+        "label": "Read labels with care",
+        "sourceIds": [
+          "teadb-yunnan-overview"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yunnan-mountain-names",
+    "slug": "yunnan-mountain-names",
+    "kind": "reference_topic",
+    "label": "Reading Yunnan Mountain Names",
+    "visibility": "draft",
+    "parentId": "yunnan",
+    "sourceIds": [
+      "ctma-yunnan-108-mountains-2026"
+    ],
+    "sections": [
+      {
+        "key": "market-names",
+        "label": "Names in the tea market",
+        "sourceIds": [
+          "ctma-yunnan-108-mountains-2026"
+        ]
+      },
+      {
+        "key": "reading-the-list",
+        "label": "What a list can tell us",
+        "sourceIds": [
+          "ctma-yunnan-108-mountains-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yunnan-white",
+    "slug": "yunnan-white",
+    "kind": "tea_type",
+    "label": "Yunnan white",
+    "visibility": "public",
+    "nativeName": "云南白茶",
+    "parentId": "white",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yunnan white is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Yunnan white is made",
+        "sourceIds": []
+      },
+      {
+        "key": "moonlight-white",
+        "label": "Moonlight White",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Yunnan white began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping Yunnan white",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Yunnan white",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "zhen-pin",
+    "slug": "zhen-pin",
+    "kind": "leaf_grade",
+    "label": "Zhen Pin",
+    "visibility": "draft",
+    "nativeName": "珍品",
+    "parentId": "tieguanyin",
+    "classOf": "tieguanyin",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhen Pin means",
+        "sourceIds": []
+      },
+      {
+        "key": "how-graded",
+        "label": "How Tieguanyin is graded",
+        "sourceIds": []
+      },
+      {
+        "key": "where-it-sits",
+        "label": "Where Zhen Pin sits",
+        "sourceIds": []
+      },
+      {
+        "key": "names-vary",
+        "label": "Grade names vary by seller",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "zhenghe",
+    "slug": "zhenghe",
+    "kind": "major_region",
+    "label": "Zhenghe",
+    "visibility": "public",
+    "nativeName": "政和",
+    "parentId": "fujian",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Zhenghe is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "What Zhenghe is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "zhenghe-and-fuding",
+        "label": "Zhenghe and Fuding",
+        "sourceIds": []
+      },
+      {
+        "key": "zhenghe-gongfu",
+        "label": "Zhenghe Gongfu",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Zhenghe's tea story is told",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "zhong-cha-pai",
+    "slug": "zhong-cha-pai",
+    "kind": "leaf_grade",
+    "label": "Zhong Cha Pai",
+    "visibility": "public",
+    "nativeName": "中茶牌",
+    "parentId": "shou",
+    "classOf": "any",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhong Cha Pai means on a cake",
+        "sourceIds": []
+      },
+      {
+        "key": "era",
+        "label": "Ask when it was made",
+        "sourceIds": []
+      },
+      {
+        "key": "ripe-cakes",
+        "label": "Ripe tea under the mark",
+        "sourceIds": []
+      },
+      {
+        "key": "reading-the-label",
+        "label": "Look past the wrapper",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "zhudong",
     "slug": "zhudong",
     "kind": "tea_area",

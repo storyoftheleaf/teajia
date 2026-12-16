@@ -6,6 +6,8 @@ label: Wuyi Mountains
 native_name: 武夷山
 parent: none
 visibility: public
+source_ids:
+  - wuyi-rock-zones-microbes-2025
 ---
 
 ## Where the Wuyi Mountains are {#where-it-is}
@@ -19,6 +21,10 @@ Wuyi is steep, wet and misty. The mountains hold in warm air from the sea, so ra
 ## The core, the edge and the river banks {#zones}
 
 The trade sorts Wuyi tea by how stony the ground is and how close it is to the scenic core. Zheng yan, true rock, is the core of about 70 square kilometres, with steep rocky ground. Its best-known part is the three pits and two streams, among them Niulan Keng and Huiyuan Keng. Ban yan, half rock, is the ring around the core, with less rock in the soil. Zhou cha is tea from the flat, sandy ground along the river. Wai shan, outer mountain, is tea from farther away still. Most buyers and growers say the stony character fades with distance from the core, though the zones are a trade habit and not a guarantee of any one cup. The shop's page on Wuyi rock tea covers how these teas are made and judged.
+
+## Do the zones show in the leaf? {#zones-why}
+
+A 2025 study in Frontiers in Microbiology compared tea from the true rock, half rock and flat-land zones of Wuyi. Catechin, theanine and caffeine levels fell in that order, highest in the true rock zone and lowest in the flat land, and the soil microbes around the roots differed too. Two microbial genera rose and fell with the tea's quality figures. The zone names the trade uses track a real difference in the ground and in the leaf. [cite:wuyi-rock-zones-microbes-2025]
 
 ## Two kinds of tea, two parts of the mountain {#two-teas}
 

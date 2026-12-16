@@ -7,6 +7,8 @@ native_name: 红茶
 parent: none
 visibility: public
 source_ids:
+  - tea-catechin-oxidation-2022
+  - black-tea-aroma-stress-2018
 ---
 
 ## What red tea is {#definition}
@@ -16,6 +18,10 @@ Red tea is the tea English calls black tea. The Chinese name follows the colour 
 ## How red tea is made {#making}
 
 Red tea is made in four steps, each with a reason. The fresh leaf is withered, spread out until it loses water and goes soft enough to work. It is rolled, twisted and bruised so its juices and enzymes meet and the change can begin. It is left to oxidise in warmth and damp air, and the maker judges it by smell and colour, as the grassy smell turns floral or fruity and the leaf turns reddish brown. Then it is dried with hot air, which ends the change and makes the tea stable. Graded teas are then sorted and blended.
+
+## What oxidation builds {#making-why}
+
+A 2022 review in Molecules explains that black tea's main pigments, theaflavins and thearubigins, form when the leaf's catechins oxidise and join together during fermentation in manufacture. Theaflavins are well mapped. Thearubigins can make up as much as 60% of the dry weight of black tea extract, yet the review says their chemistry is still unclear. So much of the red in a red tea is a substance chemists have not fully pinned down. [cite:tea-catechin-oxidation-2022]
 
 ## Whole leaf and broken leaf {#whole-and-broken}
 
@@ -40,3 +46,8 @@ Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with wat
 ## What people often notice {#common-impressions}
 
 A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep.
+
+## Smelling black tea under pressure {#common-impressions-mind}
+
+In a 2018 study in the Journal of Physiological Anthropology, 18 healthy young volunteers did a series of arithmetic tasks while smelling Darjeeling, Assam or plain warm water on separate days. After 30 minutes of the mental load, salivary chromogranin-A, a stress marker, was lower with either tea aroma than with water. It tested scent, not drinking, in a small group, so it says little about a cup. Still, the smell of tea alone changed a measured stress response. [cite:black-tea-aroma-stress-2018]
+

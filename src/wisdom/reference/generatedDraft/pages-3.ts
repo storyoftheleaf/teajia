@@ -5,6 +5,119 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "menghai-county",
+    "slug": "menghai-county",
+    "kind": "tea_area",
+    "label": "Menghai County",
+    "visibility": "public",
+    "nativeName": "勐海县",
+    "parentId": "yunnan",
+    "sourceIds": [
+      "menghai-factory-zhwiki",
+      "menghai-factory-zhwiki-wetpile",
+      "teadb-menghai-county",
+      "wodui-menghai-enwiki"
+    ],
+    "sections": [
+      {
+        "key": "why-people-value-it",
+        "label": "Why people value Menghai",
+        "sourceIds": []
+      },
+      {
+        "key": "scope",
+        "label": "Western Xishuangbanna",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "common-character",
+        "label": "A forceful reputation",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Why the name is so well known",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "mengsong-naka",
+        "label": "Mengsong and Naka",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "ripe-origins",
+        "label": "Where ripe pu’er began",
+        "sourceIds": []
+      },
+      {
+        "key": "ripe-origins-history",
+        "label": "A factory before a name",
+        "sourceIds": [
+          "menghai-factory-zhwiki",
+          "menghai-factory-zhwiki-wetpile",
+          "wodui-menghai-enwiki"
+        ]
+      },
+      {
+        "key": "peoples",
+        "label": "Who tends the mountains",
+        "sourceIds": []
+      },
+      {
+        "key": "county-and-factory",
+        "label": "Menghai the place, Menghai Tea Factory the maker",
+        "sourceIds": []
+      },
+      {
+        "key": "old-gardens",
+        "label": "Old trees, left to grow",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "menghai-tea-mountain-circuit",
+    "slug": "menghai-tea-mountain-circuit",
+    "kind": "reference_topic",
+    "label": "Menghai Tea Mountain Circuit",
+    "visibility": "draft",
+    "parentId": "menghai-county",
+    "sourceIds": [
+      "ctma-menghai-seven-mountains-2025"
+    ],
+    "sections": [
+      {
+        "key": "editorial-boundary",
+        "label": "An itinerary, not an origin",
+        "sourceIds": [
+          "ctma-menghai-seven-mountains-2025"
+        ]
+      },
+      {
+        "key": "seven-mountain-route",
+        "label": "Seven mountain stops",
+        "sourceIds": [
+          "ctma-menghai-seven-mountains-2025"
+        ]
+      },
+      {
+        "key": "reading-the-circuit",
+        "label": "Reading the circuit",
+        "sourceIds": [
+          "ctma-menghai-seven-mountains-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "muzha",
     "slug": "muzha",
     "kind": "tea_area",
@@ -124,7 +237,9 @@ export const PART: readonly DraftReferencePage[] = [
     "kind": "major_region",
     "label": "Northern Vietnam highlands",
     "visibility": "public",
-    "sourceIds": [],
+    "sourceIds": [
+      "vietnam-wild-ancient-teas-molecules-2023"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -135,6 +250,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "old-trees",
         "label": "Shan Tuyet old trees",
         "sourceIds": []
+      },
+      {
+        "key": "old-trees-why",
+        "label": "Old trees and what is in the cup",
+        "sourceIds": [
+          "vietnam-wild-ancient-teas-molecules-2023"
+        ]
       },
       {
         "key": "beside-yunnan",
@@ -160,7 +282,10 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Oolong (wulong)",
     "visibility": "public",
     "nativeName": "乌龙茶",
-    "sourceIds": [],
+    "sourceIds": [
+      "oolong-shaking-2016",
+      "oolong-yunnan-fujian-2016"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -173,6 +298,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "making-why",
+        "label": "What shaking does",
+        "sourceIds": [
+          "oolong-shaking-2016"
+        ]
+      },
+      {
         "key": "oxidation-and-roast",
         "label": "Oxidation and roast",
         "sourceIds": []
@@ -181,6 +313,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "families",
         "label": "The four families",
         "sourceIds": []
+      },
+      {
+        "key": "families-why",
+        "label": "Same making, different leaf",
+        "sourceIds": [
+          "oolong-yunnan-fujian-2016"
+        ]
       },
       {
         "key": "history",
@@ -364,7 +503,10 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Red tea (hong cha)",
     "visibility": "public",
     "nativeName": "红茶",
-    "sourceIds": [],
+    "sourceIds": [
+      "black-tea-aroma-stress-2018",
+      "tea-catechin-oxidation-2022"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -375,6 +517,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "making",
         "label": "How red tea is made",
         "sourceIds": []
+      },
+      {
+        "key": "making-why",
+        "label": "What oxidation builds",
+        "sourceIds": [
+          "tea-catechin-oxidation-2022"
+        ]
       },
       {
         "key": "whole-and-broken",
@@ -405,6 +554,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
+      },
+      {
+        "key": "common-impressions-mind",
+        "label": "Smelling black tea under pressure",
+        "sourceIds": [
+          "black-tea-aroma-stress-2018"
+        ]
       }
     ]
   },
@@ -453,6 +609,7 @@ export const PART: readonly DraftReferencePage[] = [
       "china-coop-san-he-baskets",
       "cns-wuzhou-aging-warehouse",
       "guangxi-archives-liubao",
+      "liupao-piling-du-2022",
       "mofcom-three-cranes"
     ],
     "sections": [
@@ -475,6 +632,13 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Water and the Wuzhou pile",
         "sourceIds": [
           "mofcom-three-cranes"
+        ]
+      },
+      {
+        "key": "cold-water-piling-why",
+        "label": "What the pile does",
+        "sourceIds": [
+          "liupao-piling-du-2022"
         ]
       },
       {
@@ -530,6 +694,7 @@ export const PART: readonly DraftReferencePage[] = [
     "parentId": "puer",
     "sourceIds": [
       "marshaln-young-puer-2013",
+      "raw-puer-ageing-markers-2025",
       "teaguardian-raw-cooked-puer"
     ],
     "sections": [
@@ -590,6 +755,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "ageing-why",
+        "label": "Turning points at three and eight",
+        "sourceIds": [
+          "raw-puer-ageing-markers-2025"
+        ]
+      },
+      {
         "key": "brewing",
         "label": "Brewing raw pu’er",
         "sourceIds": []
@@ -620,7 +792,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "熟普洱",
     "parentId": "puer",
     "sourceIds": [
+      "pu-erh-microbiome-metabolites-2016",
       "pu-erh-pile-microbiome-2025",
+      "pu-erh-pile-multiomics-2025",
       "two-ap-foods-review-2017",
       "white2tea-ripe-puer"
     ],
@@ -635,6 +809,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Wet piling",
         "sourceIds": [
           "white2tea-ripe-puer"
+        ]
+      },
+      {
+        "key": "wet-piling-why",
+        "label": "Who lives in the pile",
+        "sourceIds": [
+          "pu-erh-microbiome-metabolites-2016",
+          "pu-erh-pile-multiomics-2025"
         ]
       },
       {
@@ -774,7 +956,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "糯米香",
     "classOf": "any",
-    "sourceIds": [],
+    "sourceIds": [
+      "strobilanthes-black-tea-2022"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -787,171 +971,11 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "suan-gan-cha",
-    "slug": "suan-gan-cha",
-    "kind": "leaf_grade",
-    "label": "Suan Gan Cha",
-    "visibility": "public",
-    "nativeName": "酸柑茶",
-    "classOf": "own",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Suan Gan Cha is",
-        "sourceIds": []
-      },
-      {
-        "key": "how-made",
-        "label": "How it is made",
-        "sourceIds": []
-      },
-      {
-        "key": "what-it-tells",
-        "label": "What the name does and does not tell you",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "taiwan",
-    "slug": "taiwan",
-    "kind": "major_region",
-    "label": "Taiwan",
-    "visibility": "public",
-    "nativeName": "台湾",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Taiwan is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Taiwan is known for in tea",
-        "sourceIds": []
-      },
-      {
-        "key": "areas",
-        "label": "How the tea areas sit on the island",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How tea came to Taiwan",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Taiwan on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "taiwan-oolong",
-    "slug": "taiwan-oolong",
-    "kind": "tea_type",
-    "label": "Taiwan oolong",
-    "visibility": "public",
-    "nativeName": "台灣烏龍茶",
-    "parentId": "oolong",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Taiwan oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "high-mountain",
-        "label": "High mountain tea",
-        "sourceIds": []
-      },
-      {
-        "key": "dong-ding",
-        "label": "Dong Ding",
-        "sourceIds": []
-      },
-      {
-        "key": "baozhong",
-        "label": "Baozhong",
-        "sourceIds": []
-      },
-      {
-        "key": "oriental-beauty",
-        "label": "Oriental Beauty",
-        "sourceIds": []
-      },
-      {
-        "key": "muzha",
-        "label": "Muzha Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Taiwan oolong grew",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Taiwan oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Taiwan oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Taiwan oolong",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tea-heads",
-    "slug": "tea-heads",
-    "kind": "tea_type",
-    "label": "Tea heads",
-    "visibility": "public",
-    "nativeName": "老茶头",
-    "parentId": "puer",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What tea heads are",
-        "sourceIds": []
-      },
-      {
-        "key": "formation",
-        "label": "How they form",
-        "sourceIds": []
-      },
-      {
-        "key": "old",
-        "label": "Why \"old\"",
-        "sourceIds": []
+        "key": "the-herb-why",
+        "label": "What the leaf contains",
+        "sourceIds": [
+          "strobilanthes-black-tea-2022"
+        ]
       },
       {
         "key": "common-impressions",

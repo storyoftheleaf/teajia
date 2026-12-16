@@ -364,7 +364,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "布朗山",
     "parentId": "menghai-county",
-    "sourceIds": [],
+    "sourceIds": [
+      "bulang-sun-dried-puer-jzus-2019"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -380,6 +382,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "known-for",
         "label": "The tea it is known for",
         "sourceIds": []
+      },
+      {
+        "key": "known-for-why",
+        "label": "Bitter and sweet, measured",
+        "sourceIds": [
+          "bulang-sun-dried-puer-jzus-2019"
+        ]
       },
       {
         "key": "history",
@@ -684,7 +693,10 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Dark tea (hei cha)",
     "visibility": "public",
     "nativeName": "黑茶",
-    "sourceIds": [],
+    "sourceIds": [
+      "ecristatum-black-tea-2023",
+      "wikipedia-dark-tea"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -700,6 +712,14 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "making",
         "label": "How dark tea is made",
         "sourceIds": []
+      },
+      {
+        "key": "making-why",
+        "label": "What the golden flower does",
+        "sourceIds": [
+          "ecristatum-black-tea-2023",
+          "wikipedia-dark-tea"
+        ]
       },
       {
         "key": "history",
@@ -736,7 +756,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "滇红",
     "parentId": "red",
-    "sourceIds": [],
+    "sourceIds": [
+      "black-tea-assamica-processing-metabolomics-2024"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -757,6 +779,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "making",
         "label": "How Dian Hong is made",
         "sourceIds": []
+      },
+      {
+        "key": "making-why",
+        "label": "What the leaf does while it is made",
+        "sourceIds": [
+          "black-tea-assamica-processing-metabolomics-2024"
+        ]
       },
       {
         "key": "old-tree-and-sun-dried",
@@ -926,48 +955,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice-aged",
         "label": "What people often notice in aged Fujian white",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gaba",
-    "slug": "gaba",
-    "kind": "tea_type",
-    "label": "GABA oolong",
-    "visibility": "public",
-    "nativeName": "佳葉龍茶",
-    "parentId": "oolong",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What GABA oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How GABA oolong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How GABA tea began",
-        "sourceIds": []
-      },
-      {
-        "key": "threshold",
-        "label": "The 150 milligram line",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing GABA oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
         "sourceIds": []
       }
     ]
