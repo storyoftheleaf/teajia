@@ -67,7 +67,7 @@ Sources: [US agricultural exemption, Nov 2025](https://www.cmtradelaw.com/2025/1
 1. Bali stays home: Bali, Indonesia, Australia, and US orders for teas he holds.
 2. Ask the Pos Indonesia counter once: EMS to the US, UK and Germany, 500 g of tea: price, and is any paper needed? Write the answer here with the date.
 3. Post one test parcel each to the US, UK and EU from Bali, and write the real cost, the days and any bill at the door.
-4. A China base when he finds teas there: one seller who posts single orders on a tax-paid line.
+4. A China base when he finds teas there: one seller who posts single orders on a tax-paid line. No China shipper yet (Adrian, 2026-12-16: "will have to work out one day or hire someone to"), so the China lanes are a researched option, not an active route.
 5. Tax numbers (UK VAT, EU IOSS) once a few orders a month go there.
 
 ## Sources (checked 16 Dec 2026)
