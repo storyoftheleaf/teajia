@@ -32,7 +32,7 @@ function routeWords(): Array<[string, string]> {
     ['/account', 'Your Table'],
     ['/wisdom/glossary', 'Glossary'],
     ['/tea-houses', 'Tea spaces'],
-    ['/events', 'Sessions'],
+    ['/events', 'Tables'],
     ['/about', 'About'],
     ['/advise', 'Work with Teajia'],
     ['/signin', 'Sign in'],

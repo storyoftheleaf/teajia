@@ -131,7 +131,7 @@ test.describe('the Tea Table, open', () => {
     // No tab row first thing (Adrian, 2026-12-15): the rest of the section is words at the foot.
     await expect(page.getByTestId('tea-table-views')).toHaveCount(0);
     const foot = page.getByTestId('tea-table-foot');
-    await expect(foot.getByRole('link', { name: 'Sessions' })).toHaveAttribute('href', '/events');
+    await expect(foot.getByRole('link', { name: 'Tables', exact: true })).toHaveAttribute('href', '/events');
     await expect(foot.getByRole('link', { name: 'The people' })).toHaveAttribute('href', '/people');
     await expect(foot.getByRole('link', { name: /on Instagram/ })).toHaveAttribute('href', /instagram\.com/);
     await expectQuietAndFitting(page);

@@ -59,7 +59,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/advise` | AdvisePage |  |
 | `/consult` |  | redirect to `/advise` |
 | `/for-your-space` | ForYourSpacePage |  |
-| `/spaces` | SpacesPage |  |
+| `/spaces` | redirects to `/tea-houses` |  |
 | `/start` | StartHerePage |  |
 | `/discover` | DiscoverPage |  |
 | `/store-launch-playbook` | StoreLaunchPlaybookPage |  |
@@ -252,7 +252,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 
 - Public page behind `TEA_HOUSES_OPEN`. Uses `GET /api/network/stores`, which lists active public accounts with an active public product. No private saved tables or arrival details enter this directory.
 - Shows each house’s name, optional city, country, tagline, cover photograph and next public session. Each row opens `/store/:slug`. No map or distance sort.
-- `/spaces` still serves its own page. `/find-a-table` and `/community` open `/tea-houses` (2026-12-15).
+- `/spaces` redirects to `/tea-houses` (2026-12-16; its page is retired). `/find-a-table` and `/community` open `/tea-houses` (2026-12-15).
 
 ### /store/:storeSlug
 - Location/Tea Master public storefront
@@ -279,7 +279,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 ### Marketing & Onboarding Routes
 
 - `/for-your-space`: B2B marketing page (private events, ongoing supply, team experiences) with WhatsApp inquiry CTA
-- `/spaces`: Network location showcase pulling from API with hardcoded fallback
+- `/spaces`: redirects to `/tea-houses` (the old Network location showcase is retired)
 - `/start`: "Start Here" path picker routing to /read/lessons, /shop, /advise, /admin, /read
 
 **Status:** WIRED. PREVIEW_MODE flag was removed 2026-04-27 (was permanently `false`).

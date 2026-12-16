@@ -48,7 +48,7 @@ import { PeoplePiece, SitPiece, SpacePiece, TastingPiece, quietLink } from '../c
 // question has its own page as a step (?question=<id>). What people tell the
 // asker shows on that page to the asker alone.
 
-const SHOW_LABEL: Record<TeaTableShow, string> = { all: 'All', tastings: 'Tastings', sessions: 'Sessions' };
+const SHOW_LABEL: Record<TeaTableShow, string> = { all: 'All', tastings: 'Tastings', sessions: 'Tables' };
 /** Below this many pieces there is nothing to sort, so the show chips wait. */
 const SORT_FROM = 12;
 /** Below this many pieces the table is quiet, and the rooms and the people fill it. */
@@ -145,7 +145,7 @@ function TableFoot({ questions, onAsk }: { questions: boolean; onAsk: () => void
   const doors: Array<[string, string]> = [
     ['/people', 'The people'],
     ...(spacesPath ? [[spacesPath, TEA_SPACES_TITLE] as [string, string]] : []),
-    ['/events', 'Sessions'],
+    ['/events', 'Tables'],
     ...(hostedTablesOpen() ? [[HOST_TABLE_PATH, 'Host a table'] as [string, string]] : []),
   ];
   return (
@@ -155,7 +155,7 @@ function TableFoot({ questions, onAsk }: { questions: boolean; onAsk: () => void
       </nav>
       <p className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 font-body text-ui-15">
         {questions && <AskAboutATea onAsk={onAsk} />}
-        <Link to="/account/sits" className={quietLink}>Your sits</Link>
+        <Link to="/account/sits" className={quietLink}>Your tables</Link>
         <Link to="/account/journal" className={quietLink}>Your own tastings</Link>
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={quietLink}>@{INSTAGRAM_HANDLE} on Instagram</a>
       </p>

@@ -135,7 +135,6 @@ const TeaTagScanPage = lazyWithRetry(() => import('./pages/TeaTagScanPage'));
 const ShelfPage = lazyWithRetry(() => import('./pages/ShelfPage'));
 const EventsPage = lazyWithRetry(() => import('./pages/EventsPage'));
 const ForYourSpacePage = lazyWithRetry(() => import('./pages/ForYourSpacePage'));
-const SpacesPage = lazyPreload(() => import('./pages/SpacesPage'), PageOutline);
 const StartHerePage = lazyWithRetry(() => import('./pages/StartHerePage'));
 const DiscoverPage = lazyWithRetry(() => import('./pages/DiscoverPage'));
 const ArticlePage = lazyWithRetry(() => import('./pages/ArticlePage'));
@@ -331,7 +330,7 @@ const AppContent = () => {
   useEffect(() => {
     const off = registerRoutePreloads([
       ['/shop', Shop, true], ['/shop/product', ProductPage], ['/read', ReadIndex, true],
-      ['/read/lessons', LessonsHub], ['/wisdom', WisdomHomePage, true], ['/spaces', SpacesPage], ['/tea-houses', TeaHousesOverviewPage, true],
+      ['/read/lessons', LessonsHub], ['/wisdom', WisdomHomePage, true], ['/tea-houses', TeaHousesOverviewPage, true],
       ['/tea-table', TeaTablePage], ...YOUR_TABLE_PATHS.map(path => [path, AccountPanel, true] as const), ['/advise', AdvisePage], ['/admin', AdminApp],
     ]);
     const stop = installIntentPreload();
@@ -1164,13 +1163,7 @@ const AppContent = () => {
                     </Suspense>
                   </ErrorBoundary>
                 } />
-                <Route path="/spaces" element={
-                  <ErrorBoundary>
-                    <Suspense fallback={<PageOutline />}>
-                      <SpacesPage />
-                    </Suspense>
-                  </ErrorBoundary>
-                } />
+                <Route path="/spaces" element={<Navigate to="/tea-houses" replace />} />
                 <Route path="/start" element={<Navigate to={{ pathname: OFFERINGS_PATH, search: location.search }} replace />} />
                 <Route path={OFFERINGS_PATH} element={
                   <ErrorBoundary>

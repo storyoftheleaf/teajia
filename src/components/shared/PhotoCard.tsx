@@ -38,10 +38,10 @@ export const PhotoCard: React.FC<{
 }> = ({ to, photo, title, line, kicker, numeral, heightClass = 'h-56', cue = 'Enter', cueShown = false, lightShade = false, testId }) => (
   <Link to={to} data-testid={testId} className={`group relative isolate block overflow-hidden rounded-md ${heightClass} ${FOCUS}`}>
     {photo}
-    <span aria-hidden="true" className={`absolute inset-0 -z-10 bg-gradient-to-b ${lightShade ? 'from-transparent from-45% via-tea-bg/70 via-75% to-tea-bg' : 'from-tea-bg/10 via-tea-bg/60 to-tea-bg'}`} />
+    <span aria-hidden="true" className={`absolute inset-0 -z-10 bg-gradient-to-b ${lightShade ? 'from-transparent from-55% via-tea-bg/45 via-80% to-tea-bg/90' : 'from-transparent from-20% via-tea-bg/50 via-60% to-tea-bg/95'}`} />
     <span aria-hidden="true" className="pointer-events-none absolute inset-2 scale-[.97] rounded-md border border-tea-gold opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-60 group-focus-visible:scale-100 group-focus-visible:opacity-60" />
     {numeral && <span aria-hidden="true" className="absolute left-5 top-4 font-display text-ui-18 italic text-tea-gold-lt">{numeral}</span>}
-    <span className="absolute inset-0 flex flex-col justify-end p-5">
+    <span className="photo-card-words absolute inset-0 flex flex-col justify-end p-5">
       {kicker && <span className="label-caps mb-2 block text-tea-gold-lt">{kicker}</span>}
       <span className={`${TYPOGRAPHY_CLASSES.h2} block font-normal text-tea-text`}>{title}</span>
       {line && <span className="type-door-words mt-1 block text-tea-text-sec">{line}</span>}

@@ -93,7 +93,7 @@ test('keeps only Edit in the owner’s slim top row and the tea actions in the r
 
   await page.goto('/shop/product/tea-1');
   const actions = page.getByRole('group', { name: 'Your tea actions' });
-  await expect(actions.getByRole('button')).toHaveText(['Add to Favourites']);
+  await expect(actions.getByRole('button')).toHaveText(['Add your tasting', 'Keep']);
   // A tea's tasting lives in its facts box now (Adrian, 2026-12-15).
   await expect(page.getByTestId('tea-cup').getByRole('button', { name: 'Add your tasting' })).toBeVisible();
   const bar = page.locator('.tea-product-nav-end');
@@ -141,20 +141,20 @@ test('a tap on Save saves and says so in the row; the picker holds Likes, the pe
 
   // A tap is only a save.
   const picker = page.getByTestId('save-picker');
-  await page.getByRole('button', { name: 'Save Grounded Shou', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Unsave Grounded Shou', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Keep Grounded Shou', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Stop keeping Grounded Shou', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(picker).toHaveCount(0);
 
   // The tap is answered with one line in the tea's own row, which leads on to the picker.
   const note = page.getByRole('status').filter({ hasText: 'Add to a collection' });
   await expect(note).toHaveCount(1);
-  await expect(note).toContainText('Saved');
+  await expect(note).toContainText('Kept');
   await page.locator('[data-tea-ledger-row]').filter({ hasText: 'Grounded Shou' }).getByRole('button', { name: 'Add to a collection', exact: true }).click();
   await expect(page).toHaveURL(/\/shop$/);
   await expect(picker).toBeVisible();
   await expect(note).toHaveCount(0);
   // Likes first, then only the collections the person made.
-  const likes = picker.getByRole('menuitemcheckbox', { name: 'Likes' });
+  const likes = picker.getByRole('menuitemcheckbox', { name: 'Kept' });
   const evening = picker.getByRole('menuitemcheckbox', { name: 'Evening teas' });
   await expect(picker.getByRole('menuitemcheckbox')).toHaveCount(2);
   await expect(likes).toHaveAttribute('aria-checked', 'true');
@@ -168,12 +168,12 @@ test('a tap on Save saves and says so in the row; the picker holds Likes, the pe
   await expect(picker).toHaveCount(0);
 
   // Unsaving says nothing, and a second save shows one line, not two.
-  await page.getByRole('button', { name: 'Unsave Grounded Shou', exact: true }).click();
+  await page.getByRole('button', { name: 'Stop keeping Grounded Shou', exact: true }).click();
   await expect(note).toHaveCount(0);
-  await page.getByRole('button', { name: 'Save Grounded Shou', exact: true }).click();
-  await page.getByRole('button', { name: 'Save Moonlight White', exact: true }).click();
+  await page.getByRole('button', { name: 'Keep Grounded Shou', exact: true }).click();
+  await page.getByRole('button', { name: 'Keep Moonlight White', exact: true }).click();
   await expect(note).toHaveCount(1);
-  await page.getByRole('button', { name: 'Unsave Moonlight White', exact: true }).click();
+  await page.getByRole('button', { name: 'Stop keeping Moonlight White', exact: true }).click();
   await expect(note).toHaveCount(0);
 
   // Holding opens the picker and does not save by itself.
@@ -217,17 +217,17 @@ test('a tap on Save saves and says so in the row; the picker holds Likes, the pe
 test('a guest who holds Save gets what a tap gives: the tea is saved and no picker opens', async ({ page }) => {
   await mockPublicShop(page);
   await page.goto('/shop', { waitUntil: 'domcontentloaded' });
-  const tile = page.getByRole('button', { name: 'Save Moonlight White', exact: true });
+  const tile = page.getByRole('button', { name: 'Keep Moonlight White', exact: true });
   const box = (await tile.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
   await page.waitForTimeout(700);
   await page.mouse.up();
-  await expect(page.getByRole('button', { name: 'Unsave Moonlight White', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Stop keeping Moonlight White', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('save-picker')).toHaveCount(0);
   // A tap by a guest saves and says nothing more.
-  await page.getByRole('button', { name: 'Save Grounded Shou', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Unsave Grounded Shou', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Keep Grounded Shou', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Stop keeping Grounded Shou', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Add to a collection' })).toHaveCount(0);
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
@@ -273,12 +273,12 @@ test('shows the product price with lining figures in IDR', async ({ page }) => {
     { currency: 'IDR', rate_to_usd: 16000, last_updated: updatedAt },
   ]);
   await page.addInitScript(() => {
-    localStorage.setItem('teajia-storage', JSON.stringify({ version: 6, state: { currency: 'IDR' } }));
+    localStorage.setItem('teajia-storage', JSON.stringify({ version: 6, state: { currency: 'IDR', hasCurrencyPreference: true } }));
   });
 
   await page.goto('/shop/product/tea-1');
   const dockTotal = page.locator('.alcove-dock-cta-total').first();
-  await expect(dockTotal).toHaveText(/IDR\s+\d+k/);
+  await expect(dockTotal).toHaveText(/(IDR\s+|Rp\s?)\d+k/);
   await page.getByRole('button', { name: /Change amount, currently/ }).click();
   for (const total of [dockTotal, page.getByTestId('amount-total-50')]) {
     await expect(total).toHaveCSS('font-variant-numeric', /lining-nums/);
@@ -306,7 +306,7 @@ test.describe('refined public shop', () => {
     const controls = [
       page.getByRole('tab', { name: 'Tea', exact: true }),
       page.getByRole('tab', { name: 'Teaware', exact: true }),
-      page.getByRole('tab', { name: 'Likes', exact: true }),
+      page.getByRole('tab', { name: 'Kept', exact: true }),
       page.getByRole('button', { name: 'Search teas', exact: true }),
       page.getByRole('button', { name: 'Filters', exact: true }),
       page.getByRole('button', { name: /^Prices in / }),
@@ -341,7 +341,7 @@ test.describe('refined public shop', () => {
   });
 
   test('the Saved shelf opens its drawer on All likes, and a guest is offered no collections', async ({ page }) => {
-    await page.getByRole('tab', { name: 'Likes', exact: true }).click();
+    await page.getByRole('tab', { name: 'Kept', exact: true }).click();
     const bar = page.getByTestId('shop-bar');
     await expect(bar).toHaveCount(1);
     const collections = bar.getByRole('group', { name: 'Collections' });
@@ -362,7 +362,7 @@ test.describe('refined public shop', () => {
     // Signed out: the way in is the bottom bar's person icon, not the top row; the family's door into a tasting stays (plan decision 15).
     await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Add picture' })).toBeVisible();
-    await expect(page.getByRole('group', { name: 'Your tea actions' }).getByRole('button')).toHaveText(['Add to Favourites']);
+    await expect(page.getByRole('group', { name: 'Your tea actions' }).getByRole('button')).toHaveText(['Add your tasting', 'Keep']);
     await expect(page.getByTestId('tea-cup').getByRole('button', { name: 'Add your tasting' })).toBeVisible();
     const purchase = page.getByRole('group', { name: 'Choose and add a tea amount' });
     await expect(purchase.getByRole('button', { name: 'Add to order', exact: true })).toBeVisible();
@@ -421,7 +421,7 @@ test.describe('refined public shop', () => {
     await expect(page.locator('.label-plate')).toBeVisible();
     await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: 'Log in', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Add picture' })).toBeVisible();
-    await expect(page.getByRole('group', { name: 'Your teaware actions' }).getByRole('button')).toHaveText(['Add to Favourites']);
+    await expect(page.getByRole('group', { name: 'Your teaware actions' }).getByRole('button')).toHaveText(['Keep']);
 
     // Back is a real history step now rather than a modal dismissal, and it
     // still has to land on the shop with the right tab showing. The tab is in

@@ -36,7 +36,7 @@ function AboutContent() {
   const ways = [
     { title: 'Learn deeper', line: 'Stories, lessons, and every tea, place and word explained.', to: '/read' },
     { title: 'Sit down together', line: 'What happened at the tables, and the sessions coming up.', to: tableDoor() },
-    { title: 'Find a space', line: 'Places to sit with tea, and a corner of your own.', to: '/spaces' },
+    { title: 'Find a space', line: 'Places to sit with tea, and a corner of your own.', to: '/tea-houses' },
     { title: 'Find a tea', line: 'Teas and teaware, found by hand and shared from the shelf.', to: '/shop' },
   ];
   return (
@@ -102,7 +102,7 @@ function AboutContent() {
               <Link to={ADRIAN_PAGE} className="link-text inline-flex items-center gap-2 py-2.5 hover:text-tea-gold-lt transition-colors">
                 His page
               </Link>
-              <Link to="/spaces" className="link-text inline-flex items-center gap-2 py-2.5 hover:text-tea-gold-lt transition-colors">
+              <Link to="/tea-houses" className="link-text inline-flex items-center gap-2 py-2.5 hover:text-tea-gold-lt transition-colors">
                 His tea space
               </Link>
               <a href={ADRIAN_STUDIO} target="_blank" rel="noopener noreferrer" className="link-text inline-flex items-center gap-2 py-2.5 hover:text-tea-gold-lt transition-colors">

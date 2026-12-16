@@ -23,7 +23,7 @@ export function FavouriteButton({ productId, size }: { productId: string; size?:
           if (isAuthenticated) { toggleFavorite(productId); hold.afterTap(collected); }
           else navigate(authPagePath('signin', pathname + search));
         }}>
-          {collected && isAuthenticated ? 'In your Favourites' : 'Add to Favourites'}
+          {collected && isAuthenticated ? 'Kept' : 'Keep'}
         </Button>
       )}
     </SaveCollectionPicker>

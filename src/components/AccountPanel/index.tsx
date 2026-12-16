@@ -598,7 +598,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
   const headerTitle =
     panelView === 'location-switcher' ? 'Switch table' :
-    panelView === 'events' ? 'Sessions' :
+    panelView === 'events' ? 'Tables' :
     panelView === 'signin' ? 'Sign In' :
     panelView === 'signup' ? 'Create Account' :
     panelView === 'journal' ? 'Tasting Journal' :
@@ -820,7 +820,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
               <div className="px-6 pt-6 pb-6 animate-[fadeIn_0.25s_ease-out] space-y-1">
                 <div className="mb-4">
                   <p className="label-caps text-tea-text-dim mb-2">
-                    {activeAccount?.name || 'Sessions'} · {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                    {activeAccount?.name || 'Tables'} · {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                   </p>
                   <h2 className="h2">
                     Gather <em className="text-tea-gold italic">around tea.</em>

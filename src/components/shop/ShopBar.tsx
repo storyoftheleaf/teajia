@@ -220,7 +220,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
     filter: (
       <div className="flex w-full flex-wrap gap-px bg-tea-border lg:w-auto">
         {choices.map(choice => <ReadoutMenu key={choice.name} choice={choice} />)}
-        {filters?.saved && <ReadoutToggle label="Only" value="Likes" toggle={filters.saved} />}
+        {filters?.saved && <ReadoutToggle label="Only" value="Kept" toggle={filters.saved} />}
         {filters?.bought && <ReadoutToggle label="Only" value="Bought" toggle={filters.bought} testId="shop-bought-toggle" />}
         {review && <ReadoutToggle label="Show" value="Unpublished" toggle={{ on: review.unpublished, set: review.set }} />}
       </div>

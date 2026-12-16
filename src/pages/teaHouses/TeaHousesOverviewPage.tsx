@@ -6,7 +6,7 @@ import {
 } from '../../components/teaSpace/TeaSpaceBands';
 import { TeaSpaceRoomBands } from '../../components/teaSpace/TeaSpaceRooms';
 import { useTeaSpaceRooms } from '../../components/teaSpace/useTeaSpaceRooms';
-import { KettleDrawing, RoomPlan, ShelfDrawing, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
+import { KettleDrawing, RoomPlan, ShelfDrawing, TeaTableDrawing } from '../../components/teaSpace/drawings';
 import { useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { TEA_SPACES_TITLE } from '../../lib/teaHouses';
@@ -43,7 +43,6 @@ const COVER_PHOTO = '/photos/tea-houses/cover.webp';
 /** Each door's picture, photograph and drawing in turn along a row. */
 const DOOR_PICTURES: Record<string, BandDoorPicture> = {
   '/tea-houses/visit': { photo: '/start/open-a-space-cover.webp', position: '50% 45%' },
-  '/spaces': { drawing: <TwoCupsDrawing /> },
   '/tea-houses/ideas': { photo: '/start/new-to-tea-row-3.webp', position: '50% 55%' },
   [OFFERINGS_PATH]: { photo: '/start/hosts-cover.webp', position: '50% 50%' },
   '/advise': { drawing: <RoomPlan kind="quiet" /> },
@@ -79,7 +78,6 @@ export default function TeaHousesOverviewPage() {
       label: 'Visit',
       doors: [
         { to: '/tea-houses/visit', label: 'Visit a tea space' },
-        { to: '/spaces', label: 'Places to sit with tea' },
       ],
     },
     {
@@ -155,7 +153,7 @@ export default function TeaHousesOverviewPage() {
       {/* Anyone can make a space of their own: the offer to help make one. */}
       <ActionBand
         src="/photos/tea-spaces/round-window.webp"
-        position="50% 50%"
+        position="50% 86%"
         kicker="Anyone can"
         title="Make a space"
         italic="of your own"

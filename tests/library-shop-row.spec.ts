@@ -43,7 +43,7 @@ test.describe('Library compact row and shared tea record', () => {
     for (const name of ['Taste Cloud Peak', 'Add information for Cloud Peak', 'Want', 'Reject']) {
       await expect(entry.getByRole('button', { name, exact: true })).toBeVisible();
     }
-    await expect(entry.getByRole('button', { name: /^(Save|Unsave|Chosen|Edit entry|Delete entry)/ })).toHaveCount(0);
+    await expect(entry.getByRole('button', { name: /^(Save|Unsave|Keep|Stop keeping|Chosen|Edit entry|Delete entry)/ })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const box = await entry.boundingBox();
     expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);

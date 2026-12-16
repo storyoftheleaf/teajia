@@ -378,7 +378,7 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           </div>}
           {/* The footer is hidden on this page, so the way out is the panel's last line. */}
           <nav aria-label="More from Teajia" className={`${META} mt-14 pt-7 border-t border-tea-border w-full max-w-[680px] grid grid-cols-3 gap-x-3 gap-y-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-6 text-tea-text-sec`}>
-            <Link to="/events" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">sessions</Link>
+            <Link to="/events" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">tables</Link>
             <Link to="/people" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">people</Link>
             <Link to="/tea-houses" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">spaces</Link>
             <Link to="/about" className="py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold">about</Link>

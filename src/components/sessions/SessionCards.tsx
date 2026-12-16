@@ -80,7 +80,7 @@ export function SessionCards({ profile }: { profile?: string }) {
   );
   return profile ? (
     <section id="sit-recaps" aria-labelledby="profile-session-cards" className="mt-4">
-      <h2 id="profile-session-cards" className="type-section-heading mb-3">Sessions</h2>
+      <h2 id="profile-session-cards" className="type-section-heading mb-3">Tables</h2>
       {grid}
     </section>
   ) : grid;
