@@ -19,7 +19,7 @@ import EditablePhoto from './read/EditablePhoto';
 const StoryEditorBar = lazyWithRetry(() => import('./read/StoryEditorBar'));
 import type { PublicProduct } from '../types';
 import { homeBarOpen } from '../lib/homeBar';
-import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TeaHousesStrip } from './home/HomeLaunchFour';
+import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TABLE_DOOR, TableDoorArrow, TeaHousesStrip } from './home/HomeLaunchFour';
 import { useTeaSpaceRooms } from '../components/teaSpace/useTeaSpaceRooms';
 import { mediaUrl } from '../lib/mediaUrl';
 import { OFFERINGS_PATH } from '../lib/routes';
@@ -307,8 +307,11 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
 
       {/* Below the table: the houses Adrian has worked on, then the tables. */}
       {launchFour && <TeaHousesStrip edge={EDGE} />}
-      {launchFour && <ComeToATable edge={EDGE} />}
-      <HostTablePlate />
+      {/* The two ways to a table sit side by side on one hairline. */}
+      <div className={`${EDGE} mt-10 grid gap-x-10 px-6 sm:grid-cols-2 sm:px-10`}>
+        {launchFour && <ComeToATable />}
+        <HostTablePlate />
+      </div>
       {launchFour && <FromTheTeaTable edge={EDGE} />}
 
       {excerpts.length > 0 && (
@@ -396,17 +399,18 @@ function HostTablePlate() {
   if (!mayHost && !showSignIn) return null;
 
   return (
-    <div className={`${EDGE} mt-8 px-6 sm:px-10`}>
-      <Link
-        // Signed out, the host page first says what hosting is, then offers sign-in.
-        to={HOST_TABLE_PATH}
-        className="group block rounded-md border border-tea-border bg-tea-surface p-4 hover:border-tea-gold focus-visible:outline-tea-gold"
-      >
-        <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold`}>Host a table</h2>
-        <p className={`${BODY} mt-1 italic text-tea-text-sec`}>A table of your own, in a space you choose.</p>
-        <p className={`${BODY} italic text-tea-text-sec`}>Keep your tasting journal and tea chest here too.</p>
-      </Link>
-    </div>
+    <Link
+      // Signed out, the host page first says what hosting is, then offers sign-in.
+      to={HOST_TABLE_PATH}
+      className={TABLE_DOOR}
+    >
+      <div className="min-w-0">
+        <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold-lt`}>Host a table</h2>
+        <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>A table of your own, in a space you choose.</p>
+        <p className={`${TYPOGRAPHY_CLASSES.bodyLight} italic text-tea-text-sec`}>Keep your tasting journal and tea chest here too.</p>
+      </div>
+      <TableDoorArrow />
+    </Link>
   );
 }
 
