@@ -99,3 +99,54 @@ describe('the email a filled order sends', () => {
     expect(mails[0].html).not.toContain('Pay for this order');
   });
 });
+
+describe('an order email is finished, not started and left', () => {
+  const claim = (db: SqliteD1) => db.sqlite.exec(`
+    INSERT INTO invoice_payments (id, invoice_id, account_id, amount_usd, currency, status, claimed_by, claimed_at)
+      VALUES ('claim-1', 'inv', 'shop', 50, 'USD', 'claimed', 'customer', datetime('now'));
+  `);
+
+  it('has sent the filled-order email by the time the answer comes back', async () => {
+    const db = seed();
+    const mails = mailbox(40);
+    expect((await asOwner(db, '/api/rpc/fulfill-invoice', { invoice_id: 'inv' })).status).toBe(200);
+    expect(mails).toHaveLength(1);
+  });
+
+  it('has sent the payment-received email by the time the answer comes back', async () => {
+    const db = seed();
+    claim(db);
+    const mails = mailbox(40);
+    expect((await asOwner(db, '/api/invoice-payments/claim-1/confirm', {})).status).toBe(200);
+    expect(mails.map(mail => mail.subject)).toEqual(['Hill House Tea: payment received for TJB-7']);
+  });
+
+  it('hands the send to the request when it can outlive the answer', async () => {
+    const db = seed();
+    claim(db);
+    const mails = mailbox(40);
+    const waiting: Promise<unknown>[] = [];
+    const response = await asOwner(db, '/api/invoice-payments/claim-1/confirm', {}, { waitUntil: work => { waiting.push(work); } });
+    expect(response.status).toBe(200);
+    expect(waiting).toHaveLength(1);
+    await Promise.all(waiting);
+    expect(mails).toHaveLength(1);
+  });
+
+  it('has told the seller of a reported payment by the time the answer comes back', async () => {
+    const db = seed();
+    db.sqlite.exec(`
+      INSERT INTO contributors (id, account_id, user_id, display_name, is_published, links) VALUES ('hill', 'shop', 'owner', 'Hill', 1, '[]');
+      INSERT INTO contributor_accounts (contributor_id, account_id) VALUES ('hill', 'shop');
+      INSERT INTO payment_share_links (id, account_id, contributor_id, invoice_id, token) VALUES ('link', 'shop', 'hill', 'inv', '${'e'.repeat(32)}');
+    `);
+    const mails = mailbox(40);
+    const response = await worker.fetch(new Request('https://worker.test/api/public/people/hill/pay-access/paid', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.50' },
+      body: JSON.stringify({ token: 'e'.repeat(32) }),
+    }), { DB: db as any, JWT_SECRET: SECRET, SENDER_EMAIL: 'orders@teajia.test', RESEND_API_KEY: 'key', APP_URL: 'https://www.teajia.com' } as any, {} as never);
+    expect(response.status, await response.clone().text()).toBe(201);
+    expect(mails).toHaveLength(1);
+    expect(mails[0].subject).toContain('reports paying');
+  });
+});

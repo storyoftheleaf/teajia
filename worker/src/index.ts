@@ -17,7 +17,7 @@ import {
   PERSONAL_SELLER_WAITING, PERSONAL_SELLER_WAITING_CODE, personalSellerApproved, personalSellerApprovedSql, setPersonalSellerApproval,
 } from './personalSellerApproval';
 import { serverPricedItems } from './orderRequestDisplay';
-import { emailEscape, formatMoney, fulfillmentEmailHtml } from './orderEmails';
+import { emailEscape, finishAfterResponse, formatMoney, fulfillmentEmailHtml } from './orderEmails';
 import { ORDER_NOTICE_ACCOUNT_SQL, orderNoticeRecipient, recordMissingSellerAddress, type OrderNoticeAccount } from './orderNoticeRecipient';
 import { servePrivateSubjectPhotos } from './privateSubjectPhotos';
 import { createMemberPrivateSitsHandler } from './memberPrivateSits';
@@ -5617,6 +5617,7 @@ async function createCustomerPaymentClaim(
   invoice: LedgerInvoice,
   body: Record<string, unknown>,
   who: { name: string | null; contact: string | null },
+  ctx?: ExecutionContext,
 ): Promise<Response> {
   const fields = readPaymentInput(body);
   if ('error' in fields) return restError(400, fields.error, 'invalid_payment_amount');
@@ -5642,7 +5643,7 @@ async function createCustomerPaymentClaim(
   });
   const claimsPending = (ledger.get(invoice.id)?.claims_pending ?? 0) + 1;
 
-  sendPaymentClaimEmail(env, {
+  await finishAfterResponse(ctx, sendPaymentClaimEmail(env, {
     accountId: invoice.account_id,
     invoiceNumber: invoice.invoice_number,
     customerName: who.name || invoice.customer_name || 'A customer',
@@ -5652,7 +5653,7 @@ async function createCustomerPaymentClaim(
     method: fields.methodLabel,
     reference: fields.reference,
     note: fields.note,
-  }).catch(() => { /* a mail failure must never fail the claim */ });
+  }));
 
   return json({ claim_id: claim.id, claims_pending: claimsPending }, 201);
 }
@@ -5660,7 +5661,7 @@ async function createCustomerPaymentClaim(
 // POST /api/orders/:ref/payment-claim — public, scoped by the tracking token
 // exactly as GET /api/inquiries/:ref is. Unauthenticated write, so it is rate
 // limited on the Cloudflare-set client IP.
-const handleCreateOrderPaymentClaim: Handler = async (request, env, params) => {
+const handleCreateOrderPaymentClaim: Handler = async (request, env, params, executionCtx) => {
   // CF-Connecting-IP is set by Cloudflare and cannot be spoofed by the client;
   // never fall back to X-Forwarded-For for a rate-limit key.
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -5687,7 +5688,7 @@ const handleCreateOrderPaymentClaim: Handler = async (request, env, params) => {
   return createCustomerPaymentClaim(env, invoice, body, {
     name: (inquiry.name as string | null) || invoice.customer_name,
     contact: (inquiry.email as string | null) || (inquiry.phone as string | null) || null,
-  });
+  }, executionCtx);
 };
 
 // Sandbox credentials are separate and cannot be used on a non-loopback request.
@@ -5776,7 +5777,7 @@ const handlePayPalLiveWebhook: Handler = async (request,env) => {
 
 // POST /api/me/orders/:id/payment-claim — signed in, scoped the way
 // handleGetMyOrders scopes: the same ownership predicate, no wider.
-const handleCreateMyOrderPaymentClaim: Handler = async (request, env, params) => {
+const handleCreateMyOrderPaymentClaim: Handler = async (request, env, params, executionCtx) => {
   const ctx=await customerOrderContext(request,env);
   if(!ctx)return json({error:'Sign in to view your orders'},401);
   const { accountId:legacyAccountId, userId } = ctx;
@@ -5797,7 +5798,7 @@ const handleCreateMyOrderPaymentClaim: Handler = async (request, env, params) =>
   return createCustomerPaymentClaim(env, invoice, body, {
     name: ctx.name || invoice.customer_name,
     contact: ctx.email || null,
-  });
+  }, executionCtx);
 };
 
 // ── Operator side of the ledger ──────────────────────────────────────────────
@@ -6023,6 +6024,7 @@ async function transitionInvoicePayment(
   env: Env,
   paymentId: string,
   next: 'confirmed' | 'rejected',
+  executionCtx?: ExecutionContext,
 ): Promise<Response> {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
@@ -6077,22 +6079,22 @@ async function transitionInvoicePayment(
     // confirmed payment changes nothing, so it must not write again either.
     // A rejection is a conversation to have, not a template to send.
     if (next === 'confirmed') {
-      sendPaymentConfirmedEmail(env, {
+      await finishAfterResponse(executionCtx, sendPaymentConfirmedEmail(env, {
         invoice,
         amountUsd: Number(row.amount_usd || 0),
         outstandingUsd: result.outstanding_usd,
         method: (row.method_label as string | null) || null,
-      }).catch(() => { /* a mail failure must never fail the confirmation */ });
+      }));
     }
   }
   return json({ success: true, changed, payment_id: paymentId, status: next, ...result, stock });
 }
 
-const handleConfirmInvoicePayment: Handler = (request, env, params) =>
-  transitionInvoicePayment(request, env, params.id, 'confirmed');
+const handleConfirmInvoicePayment: Handler = (request, env, params, executionCtx) =>
+  transitionInvoicePayment(request, env, params.id, 'confirmed', executionCtx);
 
-const handleRejectInvoicePayment: Handler = (request, env, params) =>
-  transitionInvoicePayment(request, env, params.id, 'rejected');
+const handleRejectInvoicePayment: Handler = (request, env, params, executionCtx) =>
+  transitionInvoicePayment(request, env, params.id, 'rejected', executionCtx);
 
 // ── What needs Adrian ────────────────────────────────────────────────────────
 // One list, four kinds, oldest waiting first ACROSS the kinds rather than
@@ -7003,7 +7005,7 @@ const handleDeleteInvoice: Handler = async (request, env, params) => {
 };
 
 // ── RPC: Fulfill Invoice ──
-const handleFulfillInvoice: Handler = async (request, env) => {
+const handleFulfillInvoice: Handler = async (request, env, _params, executionCtx) => {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
@@ -7262,7 +7264,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
     }
   }
 
-  // Send order confirmation email to customer (non-blocking, best-effort).
+  // Send order confirmation email to customer (best-effort, finished after the answer).
   // invoices carries no email column, so the address comes from the linked
   // customer record. Without that link there is nobody to write to.
   const customerName  = (invoice as any).customer_name  as string | null;
@@ -7307,7 +7309,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
       total_usd: lineTotalUsd,
       shipping_cost_usd: Number((invoice as any).shipping_cost_usd) || 0,
     }).catch(() => null);
-    sendEmail(env, customerEmail, `Your Teajia order ${invoiceNumber} is confirmed`, fulfillmentEmailHtml({
+    await finishAfterResponse(executionCtx, sendEmail(env, customerEmail, `Your Teajia order ${invoiceNumber} is confirmed`, fulfillmentEmailHtml({
       customerName: customerName || 'there',
       orderRef: invoiceNumber,
       lines: emailLines,
@@ -7319,7 +7321,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
       outstandingUsd: emailMoney.outstanding_usd,
       orderUrl,
       payUrl: payment?.short_url ?? payment?.pay_url ?? null,
-    })).catch(() => { /* non-critical */ });
+    })));
   }
 
   return json({ success: true });
@@ -24945,8 +24947,8 @@ function paymentClaimEmailHtml(input: {
 </html>`;
 }
 
-// Fire-and-forget from the claim handlers. Never throws: a mail failure must
-// not fail a report that is already saved.
+// Finished through finishAfterResponse by the claim handlers. A mail failure
+// must not fail a report that is already saved.
 async function sendPaymentClaimEmail(env: Env, input: {
   accountId: string;
   invoiceNumber: string | null;
@@ -25036,8 +25038,8 @@ function paymentConfirmedEmailHtml(input: {
 }
 
 /**
- * Fire-and-forget from the confirm handler. Never throws: a mail failure must
- * never fail a confirmation that has already moved money on the order.
+ * Finished through finishAfterResponse by the confirm handler. A mail failure
+ * must never fail a confirmation that has already moved money on the order.
  *
  * Sends only when the customer has an email address. `invoices` carries no
  * email column, so it is resolved from the linked customer record, and failing
@@ -30100,7 +30102,7 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
 // invoice's own link reaches it. It writes a report and nothing else, the
 // same claim the order page makes (createCustomerPaymentClaim), and a second
 // tap while one is waiting is the same report, not another.
-const handlePayLinkPaymentClaim: Handler = async (request, env, params) => {
+const handlePayLinkPaymentClaim: Handler = async (request, env, params, executionCtx) => {
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   if (!checkRateLimit(`payclaim:${ip}`, 6, 600000)) {
     return restError(429, 'Too many payment reports. Try again shortly.', 'rate_limited');
@@ -30123,7 +30125,7 @@ const handlePayLinkPaymentClaim: Handler = async (request, env, params) => {
   return createCustomerPaymentClaim(env, invoice, {}, {
     name: viewer?.name || invoice.customer_name,
     contact: viewer?.email ?? null,
-  });
+  }, executionCtx);
 };
 
 // Who may change an invoice from its own pay link: the same people Manage

@@ -24,6 +24,23 @@ export function formatMoney(amount: number, currency: string): string {
   }
 }
 
+/**
+ * Lets a mail finish. A worker may be stopped the moment its answer is sent,
+ * so a send that nobody waits for can be cut off part way: the order emails
+ * were started and left, and some never went. With the request's context the
+ * send is handed to waitUntil and the answer is not held up; without one (a
+ * test, a caller with no context) it is awaited.
+ */
+export async function finishAfterResponse(
+  ctx: { waitUntil?: (work: Promise<unknown>) => void } | undefined,
+  work: Promise<unknown>,
+): Promise<void> {
+  // A mail failure must never fail the order, the report or the payment it follows.
+  const settled = work.catch(() => undefined);
+  if (typeof ctx?.waitUntil === 'function') ctx.waitUntil(settled);
+  else await settled;
+}
+
 export interface FulfillmentEmailLine {
   name: string;
   quantity: number;
