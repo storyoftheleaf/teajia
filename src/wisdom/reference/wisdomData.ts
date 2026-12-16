@@ -1,5 +1,5 @@
 /**
- * The Wisdom Base's generated pages and claims, kept off a tea page's first
+ * The Wisdom Base's generated pages, claims and composed entries, kept off a tea page's first
  * load. They are about 190 KiB gzip and grow with every sourced chip, so the
  * shop's tea page, a /c/ link and the vendor screens read them from here: the
  * bindings start empty and fill when `loadWisdomData()` brings the data in.
@@ -12,12 +12,15 @@
  */
 import { useEffect, useSyncExternalStore } from 'react';
 import type { PublicClaim } from './claims';
+import type { ComposedEntry } from './composedEntry';
 import type { GENERATED_TEA_REFERENCE_REGISTRY as Registry } from './generatedPages';
 
 type RegistryType = typeof Registry;
 
 export let GENERATED_CLAIMS: readonly PublicClaim[] = [];
 export let GENERATED_TEA_REFERENCE_REGISTRY: RegistryType = { schemaVersion: 1, pages: [], sources: [] } as unknown as RegistryType;
+/** Approved composed entries keyed by product id (generatedEntries.ts), off first load too. */
+export let GENERATED_ENTRIES: Readonly<Record<string, ComposedEntry>> = {};
 export let GENERATED_TEA_REFERENCE_PAGES: RegistryType['pages'] = GENERATED_TEA_REFERENCE_REGISTRY.pages;
 
 let version = 0;
@@ -25,9 +28,10 @@ let loading: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 
 /** Fills the bindings. Called by wisdomDataEager.ts, statically or through loadWisdomData(). */
-export function provideWisdomData(claims: readonly PublicClaim[], registry: RegistryType): void {
+export function provideWisdomData(claims: readonly PublicClaim[], registry: RegistryType, entries: Readonly<Record<string, ComposedEntry>>): void {
   if (version > 0) return;
   GENERATED_CLAIMS = claims;
+  GENERATED_ENTRIES = entries;
   GENERATED_TEA_REFERENCE_REGISTRY = registry;
   GENERATED_TEA_REFERENCE_PAGES = registry.pages;
   version += 1;

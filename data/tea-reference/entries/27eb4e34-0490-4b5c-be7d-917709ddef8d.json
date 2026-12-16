@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:57:11.241Z",
+  "composedAt": "2026-12-16T15:34:26.099Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 1990,
     "origin": "Yunnan, China",
     "stockGrams": 540,
-    "pricePerGramUsd": 0.58,
+    "pricePerGramUsd": 0.55,
     "tags": [
       "aged camphor",
       "dried longan",
@@ -25,12 +25,14 @@
     "productId": "27eb4e34-0490-4b5c-be7d-917709ddef8d",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A cake of [raw pu’er](sheng:identity) from Yunnan, dated 1990, which came to the shop with no record of the garden it was picked from. That was common for its era. Buyers began choosing by [named mountains and villages](sheng:history-modern) rather than factory brands only after the collectors’ boom of the 1980s and 1990s."
+        "layer": "type",
+        "label": "The making",
+        "text": "This is a [raw pu’er](sheng:identity) cake from Yunnan, made in 1990. Raw means it never went through the fast pile fermentation of ripe pu’er, so whatever it has become since came from its years. The leaf was picked from Yunnan’s large-leaf trees, withered and [fried in a wok to kill the green](sheng:making), then rolled and dried in the sun. That frying stops most of the leaf’s enzymes but not all, and because the leaf is never dried with hot air afterwards, the activity that survives is what lets the tea keep changing for decades. The rough tea was then [pressed into a cake](sheng:pressing), a form that began so tea could travel on pack animals along the old trade routes and that still decides how a tea ages: a tight, large cake changes slowly, a loose or small one faster."
       },
       {
         "layer": "age",
-        "text": "Raw pu’er is never pushed through [a rapid fermentation](sheng:aging). Its leaf is [dried in the sun](sheng:making) rather than with hot air, so some of the leaf’s own activity survives, and the tea keeps changing on its own for years. At thirty-six years, this cake is well past the twenty that many in the trade wait for before they call a [raw pu’er aged](sheng:ageing). Heat and humidity decide how fast that change happens, so the way it was [stored](sheng:storage) is part of its history."
+        "label": "The years",
+        "text": "At thirty-six years, this cake is past every line the trade draws for [aged raw pu’er](sheng:ageing), whether people put it at ten years or wait for twenty. Raw pu’er changes partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it goes. Hong Kong and Guangdong traditionally kept tea in warm, humid stores that change it quickly, while Kunming is the usual example of dry, cool [storage](sheng:storage) that changes it slowly, which is why where a cake spent its years is part of its history. The year has its own story too: through the 1980s and 1990s, [collectors](sheng:history-modern) led at first by Taiwan came looking for aged raw pu’er. Chinese medicine tells the change in its own terms, counting young raw pu’er as cold and saying that years of slow change turn that cold into a [soft warmth](sheng:ageing-tcm)."
       }
     ],
     "notice": {
@@ -40,6 +42,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -50,15 +54,11 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:history-modern",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:aging",
-      "rev": 1
-    },
-    {
       "claimId": "sheng:making",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:pressing",
       "rev": 1
     },
     {
@@ -70,11 +70,19 @@
       "rev": 1
     },
     {
+      "claimId": "sheng:history-modern",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing-tcm",
+      "rev": 2
+    },
+    {
       "claimId": "sheng:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:56.965Z"
+  "approvedAt": "2026-12-16T15:34:44.097Z"
 }
