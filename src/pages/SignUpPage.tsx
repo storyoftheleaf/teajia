@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { authPagePath, authReturnTo } from '../lib/authNavigation';
 import { Icons } from '../components/Icons';
-import { passwordProblem, PASSWORD_HINT } from '../../shared/passwordStrength';
+import { passwordProblem, PASSWORD_HINT, PASSWORD_MIN_LENGTH } from '../../shared/passwordStrength';
 import { API_URL, clearPendingSignup, restorePendingSignup, type PendingSignup } from '../lib/api';
 import { useHeldTitle } from '../hooks/useHeldTitle';
 import { keepTeaserFor } from '../lib/keepTeaser';
@@ -267,7 +267,7 @@ export default function SignUpPage() {
               value={password}
               onChange={e => setPassword(e.target.value)}
               className={`${inputClass} pr-10`}
-              placeholder="Min 6 characters"
+              placeholder={`At least ${PASSWORD_MIN_LENGTH} characters`}
               required
             />
             <button

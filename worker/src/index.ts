@@ -1617,16 +1617,13 @@ async function requireAdmin(request: Request, env: Env): Promise<Response | null
   const claims = parseToken(token);
   if (!claims) return json({ error: 'Unauthorized', reason: 'invalid' }, 401);
 
-  // The env-admin synthetic principal has no users row; trust its claim.
-  // Every other principal is re-validated against the DB so a demotion takes
-  // effect immediately rather than at token expiry.
-  let effectiveRole = claims.role;
-  if (claims.sub !== 'env-admin') {
-    const dbRole = await resolveDbUserRole(env, claims.sub);
-    if (dbRole === 'db_error') return json({ error: 'Auth check failed', reason: 'db_unavailable' }, 503);
-    // A missing user row means the account was deleted — fall through to 403.
-    effectiveRole = dbRole ?? '';
-  }
+  // Every principal is re-validated against the DB so a demotion takes effect
+  // immediately rather than at token expiry. Old 'env-admin' tokens never get
+  // here: validateSessionToken refuses them above.
+  const dbRole = await resolveDbUserRole(env, claims.sub);
+  if (dbRole === 'db_error') return json({ error: 'Auth check failed', reason: 'db_unavailable' }, 503);
+  // A missing user row means the account was deleted — fall through to 403.
+  const effectiveRole = dbRole ?? '';
 
   if (effectiveRole !== 'admin' && effectiveRole !== 'owner') {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -1636,7 +1633,7 @@ async function requireAdmin(request: Request, env: Env): Promise<Response | null
   return null;
 }
 
-// Legacy SHA-256 — only used for env-admin env-var hash comparison
+// Legacy SHA-256 — only to verify (and upgrade) old user hashes in the DB
 async function hashPassword(password: string): Promise<string> {
   const encoder = new TextEncoder();
   const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(password));
