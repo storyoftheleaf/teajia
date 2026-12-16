@@ -23,7 +23,7 @@ import EventCountdown from './EventCountdown';
 import { ReportLink } from '../shared/ReportLink';
 import { yourTableLine } from '../../lib/yourTablePlace';
 import { SessionSeriesLine } from './SessionSeriesLine';
-import { sessionClock } from '../../../shared/sessionClock';
+import { sessionClock, zoneIfElsewhere } from '../../../shared/sessionClock';
 import { sessionHasEnded } from '../../../shared/sessionEnd';
 import { SITE_TITLE } from '../../lib/siteMeta';
 import type { InventoryItem } from '../../types';
@@ -650,6 +650,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           {privateHost && door ? (
             <>
               <TableGuestCard title={event.title} area={areaHint ?? ''} space={cardSpace} date={clock.date} time={clock.time} until={endDate ? tableClock(endDate, ev.timezone ?? null).time : ''}
+                zone={zoneIfElsewhere(eventDate, ev.timezone)}
                 seats={capacity ?? 0} taken={Math.max(0, (capacity ?? 0) - seatsRemaining)} door={door}>
                 {(canRSVP || showWaitlist) && !myAttendee && (
                   <a href="#table-join" className="btn-primary tap-target">{showWaitlist ? 'Join the waiting list' : 'Join'}</a>
