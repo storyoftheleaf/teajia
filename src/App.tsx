@@ -237,7 +237,8 @@ import { SiteMenu } from './components/SiteMenu';
 import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
 const AdvisePage = lazyPreload(() => import('./pages/advise/AdvisePage').then(m => ({ default: m.AdvisePage })), PageOutline);
 const AboutPage = lazyPreload(() => import('./pages/AboutPage'), PageOutline);
-import PrivacyPage from './pages/PrivacyPage';
+// Loaded like Contact: a page drawn with the app itself has its tab title written over by Home's on a cold open.
+const PrivacyPage = lazyPreload(() => import('./pages/PrivacyPage'), PageOutline);
 const ContactPage = lazyPreload(() => import('./pages/ContactPage'), PageOutline);
 import PhotographsPage from './pages/PhotographsPage';
 // The home page. Imported statically, as the page it replaced was: it is the

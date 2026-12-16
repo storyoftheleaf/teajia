@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { useAuth } from '../hooks/useAuth';
 import { Check } from 'lucide-react';
 
@@ -81,7 +82,17 @@ function CodeCells({
   );
 }
 
+/** The page under its own tab name; it kept Home's. */
 export default function JoinPage() {
+  return (
+    <>
+      <Helmet><title>Join a tasting · Teajia</title></Helmet>
+      <JoinSteps />
+    </>
+  );
+}
+
+function JoinSteps() {
   const navigate = useNavigate();
   const { code: codeFromUrl } = useParams<{ code?: string }>();
   const { redeemJoinCode } = useAuth();
