@@ -22,22 +22,19 @@
  */
 export function isSourceKey(key: string): boolean {
   const k = key.toLowerCase();
-  return k.includes('vendor') || k.includes('supplier') || SOURCE_KEYS_BY_NAME.has(k);
+  return k.includes('vendor') || k.includes('supplier') || k === 'linked_customer_id';
 }
 
-/**
- * Source keys named without either word: the Curate seller link, and who a
- * sample came from (tea_samples and tea_sample_sets keep the vendor's name and
- * contact as `source_name` and `source_contact`).
- */
-const SOURCE_KEYS_BY_NAME = new Set(['linked_customer_id', 'source_name', 'source_contact']);
+// A sample's `source_name` and `source_contact` are not locked here: the
+// sample routes show them to the sample's own recorded author, in whatever
+// shop they sit (worker/tests/a-sample-keeps-its-supplier-private.test.ts).
 
 /**
  * Cheap first look: does this JSON text carry a source key at all? The quotes
  * may be escaped any number of times: the connector puts each answer in a text
  * part as JSON inside a string, and rows keep JSON in text columns.
  */
-const SOURCE_KEY_IN_JSON = /\\*"(?:[A-Za-z0-9_]*(?:vendor|supplier)[A-Za-z0-9_]*|linked_customer_id|source_name|source_contact)\\*"\s*:/i;
+const SOURCE_KEY_IN_JSON = /\\*"(?:[A-Za-z0-9_]*(?:vendor|supplier)[A-Za-z0-9_]*|linked_customer_id)\\*"\s*:/i;
 export function jsonMentionsSource(text: string): boolean {
   return SOURCE_KEY_IN_JSON.test(text);
 }

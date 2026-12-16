@@ -31,12 +31,6 @@ describe('the source lock', () => {
     for (const key of ['seller_name', 'product_name', 'curator_display_name', 'source_compass_entry_id']) expect(isSourceKey(key), key).toBe(false);
   });
 
-  it('takes who a sample came from off a sample and its set', async () => {
-    const body = { set: { id: 's1', name: 'Spring samples', source_name: 'Huang Wei' }, samples: [{ id: 'a', name: 'Dancong', source_name: 'Huang Wei', source_contact: { wechat: 'hw' }, tasting_source: 'owner' }] };
-    const hidden = await lockSource(new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } }), async () => false);
-    expect(await hidden.json()).toEqual({ set: { id: 's1', name: 'Spring samples' }, samples: [{ id: 'a', name: 'Dancong', tasting_source: 'owner' }] });
-  });
-
   it('takes the source out of JSON carried as text, as the connector answers', async () => {
     // mcpContent in mcp.ts: the same payload as pretty JSON in a text part and as structuredContent.
     const payload = { matches: [{ id: 't1', display_name: 'Dancong', vendor: 'Huang Wei', stock_grams: 120 }] };
