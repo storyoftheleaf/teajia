@@ -188,7 +188,6 @@ Steps 5 and 6 are enforced by the server, not merely advised.
 | `src/lib/storefrontApi.ts` | Public storefront fetchers (no auth) |
 | `src/types.ts` | `Account`, `AccountRole`, `AccountMembership`, `AccountMember` |
 | `src/admin/AdminApp.tsx` | Login → hydrate, `NoMembershipGate`, `/admin/access`, `/admin/account-settings` routes (`/admin/team` is now a redirect to `/admin/access`) |
-| `src/admin/components/AccountSwitcher.tsx` | Dropdown switcher in sidebar |
 | `src/admin/views/TeamView.tsx` | Team management (invite, role edit, remove) |
 | `src/admin/views/AccountSettingsView.tsx` | Account profile editor |
 | `src/components/storefront/Storefront.tsx` | Per-store layout at `/store/:slug` |

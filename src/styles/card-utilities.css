@@ -2132,7 +2132,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* ==============================   Page Header Tabs: Navigation Tab System
    Used by PageHeaderTabs component (Shop, Magazine,
-   TeaInventory, ResourcesPage, ForYourPractice).
+   TeaInventory, ForYourPractice).
    Inactive tabs are dimmed to maximize contrast
    with the active gold-underlined tab.
    ============================================ */

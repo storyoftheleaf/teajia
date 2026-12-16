@@ -11,7 +11,6 @@ Capture a new observation here with the affected tea, person or step and the evi
 
 - [ ] Recount the seven Wuyi lots flagged on 24 November before relying on their figures, and identify the unpriced Meizhan Yancha 2024 and the unnamed Yancha against the original list. _(band: you-required)_ _(effort: quick)_ [Lots and placeholder weights](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/TODO.md#L7)
 - [ ] Confirm receiving companies, missing parcel weights and physical collection at the old warehouse against the purchase evidence and consolidator’s reply. _(band: you-required)_ _(effort: moderate)_
-- [ ] Give the logistics map's lane answers, days and hubs a place in the shop (today they stay on the device they were typed on), so an agent can write them into `data/logistics/lanes/`. _(band: agent-runnable)_ _(effort: moderate)_
 - [ ] Compare the purchase export with the Library, Ledger and logistics screens for known amounts, currencies and quantity units, leaving any missing figure blank. _(band: agent-runnable)_ _(effort: moderate)_
 - [ ] Review the preview of unstated historical cost currencies supplier by supplier before correcting any rows. _(band: you-required)_ _(effort: moderate)_ [Money rules](docs/claude/money.md)
 - [ ] If an edition includes the An Cha couple, confirm how the principal speaker and Dai Haizhong want to be named, how photographs may appear and which contact details each person agreed to share. _(band: you-required)_ _(effort: quick)_ [Interview-specific permissions, exclusions and feedback procedure](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/TODO.md#L27-L30)
@@ -38,7 +37,7 @@ Capture a new observation here with the affected tea, person or step and the evi
 
 - [ ] When a Wisdom claim is corrected after an entry using it is live, flag the entries that used it and put a recomposed draft beside the live one, as articles already do through `article_wisdom_claim_uses`. _(band: agent-runnable)_ _(effort: moderate)_ [How an entry is built](docs/TEA_WISDOM_BASE.md)
 - [ ] When a tea is next promoted from Curate with a known grade, add a grade field set at intake and offer composing on promotion, instead of reading the grade from the name. _(band: agent-runnable)_ _(effort: moderate)_
-- [ ] When Adrian next asks to prune the tasting folder, delete the six dead tasting components with no importers (ThroatZone, BodyZone, StateZone, FlavorSplit, NotesPanel, TeaReviewsComparison, about 1,150 lines) after keeping ThroatZone's written explanation of the four throat concepts somewhere; and decide how a tea's tasting history counts a day (one record each time you open the tasting and save is recommended). _(band: you-required)_ _(effort: moderate)_
+- [ ] Decide how a tea's tasting history counts a day (one record each time you open the tasting and save is recommended). _(band: you-required)_ _(effort: moderate)_
 - [ ] When Adrian asks for a Running low group in Curate's Waiting, build it on one rule that also feeds Today's low-stock line, and ask him first. _(band: you-required)_ _(effort: moderate)_
 
 ## New observations

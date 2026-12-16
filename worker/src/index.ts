@@ -102,6 +102,7 @@ import { isCuratedReadPath, isReadPathPublic } from '../../src/pages/read/articl
 import { attachStudioReferrals, hasOpenStudioReferral, referStudioLine, resolveStudioReferral, StudioReferralError, STUDIO_REFERRAL_MESSAGE, STUDIO_REFERRAL_OPEN } from './studioReceiptReferrals';
 import { LogisticsTrackingError, recordLogisticsTrackingUpdate } from './logisticsTracking';
 import { readLogistics, mutateLogistics, LogisticsError, type LogisticsAction } from './logistics';
+import { listMapFills, saveMapFill, MapFillError } from './logisticsMapFills';
 import { readPurchaseTracking } from './purchaseTracking';
 import type { CurateFinalizeMovement } from './curateImports';
 import { suppressVerificationNotifications, LIVE_VERIFICATION_POLICY } from './liveVerificationPolicy';
@@ -3053,7 +3054,7 @@ const handleProductSitemap: Handler = async (_request, env) => {
   });
 };
 
-// GET /api/venues/public — publicly readable tea spaces for SpacesPage
+// GET /api/venues/public — publicly readable tea spaces
 const handleGetPublicVenues: Handler = async (_request, env) => {
   try {
     const [venuesResult, spacesResult] = await Promise.all([
@@ -26391,6 +26392,21 @@ const handleListFreightBills: Handler = async (request, env) => {
   return json(await listFreightBills(env.DB, ctx.accountId));
 };
 
+// What the owner fills in on the logistics map: days, hubs, paperwork, answers
+// (Adrian, 2026-12-16). Owner only, like the map. Rates are not kept here.
+const handleListMapFills: Handler = async (request, env) => {
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  return json({ fills: await listMapFills(env, ctx.accountId) });
+};
+const handleSaveMapFill: Handler = async (request, env) => {
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  const body = await request.json().catch(() => ({})) as { key?: unknown; value?: unknown };
+  try { return json(await saveMapFill(env, ctx, body.key, body.value)); }
+  catch (e) { if (e instanceof MapFillError) return json({ error: e.message }, e.status); throw e; }
+};
+
 // Other people's public photographs of one of the shop's teas, for its Tea
 // details sheet; the owner picks which to bring onto the tea (Adrian, 2026-12-15).
 const handleTeaPhotosFromOthers: Handler = async (request, env, params) => {
@@ -35100,6 +35116,8 @@ const routes: [string, string, Handler][] = [
   // Shipping routes
   ['GET', '/api/shipping-routes', handleListShippingRoutes],
   ['GET', '/api/freight-bills', handleListFreightBills],
+  ['GET', '/api/logistics-map/fills', handleListMapFills],
+  ['PUT', '/api/logistics-map/fills', handleSaveMapFill],
   ['GET', '/api/products/:id/photos-from-others', handleTeaPhotosFromOthers],
   ['POST', '/api/shipping-routes', handleSaveShippingRoute],
   ['PUT', '/api/shipping-routes/:id', handleSaveShippingRoute],

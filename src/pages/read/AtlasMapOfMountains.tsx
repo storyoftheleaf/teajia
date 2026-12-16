@@ -6,7 +6,7 @@
  * A Map of Mountains: The Geography of Tea
  * An interactive terroir atlas of the great tea mountains of China.
  * Ported pixel-faithfully from the Claude Design mockup:
- *   docs/_design-import/tea-article-redesign/Atlas - A Map of Mountains.dc.html
+ *   docs/design/tea-article-redesign/Atlas - A Map of Mountains.dc.html
  *
  * Bespoke interactive effects ported verbatim:
  *   1. Pin hover/click/focus → select(), region highlight, dot pulse, label colour

@@ -11,7 +11,10 @@
          (where a forwarder sits on the chart), place.to (label when it is a way out);
          route.path [[lon,lat],...], route.lift, route.at (0..1, where its marker sits).
          fills is what has been filled in so far: { v:{}, bills:{}, sellers:{}, via:null, paper:{} }.
-   opts  { onFill(id, field, value, extra), onCounts({known, gaps}), reducedMotion }
+   opts  { onFill(id, field, value, extra), onCounts({known, gaps}), onSheet(id|null), reducedMotion }
+         onSheet names each sheet as it opens (route:<id>, place:<id>, parcel, paper:<key>,
+         seller:<name>, fill:<route>:<field>, key:<fill key>) and null when it closes, so the
+         page can make each one a history step; handle.show(id|null) opens one without reporting (openStep).
          onFill is the only way out: the engine never touches storage.
          id is a route id for route fields (mode, carrier, rate, days, chal, from); otherwise
          'place:<id>' (hub), 'parcel' (via, tracking), 'border:<key>' (paper), 'seller:<name>' (place),
@@ -443,16 +446,17 @@ export function mountLogisticsMap(el,data,opts){
  function changed(){renderPanels();render()}
 
  /* ---------- sheet ---------- */
- let lastFocus=null,fillCtx=null;
+ let lastFocus=null,fillCtx=null,cur=null,quiet=false;
+ function mark(id){if(id===cur)return;cur=id;if(!quiet&&opts.onSheet)opts.onSheet(id)}
  function sheet(html){if(wrap.hidden)lastFocus=document.activeElement;body.innerHTML=html;wrap.hidden=false;wrap.querySelector('.lm-sh').scrollTop=0}
- function closeSheet(){if(!wrap.hidden){wrap.hidden=true;fillCtx=null;if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus()}}
+ function closeSheet(){if(!wrap.hidden){wrap.hidden=true;mark(null);fillCtx=null;if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus()}}
  const factsHTML=a=>(a=a&&a.filter(Boolean))&&a.length?'<div class="lm-facts">'+a.map(f=>'<span>'+esc(f)+'</span>').join('')+'</div>':'';
- function openRoute(id){const r=Rt(id);if(!r)return;const c=cost(r),fr=val(r,'from');
+ function openRoute(id){const r=Rt(id);if(!r)return;mark('route:'+id);const c=cost(r),fr=val(r,'from');
   sheet('<h2>'+esc(r.name)+'</h2><p class="lm-sub">'+(fr?esc(fr):'<button class="lm-link" data-fill="'+r.id+':from">From where?</button>')+' → '+esc(r.to)+'</p>'+factsHTML(r.facts)+
   '<div class="lm-cells">'+FIELDS.map(f=>cellHTML(r,f)).join('')+'</div>'+
   '<h3>A '+num(ui.kg)+' kg parcel</h3><div class="lm-opts"><div class="lm-opt">'+icon(val(r,'mode'))+'<span>'+(c?costText(c):'<span class="lm-g">Needs a rate</span>')+'<small>'+(c?usdText(c):'')+'</small></span><span>'+((show(r,'days')||{}).t||'<span class="lm-g">days?</span>')+'</span></div></div>'+
   (Ln(r.lane)?'<div class="lm-acts"><span></span><button class="lm-btn" data-lane="'+r.lane+'">'+esc(Ln(r.lane).from)+' → '+esc(Ln(r.lane).to)+'</button></div>':''))}
- function openPlace(id){const p=Pl(id);if(!p)return;const sl=sellersOf(id);let h='<h2>'+esc(p.name)+'</h2><p class="lm-sub">'+esc(p.sub||'')+(p.cur?' · pays in '+esc(p.cur):'')+'</p>'+factsHTML(p.facts);
+ function openPlace(id){const p=Pl(id);if(!p)return;mark('place:'+id);const sl=sellersOf(id);let h='<h2>'+esc(p.name)+'</h2><p class="lm-sub">'+esc(p.sub||'')+(p.cur?' · pays in '+esc(p.cur):'')+'</p>'+factsHTML(p.facts);
   if(p.kind==='forwarder'){const r=Rt(p.route),hub=F.v['place:'+id+':hub'];
    h+='<div class="lm-cells"><button class="lm-cell'+(hub?'':' lm-gapc')+'" data-fillkey="place:'+id+':hub"><i class="lm-lbl">Hub address</i><b>'+(hub?esc(hub):'Where do sellers send to?')+'</b></button>'+(r?['mode','rate','days','chal'].map(f=>cellHTML(r,f)).join(''):'')+'</div>';
    const other=PLACES.find(q=>q.kind==='forwarder'&&q.id!==id);if(other)h+='<div class="lm-acts"><span></span><button class="lm-btn" data-place="'+other.id+'">'+esc(other.name)+' →</button></div>'}
@@ -464,8 +468,8 @@ export function mountLogisticsMap(el,data,opts){
   const rs=ROUTES.filter(r=>r.a===id||r.b===id||(p.kind==='home'&&(homes.indexOf(r.a)>=0||homes.indexOf(r.b)>=0))||(p.kind==='source'&&p.cur==='Yuan'&&r.a===hub));
   if(rs.length&&p.kind!=='forwarder')h+='<h3>Routes</h3><div class="lm-opts">'+rs.map(r=>{const c=cost(r);return'<button class="lm-opt" data-route="'+r.id+'">'+icon(val(r,'mode'))+'<span>'+esc(r.name)+'<small>'+esc(val(r,'from')||'?')+' → '+esc(r.to)+'</small></span><span>'+(c?costText(c):'<span class="lm-g">rate?</span>')+'</span></button>'}).join('')+'</div>';
   sheet(h)}
- function placeSeller(s){sheet('<h2>'+esc(s)+'</h2><p class="lm-sub">Where are they?</p><h3>Pick a place</h3><div class="lm-opts">'+PLACES.filter(p=>p.kind==='source').map(p=>'<button class="lm-opt" data-put="'+p.id+'" data-s="'+esc(s)+'"><span></span><span>'+esc(p.name)+'<small>'+esc(p.sub||'')+'</small></span><span></span></button>').join('')+'</div><div class="lm-acts"><button class="lm-btn lm-quiet" data-place="'+unplacedId()+'">Back</button></div>')}
- function openParcel(){if(!PARCEL)return;const via=F.via&&Rt(F.via),c=via&&costAt(via,PARCEL.kg),trk=F.v['parcel:tracking'],at=Pl(PARCEL.at);
+ function placeSeller(s){mark('seller:'+s);sheet('<h2>'+esc(s)+'</h2><p class="lm-sub">Where are they?</p><h3>Pick a place</h3><div class="lm-opts">'+PLACES.filter(p=>p.kind==='source').map(p=>'<button class="lm-opt" data-put="'+p.id+'" data-s="'+esc(s)+'"><span></span><span>'+esc(p.name)+'<small>'+esc(p.sub||'')+'</small></span><span></span></button>').join('')+'</div><div class="lm-acts"><button class="lm-btn lm-quiet" data-place="'+unplacedId()+'">Back</button></div>')}
+ function openParcel(){if(!PARCEL)return;mark('parcel');const via=F.via&&Rt(F.via),c=via&&costAt(via,PARCEL.kg),trk=F.v['parcel:tracking'],at=Pl(PARCEL.at);
   sheet('<h2>'+num(PARCEL.kg)+' kg from '+esc(PARCEL.seller)+'</h2><p class="lm-sub">'+(via?'Travelling by '+esc(via.name):'Waiting in '+esc(at?at.name:'place'))+'</p>'+factsHTML([PARCEL.purchases+' purchases',PARCEL.ordered?'Ordered '+PARCEL.ordered:'','Goods '+num(PARCEL.usd)+' USD'])+
   '<div class="lm-cells"><div class="lm-cell'+(via?'':' lm-gapc')+'"><i class="lm-lbl">Forwarder</i><b>'+(via?esc(via.name):'Not assigned')+'</b></div>'+
   '<button class="lm-cell'+(trk?'':' lm-gapc')+'" data-fillkey="parcel:tracking"><i class="lm-lbl">Tracking</i><b>'+(trk?esc(trk):'Add a number')+'</b></button>'+
@@ -478,16 +482,17 @@ export function mountLogisticsMap(el,data,opts){
   inp.onchange=()=>take(inp.files[0]);
   d.ondragover=e=>{e.preventDefault();d.classList.add('lm-over')};d.ondragleave=()=>d.classList.remove('lm-over');
   d.ondrop=e=>{e.preventDefault();d.classList.remove('lm-over');take(e.dataTransfer.files[0])}}
- function openPaper(k){const b=BORDERS[k],st=F.paper[k]||{};
+ function openPaper(k){const b=BORDERS[k],st=F.paper[k]||{};if(!b)return;mark('paper:'+k);
   sheet('<h2>'+esc(b.name)+'</h2><p class="lm-sub">'+esc(b.what)+'</p><div class="lm-fld"><input data-in type="text" placeholder="What you found out" value="'+esc(st.note||'')+'"></div>'+dropHTML('paper-'+k,'Drop a photo of the form')+
   '<div class="lm-acts">'+(st.ok?'<button class="lm-btn lm-quiet" data-paperclear="'+k+'">Back to "to confirm"</button>':'<button class="lm-btn lm-quiet" data-close="1">Cancel</button>')+'<div class="lm-rt2"><button class="lm-btn lm-pri" data-papersave="'+k+'">Confirmed</button></div></div>');wireDrop()}
  function fill(rid,f){const r=Rt(rid);if(!r)return;
   if(f==='paper'){if(r.border)openPaper(r.border);return}
+  mark('fill:'+rid+':'+f);
   const cfg={title:LBL[f]+' · '+r.name,sub:(val(r,'from')||'?')+' → '+r.to,key:rid+':'+f,back:rid,cur:val(r,f)};
   if(f==='mode')cfg.type='mode';else if(f==='rate'){cfg.type='rate';cfg.basis=basis(r);cfg.photo=rid}else if(f==='days'){cfg.type='days';cfg.photo=rid}
   else{cfg.type='text';cfg.ph=ASK[f]||'';if(f==='carrier')cfg.photo=rid}
   fillForm(cfg)}
- function fillKey(key,cfg){cfg.key=key;cfg.cur=F.v[key];fillForm(cfg)}
+ function fillKey(key,cfg){mark('key:'+key);cfg.key=key;cfg.cur=F.v[key];fillForm(cfg)}
  function fillForm(c){fillCtx=c;let f='';
   if(c.type==='mode')f='<div class="lm-opts" style="margin-top:16px">'+Object.keys(MODES).map(m=>'<button class="lm-opt" data-setmode="'+m+'" aria-pressed="'+(c.cur===m)+'">'+icon(m)+'<span>'+MODES[m]+'</span><span></span></button>').join('')+'</div>';
   else if(c.type==='rate'){const x=c.cur||{};f='<div class="lm-fld"><input data-in type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="'+(x.n!=null?x.n:'')+'"><select data-cur aria-label="Currency">'+CURS.map(k=>'<option'+((x.cur||'Yuan')===k?' selected':'')+'>'+k+'</option>').join('')+'</select><select data-basis aria-label="Per">'+[['kg','per kg'],['m3','per m³']].map(b=>'<option value="'+b[0]+'"'+(c.basis===b[0]?' selected':'')+'>'+b[1]+'</option>').join('')+'</select></div>'}
@@ -508,10 +513,15 @@ export function mountLogisticsMap(el,data,opts){
   if(go.lane)pick(go.lane);else if(go.route&&go.field)fill(go.route,go.field);else if(go.route)openRoute(go.route);else if(go.place)openPlace(go.place);
   else if(go.key)fillKey(go.key,{title:go.title||g.label,sub:go.sub||'',type:'text',ph:go.ph||''});
   else if(go.panel){const e=$('[data-lm='+go.panel+']');if(e)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}}
+ function openKey(k){if(k==='parcel:tracking'){if(PARCEL)fillKey(k,{title:'Tracking',sub:num(PARCEL.kg)+' kg from '+PARCEL.seller,type:'text',ph:'Tracking number',photo:'parcel'})}else if(k.indexOf('lane:')===0){const l=Ln(k.split(':')[1]);if(l)fillKey(k,{title:l.from+' → '+l.to,sub:l.next||'',type:'text',ph:'What you found out',lane:l.id})}else{const p=Pl(k.split(':')[1]);if(p)fillKey(k,{title:'Hub address · '+p.name,sub:'Where sellers send goods',type:'text',ph:'Address'})}}
+ /** Opens the sheet a history step names, without reporting it back. */
+ function openStep(id){quiet=true;try{if(!id){closeSheet();return}if(id===cur&&!wrap.hidden)return;const i=id.indexOf(':'),kind=i<0?id:id.slice(0,i),rest=i<0?'':id.slice(i+1);
+  if(kind==='route')openRoute(rest);else if(kind==='place')openPlace(rest);else if(kind==='parcel')openParcel();else if(kind==='paper')openPaper(rest);else if(kind==='seller')placeSeller(rest);
+  else if(kind==='fill'){const j=rest.lastIndexOf(':');fill(rest.slice(0,j),rest.slice(j+1))}else if(kind==='key')openKey(rest)}finally{quiet=false}}
  function onClick(e){const t=e.target.closest('button,[data-fill]');if(!t||!root.contains(t))return;const d=t.dataset;
   if(t.classList.contains('lm-sh-x')){closeSheet();return}
   if(d.fill){const i=d.fill.lastIndexOf(':');fill(d.fill.slice(0,i),d.fill.slice(i+1))}
-  else if(d.fillkey){const k=d.fillkey;if(k==='parcel:tracking')fillKey(k,{title:'Tracking',sub:num(PARCEL.kg)+' kg from '+PARCEL.seller,type:'text',ph:'Tracking number',photo:'parcel'});else if(k.indexOf('lane:')===0){const l=Ln(k.split(':')[1]);fillKey(k,{title:l.from+' → '+l.to,sub:l.next||'',type:'text',ph:'What you found out',lane:l.id})}else{const p=Pl(k.split(':')[1]);fillKey(k,{title:'Hub address · '+p.name,sub:'Where sellers send goods',type:'text',ph:'Address'})}}
+  else if(d.fillkey)openKey(d.fillkey);
   else if(d.lane){closeSheet();pick(d.lane)}
   else if(d.pick)pick(d.pick);
   else if(d.go){if(opts.onGo)opts.onGo(d.go)}
@@ -789,6 +799,7 @@ export function mountLogisticsMap(el,data,opts){
  return{
   update(d){if(dead)return;load(d||{});viewsHTML();measure();buildGeom();renderPanels();render()},
   flyTo(id){flyView(id)},
+  show:openStep,
   destroy(){dead=true;cancelAnimationFrame(flyRaf);cancelAnimationFrame(loopRaf);if(ro)ro.disconnect();document.removeEventListener('keydown',onKey);if(root.parentNode)root.parentNode.removeChild(root)}
  };
 }

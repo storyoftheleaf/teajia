@@ -4792,6 +4792,15 @@ CREATE TABLE IF NOT EXISTS ar_handoffs (
 CREATE INDEX IF NOT EXISTS idx_ar_handoffs_teajia ON ar_handoffs(teajia_kind, teajia_id);
 CREATE INDEX IF NOT EXISTS idx_ar_handoffs_source ON ar_handoffs(ar_source_id);
 
--- A film a member photograph carries: a YouTube id or a file beside it (migration 0191, worker/src/familyPhotoStore.ts).
+-- Migration 0191: what the owner fills in on the logistics map (not rates).
+CREATE TABLE IF NOT EXISTS logistics_map_fills (
+  account_id TEXT NOT NULL,
+  fill_key TEXT NOT NULL,
+  value_json TEXT NOT NULL,
+  updated_by TEXT,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (account_id, fill_key)
+);
+-- A film a member photograph carries: a YouTube id or a file beside it (migration 0192, worker/src/familyPhotoStore.ts).
 ALTER TABLE member_photographs ADD COLUMN film_youtube_id TEXT;
 ALTER TABLE member_photographs ADD COLUMN film_key TEXT;
