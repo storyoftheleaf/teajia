@@ -190,7 +190,9 @@ export default function AccountSettingsPage() {
     if (newPassword !== confirmNewPassword) { setPasswordError('New passwords do not match.'); return; }
     setPasswordLoading(true);
     try {
-      await api.auth.changePassword(currentPassword, newPassword);
+      const changed = await api.auth.changePassword(currentPassword, newPassword);
+      // Every older session ended with the old password; this device keeps the new one.
+      if (changed?.token) setToken(changed.token);
       setCurrentPassword('');
       setNewPassword('');
       setConfirmNewPassword('');

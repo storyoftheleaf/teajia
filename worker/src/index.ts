@@ -1886,6 +1886,9 @@ function matchRoute(method: string, path: string, routes: [string, string, Handl
 // old user row remains for historical references and reserves its email.
 const independentLogin = 'NOT EXISTS (SELECT 1 FROM user_google_login_aliases alias WHERE alias.source_user_id = users.id)';
 
+// A well-formed hash of nothing anyone can type: same cost to check as a real one.
+const LOGIN_DECOY_HASH = `pbkdf2:100000:${'00'.repeat(16)}:${'00'.repeat(32)}`;
+
 const handleLogin: Handler = async (request, env) => {
   const body = await request.json() as { email?: string; identifier?: string; password?: string };
   // `identifier` is the preferred field (email or username); `email` kept for backwards compat.
@@ -1917,7 +1920,11 @@ const handleLogin: Handler = async (request, env) => {
     const user = await env.DB.prepare(
       `SELECT * FROM users WHERE (lower(email) = lower(?) OR lower(username) = lower(?)) AND ${independentLogin} LIMIT 1`
     ).bind(identifier, identifier).first();
-    const { verified: dbVerified, isLegacy } = await verifyPasswordHash(password, user?.password_hash as string ?? '');
+    const storedHash = (user?.password_hash as string) ?? '';
+    // An address with no account (or no password) is answered after the same
+    // work as a wrong password, so the wait does not say which addresses exist.
+    if (!storedHash.startsWith('pbkdf2:')) await verifyPasswordHash(password, LOGIN_DECOY_HASH);
+    const { verified: dbVerified, isLegacy } = await verifyPasswordHash(password, storedHash);
     if (user && dbVerified) {
       if (!user.email_verified_at) {
         return restError(403, 'Email verification is required before sign-in', 'email_verification_required');
@@ -2313,9 +2320,30 @@ const handleChangePassword: Handler = async (request, env) => {
   }
 
   const newHash = await hashPasswordPBKDF2(newPassword);
-  await env.DB.prepare('UPDATE users SET password_hash = ?, session_version = session_version + 1 WHERE id = ?').bind(newHash, claims.sub).run();
+  await env.DB.batch([
+    env.DB.prepare('UPDATE users SET password_hash = ?, session_version = session_version + 1 WHERE id = ?').bind(newHash, claims.sub),
+    // A reset link asked for before the change must not undo it.
+    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE user_id = ? AND used = 0').bind(claims.sub),
+  ]);
 
-  return json({ ok: true, message: hasExisting ? 'Password changed successfully' : 'Password set successfully' });
+  // The change ends every session that was open, this one included. The
+  // person who just made it stays in: their device gets the one new session.
+  // Without this the page said "changed" and the next tap signed them out.
+  const fresh = await env.DB.prepare('SELECT email, username, name, role, platform_role, session_version FROM users WHERE id = ?').bind(claims.sub).first();
+  const memberships = await loadMemberships(env, claims.sub);
+  const keptSession = fresh ? await createToken(env.JWT_SECRET, {
+    sub: claims.sub,
+    email: fresh.email as string,
+    role: fresh.role as string,
+    platform_role: (fresh.platform_role as PlatformRole) ?? null,
+    name: fresh.name as string,
+    username: (fresh.username as string | null) ?? null,
+    memberships,
+    active_account_id: claims.active_account_id || memberships[0]?.account_id || null,
+    session_version: Number(fresh.session_version || 0),
+  }) : undefined;
+
+  return json({ ok: true, message: hasExisting ? 'Password changed successfully' : 'Password set successfully', ...(keptSession ? { token: keptSession } : {}) });
 };
 
 // ── Delete Account ──
@@ -2426,11 +2454,28 @@ const handleUpdateProfile: Handler = async (request, env) => {
   const claims = parseToken(token);
   if (!claims) return json({ error: 'Invalid token' }, 401);
 
-  const { name, email, username, phone } = await request.json() as { name?: string; email?: string; username?: string | null; phone?: string };
+  const { name, email: typedEmail, username, phone, email_code } = await request.json() as { name?: string; email?: string; username?: string | null; phone?: string; email_code?: string };
 
-  if (email && email !== claims.email) {
-    const existing = await env.DB.prepare('SELECT id FROM users WHERE lower(email) = lower(?) AND id != ?').bind(email, claims.sub).first();
-    if (existing) return json({ error: 'Email already in use' }, 409);
+  // An email is who the site takes you for: the tasting journal, a seat and
+  // the next Google or code sign-in are all found by it. So a new address is
+  // taken only with the code that was emailed to it (/api/verify/request,
+  // purpose signin). Before 2026-12-16 any signed-in person could type anyone's
+  // address here and be handed a session in that name.
+  const email = typeof typedEmail === 'string' ? typedEmail.trim() : undefined;
+  let emailProven = false;
+  if (email !== undefined) {
+    const current = await env.DB.prepare('SELECT email FROM users WHERE id = ?').bind(claims.sub).first<{ email: string | null }>();
+    if (!current) return json({ error: 'User not found' }, 404);
+    if (email.toLowerCase() !== String(current.email ?? '').toLowerCase()) {
+      if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return restError(400, 'Enter a valid email address', 'validation_failed');
+      const existing = await env.DB.prepare('SELECT id FROM users WHERE lower(email) = lower(?) AND id != ?').bind(email, claims.sub).first();
+      if (existing) return json({ error: 'Email already in use' }, 409);
+      if (!email_code) return restError(403, 'Enter the code sent to your new email to change it.', 'email_code_required');
+      const redeemed = await redeemEmailedCode(env, email.toLowerCase(), 'signin', String(email_code));
+      if (redeemed === 'locked') return restError(429, 'Too many attempts. Please request a new code.', 'email_code_locked');
+      if (redeemed !== 'ok') return restError(400, 'That code is not right, or it has expired.', 'email_code_invalid');
+      emailProven = true;
+    }
   }
 
   // Normalize username: empty string → null (clear); trim otherwise.
@@ -2453,6 +2498,8 @@ const handleUpdateProfile: Handler = async (request, env) => {
   const binds: any[] = [];
   if (name !== undefined) { updates.push('name = ?'); binds.push(name); }
   if (email !== undefined) { updates.push('email = ?'); binds.push(email); }
+  // The new address is proven, and sessions on other devices end with the old one.
+  if (emailProven) updates.push("email_verified_at = datetime('now')", 'session_version = session_version + 1');
   if (normalizedUsername !== undefined) { updates.push('username = ?'); binds.push(normalizedUsername); }
   if (phone !== undefined) { updates.push('phone = ?'); binds.push(phone || null); }
 
@@ -2461,7 +2508,8 @@ const handleUpdateProfile: Handler = async (request, env) => {
   binds.push(claims.sub);
   await env.DB.prepare(`UPDATE users SET ${updates.join(', ')} WHERE id = ?`).bind(...binds).run();
 
-  const updatedUser = await env.DB.prepare('SELECT id, email, username, name, role, phone, admin_request_status, created_at, session_version FROM users WHERE id = ?').bind(claims.sub).first();
+  const updatedUser = await env.DB.prepare('SELECT id, email, username, name, role, phone, admin_request_status, created_at, session_version, platform_role FROM users WHERE id = ?').bind(claims.sub).first();
+  const { platform_role: updatedPlatformRole, ...publicUser } = updatedUser as Record<string, unknown>;
 
   // Issue fresh token with updated claims, preserving account context.
   const memberships = await loadMemberships(env, updatedUser!.id as string);
@@ -2472,14 +2520,15 @@ const handleUpdateProfile: Handler = async (request, env) => {
     sub: updatedUser!.id as string,
     email: updatedUser!.email as string,
     role: updatedUser!.role as string,
+    platform_role: (updatedPlatformRole as PlatformRole) ?? null,
     name: updatedUser!.name as string,
     username: (updatedUser!.username as string | null) ?? null,
     memberships,
     active_account_id: activeAccountId,
-    session_version: Number(updatedUser!.session_version || claims.session_version || 0),
+    session_version: Number(updatedUser!.session_version || 0),
   });
 
-  return json({ token: newToken, user: updatedUser });
+  return json({ token: newToken, user: publicUser });
 };
 
 // ── Request Admin Role ──
@@ -2652,11 +2701,20 @@ const handleForgotPassword: Handler = async (request, env) => {
     message: 'If an account exists for that email, a reset link is on its way.',
   });
 
+  // Found the way sign-in finds it: typed with a capital or a trailing space,
+  // the address used to match nobody and the person waited for a link that was never sent.
   const user = await env.DB.prepare(
-    `SELECT id, email, name FROM users WHERE email = ? AND ${independentLogin}`
-  ).bind(email).first();
+    `SELECT id, email, name FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`
+  ).bind(String(email).trim()).first();
 
   if (!user) return genericResponse;
+
+  // Three links an hour to one person, whoever asks and from wherever, so the
+  // form cannot be used to fill someone's inbox. Counted from the stored rows.
+  const lately = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM password_reset_tokens WHERE user_id = ? AND created_at > datetime('now', '-1 hour')"
+  ).bind(user.id).first<{ n: number }>();
+  if (Number(lately?.n || 0) >= 3) return genericResponse;
 
   // Generate a random reset token (expires in 1 hour)
   const resetToken = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
@@ -2710,7 +2768,8 @@ const handleResetPassword: Handler = async (request, env) => {
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET password_hash = ?, email_verified_at = COALESCE(email_verified_at, datetime('now')), session_version = session_version + 1 WHERE id = ?").bind(newHash, resetRecord.user_id),
     env.DB.prepare("UPDATE account_members SET status = 'active', joined_at = COALESCE(joined_at, datetime('now')) WHERE user_id = ? AND status = 'invited'").bind(resetRecord.user_id),
-    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE id = ?').bind(resetRecord.id),
+    // Every link still out for this person ends with the one that was used.
+    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE user_id = ?').bind(resetRecord.user_id),
   ]);
 
   return json({ ok: true, message: 'Password has been reset successfully. You can now sign in.' });
