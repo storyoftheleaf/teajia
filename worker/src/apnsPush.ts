@@ -29,7 +29,7 @@ export function apnsReady(env: ApnsEnv): boolean {
 
 async function signedToken(env: Required<ApnsEnv>, now: number): Promise<string> {
   if (cached && cached.kid === env.APNS_KEY_ID && now - cached.at < TOKEN_LIFE_MS) return cached.jwt;
-  const pem = env.APNS_KEY_P8.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+  const pem = env.APNS_KEY_P8.replace(/\\n/g, '\n').replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
   const der = Uint8Array.from(atob(pem), ch => ch.charCodeAt(0));
   const key = await crypto.subtle.importKey('pkcs8', der, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   const encode = (value: unknown) => base64url(new TextEncoder().encode(JSON.stringify(value)));

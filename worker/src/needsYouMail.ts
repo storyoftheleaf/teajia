@@ -184,11 +184,18 @@ async function pushToPhones(db: D1Database, push: Push, open: Map<string, Waitin
     if (things.length > 0) {
       if (await sittingNow(db, userId, now.getTime())) continue;
       const note = needsYouPushNote(things);
+      let sentHere = 0;
+      let failedHere = 0;
       for (const phone of theirPhones) {
         const result = await push(phone, note);
         if (result === 'gone') await db.prepare(`DELETE FROM push_devices WHERE token = ?`).bind(phone.token).run();
-        if (result === 'sent') pushed += 1;
+        if (result === 'sent') sentHere += 1;
+        if (result === 'failed') failedHere += 1;
       }
+      pushed += sentHere;
+      // A hiccup at Apple is tried again on the next tick, for an hour; then it is let go.
+      const oldest = Math.min(...things.map(thing => sqlTime(unpushed?.find(row => row.item_key === thing.key)?.first_seen_at ?? '')));
+      if (sentHere === 0 && failedHere > 0 && now.getTime() - oldest < HOUR_MS) continue;
     }
     await db.prepare(`UPDATE needs_you_seen SET pushed_at = ? WHERE user_id = ? AND pushed_at IS NULL`).bind(now.toISOString(), userId).run();
   }
