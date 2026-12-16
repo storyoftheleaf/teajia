@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { ChevronDown, Check, Save } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import type { GuestManagementData } from '../../../types/events';
 import { formatEventDate, formatTime } from './helpers';
 import EventCountdown from '../EventCountdown';
@@ -272,11 +273,11 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
           </div>
         )}
 
-        {/* Journey link */}
+        {/* The guest's own sits. Journey became Your sits (Adrian, 2026-12-02); /journey is the story of Teajia, not theirs. */}
         <div className="flex justify-center mb-8">
-          <a href="/journey" className="text-sm text-tea-text-sec hover:text-tea-gold transition-colors">
-            View your tea journey →
-          </a>
+          <Link to="/account/sits" className="text-sm text-tea-text-sec hover:text-tea-gold transition-colors">
+            Your sits →
+          </Link>
         </div>
 
         {/* Guest count toggle (plus one) */}
