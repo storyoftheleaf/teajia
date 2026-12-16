@@ -199,6 +199,8 @@ interface CoverProps {
   height: number;
   /** The fade covers the whole image (secondary cover) or the lower half (lead). */
   fadeFull?: boolean;
+  /** A person's portrait: the fade climbs higher, so the role and name over it stay readable on any photograph. */
+  fadeTall?: boolean;
   children: ReactNode;
   className?: string;
   testId?: string;
@@ -206,7 +208,7 @@ interface CoverProps {
 }
 
 /** A cover: image behind, fade into the page ground, words at the foot, a thin gold border that brightens on hover. */
-export function Cover({ to, external, image, imageAlt = '', imageOpacity = 1, imagePosition, fallback, height, fadeFull, children, className = '', testId, ariaLabel }: CoverProps) {
+export function Cover({ to, external, image, imageAlt = '', imageOpacity = 1, imagePosition, fallback, height, fadeFull, fadeTall, children, className = '', testId, ariaLabel }: CoverProps) {
   const frame = {
     className: `tj-people-cover relative flex flex-col justify-end overflow-hidden bg-tea-surface text-tea-text ${className}`,
     style: { height, border: `1px solid ${GOLD_LINE}` },
@@ -223,7 +225,7 @@ export function Cover({ to, external, image, imageAlt = '', imageOpacity = 1, im
       <span
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0"
-        style={{ height: fadeFull ? '100%' : '56%', background: 'linear-gradient(to top, rgb(var(--tea-bg-rgb) / 1), rgb(var(--tea-bg-rgb) / 0))' }}
+        style={{ height: fadeFull ? '100%' : fadeTall ? '78%' : '56%', background: 'linear-gradient(to top, rgb(var(--tea-bg-rgb) / 1), rgb(var(--tea-bg-rgb) / 0))' }}
       />
       <span className="relative block p-6">{children}</span>
     </>

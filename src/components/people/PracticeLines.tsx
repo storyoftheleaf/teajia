@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Loader2, Mic, Square } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { contactPath } from '../../lib/contact';
 import { useAuth } from '../../hooks/useAuth';
 import { useStepParam } from '../../hooks/useStepParam';
 import { useVoiceCapture } from '../../hooks/useVoiceCapture';
@@ -38,12 +40,12 @@ export function practiceLinesQueryKey(slug: string, viewer: string | null) {
  * `tone="page"` sits under the cover of /people/:slug; `tone="profile"` sits
  * on the person's own profile in Your Table, with its own heading.
  */
-export function PracticeLines({ slug, tone = 'page' }: { slug: string; tone?: 'page' | 'profile' }) {
+export function PracticeLines({ slug, tone = 'page', name }: { slug: string; tone?: 'page' | 'profile'; /** The person's name, for the line that writes to Teajia about their classes. */ name?: string }) {
   if (!practiceLinesOpen()) return null;
-  return <PracticeLinesOpen slug={slug} tone={tone} />;
+  return <PracticeLinesOpen slug={slug} tone={tone} name={name} />;
 }
 
-function PracticeLinesOpen({ slug, tone }: { slug: string; tone: 'page' | 'profile' }) {
+function PracticeLinesOpen({ slug, tone, name }: { slug: string; tone: 'page' | 'profile'; name?: string }) {
   const { user, isAuthenticated } = useAuth();
   const viewer = isAuthenticated ? user?.email ?? 'signed-in' : null;
   const queryKey = practiceLinesQueryKey(slug, viewer);
@@ -134,6 +136,12 @@ function PracticeLinesOpen({ slug, tone }: { slug: string; tone: 'page' | 'profi
           );
         })}
       </dl>
+      {tone === 'page' && name && lines.doings.includes('teaches') && (
+        <Link to={contactPath(`classes with ${name}`)} data-testid="practice-classes"
+          className="tap-target mt-2 inline-flex min-h-tap items-center font-sans text-ui-13 text-tea-text-sec underline decoration-tea-border underline-offset-4 transition-colors hover:text-tea-text">
+          {W.classes}
+        </Link>
+      )}
       {canEdit && unanswered && !open && <p className="mt-2 text-ui-12 text-tea-text-sec">{W.ownNote}</p>}
     </section>
   );
