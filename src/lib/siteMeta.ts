@@ -34,7 +34,8 @@ const SECTION_TITLES: Record<Section, string> = {
   MAGAZINE: 'Magazine · Teajia',
   SHOP: 'Shop · Teajia',
   OFFERINGS: 'Offerings · Teajia',
-  EVENTS: 'Sessions · Teajia',
+  // The page and both navs call it Tables; only Manage keeps the word Sessions.
+  EVENTS: 'Tables · Teajia',
   YOUR_TABLE: 'Your Table · Teajia',
   ABOUT: 'About · Teajia',
 };
