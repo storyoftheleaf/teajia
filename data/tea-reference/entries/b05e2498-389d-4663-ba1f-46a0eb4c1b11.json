@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-29T12:16:00.382Z",
+  "composedAt": "2026-12-16T00:34:26.212Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -25,12 +25,19 @@
     "productId": "b05e2498-389d-4663-ba1f-46a0eb4c1b11",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "This red tea comes from Lincang, and its maker finished it over charcoal. The maker, Shangming Private Reserve (尚茗私房茶), sells it as leaf from a single ancient tree and puts the tree at over six hundred years."
+        "layer": "grade",
+        "label": "The grade",
+        "text": "Gushu means [old tree](gushu:definition), and on a [red tea](gushu:on-ripe-and-red) it says the leaf was picked from old tea trees instead of plantation bushes. It names the trees, not a style, so it tells you where the leaf came from rather than how it was made. The line most often drawn is [100 years](gushu:age-and-plantation), and plantation tea is the other end: low, clipped bushes set in rows and planted for yield. Old trees give [little leaf](gushu:why-valued), so there is far less of a tea like this than of plantation red, and this one was picked from a single tree."
       },
       {
-        "layer": "grade",
-        "text": "[Gushu](gushu:definition) means old tree. It tells you the leaf came from full-grown trees rather than the low, clipped [plantation bushes](gushu:age-and-plantation) planted in rows for yield, and it says nothing about [how the red tea was made](gushu:on-ripe-and-red). Old trees give little leaf, which is much of [why the trade values it](gushu:why-valued), and leaf kept from a single tree is scarcer still."
+        "layer": "place",
+        "label": "The place",
+        "text": "The leaf comes from Lincang in Yunnan, a province that has made red tea since the late 1930s, when [Dian Hong](red:history) began. Lincang is also where a [2022 study](gushu:age-and-plantation-why) compared leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, 3.43% against 2.81%, and more caffeine, and the soil under the old trees was richer. That is some of the chemistry behind why drinkers seek out old trees."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf was fully oxidised and then finished by traditional charcoal roasting, tan bei in Chinese, where most red tea is simply [dried with hot air](red:making) to end the change. While the leaf oxidises, its catechins join together into [theaflavins and thearubigins](red:making-why), the pigments that give the tea its colour. Thearubigins can make up as much as 60% of the dry weight of a black tea extract, and chemists still have not fully worked out what they are."
       }
     ],
     "notice": {
@@ -41,6 +48,8 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -51,6 +60,10 @@
       "rev": 1
     },
     {
+      "claimId": "gushu:on-ripe-and-red",
+      "rev": 3
+    },
+    {
       "claimId": "gushu:age-and-plantation",
       "rev": 1
     },
@@ -59,11 +72,27 @@
       "rev": 1
     },
     {
-      "claimId": "gushu:on-ripe-and-red",
-      "rev": 3
+      "claimId": "red:history",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation-why",
+      "rev": 1
+    },
+    {
+      "claimId": "red:making",
+      "rev": 1
+    },
+    {
+      "claimId": "red:making-why",
+      "rev": 1
+    },
+    {
+      "claimId": "red:common-impressions",
+      "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-15T10:27:11.147Z"
+  "approvedAt": "2026-12-16T00:36:30.149Z"
 }

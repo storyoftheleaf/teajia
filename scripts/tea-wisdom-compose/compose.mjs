@@ -6,7 +6,7 @@
 // land in data/tea-reference/entries/<productId>.json for Adrian to approve.
 // Nothing is written to the shop.
 //
-//   node scripts/tea-wisdom-compose/compose.mjs --products <public-products.json> [--type Shou] [--ids a,b] [--limit 3]
+//   node scripts/tea-wisdom-compose/compose.mjs --products <public-products.json> [--type Shou] [--ids a,b] [--limit 3] [--exchange <dir>]
 //
 // The product list is read from a file (fetch it once with curl from
 // https://www.teajia.com/api/products/public). Each tea costs two model calls;
@@ -47,6 +47,16 @@ const wisdom = await buildWisdom({
 });
 // Drafts are composed against draft claims too; approving an entry later requires its claims approved.
 const claims = wisdom.draftClaims.map(claim => ({ ...claim, text: claim.pendingText ?? claim.text }));
+
+// Where the claude CLI is not signed in (a cloud session), --exchange <dir> writes each
+// prompt to <dir>/<productId>.<step>.prompt.txt and reads the answer from
+// <dir>/<productId>.<step>.reply.txt, written by another model; a missing answer stops that tea.
+async function ask(model, prompt, productId, step) {
+  if (!args.exchange) return claude(model, prompt);
+  const base = path.join(path.resolve(args.exchange), `${productId}.${step}`);
+  await fs.writeFile(`${base}.prompt.txt`, prompt);
+  try { return await fs.readFile(`${base}.reply.txt`, 'utf8'); } catch { throw new Error(`waiting for ${base}.reply.txt`); }
+}
 
 function claude(model, prompt) {
   return new Promise((resolve, reject) => {
@@ -165,7 +175,7 @@ async function composeOne(product) {
   let problems = [];
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     log(`${product.product_name}: writing (attempt ${attempt})`);
-    const reply = await claude('opus', writePrompt(inputs, problems));
+    const reply = await ask('opus', writePrompt(inputs, problems), product.id, `write${attempt}`);
     await fs.writeFile(path.join(os.tmpdir(), `tea-wisdom-reply-${product.id}.txt`), reply);
     const written = normalised(jsonFrom(reply), product.id, inputs.missing);
     entry = { productId: product.id, paragraphs: written.paragraphs, ...(inputs.fixed.notice ? { notice: inputs.fixed.notice } : {}), missing: inputs.missing };
@@ -174,7 +184,7 @@ async function composeOne(product) {
     log(`${product.product_name}: ${problems.length} check(s) failed: ${problems.map(p => p.problem).join('; ')}`);
   }
   log(`${product.product_name}: checking against the inputs`);
-  const check = jsonFrom(await claude('opus', checkPrompt(inputs, entry)));
+  const check = jsonFrom(await ask('opus', checkPrompt(inputs, entry), product.id, 'check'));
   // A flag must quote words that appear in the entry; anything else is the checker thinking aloud.
   const entryText = entry.paragraphs.map(part => part.text).join(' ');
   const unsupported = (check.unsupported ?? []).filter(flag => typeof flag.words === 'string' && flag.words.trim() && entryText.includes(flag.words.trim()));

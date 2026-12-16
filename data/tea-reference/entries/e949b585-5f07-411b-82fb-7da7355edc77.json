@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-24T07:21:02.215Z",
+  "composedAt": "2026-12-16T00:34:26.163Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2004,
     "origin": "Yiwu, Yunnan, China",
     "stockGrams": 357,
-    "pricePerGramUsd": 0.92,
+    "pricePerGramUsd": 0.89,
     "tags": [
       "mineral",
       "woody"
@@ -22,12 +22,19 @@
     "productId": "e949b585-5f07-411b-82fb-7da7355edc77",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A cake of [raw pu’er](sheng:identity) from Yiwu in Yunnan, made in 2004, which has rested since in Guangzhou’s tea trade. Its leaf was fried in a wok and dried in the sun but never [hot-air dried](sheng:making), so some of its own activity survived, and that is what lets a cake like this keep changing. Without shou’s fermenting pile, raw pu’er [changes slowly in storage](sheng:aging) instead, and because [heat and humidity](sheng:storage) set the pace, where a cake has been kept belongs to its history."
+        "layer": "place",
+        "label": "The place",
+        "text": "This cake was made in 2004 from leaf grown in [Yiwu](greater-yiwu:where-it-is), in the north of Mengla County in Xishuangbanna, on the east side of the Lancang River. Yiwu is one of the old Six Famous Tea Mountains, and its town has long been where tea from the surrounding villages is gathered and processed. Mahei, Mansa and Luoshuidong are among the villages around it where old trees still grow. Yiwu cakes once travelled north on the Tea Horse Road, part of a [trade in pressed tea](sheng:history) that carried pu’er to Tibet and Southeast Asia."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf was made as [raw pu’er](sheng:identity), the branch that skips ripe pu’er’s fast fermentation. It was fried in a wok to [kill the green](sheng:making), rolled and dried in the sun, and because that heat stops most of the leaf’s enzymes but not all, and the leaf is never hot air dried afterwards, what survives lets the tea keep changing for years. The rough tea was then [pressed into a cake](sheng:pressing), a shape first made so tea could travel packed on animals, which also sets how slowly it ages."
       },
       {
         "layer": "age",
-        "text": "At twenty-two years it has passed the twenty that many in the trade wait for before they call raw pu’er [aged](sheng:ageing), though some count from ten. How far it has come depends as much on that storage as on the years."
+        "label": "The years",
+        "text": "Twenty-two years have passed since this cake was pressed, and it rested in Guangzhou’s tea trade. That matters, because a raw pu’er ages through slow oxidation and the work of microbes, so [the store decides how fast it changes](sheng:storage), and the traditional stores of Guangdong, where Guangzhou lies, are warm and humid and move a tea along faster than dry ones. A 2025 study found raw pu’er [changes in steps](sheng:ageing-why), with turning points in the third and eighth years, and this cake left both behind long ago. At twenty-two it sits past the line many in the trade wait for before they call a raw pu’er [aged](sheng:ageing)."
       }
     ],
     "notice": {
@@ -36,12 +43,21 @@
       "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit."
     },
     "missing": [
-      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
+    {
+      "claimId": "greater-yiwu:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:history",
+      "rev": 1
+    },
     {
       "claimId": "sheng:identity",
       "rev": 1
@@ -51,11 +67,15 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:aging",
+      "claimId": "sheng:pressing",
       "rev": 1
     },
     {
       "claimId": "sheng:storage",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing-why",
       "rev": 1
     },
     {
@@ -69,5 +89,6 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-24T07:36:15.348Z"
+  "fixedBy": "Opus 5.5, checker flags fixed by hand 2026-12-16",
+  "approvedAt": "2026-12-16T00:36:32.619Z"
 }
