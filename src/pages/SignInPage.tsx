@@ -4,7 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { Icons } from '../components/Icons';
 import { api, API_URL, ApiError } from '../lib/api';
 import { authPagePath, authReturnTo } from '../lib/authNavigation';
-import { startGoogleSignIn } from '../lib/googleSignInNonce';
+import { googleSignInHref } from '../lib/googleSignInNonce';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useHeldTitle } from '../hooks/useHeldTitle';
 import { keepTeaserFor } from '../lib/keepTeaser';
@@ -167,8 +167,8 @@ export default function SignInPage() {
       </div>}
 
       <a
-        href={`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', destination))}`}
-        onClick={event => { if (keeping) holdSignupEmailConsent(emailUpdates.checked); startGoogleSignIn(event.currentTarget); }}
+        href={googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', destination))}`)}
+        onClick={() => { if (keeping) holdSignupEmailConsent(emailUpdates.checked); }}
         className="flex min-h-tap w-full items-center justify-center gap-3 rounded-md border border-tea-border bg-tea-surface px-3 py-2 text-ui-14 text-tea-text transition-colors hover:bg-tea-elevated"
       >
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">

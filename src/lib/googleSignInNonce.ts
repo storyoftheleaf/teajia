@@ -1,5 +1,5 @@
 // A Google sign-in finishes only in the browser tab that started it. The tab
-// keeps a fresh nonce, sends it with /api/auth/google, and the worker hands it
+// keeps a nonce, sends it with /api/auth/google, and the worker hands it
 // back beside the token (signed into the state). A token from a sign-in that
 // someone else started, sent as a crafted link, comes back with no nonce or
 // theirs, and is refused instead of signing the visitor into their account.
@@ -10,13 +10,18 @@ function freshNonce(): string {
   return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-/** Call from the Continue with Google link's click: remembers a nonce and adds it to the link. */
-export function startGoogleSignIn(link: HTMLAnchorElement): void {
-  const nonce = freshNonce();
-  try { sessionStorage.setItem(KEY, nonce); } catch { return; }
-  const url = new URL(link.href, window.location.href);
+/** The Continue with Google link's address with this tab's nonce added. Keeps one nonce per tab until a
+ * sign-in returns, so it is safe to call on every render, and a middle-click or "open in new tab" still
+ * carries it (no click handler is needed). */
+export function googleSignInHref(href: string): string {
+  let nonce: string | null = null;
+  try {
+    nonce = sessionStorage.getItem(KEY);
+    if (!nonce) { nonce = freshNonce(); sessionStorage.setItem(KEY, nonce); }
+  } catch { return href; }
+  const url = new URL(href, window.location.href);
   url.searchParams.set('nonce', nonce);
-  link.href = url.toString();
+  return url.toString();
 }
 
 /** True only when the returned nonce is the one this tab started with. Spends it either way. */

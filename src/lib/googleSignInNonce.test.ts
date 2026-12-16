@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { googleSignInWasStartedHere, startGoogleSignIn, GOOGLE_SIGN_IN_NONCE_KEY } from './googleSignInNonce';
+import { googleSignInWasStartedHere, googleSignInHref, GOOGLE_SIGN_IN_NONCE_KEY } from './googleSignInNonce';
 
 describe('a Google sign-in finishes only in the tab that started it', () => {
   beforeEach(() => {
@@ -14,12 +14,12 @@ describe('a Google sign-in finishes only in the tab that started it', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('adds the nonce it keeps to the link, and accepts it back once', () => {
-    const link = { href: 'https://www.teajia.com/api/auth/google?return=%2Fsignin' } as HTMLAnchorElement;
-    startGoogleSignIn(link);
-    const sent = new URL(link.href).searchParams.get('nonce');
+    const href = googleSignInHref('https://www.teajia.com/api/auth/google?return=%2Fsignin');
+    const sent = new URL(href).searchParams.get('nonce');
     expect(sent).toMatch(/^[A-Za-z0-9_-]{16,64}$/);
-    expect(new URL(link.href).searchParams.get('return')).toBe('/signin');
+    expect(new URL(href).searchParams.get('return')).toBe('/signin');
     expect(sessionStorage.getItem(GOOGLE_SIGN_IN_NONCE_KEY)).toBe(sent);
+    expect(new URL(googleSignInHref(href)).searchParams.get('nonce')).toBe(sent);
     expect(googleSignInWasStartedHere(sent)).toBe(true);
     expect(googleSignInWasStartedHere(sent)).toBe(false);
   });

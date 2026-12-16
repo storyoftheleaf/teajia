@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { authPagePath, authReturnTo } from '../lib/authNavigation';
-import { startGoogleSignIn } from '../lib/googleSignInNonce';
+import { googleSignInHref } from '../lib/googleSignInNonce';
 import { Icons } from '../components/Icons';
 import { passwordProblem, PASSWORD_HINT, PASSWORD_MIN_LENGTH } from '../../shared/passwordStrength';
 import { API_URL, clearPendingSignup, restorePendingSignup, type PendingSignup } from '../lib/api';
@@ -207,8 +207,8 @@ export default function SignUpPage() {
       {API_URL && (
         <div className="mb-6">
           <a
-            href={`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', destination))}`}
-            onClick={event => { holdSignupEmailConsent(emailUpdates); startGoogleSignIn(event.currentTarget); }}
+            href={googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', destination))}`)}
+            onClick={() => holdSignupEmailConsent(emailUpdates)}
             className="w-full flex items-center justify-center gap-3 py-3 bg-tea-surface rounded-md border border-tea-border text-tea-text text-ui-14 hover:bg-tea-elevated transition-colors"
           >
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
