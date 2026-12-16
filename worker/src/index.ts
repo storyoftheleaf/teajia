@@ -286,7 +286,7 @@ import {
   INQUIRY_MAX_LOCATION, INQUIRY_MAX_NAME, INQUIRY_MAX_NOTE, INQUIRY_MAX_PHONE, INQUIRY_MAX_REF_NUMBER,
   INQUIRY_MAX_REFERRAL, INQUIRY_MAX_REQUEST_BYTES, INQUIRY_MAX_VISION, inquiryFieldTooLong,
   inquiryRequestFingerprint, isValidTrackingToken, NEWSLETTER_MAX_EMAIL, NEWSLETTER_MAX_REQUEST_BYTES,
-  normalizeCartInquiry, redactPublicInquiry, sha256Hex, withoutPausedLines,
+  normalizeCartInquiry, redactPublicInquiry, sha256Hex, unavailableLinesMessage, withoutPausedLines,
 } from './inquiryDomain';
 import { hasTeaAtlasTick, serveAtlas, withTeaAtlasTick } from './atlas';
 import { serveAtlasAdmin } from './atlasAdmin';
@@ -294,7 +294,7 @@ import { workerReleaseResponse, type WorkerReleaseEnv } from './workerRelease';
 import { handleCurateWorkspace } from './curateWorkspaceRoutes';
 import { validateCompassQuoteLink } from './curateQuotes';
 import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutations';
-import { lockSource } from './sourceLock';
+import { lockSource, sourceNeverShown } from './sourceLock';
 import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
 import { RouteRefusal, listFreightBills, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
 import { teaPhotosFromOthers } from './teaPhotosFromOthers';
@@ -1886,6 +1886,9 @@ function matchRoute(method: string, path: string, routes: [string, string, Handl
 // old user row remains for historical references and reserves its email.
 const independentLogin = 'NOT EXISTS (SELECT 1 FROM user_google_login_aliases alias WHERE alias.source_user_id = users.id)';
 
+// A well-formed hash of nothing anyone can type: same cost to check as a real one.
+const LOGIN_DECOY_HASH = `pbkdf2:100000:${'00'.repeat(16)}:${'00'.repeat(32)}`;
+
 const handleLogin: Handler = async (request, env) => {
   const body = await request.json() as { email?: string; identifier?: string; password?: string };
   // `identifier` is the preferred field (email or username); `email` kept for backwards compat.
@@ -1917,7 +1920,11 @@ const handleLogin: Handler = async (request, env) => {
     const user = await env.DB.prepare(
       `SELECT * FROM users WHERE (lower(email) = lower(?) OR lower(username) = lower(?)) AND ${independentLogin} LIMIT 1`
     ).bind(identifier, identifier).first();
-    const { verified: dbVerified, isLegacy } = await verifyPasswordHash(password, user?.password_hash as string ?? '');
+    const storedHash = (user?.password_hash as string) ?? '';
+    // An address with no account (or no password) is answered after the same
+    // work as a wrong password, so the wait does not say which addresses exist.
+    if (!storedHash.startsWith('pbkdf2:')) await verifyPasswordHash(password, LOGIN_DECOY_HASH);
+    const { verified: dbVerified, isLegacy } = await verifyPasswordHash(password, storedHash);
     if (user && dbVerified) {
       if (!user.email_verified_at) {
         return restError(403, 'Email verification is required before sign-in', 'email_verification_required');
@@ -2061,14 +2068,20 @@ const handleVerifySignupEmail: Handler = async (request, env) => {
        AND NOT EXISTS (SELECT 1 FROM user_google_login_aliases alias WHERE alias.source_user_id = u.id)
        AND v.expires_at > datetime('now') ORDER BY v.created_at DESC, v.rowid DESC LIMIT 1`
   ).bind(email).first();
-  if (!challenge || Number(challenge.failed_attempts) >= 3) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
-  const signupTokenValid = await verifyVerificationCode(body.signup_token, challenge.client_nonce_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  if (!challenge) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
+  const signupTokenValid = await verifyVerificationCode(String(body.signup_token), challenge.client_nonce_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
   if (!signupTokenValid) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
-  const valid = await verifyVerificationCode(body.code, challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  // The guess is counted before it is compared (spendCodeAttempt), so a burst
+  // of guesses from the browser that holds the signup token gets three, not
+  // as many as arrive together.
+  const attempts = await spendCodeAttempt(env.DB, 'identity_email_verifications', challenge.id as string);
+  if (attempts === null) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
+  const valid = await verifyVerificationCode(String(body.code), challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
   if (!valid) {
-    await env.DB.prepare(`UPDATE identity_email_verifications SET failed_attempts = failed_attempts + 1,
-      consumed_at = CASE WHEN failed_attempts + 1 >= 3 THEN datetime('now') ELSE consumed_at END WHERE id = ?`)
-      .bind(challenge.id).run();
+    if (attempts >= VERIFICATION_CODE_ATTEMPTS) {
+      await env.DB.prepare(`UPDATE identity_email_verifications SET consumed_at = ? WHERE id = ? AND consumed_at IS NULL`)
+        .bind(new Date().toISOString(), challenge.id).run();
+    }
     return restError(401, 'Invalid or expired verification code', 'verification_invalid');
   }
   const verifiedAt = new Date().toISOString();
@@ -2307,9 +2320,30 @@ const handleChangePassword: Handler = async (request, env) => {
   }
 
   const newHash = await hashPasswordPBKDF2(newPassword);
-  await env.DB.prepare('UPDATE users SET password_hash = ?, session_version = session_version + 1 WHERE id = ?').bind(newHash, claims.sub).run();
+  await env.DB.batch([
+    env.DB.prepare('UPDATE users SET password_hash = ?, session_version = session_version + 1 WHERE id = ?').bind(newHash, claims.sub),
+    // A reset link asked for before the change must not undo it.
+    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE user_id = ? AND used = 0').bind(claims.sub),
+  ]);
 
-  return json({ ok: true, message: hasExisting ? 'Password changed successfully' : 'Password set successfully' });
+  // The change ends every session that was open, this one included. The
+  // person who just made it stays in: their device gets the one new session.
+  // Without this the page said "changed" and the next tap signed them out.
+  const fresh = await env.DB.prepare('SELECT email, username, name, role, platform_role, session_version FROM users WHERE id = ?').bind(claims.sub).first();
+  const memberships = await loadMemberships(env, claims.sub);
+  const keptSession = fresh ? await createToken(env.JWT_SECRET, {
+    sub: claims.sub,
+    email: fresh.email as string,
+    role: fresh.role as string,
+    platform_role: (fresh.platform_role as PlatformRole) ?? null,
+    name: fresh.name as string,
+    username: (fresh.username as string | null) ?? null,
+    memberships,
+    active_account_id: claims.active_account_id || memberships[0]?.account_id || null,
+    session_version: Number(fresh.session_version || 0),
+  }) : undefined;
+
+  return json({ ok: true, message: hasExisting ? 'Password changed successfully' : 'Password set successfully', ...(keptSession ? { token: keptSession } : {}) });
 };
 
 // ── Delete Account ──
@@ -2420,11 +2454,28 @@ const handleUpdateProfile: Handler = async (request, env) => {
   const claims = parseToken(token);
   if (!claims) return json({ error: 'Invalid token' }, 401);
 
-  const { name, email, username, phone } = await request.json() as { name?: string; email?: string; username?: string | null; phone?: string };
+  const { name, email: typedEmail, username, phone, email_code } = await request.json() as { name?: string; email?: string; username?: string | null; phone?: string; email_code?: string };
 
-  if (email && email !== claims.email) {
-    const existing = await env.DB.prepare('SELECT id FROM users WHERE lower(email) = lower(?) AND id != ?').bind(email, claims.sub).first();
-    if (existing) return json({ error: 'Email already in use' }, 409);
+  // An email is who the site takes you for: the tasting journal, a seat and
+  // the next Google or code sign-in are all found by it. So a new address is
+  // taken only with the code that was emailed to it (/api/verify/request,
+  // purpose signin). Before 2026-12-16 any signed-in person could type anyone's
+  // address here and be handed a session in that name.
+  const email = typeof typedEmail === 'string' ? typedEmail.trim() : undefined;
+  let emailProven = false;
+  if (email !== undefined) {
+    const current = await env.DB.prepare('SELECT email FROM users WHERE id = ?').bind(claims.sub).first<{ email: string | null }>();
+    if (!current) return json({ error: 'User not found' }, 404);
+    if (email.toLowerCase() !== String(current.email ?? '').toLowerCase()) {
+      if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return restError(400, 'Enter a valid email address', 'validation_failed');
+      const existing = await env.DB.prepare('SELECT id FROM users WHERE lower(email) = lower(?) AND id != ?').bind(email, claims.sub).first();
+      if (existing) return json({ error: 'Email already in use' }, 409);
+      if (!email_code) return restError(403, 'Enter the code sent to your new email to change it.', 'email_code_required');
+      const redeemed = await redeemEmailedCode(env, email.toLowerCase(), 'signin', String(email_code));
+      if (redeemed === 'locked') return restError(429, 'Too many attempts. Please request a new code.', 'email_code_locked');
+      if (redeemed !== 'ok') return restError(400, 'That code is not right, or it has expired.', 'email_code_invalid');
+      emailProven = true;
+    }
   }
 
   // Normalize username: empty string → null (clear); trim otherwise.
@@ -2447,6 +2498,8 @@ const handleUpdateProfile: Handler = async (request, env) => {
   const binds: any[] = [];
   if (name !== undefined) { updates.push('name = ?'); binds.push(name); }
   if (email !== undefined) { updates.push('email = ?'); binds.push(email); }
+  // The new address is proven, and sessions on other devices end with the old one.
+  if (emailProven) updates.push("email_verified_at = datetime('now')", 'session_version = session_version + 1');
   if (normalizedUsername !== undefined) { updates.push('username = ?'); binds.push(normalizedUsername); }
   if (phone !== undefined) { updates.push('phone = ?'); binds.push(phone || null); }
 
@@ -2455,7 +2508,8 @@ const handleUpdateProfile: Handler = async (request, env) => {
   binds.push(claims.sub);
   await env.DB.prepare(`UPDATE users SET ${updates.join(', ')} WHERE id = ?`).bind(...binds).run();
 
-  const updatedUser = await env.DB.prepare('SELECT id, email, username, name, role, phone, admin_request_status, created_at, session_version FROM users WHERE id = ?').bind(claims.sub).first();
+  const updatedUser = await env.DB.prepare('SELECT id, email, username, name, role, phone, admin_request_status, created_at, session_version, platform_role FROM users WHERE id = ?').bind(claims.sub).first();
+  const { platform_role: updatedPlatformRole, ...publicUser } = updatedUser as Record<string, unknown>;
 
   // Issue fresh token with updated claims, preserving account context.
   const memberships = await loadMemberships(env, updatedUser!.id as string);
@@ -2466,14 +2520,15 @@ const handleUpdateProfile: Handler = async (request, env) => {
     sub: updatedUser!.id as string,
     email: updatedUser!.email as string,
     role: updatedUser!.role as string,
+    platform_role: (updatedPlatformRole as PlatformRole) ?? null,
     name: updatedUser!.name as string,
     username: (updatedUser!.username as string | null) ?? null,
     memberships,
     active_account_id: activeAccountId,
-    session_version: Number(updatedUser!.session_version || claims.session_version || 0),
+    session_version: Number(updatedUser!.session_version || 0),
   });
 
-  return json({ token: newToken, user: updatedUser });
+  return json({ token: newToken, user: publicUser });
 };
 
 // ── Request Admin Role ──
@@ -2646,11 +2701,20 @@ const handleForgotPassword: Handler = async (request, env) => {
     message: 'If an account exists for that email, a reset link is on its way.',
   });
 
+  // Found the way sign-in finds it: typed with a capital or a trailing space,
+  // the address used to match nobody and the person waited for a link that was never sent.
   const user = await env.DB.prepare(
-    `SELECT id, email, name FROM users WHERE email = ? AND ${independentLogin}`
-  ).bind(email).first();
+    `SELECT id, email, name FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`
+  ).bind(String(email).trim()).first();
 
   if (!user) return genericResponse;
+
+  // Three links an hour to one person, whoever asks and from wherever, so the
+  // form cannot be used to fill someone's inbox. Counted from the stored rows.
+  const lately = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM password_reset_tokens WHERE user_id = ? AND created_at > datetime('now', '-1 hour')"
+  ).bind(user.id).first<{ n: number }>();
+  if (Number(lately?.n || 0) >= 3) return genericResponse;
 
   // Generate a random reset token (expires in 1 hour)
   const resetToken = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
@@ -2704,7 +2768,8 @@ const handleResetPassword: Handler = async (request, env) => {
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET password_hash = ?, email_verified_at = COALESCE(email_verified_at, datetime('now')), session_version = session_version + 1 WHERE id = ?").bind(newHash, resetRecord.user_id),
     env.DB.prepare("UPDATE account_members SET status = 'active', joined_at = COALESCE(joined_at, datetime('now')) WHERE user_id = ? AND status = 'invited'").bind(resetRecord.user_id),
-    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE id = ?').bind(resetRecord.id),
+    // Every link still out for this person ends with the one that was used.
+    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE user_id = ?').bind(resetRecord.user_id),
   ]);
 
   return json({ ok: true, message: 'Password has been reset successfully. You can now sign in.' });
@@ -2826,11 +2891,25 @@ const handleGoogleCallback: Handler = async (request, env) => {
     if (user) {
       // A verified email can attach a first Google login. It must not replace
       // an existing binding, including either subject in a linked pair.
+      // A row whose email was never proven (a sign-up nobody finished, a
+      // guest made by a join code) may have been started by someone else in
+      // this person's name. Google has now proven the address, so the row is
+      // theirs, and nothing the stranger holds comes with it: the password is
+      // dropped, sessions already out are ended, and the unfinished sign-up
+      // code is spent. A shop's invitation link is left working (it lives in
+      // password_reset_tokens). A row already proven keeps its password.
       const attached = await env.DB.prepare(
-        `UPDATE users SET google_id = ?, email_verified_at = COALESCE(email_verified_at, datetime('now'))
+        `UPDATE users SET google_id = ?,
+           password_hash = CASE WHEN email_verified_at IS NULL THEN '' ELSE password_hash END,
+           session_version = session_version + CASE WHEN email_verified_at IS NULL THEN 1 ELSE 0 END,
+           email_verified_at = COALESCE(email_verified_at, datetime('now'))
          WHERE id = ? AND google_id IS NULL AND ${independentLogin}`
       ).bind(gUser.id, user.id).run();
       if (!attached.meta.changes) return errRedirect('account_error');
+      if (!user.email_verified_at) {
+        await env.DB.prepare("UPDATE identity_email_verifications SET consumed_at = datetime('now') WHERE user_id = ? AND consumed_at IS NULL").bind(user.id).run();
+      }
+      user = await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(user.id).first() as any;
     }
   }
   if (!user) {
@@ -16444,12 +16523,15 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
     ).bind(accountId, ...linkIds, ...productIds).all() : Promise.resolve({ results: [] }),
     env.DB.prepare('SELECT currency,rate_to_usd FROM exchange_rates').all(),
   ]);
-  if ((productRows.results ?? []).length !== productIds.length) throw new Error('Store or items not found');
+  // A basket is kept in the browser, so it can hold a tea the shop has since
+  // sold out of or taken down. Say which one, so the reader can take it out.
+  const found = new Set(((productRows.results ?? []) as Array<Record<string, any>>)
+    .filter(row => !(sellerUserId && row.owner_user_id && row.owner_user_id !== sellerUserId)).map(row => String(row.id)));
+  if (found.size !== productIds.length) throw new Error(unavailableLinesMessage(items, found));
   const rates = new Map<string, number>((rateRows.results as any[]).map(row => [row.currency, row.rate_to_usd]));
   const freightDefaults = await accountFreightDefaults(env, accountId, rates);
   const products = new Map<string, Record<string, any>>();
   for (const row of (productRows.results ?? []) as Array<Record<string, any>>) {
-    if (sellerUserId && row.owner_user_id && row.owner_user_id !== sellerUserId) throw new Error('Store or items not found');
     const priced = addPricingFields(row, rates, freightDefaults);
     const currency = String(row.cost_currency || '').trim();
     if (row.fixed_retail_price_usd == null && (row.cost_amount == null || (currency && currency.toUpperCase() !== 'UNK' && !lookupRateToUsd(rates, currency)))) {
@@ -16478,9 +16560,21 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
       quantity_unit: product?.type === 'Teaware' ? 'unit' as const : 'g' as const,
       price_at_sale: !product ? 0
         : linkRate != null ? collectionLineTotal(linkRate, quantity) / quantity
-        : quoteInquiryLine(item, product) / quantity,
+        : quoteNamedInquiryLine(item, product, name) / quantity,
     };
   });
+}
+
+/** The same quote, with the tea named in the refusal: a basket of five needs to know which one. */
+function quoteNamedInquiryLine(item: Record<string, any>, product: Record<string, any>, name: string): number {
+  try {
+    return quoteInquiryLine(item, product);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : 'Could not price this request';
+    throw new Error(reason === 'Product price is unavailable'
+      ? `We cannot price ${name} right now. Take it out of your order to send the rest, or ask us about it.`
+      : `${name}: ${reason}`);
+  }
 }
 
 // POST /api/inquiries. An order request that began from a session's thank-you
@@ -21696,6 +21790,63 @@ async function verifyVerificationCode(code: string, signatureHex: string, secret
   return crypto.subtle.verify('HMAC', await verificationHmacKey(secret), signature, new TextEncoder().encode(code));
 }
 
+const VERIFICATION_CODES_PER_HOUR = 5;
+const VERIFICATION_CODES_PER_DAY = 15;
+const VERIFICATION_CODE_ATTEMPTS = 3;
+
+/**
+ * Spend one of a code's three guesses, before the guess is looked at.
+ *
+ * The count used to be read, the code compared, and the count written back.
+ * Guesses sent at the same moment all read "0 so far" and were all compared,
+ * so three guesses was really as many as fit in one burst. Counting first, in
+ * one statement, means the fourth guess finds nothing to spend however the
+ * requests are timed. Returns how many have now been spent, or null when the
+ * code has none left (used, locked or not there).
+ */
+async function spendCodeAttempt(
+  db: D1Database,
+  table: 'verification_challenges' | 'identity_email_verifications',
+  challengeId: string,
+): Promise<number | null> {
+  const spent = await db.prepare(
+    `UPDATE ${table} SET failed_attempts = failed_attempts + 1
+     WHERE id = ? AND consumed_at IS NULL AND failed_attempts < ${VERIFICATION_CODE_ATTEMPTS}
+     RETURNING failed_attempts`
+  ).bind(challengeId).first<{ failed_attempts: number }>();
+  return spent ? Number(spent.failed_attempts) : null;
+}
+
+/**
+ * Check a code that was emailed by /api/verify/request, and use it up.
+ * 'ok' is answered once per code: the row is consumed in the same step.
+ */
+async function redeemEmailedCode(
+  env: Env, contact: string, purpose: 'signin' | 'event', code: string,
+): Promise<'ok' | 'invalid' | 'locked'> {
+  const challenge = await env.DB.prepare(
+    `SELECT id, code_hash, expires_at
+     FROM verification_challenges
+     WHERE contact_normalized = ? AND purpose = ? AND consumed_at IS NULL
+     ORDER BY created_at DESC LIMIT 1`
+  ).bind(contact, purpose).first<{ id: string; code_hash: string; expires_at: string }>();
+  if (!challenge || new Date(challenge.expires_at) <= new Date()) return 'invalid';
+  const attempts = await spendCodeAttempt(env.DB, 'verification_challenges', challenge.id);
+  if (attempts === null) return 'invalid';
+  const codeValid = await verifyVerificationCode(code, challenge.code_hash, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  if (!codeValid) {
+    if (attempts < VERIFICATION_CODE_ATTEMPTS) return 'invalid';
+    await env.DB.prepare(
+      `UPDATE verification_challenges SET consumed_at = datetime('now') WHERE id = ? AND consumed_at IS NULL`
+    ).bind(challenge.id).run();
+    return 'locked';
+  }
+  const consumed = await env.DB.prepare(
+    `UPDATE verification_challenges SET consumed_at = datetime('now') WHERE id = ? AND consumed_at IS NULL`
+  ).bind(challenge.id).run();
+  return consumed.meta?.changes ? 'ok' : 'invalid';
+}
+
 // POST /api/verify/request
 const handleVerifyRequest: Handler = async (request, env) => {
   const verifyIp = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -21722,6 +21873,30 @@ const handleVerifyRequest: Handler = async (request, env) => {
     return new Response(JSON.stringify({
       error: `Please wait ${retryAfter} second${retryAfter === 1 ? '' : 's'} before requesting another code`,
       retry_after: retryAfter,
+    }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } });
+  }
+
+  // One address is sent only so many codes. Each code allows three guesses, so
+  // without this a script asking every minute gets thousands of guesses a day
+  // at one person's sign-in, and fills their inbox while it does. The count
+  // is the stored challenges, so it holds across every isolate.
+  const sentLately = await env.DB.prepare(
+    `SELECT SUM(CASE WHEN created_at > datetime('now', '-1 hour') THEN 1 ELSE 0 END) AS last_hour,
+            COUNT(*) AS last_day,
+            CAST(strftime('%s', 'now') AS INTEGER) - CAST(strftime('%s', MIN(CASE WHEN created_at > datetime('now', '-1 hour') THEN created_at END)) AS INTEGER) AS oldest_hour_age
+     FROM verification_challenges
+     WHERE contact_normalized = ? AND purpose = ? AND created_at > datetime('now', '-1 day')`
+  ).bind(contact, purpose).first<{ last_hour: number | null; last_day: number | null; oldest_hour_age: number | null }>();
+  const hourFull = Number(sentLately?.last_hour || 0) >= VERIFICATION_CODES_PER_HOUR;
+  if (hourFull || Number(sentLately?.last_day || 0) >= VERIFICATION_CODES_PER_DAY) {
+    const retryAfter = hourFull ? Math.min(3600, Math.max(60, 3600 - Math.max(0, Number(sentLately?.oldest_hour_age) || 0))) : 3600;
+    return new Response(JSON.stringify({
+      error: hourFull
+        ? `Too many codes were sent to this address. Try again in ${Math.ceil(retryAfter / 60)} minutes.`
+        : 'Too many codes were sent to this address today. Try again tomorrow.',
+      code: 'too_many_codes',
+      retry_after: retryAfter,
+      retryable: false,
     }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } });
   }
 
@@ -21777,33 +21952,10 @@ const handleVerifyConfirm: Handler = async (request, env) => {
   if (!contact || !body.code) return json({ error: 'contact and code are required' }, 400);
   if (!['signin', 'event'].includes(purpose)) return json({ error: 'purpose must be signin or event' }, 400);
 
-  const challenge = await env.DB.prepare(
-    `SELECT id, code_hash, expires_at, failed_attempts, consumed_at
-     FROM verification_challenges
-     WHERE contact_normalized = ? AND purpose = ? AND consumed_at IS NULL
-     ORDER BY created_at DESC LIMIT 1`
-  ).bind(contact, purpose).first();
   const genericError = { error: 'Invalid or expired verification code' };
-  if (!challenge || Number(challenge.failed_attempts) >= 3 || new Date(challenge.expires_at as string) <= new Date()) return json(genericError, 401);
-  const codeValid = await verifyVerificationCode(body.code, challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
-  if (!codeValid) {
-    const nextFailedAttempts = Number(challenge.failed_attempts) + 1;
-    await env.DB.prepare(
-      `UPDATE verification_challenges
-       SET failed_attempts = failed_attempts + 1,
-           consumed_at = CASE WHEN failed_attempts + 1 >= 3 THEN datetime('now') ELSE consumed_at END
-       WHERE id = ? AND consumed_at IS NULL`
-    ).bind(challenge.id).run();
-    return nextFailedAttempts >= 3
-      ? json({ error: 'Too many attempts. Please request a new code.' }, 429)
-      : json(genericError, 401);
-  }
-  const consumed = await env.DB.prepare(
-    `UPDATE verification_challenges SET consumed_at = datetime('now')
-     WHERE id = ? AND code_hash = ? AND consumed_at IS NULL
-       AND expires_at > datetime('now') AND failed_attempts < 3`
-  ).bind(challenge.id, challenge.code_hash).run();
-  if (!consumed.meta?.changes) return json(genericError, 401);
+  const redeemed = await redeemEmailedCode(env, contact, purpose, String(body.code));
+  if (redeemed === 'locked') return json({ error: 'Too many attempts. Please request a new code.' }, 429);
+  if (redeemed !== 'ok') return json(genericError, 401);
 
   if (purpose === 'signin') {
     let user = await env.DB.prepare(`SELECT id, email, username, name, role, platform_role, session_version, email_verified_at FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`).bind(contact).first();
@@ -24849,9 +25001,13 @@ async function sendPaymentClaimEmail(env: Env, input: {
 }): Promise<void> {
   if(await suppressVerificationNotifications(env.DB,input.accountId))return;
   if (!env.SENDER_EMAIL || !env.RESEND_API_KEY) return;
-  const account = await env.DB.prepare('SELECT name, contact_email FROM accounts WHERE id = ?')
-    .bind(input.accountId).first() as { name?: string | null; contact_email?: string | null } | null;
-  const recipient = (account?.contact_email || '').trim() || (env.SENDER_EMAIL || '').trim();
+  // The same rule as an order notice (orderNoticeRecipient.ts): a personal
+  // seller's report goes to that seller and never to Teajia's inbox, which
+  // would hand the buyer's name, contact and note to someone who is not
+  // their seller.
+  const account = await env.DB.prepare(ORDER_NOTICE_ACCOUNT_SQL)
+    .bind(input.accountId).first() as ({ name?: string | null } & OrderNoticeAccount) | null;
+  const recipient = orderNoticeRecipient(account, env.SENDER_EMAIL);
   if (!recipient) return;
   const storeName = account?.name || 'Teajia';
   // /admin/orders redirects to the activity page's orders tab, which reads
@@ -29793,6 +29949,15 @@ async function resolvePayAccess(
          FROM payment_share_links WHERE token = ? AND contributor_id = ?`
     ).bind(rawToken, contributor.id).first<PayShareLinkRow>();
   }
+  // An invoice's link asks for that invoice's money. Once the invoice is
+  // cancelled (void, and perhaps deleted after: only a void invoice can be)
+  // the link says so, and no longer hands out transfer details or an amount.
+  let cancelled = false;
+  if (link?.invoice_id) {
+    const state = await env.DB.prepare('SELECT status, deleted_at FROM invoices WHERE id = ? AND account_id = ?')
+      .bind(link.invoice_id, link.account_id).first<{ status: string | null; deleted_at: string | null }>();
+    cancelled = !state || Boolean(state.deleted_at) || state.status === 'Void';
+  }
   let grant: { id: string; status: 'pending' | 'approved' } | null = null;
   if (viewer) {
     grant = await env.DB.prepare(
@@ -29804,9 +29969,11 @@ async function resolvePayAccess(
     hasApprovedGrant: grant?.status === 'approved',
     hasValidLink: Boolean(link),
   });
-  const refusal = link?.invoice_id
-    ? checkoutPaymentRefusal((await loadCheckoutPaymentHolds(env, [link.invoice_id])).get(link.invoice_id))
-    : null;
+  const refusal = cancelled
+    ? { error: 'This order has been cancelled', code: 'invoice_void' }
+    : link?.invoice_id
+      ? checkoutPaymentRefusal((await loadCheckoutPaymentHolds(env, [link.invoice_id])).get(link.invoice_id))
+      : null;
   return { decision, link, grant, refusal };
 }
 
@@ -29953,8 +30120,10 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
   if (!contributor) return json({ error: 'Contributor not found' }, 404);
   const body = await request.json().catch(() => ({})) as { token?: unknown };
   const token = typeof body.token === 'string' ? body.token : null;
-  const { link } = await resolvePayAccess(env, contributor, auth, token);
+  const { link, refusal } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice to keep' }, 404);
+  // The page of a cancelled invoice no longer opens, so there is nothing on it to save.
+  if (refusal?.code === 'invoice_void') return json(refusal, 409);
   const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id);
   if (!kept.ok) return json({ error: kept.error, ...(kept.code ? { code: kept.code } : {}) }, kept.status);
   const keptTeas = await keptTeasOfInvoice(env, link.account_id, link.invoice_id);
@@ -29993,6 +30162,28 @@ const handlePayLinkPaymentClaim: Handler = async (request, env, params) => {
   });
 };
 
+// Who may change an invoice from its own pay link: the same people Manage
+// lets do it there (requireBundle('sell')), reached without an account
+// header. The person the invoice names as its seller or payee, the page's own
+// contributor, the shop's owner, and staff who hold Sell. Being some other
+// member of the shop is not enough.
+async function sellsPayLinkInvoice(
+  env: Env, link: PayShareLinkRow, userId: string, contributorUserId: string | null,
+): Promise<boolean> {
+  if (!link.invoice_id) return false;
+  if (contributorUserId && contributorUserId === userId) return true;
+  const named = await env.DB.prepare(
+    `SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND (sold_by_user_id = ? OR payment_recipient_user_id = ?)`
+  ).bind(link.invoice_id, link.account_id, userId, userId).first();
+  if (named) return true;
+  const member = await env.DB.prepare(
+    `SELECT am.role, am.permissions, a.kind FROM account_members am JOIN accounts a ON a.id = am.account_id
+      WHERE am.account_id = ? AND am.user_id = ? AND am.status = 'active'`
+  ).bind(link.account_id, userId).first<{ role: 'owner' | 'staff' | 'viewer'; permissions: string | null; kind: string | null }>();
+  if (!member) return false;
+  return resolveBundles(member.role, (member.kind || 'location') as 'platform' | 'location' | 'master', member.permissions).includes('sell');
+}
+
 // POST /api/public/people/:slug/pay-access/discount { token, percent }
 // The shop's own view of an invoice's pay sheet offers a percent off
 // (invoiceDiscount.ts). Only the shop that sent it; 0 takes it off.
@@ -30005,7 +30196,7 @@ const handleSetPayInvoiceDiscount: Handler = async (request, env, params) => {
   const token = typeof body.token === 'string' ? body.token : null;
   const { link } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice' }, 404);
-  if (!await sendsInvoice(env, link.account_id, link.invoice_id, auth.userId, contributor.user_id)) {
+  if (!await sellsPayLinkInvoice(env, link, auth.userId, contributor.user_id)) {
     return json({ error: 'Only the shop that sent this invoice can offer a discount' }, 403);
   }
   const percent = discountPercent(body.percent);
@@ -30031,7 +30222,7 @@ const handleMarkPayInvoicePaid: Handler = async (request, env, params) => {
   const token = typeof body.token === 'string' ? body.token : null;
   const { link } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice' }, 404);
-  if (!await sendsInvoice(env, link.account_id, link.invoice_id, auth.userId, contributor.user_id)) {
+  if (!await sellsPayLinkInvoice(env, link, auth.userId, contributor.user_id)) {
     return json({ error: 'Only the shop that sent this invoice can mark it paid' }, 403);
   }
   const member = await env.DB.prepare(
@@ -31546,7 +31737,9 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
       // The shop's photos ride along so the link looks like the shop. A tea's
       // shop address is given only when the tea is on the shop's shelf; a
       // private tea stays private.
-      const { additional_images, product_slug, in_shop, lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name, ...rest } = i;
+      // How much is on the shelf stays with the shop: the link says only
+      // whether a tea can be had (out_of_stock), never the grams or pieces.
+      const { additional_images, product_slug, in_shop, lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name, stock_grams: _grams, quantity_units: _pieces, ...rest } = i;
       return {
         ...rest,
         ...linkTeaDetail({ lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name }),
@@ -32003,12 +32196,12 @@ const handleConfirmCollectionPicks: Handler = async (request, env, params) => {
   if (!coll || coll.status === 'archived') return json({ error: 'No longer available' }, 410);
   const accountId = coll.account_id;
 
-  const body = await request.json() as {
+  const body = (await request.json().catch(() => null) ?? {}) as {
     picks?: Array<{ item_id?: string; quantity?: number | string; note?: string }>;
     contact_name?: string;
     contact_phone?: string;
   };
-  const picks = Array.isArray(body.picks) ? body.picks : [];
+  const picks = Array.isArray(body.picks) ? body.picks.filter(pick => pick && typeof pick === 'object') : [];
   if (picks.length === 0) return json({ error: 'No picks submitted' }, 400);
 
   // Resolve the recipient. Person/tag publications snapshot recipients_json as
@@ -36751,7 +36944,7 @@ const protectedHandler = {
  */
 async function mayViewSource(request: Request, env: Env): Promise<boolean> {
   const path = new URL(request.url).pathname;
-  if (path.startsWith('/mcp/public')) return false;
+  if (sourceNeverShown(path)) return false;
   if (path === '/mcp' || path.startsWith('/mcp/')) {
     // The private connector's token may be a viewer's or a staff member's with
     // read scopes, whose tools name vendors: decide by the token's own person.

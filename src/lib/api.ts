@@ -1873,7 +1873,7 @@ export const api = {
         body: JSON.stringify({ currentPassword, newPassword }),
       });
     },
-    updateProfile: async (data: { name?: string; email?: string; username?: string | null; phone?: string }) => {
+    updateProfile: async (data: { name?: string; email?: string; username?: string | null; phone?: string; email_code?: string }) => {
       return authedFetch(`${API_URL}/api/auth/profile`, {
         method: 'PUT',
         body: JSON.stringify(data),
@@ -3402,6 +3402,7 @@ export const api = {
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
+        if (res.status === 429) throw new Error('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.');
         throw new Error(error?.error || 'Your order request could not be saved. Please try again.');
       }
       const saved = await res.json();

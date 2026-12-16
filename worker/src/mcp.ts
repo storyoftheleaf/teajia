@@ -1349,18 +1349,22 @@ async function toolSearchTea(env: Env, auth: McpAuth, args: any) {
       LIMIT ?`
   ).bind(accountId, SEARCH_CANDIDATE_CEILING + 1).all();
 
+  // A tea is found by its vendor's name only by someone who may see the
+  // vendor. Otherwise searching a seller's name would list their teas, with
+  // the name taken off each answer but the link plain (sourceLock.ts).
+  const maySeeSource = await curateManagerAccess(env, auth);
   const productsTruncated = results.length > SEARCH_CANDIDATE_CEILING;
   const scored = (results as unknown as ProductRow[])
     .slice(0, SEARCH_CANDIDATE_CEILING)
     .map(p => ({
       product: p,
-      score: scoreMatch(query, [p.given_name, p.product_name, p.chinese_name, p.origin_region, p.vendor, p.year]),
+      score: scoreMatch(query, [p.given_name, p.product_name, p.chinese_name, p.origin_region, maySeeSource ? p.vendor : null, p.year]),
     }))
     .filter(s => s.score > 0.3)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);
 
-  const curate = await curateManagerAccess(env, auth)
+  const curate = maySeeSource
     ? await searchCurateHoldings(env, accountId, query, limit, auth.userId)
     : { holdings: [], truncated: false };
 

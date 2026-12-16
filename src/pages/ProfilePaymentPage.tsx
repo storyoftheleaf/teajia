@@ -22,7 +22,7 @@ import { recallPayOrderToken } from '../components/shared/payOrderHandoff';
 import { useAuth } from '../hooks/useAuth';
 import { PayInvoicePaid } from '../components/profile/PayInvoicePaid';
 import { formatUsd } from '../components/shared/paymentClaimDomain';
-import { api } from '../lib/api';
+import { api, ApiError } from '../lib/api';
 
 // /people/:slug/pay. Pay is private, and approval is permanent.
 //
@@ -164,7 +164,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
 
   if (!auth.isSessionReady || accessQuery.isLoading) return <PaymentPageLoading />;
   if (accessQuery.isError || !access) {
-    return <Unavailable onRetry={() => accessQuery.refetch()} message={accessQuery.error instanceof Error ? accessQuery.error.message : 'The payment page could not be loaded.'} />;
+    return <Unavailable refusal={payRefusal(accessQuery.error)} onRetry={() => accessQuery.refetch()} message={accessQuery.error instanceof Error ? accessQuery.error.message : 'The payment page could not be loaded.'} />;
   }
 
   const first = firstName(access.contributor.display_name);
@@ -217,7 +217,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
 
   // ── The sheet ───────────────────────────────────────────────────────────
   if (query.isLoading) return <PaymentPageLoading />;
-  if (query.isError || !query.data) return <Unavailable message={query.error instanceof Error ? query.error.message : 'The payment methods could not be loaded.'} onRetry={() => query.refetch()} />;
+  if (query.isError || !query.data) return <Unavailable refusal={payRefusal(query.error)} message={query.error instanceof Error ? query.error.message : 'The payment methods could not be loaded.'} onRetry={() => query.refetch()} />;
   const data = query.data;
   const associationRows = data.contributor.associations ?? [];
   const visibleCount = data.methods.filter(method => method.is_published).length;
@@ -379,4 +379,8 @@ function Sheet({ portrait, closeHref, children, testId }: { portrait: string | n
 }
 
 function PaymentPageLoading() { return <main className="mx-auto w-full max-w-2xl animate-pulse pb-nav-gap-lg"><div className="h-[220px] w-full bg-tea-surface" /><div className="mt-2 h-96 rounded-t-[12px] bg-tea-surface" /></main>; }
-function Unavailable({ onRetry }: { message: string; onRetry: () => void }) { return <main className="mx-auto w-full max-w-2xl px-4 py-20 pb-nav-gap-lg text-center md:px-6"><h1 className="font-display text-ui-26 text-tea-text">Payment page unavailable</h1><p role="alert" className="subtitle mt-3 text-tea-text-sec">We could not load the payment page. Nothing has been changed.</p><button type="button" onClick={onRetry} className="tap-target mt-5 text-ui-13 text-tea-gold hover:text-tea-gold-lt">Retry</button></main>; }
+// A refusal the worker put into words (a cancelled order, one the store has
+// not confirmed, an expired hold) is said as it is and has nothing to retry.
+// Anything else is a failed load.
+function Unavailable({ refusal, onRetry }: { message: string; refusal?: string | null; onRetry: () => void }) { return <main className="mx-auto w-full max-w-2xl px-4 py-20 pb-nav-gap-lg text-center md:px-6"><h1 className="font-display text-ui-26 text-tea-text">Payment page unavailable</h1><p role="alert" className="subtitle mt-3 text-tea-text-sec" data-testid="pay-unavailable-reason">{refusal || 'We could not load the payment page. Nothing has been changed.'}</p>{!refusal && <button type="button" onClick={onRetry} className="tap-target mt-5 text-ui-13 text-tea-gold hover:text-tea-gold-lt">Retry</button>}</main>; }
+function payRefusal(error: unknown): string | null { return error instanceof ApiError && error.status === 409 && typeof error.data?.code === 'string' ? error.message : null; }

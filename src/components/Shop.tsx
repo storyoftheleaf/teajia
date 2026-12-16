@@ -290,7 +290,14 @@ export const Shop: React.FC<ShopProps> = ({
   const browseLoading = showUnpublished ? unpublishedStock.isPending : isLoading;
   const browseError = showUnpublished ? unpublishedStock.isError : isError;
   const browseRetry = showUnpublished ? () => { void unpublishedStock.refetch(); } : onRetry;
-  const browseErrorMessage = showUnpublished ? unpublishedStock.error?.message : error?.message;
+  // The owner's preview keeps the server's own words. A visitor does not get
+  // "Request failed (503)" or a limiter's "Too many requests" as the reason
+  // the shop is empty: an answer from the server that is not the teas reads
+  // as one plain sentence, and a connection fault keeps its own.
+  const browseErrorMessage = showUnpublished ? unpublishedStock.error?.message
+    : error && typeof (error as { status?: unknown }).status === 'number'
+      ? 'The shop is not answering right now. Please try again in a moment.'
+      : error?.message;
   const threadedTea = useMemo(() => {
     if (!thread) return browseTea;
     return browseTea.filter(item => {

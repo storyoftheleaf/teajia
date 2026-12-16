@@ -330,6 +330,17 @@ describe('website order requests', () => {
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 1 });
   });
 
+  it('refuses a reference that is a sentence or a link, since it becomes an email subject', async () => {
+    const db = seed();
+    for (const ref_number of ['You have won, open evil.example/claim', 'TJ 1', 'http://evil.example']) {
+      const response = await create(db, payload({ ref_number }));
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'Order reference is not valid' });
+    }
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get()).toEqual({ n: 0 });
+    expect((await create(db, payload({ ref_number: 'TJ-20261216-1A2B3C4D' }))).status).toBe(201);
+  });
+
   it('rejects inconsistent pack counts before saving', async () => {
     const db = seed();
     const body = payload();
@@ -342,7 +353,18 @@ describe('website order requests', () => {
     db.sqlite.exec("UPDATE products SET cost_currency = 'MISSING' WHERE id = 'tea'");
     const response = await create(db);
     expect(response.status).toBe(400);
-    expect(await response.json()).toMatchObject({ error: 'Product price is unavailable' });
+    expect(await response.json()).toMatchObject({ error: 'We cannot price Red tea right now. Take it out of your order to send the rest, or ask us about it.' });
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 0 });
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get()).toEqual({ n: 0 });
+  });
+
+  it('names the tea a saved basket still holds after the shop stopped offering it', async () => {
+    const db = seed();
+    const body = payload();
+    body.items.push({ id: 'gone', name: 'Last year’s oolong', category: 'tea', storeSlug: 'shop', quantityGrams: 25, packGrams: 25, packs: 1, pricePerGram: 0.4, totalPrice: 12 });
+    const response = await create(db, body);
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'Last year’s oolong is no longer offered here. Take it out of your order and send the rest.' });
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 0 });
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get()).toEqual({ n: 0 });
   });
