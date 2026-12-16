@@ -17,6 +17,8 @@ export type PublicSitRecap = {
    * Absent on an older answer, and on a casual sit.
    */
   poured_with?: { name: string; slug: string | null }[];
+  /** The tea space it was held in, only when that space is shown on Tea spaces. Absent on an older answer and a casual sit. */
+  space?: { id: string; name: string } | null;
   note: { text: string; by: SessionSignature | null } | null;
   galleryPhoto: string | null;
   teas: PublicRecapTea[];

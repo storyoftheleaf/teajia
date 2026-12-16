@@ -5,393 +5,6 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "white:grades",
-    "pageId": "white",
-    "sectionKey": "grades",
-    "label": "The kinds of white tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [
-      {
-        "original": "白毫银针",
-        "pinyin": "báiháo yínzhēn",
-        "gloss": "Silver Needle"
-      },
-      {
-        "original": "白牡丹",
-        "pinyin": "bái mǔdān",
-        "gloss": "White Peony"
-      },
-      {
-        "original": "贡眉",
-        "pinyin": "gòng méi",
-        "gloss": "Gong Mei"
-      },
-      {
-        "original": "寿眉",
-        "pinyin": "shòu méi",
-        "gloss": "Shou Mei"
-      }
-    ],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. A grade name says how the leaf was picked; it says nothing about where it grew.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. A grade name says how the leaf was picked; it says nothing about where it grew.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "white:history",
-    "pageId": "white",
-    "sectionKey": "history",
-    "label": "How white tea began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "White tea in its present form is a Fujian tea of roughly the last two centuries, from the late Qing dynasty. Older Chinese writings use the name white tea for other teas, and the exact year and place of the first white tea are not settled.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "White tea in its present form is a Fujian tea of roughly the last two centuries, from the late Qing dynasty. Older Chinese writings use the name white tea for other teas, and the exact year and place of the first white tea are not settled.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "white:making",
-    "pageId": "white",
-    "sectionKey": "making",
-    "label": "How white tea is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Withering is the step that makes white tea. The leaf is spread out and left to lose its water slowly, over roughly one to three days, and in that time small changes soften its grassy edge and shape its aroma and taste. It can be withered in the sun, indoors in moving air, or indoors with gentle warmth, and many makers combine them, choosing by the weather. Too short a wither leaves the tea grassy and bitter; too long leaves it thin and dull, and the maker judges by the leaf’s softness and smell. The leaf is then dried at low heat until it keeps, and sorted.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Withering is the step that makes white tea. The leaf is spread out and left to lose its water slowly, over roughly one to three days, and in that time small changes soften its grassy edge and shape its aroma and taste. It can be withered in the sun, indoors in moving air, or indoors with gentle warmth, and many makers combine them, choosing by the weather. Too short a wither leaves the tea grassy and bitter; too long leaves it thin and dull, and the maker judges by the leaf’s softness and smell. The leaf is then dried at low heat until it keeps, and sorted.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "white:notice-aged",
-    "pageId": "white",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged white tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Honey, dried fruit or jujube, something herbal and woody, a rounder, thicker body and a darker, redder liquor, with less lift in the aroma than a young tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Honey, dried fruit or jujube, something herbal and woody, a rounder, thicker body and a darker, redder liquor, with less lift in the aroma than a young tea.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "white:pressing",
-    "pageId": "white",
-    "sectionKey": "pressing",
-    "label": "Pressed white tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "White tea was sold loose until recently. Pressed cakes appeared in the 2000s and became common in the 2010s, mostly made from Shou Mei and Gong Mei, because a cake is easier to keep. Pressed and kept, white tea moves from light and floral towards something deeper and sweeter.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "White tea was sold loose until recently. Pressed cakes appeared in the 2000s and became common in the 2010s, mostly made from Shou Mei and Gong Mei, because a cake is easier to keep. Pressed and kept, white tea moves from light and floral towards something deeper and sweeter.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wild:definition",
-    "pageId": "wild",
-    "sectionKey": "definition",
-    "label": "What wild means on a tea",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wild"
-    },
-    "terms": [
-      {
-        "original": "野生",
-        "pinyin": "yěshēng",
-        "gloss": "wild"
-      },
-      {
-        "original": "荒野",
-        "pinyin": "huāngyě",
-        "gloss": "wild-grown; a planted garden left untended"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wild",
-    "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. A good deal of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye: abandoned gardens, which is about being left alone rather than being wild. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wild",
-        "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. A good deal of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye: abandoned gardens, which is about being left alone rather than being wild. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is backed by the research: huang ye means planted gardens later abandoned and is not truly wild tea (agreed by 4 of 5 and 3 of 5 sources), true wild tea is rarely sold, and sellers use the two words loosely. The text keeps the grade apart from type and place, adds no family or style, uses no em dashes, and opens on a real fact in plain, direct words.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wild:ye-fang",
-    "pageId": "wild",
-    "sectionKey": "ye-fang",
-    "label": "Ye fang on a label",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wild"
-    },
-    "terms": [
-      {
-        "original": "野放",
-        "pinyin": "yěfàng",
-        "gloss": "let go wild; planted trees left untended"
-      },
-      {
-        "original": "野生",
-        "pinyin": "yěshēng",
-        "gloss": "wild"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ye fang on a wild tea's label",
-    "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ye fang on a wild tea's label",
-        "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
-        "approvedAt": "2026-12-11",
-        "reason": "Adrian approved Wild Bulang Mountain 1990's write-up naming ye fang, 2026-12-11 (thread: Correct Wild Bulang 1990 to sheng)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuliang-mountain:common-impressions",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What sellers and writers most often note in the cup across the whole range; general, not any one lot",
-    "text": "Sellers and tea writers most often describe a fragrant tea, with floral notes such as orchid, and a soft, fairly gentle cup with little bitterness. Some describe a fuller, sweeter body, and some find the tea thin. Reports differ because the range is so large and the teas come from different parts of it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What sellers and writers most often note in the cup across the whole range; general, not any one lot",
-        "text": "Sellers and tea writers most often describe a fragrant tea, with floral notes such as orchid, and a soft, fairly gentle cup with little bitterness. Some describe a fuller, sweeter body, and some find the tea thin. Reports differ because the range is so large and the teas come from different parts of it.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuliang-mountain:land-and-climate",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "land-and-climate",
-    "label": "A wet, forested mountain",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and forest of the range in general; not any one garden or county",
-    "text": "The range has a monsoon climate: a warm, rainy summer and a drier, misty winter, with large swings between day and night. Climate changes a lot from the valley floors to the high ridges, so the tea on one part of the range can differ from another. Much of it is still forest, and part is a national nature reserve. Old tea trees sit in that forest and in small gardens near villages.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Climate and forest of the range in general; not any one garden or county",
-        "text": "The range has a monsoon climate: a warm, rainy summer and a drier, misty winter, with large swings between day and night. Climate changes a lot from the valley floors to the high ridges, so the tea on one part of the range can differ from another. Much of it is still forest, and part is a national nature reserve. Old tea trees sit in that forest and in small gardens near villages.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuliang-mountain:name",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "name",
-    "label": "What the name means",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "无量",
-        "pinyin": "wúliàng",
-        "gloss": "without measure"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the name Wuliang means; the timing of its use on wrappers is stated as not established",
-    "text": "Wuliang means “without measure.” The trade explains it as a name for a mountain too tall and wide to measure. When the name began to appear on tea wrappers is not established.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the name Wuliang means; the timing of its use on wrappers is stated as not established",
-        "text": "Wuliang means “without measure.” The trade explains it as a name for a mountain too tall and wide to measure. When the name began to appear on tea wrappers is not established.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuliang-mountain:on-a-label",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "on-a-label",
-    "label": "Wuliang on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What a Wuliang Mountain label does and does not tell the buyer, and how Kunlu and Qianjiazhai relate to the range",
-    "text": "Wuliang Mountain on a label points to a whole range, and a label rarely says which county or village the leaf came from. Kunlu Mountain in Ning’er is a spur of the same range and has its own page. Qianjiazhai in Zhenyuan, home of a famous wild tea tree, is most often placed in the Ailao Mountains, not in Wuliang, though Zhenyuan sits between the two ranges and the line is not always drawn the same way. The trade says much tea sold as Wuliang comes from the northern part, near Jingdong and Nanjian.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What a Wuliang Mountain label does and does not tell the buyer, and how Kunlu and Qianjiazhai relate to the range",
-        "text": "Wuliang Mountain on a label points to a whole range, and a label rarely says which county or village the leaf came from. Kunlu Mountain in Ning’er is a spur of the same range and has its own page. Qianjiazhai in Zhenyuan, home of a famous wild tea tree, is most often placed in the Ailao Mountains, not in Wuliang, though Zhenyuan sits between the two ranges and the line is not always drawn the same way. The trade says much tea sold as Wuliang comes from the northern part, near Jingdong and Nanjian.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "wuliang-mountain:trees",
     "pageId": "wuliang-mountain",
     "sectionKey": "trees",
@@ -677,42 +290,6 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "wuyi-mountains:zones-why",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "zones-why",
-    "label": "Do the zones show in the leaf?",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Do the zones show in the leaf?",
-    "text": "A 2025 study in Frontiers in Microbiology compared tea from the true rock, half rock and flat-land zones of Wuyi. Catechin, theanine and caffeine levels fell in that order, highest in the true rock zone and lowest in the flat land, and the soil microbes around the roots differed too. Two microbial genera rose and fell with the tea's quality figures. The zone names the trade uses track a real difference in the ground and in the leaf.",
-    "sourceIds": [
-      "wuyi-rock-zones-microbes-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Do the zones show in the leaf?",
-        "text": "A 2025 study in Frontiers in Microbiology compared tea from the true rock, half rock and flat-land zones of Wuyi. Catechin, theanine and caffeine levels fell in that order, highest in the true rock zone and lowest in the flat land, and the soil microbes around the roots differed too. Two microbial genera rose and fell with the tea's quality figures. The zone names the trade uses track a real difference in the ground and in the leaf.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Frontiers in Microbiology 2025-11-14).",
-        "evidenceIds": [
-          "EVIDENCE-6928F59C6174C0B52815FAC5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "wuzhou-tea-factory:export-role",
     "pageId": "wuzhou-tea-factory",
     "sectionKey": "export-role",
@@ -885,42 +462,6 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "wuzhou:history-history",
-    "pageId": "wuzhou",
-    "sectionKey": "history-history",
-    "label": "Heritage and a law",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuzhou"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Heritage and a law",
-    "text": "The rebuilding of Liu Bao has since been written down in official terms. Chinese Wikipedia lists the Liubao tea making craft among China's national intangible cultural heritage, with its entry dated 2014, and records that in November 2025 the Guangxi regional people's congress committee passed a regulation on developing Liubao tea, aimed at higher quality growth of the industry. A craft first named for a single town now has the weight of regional law behind it.",
-    "sourceIds": [
-      "liubao-zhwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Heritage and a law",
-        "text": "The rebuilding of Liu Bao has since been written down in official terms. Chinese Wikipedia lists the Liubao tea making craft among China's national intangible cultural heritage, with its entry dated 2014, and records that in November 2025 the Guangxi regional people's congress committee passed a regulation on developing Liubao tea, aimed at higher quality growth of the industry. A craft first named for a single town now has the weight of regional law behind it.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source.",
-        "evidenceIds": [
-          "EVIDENCE-913EB0EBD040B1D407821524"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "wuzhou:liu-bao-trade",
     "pageId": "wuzhou",
     "sectionKey": "liu-bao-trade",
@@ -972,5 +513,458 @@ export const PART: readonly DraftClaim[] = [
       }
     ],
     "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuzhou:on-a-label",
+    "pageId": "wuzhou",
+    "sectionKey": "on-a-label",
+    "label": "Wuzhou on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the word Wuzhou does and does not tell a buyer on a Liu Bao label",
+    "text": "Wuzhou on a label names a city and its tea area, not a single maker. A Liu Bao sold as Wuzhou can come from a farm in Cangwu, from a factory in the city, or from one of the other counties around it, and the word alone does not say which. Liubao or Cangwu is the narrower claim and points to the original home of the tea. The Wuzhou Tea Factory is one maker in the city and has its own page, so its history is not the history of every Wuzhou tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the word Wuzhou does and does not tell a buyer on a Liu Bao label",
+        "text": "Wuzhou on a label names a city and its tea area, not a single maker. A Liu Bao sold as Wuzhou can come from a farm in Cangwu, from a factory in the city, or from one of the other counties around it, and the word alone does not say which. Liubao or Cangwu is the narrower claim and points to the original home of the tea. The Wuzhou Tea Factory is one maker in the city and has its own page, so its history is not the history of every Wuzhou tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuzhou:river-port",
+    "pageId": "wuzhou",
+    "sectionKey": "river-port",
+    "label": "The river port",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wuzhou as a river port and gateway to the coast",
+    "text": "Wuzhou is the gate between Guangxi and the coast. Goods from the hills of eastern Guangxi came down the rivers to its port and went on by water to Guangzhou, Hong Kong and the sea. It was opened to foreign trade as a treaty port in 1897, and it is still described as the main river port of Guangxi. For tea this meant a simple thing: leaf made in the hills had to reach Wuzhou to reach the world.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou as a river port and gateway to the coast",
+        "text": "Wuzhou is the gate between Guangxi and the coast. Goods from the hills of eastern Guangxi came down the rivers to its port and went on by water to Guangzhou, Hong Kong and the sea. It was opened to foreign trade as a treaty port in 1897, and it is still described as the main river port of Guangxi. For tea this meant a simple thing: leaf made in the hills had to reach Wuzhou to reach the world.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuzhou:where-it-is",
+    "pageId": "wuzhou",
+    "sectionKey": "where-it-is",
+    "label": "Where Wuzhou is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wuzhou's position in Guangxi and on the rivers",
+    "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Xi and Gui rivers meet, and the stretch of river below the meeting is the road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou's position in Guangxi and on the rivers",
+        "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Xi and Gui rivers meet, and the stretch of river below the meeting is the road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiaguan-tea-factory:house-style",
+    "pageId": "xiaguan-tea-factory",
+    "sectionKey": "house-style",
+    "label": "Why the cup is called smoky",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "name_any": [
+        "xiaguan",
+        "xia guan"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "铁饼",
+        "pinyin": "tiěbǐng",
+        "gloss": "iron cake, pressed hard under an iron press"
+      },
+      {
+        "original": "无烟不下关",
+        "pinyin": "wú yān bù xiàguān",
+        "gloss": "no smoke, no Xiaguan"
+      }
+    ],
+    "rev": 1,
+    "scope": "What sellers and drinkers commonly notice in Xiaguan raw pressed tea, especially iron cakes. A house tendency, never the taste of one lot.",
+    "text": "Xiaguan’s raw pu’er has a name for a smoky edge. Sellers and drinkers most often mention it first, and a trade saying holds that Xiaguan without smoke is not Xiaguan. Its best known cakes are the iron cakes, pressed hard under an iron press into a dense disc with flat edges, and dense compression is part of why young Xiaguan is slow to open and can taste sharp or bitter. Many sellers say the smoke softens and the tea turns rounder and sweeter with years in storage, which is why older Xiaguan raw cakes are sought out. How much smoke a given cake shows, and how fast it fades, varies by year and by storage, and no agreed cause for the smoke is established.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What sellers and drinkers commonly notice in Xiaguan raw pressed tea, especially iron cakes. A house tendency, never the taste of one lot.",
+        "text": "Xiaguan’s raw pu’er has a name for a smoky edge. Sellers and drinkers most often mention it first, and a trade saying holds that Xiaguan without smoke is not Xiaguan. Its best known cakes are the iron cakes, pressed hard under an iron press into a dense disc with flat edges, and dense compression is part of why young Xiaguan is slow to open and can taste sharp or bitter. Many sellers say the smoke softens and the tea turns rounder and sweeter with years in storage, which is why older Xiaguan raw cakes are sought out. How much smoke a given cake shows, and how fast it fades, varies by year and by storage, and no agreed cause for the smoke is established.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "xiaguan-tea-factory:maker-history",
+    "pageId": "xiaguan-tea-factory",
+    "sectionKey": "maker-history",
+    "label": "A Dali maker built on the Tibet trade",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "name_any": [
+        "xiaguan",
+        "xia guan"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "下关茶厂",
+        "pinyin": "xiàguān cháchǎng",
+        "gloss": "Xiaguan Tea Factory"
+      },
+      {
+        "original": "康藏茶厂",
+        "pinyin": "kāngzàng cháchǎng",
+        "gloss": "Kangzang Tea Factory, the 1941 predecessor"
+      },
+      {
+        "original": "沱茶",
+        "pinyin": "tuóchá",
+        "gloss": "bowl-shaped pressed tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Xiaguan Tea Factory as a maker: its 1941 start in Dali for the Tibet trade and its tuocha. Not a statement about Dali's leaf or any single tea.",
+    "text": "Xiaguan Tea Factory is one of Yunnan’s long-running pu’er makers, based in the town of Xiaguan in Dali, at the foot of the Cang mountains beside Erhai lake. It began in 1941 as the Kangzang Tea Factory, set up to press tea for Tibet and the border regions, and the trade still knows it for pressed tea above all. Its signature is the tuocha, a small bowl-shaped pressed tea. The shape is older than the factory, since Xiaguan tea houses were already pressing it decades earlier, and it suited the trade because a dense pressed piece carried well on long caravan routes. People care about Xiaguan because it is one of the few big names in pu’er from outside Xishuangbanna, so it stands for a different tradition from Menghai.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Xiaguan Tea Factory as a maker: its 1941 start in Dali for the Tibet trade and its tuocha. Not a statement about Dali's leaf or any single tea.",
+        "text": "Xiaguan Tea Factory is one of Yunnan’s long-running pu’er makers, based in the town of Xiaguan in Dali, at the foot of the Cang mountains beside Erhai lake. It began in 1941 as the Kangzang Tea Factory, set up to press tea for Tibet and the border regions, and the trade still knows it for pressed tea above all. Its signature is the tuocha, a small bowl-shaped pressed tea. The shape is older than the factory, since Xiaguan tea houses were already pressing it decades earlier, and it suited the trade because a dense pressed piece carried well on long caravan routes. People care about Xiaguan because it is one of the few big names in pu’er from outside Xishuangbanna, so it stands for a different tradition from Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "xiaguan-tea-factory:reading-the-name",
+    "pageId": "xiaguan-tea-factory",
+    "sectionKey": "reading-the-name",
+    "label": "What the Xiaguan name tells you",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "name_any": [
+        "xiaguan",
+        "xia guan"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "野生",
+        "pinyin": "yěshēng",
+        "gloss": "wild"
+      },
+      {
+        "original": "下关",
+        "pinyin": "xiàguān",
+        "gloss": "Xiaguan, a town in Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the Xiaguan name on a wrapper does and does not tell a buyer. Says the 'wild' line's definition is not established.",
+    "text": "Xiaguan is a town and a maker. The name on a wrapper says where the tea was pressed and by whom. It does not by itself say where the leaf grew, how old the trees were, or what the recipe is. The factory has pressed raw and ripe tea, tuocha, bricks and cakes, under its own marks and under Zhong Cha, so a line such as a “wild” cake or an aged ripe brick has to be read from its own record. How the Xiaguan “wild” line is defined is not established: sellers use the words wild leaf or ancient wild tree on Xiaguan cakes, but no source read says what leaf stands behind the word. The place where Xiaguan sits, Dali, is covered on its own page.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the Xiaguan name on a wrapper does and does not tell a buyer. Says the 'wild' line's definition is not established.",
+        "text": "Xiaguan is a town and a maker. The name on a wrapper says where the tea was pressed and by whom. It does not by itself say where the leaf grew, how old the trees were, or what the recipe is. The factory has pressed raw and ripe tea, tuocha, bricks and cakes, under its own marks and under Zhong Cha, so a line such as a “wild” cake or an aged ripe brick has to be read from its own record. How the Xiaguan “wild” line is defined is not established: sellers use the words wild leaf or ancient wild tree on Xiaguan cakes, but no source read says what leaf stands behind the word. The place where Xiaguan sits, Dali, is covered on its own page.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "xiaguan-tea-factory:ripe-pu-er",
+    "pageId": "xiaguan-tea-factory",
+    "sectionKey": "ripe-pu-er",
+    "label": "Ripe pu’er from the 1970s",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "name_any": [
+        "xiaguan",
+        "xia guan"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "渥堆",
+        "pinyin": "wòduī",
+        "gloss": "wet piling"
+      }
+    ],
+    "rev": 1,
+    "scope": "When Xiaguan began making ripe pu'er (the 1970s) and how it compares with Menghai. The comparison rests on a few sellers.",
+    "text": "Xiaguan is known for raw pressed tea, but it also makes ripe pu’er. Wet piling reached the factory in the 1970s, the same years Kunming and Menghai took it up, and a ripe fermenting workshop was running by the middle of that decade. Accounts differ on the exact year, so only the decade is firm. A ripe Xiaguan from the 1990s therefore comes from a factory that had been making ripe tea for some years, and it is reasonable to expect a bolder, earthier ripe cup than the soft, sweet Menghai style, though that comparison rests on a few sellers only.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "When Xiaguan began making ripe pu'er (the 1970s) and how it compares with Menghai. The comparison rests on a few sellers.",
+        "text": "Xiaguan is known for raw pressed tea, but it also makes ripe pu’er. Wet piling reached the factory in the 1970s, the same years Kunming and Menghai took it up, and a ripe fermenting workshop was running by the middle of that decade. Accounts differ on the exact year, so only the decade is firm. A ripe Xiaguan from the 1990s therefore comes from a factory that had been making ripe tea for some years, and it is reasonable to expect a bolder, earthier ripe cup than the soft, sweet Menghai style, though that comparison rests on a few sellers only.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "xiaguan-tea-factory:state-era",
+    "pageId": "xiaguan-tea-factory",
+    "sectionKey": "state-era",
+    "label": "From state factory to company",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "name_any": [
+        "xiaguan",
+        "xia guan"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "中茶",
+        "pinyin": "zhōngchá",
+        "gloss": "Zhong Cha, the state tea company's mark"
+      }
+    ],
+    "rev": 1,
+    "scope": "The factory's change from state factory to joint-stock company to private owner, from the 1950s to the early 2000s. The year of private ownership is not covered.",
+    "text": "After 1949 the factory came under the state tea company and, in the early 1950s, took the Zhong Cha mark that state factories used. In the mid 1950s the old private tea houses of Xiaguan were folded into it, and it settled into the name Yunnan Xiaguan Tea Factory. In the 1990s it was reorganised as a joint-stock company, and later it passed into private ownership. The year of that last step is given differently by different places and is not settled here. The effect for a buyer is that an older Xiaguan piece comes from the state factory era, while a newer one comes from a company, and the two should not be read as the same maker with the same record.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The factory's change from state factory to joint-stock company to private owner, from the 1950s to the early 2000s. The year of private ownership is not covered.",
+        "text": "After 1949 the factory came under the state tea company and, in the early 1950s, took the Zhong Cha mark that state factories used. In the mid 1950s the old private tea houses of Xiaguan were folded into it, and it settled into the name Yunnan Xiaguan Tea Factory. In the 1990s it was reorganised as a joint-stock company, and later it passed into private ownership. The year of that last step is given differently by different places and is not settled here. The effect for a buyer is that an older Xiaguan piece comes from the state factory era, while a newer one comes from a company, and the two should not be read as the same maker with the same record.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "xinghai-tea-factory:maker-history",
+    "pageId": "xinghai-tea-factory",
+    "sectionKey": "maker-history",
+    "label": "A Menghai maker with a thin record",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "name_any": [
+        "xinghai"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "兴海茶厂",
+        "pinyin": "xīnghǎi cháchǎng",
+        "gloss": "Xinghai Tea Factory"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Xinghai Tea Factory is a pu’er maker in the Menghai area of Xishuangbanna, Yunnan. It is not one of the big named state factories, so little is written about it, and what is written comes mostly from sellers and from the company itself. Sellers describe it as a ripe pu’er maker that took up wet piling early among the smaller Menghai factories. That is the reason its ripe bricks and cakes, including aged ones, turn up with collectors. The factory’s start date is not settled. The company’s own page says 2002, while one seller calls it an early private factory of the 1990s and sells a Xinghai brick dated 1997. Until that is cleared up, treat the name as a maker’s name only, and do not read a date or a style from it.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Xinghai Tea Factory is a pu’er maker in the Menghai area of Xishuangbanna, Yunnan. It is not one of the big named state factories, so little is written about it, and what is written comes mostly from sellers and from the company itself. Sellers describe it as a ripe pu’er maker that took up wet piling early among the smaller Menghai factories. That is the reason its ripe bricks and cakes, including aged ones, turn up with collectors. The factory’s start date is not settled. The company’s own page says 2002, while one seller calls it an early private factory of the 1990s and sells a Xinghai brick dated 1997. Until that is cleared up, treat the name as a maker’s name only, and do not read a date or a style from it.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "xishuangbanna-tea-mountains:living-culture",
+    "pageId": "xishuangbanna-tea-mountains",
+    "sectionKey": "living-culture",
+    "label": "Living tea culture",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Xishuangbanna Tea Mountains",
+    "text": "Tea in Xishuangbanna is inseparable from the knowledge and daily work of communities including Bulang, Hani, and Dai peoples. Trade routes, tribute history, cultivation, processing, and contemporary protection efforts all contribute to the region’s place in Pu’er culture.",
+    "sourceIds": [
+      "ctma-xishuangbanna-twelve-mountains-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Xishuangbanna Tea Mountains",
+        "text": "Tea in Xishuangbanna is inseparable from the knowledge and daily work of communities including Bulang, Hani, and Dai peoples. Trade routes, tribute history, cultivation, processing, and contemporary protection efforts all contribute to the region’s place in Pu’er culture.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-AD2CD7E1D773CA0EE7D5748E"
+        ]
+      }
+    ],
+    "pageVisibility": "draft"
   }
 ];

@@ -18,6 +18,7 @@ import {
   Camera, Upload, Crop, Download, MoreHorizontal, Trash2, Wand2, Mic, Square, Package, ArrowRight,
 } from 'lucide-react';
 import { refreshCommerceQueries } from '../../lib/refreshCommerce';
+import { SHOP_MARKUP_MULTIPLIER } from '../../lib/markup';
 import { api } from '../../lib/api';
 import { SquareCropModal } from '../../components/shared/SquareCropModal';
 import { useAppStore } from '../store';
@@ -34,7 +35,7 @@ import { CollectionPill } from './collections/CollectionPill';
 import { AutocompleteInput } from '../../components/TeaCompass/AutocompleteInput';
 import { buildVarietyDataMap, getTeaVarietySuggestions } from '../../data/teaVarieties';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
-import { sharedTeaRecordId, sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
+import { sharedTeaRecordId, sharedTeaRecordHref, type StockRecordPart } from '../../lib/sharedTeaRecord';
 import { StockPathLine } from '../../components/curate/StockPathLine';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { useLedgerStore } from '../../lib/ledgerStore';
@@ -1023,6 +1024,9 @@ export interface ProductEditPanelProps {
   publicationProblem?: string | null;
   /** Open the focused Shop listing review when arriving from a Stock card. */
   openListingReview?: boolean;
+  /** Open at this part of the page, from a link (`?part=`): `story` puts the
+   *  cursor in the Introduction, where the write-up is typed. */
+  openPart?: StockRecordPart | null;
   listingReturnTo?: string;
   onListingReviewOpened?: () => void;
   /** The row's own tools (list in shop, Photo, Taste, next step), shown on the Shelf tab. */
@@ -1061,6 +1065,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
   canShowWhileCountPending,
   publicationProblem,
   openListingReview = false,
+  openPart = null,
   listingReturnTo,
   onListingReviewOpened,
   shelfTools,
@@ -1080,6 +1085,21 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
   }, []);
   const jumpTo = useCallback((target: TeaPageSection) => { setSection(target); scrollToSection(target, 'smooth'); }, [scrollToSection]);
   useEffect(() => { if (openListingReview) setSection('listed'); }, [openListingReview]);
+  // A link that names a part opens the tea there; "Write it up" lands in the
+  // Introduction with the cursor in it (Adrian, 2026-12-16: it used to open a
+  // page that cannot be written on).
+  useEffect(() => {
+    if (!openPart || !product?.id) return;
+    const timer = window.setTimeout(() => {
+      if (openPart !== 'story') { jumpTo(openPart); return; }
+      const root = scrollRef.current;
+      const story = root?.querySelector<HTMLElement>('#tea-section-story');
+      if (!root || !story) return;
+      root.scrollTo({ top: Math.max(0, story.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 72), behavior: 'smooth' });
+      story.querySelector<HTMLTextAreaElement>('textarea')?.focus({ preventScroll: true });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [openPart, product?.id, jumpTo]);
   useEffect(() => {
     const show = (event: Event) => {
       const target = ROOM_TAB_TO_SECTION[(event as CustomEvent<string>).detail];
@@ -1570,16 +1590,24 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                       />
                       <span className="text-ui-12 text-admin-text-dim">/ g</span>
                     </TeaLine>
-                    {calc && <div className="tea-page-note">
+                    {!calc && product.costAmount != null && !(product.quantityPurchased > 0) && <div className="tea-page-note">
+                      No price yet: say how many grams that cost bought, in For a batch of above.
+                    </div>}
+                    {calc && <div className="tea-page-note" data-testid="price-sums">
                       {overrideBelowCost && <span className="text-tea-error">Below what it cost you. </span>}
-                      Cost and freight, times 3, comes to <span className="font-mono text-admin-text-sec">${calc.suggestedRetailUSD.toFixed(2)} / g</span>
-                      {hasOverride ? '. ' : ', which is what the shop charges. '}
+                      {/* The sum the shop prices by, in one line (Adrian, 2026-11-27: leaf times 3, freight at cost). */}
+                      <span className="font-mono text-admin-text-sec tabular-nums">
+                        {`Leaf $${calc.leafPerUnitUSD.toFixed(3)} × ${SHOP_MARKUP_MULTIPLIER} + shipping $${calc.freightPerUnitUSD.toFixed(3)} = $${calc.suggestedRetailUSD.toFixed(2)} / g`}
+                      </span>
+                      {hasOverride ? '. You set your own price, which wins. ' : ', which is what the shop charges. '}
                       <button type="button" aria-expanded={breakdownOpen} className="tap-target text-tea-gold" onClick={() => setBreakdownOpen(!breakdownOpen)}>{breakdownOpen ? 'Hide the sums' : 'Show the sums'}</button>
                       {breakdownOpen && <div className="mt-2 space-y-1.5">
-                        <div className="flex justify-between"><span>Source cost / g</span><span className="text-admin-text tabular-nums">{calc.costPerGramSource.toFixed(3)} {product.costCurrency || '-'}</span></div>
+                        <div className="flex justify-between"><span>Leaf cost a gram</span><span className="text-admin-text tabular-nums">{(product.costAmount! / (product.quantityPurchased || 1)).toFixed(3)} {product.costCurrency || '-'}</span></div>
                         <div className="flex justify-between"><span>Exchange rate</span><span className="text-admin-text tabular-nums">{calc.rateUsed}</span></div>
-                        <div className="flex justify-between"><span>True cost (USD)</span><span className="text-admin-text tabular-nums">${calc.trueCostUSD.toFixed(3)} / g</span></div>
-                        <div className="flex justify-between"><span>3× markup</span><span className="text-admin-text tabular-nums">${calc.suggestedRetailUSD.toFixed(2)} / g</span></div>
+                        <div className="flex justify-between"><span>Leaf a gram in dollars</span><span className="text-admin-text tabular-nums">${calc.leafPerUnitUSD.toFixed(3)}</span></div>
+                        <div className="flex justify-between"><span>Times {SHOP_MARKUP_MULTIPLIER}</span><span className="text-admin-text tabular-nums">${(calc.leafPerUnitUSD * SHOP_MARKUP_MULTIPLIER).toFixed(3)}</span></div>
+                        <div className="flex justify-between"><span>Shipping a gram, at cost (see Shipping)</span><span className="text-admin-text tabular-nums">+ ${calc.freightPerUnitUSD.toFixed(3)}</span></div>
+                        <div className="flex justify-between"><span>Price a gram, rounded up</span><span className="text-admin-text tabular-nums">${calc.suggestedRetailUSD.toFixed(2)}</span></div>
                       </div>}
                     </div>}
                   </>;

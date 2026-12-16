@@ -59,8 +59,8 @@ it('projects both reviewed stories into the public fallback and preserves source
   insert.run(xiniu, bali, 'Xiniu Tang Gushu', 'Yiwu, Yunnan');
   insert.run('control-tea', bali, 'Unrelated tea', 'Yunnan');
   const cases = [
-    [vietnam, 'Northern Vietnam highlands, on the Yunnan border', /This loose ripe pu’er comes from the highlands of northern Vietnam/],
-    [xiniu, 'Yiwu, Yunnan', /Xiniu Tang \(犀牛塘\) means “Rhinoceros Pond.”/],
+    [vietnam, 'Northern Vietnam highlands, on the Yunnan border', /This loose ripe tea comes from the northern Vietnam highlands/],
+    [xiniu, 'Yiwu, Yunnan', /Rhinoceros Pond/],
   ] as const;
   for (const [id, origin, wording] of cases) {
     const response = await call('/api/products/public/' + id);

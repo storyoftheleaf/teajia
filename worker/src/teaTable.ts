@@ -1,3 +1,4 @@
+import { PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 /**
  * The Tea Table (Launch 4, K1 and K2; plan https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md; the rule
  * is "The Tea Table" in CLAUDE.md). One public page of what people chose to
@@ -43,6 +44,7 @@
  * answer carries it, and the public stream is the same for everyone.
  */
 import { FAMILY_PAGE_NOT_HIDDEN_SQL, PHOTO_NOT_HIDDEN, TASTING_NOT_HIDDEN, wordsFromSittings } from './familyPersonTastings';
+import { filmOfRow } from './familyMedia';
 import { formalSessionCardColumns, publishedSitRecap, sessionCards, type SessionCardRow } from './publicSitConnections';
 import { isFamilyPhotographShape, readFamilyPhotographFrame, type FamilyPersonPhotograph } from '../../src/lib/familyContract';
 import { recapPath } from '../../src/lib/publicSitConnections';
@@ -112,6 +114,8 @@ type Filter = {
   before?: TeaTableCursor | null; hold?: 'only'; ids?: string[]; limit: number;
   /** Only sits held at this tea space: set there, or at it on its owner's yes (teaSpaceAsks.ts). */
   space?: string;
+  /** Only sits this tea was poured at: on the sit's menu and already revealed there. */
+  tea?: string;
 };
 
 function where(kind: TeaTableKind, column: string, id: string, filter: Filter, binds: unknown[]): string {
@@ -131,6 +135,12 @@ function where(kind: TeaTableKind, column: string, id: string, filter: Filter, b
     parts.push(`(e.location_id = ? OR EXISTS (SELECT 1 FROM tea_space_asks ask
       WHERE ask.event_id = e.id AND ask.event_account_id = e.account_id AND ask.space_id = ? AND ask.status = 'yes'))`);
     binds.push(filter.space, filter.space);
+  }
+  if (filter.tea) {
+    parts.push(`EXISTS (SELECT 1 FROM event_tea_menu poured
+      WHERE poured.event_id = e.id AND poured.account_id = e.account_id AND poured.product_id = ?
+        AND (poured.reveal_date IS NULL OR datetime(poured.reveal_date) <= datetime('now')))`);
+    binds.push(filter.tea);
   }
   if (filter.ids) { parts.push(`${id} IN (${filter.ids.map(() => '?').join(',') || 'NULL'})`); binds.push(...filter.ids); }
   return parts.map(part => ` AND ${part}`).join('');
@@ -177,7 +187,7 @@ type TastingRow = {
 };
 type PhotoRow = {
   id: string; small_key: string; full_key: string; small_width: number; small_height: number;
-  shape: string | null; frame: string | null;
+  shape: string | null; frame: string | null; film_youtube_id?: string | null; film_key?: string | null;
 };
 
 function frameOf(text: string | null) {
@@ -193,9 +203,10 @@ function frameOf(text: string | null) {
 const TASTING_PHOTOS = `(
   SELECT json_group_array(json_object(
     'id', x.id, 'small_key', x.small_key, 'full_key', x.full_key, 'small_width', x.small_width,
-    'small_height', x.small_height, 'shape', x.shape, 'frame', x.frame))
+    'small_height', x.small_height, 'shape', x.shape, 'frame', x.frame,
+    'film_youtube_id', x.film_youtube_id, 'film_key', x.film_key))
   FROM (
-    SELECT p.id, p.small_key, p.full_key, p.small_width, p.small_height, p.shape, p.frame
+    SELECT p.id, p.small_key, p.full_key, p.small_width, p.small_height, p.shape, p.frame, p.film_youtube_id, p.film_key
       FROM member_photographs p
      WHERE p.author_user_id = s.author_user_id AND p.product_id = s.product_id
        AND p.share_state IN ('page', 'offered') AND p.removed_by_member_at IS NULL AND ${PHOTO_NOT_HIDDEN}
@@ -211,6 +222,7 @@ function photographsOf(raw: string | null): FamilyPersonPhotograph[] {
     id: photo.id, small_url: MEDIA_PREFIX + photo.small_key, full_url: MEDIA_PREFIX + photo.full_key,
     small_width: Number(photo.small_width), small_height: Number(photo.small_height),
     shape: isFamilyPhotographShape(photo.shape) ? photo.shape : 'square', frame: frameOf(photo.frame),
+    film: filmOfRow(photo),
   }));
 }
 
@@ -352,6 +364,19 @@ const MOST_AT_SPACE = 6;
  */
 export async function readSitsAtSpace(db: D1Database, spaceId: string): Promise<TeaTableRecap[]> {
   const [recaps] = await runReads<TeaTableRecap>(db, [recapsRead(db, { space: spaceId, limit: MOST_AT_SPACE })]);
+  return recaps;
+}
+
+/**
+ * The sits one tea was poured at that are on the Tea table, newest first, for
+ * the tea's own page. The same public recaps the table shows, nothing more:
+ * a recap its host took off, or the owner hid, is gone from here too.
+ */
+export async function readSitsWithTea(db: D1Database, productId: string): Promise<TeaTableRecap[]> {
+  // Only for a tea whose page opens for anyone: a draft or hidden tea says nothing about where it was poured.
+  const open = await db.prepare(`SELECT ${PUBLIC_PRODUCT_LINK_SQL} AS open FROM products p WHERE p.id = ?`).bind(productId).first<{ open: number }>();
+  if (Number(open?.open) !== 1) return [];
+  const [recaps] = await runReads<TeaTableRecap>(db, [recapsRead(db, { tea: productId, limit: MOST_AT_SPACE })]);
   return recaps;
 }
 
@@ -575,6 +600,12 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
     return json({ sits: await readSitsAtSpace(env.DB, String(params.id ?? '')) });
   };
 
+  // GET /api/products/:id/sits: the sits a tea was poured at that are on the table.
+  const withTea: Handler<E> = async (_request, env, params) => {
+    if (!teaTableOpen(env)) return json({ sits: [] });
+    return json({ sits: await readSitsWithTea(env.DB, String(params.id ?? '')) });
+  };
+
   // GET /api/tea-table/me: the caller's kept pieces, and which pieces are theirs to take off.
   const mine: Handler<E> = async (request, env) => {
     const person = await signedIn(request, env);
@@ -703,6 +734,7 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
   return [
     ['GET', '/api/tea-table', list],
     ['GET', '/api/tea-spaces/:id/sits', atSpace],
+    ['GET', '/api/products/:id/sits', withTea],
     ['GET', '/api/tea-table/me', mine],
     ['PUT', '/api/tea-table/keeps/:kind/:id', keep(true)],
     ['DELETE', '/api/tea-table/keeps/:kind/:id', keep(false)],

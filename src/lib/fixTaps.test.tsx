@@ -20,21 +20,24 @@ describe('U1-1: her own seat after signing in', () => {
 });
 
 describe('U1-2 and U1-14: a table page leads on', () => {
-  it('the owner gets the recap, the Tea Table and the card, one tap each', () => {
+  it('the owner gets the page guests see, the recap, the Tea Table and the card, one tap each', () => {
     const links = tableLinks(table, { isAdmin: true, teaTable: true, card: true });
-    expect(links.map(link => link.key)).toEqual(['recap', 'tea-table', 'card']);
-    expect(links[0].to).toBe('/admin/events/ev1?tab=post-session');
-    expect(links[0].label).toMatch(/Tea Table/);
-    expect(links[2].to).toBe('/admin/events/jun-table/card');
+    expect(links.map(link => link.key)).toEqual(['page', 'recap', 'tea-table', 'card']);
+    expect(links[0].to).toBe('/event/jun-table');
+    expect(links[1].to).toBe('/admin/events/ev1?tab=post-session');
+    expect(links[1].label).toMatch(/Tea Table/);
+    expect(links[3].to).toBe('/admin/events/jun-table/card');
   });
   it('closed parts offer nothing, and a host who is not the owner gets no Manage address', () => {
-    expect(tableLinks(table, { isAdmin: true, teaTable: false, card: false }).map(link => link.key)).toEqual(['recap']);
-    expect(tableLinks(table, { isAdmin: false, teaTable: true, card: true }).map(link => link.key)).toEqual(['tea-table']);
-    expect(tableLinks(table, { isAdmin: false, teaTable: false, card: true })).toEqual([]);
+    expect(tableLinks(table, { isAdmin: true, teaTable: false, card: false }).map(link => link.key)).toEqual(['page', 'recap']);
+    expect(tableLinks(table, { isAdmin: false, teaTable: true, card: true }).map(link => link.key)).toEqual(['page', 'tea-table']);
+    expect(tableLinks(table, { isAdmin: false, teaTable: false, card: true }).map(link => link.key)).toEqual(['page']);
+    // A table still held as a draft has no page to open.
+    expect(tableLinks({ ...table, lifecycle_status: 'draft' }, { isAdmin: false, teaTable: false, card: true })).toEqual([]);
   });
   it('no card for a private or cancelled table', () => {
-    expect(tableLinks({ ...table, public_visibility: 'private' }, { isAdmin: true, teaTable: false, card: true }).map(l => l.key)).toEqual(['recap']);
-    expect(tableLinks({ ...table, lifecycle_status: 'cancelled' }, { isAdmin: true, teaTable: false, card: true }).map(l => l.key)).toEqual(['recap']);
+    expect(tableLinks({ ...table, public_visibility: 'private' }, { isAdmin: true, teaTable: false, card: true }).map(l => l.key)).toEqual(['page', 'recap']);
+    expect(tableLinks({ ...table, lifecycle_status: 'cancelled' }, { isAdmin: true, teaTable: false, card: true }).map(l => l.key)).toEqual(['page', 'recap']);
   });
 });
 

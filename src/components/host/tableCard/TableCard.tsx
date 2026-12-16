@@ -560,8 +560,10 @@ export function TableCardSealed({ value, space, until = '' }: { value: TableCard
  * space's photograph, the day with its moon, the hour, a cup for each seat
  * that fills as guests join, and the doors. Nothing to edit.
  */
-export function TableGuestCard({ title, area, space, date, time, until = '', seats, taken, door, children }: {
+export function TableGuestCard({ title, area, space, date, time, until = '', zone = '', seats, taken, door, children }: {
   title: string; area: string;
+  /** The table's zone in words ("Bali time"), given only when the guest's own clock reads another hour; '' otherwise. */
+  zone?: string;
   /** When it ends, on the table's clock; '' when the host gave no end. */
   until?: string;
   /** The shown tea space it is set in, with its cover; never where it is. */
@@ -580,7 +582,7 @@ export function TableGuestCard({ title, area, space, date, time, until = '', sea
       <CardTop value={value} space={shownSpace} editing={false} areaTestId="session-area" />
       <div className="htc-sealed-lines">
         {date && <p><DayGlyph date={date} />{dayWords(date)}{moon && <span className="htc-moon-word">{moon} moon</span>}</p>}
-        {time && <p><SunGlyph time={time} />{rangeWords(time, until)}</p>}
+        {time && <p><SunGlyph time={time} />{rangeWords(time, until)}{zone && `, ${zone}`}</p>}
         <p className="htc-sealed-seats" data-testid="table-guest-seats">
           <CupRow seats={seats} taken={taken} steaming />
           <span>{free === 0 ? 'The table is full' : free === seats ? seatWords(seats) : `${seatWords(free)} left`}</span>

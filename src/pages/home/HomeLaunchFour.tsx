@@ -18,7 +18,7 @@ import { useLiveStoryEdit } from '../read/storyEdit';
 /**
  * Home's Launch 4 parts (slice K7 of
  * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md; the order is in
- * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md, "Home"). HomeV2Page shows them only
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md, "Home"). HomePage shows them only
  * with HOME_BAR_OPEN on; closed, Home is exactly as it was.
  *
  * Each strip is shown only when it has something real, and is never filled
@@ -35,7 +35,7 @@ export const HOME_LINES_TODAY = [
 
 export { homeDoorsLaunchFour } from './homeDoors';
 
-/** The site's own home photographs, named once: the plates in HomeV2Page and the door pictures below both use them. */
+/** The site's own home photographs, named once: the plates in HomePage and the door pictures below both use them. */
 export const HOME_PHOTO = {
   bowl: '/home/porcelain-bowl.webp',
   pots: '/home/teapots-sepia.webp',
@@ -95,7 +95,7 @@ const STRIP_LINK = 'group block min-w-0 rounded-md border border-tea-border bg-t
 /**
  * The two ways to a table, set as type on a hairline rather than as boxes
  * (they read as empty form fields): a title, its one italic line, and the
- * arrow that says it goes somewhere. HomeV2Page sets the pair side by side.
+ * arrow that says it goes somewhere. HomePage sets the pair side by side.
  */
 export const TABLE_DOOR = 'group flex min-w-0 items-start justify-between gap-4 border-t border-tea-border py-5 focus-visible:outline-tea-gold';
 
@@ -103,13 +103,13 @@ export const TableDoorArrow: React.FC = () => (
   <Icons.Next aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 text-tea-text-dim transition-transform duration-300 group-hover:translate-x-1 group-hover:text-tea-gold-lt" />
 );
 
-/** The door beside "Host a table": the sessions coming up, at tables and tea houses. */
+/** The door beside "Host a table": the tables coming up, in homes and tea spaces. */
 export const ComeToATable: React.FC = () => (
   <div data-testid="home-come-to-a-table" className="min-w-0">
   <Link to="/events" className={TABLE_DOOR}>
     <div className="min-w-0">
       <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold-lt`}>Come to a table</h2>
-      <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>The sessions coming up, at tables and tea houses.</p>
+      <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>The tables coming up, in homes and tea spaces.</p>
     </div>
     <TableDoorArrow />
   </Link>

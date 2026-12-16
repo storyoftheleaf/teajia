@@ -34,3 +34,9 @@ worker/sandbox/table-list.txt
 functions/readAssets.generated.json
 worker/wrangler.practice.toml
 .tea-wisdom-review/
+
+# Machine files and test output (never commit)
+.DS_Store
+__pycache__/
+outputs/
+todo/review/screens/

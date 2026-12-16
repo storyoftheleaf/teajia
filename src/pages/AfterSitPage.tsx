@@ -16,6 +16,8 @@ import { useAppStore } from '../lib/store';
 import { holdKeepTeaser } from '../lib/keepTeaser';
 import { guestSignInPath } from '../lib/authNavigation';
 import { firstTableOpen } from '../lib/firstTable';
+import { recapPath } from '../lib/publicSitConnections';
+import { teaSpacePath } from './teaHouses/teaSpacePath';
 import {
   afterSitDeviceKey, askToKeepSit, forgetKeepSit, getAfterSitCredential, keepSitAsked, keepSitInAccount,
   lookupAfterSitRecap, subscribeAfterSitCredential, type AfterSitRecap,
@@ -77,7 +79,7 @@ export function AfterSitContent({ credential, onAddToCart }: { credential: strin
       {state.status === 'device-copy' && (
         <>
           <h1 className={TYPOGRAPHY_CLASSES.h1}>After the sit</h1>
-          <p className={TYPOGRAPHY_CLASSES.body}>Ask your host for a new recap link. You still have a copy of the setup on this device.</p>
+          <p className={TYPOGRAPHY_CLASSES.body}>Ask your host for a new recap link. You still have a copy of the sit on this device.</p>
           <DeviceSetup key={state.deviceKey} deviceKey={state.deviceKey} onRemoved={() => setState({ status: 'missing' })} />
         </>
       )}
@@ -105,6 +107,13 @@ function SitRecap({ recap, deviceKey, credential, onAddToCart, onKept }: {
       <header>
         <h1 className={`${TYPOGRAPHY_CLASSES.h1} break-words`}>{recap.event.title}</h1>
         <time dateTime={recap.event.event_date} className={TYPOGRAPHY_CLASSES.bodyLight}>{displayDate}</time>
+        {(recap.host || recap.space) && (
+          <p className={`${TYPOGRAPHY_CLASSES.bodyLight} break-words`} data-testid="after-sit-doors">
+            {recap.host && <>Hosted by <Link to={`/people/${encodeURIComponent(recap.host.slug)}`} className={TYPOGRAPHY_CLASSES.link}>{recap.host.name}</Link></>}
+            {recap.host && recap.space && ' · '}
+            {recap.space && <>At <Link to={teaSpacePath(recap.space.id)} className={TYPOGRAPHY_CLASSES.link}>{recap.space.name}</Link></>}
+          </p>
+        )}
       </header>
       {recap.host_note && <p className={`${TYPOGRAPHY_CLASSES.body} whitespace-pre-wrap break-words`}>{recap.host_note}</p>}
       <ThanksTeas teas={recap.teas} served={recap.served} thanksRef={recap.thanks_ref} onAddToCart={onAddToCart} />
@@ -126,6 +135,12 @@ function SitRecap({ recap, deviceKey, credential, onAddToCart, onKept }: {
           {anyoneHostsOpen() && <SessionGallery credential={credential} galleryKey={deviceKey} setupId={recap.event.id} />}
           <GuestBook token={credential} afterSitKey={deviceKey} setupId={recap.event.id} teas={recap.teas} />
         </>
+      )}
+      {(recap.recap_slug || recap.seat === 'yours') && (
+        <nav aria-label="From here" className="mt-4 flex flex-wrap items-center gap-2">
+          {recap.recap_slug && <Link to={recapPath(recap.recap_slug)} className="btn-secondary tap-target">The recap</Link>}
+          {recap.seat === 'yours' && <Link to="/account/sits" className="btn-secondary tap-target">Your tables</Link>}
+        </nav>
       )}
     </>
   );
@@ -159,19 +174,19 @@ function DeviceSetup({ recap, deviceKey, onRemoved }: { recap?: AfterSitRecap; d
           <>
             <p role="status" className={TYPOGRAPHY_CLASSES.bodyLight}>Saved on this device</p>
             <a className="btn-secondary tap-target" href={`data:text/plain;charset=utf-8,${encodeURIComponent(saved)}`}
-              download="teajia-sit.txt">Download setup</a>
+              download="teajia-sit.txt">Download this sit</a>
             <Button variant="quiet" type="button" className="tap-target" onClick={() => change(false)}>Undo</Button>
           </>
         ) : recap && (
-          <Button type="button" className="tap-target" onClick={() => change(true)}>Save on this device</Button>
+          <Button type="button" variant={recap.seat === 'open' ? 'secondary' : 'primary'} className="tap-target" onClick={() => change(true)}>Save on this device</Button>
         )}
       </div>
       {recap && recap.seat !== 'open' && (
         <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2`}>
-          To save in Journey, <Link to={guestSignInPath('/after-sit')} className={TYPOGRAPHY_CLASSES.link}>sign in</Link> with the account linked to your seat, then reopen the message from your host.
+          To save it in Your sits, <Link to={guestSignInPath('/after-sit')} className={TYPOGRAPHY_CLASSES.link}>sign in</Link> with the account linked to your seat, then reopen the message from your host.
         </p>
       )}
-      {error && <p role="alert" className={TYPOGRAPHY_CLASSES.bodyLight}>This browser couldn’t update your saved setup.</p>}
+      {error && <p role="alert" className={TYPOGRAPHY_CLASSES.bodyLight}>This browser couldn’t update your saved sit.</p>}
     </>
   );
 }
@@ -217,17 +232,19 @@ function KeepSit({ recap, credential, onKept }: { recap: AfterSitRecap; credenti
   }
 
   return (
-    <section aria-label="Keep this sit" className="mt-4 flex flex-col gap-2">
-      <p className={TYPOGRAPHY_CLASSES.body}>Keep this sit with its teas, and add a photo or a word for the table.</p>
-      {!userId && <p className={TYPOGRAPHY_CLASSES.bodyLight}>Your email is all it takes, no password. Every table you sit at stays with you after it.</p>}
-      <div className="flex flex-wrap items-center gap-2">
+    <section aria-label="Keep this sit" className="flex flex-col gap-2">
+      {/* One row: the button, and beside it what keeping gives (Adrian, 2026-12-16: "too much vertical"). */}
+      <div className="flex items-center gap-3">
         {userId ? (
-          <Button type="button" className="tap-target" disabled={state === 'keeping'} onClick={() => void keep(userId)}>
+          <Button type="button" className="tap-target shrink-0" disabled={state === 'keeping'} onClick={() => void keep(userId)}>
             {state === 'keeping' ? 'Keeping…' : 'Keep this sit'}
           </Button>
         ) : (
-          <Button type="button" className="tap-target" onClick={signInToKeep}>Keep this sit</Button>
+          <Button type="button" className="tap-target shrink-0" onClick={signInToKeep}>Keep this sit</Button>
         )}
+        <p className="min-w-0 text-ui-13 leading-snug text-tea-text-sec">
+          {userId ? 'Its teas, your photos and your words stay with you.' : 'Its teas and your photos stay with you. Your email is all it takes, no password.'}
+        </p>
       </div>
       {state === 'taken' && <p role="alert" className={TYPOGRAPHY_CLASSES.bodyLight}>This seat is kept in another account. Sign in with that one to add to it.</p>}
       {state === 'error' && <p role="alert" className={TYPOGRAPHY_CLASSES.bodyLight}>Couldn’t keep this sit. Try again.</p>}

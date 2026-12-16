@@ -35,6 +35,16 @@ describe('cart controls inside checkout', () => {
   });
 });
 
+describe('a line whose price moved', () => {
+  const line = (priceChanged: boolean) => renderToStaticMarkup(
+    <MemoryRouter><CartItemRow item={item} priceChanged={priceChanged} onRemove={() => {}} onUpdateQuantity={() => {}} onUpdatePacks={() => {}} /></MemoryRouter>,
+  );
+  it('says so on that line and on no other', () => {
+    expect(line(true)).toContain('The price changed since you added this.');
+    expect(line(false)).not.toContain('price changed');
+  });
+});
+
 describe('the photo leads only when the tea has one', () => {
   const renderWith = (image?: string) => renderToStaticMarkup(
     <MemoryRouter>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { authPagePath, authReturnTo } from '../lib/authNavigation';
+import { googleSignInHref } from '../lib/googleSignInNonce';
 import { Icons } from '../components/Icons';
 import { passwordProblem, PASSWORD_HINT, PASSWORD_MIN_LENGTH } from '../../shared/passwordStrength';
 import { API_URL, clearPendingSignup, restorePendingSignup, type PendingSignup } from '../lib/api';
@@ -11,9 +12,10 @@ import { KeepTeaserHead } from '../components/auth/KeepTeaserHead';
 import { SIGNUP_EMAIL_CONSENT_LABEL } from '../lib/emailConsent';
 import { holdSignupEmailConsent, useSignupEmailConsent } from '../lib/emailConsentApi';
 import { EmailConsentBox } from '../components/shared/EmailConsentBox';
+import { GoogleDoor } from '../components/auth/GoogleDoor';
 
 const inputClass = "w-full bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors placeholder-tea-text-dim";
-const labelClass = "block label-caps text-tea-text-sec mb-1.5";
+const labelClass = "block label-caps text-tea-text-sec mb-1";
 
 export default function SignUpPage() {
   useHeldTitle('Create an account · Teajia');
@@ -173,11 +175,11 @@ export default function SignUpPage() {
   }
 
   return (
-    <div className="max-w-md mx-auto px-4 pt-12 pb-nav-gap-lg">
+    <div className={`max-w-md mx-auto px-4 ${keeping ? 'pt-4 sm:pt-10' : 'pt-6 sm:pt-12'} pb-nav-gap-lg`}>
       {keeping ? (
         <KeepTeaserHead keeping={keeping} />
       ) : (
-      <div className="text-center mb-8">
+      <div className="text-center mb-4">
         <p className="label-caps text-tea-gold mb-2">Teajia</p>
         <h1 className="h2">Join Teajia</h1>
         <p className="subtitle mt-2">Create your account to begin.</p>
@@ -199,27 +201,20 @@ export default function SignUpPage() {
       </div>
       )}
 
-      <div className="mb-4" data-testid="signup-email-consent">
+      <div className="mb-3" data-testid="signup-email-consent">
         <EmailConsentBox id="signup-email-updates" checked={emailUpdates} onChange={chooseEmailUpdates} label={SIGNUP_EMAIL_CONSENT_LABEL} />
       </div>
 
       {API_URL && (
-        <div className="mb-6">
-          <a
-            href={`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', destination))}`}
+        <div className="mb-3">
+          <GoogleDoor
+            href={googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', destination))}`)}
             onClick={() => holdSignupEmailConsent(emailUpdates)}
-            className="w-full flex items-center justify-center gap-3 py-3 bg-tea-surface rounded-md border border-tea-border text-tea-text text-ui-14 hover:bg-tea-elevated transition-colors"
           >
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4" />
-              <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853" />
-              <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05" />
-              <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335" />
-            </svg>
             Continue with Google
-          </a>
+          </GoogleDoor>
 
-          <div className="flex items-center gap-3 mt-6">
+          <div className="flex items-center gap-3 mt-3">
             <div className="flex-1 h-px bg-tea-border" />
             <span className="text-ui-11 uppercase tracking-[0.22em] text-tea-text-dim">Or</span>
             <div className="flex-1 h-px bg-tea-border" />
@@ -227,7 +222,7 @@ export default function SignUpPage() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-3">
         <div>
           <label htmlFor="signup-name" className={labelClass}>Name</label>
           <input
@@ -302,7 +297,7 @@ export default function SignUpPage() {
         </button>
       </form>
 
-      <div className="mt-8 text-center">
+      <div className="mt-4 text-center">
         {pendingSignup && isEditingSignup && (
           <button
             type="button"

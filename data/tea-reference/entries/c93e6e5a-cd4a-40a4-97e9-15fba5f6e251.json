@@ -31,7 +31,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "This is [ripe pu'er](shou:definition), so the leaf was fermented in a warm, damp pile before it was pressed, a step that gives in weeks what raw pu'er gets from years of keeping. In [wet piling](shou:wet-piling), sun dried leaf is wetted and heaped, and the microbes make the heat themselves, so the pile is covered to hold it in and turned about once a week to let air in. It is kept below about 65°C, because hotter than that the leaf starts to char, and after one to two months it is dried. A [2025 study](shou:wet-piling-why) that followed a pile across 15 time points found Bacillus, a bacterium, and Aspergillus, a mould, among its main residents, and strains of those two broke down polysaccharides and proteins in the lab."
+        "text": "This is [ripe pu'er](shou:definition), so the leaf was fermented in a warm, damp pile before it was pressed, a step that gives in weeks what raw pu'er gets from years of keeping. In wet piling, sun dried leaf is wetted and heaped, and the microbes make the heat themselves, so the pile is covered to hold it in and turned about once a week to let air in. It is kept below about 65°C, because hotter than that the leaf starts to char, and after one to two months it is dried. A [2025 study](shou:wet-piling-why) that followed a pile across 15 time points found Bacillus, a bacterium, and Aspergillus, a mould, among its main residents, and strains of those two broke down polysaccharides and proteins in the lab."
       }
     ],
     "notice": {
@@ -51,7 +51,7 @@
   "claimUses": [
     {
       "claimId": "shou:piling-history",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "shou:piling-1973",
@@ -67,7 +67,7 @@
     },
     {
       "claimId": "shou:wet-piling-why",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "shou:common-impressions",

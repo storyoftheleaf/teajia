@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { guestSignInPath } from '../../lib/authNavigation';
+import { holdKeepTeaser } from '../../lib/keepTeaser';
 
 const SEAT_WORDS: Record<string, string> = {
   confirmed: 'Your seat is held',
@@ -71,7 +72,9 @@ export function YourPass({ status, name, token, inviteUrl, title, signedIn, ownL
             Your email is all it takes, no password. The teas, your photos and your words from this table stay with you,
             and the next table already knows your name.
           </p>
-          <Link to={guestSignInPath(`${location.pathname}?keep=1`)} className="btn-primary tap-target w-full justify-center">
+          <Link to={guestSignInPath(`${location.pathname}?keep=1`)} className="btn-primary tap-target w-full justify-center"
+            // The sign-in page is headed by the seat she is keeping, not "Welcome back" (guest walk, C8).
+            onClick={() => holdKeepTeaser({ path: location.pathname, from: '', teas: [], what: { seatAt: title } })}>
             Keep this sit
           </Link>
         </div>

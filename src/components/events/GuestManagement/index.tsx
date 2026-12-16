@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import {
   useGuestManagement,
   useCancelRSVP,
-  useClaimSeat,
+  useAskHostAgain, useClaimSeat,
   useMarkBriefed,
   useUpdateRSVPNotes,
   useUpdateApprovedGuests,
@@ -39,6 +39,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   const { data, isLoading, isError, error, fetchStatus } = useGuestManagement(magicToken || '');
   const cancelRSVP = useCancelRSVP(magicToken || '');
   const claimSeat = useClaimSeat(magicToken || '');
+  const askAgain = useAskHostAgain(magicToken || '');
   const markBriefed = useMarkBriefed(magicToken || '');
   const updateNotes = useUpdateRSVPNotes(magicToken || '');
   const updateGuests = useUpdateApprovedGuests(magicToken || '');
@@ -238,7 +239,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   }
   if (isCompleted && afterSitCredential) {
     return (
-      <main className="min-h-screen bg-tea-bg px-6 pb-nav">
+      <main className="min-h-screen bg-tea-bg pb-nav">
         <Suspense fallback={null}><AfterSitContent credential={afterSitCredential} onAddToCart={onAddToCart} /></Suspense>
       </main>
     );
@@ -280,7 +281,14 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
 
   // ---- DENIED ----
   if (status === 'denied') {
-    return <DeniedView attendee={attendee} event={event} statusBanner={statusBanner} />;
+    return (
+      <DeniedView attendee={attendee} event={event} statusBanner={statusBanner}
+        askAgain={{
+          send: note => askAgain.mutate(note),
+          sending: askAgain.isPending,
+          failed: askAgain.isError ? 'That did not go through. Try again in a moment.' : null,
+        }} />
+    );
   }
 
   // ---- WAITLISTED ----

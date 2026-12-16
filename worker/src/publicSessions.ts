@@ -292,9 +292,10 @@ export async function formalSessionRecap(db: D1Database, readPublic: PublicProdu
   const event = await readEventBySlug(db, slug);
   if (!event) return null;
   const people = (await peopleOf(db, [event])).get(event.id) ?? [];
-  const [teas, photos, notes, pouredWith] = await Promise.all([
+  const [teas, photos, notes, pouredWith, space] = await Promise.all([
     teasOf(db, readPublic, event), publicGuestPhotos(db, event), publicGuestNotes(db, event),
     acknowledged ? pouredWithOf(db, event) : Promise.resolve(null),
+    sitSpace(db, event),
   ]);
   const host = hostSignature(people);
   const placed = placeGuestItems(teas, photos, notes);
@@ -304,6 +305,8 @@ export async function formalSessionRecap(db: D1Database, readPublic: PublicProdu
     slug: event.slug, title: event.title, event_date: event.event_date, people,
     // "Poured with" opens with the Tea Table (A4 review, finding 11).
     ...(pouredWith ? { poured_with: pouredWith } : {}),
+    // The tea space it was held in, only when that space is shown on Tea spaces: its name, never where it is.
+    space,
     note: writing ? { text: writing, by: host } : null,
     galleryPhoto: images[0] ?? null,
     teas: placed.teas,

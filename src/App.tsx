@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback, Suspense } from 'react';
+import { googleSignInWasStartedHere } from './lib/googleSignInNonce';
 import { PageOutline, TeaOutline, ArticleOutline } from './components/shared/SectionSkeleton';
 import { lazyPreload, lazyWithRetry } from './lib/lazyWithRetry';
 import { installIntentPreload, registerRoutePreloads } from './lib/routePreload';
@@ -82,13 +83,10 @@ const ResetPasswordPage = lazyWithRetry(() => import('./pages/ResetPasswordPage'
 const OrderStatusPage = lazyWithRetry(() => import('./pages/OrderStatusPage'));
 const JourneyPage = lazyWithRetry(() => import('./pages/JourneyPage'));
 const YourSitsPage = lazyWithRetry(() => import('./pages/YourSitsPage'));
-const PassportPage = lazyWithRetry(() => import('./pages/PassportPage'));
 const GuestInviteClaimPage = lazyWithRetry(() => import('./pages/GuestInviteClaimPage'));
 const SamplePage = lazyWithRetry(() => import('./pages/SamplePage'));
 const ShareCardPage = lazyWithRetry(() => import('./pages/ShareCardPage'));
 const Storefront = lazyWithRetry(() => import('./components/storefront/Storefront').then(m => ({ default: m.Storefront })));
-const TabStyleDemo = lazyWithRetry(() => import('./pages/TabStyleDemo'));
-const PalettePreviewPage = lazyWithRetry(() => import('./pages/PalettePreviewPage'));
 const ArticleEditorHarness = lazyWithRetry(() => import('./pages/ArticleEditorHarness'));
 const DesignSystemShowcase = lazyWithRetry(() => import('./pages/DesignSystemShowcase'));
 const JournalPage = lazyWithRetry(() => import('./pages/JournalPage'));
@@ -235,17 +233,18 @@ import { useFindStep } from './hooks/useFindStep';
 import { LeftSidebar } from './components/LeftSidebar';
 import { BottomTabBar } from './components/BottomTabBar';
 import { SiteMenu } from './components/SiteMenu';
-import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
-const AdvisePage = lazyPreload(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })), PageOutline);
-const AboutPage = lazyPreload(() => import('./AboutPage'), PageOutline);
-import PrivacyPage from './pages/PrivacyPage';
+import { cartPricingOf } from './lib/cartPricing';
+const AdvisePage = lazyPreload(() => import('./pages/advise/AdvisePage').then(m => ({ default: m.AdvisePage })), PageOutline);
+const AboutPage = lazyPreload(() => import('./pages/AboutPage'), PageOutline);
+// Loaded like Contact: a page drawn with the app itself has its tab title written over by Home's on a cold open.
+const PrivacyPage = lazyPreload(() => import('./pages/PrivacyPage'), PageOutline);
 const ContactPage = lazyPreload(() => import('./pages/ContactPage'), PageOutline);
 import PhotographsPage from './pages/PhotographsPage';
 // The home page. Imported statically, as the page it replaced was: it is the
 // route most visitors land on, and behind lazy() the first paint is the shell
 // with the page a round trip behind it. On a phone that is long enough for the
 // smoke test to find 38 characters of text where it expects 50.
-import HomeV2Page from './pages/HomeV2Page';
+import HomePage from './pages/home/HomePage';
 import Footer from './components/shared/Footer';
 import { ErrorBoundary } from './admin/components/ErrorBoundary';
 // Draws nothing when its part fails (fallback={null}); the admin one above reloads the page.
@@ -565,9 +564,6 @@ const AppContent = () => {
       return;
     }
 
-    const pricePerGram = item.category === 'tea'
-      ? parseFloat(item.price_per_gram || '0')
-      : parseFloat(item.price_50g || '0');
     const lineStoreSlug = link?.storeSlug ?? browsingStoreSlug;
     const browsingStoreName = link ? link.storeName : activeStore?.slug === browsingStoreSlug
       ? activeStore.name
@@ -587,17 +583,8 @@ const AppContent = () => {
          heavier one when the same size is added again. */
       packGrams: qty,
       packs: 1,
-      pricePerGram,
-      exactPackPriceUsd: item.exactPackPriceUsd,
+      ...cartPricingOf(item),
       totalPrice: item.exactPackPriceUsd ?? total,
-      /* A sealed unit ships as it is, exactly as an unbroken cake does, so the
-         cart prices it the same way. */
-      wholePieceGrams: item.category === 'tea'
-        ? (sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits) ?? wholePieceOf(item.form, item.pieceWeightG))?.grams
-        : undefined,
-      unitGrams: item.category === 'tea'
-        ? sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits)?.grams
-        : undefined,
       type: item.type,
       image: item.image,
     };
@@ -826,7 +813,14 @@ const AppContent = () => {
     const params = new URLSearchParams(window.location.search);
 
     if (hash.includes('oauth_token=')) {
-      const oauthToken = new URLSearchParams(hash.slice(1)).get('oauth_token');
+      const fragment = new URLSearchParams(hash.slice(1));
+      const oauthToken = fragment.get('oauth_token');
+      if (oauthToken && !googleSignInWasStartedHere(fragment.get('oauth_nonce'))) {
+        // A token from a Google sign-in this tab did not start (a crafted link) is dropped unused.
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        showToast('Google sign-in did not finish here. Please try again.', 5000);
+        return;
+      }
       if (oauthToken) {
         completeSignIn(oauthToken);
         const backToTable = params.get('account') === '1';
@@ -938,7 +932,7 @@ const AppContent = () => {
   // edge bands, so the shell adds no gutter. The shop's setup steps
   // (/store-launch-playbook?v=steps) keep the shell's padding.
   // The Tea spaces front page and each space's own page too, and Host a table's card (2026-12-04); Offerings' cover (2026-12-07).
-  const isTeaSpaceBandRoute = location.pathname === '/for-your-space' || location.pathname === '/tea-houses/visit' ||
+  const isTeaSpaceBandRoute = location.pathname === '/for-your-space' ||
     location.pathname === '/tea-houses' || location.pathname.startsWith('/tea-houses/space/') || location.pathname === '/tea-table' ||
     location.pathname === '/account/host' || location.pathname === OFFERINGS_PATH ||
     (location.pathname === '/store-launch-playbook' && new URLSearchParams(location.search).get('v') !== 'steps');
@@ -1021,7 +1015,7 @@ const AppContent = () => {
                     </ErrorBoundary>
                   ) : (
                   <ErrorBoundary>
-                    <HomeV2Page onAddToCart={handleAddToCart} />
+                    <HomePage onAddToCart={handleAddToCart} />
                   </ErrorBoundary>
                   )
                 } />
@@ -1300,8 +1294,6 @@ const AppContent = () => {
                 {/* Design harnesses: reachable while developing (and by the browser
                     suite, which runs the dev server), never on the live site. */}
                 {import.meta.env.DEV && (<>
-                  <Route path="/design/tabs" element={<ErrorBoundary><Suspense fallback={null}><TabStyleDemo /></Suspense></ErrorBoundary>} />
-                  <Route path="/design/palette-preview" element={<ErrorBoundary><Suspense fallback={null}><PalettePreviewPage /></Suspense></ErrorBoundary>} />
                   <Route path="/design/article-editor" element={<ErrorBoundary><Suspense fallback={null}><ArticleEditorHarness /></Suspense></ErrorBoundary>} />
                   <Route path="/design/system" element={<ErrorBoundary><Suspense fallback={null}><DesignSystemShowcase /></Suspense></ErrorBoundary>} />
                   {WisdomPilotPreview && <Route path="/preview/wisdom-pilot/*" element={<ErrorBoundary><Suspense fallback={null}><WisdomPilotPreview /></Suspense></ErrorBoundary>} />}
@@ -1318,7 +1310,7 @@ const AppContent = () => {
                 <Route path="/order/:ref" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><OrderStatusPage /></Suspense></ErrorBoundary>} />
                 <Route path="/reset-password" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ResetPasswordPage /></Suspense></ErrorBoundary>} />
                 <Route path="/journey" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><JourneyPage /></Suspense></ErrorBoundary>} />
-                <Route path="/passport/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><PassportPage /></Suspense></ErrorBoundary>} />
+                <Route path="/passport/:token" element={<Navigate to="/account/sits" replace />} />
                 <Route path="/invite/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><GuestInviteClaimPage /></Suspense></ErrorBoundary>} />
                 <Route path="/s/:sampleId" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SamplePage /></Suspense></ErrorBoundary>} />
                 <Route path="/share/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ShareCardPage /></Suspense></ErrorBoundary>} />

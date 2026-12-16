@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { useAppStore, cartLineKey } from './store';
 import { buildOrderMessage } from './whatsapp';
-import type { CartItem } from '../types';
+import type { CartItem, InventoryItem } from '../types';
 
 /**
  * Two small packs are not one big pack.
@@ -28,6 +28,67 @@ const tea = (grams: number): CartItem => ({
 });
 
 const cart = () => useAppStore.getState().publicCart;
+
+describe('teaware in the order', () => {
+  beforeEach(() => {
+    useAppStore.getState().clearPublicCart();
+  });
+
+  const ware = (price: number, pieces: number): CartItem => ({
+    id: 'mat', name: 'Bamboo mat', variant: '', category: 'ware', storeSlug: 'teajia-bali', storeName: 'Teajia Bali',
+    quantityGrams: pieces, packGrams: pieces, packs: 1, pricePerGram: price, totalPrice: 0,
+  });
+
+  it('charges each piece the whole dollar the shop shows for it', () => {
+    useAppStore.getState().addToPublicCart(ware(0.45, 3));
+    expect(cart()[0].totalPrice).toBe(3);
+    useAppStore.getState().clearPublicCart();
+    useAppStore.getState().addToPublicCart(ware(122.94, 1));
+    expect(cart()[0].totalPrice).toBe(123);
+    useAppStore.getState().clearPublicCart();
+    useAppStore.getState().addToPublicCart(ware(40, 2));
+    expect(cart()[0].totalPrice).toBe(80);
+  });
+});
+
+describe('a basket kept from another day', () => {
+  beforeEach(() => {
+    useAppStore.getState().clearPublicCart();
+  });
+
+  const shelf = (pricePerGram: string): InventoryItem => ({
+    id: 'tuo', category: 'tea', type: 'Puerh', name: '1998 Small Tuo', variant: '', year: '1998', origin: '',
+    stock_g: 1000, cost_price: '0', price_per_gram: pricePerGram, description: '', tags: [], image: '',
+  });
+
+  it('takes today’s price when the order opens, and says which tea moved', () => {
+    const { addToPublicCart, updatePublicCartPacks, repricePublicCart } = useAppStore.getState();
+    addToPublicCart(tea(50));
+    updatePublicCartPacks(cartLineKey('tuo', 50), 2);
+    const before = cart()[0].totalPrice;
+    expect(repricePublicCart([shelf('0.5')])).toEqual([]);
+    expect(cart()[0].totalPrice).toBe(before);
+
+    expect(repricePublicCart([shelf('0.6')])).toEqual(['tuo']);
+    const [line] = cart();
+    expect(line.pricePerGram).toBe(0.6);
+    expect(line.packs).toBe(2);
+    expect(line.totalPrice).toBeGreaterThan(before);
+    // The same figure a fresh add at today's price gives.
+    useAppStore.getState().clearPublicCart();
+    addToPublicCart({ ...tea(50), pricePerGram: 0.6 });
+    expect(line.totalPrice).toBe(cart()[0].totalPrice * 2);
+  });
+
+  it('leaves a tea the shop no longer lists, and one priced by its link, as they are', () => {
+    const { addToPublicCart, repricePublicCart } = useAppStore.getState();
+    addToPublicCart({ ...tea(50), collectionSlug: 'gift', linkQuoted: true });
+    const before = cart()[0].totalPrice;
+    expect(repricePublicCart([shelf('0.9')])).toEqual([]);
+    expect(repricePublicCart([])).toEqual([]);
+    expect(cart()[0].totalPrice).toBe(before);
+  });
+});
 
 describe('packing an order line', () => {
   beforeEach(() => {

@@ -2,7 +2,7 @@ import { getTeaColor } from '../../designTokens';
 import type { InventoryItem } from '../../types';
 import { plantPageHref } from '../../lib/plantFacts';
 import { stockClayReading } from '../../wisdom/teawareClay';
-import { resolveLineage } from '../../wisdom/productIdentity';
+import { resolveLineage, resolveRecord } from '../../wisdom/productIdentity';
 import { reviewedLotProse } from '../../wisdom/reference/namedTeaLots';
 import { passageAnchorId } from '../../wisdom/reference/listingPassages';
 import type { ListingPassage } from '../../wisdom/reference/claims';
@@ -12,9 +12,10 @@ import { countryForRegion, regionAncestors, regionElevationPresentation } from '
 import { namePagesFor, teaPlacement, typesOfClass, type PlacementPage } from '../../wisdom/reference/teaPlacement';
 import { matchCultivar } from '../../wisdom/cultivars';
 import { ladderOfNeed } from '../../wisdom/reference/ladders';
-import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/generatedPages';
+import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/wisdomData';
 import { normalizeTeaForm, normalizeTeaType, TEA_TYPES } from '../../wisdom/vocabulary';
 import type { Fact } from '../wisdom/FactGrid';
+import { recordFacts } from '../wisdom/TeaReference';
 
 /**
  * A tea of its own kind (Ya Bao) is named as that kind, never by the shelf it sits on
@@ -107,6 +108,9 @@ export function teaFacts(item: InventoryItem, catalogue: TeaReferenceCatalogue |
     ...cultivarFacts(item),
     { label: 'Form', value: known(item.form) },
     { label: 'Piece', value: pieceLabel(item) },
+    // Who made it (a known maker from the Wisdom base's own list, as the pop-up card shows;
+    // Adrian 2026-12-16 picked 4C), the mark and the style, each opening its Wisdom page.
+    ...recordFacts(resolveRecord(item)).filter(fact => fact.label !== 'Given name'),
     ...(named ? [{ label: 'Named tea', value: named.label, to: '/wisdom/named/' + encodeURIComponent(named.id) }] : []),
   ];
 }
@@ -220,7 +224,7 @@ export function teaIntroduction(item: InventoryItem) {
   const familyLabel = typePage?.parentId && pages.find(page => page.id === typePage.parentId)?.label;
   const plain = (text: string) => bare(text).toLowerCase().replace(/[’']/g, '');
   // "an oolong", "a pu’er", "a red tea": the family in a few words, when the kind's name does not say it.
-  const family = familyLabel && (/^(oolong|pu.?er)$/i.test(bare(familyLabel)) ? bare(familyLabel).toLowerCase() : `${bare(familyLabel).toLowerCase()} tea`);
+  const family = familyLabel && (/^(oolong|pu.?er)$/i.test(bare(familyLabel)) ? bare(familyLabel).toLowerCase() : `${bare(familyLabel).toLowerCase().replace(/\s+tea$/, '')} tea`);
   const noun = form ? pieces[form] : undefined;
   // "Shou, a pu’er cake", "Phoenix Dancong, an oolong", "Sheng Puer, a tea cake".
   const said = family && familyLabel && !plain(kindName).includes(plain(familyLabel)) ? [family, noun].filter(Boolean).join(' ')

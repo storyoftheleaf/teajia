@@ -77,3 +77,55 @@ describe('operator-linked Google sign-ins', () => {
     expect((await worker.fetch(request, environment())).status).toBe(401);
   });
 });
+
+/**
+ * Found 2026-12-16: anyone could start a password sign-up in another person's
+ * name and leave it unfinished. When that person later pressed Continue with
+ * Google, the unfinished row was marked proven and handed to them with the
+ * stranger's password still on it, so the stranger could sign in as them.
+ */
+describe('Google sign-in to an address someone else started a sign-up for', () => {
+  const login = (password: string) => worker.fetch(new Request('https://example.test/api/auth/login', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': 'squatter' },
+    body: JSON.stringify({ identifier: 'victim@example.test', password }),
+  }), environment());
+
+  async function squat() {
+    const signup = await worker.fetch(new Request('https://example.test/api/auth/signup', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': 'squatter' },
+      body: JSON.stringify({ email: 'victim@example.test', password: 'the squatter knows this', name: 'Not Them' }),
+    }), { ...environment(), DEV_RETURN_VERIFY_CODES: 'true' });
+    expect(signup.status).toBe(202);
+    return await signup.json() as { signup_token: string; verification_code: string };
+  }
+
+  it('gives the person the account and leaves the stranger with no way in', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const pending = await squat();
+    const squatted = db.sqlite.prepare("SELECT id FROM users WHERE email = 'victim@example.test'").get() as { id: string };
+    const heldSession = await signedToken(secret, { sub: squatted.id, session_version: 0 });
+
+    const result = await signIn('victim-google-subject', 'victim@example.test');
+    expect(result.claims).toMatchObject({ sub: squatted.id, session_version: 1 });
+
+    expect((await login('the squatter knows this')).status).toBe(401);
+    const finish = await worker.fetch(new Request('https://example.test/api/auth/signup/verify', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'victim@example.test', code: pending.verification_code, signup_token: pending.signup_token }),
+    }), environment());
+    expect(finish.status).toBe(401);
+    const refresh = await worker.fetch(new Request('https://example.test/api/auth/refresh', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + heldSession },
+    }), environment());
+    expect(refresh.status).toBe(401);
+  });
+
+  it('keeps the password of a person whose email was already proven', async () => {
+    const hash = Buffer.from(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('their own password'))).toString('hex');
+    db.sqlite.prepare("INSERT INTO users (id, email, name, password_hash, role, email_verified_at) VALUES ('proven', 'victim@example.test', 'Them', ?, 'user', datetime('now'))").run(hash);
+    const result = await signIn('victim-google-subject', 'victim@example.test');
+    expect(result.claims).toMatchObject({ sub: 'proven', session_version: 0 });
+    expect((await login('their own password')).status).toBe(200);
+  });
+});

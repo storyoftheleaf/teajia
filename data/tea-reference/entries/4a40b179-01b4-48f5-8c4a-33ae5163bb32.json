@@ -21,7 +21,7 @@
       {
         "layer": "place",
         "label": "The place",
-        "text": "This leaf comes from Wuzhou, a city in the east of Guangxi where the Xi and Gui rivers meet, right on the border with Guangdong. The tea is named for Liubao, a town in [Cangwu County under Wuzhou](wuzhou:liu-bao-trade), so it grows in the hills around the city, and Wuzhou was where it was gathered, finished and sent on down the old tea boat road to Guangzhou and the Chinese communities of Malaya. Wuzhou sits near the Tropic of Cancer, and the trade links its [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages, because the microbes that shape a dark tea like it."
+        "text": "This leaf comes from Wuzhou, a city in the east of Guangxi where the Xi and Gui rivers meet, right on the border with Guangdong. The tea is named for Liubao, a town in [Cangwu County under Wuzhou](wuzhou:liu-bao-trade), so it grows in the hills around the city, and Wuzhou was where it was gathered, finished and sent on down the old tea boat road to Guangzhou and the Chinese communities of Malaya. Wuzhou sits near the Tropic of Cancer, and the trade links its [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages, because the microbes that shape a dark tea do well in it."
       },
       {
         "layer": "type",
@@ -70,14 +70,10 @@
     },
     {
       "claimId": "liu-bao:making-factory-why",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "wuzhou:history",
-      "rev": 1
-    },
-    {
-      "claimId": "wuzhou:history-history",
       "rev": 1
     },
     {

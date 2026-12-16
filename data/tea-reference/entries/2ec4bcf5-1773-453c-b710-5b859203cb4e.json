@@ -24,7 +24,7 @@
       {
         "layer": "place",
         "label": "The place",
-        "text": "This leaf grew in Guangxi, in the humid hills west of the Xi River, a country of low mountains and warm mist. The tea is named for Liubao, a town in [Cangwu, a county under Wuzhou](guangxi:wuzhou-and-cangwu), the city that anchors the trade. Wuzhou sits near the Tropic of Cancer, and the trade links its [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages, because the microbes that shape a dark tea like that air. For generations the tea went down the river to Wuzhou and Guangzhou and out by sea to [the tin mines of Malaya](liu-bao:nanyang-trade), where it became the daily cup of Chinese labourers in Malaysia and Singapore, a reminder of home."
+        "text": "This leaf grew in Guangxi, in the humid hills west of the Xi River, a country of low mountains and warm mist. The tea is named for Liubao, a town in [Cangwu, a county under Wuzhou](guangxi:wuzhou-and-cangwu), the city that anchors the trade. Wuzhou sits near the Tropic of Cancer, and the trade links its [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages, because the microbes that shape a dark tea do well in that air. For generations the tea went down the river to Wuzhou and Guangzhou and out by sea to [the tin mines of Malaya](liu-bao:nanyang-trade), where it became the daily cup of Chinese labourers in Malaysia and Singapore, a reminder of home."
       },
       {
         "layer": "type",
@@ -34,7 +34,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "This tea was made in 1990, so it has had 36 years in storage, and those years have turned the leaf dark. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten years, and it holds that how a tea was kept matters as much as how long. The style has come through hard decades. From the late 1930s [war and blockade cut the river trade](liu-bao:history), and in the decades that followed the planned economy, and then farmers leaving tea for other work, brought production down further."
+        "text": "This tea was made in 1990, so it has had thirty-six years in storage, and those years have turned the leaf dark. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten years, and it holds that how a tea was kept matters as much as how long. The style has come through hard decades. From the late 1930s [war and blockade cut the river trade](liu-bao:history), and in the decades that followed the planned economy, and then farmers leaving tea for other work, brought production down further."
       }
     ],
     "notice": {
@@ -72,7 +72,7 @@
     },
     {
       "claimId": "liu-bao:making-factory-why",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "liu-bao:age-aged",

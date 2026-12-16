@@ -281,3 +281,17 @@ export function quoteForDisplay(
     : chosenGrams;
   return quoteGrams(pricePerGramUsd, grams, { wholePieceGrams: wholePiece?.grams, config: opts.config });
 }
+
+/**
+ * What one piece of teaware costs: its price rounded UP to the whole dollar.
+ *
+ * The shop has always shown a piece in whole dollars, while the cart and the
+ * invoice multiplied the cents: a $0.45 mat read $1 and three were invoiced at
+ * $1.35, a $122.94 tray read $123 and was invoiced at $122.94. The price shown
+ * is the price charged, so the shop page, the cart and the worker's order
+ * quote (worker/src/inquiryDomain.ts) all read this one figure.
+ */
+export function warePieceUsd(priceUsd: number): number {
+  // The allowance keeps a whole dollar held as 3.0000000000000004 at 3.
+  return Math.ceil(priceUsd - 1e-9) + 0;
+}

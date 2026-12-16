@@ -1,3 +1,4 @@
+import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import { useMemo, useRef, type ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTastingCounts } from '../../hooks/useTastingCount';
@@ -13,6 +14,7 @@ import { useAppStore } from '../../lib/store';
 import type { InventoryItem } from '../../types';
 import type { PayLinkTeaLine } from './types';
 import { invoiceKeepTeas } from './PayInvoiceGuide';
+import { invoiceSumLines, type InvoiceSums } from './payInvoiceSums';
 
 /**
  * The teas on an invoice, at the top of its pay page, drawn as the shop draws
@@ -23,11 +25,14 @@ import { invoiceKeepTeas } from './PayInvoiceGuide';
  * sell carries none. Shown only to a
  * holder of the invoice's own link; the worker decides that before it sends a line.
  */
-export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, discount = null, onSave, discountEditor, signedIn = false, onJoin }: {
+export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, discount = null, sums = null, outstandingUsd, onSave, discountEditor, signedIn = false, onJoin }: {
   lines: readonly PayLinkTeaLine[];
   /** A percent off the shop offered, shown as its own line above the total. */
   discount?: { percent: number; amount_usd: number } | null;
   invoiceNumber?: string | null;
+  /** The invoice's shipping, total and money received, so the lines add up to the amount asked. */
+  sums?: InvoiceSums | null;
+  outstandingUsd?: number;
   /** A tea was saved: the invoice goes into their account, through joining when they are signed out. Left out for the shop that sent it. */
   onSave?: () => void;
   onAddToCart?: (item: InventoryItem, grams: number, totalUsd: number) => void;
@@ -37,6 +42,8 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
   /** Tasting while signed out: go and join, and come back to the same address. Left out, rows carry no teacup. */
   onJoin?: (mode: 'signup' | 'signin', teas: { name: string; amount?: string }[]) => void;
 }) {
+  // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
+  useWisdomData();
   const { openId, open: setOpenId, move: moveTea, close: closeTea } = useOpenLinkTea();
   // The tasting open over the list is a step in the address, so Back closes
   // it and joining returns to it.
@@ -83,7 +90,11 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
       return { id, line, product: card, card: { ...card, id } as InventoryItem, amount };
     });
   }, [lines, listed]);
-  const totalUsd = Math.round((lines.reduce((sum, line) => sum + line.line_total_usd, 0) - (discount?.amount_usd ?? 0)) * 100) / 100;
+  const sumLines = invoiceSumLines({
+    linesUsd: lines.reduce((sum, line) => sum + line.line_total_usd, 0),
+    discountUsd: discount?.amount_usd ?? 0, outstandingUsd, sums,
+  });
+  const totalUsd = sumLines.totalUsd;
   // An invoice owes cents, so dollars read to the cent; another currency
   // reads as the shop quotes it, the near figure.
   const exact = useExactUsd();
@@ -135,15 +146,22 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
           setOpenId(card.id);
         }}
         weighOptionsFor={card => { const row = byId.get(card.id); return row ? [row.amount] : undefined; }}
+        actsOn={card => Boolean(byId.get(card.id)?.line.product_id)}
         onTaste={onJoin ? card => { if (byId.get(card.id)?.line.product_id) openTasting(card.id); } : undefined}
       />
       {(discountEditor || (discount && discount.amount_usd > 0)) && (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-tea-border px-4 py-3 md:px-6" data-testid="pay-invoice-discount">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-tea-border px-4 py-2 md:px-6 md:py-3" data-testid="pay-invoice-discount">
           {discountEditor ?? <span className="label-caps text-tea-gold">{discount?.percent}% off</span>}
           {discount && discount.amount_usd > 0 && <span className="font-display text-ui-18 tabular-nums text-tea-gold">−{exact(discount.amount_usd)}</span>}
         </div>
       )}
-      <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-4 md:px-6" data-testid="pay-invoice-total">
+      {sumLines.shippingUsd !== null && (
+        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-2 md:px-6 md:py-3" data-testid="pay-invoice-shipping">
+          <span className="label-caps text-tea-text-sec">Shipping</span>
+          <span className="font-display text-ui-18 tabular-nums text-tea-text">{exact(sumLines.shippingUsd)}</span>
+        </div>
+      )}
+      <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-2.5 md:px-6 md:py-4" data-testid="pay-invoice-total">
         <span className="label-caps text-tea-text-sec">Total</span>
         <span className="flex items-baseline gap-2">
           {discount && discount.amount_usd > 0 && (
@@ -152,6 +170,24 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
           <span className="font-display text-ui-22 tabular-nums text-tea-text">{exact(totalUsd)}</span>
         </span>
       </div>
+      {sumLines.paidUsd !== null && (
+        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-2 md:px-6 md:py-3" data-testid="pay-invoice-paid">
+          <span className="label-caps text-tea-text-sec">Paid</span>
+          <span className="font-display text-ui-18 tabular-nums text-tea-text">−{exact(sumLines.paidUsd)}</span>
+        </div>
+      )}
+      {sumLines.creditUsd !== null && (
+        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-2 md:px-6 md:py-3" data-testid="pay-invoice-credit">
+          <span className="label-caps text-tea-text-sec">Tea credit</span>
+          <span className="font-display text-ui-18 tabular-nums text-tea-text">−{exact(sumLines.creditUsd)}</span>
+        </div>
+      )}
+      {sumLines.toPayUsd !== null && sumLines.toPayUsd > 0 && (
+        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-2.5 md:px-6 md:py-4" data-testid="pay-invoice-to-pay">
+          <span className="label-caps text-tea-text-sec">Still to pay</span>
+          <span className="font-display text-ui-22 tabular-nums text-tea-text">{exact(sumLines.toPayUsd)}</span>
+        </div>
+      )}
       {tastingRow?.line.product_id && onJoin && (
         <ListTasting item={{ ...tastingRow.product, id: tastingRow.line.product_id }} signedIn={signedIn} teas={joinTeas}
           onClose={closeTasting} onJoin={mode => onJoin(mode, joinTeas)} />

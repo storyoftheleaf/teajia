@@ -1873,7 +1873,7 @@ export const api = {
         body: JSON.stringify({ currentPassword, newPassword }),
       });
     },
-    updateProfile: async (data: { name?: string; email?: string; username?: string | null; phone?: string }) => {
+    updateProfile: async (data: { name?: string; email?: string; username?: string | null; phone?: string; email_code?: string }) => {
       return authedFetch(`${API_URL}/api/auth/profile`, {
         method: 'PUT',
         body: JSON.stringify(data),
@@ -2800,8 +2800,9 @@ export const api = {
       const res = await fetchWithTimeout(`${API_URL}/api/events`);
       return handleResponse(res);
     },
-    getPublic: async (slug: string) => {
-      const res = await fetchWithTimeout(`${API_URL}/api/events/${slug}/public`);
+    /** `seat` is this device's own guest link for the table: with a confirmed seat the answer adds the first names at it. */
+    getPublic: async (slug: string, seat?: string | null) => {
+      const res = await fetchWithTimeout(`${API_URL}/api/events/${slug}/public${seat ? `?seat=${encodeURIComponent(seat)}` : ''}`);
       return handleResponse(res);
     },
     /** Fetch the public post-session recap for a completed event (no auth required). */
@@ -3047,11 +3048,11 @@ export const api = {
 
   // Verification codes power both event identity and passwordless sign-in.
   verify: {
-    requestCode: async (contact: string, purpose: 'signin' | 'event' = 'event') => {
+    requestCode: async (contact: string, purpose: 'signin' | 'event' = 'event', options: { passwordFirst?: boolean } = {}) => {
       const res = await fetchWithTimeout(`${API_URL}/api/verify/request`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contact, method: 'email', purpose }),
+        body: JSON.stringify({ contact, method: 'email', purpose, ...(options.passwordFirst ? { password_first: true } : {}) }),
       });
       return handleResponse(res);
     },
@@ -3401,6 +3402,7 @@ export const api = {
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
+        if (res.status === 429) throw new Error('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.');
         throw new Error(error?.error || 'Your order request could not be saved. Please try again.');
       }
       const saved = await res.json();
@@ -5181,7 +5183,7 @@ export const api = {
           is_owner: data?.viewer?.is_owner === true,
           request_status: data?.viewer?.request_status === 'approved' ? 'approved' : data?.viewer?.request_status === 'pending' ? 'pending' : null,
         },
-        invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, outstanding_usd: Number(data.invoice.outstanding_usd || 0), settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, paid: data.invoice.paid === true, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, id: typeof data.invoice.id === 'string' ? data.invoice.id : undefined, deletable: data.invoice.deletable === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
+        invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, sent: typeof data.invoice.sent?.at === 'string' ? { at: data.invoice.sent.at, tracking_number: typeof data.invoice.sent.tracking_number === 'string' ? data.invoice.sent.tracking_number : null } : null, outstanding_usd: Number(data.invoice.outstanding_usd || 0), shipping_usd: data.invoice.shipping_usd, total_usd: data.invoice.total_usd, paid_usd: data.invoice.paid_usd, credit_usd: data.invoice.credit_usd, claims_pending: typeof data.invoice.claims_pending === 'number' ? data.invoice.claims_pending : 0, settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, paid: data.invoice.paid === true, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, id: typeof data.invoice.id === 'string' ? data.invoice.id : undefined, deletable: data.invoice.deletable === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
       };
     },
     // "I've paid" on an invoice's pay link: a report the shop then confirms.

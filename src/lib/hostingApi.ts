@@ -46,6 +46,10 @@ export interface PourInvite {
   over: boolean;
   invited_name: string | null;
   host: string | null;
+  /** The host's own page, only when it is published. */
+  host_slug?: string | null;
+  /** The gathering's own page, only for a table people can find without being sent its link. */
+  slug?: string | null;
   title: string;
   words: string | null;
   date: string;
@@ -150,7 +154,8 @@ export interface HostedTableSummary {
   link: string;
 }
 export interface HostedTableReading { reading: { id: string; slug: string; title: string } | null; pieces: { id: string; title: string }[] }
-export interface HostedTableRecap { words: string; published: boolean; finished: boolean; slug: string }
+/** `shown` false: published, but the table is not one anyone may open, so there is no recap page to link to. */
+export interface HostedTableRecap { words: string; published: boolean; shown?: boolean; has_page?: boolean; finished: boolean; slug: string }
 
 export interface HostedTableGuest {
   id: string;
@@ -169,6 +174,10 @@ export interface HostedTableGuest {
   offer_until?: string | null;
   /** A waiting guest whose offer ran out unclaimed (J9). */
   offer_lapsed?: boolean;
+  /** The host said no and the guest asked once more, "I really should be there". */
+  asked_again?: boolean;
+  /** The line the guest wrote with that second ask. */
+  asked_again_note?: string | null;
 }
 /** Where a tea on a table comes from (slice H6): Teajia's shop, the host's own Tea Chest, or the words they typed. */
 export type HostedTableTeaSource = 'shop' | 'chest' | 'name';
@@ -226,7 +235,7 @@ export interface HostedTableDetail {
   doors: HostedTableDoor[];
 }
 /** area: null clears it. */
-export interface HostedTableChange { door?: HostedTableDoor; seats?: number; area?: string | null }
+export interface HostedTableChange { door?: HostedTableDoor; seats?: number; area?: string | null; /** A new day and hour, on the table's own clock; sent together. */ date?: string; time?: string }
 /** The way to the house for one table (slice H8). The guide is events.venue_guide. */
 export interface HostedTableWay {
   address: string | null;

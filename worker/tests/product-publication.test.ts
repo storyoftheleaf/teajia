@@ -121,7 +121,7 @@ it('allows ready rows and returns precise row refusals for mixed Stock publicati
   expect(results.map(result => result.status)).toEqual([200, 409, 200, 409]);
   expect(results[1].body).toMatchObject({ details: { missing: ['stock'] } });
   expect(results[3].body).toMatchObject({ code: 'incoming_stock_not_publishable', details: { incoming_quantity: 200 } });
-  expect(await request('/api/products/counted/shown', 'PUT', { shown_in_shop: true })).toMatchObject({ status: 200 });
+  expect(await request('/api/products/counted/shown', 'PUT', { shown_in_shop: true, without_entry: true })).toMatchObject({ status: 200 });
   expect(product('unknown')).toMatchObject({ status: 'Draft' });
   expect(product('incoming')).toMatchObject({ shown_in_shop: 0 });
   expect(await request(`/api/s/${accountId}/products/legacy`, 'GET', undefined, '')).toMatchObject({ status: 200 });

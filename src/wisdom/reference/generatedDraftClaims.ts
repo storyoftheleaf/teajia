@@ -25,7 +25,6 @@ import { PART as claims20 } from './generatedDraft/claims-20';
 import { PART as claims21 } from './generatedDraft/claims-21';
 import { PART as claims22 } from './generatedDraft/claims-22';
 import { PART as claims23 } from './generatedDraft/claims-23';
-import { PART as claims24 } from './generatedDraft/claims-24';
 import { PART as pages1 } from './generatedDraft/pages-1';
 import { PART as pages2 } from './generatedDraft/pages-2';
 import { PART as pages3 } from './generatedDraft/pages-3';
@@ -33,6 +32,6 @@ import { PART as pages4 } from './generatedDraft/pages-4';
 import { PART as pages5 } from './generatedDraft/pages-5';
 import { PART as sources1 } from './generatedDraft/sources-1';
 
-export const GENERATED_DRAFT_CLAIMS: readonly DraftClaim[] = [...claims1, ...claims2, ...claims3, ...claims4, ...claims5, ...claims6, ...claims7, ...claims8, ...claims9, ...claims10, ...claims11, ...claims12, ...claims13, ...claims14, ...claims15, ...claims16, ...claims17, ...claims18, ...claims19, ...claims20, ...claims21, ...claims22, ...claims23, ...claims24];
+export const GENERATED_DRAFT_CLAIMS: readonly DraftClaim[] = [...claims1, ...claims2, ...claims3, ...claims4, ...claims5, ...claims6, ...claims7, ...claims8, ...claims9, ...claims10, ...claims11, ...claims12, ...claims13, ...claims14, ...claims15, ...claims16, ...claims17, ...claims18, ...claims19, ...claims20, ...claims21, ...claims22, ...claims23];
 export const GENERATED_DRAFT_PAGES: readonly DraftReferencePage[] = [...pages1, ...pages2, ...pages3, ...pages4, ...pages5];
 export const GENERATED_DRAFT_SOURCES: readonly PublicTeaReferenceSource[] = [...sources1];

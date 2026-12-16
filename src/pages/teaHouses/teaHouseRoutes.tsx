@@ -1,5 +1,5 @@
 import { Suspense, type ComponentType } from 'react';
-import { Route } from 'react-router-dom';
+import { Navigate, Route } from 'react-router-dom';
 import { ErrorBoundary } from '../../admin/components/ErrorBoundary';
 import { PageOutline } from '../../components/shared/SectionSkeleton';
 import { lazyPreload } from '../../lib/lazyWithRetry';
@@ -12,7 +12,6 @@ import { teaHousesOpen } from '../../lib/teaHouses';
  * none is registered, so each address answers exactly as an address that
  * does not exist (A4 review, finding 12).
  */
-const TeaHousesVisitPage = lazyPreload(() => import('../TeaHousesVisitPage'), PageOutline);
 export const TeaHousesOverviewPage = lazyPreload(() => import('./TeaHousesOverviewPage'), PageOutline);
 const TeaHousesBuildPage = lazyPreload(() => import('./TeaHousesBuildPage'), PageOutline);
 const TeaHousesWorkPage = lazyPreload(() => import('./TeaHousesWorkPage'), PageOutline);
@@ -26,7 +25,8 @@ const page = (Page: ComponentType) => <ErrorBoundary><Suspense fallback={<PageOu
 export function teaHouseRoutes() {
   if (!teaHousesOpen()) return [];
   return [
-    <Route key="visit" path="/tea-houses/visit" element={page(TeaHousesVisitPage)} />,
+    // Visit a tea space folded into the tea spaces page (Adrian, 2026-12-16).
+    <Route key="visit" path="/tea-houses/visit" element={<Navigate to="/tea-houses" replace />} />,
     <Route key="overview" path="/tea-houses" element={page(TeaHousesOverviewPage)} />,
     <Route key="ideas" path="/tea-houses/ideas" element={page(TeaSpaceIdeasPage)} />,
     <Route key="space" path="/tea-houses/space/:id" element={page(TeaSpacePage)} />,

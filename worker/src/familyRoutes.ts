@@ -40,7 +40,7 @@ import { PHOTO_TASTING_NOT_HIDDEN } from './familyPersonTastings';
 import { teaTableOpen } from '../../src/lib/teaTable';
 import { ensureFamilyPage } from './familyPages';
 import { describeReports, familyFeedbackRoutes } from './familyFeedback';
-import { signPhotograph } from './familyMedia';
+import { filmOfRow, signPhotograph } from './familyMedia';
 import { acknowledgementOpen, photographBy } from './photographCredit';
 import { yourTablePageOpen } from '../../src/lib/yourTablePage';
 import { fixTeaVoiceText, hasTeaVoiceProvider, transcribeTeaVoice, TeaVoiceTranscriptionError, type TeaVoiceEnvironment } from './curateVoiceTranscription';
@@ -135,6 +135,7 @@ type PhotoRow = {
   small_width: number; small_height: number; share_state: FamilyShareState; offered_at: string | null;
   shop_use: FamilyOfferedPhotograph['shop_use']; removed_by_member_at: string | null; created_at: string;
   shape?: string | null; frame?: string | null; credit_name_shown?: number | null;
+  film_youtube_id?: string | null; film_key?: string | null;
 };
 
 /** The photographer said yes to "photograph by <first name>". Absent or anything else is no. */
@@ -154,7 +155,7 @@ function ownPhoto(row: PhotoRow): FamilyPhotograph {
     full_url: mediaUrl(row.full_key), small_url: mediaUrl(row.small_key),
     full_width: Number(row.full_width), full_height: Number(row.full_height),
     small_width: Number(row.small_width), small_height: Number(row.small_height),
-    share_state: row.share_state, shape: shapeOf(row), frame: frameOf(row), credit_name_shown: nameShown(row), created_at: row.created_at,
+    share_state: row.share_state, shape: shapeOf(row), frame: frameOf(row), credit_name_shown: nameShown(row), film: filmOfRow(row), created_at: row.created_at,
   };
 }
 
@@ -165,6 +166,7 @@ function photoParts(row: AuthoredRow) {
     id: row.id, full_url: mediaUrl(row.full_key), small_url: mediaUrl(row.small_key),
     full_width: Number(row.full_width), full_height: Number(row.full_height),
     small_width: Number(row.small_width), small_height: Number(row.small_height), shape: shapeOf(row), frame: frameOf(row),
+    film: filmOfRow(row),
   };
 }
 
@@ -431,7 +433,8 @@ export function familyRoutes<E extends FamilyEnv>(deps: FamilyDeps<E>): [string,
     const person = await deps.requireAuthenticatedUser(request, env);
     if ('error' in person) return person.error;
     if (!validId(params.productId)) return refuse(404, 'This tea is not in the shop.', 'product_not_found');
-    const [photos, cover, journal] = await Promise.all([
+    const [page, photos, cover, journal] = await Promise.all([
+      env.DB.prepare('SELECT 1 FROM contributors WHERE user_id = ? LIMIT 1').bind(person.userId).first(),
       env.DB.prepare(
         `SELECT * FROM member_photographs
           WHERE author_user_id = ? AND product_id = ? AND removed_by_member_at IS NULL
@@ -454,6 +457,8 @@ export function familyRoutes<E extends FamilyEnv>(deps: FamilyDeps<E>): [string,
       photographs,
       cover_photograph_id: cover?.photograph_id ?? null,
       tasting_share_state: journal ? (journal.share_state ?? 'private') : null,
+      // No page yet: the first share makes one, and the share step asks once how the name reads.
+      has_page: Boolean(page),
       remaining: Math.max(0, FAMILY_PHOTOS_PER_TEA - photographs.length),
     });
   };
@@ -665,7 +670,8 @@ export function familyRoutes<E extends FamilyEnv>(deps: FamilyDeps<E>): [string,
       photographsUpdated = Number(results[toTeaTable ? 2 : 1].meta?.changes ?? 0);
     }
     // The first share makes the person's page (family, live without review); later ones leave it as it is.
-    const page = state === 'private' ? null : await ensureFamilyPage(env.DB, person);
+    // How the name reads on a page made now (the share step asks once; the first name unless they chose the full one).
+    const page = state === 'private' ? null : await ensureFamilyPage(env.DB, person, body.name_as === 'first' ? 'first' : 'full');
     return json({
       product_id: product.id, journal_entry_id: journal.id, share_state: state, photographs_updated: photographsUpdated,
       on_tea_table: toTeaTable,

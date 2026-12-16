@@ -178,6 +178,8 @@ export interface LedgerInvoice {
   customer_name: string | null;
   customer_id: string | null;
   total_usd: number;
+  /** The shipping inside total_usd, so a sheet can show it as its own line. */
+  shipping_usd?: number;
 }
 
 export interface LedgerRecompute extends InvoiceMoney {
@@ -314,6 +316,7 @@ export async function loadLedgerInvoice(
     customer_name: (row.customer_name as string | null) ?? null,
     customer_id: (row.customer_id as string | null) ?? null,
     total_usd: roundUsd(Number(row.line_total || 0) + Number(row.shipping_cost_usd || 0)),
+    shipping_usd: roundUsd(Number(row.shipping_cost_usd || 0)),
   };
 }
 

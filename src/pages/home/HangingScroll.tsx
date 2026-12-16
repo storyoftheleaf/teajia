@@ -6,7 +6,7 @@
 // The ending is the scroll's own ending on the same wall, under the bottom roller: the motto, a gold hairline, the
 // invitation (signed out only) and one line of links, all on the scroll's axis.
 // The sheets, brocade and rollers are photographs in /public/home/scroll; the ink is the photograph's own, laid back
-// over an unlit copy in stroke order. HomeV2Page loads this file, its styles and its photographs only as the section
+// over an unlit copy in stroke order. HomePage loads this file, its styles and its photographs only as the section
 // comes near, so a first visit downloads none of it.
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';

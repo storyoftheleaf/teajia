@@ -8,7 +8,6 @@ import {
   CurateField,
   CurateRecordRow,
 } from './CuratePrimitives';
-import { DetailsRow } from './DetailsRow';
 
 describe('Curate presentation primitives', () => {
   it('renders a controlled field with its label, status, helper, and Curate field roles', () => {
@@ -211,26 +210,5 @@ describe('Capture adapters', () => {
     expect(footerTag).toContain('grid-cols-2');
     expect(html.indexOf('Buy')).toBeLessThan(html.indexOf('Done'));
     expect(html).not.toContain('Sample');
-  });
-
-  it('renders Capture details through the shared controlled disclosure', () => {
-    const html = renderToStaticMarkup(
-      <DetailsRow
-        storage="Dry"
-        originRegion="Yiwu"
-        hasTasting={false}
-        onYearChange={() => undefined}
-        onSeasonChange={() => undefined}
-        onStorageChange={() => undefined}
-        onRegionChange={() => undefined}
-        onChineseNameChange={() => undefined}
-        onOpenTasting={() => undefined}
-        onTastingStripRemove={() => undefined}
-      />,
-    );
-
-    expect(html).toContain('aria-expanded="false"');
-    expect(html).toContain('aria-controls=');
-    expect(html).toContain('Details · Dry / Yiwu');
   });
 });

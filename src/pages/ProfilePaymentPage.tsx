@@ -22,7 +22,7 @@ import { recallPayOrderToken } from '../components/shared/payOrderHandoff';
 import { useAuth } from '../hooks/useAuth';
 import { PayInvoicePaid } from '../components/profile/PayInvoicePaid';
 import { formatUsd } from '../components/shared/paymentClaimDomain';
-import { api } from '../lib/api';
+import { api, ApiError } from '../lib/api';
 
 // /people/:slug/pay. Pay is private, and approval is permanent.
 //
@@ -164,13 +164,26 @@ export default function ProfilePaymentPage({ onAddToCart }: {
 
   if (!auth.isSessionReady || accessQuery.isLoading) return <PaymentPageLoading />;
   if (accessQuery.isError || !access) {
-    return <Unavailable onRetry={() => accessQuery.refetch()} message={accessQuery.error instanceof Error ? accessQuery.error.message : 'The payment page could not be loaded.'} />;
+    return <Unavailable refusal={payRefusal(accessQuery.error)} onRetry={() => accessQuery.refetch()} message={accessQuery.error instanceof Error ? accessQuery.error.message : 'The payment page could not be loaded.'} />;
   }
 
   const first = firstName(access.contributor.display_name);
 
   // ── The gate ────────────────────────────────────────────────────────────
   if (!open) {
+    // An address that carries an invoice number is an invoice somebody was
+    // sent, with its key wrong or cut off. That is a broken link, not a
+    // stranger asking for bank details, so it says so (Adrian, 2026-12-16).
+    if (context.reference) {
+      return (
+        <Sheet portrait={access.contributor.portrait_url} closeHref={profileHref} testId="pay-link-not-opening">
+          <h1 className="mt-2 font-display text-ui-26 leading-[1.1] text-tea-text">This invoice link is <span className="italic text-tea-readgold">not opening</span></h1>
+          <p className="mt-2.5 max-w-[36ch] font-body text-ui-14 italic leading-[1.45] text-tea-text-sec">
+            Ask {first} to send it again.
+          </p>
+        </Sheet>
+      );
+    }
     const requested = access.viewer.request_status === 'pending';
     const signedIn = access.viewer.signed_in;
     const returnTo = `${window.location.pathname}${search.toString() ? `?${search.toString()}${search.has('ask') ? '' : '&ask=1'}` : '?ask=1'}`;
@@ -217,7 +230,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
 
   // ── The sheet ───────────────────────────────────────────────────────────
   if (query.isLoading) return <PaymentPageLoading />;
-  if (query.isError || !query.data) return <Unavailable message={query.error instanceof Error ? query.error.message : 'The payment methods could not be loaded.'} onRetry={() => query.refetch()} />;
+  if (query.isError || !query.data) return <Unavailable refusal={payRefusal(query.error)} message={query.error instanceof Error ? query.error.message : 'The payment methods could not be loaded.'} onRetry={() => query.refetch()} />;
   const data = query.data;
   const associationRows = data.contributor.associations ?? [];
   const visibleCount = data.methods.filter(method => method.is_published).length;
@@ -261,6 +274,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     // Who it is to and the day it was written (Adrian, 2026-11-27).
     const invoiceTo = firstName(access.invoice?.customer_name ?? '') || null;
     const invoiceDate = invoiceDay(access.invoice?.date);
+    const sentDay = invoiceDay(access.invoice?.sent?.at);
     // Paid in full, the same link is the buyer's receipt: it says so and asks for nothing.
     const receipt = access.invoice?.paid === true && !access.invoice?.yours_to_send;
     return (
@@ -273,18 +287,15 @@ export default function ProfilePaymentPage({ onAddToCart }: {
           </nav>
           <CurrencySelect />
         </div>
-        <header className="rounded-md border border-tea-border bg-tea-elevated px-4 py-4 md:px-6 md:py-5">
-          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        {/* A short head (Adrian, 2026-12-16: the paid link was too tall): the
+            caps line, then the heading with Log in to keep beside it, then
+            one line for the day it was sent. */}
+        <header className="rounded-md border border-tea-border bg-tea-elevated px-4 py-3 md:px-6 md:py-5">
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             {access.invoice?.invoice_number && (
               <p className="label-caps text-tea-gold" data-testid="pay-sheet-invoice">
                 {[`Invoice ${access.invoice.invoice_number}`, invoiceTo && `To ${invoiceTo}`, invoiceDate].filter(Boolean).join(' · ')}
               </p>
-            )}
-            {!access.viewer.signed_in && (
-              <Button variant="secondary" type="button" className="tap-target" data-testid="pay-log-in-to-save"
-                onClick={() => navigate(invoiceJoinPath(joinTeaser, 'signin'))}>
-                Log in to keep
-              </Button>
             )}
             {access.invoice?.yours_to_send && shareToken && (access.invoice.settled ? (
               <span className="label-caps text-tea-text-sec" data-testid="pay-sheet-paid">Paid</span>
@@ -299,10 +310,24 @@ export default function ProfilePaymentPage({ onAddToCart }: {
               </span>
             ))}
           </div>
-          <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
-            {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : heading}
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+            <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
+              {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : heading}
+            </h1>
+            {!access.viewer.signed_in && (
+              <Button variant="secondary" type="button" className="tap-target shrink-0" data-testid="pay-log-in-to-save"
+                onClick={() => navigate(invoiceJoinPath(joinTeaser, 'signin'))}>
+                Log in to keep
+              </Button>
+            )}
+          </div>
           {visibleCount > 0 && !receipt && <p className="mt-1.5 font-body text-ui-14 italic leading-[1.5] text-tea-text-sec">{waysLine}</p>}
+          {/* Once the order is sent, the link says so, for a buyer who never made an account (Adrian, 2026-12-16). */}
+          {sentDay && (
+            <p className="mt-1 break-words font-body text-ui-13 lining-nums text-tea-text-sec" data-testid="pay-sheet-sent">
+              {['Sent ' + sentDay, access.invoice?.sent?.tracking_number && `Tracking ${access.invoice.sent.tracking_number}`].filter(Boolean).join(' · ')}
+            </p>
+          )}
           <PayInvoiceGift from={firstName(access.contributor.display_name)} discount={access.invoice?.discount} />
         </header>
         <div className="mt-2">
@@ -314,14 +339,16 @@ export default function ProfilePaymentPage({ onAddToCart }: {
               <PayInvoiceDiscount slug={slug} token={shareToken} percent={access.invoice.discount?.percent ?? null}
                 onChanged={() => queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] })} />
             ) : undefined}
-            discount={access.invoice?.discount ?? null} />
+            discount={access.invoice?.discount ?? null}
+            sums={access.invoice ?? null} outstandingUsd={access.invoice?.outstanding_usd} />
           <PayInvoiceAfter kept={access.invoice?.kept === true} notKept={notKept} collection={access.invoice?.collection ?? null} />
           {!receipt && <section aria-label="Pay" className="mt-4 max-w-2xl">
             {accountLinks}
             <div className={associationRows.length > 0 ? 'mt-4' : ''}>{chooser}</div>
             {shareToken && !access.invoice?.yours_to_send && !access.invoice?.settled && visibleCount > 0 && (
               <PayInvoicePaid slug={slug} token={shareToken} seller={firstName(access.contributor.display_name) || access.contributor.display_name}
-                amountLabel={access.invoice?.outstanding_usd ? formatUsd(access.invoice.outstanding_usd) : null} />
+                amountLabel={access.invoice?.outstanding_usd ? formatUsd(access.invoice.outstanding_usd) : null}
+                pending={(access.invoice?.claims_pending ?? 0) > 0} />
             )}
           </section>}
         </div>
@@ -379,4 +406,8 @@ function Sheet({ portrait, closeHref, children, testId }: { portrait: string | n
 }
 
 function PaymentPageLoading() { return <main className="mx-auto w-full max-w-2xl animate-pulse pb-nav-gap-lg"><div className="h-[220px] w-full bg-tea-surface" /><div className="mt-2 h-96 rounded-t-[12px] bg-tea-surface" /></main>; }
-function Unavailable({ onRetry }: { message: string; onRetry: () => void }) { return <main className="mx-auto w-full max-w-2xl px-4 py-20 pb-nav-gap-lg text-center md:px-6"><h1 className="font-display text-ui-26 text-tea-text">Payment page unavailable</h1><p role="alert" className="subtitle mt-3 text-tea-text-sec">We could not load the payment page. Nothing has been changed.</p><button type="button" onClick={onRetry} className="tap-target mt-5 text-ui-13 text-tea-gold hover:text-tea-gold-lt">Retry</button></main>; }
+// A refusal the worker put into words (a cancelled order, one the store has
+// not confirmed, an expired hold) is said as it is and has nothing to retry.
+// Anything else is a failed load.
+function Unavailable({ refusal, onRetry }: { message: string; refusal?: string | null; onRetry: () => void }) { return <main className="mx-auto w-full max-w-2xl px-4 py-20 pb-nav-gap-lg text-center md:px-6"><h1 className="font-display text-ui-26 text-tea-text">Payment page unavailable</h1><p role="alert" className="subtitle mt-3 text-tea-text-sec" data-testid="pay-unavailable-reason">{refusal || 'We could not load the payment page. Nothing has been changed.'}</p>{!refusal && <button type="button" onClick={onRetry} className="tap-target mt-5 text-ui-13 text-tea-gold hover:text-tea-gold-lt">Retry</button>}</main>; }
+function payRefusal(error: unknown): string | null { return error instanceof ApiError && error.status === 409 && typeof error.data?.code === 'string' ? error.message : null; }

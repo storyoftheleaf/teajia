@@ -27,12 +27,12 @@
       {
         "layer": "type",
         "label": "The strain",
-        "text": "Dancong means [single bush](dancong:name), the leaf of one chosen bush picked and made on its own. Those bushes were first picked out from the old Phoenix Shuixian plants of the mountain, and a named Dancong today mostly grows from cuttings or grafts of that one chosen bush. So [every bush of the strain](dancong:name-thought) is the same plant, cut and rooted again, sometimes for centuries."
+        "text": "A named Dancong today mostly grows from [cuttings or grafts of one chosen bush](dancong:name), first picked out from the old Phoenix Shuixian plants of the mountain. So [every bush of the strain](dancong:name-thought) is the same plant, cut and rooted again, sometimes for centuries."
       },
       {
         "layer": "place",
         "label": "The place",
-        "text": "[Phoenix Mountain](phoenix-mountain:where-it-is), Fenghuang Shan, is a range in Chao'an district of Chaozhou in eastern Guangdong, with tea growing from the foothills up to roughly 1,100 metres. People value it for its [weather](phoenix-mountain:mist-and-climate): cloud and mist sit on the upper slopes for much of the year, the light is soft and the nights are cool, so the bushes grow slowly. Cloud cuts the light the way a grower's shade cloth does, and a [2022 shading trial](phoenix-mountain:mist-and-climate-why) found shaded leaf carried more theanine and fewer catechins. The mountain is also the home of [Chaozhou gongfu tea](phoenix-mountain:people), the small cup way of brewing the region is known for."
+        "text": "[Phoenix Mountain](phoenix-mountain:where-it-is), Fenghuang Shan, is a range in Chao'an district of Chaozhou in eastern Guangdong, with tea growing from the foothills up to roughly 1,100 metres. People value it for its weather: cloud and mist sit on the upper slopes for much of the year, the light is soft and the nights are cool, so the bushes grow slowly. Cloud cuts the light the way a grower's shade cloth does, and a [2022 shading trial](phoenix-mountain:mist-and-climate-why) found shaded leaf carried more theanine and fewer catechins. The mountain is also the home of [Chaozhou gongfu tea](phoenix-mountain:people), the small cup way of brewing the region is known for."
       },
       {
         "layer": "type",
@@ -64,10 +64,6 @@
       "rev": 1
     },
     {
-      "claimId": "dancong:name-thought",
-      "rev": 1
-    },
-    {
       "claimId": "phoenix-mountain:where-it-is",
       "rev": 1
     },
@@ -93,7 +89,7 @@
     },
     {
       "claimId": "dancong:aromas-why",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "dancong:making",

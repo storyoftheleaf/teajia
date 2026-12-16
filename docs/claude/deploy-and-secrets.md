@@ -13,6 +13,15 @@ npm run preview      # preview production build
 # deploy via Cloudflare Pages CI on push to main
 ```
 
+Cloudflare Pages builds `main` on every push, but it drops a build when a newer
+commit lands, so a run of quick merges can leave teajia.com behind. The
+`Live site catch-up` workflow (`.github/workflows/live-catch-up.yml`,
+`scripts/live-catch-up.mjs`) waits up to 15 minutes after each merge for
+`/version.json` to show main's newest commit, and if it does not, publishes that
+commit itself through `deploy-frontend.yml`. To see what is live, decode the
+`buildId`: it is the first 12 hex digits of the commit in base 36
+(`buildIdFor` in that script).
+
 `npm run dev` silently does nothing if port 7777 is already taken (the script exits when `lsof` finds a listener), and `npm run sandbox` also uses 7777, so check what holds the port first.
 
 ### The worker entry exports a handler, and no bare constants
@@ -83,6 +92,8 @@ Worker secrets live in Infisical (project: Teajia, env: dev). The repo no longer
 
 **Production (Cloudflare Worker):**
 - Still uses `wrangler secret put` — not yet wired to Infisical. When ready, the path is `infisical run --env=prod -- wrangler secret put X` or a Machine Identity in CI.
+
+**`TEAJIA_PROXY_KEY` (worker secret and Pages secret on `teajiafinal`, the same value):** the site's API proxy (`functions/api/[[path]].ts`) reaches the worker as one Cloudflare address for every visitor, so it passes the visitor's own address beside this key and the worker trusts it only with the key (`worker/src/visitorAddress.ts`). Unset on either side, every visitor through www.teajia.com shares one rate-limit bucket. Set both by piping a fresh random value, never printing it: `openssl rand -hex 32 | tee >(npx wrangler secret put TEAJIA_PROXY_KEY) | npx wrangler pages secret put TEAJIA_PROXY_KEY --project-name teajiafinal`; a Pages secret takes effect on the next deploy.
 
 **Frontend (`.env.local`):**
 - Was untracked from git in commit `6eb75fc` (was on disk + tracked despite `.gitignore` listing it). Not yet wired to Infisical because Teajia's frontend only reads `VITE_API_URL` (a public URL) and dev-only seed credentials. Migrate when adding real `VITE_*` secrets.

@@ -129,3 +129,41 @@ describe('the AR Create trace', () => {
       .toEqual({ teajia_kind: 'member_photograph', teajia_id: done.photograph_id, ar_source_id: 'src_7', ar_source_hash: 'h1' });
   });
 });
+
+describe('a film on a photograph', () => {
+  it('keeps a YouTube film by its id, with YouTube\'s own picture as the still', async () => {
+    const db = await makeDb();
+    const media = bucket();
+    const fetched: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => {
+      fetched.push(String(url));
+      return new Response(PHOTO, { headers: { 'Content-Type': 'image/jpeg' } });
+    });
+    const args = { product_id: 'tea-1', film_url: 'https://youtu.be/HR_BSDiCcqU?si=x' };
+    const preview = await call(db, media, args);
+    expect(preview.preview).toMatchObject({ film: { kind: 'youtube', id: 'HR_BSDiCcqU' } });
+    expect(fetched[0]).toBe('https://img.youtube.com/vi/HR_BSDiCcqU/maxresdefault.jpg');
+    const done = await call(db, media, { ...args, confirm: preview.confirmation_token });
+    expect(done).toMatchObject({ committed: true, film: true });
+    expect(db.sqlite.prepare('SELECT film_youtube_id, film_key, share_state FROM member_photographs').get())
+      .toEqual({ film_youtube_id: 'HR_BSDiCcqU', film_key: null, share_state: 'offered' });
+  });
+
+  it('keeps an mp4 beside its still, and refuses a file that is not a film', async () => {
+    const db = await makeDb();
+    const media = bucket();
+    const mp4 = new Uint8Array([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d, 0, 0, 0, 0, 1, 2, 3]);
+    vi.stubGlobal('fetch', async () => new Response(mp4, { headers: { 'Content-Type': 'video/mp4' } }));
+    const args = { product_id: 'tea-1', film_url: 'https://example.com/pour.mp4', image_base64: asBase64(PHOTO), mime_type: 'image/jpeg' };
+    const preview = await call(db, media, args);
+    expect(preview.preview).toMatchObject({ film: { kind: 'file', bytes: mp4.length } });
+    await call(db, media, { ...args, confirm: preview.confirmation_token });
+    const row = db.sqlite.prepare('SELECT film_youtube_id, film_key FROM member_photographs').get() as { film_youtube_id: null; film_key: string };
+    expect(row.film_youtube_id).toBeNull();
+    expect(row.film_key).toMatch(/^family-photos\/acc-offer\/tea-1\/[a-f0-9-]+-film\.mp4$/);
+    expect(media.stored.has(row.film_key)).toBe(true);
+
+    vi.stubGlobal('fetch', async () => new Response(PHOTO, { headers: { 'Content-Type': 'video/mp4' } }));
+    expect(await call(db, media, { ...args })).toMatchObject({ error: 'film_unreadable' });
+  });
+});

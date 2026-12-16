@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Button } from '../shared/Button';
-import { PhotographZoom, type ZoomPhotograph } from '../shared/Photographs';
+import { FilmMark, PhotographZoom, type ZoomPhotograph } from '../shared/Photographs';
 
 /** One photograph on a sheet: where it is, what it shows, and the line its zoom carries. */
 export interface SheetPhoto {
@@ -15,6 +15,8 @@ export interface SheetPhoto {
   height?: number;
   shape?: ZoomPhotograph['shape'];
   frame?: ZoomPhotograph['frame'];
+  /** The film this photograph is the still of: a play mark on the sheet, played in the zoom. */
+  film?: ZoomPhotograph['film'];
 }
 
 /** The most a sheet shows; the rest are on the piece's own page. */
@@ -49,7 +51,7 @@ export function PhotoSheet({ photos, label, testId }: { photos: SheetPhoto[]; la
   const toZoom = (photo: SheetPhoto): ZoomPhotograph => ({
     id: photo.id, smallSrc: photo.src, fullSrc: photo.fullSrc ?? photo.src, alt: photo.alt,
     width: photo.width ?? sizes[photo.id]?.width ?? 1, height: photo.height ?? sizes[photo.id]?.height ?? 1,
-    shape: photo.shape, frame: photo.frame,
+    shape: photo.shape, frame: photo.frame, film: photo.film ?? null,
   });
   const open = shown.find(photo => photo.id === openId) ?? null;
   return (
@@ -59,12 +61,13 @@ export function PhotoSheet({ photos, label, testId }: { photos: SheetPhoto[]; la
         {shown.map((photo, index) => (
           <li key={photo.id} className={sheet && index === 0 ? 'col-span-2 row-span-2' : undefined}>
             <Button variant="plain" type="button" onClick={() => setOpenId(photo.id)} aria-label={`Open ${photo.alt}`}
-              className={`block w-full overflow-hidden bg-tea-surface ${shown.length === 1 ? 'aspect-[3/2]' : 'aspect-square'}`}>
+              className={`relative block w-full overflow-hidden bg-tea-surface ${shown.length === 1 ? 'aspect-[3/2]' : 'aspect-square'}`}>
               <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover"
                 onLoad={event => {
                   const { naturalWidth: width, naturalHeight: height } = event.currentTarget;
                   if (width && height && !sizes[photo.id]) setSizes(current => ({ ...current, [photo.id]: { width, height } }));
                 }} />
+              {photo.film && <FilmMark />}
             </Button>
           </li>
         ))}

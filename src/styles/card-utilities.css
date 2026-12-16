@@ -168,10 +168,6 @@
    Applied via className so they adapt to dark/light mode.
    ============================================ */
 
-/* Words over a lighter photo keep a soft shadow of the ground, so the
-   picture can show its detail and the words still read (PhotoCard). */
-.photo-card-words { text-shadow: 0 1px 2px rgb(var(--tea-bg-rgb) / 0.9), 0 0 14px rgb(var(--tea-bg-rgb) / 0.7); }
-
 /* Dark mode: preserve punch, keep saturation moderate */
 .img-filter-dark {
   filter: saturate(0.92) contrast(1) brightness(1.04);
@@ -2136,7 +2132,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* ==============================   Page Header Tabs: Navigation Tab System
    Used by PageHeaderTabs component (Shop, Magazine,
-   TeaInventory, ResourcesPage, ForYourPractice).
+   TeaInventory, ForYourPractice).
    Inactive tabs are dimmed to maximize contrast
    with the active gold-underlined tab.
    ============================================ */
@@ -4533,6 +4529,25 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   align-self: stretch;
   height: auto;
 }
+/* Rows on plates that carry more than the shop's (a sit's Taste line, an order's Tea chest word) run taller than the
+   shop's; the tile keeps the shop's square rather than stretching with the
+   row, and the words over the leaf sit on a soft scrim of the ground. The
+   photo itself is the shop's, untouched (Adrian, 2026-12-16: "it's supposed
+   to be a square ... the colors behind it make it not readable"). */
+.tea-plates .tea-ledger-row[data-photo-look] .tea-save-tile {
+  align-self: center;
+  width: var(--row-hold);
+  height: var(--row-hold);
+}
+/* One even wash of the ground from just past the tile to the plate's far
+   end, so it never stops partway (Adrian, 2026-12-16). */
+.tea-plates .tea-ledger-row[data-has-photo="true"] .tea-ledger-underlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 0, rgb(var(--tea-bg-rgb) / 0.55) var(--leaf-thin), rgb(var(--tea-bg-rgb) / 0.55) 100%);
+  pointer-events: none;
+}
 .tea-ledger-row[data-photo-look] .tea-weigh {
   gap: var(--weigh-gap);
 }
@@ -5500,10 +5515,17 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-share-step { position:absolute; left:0; right:0; bottom:0; z-index:10; padding:var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom)); border-top:1px solid var(--tea-border); background:var(--tea-elevated); color:var(--tea-text); }
 .tasting-share-step h3 { margin:0 0 10px; color:var(--tea-text-dim); }
 .tasting-share-options { display:grid; gap:6px; }
-.tasting-share-options button { min-height:var(--tap-min); padding:var(--space-2) var(--space-3); text-align:left; border:1px solid var(--tea-border); border-radius:var(--radius-xl); background:var(--tea-surface); color:var(--tea-text); }
-.tasting-share-options button[aria-pressed="true"] { background:var(--tea-accent-sub); }
-.tasting-share-actions { display:flex; justify-content:space-between; gap:12px; margin-top:12px; }
-.tasting-share-actions button { min-height:var(--tap-min); padding:0 var(--space-3); color:var(--tea-text-sec); background:transparent; }
+.tasting-share-options button { min-height:var(--tap-min); padding:var(--space-2) var(--space-3); text-align:left; border:1px solid var(--tea-border); border-radius:var(--radius-control); background:var(--tea-surface); color:var(--tea-text); }
+/* Sharing leads: the one gold button of the step. */
+.tasting-share-options .tasting-share-lead { justify-content:center; text-align:center; border-color:var(--tea-gold); background:var(--tea-gold); color:var(--tea-bg); font-family:var(--font-sans); font-size:var(--fs-button); font-weight:500; }
+.tasting-share-name { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 var(--space-3); margin:var(--space-1) 0 0; }
+.tasting-share-name p { margin:0; color:var(--tea-text-sec); }
+.tasting-share-name button { padding:0; font-family:var(--font-sans); font-size:var(--fs-button-sm); color:var(--tea-text-sec); text-decoration:underline; text-underline-offset:4px; background:transparent; }
+.tasting-share-name button[aria-pressed="true"] { color:var(--tea-text); }
+.tasting-share-actions { display:flex; justify-content:space-between; gap:12px; margin-top:var(--space-1); }
+.tasting-share-actions button { min-height:var(--tap-min); padding:0 var(--space-3); font-family:var(--font-sans); font-size:var(--fs-button); color:var(--tea-text-sec); background:transparent; }
+.tasting-share-actions .tasting-share-quiet { padding:0; font-size:var(--fs-button-sm); }
+.tasting-share-actions button:last-child { padding-right:0; }
 .tasting-share-actions .tasting-share-primary { margin-left:auto; color:var(--tea-text); border:1px solid var(--tea-border); border-radius:11px; background:var(--tea-surface); }
 .tasting-share-step button:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
 
@@ -5520,6 +5542,12 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .photo-thumb[data-shape="across"] { aspect-ratio:3 / 2; }
 .photo-thumb img { display:block; inline-size:100%; block-size:100%; object-fit:cover; }
 .photo-thumb:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
+/* A still that opens a film carries one quiet play mark in its corner, nothing more. */
+.photo-film-mark { position:absolute; right:var(--space-1); bottom:var(--space-1); display:flex; align-items:center; justify-content:center; inline-size:var(--space-6); block-size:var(--space-6); border-radius:9999px; background:var(--tea-bg); color:var(--tea-text); opacity:0.88; pointer-events:none; }
+.photo-film-mark svg { margin-inline-start:2px; }
+.photo-zoom__figure[data-shape="film"] { width:min(100%, 110vh); }
+.photo-zoom__film { display:block; inline-size:100%; }
+.photo-zoom__film--file { max-block-size:78vh; background:var(--tea-surface); object-fit:contain; }
 .photo-zoom { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding:calc(var(--space-12) + env(safe-area-inset-top)) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom)); background:var(--tea-bg); overflow-y:auto; }
 .photo-zoom__close { position:absolute; top:calc(var(--space-2) + env(safe-area-inset-top)); right:var(--space-2); }
 .photo-zoom__figure { margin:0; width:min(100%, 64vh); }
@@ -5580,7 +5608,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-product-nav > :is(a, button), .tea-product-nav-end > * { margin-block: calc((var(--control-h-lg) - var(--tap-min)) / 2); }
 .tea-product-nav > :is(a, :last-child) {
   font-family: var(--font-sans);
-  font-size: var(--fs-ui-10);
+  font-size: var(--fs-ui-11);
   letter-spacing: var(--ls-nav);
   text-transform: uppercase;
 }
@@ -5614,19 +5642,22 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
    twice the phone size, the same size as a family photo on a page (Adrian, 2026-11-24). */
 @media (min-width: 48rem) {
   .alcove-page-gallery-thumbnails { --strip-thumb: calc(var(--space-12) * 2); }
-  .alcove-page-gallery-thumbnails > .alcove-thumb-btn { inline-size: var(--strip-thumb) !important; max-width: none; }
   .alcove-page-gallery-thumbnails .photo-thumb { height: var(--strip-thumb); }
-  .alcove-page-gallery-thumbnails .product-photo-add { --photo-add-size: var(--strip-thumb); }
 }
 /* A tea's photos (Adrian, 2026-12-16, look 2): the first larger, the rest
    beside it on a wide screen and under it on a phone. Tapping a small one
    swaps it into the large place (AlcoveGallery). */
 .alcove-page-lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-.alcove-page-lead__side { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: var(--space-2); }
-.alcove-page-lead__thumb { flex: none; inline-size: var(--space-12); }
+/* Every small square the same size, the add tile a true square among them (Adrian, 2026-12-16):
+   five across on a phone, two across beside the large photo on a wider screen. */
+.alcove-page-lead__side { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: var(--space-2); }
+.alcove-page-lead__side > :not(button) { grid-column: 1 / -1; }
+.alcove-page-lead__thumb, .alcove-page-lead__side > .product-photo-add.btn-secondary {
+  inline-size: 100%; max-inline-size: none; block-size: auto; min-block-size: 0; aspect-ratio: 1 / 1; flex: none;
+}
 @media (min-width: 48rem) {
   .alcove-page-lead--with-side { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
-  .alcove-page-lead__side { justify-content: flex-start; }
+  .alcove-page-lead__side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 }
 .tea-product-account {
   display: flex;
@@ -5668,9 +5699,10 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-facts__head { display: grid; justify-items: center; gap: var(--space-1); text-align: center; }
 .tea-facts__place { margin: 0; font-size: var(--fs-ui-22); line-height: 1.2; font-family: var(--font-display); color: var(--tea-text); text-wrap: balance; overflow-wrap: anywhere; }
 .tea-facts__area { margin: 0; }
-/* The name read aloud, italic like the plate's second line, just above its characters. */
-.tea-facts__name { margin: var(--space-2) 0 0; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-17); line-height: 1.3; color: var(--tea-text-sec); text-wrap: balance; }
-.tea-facts__name + .tea-facts__han { margin-top: 0; }
+/* The name read aloud, centred in the box's head, large and italic like a line of verse,
+   its characters set quietly under it (Adrian, 2026-12-16: "not so small, but more poetic"). */
+.tea-facts__name { margin: var(--space-1) 0 0; max-inline-size: 22ch; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: var(--fs-ui-26); line-height: 1.25; letter-spacing: 0.01em; color: var(--tea-text); text-wrap: balance; overflow-wrap: anywhere; }
+.tea-facts__name + .tea-facts__han { margin-top: var(--space-2); }
 .tea-facts__han {
   margin: var(--space-2) 0 0;
   font-weight: 300;
@@ -5720,6 +5752,10 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   text-wrap: pretty;
 }
 .tea-facts__ledger { margin-block-start: var(--space-4); padding-block-start: var(--space-2); border-block-start: var(--border-w) solid var(--tea-border); }
+/* A piece with only its ledger (teaware with a material and nothing else)
+   has no place or figures above it, so the rule and the gap that set the
+   ledger apart would stand as an empty first row. */
+.tea-facts__ledger:first-child { margin-block-start: 0; padding-block-start: 0; border-block-start: 0; }
 .tea-facts__group { margin: 0; padding-block: var(--space-1); }
 .tea-facts__group + .tea-facts__group { border-block-start: var(--border-w) solid var(--tea-border); }
 .tea-facts__row {
@@ -5809,7 +5845,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   gap: var(--space-2);
   margin: 0;
   z-index: 1;
-  font-size: var(--fs-ui-10); line-height: 1.3; font-family: var(--font-sans);
+  font-size: var(--fs-ui-11); line-height: 1.3; font-family: var(--font-sans);
   letter-spacing: var(--ls-nav);
   text-transform: uppercase;
   white-space: nowrap;
@@ -6577,37 +6613,38 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-choice--next .tea-path-lead, .tea-sheet-choice--next .tea-path-actions, .tea-sheet-choice--next .tea-path-go { display: block; inline-size: 100%; }
 .tea-sheet-choice--next .tea-path-go .btn-face { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-height: var(--tap-min); font-size: var(--fs-ui-15); }
 /* What opens under a paragraph of About this tea, closed until tapped (Adrian, 2026-12-15):
-   a + for knowledge and science, a star for a thought or Chinese medicine, opened as a card to share. */
-.tea-openers { display: flex; flex-wrap: wrap; column-gap: var(--space-6); row-gap: 0; margin-top: var(--space-1); }
+   each chip names its kind in a word; one note place under the row holds the open note, in a box (2026-12-16). */
+.tea-openers { display: flex; flex-wrap: wrap; column-gap: var(--space-3); row-gap: var(--space-1); margin-top: var(--space-3); padding-inline-start: var(--space-3); }
 .tea-opener { min-inline-size: 0; }
-.tea-opener--open { flex-basis: 100%; }
-/* A chip is a quiet line of small text with its kind's mark, no pill (Adrian, 2026-12-15:
-   "significantly smaller or more minimally designed... it doesn't feel like it crowds, but it adds").
-   The tap area stays full height; only the look is small. */
+/* A chip is a quiet line of small text with its kind in a word; the open one fills as a pill
+   (Adrian, 2026-12-15: "it doesn't feel like it crowds, but it adds"). The tap area stays full height. */
 .tea-opener__chip {
-  display: inline-flex; align-items: center; gap: 0.4em;
-  min-block-size: var(--tap-min); padding: 0;
+  display: inline-flex; align-items: center; gap: 0.6em;
+  min-block-size: var(--tap-min); padding-block: 0; padding-inline: var(--space-3); margin-inline-start: calc(-1 * var(--space-3)); border-radius: 999px;
   border: 0; background: transparent; color: var(--tea-text-dim);
-  font-family: var(--font-sans); font-size: var(--fs-ui-12); letter-spacing: 0.01em; text-align: start;
+  font-family: var(--font-sans); font-size: var(--fs-ui-13); letter-spacing: 0.01em; text-align: start;
   cursor: pointer; transition: color 160ms ease;
 }
 .tea-opener__chip:hover, .tea-opener__chip[aria-expanded="true"] { color: var(--tea-text); }
-.tea-opener__chip:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; border-radius: 2px; }
+.tea-opener__chip[aria-expanded="true"] { background: var(--tea-surface); box-shadow: inset 0 0 0 var(--border-w) var(--tea-keyline); }
+.tea-opener__chip:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
+/* The kind in a word, small capitals in gold: Science, History, Chinese medicine, Mind, Thought. */
+.tea-opener__kind { font-family: var(--font-sans); font-size: var(--fs-ui-11); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-gold-lt); }
 .tea-opener__mark { color: var(--tea-gold); min-inline-size: 1em; text-align: center; }
-.tea-opener__body { margin-top: var(--space-3); padding-inline-start: var(--space-4); border-inline-start: var(--border-w) solid var(--tea-gold); }
-.tea-opener__card {
-  display: grid; justify-items: start; gap: var(--space-3);
-  margin-top: var(--space-3); padding: var(--space-4) var(--space-6);
+/* The one place a note opens (look B, in look C's box, Adrian 2026-12-16): a box of its own,
+   apart from the reading, with its kind and Close on top, its own title, then the words.
+   The chip that opened it fills as a pill in the same colour, so the two read as one. */
+.tea-opener__body {
+  margin-top: var(--space-2); padding: var(--space-3) var(--space-4) var(--space-4);
   border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-lg);
-  background: var(--tea-surface);
-  font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-20); line-height: 1.5; color: var(--tea-text);
+  background: var(--tea-surface); animation: tea-opener-in 220ms ease;
 }
-.tea-opener__copy {
-  min-block-size: var(--tap-min); padding-inline: var(--space-4);
-  border: var(--border-w) solid var(--tea-keyline); border-radius: 999px; background: transparent;
-  color: var(--tea-gold-lt); font-family: var(--font-sans); font-style: normal; font-size: var(--fs-ui-13); cursor: pointer;
-}
-.tea-opener__copy:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
-.tea-opener__body, .tea-opener__card { animation: tea-opener-in 220ms ease; }
+@media (min-width: 64rem) { .tea-opener__body { padding: var(--space-4) var(--space-6) var(--space-6); } }
+.tea-opener__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.tea-opener__close { min-block-size: var(--tap-min); padding-inline-start: var(--space-4); border: 0; background: transparent; color: var(--tea-text-dim); font-family: var(--font-sans); font-size: var(--fs-ui-12); cursor: pointer; }
+.tea-opener__close:hover { color: var(--tea-text); }
+.tea-opener__close:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; border-radius: 2px; }
+.tea-opener__title { margin: 0 0 var(--space-2); font-family: var(--font-display); font-weight: 400; font-size: var(--fs-ui-24); line-height: 1.2; color: var(--tea-text); text-wrap: balance; }
+@media (min-width: 64rem) { .tea-opener__title { font-size: var(--fs-ui-26); } }
 @keyframes tea-opener-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .tea-opener__body, .tea-opener__card { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tea-opener__body { animation: none; } }

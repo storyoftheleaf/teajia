@@ -42,7 +42,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "The leaf was fully oxidised and then finished by traditional charcoal roasting, tan bei in Chinese, where most red tea is simply [dried with hot air](red:making) to end the change. While the leaf oxidises, its catechins join together into [theaflavins and thearubigins](red:making-why), the pigments that give the tea its colour. Thearubigins can make up as much as 60% of the dry weight of a black tea extract, and chemists still have not fully worked out what they are."
+        "text": "The leaf was fully oxidised and then finished by traditional charcoal roasting, tan bei in Chinese, where most red tea is simply [dried with hot air](red:making) to end the change. While the leaf oxidises, its catechins join together into [theaflavins and thearubigins](red:making-why), the pigments that give the tea its colour."
       }
     ],
     "notice": {
@@ -82,14 +82,10 @@
     },
     {
       "claimId": "gushu:age-and-plantation-why",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "red:making",
-      "rev": 1
-    },
-    {
-      "claimId": "red:making-why",
       "rev": 1
     },
     {

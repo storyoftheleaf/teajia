@@ -1,6 +1,6 @@
 import React from 'react';
 import { QueryClientContext } from '@tanstack/react-query';
-import { Check } from '@phosphor-icons/react';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
 import { markInvoicePaid, markPayLinkInvoicePaid } from '../../lib/markPaidApi';
 import { Button } from './Button';
 

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { WisdomNeed, WisdomNeedsProduct } from '../../wisdom/reference/wisdomNeeds';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 // The write-up step reads the one Wisdom Base check, wisdomNeeds(), the same
 // rules as the "Wisdom Base" fold on the tea in Stock (WisdomNeedsList). The

@@ -72,6 +72,41 @@ export function readFamilyPhotographFrame(value: unknown): FamilyPhotographFrame
   return { crop: { x: cx, y: cy }, zoom, ...(rotation ? { rotation } : {}), area: { x, y, width, height } };
 }
 
+/**
+ * A film a photograph carries (Adrian, 2026-12-16): the photograph is its still,
+ * and opening it plays the film. A YouTube film plays from youtube-nocookie.com
+ * through the one player (VideoEmbed); a file film is kept in the media bucket
+ * beside the photograph and served by the same door.
+ */
+export type FamilyFilm = { kind: 'youtube'; id: string } | { kind: 'file'; url: string };
+
+/** The YouTube video id in a watch, short, embed, shorts or live link, or null. */
+export function youtubeFilmId(link: string): string | null {
+  let url: URL;
+  try { url = new URL(link.trim()); } catch { return null; }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+  const host = url.hostname.replace(/^(www\.|m\.)/, '');
+  let id: string | null = null;
+  if (host === 'youtu.be') id = url.pathname.split('/')[1] ?? null;
+  else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    if (url.pathname === '/watch') id = url.searchParams.get('v');
+    else {
+      const match = /^\/(?:embed|shorts|live|v)\/([^/?#]+)/.exec(url.pathname);
+      id = match ? match[1] : null;
+    }
+  }
+  return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+}
+
+/** A film as a reader may be sent it, or null. */
+export function readFamilyFilm(value: unknown): FamilyFilm | null {
+  if (!value || typeof value !== 'object') return null;
+  const v = value as { kind?: unknown; id?: unknown; url?: unknown };
+  if (v.kind === 'youtube' && typeof v.id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(v.id)) return { kind: 'youtube', id: v.id };
+  if (v.kind === 'file' && typeof v.url === 'string' && v.url) return { kind: 'file', url: v.url };
+  return null;
+}
+
 /** Who can see a photograph or a tasting. Keep private is the default. */
 /** How many of the family the people list shows before "See everyone". */
 export const PEOPLE_LIST_FAMILY_SHOWN = 24;
@@ -109,6 +144,8 @@ export interface FamilyPhotograph {
   frame?: FamilyPhotographFrame | null;
   /** The photographer's own yes to "photograph by <first name>". Starts at no. */
   credit_name_shown?: boolean;
+  /** The film this photograph is the still of, when it carries one. */
+  film?: FamilyFilm | null;
   created_at: string;
 }
 
@@ -121,6 +158,8 @@ export interface FamilyMyTea {
   tasting_share_state: FamilyShareState | null;
   /** How many more photographs this person may add to this tea. */
   remaining: number;
+  /** Whether the person already has a page. False: the first share makes it, and the share step asks how the name reads. */
+  has_page?: boolean;
 }
 
 /** The name a photograph is credited to, and the page it links to when there is one. */
@@ -153,6 +192,8 @@ export interface FamilySharedPhotograph {
    * allowed it (credit_name_shown). Null when they did not, so nothing is shown.
    */
   photograph_by?: string | null;
+  /** The film this photograph is the still of, when it carries one. */
+  film?: FamilyFilm | null;
 }
 
 /** What a public tea page shows from the family. */
@@ -292,6 +333,8 @@ export interface FamilyPersonPhotograph {
   frame?: FamilyPhotographFrame | null;
   /** A consent-projected first name, when the photographer allowed it. */
   photograph_by?: string | null;
+  /** The film this photograph is the still of, when it carries one. */
+  film?: FamilyFilm | null;
 }
 
 /**

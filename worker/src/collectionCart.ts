@@ -8,8 +8,10 @@
  * the client:
  *  - a tea on a private link may be one the shop does not list, so the line is
  *    allowed when the tea is on that live link;
- *  - the price is the one the collection quoted, scaled to the amount chosen,
- *    with no handling amount on top. A blank quote follows the shop's price.
+ *  - the rate a gram is the one the collection quoted, priced on the shop's
+ *    own ladder (the same handling amount, rounded up the same way), so a
+ *    link and the shop never show two prices for one amount (Adrian,
+ *    2026-12-16: "everything consistent"). A blank quote follows the shop's price.
  */
 
 /** The amount a collection's suggested quantity is counted in. Mirrors the link page. */
@@ -45,9 +47,9 @@ export function collectionPricePerGram(row: {
   return null;
 }
 
-/** A collection line's total: the quoted rate times the grams, to the cent. */
-export function collectionLineTotal(pricePerGram: number, grams: number): number {
-  return Math.round(pricePerGram * grams * 100) / 100;
+/** The product as the shop prices it, at the link's quoted rate a gram: the shop's ladder applies on top. */
+export function atLinkRate<T extends Record<string, any>>(product: T, pricePerGram: number): T {
+  return { ...product, retail_price_per_gram_usd: pricePerGram, personal_offer_pack_price_usd: null };
 }
 
 export interface CollectionCartTea {

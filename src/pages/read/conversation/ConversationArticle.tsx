@@ -29,7 +29,7 @@ import {
   allBlocks, photoCount, readingMinutes, shareCardFor, turnStarts,
 } from './spec';
 import './conversation.css';
-import { ConversationByline } from './Byline';
+import { BylineName, ConversationByline } from './Byline';
 import { GlossaryScope, TermStyle, storyTermLinker } from '../../../components/reader/GlossaryTerms';
 import { VideoEmbed } from '../../../components/shared/VideoEmbed';
 
@@ -455,11 +455,23 @@ const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => 
                   {spec.shop.map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
                 </nav>
               )}
-              <p className="tj-conv-credit-links">
-                {spec.author.links.map((l) => (l.href.startsWith('/')
-                  ? <Link key={l.href} to={l.href}>{l.label}</Link>
-                  : <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>))}
-              </p>
+              {/* Who the piece is with and by, each under their own name: the
+                  person it is with opens their page, the author's links sit
+                  under the author's name (Adrian, 2026-12-16). */}
+              {spec.subject.href && (
+                <div className="tj-conv-credit-person" data-testid="credit-subject">
+                  <span className="tj-conv-byline-name"><BylineName person={spec.subject} /></span>
+                  <span className="tj-conv-credit-role">{spec.subject.role}</span>
+                </div>
+              )}
+              <div className="tj-conv-credit-person" data-testid="credit-author">
+                <span className="tj-conv-byline-name">{spec.author.name}</span>
+                <span className="tj-conv-credit-links">
+                  {spec.author.links.map((l) => (l.href.startsWith('/')
+                    ? <Link key={l.href} to={l.href}>{l.label}</Link>
+                    : <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>))}
+                </span>
+              </div>
             </footer>
 
             <MoreFooter links={spec.next} publishControl={false} />

@@ -12,6 +12,7 @@ import { useAdminBack } from '../hooks/useAdminBack';
 import { Figure, GroupHead, IndexRow, Settled, SubHead } from './IndexRow';
 import { Trouble } from './Sheet';
 import { Dot, NOTE, Waits } from './sendType';
+import { serverStampDate } from '../../lib/serverStamp';
 
 // Launch 5, M1: tea credit for hosts, in Sales > Waiting. The owner approves or
 // declines each use of credit, gives an order over the shop's ceiling its
@@ -22,9 +23,7 @@ import { Dot, NOTE, Waits } from './sendType';
 const LINE_WORD: Record<string, string> = { pending: 'Waiting', earned: 'Earned', reversed: 'Returned', void: 'Cancelled' };
 
 function formatDay(iso: string | null | undefined): string {
-  if (!iso) return '';
-  const d = new Date(iso.includes('T') ? iso : `${iso.replace(' ', 'T')}Z`);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
+  return serverStampDate(iso)?.toLocaleDateString('en-US', { day: 'numeric', month: 'short' }) ?? '';
 }
 
 const hostName = (name: string | null | undefined) => name || 'A host';

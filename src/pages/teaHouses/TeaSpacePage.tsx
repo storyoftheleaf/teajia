@@ -208,6 +208,14 @@ export default function TeaSpacePage() {
                     </a>
                   </p>
                 ))}
+                {served && (
+                  <p className="tsb-meta" data-testid="tea-space-served-by">
+                    Set up by{' '}
+                    <Link to={`/people/${encodeURIComponent(served.slug)}`} className="tap-target inline-flex items-center underline underline-offset-4">
+                      {served.name}
+                    </Link>
+                  </p>
+                )}
               </div>
             ) : served && (
               <div data-testid="tea-space-owner">

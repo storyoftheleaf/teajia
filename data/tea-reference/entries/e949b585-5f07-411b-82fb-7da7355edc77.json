@@ -34,7 +34,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Twenty-two years have passed since this cake was pressed, and it rested in Guangzhou’s tea trade. That matters, because a raw pu’er ages through slow oxidation and the work of microbes, so [the store decides how fast it changes](sheng:storage), and the traditional stores of Guangdong, where Guangzhou lies, are warm and humid and move a tea along faster than dry ones. A 2025 study found raw pu’er [changes in steps](sheng:ageing-why), with turning points in the third and eighth years, and this cake left both behind long ago. At twenty-two it sits past the line many in the trade wait for before they call a raw pu’er [aged](sheng:ageing)."
+        "text": "Twenty-two years have passed since this cake was pressed, and it rested in Guangzhou’s tea trade. That matters, because a raw pu’er ages through slow oxidation and the work of microbes, so [the store decides how fast it changes](sheng:storage). A 2025 study found raw pu’er [changes in steps](sheng:ageing-why), with turning points in the third and eighth years, and this cake left both behind long ago. At twenty-two it sits past the line many in the trade wait for before they call a raw pu’er [aged](sheng:ageing)."
       }
     ],
     "notice": {
@@ -72,10 +72,6 @@
     },
     {
       "claimId": "sheng:storage",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:ageing-why",
       "rev": 1
     },
     {

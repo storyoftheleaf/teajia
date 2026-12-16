@@ -15,7 +15,7 @@ days:
 cost:
 duty: Same as any import into Indonesia: duty and 11% VAT over USD 3
 paperwork:
-next: Did Lam Kie Yuen's tea come with HK Platform, or another way?
+next: Did the Hong Kong seller's tea come with HK Platform, or another way?
 ---
 
-Lam Kie Yuen (Hong Kong) sells to the shop. HK Platform is a forwarder name seen on 27 shelf items, which may be this lane.
+One seller in Hong Kong sells to the shop. HK Platform is a forwarder name seen on 27 shelf items, which may be this lane.

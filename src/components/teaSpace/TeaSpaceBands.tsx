@@ -4,7 +4,7 @@
  * steps to make it feel even more elite.").
  *
  * One page language for Open a tea space (/advise) and the three ways in
- * beside it (/for-your-space, /store-launch-playbook, /tea-houses/visit): a
+ * beside it (/for-your-space, /store-launch-playbook): a
  * full-bleed photograph with the title set over it, then edge-to-edge bands
  * that alternate photograph and line drawing, each step with a large italic
  * numeral, and a full-bleed closing action. On desktop a split band halves,

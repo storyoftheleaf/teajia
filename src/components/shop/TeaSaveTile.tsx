@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { Check } from '@phosphor-icons/react';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { SaveCollectionPicker } from './SaveCollectionPicker';
 

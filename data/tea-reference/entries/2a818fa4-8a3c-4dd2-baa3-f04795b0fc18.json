@@ -26,7 +26,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "These are small, round cakes of [ripe pu’er](shou:definition) from Yunnan, which is what the Chinese name xiao yuan bing describes. The leaf was fermented in a [warm, damp pile](shou:wet-piling) before it was pressed: wetted and heaped so that heat, moisture and microbes could work on it, covered to hold in the heat the microbes make, and turned about once a week for one to two months. A [2025 study](shou:wet-piling-why) that followed such a pile found Bacillus, a bacterium, and Aspergillus, a mould, among the organisms doing that work."
+        "text": "These are small, round cakes of [ripe pu’er](shou:definition) from Yunnan, which is what the Chinese name xiao yuan bing describes. The leaf was fermented in a warm, damp pile before it was pressed: wetted and heaped so that heat, moisture and microbes could work on it, covered to hold in the heat the microbes make, and turned about once a week for one to two months. A [2025 study](shou:wet-piling-why) that followed such a pile found Bacillus, a bacterium, and Aspergillus, a mould, among the organisms doing that work."
       },
       {
         "layer": "age",
@@ -58,7 +58,7 @@
     },
     {
       "claimId": "shou:wet-piling-why",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "shou:piling-1973",
@@ -66,7 +66,7 @@
     },
     {
       "claimId": "shou:piling-history",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "shou:age-aged",

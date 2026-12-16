@@ -42,7 +42,7 @@ import type { CostCurrency } from '../../types';
  * `useRates()`, which is `useQuery(['rates', account, user])` in
  * admin/hooks/useAdminData.ts. As of this writing:
  *
- *   TeaInventory, Shop, SharedCollection, AlcoveCard, TeawareAlcoveCard,
+ *   TeaInventory, Shop, SharedCollection, AlcoveCard,
  *   CompareView, CollectionTab, MyCollection, PublicCart, CartItem,
  *   ProductPage.
  *
@@ -162,8 +162,12 @@ export function useShopPrice(): ShopPrice {
 
   // USD needs no table, and an empty table is not a reason to invent a rate.
   const localised = currency !== 'USD' && rates.length > 0;
-  const code = localised ? currency : 'USD';
-  const quotedIn = localised && rateToUsd(rates, currency) !== null ? isoCurrencyCode(currency) : 'USD';
+  // The code names the money the figures are printed in. With no rate for the
+  // chosen currency they are printed in dollars, so the order and its WhatsApp
+  // message must say dollars too, not "in HKD" over a column of "$" figures.
+  const hasRate = localised && rateToUsd(rates, currency) !== null;
+  const code = hasRate ? currency : 'USD';
+  const quotedIn = hasRate ? isoCurrencyCode(currency) : 'USD';
   const symbol = CURRENCY_SYMBOLS[quotedIn as CostCurrency] ?? quotedIn;
 
   // One spelling for a price across the shop (Adrian, 2026-12-15): the short

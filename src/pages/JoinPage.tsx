@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { useAuth } from '../hooks/useAuth';
 import { Check } from 'lucide-react';
 
@@ -81,7 +82,17 @@ function CodeCells({
   );
 }
 
+/** The page under its own tab name; it kept Home's. */
 export default function JoinPage() {
+  return (
+    <>
+      <Helmet><title>Join a tasting · Teajia</title></Helmet>
+      <JoinSteps />
+    </>
+  );
+}
+
+function JoinSteps() {
   const navigate = useNavigate();
   const { code: codeFromUrl } = useParams<{ code?: string }>();
   const { redeemJoinCode } = useAuth();
@@ -193,7 +204,7 @@ export default function JoinPage() {
           {/* Someone who came here without a code is not left at a closed door. */}
           <p className="mt-8 text-center text-ui-14 text-tea-text-sec">
             No code?{' '}
-            <Link to="/events" className="text-tea-text underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt">Ask for a seat</Link>
+            <Link to="/events" className="text-tea-text underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt">See the tables</Link>
           </p>
         </div>
       )}

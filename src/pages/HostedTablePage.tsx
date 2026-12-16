@@ -27,6 +27,8 @@ import {
 } from '../components/host/hostTableParts';
 import { useAuth } from '../hooks/useAuth';
 import { useStepParam } from '../hooks/useStepParam';
+import { useAdminBack } from '../admin/hooks/useAdminBack';
+import { Icons } from '../components/Icons';
 import { api, hasToken } from '../lib/api';
 import { authPagePath } from '../lib/authNavigation';
 import { fewHostsOpen } from '../lib/fewHosts';
@@ -74,6 +76,7 @@ function OwnTable() {
   });
   const view = partView(table);
   const [pouring] = useStepParam('pour');
+  const back = useAdminBack('/account/host');
 
   if (!signedIn) return <Navigate replace to={authPagePath('signin', pathname + search)} />;
   if (!id || view.state === 'closed' || (table.error as { status?: number } | null)?.status === 403) return <SiteNotFound />;
@@ -84,6 +87,7 @@ function OwnTable() {
   else content = <TableParts tableId={id} detail={view.data} />;
   return (
     <main className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav" data-host-page="table">
+      <Button variant="quiet" size="sm" onClick={back} icon={<Icons.Back className="w-4 h-4" />} className="mb-3">Back</Button>
       {content}
     </main>
   );

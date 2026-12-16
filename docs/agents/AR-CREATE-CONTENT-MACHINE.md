@@ -57,7 +57,9 @@ All on the connector (`https://api.teajia.com/mcp`), signed-in scope, with the k
 - **`create_article_draft`** gains optional `ar_source_id` and `ar_source_hash`.
 - Every piece AR Create hands over with an AR source is recorded in `ar_handoffs` (`teajia_kind`, `teajia_id`, `ar_source_id`, `ar_source_hash`), so either side can trace a piece back.
 
-Still to come on Teajia's side: film on a tea page and a Tea Table piece, and photos and film in article drafts.
+Films on a tea page and a Tea Table piece (2026-12-16): `offer_photograph` takes `film_url`, a YouTube link (YouTube's own picture becomes the still) or an https mp4, mov or webm up to 25 MB with `image_url` as its still. The film rides on the photograph (`member_photographs.film_youtube_id` / `film_key`), so it shows to its author first and the shop bumps it up or off in the offered photographs like any photograph; its thumbnail carries a play mark and opening it plays the film.
+
+Still to come on Teajia's side: photos and film in article drafts, and adding a film from the phone.
 
 ## Rules that travel with his material
 

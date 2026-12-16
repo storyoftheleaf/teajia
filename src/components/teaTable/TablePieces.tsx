@@ -74,6 +74,13 @@ export function PhotoWords({ photo, tea }: { photo: { words?: string; tags?: str
   );
 }
 
+/** A name that opens the person's page when it is published, plain words otherwise. */
+function Pourer({ person }: { person: { name: string; slug: string | null } }) {
+  return person.slug
+    ? <Link to={`/people/${encodeURIComponent(person.slug)}`} className={quietLink}>{person.name}</Link>
+    : <>{person.name}</>;
+}
+
 /**
  * A sit its host put on the table: everyone's photographs from it as one
  * sheet, the host's note, who poured, and the teas in the shop's own rows
@@ -94,7 +101,17 @@ export function SitPiece({ item }: { item: TeaTableRecap }) {
   const words = recap?.note?.text?.trim() || item.writing;
   // With more than one pourer the teas say who poured each; with one, a single line does.
   const severalPourers = !!recap && byPourer(recap.teas, item.host).some(group => group.by);
-  const pourers = [item.host, ...(recap?.poured_with ?? []).map(person => person.name)].filter(Boolean).join(' and ');
+  // The people come from the recap's own credits, each opening their page when
+  // it is published; `item.host` is the shop's name, kept as words when the
+  // recap names no host.
+  const leads = (recap?.people ?? []).filter(person => person.role === 'lead_host');
+  const beside = recap?.poured_with ?? (recap?.people ?? []).filter(person => person.role !== 'lead_host');
+  const pourers: { name: string; slug: string | null }[] = [
+    ...(leads.length > 0 ? leads : item.host ? [{ name: item.host, slug: null }] : []),
+    ...beside.filter(person => !leads.some(lead => lead.slug === person.slug)),
+  ].filter(person => person.name.trim());
+  const space = recap?.space ?? null;
+  const showPourers = pourers.length > 0 && !severalPourers;
   return (
     <TablePiece
       kicker={<>A sit · {tableDay(item.session_date)}</>}
@@ -102,7 +119,14 @@ export function SitPiece({ item }: { item: TeaTableRecap }) {
       sheet={<PhotoSheet photos={photos} label={`Photographs from ${item.title}`} testId="tea-table-sheet" />}
       actions={<AddSitPhoto slug={item.slug} />}>
       {words && <PieceLine>{words}</PieceLine>}
-      {pourers && !severalPourers && <PieceBy>Poured by {pourers}</PieceBy>}
+      {(showPourers || space) && (
+        <PieceBy>
+          {showPourers && <span data-testid="sit-piece-pourers">Poured by {pourers.map((person, index) => (
+            <span key={`${person.slug ?? person.name}-${index}`}>{index > 0 && ' and '}<Pourer person={person} /></span>
+          ))}</span>}
+          {space && <span data-testid="sit-piece-space">{showPourers ? ' at ' : 'At '}<Link to={teaSpacePath(space.id)} className={quietLink}>{space.name}</Link></span>}
+        </PieceBy>
+      )}
       {recap && recap.teas.length > 0 ? <SessionTeas teas={recap.teas} look="cards" host={item.host} />
         : item.teas.length > 0 && <p className="break-words font-body text-ui-15 text-tea-text">{item.teas.join(' · ')}</p>}
     </TablePiece>
@@ -113,7 +137,7 @@ export function SitPiece({ item }: { item: TeaTableRecap }) {
 export function TastingPiece({ item, actions }: { item: TeaTableTasting; actions: ReactNode }) {
   const photos: SheetPhoto[] = item.photographs.map(photo => ({
     id: photo.id, src: mediaUrl(photo.small_url), fullSrc: mediaUrl(photo.full_url), alt: `${item.tea.name}, photographed by ${item.person.name}`,
-    width: photo.small_width, height: photo.small_height, shape: photo.shape, frame: photo.frame,
+    width: photo.small_width, height: photo.small_height, shape: photo.shape, frame: photo.frame, film: photo.film ?? null,
     credit: <>Photograph by {item.person.name}</>,
   }));
   const words = item.words[item.words.length - 1]?.text;

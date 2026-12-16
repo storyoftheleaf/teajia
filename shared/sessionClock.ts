@@ -81,3 +81,24 @@ export function sessionClock(value: unknown, timeZone?: unknown): SessionClock |
   const hour24 = format({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   return { day, date, longDate: `${day}, ${date}`, hour, zone: named, time: `${hour}, ${named}`, hour24 };
 }
+
+/**
+ * The table's zone in words when the viewer's own clock reads a different hour
+ * at that moment, else ''. The host's card writes the hour as words with no
+ * zone, which is right for a guest in the same place and wrong for one who is
+ * not: they would take the table's hour for their own.
+ */
+export function zoneIfElsewhere(value: unknown, timeZone: unknown, viewer: string = viewerZone()): string {
+  const zone = validZone(timeZone);
+  if (!zone) return '';
+  const instant = sessionInstant(value, zone);
+  if (!instant) return '';
+  const wall = (tz: string) => new Intl.DateTimeFormat('en-CA', {
+    timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).format(new Date(instant.at));
+  try {
+    return wall(zone) === wall(viewer) ? '' : zoneName(zone, instant.at);
+  } catch {
+    return zoneName(zone, instant.at);
+  }
+}

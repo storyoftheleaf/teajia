@@ -5,6 +5,8 @@ export interface MyNeedsYou {
   waiting: number;
   /** A seat offered from a waiting list, theirs to claim until `until`. */
   seat_offers: Array<{ id: string; title: string; slug: string; event_date: string; timezone: string | null; photo: string | null; until: string }>;
+  /** A table they hold a seat at whose day or hour changed, until they look; `id` is their seat, `event_date` the new time. */
+  table_moves: Array<{ id: string; title: string; slug: string; event_date: string; timezone: string | null }>;
   /** Photographs guests offered to a table they host, waiting for include or pass. */
   guest_photos: Array<{ table_id: string; title: string; event_date: string; timezone: string | null; count: number }>;
   /** Teas guests asked for at a table they host, unanswered. */
@@ -13,6 +15,12 @@ export interface MyNeedsYou {
   tagged: Array<{ id: string; by: string; title: string; slug: string; event_date: string; timezone: string | null }>;
   /** Tables they hosted that have ended with nobody saved as come yet; `count` is the confirmed guests. */
   who_came: Array<{ table_id: string; title: string; event_date: string; timezone: string | null; count: number }>;
+  /** Members asking a shop the person owns to bring a tea back, still open; one row per tea. */
+  restock: Array<{ product_id: string; name: string; count: number; since: string }>;
+  /** Article offers hosts sent to a shop the person owns, waiting to be read. */
+  article_offers: Array<{ id: string; title: string; by: string | null; since: string }>;
+  /** Someone asking to connect with the person, still unanswered. */
+  connect_asks: Array<{ id: string; name: string; since: string }>;
 }
 
 export const MY_NEEDS_YOU_KEY = ['me', 'needs-you'] as const;

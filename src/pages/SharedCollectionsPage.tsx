@@ -1,3 +1,4 @@
+import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -54,7 +55,7 @@ export function SharedCollectionsSection({ embedded = false }: { embedded?: bool
       ) : (
         <>
           <h1 className="font-display text-3xl text-tea-text mb-1">Collections</h1>
-          {!needsSignIn && !isError && (
+          {!needsSignIn && !isError && !showEmpty && (
             <p className="font-body italic text-ui-14 text-tea-text-dim mb-8">
               {showCount ? `${rows.length} ${rows.length === 1 ? 'collection' : 'collections'} shared with you` : 'Loading…'}
             </p>
@@ -92,14 +93,11 @@ export function SharedCollectionsSection({ embedded = false }: { embedded?: bool
           ))}
         </div>
       ) : showEmpty ? (
-        <div className="flex flex-col items-center justify-center py-16">
-          <div className="w-16 h-16 rounded-full bg-tea-gold/10 flex items-center justify-center mb-4">
-            <BookOpen className="w-7 h-7 text-tea-gold/40" />
-          </div>
-          <h3 className="font-serif text-lg text-tea-text mb-2">No collections yet</h3>
-          <p className="text-ui-14 text-tea-text-sec text-center max-w-[260px] leading-relaxed">
+        <div data-testid="collections-onward" className="mt-6">
+          <p className="text-ui-14 text-tea-text-sec leading-relaxed">
             When someone shares a curated collection with you, it lands here so you can open it any time.
           </p>
+          <WhatThereIs rooms={1} doors={tableDoors()} />
         </div>
       ) : (
         <div className="border border-tea-border overflow-hidden rounded-md">

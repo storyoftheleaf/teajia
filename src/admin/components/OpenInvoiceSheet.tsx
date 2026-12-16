@@ -8,6 +8,7 @@ import { Modal } from '../../components/shared/Modal';
 import { TeaSaveTile } from '../../components/shop/TeaSaveTile';
 import { api } from '../../lib/api';
 import { fmtShopPrice } from '../../utils/formatNumber';
+import { serverStampDate } from '../../lib/serverStamp';
 
 const FIELD = 'border-0 border-b border-tea-border bg-transparent p-0 text-tea-text outline-none focus:border-tea-gold focus:ring-0 focus:!shadow-none focus:!outline-none';
 const CAPS = 'text-ui-10 uppercase tracking-[0.2em]';
@@ -48,8 +49,7 @@ export async function loadOpenableInvoices(): Promise<OpenableInvoice[]> {
 
 const digitsOf = (number: string) => number.replace(/\D/g, '').replace(/^0+/, '');
 const dayOf = (stamp: string) => {
-  const date = new Date(stamp.includes('T') ? stamp : `${stamp.replace(' ', 'T')}Z`);
-  return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return serverStampDate(stamp)?.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) ?? '';
 };
 
 interface Props {

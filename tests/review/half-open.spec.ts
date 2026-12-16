@@ -56,7 +56,6 @@ const DOORS: Door[] = [
   { name: 'Tea Houses, work', switches: 'TEA_HOUSES', who: null, path: '/tea-houses/work' },
   { name: 'Tea Houses, a house', switches: 'TEA_HOUSES', who: null, path: '/tea-houses/work/l4-garden-house' },
   { name: 'Tea Houses, build', switches: 'TEA_HOUSES', who: null, path: '/tea-houses/build' },
-  { name: 'Tea Houses, visit', switches: 'TEA_HOUSES', who: null, path: '/tea-houses/visit' },
   { name: 'Manage, platform (owner)', switches: 'FEW_HOSTS, ANYONE_HOSTS', who: 'owner', path: '/admin/platform' },
   { name: 'Manage, settings (owner)', switches: 'HOST_CREDIT, TEA_HOUSES', who: 'owner', path: '/admin/account-settings' },
   { name: 'Manage, activity (owner)', switches: 'HOST_CREDIT', who: 'owner', path: '/admin/activity' },

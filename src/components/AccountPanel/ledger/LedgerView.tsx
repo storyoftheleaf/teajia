@@ -10,10 +10,11 @@ import React from 'react';
 import type { IconProps } from '@phosphor-icons/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type HostedTableSummary } from '../../../lib/api';
-import { MY_SEATS_KEY, type MySeat } from '../../../lib/mySeatsTypes';
+import { MY_SEATS_KEY, pastSeatPath, type MySeat } from '../../../lib/mySeatsTypes';
 import { fetchMySeats } from '../../../lib/mySeatsApi';
 import { useMyNeedsYou, NEEDS_YOU_POLL_MS } from '../../../hooks/useNeedsYouWaiting';
-import { markTaggedSeen } from '../../../lib/myNeedsYouApi';
+import { markMovedSeen, markTaggedSeen } from '../../../lib/myNeedsYouApi';
+import { dayWords as tableDayWords, tableClock } from '../../../lib/tableWords';
 import { MY_NEEDS_YOU_KEY } from '../../../lib/myNeedsYouTypes';
 import { recapPath } from '../../../lib/publicSitConnections';
 import { yourTablePlaceOpen } from '../../../lib/yourTablePlace';
@@ -99,6 +100,17 @@ function whenWord(iso: string, timeZone?: string | null): string {
 }
 
 /** A deadline as a guest reads it: "6 pm today", else "6 pm Sat 19 Dec". */
+/**
+ * A moved table's new day and hour on the table's own clock, short enough for the row's second line on a
+ * phone: "Moved: Sat, 4:00 pm". The tile beside it carries the date, and the invitation the whole sentence.
+ */
+export function movedWhen(iso: string, timeZone?: string | null): string {
+  const clock = tableClock(iso, timeZone || 'UTC');
+  const [hour, minute] = clock.time.split(':').map(Number);
+  const weekday = tableDayWords(clock.date).slice(0, 3);
+  return `Moved: ${weekday}, ${((hour + 11) % 12) + 1}:${String(minute).padStart(2, '0')} ${hour < 12 ? 'am' : 'pm'}`;
+}
+
 function heldUntil(iso: string, timeZone?: string | null): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return 'soon';
@@ -182,6 +194,9 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
     refetchInterval: NEEDS_YOU_POLL_MS,
     retry: false,
   });
+  // The person's own page, read as Settings reads it, for the "Your page" door once it is published.
+  const ownPage = useQuery({ queryKey: ['profile', 'self'], queryFn: api.profile.getSelf, enabled: signedIn, staleTime: 1000 * 60 * 5, retry: false });
+  const ownPageSlug = ownPage.data?.profile?.is_published ? ownPage.data.profile.slug : null;
   const chest = useQuery({ queryKey: ['cellar'], queryFn: () => api.cellar.list(), enabled: signedIn, staleTime: 60_000, retry: false });
   const { data: rates } = useRates();
   // What waits on the person that nothing else tells them about: a seat offered
@@ -228,12 +243,16 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   // so a guest's page does not open on an empty Hosting column.
   const isHost = myTables.length > 0 || pendingPay.length > 0 || Boolean(setupNext) || Boolean(teaCredit);
 
-  const toPay = openOrders.filter(order => ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? '')).length;
+  // An order asks for payment until the person has said the money is on its
+  // way; after that it waits on the shop, not on them.
+  const owesNow = (order: { journey?: unknown; payment?: { claims_pending?: number } | null }) =>
+    ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? '') && !((order.payment?.claims_pending ?? 0) > 0);
+  const toPay = openOrders.filter(owesNow).length;
   const firstOffer = needsYou.data?.seat_offers?.[0] ?? null;
   const lead = firstOffer ? `a seat is held for you until ${heldUntil(firstOffer.until, firstOffer.timezone)}.` : ledgerLead({ siteProblems: isPlatformOwner ? siteProblemCount : 0, waiting: attentionItems, asking, toPay, nextSeat: nextSeats[0] ?? null });
 
   // ── Needs you: every ask, with its buttons, before anything else ────────
-  const payOrders = (orders.data?.orders ?? []).filter(order => ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? ''));
+  const payOrders = (orders.data?.orders ?? []).filter(owesNow);
   const seatOffers = (needsYou.data?.seat_offers ?? []).map(offer => {
     const pass = `/event/${encodeURIComponent(offer.slug)}`;
     return (
@@ -263,6 +282,21 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       />
     );
   });
+  // A table the person holds a seat at moved to a new day or hour (worker/src/tableMoved.ts): shown until they look.
+  const movedAsks = (needsYou.data?.table_moves ?? []).map(moved => {
+    const invitation = `/event/${encodeURIComponent(moved.slug)}`;
+    const seen = () => { void markMovedSeen(moved.id).then(() => queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY })).catch(() => undefined); };
+    return (
+      <LedgerAsk
+        key={`moved-${moved.id}`}
+        testId="ledger-ask-moved"
+        tile={<LedgerTile mark={dayMark(moved.event_date, moved.timezone)} />}
+        title={moved.title}
+        note={movedWhen(moved.event_date, moved.timezone)}
+        actions={[{ label: 'See', to: invitation, onClick: seen, primary: true }]}
+      />
+    );
+  });
   const taggedAsks = (needsYou.data?.tagged ?? []).map(photo => {
     const path = recapPath(photo.slug);
     const seen = () => { void markTaggedSeen(photo.id).then(() => queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY })).catch(() => undefined); };
@@ -277,7 +311,21 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       />
     );
   });
-  const forYou = [...seatOffers, ...taggedAsks, ...payAsks];
+  const connectAsks = (needsYou.data?.connect_asks ?? []).map(asked => (
+    <LedgerAsk
+      key={`connect-${asked.id}`}
+      testId="ledger-ask-connect"
+      tile={<LedgerTile mark={[(asked.name || '·').charAt(0).toUpperCase()]} />}
+      title={`${asked.name} asks to connect`}
+      meta={dayWords(asked.since)}
+      actions={[{
+        label: 'Yes',
+        primary: true,
+        onClick: () => { void api.connections.acceptInvite(asked.id).then(() => queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY })).catch(() => undefined); },
+      }]}
+    />
+  ));
+  const forYou = [...seatOffers, ...movedAsks, ...taggedAsks, ...connectAsks, ...payAsks];
 
   const atTables = [
     ...(setupNext && readiness ? [
@@ -374,8 +422,33 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       actions={[{ label: 'Fix', to: '/account/fixes', primary: true }]}
     />
   ) : null;
+  // Asked of the shops the person owns: a tea asked back, an article offered.
+  const shopAsks = [
+    ...(needsYou.data?.restock ?? []).map(tea => (
+      <LedgerAsk
+        key={`restock-${tea.product_id}`}
+        testId="ledger-ask-restock"
+        tile={<LedgerTile mark={dayMark(tea.since)} />}
+        title={tea.count === 1 ? 'Asked back' : cap(`${daysWord(tea.count)} ask it back`)}
+        meta={tea.name}
+        to="/admin/tasting-notes"
+        actions={[{ label: 'Answer', to: '/admin/tasting-notes', primary: true }]}
+      />
+    )),
+    ...(needsYou.data?.article_offers ?? []).map(offer => (
+      <LedgerAsk
+        key={`article-${offer.id}`}
+        testId="ledger-ask-article"
+        tile={<LedgerTile mark={dayMark(offer.since)} />}
+        title={offer.by ? `${offer.by} offers an article` : 'An article offered'}
+        meta={offer.title}
+        to="/admin/magazine?offerReview=inbox"
+        actions={[{ label: 'Read', to: '/admin/magazine?offerReview=inbox', primary: true }]}
+      />
+    )),
+  ];
   const shopWaits = isOwnerTier || shopWaiting.length > 0;
-  const hasShopNeeds = Boolean(siteAsk) || Boolean(invoicesTable) || shopWaits;
+  const hasShopNeeds = Boolean(siteAsk) || Boolean(invoicesTable) || shopWaits || shopAsks.length > 0;
 
   const needGroups = [
     forYou.length > 0 ? <div key="for-you" className="min-w-0"><LedgerSub>For you</LedgerSub><ul className="m-0 list-none p-0">{forYou}</ul></div> : null,
@@ -384,6 +457,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       <div key="shop" className="min-w-0">
         <LedgerSub>Your shop</LedgerSub>
         {siteAsk && <ul className="m-0 list-none p-0">{siteAsk}</ul>}
+        {shopAsks.length > 0 && <ul className="m-0 list-none p-0">{shopAsks}</ul>}
         {isOwnerTier && <LedgerCostAsks />}
         {invoicesTable && (
           <LedgerBlock id="money" label="Invoices" to={`${SENT_PATH}?kind=invoice`}>
@@ -492,7 +566,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
                 tile={<LedgerTile photo={seat.photo} mark={dayMark(seat.event_date, seat.timezone)} />}
                 title={seat.title}
                 meta={[dayWords(seat.event_date, seat.timezone), seat.host ? `with ${seat.host}` : null, seat.area].filter(Boolean).join(' · ')}
-                to={`/event/${encodeURIComponent(seat.slug)}`}
+                to={pastSeatPath(seat)}
               />
             ))}
           </ul>
@@ -553,6 +627,8 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       <footer className="mt-4" data-block="foot">
         <LedgerDoors doors={[
           ...(membershipsCount > 1 ? [{ label: 'All your tables', onClick: onOpenLocationSwitcher }] : []),
+          ...(ownPageSlug ? [{ label: 'Your page', to: `/people/${encodeURIComponent(ownPageSlug)}` }] : []),
+          ...((orders.data?.orders?.length ?? 0) > 0 ? [{ label: 'Orders', to: '/account/orders' }] : []),
           { label: 'Settings', to: '/account/settings' },
           { label: 'Sign out', onClick: onSignOut },
         ]} />

@@ -335,6 +335,7 @@ CREATE TABLE IF NOT EXISTS invoices (
     payment_date TEXT,
     payment_method TEXT,
     fulfilled_at TEXT,
+    buyer_received_at TEXT,                  -- the buyer's own word that it arrived
     fulfillment_claim_token TEXT,
     fulfillment_claimed_at TEXT,
     sold_by_user_id TEXT REFERENCES users(id),
@@ -4645,7 +4646,9 @@ CREATE TABLE IF NOT EXISTS stock_places (
   position    INTEGER NOT NULL DEFAULT 0,
   archived_at TEXT,
   created_at  TEXT NOT NULL DEFAULT (datetime('now')),
-  updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+  updated_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  -- Where the place is (migration 0194): a region from shared/shipRegions.ts.
+  region      TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_stock_places_account ON stock_places(account_id, position);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_stock_places_account_name
@@ -4791,3 +4794,37 @@ CREATE TABLE IF NOT EXISTS ar_handoffs (
 );
 CREATE INDEX IF NOT EXISTS idx_ar_handoffs_teajia ON ar_handoffs(teajia_kind, teajia_id);
 CREATE INDEX IF NOT EXISTS idx_ar_handoffs_source ON ar_handoffs(ar_source_id);
+
+-- Migration 0191: what the owner fills in on the logistics map (not rates).
+CREATE TABLE IF NOT EXISTS logistics_map_fills (
+  account_id TEXT NOT NULL,
+  fill_key TEXT NOT NULL,
+  value_json TEXT NOT NULL,
+  updated_by TEXT,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (account_id, fill_key)
+);
+-- A film a member photograph carries: a YouTube id or a file beside it (migration 0192, worker/src/familyPhotoStore.ts).
+ALTER TABLE member_photographs ADD COLUMN film_youtube_id TEXT;
+ALTER TABLE member_photographs ADD COLUMN film_key TEXT;
+
+-- 0193: "Write it now" requests for a tea's About this tea (Tea Wisdom entry).
+CREATE TABLE IF NOT EXISTS wisdom_entry_requests (
+  account_id TEXT NOT NULL,
+  product_id TEXT NOT NULL,
+  requested_by TEXT,
+  requested_at TEXT NOT NULL DEFAULT (datetime('now')),
+  list_when_ready INTEGER NOT NULL DEFAULT 1,
+  done_at TEXT,
+  PRIMARY KEY (account_id, product_id)
+);
+CREATE INDEX IF NOT EXISTS idx_wisdom_entry_requests_open ON wisdom_entry_requests(account_id, done_at);
+
+-- 0196_seat_asked_again.sql: a guest a person declined asks that host once more.
+ALTER TABLE event_attendees ADD COLUMN asked_again_at TEXT;
+ALTER TABLE event_attendees ADD COLUMN asked_again_note TEXT;
+
+-- 0197_table_moved.sql: a table's day or hour changed, and who has been told.
+ALTER TABLE events ADD COLUMN moved_at TEXT;
+ALTER TABLE event_attendees ADD COLUMN move_seen_at TEXT;
+ALTER TABLE event_attendees ADD COLUMN move_told_at TEXT;

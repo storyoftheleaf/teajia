@@ -286,12 +286,6 @@ export const LineageTree: React.FC<{ cultivar: Cultivar }> = ({ cultivar }) => {
           </div>
         )}
 
-        {lineage.kind === 'none' && (
-          <p className={`${FACT_CLASS} text-tea-text-dim mt-5 pl-7 ${MEASURE}`}>
-            No breeding record is held for this plant yet. That is a gap, not a claim that none exists.
-          </p>
-        )}
-
         <p className={`${CELL_CLASS} text-tea-text-dim leading-relaxed mt-6 ${MEASURE}`}>
           A name you can open is a plant held in this reference. A name in plain type was written into the record but is
           not held yet.

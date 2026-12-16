@@ -8,7 +8,7 @@ import { HostTableAfter, startingWhoCame } from './HostTableAfter';
 import { thanksSends } from './hostTableParts';
 import { WalkthroughEditor, wayTableOffer } from './WalkthroughEditor';
 import { aWeekOn } from '../../pages/HostedTablePage';
-import { TastingShareStep } from '../tasting/TastingShareStep';
+import { nameReadings, TastingShareStep } from '../tasting/TastingShareStep';
 import type { HostedTableDetail, HostedTableGuest } from '../../lib/hostingApi';
 
 const render = (node: ReactElement, seed?: (client: QueryClient) => void) => {
@@ -21,11 +21,11 @@ const guest = (id: string, name: string, attended: number | null): HostedTableGu
   id, full_name: name, status: 'confirmed', plus_one: 0, attended, created_at: null, note: null, phone: null, no_photographs: false,
 });
 
-function detail(guests: HostedTableGuest[]): HostedTableDetail {
+function detail(guests: HostedTableGuest[], lifecycle = 'published'): HostedTableDetail {
   return {
     table: {
       id: 't', slug: 't', title: 'Saturday oolong', event_date: '2026-11-01T10:00:00Z', event_end_date: '2026-11-01T12:00:00Z',
-      timezone: 'UTC', seats: 6, door: 'request', lifecycle_status: 'published', link: 'https://teajia.test/event/t',
+      timezone: 'UTC', seats: 6, door: 'request', lifecycle_status: lifecycle, link: 'https://teajia.test/event/t',
       requires_approval: 1, public_visibility: 'unlisted', seats_taken: guests.length, area_hint: 'Ubud',
     } as HostedTableDetail['table'],
     guests, teas: [], doors: ['request'],
@@ -55,10 +55,19 @@ describe('package 2, after the table (A9-13, W2-6, W2-7)', () => {
   });
 
   it('shows a thank-you link beside each guest saved as having come, and none for one saved as absent', () => {
-    const html = render(<HostTableAfter tableId="t" detail={detail([guest('g1', 'Lin', 0), guest('g2', 'Mei', 1)])} />);
+    // Saving who came is what finishes the table, and the worker makes a thank-you link only then.
+    const html = render(<HostTableAfter tableId="t" detail={detail([guest('g1', 'Lin', 0), guest('g2', 'Mei', 1)], 'completed')} />);
     expect(html).toContain('Copy their thank-you link for Mei');
     expect(html).not.toContain('Copy their thank-you link for Lin');
     expect([...startingWhoCame([{ id: 'g1', attended: 0 }, { id: 'g2', attended: 1 }, { id: 'g3', attended: null }])]).toEqual(['g2', 'g3']);
+  });
+
+  it('still offers Save, and no thank-you yet, when every guest was added by the host as having come', () => {
+    // A guest added after the sit arrives marked as having come; the table is not finished until Save.
+    const html = render(<HostTableAfter tableId="t" detail={detail([guest('g1', 'Dewi', 1)])} />);
+    expect(html).toMatch(/<button class="btn-primary tap-target" type="submit"><span>Save who came<\/span>/);
+    expect(html).not.toContain('Copy their thank-you link');
+    expect(html).not.toContain('Saved.');
   });
 
   it('keeps the recap on the table’s own page, never a link into Manage', () => {
@@ -106,5 +115,19 @@ describe('package 8, tasting share (W1-10): the choice is the action', () => {
     expect(html).toContain('On my page');
     expect(html).toContain('Not now');
     expect(html).not.toMatch(/>Share<|>Done</);
+  });
+
+  it('leads with the share, and nothing is picked before a tap (Adrian, 2026-12-16)', () => {
+    const html = render(<TastingShareStep productId="p" photographCount={0} onClose={() => undefined} />);
+    expect(html).toMatch(/tasting-share-lead[^>]*>On my page/);
+    expect(html).toMatch(/tasting-share-quiet[^>]*>Keep private/);
+    expect(html).not.toContain('aria-pressed="true"');
+  });
+
+  it('offers the first name or the full name for a first share, and nothing to choose for one word (guest walk, C11)', () => {
+    expect(nameReadings('Mei Guest')).toEqual({ first: 'Mei', full: 'Mei Guest' });
+    expect(nameReadings('  Mei   Lin  Guest ')).toEqual({ first: 'Mei', full: 'Mei Lin Guest' });
+    expect(nameReadings('Mei')).toBeNull();
+    expect(nameReadings(null)).toBeNull();
   });
 });

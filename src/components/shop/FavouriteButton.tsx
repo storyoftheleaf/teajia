@@ -1,15 +1,16 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { authPagePath } from '../../lib/authNavigation';
+import { holdKeepTeaser } from '../../lib/keepTeaser';
 import { useAppStore } from '../../lib/store';
 import { Button } from '../shared/Button';
 import { SaveCollectionPicker } from './SaveCollectionPicker';
 
 /**
  * Add to Favourites on a piece's page: a tap keeps it, a hold opens the
- * collections. Signed out, it goes to sign in and back.
+ * collections. Signed out, it goes to sign in (headed "Keep this tea") and back.
  */
-export function FavouriteButton({ productId, size }: { productId: string; size?: 'sm' }) {
+export function FavouriteButton({ productId, name, size }: { productId: string; /** The tea's name, for the head of the sign-in page a signed-out person meets. */ name?: string; size?: 'sm' }) {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
@@ -21,7 +22,11 @@ export function FavouriteButton({ productId, size }: { productId: string; size?:
         <Button {...hold.props} variant="quiet" size={size} aria-pressed={isAuthenticated ? collected : undefined} onClick={() => {
           if (hold.swallowClick()) return;
           if (isAuthenticated) { toggleFavorite(productId); hold.afterTap(collected); }
-          else navigate(authPagePath('signin', pathname + search));
+          else {
+            // The sign-in page names the tea being kept in place of "Welcome back" (guest walk, C8).
+            if (name) holdKeepTeaser({ path: pathname, from: '', teas: [{ name }], what: { tea: name } });
+            navigate(authPagePath('signin', pathname + search));
+          }
         }}>
           {collected && isAuthenticated ? 'Kept' : 'Keep'}
         </Button>

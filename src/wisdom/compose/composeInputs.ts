@@ -23,6 +23,8 @@ import { reviewedLotProse } from '../reference/namedTeaLots';
 import { lotNameNotes, unknownNameWords } from '../reference/lotNames';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../reference/composedEntry';
 import { PLANT_KINDS, type FactSource, type PlantKind } from '../../lib/curateStructuredFields';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../reference/wisdomDataEager';
 
 /** The public product fields the writer may see. Mirrors /api/products/public. */
 export interface ComposeProduct {
@@ -298,7 +300,7 @@ export function composeInputs(
 
 /** Words that belong to the tasting field or the notice, never to the story paragraphs. */
 const TASTE = /\b(sweet\w*|smooth\w*|earthy|woody|fruit\w*|floral|honey\w*|camphor|mineral\w*|malt\w*|bitter\w*|creamy|cream|velvet\w*|silky|thick|astringen\w*|aroma\w*|notes?|flavou?rs?|tastes?)\b/i;
-const SUPERLATIVE = /\b(best|finest|world-class|extraordinary|amazing|premium|prized|sought-after|transcends?|exceptional|rare)\b/i;
+const SUPERLATIVE = /\b(best|finest|world-class|extraordinary|amazing|premium|prized|prizes|sought-after|transcends?|exceptional|rare)\b/i;
 
 export interface EntryProblem { where: string; problem: string }
 

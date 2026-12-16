@@ -140,4 +140,14 @@ test.describe('the pay gate', () => {
     await expect(page.getByTestId('pay-gate')).toBeVisible();
     expect(await page.locator('body').innerText()).not.toContain('0092');
   });
+
+  test('an invoice link with a wrong key says the link is not opening, and whom to ask', async ({ page }) => {
+    await mockCreatorApi(page, { viewer: 'stranger' });
+    await page.goto('/people/kenji-tanaka/pay?amount=40.00&currency=USD&reference=00001&t=00000000000000000000000000000000');
+    const refusal = page.getByTestId('pay-link-not-opening');
+    await expect(refusal).toContainText('This invoice link is not opening');
+    await expect(refusal).toContainText('Ask Kenji to send it again.');
+    await expect(page.getByTestId('pay-gate')).toHaveCount(0);
+    expect(await page.locator('body').innerText()).not.toContain('0092');
+  });
 });

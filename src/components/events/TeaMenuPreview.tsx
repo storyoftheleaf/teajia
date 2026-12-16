@@ -22,7 +22,9 @@ function isRevealed(item: TeaMenuItem, eventDate: string): boolean {
     return now >= new Date(item.revealDate);
   }
 
-  return false;
+  // No reveal date: the invitation already names this tea to anyone with the
+  // link, so the guest's own pass names it too (they look it up before coming).
+  return true;
 }
 
 const TeaMenuPreview: React.FC<TeaMenuPreviewProps> = ({ teaMenu, eventDate, className = '' }) => {

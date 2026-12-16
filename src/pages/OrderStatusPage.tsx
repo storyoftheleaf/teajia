@@ -99,7 +99,7 @@ const OrderStatusPage: React.FC = () => {
   // different place from where he works the order.
   const derivedJourney = normalizeJourney(inquiry?.journey);
   const journey = inquiry?.order?.status === 'Draft'
-    ? { stage: 'received' as const, label: 'Request received', detail: 'Your request is saved. We’ll confirm your tea first. Shipping is quoted and charged separately later.', at: null }
+    ? { stage: 'received' as const, label: 'Request received', detail: inquiry.order.fulfillment_method === 'bali_pickup' ? 'Your request is saved. We’ll confirm your tea, then arrange the pickup with you.' : 'Your request is saved. We’ll confirm your tea first. Shipping is quoted and charged separately later.', at: null }
     : inquiry?.order?.shipping_status === 'shipped'
       ? { stage: 'sent' as const, label: 'Shipped', detail: derivedJourney?.detail ?? null, at: inquiry.order.shipped_at ?? derivedJourney?.at ?? null }
       : derivedJourney;

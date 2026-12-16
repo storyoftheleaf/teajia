@@ -25,7 +25,7 @@ const USE_CASES = [
   },
   {
     id: 'events',
-    label: 'Sessions at your place',
+    label: 'Tables at your place',
     desc: 'A ceremony for a retreat, tea alongside a dinner, a slower afternoon for a team day.',
   },
 ] as const;

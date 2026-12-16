@@ -1,3 +1,4 @@
+import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import { ORDERS_PAUSED_MESSAGE } from '../../lib/shopPurchase';
 import { createContext, useCallback, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -71,6 +72,8 @@ interface ProductDetailLayoutProps {
 export function ProductDetailLayout({
   identity, gallery, actions, facts, factsTitle, history, order, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
 }: ProductDetailLayoutProps) {
+  // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
+  useWisdomData();
   const { shopHref, shopName, crumbType, selectedBy, onCartClick, cartItemCount, onBack, backLabel, underNav } = useContext(ProductDetailPageContext);
   const { item } = identity;
   const hasProductActions = Boolean(actions) && !ownerPreviewNavigation && !privatePreview;
@@ -105,12 +108,15 @@ export function ProductDetailLayout({
   // Only a tea's square gallery carries the family in its thumbnail strip.
   const joinStrip = hasShopPhotos && hasMemberPhotos && Boolean(gallery.squarePage) && !gallery.featured;
   const emptyGallery = !hasShopPhotos && !hasMemberPhotos;
+  // "Add picture" is for anyone, never only a buyer: someone sitting at a
+  // table may be drinking a tea they do not own (Adrian, 2026-12-16).
   const addPhoto = !hasProductActions ? undefined : (
     <Button variant="secondary" size="sm" type="button" className={emptyGallery ? 'shrink-0' : 'product-photo-add'}
       aria-label={emptyGallery ? 'Add picture' : 'Add your photo'}
       title={emptyGallery ? undefined : 'Add your photo'} disabled={upload.isPending} onClick={() => {
         if (isAuthenticated) input.current?.click();
-        else navigate(authPagePath('signup', pathname + search + hash));
+        // Signed out: sign in first, since the photo is kept on their own account, then come back here.
+        else navigate(authPagePath('signin', pathname + search + hash));
       }}>
       {/* The tile says what it is for, so it never reads as "more photos". */}
       {emptyGallery ? '+ Add picture' : <span className="flex flex-col items-center gap-1"><Icons.Plus aria-hidden="true" /><span aria-hidden="true" className="text-ui-11 font-normal normal-case tracking-normal">Your photo</span></span>}
@@ -233,9 +239,11 @@ export function ProductDetailLayout({
  * collection as spaced capitals between two hairlines, straight after the facts.
  */
 function ProductDetailActions({
-  productId, label, onTaste,
+  productId, name, label, onTaste,
 }: {
   productId: string;
+  /** The tea's name, for the sign-in page a signed-out person meets from Keep. */
+  name?: string;
   label: string;
   onTaste?: () => void;
   onEdit?: () => void;
@@ -243,7 +251,7 @@ function ProductDetailActions({
   return (
     <div className="tea-product-ribbon" role="group" aria-label={label}>
       {onTaste && <Button variant="quiet" onClick={onTaste}>Add your tasting</Button>}
-      <FavouriteButton productId={productId} />
+      <FavouriteButton productId={productId} name={name} />
     </div>
   );
 }

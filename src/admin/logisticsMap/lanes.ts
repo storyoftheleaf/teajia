@@ -8,7 +8,18 @@ export type GoodsAnswer = 'yes' | 'maybe' | 'hard' | 'unknown';
 export type WayKind = 'post' | 'courier' | 'forwarder' | 'warehouse' | 'carry' | 'hand';
 
 /** One way to send along a lane: the official post, a courier, a forwarder, a fulfilment warehouse. */
-export interface LaneWay { kind: WayKind; name: string; cost: string | null; days: string | null; min: string | null; challenge: string | null }
+export interface LaneWay {
+  kind: WayKind; name: string; cost: string | null; days: string | null; min: string | null; challenge: string | null;
+  /** How to reach them: a web address, email or phone. */
+  contact: string | null;
+  /** When the cost and contact were last checked, and by what (a quote, a listing). */
+  checked: string | null;
+}
+
+/** The key part a way is known by in the shop's fills (`way:<lane>:<slug>:story`). */
+export function waySlug(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'way';
+}
 
 export interface Lane {
   id: string; from: string; to: string;
@@ -31,11 +42,11 @@ const STATUSES: LaneStatus[] = ['running', 'possible', 'unknown'];
 const ANSWERS: GoodsAnswer[] = ['yes', 'maybe', 'hard', 'unknown'];
 const KINDS: WayKind[] = ['post', 'courier', 'forwarder', 'warehouse', 'carry', 'hand'];
 
-/** `way: kind | name | cost | days | minimum | challenge`, empty parts left out. */
+/** `way: kind | name | cost | days | minimum | challenge | contact | checked`, empty parts left out. */
 function parseWay(line: string): LaneWay | null {
-  const [kind, name, cost, days, min, challenge] = line.split('|').map(p => p.trim() || null);
+  const [kind, name, cost, days, min, challenge, contact, checked] = line.split('|').map(p => p.trim() || null);
   if (!name || !KINDS.includes(kind as WayKind)) return null;
-  return { kind: kind as WayKind, name, cost: cost ?? null, days: days ?? null, min: min ?? null, challenge: challenge ?? null };
+  return { kind: kind as WayKind, name, cost: cost ?? null, days: days ?? null, min: min ?? null, challenge: challenge ?? null, contact: contact ?? null, checked: checked ?? null };
 }
 const pick = <T extends string>(v: string | undefined, of: readonly T[], or: T): T => (of as readonly string[]).includes(v ?? '') ? v as T : or;
 

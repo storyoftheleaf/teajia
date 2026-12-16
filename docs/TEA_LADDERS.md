@@ -106,7 +106,7 @@ read; past 450 a buyer is overwhelmed.
   added on top of the span, always, as a bonus the reader should be glad to find.
 - **Nothing deeper opens by itself (Adrian, 2026-12-15: "we should not hit people
   with" it; it is for whoever wants to learn more as they read).** Under each
-  paragraph sit closed chips, five kinds, each with its own mark and chip look
+  paragraph sit closed chips, five kinds, each chip naming its kind in a word
   (Adrian, 14:27: "it could be psychology, it could be history... have it look
   different... search different ones of these out"):
   `+` science (`{#key-why}`, the study named: polyphenols, caffeine, what a process
@@ -115,10 +115,26 @@ read; past 450 a buyer is overwhelmed.
   history (`{#key-history}`: who made it, who drank it, when it changed), `◎` mind
   (`{#key-mind}`: psychology, what a taste, ritual or memory does to people) and
   `✦` thought (`{#key-thought}`: the meaning behind a fact, a line worth sharing).
-  Every kind but science opens as a card with Copy to share, and every one is
+  Every kind opens the same way, in one note place per paragraph, a box under
+  the row headed by its kind and title (Adrian, 2026-12-16, look B in a box;
+  no Copy to share); opening another chip swaps the note, and no chip moves. Every one is
   sourced. An entry paragraph names extra ones in `opens`. A Chinese medicine note
   or a thought is told as such, never as a finding. Kinds live in `CHIP_KINDS`
   (`src/wisdom/reference/depths.ts`).
+- **A chip earns its place (Adrian, 2026-12-16: "If it's saying something, it
+  should definitely say something... make sure it's adding value").** A chip stays
+  only if all four hold: (1) it is about this tea, not the thing it is named after
+  and not another tea (no ginseng-root medicine on a tea with a ginseng aroma; a
+  ripe tea gets ripe evidence, or the note says it studied raw); (2) it says
+  something its paragraph did not; (3) it changes what you taste or choose, or is a
+  real story of this tea's own place, never trivia; (4) its label names what is
+  inside in plain words ("What happens in the pile", not "Who lives in the pile").
+  At most two under any paragraph. No compound names unless they are the point; a
+  health tradition only when it is about the tea itself. A chip that fails on one
+  tea but holds on another is unlinked from that tea's paragraph, not cut.
+  The first audit (40 chips, 20 cut) is in
+  `/mnt/project-files/tea-notes/chip-decisions.json`. Guard:
+  `src/wisdom/reference/chipRule.test.ts`.
   Nothing on the page sends the reader away to learn about the tea.
 - **A thin page is a research job.** A tea whose page stays under 200 words because
   its rungs have no why goes to the top of the research list, and those whys are

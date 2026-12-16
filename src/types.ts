@@ -706,7 +706,7 @@ export interface CartItem {
    * line without one simply goes untinted.
    */
   type?: string;
-  image?: string; collectionSlug?: string; linkQuoted?: boolean; // from that collection link; when it quoted a price, that price with no handling amount
+  image?: string; collectionSlug?: string; linkQuoted?: boolean; // from that collection link; when it quoted a price, that rate on the shop's ladder
 }
 
 // Unified Inventory Type
@@ -1580,7 +1580,7 @@ export interface PublicCollectionResponse {
     title: string;
     note?: string | null;
     hero_image_url?: string | null;
-    curator_display_name?: string | null;
+    curator_display_name?: string | null; curator_slug?: string | null; // slug: the maker's page, only while published
   };
   items: PublicCollectionItem[];
   account: { name: string; slug?: string | null; whatsapp_number?: string | null } | null;

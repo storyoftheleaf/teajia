@@ -41,7 +41,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "It was made in 2004, which gives it 22 years. Meizhan itself came to the Wuyi Mountains in 1981. Well made medium to full roast Wuyi tea is [the kind kept for years](yancha:ageing), and the heavier the roast, the longer it holds. The fault the trade watches for in stored Wuyi tea is going green again, which comes from damp or leaf that was not dried enough, and a light roast is the most likely to turn."
+        "text": "It was made in 2004, which gives it twenty-two years. Meizhan itself came to the Wuyi Mountains in 1981. Well made medium to full roast Wuyi tea is [the kind kept for years](yancha:ageing), and the heavier the roast, the longer it holds."
       }
     ],
     "notice": {
@@ -71,10 +71,6 @@
     },
     {
       "claimId": "yancha:making",
-      "rev": 1
-    },
-    {
-      "claimId": "yancha:making-why",
       "rev": 1
     },
     {

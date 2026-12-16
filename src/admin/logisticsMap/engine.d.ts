@@ -45,9 +45,17 @@ export interface MapOptions {
   onNote?: (slot: HTMLElement | null, laneId: string | null) => void;
   /** A link inside the map was chosen (a seller's page): the page navigates. */
   onGo?: (href: string) => void;
+  /** A sheet opened (its id, e.g. route:cn-air) or closed (null): the page makes each a history step. */
+  onSheet?: (id: string | null) => void;
+  /** The lane to open in the lanes panel first (its id, e.g. bali-us). */
+  lane?: string | null;
+  /** Show the routes as a grid (buyer places down, origins across) rather than fanned in. */
+  grid?: boolean;
+  /** The Routes / Grid switch was used: the page makes it a history step. */
+  onGrid?: (on: boolean) => void;
   reducedMotion?: boolean; view?: string;
 }
-export interface MapHandle { update(data: MapData): void; destroy(): void; flyTo(viewId: string): void }
+export interface MapHandle { update(data: MapData): void; destroy(): void; flyTo(viewId: string): void; /** Open the sheet a history step names (null closes), without onSheet. */ show(id: string | null): void; /** Switch the routes between grid and fanned in, without onGrid. */ grid(on: boolean): void }
 
 export function mountLogisticsMap(el: HTMLElement, data: MapData, opts?: MapOptions): MapHandle;
 export function applyFill(fills: MapFills, id: string, field: string, value: unknown): MapFills;

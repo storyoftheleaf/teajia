@@ -1,5 +1,5 @@
 /**
- * The home page, as swapped in on 2026-09-22 (src/pages/HomeV2Page.tsx).
+ * The home page, as swapped in on 2026-09-22 (src/pages/home/HomePage.tsx).
  *
  * Runs on every configured project (Desktop Chrome and Mobile Chrome), so the
  * four floor checks hold at 390 wide as well as 1280: no horizontal overflow,

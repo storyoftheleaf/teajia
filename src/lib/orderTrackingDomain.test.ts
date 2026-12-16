@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createAsyncResultGuard, loadTrackingRequest, trackingItemQuantity } from './orderTrackingDomain';
+import { createAsyncResultGuard, loadTrackingRequest, receiptItems, trackingItemQuantity } from './orderTrackingDomain';
 
 describe('order tracking stale response guard', () => {
   it('prevents an older request from applying after cleanup', () => {
@@ -28,5 +28,32 @@ describe('guest tracking recovery', () => {
     expect(trackingItemQuantity({ category: 'tea', quantityGrams: 50 })).toBe('50g');
     expect(trackingItemQuantity({ category: 'tea', quantityGrams: 50, packGrams: 25, packs: 0 })).toBe('50g');
     expect(trackingItemQuantity({ category: 'teaware', quantityGrams: 2 })).toBe('×2');
+  });
+});
+
+describe('the receipt after an order is saved', () => {
+  const basket = [
+    { id: 'tea', name: 'Ya Bao Cake', variant: 'Ya Bao Cake', quantityGrams: 50, packGrams: 25, packs: 2, totalPrice: 36 },
+    { id: 'tea', name: 'Ya Bao Cake', variant: 'Ya Bao Cake', quantityGrams: 50, packGrams: 50, packs: 1, totalPrice: 33 },
+  ];
+  const saved = [
+    { id: 'line-1', product_id: 'tea', name: 'Ya Bao Cake (2 × 25 g)', quantity: 50, quantity_unit: 'g' as const, unit_price_usd: 0.72, line_total_usd: 36 },
+    { id: 'line-2', product_id: 'tea', name: 'Ya Bao Cake (50 g)', quantity: 50, quantity_unit: 'g' as const, unit_price_usd: 0.68, line_total_usd: 34 },
+  ];
+
+  it('gives each saved line its own packing when one tea is ordered twice at the same weight', () => {
+    expect(receiptItems(basket, saved).map(item => [item.packs, item.packGrams, item.totalPrice])).toEqual([[2, 25, 36], [1, 50, 34]]);
+    // The shop may answer in any order; each price still lands on its own pack.
+    expect(receiptItems(basket, [...saved].reverse()).map(item => [item.packs, item.packGrams, item.totalPrice])).toEqual([[1, 50, 34], [2, 25, 36]]);
+  });
+
+  it('keeps the basket name and takes the price the shop saved', () => {
+    const [, second] = receiptItems(basket, saved);
+    expect(second.name).toBe('Ya Bao Cake');
+    expect(second.totalPrice).toBe(34);
+  });
+
+  it('falls back to the saved name for a line the basket did not hold', () => {
+    expect(receiptItems([], saved)[0]).toMatchObject({ name: 'Ya Bao Cake (2 × 25 g)', variant: '' });
   });
 });
