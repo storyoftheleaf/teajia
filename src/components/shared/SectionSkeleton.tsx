@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
-import { pageTitleFor, sectionWord } from '../../lib/pageTitles';
+import { pageTitleFor, useRememberTitleWhenDrawn, sectionWord } from '../../lib/pageTitles';
+import { TeaPageOutline } from './TeaPageOutline';
 
 interface SectionSkeletonProps {
   variant?: 'grid' | 'list' | 'hero' | 'shop' | 'magazine' | 'page' | 'tea' | 'article';
@@ -34,15 +35,15 @@ const OutlineParagraph: React.FC<{ lines?: number }> = ({ lines = 4 }) => (
  * It keeps the page's height, and `h-full` keeps the InventoryView height
  * chain whole where it is a fallback.
  */
-const PageShape: React.FC<{ variant: 'page' | 'tea' | 'article'; title?: string | null }> = ({ variant, title: given }) => {
+const PageShape: React.FC<{ variant: 'page' | 'article'; title?: string | null }> = ({ variant, title: given }) => {
   const path = typeof window === 'undefined' ? '/' : window.location.pathname;
   const title = given ?? pageTitleFor(path);
+  useRememberTitleWhenDrawn(path);
   const section = sectionWord(path);
   const eyebrow = section && section !== title ? section : null;
   return (
     <div data-page-outline="" className="h-full w-full min-h-[45vh] px-4 pt-8 md:px-6 lg:px-10 max-w-3xl" role="status" aria-busy="true" aria-label={title ? `Opening ${title}` : 'Loading'}>
       {variant === 'article' && <ShimmerBar className="outline-in w-full aspect-[4/3] md:aspect-[16/9] mb-8" />}
-      {variant === 'tea' && <ShimmerBar className="outline-in w-40 h-40 rounded-full mx-auto mb-8" />}
       {eyebrow
         ? <p className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec mb-3`}>{eyebrow}</p>
         : <ShimmerBar className="outline-in h-2 w-24 mb-4" />}
@@ -50,9 +51,7 @@ const PageShape: React.FC<{ variant: 'page' | 'tea' | 'article'; title?: string 
         ? <h1 className={`${TYPOGRAPHY_CLASSES.h1} mb-5`}>{title}</h1>
         : <ShimmerBar className="outline-in h-8 w-3/5 mb-5" />}
       <div className="outline-in">
-        {variant === 'tea'
-          ? <><ShimmerBar className="h-3 w-2/5 mb-6" /><ShimmerBar className="h-11 w-40 mb-10" /></>
-          : <ShimmerBar className="h-4 w-4/5 mb-10" />}
+        <ShimmerBar className="h-4 w-4/5 mb-10" />
         <OutlineParagraph />
         <div className="h-8" />
         <OutlineParagraph lines={3} />
@@ -67,8 +66,8 @@ const PageShape: React.FC<{ variant: 'page' | 'tea' | 'article'; title?: string 
  * otherwise the outline finds it (src/lib/pageTitles.ts).
  */
 export const PageOutline: React.FC<{ title?: string | null }> = ({ title }) => <PageShape variant="page" title={title} />;
-/** A tea's own page on its way: the cup, its name, the order line. */
-export const TeaOutline: React.FC<{ title?: string | null }> = ({ title }) => <PageShape variant="tea" title={title} />;
+/** A tea's own page on its way, drawn on the tea page's own frame (TeaPageOutline). */
+export const TeaOutline: React.FC<{ title?: string | null }> = ({ title }) => <TeaPageOutline title={title} />;
 /** A story on its way: the opening photograph, then its words. */
 export const ArticleOutline: React.FC<{ title?: string | null }> = ({ title }) => <PageShape variant="article" title={title} />;
 
@@ -108,7 +107,8 @@ const MagazineCardSkeleton: React.FC = () => (
 );
 
 export const SectionSkeleton: React.FC<SectionSkeletonProps> = ({ variant = 'grid' }) => {
-  if (variant === 'page' || variant === 'tea' || variant === 'article') return <PageShape variant={variant} />;
+  if (variant === 'tea') return <TeaPageOutline />;
+  if (variant === 'page' || variant === 'article') return <PageShape variant={variant} />;
   if (variant === 'hero') {
     return (
       <motion.div

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ChevronDown, Pencil } from 'lucide-react';
 import { Button } from '../shared/Button';
-import { LabelStockFilter } from '../shop/alcove/AlcoveIdentityHeader';
+import { LabelStockFilter } from '../shared/LabelStockFilter';
 import { WhoseTeaButton } from './WhoseTeaButton';
 import { TeaPickSheets, TeaTypeDot as Dot, plantWords, usePlaceLabel, useTeaPick } from './TeaPickSheets';
 import { LibraryGivenName } from '../TeaCompass/LibraryGivenName';
