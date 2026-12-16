@@ -42,7 +42,7 @@ export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured 
   }, [teas]);
   const at = openId ? sold.findIndex(item => item.id === openId) : -1;
   return (
-    <div className={look === 'cards' ? 'flex flex-col gap-3' : 'session-tea-plates mt-1 flex flex-col'}>
+    <div className={look === 'cards' ? 'flex flex-col gap-3' : 'tea-plates mt-1 flex flex-col'}>
       {look === 'cards' ? byPourer(teas, host).map(group => (
         <div key={group.by ?? ''} className="flex flex-col gap-3" data-testid="session-teas-pourer">
           {group.by && <p className="pt-2 font-sans text-ui-11 font-medium uppercase tracking-[0.12em] text-tea-text-sec">Poured by {group.by}</p>}

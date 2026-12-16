@@ -74,6 +74,8 @@ export interface CustomerOrderDetail {
     year?: string | number | null;
     origin_region?: string | null;
     origin_country?: string | null;
+    /** The tea's dry-leaf photo, laid behind its row as the shop's list does. */
+    leaf_photo?: string | null;
     /** Launch 1, only while it is open: the Tea Chest row this line became, and whether one tap may add it. */
     chest_item_id?: string | null;
     can_keep?: boolean;

@@ -214,6 +214,7 @@ import {
 import { isoCurrencyCode, isUnrecordedCurrency } from '../../src/lib/currency';
 import { buildEventArticleDraft } from './eventArticleDraft';
 import { minimumOrderGrams, sellUnitOf } from '../../src/lib/teaPricing';
+import { shopLeafPhoto } from '../../src/lib/photoPlaces';
 import { readSessionServedTeas } from './sessionServedTeas';
 import {
   ARTICLE_PUBLICATION_REVIEW, ARTICLE_REVIEW_PROJECTION, commitArticlePublication, readArticleReview,
@@ -27051,6 +27052,13 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
 }
 
 /** More of this tea in the shop now. Unknown stock reads as available; a line with no product is not. */
+/** The tea's dry-leaf photo, the one the shop's list lays behind its row, or null. */
+function orderLineLeafPhoto(line: Record<string, any>): string | null {
+  let more: string[] = [];
+  try { const parsed = JSON.parse(String(line.additional_images ?? '[]')); if (Array.isArray(parsed)) more = parsed.filter((url): url is string => typeof url === 'string'); } catch { /* none */ }
+  return shopLeafPhoto(line.image_url as string | null, more);
+}
+
 function orderLineAvailable(line: Record<string, any>): boolean {
   if (!line.product_id || line.product_name == null) return false;
   if (String(line.status ?? '') === 'Sold Out') return false;
@@ -27077,7 +27085,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
 
   const lineResult = await env.DB.prepare(
     `SELECT ili.id, ili.product_id, ili.custom_name, ili.quantity, ili.price_at_sale,ili.quantity_unit,
-            ${SHOWN_TEA_NAME_SQL} AS product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.stock_grams,p.quantity_units,p.status
+            ${SHOWN_TEA_NAME_SQL} AS product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.stock_grams,p.quantity_units,p.status,p.image_url,p.additional_images
      FROM invoice_line_items ili
      LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
      WHERE ili.invoice_id = ? AND ili.account_id = ?
@@ -27098,6 +27106,8 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     year: (line.year as string | number | null) ?? null,
     origin_region: (line.origin_region as string | null) ?? null,
     origin_country: (line.origin_country as string | null) ?? null,
+    // The dry leaf the shop's row lays behind a tea, so the order's rows wear the same plate.
+    leaf_photo: orderLineLeafPhoto(line),
   })) as Array<Record<string, any> & { id: string }>;
   const subtotal = items.reduce((sum, item) => sum + item.line_total_usd, 0);
   const shipping = Number(invoice.shipping_cost_usd || 0);
