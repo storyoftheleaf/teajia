@@ -2132,7 +2132,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* ==============================   Page Header Tabs: Navigation Tab System
    Used by PageHeaderTabs component (Shop, Magazine,
-   TeaInventory, ResourcesPage, ForYourPractice).
+   TeaInventory, ForYourPractice).
    Inactive tabs are dimmed to maximize contrast
    with the active gold-underlined tab.
    ============================================ */
@@ -5516,6 +5516,12 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .photo-thumb[data-shape="across"] { aspect-ratio:3 / 2; }
 .photo-thumb img { display:block; inline-size:100%; block-size:100%; object-fit:cover; }
 .photo-thumb:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
+/* A still that opens a film carries one quiet play mark in its corner, nothing more. */
+.photo-film-mark { position:absolute; right:var(--space-1); bottom:var(--space-1); display:flex; align-items:center; justify-content:center; inline-size:var(--space-6); block-size:var(--space-6); border-radius:9999px; background:var(--tea-bg); color:var(--tea-text); opacity:0.88; pointer-events:none; }
+.photo-film-mark svg { margin-inline-start:2px; }
+.photo-zoom__figure[data-shape="film"] { width:min(100%, 110vh); }
+.photo-zoom__film { display:block; inline-size:100%; }
+.photo-zoom__film--file { max-block-size:78vh; background:var(--tea-surface); object-fit:contain; }
 .photo-zoom { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding:calc(var(--space-12) + env(safe-area-inset-top)) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom)); background:var(--tea-bg); overflow-y:auto; }
 .photo-zoom__close { position:absolute; top:calc(var(--space-2) + env(safe-area-inset-top)); right:var(--space-2); }
 .photo-zoom__figure { margin:0; width:min(100%, 64vh); }

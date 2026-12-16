@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { familyApi } from '../../../lib/familyApi';
 import type { FamilyOfferedPhotograph } from '../../../lib/familyContract';
 import { mediaUrl } from '../../../lib/mediaUrl';
-import { FramedImage } from '../../../components/shared/Photographs';
+import { FilmMark, FramedImage } from '../../../components/shared/Photographs';
 import { Chip, SectionHeading, TextAction, dayLabel, errorSentence } from './parts';
 
 /**
@@ -55,7 +55,9 @@ function PhotographRow({ photo }: { photo: Offered }) {
 
   return (
     <li data-testid="offered-photograph" data-photograph-id={photo.id} className="flex gap-3 border-b border-tea-border py-4 last:border-b-0">
-      <a href={mediaUrl(photo.full_url)} target="_blank" rel="noreferrer" className="block shrink-0" aria-label={`Open the photograph of ${photo.product_name ?? 'this tea'}`}>
+      <a href={photo.film?.kind === 'youtube' ? `https://www.youtube.com/watch?v=${photo.film.id}` : mediaUrl(photo.film?.kind === 'file' ? photo.film.url : photo.full_url)}
+        target="_blank" rel="noreferrer" className="relative block shrink-0"
+        aria-label={`Open the ${photo.film ? 'film' : 'photograph'} of ${photo.product_name ?? 'this tea'}`}>
         {/* The part its author framed, in the shape they chose: what the tea page would show. */}
         <span data-shape={photographShape(photo.shape)} data-framed={photo.frame ? '' : undefined} className="offered-photo">
           <FramedImage
@@ -74,6 +76,7 @@ function PhotographRow({ photo }: { photo: Offered }) {
             testId="offered-photograph-image"
           />
         </span>
+        {photo.film && <FilmMark />}
       </a>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -82,6 +85,7 @@ function PhotographRow({ photo }: { photo: Offered }) {
           <span className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-dim">{dayLabel(photo.offered_at)}</span>
         </div>
         <div className="mt-1 flex flex-wrap gap-1.5">
+          {photo.film && <Chip>Film</Chip>}
           {status && <Chip>{status}</Chip>}
           {photo.hidden && <Chip>Hidden</Chip>}
           {photo.removed_by_author && <Chip>Off their page</Chip>}

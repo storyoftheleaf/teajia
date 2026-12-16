@@ -9,7 +9,7 @@
  * that this palette does not participate in the site theme: it now does.
  *
  * `C` keeps its shape. Seventeen article files, plus the editing chrome
- * (StoryEditorBar, EditablePhoto, PlateRow, storyEdit), read `C.bg`, `C.gold`,
+ * (StoryEditorBar, EditablePhoto, storyEdit), read `C.bg`, `C.gold`,
  * `C.ink` and so on unchanged. What changed is what each entry resolves to:
  * every field below is now a CSS custom property reference (`--tj-read-*`,
  * declared in card-utilities.css), with the dark value pinned to the exact
