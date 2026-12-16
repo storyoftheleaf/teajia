@@ -99,4 +99,11 @@ describe("I've paid on the pay link", () => {
     expect(paid).toMatchObject({ shipping_usd: 12.5, total_usd: 76.5, paid_usd: 30, outstanding_usd: 46.5 });
     expect(paid.lines.reduce((sum: number, line: any) => sum + line.line_total_usd, 0) + paid.shipping_usd - paid.paid_usd).toBe(paid.outstanding_usd);
   });
+
+  it('tells the sheet a report is waiting, so the page does not offer it again', async () => {
+    const db = seed();
+    expect((await sheet(db)).claims_pending).toBe(0);
+    await post(db, { token: TOKEN }, '203.0.113.12');
+    expect((await sheet(db)).claims_pending).toBe(1);
+  });
 });

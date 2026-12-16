@@ -150,3 +150,32 @@ describe('an order email is finished, not started and left', () => {
     expect(mails[0].subject).toContain('reports paying');
   });
 });
+
+describe('the buyer hears when the seller says the money came', () => {
+  it('sends the payment-received email when the seller marks the order paid', async () => {
+    const db = seed();
+    const mails = mailbox();
+    const response = await asOwner(db, '/api/invoices/inv/mark-paid', { request_id: 'mark-paid-0001' });
+    expect(response.status, await response.clone().text()).toBe(200);
+    expect(mails).toHaveLength(1);
+    expect(mails[0].to).toBe('mei@example.com');
+    expect(mails[0].subject).toBe('Hill House Tea: payment received for TJB-7');
+    expect(mails[0].html).toMatch(/Received<\/td><td[^>]*>\$50\.00</);
+    expect(mails[0].html).toMatch(/Still owing<\/td><td[^>]*>Nothing</);
+    // The same tap again changes nothing and writes to nobody.
+    await asOwner(db, '/api/invoices/inv/mark-paid', { request_id: 'mark-paid-0001' });
+    expect(mails).toHaveLength(1);
+  });
+
+  it('sends it when the seller records a part payment, with what is still owing', async () => {
+    const db = seed();
+    const mails = mailbox();
+    const response = await asOwner(db, '/api/invoices/inv/payments', { amount_usd: 20, method_label: 'Bank transfer', request_id: 'record-0001' });
+    expect(response.status, await response.clone().text()).toBe(201);
+    expect(mails).toHaveLength(1);
+    expect(mails[0].html).toMatch(/Received<\/td><td[^>]*>\$20\.00</);
+    expect(mails[0].html).toMatch(/Still owing<\/td><td[^>]*>\$30\.00</);
+    await asOwner(db, '/api/invoices/inv/payments', { amount_usd: 20, method_label: 'Bank transfer', request_id: 'record-0001' });
+    expect(mails).toHaveLength(1);
+  });
+});

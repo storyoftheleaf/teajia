@@ -5842,7 +5842,7 @@ const handleGetInvoicePayments: Handler = async (request, env, params) => {
 
 // POST /api/invoices/:id/payments — the operator records money they have seen.
 // One step: the row lands confirmed, and the invoice is recomputed from it.
-const handleRecordInvoicePayment: Handler = async (request, env, params) => {
+const handleRecordInvoicePayment: Handler = async (request, env, params, executionCtx) => {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
   const invoice = await loadLedgerInvoice(env, params.id, ctx.accountId);
@@ -5898,6 +5898,10 @@ const handleRecordInvoicePayment: Handler = async (request, env, params) => {
     `Payment of ${fields.amount.toFixed(2)} USD recorded on invoice ${invoice.invoice_number ?? invoice.id}`,
     { payment_id: paymentId, amount_usd: fields.amount, payment_status: result.payment_status },
   );
+  // The buyer hears that the money arrived, as they do when a report is confirmed.
+  await finishAfterResponse(executionCtx, sendPaymentConfirmedEmail(env, {
+    invoice, amountUsd: fields.amount, outstandingUsd: result.outstanding_usd, method: fields.methodLabel,
+  }));
   return json({ payment_id: paymentId, ...result, stock }, 201);
 };
 
@@ -5906,17 +5910,17 @@ const handleRecordInvoicePayment: Handler = async (request, env, params) => {
 // buyer sent that fits the balance is confirmed (oldest first), and what is
 // left after them lands as one confirmed operator payment. Re-sending the same
 // request after it landed changes nothing. Any seller, their own account only.
-const handleMarkInvoicePaid: Handler = async (request, env, params) => {
+const handleMarkInvoicePaid: Handler = async (request, env, params, executionCtx) => {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
   const body = await request.json().catch(() => ({})) as Record<string, unknown>;
-  return settleInvoiceAsPaid(env, ctx, params.id, body);
+  return settleInvoiceAsPaid(env, ctx, params.id, body, executionCtx);
 };
 
 // The one settle, shared by Manage (above) and the seller's own pay link
 // (pay-access/mark-paid below).
 async function settleInvoiceAsPaid(
-  env: Env, ctx: AccountCtx, invoiceId: string, body: Record<string, unknown>,
+  env: Env, ctx: AccountCtx, invoiceId: string, body: Record<string, unknown>, executionCtx?: ExecutionContext,
 ): Promise<Response> {
   const invoice = await loadLedgerInvoice(env, invoiceId, ctx.accountId);
   if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
@@ -5933,7 +5937,9 @@ async function settleInvoiceAsPaid(
   const totals = (await loadInvoiceLedgerTotals(env, [invoice.id])).get(invoice.id);
   let owed = roundUsd(invoice.total_usd - (totals?.paid_usd ?? 0) - (totals?.credit_usd ?? 0));
   let confirmedClaims = 0;
+  let confirmedUsd = 0;
   let recordedUsd = 0;
+  let method: string | null = null;
   if (owed > PAYMENT_EPSILON) {
     const claims = ((await env.DB.prepare(
       `SELECT id, amount_usd FROM invoice_payments
@@ -5950,6 +5956,7 @@ async function settleInvoiceAsPaid(
       ).bind(ctx.userId, now, claim.id, ctx.accountId).run()).meta?.changes || 0) > 0;
       if (!changed) continue;
       confirmedClaims += 1;
+      confirmedUsd = roundUsd(confirmedUsd + amount);
       owed = roundUsd(owed - amount);
     }
     if (owed > PAYMENT_EPSILON) {
@@ -5965,6 +5972,7 @@ async function settleInvoiceAsPaid(
         });
         if (payment.inserted) {
           recordedUsd = owed;
+          method = fields.methodLabel;
           // Two taps with different request ids can both read the same balance
           // and both insert. Whoever sees the ledger above the total takes
           // their own row back, so the order is never paid twice.
@@ -6006,6 +6014,11 @@ async function settleInvoiceAsPaid(
       `Invoice ${invoice.invoice_number ?? invoice.id} marked paid`,
       { confirmed_claims: confirmedClaims, recorded_usd: recordedUsd, payment_status: result.payment_status },
     );
+    // The same receipt a confirmed report sends: until 2026-12-16 a buyer
+    // whose seller tapped Mark paid heard nothing at all.
+    await finishAfterResponse(executionCtx, sendPaymentConfirmedEmail(env, {
+      invoice, amountUsd: roundUsd(confirmedUsd + recordedUsd), outstandingUsd: result.outstanding_usd, method,
+    }));
   }
   return json({ success: true, changed: confirmedClaims > 0 || recordedUsd > 0, ...result, stock });
 }
@@ -29959,7 +29972,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
   if (refusal) return json(refusal, 409);
 
   let invoice: { invoice_number: string | null; customer_name: string | null; date: string | null; outstanding_usd: number; paid: boolean;
-    shipping_usd: number; total_usd: number; paid_usd: number; credit_usd: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
+    shipping_usd: number; total_usd: number; paid_usd: number; credit_usd: number; claims_pending: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
     discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean; id?: string; deletable?: boolean } | null = null;
   if (link) {
     await env.DB.prepare(
@@ -30021,6 +30034,9 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           // total less what has come in is the amount the page asks for.
           shipping_usd: ledgerInvoice.shipping_usd ?? 0, total_usd: money.total_usd,
           paid_usd: money.paid_usd, credit_usd: money.credit_usd ?? 0,
+          // A report the buyer sent that the seller has not answered yet: the
+          // page says it is waiting, and does not offer "I've paid" again.
+          claims_pending: money.claims_pending,
           collection: collection ? { title: collection.title, path: `/c/${collection.slug}` } : null,
           // A discount the shop offered, and for the shop itself whether it can still change it.
           discount: discount?.percent ? { percent: discount.percent, amount_usd: discount.discount_usd, subtotal_usd: discount.subtotal_usd } : null,
@@ -30179,7 +30195,7 @@ const handleSetPayInvoiceDiscount: Handler = async (request, env, params) => {
 // POST /api/public/people/:slug/pay-access/mark-paid { token, request_id }
 // The shop that sent an invoice, signed in on its own pay link, marks it paid
 // in one tap: the same settle as Manage, in the invoice's own account.
-const handleMarkPayInvoicePaid: Handler = async (request, env, params) => {
+const handleMarkPayInvoicePaid: Handler = async (request, env, params, executionCtx) => {
   const auth = await requireAuthenticatedUser(request, env);
   if ('error' in auth) return auth.error;
   const contributor = await loadPayContributor(env, params.slug);
@@ -30199,7 +30215,7 @@ const handleMarkPayInvoicePaid: Handler = async (request, env, params) => {
     role: member?.role === 'owner' || contributor.user_id === auth.userId ? 'owner' : 'staff',
     bundles: [], isPlatform: false,
   };
-  return settleInvoiceAsPaid(env, ctx, link.invoice_id, body);
+  return settleInvoiceAsPaid(env, ctx, link.invoice_id, body, executionCtx);
 };
 
 function openPayShareUrl(env: Env, slug: string, token: string): string {

@@ -322,7 +322,8 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             <div className={associationRows.length > 0 ? 'mt-4' : ''}>{chooser}</div>
             {shareToken && !access.invoice?.yours_to_send && !access.invoice?.settled && visibleCount > 0 && (
               <PayInvoicePaid slug={slug} token={shareToken} seller={firstName(access.contributor.display_name) || access.contributor.display_name}
-                amountLabel={access.invoice?.outstanding_usd ? formatUsd(access.invoice.outstanding_usd) : null} />
+                amountLabel={access.invoice?.outstanding_usd ? formatUsd(access.invoice.outstanding_usd) : null}
+                pending={(access.invoice?.claims_pending ?? 0) > 0} />
             )}
           </section>}
         </div>
