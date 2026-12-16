@@ -9,7 +9,7 @@
     "chineseName": "乌龙",
     "type": "Oolong",
     "form": "Rolled",
-    "year": 1981,
+    "year": 2004,
     "origin": "Wuyi Mountains, Fujian, China",
     "stockGrams": 75,
     "pricePerGramUsd": 1.82,
@@ -41,7 +41,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "It was made in 1981, which gives it 45 years. Well made medium to full roast Wuyi tea is [the kind kept for years](yancha:ageing), and the heavier the roast, the longer it holds. The fault the trade watches for in stored Wuyi tea is going green again, which comes from damp or leaf that was not dried enough, and a light roast is the most likely to turn."
+        "text": "It was made in 2004, which gives it 22 years. Meizhan itself came to the Wuyi Mountains in 1981. Well made medium to full roast Wuyi tea is [the kind kept for years](yancha:ageing), and the heavier the roast, the longer it holds. The fault the trade watches for in stored Wuyi tea is going green again, which comes from damp or leaf that was not dried enough, and a light roast is the most likely to turn."
       }
     ],
     "notice": {
@@ -89,5 +89,5 @@
   "problems": [],
   "unsupported": [],
   "fixedBy": "Opus 5.5, checker flags fixed by hand 2026-12-16",
-  "approvedAt": "2026-12-16T00:36:28.564Z"
+  "approvedAt": "2026-12-16T01:23:54.884Z"
 }
