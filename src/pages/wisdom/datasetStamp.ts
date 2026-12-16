@@ -10,7 +10,7 @@ export const DATASET_VERSION = '1.0.0';
 export const DATASET_BUILT = '2026-12-16';
 
 /** One file per record, across every holding. Everything the download carries. */
-export const DATASET_RECORDS = 649;
+export const DATASET_RECORDS = 650;
 
 /**
  * The subset with a page in the reference. Every holding except the tea
@@ -18,4 +18,4 @@ export const DATASET_RECORDS = 649;
  * This must equal the sum of the holding counts on the front door; a wisdom
  * test asserts it, so the two numbers cannot drift apart in public again.
  */
-export const DATASET_PAGES = 333;
+export const DATASET_PAGES = 334;

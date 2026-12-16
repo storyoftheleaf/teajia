@@ -5,6 +5,113 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "xinghai-tea-factory",
+    "slug": "xinghai-tea-factory",
+    "kind": "reference_topic",
+    "label": "Xinghai Tea Factory",
+    "visibility": "draft",
+    "nativeName": "兴海茶厂",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "maker-history",
+        "label": "A Menghai maker with a thin record",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "xishuangbanna-tea-mountains",
+    "slug": "xishuangbanna-tea-mountains",
+    "kind": "reference_topic",
+    "label": "Xishuangbanna Tea Mountains",
+    "visibility": "draft",
+    "parentId": "yunnan",
+    "sourceIds": [
+      "ctma-xishuangbanna-twelve-mountains-2025",
+      "jingmai-ancient-teagardens-jee-2023",
+      "jingmai-bulang-dai-jee-2023"
+    ],
+    "sections": [
+      {
+        "key": "regional-grouping",
+        "label": "A regional grouping",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "mountain-names",
+        "label": "Mountain names",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "living-culture",
+        "label": "Living tea culture",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "living-culture-why",
+        "label": "What old tea gardens shelter",
+        "sourceIds": [
+          "jingmai-ancient-teagardens-jee-2023",
+          "jingmai-bulang-dai-jee-2023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "y562",
+    "slug": "y562",
+    "kind": "named_tea",
+    "label": "Y562",
+    "visibility": "public",
+    "nativeName": "中茶吉幸Y562",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [
+      "china-tea-catalogue-y562",
+      "puer-magazine-export-cartons",
+      "puer-magazine-jixing-design"
+    ],
+    "sections": [
+      {
+        "key": "little-black-box",
+        "label": "Yunnan’s little black box",
+        "sourceIds": [
+          "china-tea-catalogue-y562",
+          "puer-magazine-jixing-design"
+        ]
+      },
+      {
+        "key": "export-trade",
+        "label": "The box was part of the tea’s story",
+        "sourceIds": [
+          "puer-magazine-export-cartons"
+        ]
+      },
+      {
+        "key": "designers",
+        "label": "A tiger and a hand-painted carton",
+        "sourceIds": [
+          "puer-magazine-export-cartons",
+          "puer-magazine-jixing-design"
+        ]
+      },
+      {
+        "key": "original-blend",
+        "label": "The tea behind the code",
+        "sourceIds": [
+          "puer-magazine-jixing-design"
+        ]
+      }
+    ]
+  },
+  {
     "id": "ya-an",
     "slug": "ya-an",
     "kind": "major_region",

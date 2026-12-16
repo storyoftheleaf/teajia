@@ -2732,6 +2732,45 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "shen-xiang",
+      "slug": "shen-xiang",
+      "kind": "leaf_grade",
+      "label": "Ginseng aroma",
+      "nativeName": "参香",
+      "classOf": "any",
+      "sourceIds": [
+        "raw-puer-storage-volatiles-2025"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What ginseng aroma means on a tea",
+          "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It names a scent, not an ingredient. No ginseng goes into the tea.",
+          "sourceIds": []
+        },
+        {
+          "key": "where",
+          "label": "Where you meet it",
+          "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, and of Liu Bao kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
+          "sourceIds": []
+        },
+        {
+          "key": "where-why",
+          "label": "What the years do to the scent",
+          "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on, and the researchers named the compounds behind each stage, among them methoxybenzenes such as 1,2,3-trimethoxybenzene for the later, fragrant scent. No study yet names ginseng itself; what the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
+          "sourceIds": [
+            "raw-puer-storage-volatiles-2025"
+          ]
+        },
+        {
+          "key": "definition-thought",
+          "label": "A scent named for a medicine",
+          "text": "Ginseng is the root Chinese medicine prizes for slow strength rather than quick effect. To call an old tea's scent ginseng is to say the same of the tea: what it has, it gathered over years.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "sheng",
       "slug": "sheng",
       "kind": "tea_type",
@@ -4778,6 +4817,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2025-02-27",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898670/"
+    },
+    {
+      "sourceId": "raw-puer-storage-volatiles-2025",
+      "publisher": "Foods (MDPI)",
+      "publisherRoleLabel": "Peer-reviewed study",
+      "title": "Characterization of Volatile Substances in Pu-erh Tea (Raw Tea) at Different Storage Times, by Yang Liu, Zhixia Wang and others",
+      "author": "",
+      "publishedDate": "2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898881/"
     },
     {
       "sourceId": "rougui-cinnamon-sensomics-2026",

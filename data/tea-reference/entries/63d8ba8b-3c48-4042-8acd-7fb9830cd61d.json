@@ -1,0 +1,79 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-16T03:32:07.374Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "63d8ba8b-3c48-4042-8acd-7fb9830cd61d",
+    "name": "Qishi Niandai Shen Xiang Da Ye Qing San Cha",
+    "chineseName": "七十年代蔘香大葉青散茶",
+    "type": "Sheng Puer",
+    "form": "Loose Leaf",
+    "year": "1970s",
+    "origin": null,
+    "stockGrams": 250,
+    "pricePerGramUsd": 1.09,
+    "tags": []
+  },
+  "entry": {
+    "productId": "63d8ba8b-3c48-4042-8acd-7fb9830cd61d",
+    "paragraphs": [
+      {
+        "layer": "type",
+        "label": "The scent",
+        "text": "What sets this tea apart is its scent: [ginseng aroma](shen-xiang:definition), shen xiang, the dry, rooty, faintly bittersweet smell the trade likens to a sliced ginseng root. No ginseng goes into the tea. It is [a scent of age](shen-xiang:where), one that only comes to tea kept dry for many years."
+      },
+      {
+        "layer": "grade",
+        "label": "The making",
+        "text": "It is [raw pu’er](sheng:identity), leaf dried without the warm pile that makes ripe tea, so all its change has come slowly, [through storage](sheng:aging). It is big leaf kept loose, never pressed into a cake or brick."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "Made in the 1970s, it is about fifty years old, well past where the trade starts to call raw pu’er [aged](sheng:ageing). Those years are what change raw tea, and they bring in the deeper scents of age, the ginseng among them."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "aged Sheng Pu’er",
+      "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit."
+    },
+    "missing": [
+      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "shen-xiang:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shen-xiang:where",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:identity",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:aging",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:notice-aged",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-16T03:32:07.826Z"
+}

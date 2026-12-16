@@ -831,124 +831,37 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
-    "id": "sheng",
-    "slug": "sheng",
-    "kind": "tea_type",
-    "label": "Sheng Pu’er",
+    "id": "shen-xiang",
+    "slug": "shen-xiang",
+    "kind": "leaf_grade",
+    "label": "Ginseng aroma",
     "visibility": "public",
-    "nativeName": "生普洱",
-    "parentId": "puer",
+    "nativeName": "参香",
+    "classOf": "any",
     "sourceIds": [
-      "global-tea-hut-2012-11-p26",
-      "global-tea-hut-2017-05-p17",
-      "global-tea-hut-2021-07-p27",
-      "marshaln-young-puer-2013",
-      "raw-puer-ageing-markers-2025",
-      "teaguardian-raw-cooked-puer"
+      "raw-puer-storage-volatiles-2025"
     ],
     "sections": [
       {
-        "key": "identity",
-        "label": "What sheng means",
+        "key": "definition",
+        "label": "What ginseng aroma means on a tea",
+        "sourceIds": []
+      },
+      {
+        "key": "where",
+        "label": "Where you meet it",
+        "sourceIds": []
+      },
+      {
+        "key": "where-why",
+        "label": "What the years do to the scent",
         "sourceIds": [
-          "teaguardian-raw-cooked-puer"
+          "raw-puer-storage-volatiles-2025"
         ]
       },
       {
-        "key": "processing",
-        "label": "From maocha to finished tea",
-        "sourceIds": [
-          "teaguardian-raw-cooked-puer"
-        ]
-      },
-      {
-        "key": "aging",
-        "label": "Change through storage",
-        "sourceIds": [
-          "marshaln-young-puer-2013"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How raw pu’er is made",
-        "sourceIds": []
-      },
-      {
-        "key": "pressing",
-        "label": "Pressing",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How the trade grew",
-        "sourceIds": []
-      },
-      {
-        "key": "history-modern",
-        "label": "Collectors and mountains",
-        "sourceIds": []
-      },
-      {
-        "key": "storage",
-        "label": "Storage",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young raw pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Raw pu’er with age",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing-mind",
-        "label": "The quiet of old tea",
-        "sourceIds": [
-          "global-tea-hut-2012-11-p26"
-        ]
-      },
-      {
-        "key": "ageing-tcm",
-        "label": "From cold to warm",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p17"
-        ]
-      },
-      {
-        "key": "ageing-why",
-        "label": "Turning points at three and eight",
-        "sourceIds": [
-          "raw-puer-ageing-markers-2025"
-        ]
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing raw pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing-pressed",
-        "label": "Breaking a pressed cake",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions-mind",
-        "label": "Three mouths",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged raw pu’er",
+        "key": "definition-thought",
+        "label": "A scent named for a medicine",
         "sourceIds": []
       }
     ]
