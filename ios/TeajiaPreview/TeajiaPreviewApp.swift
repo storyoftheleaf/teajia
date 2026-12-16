@@ -3,6 +3,8 @@ import WebKit
 
 @main
 struct TeajiaPreviewApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     var body: some Scene {
         WindowGroup {
             PreviewScreen(url: siteURL)
@@ -70,6 +72,7 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
         home = url
         let configuration = WKWebViewConfiguration()
         configuration.allowsInlineMediaPlayback = true
+        configuration.userContentController.add(PushMessageHandler(), name: PushCenter.messageName)
         webView = WKWebView(frame: .zero, configuration: configuration)
         super.init()
         webView.navigationDelegate = self
@@ -83,7 +86,11 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
         refresher.tintColor = UIColor(red: 168 / 255, green: 135 / 255, blue: 77 / 255, alpha: 1)
         refresher.addTarget(self, action: #selector(pulledToRefresh), for: .valueChanged)
         webView.scrollView.refreshControl = refresher
-        reload()
+        if let page = PushCenter.shared.attach(webView) {
+            webView.load(URLRequest(url: page))
+        } else {
+            reload()
+        }
     }
 
     @objc private func pulledToRefresh() {

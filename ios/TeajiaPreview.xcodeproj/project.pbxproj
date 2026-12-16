@@ -10,6 +10,7 @@
 		BD266A52A91D78A84F1D720D /* Assets.xcassets in Sources */ = {isa = PBXBuildFile; fileRef = DB82D792AC1875E888F77D74 /* Assets.xcassets */; };
 		EB90F8E0FABA30C58A9C132F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7825A1450309245B2B1B94D9 /* Foundation.framework */; };
 		F54394852E62A95F19F39F54 /* TeajiaPreviewApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFBBB10300C50033C4F78BB5 /* TeajiaPreviewApp.swift */; };
+		A1C05E770000000000000001 /* PushNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C05E770000000000000002 /* PushNotifications.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +20,9 @@
 		9312D4F3560E62A175B66300 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		DB82D792AC1875E888F77D74 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DFBBB10300C50033C4F78BB5 /* TeajiaPreviewApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TeajiaPreviewApp.swift; sourceTree = "<group>"; };
+		A1C05E770000000000000002 /* PushNotifications.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PushNotifications.swift; sourceTree = "<group>"; };
+		A1C05E770000000000000003 /* TeajiaPreview.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = TeajiaPreview.entitlements; sourceTree = "<group>"; };
+		A1C05E770000000000000004 /* TeajiaPreviewDebug.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = TeajiaPreviewDebug.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -61,6 +65,9 @@
 			isa = PBXGroup;
 			children = (
 				DFBBB10300C50033C4F78BB5 /* TeajiaPreviewApp.swift */,
+				A1C05E770000000000000002 /* PushNotifications.swift */,
+				A1C05E770000000000000003 /* TeajiaPreview.entitlements */,
+				A1C05E770000000000000004 /* TeajiaPreviewDebug.entitlements */,
 				DB82D792AC1875E888F77D74 /* Assets.xcassets */,
 				3494E890B6636C6E70AC347F /* Preview.xcconfig */,
 				9312D4F3560E62A175B66300 /* Info.plist */,
@@ -143,6 +150,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F54394852E62A95F19F39F54 /* TeajiaPreviewApp.swift in Sources */,
+				A1C05E770000000000000001 /* PushNotifications.swift in Sources */,
 				BD266A52A91D78A84F1D720D /* Assets.xcassets in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -157,8 +165,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = TeajiaPreview/TeajiaPreview.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TeajiaPreview/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -181,8 +190,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = TeajiaPreview/TeajiaPreviewDebug.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TeajiaPreview/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

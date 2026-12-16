@@ -25,6 +25,10 @@ The preview uses private Tailscale Serve. Keep it on Serve, since the developmen
 
 Open `ios/TeajiaPreview.xcodeproj`, select the `TeajiaPreview` scheme, and run on an iPhone simulator. A physical iPhone requires a development signing team and a profile for the app's bundle ID. The app uses the live website and its real accounts. Website changes reach TestFlight once they are deployed to teajia.com. Changes to the native app still require a new build.
 
+## Push notifications
+
+The website asks for the phone's token once someone is signed in, by posting `{ask: 'token'}` to the `teajiaPush` message handler. The app then asks iPhone for permission and answers with a `teajia-push-token` window event carrying `token` and `environment` (`sandbox` in Debug, `production` in Release). Only teajia.com pages are answered. Tapping a notification opens its top-level `path` on www.teajia.com, or `/account` without one. The code is in `TeajiaPreview/PushNotifications.swift`.
+
 ## App Store path
 
 Keep the website as the source for catalog and editorial data. A public iPhone app can load those updates from Teajia's existing API and use the same Cloudflare account and inventory data. Bundle the reviewed client and provide an iPhone workflow with real utility, such as capturing a supplier quote with a photo and voice note. Test the capture through to the same record in desktop Library before submission.
