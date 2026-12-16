@@ -24986,9 +24986,13 @@ async function sendPaymentClaimEmail(env: Env, input: {
 }): Promise<void> {
   if(await suppressVerificationNotifications(env.DB,input.accountId))return;
   if (!env.SENDER_EMAIL || !env.RESEND_API_KEY) return;
-  const account = await env.DB.prepare('SELECT name, contact_email FROM accounts WHERE id = ?')
-    .bind(input.accountId).first() as { name?: string | null; contact_email?: string | null } | null;
-  const recipient = (account?.contact_email || '').trim() || (env.SENDER_EMAIL || '').trim();
+  // The same rule as an order notice (orderNoticeRecipient.ts): a personal
+  // seller's report goes to that seller and never to Teajia's inbox, which
+  // would hand the buyer's name, contact and note to someone who is not
+  // their seller.
+  const account = await env.DB.prepare(ORDER_NOTICE_ACCOUNT_SQL)
+    .bind(input.accountId).first() as ({ name?: string | null } & OrderNoticeAccount) | null;
+  const recipient = orderNoticeRecipient(account, env.SENDER_EMAIL);
   if (!recipient) return;
   const storeName = account?.name || 'Teajia';
   // /admin/orders redirects to the activity page's orders tab, which reads

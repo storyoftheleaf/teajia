@@ -77,3 +77,49 @@ describe('a personal seller hears about their own orders', () => {
     expect(orderNoticeRecipient({ personal_inventory_user_id: 'u', owner_email: ' ' }, 'teajia@x.test')).toBeNull();
   });
 });
+
+// "I've paid" on a pay link writes to the shop as well. For a personal seller
+// that shop is one person, so the report follows the same rule as the order.
+describe('a personal seller hears about a payment report on their own invoice', () => {
+  const TOKEN = 'e'.repeat(32);
+  function seedInvoice(db: SqliteD1) {
+    db.sqlite.exec(`
+      INSERT INTO contributor_accounts (contributor_id, account_id) VALUES ('mei', 'chest');
+      INSERT INTO invoices (id, account_id, invoice_number, status, payment_status, customer_name, display_currency)
+        VALUES ('inv-1', 'chest', 'MEI-00003', 'Pending', 'unpaid', 'Buyer Name', 'USD');
+      INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale)
+        VALUES ('li-1', 'chest', 'inv-1', NULL, 'Spring Mountain oolong', 50, 0.2);
+    `);
+    db.sqlite.prepare(`INSERT INTO payment_share_links (id, account_id, contributor_id, invoice_id, token)
+      VALUES ('link-1', 'chest', 'mei', 'inv-1', ?)`).run(TOKEN);
+  }
+  async function reportPaid(db: SqliteD1) {
+    const response = await worker.fetch(new Request('https://app.test/api/public/people/mei/pay-access/paid', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.55' },
+      body: JSON.stringify({ token: TOKEN }),
+    }), { DB: db, JWT_SECRET: 'notice-test', SENDER_EMAIL: 'teajia@example.com', RESEND_API_KEY: 'test-key' } as never, {} as never);
+    // The mail is sent beside the answer, not before it.
+    await new Promise(resolve => setTimeout(resolve, 50));
+    return response;
+  }
+
+  it('sends it to the seller’s sign-in email, never to Teajia’s inbox', async () => {
+    const db = seed();
+    seedInvoice(db);
+    const fetch = vi.fn(async () => new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', fetch);
+    expect((await reportPaid(db)).status).toBe(201);
+    expect(recipients(fetch).map(mail => mail.to)).toEqual(['mei@seller.test']);
+  });
+
+  it('sends nothing when the seller has no address', async () => {
+    const db = seed();
+    seedInvoice(db);
+    db.sqlite.exec("UPDATE users SET email = '' WHERE id = 'seller'");
+    const fetch = vi.fn(async () => new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', fetch);
+    expect((await reportPaid(db)).status).toBe(201);
+    expect(recipients(fetch)).toEqual([]);
+    expect(db.sqlite.prepare(`SELECT status FROM invoice_payments WHERE invoice_id = 'inv-1'`).get()).toEqual({ status: 'claimed' });
+  });
+});
