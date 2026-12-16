@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { VendorProductSale } from '../../lib/api';
+import { serverStampDate } from '../../lib/serverStamp';
 
 /**
  * The other direction of a vendor relationship: what the shop sold.
@@ -27,9 +28,7 @@ const linkClass = 'underline decoration-tea-border underline-offset-2 hover:text
 export const invoiceHref = (reference: string) => `/admin/activity?tab=orders&search=${encodeURIComponent(reference)}`;
 
 const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-const day = (iso?: string | null) => iso
-  ? new Date(iso.includes('T') ? iso : `${iso.replace(' ', 'T')}Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-  : '';
+const day = (iso?: string | null) => serverStampDate(iso)?.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) ?? '';
 const amount = (sale: VendorProductSale) => {
   if (!Number.isFinite(sale.quantity)) return '';
   return sale.quantity_unit === 'unit' ? `${sale.quantity} ×` : `${sale.quantity.toLocaleString()}g`;

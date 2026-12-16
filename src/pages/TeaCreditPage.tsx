@@ -12,6 +12,7 @@ import { TEA_CREDIT_PATH, hasTeaCredit, useMyTeaCredit } from '../hooks/useMyTea
 import { isNotHereYet } from '../lib/closedPart';
 import { SiteNotFound } from '../components/SiteNotFound';
 import { LoadFailed } from '../components/shared/LoadFailed';
+import { serverStampDate } from '../lib/serverStamp';
 
 // Launch 5, M1: a host's own tea credit, in Your Table. What is earned,
 // waiting, held and ready to use, and the sessions it came from. Credit is in
@@ -32,9 +33,8 @@ const ASK_WORD: Record<OwnSpendRequest['status'], string> = {
 };
 
 function formatDay(iso: string | null): string {
-  if (!iso) return '';
-  const d = new Date(iso.includes('T') ? iso : `${iso.replace(' ', 'T')}Z`);
-  if (Number.isNaN(d.getTime())) return '';
+  const d = serverStampDate(iso);
+  if (!d) return '';
   return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 

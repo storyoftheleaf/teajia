@@ -9,6 +9,7 @@ import type {
 import { MarkPaidButton } from '../../components/shared/MarkPaidButton';
 import { ConfirmModal } from './ConfirmModal';
 import { useToast } from './Toast';
+import { serverStampDate } from '../../lib/serverStamp';
 
 /**
  * Payments on an order: the three numbers, the reports a customer has sent in,
@@ -35,8 +36,8 @@ export const money = (value: unknown): string => MONEY.format(Number(value) || 0
 
 const when = (value?: string | null): string => {
   if (!value) return '';
-  const parsed = new Date(value.includes('T') || value.includes('Z') ? value : `${value.replace(' ', 'T')}Z`);
-  if (Number.isNaN(parsed.getTime())) return value;
+  const parsed = serverStampDate(value);
+  if (!parsed) return value;
   return parsed.toLocaleString(undefined, {
     year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
   });
