@@ -101,6 +101,11 @@ function WhatsInIt({ slug, photos, options, onClose, onDone }: {
           <input id={wordsId} className="input-field w-full p-3 text-ui-16" maxLength={SIT_PHOTO_WORDS_LIMIT} value={words}
             onChange={event => setWords(event.target.value)} />
         </div>
+        {/* Opens beside the form, so the photo picked is not lost. */}
+        <a href="/photographs" target="_blank" rel="noopener" data-testid="sit-add-photo-how"
+          className="tap-target justify-self-start text-ui-13 text-tea-text-sec underline decoration-tea-border underline-offset-4 hover:text-tea-text">
+          How we use photographs
+        </a>
         {add.isError && <p role="alert" className="m-0 text-ui-13 text-tea-text-sec">Could not put it on the table. Try again.</p>}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Button type="button" variant="quiet" onClick={onClose}>Cancel</Button>

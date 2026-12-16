@@ -1581,6 +1581,8 @@ export interface PublicCollectionResponse {
     note?: string | null;
     hero_image_url?: string | null;
     curator_display_name?: string | null;
+    /** The maker's own page, sent only while it is published. */
+    curator_slug?: string | null;
   };
   items: PublicCollectionItem[];
   account: { name: string; slug?: string | null; whatsapp_number?: string | null } | null;

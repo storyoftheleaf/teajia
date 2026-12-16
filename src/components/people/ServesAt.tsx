@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useStepParam } from '../../hooks/useStepParam';
 import { API_URL } from '../../lib/api';
 import { teaTableOpen } from '../../lib/teaTable';
+import { useTeaSpaces } from '../../lib/teaHousesApi';
+import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
 
 // Tea spaces, step 4 (todo/plans/tea-spaces.md): "Serves at tables" is a tap.
 // It opens a short list on the person's page: their own tea spaces first, then
@@ -81,5 +83,26 @@ function ServesAtOpen({ slug, className = '' }: { slug: string; className?: stri
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * The person's tea spaces that are shown publicly, each name opening the
+ * space's own page: the way back from the link a shown space makes to them.
+ * Read from the shown spaces alone (GET /api/tea-spaces), so a private space
+ * is never here; that one stays in the list above, by its area only.
+ */
+export function ShownTeaSpaces({ slug, className = '' }: { slug: string; className?: string }) {
+  const spaces = (useTeaSpaces().data?.spaces ?? []).filter(space => space.served_by?.slug === slug);
+  if (!spaces.length) return null;
+  return (
+    <p className={`${className} flex flex-wrap items-center gap-x-3 font-sans text-ui-13 leading-relaxed text-tea-text-sec`} data-testid="profile-tea-spaces">
+      <span>Tea spaces</span>
+      {spaces.map(space => (
+        <Link key={space.id} to={teaSpacePath(space.id)} className="tap-target underline decoration-tea-border underline-offset-4 transition-colors hover:text-tea-text">
+          {space.name}
+        </Link>
+      ))}
+    </p>
   );
 }

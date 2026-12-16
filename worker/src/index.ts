@@ -22810,6 +22810,16 @@ const PUBLIC_TASTING_EXCERPTS_FROM = `
   WHERE c.offered_at IS NOT NULL AND c.status = 'promoted' AND ${TASTING_LOT_IS_PUBLIC} AND ${QUOTE_TASTING_NOT_HIDDEN}
 `;
 
+// The taster's own page, for a published quote signed with their page's name.
+// Found from the journal's author, never from the byline: the byline only has
+// to agree, so a quote signed "A guest" or by a first name opens nobody's page.
+const EXCERPT_TASTER_PAGE_SQL = `(
+  SELECT c.id FROM contributors c
+   WHERE c.user_id = (SELECT tc.author_user_id FROM tasting_note_candidates tc WHERE tc.id = i.candidate_id)
+     AND lower(trim(c.display_name)) = lower(trim(i.attribution_name))
+     AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}
+   ORDER BY c.id LIMIT 1)`;
+
 function tastingExcerptResponse(rows: Record<string, any>[]) {
   const response = json(rows.map(impressionToApi));
   response.headers.set('Cache-Control', 'no-store');
@@ -22818,7 +22828,7 @@ function tastingExcerptResponse(rows: Record<string, any>[]) {
 
 const handleGetProductImpressions: Handler = async (_request, env, params) => {
   const { results } = await env.DB.prepare(`
-    SELECT i.* ${PUBLIC_TASTING_EXCERPTS_FROM} AND i.product_id = ? AND i.show_on_listing = 1
+    SELECT i.*, ${EXCERPT_TASTER_PAGE_SQL} AS attribution_slug ${PUBLIC_TASTING_EXCERPTS_FROM} AND i.product_id = ? AND i.show_on_listing = 1
     ORDER BY i.published_at DESC, i.id
   `).bind(params.id).all<Record<string, any>>();
   return tastingExcerptResponse(results);
@@ -22839,7 +22849,7 @@ const handleGetPeopleFound: Handler = async (_request, env, params) => {
 
 const handleGetMainPageTastingExcerpts: Handler = async (_request, env, params) => {
   const { results } = await env.DB.prepare(`
-    SELECT i.* ${PUBLIC_TASTING_EXCERPTS_FROM} AND a.slug = ? AND i.show_on_main_page = 1
+    SELECT i.*, ${EXCERPT_TASTER_PAGE_SQL} AS attribution_slug ${PUBLIC_TASTING_EXCERPTS_FROM} AND a.slug = ? AND i.show_on_main_page = 1
     ORDER BY i.published_at DESC, i.id
   `).bind(params.slug).all<Record<string, any>>();
   return tastingExcerptResponse(results);
@@ -31370,6 +31380,14 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
   if (!collection || collection.status === 'archived') {
     return json({ error: 'No longer available' }, 410);
   }
+  // The maker's own page, only while it is published (the people-page rule), so their name can open it.
+  const curatorPage = collection.curator_user_id
+    ? await env.DB.prepare(
+      `SELECT c.id FROM contributors c
+        WHERE c.user_id = ? AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}
+        ORDER BY c.id LIMIT 1`
+    ).bind(collection.curator_user_id).first<{ id: string }>()
+    : null;
 
   // Account for WhatsApp deep link.
   const account = await env.DB.prepare(
@@ -31438,6 +31456,7 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
       curator_display_name: collection.curator_user_id
         ? (collection.curator_display_name || collection.curator_user_name || null)
         : null,
+      curator_slug: curatorPage?.id ?? null,
     },
     items: visibleItems,
     account: account ? { name: account.name, slug: account.slug ?? null, whatsapp_number: account.whatsapp_number } : null,
