@@ -15,7 +15,8 @@ export type BylinePerson = { name: string; nameCn?: string; href?: string };
 /** Adrian, as every piece credits him. His Teajia page is the link; his other links live in each piece's colophon. */
 export const BYLINE_AUTHOR: BylinePerson = { name: 'Adrian Rasmussen', href: '/people/adrian-rasmussen' };
 
-const Person: React.FC<{ person: BylinePerson }> = ({ person }) => (
+/** A person's name as the byline writes it: linked to their page when they have one, the Chinese name beside it. Also the names over the links at the piece's end. */
+export const BylineName: React.FC<{ person: BylinePerson }> = ({ person }) => (
   <>
     {person.href ? <Link to={person.href}>{person.name}</Link> : person.name}
     {person.nameCn && <span lang="zh-Hans" className="tj-conv-cn"> {person.nameCn}</span>}
@@ -44,14 +45,14 @@ export const ConversationByline: React.FC<{
           {people.map((p, i) => (
             <React.Fragment key={p.name}>
               {i > 0 && <span className="tj-conv-byline-and">{i === people.length - 1 ? ' and ' : ', '}</span>}
-              <Person person={p} />
+              <BylineName person={p} />
             </React.Fragment>
           ))}
         </dd>
       </div>
       <div>
         <dt>By</dt>
-        <dd className="tj-conv-byline-name"><Person person={by} /></dd>
+        <dd className="tj-conv-byline-name"><BylineName person={by} /></dd>
       </div>
       <div>
         <dt>Length</dt>
