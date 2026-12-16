@@ -304,7 +304,7 @@ import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
 import { RouteRefusal, listFreightBills, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
 import { teaPhotosFromOthers } from './teaPhotosFromOthers';
 import { serveCatalogTeaReading } from './catalogTeaReading';
-import { applyReviewedWordingFallback, hideUnconfirmedProvenance, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
+import { applyReviewedWordingFallback, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
 import { serveStockGalleryProposal } from './stockGalleryProposal';
 import { serveYixingOwnerReview } from './yixingOwnerReview';
 import { handleLibraryPreview, LIBRARY_PREVIEW_ORIGIN } from './libraryPreview';
@@ -4274,7 +4274,6 @@ const handleGetCatalog: Handler = async (request, env) => {
       piece_weight_g: p.piece_weight_g,
       is_available: (p.stock_grams || 0) > 0,
     };
-    hideUnconfirmedProvenance(out);
     if (trust_tier === 'verified' || trust_tier === 'partner') {
       out.wholesale_price = p.wholesale_price;
     }

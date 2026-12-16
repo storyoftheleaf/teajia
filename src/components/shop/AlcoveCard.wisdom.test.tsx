@@ -56,7 +56,7 @@ describe('Wisdom in the shared product page', () => {
     expect(GENERATED_CLAIMS.every(claim => claim.reviewState === 'approved' && !claim.withdrawn)).toBe(true);
   });
 
-  it('shows Inward’s recorded opening without the retired lot history', () => {
+  it('tells Inward in its steps now its year is confirmed, with ordering still paused', () => {
     const id = '82124f03-a6a6-4a40-8a5b-cf1fc715ce8c';
     const opening = 'The handwritten label reads “Liu Pao”, another spelling of Liu Bao.';
     const markup = renderPage({
@@ -64,10 +64,8 @@ describe('Wisdom in the shared product page', () => {
       name: 'Inward', variant: 'Liu Bao', year: '', origin: '',
       description: opening, tags: [], image: '', cost_price: '', stock_g: 0, ordersPaused: true,
     });
-    // The line links what it names (Liu Bao), so read it as text.
-    expect(markup.replace(/<[^>]+>/g, '')).toContain(opening);
-    expect(markup).not.toContain('data-composed-entry="' + id + '"');
-    expect(markup).not.toMatch(/Cangwu|1980/);
+    // Adrian, 2026-12-16: 1980 is right, so Inward has its entry like every other tea.
+    expect(markup).toContain('data-composed-entry="' + id + '"');
     expect(markup).toContain('Ordering is paused while we count this tea.');
     expect(markup).not.toContain('data-page-order');
   });

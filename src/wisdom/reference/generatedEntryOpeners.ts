@@ -110,6 +110,7 @@ export const GENERATED_ENTRY_OPENERS: Readonly<Record<string, string>> = {
   "78beda1b-688a-48b1-96f1-5969a7d90c88": "An oolong from Nantou, the county in the middle of Taiwan and the only one that does not touch the sea.",
   "7c89fdac-12f2-4858-88f7-28b8e1bf9bb6": "A cake of raw pu’er made from Yunnan leaf in 1980.",
   "7fb0812b-4ae3-48c6-863b-ad59943eb88f": "A ripe pu’er cake from Yunnan, made in 2001.",
+  "82124f03-a6a6-4a40-8a5b-cf1fc715ce8c": "This Liu Bao dates from 1980.",
   "82271623-93f1-40a7-901d-ba085c08014e": "A cake of raw pu’er made in Yunnan in 1980.",
   "82c845c0-9cb6-4ce3-9eb0-29b501acd080": "This leaf comes from Yiwu, in the north of Mengla County in Xishuangbanna, on the east side of the Lancang River.",
   "8367fc84-1fec-4f85-8b55-9677ccbe287d": "This is Oriental Beauty from Hsinchu, a county of hills and uplands in the north west of Taiwan.",
