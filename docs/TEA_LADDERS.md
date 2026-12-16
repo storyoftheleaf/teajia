@@ -106,11 +106,19 @@ read; past 450 a buyer is overwhelmed.
   added on top of the span, always, as a bonus the reader should be glad to find.
 - **Nothing deeper opens by itself (Adrian, 2026-12-15: "we should not hit people
   with" it; it is for whoever wants to learn more as they read).** Under each
-  paragraph sit closed chips: a + for a section's full paragraph or its why (the
-  science, with the study named), and a star for its thought (`{#key-thought}`) or
-  what Chinese medicine says (`{#key-tcm}`), which opens as a card with Copy to
-  share. An entry paragraph names extra ones in `opens`. Whys are scientific first;
-  a thought or a Chinese medicine note is told as such, never as a finding.
+  paragraph sit closed chips, five kinds, each with its own mark and chip look
+  (Adrian, 14:27: "it could be psychology, it could be history... have it look
+  different... search different ones of these out"):
+  `+` science (`{#key-why}`, the study named: polyphenols, caffeine, what a process
+  changes; also a section's full paragraph), `☯` Chinese medicine (`{#key-tcm}`:
+  warming, cooling, clearing damp; a trial or classic text where one exists), `❦`
+  history (`{#key-history}`: who made it, who drank it, when it changed), `◎` mind
+  (`{#key-mind}`: psychology, what a taste, ritual or memory does to people) and
+  `✦` thought (`{#key-thought}`: the meaning behind a fact, a line worth sharing).
+  Every kind but science opens as a card with Copy to share, and every one is
+  sourced. An entry paragraph names extra ones in `opens`. A Chinese medicine note
+  or a thought is told as such, never as a finding. Kinds live in `CHIP_KINDS`
+  (`src/wisdom/reference/depths.ts`).
   Nothing on the page sends the reader away to learn about the tea.
 - **A thin page is a research job.** A tea whose page stays under 200 words because
   its rungs have no why goes to the top of the research list, and those whys are

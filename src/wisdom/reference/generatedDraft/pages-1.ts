@@ -555,7 +555,10 @@ export const PART: readonly DraftReferencePage[] = [
     "parentId": "oolong",
     "sourceIds": [
       "dancong-aroma-2020",
-      "oolong-storage-2021"
+      "herz-schooler-2002",
+      "oolong-storage-2021",
+      "phoenix-mountain-wiki",
+      "song-zhong-legend"
     ],
     "sections": [
       {
@@ -579,6 +582,14 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "mother-tree-history",
+        "label": "The Song emperor's tea",
+        "sourceIds": [
+          "phoenix-mountain-wiki",
+          "song-zhong-legend"
+        ]
+      },
+      {
         "key": "aromas",
         "label": "The ten scents",
         "sourceIds": []
@@ -594,6 +605,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "zhi-lan-xiang",
         "label": "Zhi Lan Xiang",
         "sourceIds": []
+      },
+      {
+        "key": "zhi-lan-xiang-mind",
+        "label": "Why a scent stays with you",
+        "sourceIds": [
+          "herz-schooler-2002"
+        ]
       },
       {
         "key": "ya-shi-xiang",
@@ -950,29 +968,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "common-impressions",
         "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "golden-bull",
-    "slug": "golden-bull",
-    "kind": "leaf_grade",
-    "label": "Golden Bull",
-    "visibility": "draft",
-    "nativeName": "金牛",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "what-it-is",
-        "label": "A product name, not a grade",
-        "sourceIds": []
-      },
-      {
-        "key": "maker",
-        "label": "Who Hengfengyuan is",
         "sourceIds": []
       }
     ]

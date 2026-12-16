@@ -1259,6 +1259,102 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "song-zhong-legend",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Rishi Tea",
+        "publisher_role_label": "Tea merchant",
+        "title": "Phoenix Dancong Song Zhong",
+        "url": "https://www.rishi-tea.com/products/phoenix-dancong-song-zhong",
+        "published_date": "2024"
+      },
+      "original_title": "Phoenix Dancong Song Zhong",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-FF9107746F06A545F33EA23D",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ff9107746f06a545f33ea23d2ad61a3e56b527df2f99b7adf50873ead3e719f6",
+          "uses": [
+            {
+              "page_id": "dancong",
+              "section_key": "mother-tree-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "phoenix-mountain-wiki",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Phoenix Mountain (Chaozhou)",
+        "url": "https://en.wikipedia.org/wiki/Phoenix_Mountain_(Chaozhou)",
+        "published_date": "2025"
+      },
+      "original_title": "Phoenix Mountain (Chaozhou)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-79D84092FA38865C2B2573A5",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "79d84092fa38865c2b2573a5f16d4ba313483d2c10eb86eaac449f31e2f199a4",
+          "uses": [
+            {
+              "page_id": "dancong",
+              "section_key": "mother-tree-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "herz-schooler-2002",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "American Journal of Psychology",
+        "publisher_role_label": "Peer-reviewed study",
+        "title": "A naturalistic study of autobiographical memories evoked by olfactory and visual cues: testing the Proustian hypothesis",
+        "url": "https://labs.psych.ucsb.edu/schooler/jonathan/node/1346",
+        "published_date": "2002"
+      },
+      "original_title": "A naturalistic study of autobiographical memories evoked by olfactory and visual cues: testing the Proustian hypothesis",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-CA684759650AB113D743028A",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ca684759650ab113d743028a7f24f7609249d45876ca54c245bd81c6fbe499a1",
+          "uses": [
+            {
+              "page_id": "dancong",
+              "section_key": "zhi-lan-xiang-mind"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [

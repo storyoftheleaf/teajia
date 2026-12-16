@@ -1,7 +1,7 @@
 import React, { useId, useMemo, useState } from 'react';
 import type { PublicClaim } from '../../../wisdom/reference/claims';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../../../wisdom/reference/composedEntry';
-import { deeperFor, depthOf, isStarDepth } from '../../../wisdom/reference/depths';
+import { CHIP_KINDS, chipKindOf, chipRank, deeperFor, depthOf, isCardDepth } from '../../../wisdom/reference/depths';
 import { LABEL, LABEL_GAP, READING } from '../../shared/typeRoles';
 import { styleInGeneral } from '../../../wisdom/reference/noticeHeading';
 
@@ -17,7 +17,13 @@ function useOpeners(entry: ComposedEntry, claims: readonly PublicClaim[]) {
         .filter(claim => depthOf(claim.sectionKey) !== 'paragraph');
       const named = (paragraph.opens ?? []).flatMap(id => (byId.has(id) ? [byId.get(id)!] : []));
       // A section the paragraph already tells in its own words would only read twice.
-      const openers = [...named, ...marked].filter(claim => !seen.has(claim.claimId) && !paragraph.text.includes(claim.text.slice(0, 60)));
+      // Science first, then the kinds in order.
+      const openers = [...named, ...marked]
+        .filter((claim, index, list) => list.findIndex(other => other.claimId === claim.claimId) === index)
+        .filter(claim => !seen.has(claim.claimId) && !paragraph.text.includes(claim.text.slice(0, 60)))
+        .map((claim, index) => ({ claim, index, rank: chipRank(claim.sectionKey) }))
+        .sort((a, b) => a.rank - b.rank || a.index - b.index)
+        .map(({ claim }) => claim);
       openers.forEach(claim => seen.add(claim.claimId));
       return openers;
     });
@@ -26,18 +32,21 @@ function useOpeners(entry: ComposedEntry, claims: readonly PublicClaim[]) {
 
 /**
  * One closed thing to learn under a paragraph (Adrian, 2026-12-15: never hit
- * people with it; it is there for whoever wants to learn more). A + is
- * knowledge and science; a star is a thought or what Chinese medicine says,
- * opened as a card that can be copied to share.
+ * people with it; it is there for whoever wants to learn more). Each kind has
+ * its own mark (depths.ts CHIP_KINDS): + science opens a line under the
+ * paragraph; Chinese medicine, history, mind and thought open as a card that
+ * can be copied to share. A paragraph's own text has no kind and shows +.
  */
 const Opener: React.FC<{ claim: PublicClaim; open: boolean; onToggle: () => void }> = ({ claim, open, onToggle }) => {
   const id = useId();
-  const star = isStarDepth(depthOf(claim.sectionKey));
+  const kind = chipKindOf(claim.sectionKey);
+  const star = isCardDepth(depthOf(claim.sectionKey));
+  const mark = kind && kind !== 'why' ? CHIP_KINDS[kind].mark : open ? '−' : '+';
   const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle');
   return (
     <div className={open ? 'tea-opener tea-opener--open' : 'tea-opener'} data-depth={depthOf(claim.sectionKey)} data-claim-id={claim.claimId}>
-      <button type="button" className={`tea-opener__chip${star ? ' tea-opener__chip--star' : ''}`} aria-expanded={open} aria-controls={open ? id : undefined} onClick={onToggle}>
-        <span aria-hidden="true" className="tea-opener__mark">{star ? '✦' : open ? '−' : '+'}</span>
+      <button type="button" className="tea-opener__chip" aria-expanded={open} aria-controls={open ? id : undefined} onClick={onToggle} title={kind ? CHIP_KINDS[kind].name : undefined}>
+        <span aria-hidden="true" className="tea-opener__mark">{mark}</span>
         {claim.label}
       </button>
       {open && (

@@ -76,16 +76,17 @@ tea's own text, then its strain and place, then what people notice.
 
 What About this tea talks about, how deep, and in which order is
 [TEA_LADDERS.md](TEA_LADDERS.md): a short paragraph for each step the tea stands
-on, labelled and in order (the tree, the strain, the place, the making and years,
-the scent), each saying only what the box didn't, then what people notice in the
-narrowest kind last (Adrian, 2026-12-15). No brewing, price, stock, freight or vendor names, and no
+on, labelled and in order (the tree, the strain, the place, the scent, the making
+and years), each saying only what the box didn't, then what people notice in the
+narrowest kind last. The years sit just above the notice, so an aged tea's years
+and "aged ... in general" read together (Adrian, 2026-12-15 14:40). No brewing, price, stock, freight or vendor names, and no
 paragraph about the description itself.
 
 **How long:** 300 to 450 words with nothing tapped, aiming near 330; never thin,
 never bloated. Adrian's own note is added on top and never counts. Everything
-deeper sits closed under its paragraph until tapped: a + for the science, with
-its study named, and a star for a thought or what Chinese medicine says, opened
-as a card the reader can copy and share
+deeper sits closed under its paragraph until tapped, in five kinds: + science
+(the study named), ☯ Chinese medicine, ❦ history, ◎ mind (psychology) and ✦
+thought; all but science open as a card the reader can copy and share
 ([TEA_LADDERS.md, How long](TEA_LADDERS.md#how-long-adrian-2026-12-15)).
 
 ### What we take from other tea writers (2026-12-15)

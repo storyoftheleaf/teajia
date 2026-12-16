@@ -230,8 +230,8 @@ export function teaIntroduction(item: InventoryItem) {
   // the scent comes from the strain, the slope and the making, so it closes the line.
   const scent = aroma ? `, with a ${aroma} scent` : '';
   if (item.plantKind === 'mother_tree' && strain) {
-    const tree = `Picked from the ${strain} mother tree itself${item.plantAgeYears ? `, about ${item.plantAgeYears} years old` : ''}`;
-    return `${tree}: ${opening}${scent}.`;
+    // The tree's age is the figure beside the year, so the line never says it twice.
+    return `Picked from the ${strain} mother tree itself: ${opening}${scent}.`;
   }
   const plant = plantClause(item);
   const lead = plant ? `${plant[0].toUpperCase()}${plant.slice(1)}: ${opening}` : opening;
@@ -293,14 +293,15 @@ export function nameWords(item: Pick<InventoryItem, 'cultivar'>) {
     });
 }
 
-/** The plant, said plainly as fact: we trust the grower (Adrian, 2026-12-15). */
-function plantClause(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears'>) {
-  const age = item.plantAgeYears;
-  const aged = (noun: string) => (age ? `${noun} about ${age} years old` : noun);
+/**
+ * The plant, said plainly as fact: we trust the grower (Adrian, 2026-12-15).
+ * Its age is the box's second figure (plantFigure), so the line leaves it out.
+ */
+function plantClause(item: Pick<InventoryItem, 'plantKind'>) {
   switch (item.plantKind) {
-    case 'mother_tree': return `picked from ${aged('a mother tree')}`;
-    case 'single_bush': return `picked from ${aged('a single old bush')}`;
-    case 'old_tree': return `picked from ${age ? `old trees about ${age} years old` : 'old trees (gushu)'}`;
+    case 'mother_tree': return 'picked from a mother tree';
+    case 'single_bush': return 'picked from a single old bush';
+    case 'old_tree': return 'picked from old trees (gushu)';
     case 'wild': return 'harvested from wild trees';
     default: return '';
   }

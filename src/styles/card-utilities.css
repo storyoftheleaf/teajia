@@ -6531,21 +6531,22 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-choice--next .tea-path-go .btn-face { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-height: var(--tap-min); font-size: var(--fs-ui-15); }
 /* What opens under a paragraph of About this tea, closed until tapped (Adrian, 2026-12-15):
    a + for knowledge and science, a star for a thought or Chinese medicine, opened as a card to share. */
-.tea-openers { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.tea-openers { display: flex; flex-wrap: wrap; column-gap: var(--space-6); row-gap: 0; margin-top: var(--space-1); }
 .tea-opener { min-inline-size: 0; }
 .tea-opener--open { flex-basis: 100%; }
+/* A chip is a quiet line of small text with its kind's mark, no pill (Adrian, 2026-12-15:
+   "significantly smaller or more minimally designed... it doesn't feel like it crowds, but it adds").
+   The tap area stays full height; only the look is small. */
 .tea-opener__chip {
-  display: inline-flex; align-items: center; gap: var(--space-2);
-  min-block-size: var(--tap-min); padding-inline: var(--space-4);
-  border: var(--border-w) solid var(--tea-keyline); border-radius: 999px;
-  background: transparent; color: var(--tea-gold-lt);
-  font-family: var(--font-sans); font-size: var(--fs-ui-13); text-align: start;
-  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.4em;
+  min-block-size: var(--tap-min); padding: 0;
+  border: 0; background: transparent; color: var(--tea-text-dim);
+  font-family: var(--font-sans); font-size: var(--fs-ui-12); letter-spacing: 0.01em; text-align: start;
+  cursor: pointer; transition: color 160ms ease;
 }
-.tea-opener__chip:hover { color: var(--tea-text); border-color: var(--tea-gold); }
-.tea-opener__chip:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
-.tea-opener__chip--star { border-style: dashed; color: var(--tea-text); }
-.tea-opener__mark { color: var(--tea-gold); }
+.tea-opener__chip:hover, .tea-opener__chip[aria-expanded="true"] { color: var(--tea-text); }
+.tea-opener__chip:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; border-radius: 2px; }
+.tea-opener__mark { color: var(--tea-gold); min-inline-size: 1em; text-align: center; }
 .tea-opener__body { margin-top: var(--space-3); padding-inline-start: var(--space-4); border-inline-start: var(--border-w) solid var(--tea-gold); }
 .tea-opener__card {
   display: grid; justify-items: start; gap: var(--space-3);

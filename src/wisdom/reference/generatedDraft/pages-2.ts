@@ -5,6 +5,29 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "golden-bull",
+    "slug": "golden-bull",
+    "kind": "leaf_grade",
+    "label": "Golden Bull",
+    "visibility": "draft",
+    "nativeName": "金牛",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "what-it-is",
+        "label": "A product name, not a grade",
+        "sourceIds": []
+      },
+      {
+        "key": "maker",
+        "label": "Who Hengfengyuan is",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "gong-jin",
     "slug": "gong-jin",
     "kind": "leaf_grade",
