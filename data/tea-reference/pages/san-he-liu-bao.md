@@ -10,7 +10,6 @@ visibility: public
 source_ids:
   - mofcom-three-cranes
   - guangxi-archives-liubao
-  - liupao-piling-du-2022
   - china-coop-san-he-baskets
   - cns-wuzhou-aging-warehouse
 ---
@@ -26,10 +25,6 @@ In July 1959, Guangxi’s trade department circulated an account from tea makers
 ## Water and the Wuzhou pile {#cold-water-piling}
 
 Wuzhou Tea Factory dates its cold-water piling method to 1958. Workers moisten the leaves and heap them for fermentation. Zhou Mingliang was among the first technicians to practise it. In 1963, Qin Jiquan joined the factory and learned it on shift. When He Meizhen joined the factory in 1988, Qin was one of the senior technicians who taught her. [cite:mofcom-three-cranes]
-
-## What the pile does {#cold-water-piling-why}
-
-Cold-water piling is a way of managing a pile, and what a pile does has been measured in Liu Bao generally. In a 2022 study, Du Jinjie and colleagues, working with tea from Cangwu County, sampled it as it fermented: polyphenols, thearubigin and flavonoids fell, theabrownin rose, and the taste changed from strong and irritant to mellow and smooth. The study covers Liu Bao piling, not this factory's method in particular. [cite:liupao-piling-du-2022]
 
 ## The basket makers {#basket-weavers}
 

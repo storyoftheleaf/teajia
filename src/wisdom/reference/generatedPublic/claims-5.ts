@@ -3,69 +3,6 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "gong-ting:grade-and-quality",
-    "pageId": "gong-ting",
-    "sectionKey": "grade-and-quality",
-    "label": "Grade is not quality",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-ting:name-on-the-label",
-    "pageId": "gong-ting",
-    "sectionKey": "name-on-the-label",
-    "label": "A grade, and a selling word",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-ting:other-names",
-    "pageId": "gong-ting",
-    "sectionKey": "other-names",
-    "label": "Other names and other teas",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [
-      {
-        "original": "宫廷",
-        "pinyin": "gōngtíng",
-        "gloss": "palace; Palace Grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
     "claimId": "gongjian:among-three-tips",
     "pageId": "gongjian",
     "sectionKey": "among-three-tips",
@@ -923,9 +860,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "old tree"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "Why an old tree tastes different: the 2022 Lincang comparison of old gardens and plantations.",
-    "text": "A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness: 3.43% against 2.81%. Its ratio of tea polyphenols to free amino acids was lower, 9.08 against 10.74, and tea science reads a lower ratio as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter.",
+    "text": "A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness, and a lower ratio of tea polyphenols to free amino acids, which tea science reads as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter.",
     "sourceIds": [
       "ancient-tea-plantations-2022"
     ],
@@ -952,6 +889,78 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "What Gushu means: a word about the tree (old tea trees), not a style, used on raw, ripe, red and white tea from Yunnan.",
     "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gushu:on-ripe-and-red",
+    "pageId": "gushu",
+    "sectionKey": "on-ripe-and-red",
+    "label": "On ripe pu’er and red tea",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gushu"
+    },
+    "terms": [
+      {
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old tree"
+      }
+    ],
+    "rev": 3,
+    "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
+    "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha means red tea made from old-tree leaf instead of plantation leaf. The word names the trees, not a style of red tea, so it does not tell you how the red tea was made or which kind of red tea it is.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gushu:selling-word",
+    "pageId": "gushu",
+    "sectionKey": "selling-word",
+    "label": "A word sellers use",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gushu"
+    },
+    "terms": [
+      {
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tree age is hard to prove from a finished tea, so on a label it is the seller's description; blending is common.",
+    "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gushu:why-valued",
+    "pageId": "gushu",
+    "sectionKey": "why-valued",
+    "label": "Why the trade values it",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gushu"
+    },
+    "terms": [
+      {
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Why old-tree leaf is valued: low yield, and the fuller, longer-lasting cup drinkers describe; the price rests on both.",
+    "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
     "sourceIds": [],
     "reviewState": "approved"
   }

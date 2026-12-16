@@ -27,7 +27,7 @@
       {
         "layer": "grade",
         "label": "The tree",
-        "text": "[Gushu](gushu:definition) means old tree, and on this cake it says the leaf came from old tea trees rather than plantation bushes. [On a ripe pu’er](gushu:on-ripe-and-red), that means the leaf that went into the pile was old-tree leaf. The line most often drawn is [100 years](gushu:age-and-plantation), against plantation tea’s low, clipped bushes set in rows from about the 1970s. Old trees give little leaf, so there is far less of it, and that is part of [why the trade values it](gushu:why-valued)."
+        "text": "[Gushu](gushu:definition) means old tree, and on this cake it says the leaf came from old tea trees rather than plantation bushes. [On a ripe pu’er](gushu:on-ripe-and-red), that means the leaf that went into the pile was old-tree leaf. The line most often drawn is 100 years, against plantation tea’s low, clipped bushes set in rows from about the 1970s. Old trees give little leaf, so there is far less of it, and that is part of [why the trade values it](gushu:why-valued)."
       },
       {
         "layer": "place",
@@ -37,7 +37,7 @@
       {
         "layer": "type",
         "label": "The making",
-        "text": "The leaf was made into [ripe pu’er](shou:definition) by [wet piling](shou:wet-piling) and then pressed into a cake. The heap is wetted and covered so the heat of its own microbes can build, turned about once a week to let air in, and kept below about 65°C so the leaf does not char. [A 2025 study](shou:wet-piling-why) that followed a pile found a bacterium, Bacillus, and a mould, Aspergillus, among its dominant genera, and strains taken from it, mainly those two, broke down polysaccharides and proteins in the lab."
+        "text": "The leaf was made into [ripe pu’er](shou:definition) by wet piling and then pressed into a cake. The heap is wetted and covered so the heat of its own microbes can build, turned about once a week to let air in, and kept below about 65°C so the leaf does not char. [A 2025 study](shou:wet-piling-why) that followed a pile found a bacterium, Bacillus, and a mould, Aspergillus, among its dominant genera, and strains taken from it, mainly those two, broke down polysaccharides and proteins in the lab."
       }
     ],
     "notice": {
@@ -84,7 +84,7 @@
     },
     {
       "claimId": "shou:wet-piling-why",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "shou:common-impressions",

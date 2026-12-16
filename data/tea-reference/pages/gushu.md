@@ -21,7 +21,7 @@ The line most often drawn is 100 years. Some drinkers and sellers hold gushu to 
 
 ## Why an old tree tastes different {#age-and-plantation-why}
 
-A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness: 3.43% against 2.81%. Its ratio of tea polyphenols to free amino acids was lower, 9.08 against 10.74, and tea science reads a lower ratio as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. [cite:ancient-tea-plantations-2022] That is the chemistry under what drinkers say of gushu: fuller and sweeter.
+A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness, and a lower ratio of tea polyphenols to free amino acids, which tea science reads as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter. [cite:ancient-tea-plantations-2022]
 
 ## Why the trade values it {#why-valued}
 

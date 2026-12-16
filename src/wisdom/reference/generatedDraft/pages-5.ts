@@ -5,200 +5,6 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
-    "id": "xinghai-tea-factory",
-    "slug": "xinghai-tea-factory",
-    "kind": "reference_topic",
-    "label": "Xinghai Tea Factory",
-    "visibility": "draft",
-    "nativeName": "兴海茶厂",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "maker-history",
-        "label": "A Menghai maker with a thin record",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "xishuangbanna-tea-mountains",
-    "slug": "xishuangbanna-tea-mountains",
-    "kind": "reference_topic",
-    "label": "Xishuangbanna Tea Mountains",
-    "visibility": "draft",
-    "parentId": "yunnan",
-    "sourceIds": [
-      "ctma-xishuangbanna-twelve-mountains-2025",
-      "jingmai-ancient-teagardens-jee-2023",
-      "jingmai-bulang-dai-jee-2023"
-    ],
-    "sections": [
-      {
-        "key": "regional-grouping",
-        "label": "A regional grouping",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "mountain-names",
-        "label": "Mountain names",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "living-culture",
-        "label": "Living tea culture",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "living-culture-why",
-        "label": "What old tea gardens shelter",
-        "sourceIds": [
-          "jingmai-ancient-teagardens-jee-2023",
-          "jingmai-bulang-dai-jee-2023"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "y562",
-    "slug": "y562",
-    "kind": "named_tea",
-    "label": "Y562",
-    "visibility": "public",
-    "nativeName": "中茶吉幸Y562",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [
-      "china-tea-catalogue-y562",
-      "puer-magazine-export-cartons",
-      "puer-magazine-jixing-design"
-    ],
-    "sections": [
-      {
-        "key": "little-black-box",
-        "label": "Yunnan’s little black box",
-        "sourceIds": [
-          "china-tea-catalogue-y562",
-          "puer-magazine-jixing-design"
-        ]
-      },
-      {
-        "key": "export-trade",
-        "label": "The box was part of the tea’s story",
-        "sourceIds": [
-          "puer-magazine-export-cartons"
-        ]
-      },
-      {
-        "key": "designers",
-        "label": "A tiger and a hand-painted carton",
-        "sourceIds": [
-          "puer-magazine-export-cartons",
-          "puer-magazine-jixing-design"
-        ]
-      },
-      {
-        "key": "original-blend",
-        "label": "The tea behind the code",
-        "sourceIds": [
-          "puer-magazine-jixing-design"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ya-an",
-    "slug": "ya-an",
-    "kind": "major_region",
-    "label": "Ya'an",
-    "visibility": "public",
-    "nativeName": "雅安",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Ya'an is",
-        "sourceIds": []
-      },
-      {
-        "key": "climate",
-        "label": "Why tea grows well in Ya'an",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "The two teas Ya'an is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "mengding-shan",
-        "label": "Mengding Shan",
-        "sourceIds": []
-      },
-      {
-        "key": "tibet-trade",
-        "label": "Ya'an and the road to Tibet",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ya-bao",
-    "slug": "ya-bao",
-    "kind": "leaf_grade",
-    "label": "Ya Bao",
-    "visibility": "public",
-    "nativeName": "芽苞",
-    "classOf": "own",
-    "sourceIds": [
-      "camellia-purine-alkaloids-foods-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Ya Bao is",
-        "sourceIds": []
-      },
-      {
-        "key": "how-made-and-sold",
-        "label": "Where it comes from and how it is made",
-        "sourceIds": []
-      },
-      {
-        "key": "which-plant",
-        "label": "Which plant it comes from",
-        "sourceIds": []
-      },
-      {
-        "key": "caffeine",
-        "label": "Caffeine",
-        "sourceIds": []
-      },
-      {
-        "key": "caffeine-why",
-        "label": "Does the plant have caffeine?",
-        "sourceIds": [
-          "camellia-purine-alkaloids-foods-2022"
-        ]
-      },
-      {
-        "key": "what-it-tells",
-        "label": "What the name does and does not tell you",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
     "id": "yancha",
     "slug": "yancha",
     "kind": "tea_type",
@@ -207,15 +13,8 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "武夷岩茶",
     "parentId": "oolong",
     "sourceIds": [
-      "dahongpao-enwiki",
-      "dahongpao-zhwiki",
-      "dahongpao-zhwiki-carving",
       "global-tea-hut-2018-10-p35",
-      "global-tea-hut-2019-09-p29",
-      "global-tea-hut-2019-09-p79",
-      "qidan-roast-aroma-2024",
-      "rougui-cinnamon-sensomics-2026",
-      "wuyi-roast-levels-2021"
+      "qidan-roast-aroma-2024"
     ],
     "sections": [
       {
@@ -229,13 +28,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
-        "key": "rock-rhyme-thought",
-        "label": "A good heart",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p79"
-        ]
-      },
-      {
         "key": "growing-areas",
         "label": "Where in Wuyi it grows",
         "sourceIds": []
@@ -244,20 +36,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "making",
         "label": "How Wuyi rock tea is made",
         "sourceIds": []
-      },
-      {
-        "key": "making-history",
-        "label": "The tea god in the factory",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p29"
-        ]
-      },
-      {
-        "key": "making-why",
-        "label": "What the roast takes away",
-        "sourceIds": [
-          "wuyi-roast-levels-2021"
-        ]
       },
       {
         "key": "roast-levels",
@@ -277,25 +55,9 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
-        "key": "da-hong-pao-history",
-        "label": "Two stories for a name",
-        "sourceIds": [
-          "dahongpao-enwiki",
-          "dahongpao-zhwiki",
-          "dahongpao-zhwiki-carving"
-        ]
-      },
-      {
         "key": "rougui",
         "label": "Rougui",
         "sourceIds": []
-      },
-      {
-        "key": "rougui-why",
-        "label": "Where the cinnamon comes from",
-        "sourceIds": [
-          "rougui-cinnamon-sensomics-2026"
-        ]
       },
       {
         "key": "shui-xian",
@@ -319,7 +81,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "history-history",
-        "label": "How Yuan Mei changed his mind",
+        "label": "The poet who disliked Wuyi tea",
         "sourceIds": [
           "global-tea-hut-2018-10-p35"
         ]

@@ -7,21 +7,13 @@ native_name: 六堡茶
 parent: dark
 visibility: public
 source_ids:
-  - global-tea-hut-2014-02-p7
-  - global-tea-hut-2016-12-p43
   - global-tea-hut-2017-12-p29
-  - liupao-golden-flower-wu-2023
-  - liupao-aspergillus-cristatus-wang-2022
   - liupao-piling-du-2022
 ---
 
 ## What Liu Bao is {#definition}
 
 Liu Bao is a dark tea from Cangwu County, near Wuzhou in Guangxi, named for the town of Liubao where it began. Like every dark tea, its leaf is piled after it is made, so that warmth, moisture and microbes turn it darker and softer, and then it is packed and left to age.
-
-## Clearing heat and damp {#definition-tcm}
-
-In Chinese medicine Liu Bao is a tea that clears heat and drives out damp. Writers do not all agree on its nature: some call it cooling, some warming, and some say it does both as it ages. [cite:global-tea-hut-2014-02-p7]
 
 ## Who drank it, and why {#nanyang-trade}
 
@@ -35,25 +27,17 @@ Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdo
 
 The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is steamed to soften it, then heaped damp so it darkens and loses its bitterness, and in most accounts it is steamed again before it is pressed. It is dried slowly over a wood or pine fire, which can leave a faint smoke and keeps the leaf sound enough to age. Then it is packed tight into bamboo baskets and rested in a cool, damp, dark store for one to three years before it is sold.
 
-## Which golden flower {#making-traditional-why}
-
-Fu brick tea is known for its golden flower, a fungus, and Liu Bao is sometimes assumed to use the same one. Studies of Liu Bao piling find a mix. A 2023 Food Science study isolated four golden flower strains and named them Penicillium manginii, Aspergillus ruber, A. intermedius and A. amstelodami. A 2022 study in Foods found A. cristatus, also in Fu brick tea, in Liu Bao as well. The golden flower of Liu Bao is not one species. [cite:liupao-golden-flower-wu-2023] [cite:liupao-aspergillus-cristatus-wang-2022]
-
 ## The factory way {#making-factory}
 
 In the 1950s the Wuzhou tea factory worked out cold-water piling, around 1958: the leaf is wetted and heaped at a modest warmth and turned until it has darkened, a steadier route than the farmhouse steaming. Factory tea, too, is packed in baskets and aged before sale.
 
-## What piling changes {#making-factory-why}
+## What piling does to the taste {#making-factory-why}
 
-In a 2022 study of Liu Bao piling, Du Jinjie and colleagues sampled tea made with cold-water piling in Cangwu County as it fermented. Tea polyphenols, thearubigin (the red pigment of black tea), free amino acids and flavonoids fell, while theabrownin, a brown pigment, rose. The taste moved from strong and irritant to mellow and smooth. Theabrownin extracts from the 40 and 60 day samples also scavenged free radicals in the lab better than the 20 day sample. [cite:liupao-piling-du-2022]
+A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth. [cite:liupao-piling-du-2022]
 
 ## How the trade fell and returned {#history}
 
 From the late 1930s war and blockade cut the river trade, and in the decades that followed production fell further as the planned economy changed who could buy and sell tea, and later as farmers left tea for other work. When the Malaysian tin mines declined, much old stock was left sitting in warehouses in Malaysia and Hong Kong. That forgotten stock is where most very old Liu Bao comes from today.
-
-## The Tea-Boat Road {#history-history}
-
-Liu Bao left its valley by water. Small boats carried it down from Hekou, wooden galleys and later motorboats took it on to Guangzhou, and from there it went to Hong Kong and Kuala Lumpur. People called the route the Tea-Boat Road. [cite:global-tea-hut-2016-12-p43]
 
 ## Young Liu Bao {#age-young}
 

@@ -5,232 +5,6 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
-    "id": "sheng",
-    "slug": "sheng",
-    "kind": "tea_type",
-    "label": "Sheng Pu’er",
-    "visibility": "public",
-    "nativeName": "生普洱",
-    "parentId": "puer",
-    "sourceIds": [
-      "global-tea-hut-2012-11-p26",
-      "global-tea-hut-2017-05-p17",
-      "global-tea-hut-2021-07-p27",
-      "marshaln-young-puer-2013",
-      "raw-puer-ageing-markers-2025",
-      "teaguardian-raw-cooked-puer"
-    ],
-    "sections": [
-      {
-        "key": "identity",
-        "label": "What sheng means",
-        "sourceIds": [
-          "teaguardian-raw-cooked-puer"
-        ]
-      },
-      {
-        "key": "processing",
-        "label": "From maocha to finished tea",
-        "sourceIds": [
-          "teaguardian-raw-cooked-puer"
-        ]
-      },
-      {
-        "key": "aging",
-        "label": "Change through storage",
-        "sourceIds": [
-          "marshaln-young-puer-2013"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How raw pu’er is made",
-        "sourceIds": []
-      },
-      {
-        "key": "pressing",
-        "label": "Pressing",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How the trade grew",
-        "sourceIds": []
-      },
-      {
-        "key": "history-modern",
-        "label": "Collectors and mountains",
-        "sourceIds": []
-      },
-      {
-        "key": "storage",
-        "label": "Storage",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young raw pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Raw pu’er with age",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing-mind",
-        "label": "The quiet of old tea",
-        "sourceIds": [
-          "global-tea-hut-2012-11-p26"
-        ]
-      },
-      {
-        "key": "ageing-tcm",
-        "label": "From cold to warm",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p17"
-        ]
-      },
-      {
-        "key": "ageing-why",
-        "label": "Turning points at three and eight",
-        "sourceIds": [
-          "raw-puer-ageing-markers-2025"
-        ]
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing raw pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing-pressed",
-        "label": "Breaking a pressed cake",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions-mind",
-        "label": "Three mouths",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged raw pu’er",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "shou",
-    "slug": "shou",
-    "kind": "tea_type",
-    "label": "Shou (ripe pu’er)",
-    "visibility": "public",
-    "nativeName": "熟普洱",
-    "parentId": "puer",
-    "sourceIds": [
-      "pu-erh-microbiome-metabolites-2016",
-      "pu-erh-pile-microbiome-2025",
-      "pu-erh-pile-multiomics-2025",
-      "two-ap-foods-review-2017",
-      "white2tea-ripe-puer"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What ripe pu’er is",
-        "sourceIds": []
-      },
-      {
-        "key": "wet-piling",
-        "label": "Wet piling",
-        "sourceIds": [
-          "white2tea-ripe-puer"
-        ]
-      },
-      {
-        "key": "wet-piling-why",
-        "label": "Who lives in the pile",
-        "sourceIds": [
-          "pu-erh-microbiome-metabolites-2016",
-          "pu-erh-pile-multiomics-2025"
-        ]
-      },
-      {
-        "key": "piling-history",
-        "label": "How piling came to be",
-        "sourceIds": []
-      },
-      {
-        "key": "piling-1973",
-        "label": "Yunnan learns the pile",
-        "sourceIds": []
-      },
-      {
-        "key": "piling-today",
-        "label": "Piling today",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young ripe pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "age-settling",
-        "label": "Five to ten years",
-        "sourceIds": []
-      },
-      {
-        "key": "age-aged",
-        "label": "Ten years and more",
-        "sourceIds": []
-      },
-      {
-        "key": "rice-scent",
-        "label": "A sticky rice scent",
-        "sourceIds": [
-          "pu-erh-pile-microbiome-2025"
-        ]
-      },
-      {
-        "key": "rice-scent-why",
-        "label": "Why it smells of sticky rice",
-        "sourceIds": [
-          "pu-erh-pile-microbiome-2025",
-          "two-ap-foods-review-2017"
-        ]
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing ripe pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing-pressed",
-        "label": "Breaking a pressed tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged ripe pu’er",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
     "id": "sichuan-dark",
     "slug": "sichuan-dark",
     "kind": "tea_type",
@@ -322,9 +96,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "糯米香",
     "classOf": "any",
-    "sourceIds": [
-      "strobilanthes-black-tea-2022"
-    ],
+    "sourceIds": [],
     "sections": [
       {
         "key": "definition",
@@ -335,13 +107,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "the-herb",
         "label": "The herb",
         "sourceIds": []
-      },
-      {
-        "key": "the-herb-why",
-        "label": "What the leaf contains",
-        "sourceIds": [
-          "strobilanthes-black-tea-2022"
-        ]
       },
       {
         "key": "common-impressions",
@@ -829,9 +594,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Wuyi Mountains",
     "visibility": "public",
     "nativeName": "武夷山",
-    "sourceIds": [
-      "wuyi-rock-zones-microbes-2025"
-    ],
+    "sourceIds": [],
     "sections": [
       {
         "key": "where-it-is",
@@ -847,13 +610,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "zones",
         "label": "The core, the edge and the river banks",
         "sourceIds": []
-      },
-      {
-        "key": "zones-why",
-        "label": "Do the zones show in the leaf?",
-        "sourceIds": [
-          "wuyi-rock-zones-microbes-2025"
-        ]
       },
       {
         "key": "two-teas",
@@ -875,9 +631,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "梧州",
     "parentId": "guangxi",
-    "sourceIds": [
-      "liubao-zhwiki"
-    ],
+    "sourceIds": [],
     "sections": [
       {
         "key": "where-it-is",
@@ -898,13 +652,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "history",
         "label": "How the trade fell and came back",
         "sourceIds": []
-      },
-      {
-        "key": "history-history",
-        "label": "Heritage and a law",
-        "sourceIds": [
-          "liubao-zhwiki"
-        ]
       },
       {
         "key": "on-a-label",
@@ -971,6 +718,200 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "reading-the-name",
         "label": "What the Xiaguan name tells you",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "xinghai-tea-factory",
+    "slug": "xinghai-tea-factory",
+    "kind": "reference_topic",
+    "label": "Xinghai Tea Factory",
+    "visibility": "draft",
+    "nativeName": "兴海茶厂",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "maker-history",
+        "label": "A Menghai maker with a thin record",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "xishuangbanna-tea-mountains",
+    "slug": "xishuangbanna-tea-mountains",
+    "kind": "reference_topic",
+    "label": "Xishuangbanna Tea Mountains",
+    "visibility": "draft",
+    "parentId": "yunnan",
+    "sourceIds": [
+      "ctma-xishuangbanna-twelve-mountains-2025",
+      "jingmai-ancient-teagardens-jee-2023",
+      "jingmai-bulang-dai-jee-2023"
+    ],
+    "sections": [
+      {
+        "key": "regional-grouping",
+        "label": "A regional grouping",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "mountain-names",
+        "label": "Mountain names",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "living-culture",
+        "label": "Living tea culture",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "living-culture-why",
+        "label": "What old tea gardens shelter",
+        "sourceIds": [
+          "jingmai-ancient-teagardens-jee-2023",
+          "jingmai-bulang-dai-jee-2023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "y562",
+    "slug": "y562",
+    "kind": "named_tea",
+    "label": "Y562",
+    "visibility": "public",
+    "nativeName": "中茶吉幸Y562",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [
+      "china-tea-catalogue-y562",
+      "puer-magazine-export-cartons",
+      "puer-magazine-jixing-design"
+    ],
+    "sections": [
+      {
+        "key": "little-black-box",
+        "label": "Yunnan’s little black box",
+        "sourceIds": [
+          "china-tea-catalogue-y562",
+          "puer-magazine-jixing-design"
+        ]
+      },
+      {
+        "key": "export-trade",
+        "label": "The box was part of the tea’s story",
+        "sourceIds": [
+          "puer-magazine-export-cartons"
+        ]
+      },
+      {
+        "key": "designers",
+        "label": "A tiger and a hand-painted carton",
+        "sourceIds": [
+          "puer-magazine-export-cartons",
+          "puer-magazine-jixing-design"
+        ]
+      },
+      {
+        "key": "original-blend",
+        "label": "The tea behind the code",
+        "sourceIds": [
+          "puer-magazine-jixing-design"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ya-an",
+    "slug": "ya-an",
+    "kind": "major_region",
+    "label": "Ya'an",
+    "visibility": "public",
+    "nativeName": "雅安",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Ya'an is",
+        "sourceIds": []
+      },
+      {
+        "key": "climate",
+        "label": "Why tea grows well in Ya'an",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "The two teas Ya'an is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "mengding-shan",
+        "label": "Mengding Shan",
+        "sourceIds": []
+      },
+      {
+        "key": "tibet-trade",
+        "label": "Ya'an and the road to Tibet",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "ya-bao",
+    "slug": "ya-bao",
+    "kind": "leaf_grade",
+    "label": "Ya Bao",
+    "visibility": "public",
+    "nativeName": "芽苞",
+    "classOf": "own",
+    "sourceIds": [
+      "camellia-purine-alkaloids-foods-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ya Bao is",
+        "sourceIds": []
+      },
+      {
+        "key": "how-made-and-sold",
+        "label": "Where it comes from and how it is made",
+        "sourceIds": []
+      },
+      {
+        "key": "which-plant",
+        "label": "Which plant it comes from",
+        "sourceIds": []
+      },
+      {
+        "key": "caffeine",
+        "label": "Caffeine",
+        "sourceIds": []
+      },
+      {
+        "key": "caffeine-why",
+        "label": "Caffeine in the bud and in the leaf",
+        "sourceIds": [
+          "camellia-purine-alkaloids-foods-2022"
+        ]
+      },
+      {
+        "key": "what-it-tells",
+        "label": "What the name does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
         "sourceIds": []
       }
     ]

@@ -12,6 +12,7 @@
  * under the row of chips.
  */
 import type { PublicClaim } from './claims';
+import { entrySegments, type ComposedEntry } from './composedEntry';
 
 export type Depth = 'line' | 'paragraph' | 'why' | 'tcm' | 'history' | 'mind' | 'thought';
 
@@ -79,4 +80,31 @@ export const ABOUT_WORDS = { floor: 200, target: 330, ceiling: 450 } as const;
 
 export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+/**
+ * What opens under each paragraph of a tea's entry (and its notice), once per
+ * claim across the entry, in reading order: a marked term brings what lies under
+ * it, a whole section opens only when named in `opens`, and a section the
+ * paragraph already tells in its own words is left out. Science first, then the
+ * kinds in order. At most two per paragraph (docs/TEA_LADDERS.md, "A chip earns
+ * its place"; guard chipRule.test.ts).
+ */
+export function entryOpeners(entry: ComposedEntry, claims: readonly PublicClaim[]): PublicClaim[][] {
+  const seen = new Set<string>();
+  const byId = new Map(claims.map(claim => [claim.claimId, claim]));
+  const all = [...entry.paragraphs, ...(entry.notice ? [entry.notice] : [])];
+  return all.map(paragraph => {
+    const marked = entrySegments(paragraph.text).flatMap(segment => (segment.claimId ? deeperFor(segment.claimId, claims) : []))
+      .filter(claim => depthOf(claim.sectionKey) !== 'paragraph');
+    const named = (paragraph.opens ?? []).flatMap(id => (byId.has(id) ? [byId.get(id)!] : []));
+    const openers = [...named, ...marked]
+      .filter((claim, index, list) => list.findIndex(other => other.claimId === claim.claimId) === index)
+      .filter(claim => !seen.has(claim.claimId) && !paragraph.text.includes(claim.text.slice(0, 60)))
+      .map((claim, index) => ({ claim, index, rank: chipRank(claim.sectionKey) }))
+      .sort((a, b) => a.rank - b.rank || a.index - b.index)
+      .map(({ claim }) => claim);
+    openers.forEach(claim => seen.add(claim.claimId));
+    return openers;
+  });
 }

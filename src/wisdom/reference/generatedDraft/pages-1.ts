@@ -393,7 +393,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "known-for-why",
-        "label": "Bitter and sweet, measured",
+        "label": "Bitterness differs from village to village",
         "sourceIds": [
           "bulang-sun-dried-puer-jzus-2019"
         ]
@@ -573,7 +573,6 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "dancong-aroma-2020",
       "global-tea-hut-2022-06-p11",
-      "herz-schooler-2002",
       "oolong-storage-2021",
       "phoenix-mountain-wiki",
       "song-zhong-legend"
@@ -587,11 +586,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "name",
         "label": "Single bush",
-        "sourceIds": []
-      },
-      {
-        "key": "name-thought",
-        "label": "One plant, many bushes",
         "sourceIds": []
       },
       {
@@ -614,7 +608,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "aromas-why",
-        "label": "Where the flower scent comes from",
+        "label": "Why each strain smells different",
         "sourceIds": [
           "dancong-aroma-2020"
         ]
@@ -623,13 +617,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "zhi-lan-xiang",
         "label": "Zhi Lan Xiang",
         "sourceIds": []
-      },
-      {
-        "key": "zhi-lan-xiang-mind",
-        "label": "Why a scent stays with you",
-        "sourceIds": [
-          "herz-schooler-2002"
-        ]
       },
       {
         "key": "ya-shi-xiang",
@@ -709,10 +696,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Dark tea (hei cha)",
     "visibility": "public",
     "nativeName": "黑茶",
-    "sourceIds": [
-      "ecristatum-black-tea-2023",
-      "wikipedia-dark-tea"
-    ],
+    "sourceIds": [],
     "sections": [
       {
         "key": "definition",
@@ -728,14 +712,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "making",
         "label": "How dark tea is made",
         "sourceIds": []
-      },
-      {
-        "key": "making-why",
-        "label": "What the golden flower does",
-        "sourceIds": [
-          "ecristatum-black-tea-2023",
-          "wikipedia-dark-tea"
-        ]
       },
       {
         "key": "history",
@@ -920,6 +896,73 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "on-a-label",
         "label": "Fujian on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "fujian-white",
+    "slug": "fujian-white",
+    "kind": "tea_type",
+    "label": "Fujian white",
+    "visibility": "public",
+    "nativeName": "福建白茶",
+    "parentId": "white",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Fujian white is",
+        "sourceIds": []
+      },
+      {
+        "key": "cultivars",
+        "label": "The bushes",
+        "sourceIds": []
+      },
+      {
+        "key": "fuding-and-zhenghe",
+        "label": "Fuding and Zhenghe",
+        "sourceIds": []
+      },
+      {
+        "key": "grades",
+        "label": "Grades",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Fujian white is made",
+        "sourceIds": []
+      },
+      {
+        "key": "cakes",
+        "label": "White tea cakes",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Fujian white began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Fujian white",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Fujian white",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Fujian white",
         "sourceIds": []
       }
     ]
