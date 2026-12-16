@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { canonicalUrlFor, collectionMeta, homeShellBody, eventMeta, sharedLinkMeta, isTeaAtlasPath, isMcpPageRequest, isWorkerProxyPath, MCP_PAGE_META, onRequest, readPublishStatesAtEdge, resetReadStatesCacheForTests, resolveStaticReadMeta, STATIC_META } from './_middleware';
+import { absoluteMediaUrl, canonicalUrlFor, collectionMeta, homeShellBody, eventMeta, sharedLinkMeta, isTeaAtlasPath, isMcpPageRequest, isWorkerProxyPath, MCP_PAGE_META, onRequest, readPublishStatesAtEdge, resetReadStatesCacheForTests, resolveStaticReadMeta, STATIC_META } from './_middleware';
 import { ARTICLE_LIVE, isReadPathPublic, isUngatedReadPath } from '../src/pages/read/articleLive';
 
 describe('Pages protocol proxy', () => {
@@ -410,5 +410,14 @@ describe('Home for a crawler that runs no script', () => {
     expect(html).toContain('Tea is a living art.');
     expect([...html.matchAll(/<a href="[^"]+">(\w+)<\/a>/g)].map(m => m[1])).toEqual(['Discover', 'Source', 'Deepen', 'Create']);
     expect(html).not.toContain('Loading');
+  });
+});
+
+describe('the picture a chat app is pointed at', () => {
+  it('is a whole address, even when the tea stores a path on this site', () => {
+    expect(absoluteMediaUrl('/photos/shop-teas/wild-bulang-1990-bowl.webp')).toBe('https://www.teajia.com/photos/shop-teas/wild-bulang-1990-bowl.webp');
+    expect(absoluteMediaUrl('https://media.teajia.co/a/b.jpg')).toBe('https://www.teajia.com/api/media/a/b.jpg');
+    expect(absoluteMediaUrl('https://example.test/x.jpg')).toBe('https://example.test/x.jpg');
+    expect(absoluteMediaUrl(undefined)).toBeUndefined();
   });
 });

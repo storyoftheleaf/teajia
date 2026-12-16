@@ -311,12 +311,15 @@ const CRAWLER_RE =
 // Media URLs are stored canonically as https://media.teajia.co/<key>, but that
 // hostname no longer resolves — serve through the site's /api/media proxy
 // (mirrors src/lib/mediaUrl.ts).
-function absoluteMediaUrl(url?: string): string | undefined {
+export function absoluteMediaUrl(url?: string): string | undefined {
   if (!url) return undefined;
   const MEDIA_HOST_PREFIX = 'https://media.teajia.co/';
   if (url.startsWith(MEDIA_HOST_PREFIX)) {
     return `${SITE}/api/media/${url.slice(MEDIA_HOST_PREFIX.length)}`;
   }
+  // A picture kept on the site itself is stored as a path ("/photos/…"), and
+  // a chat app cannot fetch a path: it needs the whole address.
+  if (url.startsWith('/') && !url.startsWith('//')) return `${SITE}${url}`;
   return url;
 }
 
