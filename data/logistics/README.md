@@ -18,6 +18,7 @@ The block between the two `---` lines is read by the map. Keep each value to one
 | `status` | `running` (goods move on it today), `possible` (known to work, not used yet) or `unknown` |
 | `tea`, `teaware` | `yes`, `maybe`, `hard` or `unknown` |
 | `carrier`, `all_in`, `days`, `cost`, `duty`, `paperwork` | What is known, in plain words. Leave empty when nobody knows. |
+| `min_order` | The smallest order worth sending along this lane (for example a seller posting straight to a buyer), in plain words. Shown on the lane card. |
 | `next` | The one question that would teach the most about this lane |
 | `way` | One way to send along the lane, one line each, parts split by a bar (\|): kind (`post`, `courier`, `forwarder`, `warehouse`, `carry`, `hand`), name, cost, days, minimum, challenge. Repeat the key for each way. |
 
