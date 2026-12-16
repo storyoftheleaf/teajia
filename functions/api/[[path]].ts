@@ -17,7 +17,13 @@
 // accounts.google.com, and we must hand that 302 back to the browser rather
 // than follow it edge-side (which would return Google's HTML under /api/...).
 
-interface Env { WORKER_ORIGIN?: string }
+interface Env { WORKER_ORIGIN?: string; TEAJIA_PROXY_KEY?: string }
+
+// Past this proxy Cloudflare reports one shared address for every visitor, so
+// the visitor's own goes along with the shared secret (worker/src/visitorAddress.ts).
+// Whatever the caller sent under these names is dropped first.
+const VISITOR_ADDRESS_HEADER = 'X-Teajia-Visitor-IP';
+const PROXY_KEY_HEADER = 'X-Teajia-Proxy-Key';
 
 const READ_UPSTREAM_TIMEOUT_MS = 12_000;
 const WRITE_UPSTREAM_TIMEOUT_MS = 25_000;
@@ -57,7 +63,15 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
     // Passing the original Request as init copies method, headers, and body
     // (including streamed upload bodies) faithfully; only the destination host
     // changes. The fetch init then forces manual redirect handling.
-    return await fetch(new Request(target.toString(), request), {
+    const forwarded = new Request(target.toString(), request);
+    forwarded.headers.delete(VISITOR_ADDRESS_HEADER);
+    forwarded.headers.delete(PROXY_KEY_HEADER);
+    const visitor = request.headers.get('CF-Connecting-IP');
+    if (env.TEAJIA_PROXY_KEY && visitor) {
+      forwarded.headers.set(VISITOR_ADDRESS_HEADER, visitor);
+      forwarded.headers.set(PROXY_KEY_HEADER, env.TEAJIA_PROXY_KEY);
+    }
+    return await fetch(forwarded, {
       redirect: 'manual',
       signal: AbortSignal.timeout(timeoutMs),
     });
