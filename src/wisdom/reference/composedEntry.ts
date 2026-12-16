@@ -90,8 +90,15 @@ export function entryLinkFor(claimId: string, claims: readonly PublicClaim[]): s
   if (!claim || claim.reviewState === 'withdrawn') return null;
   const sections = claims.filter(entry => entry.pageId === claim.pageId && entry.reviewState !== 'withdrawn');
   if (sections.length < 2) return null;
-  // Type and grade pages anchor each section by its heading (ReferenceFactSections)
-  // and scroll to it; family, region and named pages open at the top.
+  return sectionHref(claim);
+}
+
+/**
+ * The Wisdom page a section lives on. Type and grade pages anchor each section
+ * by its heading (ReferenceFactSections) and scroll to it; family, region and
+ * named pages open at the top.
+ */
+export function sectionHref(claim: Pick<PublicClaim, 'axis' | 'pageId' | 'sectionKey' | 'label'>): string {
   const route = pageRoute(claim);
   if (!route.anchors) return route.path;
   return `${route.path}#reference-${claim.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
