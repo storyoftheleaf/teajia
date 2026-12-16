@@ -19,12 +19,13 @@ const amount = (value: unknown): number | undefined =>
   (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : undefined);
 
 /** The worker's figures as sent; one it did not send stays absent, never zero. */
-export function invoiceSums(raw: Record<string, unknown> | null | undefined): InvoiceSums {
+export function invoiceSums(raw: object | null | undefined): InvoiceSums {
+  const sent = (raw ?? {}) as Record<string, unknown>;
   return {
-    shipping_usd: amount(raw?.shipping_usd),
-    total_usd: amount(raw?.total_usd),
-    paid_usd: amount(raw?.paid_usd),
-    credit_usd: amount(raw?.credit_usd),
+    shipping_usd: amount(sent.shipping_usd),
+    total_usd: amount(sent.total_usd),
+    paid_usd: amount(sent.paid_usd),
+    credit_usd: amount(sent.credit_usd),
   };
 }
 
@@ -51,10 +52,12 @@ export function invoiceSumLines(input: {
   sums?: InvoiceSums | null;
 }): InvoiceSumLines {
   const teasUsd = cents(input.linesUsd - input.discountUsd);
-  const shipping = input.sums?.shipping_usd ?? 0;
-  const paid = input.sums?.paid_usd ?? 0;
-  const credit = input.sums?.credit_usd ?? 0;
-  const totalUsd = input.sums?.total_usd ?? cents(teasUsd + shipping);
+  // Read through invoiceSums here, so a figure that did not arrive as a number is absent, never zero.
+  const sums = invoiceSums(input.sums);
+  const shipping = sums.shipping_usd ?? 0;
+  const paid = sums.paid_usd ?? 0;
+  const credit = sums.credit_usd ?? 0;
+  const totalUsd = sums.total_usd ?? cents(teasUsd + shipping);
   const settled = paid > 0 || credit > 0;
   return {
     shippingUsd: shipping > 0 ? shipping : null,
