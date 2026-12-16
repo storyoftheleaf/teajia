@@ -13,12 +13,16 @@ import {
   ActionBand, Band, BandDrawing, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../../components/teaSpace/TeaSpaceBands';
 import { TwoCupsDrawing } from '../../components/teaSpace/drawings';
+import { TeaSpaceRoomBands } from '../../components/teaSpace/TeaSpaceRooms';
+import { useTeaSpaceRooms } from '../../components/teaSpace/useTeaSpaceRooms';
 
 /**
  * Visit a tea space (one of the four ways inside "Your tea space", Adrian
  * 2026-12-02): the spaces a person can sit down at, then the ways to sit
  * (the sessions that used to sit on Open a tea space), then Take a seat.
- * The list is One list from the network
+ * The shown rooms come first, as the tea spaces front shows them
+ * (`TeaSpaceRoomBands`), each opening its own page. Under them, the list of
+ * houses is One list from the network
  * directory (GET /api/network/stores), which alone decides who is listed: a
  * public account that chose to be shown. Each house opens its own page at
  * /store/:slug. No map, no distance, no "near you": a list of places, in the
@@ -114,6 +118,7 @@ export default function TeaHousesVisitPage() {
   });
   const work = useTeaHouseWork();
   const withPortfolio = new Set((work.data?.houses ?? []).map(house => house.slug));
+  const { rooms } = useTeaSpaceRooms();
 
   return (
     <TeaSpaceRoot testId="tea-houses-visit">
@@ -134,6 +139,8 @@ export default function TeaHousesVisitPage() {
         lede="Places to sit for tea, each kept by its own host."
       />
 
+      <TeaSpaceRoomBands spaces={rooms} />
+
       <Band>
         {isLoading && <SectionSkeleton variant="grid" />}
 
@@ -141,7 +148,7 @@ export default function TeaHousesVisitPage() {
           <LoadFailed className="justify-center py-12" sentence="The tea spaces could not be loaded just now." onRetry={() => void refetch()} />
         )}
 
-        {!isLoading && !isError && houses.length === 0 && (
+        {!isLoading && !isError && houses.length === 0 && rooms.length === 0 && (
           <div className="py-6" data-testid="visit-empty">
             <p className="tsb-line">No tea spaces are listed yet. The ways to sit below are open now.</p>
           </div>

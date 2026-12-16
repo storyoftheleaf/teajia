@@ -39,6 +39,8 @@ export function impressionToApi(row: Record<string, any>) {
     attributionName: row.attribution_name,
     attributionDetail: row.attribution_detail ?? null,
     publishedAt: row.published_at,
+    // The taster's published page, on the public reads that ask for it.
+    ...(row.attribution_slug ? { attributionSlug: row.attribution_slug } : {}),
   };
 }
 

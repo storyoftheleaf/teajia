@@ -25,6 +25,7 @@ import { weighOptions, startingIndex, type WeighOption } from '../components/sho
 import { useShopPrice } from '../components/shop/shopPrice';
 import { TEA_PRICING } from '../lib/teaPricing';
 import { PageOutline } from '../components/shared/SectionSkeleton';
+import { HIT_AREA } from '../components/shared/typeRoles';
 
 /**
  * A collection link: the shop, filtered down to the teas someone chose for you
@@ -311,7 +312,9 @@ const CollectionShelf: React.FC<{ data: PublicCollectionResponse } & CartHooks> 
             chose these teas, and kept short so the teas start on the first screen. */}
         <header ref={headRef} className="flex items-start gap-4 rounded-md border border-tea-border bg-tea-elevated px-4 py-4 md:px-6 md:py-5" data-testid="collection-head">
           <div className="min-w-0 flex-1">
-            <p className="label-caps text-tea-gold mb-1.5">Chosen for you by {curatorName || storeName}<span className="text-tea-text-sec">{` · ${visible.length} ${visible.length === 1 ? 'tea' : 'teas'}`}</span></p>
+            <p className="label-caps text-tea-gold mb-1.5">Chosen for you by {curatorName && collection.curator_slug
+              ? <Link to={`/people/${encodeURIComponent(collection.curator_slug)}`} className={`${HIT_AREA} underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt`}>{curatorName}</Link>
+              : curatorName || storeName}<span className="text-tea-text-sec">{` · ${visible.length} ${visible.length === 1 ? 'tea' : 'teas'}`}</span></p>
             <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text">{collection.title}</h1>
             {collection.note && <p className="mt-1.5 font-body text-ui-14 leading-[1.5] text-tea-text-sec italic max-w-[64ch]">{collection.note}</p>}
             <div className="mt-2 flex flex-wrap items-center gap-x-4 font-sans text-ui-12 text-tea-text-sec">

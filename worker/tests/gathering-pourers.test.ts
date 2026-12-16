@@ -74,6 +74,25 @@ describe('the pour invite', () => {
     expect(JSON.stringify(shown)).not.toMatch(/address|map_url|way_in/);
   });
 
+  it('links the host only once their page is published, and the gathering only when people can find it without its link', async () => {
+    const { id, slug } = await gathering();
+    const sam = await invite(id);
+    const read = async () => (await (await call(`/api/pour/${sam.token}`, { as: null })).json()).invite;
+    // A table reached by the link its host sends: the invite does not hand that link on.
+    expect(await read()).toMatchObject({ host: 'Mei', host_slug: null, slug: null });
+    expect(JSON.stringify(await read())).not.toContain(slug);
+
+    db.sqlite.prepare(`INSERT INTO contributors (id, account_id, user_id, display_name, is_published) VALUES ('mei-lin', 'mei-home', 'mei', 'Mei Lin', 1)`).run();
+    expect(await read()).toMatchObject({ host_slug: 'mei-lin', slug: null });
+
+    db.sqlite.prepare(`UPDATE events SET door = 'open' WHERE id = ?`).run(id);
+    expect(await read()).toMatchObject({ host_slug: 'mei-lin', slug });
+    db.sqlite.prepare(`UPDATE events SET door = 'link', public_visibility = 'public' WHERE id = ?`).run(id);
+    expect((await read()).slug).toBe(slug);
+    db.sqlite.prepare(`UPDATE events SET public_visibility = 'private' WHERE id = ?`).run(id);
+    expect((await read()).slug).toBeNull();
+  });
+
   it('a yes needs a signed-in person and a window inside the gathering', async () => {
     const { id, slug } = await gathering();
     const sam = await invite(id);

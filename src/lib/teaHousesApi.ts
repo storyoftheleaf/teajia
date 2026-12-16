@@ -124,6 +124,21 @@ export function useSitsAtSpace(id: string | undefined) {
   });
 }
 
+/**
+ * The sits one tea was poured at that are on the Tea table, newest first, for
+ * the tea's own page ("From the table"). Read from GET /api/products/:id/sits
+ * (worker/src/teaTable.ts readSitsWithTea).
+ */
+export function useSitsWithTea(productId: string | undefined) {
+  return useQuery({
+    queryKey: ['product-sits', productId],
+    queryFn: async (): Promise<{ sits: TeaTableRecap[] }> =>
+      handleResponse(await fetchWithTimeout(`${API_URL}/api/products/${encodeURIComponent(productId ?? '')}/sits`, { cache: 'no-store' })),
+    enabled: teaTableOpen() && Boolean(productId),
+    ...TEA_HOUSE_READ,
+  });
+}
+
 /** The tea spaces page: shown houses with their spaces, then every shown tea space. */
 /** `wanted` false holds the read until it is needed (site search reads it only once open). */
 export function useTeaSpaces(wanted = true) {

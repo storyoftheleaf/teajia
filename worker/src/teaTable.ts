@@ -1,3 +1,4 @@
+import { PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 /**
  * The Tea Table (Launch 4, K1 and K2; plan https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md; the rule
  * is "The Tea Table" in CLAUDE.md). One public page of what people chose to
@@ -113,6 +114,8 @@ type Filter = {
   before?: TeaTableCursor | null; hold?: 'only'; ids?: string[]; limit: number;
   /** Only sits held at this tea space: set there, or at it on its owner's yes (teaSpaceAsks.ts). */
   space?: string;
+  /** Only sits this tea was poured at: on the sit's menu and already revealed there. */
+  tea?: string;
 };
 
 function where(kind: TeaTableKind, column: string, id: string, filter: Filter, binds: unknown[]): string {
@@ -132,6 +135,12 @@ function where(kind: TeaTableKind, column: string, id: string, filter: Filter, b
     parts.push(`(e.location_id = ? OR EXISTS (SELECT 1 FROM tea_space_asks ask
       WHERE ask.event_id = e.id AND ask.event_account_id = e.account_id AND ask.space_id = ? AND ask.status = 'yes'))`);
     binds.push(filter.space, filter.space);
+  }
+  if (filter.tea) {
+    parts.push(`EXISTS (SELECT 1 FROM event_tea_menu poured
+      WHERE poured.event_id = e.id AND poured.account_id = e.account_id AND poured.product_id = ?
+        AND (poured.reveal_date IS NULL OR datetime(poured.reveal_date) <= datetime('now')))`);
+    binds.push(filter.tea);
   }
   if (filter.ids) { parts.push(`${id} IN (${filter.ids.map(() => '?').join(',') || 'NULL'})`); binds.push(...filter.ids); }
   return parts.map(part => ` AND ${part}`).join('');
@@ -358,6 +367,19 @@ export async function readSitsAtSpace(db: D1Database, spaceId: string): Promise<
   return recaps;
 }
 
+/**
+ * The sits one tea was poured at that are on the Tea table, newest first, for
+ * the tea's own page. The same public recaps the table shows, nothing more:
+ * a recap its host took off, or the owner hid, is gone from here too.
+ */
+export async function readSitsWithTea(db: D1Database, productId: string): Promise<TeaTableRecap[]> {
+  // Only for a tea whose page opens for anyone: a draft or hidden tea says nothing about where it was poured.
+  const open = await db.prepare(`SELECT ${PUBLIC_PRODUCT_LINK_SQL} AS open FROM products p WHERE p.id = ?`).bind(productId).first<{ open: number }>();
+  if (Number(open?.open) !== 1) return [];
+  const [recaps] = await runReads<TeaTableRecap>(db, [recapsRead(db, { tea: productId, limit: MOST_AT_SPACE })]);
+  return recaps;
+}
+
 export async function teaTablePiece(db: D1Database, kind: TeaTableKind, id: string) {
   return (await readByIds(db, [{ kind, id }]))[0];
 }
@@ -578,6 +600,12 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
     return json({ sits: await readSitsAtSpace(env.DB, String(params.id ?? '')) });
   };
 
+  // GET /api/products/:id/sits: the sits a tea was poured at that are on the table.
+  const withTea: Handler<E> = async (_request, env, params) => {
+    if (!teaTableOpen(env)) return json({ sits: [] });
+    return json({ sits: await readSitsWithTea(env.DB, String(params.id ?? '')) });
+  };
+
   // GET /api/tea-table/me: the caller's kept pieces, and which pieces are theirs to take off.
   const mine: Handler<E> = async (request, env) => {
     const person = await signedIn(request, env);
@@ -706,6 +734,7 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
   return [
     ['GET', '/api/tea-table', list],
     ['GET', '/api/tea-spaces/:id/sits', atSpace],
+    ['GET', '/api/products/:id/sits', withTea],
     ['GET', '/api/tea-table/me', mine],
     ['PUT', '/api/tea-table/keeps/:kind/:id', keep(true)],
     ['DELETE', '/api/tea-table/keeps/:kind/:id', keep(false)],

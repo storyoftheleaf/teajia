@@ -16,6 +16,8 @@ import { useAppStore } from '../lib/store';
 import { holdKeepTeaser } from '../lib/keepTeaser';
 import { guestSignInPath } from '../lib/authNavigation';
 import { firstTableOpen } from '../lib/firstTable';
+import { recapPath } from '../lib/publicSitConnections';
+import { teaSpacePath } from './teaHouses/teaSpacePath';
 import {
   afterSitDeviceKey, askToKeepSit, forgetKeepSit, getAfterSitCredential, keepSitAsked, keepSitInAccount,
   lookupAfterSitRecap, subscribeAfterSitCredential, type AfterSitRecap,
@@ -105,6 +107,13 @@ function SitRecap({ recap, deviceKey, credential, onAddToCart, onKept }: {
       <header>
         <h1 className={`${TYPOGRAPHY_CLASSES.h1} break-words`}>{recap.event.title}</h1>
         <time dateTime={recap.event.event_date} className={TYPOGRAPHY_CLASSES.bodyLight}>{displayDate}</time>
+        {(recap.host || recap.space) && (
+          <p className={`${TYPOGRAPHY_CLASSES.bodyLight} break-words`} data-testid="after-sit-doors">
+            {recap.host && <>Hosted by <Link to={`/people/${encodeURIComponent(recap.host.slug)}`} className={TYPOGRAPHY_CLASSES.link}>{recap.host.name}</Link></>}
+            {recap.host && recap.space && ' · '}
+            {recap.space && <>At <Link to={teaSpacePath(recap.space.id)} className={TYPOGRAPHY_CLASSES.link}>{recap.space.name}</Link></>}
+          </p>
+        )}
       </header>
       {recap.host_note && <p className={`${TYPOGRAPHY_CLASSES.body} whitespace-pre-wrap break-words`}>{recap.host_note}</p>}
       <ThanksTeas teas={recap.teas} served={recap.served} thanksRef={recap.thanks_ref} onAddToCart={onAddToCart} />
@@ -126,6 +135,12 @@ function SitRecap({ recap, deviceKey, credential, onAddToCart, onKept }: {
           {anyoneHostsOpen() && <SessionGallery credential={credential} galleryKey={deviceKey} setupId={recap.event.id} />}
           <GuestBook token={credential} afterSitKey={deviceKey} setupId={recap.event.id} teas={recap.teas} />
         </>
+      )}
+      {(recap.recap_slug || recap.seat === 'yours') && (
+        <nav aria-label="From here" className="mt-4 flex flex-wrap items-center gap-2">
+          {recap.recap_slug && <Link to={recapPath(recap.recap_slug)} className="btn-secondary tap-target">The recap</Link>}
+          {recap.seat === 'yours' && <Link to="/account/sits" className="btn-secondary tap-target">Your tables</Link>}
+        </nav>
       )}
     </>
   );

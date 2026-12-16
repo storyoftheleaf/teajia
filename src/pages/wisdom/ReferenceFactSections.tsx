@@ -86,18 +86,20 @@ const FactStatement: React.FC<{
   );
 };
 
-export const ReferenceFactSections: React.FC<{
-  facts: readonly PublicReferenceStatement[];
-  sources: readonly PublicTeaReferenceSource[];
+/**
+ * The teas a Wisdom page stands for: "Available teas", then "Previously offered".
+ * One part for every Wisdom page that lists teas (type, family, grade, region,
+ * named tea through ReferenceFactSections; plant, mark and style directly).
+ * `emptyLine` keeps the one line a fact page says when the shop has none;
+ * without it a page with no tea shows nothing.
+ */
+export const ReferenceTeas: React.FC<{
   products: readonly PublicProduct[];
-  reportIdentity: string;
-  referencePage?: TeaReferenceFlagPage;
-  /** Optional lines under a statement, e.g. a claim's scope and its Chinese terms. */
-  factDetail?: (fact: PublicReferenceStatement) => React.ReactNode;
-}> = ({ facts, products, reportIdentity, referencePage, factDetail }) => {
-  const groups = groupedFacts(facts.filter(isUsefulFact));
+  emptyLine?: boolean;
+}> = ({ products, emptyLine }) => {
   const availableProducts = products.filter(product => product.status !== 'Sold Out');
   const previouslyOfferedProducts = products.filter(product => product.status === 'Sold Out');
+  if (!products.length && !emptyLine) return null;
   const productRows = (matchingProducts: readonly PublicProduct[]) => (
     <IndexList>
       {matchingProducts.map(product => (
@@ -116,6 +118,41 @@ export const ReferenceFactSections: React.FC<{
       ))}
     </IndexList>
   );
+  return (
+    <>
+      {(availableProducts.length > 0 || previouslyOfferedProducts.length === 0) && (
+        <div className={SPACE.section}>
+          <SectionHead label="Available teas" count={availableProducts.length || undefined} />
+          {availableProducts.length > 0 ? (
+            productRows(availableProducts)
+          ) : (
+            <p className={`${FACT_CLASS} text-tea-text-dim ${MEASURE} ${AXIS_INDENT}`}>
+              No matching tea is available in the public shop right now.
+            </p>
+          )}
+        </div>
+      )}
+
+      {previouslyOfferedProducts.length > 0 && (
+        <div className={SPACE.section}>
+          <SectionHead label="Previously offered" count={previouslyOfferedProducts.length} />
+          {productRows(previouslyOfferedProducts)}
+        </div>
+      )}
+    </>
+  );
+};
+
+export const ReferenceFactSections: React.FC<{
+  facts: readonly PublicReferenceStatement[];
+  sources: readonly PublicTeaReferenceSource[];
+  products: readonly PublicProduct[];
+  reportIdentity: string;
+  referencePage?: TeaReferenceFlagPage;
+  /** Optional lines under a statement, e.g. a claim's scope and its Chinese terms. */
+  factDetail?: (fact: PublicReferenceStatement) => React.ReactNode;
+}> = ({ facts, products, reportIdentity, referencePage, factDetail }) => {
+  const groups = groupedFacts(facts.filter(isUsefulFact));
 
   return (
     <>
@@ -137,25 +174,7 @@ export const ReferenceFactSections: React.FC<{
         </div>
       )}
 
-      {(availableProducts.length > 0 || previouslyOfferedProducts.length === 0) && (
-        <div className={SPACE.section}>
-          <SectionHead label="Available teas" count={availableProducts.length || undefined} />
-          {availableProducts.length > 0 ? (
-            productRows(availableProducts)
-          ) : (
-            <p className={`${FACT_CLASS} text-tea-text-dim ${MEASURE} ${AXIS_INDENT}`}>
-              No matching tea is available in the public shop right now.
-            </p>
-          )}
-        </div>
-      )}
-
-      {previouslyOfferedProducts.length > 0 && (
-        <div className={SPACE.section}>
-          <SectionHead label="Previously offered" count={previouslyOfferedProducts.length} />
-          {productRows(previouslyOfferedProducts)}
-        </div>
-      )}
+      <ReferenceTeas products={products} emptyLine />
 
       <Invitation subject={`Report an inaccuracy: ${reportIdentity}`} />
     </>

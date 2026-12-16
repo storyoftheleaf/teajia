@@ -25,11 +25,14 @@ import {
   WisdomSubNav,
 } from './wisdomShared';
 import { EntryResearchSection } from './EntryResearchSection';
+import { ReferenceTeas } from './ReferenceFactSections';
+import { useTeasOfRecord } from './useTeasOfRecord';
 import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMaterial';
 
 const MarkPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const mark = findMarkById(id);
+  const teas = useTeasOfRecord('mark', mark?.id);
   const producer = useMemo(() => findProducerById(mark?.producerId), [mark]);
 
   const structuredData = useMemo(() => {
@@ -120,6 +123,8 @@ const MarkPage: React.FC = () => {
       )}
 
       <EntryResearchSection entryKind="mark" entryId={mark.id} entry={mark} />
+
+      <ReferenceTeas products={teas} />
 
       <WisdomRelatedMaterial identity={{ nodeType: 'mark', nodeId: mark.id }} />
       <EntryAuthorship id={mark.id} />

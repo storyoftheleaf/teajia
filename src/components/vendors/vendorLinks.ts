@@ -1,5 +1,6 @@
 import { GENERATED_TEA_REFERENCE_PAGES, wisdomDerived } from '../../wisdom/reference/wisdomData';
 import { findRegion } from '../../wisdom/regions';
+import { wisdomPageHref } from '../../wisdom/reference/pageHref';
 import { normalizeTeaType } from '../../wisdom/vocabulary';
 
 /**
@@ -26,14 +27,14 @@ export function wisdomTypeLink(type: string | null | undefined): { label: string
   const normal = normalizeTeaType(type);
   if (!normal) return null;
   const id = normal.toLowerCase().replace(/\s+/g, '-');
-  return writtenTypes().has(id) ? { label: type!, href: `/wisdom/type/${encodeURIComponent(id)}` } : null;
+  return writtenTypes().has(id) ? { label: type!, href: wisdomPageHref(encodeURIComponent(id), 'tea_type')! } : null;
 }
 
 /** The Wisdom Base place a written origin names, most specific part first; null when the base holds none. */
 export function wisdomPlaceLink(...written: Array<string | null | undefined>): { label: string; href: string } | null {
   for (const value of written) {
     const region = findRegion(value);
-    if (region) return { label: region.name, href: `/wisdom/region/${encodeURIComponent(region.id)}` };
+    if (region) return { label: region.name, href: wisdomPageHref(encodeURIComponent(region.id), 'tea_area')! };
   }
   return null;
 }

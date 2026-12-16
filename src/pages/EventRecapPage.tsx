@@ -7,6 +7,7 @@ import { usePublicSitRecap } from '../lib/publicSitRecap';
 import { REVOCABLE_QUERY } from '../lib/revocableQuery';
 import { PlaylistSection } from '../components/events/PlaylistSection';
 import { SitRecap } from '../components/sessions/SitRecap';
+import { HostTableBar } from '../components/events/HostTableBar';
 import { SITE_TITLE } from '../lib/siteMeta';
 
 // /event/:slug/recap. The recap is ordered by tea (components/sessions/SitRecap.tsx).
@@ -96,6 +97,8 @@ const EventRecapPage: React.FC = () => {
     <div className="min-h-screen bg-tea-bg pb-nav-gap-lg lg:pb-12">
       {/* Phone: reach past the page frame so each block runs edge to edge. */}
       <div className="-mx-4 max-w-2xl px-6 pt-6 pb-nav-gap sm:mx-auto">
+        {/* The host on their own recap: the same strip as on the table's page. */}
+        <HostTableBar slug={slug} ended />
         <SitRecap recap={recap.data} />
         {(sharedNotes.length > 0 || extra?.playlist_url) && <div className="mt-12">
           {sharedNotes.length > 0 && <SharedNotesSection notes={sharedNotes} />}

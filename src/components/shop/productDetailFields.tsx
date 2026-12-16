@@ -2,7 +2,7 @@ import { getTeaColor } from '../../designTokens';
 import type { InventoryItem } from '../../types';
 import { plantPageHref } from '../../lib/plantFacts';
 import { stockClayReading } from '../../wisdom/teawareClay';
-import { resolveLineage } from '../../wisdom/productIdentity';
+import { resolveLineage, resolveRecord } from '../../wisdom/productIdentity';
 import { reviewedLotProse } from '../../wisdom/reference/namedTeaLots';
 import { passageAnchorId } from '../../wisdom/reference/listingPassages';
 import type { ListingPassage } from '../../wisdom/reference/claims';
@@ -15,6 +15,7 @@ import { ladderOfNeed } from '../../wisdom/reference/ladders';
 import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/wisdomData';
 import { normalizeTeaForm, normalizeTeaType, TEA_TYPES } from '../../wisdom/vocabulary';
 import type { Fact } from '../wisdom/FactGrid';
+import { recordFacts } from '../wisdom/TeaReference';
 
 /**
  * A tea of its own kind (Ya Bao) is named as that kind, never by the shelf it sits on
@@ -107,6 +108,9 @@ export function teaFacts(item: InventoryItem, catalogue: TeaReferenceCatalogue |
     ...cultivarFacts(item),
     { label: 'Form', value: known(item.form) },
     { label: 'Piece', value: pieceLabel(item) },
+    // The mark it carries and the style it was made in, each opening its Wisdom page.
+    // "Made by" stays off the page: a small maker can be the seller (sourceLock.ts).
+    ...recordFacts(resolveRecord(item)).filter(fact => fact.label === 'Mark' || fact.label === 'Style'),
     ...(named ? [{ label: 'Named tea', value: named.label, to: '/wisdom/named/' + encodeURIComponent(named.id) }] : []),
   ];
 }

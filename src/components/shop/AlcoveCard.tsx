@@ -8,6 +8,7 @@ import { api } from '../../lib/api';
 import { useTastingCount, useTastingEntry } from '../../hooks/useTastingCount';
 import { useShopPrice } from './shopPrice';
 import { useProductEvents } from '../../hooks/useProductEvents';
+import { useSitsWithTea } from '../../lib/teaHousesApi';
 import { useStories } from '../../context/StoryContext';
 import { useAuth } from '../../hooks/useAuth';
 import { LIQUOR_COLORS } from '../../data/tastingTaxonomy';
@@ -204,6 +205,8 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
 
   // Fetch events that featured this product
   const { data: productEvents } = useProductEvents(privatePreview ? undefined : item.id);
+  // The sits it was poured at, as the Tea table shows them: on the tea's own page only, never the quick card.
+  const { data: teaSits } = useSitsWithTea(layout === 'page' && item.category === 'tea' && !privatePreview ? item.id : undefined);
   const { data: impressions = [] } = useProductImpressions(privatePreview ? undefined : item.id);
   const { data: xrefArticleResponse } = useQuery({
     queryKey: ['public-xref', 'product-articles', item.id],
@@ -613,6 +616,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const tableSection = (
     <AlcoveTableSection
       events={productEvents ?? []}
+      sits={teaSits?.sits}
       relatedArticles={relatedArticles}
       tastingCount={tastingCount}
     />

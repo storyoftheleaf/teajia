@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import CultivarIndexPage from './CultivarIndexPage';
 import CultivarPage from './CultivarPage';
 import { CULTIVARS } from '../../wisdom';
@@ -15,14 +16,15 @@ import { readLineage } from './LineageTree';
 
 const render = (path: string) =>
   renderToString(
-    <HelmetProvider>
+    // The plant page reads the shop's teas (useTeasOfRecord), so it needs the query client.
+    <QueryClientProvider client={new QueryClient()}><HelmetProvider>
       <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route path="/wisdom" element={<CultivarIndexPage />} />
           <Route path="/wisdom/cultivar/:id" element={<CultivarPage />} />
         </Routes>
       </MemoryRouter>
-    </HelmetProvider>,
+    </HelmetProvider></QueryClientProvider>,
   );
 
 describe('the public tea reference', () => {

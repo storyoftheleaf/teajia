@@ -1,5 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import { TYPOGRAPHY_CLASSES as T } from '../designTokens';
 
 const SECTIONS: Array<{ title: string; body: string[] }> = [
   {
@@ -63,6 +65,9 @@ export default function PrivacyPage() {
             {s.body.map((p) => <p key={p.slice(0, 32)} className="body-light">{p}</p>)}
           </section>
         ))}
+        <p className="border-t border-tea-border pt-8">
+          <Link to="/photographs" className={`${T.link} tap-target`} data-testid="privacy-photographs">How we use photographs</Link>
+        </p>
       </div>
     </div>
   );
