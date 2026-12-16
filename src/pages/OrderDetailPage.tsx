@@ -203,14 +203,11 @@ export default function OrderDetailPage() {
               the stage rather than beside it, so an order waiting for payment
               carries the way to pay directly under the line that says so. */}
           <>{refundProgress(order) && <p role="status" className="text-ui-14 text-tea-text">{refundProgress(order)}{order.refund_required && ` · ${formatOrderAmount(order.refund_due_usd || 0, order.currency, rates)} remaining`}</p>}</>
-          <OrderJourneyStatus journey={journey}>
-            {/* The buyer's one word on a sent order. It leaves Coming up when they say so, or by itself two weeks after it was sent. */}
-            {journey?.stage === 'sent' && (
-              <div>
-                <button type="button" className="btn-primary" data-testid="order-arrived" disabled={arrived.isPending} onClick={() => arrived.mutate()}>It arrived</button>
-                {arrived.isError && <p role="status" className="mt-2 text-ui-13 text-tea-text-sec">Could not save that. Please try again.</p>}
-              </div>
-            )}
+          {/* The buyer's one word on a sent order, beside the state it answers. It leaves Coming up when they say so, or by itself two weeks after it was sent. */}
+          <OrderJourneyStatus journey={journey} aside={journey?.stage === 'sent' ? (
+            <button type="button" className="btn-primary" data-testid="order-arrived" disabled={arrived.isPending} onClick={() => arrived.mutate()}>It arrived</button>
+          ) : undefined}>
+            {journey?.stage === 'sent' && arrived.isError && <p role="status" className="text-ui-13 text-tea-text-sec">Could not save that. Please try again.</p>}
             {offersPayment && (
               <div className="space-y-4">
                 <PayOrderAction payment={order.payment} reference={order.invoice_number} />
