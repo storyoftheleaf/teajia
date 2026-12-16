@@ -5614,19 +5614,22 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
    twice the phone size, the same size as a family photo on a page (Adrian, 2026-11-24). */
 @media (min-width: 48rem) {
   .alcove-page-gallery-thumbnails { --strip-thumb: calc(var(--space-12) * 2); }
-  .alcove-page-gallery-thumbnails > .alcove-thumb-btn { inline-size: var(--strip-thumb) !important; max-width: none; }
   .alcove-page-gallery-thumbnails .photo-thumb { height: var(--strip-thumb); }
-  .alcove-page-gallery-thumbnails .product-photo-add { --photo-add-size: var(--strip-thumb); }
 }
 /* A tea's photos (Adrian, 2026-12-16, look 2): the first larger, the rest
    beside it on a wide screen and under it on a phone. Tapping a small one
    swaps it into the large place (AlcoveGallery). */
 .alcove-page-lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-.alcove-page-lead__side { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: var(--space-2); }
-.alcove-page-lead__thumb { flex: none; inline-size: var(--space-12); }
+/* Every small square the same size, the add tile a true square among them (Adrian, 2026-12-16):
+   five across on a phone, two across beside the large photo on a wider screen. */
+.alcove-page-lead__side { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: var(--space-2); }
+.alcove-page-lead__side > :not(button) { grid-column: 1 / -1; }
+.alcove-page-lead__thumb, .alcove-page-lead__side > .product-photo-add.btn-secondary {
+  inline-size: 100%; max-inline-size: none; block-size: auto; min-block-size: 0; aspect-ratio: 1 / 1; flex: none;
+}
 @media (min-width: 48rem) {
   .alcove-page-lead--with-side { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
-  .alcove-page-lead__side { justify-content: flex-start; }
+  .alcove-page-lead__side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 }
 .tea-product-account {
   display: flex;
