@@ -19,6 +19,8 @@ Record dated results here as people complete the journeys in [Direction](CONSOLI
 
 **One published edition, 2026-12-02.** Porcelain and Tea (`/read/porcelain-and-tea`), a conversation with Yan Jinwen by Adrian Rasmussen, is the chosen edition and is live with both bylines. Checked on the live site at 390 and 1280 px: both bylines open the person's page, and Yan Jinwen's page links back to the story. Back from a byline returned the reader near the top until PR 812; with it, a reader 3000 px in returns to 3000 px (checked on the branch, 2026-12-02). Still to record: one real reader following the story and its bylines unassisted.
 
+**One hosted table, first run 2026-12-15 (not yet complete).** "The return from China", Adrian's table at Heart of the Bonsai, booked by talking (`host_table`, 13 Dec) and held on 15 Dec at 11:00 Bali time. Guests came through WhatsApp; nobody took a seat through the link, so the site held no guests when it ended. What it showed was fixed the same day (PR 1009): the finished page now opens on the space's photograph, the host's own table page carries a Your table strip (who came and thank-yous, teas poured), and the host can add a guest who came without a seat by name and WhatsApp so they get the same thank-you. Still to record: a guest who opens their thank-you, keeps a tea and comes back to it. Adrian chose (16 Dec) to leave adding this sit's guests and teas for later.
+
 ## A. Launch-required validation
 
 Select the checks that support the release or operating claim being made. The second-shop checks belong to that rollout. Fixtures, local mocks, and code inspection cannot complete them.
