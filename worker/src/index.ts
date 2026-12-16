@@ -4,7 +4,7 @@ import { PUBLIC_PRODUCT_BASE_SQL, PUBLIC_PRODUCT_DETAIL_STATUS_SQL, PUBLIC_PRODU
 import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
-import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, keptTeasOfInvoice, sendsInvoice } from './payInvoiceKeep';
+import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, keptTeasOfInvoice, nameKeeperFromInvoice, sendsInvoice } from './payInvoiceKeep';
 import { collectionSendRecord, invoiceSendRecord, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
 import { discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
 import { describeLineChange, planInvoiceDetailsEdit } from './invoiceEdit';
@@ -30188,7 +30188,9 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
   const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id);
   if (!kept.ok) return json({ error: kept.error, ...(kept.code ? { code: kept.code } : {}) }, kept.status);
   const keptTeas = await keptTeasOfInvoice(env, link.account_id, link.invoice_id);
-  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already, ...keptTeas });
+  // A new account with no name takes the first name the invoice was written to.
+  const name = kept.already ? null : await nameKeeperFromInvoice(env, link.account_id, link.invoice_id, auth.userId);
+  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already, ...keptTeas, ...(name ? { name } : {}) });
 };
 
 // POST /api/public/people/:slug/pay-access/paid { token }

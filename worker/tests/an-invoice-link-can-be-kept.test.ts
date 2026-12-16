@@ -99,6 +99,22 @@ describe('Save to my account keeps the invoice', () => {
     expect(await again.json()).toMatchObject({ ok: true, already: true });
   });
 
+  it('gives an account with no name the first name on the invoice, and never changes a name it has', async () => {
+    const db = seed();
+    db.sqlite.exec("UPDATE invoices SET customer_name = 'Nora Walker' WHERE id = 'inv-1'; UPDATE users SET name = '' WHERE id = 'tia-user'");
+    const body = await (await as(db, 'tia-user', KEEP, { token: TOKEN })).json() as any;
+    expect(body.name).toBe('Nora');
+    const nameOf = (id: string) => (db.sqlite.prepare('SELECT name FROM users WHERE id = ?').get(id) as any).name;
+    expect(nameOf('tia-user')).toBe('Nora');
+    // Keeping again writes nothing and says nothing about a name.
+    expect((await (await as(db, 'tia-user', KEEP, { token: TOKEN })).json() as any).name).toBeUndefined();
+
+    const named = seed();
+    named.sqlite.exec("UPDATE invoices SET customer_name = 'Nora Walker' WHERE id = 'inv-1'");
+    expect((await (await as(named, 'tia-user', KEEP, { token: TOKEN })).json() as any).name).toBeUndefined();
+    expect((named.sqlite.prepare("SELECT name FROM users WHERE id = 'tia-user'").get() as any).name).toBe('tia-user');
+  });
+
   it('names every tea on the invoice, counted stock or not, and says which line cannot be kept', async () => {
     const db = seed();
     db.sqlite.prepare(`INSERT INTO products (id, account_id, type, product_name, given_name) VALUES

@@ -69,6 +69,9 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, yoursToSend = fals
         // Every tea on the invoice joins Favourites, not only the one that was tapped.
         mergeFavorites(result.teas.map(tea => tea.product_id));
         setNotKept(result.not_kept.length ? notKeptLine(result.not_kept) : null);
+        // A new account with no name took the first name on the invoice: greet them by it now.
+        const person = useAppStore.getState().authUser;
+        if (result.name && person && !person.name) useAppStore.getState().setAuthUser({ ...person, name: result.name });
         void queryClient.invalidateQueries({ queryKey: ['me', 'bought-teas'] });
         void queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] });
       })
