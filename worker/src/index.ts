@@ -5315,8 +5315,9 @@ function journeyCopy(
       };
     case 'sent':
       return {
-        label: 'Fulfilled',
-        detail: 'The store has marked your order fulfilled. Follow the delivery or collection arrangements agreed with the store.',
+        // The buyer's words (Adrian, 2026-12-16). "Fulfilled" stays the shop's own word in Manage.
+        label: 'Sent',
+        detail: 'Your tea is on its way.',
       };
     case 'closed':
       // One stage, two truths. A cancelled order and a finished one are both

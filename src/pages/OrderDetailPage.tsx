@@ -125,7 +125,7 @@ export default function OrderDetailPage() {
             <dl className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-ui-13">
               <div><dt className="text-tea-text-dim">Placed</dt><dd className="text-tea-text">{formatDate(order.created_at)}</dd></div>
               {order.payment_date && <div><dt className="text-tea-text-dim">Paid</dt><dd className="text-tea-text">{formatDate(order.payment_date)}</dd></div>}
-              {order.fulfilled_at && <div><dt className="text-tea-text-dim">Fulfilled</dt><dd className="text-tea-text">{formatDate(order.fulfilled_at)}</dd></div>}
+              {order.fulfilled_at && <div><dt className="text-tea-text-dim">Sent</dt><dd className="text-tea-text">{formatDate(order.fulfilled_at)}</dd></div>}
             </dl>
           </header>
 

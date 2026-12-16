@@ -211,7 +211,7 @@ describe('the derived order journey', () => {
     setInvoice(db, { status: 'Filled', fulfilled_at: '2026-08-20T10:00:00.000Z' });
     const journey = await trackedJourney(db);
     expect(journey.stage).toBe('sent');
-    expect(journey.label).toBe('Fulfilled');
+    expect(journey.label).toBe('Sent');
     expect(journey.at).toBe('2026-08-20T10:00:00.000Z');
   });
 
@@ -233,7 +233,7 @@ describe('the derived order journey', () => {
     setInquiry(db, { status: 'shipped' });
     const journey = await trackedJourney(db);
     expect(journey.stage).toBe('sent');
-    expect(journey.label).toBe('Fulfilled');
+    expect(journey.label).toBe('Sent');
   });
 
   it('lets a manual completed close the order, in different words from a cancellation', async () => {
