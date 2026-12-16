@@ -29,6 +29,10 @@ Open `ios/TeajiaPreview.xcodeproj`, select the `TeajiaPreview` scheme, and run o
 
 The website asks for the phone's token once someone is signed in, by posting `{ask: 'token'}` to the `teajiaPush` message handler. The app then asks iPhone for permission and answers with a `teajia-push-token` window event carrying `token` and `environment` (`sandbox` in Debug, `production` in Release). Only teajia.com pages are answered. Tapping a notification opens its top-level `path` on www.teajia.com, or `/account` without one. The code is in `TeajiaPreview/PushNotifications.swift`.
 
+## Google sign-in
+
+"Continue with Google" opens in Apple's sign-in sheet, since Google refuses sign-in inside an app's web view. The app adds `app_challenge` to the site's `/api/auth/google` link, receives `teajia://signed-in?code=...`, and trades the code for a session at `/api/auth/app-exchange`. It needs the server side of that exchange to be live. The code is in `TeajiaPreview/GoogleSignIn.swift`.
+
 ## App Store path
 
 Keep the website as the source for catalog and editorial data. A public iPhone app can load those updates from Teajia's existing API and use the same Cloudflare account and inventory data. Bundle the reviewed client and provide an iPhone workflow with real utility, such as capturing a supplier quote with a photo and voice note. Test the capture through to the same record in desktop Library before submission.

@@ -67,6 +67,7 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
     private let home: URL
     @Published private(set) var failed = false
     private let refresher = UIRefreshControl()
+    private lazy var googleSignIn = GoogleSignIn(webView: webView)
 
     init(url: URL) {
         home = url
@@ -117,6 +118,10 @@ private final class PreviewBrowser: NSObject, ObservableObject, WKNavigationDele
     func webView(_ view: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
         guard let url = action.request.url else { return .cancel }
         if action.targetFrame?.isMainFrame == false { return .allow }
+        if GoogleSignIn.isStart(url) {
+            googleSignIn.start(from: url)
+            return .cancel
+        }
         if isTeajiaPage(url) { return .allow }
         if action.navigationType == .linkActivated,
            ["https", "http", "mailto", "tel", "whatsapp"].contains(url.scheme ?? "") {
