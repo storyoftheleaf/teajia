@@ -14,11 +14,12 @@ import { ReportPaymentAction } from '../components/shared/ReportPaymentAction';
 import { OrderJourneyStatus } from '../components/shared/OrderJourneyStatus';
 import { resolveContactChannels } from '../lib/contact';
 import { normalizeJourney, offersOrderPayment } from '../components/shared/orderJourneyDomain';
+import { serverStampDate } from '../lib/serverStamp';
 
 function formatDate(value: string | null): string | null {
   if (!value) return null;
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
+  const date = serverStampDate(value);
+  if (!date) return value;
   return date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 

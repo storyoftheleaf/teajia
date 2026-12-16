@@ -3,6 +3,7 @@
 // quiet doors and a wrapping line of tea photographs. They decide nothing but
 // the row; LedgerView decides who sees which block.
 import React from 'react';
+import { serverStampDate } from '../../../lib/serverStamp';
 import { Link } from 'react-router-dom';
 import type { IconProps } from '@phosphor-icons/react';
 import { ArrowRight, Check, ChevronRight, CreditCard, Eye, MessageCircle, Play, Plus, Wrench } from 'lucide-react';
@@ -146,7 +147,7 @@ export function LedgerTeas({ teas, wide = false }: { teas: ReadonlyArray<{ id: s
 
 /** A day as the tile shows it: "6" over "Dec". */
 export function dayMark(iso: string, timeZone?: string | null): [string, string] {
-  const date = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
+  const date = (iso.length === 10 ? null : serverStampDate(iso)) ?? new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
   if (Number.isNaN(date.getTime())) return ['·', ''];
   const zone = timeZone || undefined;
   try {
