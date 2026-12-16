@@ -47,7 +47,8 @@ function WhoCame({ tableId, detail }: HostTablePartProps) {
   const coming = detail.guests.filter(guest => guest.status === 'confirmed');
   return (
     <div className="space-y-5">
-      {coming.length > 0 && <MarkWhoCame key={coming.map(guest => `${guest.id}:${guest.attended}`).join(',')} tableId={tableId} title={detail.table.title} guests={coming} />}
+      {coming.length > 0 && <MarkWhoCame key={coming.map(guest => `${guest.id}:${guest.attended}`).join(',')} tableId={tableId} title={detail.table.title} guests={coming}
+        finished={['completed', 'archived'].includes(detail.table.lifecycle_status)} />}
       <AddWhoCame tableId={tableId} first={coming.length === 0} />
     </div>
   );
@@ -92,10 +93,17 @@ export function startingWhoCame(guests: ReadonlyArray<Pick<HostedTableGuest, 'id
   return new Set(guests.filter(guest => guest.attended !== 0).map(guest => guest.id));
 }
 
-function MarkWhoCame({ tableId, title, guests }: { tableId: string; title: string; guests: HostedTableGuest[] }) {
+function MarkWhoCame({ tableId, title, guests, finished }: {
+  tableId: string; title: string; guests: HostedTableGuest[];
+  /** Who came has been saved once, which is what finishes the table. */
+  finished: boolean;
+}) {
   const queryClient = useQueryClient();
   const [chosen, setChosen] = useState(() => startingWhoCame(guests));
-  const saved = guests.some(guest => guest.attended === 0 || guest.attended === 1);
+  // A guest the host added arrives already marked as having come. That is not
+  // the table saved: until Save has finished the table there is a Save to
+  // press, and no thank-you link to make (the worker gives none before then).
+  const saved = finished && guests.some(guest => guest.attended === 0 || guest.attended === 1);
   const changed = guests.some(guest => chosen.has(guest.id) !== (guest.attended === 1));
   const save = useMutation({
     mutationFn: () => api.tables.markWhoCame(tableId, [...chosen]),
@@ -121,7 +129,7 @@ function MarkWhoCame({ tableId, title, guests }: { tableId: string; title: strin
               <input type="checkbox" className="accent-tea-gold" checked={chosen.has(guest.id)} onChange={() => toggle(guest.id)} />
               {guest.full_name}
             </label>
-            {guest.attended === 1 && chosen.has(guest.id) && <ThanksRow tableId={tableId} title={title} guest={guest} />}
+            {finished && guest.attended === 1 && chosen.has(guest.id) && <ThanksRow tableId={tableId} title={title} guest={guest} />}
           </div>
         ))}
       </fieldset>
