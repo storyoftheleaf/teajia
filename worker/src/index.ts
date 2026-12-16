@@ -29044,15 +29044,31 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
 
   // Every read below needs only the slug and the row, so they start together
   // and are awaited where they are used: one round of D1 waits, not ten.
+  // Server-Timing names each read and when it finished, so a slow page says which read held it.
+  const started = Date.now();
+  const marks: string[] = [];
+  const timed = <T,>(name: string, read: Promise<T>): Promise<T> => read.then(value => { marks.push(`${name};dur=${Date.now() - started}`); return value; });
   const subjectMatch = `%"${slug}"%`; const [nameNeedle, scriptNeedle] = mentionNeedles(row);
-  const articlesResP = env.DB.prepare(
+  const laterP = timed('shelf', Promise.all([
+    getOrderableShelfSlug(env.DB, row.user_id as string | null).catch(error => {
+      if (/no such (?:table|column)/i.test(String(error))) return null;
+      throw error;
+    }),
+    publicPaymentAvailability(env, slug),
+    row.user_id ? orderablePersonalStore(env.DB, String(row.user_id)).catch(error => {
+      if (/no such (?:table|column)/i.test(String(error))) return null;
+      throw error;
+    }) : null,
+  ]));
+  const tastingsP = timed('tastings', personTastings(env.DB, row.user_id as string | null, row.display_name as string | null, acknowledgementOpen(env)));
+  const articlesResP = timed('articles', env.DB.prepare(
     `SELECT slug, title, subtitle, published_at, cover_image_url, pull_quote, pull_quote_subject, reading_time_mins
      FROM articles
      WHERE author_id = ? AND status = 'published'
      ORDER BY published_at DESC
      LIMIT 24`
-  ).bind(slug).all();
-  const pullQuotesResP = env.DB.prepare(
+  ).bind(slug).all());
+  const pullQuotesResP = timed('pullQuotes', env.DB.prepare(
     `SELECT pull_quote, author_id, published_at, slug AS article_slug, title AS article_title,
             subtitle AS article_subtitle, cover_image_url, reading_time_mins
      FROM articles
@@ -29062,8 +29078,8 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
        AND status = 'published'
      ORDER BY published_at DESC
      LIMIT 2`
-  ).bind(slug).all();
-  const featuredInResP = env.DB.prepare(
+  ).bind(slug).all());
+  const featuredInResP = timed('featuredIn', env.DB.prepare(
     `SELECT slug, title, subtitle, author_id, published_at, cover_image_url, reading_time_mins,
             pull_quote, pull_quote_subject
      FROM articles
@@ -29071,15 +29087,15 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
        AND status = 'published' AND COALESCE(author_id, '') <> ?
      ORDER BY published_at DESC
      LIMIT 12`
-  ).bind(subjectMatch, nameNeedle, nameNeedle, nameNeedle, nameNeedle, scriptNeedle, scriptNeedle, scriptNeedle, slug).all();
-  const hostAccountP = env.DB.prepare(
+  ).bind(subjectMatch, nameNeedle, nameNeedle, nameNeedle, nameNeedle, scriptNeedle, scriptNeedle, scriptNeedle, slug).all());
+  const hostAccountP = timed('hostAccount', env.DB.prepare(
     `SELECT a.id, a.slug, a.name, a.tagline, a.public_shop_path, a.location_city, a.location_country
        FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
       WHERE ca.contributor_id = ? AND ca.is_host = 1
         AND a.kind = 'master' AND a.public_enabled = 1 AND a.status = 'active'
       ORDER BY ca.display_order, a.name LIMIT 1`
-  ).bind(slug).first();
-  const productsResP = env.DB.prepare(
+  ).bind(slug).first());
+  const productsResP = timed('products', env.DB.prepare(
     `SELECT DISTINCT p.id, p.product_name, p.given_name, p.chinese_name, p.image_url,
             a.slug AS account_slug,
             '/shop/product/' || COALESCE(p.slug, p.id) || '?store=' || a.slug AS public_path
@@ -29093,8 +29109,8 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
         AND p.status = 'Active' AND p.is_public = 1 AND p.shown_in_shop = 1
       ORDER BY ca.display_order, pl.updated_at DESC, p.product_name
       LIMIT 24`
-  ).bind(slug).all();
-  const teaSelectionResP = env.DB.prepare(
+  ).bind(slug).all());
+  const teaSelectionResP = timed('teaSelection', env.DB.prepare(
     `WITH ranked AS (
        SELECT pf.tea_profile_id, pf.note, pf.position AS favorite_position,
               tp.slug AS tea_slug, tp.name AS tea_name, tp.image_url AS tea_image_url,
@@ -29131,9 +29147,9 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
       WHERE listing_rank = 1
       ORDER BY favorite_position
       LIMIT 8`
-  ).bind(slug).all();
-  const personCollectionP = personCollectionForUser(env, row.user_id as string | null, { live: true });
-  const hostingRowP = env.DB.prepare(
+  ).bind(slug).all());
+  const personCollectionP = timed('personCollection', personCollectionForUser(env, row.user_id as string | null, { live: true }));
+  const hostingRowP = timed('hostingRow', env.DB.prepare(
     `SELECT e.slug, e.title, e.subtitle, e.event_date, e.location_name, e.flyer_image_url,
             a.slug AS account_slug, a.name AS account_name
        FROM event_contributors ec
@@ -29149,21 +29165,21 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
         AND a.public_enabled = 1 AND a.status = 'active'
       ORDER BY e.event_date ASC
       LIMIT 1`
-  ).bind(slug).first();
-  const associationsResP = env.DB.prepare(
+  ).bind(slug).first());
+  const associationsResP = timed('associations', env.DB.prepare(
     `SELECT a.id AS account_id, a.slug, a.name, a.kind AS account_kind,
             a.tagline, a.public_shop_path, a.location_city, a.location_country,
             ca.public_role, ca.is_host, ca.display_order
        FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
       WHERE ca.contributor_id = ? AND a.public_enabled = 1 AND a.status = 'active'
       ORDER BY ca.display_order, a.name`
-  ).bind(slug).all();
-  const galleryResP = env.DB.prepare(
+  ).bind(slug).all());
+  const galleryResP = timed('gallery', env.DB.prepare(
     `SELECT id, contributor_id, image_url, caption, focus, position
        FROM contributor_gallery_images
       WHERE contributor_id = ?
       ORDER BY position ASC`
-  ).bind(slug).all();
+  ).bind(slug).all());
 
   // "Words": articles this person authored, published only. Each row
   // carries the article's own pull_quote (if it has one) and a stable
@@ -29284,22 +29300,12 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   try { publicLanguages = row.languages ? JSON.parse(row.languages as string) : []; } catch { publicLanguages = []; }
   const publicLinks = parseStoredContributorLinks(row.links as string | null);
 
-  const [publicShelf, paymentAvailability, personalAccount] = await Promise.all([
-    getOrderableShelfSlug(env.DB, row.user_id as string | null).catch(error => {
-      if (/no such (?:table|column)/i.test(String(error))) return null;
-      throw error;
-    }),
-    publicPaymentAvailability(env, slug),
-    row.user_id ? orderablePersonalStore(env.DB, String(row.user_id)).catch(error => {
-      if (/no such (?:table|column)/i.test(String(error))) return null;
-      throw error;
-    }) : null,
-  ]);
+  const [publicShelf, paymentAvailability, personalAccount] = await laterP;
 
   const effectivelyPublished = row.is_published === 1 || (!row.unpublished_at && hasPublishedArticle);
 
   // A person's page carries what they can take back, so no answer is kept (A4 review, finding 4).
-  return noStoreJson({
+  const response = noStoreJson({
     id: row.id,
     display_name: row.display_name,
     business_name: row.business_name ?? null,
@@ -29349,8 +29355,10 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
     // Pay shows for tea masters only; a page from before the family keeps its Pay.
     has_payment_methods: familyPageAllowsPay(familyPageTierOf(row.page_tier)) && paymentAvailability.hasAnyMethod,
     payment_accounts: familyPageAllowsPay(familyPageTierOf(row.page_tier)) ? paymentAvailability.accounts : [],
-    seasonal_line: seasonalLine, page_tier: familyPageTierOf(row.page_tier), tastings: await personTastings(env.DB, row.user_id as string | null, row.display_name as string | null, acknowledgementOpen(env)),
+    seasonal_line: seasonalLine, page_tier: familyPageTierOf(row.page_tier), tastings: await tastingsP,
   });
+  response.headers.set('Server-Timing', marks.join(', '));
+  return response;
 };
 
 // Surface 3 / Lane F: "Selected by" on the public product page -- published
