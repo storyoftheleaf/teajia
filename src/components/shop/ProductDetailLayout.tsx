@@ -89,7 +89,7 @@ export function ProductDetailLayout({
   const hasProductActions = Boolean(actions) && !ownerPreviewNavigation && !privatePreview;
   const photos = useTeaFamily(hasProductActions ? item.id : undefined);
   const [expandedImage, setExpandedImage] = useState<string | null>(null);
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, isAdmin: runsAShop, user } = useAuth();
   const input = useRef<HTMLInputElement>(null);
   /* The bar's height, for what clears it: the fade behind the bottom bars
      and the footer's last line (card-utilities.css). A tea's order line and a
@@ -117,7 +117,7 @@ export function ProductDetailLayout({
   const joinStrip = hasShopPhotos && hasMemberPhotos && Boolean(gallery.squarePage) && !gallery.featured;
   const emptyGallery = !hasShopPhotos && !hasMemberPhotos;
   const { byId: bought } = useMyBoughtTeas();
-  const hasThis = mayAddPhotograph({ signedIn: isAuthenticated, shopOwner: Boolean(identity.isAdmin), bought: bought.has(item.id), ownPhotograph: photos.row.some(photo => photo.mine) });
+  const hasThis = mayAddPhotograph({ signedIn: isAuthenticated, shopOwner: runsAShop, bought: bought.has(item.id), ownPhotograph: photos.row.some(photo => photo.mine) });
   const addPhoto = !hasProductActions || !hasThis ? undefined : (
     <Button variant="secondary" size="sm" type="button" className={emptyGallery ? 'shrink-0' : 'product-photo-add'}
       aria-label={emptyGallery ? 'Add picture' : 'Add your photo'}
