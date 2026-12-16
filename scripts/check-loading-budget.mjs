@@ -28,7 +28,8 @@ for (const [page, pattern, limit] of [
   ['Shell', /^index\.html$/, 350],
   ['Read', /^src\/pages\/read\/ReadIndex\.tsx$/, 365],
   ['Shop', /(?:^_Shop-|^src\/components\/Shop\.tsx$)/, 450],
-  ['Product', /^src\/pages\/ProductPage\.tsx$/, 710],
+  // Raised from 710 on 2026-12-16: Wisdom content grows the page; moving it off first load is in TODO.md.
+  ['Product', /^src\/pages\/ProductPage\.tsx$/, 720],
   ['Manage', /(?:^_AdminApp-|^src\/admin\/AdminApp\.tsx$)/, 380],
 ]) {
   const key = Object.keys(manifest).find(k => pattern.test(k));
