@@ -1,5 +1,5 @@
 import type { Product } from '../../admin/types';
-import { sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
+import { sharedStockRecordHref, sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { TeaPathLine, type TeaPathActions } from './TeaPathLine';
 import { useTeaPath } from './useTeaPath';
@@ -17,7 +17,7 @@ export function StockPathLine({ product, entryId }: { product: Product; entryId:
   const here = { label: '', hint: 'Fill it in here' };
   const actions: TeaPathActions = {
     arrival: library, taste: library, decide: library, stock: library,
-    amount: here, cost: here, writeup: { label: 'Write it up', to: `/admin/products/${encodeURIComponent(product.id)}/story` },
+    amount: here, cost: here, writeup: { label: 'Write it up', to: sharedStockRecordHref(product.id, 'story') },
     priced: here, photo: here, public: here, entry: library,
   };
   return <div data-testid="stock-path-line">

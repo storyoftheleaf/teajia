@@ -72,7 +72,7 @@ export const CreditBalanceCard: React.FC<{ balance: HostCreditBalanceView; showS
 };
 
 const LineRow: React.FC<{ line: HostCreditLine; showShop: boolean }> = ({ line, showShop }) => {
-  const table = line.event_title ? `From ${line.event_title}` : 'From a session you hosted';
+  const table = line.event_title ? `From ${line.event_title}` : 'From a table you hosted';
   const rest = [showShop ? line.shop_name : null, formatDay(line.created_at)].filter(Boolean).join(' · ');
   // The host's own page for the table, only for a table that page opens (one hosted from their own account).
   const tableTo = line.own_table && line.event_id && fewHostsOpen() ? `/account/host/${encodeURIComponent(line.event_id)}` : null;

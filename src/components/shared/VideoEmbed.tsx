@@ -102,7 +102,11 @@ export const VideoEmbed: React.FC<VideoEmbedProps> = ({ videoId, instagramId, is
               src={thumbnailLoaded ? thumbnailUrl : fallbackThumbnail}
               onLoad={() => setThumbnailLoaded(true)}
               onError={(e) => {
-                (e.target as HTMLImageElement).src = fallbackThumbnail;
+                // Try the smaller picture once; if that fails too (YouTube blocked or offline), stop
+                // asking, or the page re-requests the same failing picture forever.
+                const img = e.currentTarget;
+                if (fallbackThumbnail && !img.src.endsWith(fallbackThumbnail)) img.src = fallbackThumbnail;
+                else img.style.visibility = 'hidden';
               }}
               className="absolute inset-0 w-full h-full object-cover"
               alt={title ?? "Video thumbnail"}

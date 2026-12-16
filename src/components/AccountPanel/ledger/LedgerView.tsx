@@ -280,7 +280,21 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       />
     );
   });
-  const forYou = [...seatOffers, ...taggedAsks, ...payAsks];
+  const connectAsks = (needsYou.data?.connect_asks ?? []).map(asked => (
+    <LedgerAsk
+      key={`connect-${asked.id}`}
+      testId="ledger-ask-connect"
+      tile={<LedgerTile mark={[(asked.name || '·').charAt(0).toUpperCase()]} />}
+      title={`${asked.name} asks to connect`}
+      meta={dayWords(asked.since)}
+      actions={[{
+        label: 'Yes',
+        primary: true,
+        onClick: () => { void api.connections.acceptInvite(asked.id).then(() => queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY })).catch(() => undefined); },
+      }]}
+    />
+  ));
+  const forYou = [...seatOffers, ...taggedAsks, ...connectAsks, ...payAsks];
 
   const atTables = [
     ...(setupNext && readiness ? [
@@ -377,8 +391,33 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       actions={[{ label: 'Fix', to: '/account/fixes', primary: true }]}
     />
   ) : null;
+  // Asked of the shops the person owns: a tea asked back, an article offered.
+  const shopAsks = [
+    ...(needsYou.data?.restock ?? []).map(tea => (
+      <LedgerAsk
+        key={`restock-${tea.product_id}`}
+        testId="ledger-ask-restock"
+        tile={<LedgerTile mark={dayMark(tea.since)} />}
+        title={tea.count === 1 ? 'Asked back' : cap(`${daysWord(tea.count)} ask it back`)}
+        meta={tea.name}
+        to="/admin/tasting-notes"
+        actions={[{ label: 'Answer', to: '/admin/tasting-notes', primary: true }]}
+      />
+    )),
+    ...(needsYou.data?.article_offers ?? []).map(offer => (
+      <LedgerAsk
+        key={`article-${offer.id}`}
+        testId="ledger-ask-article"
+        tile={<LedgerTile mark={dayMark(offer.since)} />}
+        title={offer.by ? `${offer.by} offers an article` : 'An article offered'}
+        meta={offer.title}
+        to="/admin/magazine?offerReview=inbox"
+        actions={[{ label: 'Read', to: '/admin/magazine?offerReview=inbox', primary: true }]}
+      />
+    )),
+  ];
   const shopWaits = isOwnerTier || shopWaiting.length > 0;
-  const hasShopNeeds = Boolean(siteAsk) || Boolean(invoicesTable) || shopWaits;
+  const hasShopNeeds = Boolean(siteAsk) || Boolean(invoicesTable) || shopWaits || shopAsks.length > 0;
 
   const needGroups = [
     forYou.length > 0 ? <div key="for-you" className="min-w-0"><LedgerSub>For you</LedgerSub><ul className="m-0 list-none p-0">{forYou}</ul></div> : null,
@@ -387,6 +426,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       <div key="shop" className="min-w-0">
         <LedgerSub>Your shop</LedgerSub>
         {siteAsk && <ul className="m-0 list-none p-0">{siteAsk}</ul>}
+        {shopAsks.length > 0 && <ul className="m-0 list-none p-0">{shopAsks}</ul>}
         {isOwnerTier && <LedgerCostAsks />}
         {invoicesTable && (
           <LedgerBlock id="money" label="Invoices" to={`${SENT_PATH}?kind=invoice`}>

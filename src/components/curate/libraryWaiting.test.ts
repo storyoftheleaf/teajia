@@ -149,12 +149,13 @@ describe('past the write-up', () => {
       .steps.some(s => s.id === 'entry')).toBe(false);
   });
 
-  it('lists public teas without an entry, and never price, photo or going public', () => {
+  it('keeps a tea in Stock waiting until it is live on the shop (Adrian, 2026-12-16)', () => {
     const waiting = (over: Partial<Product>, ids?: Set<string>) => libraryWaiting({
       entries: [entry], products: [stock(over)], proposals: [], purchaseStatusFor: () => 'received', wisdomEntryIds: ids,
     }).map(group => group.id);
-    expect(waiting(ready, new Set())).toEqual([]);
-    expect(waiting({ ...onSite, isPublic: false }, new Set())).toEqual([]);
+    expect(waiting(ready, new Set())).toEqual(['entry']);
+    expect(waiting(ready, new Set(['p-1']))).toEqual(['priced']);
+    expect(waiting({ ...onSite, isPublic: false }, new Set(['p-1']))).toEqual(['public']);
     expect(waiting(onSite, new Set())).toEqual(['entry']);
     expect(waiting(onSite, new Set(['p-1']))).toEqual([]);
     expect(waiting(onSite)).toEqual([]);

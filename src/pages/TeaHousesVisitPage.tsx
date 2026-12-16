@@ -126,7 +126,7 @@ export default function TeaHousesVisitPage() {
         <title>Visit a tea space · Teajia</title>
         <meta
           name="description"
-          content="Places to sit for tea, each kept by its own host. Open sits, private sessions, practice setup and gatherings."
+          content="Places to sit for tea, each kept by its own host. Open tables, private visits, practice setup and gatherings."
         />
       </Helmet>
 
