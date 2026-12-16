@@ -13,6 +13,7 @@ import { useSiteProblemCount } from '../lib/useSiteIncidents';
 import { ADMIN_BAR_TABS, type AdminTab } from './adminBarTabs';
 import { barSections, barSectionActive, type BarSection } from './navSections';
 import { homeBarOpen } from '../lib/homeBar';
+import { barTapScrollsOnly, reopenFront } from '../lib/barFront';
 import { useManageNav } from './manageNav';
 import { barShowsBack } from './barSide';
 import { useBottomBarLift } from '../lib/useKeyboardInset';
@@ -189,20 +190,22 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
         onClick={() => {
           if ('vibrate' in navigator) { navigator.vibrate?.(10); }
           onMenuClose?.();
-          if (section.path) {
-            if (location.pathname.startsWith(section.path)) {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-              onAccountClose?.();
-              navigate(section.path);
-            }
-            return;
-          }
-          if (section.section === activeSection) {
+          // A word always opens its front page, filters cleared; only on that
+          // front already does it scroll to the top (barFront.ts).
+          const front = section.path ?? sectionToPath(section.section);
+          const overTea = Boolean((location.state as { background?: unknown } | null)?.background);
+          if (barTapScrollsOnly(front, location.pathname, location.search, overTea)) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
           }
-          onNavigate(section.section);
+          if (!section.path && section.section !== activeSection) {
+            onNavigate(section.section);
+            return;
+          }
+          onAccountClose?.();
+          reopenFront(front);
+          navigate(front);
+          requestAnimationFrame(() => window.scrollTo({ top: 0 }));
         }}
         className="bottom-nav-word flex-none h-full flex items-center justify-center relative z-[1] transition-all duration-200 group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none"
         style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
