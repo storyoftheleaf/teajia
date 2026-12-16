@@ -64,7 +64,7 @@ async function digestOf(bytes: Uint8Array): Promise<string> {
 }
 
 /** A tea the caller may photograph: in the shop, or any tea of the token's own account. */
-async function photographableTea(env: ToolEnv, auth: ToolAuth, productId: string): Promise<ProductRow | null> {
+export async function photographableTea(env: ToolEnv, auth: ToolAuth, productId: string): Promise<ProductRow | null> {
   if (!/^[A-Za-z0-9_-]{1,80}$/.test(productId)) return null;
   const product = await env.DB.prepare(
     `SELECT p.id, p.account_id, COALESCE(NULLIF(p.given_name, ''), p.product_name) AS name, p.is_public, p.shown_in_shop,
