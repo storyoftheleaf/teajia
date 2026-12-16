@@ -10,7 +10,7 @@ import {
   renderGeneratedDraftClaims,
   renderGeneratedRegistry,
 } from './lib/page-builder.mjs';
-import { approvedEntries, renderGeneratedEntries } from '../tea-wisdom-compose/lib/entries.mjs';
+import { approvedEntries, renderGeneratedEntries, renderGeneratedEntryOpeners } from '../tea-wisdom-compose/lib/entries.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PAGES_DIRECTORY = path.join(REPO_ROOT, 'data', 'tea-reference', 'pages');
@@ -57,6 +57,7 @@ const outputs = [
   ...renderGeneratedDraftClaims(built),
   [path.join(REPO_ROOT, 'worker/src/articleWisdomClaimIndex.json'), JSON.stringify(articleClaims, null, 2) + '\n'],
   ['generatedEntries.ts', renderGeneratedEntries(entries)],
+  ['generatedEntryOpeners.ts', renderGeneratedEntryOpeners(entries)],
   [path.join(REPO_ROOT, 'worker/src/wisdomWordingEntries.json'), JSON.stringify(reviewedWording, null, 2) + '\n'],
   [path.join(REPO_ROOT, 'shared/needsYou/wisdomEntryIds.json'), JSON.stringify(Object.keys(entries).sort(), null, 2) + '\n'],
 ];
