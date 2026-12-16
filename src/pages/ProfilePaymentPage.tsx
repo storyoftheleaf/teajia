@@ -171,6 +171,19 @@ export default function ProfilePaymentPage({ onAddToCart }: {
 
   // ── The gate ────────────────────────────────────────────────────────────
   if (!open) {
+    // An address that carries an invoice number is an invoice somebody was
+    // sent, with its key wrong or cut off. That is a broken link, not a
+    // stranger asking for bank details, so it says so (Adrian, 2026-12-16).
+    if (context.reference) {
+      return (
+        <Sheet portrait={access.contributor.portrait_url} closeHref={profileHref} testId="pay-link-not-opening">
+          <h1 className="mt-2 font-display text-ui-26 leading-[1.1] text-tea-text">This invoice link is <span className="italic text-tea-readgold">not opening</span></h1>
+          <p className="mt-2.5 max-w-[36ch] font-body text-ui-14 italic leading-[1.45] text-tea-text-sec">
+            Ask {first} to send it again.
+          </p>
+        </Sheet>
+      );
+    }
     const requested = access.viewer.request_status === 'pending';
     const signedIn = access.viewer.signed_in;
     const returnTo = `${window.location.pathname}${search.toString() ? `?${search.toString()}${search.has('ask') ? '' : '&ask=1'}` : '?ask=1'}`;
