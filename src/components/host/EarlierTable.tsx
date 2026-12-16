@@ -8,15 +8,10 @@ import { useStepParam } from '../../hooks/useStepParam';
 import { HOST_TABLE_PATH } from '../../hooks/useMayHost';
 import { api } from '../../lib/api';
 import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
+import { dayValue } from '../../lib/tableWords';
 
 const textClass = `${TYPOGRAPHY_CLASSES.body} text-tea-text-sec`;
-const fieldClass = 'w-full rounded-md border border-tea-border bg-tea-surface px-3 py-2.5 text-ui-16 text-tea-text focus:border-tea-gold focus:outline-none';
-
-/** Today on the host's own clock, as the date box reads it. */
-function todayHere(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-}
+const fieldClass = 'btn-field block min-h-tap w-full min-w-0';
 
 /**
  * A table the host poured before Teajia (Adrian, 2026-12-16: hosts can add
@@ -69,7 +64,7 @@ export function EarlierTable() {
       </label>
       <label className="block space-y-1.5">
         <span className={textClass}>The day</span>
-        <input className={fieldClass} type="date" value={date} max={todayHere()} onChange={e => setDate(e.target.value)} />
+        <input className={fieldClass} type="date" value={date} max={dayValue(new Date())} onChange={e => setDate(e.target.value)} />
       </label>
       {spaces.length > 0 && (
         <label className="block space-y-1.5">
