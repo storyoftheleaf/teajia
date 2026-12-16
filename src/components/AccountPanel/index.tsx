@@ -859,7 +859,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                   </div>
                 ) : displayedEvents.length === 0 ? (
                   <p className="font-body italic text-ui-15 text-tea-text-sec py-10 text-center">
-                    {eventListFilter === 'past' ? 'No past sessions yet.' : eventListFilter === 'open' ? 'No open seats right now.' : 'No upcoming gatherings at this table.'}
+                    {eventListFilter === 'past' ? 'No past tables yet.' : eventListFilter === 'open' ? 'No open seats right now.' : 'No upcoming gatherings at this table.'}
                   </p>
                 ) : (
                   <div>

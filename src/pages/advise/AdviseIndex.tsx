@@ -95,7 +95,7 @@ const SPACES_MADE: AdviseSubRowData[] = [
 const INSIDE_YOUR_TEA_SPACE: AdviseSubRowData[] = [
   { key: 'for-your-space', title: 'Tea for your business', dek: 'Hotels, studios and retreats: tea kept in stock, a team that can serve it.', verb: 'open', href: '/for-your-space' },
   { key: 'tea-shop', title: 'Open a tea shop', dek: 'From the first order to the shelf.', verb: 'open', href: '/store-launch-playbook' },
-  { key: 'visit', title: 'Visit a tea space', dek: 'Come and sit: open sits, practice setup, private gatherings.', verb: 'open', href: '/tea-houses/visit' },
+  { key: 'visit', title: 'Visit a tea space', dek: 'Come and sit: open tables, practice setup, private gatherings.', verb: 'open', href: '/tea-houses/visit' },
 ];
 
 // Every key the page carries, so adviseLive.ts's map is checked against the

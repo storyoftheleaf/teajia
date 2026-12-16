@@ -71,7 +71,7 @@ export const CreditBalanceCard: React.FC<{ balance: HostCreditBalanceView; showS
 };
 
 const LineRow: React.FC<{ line: HostCreditLine; showShop: boolean }> = ({ line, showShop }) => {
-  const from = [line.event_title ? `From ${line.event_title}` : 'From a session you hosted', showShop ? line.shop_name : null, formatDay(line.created_at)]
+  const from = [line.event_title ? `From ${line.event_title}` : 'From a table you hosted', showShop ? line.shop_name : null, formatDay(line.created_at)]
     .filter(Boolean).join(' · ');
   return (
     <li className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 rounded-md border border-tea-border bg-tea-surface px-3.5 py-3">
