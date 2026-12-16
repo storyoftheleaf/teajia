@@ -16,6 +16,8 @@ interface CartItemProps {
   onUpdatePacks: (lineKey: string, packs: number) => void;
   /** Closes the cart panel when the row navigates to the product page. */
   onNavigate?: () => void;
+  /** The shop's price for this tea moved after it was added; the line shows today's. */
+  priceChanged?: boolean;
 }
 
 /**
@@ -33,7 +35,7 @@ interface CartItemProps {
  * Every figure is set in the numeral face and every line that holds a figure
  * aligns on the baseline, so a price never sits lower than the name beside it.
  */
-export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQuantity, onUpdatePacks, onNavigate }) => {
+export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQuantity, onUpdatePacks, onNavigate, priceChanged }) => {
   const { total, plainTotal, symbol, perGramExact } = useShopPrice();
   const fixedPack = item.exactPackPriceUsd != null;
   const displayPrice = fixedPack ? (usd: number) => formatPersonalTeaMoney(usd, 'USD') : total;
@@ -136,6 +138,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
           {meta && isTea && <span aria-hidden="true">·</span>}
           {isTea && <span className="num">{fixedPack ? `${packGrams} g pack` : `${perGramExact(effectivePerGram)} per gram`}</span>}
         </p>
+        {priceChanged && <p role="status" className="font-body text-ui-13 text-tea-text">The price changed since you added this. This is today’s price.</p>}
       </div>
 
       {isTea && !fixedPack && (

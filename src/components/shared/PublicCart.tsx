@@ -9,6 +9,7 @@ import { internationalWhatsAppNumber } from '../../lib/whatsappContact';
 import { resolveContactChannels } from '../../lib/contact';
 import { useRates } from '../../admin/hooks/useAdminData';
 import { useShopPrice } from '../shop/shopPrice';
+import { useCartCatalogue } from '../../hooks/useCartCatalogue';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { WHATSAPP_UPDATES_DEFAULT, WhatsAppUpdatesConsent, updateEmailError, updateEmailForRequest } from './WhatsAppUpdatesConsent';
 import { isoCurrencyCode } from '../../lib/currency';
@@ -133,6 +134,15 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const currency = useAppStore(s => s.currency);
   const setCurrency = useAppStore(s => s.setCurrency);
   const clearPublicCart = useAppStore(s => s.clearPublicCart);
+  // The basket is kept in the browser: price it again from today's catalogue each time it opens.
+  const repricePublicCart = useAppStore(s => s.repricePublicCart);
+  const catalogue = useCartCatalogue(storeSlug, isOpen && cart.length > 0);
+  const [repricedIds, setRepricedIds] = useState<string[]>([]);
+  useEffect(() => {
+    if (!catalogue) return;
+    const moved = repricePublicCart(catalogue);
+    if (moved.length) setRepricedIds(previous => [...new Set([...previous, ...moved])]);
+  }, [catalogue, repricePublicCart]);
   const { data: rates = [] } = useRates();
   const shopPrice = useShopPrice();
   const isFixedPackOrder = (placedOrder?.items ?? cart).some(item => item.exactPackPriceUsd != null);
@@ -429,7 +439,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           <fieldset disabled={isPersisting} className="min-w-0 space-y-7">
             <legend className="sr-only">Your tea selection and delivery details</legend>
             {isFixedPackOrder && <p className="mb-3 text-ui-13 text-tea-text-sec">Order from {storeName}</p>}
-            <div className="space-y-7 !mt-0">{cart.map(item => <CartItemRow key={lineKeyOf(item)} item={item} onRemove={removeItem} onUpdateQuantity={onUpdateQuantity} onUpdatePacks={onUpdatePacks} onNavigate={onClose} />)}</div>
+            <div className="space-y-7 !mt-0">{cart.map(item => <CartItemRow key={lineKeyOf(item)} item={item} priceChanged={repricedIds.includes(item.id)} onRemove={removeItem} onUpdateQuantity={onUpdateQuantity} onUpdatePacks={onUpdatePacks} onNavigate={onClose} />)}</div>
             {unavailable && <div role="status" className={`${T.bodyLight} text-tea-text bg-tea-surface p-3`}>
               <p>{paymentUnavailable ? 'This seller cannot accept payment right now.' : checkoutState === 'loading' ? 'Checking the shop’s ordering details…' : 'We could not check the shop. Your basket is safe.'}</p>
               {checkoutState === 'error' && onRetryStore && <button type="button" onClick={onRetryStore} className="checkout-text-action">Retry shop details</button>}

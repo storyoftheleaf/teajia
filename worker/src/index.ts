@@ -16,6 +16,7 @@ import type { PublicProductReader } from './sessionTeas';
 import {
   PERSONAL_SELLER_WAITING, PERSONAL_SELLER_WAITING_CODE, personalSellerApproved, personalSellerApprovedSql, setPersonalSellerApproval,
 } from './personalSellerApproval';
+import { serverPricedItems } from './orderRequestDisplay';
 import { ORDER_NOTICE_ACCOUNT_SQL, orderNoticeRecipient, recordMissingSellerAddress, type OrderNoticeAccount } from './orderNoticeRecipient';
 import { servePrivateSubjectPhotos } from './privateSubjectPhotos';
 import { createMemberPrivateSitsHandler } from './memberPrivateSits';
@@ -16568,6 +16569,7 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
     const linkRate = product && typeof item.collectionSlug === 'string' ? fromLinks.get(String(product.id))?.pricePerGram ?? null : null;
     return {
       product_id: product ? String(product.id) : null,
+      name: product ? name : null,
       custom_name: `${name} (${inquiryPackingLabel({ ...item, category: product?.type === 'Teaware' ? 'ware' : item.category })})`,
       quantity,
       quantity_unit: product?.type === 'Teaware' ? 'unit' as const : 'g' as const,
@@ -16841,6 +16843,8 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         return json({ error: error instanceof Error ? error.message : 'Could not price this request' }, 400);
       }
       const serverSubtotalUsd = roundUsd(lines.reduce((sum, line) => sum + line.quantity * line.price_at_sale, 0));
+      // The saved request, its order page and its emails show the shop's prices, not the basket's.
+      const pricedItemsJson = JSON.stringify(serverPricedItems(normalized.value.items as Array<Record<string, unknown>>, lines));
       const shipping = null as { usd: number; packedGrams: number } | null;
       const pickup = pickupRequested && accountId === env.SHOP_PICKUP_ACCOUNT_ID && !deliveryAddress;
       const livePayPal = !personalSeller && accountId === env.PAYPAL_LIVE_ACCOUNT_ID && paypalLiveEnabled(request,env);
@@ -16926,7 +16930,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
              (id,account_id,name,email,phone,items,total_usd,currency,message,source,ref_number,
               tracking_token_hash,request_fingerprint,converted_invoice_id)
              VALUES (?,?,?,?,?,?,?,?,?,'website',?,?,?,?)`
-          ).bind(requestId, accountId, name, contact, customerPhone, normalized.value.itemsJson,
+          ).bind(requestId, accountId, name, contact, customerPhone, pricedItemsJson,
             serverSubtotalUsd, normalized.value.currency, requestMessage,
             normalized.value.refNumber, tokenHash, requestFingerprint, invoiceId),
           ...(whatsappRecipient && !checkout ? [buildCustomerOrderNotificationInsert(env.DB, {
@@ -16976,7 +16980,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
       }
       const emailSent = !checkout && await sendOrderRequestEmails(env, {
           accountId, source, customerName: name, contact, phone: customerPhone,
-          location: location || null, itemsJson: normalized.value.itemsJson,
+          location: location || null, itemsJson: pricedItemsJson,
           totalUsd: serverSubtotalUsd, currency: normalized.value.currency,
           message: requestMessage, reference: normalized.value.refNumber,
           trackingToken: normalized.value.trackingToken,

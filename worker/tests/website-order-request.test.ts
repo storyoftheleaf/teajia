@@ -330,6 +330,31 @@ describe('website order requests', () => {
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 1 });
   });
 
+  it('shows the shop’s price on the order page and in both emails, not the basket’s', async () => {
+    const db = seed();
+    const mails: Array<{ to: string; html: string }> = [];
+    vi.stubGlobal('fetch', vi.fn(async (_url: unknown, init?: RequestInit) => {
+      const sent = JSON.parse(String(init?.body ?? '{}'));
+      mails.push({ to: String(sent.to), html: String(sent.html) });
+      return Response.json({ id: 'mail' });
+    }));
+    // A basket filled on a cheaper day, under a name the caller wrote.
+    const body = payload({ total_estimate_usd: 9 });
+    body.items[0].name = 'Old name';
+    body.items[0].pricePerGram = 0.1;
+    body.items[0].totalPrice = 9;
+    expect((await create(db, body, true)).status).toBe(201);
+    const [item] = JSON.parse((await trackedOrder(db)).items_json);
+    expect(item).toMatchObject({ id: 'tea', name: 'Red tea', packGrams: 25, packs: 2, totalPrice: 14 });
+    expect(mails).toHaveLength(2);
+    for (const mail of mails) {
+      expect(mail.html).toContain('Red tea');
+      expect(mail.html).not.toContain('Old name');
+      expect(mail.html).not.toContain('$9.00');
+      expect(mail.html.match(/\$14\.00/g)?.length).toBe(2);
+    }
+  });
+
   it('refuses a reference that is a sentence or a link, since it becomes an email subject', async () => {
     const db = seed();
     for (const ref_number of ['You have won, open evil.example/claim', 'TJ 1', 'http://evil.example']) {

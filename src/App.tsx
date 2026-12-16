@@ -234,7 +234,7 @@ import { useFindStep } from './hooks/useFindStep';
 import { LeftSidebar } from './components/LeftSidebar';
 import { BottomTabBar } from './components/BottomTabBar';
 import { SiteMenu } from './components/SiteMenu';
-import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
+import { cartPricingOf } from './lib/cartPricing';
 const AdvisePage = lazyPreload(() => import('./pages/advise/AdvisePage').then(m => ({ default: m.AdvisePage })), PageOutline);
 const AboutPage = lazyPreload(() => import('./pages/AboutPage'), PageOutline);
 import PrivacyPage from './pages/PrivacyPage';
@@ -564,9 +564,6 @@ const AppContent = () => {
       return;
     }
 
-    const pricePerGram = item.category === 'tea'
-      ? parseFloat(item.price_per_gram || '0')
-      : parseFloat(item.price_50g || '0');
     const lineStoreSlug = link?.storeSlug ?? browsingStoreSlug;
     const browsingStoreName = link ? link.storeName : activeStore?.slug === browsingStoreSlug
       ? activeStore.name
@@ -586,17 +583,8 @@ const AppContent = () => {
          heavier one when the same size is added again. */
       packGrams: qty,
       packs: 1,
-      pricePerGram,
-      exactPackPriceUsd: item.exactPackPriceUsd,
+      ...cartPricingOf(item),
       totalPrice: item.exactPackPriceUsd ?? total,
-      /* A sealed unit ships as it is, exactly as an unbroken cake does, so the
-         cart prices it the same way. */
-      wholePieceGrams: item.category === 'tea'
-        ? (sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits) ?? wholePieceOf(item.form, item.pieceWeightG))?.grams
-        : undefined,
-      unitGrams: item.category === 'tea'
-        ? sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits)?.grams
-        : undefined,
       type: item.type,
       image: item.image,
     };

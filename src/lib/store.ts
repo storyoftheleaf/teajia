@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { CartItem as AdminCartItem, Currency, Product } from '../admin/types';
-import { Account, AccountMembership, CartItem as PublicCartItem, CustomerTasting, PlatformRole } from '../types';
+import { Account, AccountMembership, CartItem as PublicCartItem, CustomerTasting, InventoryItem, PlatformRole } from '../types';
+import { cartPricingOf, catalogueCanPrice } from './cartPricing';
 import type { TeaDiscoveryProfile } from '../components/TeaDiscovery/types';
 import { canAddToStoreCart } from './publicCartDomain';
 import { firstVisitCurrency } from './firstVisitCurrency';
@@ -136,6 +137,13 @@ interface AppState {
   /** Sets the PACK size on a line, leaving the number of packs alone. */
   updatePublicCartQuantity: (key: string, grams: number) => void;
   clearPublicCart: () => void;
+  /**
+   * Prices every line again from the shop's catalogue as it stands now, and
+   * answers with the ids of the teas whose line total moved. The basket lives
+   * in the browser, so without this a line keeps the price of the day it was
+   * added while the order is charged at today's.
+   */
+  repricePublicCart: (catalogue: InventoryItem[]) => string[];
   setIsPublicCartOpen: (isOpen: boolean) => void;
 
   // Global Settings
@@ -472,6 +480,24 @@ const createdAppStore = create<AppState>()(
         })),
 
       clearPublicCart: () => set({ publicCart: [] }),
+      repricePublicCart: (catalogue) => {
+        const moved = new Set<string>();
+        set((state) => {
+          const byId = new Map(catalogue.map((entry) => [entry.id, entry]));
+          const repriced = state.publicCart.map((line) => {
+            const entry = byId.get(line.id);
+            // A tea from a link that quoted its own price keeps that price; a
+            // tea the catalogue no longer lists or prices is the order's to refuse.
+            if (!entry || (line.collectionSlug && line.linkQuoted) || !catalogueCanPrice(entry)) return line;
+            const next = withPacking({ ...line, ...cartPricingOf(entry) }, packSizeOf(line), packCountOf(line));
+            if (Math.abs(next.totalPrice - line.totalPrice) < 0.005 && next.quantityGrams === line.quantityGrams) return line;
+            moved.add(line.id);
+            return next;
+          });
+          return moved.size ? { publicCart: repriced } : state;
+        });
+        return [...moved];
+      },
       setIsPublicCartOpen: (isOpen) => set({ isPublicCartOpen: isOpen }),
 
       // Global Settings
