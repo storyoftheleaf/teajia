@@ -1,4 +1,5 @@
 import type { CitedClaimHistory } from '../../lib/wisdomClaimUsesApi';
+import { wisdomPageHref } from '../../wisdom/reference/pageHref';
 /**
  * Tea Wisdom pilot: an article's claim uses, read against a claims set.
  * Contract: docs/_notes/tea-wisdom-claims.md, "Article claim uses".
@@ -86,20 +87,8 @@ export function pageIdOfClaim(claimId: string): string {
   return claimId.split(':')[0] ?? claimId;
 }
 
-type PageKind = DraftReferencePage['kind'];
-
-/** Where a Wisdom page is read. Reference topics have no page of their own yet. */
-export function wisdomPageHref(pageId: string, kind: PageKind): string | null {
-  switch (kind) {
-    case 'leaf_grade': return `/wisdom/grade/${pageId}`;
-    case 'named_tea': return `/wisdom/named/${pageId}`;
-    case 'tea_type': return `/wisdom/type/${pageId}`;
-    case 'tea_family': return `/wisdom/family/${pageId}`;
-    case 'major_region':
-    case 'tea_area': return `/wisdom/region/${pageId}`;
-    default: return null;
-  }
-}
+/** Where a Wisdom page is read: one helper, shared with the glossary (src/wisdom/reference/pageHref.ts). */
+export { wisdomPageHref };
 
 export interface WisdomDestination {
   pageId: string;

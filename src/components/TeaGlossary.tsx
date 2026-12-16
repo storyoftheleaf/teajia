@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { GLOSSARY_TERMS, GLOSSARY_CATEGORIES, GlossaryTerm, GlossaryCategory } from '../data/glossary';
+import { Link } from 'react-router-dom';
 import { Icons } from './Icons';
 
 interface TeaGlossaryProps {
@@ -270,6 +271,14 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
                             <p className="text-tea-text/60 text-ui-13 italic">
                               "{term.exampleUsage}"
                             </p>
+                          )}
+
+                          {/* The term's own Wisdom page: the glossary and the Wisdom Base are one taxonomy */}
+                          {term.wisdomHref && (
+                            <Link to={term.wisdomHref} onClick={(e) => e.stopPropagation()}
+                              className="inline-block text-tea-gold text-ui-13 font-sans hover:text-tea-gold-lt transition-colors">
+                              Read in Wisdom
+                            </Link>
                           )}
 
                           {/* Related Terms */}

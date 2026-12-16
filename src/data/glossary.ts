@@ -35,6 +35,9 @@ export interface GlossaryTerm {
   videoClipId?: string; // YouTube embed ID
   deepDive?: GlossaryDeepDive;
   relatedLessonIds?: string[];
+  /** The term's own Wisdom page, where there is one ("/wisdom/grade/gushu"), so the glossary and the
+   *  Wisdom Base read as one taxonomy. Checked against the real pages by glossaryWisdom.test.ts. */
+  wisdomHref?: string;
 }
 
 export const GLOSSARY_CATEGORIES: Record<GlossaryCategory, { label: string; description: string }> = {
@@ -215,6 +218,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   // Tea Types
   {
     id: 'green-tea',
+    wisdomHref: '/wisdom/family/green',
     term: 'Green Tea',
     chineseCharacters: '綠茶',
     category: 'tea-type',
@@ -224,6 +228,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'white-tea',
+    wisdomHref: '/wisdom/family/white',
     term: 'White Tea',
     chineseCharacters: '白茶',
     category: 'tea-type',
@@ -233,6 +238,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'oolong',
+    wisdomHref: '/wisdom/family/oolong',
     term: 'Oolong',
     pronunciation: 'oo-long',
     chineseCharacters: '烏龍',
@@ -251,6 +257,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'black-tea',
+    wisdomHref: '/wisdom/family/red',
     term: 'Black Tea',
     chineseCharacters: '紅茶',
     category: 'tea-type',
@@ -260,6 +267,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'puerh',
+    wisdomHref: '/wisdom/family/puer',
     term: 'Puerh',
     aliases: ['pu-erh', 'pu\'er', 'puer', 'pu erh'],
     pronunciation: 'poo-air',
@@ -279,6 +287,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'sheng',
+    wisdomHref: '/wisdom/type/sheng',
     term: 'Sheng Puerh',
     aliases: ['raw puerh', 'sheng pu-erh', 'sheng pu\'er'],
     pronunciation: 'shung',
@@ -290,6 +299,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'shou',
+    wisdomHref: '/wisdom/type/shou',
     term: 'Shou Puerh',
     aliases: ['ripe puerh', 'shou pu-erh', 'shou pu\'er'],
     pronunciation: 'show',
@@ -327,6 +337,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'heicha',
+    wisdomHref: '/wisdom/family/dark',
     term: 'Heicha',
     aliases: ['hei cha', 'dark tea'],
     pronunciation: 'hay-cha',
@@ -511,6 +522,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   // Origin
   {
     id: 'gushu',
+    wisdomHref: '/wisdom/grade/gushu',
     term: 'Gushu',
     aliases: ['gu shu', 'ancient tree tea'],
     pronunciation: 'goo-shoo',
@@ -522,6 +534,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'dancong',
+    wisdomHref: '/wisdom/type/dancong',
     term: 'Dancong',
     aliases: ['dan cong'],
     pronunciation: 'dahn-tsong',
@@ -533,6 +546,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'yancha',
+    wisdomHref: '/wisdom/type/yancha',
     term: 'Yancha',
     aliases: ['yan cha', 'rock tea', 'rock oolong'],
     pronunciation: 'yahn-cha',
@@ -568,6 +582,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'wild-tea',
+    wisdomHref: '/wisdom/grade/wild',
     term: 'Wild Tea',
     chineseCharacters: '野生茶',
     category: 'origin',
@@ -724,6 +739,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'tai-di-cha',
+    wisdomHref: '/wisdom/grade/tai-di-cha',
     term: 'Tai Di Cha',
     aliases: ['taidi cha', 'taidicha'],
     pronunciation: 'tie dee chah',
@@ -764,6 +780,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'dian-hong',
+    wisdomHref: '/wisdom/type/dian-hong',
     term: 'Dian Hong',
     aliases: ['dianhong', 'yunnan red'],
     pronunciation: 'dyen hong',
