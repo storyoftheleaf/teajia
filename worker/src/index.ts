@@ -30014,7 +30014,8 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
   const { decision, link, grant, refusal } = await resolvePayAccess(env, contributor, viewer, url.searchParams.get(PAY_LINK_PARAM));
   if (refusal) return json(refusal, 409);
 
-  let invoice: { invoice_number: string | null; customer_name: string | null; date: string | null; outstanding_usd: number; paid: boolean; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
+  let invoice: { invoice_number: string | null; customer_name: string | null; date: string | null; outstanding_usd: number; paid: boolean;
+    shipping_usd: number; total_usd: number; paid_usd: number; credit_usd: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
     discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean; id?: string; deletable?: boolean } | null = null;
   if (link) {
     await env.DB.prepare(
@@ -30072,6 +30073,10 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           customer_name: (ledgerInvoice.customer_name ?? '').trim().split(/\s+/)[0] || null, date: written?.created_at ?? null,
           // Paid means money came and nothing is owed: a $0 invoice is not "paid".
           outstanding_usd: money.outstanding_usd, paid: money.paid_usd > 0 && money.outstanding_usd <= 0, lines, kept, yours_to_send: yoursToSend,
+          // The sheet's own sums: teas and shipping make the total, and the
+          // total less what has come in is the amount the page asks for.
+          shipping_usd: ledgerInvoice.shipping_usd ?? 0, total_usd: money.total_usd,
+          paid_usd: money.paid_usd, credit_usd: money.credit_usd ?? 0,
           collection: collection ? { title: collection.title, path: `/c/${collection.slug}` } : null,
           // A discount the shop offered, and for the shop itself whether it can still change it.
           discount: discount?.percent ? { percent: discount.percent, amount_usd: discount.discount_usd, subtotal_usd: discount.subtotal_usd } : null,

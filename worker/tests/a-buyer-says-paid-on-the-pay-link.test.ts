@@ -41,6 +41,13 @@ async function post(db: SqliteD1, body: unknown, ip = '203.0.113.7', userId: str
   }), { DB: db as any, JWT_SECRET: 'paid-test', APP_URL: 'https://www.teajia.com' } as any);
 }
 
+async function sheet(db: SqliteD1) {
+  const response = await worker.fetch(new Request(`https://worker.test/api/public/people/kenji-tanaka/pay-access?t=${TOKEN}`),
+    { DB: db as any, JWT_SECRET: 'paid-test', APP_URL: 'https://www.teajia.com' } as any);
+  expect(response.status).toBe(200);
+  return (await response.json() as any).invoice;
+}
+
 const payments = (db: SqliteD1) => db.sqlite.prepare(
   `SELECT status, claimed_by, amount_usd FROM invoice_payments WHERE invoice_id = 'inv-1'`,
 ).all() as Array<{ status: string; claimed_by: string; amount_usd: number }>;
@@ -80,5 +87,16 @@ describe("I've paid on the pay link", () => {
     const db = seed('Void');
     expect((await post(db, { token: TOKEN }, '203.0.113.10')).status).toBe(409);
     expect(payments(db)).toHaveLength(0);
+  });
+
+  it('sends the sheet its shipping, total and money received, adding up to the amount asked', async () => {
+    const db = seed();
+    db.sqlite.prepare(`UPDATE invoices SET shipping_cost_usd = 12.5 WHERE id = 'inv-1'`).run();
+    expect(await sheet(db)).toMatchObject({ shipping_usd: 12.5, total_usd: 76.5, paid_usd: 0, outstanding_usd: 76.5 });
+    db.sqlite.prepare(`INSERT INTO invoice_payments (id, invoice_id, account_id, amount_usd, currency, status, claimed_by, claimed_at, confirmed_at)
+      VALUES ('pay-1', 'inv-1', 'acc-one', 30, 'USD', 'confirmed', 'operator', datetime('now'), datetime('now'))`).run();
+    const paid = await sheet(db);
+    expect(paid).toMatchObject({ shipping_usd: 12.5, total_usd: 76.5, paid_usd: 30, outstanding_usd: 46.5 });
+    expect(paid.lines.reduce((sum: number, line: any) => sum + line.line_total_usd, 0) + paid.shipping_usd - paid.paid_usd).toBe(paid.outstanding_usd);
   });
 });

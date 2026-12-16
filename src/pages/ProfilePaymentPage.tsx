@@ -314,7 +314,8 @@ export default function ProfilePaymentPage({ onAddToCart }: {
               <PayInvoiceDiscount slug={slug} token={shareToken} percent={access.invoice.discount?.percent ?? null}
                 onChanged={() => queryClient.invalidateQueries({ queryKey: ['profile', slug, 'pay-access'] })} />
             ) : undefined}
-            discount={access.invoice?.discount ?? null} />
+            discount={access.invoice?.discount ?? null}
+            sums={access.invoice ?? null} outstandingUsd={access.invoice?.outstanding_usd} />
           <PayInvoiceAfter kept={access.invoice?.kept === true} notKept={notKept} collection={access.invoice?.collection ?? null} />
           {!receipt && <section aria-label="Pay" className="mt-4 max-w-2xl">
             {accountLinks}
