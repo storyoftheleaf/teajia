@@ -119,6 +119,23 @@ color:var(--lm-ink);font-family:var(--lm-fb);font-size:var(--lm-px-15);line-heig
 .lmx .lm-or-n sup{font-size:var(--lm-px-16);color:var(--lm-gap);margin-left:5px;vertical-align:8px;line-height:var(--lm-lh-0)}
 .lmx .lm-or-s{font-size:var(--lm-px-12_5);color:var(--lm-sec);margin-top:3px;text-wrap:balance}
 .lmx .lm-or-s b{font-weight:400;color:var(--lm-ink)}
+.lmx .lm-tabs{margin:0 0 16px}
+.lmx .lm-gr{display:grid;gap:0;margin-bottom:24px}
+.lmx .lm-gr-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:var(--lm-px-12) 0;border-bottom:1px solid var(--lm-line)}
+.lmx .lm-gr-hd{display:none}
+.lmx .lm-gr-to{grid-column:1/-1}
+.lmx .lm-gr-to h3{font-size:var(--lm-px-21);font-style:italic;line-height:var(--lm-lh-1_1)}
+.lmx .lm-gr-to small,.lmx .lm-gc small{display:block;font-size:var(--lm-px-12);color:var(--lm-sec);margin-top:3px;line-height:var(--lm-lh-1_25)}
+.lmx .lm-gc{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;padding:var(--lm-px-10);border:1px solid var(--lm-line);border-radius:3px;min-height:var(--lm-px-76);font-size:var(--lm-px-13);line-height:var(--lm-lh-1_25)}
+.lmx .lm-gc i{display:block;font-style:normal;margin-bottom:4px}
+.lmx .lm-gc b{display:block;font-weight:500;margin-bottom:2px}
+.lmx .lm-gc[data-s=running]{border-color:var(--lm-ink)}
+.lmx .lm-gc[data-s=possible]{border-style:dashed;border-color:var(--lm-coast)}
+.lmx .lm-gc[data-s=unknown] b,.lmx .lm-gc-no{color:var(--lm-sec)}
+.lmx .lm-gc-no{border-style:dotted;display:none}
+.lmx button.lm-gc:hover,.lmx .lm-gc[aria-pressed=true]{border-color:var(--lm-parcel)}
+.lmx .lm-gc[aria-pressed=true] b{color:var(--lm-parcel)}
+@media(min-width:900px){.lmx .lm-gc-no{display:block}.lmx .lm-gr-r{grid-template-columns:200px repeat(var(--n),minmax(0,1fr))}.lmx .lm-gr-hd{display:grid;border-bottom-color:var(--lm-line2)}.lmx .lm-gr-to{grid-column:auto}.lmx .lm-gc i{display:none}}
 .lmx .lm-or[data-s=unknown] .lm-or-n{color:var(--lm-sec)}
 .lmx .lm-or:hover .lm-or-n,.lmx .lm-or[aria-pressed=true] .lm-or-n{color:var(--lm-parcel)}
 .lmx .lm-fan{display:block;width:100%;overflow:visible}
@@ -334,7 +351,7 @@ export function mountLogisticsMap(el,data,opts){
 
  /* ---------- data ---------- */
  let PLACES,ROUTES,BORDERS,PARCEL,GAPS,VIEWS,FX,CURS,F,LANES,LINKS;
- const ui={kg:1,m3:.15,mode:'all',lane:(opts&&opts.lane)||null,off:false,sellers:false};let uiInit=false;
+ const ui={kg:1,m3:.15,mode:'all',lane:(opts&&opts.lane)||null,off:false,sellers:false,grid:!!(opts&&opts.grid)};let uiInit=false;
  function load(d){
   PLACES=d.places||[];ROUTES=d.routes||[];BORDERS=d.borders||{};PARCEL=d.parcel||null;GAPS=d.gaps||[];LANES=d.lanes||[];LINKS=d.sellerLinks||{};
   VIEWS=d.views&&d.views.length?d.views:[{id:'globe',label:'Globe',centre:[120,6]}];
@@ -416,9 +433,27 @@ export function mountLogisticsMap(el,data,opts){
   '<div class="lm-leg lm-end"><h4 class="lm-caps">Arrives '+esc(l.to)+(l.days?' · '+esc(l.days):'')+'</h4>'+(l.note?'<div class="lm-note" data-note></div>':'')+'</div>'+
   (l.next?'<button class="lm-ask" data-fillkey="lane:'+l.id+':answer"><span class="lm-caps">'+(ans?'What you found out':'Next to find out')+'</span><span class="lm-ask-q'+(ans?' lm-ok':'')+'">'+esc(ans||l.next)+'</span></button>':'')+
   '</aside>'}
+ const tabsHTML=()=>'<div class="lm-views lm-tabs" role="group" aria-label="How to show routes"><button data-grid="0" aria-pressed="'+!ui.grid+'">Routes</button><button data-grid="1" aria-pressed="'+ui.grid+'">Grid</button></div>';
+ const lead=l=>{const ws=l.ways||[];return ws.find(w=>w.cost)||ws[0]||null};
+ const usedOn=l=>(l.ways||[]).some(w=>F.v['way:'+l.id+':'+wslug(w.name)+':story']);
+ const ORIGIN={bali:'Bali',china:'China',australia:'Australia',hongkong:'Hong Kong',taiwan:'Taiwan'};
+ const orig=l=>l.id.split('-')[0];
+ function gridHTML(){const ds=dests(),ks=[];LANES.forEach(l=>{if(!ks.includes(orig(l)))ks.push(orig(l))});
+  const fr=ks.sort((a,b)=>(a==='bali'?-1:b==='bali'?1:0)),name=k=>ORIGIN[k]||(LANES.find(l=>orig(l)===k)||{}).from||k;
+  const cols='style="--n:'+fr.length+'"';
+  return'<div class="lm-gr" '+cols+'><div class="lm-gr-r lm-gr-hd"><span></span>'+fr.map(f=>'<span class="lm-caps">From '+esc(name(f))+'</span>').join('')+'</div>'+
+  ds.map(d=>{const duty=(d.ls.find(l=>l.duty)||{}).duty;
+   return'<div class="lm-gr-r"><div class="lm-gr-to"><p class="lm-caps">'+(d.b==='bali-shop'?'Into':'To')+'</p><h3>'+esc(d.to)+'</h3>'+(duty?'<small>'+esc(duty)+'</small>':'')+'</div>'+
+   fr.map(f=>{const l=d.ls.find(x=>orig(x)===f);
+    if(!l)return'<div class="lm-gc lm-gc-no"><i class="lm-caps">From '+esc(name(f))+'</i><span>No route yet</span></div>';
+    const w=lead(l),n=(l.ways||[]).length;
+    return'<button class="lm-gc" data-s="'+l.status+'" data-pick="'+l.id+'" aria-pressed="'+(l.id===ui.lane)+'"><i class="lm-caps">From '+esc(name(f))+'</i><b>'+STATUS[l.status]+(usedOn(l)?' · used':'')+'</b>'+
+     (w?'<span>'+esc(w.name)+'</span><small>'+[w.cost,w.days].filter(Boolean).map(esc).join(' · ')+'</small>':'<small>No way recorded yet</small>')+
+     (n>1?'<small>'+n+' ways</small>':'')+'</button>'}).join('')+'</div>'}).join('')+'</div>'}
  function lanesHTML(){const ds=dests();if(!Ln(ui.lane)){const q=openQs().find(x=>(x[0].go||{}).lane);ui.lane=q?q[0].go.lane:(LANES[0]&&LANES[0].id)}
   const side=matchMedia('(min-width:1100px)').matches,p=passHTML();
-  return'<div class="lm-split"><div class="lm-dests">'+ds.map(d=>destHTML(d)+(!side&&d.ls.some(l=>l.id===ui.lane)?p:'')).join('')+'</div>'+(side?p:'')+'</div>'}
+  if(ui.grid)return tabsHTML()+gridHTML()+p;
+  return tabsHTML()+'<div class="lm-split"><div class="lm-dests">'+ds.map(d=>destHTML(d)+(!side&&d.ls.some(l=>l.id===ui.lane)?p:'')).join('')+'</div>'+(side?p:'')+'</div>'}
  function toSort(){const out=[];PLACES.filter(p=>p.kind==='unknown'||p.kind==='region').forEach(p=>sellersOf(p.id).forEach(s=>out.push(s)));return out}
  function offHTML(){const ss=toSort();if(!ui.sellers||!ui.off||!ss.length)return'';
   return'<div class="lm-off"><p class="lm-caps">Not on the chart</p>'+ss.map(s=>LINKS[s]?'<button data-go="'+esc(LINKS[s])+'">'+esc(s)+'</button>':'<span>'+esc(s)+'</span>').join('')+'</div>'}
@@ -527,6 +562,7 @@ export function mountLogisticsMap(el,data,opts){
   if(d.fill){const i=d.fill.lastIndexOf(':');fill(d.fill.slice(0,i),d.fill.slice(i+1))}
   else if(d.fillkey)openKey(d.fillkey);
   else if(d.lane){closeSheet();pick(d.lane)}
+  else if(d.grid!==undefined){ui.grid=d.grid==='1';if(opts.onGrid)opts.onGrid(ui.grid);renderPanels()}
   else if(d.pick)pick(d.pick);
   else if(d.go){if(opts.onGo)opts.onGo(d.go)}
   else if(d.panel)runGap({go:{panel:d.panel}});
@@ -801,6 +837,7 @@ export function mountLogisticsMap(el,data,opts){
  if(!RM)loopRaf=requestAnimationFrame(loop);
 
  return{
+  grid(on){if(dead||ui.grid===!!on)return;ui.grid=!!on;renderPanels()},
   update(d){if(dead)return;load(d||{});viewsHTML();measure();buildGeom();renderPanels();render()},
   flyTo(id){flyView(id)},
   show:openStep,
