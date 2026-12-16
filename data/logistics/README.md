@@ -4,6 +4,10 @@ Each file in `lanes/` is one lane: goods leaving one country for another. The lo
 
 The goal (Adrian, 2026-12-15): a full, connected web of routes and distribution that lets the shop grow into new places. Some lanes are easy for teapots and hard for tea, some forwarders already do everything door to door, and some lanes nobody has tried yet. Each lane says which.
 
+## Pick up here
+
+Where shipping stands, what Adrian decided and the next steps in order: [todo/plans/shipping-routes.md](../../todo/plans/shipping-routes.md).
+
 ## Countries
 
 [countries.md](countries.md) is the grid of where tea can go from Bali and China: for each country, whether a person buying for themselves needs any papers, what a shop there needs, and the smallest and biggest amount each way carries. Check a country there before opening a lane to it, and write what a real parcel taught under it.
