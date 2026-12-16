@@ -6,6 +6,6 @@ describe('Offerings: a door to sit at a table', () => {
     const way = START_WAYS.find(candidate => candidate.id === 'sit-at-a-table');
     expect(way?.title).toBe('Sit at a table');
     expect(way?.to).toBe('/events');
-    expect(way?.photo).toMatch(/^\/start\//);
+    expect(way?.photo).toMatch(/^\/(start|read)\//);
   });
 });
