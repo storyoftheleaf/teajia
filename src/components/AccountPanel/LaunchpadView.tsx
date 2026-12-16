@@ -166,7 +166,7 @@ function HostTableTile({ onClose }: { onClose: () => void }) {
     >
       <span className="min-w-0">
         <span className="block font-display text-ui-24 text-tea-text group-hover:text-tea-gold">Host a table</span>
-        <span className="mt-1 block font-body text-ui-13 italic text-tea-text-sec">Free to host, and your record is yours.</span>
+        <span className="mt-1 block font-body text-ui-13 italic text-tea-text-sec">A table of your own, in a space you choose.</span>
       </span>
     </Button>
   );

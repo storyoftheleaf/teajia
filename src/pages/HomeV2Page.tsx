@@ -398,7 +398,7 @@ function HostTablePlate() {
         className="group block rounded-md border border-tea-border bg-tea-surface p-4 hover:border-tea-gold focus-visible:outline-tea-gold"
       >
         <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold`}>Host a table</h2>
-        <p className={`${BODY} mt-1 italic text-tea-text-sec`}>Free to host, and your record is yours.</p>
+        <p className={`${BODY} mt-1 italic text-tea-text-sec`}>A table of your own, in a space you choose.</p>
         <p className={`${BODY} italic text-tea-text-sec`}>Keep your tasting journal and tea chest here too.</p>
       </Link>
     </div>

@@ -4,7 +4,7 @@ import { openYourTable } from './helpers/navigation';
 test.use({ viewport: { width: 390, height: 844 } });
 
 const name = /^Host a table/;
-const line = 'Free to host, and your record is yours.';
+const line = 'A table of your own, in a space you choose.';
 const hostPath = '/account/host';
 const member = { sub: 'bo', email: 'bo@example.test', name: 'Bo', role: 'user', memberships: [], active_account_id: null };
 

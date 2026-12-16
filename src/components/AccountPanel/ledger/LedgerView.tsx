@@ -515,7 +515,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
 
   // ── Doors ───────────────────────────────────────────────────────────────
   const begins = [
-    ...(mayHost && myTables.length === 0 ? [{ id: 'host', title: 'Host a table', meta: 'Free to host, and your record is yours.', to: HOST_TABLE_PATH }] : []),
+    ...(mayHost && myTables.length === 0 ? [{ id: 'host', title: 'Host a table', meta: 'A table of your own, in a space you choose.', to: HOST_TABLE_PATH }] : []),
     ...(dispositionName === null ? [{ id: 'discover', title: 'Find your tea', meta: 'A few questions, and a first tea to try', to: '/discover' }] : []),
   ];
   const doors = (

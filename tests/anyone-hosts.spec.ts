@@ -294,7 +294,7 @@ for (const size of SIZES) {
           await host.page.goto('/');
           const plate = host.page.getByRole('link', { name: /^Host a table/ });
           await expect(plate).toHaveCount(1);
-          await expect(plate.getByText('Free to host, and your record is yours.', { exact: true })).toBeVisible();
+          await expect(plate.getByText('A table of your own, in a space you choose.', { exact: true })).toBeVisible();
           await assertNoOverflow(host.page, 'Home');
           await plate.click();
           await expect(host.page).toHaveURL(/\/account\/host$/);
@@ -954,7 +954,7 @@ for (const size of SIZES) {
           await person.page.goto(`${OFF_URL}/`);
           await person.page.waitForLoadState('networkidle');
           await expect(person.page.getByRole('link', { name: /^Host a table/ })).toHaveCount(0);
-          await expect(person.page.getByText('Free to host, and your record is yours.')).toHaveCount(0);
+          await expect(person.page.getByText('A table of your own, in a space you choose.')).toHaveCount(0);
         });
         await check(person, 'the hosting answer gives no door and no table can be made', `10-${tag}`, async () => {
           const answer = await api(person.page, '/api/me/hosting', { base: OFF_URL });

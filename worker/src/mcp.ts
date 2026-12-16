@@ -2992,7 +2992,10 @@ async function toolVoidInvoice(env: Env, auth: McpAuth, args: any) {
     'SELECT id, invoice_number, customer_name, customer_id, status, inventory_deducted,source_inquiry_id FROM invoices WHERE id = ? AND account_id = ?'
   ).bind(invoiceId, auth.accountId).first() as Record<string, any> | null;
   if (!invoice) return { error: 'invoice_not_found' };
-  if (invoice.source_inquiry_id) return { error: 'use_cancel_invoice_for_website_order' };
+  // A website order that took no stock and no payment has nothing to give
+  // back, so voiding it is the same as cancelling it: one that did goes
+  // through the Orders screen's cancel, which returns stock and marks refunds.
+  if (invoice.source_inquiry_id && Number(invoice.inventory_deducted) === 1) return { error: 'use_cancel_invoice_for_website_order' };
   if (invoice.status === 'Void') return { error: 'invoice_already_void' };
   const paid = await loadInvoiceLedgerTotals(env, [invoiceId]);
   if ((paid.get(invoiceId)?.paid_usd ?? 0) > 0) {
@@ -4626,7 +4629,7 @@ async function commitMarkInvoicePaid(env: Env, m: Extract<PendingMutation, { kin
     } else {
       const shipped = await env.DB.prepare(
         `UPDATE invoices SET status='Filled',fulfilled_at=COALESCE(fulfilled_at,datetime('now'))
-         WHERE id=? AND account_id=? AND status='Pending' AND inventory_deducted=1
+         WHERE id=? AND account_id=? AND status IN ('Draft','Pending') AND inventory_deducted=1
            AND fulfillment_claim_token IS NULL
            AND ${settledUsdSql('invoices')}
              >= COALESCE((SELECT SUM(quantity*price_at_sale) FROM invoice_line_items WHERE invoice_id=invoices.id),0)

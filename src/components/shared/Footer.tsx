@@ -81,7 +81,7 @@ function FooterLink({ label, to, href, className }: FooterLinkItem & { className
 function Invitation() {
   return (
     <Link to={tableDoor()} className={`${TYPOGRAPHY_CLASSES.label} inline-flex min-h-tap items-center text-tea-gold ${focusRing}`}>
-      <span className="underline decoration-1 underline-offset-8">Visit the tea table</span>
+      <span className="underline decoration-1 underline-offset-8">Come to the tea table</span>
     </Link>
   );
 }
