@@ -1,3 +1,4 @@
+import { listingNeedsEntryRefusal, readWisdomEntryRequests, requestWisdomEntry } from './wisdomEntryRequests';
 import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
@@ -3759,6 +3760,9 @@ async function applyProductUpdate(
     body.vendor_id = await resolveVendorId(env, body.vendor, body.origin_country, accountId);
   }
 
+  // "List anyway": Adrian's own way past the About this tea wait (worker/src/wisdomEntryRequests.ts).
+  const withoutEntry = body.without_entry === true;
+  delete body.without_entry;
   if (rejectUnknown) {
     const unknown = Object.keys(body).filter(k => !allowedColumns.has(k));
     if (unknown.length > 0) {
@@ -3823,6 +3827,11 @@ async function applyProductUpdate(
     const { error, code, details } = publication.refusal;
     return restError(409, error, code, details);
   }
+  // List in Shop waits for the tea's About this tea, the same rule set_tea_visibility keeps.
+  const entryRefusal = publication
+    ? await listingNeedsEntryRefusal(env, accountId, params.id, publicationPatchFromColumns(body), withoutEntry)
+    : null;
+  if (entryRefusal) return restError(409, entryRefusal.error, entryRefusal.code, entryRefusal.details);
   if (publication?.clearDraftVisibility) {
     body.is_public = 0;
     body.shown_in_shop = 0;
@@ -3982,6 +3991,26 @@ const handleUpdateProductVisibility: Handler = async (request, env, params) => {
   const ctx = await requireOwnerTier(request, env);
   if ('error' in ctx) return ctx.error;
   return applyProductUpdate(request, env, params, ctx, PRODUCT_VISIBILITY_UPDATE_COLUMNS, true, 'product.visibility_updated');
+};
+
+/** "Write it now": ask for a tea's About this tea (its Tea Wisdom entry) to be written. */
+const handleRequestWisdomEntry: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'publish');
+  if ('error' in ctx) return ctx.error;
+  const owned = await env.DB.prepare('SELECT id FROM products WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first();
+  if (!owned) return json({ error: 'Product not found' }, 404);
+  const body = await request.json().catch(() => ({})) as { list_when_ready?: unknown };
+  const saved = await requestWisdomEntry(env, ctx.accountId, params.id, getUserEmail(request) || null, body.list_when_ready !== false);
+  return json({ request: saved });
+};
+
+/** The open "Write it now" requests, for the Stock page's listing part. */
+const handleGetWisdomEntryRequests: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'stock');
+  if ('error' in ctx) return ctx.error;
+  const response = json(await readWisdomEntryRequests(env, ctx.accountId));
+  response.headers.set('Cache-Control', 'private, no-store');
+  return response;
 };
 
 /** Teas with stock and no cost yet, for Your Table's Your shop (needsCost.ts). */
@@ -34878,6 +34907,8 @@ const routes: [string, string, Handler][] = [
   ['PUT', '/api/products/:id/commercial', handleUpdateProductCommercial],
   ['PUT', '/api/products/:id/publication', handleUpdateProductPublication],
   ['PUT', '/api/products/:id/shown', handleUpdateProductVisibility],
+  ['POST', '/api/products/:id/wisdom-entry-request', handleRequestWisdomEntry],
+  ['GET', '/api/wisdom-entry-requests', handleGetWisdomEntryRequests],
   ['DELETE', '/api/products/:id', handleDeleteProduct],
   ['GET', '/api/products/:id/personal-offer', handlePersonalStockOffer],
   ['POST', '/api/products/:id/personal-offer', handlePersonalStockOffer],

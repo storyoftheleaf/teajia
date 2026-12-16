@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { Product } from '../../types';
+import type { ListingEntry } from './useListingEntry';
 
 type Gate = 'isPublic' | 'shownInShop';
 type ListingStock = Pick<Product, 'status' | 'isPublic' | 'shownInShop' | 'ordersPaused'>;
@@ -13,7 +14,7 @@ export function stockPublicationState({ status, isPublic, shownInShop, ordersPau
   return status === 'Sold Out' ? 'Visible · sold out' : 'Visible to customers';
 }
 
-export function StockPublication({ product, isOwner, canList, canPublish, canShowWhileCountPending, problem, save, markReady }: {
+export function StockPublication({ product, isOwner, canList, canPublish, canShowWhileCountPending, problem, save, markReady, entry, listAnyway }: {
   product: ListingStock;
   isOwner: boolean;
   canList: boolean;
@@ -22,6 +23,10 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
   problem?: string | null;
   save: (gate: Gate, value: boolean) => Promise<void>;
   markReady: () => Promise<void>;
+  /** Whether the tea's About this tea is written; listing waits for it. */
+  entry?: ListingEntry | null;
+  /** List it before its About this tea, on Adrian's own say. */
+  listAnyway?: (gate: Gate) => Promise<void>;
 }) {
   const saving = useRef(false);
   const [pending, setPending] = useState(false);
@@ -46,6 +51,9 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
     }
   };
 
+  // The switch that would put it in front of buyers waits for its About this tea.
+  const entryWait = !visible && available && !!entry && entry.state !== 'written' && !!listAnyway;
+  const liveGate: Gate | null = !isPublic && canList ? 'isPublic' : isPublic && !shownInShop && isOwner ? 'shownInShop' : null;
   const displayOnly = canShowWhileCountPending && isOwner && status === 'Active' && isPublic && !shownInShop;
   const action = (label: string, gate: Gate, value: boolean, primary = false) => (
     <button type="button"
@@ -67,6 +75,21 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
             : isPublic ? 'Only a shop owner can make this listing visible.' : 'Someone with publishing access must enable this listing.')}
         </p>
       )}
+      {entryWait && liveGate && !pending && (
+        <div data-testid="listing-entry-wait" className="space-y-2 rounded border border-tea-border p-3">
+          <p className="text-ui-13 text-tea-text">
+            {entry!.state === 'requested'
+              ? 'About this tea is being written. The tea goes on the shop by itself once it is ready.'
+              : 'About this tea is not written yet. It is the part of the page that explains what the tea is, and it goes on before the tea does.'}
+          </p>
+          <div className="flex flex-wrap items-center justify-end gap-x-2">
+            <button type="button" className="tap-target min-h-tap rounded px-3 text-ui-13 text-tea-text-sec hover:text-tea-text"
+              disabled={pending} onClick={() => void update(() => listAnyway!(liveGate))}>List it anyway</button>
+            {entry!.state === 'missing' && <button type="button" className="tap-target min-h-tap rounded px-3 text-ui-13 cta-solid"
+              disabled={pending} onClick={() => void update(entry!.request)}>Write it now</button>}
+          </div>
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-end gap-x-2">
         {status === 'Draft' && canList && (
           <button type="button" className="btn-primary tap-target"
@@ -74,8 +97,8 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
             {isPublic && shownInShop ? 'Activate Shop listing' : 'Mark ready'}
           </button>
         )}
-        {available && !isPublic && canList && action(shownInShop ? 'List in Shop' : 'Approve listing', 'isPublic', true, true)}
-        {available && isPublic && !shownInShop && isOwner && action(displayOnly ? 'Show with ordering paused' : 'Show in this shop', 'shownInShop', true, true)}
+        {available && !isPublic && canList && !(entryWait && shownInShop) && action(shownInShop ? 'List in Shop' : 'Approve listing', 'isPublic', true, true)}
+        {available && isPublic && !shownInShop && isOwner && !entryWait && action(displayOnly ? 'Show with ordering paused' : 'Show in this shop', 'shownInShop', true, true)}
         {visible && isOwner && action('Hide from this shop', 'shownInShop', false)}
         {isPublic && canList && action('Turn off listing', 'isPublic', false)}
         {!isPublic && shownInShop && isOwner && action('Hold at this shop', 'shownInShop', false)}

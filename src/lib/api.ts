@@ -1989,6 +1989,16 @@ export const api = {
     updateShown: async (id: string, shown: boolean) => {
       return putProductUpdate(id, '/shown', { shown_in_shop: shown });
     },
+    /** "List anyway": Adrian's own way past the About this tea wait (worker/src/wisdomEntryRequests.ts). */
+    listWithoutEntry: async (id: string, gate: 'isPublic' | 'shownInShop') => gate === 'isPublic'
+      ? putProductUpdate(id, '/publication', { is_public: true, without_entry: true })
+      : putProductUpdate(id, '/shown', { shown_in_shop: true, without_entry: true }),
+    /** "Write it now": ask for the tea's About this tea to be written, and listed once ready. */
+    requestWisdomEntry: async (id: string) => authedFetch(`${API_URL}/api/products/${encodeURIComponent(id)}/wisdom-entry-request`, {
+      method: 'POST', body: JSON.stringify({ list_when_ready: true }),
+    }),
+    wisdomEntryRequests: async (): Promise<{ to_write: Array<{ product_id: string }>; ready_to_list: Array<{ product_id: string }> }> =>
+      authedFetch(`${API_URL}/api/wisdom-entry-requests`),
     delete: async (id: string) => {
       return authedFetch(`${API_URL}/api/products/${id}`, {
         method: 'DELETE',

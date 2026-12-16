@@ -65,6 +65,17 @@ the three names, vendor by face, money, filing, Wisdom, then steps 2 to 7 here.
 
 ## 2. Three versions of his words
 
+**Start from what he has already said (Adrian, 2026-12-16, going with this
+recommendation).** Before asking him to tell the tea, gather every word he has
+already spoken or typed about it: the notes on its Curate card (`get_tea` with
+`source: curate`, the card's notes: voice notes from the stand, a fair or a
+tasting, newest last), its tasting notes, its fair import's words
+(`curate_history`), and anything he kept for it in chat (`list_kept`). If those
+hold enough to tell it, build the versions from them and say in one line where
+they came from ("from your notes at the fair and your tasting on 3 Dec"); he
+still picks one, and may add to it. Ask him to tell it only when nothing is there.
+A word he said about the seller's bag, label or price is never used (NEW-TEA.md).
+
 Clean the transcript first: drop the ums, false starts and repeats; fix spelling and
 the tea and place names (check them against the record and `shared/words.snapshot.json`);
 ask about a word you cannot make out rather than guessing.
