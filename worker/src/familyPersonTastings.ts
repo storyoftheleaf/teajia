@@ -154,7 +154,7 @@ const PUBLIC_PRODUCT_SQL = `SELECT p.id, COALESCE(NULLIF(p.given_name, ''), p.pr
         AND a.status = 'active' AND a.public_enabled = 1`;
 
 /**
- * The three reads behind personTastings, for a page that sends them inside one
+ * The three reads behind a person page's tastings, sent inside its one
  * batch: the shared tastings, the shared photographs, and the public teas any
  * of them could name (the same share and photograph filters, so one trip).
  */
