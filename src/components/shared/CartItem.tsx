@@ -138,7 +138,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
           {meta && isTea && <span aria-hidden="true">·</span>}
           {isTea && <span className="num">{fixedPack ? `${packGrams} g pack` : `${perGramExact(effectivePerGram)} per gram`}</span>}
         </p>
-        {priceChanged && <p role="status" className="font-body text-ui-13 text-tea-text">The price changed since you added this. This is today’s price.</p>}
+        {priceChanged && <p role="status" className="font-body text-ui-13 text-tea-text">The price changed since you added this.</p>}
       </div>
 
       {isTea && !fixedPack && (
