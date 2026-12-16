@@ -1,4 +1,4 @@
-import { useWisdomData } from '../../wisdom/reference/wisdomData';
+import { GENERATED_ENTRIES, useWisdomData } from '../../wisdom/reference/wisdomData';
 import React, { useState, useRef, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useScrollFade } from './alcove/hooks/useScrollFade';
@@ -43,7 +43,6 @@ import { resolveTermLabel } from '../../data/tastingTaxonomy';
 import { AlcoveWisdomPassages, AlcoveWisdomStyleReferences, useWisdomListing } from './alcove/AlcoveWisdomPassages';
 import { AlcoveComposedEntry } from './alcove/AlcoveComposedEntry';
 import { entryClaimUses } from '../../wisdom/reference/composedEntry';
-import { GENERATED_ENTRIES } from '../../wisdom/reference/generatedEntries';
 import { GENERATED_CLAIMS } from '../../wisdom/reference/wisdomData';
 import { EMPTY_LISTING_PASSAGES, resolveListingPassages } from '../../wisdom/reference/listingPassages';
 import { listingFactsFromInventoryItem } from '../../wisdom/reference/listingFacts';
