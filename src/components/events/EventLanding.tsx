@@ -1093,7 +1093,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           {showInterestOnly && (
             <div className="max-w-xs mx-auto space-y-5">
               {/* Recap link, shown for completed events */}
-              {isClosed && slug && (
+              {isClosed && ev.recap_published === true && slug && (
                 <button
                   onClick={() => navigate(`/event/${slug}/recap`)}
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-tea-border text-tea-text-sec text-xs font-semibold hover:text-tea-text hover:bg-tea-accent-sub transition-colors group"

@@ -84,3 +84,30 @@ describe('the first names at a table', () => {
     expect(await names(seed(), '?seat=seat-wira')).toEqual(['Wira']);
   });
 });
+
+// A finished table's link keeps opening: its guests return to it from Your sits.
+describe('a table its host has finished', () => {
+  const answer = async (lifecycle: string) => {
+    const db = new SqliteD1('migrations'); databases.push(db);
+    seedIdentity(db, { userId: 'host', accountId: 'shop' });
+    db.sqlite.exec(`
+      UPDATE accounts SET public_enabled = 1, status = 'active' WHERE id = 'shop';
+      INSERT INTO events (id, account_id, slug, title, event_date, status, lifecycle_status, public_visibility, total_capacity, address_text)
+      VALUES ('sit', 'shop', 'courtyard', 'Tea in the courtyard', '2026-12-01T18:00', 'closed', '${lifecycle}', 'unlisted', 8, 'Jalan Rahasia 7');
+    `);
+    return worker.fetch(new Request('https://app.test/api/events/courtyard/public'),
+      { DB: db } as never, { waitUntil: () => undefined } as never);
+  };
+
+  it('still answers at its own link, as closed, with no address', async () => {
+    const response = await answer('completed');
+    expect(response.status).toBe(200);
+    const text = await response.text();
+    expect(JSON.parse(text)).toMatchObject({ title: 'Tea in the courtyard', status: 'closed', recap_published: false });
+    expect(text).not.toContain('Jalan Rahasia');
+  });
+
+  it('stays gone when the host cancelled it', async () => {
+    expect((await answer('cancelled')).status).toBe(404);
+  });
+});

@@ -13069,6 +13069,10 @@ function privateHostDoorSql(env: Env): string {
   return `(NOT ${personalAccountSql('a')} OR ${sessionLinkHostSql(env)})`;
 }
 const PUBLIC_EVENT_DIRECT = "e.public_visibility IN ('public', 'unlisted')";
+// A table's own link opens while it is live and after its host has finished
+// it ('closed' with the table ended): the guests who sat come back to it from
+// Your sits and from the invitation they were sent. A cancelled one stays gone.
+const PUBLIC_EVENT_STILL_OPENS = "(e.status = 'active' OR (e.status = 'closed' AND e.lifecycle_status IN ('registration_closed', 'completed')))";
 const PUBLIC_EVENT_STORE = "e.public_visibility = 'public'";
 const PUBLIC_EVENT_DISCOVERY = "e.public_visibility = 'public' AND e.network_discovery = 1";
 
@@ -13099,11 +13103,13 @@ const handleGetEventBySlug: Handler = async (request, env, params) => {
             v.photos AS venue_photos,
             a.name AS account_name,
             a.location_country AS account_location_country,
-            ${personalAccountSql('a')} AS private_host, e.is_tasting
+            ${personalAccountSql('a')} AS private_host, e.is_tasting,
+            CASE WHEN ${publishedSitRecap} THEN 1 ELSE 0 END AS recap_published
      FROM events e
      JOIN accounts a ON a.id = e.account_id
      LEFT JOIN venues v ON v.id = e.venue_id AND v.account_id = e.account_id
-     WHERE e.slug = ? AND e.status = 'active'
+     WHERE e.slug = ?
+       AND ${PUBLIC_EVENT_STILL_OPENS}
        AND ${PUBLIC_EVENT_DIRECT} AND ${sessionLinkHostSql(env)}`
   ).bind(params.slug).first();
 
@@ -13212,6 +13218,8 @@ const handleGetEventBySlug: Handler = async (request, env, params) => {
     // Its circle or series by name, and a series' other sessions anyone may find (Launch 5, M4).
     // Only while circles are open; never an address, never a count.
     ...(await seriesAnswer(env, event)),
+    // Whether the finished table has a recap anyone may read, so the page links to one only then.
+    recap_published: Number(event.recap_published) === 1,
     confirmed_count: confirmedCount,
     offered_count: offeredCount,
     confirmed_names: confirmedNames,
