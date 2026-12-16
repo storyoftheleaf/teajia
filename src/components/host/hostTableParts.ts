@@ -95,11 +95,11 @@ export function hostTablePath(tableId: string): string {
   return `/account/host/${encodeURIComponent(tableId)}`;
 }
 
-export interface TableLink { key: 'recap' | 'tea-table' | 'card'; to: string; label: string }
+export interface TableLink { key: 'page' | 'recap' | 'tea-table' | 'card'; to: string; label: string }
 
 /**
- * Where a table's own page leads on (review U1-2, U1-14): the recap in Manage, the Tea Table, and
- * the card to print. One tap each from the page of the table, shown only when the part's own switch
+ * Where a table's own page leads on (review U1-2, U1-14): the page guests see, the recap in Manage,
+ * the Tea Table, and the card to print. One tap each from the page of the table, shown only when the part's own switch
  * is open and the person can use the place (Manage and the card are the shop owner's).
  */
 export function tableLinks(
@@ -107,6 +107,10 @@ export function tableLinks(
   open: { isAdmin: boolean; teaTable: boolean; card: boolean },
 ): TableLink[] {
   const links: TableLink[] = [];
+  // A table still held as a draft has no page yet.
+  if (table.slug && table.lifecycle_status !== 'draft') {
+    links.push({ key: 'page', to: `/event/${encodeURIComponent(table.slug)}`, label: 'See the table’s page' });
+  }
   if (open.isAdmin) {
     links.push({
       key: 'recap',
