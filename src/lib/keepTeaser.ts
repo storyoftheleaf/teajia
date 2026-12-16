@@ -9,6 +9,11 @@ export interface KeepTeaser {
   path: string;
   from: string;
   teas: { name: string; amount?: string }[];
+  /**
+   * An invoice keeps the whole order, and a cup on it is not a tea, so its
+   * head says "Keep your order" over the full list and counts nothing.
+   */
+  whole?: 'order';
 }
 
 const KEY = 'teajia.keepTeaser';

@@ -21,7 +21,7 @@ const KEEP_PARAM = 'keep';
 export function invoiceJoinPath(teaser: Omit<KeepTeaser, 'path'>, mode: 'signup' | 'signin' = 'signup'): string {
   const back = new URLSearchParams(window.location.search);
   back.set(KEEP_PARAM, '1');
-  holdKeepTeaser({ ...teaser, path: window.location.pathname });
+  holdKeepTeaser({ ...teaser, whole: 'order', path: window.location.pathname });
   holdReturnPlace();
   return authPagePath(mode, `${window.location.pathname}?${back.toString()}`);
 }

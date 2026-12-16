@@ -9,7 +9,7 @@ export function KeepTeaserHead({ keeping, className = 'mb-8' }: { keeping: KeepT
   return (
     <div className={className} data-testid="signup-keeping">
       <p className="label-caps text-tea-gold mb-2">From {keeping.from}</p>
-      <h1 className="h2">Keep your <span className="italic text-tea-readgold">{teaCountWords(keeping.teas.length)}</span></h1>
+      <h1 className="h2">Keep your <span className="italic text-tea-readgold">{keeping.whole ?? teaCountWords(keeping.teas.length)}</span></h1>
       <ul className="mt-4 border-t border-tea-border">
         {keeping.teas.map(tea => (
           <li key={`${tea.name}|${tea.amount}`} className="flex items-center gap-3 border-b border-tea-border py-2">
