@@ -15,6 +15,17 @@ Almost every country lets in a parcel of plain dried tea that a person bought **
 
 On the Bali side, a parcel leaves as a "barang kiriman" export through the post or a courier, which files the export declaration (PER-8/BC/2025). No export licence for a parcel (check at the Pos Indonesia counter that loose tea is accepted for EMS).
 
+## US, UK and EU: small parcels of Chinese tea (Adrian, 2026-12-16)
+
+Adrian: the buyers that matter are the US, UK and EU; small amounts, no certificates, better packaging; the tea is Chinese tea from his supply, not Bali tea. The tea's origin is China wherever it is posted from, so Bali gives no duty or paperwork advantage for these three, and China posts cheaper and faster to them. So US, UK and EU are served from China; Bali keeps Bali, Australia and nearby Asia.
+
+- **United States:** no certificate. Prior notice for each food parcel (couriers file it; mail tracking numbers required from May 2027). De minimis is suspended for every country, so every parcel pays duty. Chinese tea (0902) carries the Section 301 List 4A rate of 7.5% (third-party lookups, check HTSUS). Tea was taken off the reciprocal tariffs on 14 Nov 2025, the Supreme Court struck the IEEPA tariffs on 20 Feb 2026, and the 10% Section 122 surcharge that replaced them was reported to end 24 Jul 2026 (check CBP for the rate today).
+- **United Kingdom:** no duty on consignments up to £135, but an overseas seller selling to UK people must register for UK VAT from the first sale and charge 20% at checkout. Chinese tea sits on Great Britain's higher-risk list (official certificate and pre-export lab results for commercial loads, since 18 Dec 2024). The rules exempt non-commercial parcels to people not placed on the market up to 30 kg; a sale to a drinker is a grey zone, rarely stopped but it can be held.
+- **European Union:** VAT on every parcel: the seller charges it at checkout with an IOSS number (through an intermediary), or the buyer pays VAT plus a carrier fee at the door. Since 1 Jul 2026, a flat €3 customs duty per tariff line in each parcel up to €150 (one kind of tea = one line), until July 2028. Check whether Chinese tea is on the EU's increased-controls list today.
+- **Best way in:** a China shipper with small-parcel "tax paid" lines to all three, so the buyer gets no bill at the door. Packaging: sealed, labelled "tea, product of China, 100 g", value written honestly.
+
+Sources: [US agricultural exemption, Nov 2025](https://www.cmtradelaw.com/2025/11/trump-exempts-agricultural-products-from-ieepa-reciprocal-tariffs/); [IEEPA ruling and Section 122](https://natlawreview.com/article/us-supreme-court-invalidates-ieepa-tariffs-temporary-section-122-surcharge-now), [its end](https://www.exfreight.com/ieepa-reciprocal-tariffs-2025-2026-country-rates-and-importer-guide/); [Section 301 on tea](https://www.teaandcoffee.net/blog/23514/us-tariffs-on-chinese-tea-to-be-reduced/); [UK VAT for overseas sellers](https://www.gov.uk/guidance/vat-and-overseas-goods-sold-directly-to-customers-in-the-uk); [EU €3 duty](https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_en).
+
 ## The grid
 
 | Country | From Bali | Papers for a person buying for themselves | If the buyer is a shop |
@@ -53,7 +64,7 @@ On the Bali side, a parcel leaves as a "barang kiriman" export through the post 
 
 ## What to do first
 
-1. Post one real test parcel each to Australia, the US and the UK from Bali, and write here what the buyer paid at the door and how many days it took.
+1. Find China shippers with small "tax paid" parcels to the US, UK and EU, then post one test parcel to each and write here the real cost, the days, and any bill at the door.
 2. Ask at the Pos Indonesia counter in Bali: loose tea by EMS, any paper needed? Write the answer here with the date.
 3. Leave Singapore, Malaysia and Korea until a buyer there asks.
 
