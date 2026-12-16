@@ -10,11 +10,17 @@ const token = [
   'test-signature',
 ].join('.');
 
+// The tab that pressed Continue with Google holds this nonce; the worker hands it back.
+const nonce = 'tab-started-this-sign-in';
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(n => sessionStorage.setItem('teajia.googleSignInNonce', n), nonce);
+});
+
 test('Google return keeps the signed-in identity when the profile request is temporarily unavailable', async ({ page }) => {
   await page.route('**/api/**', route => route.fulfill({
     status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Temporarily unavailable' }),
   }));
-  await page.goto(`/?account=1#oauth_token=${token}`);
+  await page.goto(`/?account=1#oauth_token=${token}&oauth_nonce=${nonce}`);
   await expect(page.getByText('Google Reader', { exact: true }).and(page.locator('div'))).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toHaveCount(0);
   await expect(page).not.toHaveURL(/oauth_token/);
@@ -26,7 +32,15 @@ test('Google return discards a session explicitly rejected by the server', async
   await page.route('**/api/**', route => route.fulfill({
     status: 401, contentType: 'application/json', body: JSON.stringify({ error: 'Unauthorized' }),
   }));
-  await page.goto(`/?account=1#oauth_token=${token}`);
+  await page.goto(`/?account=1#oauth_token=${token}&oauth_nonce=${nonce}`);
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('teajia_token'))).toBeNull();
+});
+
+test('a Google token this tab did not ask for is dropped, not signed in', async ({ page }) => {
+  await page.route('**/api/**', route => route.fulfill({ status: 503, json: { error: 'Temporarily unavailable' } }));
+  await page.goto(`/?account=1#oauth_token=${token}&oauth_nonce=someone-elses-nonce`);
+  await expect(page.getByText('Google sign-in did not finish here. Please try again.')).toBeVisible();
+  await expect(page).not.toHaveURL(/oauth_token/);
+  expect(await page.evaluate(() => localStorage.getItem('teajia_token'))).toBeNull();
 });

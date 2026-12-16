@@ -62,7 +62,8 @@ test('all methods and signup links retain the same deep-link destination', async
 });
 
 test('Google callback to the canonical form completes the same destination without a covering account panel', async ({ page }) => {
-  await page.goto(`/signin?returnTo=${encodeURIComponent('/read?view=books#tea')}#oauth_token=${token}`);
+  await page.addInitScript(() => sessionStorage.setItem('teajia.googleSignInNonce', 'tab-nonce'));
+  await page.goto(`/signin?returnTo=${encodeURIComponent('/read?view=books#tea')}#oauth_token=${token}&oauth_nonce=tab-nonce`);
   await expect(page).toHaveURL('/read?view=books#tea');
   await expect(page.getByText('Logged in to your account', { exact: true })).toHaveCount(0);
 });
