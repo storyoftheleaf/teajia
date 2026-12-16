@@ -101,7 +101,7 @@ const FloatingField: React.FC<FloatingFieldProps> = ({
     <div className="relative mb-7">
       <label
         className={`absolute left-0 font-sans pointer-events-none transition-all duration-200 ${
-          isActive ? 'top-0 text-ui-11 tracking-wide text-tea-gold' : 'top-5 text-base text-tea-text/40'
+          isActive ? 'top-0 text-ui-11 tracking-wide text-tea-gold' : 'top-5 text-base text-tea-text-dim'
         }`}
       >
         {label}

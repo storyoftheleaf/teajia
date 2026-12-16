@@ -37,7 +37,7 @@ export function TablePiece({ kicker, title, sheet, children, actions, testId = '
   return (
     <article className="pt-12" data-testid={testId}>
       <p className="font-sans text-ui-11 font-medium uppercase tracking-[0.12em] text-tea-gold" data-testid="tea-table-kicker">{kicker}</p>
-      <h3 className="mt-1.5 mb-4 break-words font-display text-ui-28 leading-tight text-tea-text">{title}</h3>
+      <h2 className="mt-1.5 mb-4 break-words font-display text-ui-28 leading-tight text-tea-text">{title}</h2>
       {sheet}
       {(children || actions) && (
         <div className="mt-4 space-y-3">
@@ -156,11 +156,11 @@ export function SpacePiece({ space }: { space: PublicTeaSpace }) {
         )}
         {row.length > 0 && (
           <span className={`mt-0.5 grid gap-0.5 ${ROW_COLUMNS[row.length]}`} aria-hidden="true">
-            {row.map(src => <img key={src} src={mediaUrl(src)} alt="" loading="lazy" className="block aspect-square w-full object-cover" />)}
+            {row.map(src => <img key={src} src={mediaUrl(src)} alt="" loading="lazy" className={`block w-full object-cover ${ROW_SHAPE[row.length]}`} />)}
           </span>
         )}
         <span className="block px-4 pb-4 pt-4">
-          <span className="block font-sans text-ui-11 font-medium uppercase tracking-[0.12em] text-tea-gold" data-testid="tea-table-kicker">
+          <span className="block font-sans text-ui-11 font-medium uppercase tracking-[0.12em] text-tea-text-dim" data-testid="tea-table-kicker">
             A tea space{space.area ? <> · {space.area}</> : null}
           </span>
           <span className="mt-1.5 block break-words font-display text-ui-28 leading-tight text-tea-text group-hover:text-tea-gold-lt">{space.name}</span>
@@ -176,6 +176,9 @@ export function SpacePiece({ space }: { space: PublicTeaSpace }) {
 }
 
 const ROW_COLUMNS = ['', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3'];
+// One photograph under the lead runs as a wide strip, so a plate with one
+// keeps the height of a plate with three instead of doubling it.
+const ROW_SHAPE = ['', 'aspect-[3/1]', 'aspect-square', 'aspect-square'];
 
 /** The people who pour, side by side: portrait, name, their own line. */
 export function PeoplePiece({ people }: { people: ContributorListItem[] }) {

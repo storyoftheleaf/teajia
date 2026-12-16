@@ -240,8 +240,13 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
           {/* The opener's way in: the Start Here page, six paths into the
               practice, shown to everyone (Adrian, 2026-11-30: "one of the most
               important things"). */}
-          <p className={`${BODY} italic mt-5 text-tea-text-sec`}>
-            <Link to={OFFERINGS_PATH} className="inline-block py-2.5 -my-2.5 hover:text-tea-gold transition-colors duration-300">New to Teajia? Get Started</Link>
+          {/* The cover's one way forward reads as a link, not a caption: the
+              question stays quiet, the action stands upright and underlined. */}
+          <p className={`${BODY} mt-6 text-tea-text-sec`}>
+            <Link to={OFFERINGS_PATH} className="group inline-flex flex-wrap items-baseline gap-x-2 py-2.5 -my-2.5">
+              <span className="italic">New to Teajia?</span>{' '}
+              <span className="font-medium text-tea-text underline decoration-tea-gold/60 underline-offset-[6px] transition-colors duration-300 group-hover:text-tea-gold-lt group-hover:decoration-tea-gold-lt">Get Started</span>
+            </Link>
           </p>
         </div>
         <div className={`relative lg:col-start-3 min-h-[88vw] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>
@@ -338,10 +343,10 @@ const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => 
             Teajia is a home for tea. A place to source, study, and share with those who gather around the leaf.
           </p>
           <p className={`${BODY} italic mt-8 tracking-[0.06em] text-tea-text-sec`}>
-            <span className="not-italic font-semibold text-tea-gold">tea</span> · leaf and water
+            <span className="not-italic font-semibold text-tea-text">tea</span> · leaf and water
           </p>
           <p className={`${BODY} italic tracking-[0.06em] text-tea-text-sec`}>
-            <span className="not-italic font-semibold text-tea-gold">jiā</span> · one sound, three pillars…
+            <span className="not-italic font-semibold text-tea-text">jiā</span> · one sound, three pillars…
           </p>
           <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-5 max-w-[34ch] text-tea-text-sec`}>
             The jiā in Teajia brings together three Chinese characters, each pronounced jiā.

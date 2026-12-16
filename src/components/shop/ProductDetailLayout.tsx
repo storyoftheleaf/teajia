@@ -112,7 +112,8 @@ export function ProductDetailLayout({
         if (isAuthenticated) input.current?.click();
         else navigate(authPagePath('signup', pathname + search + hash));
       }}>
-      {emptyGallery ? '+ Add picture' : <Icons.Plus aria-hidden="true" />}
+      {/* The tile says what it is for, so it never reads as "more photos". */}
+      {emptyGallery ? '+ Add picture' : <span className="flex flex-col items-center gap-1"><Icons.Plus aria-hidden="true" /><span aria-hidden="true" className="text-ui-11 font-normal normal-case tracking-normal">Your photo</span></span>}
     </Button>
   );
   // The family's photographs join the shop's thumbnails in one strip, the add
