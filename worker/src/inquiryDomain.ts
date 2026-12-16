@@ -188,6 +188,11 @@ export function normalizeCartInquiry(body: Record<string, unknown>): CartInquiry
   if (!refNumber) return { ok: false, error: 'Order reference is required' };
   const refNumberError = inquiryFieldTooLong('Order reference', refNumber, INQUIRY_MAX_REF_NUMBER);
   if (refNumberError) return { ok: false, error: refNumberError };
+  // The reference is printed in the subject of the mail the shop sends to
+  // whatever address the caller gave. It is a code the site makes
+  // (TJ-20261216-1A2B3C4D), so it is held to a code's letters: no spaces, no
+  // links, nothing a stranger could use to write that subject line themselves.
+  if (!/^[A-Za-z0-9_-]+$/.test(refNumber)) return { ok: false, error: 'Order reference is not valid' };
 
   const totalUsd = Number(body.total_estimate_usd ?? body.total_usd);
   if (!Number.isFinite(totalUsd) || totalUsd < 0) {

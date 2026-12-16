@@ -330,6 +330,17 @@ describe('website order requests', () => {
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 1 });
   });
 
+  it('refuses a reference that is a sentence or a link, since it becomes an email subject', async () => {
+    const db = seed();
+    for (const ref_number of ['You have won, open evil.example/claim', 'TJ 1', 'http://evil.example']) {
+      const response = await create(db, payload({ ref_number }));
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'Order reference is not valid' });
+    }
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get()).toEqual({ n: 0 });
+    expect((await create(db, payload({ ref_number: 'TJ-20261216-1A2B3C4D' }))).status).toBe(201);
+  });
+
   it('rejects inconsistent pack counts before saving', async () => {
     const db = seed();
     const body = payload();
