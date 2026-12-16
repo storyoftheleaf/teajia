@@ -1,4 +1,5 @@
 import type { CellarItem, CellarPlacementRequest, PublicShelf, ShelfOfferInput, ShelfSettings } from './teaChestTypes';
+import type { NotebookEntry } from './notebookTypes';
 export type { CellarItem, CellarPlacementRequest, PublicShelf, PublicShelfItem, ShelfOfferInput, ShelfSettings, TeaChestAccount } from './teaChestTypes';
 import type { ShippingPaymentNotification } from './shippingNotification';
 export type { FavouriteArticle, FavouriteChestTea, FavouriteShopTea, MyFavourites } from './favouritesTypes';
@@ -4688,6 +4689,20 @@ export const api = {
     }> => {
       const res = await fetchWithTimeout(`${API_URL}/api/me/samples`, { headers: authHeaders() });
       return handleResponse(res);
+    },
+  },
+
+  // The notebook: everything a person shared, kept whole (worker/src/notebook.ts).
+  notebook: {
+    list: async (filter: { about?: string; kind?: string } = {}): Promise<{ entries: NotebookEntry[] }> => {
+      const params = new URLSearchParams();
+      if (filter.about) params.set('about', filter.about);
+      if (filter.kind) params.set('kind', filter.kind);
+      const query = params.toString();
+      return authedFetch(`${API_URL}/api/me/notebook${query ? `?${query}` : ''}`);
+    },
+    keep: async (entry: { words: string; source?: 'site' | 'voice' }): Promise<{ entry: NotebookEntry }> => {
+      return authedFetch(`${API_URL}/api/me/notebook`, { method: 'POST', body: JSON.stringify({ kind: 'words', ...entry }) });
     },
   },
 

@@ -4759,3 +4759,24 @@ BEGIN
     AND (source_compass_entry_id = NEW.id OR id = NEW.draft_product_id)
     AND (vendor_id IS NULL OR vendor_id = '' OR vendor_id = COALESCE(NULLIF(OLD.linked_customer_id, ''), NULLIF(OLD.vendor_id, '')));
 END;
+
+-- One place that keeps whatever a person shares, whole (migration 0190, worker/src/notebook.ts).
+CREATE TABLE IF NOT EXISTS notebook_entries (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  account_id TEXT,
+  kind TEXT NOT NULL CHECK (kind IN ('words', 'chat', 'photo', 'film', 'link')),
+  words TEXT,
+  media_url TEXT,
+  source TEXT NOT NULL DEFAULT 'assistant' CHECK (source IN ('assistant', 'voice', 'phone', 'site')),
+  source_label TEXT,
+  source_url TEXT,
+  about_json TEXT NOT NULL DEFAULT '[]',
+  said_at TEXT,
+  became_kind TEXT,
+  became_ref TEXT,
+  became_at TEXT,
+  kept_by_token TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_notebook_user_created ON notebook_entries(user_id, created_at DESC);

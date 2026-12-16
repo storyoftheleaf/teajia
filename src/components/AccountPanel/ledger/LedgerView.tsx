@@ -537,6 +537,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         <LedgerBlock id="site-doors" label="The site">
           <LedgerDoors doors={[
             ...(canReadAtlas ? [{ label: 'Tea atlas', to: ATLAS_ROOT }] : []),
+            { label: 'Notebook', to: '/account/notebook' },
             { label: 'Library', to: '/account/docs' },
             ...(siteProblemCount === 0 ? [{ label: 'Fixes', to: '/account/fixes' }] : []),
           ]} />

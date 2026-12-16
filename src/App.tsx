@@ -123,6 +123,7 @@ const DeveloperDocsPage = import.meta.env.DEV
     );
 const BriefingPage = lazyWithRetry(() => import('./pages/BriefingPage'));
 const SiteFixesPage = lazyWithRetry(() => import('./pages/SiteFixesPage'));
+const NotebookPage = lazyWithRetry(() => import('./pages/NotebookPage'));
 // Launch 2, a few hosts: both show nothing until src/lib/fewHosts.ts opens. No link leads here yet.
 const HostTablePage = lazyWithRetry(() => import('./pages/HostTablePage'));
 const ConnectAssistantPage = lazyWithRetry(() => import('./pages/ConnectAssistantPage'));
@@ -1295,6 +1296,7 @@ const AppContent = () => {
                 <Route path="/account/samples" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SampleHistoryPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/docs" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><DeveloperDocsPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/fixes" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SiteFixesPage /></Suspense></ErrorBoundary>} />
+                <Route path="/account/notebook" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><NotebookPage /></Suspense></ErrorBoundary>} />
                 {/* The short address (home board, host-1). */}
                 <Route path="/host" element={<Navigate to="/account/host" replace />} />
                 <Route path="/account/host" element={<ErrorBoundary><Suspense fallback={null}><HostTablePage /></Suspense></ErrorBoundary>} />
