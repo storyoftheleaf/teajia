@@ -3,6 +3,58 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "sichuan-dark:definition",
+    "pageId": "sichuan-dark",
+    "sectionKey": "definition",
+    "label": "What Sichuan border tea is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "南路边茶",
+        "pinyin": "nán lù biān chá",
+        "gloss": "southern-route border tea"
+      },
+      {
+        "original": "藏茶",
+        "pinyin": "zàng chá",
+        "gloss": "Tibetan tea"
+      },
+      {
+        "original": "边销茶",
+        "pinyin": "biān xiāo chá",
+        "gloss": "border-sale tea"
+      },
+      {
+        "original": "红苔",
+        "pinyin": "hóng tái",
+        "gloss": "red moss, reddish stem and shoot pieces"
+      },
+      {
+        "original": "康砖",
+        "pinyin": "kāng zhuān",
+        "gloss": "Kang brick"
+      },
+      {
+        "original": "金尖",
+        "pinyin": "jīn jiān",
+        "gloss": "Jinjian"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "Sichuan border tea is a dark tea made around Ya'an in western Sichuan and pressed into dense bricks for the Tibetan highlands. The trade has called it southern-route border tea, border-sale tea and, today, Ya'an Tibetan tea. It is made from mature leaf and red moss, the reddish stem and shoot pieces that come with the leaf, not from young buds. Coarse leaf was the choice for a tea that had to survive months on the road and then be boiled for hours. Two brick styles are sold today, Kangzhuan and Jinjian.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "sichuan-dark:kangzhuan-jinjian",
     "pageId": "sichuan-dark",
     "sectionKey": "kangzhuan-jinjian",
@@ -158,6 +210,53 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Sichuan border tea style kit",
     "text": "Tea from Ya'an went west for about a thousand years. Under the Tang and Song dynasties it was traded for Tibetan horses, and in the Song the state set up offices to run that trade. The Sichuan road ran from Ya'an to Kangding and on to Lhasa. Porters carried the bricks on their backs from Ya'an to Kangding, a walk of more than ten days, because the mountain track was too steep for loaded horses. At Kangding the tea was repacked and went on by mule and yak. Tibetans needed it every day, in a cold land where the diet is meat, butter and barley. Porters gave way to trucks in the middle of the twentieth century, when the highway to Tibet opened.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "single-bush:definition",
+    "pageId": "single-bush",
+    "sectionKey": "definition",
+    "label": "What single bush means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "single-bush"
+    },
+    "terms": [
+      {
+        "original": "单株",
+        "pinyin": "dānzhū",
+        "gloss": "single plant"
+      },
+      {
+        "original": "单丛",
+        "pinyin": "dāncóng",
+        "gloss": "single bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "What single bush means",
+    "text": "Single bush means the leaf of one bush was picked and made on its own, never mixed with leaf from other bushes. It is where Phoenix Dancong got its name: dancong means single bush. Today a named Dancong is mostly picked from many bushes of one strain, all grown from cuttings, so the name tells the strain. A tea from one bush alone is called dan zhu, single plant.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "single-bush:why-valued",
+    "pageId": "single-bush",
+    "sectionKey": "why-valued",
+    "label": "Why one bush stands apart",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "single-bush"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why one bush stands apart",
+    "text": "One bush has its own age, slope and soil, and nothing evens it out in the making. A lot from it is as large as one picking of one plant, so it is small, and it is not the same from year to year.",
     "sourceIds": [],
     "reviewState": "approved"
   },
@@ -334,6 +433,48 @@ export const PART: readonly PublicClaim[] = [
     "rev": 3,
     "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
     "text": "Sour citrus tea tells you the tea was cured inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tai-di-cha:definition",
+    "pageId": "tai-di-cha",
+    "sectionKey": "definition",
+    "label": "What garden bushes means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tai-di-cha"
+    },
+    "terms": [
+      {
+        "original": "台地茶",
+        "pinyin": "táidìchá",
+        "gloss": "terrace tea; garden bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "What garden bushes means",
+    "text": "Garden bushes, tai di cha in Chinese, terrace tea, are low tea plants set close in rows on terraces and kept clipped to about waist height, planted for yield and easy picking. In Yunnan most were planted from about the 1970s. They are the other end of the range from gushu, old trees left to grow tall.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tai-di-cha:reading",
+    "pageId": "tai-di-cha",
+    "sectionKey": "reading",
+    "label": "Reading the word",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tai-di-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Reading the word",
+    "text": "Garden does not mean poor tea. Most of the world's fine green, oolong and red tea is picked from garden bushes, where the care of the garden and the making decide the cup. In pu'er, where the age of the tree is prized, the word marks the plain end of the range.",
     "sourceIds": [],
     "reviewState": "approved"
   },
@@ -788,172 +929,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "tea-heads",
     "text": "Because of the pectin, tea heads give many infusions and a thick, smooth, sweet cup with little bitterness. Sellers name date and woody notes. They are brewed with a rinse first, and they often do not open fully.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tea-heads:definition",
-    "pageId": "tea-heads",
-    "sectionKey": "definition",
-    "label": "What tea heads are",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "heads",
-        "head"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老茶头",
-        "pinyin": "lǎo chátóu",
-        "gloss": "old tea heads"
-      },
-      {
-        "original": "茶头",
-        "pinyin": "chátóu",
-        "gloss": "tea heads"
-      },
-      {
-        "original": "自然沱",
-        "pinyin": "zìrán tuó",
-        "gloss": "natural tuo, a trade name"
-      }
-    ],
-    "rev": 1,
-    "scope": "tea-heads",
-    "text": "Tea heads are dense clumps of leaf that stick together while ripe pu’er is wet piled. They are sorted out after piling and sold on their own, loose or pressed, apart from the numbered grades of loose ripe tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tea-heads:formation",
-    "pageId": "tea-heads",
-    "sectionKey": "formation",
-    "label": "How they form",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "heads",
-        "head"
-      ]
-    },
-    "terms": [
-      {
-        "original": "果胶",
-        "pinyin": "guǒjiāo",
-        "gloss": "pectin"
-      }
-    ],
-    "rev": 1,
-    "scope": "tea-heads",
-    "text": "Pectin from the leaf, with heat and the weight of the pile, glues leaf into lumps, and microbes keep working inside them. After piling, workers pick the lumps out and try to loosen them. Lumps too tight to break without crushing the leaf are set aside as tea heads. They are about 0.8 to 1.5 percent of a batch.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tea-heads:old",
-    "pageId": "tea-heads",
-    "sectionKey": "old",
-    "label": "Why \"old\"",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou",
-      "process_in_name": [
-        "heads",
-        "head"
-      ]
-    },
-    "terms": [
-      {
-        "original": "堆味",
-        "pinyin": "duī wèi",
-        "gloss": "pile taste"
-      }
-    ],
-    "rev": 1,
-    "scope": "tea-heads",
-    "text": "The word old does not mean old raw leaf. Fresh tea heads smell strongly of the pile, so they are usually left some years before drinking, until that smell fades, and then they are called old tea heads.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tender-bud:common-impressions",
-    "pageId": "tender-bud",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bud-heavy ripe pu'er is described as sweet, smooth and soft, with golden down on the dry leaf.",
-    "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tender-bud:definition",
-    "pageId": "tender-bud",
-    "sectionKey": "definition",
-    "label": "What tender bud means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Tender bud means and where single bud, one bud one leaf and one bud two leaves sit on the picking ladder. Tea generally.",
-    "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tender-bud:on-pu-er",
-    "pageId": "tender-bud",
-    "sectionKey": "on-pu-er",
-    "label": "What it means on pu'er",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tender-bud"
-    },
-    "terms": [
-      {
-        "original": "嫩芽",
-        "pinyin": "nèn yá",
-        "gloss": "tender bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bud words on ripe pu'er (Gong Ting, golden bud) name sorted-out fine grades with golden tips, market names rather than picking standards.",
-    "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
     "sourceIds": [],
     "reviewState": "approved"
   }

@@ -237,6 +237,33 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "mother-tree",
+    "slug": "mother-tree",
+    "kind": "leaf_grade",
+    "label": "Mother tree",
+    "visibility": "public",
+    "nativeName": "母树",
+    "classOf": "any",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What mother tree means",
+        "sourceIds": []
+      },
+      {
+        "key": "where",
+        "label": "Where the word is used",
+        "sourceIds": []
+      },
+      {
+        "key": "why-valued",
+        "label": "Why it is prized",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "muzha",
     "slug": "muzha",
     "kind": "tea_area",

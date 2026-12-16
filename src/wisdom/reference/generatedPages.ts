@@ -2119,6 +2119,35 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "mother-tree",
+      "slug": "mother-tree",
+      "kind": "leaf_grade",
+      "label": "Mother tree",
+      "nativeName": "母树",
+      "classOf": "any",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What mother tree means",
+          "text": "Mother tree, mu shu, is the first plant a line of tea was taken from. Many named teas are no longer grown from seed but from cuttings or grafts of one chosen plant, so a whole slope can share one mother. On a tea, the words say the leaf was picked from that first plant itself, not from its younger offspring.",
+          "sourceIds": []
+        },
+        {
+          "key": "where",
+          "label": "Where the word is used",
+          "text": "Two teas use it most. In Phoenix Dancong, each named strain goes back to one chosen bush on Phoenix Mountain, and a few of those first trees, some of them hundreds of years old, are still picked and made on their own. In Wuyi, Da Hong Pao began with six old bushes on a cliff at Jiulongke; picking from them stopped in 2006, so a tea sold as from those mother trees today deserves doubt.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-valued",
+          "label": "Why it is prized",
+          "text": "There is only one of it. A mother tree is usually old and gives little leaf, so a lot from it is small by nature. Its cup is the oldest form of a plant that may now grow across a whole mountain.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "muzha",
       "slug": "muzha",
       "kind": "tea_area",
@@ -3031,6 +3060,29 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "single-bush",
+      "slug": "single-bush",
+      "kind": "leaf_grade",
+      "label": "Single bush",
+      "nativeName": "单株",
+      "classOf": "any",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What single bush means",
+          "text": "Single bush means the leaf of one bush was picked and made on its own, never mixed with leaf from other bushes. It is where Phoenix Dancong got its name: dancong means single bush. Today a named Dancong is mostly picked from many bushes of one strain, all grown from cuttings, so the name tells the strain. A tea from one bush alone is called dan zhu, single plant.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-valued",
+          "label": "Why one bush stands apart",
+          "text": "One bush has its own age, slope and soil, and nothing evens it out in the making. A lot from it is as large as one picking of one plant, so it is small, and it is not the same from year to year.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "sticky-rice",
       "slug": "sticky-rice",
       "kind": "leaf_grade",
@@ -3100,6 +3152,29 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "common-impressions",
           "label": "What people often notice",
           "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "tai-di-cha",
+      "slug": "tai-di-cha",
+      "kind": "leaf_grade",
+      "label": "Garden bushes",
+      "nativeName": "台地茶",
+      "classOf": "any",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What garden bushes means",
+          "text": "Garden bushes, tai di cha in Chinese, terrace tea, are low tea plants set close in rows on terraces and kept clipped to about waist height, planted for yield and easy picking. In Yunnan most were planted from about the 1970s. They are the other end of the range from gushu, old trees left to grow tall.",
+          "sourceIds": []
+        },
+        {
+          "key": "reading",
+          "label": "Reading the word",
+          "text": "Garden does not mean poor tea. Most of the world's fine green, oolong and red tea is picked from garden bushes, where the care of the garden and the making decide the cup. In pu'er, where the age of the tree is prized, the word marks the plain end of the range.",
           "sourceIds": []
         }
       ]

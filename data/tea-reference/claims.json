@@ -19007,6 +19007,204 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "mother-tree:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "mother-tree"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "母树",
+          "pinyin": "mǔshù",
+          "gloss": "mother tree"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What mother tree means",
+          "text": "Mother tree, mu shu, is the first plant a line of tea was taken from. Many named teas are no longer grown from seed but from cuttings or grafts of one chosen plant, so a whole slope can share one mother. On a tea, the words say the leaf was picked from that first plant itself, not from its younger offspring.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mother-tree:where",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "mother-tree"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Where the word is used",
+          "text": "Two teas use it most. In Phoenix Dancong, each named strain goes back to one chosen bush on Phoenix Mountain, and a few of those first trees, some of them hundreds of years old, are still picked and made on their own. In Wuyi, Da Hong Pao began with six old bushes on a cliff at Jiulongke; picking from them stopped in 2006, so a tea sold as from those mother trees today deserves doubt.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mother-tree:why-valued",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "mother-tree"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Why it is prized",
+          "text": "There is only one of it. A mother tree is usually old and gives little leaf, so a lot from it is small by nature. Its cup is the oldest form of a plant that may now grow across a whole mountain.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "single-bush:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "single-bush"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "单株",
+          "pinyin": "dānzhū",
+          "gloss": "single plant"
+        },
+        {
+          "original": "单丛",
+          "pinyin": "dāncóng",
+          "gloss": "single bush"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What single bush means",
+          "text": "Single bush means the leaf of one bush was picked and made on its own, never mixed with leaf from other bushes. It is where Phoenix Dancong got its name: dancong means single bush. Today a named Dancong is mostly picked from many bushes of one strain, all grown from cuttings, so the name tells the strain. A tea from one bush alone is called dan zhu, single plant.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "single-bush:why-valued",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "single-bush"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Why one bush stands apart",
+          "text": "One bush has its own age, slope and soil, and nothing evens it out in the making. A lot from it is as large as one picking of one plant, so it is small, and it is not the same from year to year.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tai-di-cha:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tai-di-cha"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "台地茶",
+          "pinyin": "táidìchá",
+          "gloss": "terrace tea; garden bushes"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What garden bushes means",
+          "text": "Garden bushes, tai di cha in Chinese, terrace tea, are low tea plants set close in rows on terraces and kept clipped to about waist height, planted for yield and easy picking. In Yunnan most were planted from about the 1970s. They are the other end of the range from gushu, old trees left to grow tall.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tai-di-cha:reading",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tai-di-cha"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Reading the word",
+          "text": "Garden does not mean poor tea. Most of the world's fine green, oolong and red tea is picked from garden bushes, where the care of the garden and the making decide the cup. In pu'er, where the age of the tree is prized, the word marks the plain end of the range.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }

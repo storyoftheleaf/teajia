@@ -6,6 +6,7 @@
 // The tea's own facts are rungs too: valuable facts are never dropped, and a
 // fact's source is kept for our records, never said on the page (Adrian, 2026-12-15).
 import type { WisdomNeed, WisdomNeedKind, WisdomNeedState } from './wisdomNeeds';
+import { PLANT_KIND_PAGE } from '../../lib/plantFacts';
 
 export type LadderId = 'plant' | 'place' | 'making' | 'time' | 'flavor' | 'story';
 
@@ -60,8 +61,10 @@ export const PLANT_NAME_WORDS: Record<string, readonly string[]> = {
   garden: ['garden'],
 };
 
-/** Which ladder a Wisdom need sits on. A grade page can be a plant (gushu, wild) or a note (sticky rice). */
-const GRADE_LADDER: Record<string, LadderId> = { gushu: 'plant', wild: 'plant', 'sticky-rice': 'flavor' };
+/** Which ladder a Wisdom need sits on. A grade page can be a plant (every plant kind's page) or a note (sticky rice). */
+const GRADE_LADDER: Record<string, LadderId> = {
+  ...Object.fromEntries(Object.values(PLANT_KIND_PAGE).map(page => [page, 'plant' as const])), 'sticky-rice': 'flavor',
+};
 const NEED_LADDER: Record<Exclude<WisdomNeedKind, 'name'>, LadderId> = {
   style: 'making', place: 'place', grade: 'making', process: 'making', producer: 'story', named: 'story',
 };

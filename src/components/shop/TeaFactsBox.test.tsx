@@ -31,6 +31,15 @@ describe('TeaFactsBox', () => {
     expect(html).not.toContain('Da Ye');
   });
 
+  it('opens a plant kind’s own Wisdom page from the figure and the line (Adrian, 2026-12-16)', () => {
+    const html = renderToStaticMarkup(<MemoryRouter>
+      <TeaFactsBox facts={facts} title="Provenance" head={{ plant: { value: '300', label: 'year mother tree', to: '/wisdom/grade/mother-tree', words: 'mother tree' } }}
+        summary="Picked from the Jilong Kan mother tree itself: Dancong, an oolong from Phoenix Mountain." />
+    </MemoryRouter>);
+    expect(html).toMatch(/tea-facts__figure"><a[^>]*href="\/wisdom\/grade\/mother-tree"[^>]*>300<\/a>/);
+    expect(html).toMatch(/href="\/wisdom\/grade\/mother-tree"[^>]*>mother tree<\/a> itself/);
+  });
+
   it('keeps the ledger for a piece that is not a tea', () => {
     expect(render()).toContain('tea-facts__ledger');
   });
