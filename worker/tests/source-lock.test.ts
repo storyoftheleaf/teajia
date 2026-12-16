@@ -152,6 +152,7 @@ describe('the source lock', () => {
       ...walk('public/', /\.(json|csv|txt|xml|html|md|svg|webmanifest)$/),
       ...walk('data/logistics/', /\.md$/),
       ...walk('data/tea-reference/pages/', /\.(json|md)$/),
+      ...walk('data/tea-reference/entries/', /\.json$/),
       ...walk('src/wisdom/generated/', /\.(ts|json)$/),
       ...walk('src/wisdom/reference/', /\.(ts|json)$/).filter(f => !/\.test\.ts$/.test(f)),
       ...walk('functions/', /\.json$/),
