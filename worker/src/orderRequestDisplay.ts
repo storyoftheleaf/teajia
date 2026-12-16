@@ -53,7 +53,3 @@ export function catalogueItemsOnly(
 ): Array<Record<string, unknown>> {
   return serverPricedItems(items, lines).filter((_, index) => Boolean(lines[index]?.product_id && lines[index]?.name));
 }
-
-export function itemsTotalUsd(items: Array<Record<string, unknown>>): number {
-  return cents(items.reduce<number>((sum, item) => sum + (typeof item.totalPrice === 'number' ? item.totalPrice : 0), 0));
-}

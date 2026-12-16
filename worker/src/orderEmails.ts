@@ -15,6 +15,19 @@ export function emailEscape(value: unknown): string {
     .replace(/"/g, '&quot;');
 }
 
+/**
+ * The name a mail to the buyer's address greets. The address and the name are
+ * both whatever the caller typed, so a "name" that is really a link or a
+ * sentence is not repeated to it under the shop's letterhead: it is greeted
+ * plainly instead.
+ */
+export function emailGreetingName(name: string): string {
+  const clean = name.replace(/\s+/g, ' ').trim();
+  const looksLikeAName = clean.length > 0 && clean.length <= 60
+    && !/[\/\\@<>]|:\/\/|www\.|\.[a-z]{2,}(\b|$)/i.test(clean);
+  return looksLikeAName ? clean : 'there';
+}
+
 export function formatMoney(amount: number, currency: string): string {
   const safe = Number.isFinite(amount) ? amount : 0;
   try {

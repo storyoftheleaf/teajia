@@ -355,6 +355,34 @@ describe('website order requests', () => {
     }
   });
 
+  it('repeats nothing the caller wrote in the mail to the address the caller gave', async () => {
+    const mails: Array<{ to: string; html: string }> = [];
+    vi.stubGlobal('fetch', vi.fn(async (_url: unknown, init?: RequestInit) => {
+      const sent = JSON.parse(String(init?.body ?? '{}'));
+      mails.push({ to: String(sent.to), html: String(sent.html) });
+      return Response.json({ id: 'mail' });
+    }));
+    const forged = (source: string, token: string) => {
+      const body = payload({ source, tracking_token: token, customer_name: 'Claim your prize at http://evil.example', customer_contact: 'victim@example.com' });
+      body.items[0].name = 'You have won';
+      body.items.push({ name: 'Visit evil.example today', custom: true, category: 'tea', storeSlug: 'shop', quantityGrams: 50, packGrams: 50, packs: 1, pricePerGram: 0, totalPrice: 0 } as never);
+      return body;
+    };
+    for (const [source, token] of [['website', TOKEN], ['whatsapp', 'privatewhatsappordertoken0000000000002']]) {
+      mails.length = 0;
+      expect((await create(seed(), forged(source, token), true)).status).toBe(201);
+      const toBuyer = mails.find(mail => mail.to === 'victim@example.com')!;
+      expect(toBuyer.html).toContain('Hello there,');
+      expect(toBuyer.html).toContain('Red tea');
+      expect(toBuyer.html).toContain('$14.00');
+      expect(toBuyer.html).not.toContain('evil.example');
+      expect(toBuyer.html).not.toContain('You have won');
+      // The seller still reads what was asked for, in their own inbox.
+      const toStore = mails.find(mail => mail.to === 'store@example.com')!;
+      expect(toStore.html).toContain('Visit evil.example today');
+    }
+  });
+
   it('refuses a reference that is a sentence or a link, since it becomes an email subject', async () => {
     const db = seed();
     for (const ref_number of ['You have won, open evil.example/claim', 'TJ 1', 'http://evil.example']) {

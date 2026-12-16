@@ -70,6 +70,8 @@ describe('the email a filled order sends', () => {
     await vi.waitFor(() => expect(mails).toHaveLength(1));
     const [mail] = mails;
     expect(mail.to).toBe('mei@example.com');
+    // "Reply to this email" reaches the seller.
+    expect(mail.reply_to).toBe('hello@hillhouse.test');
     // The teas' own names, escaped; never a row that only says "Item".
     expect(mail.html).toContain('Cinnamon &lt;Rock&gt;');
     expect(mail.html).toContain('Clay pot');
@@ -162,6 +164,8 @@ describe('the buyer hears when the seller says the money came', () => {
     expect(mails[0].subject).toBe('Hill House Tea: payment received for TJB-7');
     expect(mails[0].html).toMatch(/Received<\/td><td[^>]*>\$50\.00</);
     expect(mails[0].html).toMatch(/Still owing<\/td><td[^>]*>Nothing</);
+    // "Reply to this message" reaches the seller.
+    expect(mails[0].reply_to).toBe('hello@hillhouse.test');
     // The same tap again changes nothing and writes to nobody.
     await asOwner(db, '/api/invoices/inv/mark-paid', { request_id: 'mark-paid-0001' });
     expect(mails).toHaveLength(1);

@@ -16,8 +16,8 @@ import type { PublicProductReader } from './sessionTeas';
 import {
   PERSONAL_SELLER_WAITING, PERSONAL_SELLER_WAITING_CODE, personalSellerApproved, personalSellerApprovedSql, setPersonalSellerApproval,
 } from './personalSellerApproval';
-import { serverPricedItems } from './orderRequestDisplay';
-import { emailEscape, finishAfterResponse, formatMoney, fulfillmentEmailHtml } from './orderEmails';
+import { catalogueItemsOnly, serverPricedItems } from './orderRequestDisplay';
+import { emailEscape, emailGreetingName, finishAfterResponse, formatMoney, fulfillmentEmailHtml } from './orderEmails';
 import { ORDER_NOTICE_ACCOUNT_SQL, orderNoticeRecipient, recordMissingSellerAddress, type OrderNoticeAccount } from './orderNoticeRecipient';
 import { servePrivateSubjectPhotos } from './privateSubjectPhotos';
 import { createMemberPrivateSitsHandler } from './memberPrivateSits';
@@ -7295,11 +7295,12 @@ const handleFulfillInvoice: Handler = async (request, env, _params, executionCtx
     );
     // The email reads the invoice as its pay page does: the teas under their
     // own names, the discount apart, and the ledger's word on what has been paid.
-    const [emailLines, emailDiscount, ledgerInvoice, ledgerTotals] = await Promise.all([
+    const [emailLines, emailDiscount, ledgerInvoice, ledgerTotals, noticeAccount] = await Promise.all([
       loadPayLinkTeaLines(env, invoice_id, accountId),
       readInvoiceDiscount(env, accountId, invoice_id),
       loadLedgerInvoice(env, invoice_id, accountId),
       loadInvoiceLedgerTotals(env, [invoice_id]),
+      env.DB.prepare(ORDER_NOTICE_ACCOUNT_SQL).bind(accountId).first() as Promise<OrderNoticeAccount | null>,
     ]);
     const emailMoney = invoiceMoney(
       ledgerInvoice?.total_usd ?? lineTotalUsd + (Number((invoice as any).shipping_cost_usd) || 0),
@@ -7334,7 +7335,8 @@ const handleFulfillInvoice: Handler = async (request, env, _params, executionCtx
       outstandingUsd: emailMoney.outstanding_usd,
       orderUrl,
       payUrl: payment?.short_url ?? payment?.pay_url ?? null,
-    })));
+    // "Reply to this email" reaches the seller, by the order notice's own rule.
+    }), orderNoticeRecipient(noticeAccount, env.SENDER_EMAIL) || undefined));
   }
 
   return json({ success: true });
@@ -16874,6 +16876,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
       const serverSubtotalUsd = roundUsd(lines.reduce((sum, line) => sum + line.quantity * line.price_at_sale, 0));
       // The saved request, its order page and its emails show the shop's prices, not the basket's.
       const pricedItemsJson = JSON.stringify(serverPricedItems(normalized.value.items as Array<Record<string, unknown>>, lines));
+      const buyerItemsJson = JSON.stringify(catalogueItemsOnly(normalized.value.items as Array<Record<string, unknown>>, lines));
       const shipping = null as { usd: number; packedGrams: number } | null;
       const pickup = pickupRequested && accountId === env.SHOP_PICKUP_ACCOUNT_ID && !deliveryAddress;
       const livePayPal = !personalSeller && accountId === env.PAYPAL_LIVE_ACCOUNT_ID && paypalLiveEnabled(request,env);
@@ -17009,7 +17012,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
       }
       const emailSent = !checkout && await sendOrderRequestEmails(env, {
           accountId, source, customerName: name, contact, phone: customerPhone,
-          location: location || null, itemsJson: pricedItemsJson,
+          location: location || null, itemsJson: pricedItemsJson, customerItemsJson: buyerItemsJson,
           totalUsd: serverSubtotalUsd, currency: normalized.value.currency,
           message: requestMessage, reference: normalized.value.refNumber,
           trackingToken: normalized.value.trackingToken,
@@ -17047,7 +17050,12 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         normalized.value.refNumber, tokenHash, requestFingerprint,
       ).run();
       // Tell the store, and tell the customer. Best-effort: the order is saved
-      // either way, and a mail failure must never fail it.
+      // either way, and a mail failure must never fail it. The buyer's copy
+      // carries only the shop's own teas at the shop's prices; when the
+      // basket cannot be priced it carries no lines at all.
+      const buyerItemsJson = await pricedRequestLines(env, accountId, normalized.value.items as Array<Record<string, any>>, null)
+        .then(priced => JSON.stringify(catalogueItemsOnly(normalized.value.items as Array<Record<string, unknown>>, priced)))
+        .catch(() => '[]');
       const emailSent = await sendOrderRequestEmails(env, {
         accountId,
         source,
@@ -17056,6 +17064,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         phone,
         location: location || null,
         itemsJson: normalized.value.itemsJson,
+        customerItemsJson: buyerItemsJson,
         totalUsd: normalized.value.totalUsd,
         currency: normalized.value.currency,
         message,
@@ -17131,6 +17140,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
     phone,
     location: null,
     itemsJson: itemsStr,
+    customerItemsJson: '[]',
     totalUsd,
     currency: currency,
     message,
@@ -24783,6 +24793,12 @@ function orderAcknowledgementEmailHtml(input: {
   const rows = orderRequestRows(input.lines, input.rate, input.currency);
   const totalRow = `<tr><td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24">Total</td>` +
     `<td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24;text-align:right">${emailEscape(formatMoney(input.totalUsd * input.rate, input.currency))}</td></tr>`;
+  // No table when there is no line the shop itself priced: nothing of the caller's is repeated.
+  const table = input.lines.length
+    ? `<table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e8e0d4;margin-bottom:24px">
+    ${rows}${totalRow}
+  </table>`
+    : '';
   const track = input.trackingUrl
     ? `<a href="${emailEscape(input.trackingUrl)}" style="display:inline-block;padding:12px 24px;background:#a8874d;color:#f5f0eb;text-decoration:none;font-size:13px;letter-spacing:0.08em">
     Follow your order
@@ -24796,13 +24812,11 @@ function orderAcknowledgementEmailHtml(input: {
 <tr><td>
   <p style="font-size:22px;font-weight:bold;color:#3a2e24;margin:0 0 4px">${emailEscape(input.storeName)}</p>
   <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#9a8672;margin:0 0 32px">Order received</p>
-  <p style="font-size:15px;color:#3a2e24;margin:0 0 8px">Hello ${emailEscape(input.customerName)},</p>
+  <p style="font-size:15px;color:#3a2e24;margin:0 0 8px">Hello ${emailEscape(emailGreetingName(input.customerName))},</p>
   <p style="font-size:14px;color:#7a6a56;line-height:1.6;margin:0 0 24px">
     Your order request has reached us. The store will review availability, then reply with the total and delivery or pickup arrangements before payment is due.
   </p>
-  <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e8e0d4;margin-bottom:24px">
-    ${rows}${totalRow}
-  </table>
+  ${table}
   <p style="font-size:13px;color:#7a6a56;margin:0 0 24px">Your reference is <strong style="color:#3a2e24">${emailEscape(input.reference)}</strong>. Please quote it when you write to us.</p>
   ${track}
   <p style="font-size:12px;color:#9a8672;margin-top:32px;line-height:1.6">
@@ -24824,6 +24838,12 @@ async function sendOrderRequestEmails(env: Env, input: {
   phone: string | null;
   location: string | null;
   itemsJson: string;
+  /**
+   * The lines the buyer's own copy may carry: only teas the shop lists, named
+   * and priced by the worker (catalogueItemsOnly). The mail goes to whatever
+   * address the caller typed, so nothing the caller wrote is repeated in it.
+   */
+  customerItemsJson: string;
   totalUsd: number;
   currency: string;
   message: string | null;
@@ -24870,7 +24890,7 @@ async function sendOrderRequestEmails(env: Env, input: {
     if (input.phone) contactLines.push({ label: 'WhatsApp or phone', value: input.phone });
     if (input.location) contactLines.push({ label: 'Location', value: input.location });
 
-    const subject = `${storeName}: order request from ${input.customerName}, ${formatMoney(input.totalUsd * rate, displayCurrency)}`;
+    const subject = `${storeName}: order request from ${input.customerName.replace(/\s+/g, ' ')}, ${formatMoney(input.totalUsd * rate, displayCurrency)}`;
     storeDelivery = sendEmail(env, ownerRecipient, subject, inquiryNotificationEmailHtml({
       storeName,
       customerName: input.customerName,
@@ -24886,13 +24906,14 @@ async function sendOrderRequestEmails(env: Env, input: {
   }
 
   if (contactIsEmail) {
+    const customerLines = orderRequestLines(input.customerItemsJson);
     customerDelivery = sendEmail(env, input.contact, `${storeName}: we have your order ${input.reference}`, orderAcknowledgementEmailHtml({
       storeName,
       customerName: input.customerName,
-      lines,
+      lines: customerLines,
       rate,
       currency: displayCurrency,
-      totalUsd: input.totalUsd,
+      totalUsd: customerLines.reduce((sum, line) => sum + line.amountUsd, 0),
       reference: input.reference,
       // /order/:ref is keyed by the tracking token, which is the only value
       // that resolves there. The ref number does not.
@@ -25068,8 +25089,8 @@ async function sendPaymentConfirmedEmail(env: Env, input: {
   if(await suppressVerificationNotifications(env.DB,input.invoice.account_id))return;
   if (!env.SENDER_EMAIL || !env.RESEND_API_KEY) return;
   const [account, customer, inquiry] = await Promise.all([
-    env.DB.prepare('SELECT name FROM accounts WHERE id = ?')
-      .bind(input.invoice.account_id).first() as Promise<{ name?: string | null } | null>,
+    env.DB.prepare(ORDER_NOTICE_ACCOUNT_SQL)
+      .bind(input.invoice.account_id).first() as Promise<({ name?: string | null } & OrderNoticeAccount) | null>,
     input.invoice.customer_id
       ? env.DB.prepare('SELECT name, email FROM customers WHERE id = ? AND account_id = ?')
         .bind(input.invoice.customer_id, input.invoice.account_id)
@@ -25098,6 +25119,8 @@ async function sendPaymentConfirmedEmail(env: Env, input: {
       // Their order history is the link that always resolves.
       ordersUrl: `${appOrigin(env)}/account/orders`,
     }),
+    // "Reply to this message" reaches the seller, by the order notice's own rule.
+    orderNoticeRecipient(account, env.SENDER_EMAIL) || undefined,
   );
 }
 
