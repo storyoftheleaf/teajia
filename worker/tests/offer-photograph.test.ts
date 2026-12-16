@@ -117,3 +117,15 @@ describe('offer_photograph', () => {
     expect(db.sqlite.prepare('SELECT share_state, offered_at FROM member_photographs').get()).toEqual({ share_state: 'private', offered_at: null });
   });
 });
+
+describe('the AR Create trace', () => {
+  it('remembers which AR Create source an offered photograph came from', async () => {
+    const db = await makeDb();
+    const media = bucket();
+    const args = { product_id: 'tea-1', image_base64: asBase64(PHOTO), mime_type: 'image/jpeg', ar_source_id: 'src_7', ar_source_hash: 'h1' };
+    const preview = await call(db, media, args);
+    const done = await call(db, media, { ...args, confirm: preview.confirmation_token });
+    expect(db.sqlite.prepare('SELECT teajia_kind, teajia_id, ar_source_id, ar_source_hash FROM ar_handoffs').get())
+      .toEqual({ teajia_kind: 'member_photograph', teajia_id: done.photograph_id, ar_source_id: 'src_7', ar_source_hash: 'h1' });
+  });
+});

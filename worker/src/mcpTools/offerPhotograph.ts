@@ -26,6 +26,7 @@ import {
 } from '../../../src/lib/familyContract';
 import { inspectJpeg } from '../familyJpeg';
 import { ensureFamilyPage } from '../familyPages';
+import { arRef, recordArHandoff } from '../keptInbox';
 import { readAgentPhoto } from './curatePhotos';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope, type TicketPayload } from './tickets';
@@ -45,6 +46,8 @@ interface OfferTicket extends TicketPayload {
   productId: string;
   digest: string;
   share: 'private' | 'offered';
+  arSourceId: string | null;
+  arSourceHash: string | null;
 }
 
 type ProductRow = {
@@ -110,6 +113,7 @@ async function offerPhotograph(rawEnv: ToolEnv, auth: ToolAuth, args: any): Prom
   if (!confirm) {
     const token = await issueTicket<OfferTicket>(env, {
       kind: 'offer_photograph', accountId: auth.accountId, userId: auth.userId, productId: product.id, digest, share,
+      arSourceId: arRef(args?.ar_source_id), arSourceHash: arRef(args?.ar_source_hash),
     }, auth.tokenId);
     return previewEnvelope({
       action: 'offer_photograph',
@@ -165,6 +169,9 @@ async function offerPhotograph(rawEnv: ToolEnv, auth: ToolAuth, args: any): Prom
   if (!changes) {
     return { error: 'photo_limit', message: `A person keeps up to ${FAMILY_PHOTOS_PER_TEA} photographs of one tea and ${FAMILY_PHOTOS_PER_DAY} a day. Nothing was changed.` };
   }
+  if (ticket.arSourceId) {
+    await recordArHandoff(env.DB, { accountId: product.account_id, userId: auth.userId }, { kind: 'member_photograph', id }, { id: ticket.arSourceId, hash: ticket.arSourceHash });
+  }
   // Offering puts it on the author's own page; the first share makes that page.
   if (share === 'offered') {
     const person = await env.DB.prepare('SELECT id, email, name FROM users WHERE id = ?').bind(auth.userId)
@@ -199,6 +206,8 @@ const defs: ToolDefinition[] = [
         image_base64: { type: 'string', description: 'Or the photograph itself.' },
         mime_type: { type: 'string', description: 'With image_base64: image/jpeg, image/png, image/webp or image/heic.' },
         share: { type: 'string', enum: ['offered', 'private'], description: 'Default offered.' },
+        ar_source_id: { type: 'string', description: 'Optional: the AR Create source this photograph came from, kept as its trace.' },
+        ar_source_hash: { type: 'string', description: 'Optional: that source\'s hash.' },
         confirm: { type: 'string', description: 'The confirmation_token from the preview.' },
       },
       required: ['product_id'],
