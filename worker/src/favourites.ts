@@ -2,6 +2,7 @@ import { INWARD_ORDERS_PAUSED_SQL } from '../../shared/catalog/inwardOrders';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { buildPublicProductHref } from '../../src/lib/publicProductNavigation';
 import { personalSellerApprovedSql } from './personalSellerApproval';
+import { SHOWN_TEA_NAME_SQL } from './publicLinkTea';
 
 // Launch 4, favourites in three kinds (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, K3).
 //
@@ -43,7 +44,7 @@ export async function listFavourites(db: D1Database, userId: string) {
         ORDER BY f.created_at DESC, a.id`
     ).bind(userId).all(),
     db.prepare(
-      `SELECT p.id, p.product_name AS name, p.type, p.image_url, p.slug, a.slug AS account_slug,
+      `SELECT p.id, ${SHOWN_TEA_NAME_SQL} AS name, p.type, p.image_url, p.slug, a.slug AS account_slug,
               MIN(uf.created_at) AS kept_at
          FROM user_favorites uf
          JOIN products p ON p.id = uf.item_id AND (uf.account_id IS NULL OR uf.account_id = p.account_id)
