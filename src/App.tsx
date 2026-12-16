@@ -103,10 +103,6 @@ const OrderHistoryPage = lazyWithRetry(() => import('./pages/OrderHistoryPage'))
 const TeaCreditPage = lazyWithRetry(() => import('./pages/TeaCreditPage'));
 const OrderDetailPage = lazyWithRetry(() => import('./pages/OrderDetailPage'));
 const SampleHistoryPage = lazyWithRetry(() => import('./pages/SampleHistoryPage'));
-// Three looks for the home page's closing section, development only.
-const FooterMeaningPreview = import.meta.env.DEV
-  ? lazyWithRetry(() => import('./pages/preview/footerMeaning/FooterMeaningPreview'))
-  : null;
 // Tea Wisdom listing pilot: fixtures and stubbed API calls, development only.
 const WisdomPilotPreview = import.meta.env.DEV
   ? lazyWithRetry(() => import('./pages/preview/wisdomPilot/WisdomPilotPreview'))
@@ -1308,7 +1304,6 @@ const AppContent = () => {
                   <Route path="/design/palette-preview" element={<ErrorBoundary><Suspense fallback={null}><PalettePreviewPage /></Suspense></ErrorBoundary>} />
                   <Route path="/design/article-editor" element={<ErrorBoundary><Suspense fallback={null}><ArticleEditorHarness /></Suspense></ErrorBoundary>} />
                   <Route path="/design/system" element={<ErrorBoundary><Suspense fallback={null}><DesignSystemShowcase /></Suspense></ErrorBoundary>} />
-                  {FooterMeaningPreview && <Route path="/preview/footer-meaning" element={<ErrorBoundary><Suspense fallback={null}><FooterMeaningPreview /></Suspense></ErrorBoundary>} />}
                   {WisdomPilotPreview && <Route path="/preview/wisdom-pilot/*" element={<ErrorBoundary><Suspense fallback={null}><WisdomPilotPreview /></Suspense></ErrorBoundary>} />}
                 </>)}
                 <Route path="/events" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><EventsPage /></Suspense></ErrorBoundary>} />
