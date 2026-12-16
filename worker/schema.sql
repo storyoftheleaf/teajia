@@ -4645,7 +4645,9 @@ CREATE TABLE IF NOT EXISTS stock_places (
   position    INTEGER NOT NULL DEFAULT 0,
   archived_at TEXT,
   created_at  TEXT NOT NULL DEFAULT (datetime('now')),
-  updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+  updated_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  -- Where the place is (migration 0194): a region from shared/shipRegions.ts.
+  region      TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_stock_places_account ON stock_places(account_id, position);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_stock_places_account_name

@@ -157,8 +157,11 @@ export const LogisticsMapPage: React.FC = () => {
       onNote: (slot, laneId) => setNote(slot && laneId ? { slot, laneId } : null),
       onGo: href => navigate(href),
       onSheet: id => setSheetRef.current(id),
+      // A tea's "Where it can go" opens its lane: ?lane=bali-us.
+      lane: new URLSearchParams(window.location.search).get('lane'),
     });
     map.current.show(sheetRef.current || null);
+    if (new URLSearchParams(window.location.search).get('lane')) requestAnimationFrame(() => el.current?.querySelector('[data-lm=pass]')?.scrollIntoView({ block: 'start' }));
     return () => { map.current?.destroy(); map.current = null; };
     // Mounted once the logistics read lands; later reads go through update().
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -22,6 +22,7 @@
  * `stock_place_moves` keeps the history of every change to the split.
  */
 
+import { HOLDING_REGIONS, shipRegion } from '../../shared/shipRegions';
 import { clean, fitSplit, isRefusal, moveBetween, setAmounts, shiftPlace, stockColumn, type SplitRefusal, type StockPlace, type StockSplit } from '../../shared/stockSplit';
 
 export * from '../../shared/stockSplit';
@@ -36,9 +37,9 @@ export function cleanPlaceName(value: unknown): string | null {
 }
 
 export async function listStockPlaces(db: D1Database, accountId: string): Promise<StockPlace[]> {
-  const rows = await db.prepare(`SELECT id, name, position FROM stock_places
+  const rows = await db.prepare(`SELECT id, name, position, region FROM stock_places
     WHERE account_id = ? AND archived_at IS NULL ORDER BY position, created_at, id`).bind(accountId).all();
-  return ((rows.results ?? []) as any[]).map(row => ({ id: String(row.id), name: String(row.name), position: Number(row.position) }));
+  return ((rows.results ?? []) as any[]).map(row => ({ id: String(row.id), name: String(row.name), position: Number(row.position), region: row.region == null ? null : String(row.region) }));
 }
 
 /** A place by id or by name (any case), among the account's current places. */
@@ -214,8 +215,8 @@ export async function saveProductSplit(
 }
 
 /** Rename, reorder or retire a place. A retired place's stock reads as "not placed yet". */
-export async function updateStockPlace(db: D1Database, accountId: string, placeId: string, patch: { name?: unknown; position?: unknown; archived?: unknown }) {
-  const place = await db.prepare('SELECT id, name, position FROM stock_places WHERE id = ? AND account_id = ? AND archived_at IS NULL').bind(placeId, accountId).first<StockPlace>();
+export async function updateStockPlace(db: D1Database, accountId: string, placeId: string, patch: { name?: unknown; position?: unknown; archived?: unknown; region?: unknown }) {
+  const place = await db.prepare('SELECT id, name, position, region FROM stock_places WHERE id = ? AND account_id = ? AND archived_at IS NULL').bind(placeId, accountId).first<StockPlace>();
   if (!place) return { status: 404, value: { error: 'Stock place not found' } };
   if (patch.archived === true) {
     await db.batch([
@@ -230,8 +231,18 @@ export async function updateStockPlace(db: D1Database, accountId: string, placeI
   if (!Number.isInteger(position) || position < 0) return { status: 400, value: { error: 'position must be a whole number, 0 or more' } };
   const clash = findPlace(await listStockPlaces(db, accountId), name);
   if (clash && clash.id !== placeId && clash.name.toLowerCase() === name.toLowerCase()) return { status: 409, value: { error: `There is already a place called ${clash.name}.` } };
-  await db.prepare(`UPDATE stock_places SET name = ?, position = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ?`).bind(name, position, placeId, accountId).run();
-  return { status: 200, value: { place: { id: placeId, name, position } } };
+  // Where the place is: a holding region, or null to say it is not known.
+  let region = place.region ?? null;
+  if (patch.region !== undefined) {
+    if (patch.region === null || patch.region === '') region = null;
+    else {
+      const found = shipRegion(patch.region);
+      if (!found || !found.holds) return { status: 400, value: { error: `region must be one of ${HOLDING_REGIONS.map(r => r.id).join(', ')}, or empty` } };
+      region = found.id;
+    }
+  }
+  await db.prepare(`UPDATE stock_places SET name = ?, position = ?, region = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ?`).bind(name, position, region, placeId, accountId).run();
+  return { status: 200, value: { place: { id: placeId, name, position, region } } };
 }
 
 // ── A movement at a place, for doors that write the total themselves ──

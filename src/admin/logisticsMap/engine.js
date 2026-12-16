@@ -332,7 +332,7 @@ export function mountLogisticsMap(el,data,opts){
 
  /* ---------- data ---------- */
  let PLACES,ROUTES,BORDERS,PARCEL,GAPS,VIEWS,FX,CURS,F,LANES,LINKS;
- const ui={kg:1,m3:.15,mode:'all',lane:null,off:false,sellers:false};let uiInit=false;
+ const ui={kg:1,m3:.15,mode:'all',lane:(opts&&opts.lane)||null,off:false,sellers:false};let uiInit=false;
  function load(d){
   PLACES=d.places||[];ROUTES=d.routes||[];BORDERS=d.borders||{};PARCEL=d.parcel||null;GAPS=d.gaps||[];LANES=d.lanes||[];LINKS=d.sellerLinks||{};
   VIEWS=d.views&&d.views.length?d.views:[{id:'globe',label:'Globe',centre:[120,6]}];
