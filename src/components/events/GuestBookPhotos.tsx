@@ -22,7 +22,7 @@ export function GuestBookEntries({ notes, photos, credential, identity, cacheKey
 }) {
   const [page, setPage] = useState(0);
   const entries = groupGuestBookEntries(notes, photos);
-  if (!entries.length) return <p className="mt-2 text-ui-13 text-tea-text-sec">No entries have been included yet.</p>;
+  if (!entries.length) return null;
   const currentPage = Math.min(page, Math.ceil(entries.length / PAGE_SIZE) - 1);
 
   return (
