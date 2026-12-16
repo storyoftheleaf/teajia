@@ -7,6 +7,33 @@ import { ORDERS_PAUSED_MESSAGE } from '../../../lib/shopPurchase';
 import { useAppStore } from '../../../lib/store';
 import { AmountCellList, buildTeaAmountCells, TeaAmountList, type TeaAmountCell } from './TeaAmountList';
 import { Button } from '../../shared/Button';
+import { SaveCollectionPicker } from '../SaveCollectionPicker';
+
+/**
+ * The heart is Keep, the same action as the Keep button in the tea's box
+ * (Adrian, 2026-12-16: "either keeping it for yourself or keeping it for a
+ * collection that shares"). A tap keeps it and shows the same note; holding
+ * opens the collections.
+ */
+function KeepHeart({ id, name, kept, toggle, className, children }: { id: string; name: string; kept: boolean; toggle: (id: string) => void; className: string; children: React.ReactNode }) {
+  return (
+    <SaveCollectionPicker productId={id} name={name}>
+      {hold => (
+        <button
+          {...hold.props}
+          type="button"
+          className={className}
+          data-active={kept}
+          onClick={() => { if (hold.swallowClick()) return; toggle(id); hold.afterTap(kept); }}
+          aria-label={kept ? 'Kept' : 'Keep'}
+          aria-pressed={kept}
+        >
+          {children}
+        </button>
+      )}
+    </SaveCollectionPicker>
+  );
+}
 
 interface StockStatus {
   label: string;
@@ -394,16 +421,9 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
         <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-long-total={resolvedTotal(addTotalUsd).length > 6 || undefined}>
           {/* Keep and share come first on a phone; the desk puts them last. */}
           {!(dockedSoldOut && isTea) && <div className="alcove-dock-icons flex shrink-0 items-center">
-            <button
-              type="button"
-              className="alcove-dock-icon tap-target"
-              data-active={favorited}
-              onClick={() => toggleFavoriteTea(item.id)}
-              aria-label={favorited ? 'Remove from favorites' : 'Add to favorites'}
-              aria-pressed={favorited}
-            >
+            <KeepHeart id={item.id} name={item.name} kept={favorited} toggle={toggleFavoriteTea} className="alcove-dock-icon tap-target">
               <Heart size={17} color="currentColor" fill={favorited ? 'currentColor' : 'none'} strokeWidth={1.4} />
-            </button>
+            </KeepHeart>
             <button type="button" className="alcove-dock-icon tap-target" onClick={handleShare} aria-label="Share">
               <Share size={17} strokeWidth={1.4} />
             </button>
@@ -520,21 +540,14 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
           </div>
         ) : (
         <div className="flex min-h-tap shrink-0 items-center justify-center border border-tea-border px-1.5">
-          <button
-            type="button"
-            className="alcove-icon-btn"
-            data-active={favorited}
-            onClick={() => toggleFavoriteTea(item.id)}
-            aria-label={favorited ? 'Remove from favorites' : 'Add to favorites'}
-            aria-pressed={favorited}
-          >
+          <KeepHeart id={item.id} name={item.name} kept={favorited} toggle={toggleFavoriteTea} className="alcove-icon-btn">
             <Heart
               size={13}
               color="currentColor"
               fill={favorited ? 'currentColor' : 'none'}
               strokeWidth={1.6}
             />
-          </button>
+          </KeepHeart>
           {isAdmin && isTea && !sellUnit && (
             <>
               {DIVIDER}

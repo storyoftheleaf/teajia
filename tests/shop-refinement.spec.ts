@@ -244,16 +244,15 @@ test('loads stored product photos in the gallery and enlarged viewer', async ({ 
   await page.route('https://media.teajia.co/gallery/**', route => route.fulfill({ status: 404 }));
 
   const photos = [
-    { id: 'tea-1', name: 'Moonlight White', label: 'View Moonlight White image 1 larger', path: '/api/media/gallery/moonlight.jpg' },
-    { id: 'tea-1', name: 'Moonlight White', label: 'View Moonlight White image 2 larger', path: '/api/media/gallery/moonlight-side.jpg?v=2' },
+    // A tea page puts one photo in the large place; a small one tapped swaps in (AlcoveGallery, look 2).
+    { id: 'tea-1', name: 'Moonlight White', label: 'View Moonlight White larger', path: '/api/media/gallery/moonlight.jpg' },
+    { id: 'tea-1', name: 'Moonlight White', label: 'View Moonlight White larger', path: '/api/media/gallery/moonlight-side.jpg?v=2', swapIn: 'Show photo 2 of 2 in the large place' },
     { id: 'ware-1', name: 'Field Gaiwan', label: 'Enlarge photo 1 of Field Gaiwan', path: '/api/media/gallery/gaiwan.jpg' },
   ];
   for (const photo of photos) {
     await page.goto(`/shop/product/${photo.id}`);
     const thumbnail = page.getByRole('button', { name: photo.label });
-    if (photo.label.includes('image 2') && (page.viewportSize()?.width ?? 0) < 768) {
-      await page.getByRole('button', { name: 'View photo 2 of 2', exact: true }).click();
-    }
+    if ('swapIn' in photo) await page.getByRole('button', { name: photo.swapIn, exact: true }).click();
     const source = new URL(photo.path, page.url()).href;
     const image = thumbnail.getByRole('img');
     await thumbnail.scrollIntoViewIfNeeded();
@@ -340,13 +339,13 @@ test.describe('refined public shop', () => {
     await expect(page.getByRole('button', { name: 'View Grounded Shou' })).toBeVisible();
   });
 
-  test('the Saved shelf opens its drawer on All likes, and a guest is offered no collections', async ({ page }) => {
+  test('the Saved shelf opens its drawer on All kept, and a guest is offered no collections', async ({ page }) => {
     await page.getByRole('tab', { name: 'Kept', exact: true }).click();
     const bar = page.getByTestId('shop-bar');
     await expect(bar).toHaveCount(1);
     const collections = bar.getByRole('group', { name: 'Collections' });
     await expect(collections.getByRole('button')).toHaveCount(1);
-    await expect(collections.getByRole('button', { name: 'All likes', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(collections.getByRole('button', { name: 'All kept', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(bar.getByRole('button', { name: 'New collection' })).toHaveCount(0);
   });
 
