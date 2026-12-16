@@ -11,7 +11,7 @@ import { anyoneHostsOpen } from '../../lib/anyoneHosts';
 import type { HostedTableGuest } from '../../lib/hostingApi';
 import { GuestBookPrivate } from './GuestBookPrivate';
 import { PhoneNumberInput } from '../shared/PhoneNumberInput';
-import { HostTableRecap } from './HostTableRecap';
+import { HostTableRecap, hostedTableRecapKey } from './HostTableRecap';
 import { sessionMoment } from '../../../shared/sessionEnd';
 import { hostSmallText, hostTableQueryKey, thanksSends, hostText, tableHasBegun, type HostTablePartProps } from './hostTableParts';
 
@@ -100,7 +100,11 @@ function MarkWhoCame({ tableId, title, guests }: { tableId: string; title: strin
   const save = useMutation({
     mutationFn: () => api.tables.markWhoCame(tableId, [...chosen]),
     retry: false,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) }),
+    // Saving who came finishes the table, which is what opens the recap box below: read it again too.
+    onSuccess: () => Promise.all([
+      queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) }),
+      queryClient.invalidateQueries({ queryKey: hostedTableRecapKey(tableId) }),
+    ]),
   });
   const toggle = (id: string) => setChosen(current => {
     const next = new Set(current);

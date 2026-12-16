@@ -12,9 +12,12 @@ import { api } from '../../lib/api';
 import { recapPath } from '../../lib/publicSitConnections';
 import { hostSmallText, hostText } from './hostTableParts';
 
+/** The recap's query, so saving who came (which finishes the table) can read it again. */
+export const hostedTableRecapKey = (tableId: string) => ['hosted-table-recap', tableId];
+
 export function HostTableRecap({ tableId }: { tableId: string }) {
   const queryClient = useQueryClient();
-  const key = ['hosted-table-recap', tableId];
+  const key = hostedTableRecapKey(tableId);
   const recap = useQuery({ queryKey: key, queryFn: () => api.tables.recap(tableId) });
   const [words, setWords] = useState('');
   const saved = recap.data?.words ?? '';
