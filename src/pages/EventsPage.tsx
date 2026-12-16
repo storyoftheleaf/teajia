@@ -10,11 +10,13 @@ import { useStepParam } from '../hooks/useStepParam';
 import { recapPath } from '../lib/publicSitConnections';
 import { sessionClock } from '../../shared/sessionClock';
 import { SitPiece } from '../components/teaTable/TablePieces';
+import { contactPath } from '../lib/contact';
 import { WhatThereIs, tableDoors, useSitsOnTheTable } from '../components/teaTable/WhatThereIs';
 
 /** With no table ahead, this many of the newest sits lead as whole pieces. */
 const LEAD_SITS = 3;
-const ASK_FOR_A_SEAT = `mailto:hello@teajia.com?subject=${encodeURIComponent('A seat at a table')}`;
+// The Contact page (WhatsApp, email, a note on the page): a mail link does nothing in an in-app browser or on a phone with no mail set up.
+const ASK_FOR_A_SEAT = contactPath('a seat at a table');
 
 // ── Date helpers ─────────────────────────────────────────────────────────────
 // The table's own clock, the one the invitation shows (shared/sessionClock.ts).
@@ -313,7 +315,7 @@ const EventsPage: React.FC = () => {
             day still has a way forward. */}
         {quiet && (
           <p className="mt-12 text-center">
-            <a className="btn-primary" href={ASK_FOR_A_SEAT}>Ask for a seat</a>
+            <Link className="btn-primary" to={ASK_FOR_A_SEAT}>Ask for a seat</Link>
           </p>
         )}
 

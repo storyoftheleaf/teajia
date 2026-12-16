@@ -30,3 +30,19 @@ export function resolveContactChannels(input: {
     unavailable: digits.length < 7 && !email.includes('@'),
   };
 }
+
+/**
+ * The Contact page, carrying what the person is writing about ("a seat at a
+ * table", "Yan Jinwen's classes"). The page puts those words into WhatsApp,
+ * the email subject and the note, so nobody has to say twice why they came.
+ */
+export function contactPath(about?: string): string {
+  const words = (about ?? '').trim();
+  return words ? `/contact?about=${encodeURIComponent(words)}` : '/contact';
+}
+
+/** What a Contact address says the person is writing about, as plain short words, or null. */
+export function contactAbout(search: string): string | null {
+  const words = (new URLSearchParams(search).get('about') ?? '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  return words || null;
+}

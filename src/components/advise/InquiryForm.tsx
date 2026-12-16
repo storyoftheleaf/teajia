@@ -23,6 +23,8 @@ interface InquiryFormProps {
   note?: boolean;
   /** On a note, the other ways to reach Teajia, shown at its top for anyone who would rather use their own app. */
   elsewhere?: React.ReactNode;
+  /** On a note, the words it opens with when nothing is written yet ("About a seat at a table: "). */
+  opening?: string;
 }
 
 /** What InquiryNote draws from; the form keeps the draft, the checks and the sending. */
@@ -87,7 +89,7 @@ export function inquiryMailto(data: InquiryFormData): string {
   return `mailto:hello@teajia.com?subject=${encodeURIComponent(`Tea inquiry from ${data.name}`)}&body=${encodeURIComponent(body)}`;
 }
 
-export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, preselect, note, elsewhere }) => {
+export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, preselect, note, elsewhere, opening }) => {
   const [formData, setFormData] = useState<InquiryFormData>(() => emptyInquiry(preselect));
   const [service, setService] = useState<ServiceKey | null>(() => serviceForInterest(preselect));
   const [guidanceAnswers, setGuidanceAnswers] = useState<GuidanceAnswers>({});
@@ -134,11 +136,11 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
         const chosenService = serviceForInterest(preselect) ?? savedService
           ?? restoredForm.interests.map(interest => serviceForInterest(interest)).find(Boolean) ?? null;
         // A note has its own topics and no service: a draft from the services form keeps only its words.
-        setFormData(note ? { ...restoredForm, interests: restoredForm.interests.filter(isNoteTopic) } : restoredForm);
+        setFormData(note ? { ...restoredForm, interests: restoredForm.interests.filter(isNoteTopic), vision: restoredForm.vision || opening || '' } : restoredForm);
         setService(note ? null : chosenService);
         setGuidanceAnswers(!note && draft?.guidanceService === chosenService ? restoreGuidanceAnswers(draft.guidanceAnswers, chosenService) : {});
       } catch {
-        setFormData(emptyInquiry(preselect));
+        setFormData(note && opening ? { ...emptyInquiry(preselect), vision: opening } : emptyInquiry(preselect));
         setService(serviceForInterest(preselect));
         setGuidanceAnswers({});
       }
