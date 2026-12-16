@@ -47,7 +47,7 @@ describe.each(['schema', 'migrations'] as const)('Curate through completed sale 
     expect((await request('/api/s/flow-shop/products', undefined, 'GET', '')).some((row: any) => row.id === productId)).toBe(false);
     await request(`/api/products/${productId}/publication`, { status: 'Active' }, 'PUT');
     await request(`/api/products/${productId}/publication`, { is_public: true }, 'PUT');
-    await request(`/api/products/${productId}/shown`, { shown_in_shop: true }, 'PUT');
+    await request(`/api/products/${productId}/shown`, { shown_in_shop: true, without_entry: true }, 'PUT');
     const shelf = await request('/api/s/flow-shop/products', undefined, 'GET', '');
     expect(shelf.find((row: any) => row.id === productId)).toBeTruthy();
     const tracking = 'localcuratetosaleprivatetrackingtoken123456789';
