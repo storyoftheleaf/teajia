@@ -32,9 +32,12 @@ export function resolveContactChannels(input: {
 }
 
 /**
- * The Contact page, carrying what the person is writing about ("a seat at a
- * table", "Yan Jinwen's classes"). The page puts those words into WhatsApp,
- * the email subject and the note, so nobody has to say twice why they came.
+ * The Contact page, carrying what the person is writing about ("classes with
+ * Yan Jinwen"). The page puts those words into WhatsApp, the email subject
+ * and the note, so nobody has to say twice why they came. Writing to Teajia
+ * is about the site and its services; a seat at a table is its host's to
+ * give, on the table's own invitation (Adrian, 2026-12-16), so no link here
+ * is about a seat and `contactAbout` drops one that says so.
  */
 export function contactPath(about?: string): string {
   const words = (about ?? '').trim();
@@ -44,5 +47,6 @@ export function contactPath(about?: string): string {
 /** What a Contact address says the person is writing about, as plain short words, or null. */
 export function contactAbout(search: string): string | null {
   const words = (new URLSearchParams(search).get('about') ?? '').replace(/\s+/g, ' ').trim().slice(0, 80);
-  return words || null;
+  // An older link that asked Teajia for a seat opens the plain page.
+  return words && !/\bseats?\b/i.test(words) ? words : null;
 }

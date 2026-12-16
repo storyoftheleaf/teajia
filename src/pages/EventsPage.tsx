@@ -10,13 +10,10 @@ import { useStepParam } from '../hooks/useStepParam';
 import { recapPath } from '../lib/publicSitConnections';
 import { sessionClock } from '../../shared/sessionClock';
 import { SitPiece } from '../components/teaTable/TablePieces';
-import { contactPath } from '../lib/contact';
 import { WhatThereIs, tableDoors, useSitsOnTheTable } from '../components/teaTable/WhatThereIs';
 
 /** With no table ahead, this many of the newest sits lead as whole pieces. */
 const LEAD_SITS = 3;
-// The Contact page (WhatsApp, email, a note on the page): a mail link does nothing in an in-app browser or on a phone with no mail set up.
-const ASK_FOR_A_SEAT = contactPath('a seat at a table');
 
 // ── Date helpers ─────────────────────────────────────────────────────────────
 // The table's own clock, the one the invitation shows (shared/sessionClock.ts).
@@ -311,13 +308,9 @@ const EventsPage: React.FC = () => {
         {/* Nothing ahead, or nothing behind: the rooms where tables are set and who pours. */}
         {settled && (quiet || visible.length === 0) && <WhatThereIs testId="sessions-what-there-is" doors={tableDoors()} />}
 
-        {/* "Come to a table" at the foot of every page lands here, so a quiet
-            day still has a way forward. */}
-        {quiet && (
-          <p className="mt-12 text-center">
-            <Link className="btn-primary" to={ASK_FOR_A_SEAT}>Ask for a seat</Link>
-          </p>
-        )}
+        {/* A seat is the host's to give, on a table's own invitation, never
+            Teajia's (Adrian, 2026-12-16). A quiet day's ways forward are the
+            tables that happened and the doors above. */}
 
         {/* The join screen takes the six-digit code a host reads out at a
             session. It had no door; this is it. */}

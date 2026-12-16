@@ -74,11 +74,14 @@ test('a genuinely empty calendar says nothing about being empty, on either addre
   await stubApp(page);
   await page.route(calendarAPI, route => route.fulfill({ json: [] }));
   await page.goto('/events');
-  await expect(page.getByRole('link', { name: 'Ask for a seat' })).toBeVisible();
+  // A seat is the host's to give: a quiet page never sends anyone to Teajia for one.
+  await expect(page.getByRole('link', { name: 'Enter its code' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ask for a seat' })).toHaveCount(0);
   await expect(page.getByText('No table is open right now')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Past', exact: true })).toHaveCount(0);
   await page.goto('/events?show=past');
-  await expect(page.getByRole('link', { name: 'Ask for a seat' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Enter its code' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ask for a seat' })).toHaveCount(0);
   await expect(page.getByText('No past tables yet')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
 });
