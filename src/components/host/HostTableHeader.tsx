@@ -113,7 +113,7 @@ function TableSettings({ tableId, detail }: HostTablePartProps) {
           <span id="host-table-when" className="tabular-nums lining-nums">{dayWords(when.date)}, {clockWords(when.time)}</span>
         </button>
       </div>
-      <label className={`${labelClass} flex-1`}>
+      <label className={`${labelClass} min-w-48 flex-1`}>
         How guests get a seat
         <select className={fieldClass} value={door} onChange={event => setDoor(event.target.value as HostedTableDoor)}>
           {(['request', 'link', 'open'] as const).filter(option => doors.includes(option) || option === doorOf(table.door)).map(option => (
