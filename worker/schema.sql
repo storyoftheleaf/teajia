@@ -4791,3 +4791,7 @@ CREATE TABLE IF NOT EXISTS ar_handoffs (
 );
 CREATE INDEX IF NOT EXISTS idx_ar_handoffs_teajia ON ar_handoffs(teajia_kind, teajia_id);
 CREATE INDEX IF NOT EXISTS idx_ar_handoffs_source ON ar_handoffs(ar_source_id);
+
+-- A film a member photograph carries: a YouTube id or a file beside it (migration 0191, worker/src/familyPhotoStore.ts).
+ALTER TABLE member_photographs ADD COLUMN film_youtube_id TEXT;
+ALTER TABLE member_photographs ADD COLUMN film_key TEXT;
