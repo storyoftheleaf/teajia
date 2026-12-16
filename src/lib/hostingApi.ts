@@ -174,6 +174,10 @@ export interface HostedTableGuest {
   offer_until?: string | null;
   /** A waiting guest whose offer ran out unclaimed (J9). */
   offer_lapsed?: boolean;
+  /** The host said no and the guest asked once more, "I really should be there". */
+  asked_again?: boolean;
+  /** The line the guest wrote with that second ask. */
+  asked_again_note?: string | null;
 }
 /** Where a tea on a table comes from (slice H6): Teajia's shop, the host's own Tea Chest, or the words they typed. */
 export type HostedTableTeaSource = 'shop' | 'chest' | 'name';

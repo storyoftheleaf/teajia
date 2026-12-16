@@ -128,6 +128,10 @@ export type HostTableGuest = {
   offer_until: string | null;
   /** A waiting guest whose offer of a seat ran out unclaimed (J9). */
   offer_lapsed: boolean;
+  /** The host said no and the guest asked once more, "I really should be there" (seatAskAgain.ts). */
+  asked_again: boolean;
+  /** The line the guest wrote with that second ask. Null when none. */
+  asked_again_note: string | null;
 };
 
 const PHONE_KEPT_FOR = new Set(['confirmed', 'requested', 'waitlist']);
@@ -138,7 +142,7 @@ export async function hostTableGuests(db: D1Database, table: Pick<OwnHostedTable
     SELECT id, full_name, status, plus_one, attended, created_at, notes, phone_number, photo_consent,
            CASE WHEN status = 'waitlist' AND claim_expires_at IS NOT NULL AND datetime(claim_expires_at) > datetime('now')
                 THEN claim_expires_at END AS offer_until,
-           offer_lapsed_at
+           offer_lapsed_at, asked_again_at, asked_again_note
       FROM event_attendees WHERE event_id = ? AND account_id = ?
      ORDER BY created_at ASC, id ASC
   `).bind(table.id, table.account_id).all<Record<string, unknown>>();
@@ -161,6 +165,8 @@ export async function hostTableGuests(db: D1Database, table: Pick<OwnHostedTable
     no_photographs: row.photo_consent === 0,
     offer_until: typeof row.offer_until === 'string' ? row.offer_until : null,
     offer_lapsed: row.status === 'waitlist' && typeof row.offer_lapsed_at === 'string',
+    asked_again: typeof row.asked_again_at === 'string',
+    asked_again_note: typeof row.asked_again_note === 'string' && row.asked_again_note.trim() ? row.asked_again_note.trim() : null,
   }));
 }
 

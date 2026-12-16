@@ -25,6 +25,7 @@ import { afterSitRoutes, issueAfterSitLink } from './afterSitAccess';
 import { readHostTableRecap, readRecapChange, saveHostTableRecap } from './hostTableRecap';
 import { readHostTableReading, setHostTableReading } from './hostTableReading';
 import { teaRequestRoutes } from './teaRequests';
+import { mayAskAgainSql, seatAskAgainRoutes } from './seatAskAgain';
 import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
 import { myNeedsYouRoutes } from './myNeedsYou';
@@ -14032,13 +14033,14 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
             v.photos AS venue_photos,
             ${privateHostDoorSql(env)} AS door_open,
             ${personalAccountSql('a')} AS private_host,
+            ${mayAskAgainSql('ea', 'e', 'a')} AS may_ask_again,
             (a.public_enabled = 1 AND a.status = 'active') AS account_public, a.whatsapp_number AS host_whatsapp
      FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id
      JOIN accounts a ON a.id = e.account_id
      LEFT JOIN venues v ON v.id = e.venue_id AND v.account_id = e.account_id
      WHERE ea.magic_token = ? AND ea.account_id = e.account_id AND ${approvedSeatSourceSql('e', 'ea')}`
-  ).bind(params.token).first();
+  ).bind(new Date().toISOString(), params.token).first();
 
   if (!attendee) return guestPageResponse({ error: 'RSVP not found' }, 404);
 
@@ -14142,6 +14144,9 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
       plus_one_name: attendee.plus_one_name,
       access_tier: attendee.access_tier,
       status: attendee.status,
+      // A guest a person declined may ask that host once more (seatAskAgain.ts): whether they still may, and whether they have.
+      may_ask_again: Number(attendee.may_ask_again) === 1,
+      asked_again: Boolean(attendee.asked_again_at),
       magic_token: attendee.magic_token,
       photo_consent: attendee.photo_consent,
       // The guest's own choice about their first name among the others at the table, so the pass shows it as it stands.
@@ -35592,6 +35597,7 @@ const routes: [string, string, Handler][] = [
     readPublic: sessionTeaReader,
   }),
   ...teaRequestRoutes<Env>({ requireHost: (request, env) => requireBundle(request, env, 'gather') }),
+  ...seatAskAgainRoutes<Env>(),
   ...seatKeepRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...mySeatsRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...myNeedsYouRoutes<Env>({ requireUser: requireAuthenticatedUser }),
