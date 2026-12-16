@@ -31418,13 +31418,7 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
     return json({ error: 'No longer available' }, 410);
   }
   // The maker's own page, only while it is published (the people-page rule), so their name can open it.
-  const curatorPage = collection.curator_user_id
-    ? await env.DB.prepare(
-      `SELECT c.id FROM contributors c
-        WHERE c.user_id = ? AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}
-        ORDER BY c.id LIMIT 1`
-    ).bind(collection.curator_user_id).first<{ id: string }>()
-    : null;
+  const curatorPage = await publishedPageOf(env.DB, collection.curator_user_id);
 
   // Account for WhatsApp deep link.
   const account = await env.DB.prepare(
@@ -31493,7 +31487,7 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
       curator_display_name: collection.curator_user_id
         ? (collection.curator_display_name || collection.curator_user_name || null)
         : null,
-      curator_slug: curatorPage?.id ?? null,
+      curator_slug: curatorPage?.slug ?? null,
     },
     items: visibleItems,
     account: account ? { name: account.name, slug: account.slug ?? null, whatsapp_number: account.whatsapp_number } : null,
