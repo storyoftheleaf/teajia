@@ -192,7 +192,7 @@ Steps 5 and 6 are enforced by the server, not merely advised.
 | `src/admin/views/TeamView.tsx` | Team management (invite, role edit, remove) |
 | `src/admin/views/AccountSettingsView.tsx` | Account profile editor |
 | `src/components/storefront/Storefront.tsx` | Per-store layout at `/store/:slug` |
-| `src/components/storefront/FindATable.tsx` | Network directory at `/find-a-table` |
+| (removed 2026-12-16) | `/find-a-table` now redirects to `/tea-houses` |
 | `src/App.tsx` | Adds `/store/:slug` and `/find-a-table` routes, threads store WhatsApp into public cart |
 
 ## Protecting Adrian's Sources (explicit)
