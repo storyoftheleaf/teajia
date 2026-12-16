@@ -129,7 +129,7 @@ it('keeps the journal and legacy stars out of review and proves exact-lot consen
   expect((await call(main)).body).toEqual([]);
   expect((await call(`${queue}?status=promoted`, 'GET', undefined, 'publisher')).body)
     .toEqual([expect.objectContaining({ showOnListing: true, showOnMainPage: true })]);
-  const republish = await call('/api/products/lot-a/publication', 'PUT', { is_public: true }, 'publisher');
+  const republish = await call('/api/products/lot-a/publication', 'PUT', { is_public: true, without_entry: true }, 'publisher');
   expect(republish.status).toBe(200);
   expect((await call(listing)).body).toEqual([publicExcerpt]);
   expect((await call(main)).body).toEqual([publicExcerpt]);
