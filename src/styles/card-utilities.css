@@ -168,10 +168,6 @@
    Applied via className so they adapt to dark/light mode.
    ============================================ */
 
-/* Words over a lighter photo keep a soft shadow of the ground, so the
-   picture can show its detail and the words still read (PhotoCard). */
-.photo-card-words { text-shadow: 0 1px 2px rgb(var(--tea-bg-rgb) / 0.9), 0 0 14px rgb(var(--tea-bg-rgb) / 0.7); }
-
 /* Dark mode: preserve punch, keep saturation moderate */
 .img-filter-dark {
   filter: saturate(0.92) contrast(1) brightness(1.04);

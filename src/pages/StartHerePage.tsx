@@ -94,7 +94,7 @@ const Gathering: React.FC<{ still: boolean }> = ({ still }) => {
         >
           <PhotoCard
             to={wayPath(way.id)}
-            heightClass={index === 0 ? 'h-56 lg:h-64' : 'h-56'}
+            heightClass={index === 0 ? 'h-56 lg:h-64' : 'h-44'}
             photo={<Photo way={way} className="absolute inset-0 -z-20" imgClassName={PHOTO_CARD_IMG} />}
             numeral={ROMAN_LOWER[index]}
             title={way.title}
