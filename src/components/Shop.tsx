@@ -621,7 +621,6 @@ export const Shop: React.FC<ShopProps> = ({
             Worth restoring when the products carry images. */}
       </div>
 
-      {/* Cart access is now handled by the global CartIndicator in App.tsx */}
 
 
 

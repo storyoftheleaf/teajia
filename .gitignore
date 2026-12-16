@@ -38,3 +38,5 @@ worker/wrangler.practice.toml
 # Machine files and test output (never commit)
 .DS_Store
 __pycache__/
+outputs/
+todo/review/screens/

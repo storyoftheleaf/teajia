@@ -3054,7 +3054,7 @@ const handleProductSitemap: Handler = async (_request, env) => {
   });
 };
 
-// GET /api/venues/public — publicly readable tea spaces for SpacesPage
+// GET /api/venues/public — publicly readable tea spaces
 const handleGetPublicVenues: Handler = async (_request, env) => {
   try {
     const [venuesResult, spacesResult] = await Promise.all([

@@ -82,7 +82,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | Every Wisdom section of one chip kind across all pages (Read by kind, `/wisdom/kind/:kind`), and the row of five kinds that links there (Wisdom front page, the kind page's toolbar); the link to a section's own place on its page | `ChipKindRow`, `chipsOfKind`, `sectionHref` | `src/pages/wisdom/ChipKindRow.tsx`, `src/pages/wisdom/ChipKindPage.tsx`, `src/wisdom/reference/composedEntry.ts` |
 | The heading over "what people often notice" on a tea page ("<kind> in general"), from a kind name or a Wisdom label | `styleInGeneral`, `teaPageLabel` | `src/wisdom/reference/noticeHeading.ts` |
 | The type illustration when a tea has no photo | `TeaPlaceholder` | `src/components/shop/TeaPlaceholder.tsx` |
-| Teaware's card | `TeawareAlcoveCard`, `TeawareGlyph` | `src/components/shop/` |
+| Teaware's drawing | `TeawareGlyph` | `src/components/shop/` |
 | Where a tea sits (its own kind, or under a type) from its name, so every surface agrees | `teaPlacement`, `namePagesFor`, `ownKindLabel` | `src/wisdom/reference/teaPlacement.ts`, `src/components/shop/productDetailFields.tsx`; read by `listingFacts` |
 | The Wisdom Base's generated pages and claims, loaded after a tea page draws: shop code reads them here, `useWisdomData()` draws again when they arrive, Wisdom's pages and Manage import `wisdomDataEager.ts` to have them at once | `GENERATED_CLAIMS`, `GENERATED_TEA_REFERENCE_PAGES`, `loadWisdomData`, `useWisdomData`, `wisdomDerived` | `src/wisdom/reference/wisdomData.ts` |
 | A tea's writing (types, places, producers) | the Wisdom Base, never text written on the page | `docs/TEA_WISDOM_BASE.md` |
@@ -123,7 +123,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | An invoice's pay link to hand to someone (short, `teajia.com/i/<number>-<12 of the token>`) | `short_url` on the invoice's `payment`; built by `invoiceShortPath()` | `shared/invoiceShortLink.ts` |
 | The cart panel (shop, owner order, buying basket, in process) | `CartPanel` with `mode` | `src/components/shared/CartPanel.tsx` (`PublicCart`, `AdminCart`, `BuyingBasket`, `InProcess` sit behind it) |
 | One cart line | `CartItemRow` | `src/components/shared/CartItem.tsx` |
-| The cart pill and the "added" moment | `CartIndicator`, `CartToast`, `CartFlyAnimation` | `src/components/shared/` |
+| The cart pill and the "added" moment | `CartToast`, `CartFlyAnimation` | `src/components/shared/` |
 | Send saved teas as a collection, or make one from the Likes shelf's "New" (`startOpen`, `onMade`, `onClose`) | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
 | The signed-in person's own collections, and the teas in one of them | `useMyCollections`, `useCollectionProductIds` | `src/hooks/useMyCollections.ts` |
 | Which shelf column a product's stock lives in (grams for tea, whole pieces for teaware), and its ledger unit; every fill, void and MCP fulfil asks here | `stockUnitOf`, `isNegativeStockError` | `worker/src/stockUnit.ts` |
@@ -263,7 +263,6 @@ Never write `/signin?returnTo=...` by hand.
 | A page's code loaded on demand, fetched ahead of the tap | `lazyPreload` (a lazy page with `.preload()`), `preloadWhenIdle` (fetch only what is always in view, while idle) | `src/lib/lazyWithRetry.ts` |
 | A page's code loaded the moment someone reaches for its link (touch, press, focus, 65 ms hover) | `registerRoutePreloads`, `installIntentPreload`, `preloadRoute`; a button that navigates carries `data-preload="/path"` | `src/lib/routePreload.ts` |
 | A short message, with one `action` to press where it needs one; the `note` type is the quiet one. It stands above the cart's confirmation when both are up | `useToast`, `ToastContainer` | `src/hooks/useToast.ts`, `src/components/shared/Toast.tsx` |
-| A tooltip | `Tooltip` | `src/components/shared/Tooltip.tsx` |
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |
 | Every other icon | `Icons` or `lucide-react` | `src/components/Icons.tsx` |
 | Search across the site (the desktop rail, Cmd+K, and Home's find row `HomeFind`, which opens App's one instance with `?find=1` through `useFindStep`); it finds teas and teaware, articles, sessions, tea spaces, people and Wisdom entries (the Wisdom Base's own `searchHoldings`) | `GlobalSearch` | `src/components/shared/GlobalSearch.tsx` |
