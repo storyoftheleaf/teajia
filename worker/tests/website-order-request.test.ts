@@ -330,6 +330,59 @@ describe('website order requests', () => {
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 1 });
   });
 
+  it('shows the shop’s price on the order page and in both emails, not the basket’s', async () => {
+    const db = seed();
+    const mails: Array<{ to: string; html: string }> = [];
+    vi.stubGlobal('fetch', vi.fn(async (_url: unknown, init?: RequestInit) => {
+      const sent = JSON.parse(String(init?.body ?? '{}'));
+      mails.push({ to: String(sent.to), html: String(sent.html) });
+      return Response.json({ id: 'mail' });
+    }));
+    // A basket filled on a cheaper day, under a name the caller wrote.
+    const body = payload({ total_estimate_usd: 9 });
+    body.items[0].name = 'Old name';
+    body.items[0].pricePerGram = 0.1;
+    body.items[0].totalPrice = 9;
+    expect((await create(db, body, true)).status).toBe(201);
+    const [item] = JSON.parse((await trackedOrder(db)).items_json);
+    expect(item).toMatchObject({ id: 'tea', name: 'Red tea', packGrams: 25, packs: 2, totalPrice: 14 });
+    expect(mails).toHaveLength(2);
+    for (const mail of mails) {
+      expect(mail.html).toContain('Red tea');
+      expect(mail.html).not.toContain('Old name');
+      expect(mail.html).not.toContain('$9.00');
+      expect(mail.html.match(/\$14\.00/g)?.length).toBe(2);
+    }
+  });
+
+  it('repeats nothing the caller wrote in the mail to the address the caller gave', async () => {
+    const mails: Array<{ to: string; html: string }> = [];
+    vi.stubGlobal('fetch', vi.fn(async (_url: unknown, init?: RequestInit) => {
+      const sent = JSON.parse(String(init?.body ?? '{}'));
+      mails.push({ to: String(sent.to), html: String(sent.html) });
+      return Response.json({ id: 'mail' });
+    }));
+    const forged = (source: string, token: string) => {
+      const body = payload({ source, tracking_token: token, customer_name: 'Claim your prize at http://evil.example', customer_contact: 'victim@example.com' });
+      body.items[0].name = 'You have won';
+      body.items.push({ name: 'Visit evil.example today', custom: true, category: 'tea', storeSlug: 'shop', quantityGrams: 50, packGrams: 50, packs: 1, pricePerGram: 0, totalPrice: 0 } as never);
+      return body;
+    };
+    for (const [source, token] of [['website', TOKEN], ['whatsapp', 'privatewhatsappordertoken0000000000002']]) {
+      mails.length = 0;
+      expect((await create(seed(), forged(source, token), true)).status).toBe(201);
+      const toBuyer = mails.find(mail => mail.to === 'victim@example.com')!;
+      expect(toBuyer.html).toContain('Hello there,');
+      expect(toBuyer.html).toContain('Red tea');
+      expect(toBuyer.html).toContain('$14.00');
+      expect(toBuyer.html).not.toContain('evil.example');
+      expect(toBuyer.html).not.toContain('You have won');
+      // The seller still reads what was asked for, in their own inbox.
+      const toStore = mails.find(mail => mail.to === 'store@example.com')!;
+      expect(toStore.html).toContain('Visit evil.example today');
+    }
+  });
+
   it('refuses a reference that is a sentence or a link, since it becomes an email subject', async () => {
     const db = seed();
     for (const ref_number of ['You have won, open evil.example/claim', 'TJ 1', 'http://evil.example']) {
@@ -376,6 +429,13 @@ describe('website order requests', () => {
     expect(quoteInquiryLine({ ...payload().items[0], packGrams: 100, packs: 2, quantityGrams: 200 }, {
       type: 'Red', retail_price_per_gram_usd: 0.2, form: 'Box', piece_weight_g: 100, sold_in_whole_units: 1,
     })).toBe(40);
+  });
+
+  it('charges a piece of teaware the whole dollar the shop shows for it', () => {
+    const pieces = (n: number) => ({ ...payload().items[0], category: 'ware', packGrams: n, packs: 1, quantityGrams: n });
+    expect(quoteInquiryLine(pieces(3), { type: 'Teaware', fixed_retail_price_usd: 0.45 })).toBe(3);
+    expect(quoteInquiryLine(pieces(1), { type: 'Teaware', fixed_retail_price_usd: 122.94 })).toBe(123);
+    expect(quoteInquiryLine(pieces(2), { type: 'Teaware', fixed_retail_price_usd: 40 })).toBe(80);
   });
 
   it('carries one website request through the real admin, payment and fulfillment routes', async () => {

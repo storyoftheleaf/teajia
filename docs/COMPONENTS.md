@@ -125,6 +125,7 @@ there, so the shop page keeps being the one place the tea is drawn.
 | An invoice's pay link to hand to someone (short, `teajia.com/i/<number>-<12 of the token>`) | `short_url` on the invoice's `payment`; built by `invoiceShortPath()` | `shared/invoiceShortLink.ts` |
 | The cart panel (shop, owner order, buying basket, in process) | `CartPanel` with `mode` | `src/components/shared/CartPanel.tsx` (`PublicCart`, `AdminCart`, `BuyingBasket`, `InProcess` sit behind it) |
 | One cart line | `CartItemRow` | `src/components/shared/CartItem.tsx` |
+| What a cart line takes from the catalogue to price itself, on add and each time the order opens | `cartPricingOf`, `repricePublicCart`, `useCartCatalogue` | `src/lib/cartPricing.ts`, `src/lib/store.ts`, `src/hooks/useCartCatalogue.ts` |
 | The cart pill and the "added" moment | `CartToast`, `CartFlyAnimation` | `src/components/shared/` |
 | Send saved teas as a collection, or make one from the Likes shelf's "New" (`startOpen`, `onMade`, `onClose`) | `SendAsCollection` | `src/components/shop/SendAsCollection.tsx` |
 | The signed-in person's own collections, and the teas in one of them | `useMyCollections`, `useCollectionProductIds` | `src/hooks/useMyCollections.ts` |
