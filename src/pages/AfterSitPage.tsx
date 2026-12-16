@@ -183,7 +183,7 @@ function DeviceSetup({ recap, deviceKey, onRemoved }: { recap?: AfterSitRecap; d
       </div>
       {recap && recap.seat !== 'open' && (
         <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2`}>
-          To save in Journey, <Link to={guestSignInPath('/after-sit')} className={TYPOGRAPHY_CLASSES.link}>sign in</Link> with the account linked to your seat, then reopen the message from your host.
+          To save it in Your sits, <Link to={guestSignInPath('/after-sit')} className={TYPOGRAPHY_CLASSES.link}>sign in</Link> with the account linked to your seat, then reopen the message from your host.
         </p>
       )}
       {error && <p role="alert" className={TYPOGRAPHY_CLASSES.bodyLight}>This browser couldn’t update your saved setup.</p>}

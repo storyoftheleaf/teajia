@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import type { InventoryItem } from '../../types';
-import { TeaLedger, TeaLedgerRow } from './TeaLedger';
+import { TeaLedger, TeaLedgerRow, splitOrigin } from './TeaLedger';
 import { TeaWeighControl, startingIndex, weighOptions } from './TeaWeighControl';
 
 vi.mock('../../context/ThemeContext', () => ({
@@ -145,5 +145,16 @@ describe('catalogue quantity chooser', () => {
     p.groups[0].items = [{ ...chooserItem, stock_g: 0 }];
     const html = renderToStaticMarkup(<TeaLedger {...p} />);
     expect(html).not.toContain('Choose amount for');
+  });
+});
+
+describe('a place nobody recorded', () => {
+  it('reads the stored word Unknown as no place at all', () => {
+    expect(splitOrigin('Unknown')).toEqual({ near: '', mid: '' });
+    expect(splitOrigin('Jingdezhen, Unknown')).toEqual({ near: 'Jingdezhen', mid: '' });
+    expect(splitOrigin('Wuyi Mountains, Fujian, China')).toEqual({ near: 'Wuyi Mountains', mid: 'Fujian' });
+  });
+  it('prints nothing for it on a shop row', () => {
+    expect(renderLedger(item({ origin: 'Unknown' }))).not.toContain('Unknown');
   });
 });

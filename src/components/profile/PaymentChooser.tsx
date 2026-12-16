@@ -50,8 +50,9 @@ function methodWord(method: PaymentMethod): string {
 }
 
 /** What the dek under a method says when the tea master wrote nothing. */
-function methodDefaultDek(method: PaymentMethod): string | null {
-  if (method.method_type === 'bank_transfer') return 'Put your name and the tea in the reference.';
+function methodDefaultDek(method: PaymentMethod, hasReference = false): string | null {
+  // A page that gives its own reference to quote (an invoice's number) must not ask for a different one.
+  if (method.method_type === 'bank_transfer') return hasReference ? null : 'Put your name and the tea in the reference.';
   if (method.method_type === 'payment_link') return 'Card or wallet, any currency.';
   return null;
 }
@@ -114,9 +115,10 @@ function Dek({ children, className = '' }: { children: ReactNode; className?: st
   return <p className={`max-w-[46ch] font-sans text-ui-12 leading-[1.45] text-tea-text-sec ${className}`}>{children}</p>;
 }
 
-function Method({ method }: { method: PaymentMethod }) {
+function Method({ method, hasReference = false }: { method: PaymentMethod; hasReference?: boolean }) {
   const word = methodWord(method);
-  const dek = method.instructions?.trim() || methodDefaultDek(method);
+  const defaultDek = methodDefaultDek(method, hasReference);
+  const dek = method.instructions?.trim() || defaultDek;
   const openLink = method.external_url ? (
     <a href={method.external_url} target="_blank" rel="noopener noreferrer" className={`${GOLD_TEXT_INLINE} tap-target`} style={GOLD_TEXT_STYLE} aria-label={`Open ${method.label}`}>Open</a>
   ) : null;
@@ -160,7 +162,7 @@ function Method({ method }: { method: PaymentMethod }) {
       ))}
       {openLink && <div className="flex items-center justify-between gap-3 py-1.5"><Dek>Or pay online.</Dek>{openLink}</div>}
       {!pasted && dek && <Dek className="mt-1 whitespace-pre-line">{dek}</Dek>}
-      {pasted && <Dek className="mt-1">{methodDefaultDek(method)}</Dek>}
+      {pasted && defaultDek && <Dek className="mt-1">{defaultDek}</Dek>}
     </Panel>
   );
 }
@@ -258,7 +260,7 @@ export function PaymentChooser({ contributorName, methods, context, local, summa
       {visibleMethods.length === 0 ? (
         <Dek className="mt-6">I have not published a way to pay here yet. Ask {contributorName} directly.</Dek>
       ) : (
-        shownMethods.map(method => <Method key={method.id} method={method} />)
+        shownMethods.map(method => <Method key={method.id} method={method} hasReference={Boolean(context.reference)} />)
       )}
 
     </div>

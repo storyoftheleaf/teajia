@@ -23,7 +23,7 @@ import EventCountdown from './EventCountdown';
 import { ReportLink } from '../shared/ReportLink';
 import { yourTableLine } from '../../lib/yourTablePlace';
 import { SessionSeriesLine } from './SessionSeriesLine';
-import { sessionClock } from '../../../shared/sessionClock';
+import { sessionClock, zoneIfElsewhere } from '../../../shared/sessionClock';
 import { sessionHasEnded } from '../../../shared/sessionEnd';
 import { SITE_TITLE } from '../../lib/siteMeta';
 import type { InventoryItem } from '../../types';
@@ -247,7 +247,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
   const { data: event, isLoading, isError, error } = useQuery<PublicEvent>({
     queryKey: ['event-public', slug],
-    queryFn: () => api.events.getPublic(slug!),
+    // First names at the table come only with a confirmed seat taken on this device.
+    queryFn: () => {
+      let seat: string | null = null;
+      try { seat = localStorage.getItem(`teajia_rsvp_${slug}`); } catch { /* private mode */ }
+      return api.events.getPublic(slug!, seat);
+    },
     enabled: !!slug,
   });
 
@@ -645,6 +650,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           {privateHost && door ? (
             <>
               <TableGuestCard title={event.title} area={areaHint ?? ''} space={cardSpace} date={clock.date} time={clock.time} until={endDate ? tableClock(endDate, ev.timezone ?? null).time : ''}
+                zone={zoneIfElsewhere(eventDate, ev.timezone)}
                 seats={capacity ?? 0} taken={Math.max(0, (capacity ?? 0) - seatsRemaining)} door={door}>
                 {(canRSVP || showWaitlist) && !myAttendee && (
                   <a href="#table-join" className="btn-primary tap-target">{showWaitlist ? 'Join the waiting list' : 'Join'}</a>
@@ -1095,7 +1101,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                 </Link>
               )}
               {/* Recap link, shown for completed events */}
-              {isClosed && slug && (
+              {isClosed && ev.recap_published === true && slug && (
                 <button
                   onClick={() => navigate(`/event/${slug}/recap`)}
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-tea-border text-tea-text-sec text-xs font-semibold hover:text-tea-text hover:bg-tea-accent-sub transition-colors group"

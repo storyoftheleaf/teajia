@@ -6,12 +6,15 @@
 // recap is not decided here: publicSitConnections.ts `publishedSitRecap` and
 // the Tea Table's own rule (teaTable.ts) still decide that.
 import type { OwnHostedTable } from './hostTableGuests';
+import { publishedSitRecap } from './publicSitConnections';
 
 export const RECAP_WORDS_MAX = 12000;
 
 export type HostTableRecap = {
   words: string;
   published: boolean;
+  /** Published and open to anyone at its own address (publishedSitRecap): only then is there a recap page to link to. */
+  shown: boolean;
   /** The table is finished (who came is saved), so a recap can be written. */
   finished: boolean;
   slug: string;
@@ -21,14 +24,17 @@ const FINISHED = ['completed', 'archived'];
 
 export async function readHostTableRecap(db: D1Database, table: OwnHostedTable): Promise<HostTableRecap> {
   const row = await db.prepare(
-    `SELECT e.recap_status, e.lifecycle_status, ps.session_notes AS words
+    `SELECT e.recap_status, e.lifecycle_status, ps.session_notes AS words,
+            CASE WHEN ${publishedSitRecap} THEN 1 ELSE 0 END AS shown
        FROM events e
+       JOIN accounts a ON a.id = e.account_id
        LEFT JOIN event_post_session ps ON ps.event_id = e.id AND ps.account_id = e.account_id
       WHERE e.id = ? AND e.account_id = ?`,
-  ).bind(table.id, table.account_id).first<{ recap_status: string | null; lifecycle_status: string | null; words: string | null }>();
+  ).bind(table.id, table.account_id).first<{ recap_status: string | null; lifecycle_status: string | null; words: string | null; shown: number | null }>();
   return {
     words: row?.words ?? '',
     published: row?.recap_status === 'published',
+    shown: Number(row?.shown) === 1,
     finished: FINISHED.includes(row?.lifecycle_status ?? ''),
     slug: table.slug,
   };

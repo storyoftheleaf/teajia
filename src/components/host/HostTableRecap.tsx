@@ -12,9 +12,12 @@ import { api } from '../../lib/api';
 import { recapPath } from '../../lib/publicSitConnections';
 import { hostSmallText, hostText } from './hostTableParts';
 
+/** The recap's query, so saving who came (which finishes the table) can read it again. */
+export const hostedTableRecapKey = (tableId: string) => ['hosted-table-recap', tableId];
+
 export function HostTableRecap({ tableId }: { tableId: string }) {
   const queryClient = useQueryClient();
-  const key = ['hosted-table-recap', tableId];
+  const key = hostedTableRecapKey(tableId);
   const recap = useQuery({ queryKey: key, queryFn: () => api.tables.recap(tableId) });
   const [words, setWords] = useState('');
   const saved = recap.data?.words ?? '';
@@ -38,7 +41,7 @@ export function HostTableRecap({ tableId }: { tableId: string }) {
       <p className={hostSmallText}>Your guests who came read this on their own page. Publish it to show it with the table.</p>
       {save.isError && <p className={hostSmallText} role="alert">{save.error.message}</p>}
       <div className="flex flex-wrap items-center justify-end gap-2">
-        {published && !changed && <Link className={`${hostText} tap-target mr-auto underline`} to={recapPath(recap.data.slug)}>See the recap</Link>}
+        {published && recap.data.shown !== false && !changed && <Link className={`${hostText} tap-target mr-auto underline`} to={recapPath(recap.data.slug)}>See the recap</Link>}
         {!published && !changed && saved && !save.isPending && <p className={`${hostSmallText} mr-auto`} role="status">Saved.</p>}
         {published
           ? <Button type="button" variant="quiet" className="tap-target" disabled={save.isPending || empty} onClick={() => save.mutate(false)}>Take it back</Button>

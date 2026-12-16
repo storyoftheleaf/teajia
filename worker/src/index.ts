@@ -13110,6 +13110,10 @@ function privateHostDoorSql(env: Env): string {
   return `(NOT ${personalAccountSql('a')} OR ${sessionLinkHostSql(env)})`;
 }
 const PUBLIC_EVENT_DIRECT = "e.public_visibility IN ('public', 'unlisted')";
+// A table's own link opens while it is live and after its host has finished
+// it ('closed' with the table ended): the guests who sat come back to it from
+// Your sits and from the invitation they were sent. A cancelled one stays gone.
+const PUBLIC_EVENT_STILL_OPENS = "(e.status = 'active' OR (e.status = 'closed' AND e.lifecycle_status IN ('registration_closed', 'completed')))";
 const PUBLIC_EVENT_STORE = "e.public_visibility = 'public'";
 const PUBLIC_EVENT_DISCOVERY = "e.public_visibility = 'public' AND e.network_discovery = 1";
 
@@ -13129,7 +13133,7 @@ async function shownTeaSpaceOf(db: D1Database, locationId: string | null) {
 // way to it: the address, the map link and the photographed way in are read
 // only by a confirmed guest, on their own page (handleGetRSVP's
 // projection). Guard: worker/tests/public-session-no-address.test.ts.
-const handleGetEventBySlug: Handler = async (_request, env, params) => {
+const handleGetEventBySlug: Handler = async (request, env, params) => {
   const event = await env.DB.prepare(
     `SELECT e.id, e.account_id, e.slug, e.title, e.subtitle, e.description, e.flyer_image_url, e.event_date, e.event_end_date,
             e.location_name, e.guidelines_text, e.total_capacity, e.timezone, e.status,
@@ -13140,11 +13144,13 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
             v.photos AS venue_photos,
             a.name AS account_name,
             a.location_country AS account_location_country,
-            ${personalAccountSql('a')} AS private_host, e.is_tasting
+            ${personalAccountSql('a')} AS private_host, e.is_tasting,
+            CASE WHEN ${publishedSitRecap} THEN 1 ELSE 0 END AS recap_published
      FROM events e
      JOIN accounts a ON a.id = e.account_id
      LEFT JOIN venues v ON v.id = e.venue_id AND v.account_id = e.account_id
-     WHERE e.slug = ? AND e.status = 'active'
+     WHERE e.slug = ?
+       AND ${PUBLIC_EVENT_STILL_OPENS}
        AND ${PUBLIC_EVENT_DIRECT} AND ${sessionLinkHostSql(env)}`
   ).bind(params.slug).first();
 
@@ -13162,14 +13168,24 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   const confirmedCount = Number(count?.accepted || 0);
   const offeredCount = Number(count?.offered || 0);
 
-  // First names of guests who opted in to the public guest list.
+  // First names at the table are for the others at it, never for anyone who
+  // holds the link (no public attendee lists): they are read only when the
+  // request carries a confirmed seat at this table (?seat=<the guest's link>).
   // Ordered by created_at: event_attendees has no updated_at, and never has,
   // in this repo or in production. Asking for it made this whole page 500.
-  const guestListRows = await env.DB.prepare(
-    `SELECT full_name FROM event_attendees
-     WHERE event_id = ? AND status = 'confirmed' AND show_in_guest_list = 1
-     ORDER BY created_at ASC LIMIT 20`
-  ).bind(event.id).all();
+  const seat = new URL(request.url).searchParams.get('seat');
+  const seated = seat
+    ? await env.DB.prepare(
+      `SELECT 1 FROM event_attendees WHERE event_id = ? AND magic_token = ? AND status = 'confirmed'`,
+    ).bind(event.id, seat).first()
+    : null;
+  const guestListRows = seated
+    ? await env.DB.prepare(
+      `SELECT full_name FROM event_attendees
+       WHERE event_id = ? AND status = 'confirmed' AND show_in_guest_list = 1
+       ORDER BY created_at ASC LIMIT 20`
+    ).bind(event.id).all()
+    : { results: [] as Record<string, unknown>[] };
   const confirmedNames = (guestListRows.results ?? []).map(
     (r) => (r.full_name as string).split(' ')[0]
   );
@@ -13243,6 +13259,8 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
     // Its circle or series by name, and a series' other sessions anyone may find (Launch 5, M4).
     // Only while circles are open; never an address, never a count.
     ...(await seriesAnswer(env, event)),
+    // Whether the finished table has a recap anyone may read, so the page links to one only then.
+    recap_published: Number(event.recap_published) === 1,
     confirmed_count: confirmedCount,
     offered_count: offeredCount,
     confirmed_names: confirmedNames,
@@ -13980,6 +13998,8 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
       status: attendee.status,
       magic_token: attendee.magic_token,
       photo_consent: attendee.photo_consent,
+      // The guest's own choice about their first name among the others at the table, so the pass shows it as it stands.
+      show_in_guest_list: Number(attendee.show_in_guest_list ?? 0) === 1 ? 1 : 0,
       notes: attendee.notes,
       tea_preference: attendee.tea_preference,
       bringing_tea: attendee.bringing_tea,

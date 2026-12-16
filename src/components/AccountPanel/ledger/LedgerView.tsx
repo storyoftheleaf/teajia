@@ -231,12 +231,16 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
   // so a guest's page does not open on an empty Hosting column.
   const isHost = myTables.length > 0 || pendingPay.length > 0 || Boolean(setupNext) || Boolean(teaCredit);
 
-  const toPay = openOrders.filter(order => ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? '')).length;
+  // An order asks for payment until the person has said the money is on its
+  // way; after that it waits on the shop, not on them.
+  const owesNow = (order: { journey?: unknown; payment?: { claims_pending?: number } | null }) =>
+    ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? '') && !((order.payment?.claims_pending ?? 0) > 0);
+  const toPay = openOrders.filter(owesNow).length;
   const firstOffer = needsYou.data?.seat_offers?.[0] ?? null;
   const lead = firstOffer ? `a seat is held for you until ${heldUntil(firstOffer.until, firstOffer.timezone)}.` : ledgerLead({ siteProblems: isPlatformOwner ? siteProblemCount : 0, waiting: attentionItems, asking, toPay, nextSeat: nextSeats[0] ?? null });
 
   // ── Needs you: every ask, with its buttons, before anything else ────────
-  const payOrders = (orders.data?.orders ?? []).filter(order => ['awaiting_payment', 'part_paid'].includes(normalizeJourney(order.journey)?.stage ?? ''));
+  const payOrders = (orders.data?.orders ?? []).filter(owesNow);
   const seatOffers = (needsYou.data?.seat_offers ?? []).map(offer => {
     const pass = `/event/${encodeURIComponent(offer.slug)}`;
     return (

@@ -12,10 +12,11 @@ import { ReportPaymentAction } from '../components/shared/ReportPaymentAction';
 import { OrderJourneyStatus } from '../components/shared/OrderJourneyStatus';
 import { normalizeJourney, offersOrderPayment } from '../components/shared/orderJourneyDomain';
 import { SampleHistorySection } from './SampleHistoryPage';
+import { serverStampDate } from '../lib/serverStamp';
 
 function formatDate(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
+  const d = serverStampDate(iso);
+  if (!d) return iso;
   return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 

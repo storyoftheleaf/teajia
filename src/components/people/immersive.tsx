@@ -182,6 +182,13 @@ export function IndexRowButton({ onClick, title, dek, rubric, testId, ariaLabel 
 
 interface CoverProps {
   to: string;
+  /**
+   * `to` is a file or another site, not a page of this one (a profile's own
+   * portrait). It opens in a new tab as a plain link: handed to the router, a
+   * photograph's address is a page that does not exist, and the tap landed on
+   * "Page not found".
+   */
+  external?: boolean;
   image?: string | null;
   imageAlt?: string;
   imageOpacity?: number;
@@ -199,15 +206,15 @@ interface CoverProps {
 }
 
 /** A cover: image behind, fade into the page ground, words at the foot, a thin gold border that brightens on hover. */
-export function Cover({ to, image, imageAlt = '', imageOpacity = 1, imagePosition, fallback, height, fadeFull, children, className = '', testId, ariaLabel }: CoverProps) {
-  return (
-    <Link
-      to={to}
-      className={`tj-people-cover relative flex flex-col justify-end overflow-hidden bg-tea-surface text-tea-text ${className}`}
-      style={{ height, border: `1px solid ${GOLD_LINE}` }}
-      data-testid={testId}
-      aria-label={ariaLabel}
-    >
+export function Cover({ to, external, image, imageAlt = '', imageOpacity = 1, imagePosition, fallback, height, fadeFull, children, className = '', testId, ariaLabel }: CoverProps) {
+  const frame = {
+    className: `tj-people-cover relative flex flex-col justify-end overflow-hidden bg-tea-surface text-tea-text ${className}`,
+    style: { height, border: `1px solid ${GOLD_LINE}` },
+    'data-testid': testId,
+    'aria-label': ariaLabel,
+  };
+  const body = (
+    <>
       {image ? (
         <img src={image} alt={imageAlt} className="absolute inset-0 h-full w-full object-cover" style={{ opacity: imageOpacity, objectPosition: imagePosition ?? undefined }} />
       ) : fallback ? (
@@ -219,8 +226,11 @@ export function Cover({ to, image, imageAlt = '', imageOpacity = 1, imagePositio
         style={{ height: fadeFull ? '100%' : '56%', background: 'linear-gradient(to top, rgb(var(--tea-bg-rgb) / 1), rgb(var(--tea-bg-rgb) / 0))' }}
       />
       <span className="relative block p-6">{children}</span>
-    </Link>
+    </>
   );
+  return external
+    ? <a href={to} target="_blank" rel="noopener noreferrer" {...frame}>{body}</a>
+    : <Link to={to} {...frame}>{body}</Link>;
 }
 
 /**

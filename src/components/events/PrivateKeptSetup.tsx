@@ -101,7 +101,7 @@ function KeptSetupAction({ accountId, userId, token, setupId, teas, afterSit }: 
   const canOpenJourney = setup.data?.saved === true && (!afterSit || setup.data.can_add_photos === true);
   const status = change.isPending
     ? (saved ? 'Removing setup…' : 'Saving setup…')
-    : saved ? 'Saved to Journey' : change.isSuccess ? 'Removed from Journey' : null;
+    : saved ? 'Saved to Your sits' : change.isSuccess ? 'Removed from Your sits' : null;
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
@@ -119,7 +119,7 @@ function KeptSetupAction({ accountId, userId, token, setupId, teas, afterSit }: 
       </div>
       {canOpenJourney && <KeptSetupPhotoContext setupId={setupId} teas={teas} />}
       {saved && !canOpenJourney && (
-        <p className="mt-2 text-ui-13 text-tea-text-sec">Switch to the sit’s shop in Your Table to open its Journey entry and photos.</p>
+        <p className="mt-2 text-ui-13 text-tea-text-sec">Switch to the sit’s shop in Your Table to open it in Your sits with its photos.</p>
       )}
       {change.isError && (
         <p role="alert" className="mt-2 text-ui-13 text-tea-text-sec">

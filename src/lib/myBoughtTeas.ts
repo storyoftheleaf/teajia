@@ -4,6 +4,7 @@ import { useAppStore } from './store';
 import { linkTeaInventoryItem } from '../components/shop/linkTeaItem';
 import type { PayLinkTeaLine } from '../components/profile/types';
 import type { InventoryItem } from '../types';
+import { serverStampDate } from './serverStamp';
 
 /**
  * The teas a signed-in person has bought, for the shop to say so on each one
@@ -45,10 +46,7 @@ export function boughtAmount(tea: Pick<BoughtTea, 'quantity' | 'unit'>): string 
 
 /** The line on top of a bought tea's own page: how much, when, on which invoice. */
 export function boughtTopLine(tea: BoughtTea): string {
-  const when = tea.last_bought_at ? new Date(tea.last_bought_at.replace(' ', 'T') + (tea.last_bought_at.endsWith('Z') ? '' : 'Z')) : null;
-  const date = when && !Number.isNaN(when.getTime())
-    ? when.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
-    : null;
+  const date = serverStampDate(tea.last_bought_at)?.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) ?? null;
   return [boughtAmount(tea), date, tea.invoice_numbers.join(', ') || null].filter(Boolean).join(' · ');
 }
 

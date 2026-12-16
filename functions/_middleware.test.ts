@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { canonicalUrlFor, collectionMeta, homeShellBody, eventMeta, sharedLinkMeta, isTeaAtlasPath, isMcpPageRequest, isWorkerProxyPath, MCP_PAGE_META, onRequest, readPublishStatesAtEdge, resetReadStatesCacheForTests, resolveStaticReadMeta, STATIC_META } from './_middleware';
+import { absoluteMediaUrl, canonicalUrlFor, collectionMeta, DOOR_META, homeShellBody, eventMeta, sharedLinkMeta, isTeaAtlasPath, isMcpPageRequest, isWorkerProxyPath, MCP_PAGE_META, onRequest, readPublishStatesAtEdge, resetReadStatesCacheForTests, resolveStaticReadMeta, STATIC_META } from './_middleware';
 import { ARTICLE_LIVE, isReadPathPublic, isUngatedReadPath } from '../src/pages/read/articleLive';
 
 describe('Pages protocol proxy', () => {
@@ -410,5 +410,59 @@ describe('Home for a crawler that runs no script', () => {
     expect(html).toContain('Tea is a living art.');
     expect([...html.matchAll(/<a href="[^"]+">(\w+)<\/a>/g)].map(m => m[1])).toEqual(['Discover', 'Source', 'Deepen', 'Create']);
     expect(html).not.toContain('Loading');
+  });
+});
+
+describe('a public door previews as itself, not as Home', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('is routed to a Function, or its preview never runs', async () => {
+    const routes = JSON.parse((await import('node:fs')).readFileSync(new URL('../public/_routes.json', import.meta.url), 'utf8'));
+    const covered = (path: string) => routes.include.some((rule: string) => rule === path || (rule.endsWith('/*') && path.startsWith(rule.slice(0, -1))));
+    for (const path of Object.keys(DOOR_META)) expect(covered(path), path).toBe(true);
+  });
+
+  it('names its own address, title and line', async () => {
+    const seen: Record<string, string> = {};
+    vi.stubGlobal('HTMLRewriter', class {
+      private handlers: Array<{ element: (el: unknown) => void }> = [];
+      on(_selector: string, handler: { element: (el: unknown) => void }) { this.handlers.push(handler); return this; }
+      transform(response: Response) {
+        const tags: Array<Record<string, string>> = [{ tagName: 'title' }, { tagName: 'link', rel: 'canonical' }, { tagName: 'meta', property: 'og:url' }, { tagName: 'meta', property: 'og:title' }, { tagName: 'meta', name: 'description' }];
+        for (const tag of tags) {
+          const el = {
+            tagName: tag.tagName,
+            getAttribute: (k: string) => tag[k] ?? null,
+            setAttribute: (_k: string, v: string) => { seen[tag.property || tag.name || tag.rel || tag.tagName] = v; },
+            setInnerContent: (v: string) => { seen.title = v; },
+          };
+          for (const h of this.handlers) h.element(el);
+        }
+        return response;
+      }
+    });
+    const next = vi.fn(async () => new Response('<head></head>', { headers: { 'Content-Type': 'text/html' } }));
+    await onRequest({ request: new Request('https://www.teajia.com/wisdom', { headers: { 'user-agent': 'WhatsApp/2.23' } }), env: { WORKER_ORIGIN: 'https://worker.example' }, next } as any);
+    expect(seen.title).toBe('The Tea Wisdom Base · Teajia');
+    expect(seen['og:title']).toBe('The Tea Wisdom Base · Teajia');
+    expect(seen['og:url']).toBe('https://www.teajia.com/wisdom');
+    expect(seen.canonical).toBe('https://www.teajia.com/wisdom');
+    expect(seen.description).toBe(DOOR_META['/wisdom'].description);
+  });
+
+  it('keeps Lessons out of the draft rule that guards Read pieces', () => {
+    // /read/lessons is a shelf, not a piece: it is in no publish map, so the
+    // Read lookup alone would answer a crawler with "Not found".
+    expect(DOOR_META['/read/lessons'].title).toBe('Lessons · Teajia');
+    expect(resolveStaticReadMeta('/read/lessons')).toBeNull();
+  });
+});
+
+describe('the picture a chat app is pointed at', () => {
+  it('is a whole address, even when the tea stores a path on this site', () => {
+    expect(absoluteMediaUrl('/photos/shop-teas/wild-bulang-1990-bowl.webp')).toBe('https://www.teajia.com/photos/shop-teas/wild-bulang-1990-bowl.webp');
+    expect(absoluteMediaUrl('https://media.teajia.co/a/b.jpg')).toBe('https://www.teajia.com/api/media/a/b.jpg');
+    expect(absoluteMediaUrl('https://example.test/x.jpg')).toBe('https://example.test/x.jpg');
+    expect(absoluteMediaUrl(undefined)).toBeUndefined();
   });
 });

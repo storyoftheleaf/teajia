@@ -18,7 +18,16 @@ export function splitPhone(value: string, preferRegion?: string | null): Parts {
   return { region: 'other', code: raw.slice(0, 4), local: raw.slice(4) };
 }
 
-const joinPhone = (parts: Parts) => (parts.local ? `${parts.code}${parts.local}` : '');
+/**
+ * The whole number from its parts. With a country picked, the "0" people write
+ * in front of a number at home ("0812…") is not part of it abroad: left in, a
+ * WhatsApp link to the number does not open. Italy alone keeps its zero.
+ */
+export function joinPhone(parts: Parts): string {
+  if (!parts.local) return '';
+  const local = parts.code && parts.code !== '+' && parts.code !== '+39' ? parts.local.replace(/^0+(?=\d)/, '') : parts.local;
+  return `${parts.code}${local}`;
+}
 
 export function PhoneNumberInput({
   id, value, onChange, label = 'Phone number', required, disabled, autoFocus, placeholder = '812 345 678', className = '', describedBy, invalid,
