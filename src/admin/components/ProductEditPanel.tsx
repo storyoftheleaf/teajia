@@ -1673,7 +1673,11 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
               />
               <TeaLine label="Place">
                 <TeaPlaceSwitch product={product}
-                  write={change => persistField(product.id, change.field, change.value)}
+                  write={async change => {
+                    if (change.field !== 'shownInShop' || onSaveField || onUpdate) return persistField(product.id, change.field, change.value);
+                    await api.products.updateShown(product.id, change.value);
+                    await refreshCommerceQueries(panelQueryClient, undefined, { changedProductIds: [product.id] });
+                  }}
                   publish={async () => setPlacePublish(true)} />
               </TeaLine>
               <div className="tea-page-switches">
