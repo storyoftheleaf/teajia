@@ -50,7 +50,7 @@ export async function atlasSearch(env: ToolEnv, auth: ToolAuth, args: { query?: 
   });
 
   const terms = [...new Set(tokenize(query))];
-  let inText: Set<number> | null = null;
+  let inText = null as Set<number> | null;
   const shards = new Map<string, Record<string, number[]> | null>();
   for (const [index, term] of terms.entries()) {
     const name = shardFor(term);
@@ -65,7 +65,8 @@ export async function atlasSearch(env: ToolEnv, auth: ToolAuth, args: { query?: 
         if (key !== term && key.startsWith(term)) { add(shard[key]); if (++taken >= 40) break; }
       }
     }
-    inText = inText === null ? hits : new Set([...inText].filter(n => hits.has(n)));
+    const before: Set<number> | null = inText;
+    inText = before === null ? hits : new Set([...before].filter(n => hits.has(n)));
   }
 
   const row = (i: number) => {
@@ -73,7 +74,8 @@ export async function atlasSearch(env: ToolEnv, auth: ToolAuth, args: { query?: 
     return { id, title, author: author || null, issue: issueLabel, pages, topics };
   };
   const byTitle = [...named].sort((a, b) => a - b);
-  const byText = [...(inText ?? [])].filter(i => !named.has(i) && catalog.rows[i]).sort((a, b) => a - b);
+  const found: Set<number> = inText ?? new Set<number>();
+  const byText = [...found].filter(i => !named.has(i) && catalog.rows[i]).sort((a, b) => a - b);
   return {
     query,
     found: byTitle.length + byText.length,
