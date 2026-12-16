@@ -6,9 +6,10 @@
  * `{#key-history}` its history, `{#key-mind}` what psychology says, and
  * `{#key-thought}` a reflection. On a tea page every one stays closed until tapped
  * (Adrian, 2026-12-15: "we should not hit people with" them, they are for whoever
- * wants to learn more as they read). Each kind has its own mark and chip (Adrian,
+ * wants to learn more as they read). Each chip names its kind in a word (Adrian,
  * 14:27: "it could be psychology, it could be history... have it look different"),
- * and every kind opens the same way, as plain words under the row of chips.
+ * and every kind opens the same way, in one note place per paragraph, a box
+ * under the row of chips.
  */
 import type { PublicClaim } from './claims';
 

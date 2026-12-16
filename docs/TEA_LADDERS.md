@@ -106,7 +106,7 @@ read; past 450 a buyer is overwhelmed.
   added on top of the span, always, as a bonus the reader should be glad to find.
 - **Nothing deeper opens by itself (Adrian, 2026-12-15: "we should not hit people
   with" it; it is for whoever wants to learn more as they read).** Under each
-  paragraph sit closed chips, five kinds, each with its own mark and chip look
+  paragraph sit closed chips, five kinds, each chip naming its kind in a word
   (Adrian, 14:27: "it could be psychology, it could be history... have it look
   different... search different ones of these out"):
   `+` science (`{#key-why}`, the study named: polyphenols, caffeine, what a process
@@ -115,8 +115,9 @@ read; past 450 a buyer is overwhelmed.
   history (`{#key-history}`: who made it, who drank it, when it changed), `◎` mind
   (`{#key-mind}`: psychology, what a taste, ritual or memory does to people) and
   `✦` thought (`{#key-thought}`: the meaning behind a fact, a line worth sharing).
-  Every kind opens the same way, as plain words below the row of chips, and the
-  chip stays where it is (Adrian, 2026-12-16; no Copy to share). Every one is
+  Every kind opens the same way, in one note place per paragraph, a box under
+  the row headed by its kind and title (Adrian, 2026-12-16, look B in a box;
+  no Copy to share); opening another chip swaps the note, and no chip moves. Every one is
   sourced. An entry paragraph names extra ones in `opens`. A Chinese medicine note
   or a thought is told as such, never as a finding. Kinds live in `CHIP_KINDS`
   (`src/wisdom/reference/depths.ts`).
