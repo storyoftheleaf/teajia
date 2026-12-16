@@ -1,11 +1,13 @@
-// Dev-only mock-ups of the home page's closing section ("The house"), round 2:
-// /preview/footer-meaning?look=1 (One Sound) and ?look=4 (Steam and Gold).
+// Dev-only build of the home page's closing section ("The house"), round 3:
+// the Hanging Scroll Adrian picked. /preview/footer-meaning (desktop), and on a
+// phone ?phone=a|b|c for the three ways the scroll could sit in a narrow window.
 // Mounted from App.tsx inside the import.meta.env.DEV block only. Throwaway:
-// the chosen look moves into HomeV2Page and this folder is deleted.
+// the chosen build moves into HomeV2Page and this folder is deleted.
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { LogoText } from '../../../components/Logos/LogoText';
 import { INSTAGRAM_URL } from '../../../lib/siteMeta';
+import { STROKE_MAPS } from './strokeMaps';
 
 // The same column edge the home page uses: clear of the desktop rail.
 const EDGE = 'px-6 sm:px-10 lg:pl-[calc(var(--teajia-sidebar-w)+4rem)] lg:pr-16';
@@ -13,144 +15,246 @@ const BODY = 'font-body text-ui-16 leading-[1.65]';
 const META = 'font-sans text-ui-12 leading-[1.5] tracking-[0.02em]';
 const DISPLAY = 'font-display font-normal tracking-[0.01em]';
 
-/** Adrian's words (2026-09-22), unchanged. The motto's three clauses are his one line, split at its full stops. */
+/** Adrian's words (2026-09-22), unchanged. */
 const FACETS = [
-  { zi: '佳', title: 'Excellence', text: 'The commitment to doing everything we do, well.', lead: 'Honor the', last: 'past.' },
-  { zi: '家', title: 'Home', text: 'The place we live physically and inside of ourselves. Devoted to authenticity.', lead: 'Live in the', last: 'present.' },
-  { zi: '嘉', title: 'Celebration', text: 'The act of sharing, giving and receiving, in reverence.', lead: 'Create for the', last: 'future.' },
+  { zi: '佳', title: 'Excellence', text: 'The commitment to doing everything we do, well.' },
+  { zi: '家', title: 'Home', text: 'The place we live physically and inside of ourselves. Devoted to authenticity.' },
+  { zi: '嘉', title: 'Celebration', text: 'The act of sharing, giving and receiving, in reverence.' },
 ];
 const HOME_LINE = 'Teajia is a home for tea. A place to source, study, and share with those who gather around the leaf.';
 const JIA_LINE = 'The jiā in Teajia brings together three Chinese characters, each pronounced jiā.';
+const MOTTO = 'Honor the past. Live in the present. Create for the future.';
 
-const GRAIN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
+type Layout = 'desk' | 'a' | 'b' | 'c';
+
+/* ── Paper, silk and light, all drawn in code ─────────────────────────── */
+const svgUrl = (body: string, w: number, h: number) =>
+  `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${body}</svg>`)}")`;
+const noise = (id: string, turb: string, matrix: string, extra = '') =>
+  `<filter id='${id}' x='0' y='0' width='100%' height='100%'>${turb}${extra}<feColorMatrix values='${matrix}'/></filter><rect width='100%' height='100%' filter='url(#${id})'/>`;
+// Fine tooth of the sheet.
+const PAPER_GRAIN = svgUrl(noise('g', `<feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/>`, '0 0 0 0 .34  0 0 0 0 .24  0 0 0 0 .12  0 0 0 1.5 -.56'), 300, 300);
+// Short strands lying in the pulp, in three directions so the sheet has no weave.
+const strands = (seed: number, f: string, rgb: string, cut: string, turn: number, size: number) =>
+  `<filter id='s' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' seed='${seed + 7}' result='w'/><feTurbulence type='fractalNoise' baseFrequency='${f}' numOctaves='2' seed='${seed}'/><feDisplacementMap in2='w' scale='26' xChannelSelector='R' yChannelSelector='G'/><feColorMatrix values='0 0 0 0 ${rgb.split(' ')[0]}  0 0 0 0 ${rgb.split(' ')[1]}  0 0 0 0 ${rgb.split(' ')[2]}  ${cut}'/></filter><rect x='-50%' y='-50%' width='200%' height='200%' filter='url(#s)' transform='rotate(${turn} ${size / 2} ${size / 2})'/>`;
+const PAPER_FIBRE_DARK = svgUrl(strands(3, '.016 .62', '.36 .25 .12', '0 0 0 13 -8.3', 0, 620) + strands(21, '.014 .7', '.36 .25 .12', '0 0 0 13 -8.5', 58, 620).replace(/id='s'/, "id='t'").replace('url(#s)', 'url(#t)'), 620, 620);
+const PAPER_FIBRE_PALE = svgUrl(strands(12, '.013 .6', '1 .98 .9', '0 0 0 13 -8.1', -34, 540) + strands(31, '.012 .66', '1 .98 .9', '0 0 0 13 -8.3', 81, 540).replace(/id='s'/, "id='t'").replace('url(#s)', 'url(#t)'), 540, 540);
+// Creases where the sheet was once handled, and slow unevenness in its colour.
+const PAPER_VEIN = svgUrl(noise('v', `<feTurbulence type='turbulence' baseFrequency='.011' numOctaves='3' seed='8' stitchTiles='stitch'/>`, '0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  -16 0 0 0 .62'), 720, 720);
+const PAPER_MOTTLE = svgUrl(noise('m', `<feTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='3' seed='5' stitchTiles='stitch'/>`, '0 0 0 0 .42  0 0 0 0 .3  0 0 0 0 .14  0 0 0 2.2 -.92'), 800, 800);
+
+// Silk damask: a small flower and a vine, half-dropped, used as a mask over gold.
+const petals = (cx: number, cy: number) => [0, 60, 120, 180, 240, 300]
+  .map(a => `<path transform='translate(${cx} ${cy}) rotate(${a})' d='M0-3C5-8 5-14 0-17C-5-14-5-8 0-3Z'/>`).join('') + `<circle cx='${cx}' cy='${cy}' r='2.4' fill='white'/>`;
+const vine = (x: number, y: number) => `<path d='M${x} ${y}c-9 6-10 15-2 22s9 15 1 22M${x - 6} ${y + 12}c-6-1-10 2-11 7c6 1 10-2 11-7ZM${x + 3} ${y + 33}c6-2 11 0 13 5c-6 2-11 0-13-5Z'/>`;
+const DAMASK = svgUrl(`<g fill='none' stroke='white' stroke-width='1.25' stroke-linecap='round'>${petals(20, 24)}${vine(20, 46)}${petals(56, 78)}${vine(56, 100)}${vine(56, -8)}</g>`, 72, 108);
+const SILK_WEAVE = svgUrl(noise('w', `<feTurbulence type='fractalNoise' baseFrequency='.9 .08' numOctaves='2' stitchTiles='stitch'/>`, '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.55'), 200, 200);
+const WALL_GRAIN = svgUrl(noise('n', `<feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/>`, '0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .6 0'), 240, 240);
 
 const CSS = `
-.fm-root { --fm-night: color-mix(in srgb, var(--tea-bg) 58%, black); --fm-gold: rgb(var(--tea-gold-rgb)); }
-.fm-zi-font { font-family: 'Ma Shan Zheng', cursive; line-height: 1; }
-.fm-grain { position: absolute; inset: 0; pointer-events: none; background-image: ${GRAIN}; opacity: .075; }
+.fm-root { --fm-night: color-mix(in srgb, var(--tea-bg) 52%, black);
+  /* Local to this preview: the sheet, its shaded side, sumi ink and the brown the small type is set in. */
+  --fm-paper: rgb(238 229 207); --fm-paper-lo: rgb(214 200 170); --fm-sumi: rgb(22 16 11); --fm-sumi-soft: rgb(66 50 34);
+  --fm-silk: color-mix(in srgb, rgb(var(--tea-gold-rgb)) 58%, rgb(58 40 18));
+  --fm-wood: color-mix(in srgb, rgb(var(--tea-gold-rgb)) 14%, rgb(24 15 8));
+  --fm-spot-y: 30%; --fm-spot-a: 0; --fm-pos: 0; }
+.fm-wall { position: relative; background: var(--fm-night); }
+.fm-grain { position: absolute; inset: 0; pointer-events: none; background-image: ${WALL_GRAIN}; opacity: .06; }
 .fm-rule { display: block; height: 1px; background: var(--tea-keyline); }
 
 /* Lines that rise in once, when their block comes into view. */
 .fm-rise > * { opacity: 0; transform: translateY(.45em); transition: opacity 1.1s ease, transform 1.3s cubic-bezier(.2,.7,.2,1); }
 .fm-rise.fm-in > * { opacity: 1; transform: none; }
-.fm-rise.fm-in > *:nth-child(2) { transition-delay: .22s; }
-.fm-rise.fm-in > *:nth-child(3) { transition-delay: .44s; }
-.fm-rise.fm-in > *:nth-child(4) { transition-delay: .66s; }
 
-/* ── One Sound ── */
-.fm-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.fm-stage-still { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+/* ── The hanging scroll ── */
+.fm-hang { position: relative; --fm-side: 34px;
+  background: var(--fm-silk);
+  box-shadow: 0 50px 110px 10px rgb(0 0 0 / .62), -26px 30px 60px rgb(0 0 0 / .42), 0 0 0 1px rgb(0 0 0 / .35); }
+.fm-silk, .fm-silk::before, .fm-silk::after { position: absolute; inset: 0; pointer-events: none; content: ''; }
+.fm-silk::before { background: rgb(var(--tea-gold-lt-rgb)); opacity: .6; -webkit-mask-image: ${DAMASK}; mask-image: ${DAMASK}; -webkit-mask-size: 54px 81px; mask-size: 54px 81px; }
+.fm-silk::after { background-image: ${SILK_WEAVE}, linear-gradient(to bottom, transparent 30%, rgb(0 0 0 / .4)); mix-blend-mode: multiply; opacity: .55; }
+.fm-sheet { position: absolute; inset: 0 var(--fm-side); overflow: hidden;
+  background: linear-gradient(to right, var(--fm-paper-lo), var(--fm-paper) 9%, var(--fm-paper) 88%, var(--fm-paper-lo));
+  box-shadow: 0 0 0 1px rgb(40 26 10 / .55), 0 0 0 3px color-mix(in srgb, rgb(var(--tea-gold-lt-rgb)) 62%, rgb(60 42 18)), 0 0 0 4px rgb(40 26 10 / .5); }
+.fm-tex, .fm-tex i { position: absolute; inset: 0; pointer-events: none; display: block; }
+.fm-tex i:nth-child(1) { background-image: ${PAPER_MOTTLE}; mix-blend-mode: multiply; opacity: .5; }
+.fm-tex i:nth-child(2) { background-image: ${PAPER_VEIN}; mix-blend-mode: multiply; opacity: .2; }
+.fm-tex i:nth-child(3) { background-image: ${PAPER_FIBRE_DARK}; mix-blend-mode: multiply; opacity: .42; }
+.fm-tex i:nth-child(4) { background-image: ${PAPER_FIBRE_PALE}; opacity: .55; }
+.fm-tex i:nth-child(5) { background-image: ${PAPER_GRAIN}; mix-blend-mode: multiply; opacity: .5; }
+/* Gallery light: falls from above, and the sheet is a little brighter around the character being lit. */
+.fm-light, .fm-dim { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
+.fm-light { background: linear-gradient(to bottom, transparent, rgb(120 92 56 / .08) 45%, rgb(76 54 30 / .36)); }
+.fm-dim { background: rgb(140 112 76 / .3);
+  -webkit-mask-image: radial-gradient(130% var(--fm-spot-r, 21vh) at 50% var(--fm-spot-y), rgb(0 0 0 / calc(1 - var(--fm-spot-a))) 20%, black 100%);
+  mask-image: radial-gradient(130% var(--fm-spot-r, 21vh) at 50% var(--fm-spot-y), rgb(0 0 0 / calc(1 - var(--fm-spot-a))) 20%, black 100%); }
+.fm-band { position: absolute; left: 0; right: 0; height: var(--fm-band, 56px); background: var(--fm-silk); box-shadow: 0 1px 0 rgb(0 0 0 / .5), 0 -1px 0 rgb(0 0 0 / .5); }
+.fm-rod { position: absolute; left: -14px; right: -14px; height: 13px; border-radius: 7px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--fm-wood) 70%, rgb(var(--tea-gold-rgb))), var(--fm-wood) 45%, rgb(8 5 3));
+  box-shadow: 0 10px 22px rgb(0 0 0 / .6); }
+.fm-rod::before, .fm-rod::after { content: ''; position: absolute; top: -2px; width: 9px; height: 17px; border-radius: 3px;
+  background: linear-gradient(to bottom, rgb(var(--tea-gold-rgb)), color-mix(in srgb, rgb(var(--tea-gold-rgb)) 40%, black)); }
+.fm-rod::before { left: 0; } .fm-rod::after { right: 0; }
+.fm-cord { position: absolute; top: -78px; height: 78px; width: 2px; background: color-mix(in srgb, rgb(var(--tea-gold-rgb)) 60%, rgb(20 12 6)); }
+
+/* The characters: live text for readers, drawn stroke by stroke on a canvas. */
+.fm-zi { position: relative; display: block; width: 1em; height: 1em; line-height: 1; font-family: 'Ma Shan Zheng', cursive; color: var(--fm-sumi); }
+.fm-zi canvas { position: absolute; left: -.15em; top: -.15em; width: 1.3em; height: 1.3em; pointer-events: none; }
+.fm-zi .fm-inkc { mix-blend-mode: multiply; }
+.fm-zi .fm-glow { filter: blur(.022em); opacity: .95; }
+
+/* A meaning arrives while its character is being lit. */
+.fm-mean > * { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.fm-mean[data-on='true'] > * { opacity: 1; transform: none; }
+.fm-mean[data-on='true'] > *:nth-child(2) { transition-delay: .28s; }
+.fm-mean h3 { transition: color 1.2s ease, opacity .9s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.fm-motto-line { opacity: 0; transform: translateY(10px); transition: opacity 1.4s ease, transform 1.6s ease; }
+[data-motto='true'] .fm-motto-line { opacity: 1; transform: none; }
+
+/* ── Desktop: sticky stage, the scroll right of centre, words to its left ── */
+.fm-track { position: relative; height: 430vh; }
+.fm-stage { position: sticky; top: 0; height: 100vh; }
 .fm-stage-light { position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(60% 55% at 72% 52%, rgb(var(--tea-gold-rgb) / .13), transparent 70%),
-    radial-gradient(120% 90% at 60% 50%, transparent 45%, var(--fm-night) 100%); }
-.fm-slot { position: absolute; width: 1em; height: 1em; font-size: min(122vw, 60svh); right: -27vw; top: 46%; transform: translateY(-50%); }
-.fm-zi { position: absolute; inset: 0; opacity: 0; filter: blur(26px); transform: scale(1.06) translateY(-2%);
-  transition: opacity .9s ease, filter .9s ease, transform 1.3s ease; }
-.fm-zi[data-on='true'] { opacity: 1; filter: none; transform: none; transition: none;
-  -webkit-mask-image: linear-gradient(108deg, #000 0 36%, transparent 56%); mask-image: linear-gradient(108deg, #000 0 36%, transparent 56%);
-  -webkit-mask-size: 290% 100%; mask-size: 290% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  animation: fm-wipe 1.25s cubic-bezier(.45,.05,.2,1) both; }
-@keyframes fm-wipe { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
-.fm-ink { display: block; filter: url(#fm-dry);
-  background: linear-gradient(165deg, rgb(var(--tea-gold-lt-rgb)) 8%, rgb(var(--tea-gold-rgb)) 48%, color-mix(in srgb, rgb(var(--tea-gold-rgb)) 52%, var(--fm-night)) 96%);
-  -webkit-background-clip: text; background-clip: text; color: transparent; }
-.fm-ghost { position: absolute; width: 1em; height: 1em; font-size: min(122vw, 60svh); color: var(--fm-gold); opacity: .05; }
-.fm-word { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
-.fm-word[data-on='true'] { opacity: 1; transform: none; transition-delay: .35s; }
-.fm-tick { display: block; height: 1px; width: 14px; background: var(--fm-gold); opacity: .35; transition: width .7s ease, opacity .7s ease; }
-.fm-tick[data-on='true'] { width: 34px; opacity: 1; }
-@media (min-width: 1024px) {
-  .fm-slot, .fm-ghost { font-size: min(58vw, 104vh); }
-  .fm-slot { right: -8vw; top: 57%; }
-  .fm-stage-light { background:
-    radial-gradient(42% 60% at 74% 55%, rgb(var(--tea-gold-rgb) / .12), transparent 70%),
-    radial-gradient(110% 100% at 62% 50%, transparent 48%, var(--fm-night) 100%); }
-}
+  background: radial-gradient(52% 70% at 72% 0%, rgb(var(--tea-gold-rgb) / .2), transparent 72%); }
+.fm-desk { --fm-w: clamp(340px, 54vh, 540px); --fm-right: clamp(40px, 9vw, 170px); }
+.fm-desk .fm-hang { position: absolute; top: -16vh; bottom: -30vh; right: var(--fm-right); width: var(--fm-w); --fm-side: clamp(26px, 3.6vh, 38px); }
+.fm-desk .fm-zi { position: absolute; left: 50%; margin-left: -.5em; font-size: clamp(190px, 27.5vh, 300px); }
+.fm-desk .fm-mean { position: absolute; right: calc(var(--fm-right) + var(--fm-w) + clamp(36px, 4vw, 72px)); width: min(23vw, 330px); transform: translateY(-50%); text-align: right; }
+.fm-desk .fm-mean[data-now='false'] h3 { color: var(--tea-text-sec); }
 
-/* ── Steam and Gold ── */
-.fm-steam { position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; pointer-events: none; }
-.fm-steam i { position: absolute; display: block; will-change: transform; }
-.fm-steam i:nth-child(1) { left: 8%; bottom: -38%; width: 84%; height: 110%;
-  background: radial-gradient(closest-side, rgb(var(--tea-gold-rgb) / .32), rgb(var(--tea-gold-rgb) / .13) 45%, rgb(var(--tea-gold-rgb) / .03) 80%, transparent);
-  animation: fm-steam-a 26s ease-in-out infinite alternate; }
-.fm-steam i:nth-child(2) { left: 34%; bottom: 4%; width: 60%; height: 86%;
-  background: radial-gradient(closest-side, rgb(var(--tea-gold-lt-rgb) / .18), rgb(var(--tea-gold-lt-rgb) / .06) 55%, transparent);
-  animation: fm-steam-b 34s ease-in-out infinite alternate; }
-.fm-steam i:nth-child(3) { left: -18%; bottom: 30%; width: 70%; height: 70%;
-  background: radial-gradient(closest-side, rgb(var(--tea-gold-rgb) / .15), rgb(var(--tea-gold-rgb) / .05) 55%, transparent);
-  animation: fm-steam-b 41s ease-in-out infinite alternate-reverse; }
-@keyframes fm-steam-a { from { transform: translate3d(-6%, 8%, 0) scale(.92, 1); } to { transform: translate3d(7%, -16%, 0) scale(1.1, 1.22); } }
-@keyframes fm-steam-b { from { transform: translate3d(8%, 12%, 0) scale(1); } to { transform: translate3d(-12%, -22%, 0) scale(1.25, 1.4); } }
-.fm-veil { position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to bottom, var(--fm-night) 0, transparent 22%, transparent 70%, var(--fm-night) 100%); }
-.fm-out { position: absolute; display: block; width: 1em; height: 1em; overflow: visible; --d: 0; --f: 0;
-  background: radial-gradient(closest-side, rgb(var(--tea-gold-lt-rgb) / calc(var(--f) * .17)), rgb(var(--tea-gold-rgb) / calc(var(--f) * .06)) 55%, transparent 88%); }
-.fm-out text { font-family: 'Ma Shan Zheng', cursive; font-size: 1em; }
-.fm-out .fm-line { fill: none; stroke: rgb(var(--tea-gold-lt-rgb)); stroke-width: 1.15px;
-  stroke-dasharray: 5.2em; stroke-dashoffset: calc(5.2em * (1 - var(--d))); }
-.fm-out .fm-fill { fill: url(#fm-foil); opacity: calc(var(--f) * .4); stroke: none; }
-.fm-plate { position: relative; height: 98vw; }
-.fm-plate .fm-out { font-size: 118vw; top: -12vw; }
-.fm-note::before { content: ''; position: absolute; inset: -34% -30%; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--fm-night) 62%, transparent) 30%, transparent); }
-.fm-plate:nth-child(odd) .fm-out { left: -36vw; }
-.fm-plate:nth-child(even) .fm-out { right: -34vw; }
-.fm-plate .fm-note { position: absolute; bottom: 8vw; width: 52vw; z-index: 1; }
-.fm-plate:nth-child(odd) .fm-note { right: 0; }
-.fm-plate:nth-child(even) .fm-note { left: 0; }
-.fm-motto { container-type: inline-size; }
-.fm-motto p { font-size: clamp(38px, 12.4cqw, 132px); line-height: 1.04; }
-.fm-motto-stack p { font-size: clamp(48px, 17.5cqw, 132px); line-height: .96; }
-.fm-motto-stack p + p { margin-top: .2em; }
-.fm-motto-stack p span { display: block; padding-left: 1.15em; }
-@media (min-width: 1024px) {
-  .fm-spread { position: relative; height: min(92vw, 164vh); }
-  .fm-plate { position: static; height: auto; }
-  .fm-plate .fm-out { font-size: min(47vw, 84vh); }
-  .fm-plate:nth-child(1) .fm-out { left: -7%; right: auto; top: -2%; }
-  .fm-plate:nth-child(2) .fm-out { left: 27%; right: auto; top: 15%; }
-  .fm-plate:nth-child(3) .fm-out { left: 62%; right: auto; top: 33%; }
-  .fm-plate .fm-note { width: 250px; bottom: auto; }
-  .fm-note::before { display: none; }
-  .fm-plate:nth-child(1) .fm-note { left: 0; right: auto; top: 47%; }
-  .fm-plate:nth-child(2) .fm-note { left: 33%; right: auto; top: 66%; }
-  .fm-plate:nth-child(3) .fm-note { left: 66%; right: auto; top: 85%; }
-  .fm-motto p, .fm-motto-stack p { font-size: clamp(56px, 8.4cqw, 132px); line-height: 1.04; }
-  .fm-motto-stack p + p { margin-top: 0; }
-  .fm-motto-stack p span { display: inline; padding-left: 0; }
-  .fm-motto p:nth-child(2) { padding-left: 6cqw; }
-  .fm-motto p:nth-child(3) { padding-left: 12cqw; }
-}
+/* ── Phone a: the whole scroll in the column, words on the paper ── */
+.fm-pa .fm-hang { margin: 0 24px; --fm-side: 11px; --fm-band: 40px; --fm-spot-r: 240px; }
+.fm-pa .fm-zi { font-size: 208px; margin-left: auto; margin-right: 2px; }
+.fm-pa .fm-mean h3 { color: var(--fm-sumi); }
+.fm-pa .fm-mean p { color: var(--fm-sumi-soft); }
 
+/* ── Phone b: one character at a time under the light, its meaning beneath on the dark ── */
+.fm-pb .fm-track { height: 470svh; }
+.fm-pb .fm-stage { height: 100svh; overflow: hidden; }
+.fm-pb .fm-window { position: absolute; top: 0; left: 50%; width: 286px; margin-left: -143px; height: 61svh;
+  -webkit-mask-image: linear-gradient(to bottom, black 62%, transparent 99%); mask-image: linear-gradient(to bottom, black 62%, transparent 99%); }
+.fm-pb .fm-hang { position: absolute; left: 0; right: 0; top: 9px; height: 190svh; --fm-side: 13px; --fm-band: 30px; --fm-spot-r: 24svh; box-shadow: none;
+  transform: translate3d(0, calc(var(--fm-pos) * -50svh), 0); will-change: transform; }
+.fm-pb .fm-zi { position: absolute; left: 50%; margin-left: -.5em; font-size: min(236px, 30svh); }
+.fm-pb .fm-means { position: absolute; left: 24px; right: 24px; top: 62svh; display: grid; }
+.fm-pb .fm-mean { grid-area: 1 / 1; }
+.fm-pb .fm-mean:not([data-on='true']) > * { transition-duration: .45s; transform: translateY(-10px); }
+
+/* ── Phone c: a narrow scroll down the right edge, the meanings large on the dark ── */
+.fm-pc .fm-track { height: 420svh; }
+.fm-pc .fm-stage { height: 100svh; }
+.fm-pc .fm-hang { position: absolute; top: 5svh; bottom: -16svh; right: 16px; width: 126px; --fm-side: 9px; --fm-band: 26px; --fm-spot-r: 13svh;
+  box-shadow: 0 30px 60px rgb(0 0 0 / .6), -14px 16px 34px rgb(0 0 0 / .4); }
+.fm-pc .fm-zi { position: absolute; left: 50%; margin-left: -.5em; font-size: 98px; }
+.fm-pc .fm-mean { position: absolute; left: 24px; right: 164px; transform: translateY(-50%); }
+.fm-pc .fm-mean[data-now='false'] h3 { color: var(--tea-text-sec); }
+
+.fm-still .fm-track { height: auto; }
+.fm-still .fm-stage { position: relative; }
 @media (prefers-reduced-motion: reduce) {
-  .fm-rise > * { opacity: 1; transform: none; transition: none; }
-  .fm-zi, .fm-zi[data-on='true'], .fm-word, .fm-tick { transition: none; animation: none; -webkit-mask-image: none; mask-image: none; }
-  .fm-steam i { animation: none; }
-  .fm-out { --d: 1 !important; --f: .55 !important; }
+  .fm-rise > *, .fm-mean > *, .fm-motto-line { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 `;
 
-/** Runs `fn` once per frame while the page scrolls or resizes (whatever element does the scrolling). */
-function useOnScroll(fn: () => void) {
-  const latest = useRef(fn);
-  latest.current = fn;
-  useEffect(() => {
-    let raf = 0;
-    const on = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => { raf = 0; latest.current(); });
+/* ── Stroke-by-stroke ink ─────────────────────────────────────────────── */
+const MAP_N = 256;
+const SIDE = 1.3; // the canvas is 1.3em square, the glyph's em box starts .15em in
+const maps: Record<string, Promise<Uint16Array>> = {};
+/** When the brush reaches each pixel of a character (0..65534), 65535 where there is no ink. */
+function strokeMap(zi: string): Promise<Uint16Array> {
+  maps[zi] ??= new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = c.height = MAP_N;
+      const cx = c.getContext('2d', { willReadFrequently: true })!;
+      cx.drawImage(img, 0, 0);
+      const d = cx.getImageData(0, 0, MAP_N, MAP_N).data;
+      const out = new Uint16Array(MAP_N * MAP_N);
+      for (let i = 0; i < out.length; i++) out[i] = d[i * 4 + 2] ? Math.min(65534, (d[i * 4] << 8) | d[i * 4 + 1]) : 65535;
+      resolve(out);
     };
-    on();
-    window.addEventListener('scroll', on, { capture: true, passive: true });
-    window.addEventListener('resize', on);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', on, { capture: true });
-      window.removeEventListener('resize', on);
-    };
-  }, []);
+    img.src = STROKE_MAPS[zi];
+  });
+  return maps[zi];
 }
+
+const painters = new WeakMap<Element, (lit: number) => void>();
+const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+
+/** One character. Unlit it is a pale wash on the paper; `lit` 0..1 runs the brush through its strokes in order,
+ *  each one glowing warm as it is laid and settling to black. */
+const InkZi: React.FC<{ zi: string; index: number; style?: React.CSSProperties }> = ({ zi, index, style }) => {
+  const host = useRef<HTMLSpanElement>(null);
+  const inkRef = useRef<HTMLCanvasElement>(null);
+  const glowRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const el = host.current, ink = inkRef.current, glow = glowRef.current;
+    if (!el || !ink || !glow) return;
+    let map: Uint16Array | null = null;
+    let lit = 0;
+    let dead = false;
+    const small = document.createElement('canvas');
+    small.width = small.height = glow.width = glow.height = MAP_N;
+    const sx = small.getContext('2d')!;
+    const gx = glow.getContext('2d')!;
+    const frame = sx.createImageData(MAP_N, MAP_N);
+    const halo = gx.createImageData(MAP_N, MAP_N);
+    const css = getComputedStyle(el);
+    const rgb = (v: string, fallback: number[]) => { const n = v.match(/[\d.]+/g)?.slice(0, 3).map(Number); return n?.length === 3 ? n : fallback; };
+    const sumi = rgb(css.getPropertyValue('--fm-sumi'), [22, 16, 11]);
+    const ember = rgb(css.getPropertyValue('--tea-gold-rgb'), [176, 141, 87]);
+    const flare = rgb(css.getPropertyValue('--tea-gold-lt-rgb'), [212, 184, 150]);
+    const WASH = 0.115;
+    const paint = () => {
+      if (!map || dead) return;
+      const size = Math.min(1000, Math.round(el.getBoundingClientRect().width * SIDE * Math.min(3, window.devicePixelRatio || 1)));
+      if (size < 8) return;
+      if (ink.width !== size) ink.width = ink.height = size;
+      // The brush overruns the end a little so the last stroke also cools.
+      const p = lit * 1.09;
+      const f = frame.data, h = halo.data;
+      for (let i = 0; i < map.length; i++) {
+        const o = i * 4;
+        if (map[i] === 65535) { f[o + 3] = 0; h[o + 3] = 0; continue; }
+        const dt = p - map[i] / 65535;
+        const on = clamp(dt * 55);
+        const warm = on * (1 - clamp((dt - 0.012) * 13));
+        f[o] = sumi[0] + (ember[0] - sumi[0]) * warm * 0.9;
+        f[o + 1] = sumi[1] + (ember[1] - sumi[1]) * warm * 0.9;
+        f[o + 2] = sumi[2] + (ember[2] - sumi[2]) * warm * 0.9;
+        f[o + 3] = 255 * (WASH + (0.97 - WASH) * on);
+        h[o] = flare[0]; h[o + 1] = flare[1]; h[o + 2] = flare[2];
+        h[o + 3] = 255 * warm * warm;
+      }
+      sx.putImageData(frame, 0, 0);
+      gx.putImageData(halo, 0, 0);
+      const cx = ink.getContext('2d')!;
+      cx.globalCompositeOperation = 'source-over';
+      cx.clearRect(0, 0, size, size);
+      cx.imageSmoothingQuality = 'high';
+      cx.drawImage(small, 0, 0, size, size);
+      // Keep only the glyph itself, cut at full sharpness from the live font.
+      const em = size / SIDE;
+      cx.globalCompositeOperation = 'destination-in';
+      cx.font = `${em}px 'Ma Shan Zheng'`;
+      cx.textBaseline = 'alphabetic';
+      cx.fillText(zi, 0.15 * em, 1.01 * em);
+    };
+    painters.set(el, v => { if (Math.abs(v - lit) > 0.0004 || v === 0 || v === 1) { lit = v; paint(); } });
+    Promise.all([strokeMap(zi), document.fonts.load(`100px 'Ma Shan Zheng'`, zi)]).then(([m]) => { map = m; paint(); });
+    const ro = new ResizeObserver(paint);
+    ro.observe(el);
+    return () => { dead = true; ro.disconnect(); painters.delete(el); };
+  }, [zi]);
+  return (
+    <span ref={host} lang="zh" className="fm-zi" data-zi={index} style={style}>
+      <span className="sr-only">{zi}</span>
+      <canvas ref={inkRef} aria-hidden className="fm-inkc" />
+      <canvas ref={glowRef} aria-hidden className="fm-glow" />
+    </span>
+  );
+};
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -161,6 +265,90 @@ function useReducedMotion() {
     return () => mq.removeEventListener('change', on);
   }, []);
   return reduced;
+}
+
+// Where in the sticky track each character is lit, and (phone b) where the paper travels on to the next.
+const SPANS: Record<Layout, number[][]> = {
+  desk: [[0.04, 0.3], [0.36, 0.62], [0.68, 0.93]],
+  c: [[0.04, 0.3], [0.36, 0.62], [0.68, 0.93]],
+  b: [[0.03, 0.25], [0.38, 0.6], [0.73, 0.95]],
+  a: [],
+};
+const smooth = (v: number) => v * v * (3 - 2 * v);
+
+/** Lights the three characters from the scroll position. Each follows the scroll but never faster than a calm hand
+ *  would write it, so a flick of the wheel still shows the strokes being laid. */
+function useLighting(root: React.RefObject<HTMLDivElement | null>, layout: Layout, reduced: boolean) {
+  useEffect(() => {
+    const host = root.current;
+    if (!host) return;
+    const zis = Array.from(host.querySelectorAll<HTMLElement>('[data-zi]'));
+    const means = Array.from(host.querySelectorAll<HTMLElement>('[data-mean]'));
+    const track = host.querySelector<HTMLElement>('.fm-track');
+    const sheet = host.querySelector<HTMLElement>('.fm-sheet');
+    const cur = zis.map(() => 0);
+    const said = new Map<string, string>();
+    const say = (el: HTMLElement, key: string, name: string, v: string) => { if (said.get(key) !== v) { said.set(key, v); el.setAttribute(name, v); } };
+    const apply = (want: number[], pos: number, motto: boolean) => {
+      zis.forEach((el, i) => painters.get(el)?.(cur[i]));
+      const now = want[2] > 0.02 ? 2 : want[1] > 0.02 ? 1 : 0;
+      means.forEach(el => {
+        const i = Number(el.dataset.mean);
+        const on = want[i] > 0.03 && (layout !== 'b' || Math.round(pos) === i);
+        say(el, `on${i}`, 'data-on', String(on));
+        say(el, `now${i}`, 'data-now', String(i === now));
+      });
+      say(host, 'motto', 'data-motto', String(motto));
+      if (sheet && zis.length === 3) {
+        // The brighter patch of paper moves on as soon as the next character starts.
+        const f = clamp(cur[1] * 5) + clamp(cur[2] * 5);
+        const top = sheet.getBoundingClientRect().top;
+        const mid = zis.map(z => { const r = z.getBoundingClientRect(); return r.top + r.height / 2 - top; });
+        const y = f <= 1 ? mid[0] + (mid[1] - mid[0]) * smooth(f) : mid[1] + (mid[2] - mid[1]) * smooth(f - 1);
+        host.style.setProperty('--fm-spot-y', `${y.toFixed(1)}px`);
+        host.style.setProperty('--fm-spot-a', clamp(cur[0] * 5).toFixed(3));
+      }
+    };
+    if (reduced) {
+      cur.fill(1);
+      const t = window.setTimeout(() => apply([1, 1, 1], 0, true), 0);
+      const t2 = window.setTimeout(() => apply([1, 1, 1], 0, true), 600);
+      return () => { clearTimeout(t); clearTimeout(t2); };
+    }
+    const targets = (): { want: number[]; pos: number; motto: boolean } => {
+      const vh = window.innerHeight;
+      if (layout === 'a' || !track) {
+        const want = zis.map(z => clamp((vh * 0.8 - z.getBoundingClientRect().top) / (vh * 0.5)));
+        return { want, pos: 0, motto: want[2] >= 1 };
+      }
+      const r = track.getBoundingClientRect();
+      const p = clamp(-r.top / Math.max(1, r.height - vh));
+      const spans = SPANS[layout];
+      const want = spans.map(([a, b]) => clamp((p - a) / (b - a)));
+      let pos = 0;
+      if (layout === 'b') pos = smooth(clamp((p - 0.265) / 0.105)) + smooth(clamp((p - 0.615) / 0.105));
+      return { want, pos, motto: p > 0.955 };
+    };
+    let raf = 0;
+    let last = performance.now();
+    let seen = false;
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const { want, pos, motto } = targets();
+      cur.forEach((c, i) => { cur[i] = c + clamp(want[i] - c, -dt * 0.62, dt * 0.62); });
+      host.style.setProperty('--fm-pos', pos.toFixed(4));
+      apply(want, pos, motto);
+      if (seen) raf = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (seen) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }, { rootMargin: '20% 0px' });
+    io.observe(host);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [root, layout, reduced]);
 }
 
 /** Adds `fm-in` to a block the first time it is seen. */
@@ -177,6 +365,22 @@ const Rise: React.FC<{ className?: string; children: React.ReactNode }> = ({ cla
   return <div ref={ref} className={`fm-rise ${seen ? 'fm-in' : ''} ${className}`}>{children}</div>;
 };
 
+/** The mounted scroll: silk border, the sheet with its fibres and light, and whatever is brushed on it. */
+const Hanging: React.FC<{ top?: boolean; bottom?: boolean; cords?: boolean; className?: string; children: React.ReactNode }> = ({ top = true, bottom = true, cords = false, className = '', children }) => (
+  <div className={`fm-hang ${className}`}>
+    <span aria-hidden className="fm-silk" />
+    <div className="fm-sheet" style={{ top: top ? 'var(--fm-band, 56px)' : 0, bottom: bottom ? 'var(--fm-band, 56px)' : 0 }}>
+      <span aria-hidden className="fm-tex"><i /><i /><i /><i /><i /></span>
+      <span aria-hidden className="fm-dim" />
+      <span aria-hidden className="fm-light" />
+    </div>
+    {top && <span aria-hidden className="fm-rod" style={{ top: -6 }} />}
+    {top && cords && <><span aria-hidden className="fm-cord" style={{ left: 18 }} /><span aria-hidden className="fm-cord" style={{ right: 18 }} /></>}
+    {bottom && <span aria-hidden className="fm-rod" style={{ bottom: -7, height: 16 }} />}
+    {children}
+  </div>
+);
+
 const Dictionary: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div className={className}>
     <p className={`${BODY} italic tracking-[0.05em] text-tea-text-sec`}>
@@ -188,11 +392,29 @@ const Dictionary: React.FC<{ className?: string }> = ({ className = '' }) => (
   </div>
 );
 
+/** The house, upper left: the mark, what it is, and the entry for its two halves. */
+const House: React.FC<{ className?: string; logo?: string }> = ({ className = '', logo = 'h-[60px]' }) => (
+  <div className={className}>
+    <LogoText size="panel" color="var(--tea-text)" className={`${logo} w-auto`} />
+    <p className={`${BODY} mt-7 text-tea-text`}>{HOME_LINE}</p>
+    <Dictionary className="mt-6" />
+    <p className={`${META} mt-3 text-tea-text-sec`}>{JIA_LINE}</p>
+  </div>
+);
+
+const Meaning: React.FC<{ index: number; title: number; className?: string; style?: React.CSSProperties; line?: string }> = ({ index, title, className = '', style, line = `${BODY} text-tea-text-sec` }) => (
+  <div className={`fm-mean ${className}`} data-mean={index} data-on="false" data-now="false" style={style}>
+    <h3 className={`${DISPLAY} leading-[1.02] text-tea-text`} style={{ fontSize: title }}>{FACETS[index].title}</h3>
+    <p className={`${line} mt-3`}>{FACETS[index].text}</p>
+  </div>
+);
+
 const LINK = 'py-2 hover:text-tea-text transition-colors focus-visible:text-tea-gold';
+const QUIET = 'inline-block py-3 -my-3 text-tea-text-sec hover:text-tea-text transition-colors duration-300';
 
 /** The exhale after the piece: the invitation on the left, the six links on the right. */
-const QuietEnding: React.FC = () => (
-  <div className={`${EDGE} relative pt-20 lg:pt-28 pb-nav-gap-lg`}>
+const QuietEnding: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <div className={`${EDGE} relative pb-nav-gap-lg ${className}`}>
     <span aria-hidden className="fm-rule w-full" />
     <div className="grid grid-cols-1 gap-y-14 pt-12 lg:grid-cols-12 lg:gap-x-10 lg:pt-16 lg:pb-10">
       <div className="lg:col-span-5">
@@ -209,6 +431,11 @@ const QuietEnding: React.FC = () => (
             join
           </button>
         </form>
+        <p className={`${META} mt-6 text-tea-text-sec`}>
+          <Link to="/signup" className={QUIET}>Create an account</Link>
+          {' · '}
+          <Link to="/signin" className={QUIET}>Sign in</Link>
+        </p>
       </div>
       <nav aria-label="More from Teajia" className={`${META} text-tea-text-sec grid grid-cols-2 content-end gap-x-6 gap-y-1 lg:col-span-5 lg:col-start-8 lg:grid-cols-3`}>
         <Link to="/events" className={LINK}>tables</Link>
@@ -222,219 +449,113 @@ const QuietEnding: React.FC = () => (
   </div>
 );
 
-/* ── Look 1: One Sound ──────────────────────────────────────────────────
-   One sound, three meanings: the screen holds one monumental character in
-   one fixed place. The character changes as you scroll; "jiā" never moves. */
-const OneSoundStage: React.FC<{ active: number; still?: boolean }> = ({ active, still = false }) => (
-  <div className={still ? 'fm-stage-still' : 'fm-stage'}>
-    <div aria-hidden className="fm-stage-light" />
+const PhoneMotto: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <Rise className={`${EDGE} ${className}`}>
+    <p className={`${DISPLAY} italic leading-[1.25] text-tea-text`} style={{ fontSize: 30 }}>{MOTTO}</p>
+  </Rise>
+);
 
-    {/* The other two, felt behind. */}
-    <span aria-hidden lang="zh" className="fm-ghost fm-zi-font hidden lg:block" style={{ left: '30vw', top: '-34%' }}>{FACETS[(active + 4) % 3]?.zi ?? FACETS[1].zi}</span>
-    <span aria-hidden lang="zh" className="fm-ghost fm-zi-font" style={{ left: '-34vw', bottom: '-22%' }}>{FACETS[(active + 5) % 3]?.zi ?? FACETS[2].zi}</span>
-
-    <div aria-hidden className="fm-slot fm-zi-font">
-      {FACETS.map((c, i) => (
-        <span key={c.zi} lang="zh" className="fm-zi" data-on={i === active}>
-          <span className="fm-ink">{c.zi}</span>
-        </span>
-      ))}
-    </div>
-    {/* Phone: the dictionary entry stays put above the character. */}
-    <div className="absolute left-6 right-6 top-7 sm:left-10 lg:hidden">
-      <Dictionary />
-      <p className={`${META} mt-3 max-w-[30ch] text-tea-text-sec`}>{JIA_LINE}</p>
-    </div>
-
-    {/* Desktop: the house, fixed in the left half. */}
-    <div className={`${EDGE} absolute inset-y-0 left-0 hidden w-[46%] flex-col justify-center lg:flex`}>
-      <LogoText size="panel" color="var(--tea-text)" className="h-16 w-auto self-start" />
-      <p className={`${BODY} mt-8 max-w-[34ch] text-tea-text-sec`}>{HOME_LINE}</p>
-      <span aria-hidden className="fm-rule mt-9 w-14" />
-      <Dictionary className="mt-9" />
-      <p className={`${META} mt-4 max-w-[36ch] text-tea-text-sec`}>{JIA_LINE}</p>
-    </div>
-
-    {/* Which of the three. */}
-    <div aria-hidden className="absolute left-0 top-1/2 flex -translate-y-1/2 flex-col gap-3 lg:left-[var(--teajia-sidebar-w)]">
-      {FACETS.map((c, i) => <span key={c.zi} className="fm-tick" data-on={i === active} />)}
-    </div>
-
-    {/* The sound stays; its meaning changes. */}
-    <div className="absolute bottom-[calc(108px+env(safe-area-inset-bottom,0px))] left-6 right-6 sm:left-10 lg:bottom-[9vh] lg:left-[44%] lg:right-16">
-      <span aria-hidden className="fm-rule w-14" />
-      <p className={`${DISPLAY} mt-4 italic leading-none text-tea-gold-lt`} style={{ fontSize: 'clamp(22px, 2vw, 28px)' }}>jiā</p>
-      <div className="mt-1 grid">
-        {FACETS.map((c, i) => (
-          <div key={c.zi} className="fm-word" data-on={i === active} aria-hidden={i !== active && !still}>
-            <h3 className={`${DISPLAY} leading-[1.02] text-tea-text`} style={{ fontSize: 'clamp(52px, 6.6vw, 104px)' }}>{c.title}</h3>
-            <p className={`${BODY} mt-3 max-w-[30ch] text-tea-text-sec lg:max-w-[25ch]`}>{c.text}</p>
-          </div>
-        ))}
+/* ── Desktop ── the characters sit at 18, 47.5 and 77 percent of the window. */
+const DESK_Y = [18, 47.5, 77];
+const Desktop: React.FC = () => (
+  <div className="fm-desk">
+    <div className="fm-track">
+      <div className="fm-stage">
+        <div aria-hidden className="fm-stage-light" />
+        <Hanging>
+          {FACETS.map((c, i) => <InkZi key={c.zi} zi={c.zi} index={i} style={{ top: `calc(16vh + ${DESK_Y[i]}vh - .5em)` }} />)}
+        </Hanging>
+        <House className={`${EDGE} absolute left-0 top-[7vh] box-content w-[min(20vw,290px)] !pr-0`} logo="h-[64px]" />
+        {FACETS.map((c, i) => <Meaning key={c.zi} index={i} title={64} style={{ top: `${DESK_Y[i]}vh` }} line="font-body text-ui-18 leading-[1.55] text-tea-text-sec" />)}
+        <p className={`${EDGE} ${DISPLAY} fm-motto-line absolute bottom-[5vh] left-0 italic text-tea-text`} style={{ fontSize: 26 }}>{MOTTO}</p>
       </div>
     </div>
+    <QuietEnding className="pt-[38vh]" />
   </div>
 );
 
-const LookOneSound: React.FC = () => {
-  const reduced = useReducedMotion();
-  const track = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(-1);
-  useOnScroll(() => {
-    const el = track.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const vh = window.innerHeight;
-    if (r.top > vh * 0.55) { setActive(-1); return; }
-    const p = Math.min(0.999, Math.max(0, -r.top / Math.max(1, r.height - vh)));
-    setActive(Math.floor(p * FACETS.length));
-  });
-  return (
-    <div className="relative" style={{ background: 'var(--fm-night)' }}>
-      {/* Phone opens quietly; on desktop the same words hold the left half of the stage. */}
-      <div className={`${EDGE} relative pb-24 pt-24 lg:hidden`}>
-        <LogoText size="panel" color="var(--tea-text)" className="relative h-[84px] w-auto" />
-        <p className={`${BODY} relative mt-8 max-w-[30ch] text-tea-text-sec`}>{HOME_LINE}</p>
-        <span aria-hidden className="fm-rule relative mt-10 w-14" />
-      </div>
-
-      {reduced ? (
-        FACETS.map((c, i) => <OneSoundStage key={c.zi} active={i} still />)
-      ) : (
-        <div ref={track} style={{ height: '380vh' }}>
-          <OneSoundStage active={active} />
-        </div>
-      )}
-
-      <div className={`${EDGE} relative flex min-h-[92svh] flex-col justify-center py-24`}>
-        <Rise className={`fm-motto ${DISPLAY} relative italic text-tea-text`}>
-          {FACETS.map(c => <p key={c.last}>{c.lead} {c.last}</p>)}
-        </Rise>
-      </div>
-      <QuietEnding />
-      <div aria-hidden className="fm-grain z-20" />
-    </div>
-  );
-};
-
-/* ── Look 4: Steam and Gold ─────────────────────────────────────────────
-   A near-black field with warm light rising through it. The three
-   characters are drawn across it in hairline gold, each one filling as
-   its words pass, and the motto closes as the largest type on the page. */
-const LookSteamAndGold: React.FC = () => {
-  const root = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  // Each outline draws toward where the scroll has it (never faster than a
-  // full draw in about two seconds) and fills while it holds the middle of the window.
-  useEffect(() => {
-    const host = root.current;
-    if (!host || reduced) return;
-    const els = Array.from(host.querySelectorAll<SVGSVGElement>('.fm-out'));
-    const cur = els.map(() => ({ d: 0, f: 0, sd: '', sf: '' }));
-    const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
-    const ease = (v: number) => v * v * (3 - 2 * v);
-    let raf = 0;
-    let last = performance.now();
-    let seen = false;
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const vh = window.innerHeight;
-      els.forEach((el, i) => {
-        const r = el.getBoundingClientRect();
-        const wantD = clamp((vh * 0.98 - r.top) / (vh * 0.8));
-        const wantF = clamp(1.08 - Math.abs(r.top + r.height / 2 - vh / 2) / (vh * 0.3));
-        const c = cur[i];
-        c.d += clamp(wantD - c.d, -dt * 0.5, dt * 0.5);
-        c.f += (wantF - c.f) * Math.min(1, dt * 2.6);
-        // Write only what changed, so a still page repaints nothing.
-        const d = ease(c.d).toFixed(3);
-        const f = ease(c.f).toFixed(3);
-        if (d !== c.sd) { c.sd = d; el.style.setProperty('--d', d); }
-        if (f !== c.sf) { c.sf = f; el.style.setProperty('--f', f); }
-      });
-      if (seen) raf = requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver(([e]) => {
-      seen = e.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (seen) { last = performance.now(); raf = requestAnimationFrame(tick); }
-    });
-    io.observe(host);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [reduced]);
-  return (
-    <div ref={root} className="relative" style={{ background: 'var(--fm-night)', overflow: 'clip' }}>
-      <div aria-hidden className="fm-steam"><i /><i /><i /></div>
-      <div aria-hidden className="fm-veil" />
-
-      <div className={`${EDGE} relative pt-24 lg:pt-28`}>
-        <div className="fm-spread">
-          {/* The house: mark at the top left, what it is in a narrow column. */}
-          <div className="relative z-10 lg:flex lg:items-start lg:justify-between">
-            <LogoText size="panel" color="var(--tea-text)" className="h-[72px] w-auto lg:h-[112px]" />
-            <div className="mt-8 max-w-[30ch] lg:mt-3 lg:max-w-[300px]">
-              <p className={`${BODY} text-tea-text-sec`}>{HOME_LINE}</p>
-              <Dictionary className="mt-6" />
-              <p className={`${META} mt-3 text-tea-text-sec`}>{JIA_LINE}</p>
-            </div>
+/* ── Phone a ── */
+const PhoneA: React.FC = () => (
+  <div className="fm-pa">
+    <House className={`${EDGE} pt-20 pb-[150px]`} logo="h-[64px]" />
+    <Hanging cords>
+      <div className="relative px-[30px] pb-[70px] pt-[86px]">
+        {FACETS.map((c, i) => (
+          <div key={c.zi} className={i ? 'mt-[96px]' : ''}>
+            <InkZi zi={c.zi} index={i} />
+            <Meaning index={i} title={44} className="mt-1" line="font-body text-ui-18 leading-[1.5] max-w-[22ch]" />
           </div>
-
-          <div className="mt-24 lg:mt-0">
-            {FACETS.map(c => (
-              <div key={c.zi} className="fm-plate">
-                <svg aria-hidden className="fm-out">
-                  <text className="fm-fill" x="0" y=".86em">{c.zi}</text>
-                  <text className="fm-line" x="0" y=".86em">{c.zi}</text>
-                </svg>
-                <div className="fm-note">
-                  <span aria-hidden className="fm-rule w-10" />
-                  <p className={`${DISPLAY} mt-3 italic leading-none text-tea-gold-lt`} style={{ fontSize: '22px' }}>
-                    <span lang="zh" className="sr-only">{c.zi}</span>jiā
-                  </p>
-                  <h3 className={`${DISPLAY} mt-1 leading-[1.05] text-tea-text`} style={{ fontSize: 'clamp(36px, 3.6vw, 54px)' }}>{c.title}</h3>
-                  <p className={`${META} mt-2 text-tea-text-sec`}>{c.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <Rise className={`fm-motto fm-motto-stack ${DISPLAY} relative mt-28 italic text-tea-text lg:mt-10`}>
-          {FACETS.map(c => <p key={c.last}>{c.lead} <span className="text-tea-gold-lt">{c.last}</span></p>)}
-        </Rise>
+        ))}
       </div>
-      <QuietEnding />
-      <div aria-hidden className="fm-grain z-20" />
+    </Hanging>
+    <PhoneMotto className="pt-28 pb-24" />
+    <QuietEnding />
+  </div>
+);
+
+/* ── Phone b ── */
+const PhoneB: React.FC = () => (
+  <div className="fm-pb">
+    <House className={`${EDGE} pt-20 pb-20`} logo="h-[64px]" />
+    <div className="fm-track">
+      <div className="fm-stage">
+        <div className="fm-window">
+          <Hanging bottom={false}>
+            {FACETS.map((c, i) => <InkZi key={c.zi} zi={c.zi} index={i} style={{ top: `calc(${30 + i * 50}svh - .5em)` }} />)}
+          </Hanging>
+        </div>
+        <div className="fm-means">
+          {FACETS.map((c, i) => <Meaning key={c.zi} index={i} title={54} line="font-body text-ui-18 leading-[1.5] text-tea-text-sec max-w-[26ch]" />)}
+        </div>
+      </div>
     </div>
-  );
-};
+    <PhoneMotto className="pt-24 pb-24" />
+    <QuietEnding />
+  </div>
+);
+
+/* ── Phone c ── */
+const C_Y = [20, 46, 72];
+const PhoneC: React.FC = () => (
+  <div className="fm-pc">
+    <House className={`${EDGE} pt-20 pb-24`} logo="h-[64px]" />
+    <div className="fm-track">
+      <div className="fm-stage">
+        <Hanging>
+          {FACETS.map((c, i) => <InkZi key={c.zi} zi={c.zi} index={i} style={{ top: `calc(${C_Y[i] - 5}svh - .5em)` }} />)}
+        </Hanging>
+        {FACETS.map((c, i) => <Meaning key={c.zi} index={i} title={40} style={{ top: `${C_Y[i]}svh` }} line="font-body text-ui-16 leading-[1.5] text-tea-text-sec" />)}
+      </div>
+    </div>
+    <PhoneMotto className="pt-[26svh] pb-24" />
+    <QuietEnding />
+  </div>
+);
 
 const FooterMeaningPreview: React.FC = () => {
   const [params] = useSearchParams();
-  const look = params.get('look') ?? '1';
+  const reduced = useReducedMotion();
+  const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const on = () => setWide(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  const phone = params.get('phone');
+  // Phone b shows one meaning at a time, which needs the scroll to drive it; with motion reduced it falls back to a.
+  const layout: Layout = wide ? 'desk' : phone === 'a' || phone === 'c' ? phone : reduced ? 'a' : 'b';
+  const root = useRef<HTMLDivElement>(null);
+  useLighting(root, layout, reduced);
   return (
     // The app's page padding is undone so the section runs edge to edge, as it does on the home page.
     <div className="fm-root min-h-screen bg-tea-bg lining-nums -mx-4 md:-mx-6 lg:-mr-10 lg:ml-[calc(-1*var(--teajia-sidebar-w)-2.5rem)]">
       <style>{CSS}</style>
-      {/* Dry-brush tooth for the filled characters, and the foil the outlines fill with. */}
-      <svg aria-hidden width="0" height="0" className="absolute">
-        <defs>
-          <filter id="fm-dry" x="-4%" y="-4%" width="108%" height="108%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="4" result="rough" />
-            <feDisplacementMap in="SourceGraphic" in2="rough" scale="6" result="edge" />
-            <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.6" numOctaves="2" seed="11" result="streak" />
-            <feColorMatrix in="streak" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -18 0 0 0 13.9" result="tooth" />
-            <feComposite in="edge" in2="tooth" operator="in" />
-          </filter>
-          <linearGradient id="fm-foil" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="rgb(var(--tea-gold-lt-rgb))" />
-            <stop offset="1" stopColor="rgb(var(--tea-gold-rgb))" stopOpacity="0.3" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <section aria-label="The house" data-look={look}>
-        {look === '4' ? <LookSteamAndGold /> : <LookOneSound />}
+      <section aria-label="The house" data-look="3" data-layout={layout}>
+        <div ref={root} key={layout} className={`fm-wall ${reduced ? 'fm-still' : ''}`} style={{ overflow: 'clip' }}>
+          {layout === 'desk' ? <Desktop /> : layout === 'a' ? <PhoneA /> : layout === 'c' ? <PhoneC /> : <PhoneB />}
+          <div aria-hidden className="fm-grain z-20" />
+        </div>
       </section>
     </div>
   );
