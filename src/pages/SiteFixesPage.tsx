@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft } from '@phosphor-icons/react';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
 import { useAuth } from '../hooks/useAuth';
 import { api } from '../lib/api';
 import { SITE_INCIDENTS_KEY, useSiteIncidents } from '../lib/useSiteIncidents';

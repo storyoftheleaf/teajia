@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle, Circle } from '@phosphor-icons/react';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { CheckCircle } from '@phosphor-icons/react/dist/csr/CheckCircle';
+import { Circle } from '@phosphor-icons/react/dist/csr/Circle';
 import { useAuth } from '../hooks/useAuth';
 import { api, getApiOrigin } from '../lib/api';
 import { useWalkthrough } from '../lib/walkthroughStore';

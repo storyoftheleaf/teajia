@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check } from '@phosphor-icons/react';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
 import { api, type InvoicePaymentRecord } from '../../lib/api';
 import { sendsApi } from '../../lib/sendsApi';
 import { relativeTime } from '../../lib/incidentWords';
