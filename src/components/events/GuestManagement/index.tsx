@@ -238,7 +238,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   }
   if (isCompleted && afterSitCredential) {
     return (
-      <main className="min-h-screen bg-tea-bg px-6 pb-nav">
+      <main className="min-h-screen bg-tea-bg pb-nav">
         <Suspense fallback={null}><AfterSitContent credential={afterSitCredential} onAddToCart={onAddToCart} /></Suspense>
       </main>
     );
