@@ -178,21 +178,6 @@ export function personTastingsStatements(db: D1Database, userId: string): [D1Pre
   ];
 }
 
-/** The teas a person has shared, newest first, as their page shows them. */
-export async function personTastings(db: D1Database, userId: string | null | undefined, authorName: string | null, credit = false): Promise<FamilyPersonTasting[]> {
-  if (!userId) return [];
-  const [shares, photos] = await Promise.all([
-    db.prepare(SHARED_TASTINGS_SQL).bind(userId, MAX_TEAS).all<ShareRow>(),
-    db.prepare(SHARED_PHOTOS_SQL).bind(userId).all<PhotoRow>(),
-  ]);
-  const ids = tastingOrder(shares.results ?? [], photos.results ?? []);
-  if (ids.length === 0) return [];
-  const { results } = await db.prepare(
-    `${PUBLIC_PRODUCT_SQL} AND p.id IN (${ids.map(() => '?').join(',')})`,
-  ).bind(...ids).all<ProductRow>();
-  return personTastingsFrom(shares.results ?? [], photos.results ?? [], results ?? [], authorName, credit);
-}
-
 /** The newest MAX_TEAS teas named by a share or a photograph. */
 function tastingOrder(shares: ShareRow[], photos: PhotoRow[]): string[] {
   const order: string[] = [];

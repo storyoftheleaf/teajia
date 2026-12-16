@@ -17749,30 +17749,26 @@ const handleDeclineCellarPlacement: Handler = async (request, env, params) => {
   return json({ ok: true });
 };
 
-async function personalInventoryAccount(db: D1Database, userId: string) {
-  return db.prepare(`
+const PERSONAL_INVENTORY_ACCOUNT_SQL = `
     SELECT a.id, a.slug, a.public_enabled, (a.personal_seller_approved_at IS NOT NULL) AS seller_approved
     FROM accounts a JOIN account_members m ON m.account_id = a.id AND m.user_id = a.personal_inventory_user_id
     WHERE a.personal_inventory_user_id = ? AND a.owner_user_id = a.personal_inventory_user_id AND a.status = 'active'
-      AND m.status = 'active' AND m.role = 'owner'
-  `).bind(userId).first<{ id: string; slug: string; public_enabled: number; seller_approved: number }>();
+      AND m.status = 'active' AND m.role = 'owner'`;
+
+async function personalInventoryAccount(db: D1Database, userId: string) {
+  return db.prepare(PERSONAL_INVENTORY_ACCOUNT_SQL).bind(userId).first<{ id: string; slug: string; public_enabled: number; seller_approved: number }>();
 }
 
 /** The person's own store when it is open to orders, in one read (account, approval and an in-stock tea together). */
 function orderablePersonalStoreStatement(db: D1Database, userId: string): D1PreparedStatement {
-  return db.prepare(`
-    SELECT a.id, a.slug, a.public_enabled, (a.personal_seller_approved_at IS NOT NULL) AS seller_approved
-    FROM accounts a JOIN account_members m ON m.account_id = a.id AND m.user_id = a.personal_inventory_user_id
-    WHERE a.personal_inventory_user_id = ? AND a.owner_user_id = a.personal_inventory_user_id AND a.status = 'active'
-      AND m.status = 'active' AND m.role = 'owner'
+  return db.prepare(`${PERSONAL_INVENTORY_ACCOUNT_SQL}
       AND a.public_enabled = 1 AND a.personal_seller_approved_at IS NOT NULL
       AND EXISTS (
         SELECT 1 FROM products WHERE account_id = a.id AND status = 'Active' AND is_public = 1 AND shown_in_shop = 1
           AND CASE WHEN type = 'Teaware' THEN COALESCE(quantity_units, stock_grams, 0) ELSE stock_grams END > 0
           AND personal_offer_withdrawn_at IS NULL
       )
-    LIMIT 1
-  `).bind(userId);
+    LIMIT 1`).bind(userId);
 }
 
 const handlePersonalInventoryAccount: Handler = async (request, env) => {
