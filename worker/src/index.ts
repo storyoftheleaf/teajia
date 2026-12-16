@@ -24,6 +24,7 @@ import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
 import { myNeedsYouRoutes } from './myNeedsYou';
 import { pushDeviceRoutes } from './pushDevices';
+import { appSignInDone, appSignInError, appSignInReturn, exchangeAppSignIn, readAppSignIn } from './appSignIn';
 import { sendApns, type ApnsEnv } from './apnsPush';
 import { NEEDS_YOU_MAIL_CRON, sendNeedsYouMail } from './needsYouMail';
 import { readNeedsCost } from './needsCost';
@@ -725,6 +726,8 @@ async function verifyOAuthState(state: string, secret: string): Promise<string |
   let path: string;
   try { path = fromHex(ret); } catch { return null; }
   if (path.startsWith('/curate-drive|')) return path;
+  // An app sign-in keeps its marker; appSignIn.ts validates the challenge and the return was already checked at the start.
+  if (readAppSignIn(path)) return path;
   return googleSignInPath(path);
 }
 
@@ -2791,7 +2794,11 @@ const handleGoogleAuth: Handler = async (request, env) => {
   if (!env.GOOGLE_CLIENT_ID) return json({ error: 'Google OAuth not configured' }, 503);
   const url = new URL(request.url);
   const origin = url.origin;
-  const returnPath = googleSignInPath(url.searchParams.get('return'));
+  const webReturn = googleSignInPath(url.searchParams.get('return'));
+  // Inside the iPhone app the sheet carries a PKCE challenge (appSignIn.ts).
+  const appChallenge = url.searchParams.get('app_challenge');
+  const returnPath = appChallenge === null ? webReturn : appSignInReturn(appChallenge, webReturn);
+  if (returnPath === null) return json({ error: 'Bad app sign-in' }, 400);
   // Pin the redirect_uri to the Google-registered host. Using the raw inbound
   // `origin` makes requests routed through another host send an unregistered
   // redirect_uri, which Google rejects with `redirect_uri_mismatch`.
@@ -2837,7 +2844,8 @@ const handleGoogleCallback: Handler = async (request, env) => {
     if (!code) return errorRedirect('/admin', 'missing_params');
     return finishDriveConnect(request, env, code, returnPath);
   }
-  const errRedirect = (error: string) => errorRedirect(returnPath, error);
+  const app = readAppSignIn(returnPath);
+  const errRedirect = (error: string) => app ? appSignInError(error) : errorRedirect(returnPath, error);
   if (errorParam) return errRedirect(errorParam);
   if (!code) return errRedirect('missing_params');
 
@@ -2919,6 +2927,7 @@ const handleGoogleCallback: Handler = async (request, env) => {
     session_version: Number(user.session_version || 0),
   });
 
+  if (app) return appSignInDone(env.JWT_SECRET, app.challenge, app.returnPath, token);
   const destination = new URL(returnPath, appOrigin);
   destination.hash = new URLSearchParams({ oauth_token: token }).toString();
   return Response.redirect(destination.toString(), 302);
@@ -34789,6 +34798,7 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/auth/reset-password', handleResetPassword],
   ['GET', '/api/auth/google', handleGoogleAuth],
   ['GET', '/api/auth/google/callback', handleGoogleCallback],
+  ['POST', '/api/auth/app-exchange', (request, env) => exchangeAppSignIn(request, env.JWT_SECRET)],
   ['POST', '/api/incidents', handleCreateIncident],
 
   // Accounts / Multi-store
