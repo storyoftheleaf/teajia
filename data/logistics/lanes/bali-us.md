@@ -12,7 +12,7 @@ carrier: EMS post (Pos Indonesia), quoted by hand per order
 all_in:
 days: 7 to 14 working days
 cost: EMS about Rp 330,000 for 500 g, Rp 510,000 for 1 kg, Rp 870,000 for 2 kg (indicative, Oct 2026)
-duty: No duty-free small parcels since 29 Aug 2025; each parcel is entered with its duty. Check the rate at booking
+duty: No duty-free small parcels since 29 Aug 2025. The tea is Chinese tea, so it pays China's rate (about 7.5%) even from Bali
 paperwork: Tea is food: FDA prior notice for every shipment
 way: post | Pos Indonesia EMS | ~Rp 330k for 500 g, ~Rp 510k for 1 kg | 7-14 working days | | After Aug 2025 many national posts paused US parcels; check Pos Indonesia takes them now
 way: forwarder | Parcel consolidator (repack services) | from ~Rp 213k/kg | | | Cheaper per kg, slower, an extra hand-off
