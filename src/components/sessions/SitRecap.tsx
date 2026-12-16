@@ -99,7 +99,7 @@ function AddYours({ slug, teas, tags }: { slug: string; teas: { id: string; name
           {send.isError && <p role="alert" className="m-0 text-ui-13 text-tea-text-sec">Could not send your note. Try again.</p>}
           <div className="flex items-center justify-between gap-2">
             <Button type="button" variant="quiet" size="sm" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button type="submit" variant="primary" size="sm" disabled={!note.trim()} loading={send.isPending}>Send for review</Button>
+            <Button type="submit" variant="primary" size="sm" disabled={!note.trim()} loading={send.isPending}>Send to the host</Button>
           </div>
         </form>
       ))}

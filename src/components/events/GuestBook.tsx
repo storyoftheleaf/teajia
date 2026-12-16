@@ -203,9 +203,7 @@ function GuestBookPanel({ token, afterSitKey, setupId, teas, identity }: {
                     identity={identity} cacheKey={photoKey} onChoose={photoId => update({
                       photo: photoId ? { photoId, grantId: crypto.randomUUID() } : undefined, confirmed: false,
                     })} />
-                ) : (
-                  <p className="text-ui-13 text-tea-text-sec">To add a photo, choose a tea or the whole setup above and save your photo there.</p>
-                )}
+                ) : null}
                 {photoUnavailable && (
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-ui-13 text-tea-text-sec">
@@ -226,16 +224,12 @@ function GuestBookPanel({ token, afterSitKey, setupId, teas, identity }: {
                       {' '}I have permission to share this photo.
                     </span>
                   </label>
-                ) : (
-                  <p className="text-ui-13 text-tea-text-sec">
-                    Sending shares this entry with the host and, if approved, with this session’s guests under my name.
-                  </p>
-                )}
+                ) : null}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   {hasEntry && <Button type="button" variant="quiet" size="sm" disabled={write.isPending}
                     onClick={() => { setDraft(null); write.reset(); }}>Cancel</Button>}
                   <Button type="submit" variant="primary" size="sm" className="ml-auto"
-                    disabled={!canSend} loading={write.isPending && write.variables?.action === 'save'}>Send for review</Button>
+                    disabled={!canSend} loading={write.isPending && write.variables?.action === 'save'}>Send to the host</Button>
                 </div>
               </form>
             ) : (
