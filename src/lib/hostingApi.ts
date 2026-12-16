@@ -231,7 +231,7 @@ export interface HostedTableDetail {
   doors: HostedTableDoor[];
 }
 /** area: null clears it. */
-export interface HostedTableChange { door?: HostedTableDoor; seats?: number; area?: string | null }
+export interface HostedTableChange { door?: HostedTableDoor; seats?: number; area?: string | null; /** A new day and hour, on the table's own clock; sent together. */ date?: string; time?: string }
 /** The way to the house for one table (slice H8). The guide is events.venue_guide. */
 export interface HostedTableWay {
   address: string | null;

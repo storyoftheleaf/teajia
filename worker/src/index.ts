@@ -18744,8 +18744,8 @@ function hostedTableGuestBookHandler(kind: 'notes' | 'photos'): Handler {
 const handleHostedTableGuestBook = hostedTableGuestBookHandler('notes');
 const handleHostedTableGuestBookPhotos = hostedTableGuestBookHandler('photos');
 
-// PUT /api/me/tables/:id {door?, seats?, area?}. Change how guests get a seat,
-// how many seats there are, or the area people are told, before the table happens.
+// PUT /api/me/tables/:id {door?, seats?, area?, date?, time?}. Change how guests get a seat,
+// how many seats there are, the area people are told, or the day and hour, before the table happens.
 const handleChangeHostedTable: Handler = async (request, env, params) => {
   const own = await requireOwnHostedTable(request, env, params.id);
   if ('error' in own) return own.error;
