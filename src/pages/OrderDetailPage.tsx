@@ -15,6 +15,7 @@ import { OrderJourneyStatus } from '../components/shared/OrderJourneyStatus';
 import { resolveContactChannels } from '../lib/contact';
 import { normalizeJourney, offersOrderPayment } from '../components/shared/orderJourneyDomain';
 import { serverStampDate } from '../lib/serverStamp';
+import { markOrderReceived } from '../lib/orderReceivedApi';
 
 function formatDate(value: string | null): string | null {
   if (!value) return null;
@@ -61,6 +62,11 @@ export default function OrderDetailPage() {
       void queryClient.invalidateQueries({ queryKey: ['cellar'] });
     },
     onSettled: () => { void queryClient.invalidateQueries({ queryKey: ['me', 'orders', id] }); },
+  });
+
+  const arrived = useMutation({
+    mutationFn: () => markOrderReceived(id),
+    onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['me', 'orders'] }); },
   });
 
   if (!authed) return null;
@@ -187,6 +193,13 @@ export default function OrderDetailPage() {
               carries the way to pay directly under the line that says so. */}
           <>{refundProgress(order) && <p role="status" className="text-ui-14 text-tea-text">{refundProgress(order)}{order.refund_required && ` · ${formatOrderAmount(order.refund_due_usd || 0, order.currency, rates)} remaining`}</p>}</>
           <OrderJourneyStatus journey={journey}>
+            {/* The buyer's one word on a sent order. It leaves Coming up when they say so, or by itself two weeks after it was sent. */}
+            {journey?.stage === 'sent' && (
+              <div>
+                <button type="button" className="btn-primary" data-testid="order-arrived" disabled={arrived.isPending} onClick={() => arrived.mutate()}>It arrived</button>
+                {arrived.isError && <p role="status" className="mt-2 text-ui-13 text-tea-text-sec">Could not save that. Please try again.</p>}
+              </div>
+            )}
             {offersPayment && (
               <div className="space-y-4">
                 <PayOrderAction payment={order.payment} reference={order.invoice_number} />

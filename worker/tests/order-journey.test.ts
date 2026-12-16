@@ -110,6 +110,9 @@ async function trackedJourney(db: SqliteD1) {
   return body.journey;
 }
 
+/** A moment this many days before now, as the worker stamps one. */
+const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+
 function setInvoice(db: SqliteD1, columns: Record<string, unknown>) {
   const keys = Object.keys(columns);
   db.sqlite.prepare(
@@ -208,11 +211,49 @@ describe('the derived order journey', () => {
 
   it('says sent once the order has been fulfilled', async () => {
     const db = await seed();
-    setInvoice(db, { status: 'Filled', fulfilled_at: '2026-08-20T10:00:00.000Z' });
+    const sentAt = daysAgo(3);
+    setInvoice(db, { status: 'Filled', fulfilled_at: sentAt });
     const journey = await trackedJourney(db);
     expect(journey.stage).toBe('sent');
     expect(journey.label).toBe('Sent');
-    expect(journey.at).toBe('2026-08-20T10:00:00.000Z');
+    expect(journey.detail).toBe('Your tea is on its way.');
+    expect(journey.at).toBe(sentAt);
+  });
+
+  it('finishes a sent order the moment the buyer says it arrived, once', async () => {
+    const db = await seed();
+    setInvoice(db, { status: 'Pending' });
+    const early = await admin(db, `/api/me/orders/${INVOICE}/received`, { method: 'POST' });
+    expect(early.status).toBe(409);
+    setInvoice(db, { status: 'Filled', fulfilled_at: daysAgo(3) });
+    const said = await admin(db, `/api/me/orders/${INVOICE}/received`, { method: 'POST' });
+    expect(said.status).toBe(200);
+    const { received_at: receivedAt } = await said.json() as { received_at: string };
+    const again = await admin(db, `/api/me/orders/${INVOICE}/received`, { method: 'POST' });
+    expect((await again.json() as { received_at: string }).received_at).toBe(receivedAt);
+    const order = (await (await admin(db, '/api/me/orders')).json() as any).orders[0];
+    expect(order.journey).toMatchObject({ stage: 'closed', label: 'Arrived', at: receivedAt });
+  });
+
+  it('finishes a sent order by itself two weeks after it was sent', async () => {
+    const db = await seed();
+    setInvoice(db, { status: 'Filled', fulfilled_at: daysAgo(13) });
+    expect((await trackedJourney(db)).stage).toBe('sent');
+    setInvoice(db, { fulfilled_at: daysAgo(15) });
+    const journey = await trackedJourney(db);
+    expect(journey.stage).toBe('closed');
+    expect(journey.label).toBe('Complete');
+  });
+
+  it("refuses another person's order", async () => {
+    const db = await seed();
+    setInvoice(db, { status: 'Filled', fulfilled_at: daysAgo(3) });
+    seedIdentity(db, { userId: 'stranger-j', accountId: 'stranger-home' });
+    const token = await signedToken(SECRET, { sub: 'stranger-j', email: 'stranger-j@test.dev', name: 'stranger', active_account_id: 'stranger-home' });
+    const response = await worker.fetch(new Request(`https://worker.test/api/me/orders/${INVOICE}/received`, {
+      method: 'POST', headers: { Authorization: `Bearer ${token}` },
+    }), env(db));
+    expect(response.status).toBe(404);
   });
 
   it('closes a voided order in words that cannot be read as a completed one', async () => {
@@ -248,7 +289,7 @@ describe('the derived order journey', () => {
 
   it('never lets a manual word drag an order backwards', async () => {
     const db = await seed();
-    setInvoice(db, { status: 'Filled', fulfilled_at: '2026-08-20T10:00:00.000Z' });
+    setInvoice(db, { status: 'Filled', fulfilled_at: daysAgo(3) });
     // 'new' is earlier than everything. The parcel has still been sent.
     setInquiry(db, { status: 'new' });
     expect((await trackedJourney(db)).stage).toBe('sent');

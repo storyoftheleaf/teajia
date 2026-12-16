@@ -5251,6 +5251,8 @@ export interface JourneyInvoice {
   created_at: string | null;
   payment_date: string | null;
   fulfilled_at: string | null;
+  /** The buyer's own word that it reached them. */
+  buyer_received_at?: string | null;
   money: JourneyMoney;
   /**
    * The customer saved it from its pay link, which showed them the amount to
@@ -5266,7 +5268,12 @@ export interface JourneyInput {
   manualStatus: string | null;
   /** Null means the request has not been priced into an order yet. */
   invoice: JourneyInvoice | null;
+  /** The moment of reading, for the two weeks a sent order waits. Now when left out. */
+  now?: number;
 }
+
+/** A sent order nobody has said arrived closes by itself after this long (Adrian, 2026-12-16). */
+const SENT_ORDER_CLOSES_AFTER_MS = 14 * 24 * 60 * 60 * 1000;
 
 /**
  * The words the customer reads while they wait for tea they have paid for.
@@ -5322,10 +5329,14 @@ function journeyCopy(
     case 'closed':
       // One stage, two truths. A cancelled order and a finished one are both
       // closed, and a customer must never read one as the other.
-      return cancelled
+      if (cancelled) return {
+        label: 'Order cancelled',
+        detail: 'This order has been cancelled. Write to us if that is not right.',
+      };
+      return input.invoice?.buyer_received_at
         ? {
-            label: 'Order cancelled',
-            detail: 'This order has been cancelled. Write to us if that is not right.',
+            label: 'Arrived',
+            detail: 'This order is finished. Thank you.',
           }
         : {
             label: 'Complete',
@@ -5359,8 +5370,9 @@ function journeyAt(stage: OrderJourneyStage, input: JourneyInput): string | null
     case 'paid':
       return paid ?? created ?? requested;
     case 'sent':
-    case 'closed':
       return sent ?? paid ?? created ?? requested;
+    case 'closed':
+      return toIsoTime(invoice.buyer_received_at ?? null) ?? sent ?? paid ?? created ?? requested;
   }
 }
 
@@ -5385,6 +5397,13 @@ export function deriveOrderJourney(input: JourneyInput): OrderJourney {
   // Only ever forwards. A word set by hand can say the parcel left before the
   // system knows it; it can never say an order is earlier than the facts.
   if (manual && JOURNEY_RANK[manual] > JOURNEY_RANK[stage]) stage = manual;
+  // A sent order is finished once the buyer says it arrived, or two weeks
+  // after it was sent, so nothing depends on anyone remembering to say so.
+  if (stage === 'sent' && input.invoice) {
+    const sentAt = Date.parse(toIsoTime(input.invoice.fulfilled_at) ?? '');
+    const longAgo = Number.isFinite(sentAt) && (input.now ?? Date.now()) - sentAt >= SENT_ORDER_CLOSES_AFTER_MS;
+    if (input.invoice.buyer_received_at || longAgo) stage = 'closed';
+  }
 
   const holdExpired = input.invoice?.money.hold_expired && (stage === 'awaiting_payment' || stage === 'part_paid');
   const copy = holdExpired
@@ -5411,6 +5430,7 @@ export interface JourneyInvoiceRow {
   created_at: string | null;
   payment_date: string | null;
   fulfilled_at: string | null;
+  buyer_received_at?: string | null;
 }
 
 const NO_JOURNEY_MONEY: JourneyMoney = {
@@ -5463,6 +5483,7 @@ async function resolveOrderJourneys(
         created_at: invoice.created_at,
         payment_date: invoice.payment_date,
         fulfilled_at: invoice.fulfilled_at,
+        buyer_received_at: invoice.buyer_received_at ?? null,
         money: payments.get(invoice.id) ?? NO_JOURNEY_MONEY,
         kept_from_pay_link: kept.has(invoice.id),
       },
@@ -17189,7 +17210,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
       `SELECT id, account_id, invoice_number, shipping_cost_usd, shipping_destination,
               tracking_number, inventory_deducted, stock_exception, refund_required,
               fulfillment_method,shipping_quote_status,
-              cancelled_at, status, payment_status, display_currency, payment_date, fulfilled_at, created_at,
+              cancelled_at, status, payment_status, display_currency, payment_date, fulfilled_at, buyer_received_at, created_at,
               payment_recipient_user_id, sold_by_user_id
          FROM invoices WHERE id = ? AND account_id=? AND deleted_at IS NULL`
     ).bind(selectedInvoiceId, row.account_id).first() as Record<string, any> | null;
@@ -17213,6 +17234,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
         created_at: (invoice.created_at as string | null) ?? null,
         payment_date: (invoice.payment_date as string | null) ?? null,
         fulfilled_at: (invoice.fulfilled_at as string | null) ?? null,
+        buyer_received_at: (invoice.buyer_received_at as string | null) ?? null,
         money: payment,
         kept_from_pay_link: (await invoicesKeptFromPayLink(env, [{ id: invoice.id as string, account_id: invoice.account_id as string }])).has(invoice.id as string),
       };
@@ -26949,7 +26971,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     `SELECT i.id,i.account_id, i.invoice_number, i.status, i.display_currency, i.created_at,
             COALESCE(t.line_total, 0) as line_total,
             COALESCE(t.line_count, 0) as line_count,
-            i.shipping_cost_usd, i.payment_status, i.payment_date, i.fulfilled_at,
+            i.shipping_cost_usd, i.payment_status, i.payment_date, i.fulfilled_at, i.buyer_received_at,
             i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status
      FROM invoices i
      LEFT JOIN (
@@ -26990,6 +27012,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     created_at: row.created_at as string | null,
     payment_date: row.payment_date as string | null,
     fulfilled_at: row.fulfilled_at as string | null,
+    buyer_received_at: row.buyer_received_at as string | null,
     shipping_quote_status: row.shipping_quote_status,
   })), payments);
 
@@ -27026,7 +27049,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
   const invoice = await env.DB.prepare(
     `SELECT i.id,i.account_id, i.invoice_number, i.status, i.created_at, i.payment_date,
-            i.fulfilled_at, i.display_currency, i.shipping_cost_usd, i.payment_status,
+            i.fulfilled_at, i.buyer_received_at, i.display_currency, i.shipping_cost_usd, i.payment_status,
             i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status
      FROM invoices i
      WHERE i.id = ? AND i.deleted_at IS NULL
@@ -27082,6 +27105,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     created_at: invoice.created_at as string | null,
     payment_date: (invoice.payment_date as string | null) ?? null,
     fulfilled_at: (invoice.fulfilled_at as string | null) ?? null,
+    buyer_received_at: (invoice.buyer_received_at as string | null) ?? null,
     shipping_quote_status: invoice.shipping_quote_status,
   }], new Map([[invoice.id as string, payment]]));
 
@@ -27243,6 +27267,29 @@ const handleDecideHostCreditSpend: Handler = async (request, env, params) => {
   }
   if (decision.ok) return json(decision);
   return restError(decision.error === 'not_found' ? 404 : 409, decision.message, `host_credit_${decision.error}`);
+};
+
+// POST /api/me/orders/:id/received: the buyer's one tap, "It arrived".
+// Their own word on their own sent order; it tells nobody and sends nothing.
+const handleMarkMyOrderReceived: Handler = async (request, env, params) => {
+  const ctx = await customerOrderContext(request, env);
+  if (!ctx) return json({ error: 'Sign in to view your orders' }, 401);
+  const ownership = await loadMyOrderOwnership(env, ctx.userId, ctx.accountId);
+  const invoice = await env.DB.prepare(
+    `SELECT i.id, i.account_id, i.status, i.fulfilled_at, i.buyer_received_at,
+            EXISTS(SELECT 1 FROM inquiries q WHERE q.converted_invoice_id = i.id AND LOWER(q.status) = 'shipped') AS said_sent
+       FROM invoices i WHERE i.id = ? AND i.deleted_at IS NULL AND ${ownership.predicate} LIMIT 1`,
+  ).bind(params.id, ...ownership.bindings).first() as Record<string, any> | null;
+  if (!invoice) return json({ error: 'Order not found' }, 404);
+  if (invoice.buyer_received_at) return json({ received_at: invoice.buyer_received_at });
+  if (String(invoice.status || '') === 'Void' || !(invoice.fulfilled_at || Number(invoice.said_sent) === 1)) {
+    return json({ error: 'This order has not been sent yet.' }, 409);
+  }
+  const receivedAt = new Date().toISOString();
+  await env.DB.prepare(
+    'UPDATE invoices SET buyer_received_at = ? WHERE id = ? AND account_id = ? AND buyer_received_at IS NULL',
+  ).bind(receivedAt, invoice.id, invoice.account_id).run();
+  return json({ received_at: receivedAt });
 };
 
 // POST /api/me/orders/:id/keep-in-chest { lineId }: the buyer's one tap.
@@ -35977,6 +36024,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/me/bought-teas', handleGetMyBoughtTeas],
   ['GET', '/api/me/orders/:id', handleGetMyOrderDetail],
   ['POST', '/api/me/orders/:id/keep-in-chest', handleKeepOrderLineInChest],
+  ['POST', '/api/me/orders/:id/received', handleMarkMyOrderReceived],
   ['GET', '/api/me/tea-credit', handleGetMyTeaCredit],
   ['POST', '/api/me/tea-credit/orders/:id/use', handleUseMyTeaCredit],
   ['GET', '/api/host-credit', handleListShopHostCredit],
