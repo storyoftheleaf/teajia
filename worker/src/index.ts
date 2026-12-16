@@ -17,6 +17,7 @@ import {
   PERSONAL_SELLER_WAITING, PERSONAL_SELLER_WAITING_CODE, personalSellerApproved, personalSellerApprovedSql, setPersonalSellerApproval,
 } from './personalSellerApproval';
 import { serverPricedItems } from './orderRequestDisplay';
+import { emailEscape, formatMoney, fulfillmentEmailHtml } from './orderEmails';
 import { ORDER_NOTICE_ACCOUNT_SQL, orderNoticeRecipient, recordMissingSellerAddress, type OrderNoticeAccount } from './orderNoticeRecipient';
 import { servePrivateSubjectPhotos } from './privateSubjectPhotos';
 import { createMemberPrivateSitsHandler } from './memberPrivateSits';
@@ -7273,15 +7274,23 @@ const handleFulfillInvoice: Handler = async (request, env) => {
       : null);
   if (customerEmail && env.SENDER_EMAIL && !await suppressVerificationNotifications(env.DB,accountId)) {
     const invoiceNumber = (invoice as any).invoice_number as string;
-    const lineItems = (items.results as any[]).map(i => ({
-      name: i.product_name || i.given_name || i.custom_name || 'Item',
-      qty:  i.quantity_grams ? `${i.quantity_grams}g` : (i.quantity != null ? `x${i.quantity}` : ''),
-    }));
     // invoices has no total column: the amount is the sum of the lines plus shipping.
     const lineTotalUsd = (items.results as any[]).reduce(
       (sum, i) => sum + (Number(i.quantity) || 0) * (Number(i.price_at_sale) || 0), 0,
     );
-    const amountUsd = lineTotalUsd + (Number((invoice as any).shipping_cost_usd) || 0);
+    // The email reads the invoice as its pay page does: the teas under their
+    // own names, the discount apart, and the ledger's word on what has been paid.
+    const [emailLines, emailDiscount, ledgerInvoice, ledgerTotals] = await Promise.all([
+      loadPayLinkTeaLines(env, invoice_id, accountId),
+      readInvoiceDiscount(env, accountId, invoice_id),
+      loadLedgerInvoice(env, invoice_id, accountId),
+      loadInvoiceLedgerTotals(env, [invoice_id]),
+    ]);
+    const emailMoney = invoiceMoney(
+      ledgerInvoice?.total_usd ?? lineTotalUsd + (Number((invoice as any).shipping_cost_usd) || 0),
+      ledgerInvoice?.payment_status ?? ((invoice as any).payment_status as string | null),
+      ledgerTotals.get(invoice_id),
+    );
     const origin = appOrigin(env);
     // The order page at /order/:ref is keyed by the customer's tracking token,
     // which is stored only as a hash and cannot be rebuilt here. Their order
@@ -7298,14 +7307,19 @@ const handleFulfillInvoice: Handler = async (request, env) => {
       total_usd: lineTotalUsd,
       shipping_cost_usd: Number((invoice as any).shipping_cost_usd) || 0,
     }).catch(() => null);
-    sendEmail(env, customerEmail, `Your Teajia order ${invoiceNumber} is confirmed`, fulfillmentEmailHtml(
-      customerName || 'there',
-      invoiceNumber,
-      lineItems,
-      amountUsd,
+    sendEmail(env, customerEmail, `Your Teajia order ${invoiceNumber} is confirmed`, fulfillmentEmailHtml({
+      customerName: customerName || 'there',
+      orderRef: invoiceNumber,
+      lines: emailLines,
+      discount: emailDiscount?.discount_usd ? { percent: emailDiscount.percent, amountUsd: emailDiscount.discount_usd } : null,
+      shippingUsd: ledgerInvoice?.shipping_usd ?? 0,
+      totalUsd: emailMoney.total_usd,
+      paidUsd: emailMoney.paid_usd,
+      creditUsd: emailMoney.credit_usd,
+      outstandingUsd: emailMoney.outstanding_usd,
       orderUrl,
-      payment?.short_url ?? payment?.pay_url ?? null,
-    )).catch(() => { /* non-critical */ });
+      payUrl: payment?.short_url ?? payment?.pay_url ?? null,
+    })).catch(() => { /* non-critical */ });
   }
 
   return json({ success: true });
@@ -24650,83 +24664,11 @@ async function sendEmail(
   }
 }
 
-function fulfillmentEmailHtml(
-  customerName: string,
-  orderRef: string,
-  lineItems: { name: string; qty: string }[],
-  amountUsd: number | null,
-  orderUrl: string,
-  payUrl: string | null = null,
-): string {
-  const rows = lineItems.map(i =>
-    `<tr><td style="padding:6px 0;border-bottom:1px solid #e8e0d4;font-size:14px;color:#3a2e24">${i.name}</td>` +
-    `<td style="padding:6px 0;border-bottom:1px solid #e8e0d4;font-size:14px;color:#7a6a56;text-align:right">${i.qty}</td></tr>`
-  ).join('');
-  const totalRow = amountUsd != null
-    ? `<tr><td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24">Total</td>` +
-      `<td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24;text-align:right">$${amountUsd.toFixed(2)}</td></tr>`
-    : '';
-  // Only rendered when the tea master this order is paid to has published
-  // transfer details. Without them there is no link and no button.
-  const payBlock = payUrl
-    ? `<p style="margin:0 0 24px">
-    <a href="${payUrl}" style="display:inline-block;padding:12px 24px;background:#a8874d;color:#f5f0eb;text-decoration:none;font-size:13px;letter-spacing:0.08em">
-      Pay for this order
-    </a>
-    <span style="font-size:12px;color:#9a8672;padding-left:12px">Reference ${orderRef}</span>
-  </p>`
-    : '';
-  return `<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f5f0eb;font-family:Georgia,serif">
-<table width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;padding:40px 24px">
-<tr><td>
-  <p style="font-size:22px;font-weight:bold;color:#3a2e24;margin:0 0 4px">Teajia</p>
-  <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#9a8672;margin:0 0 32px">Order Confirmation</p>
-  <p style="font-size:15px;color:#3a2e24;margin:0 0 8px">Hello ${customerName},</p>
-  <p style="font-size:14px;color:#7a6a56;line-height:1.6;margin:0 0 24px">
-    Your order <strong style="color:#3a2e24">${orderRef}</strong> has been confirmed. We'll be in touch shortly to arrange delivery.
-  </p>
-  <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e8e0d4;margin-bottom:24px">
-    ${rows}${totalRow}
-  </table>
-  ${payBlock}
-  <a href="${orderUrl}" style="display:inline-block;padding:12px 24px;background:#a8874d;color:#f5f0eb;text-decoration:none;font-size:13px;letter-spacing:0.08em">
-    View your orders
-  </a>
-  <p style="font-size:12px;color:#9a8672;margin-top:32px;line-height:1.6">
-    Questions? Reply to this email or message us on WhatsApp.<br>
-    — The Teajia Team
-  </p>
-</td></tr>
-</table>
-</body>
-</html>`;
-}
-
 // ── Order-request emails ─────────────────────────────────────────────────────
 // Two mails leave the shop the moment a customer sends an order request: one to
 // the store so nobody has to watch a screen for it, one to the customer so the
 // request does not vanish into a WhatsApp thread. Both are best-effort: a mail
 // failure must never fail the order.
-
-function emailEscape(value: unknown): string {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function formatMoney(amount: number, currency: string): string {
-  const safe = Number.isFinite(amount) ? amount : 0;
-  try {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 2 }).format(safe);
-  } catch {
-    return `${currency} ${safe.toFixed(2)}`;
-  }
-}
 
 interface OrderRequestLine {
   name: string;
