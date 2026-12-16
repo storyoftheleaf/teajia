@@ -208,7 +208,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
       ? { label: stockProduct?.isPublic && stockProduct?.shownInShop ? 'View in Stock' : 'Review Shop listing', run: openStock }
       : purchaseHref ? { label: 'Open supplier order', run: () => navigate(purchaseHref) }
         : onAcquire && !purchases.isLoading && !purchases.isError ? { label: orderLabel, run: () => onAcquire(entry.id) } : null;
-  const storyHref = stockProductId ? `/admin/products/${encodeURIComponent(stockProductId)}/story` : undefined;
+  const storyHref = stockProductId ? sharedStockRecordHref(stockProductId, 'story') : undefined;
   // The one arrival sheet, opened over this page (the Curate and Waiting plan, slice 10).
   const pathActions: TeaPathActions = {
     arrival: { label: 'Review arrival', run: () => arrival.open({ kind: 'tea', entryId: entry.id }) },

@@ -10,6 +10,8 @@ import { vendorFacePhoto } from './vendorFaces';
 import { useVendorSave } from './useVendorSave';
 import { contactHref, fullAddress, mapsHref, placeFromAddress } from './vendorLinks';
 import type { ContactChannel, ContactEntry, Customer } from '../../admin/types';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 /**
  * The top of a vendor's page: their face, and every detail Adrian keeps on

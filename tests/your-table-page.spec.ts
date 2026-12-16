@@ -136,7 +136,7 @@ test.describe('Your Table as a page, open', () => {
       await expect(table.getByRole('heading', { level: 1, name: 'Tables' })).toBeVisible();
       await table.getByRole('button', { name: 'Past', exact: true }).click();
       await expect(page).toHaveURL(/\/account\/sessions\?when=past$/);
-      await expect(table.getByText('No past sessions yet.')).toBeVisible();
+      await expect(table.getByText('No past tables yet.')).toBeVisible();
       await page.goBack();
       await expect(page).toHaveURL(/\/account\/sessions$/);
       await table.getByRole('button', { name: 'Back' }).click();

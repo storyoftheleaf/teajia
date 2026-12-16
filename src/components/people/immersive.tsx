@@ -67,7 +67,7 @@ export function PeopleNav({ eyebrow, progress, backTo, chevron = true, eyebrowTo
           ? <span className="font-sans text-ui-11 uppercase tracking-[0.16em]">{backLabel}</span>
           : <span className="font-display text-ui-17 font-semibold uppercase tracking-[0.14em]">Teajia</span>}
       </Link>
-      <span className={`whitespace-nowrap font-sans text-ui-10 uppercase tracking-[0.2em] ${eyebrowTone === 'sec' ? 'text-tea-text-sec' : 'text-tea-text-dim'}`}>{eyebrow}</span>
+      <span className={`whitespace-nowrap font-sans text-ui-11 uppercase tracking-[0.2em] ${eyebrowTone === 'sec' ? 'text-tea-text-sec' : 'text-tea-text-dim'}`}>{eyebrow}</span>
       <ProgressTrack progress={progress} />
     </nav>
   );

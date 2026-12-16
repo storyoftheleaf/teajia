@@ -1,3 +1,4 @@
+import { useWisdomData } from '../wisdom/reference/wisdomData';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { useParams, useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -89,6 +90,8 @@ const PUBLISHED_CURRENCY = 'USD';
  * commerce bar fixed above the bottom nav.
  */
 export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartClick, cartItemCount = 0, link }) => {
+  // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
+  useWisdomData();
   // Named :id for the route, but it now carries the readable address on new
   // links and a legacy UUID on old ones. The resolver accepts either.
   const { id: routeParam } = useParams<{ id: string }>();

@@ -306,14 +306,14 @@ import { familyRetryTranscription, familyRoutes, familyTranscribe, type FamilyDe
 import { fileReport, openReports, resolveReport } from './sessionReports';
 import { anyoneHostsOpen } from '../../src/lib/anyoneHosts';
 import { articleWisdomClaimUseRoutes, moveClaimUsesWithBlocks, publicArticleClaimUses } from './articleWisdomClaimUses';
-import { applyFamilyProfileWrite, familyPageAllowsPay, familyPageRoutes, familyPageTierOf, pageWord } from './familyPages'; import { FAMILY_LAST_ACTIVE_COLUMN, FAMILY_PAGE_NOT_HIDDEN_SQL, QUOTE_TASTING_NOT_HIDDEN, personTastings } from './familyPersonTastings'; import { PEOPLE_LIST_COLUMNS, arrangePeopleList } from './peopleList'; import { FAMILY_FILM_KEY, familyMediaVerdict } from './familyMedia'; import { acknowledgementOpen } from './photographCredit';
+import { applyFamilyProfileWrite, familyPageAllowsPay, familyPageRoutes, familyPageTierOf, pageWord } from './familyPages'; import { FAMILY_LAST_ACTIVE_COLUMN, FAMILY_PAGE_NOT_HIDDEN_SQL, QUOTE_TASTING_NOT_HIDDEN, personTastingsFrom, personTastingsStatements, type PhotoRow, type ProductRow, type ShareRow } from './familyPersonTastings'; import { PEOPLE_LIST_COLUMNS, arrangePeopleList } from './peopleList'; import { FAMILY_FILM_KEY, familyMediaVerdict } from './familyMedia'; import { acknowledgementOpen } from './photographCredit';
 import { normalizeShelfWhatsApp } from '../../shared/shelfContact';
 import { passwordProblem } from '../../shared/passwordStrength';
 import { invoiceShortPath, parseInvoiceShortCode, shortLinkOrigin } from '../../shared/invoiceShortLink';
 import { UNDO_MESSAGES, UNDO_REASON, undoMovement, undoRefusal } from '../../shared/stockUndo';
 import { chooseInvoiceLinePlace, readInvoiceStockPlaces } from './invoiceStockPlaces';
 import { readPersonalTeaMoney } from '../../src/lib/personalTeaMoney';
-import { approvedShelfOfferSql, getOrderableShelfSlug, getPublicShelf, personalInventoryAccessSql, readOfferInput, recordedChestCostSql, shelfContactSql } from './personalShelf';
+import { approvedShelfOfferSql, getPublicShelf, orderableShelfSlugStatement, personalInventoryAccessSql, readOfferInput, recordedChestCostSql, shelfContactSql } from './personalShelf';
 import { decideSampleTastingRepeat, sampleTastingEditKey, type StoredSampleTasting } from './sampleTastingRepeat';
 import { pinCaptureApprovalPhoto, readCapturePhotoFrame, storeCapturePhotoFrame, validCapturePhotoFrame, approvedCapturePhoto, captureApproval, captureEntry, captureEntryAllowed, capturePhotoPath, capturePhotoResponse, loadCapturePhotoReview, prepareCaptureApproval, privateCapturePhoto, shopPhotoApprovalId, shopPhotoUrl, storeCapturePhoto, validCaptureEntryId, validCapturePhotoId } from './capturePhotos';
 import { commitEditorialPilot, editorialPilotDigest, isApprovedPilotProjection, PILOT_ISSUE_SLOT, readEditorialPilot } from './articleEditorialPilot';
@@ -9667,9 +9667,8 @@ interface PersonCollectionRow {
  * the self write pass `live: false` so that renaming a collection that was
  * taken down republishes the same one instead of minting a second.
  */
-async function personCollectionForUser(env: Env, userId: string | null | undefined, options: { live: boolean } = { live: true }): Promise<PersonCollectionRow | null> {
-  if (!userId) return null;
-  const row = await env.DB.prepare(
+function personCollectionStatement(db: D1Database, userId: string, options: { live: boolean }): D1PreparedStatement {
+  return db.prepare(
     `SELECT c.id AS collection_id, cp.id AS publication_id, cp.slug, c.title, c.note, c.hero_image_url, cp.unpublished_at,
             (SELECT COUNT(*) FROM collection_items ci WHERE ci.collection_id = c.id) AS item_count
        FROM collections c
@@ -9680,7 +9679,10 @@ async function personCollectionForUser(env: Env, userId: string | null | undefin
         AND cp.target_id IN (SELECT id FROM contributors WHERE user_id = ?)
       ORDER BY (cp.unpublished_at IS NULL) DESC, cp.published_at DESC
       LIMIT 1`
-  ).bind(userId, userId, userId).first<Record<string, any>>();
+  ).bind(userId, userId, userId);
+}
+
+function personCollectionFrom(row: Record<string, any> | null | undefined): PersonCollectionRow | null {
   if (!row) return null;
   return {
     collection_id: String(row.collection_id),
@@ -9692,6 +9694,11 @@ async function personCollectionForUser(env: Env, userId: string | null | undefin
     item_count: Number(row.item_count || 0),
     unpublished_at: (row.unpublished_at as string | null) ?? null,
   };
+}
+
+async function personCollectionForUser(env: Env, userId: string | null | undefined, options: { live: boolean } = { live: true }): Promise<PersonCollectionRow | null> {
+  if (!userId) return null;
+  return personCollectionFrom(await personCollectionStatement(env.DB, userId, options).first<Record<string, any>>());
 }
 
 /**
@@ -17742,24 +17749,26 @@ const handleDeclineCellarPlacement: Handler = async (request, env, params) => {
   return json({ ok: true });
 };
 
-async function personalInventoryAccount(db: D1Database, userId: string) {
-  return db.prepare(`
+const PERSONAL_INVENTORY_ACCOUNT_SQL = `
     SELECT a.id, a.slug, a.public_enabled, (a.personal_seller_approved_at IS NOT NULL) AS seller_approved
     FROM accounts a JOIN account_members m ON m.account_id = a.id AND m.user_id = a.personal_inventory_user_id
     WHERE a.personal_inventory_user_id = ? AND a.owner_user_id = a.personal_inventory_user_id AND a.status = 'active'
-      AND m.status = 'active' AND m.role = 'owner'
-  `).bind(userId).first<{ id: string; slug: string; public_enabled: number; seller_approved: number }>();
+      AND m.status = 'active' AND m.role = 'owner'`;
+
+async function personalInventoryAccount(db: D1Database, userId: string) {
+  return db.prepare(PERSONAL_INVENTORY_ACCOUNT_SQL).bind(userId).first<{ id: string; slug: string; public_enabled: number; seller_approved: number }>();
 }
 
-async function orderablePersonalStore(db: D1Database, userId: string) {
-  const account = await personalInventoryAccount(db, userId);
-  if (!account?.public_enabled || !account.seller_approved) return null;
-  const active = await db.prepare(`
-    SELECT 1 FROM products WHERE account_id = ? AND status = 'Active' AND is_public = 1 AND shown_in_shop = 1
-      AND CASE WHEN type = 'Teaware' THEN COALESCE(quantity_units, stock_grams, 0) ELSE stock_grams END > 0
-      AND personal_offer_withdrawn_at IS NULL LIMIT 1
-  `).bind(account.id).first();
-  return active ? account : null;
+/** The person's own store when it is open to orders, in one read (account, approval and an in-stock tea together). */
+function orderablePersonalStoreStatement(db: D1Database, userId: string): D1PreparedStatement {
+  return db.prepare(`${PERSONAL_INVENTORY_ACCOUNT_SQL}
+      AND a.public_enabled = 1 AND a.personal_seller_approved_at IS NOT NULL
+      AND EXISTS (
+        SELECT 1 FROM products WHERE account_id = a.id AND status = 'Active' AND is_public = 1 AND shown_in_shop = 1
+          AND CASE WHEN type = 'Teaware' THEN COALESCE(quantity_units, stock_grams, 0) ELSE stock_grams END > 0
+          AND personal_offer_withdrawn_at IS NULL
+      )
+    LIMIT 1`).bind(userId);
 }
 
 const handlePersonalInventoryAccount: Handler = async (request, env) => {
@@ -28990,12 +28999,12 @@ const handleListPublicContributors: Handler = async (request, env) => {
   return json({ contributors: arrangePeopleList(contributors, acknowledgementOpen(env)) });
 };
 
-async function publicPaymentAvailability(env: Env, contributorId: string): Promise<{
-  hasAnyMethod: boolean;
-  accounts: Array<{ slug: string; name: string }>;
-}> {
-  const [anyMethod, accountResult] = await Promise.all([
-    env.DB.prepare(
+type PublicPaymentAvailability = { hasAnyMethod: boolean; accounts: Array<{ slug: string; name: string }> };
+
+/** The two reads behind publicPaymentAvailability, for callers that send them inside one batch. */
+function publicPaymentAvailabilityStatements(db: D1Database, contributorId: string): [D1PreparedStatement, D1PreparedStatement] {
+  return [
+    db.prepare(
       `SELECT 1
          FROM payment_methods pm
         WHERE pm.contributor_id = ? AND pm.is_published = 1
@@ -29010,8 +29019,8 @@ async function publicPaymentAvailability(env: Env, contributorId: string): Promi
             )
           )
         LIMIT 1`
-    ).bind(contributorId).first(),
-    env.DB.prepare(
+    ).bind(contributorId),
+    db.prepare(
       `SELECT DISTINCT a.slug, a.name, ca.display_order
          FROM contributor_accounts ca
          JOIN accounts a ON a.id = ca.account_id
@@ -29022,15 +29031,23 @@ async function publicPaymentAvailability(env: Env, contributorId: string): Promi
         WHERE ca.contributor_id = ?
           AND a.public_enabled = 1 AND a.status = 'active'
         ORDER BY ca.display_order, a.name, a.slug`
-    ).bind(contributorId).all(),
-  ]);
+    ).bind(contributorId),
+  ];
+}
+
+function publicPaymentAvailabilityFrom(anyMethod: D1Result, accountResult: D1Result): PublicPaymentAvailability {
   return {
-    hasAnyMethod: Boolean(anyMethod),
-    accounts: (accountResult.results as Array<Record<string, any>>).map(account => ({
+    hasAnyMethod: (anyMethod.results?.length ?? 0) > 0,
+    accounts: ((accountResult.results ?? []) as Array<Record<string, any>>).map(account => ({
       slug: account.slug as string,
       name: account.name as string,
     })),
   };
+}
+
+async function publicPaymentAvailability(env: Env, contributorId: string): Promise<PublicPaymentAvailability> {
+  const [anyMethod, accounts] = await env.DB.batch(publicPaymentAvailabilityStatements(env.DB, contributorId));
+  return publicPaymentAvailabilityFrom(anyMethod, accounts);
 }
 
 const handleGetPublicContributor: Handler = async (request, env, params) => {
@@ -29049,18 +29066,6 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   const marks: string[] = [];
   const timed = <T,>(name: string, read: Promise<T>): Promise<T> => read.then(value => { marks.push(`${name};dur=${Date.now() - started}`); return value; });
   const subjectMatch = `%"${slug}"%`; const [nameNeedle, scriptNeedle] = mentionNeedles(row);
-  const laterP = timed('shelf', Promise.all([
-    getOrderableShelfSlug(env.DB, row.user_id as string | null).catch(error => {
-      if (/no such (?:table|column)/i.test(String(error))) return null;
-      throw error;
-    }),
-    publicPaymentAvailability(env, slug),
-    row.user_id ? orderablePersonalStore(env.DB, String(row.user_id)).catch(error => {
-      if (/no such (?:table|column)/i.test(String(error))) return null;
-      throw error;
-    }) : null,
-  ]));
-  const tastingsP = timed('tastings', personTastings(env.DB, row.user_id as string | null, row.display_name as string | null, acknowledgementOpen(env)));
   // The plain reads go to D1 as one batch: D1 answers one statement at a
   // time per request, so nine separate reads cost nine round trips (about
   // 250ms each from far away, 2026-12-16). One batch is one trip.
@@ -29182,7 +29187,35 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
       WHERE contributor_id = ?
       ORDER BY position ASC`
   ).bind(slug);
-  const readsP = timed('reads', env.DB.batch([articlesStmt, pullQuotesStmt, featuredInStmt, hostAccountStmt, productsStmt, teaSelectionStmt, hostingRowStmt, associationsStmt, galleryStmt]));
+  // The person's own reads (shelf, Pay, store, tastings, collection, season)
+  // ride in the same batch, so the whole page is two trips: the row, then this.
+  const userId = row.user_id ? String(row.user_id) : null;
+  const today = new Date();
+  const month = today.getUTCMonth() + 1;
+  const day = today.getUTCDate();
+  const personStmts = userId ? [
+    orderableShelfSlugStatement(env.DB, userId),
+    orderablePersonalStoreStatement(env.DB, userId),
+    ...personTastingsStatements(env.DB, userId),
+    personCollectionStatement(env.DB, userId, { live: true }),
+  ] : [];
+  const seasonalStmts = row.location_line ? [env.DB.prepare(
+    `SELECT line, region
+     FROM seasonal_calendar
+     WHERE account_id = ?
+       AND ? LIKE '%' || region || '%'
+       AND month_start <= ? AND month_end >= ?
+       AND (day_start IS NULL OR day_start <= ?)
+       AND (day_end IS NULL OR day_end >= ?)
+     ORDER BY id DESC
+     LIMIT 1`
+  ).bind(row.account_id, row.location_line, month, month, day, day)] : [];
+  const readsP = timed('reads', env.DB.batch([
+    articlesStmt, pullQuotesStmt, featuredInStmt, hostAccountStmt, productsStmt, teaSelectionStmt, hostingRowStmt, associationsStmt, galleryStmt,
+    ...publicPaymentAvailabilityStatements(env.DB, slug),
+    ...seasonalStmts,
+    ...personStmts,
+  ]));
   const articlesResP = readsP.then(r => r[0]);
   const pullQuotesResP = readsP.then(r => r[1]);
   const featuredInResP = readsP.then(r => r[2]);
@@ -29192,7 +29225,18 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   const hostingRowP = readsP.then(r => (r[6].results?.[0] ?? null) as Record<string, unknown> | null);
   const associationsResP = readsP.then(r => r[7]);
   const galleryResP = readsP.then(r => r[8]);
-  const personCollectionP = timed('personCollection', personCollectionForUser(env, row.user_id as string | null, { live: true }));
+  const reads = await readsP;
+  const paymentAvailability = publicPaymentAvailabilityFrom(reads[9], reads[10]);
+  const seasonalRow = (row.location_line ? reads[11].results?.[0] ?? null : null) as Record<string, any> | null;
+  const personReads = reads.slice(9 + 2 + seasonalStmts.length);
+  const firstRow = <T,>(result: D1Result | undefined) => (result?.results?.[0] ?? null) as T | null;
+  const publicShelf = userId ? firstRow<{ shelf_slug: string }>(personReads[0])?.shelf_slug ?? null : null;
+  const personalAccount = userId ? firstRow<{ slug: string }>(personReads[1]) : null;
+  const tastings = userId ? personTastingsFrom(
+    (personReads[2].results ?? []) as ShareRow[], (personReads[3].results ?? []) as PhotoRow[], (personReads[4].results ?? []) as ProductRow[],
+    row.display_name as string | null, acknowledgementOpen(env),
+  ) : [];
+  const personCollection: Record<string, any> | null = userId ? personCollectionFrom(firstRow<Record<string, any>>(personReads[5])) : null;
 
   // "Words": articles this person authored, published only. Each row
   // carries the article's own pull_quote (if it has one) and a stable
@@ -29273,7 +29317,6 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   // at. A collection this person curated (created or named as curator), still
   // active, with a live open publication. Newest publication wins. Absent
   // (null) when there is none, and the page falls back to the favorites list.
-  const personCollection: Record<string, any> | null = await personCollectionP;
 
   // Hosting: the next upcoming, fully public event where this person is a
   // lead or co-host (event_contributors.is_public gates it separately from
@@ -29290,30 +29333,11 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   const galleryRes = await galleryResP;
   const galleryImages = (galleryRes.results as GalleryImageRow[] ?? []).map(projectPublicGalleryImage);
 
-  let seasonalLine: string | null = null;
-  if (row.location_line) {
-    const today = new Date();
-    const month = today.getUTCMonth() + 1;
-    const day = today.getUTCDate();
-    const seasonalRow = await env.DB.prepare(
-      `SELECT line, region
-       FROM seasonal_calendar
-       WHERE account_id = ?
-         AND ? LIKE '%' || region || '%'
-         AND month_start <= ? AND month_end >= ?
-         AND (day_start IS NULL OR day_start <= ?)
-         AND (day_end IS NULL OR day_end >= ?)
-       ORDER BY id DESC
-       LIMIT 1`
-    ).bind(row.account_id, row.location_line, month, month, day, day).first() as Record<string, any> | null;
-    if (seasonalRow) seasonalLine = seasonalRow.line as string;
-  }
+  const seasonalLine: string | null = seasonalRow ? seasonalRow.line as string : null;
 
   let publicLanguages: unknown = [];
   try { publicLanguages = row.languages ? JSON.parse(row.languages as string) : []; } catch { publicLanguages = []; }
   const publicLinks = parseStoredContributorLinks(row.links as string | null);
-
-  const [publicShelf, paymentAvailability, personalAccount] = await laterP;
 
   const effectivelyPublished = row.is_published === 1 || (!row.unpublished_at && hasPublishedArticle);
 
@@ -29368,7 +29392,7 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
     // Pay shows for tea masters only; a page from before the family keeps its Pay.
     has_payment_methods: familyPageAllowsPay(familyPageTierOf(row.page_tier)) && paymentAvailability.hasAnyMethod,
     payment_accounts: familyPageAllowsPay(familyPageTierOf(row.page_tier)) ? paymentAvailability.accounts : [],
-    seasonal_line: seasonalLine, page_tier: familyPageTierOf(row.page_tier), tastings: await tastingsP,
+    seasonal_line: seasonalLine, page_tier: familyPageTierOf(row.page_tier), tastings,
   });
   response.headers.set('Server-Timing', marks.join(', '));
   return response;

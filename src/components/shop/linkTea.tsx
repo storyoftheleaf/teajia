@@ -5,9 +5,9 @@ import { splitOrigin } from './TeaLedger';
 import { wisdomRelationsApi } from '../../admin/components/wisdom/relationsApi';
 import { listingFacts } from '../../wisdom/reference/listingFacts';
 import { EMPTY_LISTING_PASSAGES, resolveListingPassages } from '../../wisdom/reference/listingPassages';
-import { GENERATED_CLAIMS } from '../../wisdom/reference/generatedClaims';
+import { GENERATED_CLAIMS } from '../../wisdom/reference/wisdomData';
 import { GENERATED_ENTRIES } from '../../wisdom/reference/generatedEntries';
-import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generatedPages';
+import { GENERATED_TEA_REFERENCE_REGISTRY, useWisdomData, wisdomDerived } from '../../wisdom/reference/wisdomData';
 import { entryClaimUses, entryLinkFor, entrySegments, type ComposedEntry } from '../../wisdom/reference/composedEntry';
 import type { ListingPassages } from '../../wisdom/reference/claims';
 import type { LinkTeaSource } from './linkTeaItem';
@@ -38,7 +38,7 @@ export interface LinkTeaWriting {
   lead: string | null;
 }
 
-const PAGE_LABEL = new Map<string, string>(GENERATED_TEA_REFERENCE_REGISTRY.pages.map(page => [page.id, page.label]));
+const pageLabels = wisdomDerived(() => new Map<string, string>(GENERATED_TEA_REFERENCE_REGISTRY.pages.map(page => [page.id, page.label])));
 
 /** The opening two sentences of a paragraph, its link marks dropped. */
 function openingOf(text: string): string {
@@ -49,6 +49,7 @@ function openingOf(text: string): string {
 }
 
 export function useLinkTeaWriting(source: LinkTeaSource): LinkTeaWriting {
+  const wisdomReady = useWisdomData();
   const facts = useMemo(() => listingFacts({
     id: source.productId,
     type: source.type,
@@ -84,7 +85,7 @@ export function useLinkTeaWriting(source: LinkTeaSource): LinkTeaWriting {
     const pages: WisdomPageLink[] = [];
     const add = (pageId: string, href: string | null) => {
       if (!href || pages.some(page => page.pageId === pageId)) return;
-      const label = PAGE_LABEL.get(pageId);
+      const label = pageLabels().get(pageId);
       if (!label) return;
       pages.push({ pageId, label, href: href.split('#')[0] });
     };
@@ -96,7 +97,7 @@ export function useLinkTeaWriting(source: LinkTeaSource): LinkTeaWriting {
 
     const first = entry?.paragraphs[0]?.text ?? passages.passages[0]?.claim.text ?? null;
     return { entry, passages, pages, lead: first ? openingOf(first) : null };
-  }, [facts, namedPublic, namedTeaId, source.productId]);
+  }, [facts, namedPublic, namedTeaId, source.productId, wisdomReady]);
 }
 
 /** The shop's one line under a tea's name: type, then the place. */

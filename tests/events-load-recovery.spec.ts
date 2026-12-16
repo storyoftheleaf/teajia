@@ -76,7 +76,7 @@ test('a genuinely empty calendar keeps both tab empty states', async ({ page }) 
   await page.goto('/events');
   await expect(page.getByText('No table is open right now')).toBeVisible();
   await page.getByRole('button', { name: 'Past', exact: true }).click();
-  await expect(page.getByText('No past sessions yet')).toBeVisible();
+  await expect(page.getByText('No past tables yet')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
 });
 

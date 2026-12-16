@@ -5,6 +5,8 @@ import { TEA_FORMS, TEA_TYPES } from '../../wisdom';
 import { getTeaVividColor } from '../../designTokens';
 import type { TeaCompassEntry, TeaForm, TeaType } from '../TeaCompass/types';
 import { PLANT_KINDS, PLANT_KIND_WORDS, type FactSource } from '../../lib/curateStructuredFields';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 /**
  * The fixed lists a tea's sorting words are picked from, one tap each: Type,

@@ -16,8 +16,8 @@ import type {
 import {
   GENERATED_TEA_REFERENCE_PAGES,
   GENERATED_TEA_REFERENCE_REGISTRY,
-} from './generatedPages';
-import { GENERATED_CLAIMS } from './generatedClaims';
+} from './wisdomData';
+import { GENERATED_CLAIMS } from './wisdomData';
 import { listingFacts } from './listingFacts';
 import { appliesTo } from './listingPassages';
 

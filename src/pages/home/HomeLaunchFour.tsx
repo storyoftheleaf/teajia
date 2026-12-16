@@ -103,13 +103,13 @@ export const TableDoorArrow: React.FC = () => (
   <Icons.Next aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 text-tea-text-dim transition-transform duration-300 group-hover:translate-x-1 group-hover:text-tea-gold-lt" />
 );
 
-/** The door beside "Host a table": the sessions coming up, at tables and tea houses. */
+/** The door beside "Host a table": the tables coming up, in homes and tea spaces. */
 export const ComeToATable: React.FC = () => (
   <div data-testid="home-come-to-a-table" className="min-w-0">
   <Link to="/events" className={TABLE_DOOR}>
     <div className="min-w-0">
       <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold-lt`}>Come to a table</h2>
-      <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>The sessions coming up, at tables and tea houses.</p>
+      <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>The tables coming up, in homes and tea spaces.</p>
     </div>
     <TableDoorArrow />
   </Link>

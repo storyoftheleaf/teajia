@@ -7,7 +7,7 @@ const SECTIONS: Array<{ title: string; body: string[] }> = [
     body: [
       'If you make an account: your name, your email address, and a password stored only as a scrambled hash. If you sign in with Google, we receive your name and email from Google and nothing else from your account.',
       'If you order: what you ordered, the address you give us for delivery, and how the order was paid and sent. Orders are arranged with you personally, usually over WhatsApp, so the messages you send there stay in WhatsApp.',
-      'If you RSVP to a session, ask a question, or save favourites and tasting notes: what you wrote and when.',
+      'If you ask for a seat at a table, ask a question, or save favourites and tasting notes: what you wrote and when.',
     ],
   },
   {
