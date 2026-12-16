@@ -41,6 +41,12 @@ describe('Quick Invoice sales eligibility', () => {
     expect(quickInvoiceStockLabel(suggestions[0].eligibility)).toBe('Mei Lin · 12g available · floor $0.30/g');
   });
 
+  it('never offers a tea kept in the private cabinet', () => {
+    const cabinet = { ...product('cabinet', 'Blue Seal'), inventoryPurpose: 'personal' as const, isPersonal: true };
+    const suggestions = buildEligibleQuickInvoiceSuggestions([cabinet, product('shop', 'Shop Oolong')], [eligible('cabinet'), eligible('shop')]);
+    expect(suggestions.map(suggestion => suggestion.productId)).toEqual(['shop']);
+  });
+
   it('offers puer teas stored as Shou Puer and Sheng Puer, the spellings Stock saves', () => {
     const shou = { ...product('shou', '1980s Guogai Bing'), type: 'Shou Puer' as Product['type'] };
     const sheng = { ...product('sheng', 'Yiwu Raw'), type: 'Sheng Puer' as Product['type'] };

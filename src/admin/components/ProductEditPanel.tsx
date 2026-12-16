@@ -47,8 +47,9 @@ import { useShopFreightDefault, teaFallbackFreightUsd } from '../hooks/useAdminD
 import { TeaFreight } from './inventory/stock/TeaFreight';
 import { getThemeColor } from '../themeUtils';
 import { INVENTORY_TEA_TYPES } from '../../wisdom';
-import { effectivePurpose, getTeaReadiness } from './inventory/domain';
+import { getTeaReadiness } from './inventory/domain';
 import { StockListingReview } from './inventory/StockListingReview';
+import { TeaPlaceSwitch } from './inventory/TeaPlace';
 import { StockOfferSource } from './inventory/StockPersonalOffer';
 import { shippingRatesHref } from './inventory/logisticsLinks';
 import {
@@ -1084,6 +1085,8 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
     root.scrollTo({ top: Math.max(0, top), behavior });
   }, []);
   const jumpTo = useCallback((target: TeaPageSection) => { setSection(target); scrollToSection(target, 'smooth'); }, [scrollToSection]);
+  // Published on the Place switch opens the listing review, which keeps the shop's gates.
+  const [placePublish, setPlacePublish] = useState(false);
   useEffect(() => { if (openListingReview) setSection('listed'); }, [openListingReview]);
   // A link that names a part opens the tea there; "Write it up" lands in the
   // Introduction with the cursor in it (Adrian, 2026-12-16: it used to open a
@@ -1656,7 +1659,8 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
             <TeaSection section="listed" title="Where it's listed">
               <StockListingReview key={`${activeAccountId}:${product.id}`}
                 product={product} entryId={sharedRecordId}
-                openRequested={openListingReview} onOpenHandled={onListingReviewOpened} returnTo={listingReturnTo}
+                openRequested={openListingReview || placePublish}
+                onOpenHandled={() => { setPlacePublish(false); onListingReviewOpened?.(); }} returnTo={listingReturnTo}
                 canList={canList} canPublish={canPublish} isOwner={isOwnerTier} problem={publicationProblem}
                 canShowWhileCountPending={canShowWhileCountPending}
                 applyWording={text => persistField(product.id, 'description', text)}
@@ -1667,17 +1671,10 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                   await refreshCommerceQueries(panelQueryClient, undefined, { changedProductIds: [product.id] });
                 }}
               />
-              <TeaLine label="Purpose">
-                <div role="group" aria-label="Inventory purpose" className="flex flex-wrap justify-end gap-1.5">
-                  {(['working', 'sample', 'personal'] as const).map((purpose) => (
-                    <Button key={purpose} type="button" variant="chip" size="sm"
-                      aria-label={`${purpose[0].toUpperCase()}${purpose.slice(1)} purpose`}
-                      aria-pressed={effectivePurpose(product) === purpose}
-                      onClick={() => handleUpdate(product.id, 'inventoryPurpose', purpose)}>
-                      {purpose === 'working' ? 'Shop stock' : purpose === 'sample' ? 'Sample' : 'Personal'}
-                    </Button>
-                  ))}
-                </div>
+              <TeaLine label="Place">
+                <TeaPlaceSwitch product={product}
+                  write={change => persistField(product.id, change.field, change.value)}
+                  publish={async () => setPlacePublish(true)} />
               </TeaLine>
               <div className="tea-page-switches">
                 {([
