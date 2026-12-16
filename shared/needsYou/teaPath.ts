@@ -92,15 +92,18 @@ export function teaPath({ entry, purchaseStatus, arrivalWaiting = false, stock, 
     const costKnown = inStock && stock!.costAmount != null;
     const weightKnown = teaware || (inStock && Number(stock!.quantityPurchased) > 0);
     steps.push({ id: 'cost', doneLabel: 'Cost recorded', todoLabel: costKnown ? 'How much that cost bought' : 'What it cost', done: costKnown && weightKnown });
+    // The tea is told through the schema before it is priced, photographed or
+    // shown (Adrian, 2026-12-16: "You need to be using the structure"): its
+    // composed Tea Wisdom entry comes straight after the write-up, not after the shop.
     steps.push({ id: 'writeup', doneLabel: 'Written up', todoLabel: 'Write it up', done: inStock && !!stock!.description?.trim() });
+    if (wisdomEntry !== undefined && entry.category !== 'teaware') {
+      steps.push({ id: 'entry', doneLabel: 'Tea Wisdom entry', todoLabel: 'Tea Wisdom entry', done: wisdomEntry });
+    }
     // Past the write-up, the tea on the site (Adrian, 2026-11-27, the tea
     // system map's gap 1). A price of zero is a price.
     steps.push({ id: 'priced', doneLabel: 'Priced', todoLabel: 'Give it a price', done: inStock && stock!.pricePerGramUSD != null });
     steps.push({ id: 'photo', doneLabel: 'Main photo', todoLabel: 'Add a main photo', done: inStock && !!stock!.imageUrl?.trim() });
     steps.push({ id: 'public', doneLabel: 'On the site', todoLabel: 'Put it on the site', done: inStock && isOnSite(stock!) });
-    if (wisdomEntry !== undefined && entry.category !== 'teaware') {
-      steps.push({ id: 'entry', doneLabel: 'Tea Wisdom entry', todoLabel: 'Tea Wisdom entry', done: wisdomEntry });
-    }
   }
   return { steps, next: passed ? null : steps.find(step => !step.done) ?? null, passed };
 }

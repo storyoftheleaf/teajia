@@ -147,8 +147,10 @@ preview then confirm in this order: `update_tea_catalog`, `update_tea_pricing`,
 `set_tasting`, `set_curator_notes`, photos, `set_tea_visibility` (`shown_in_shop`
 and `is_public` true). Check the live page (`https://www.teajia.com/shop/product/<id>`) opens with his note at the top, then send him the link.
 
-A `wisdom_entry: missing` answer means the `/tea-wisdom` chain runs next for that
-tea; say so in one line.
+A tea is not published before its Tea Wisdom entry is composed and shipped
+(`set_tea_visibility` answers `no_wisdom_entry`): run the `/tea-wisdom` chain
+first ([NEW-TEA.md](../../../docs/agents/NEW-TEA.md) step 5b). Only Adrian's own
+words to list it first allow `without_entry: true`.
 
 ## 7. Keep his choice
 

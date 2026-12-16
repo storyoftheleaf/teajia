@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import type { InventoryItem } from '../../types';
 import { AlcoveAboutSection } from './alcove/AlcoveAboutSection';
-import { plantFigure, productGallery, teaReading, teawareFacts, teawareReading } from './productDetailFields';
+import { definingFigure, plantFigure, productGallery, teaReading, teawareFacts, teawareReading } from './productDetailFields';
 
 const item: InventoryItem = {
   id: 'test', category: 'tea', type: 'Shou', name: 'Test', variant: '', year: '', origin: '',
@@ -59,8 +59,8 @@ describe('product fields on the page and quick view', () => {
   });
 
   it('sets the defining plant beside the year', () => {
-    expect(plantFigure({ plantKind: 'wild' })).toEqual({ value: 'Wild', label: 'trees', to: '/wisdom/grade/wild', words: 'wild trees' });
-    expect(plantFigure({ plantKind: 'mother_tree', plantAgeYears: 300 })).toEqual({ value: '300', label: 'year mother tree', to: '/wisdom/grade/mother-tree', words: 'mother tree' });
+    expect(plantFigure({ plantKind: 'wild' })).toEqual({ value: 'Wild', label: 'trees', to: '/wisdom/grade/wild', words: 'wild trees', rung: 'old trees' });
+    expect(plantFigure({ plantKind: 'mother_tree', plantAgeYears: 300 })).toEqual({ value: '300', label: 'year mother tree', to: '/wisdom/grade/mother-tree', words: 'mother tree', rung: 'one plant' });
     expect(plantFigure({ plantKind: 'garden' })).toBeUndefined();
     expect(plantFigure({})).toBeUndefined();
   });
@@ -110,5 +110,22 @@ describe('product fields on the page and quick view', () => {
     expect(page).toContain('Clay history text');
     expect(page).toContain('/shop?type=Oolong&amp;store=fixture-shop');
     expect(page).not.toContain('Flavor &amp; Aroma Profile');
+  });
+
+  it('picks the second figure from the ladder: plant, aroma, strain, grade, pressed piece, never loose leaf', () => {
+    const tea = { variant: '', name: 'Qishi Niandai Gong Ting Pu\'er', chineseName: '七十年代宮廷普洱', form: 'Loose Leaf' };
+    expect(definingFigure(tea)).toMatchObject({ value: 'Gong Ting', label: 'grade', rung: 'grade' });
+    expect(definingFigure({ ...tea, cultivar: 'Zhi Lan Xiang aroma type' })).toMatchObject({ label: 'aroma', rung: 'aroma' });
+    expect(definingFigure({ ...tea, cultivar: 'Zhi Lan Xiang aroma type', plantKind: 'wild' })).toMatchObject({ rung: 'old trees' });
+    expect(definingFigure({ variant: '', name: 'Plain', form: 'Loose Leaf' })).toBeUndefined();
+    // The ginseng aroma in the name outranks the grade (Adrian, 2026-12-16: "the ginseng is the interesting aspect").
+    expect(definingFigure({ ...tea, chineseName: '七十年代蔘香宮廷普洱' }))
+      .toMatchObject({ value: 'Ginseng', label: 'aroma', to: '/wisdom/grade/shen-xiang', rung: 'aroma' });
+    expect(teaReading({ ...item, ...tea, type: 'Shou Puer', description: '', chineseName: '七十年代蔘香宮廷普洱' }, 'page').introduction)
+      .toBe('Shou Puer, with a ginseng aroma.');
+    // With no place, the aroma closes the line instead of leaving the box to the old rows.
+    expect(teaReading({ ...item, type: 'Shou Puer', description: '', cultivar: 'Zhi Lan Xiang aroma type' }, 'page').introduction)
+      .toMatch(/^Shou.*with a Zhi Lan Xiang \(orchid fragrance\) scent\.$/);
+    expect(definingFigure({ variant: '', name: 'Plain', form: 'Cake', pieceWeightG: 357 })).toMatchObject({ value: '357 g', label: 'cake', rung: 'piece' });
   });
 });

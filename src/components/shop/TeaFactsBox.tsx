@@ -7,9 +7,10 @@ import type { Fact } from '../wisdom/FactGrid';
  *
  * One box under the photos. The region sits large in the centre with the
  * places above it small underneath, then the Chinese name. Two figures follow
- * between hairlines: the year, and what sets this tea apart (wild trees, a
- * mother tree and its age), or the form when the record names no plant. Then
- * one plain line. For a tea the line carries the facts itself (Adrian,
+ * between hairlines: the year, and what sets this tea apart. Then
+ * one plain line. The second figure is the highest rung the record holds on
+ * the ladder in definingFigure (one plant, old trees, aroma, strain, grade,
+ * pressed piece); loose leaf is never a figure. For a tea the line carries the facts itself (Adrian,
  * 2026-12-15): it is built from the records (teaIntroduction) and a fact it
  * names becomes a link in it; nothing is tacked on as a list. Other pieces keep the ledger: one fact per line, labels
  * in a fixed column, groups split by a hairline. The tasting place closes the
@@ -28,8 +29,10 @@ export interface TeaFactsHead {
   area?: string;
   /** The tea's name in characters, moved here from the plate. */
   chinese?: string;
-  /** What sets the tea apart, beside the year: { value: 'Wild', label: 'trees' }.
-   *  `to` is the plant's own Wisdom page; `words` are how the line says the plant, linked there too. */
+  /** The name read aloud, shown above the characters when no region heads the box. */
+  name?: string;
+  /** What sets the tea apart, beside the year (definingFigure's ladder): { value: 'Wild', label: 'trees' }.
+   *  `to` is its Wisdom page; `words` are how the line says the plant, linked there too. */
   plant?: { value: string; label: string; to?: string; words?: string };
 }
 
@@ -86,7 +89,7 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
     : facts.find(fact => fact.to && fact.value.toLowerCase() === head.plant!.value.toLowerCase()));
   if (head.plant) figures.push({ key: 'plant', label: head.plant.label,
     value: plantPage ? <FactValue fact={{ ...plantPage, value: head.plant.value }} /> : head.plant.value });
-  else if (form) figures.push({ key: 'form', value: <FactValue fact={form} />, label: '' });
+  else if (form && !headGiven) figures.push({ key: 'form', value: <FactValue fact={form} />, label: '' });
   const inHead = new Set(['Vintage', 'Region', ...(head.plant ? [] : ['Form'])]);
   const rest = facts.filter(fact => !inHead.has(fact.label) && sayOnce(fact));
   const grouped = GROUPS.map(labels => rest.filter(fact => labels.includes(fact.label)));
@@ -99,7 +102,8 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
   const plantWords: Fact[] = head.plant?.to && head.plant.words ? [{ label: 'Plant', value: head.plant.words, to: head.plant.to }] : [];
   const pool = [...facts.filter(fact => !inHead.has(fact.label)), ...plantWords];
   const named = isTea && summary ? linkedLine(summary, pool) : undefined;
-  const ledger = isTea && summary ? [] : groups;
+  // A tea never falls back to the old rows (Tea family, Type): the line says the kind (Adrian, 2026-12-16).
+  const ledger = isTea ? [] : groups;
   if (!hasHead && !figures.length && !ledger.length && !summary && !cup) return null;
 
   return (
@@ -108,6 +112,7 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
         <div className="tea-facts__head">
           {region && <p className="tea-facts__place" data-fact="region"><FactValue fact={region} /></p>}
           {head.area && <p className="tea-facts__area tea-facts__label">{head.area}</p>}
+          {!region && head.chinese && head.name && <p className="tea-facts__area tea-facts__label" data-fact="name">{head.name}</p>}
           {head.chinese && <p className="tea-facts__han font-calligraphy" lang="zh">{head.chinese}</p>}
         </div>
       )}

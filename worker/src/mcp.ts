@@ -50,7 +50,7 @@ import { writingToolModule } from './mcpTools/writing';
 import { costCurrencyTools } from './mcpTools/costCurrency';
 import { curateIntakeTools, curateManagerAccess } from './mcpTools/curateIntake';
 import { readTeaNeeds, type TeaNeeds } from './needsYouRead';
-import { wisdomEntryPrompt } from './wisdomEntryPrompt';
+import { publishWithoutEntryRefusal, wisdomEntryPrompt } from './wisdomEntryPrompt';
 import { readCurateHoldings, MAX_CURATE_HOLDINGS_PAGE } from './curateHoldings';
 import { withD1ReadBudget, resolveD1Budget, settleD1Budget, classifyD1Failure } from './d1Budget';
 import { budgetRefusal } from './d1BudgetResponse';
@@ -4090,15 +4090,20 @@ async function toolSetTeaVisibility(env: Env, auth: McpAuth, args: any) {
   if (!productId) throw new Error('product_id is required');
 
   const { results } = await env.DB.prepare(
-    `SELECT id, given_name, product_name, status, shown_in_shop FROM products
+    `SELECT id, given_name, product_name, status, shown_in_shop, type FROM products
       WHERE account_id = ? AND (id = ? OR substr(id, 1, length(?) + 1) = ? || '-')
       ORDER BY (id = ?) DESC LIMIT 2`
   ).bind(auth.accountId, productId, productId, productId, productId).all<{
-    id: string; given_name: string | null; product_name: string; status: string | null; shown_in_shop: number | null;
+    id: string; given_name: string | null; product_name: string; status: string | null; shown_in_shop: number | null; type: string | null;
   }>();
   const product = results[0];
   if (!product) return { error: 'not_found' };
   if (product.id !== productId && results.length > 1) return { error: 'ambiguous_product_id' };
+  // A tea goes on the shop told through the schema, never on a bare description
+  // (Adrian, 2026-12-16: "You need to be using the structure"). Only his own
+  // word in chat lets one through first: pass without_entry with it.
+  const refusal = publishWithoutEntryRefusal(product.id, product.type, shownInShop && !personal, args?.without_entry === true);
+  if (refusal && !confirm) return refusal;
 
   const alreadyInTarget = product.shown_in_shop === (shownInShop ? 1 : 0);
 
@@ -7001,6 +7006,7 @@ const TOOL_DEFS: ToolDefinition[] = [
         shown_in_shop: { type: 'boolean', description: 'true to list in the shop; false to hide from the shop (status unchanged).' },
         personal: { type: 'boolean', description: 'Optional. Also mark the tea as personal collection (is_personal=1, inventory_purpose=personal, is_public=0).' },
         is_public: { type: 'boolean', description: 'Optional. Also raise the public-listing flag (is_public=1) so the tea appears on the public shop. Use for publishing intake-created Draft items.' },
+        without_entry: { type: 'boolean', description: 'Only when Adrian has said in his own words to list a tea before its Tea Wisdom entry is composed. Without it, a tea with no entry is refused (no_wisdom_entry).' },
         confirm: { type: 'string', description: 'Confirmation token from preview response.' },
       },
       required: ['product_id', 'shown_in_shop'],

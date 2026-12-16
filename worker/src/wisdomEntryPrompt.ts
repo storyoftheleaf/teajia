@@ -19,3 +19,12 @@ export function wisdomEntryPrompt(productId: string, type?: string | null) {
     wisdom_entry_next: 'This tea has no Tea Wisdom entry yet. Ask whether to write it now with /tea-wisdom: it checks what the tea\'s name needs in the Wisdom Base, writes that first, then composes the entry. If skipped, it waits on Today until written.',
   };
 }
+
+/** Refuses putting a tea on the shop before its Tea Wisdom entry is composed (docs/agents/NEW-TEA.md step 5). */
+export function publishWithoutEntryRefusal(productId: string, type: string | null, toShop: boolean, ownerSaidSo: boolean) {
+  if (!toShop || ownerSaidSo || /teaware/i.test(type ?? '') || hasWisdomEntry(productId)) return null;
+  return {
+    error: 'no_wisdom_entry',
+    note: 'This tea has no composed Tea Wisdom entry, so its page would show a bare description. Write it through the schema first (docs/agents/NEW-TEA.md step 5, /tea-wisdom), ship the entry, then publish. Pass without_entry: true only when Adrian has said in his own words to put it up before its entry.',
+  };
+}

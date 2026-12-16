@@ -37,7 +37,8 @@ describe('tea_path', () => {
     expect(result.tea.product_id).toBe('p');
     expect(result.stock).toMatchObject({ amount: 240, unit: 'g', shop_price_per_gram_usd: 0.82, price_is_his_own: true, on_the_shop: false });
     expect(result.steps.find((s: any) => s.step === 'priced')).toMatchObject({ done: true });
-    expect(result.next).toMatchObject({ step: 'photo', tools: ['set_tea_image', 'add_tea_images'] });
+    // Told through the schema before the photo and the shop (Adrian, 2026-12-16).
+    expect(result.next).toMatchObject({ step: 'entry', tools: ['/tea-wisdom'] });
     expect(result.next.open).toBe('https://www.teajia.com/admin/stock?panel=p');
   });
 
