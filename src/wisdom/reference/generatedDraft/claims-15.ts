@@ -583,9 +583,9 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "ginseng aroma"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "What ginseng aroma means on a tea",
-    "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It names a scent, not an ingredient. No ginseng goes into the tea.",
+    "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
@@ -597,6 +597,53 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-16",
         "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
         "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "What ginseng aroma means on a tea",
+        "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:definition-tcm",
+    "pageId": "shen-xiang",
+    "sectionKey": "definition-tcm",
+    "label": "A tonic, slowly",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "A tonic, slowly",
+    "text": "Chinese medicine has long ranked ginseng first among tonics. Li Shizhen's Compendium of Materia Medica of 1596 called it a superior tonic, given to the chronically ill and the convalescent rather than as a cure-all. Old tea earns the comparison in the same tradition, which counts young raw pu'er as cold and bitter and holds that the years turn that cold into a soft warmth.",
+    "sourceIds": [
+      "ginseng-enwiki",
+      "global-tea-hut-2017-05-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A tonic, slowly",
+        "text": "Chinese medicine has long ranked ginseng first among tonics. Li Shizhen's Compendium of Materia Medica of 1596 called it a superior tonic, given to the chronically ill and the convalescent rather than as a cure-all. Old tea earns the comparison in the same tradition, which counts young raw pu'er as cold and bitter and holds that the years turn that cold into a soft warmth.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": [
+          "EVIDENCE-470FFF6F248C9E0A9F3FDE9C",
+          "EVIDENCE-D75CD715E4EF55C5AF85829E",
+          "EVIDENCE-D6C9A29779D98B88632E90D2",
+          "EVIDENCE-4EBF7A5E33245A1EFC9C64B3"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -632,6 +679,77 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "shen-xiang:infusions",
+    "pageId": "shen-xiang",
+    "sectionKey": "infusions",
+    "label": "Across the steeps",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Across the steeps",
+    "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Across the steeps",
+        "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": [
+          "EVIDENCE-3982A7F6EA8D76DED7E7FC31",
+          "EVIDENCE-5ADB3C41B178E79D7ABC13A3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:taste",
+    "pageId": "shen-xiang",
+    "sectionKey": "taste",
+    "label": "In the cup",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "In the cup",
+    "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "In the cup",
+        "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": [
+          "EVIDENCE-D75CD715E4EF55C5AF85829E",
+          "EVIDENCE-D6C9A29779D98B88632E90D2",
+          "EVIDENCE-4EBF7A5E33245A1EFC9C64B3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "shen-xiang:where",
     "pageId": "shen-xiang",
     "sectionKey": "where",
@@ -643,9 +761,9 @@ export const PART: readonly DraftClaim[] = [
       "grade": "shen-xiang"
     },
     "terms": [],
-    "rev": 1,
+    "rev": 2,
     "scope": "Where you meet it",
-    "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, and of Liu Bao kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
+    "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
@@ -657,6 +775,51 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-16",
         "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
         "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Where you meet it",
+        "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:where-history",
+    "pageId": "shen-xiang",
+    "sectionKey": "where-history",
+    "label": "Hong Kong's ginseng teas",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Hong Kong's ginseng teas",
+    "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong's ginseng teas",
+        "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": [
+          "EVIDENCE-6D272391AFD21C2783F726CF",
+          "EVIDENCE-87B34ADDB34568CB04DCDEDE",
+          "EVIDENCE-2EF24952B7D7977B16590579"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -786,186 +949,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-B9EB8585AAB743526C5B21FB"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:ageing-tcm",
-    "pageId": "sheng",
-    "sectionKey": "ageing-tcm",
-    "label": "From cold to warm",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "From cold to warm",
-    "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "From cold to warm",
-        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-61BD2B0BE08E147F8A59453B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:ageing-why",
-    "pageId": "sheng",
-    "sectionKey": "ageing-why",
-    "label": "Turning points at three and eight",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Turning points at three and eight",
-    "text": "A 2025 study in Foods followed raw pu'er stored 1 to 10 years, all from one origin, one maker and one store in Wenshan Prefecture. Samples sorted into three ageing stages, with turning points in the third and eighth years. Colour moved from green to orange or brown, astringency fell, and sweetness and mellowness rose. Theophylline marked tea of 1 to 3 years; catechin gallate, gallocatechin gallate, quercetin and rutin marked 9 to 10. The change comes in steps.",
-    "sourceIds": [
-      "raw-puer-ageing-markers-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Turning points at three and eight",
-        "text": "A 2025 study in Foods followed raw pu'er stored 1 to 10 years, all from one origin, one maker and one store in Wenshan Prefecture. Samples sorted into three ageing stages, with turning points in the third and eighth years. Colour moved from green to orange or brown, astringency fell, and sweetness and mellowness rose. Theophylline marked tea of 1 to 3 years; catechin gallate, gallocatechin gallate, quercetin and rutin marked 9 to 10. The change comes in steps.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Foods 2025-02-27).",
-        "evidenceIds": [
-          "EVIDENCE-A6B02E8E700AC029E42840C2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:aging",
-    "pageId": "sheng",
-    "sectionKey": "aging",
-    "label": "Change through storage",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Sheng is not given shou’s rapid fermentation. Its character instead changes gradually during storage, with leaf, liquor, aroma, and texture developing over years. Storage conditions therefore belong to the tea’s history, not as a guarantee of quality but as part of how any particular cake has evolved.",
-    "sourceIds": [
-      "marshaln-young-puer-2013"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sheng Pu’er",
-        "text": "Sheng is not given shou’s rapid fermentation. Its character instead changes gradually during storage, with leaf, liquor, aroma, and texture developing over years. Storage conditions therefore belong to the tea’s history, not as a guarantee of quality but as part of how any particular cake has evolved.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-E31C7DFEB22516770374C078"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:brewing",
-    "pageId": "sheng",
-    "sectionKey": "brewing",
-    "label": "Brewing raw pu’er",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:brewing-pressed",
-    "pageId": "sheng",
-    "sectionKey": "brewing-pressed",
-    "label": "Breaking a pressed cake",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

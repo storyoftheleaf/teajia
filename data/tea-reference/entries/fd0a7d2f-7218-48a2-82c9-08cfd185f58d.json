@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-16T03:32:07.378Z",
+  "composedAt": "2026-12-16T04:02:08.121Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -20,8 +20,8 @@
     "paragraphs": [
       {
         "layer": "type",
-        "label": "The scent",
-        "text": "What sets this tea apart is its scent: [ginseng aroma](shen-xiang:definition), shen xiang, the dry, rooty, faintly bittersweet smell the trade likens to a sliced ginseng root. No ginseng goes into the tea. It is [a scent of age](shen-xiang:where), one that only comes to tea kept dry for many years."
+        "label": "The aroma",
+        "text": "Its [ginseng aroma](shen-xiang:definition) is what sets this tea apart, and it is a flavour as much as a smell. In the steam it is dry, rooty and faintly bittersweet, like a sliced ginseng root; [in the mouth](shen-xiang:taste) it turns sweet and slightly medicinal, and stays after the sip. Over a long session it comes forward once [the early steeps](shen-xiang:infusions) have opened the leaf. No ginseng goes into the tea: it is [a scent of age](shen-xiang:where), and only tea kept dry for many years has it."
       },
       {
         "layer": "grade",
@@ -31,7 +31,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Made in the 1970s, it is about fifty years old, long past the point where ripe pu’er counts as [aged](shou:age-aged). What it has now came slowly, over its years of dry keeping, the ginseng among it."
+        "text": "Made in the 1970s, it is about fifty years old, long past the point where ripe pu’er counts as [aged](shou:age-aged). What it has now came slowly over those years, the ginseng among it."
       }
     ],
     "notice": {
@@ -50,11 +50,19 @@
   "claimUses": [
     {
       "claimId": "shen-xiang:definition",
+      "rev": 2
+    },
+    {
+      "claimId": "shen-xiang:taste",
+      "rev": 1
+    },
+    {
+      "claimId": "shen-xiang:infusions",
       "rev": 1
     },
     {
       "claimId": "shen-xiang:where",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "shou:definition",
@@ -83,5 +91,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-16T03:32:07.515Z"
+  "approvedAt": "2026-12-16T04:02:08.210Z"
 }

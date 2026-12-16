@@ -149,7 +149,7 @@ const TYPE_WORDS = new Set(['Oolong', 'Green', 'White', 'Yellow', 'Red', 'Dark',
 
 /** "Shou (ripe pu’er)" reads as "ripe pu’er"; "Dark tea (hei cha)" as "dark tea"; a proper name like "Liu Bao" stays. */
 /** The steps About this tea is told in, in reading order (docs/TEA_LADDERS.md). */
-export const STEP_LABELS = ['The tree', 'The strain', 'The grade', 'The place', 'The scent', 'The making', 'The years'] as const;
+export const STEP_LABELS = ['The tree', 'The strain', 'The grade', 'The place', 'The aroma', 'The making', 'The years'] as const;
 export type StepLabel = typeof STEP_LABELS[number];
 
 export function styleName(label: string): string {
@@ -323,8 +323,8 @@ export function entryProblems(entry: ComposedEntry, inputs: ComposeInputs): Entr
   ].join(' ');
   const numbers = new Set(sourceText.match(/\d+/g) ?? []);
   const parts = [
-    // The scent paragraph names the tea's scent type, so taste words belong there too.
-    ...entry.paragraphs.map((paragraph, index) => ({ where: `paragraph ${index + 1}`, text: paragraph.text, story: paragraph.label !== 'The scent' })),
+    // The aroma paragraph names the tea's aroma, which is a flavour too (Adrian, 2026-12-16), so taste words belong there.
+    ...entry.paragraphs.map((paragraph, index) => ({ where: `paragraph ${index + 1}`, text: paragraph.text, story: paragraph.label !== 'The aroma' })),
     ...(entry.notice ? [{ where: 'notice', text: entry.notice.text, story: false }] : []),
   ];
   // One short labelled paragraph per step (tree, strain, grade, place, scent, making, years).
