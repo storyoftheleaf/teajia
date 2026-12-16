@@ -18363,7 +18363,7 @@ function validTimeZone(zone: string): boolean {
 }
 
 function readHostedTableInput(body: Record<string, unknown> | null, doors: HostedTableDoor[]):
-  | { date: string; time: string; timezone: string; seats: number; door: HostedTableDoor; name: string | null }
+  | { date: string; time: string; timezone: string; seats: number; door: HostedTableDoor; name: string | null; past: boolean }
   | { refusal: Response } {
   const refuse = (message: string, code: string) => ({ refusal: restError(400, message, code) });
   if (!body) return refuse('Give a day and a time for the table.', 'hosted_table_invalid');
@@ -18397,7 +18397,7 @@ function readHostedTableInput(body: Record<string, unknown> | null, doors: Hoste
       return refuse(`Keep the table’s name under ${HOSTED_TABLE_NAME_MAX} characters.`, 'hosted_table_name');
     }
   }
-  return { date, time, timezone, seats, door: doorInput, name };
+  return { date, time, timezone, seats, door: doorInput, name, past: body.past === true };
 }
 
 // POST /api/me/tables {date, time, timezone, seats?, door?, name?}. An
@@ -18428,7 +18428,7 @@ const handleCreateHostedTable: Handler = async (request, env) => {
   // Which of the host's tea spaces it is in (tea spaces, step 2), checked before the table is made.
   const space = yourTableShown(env) ? await readNewTableSpace(env.DB, account.id, body?.place_id) : { place_id: null };
   // Someone else's shown space (Adrian, 2026-12-05): the table waits for its owner's yes.
-  const otherSpace = 'refused' in space && space.refused.status === 404 ? await readOtherSpace(env.DB, account.id, body?.place_id) : null;
+  const otherSpace = 'refused' in space && space.refused.status === 404 && !input.past ? await readOtherSpace(env.DB, account.id, body?.place_id) : null;
   if ('refused' in space && !otherSpace) return restError(space.refused.status, space.refused.error, space.refused.code);
   const table = await createHostedTable(env.DB, {
     ...input, area: otherSpace ? otherSpace.area : area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),

@@ -30,6 +30,7 @@ import { PART_QUERY, partView } from '../lib/closedPart';
 import { isTeajiaWork, useTeaSpaces } from '../lib/teaHousesApi';
 import { mediaUrl } from '../lib/mediaUrl';
 import { SpaceAsksSection } from '../components/host/SpaceAsks';
+import { EarlierTable } from '../components/host/EarlierTable';
 
 const textClass = `${TYPOGRAPHY_CLASSES.body} text-tea-text-sec`;
 /** The one action under the signed-out welcome. Placeholder, Adrian to name. */
@@ -84,6 +85,7 @@ function HostingAccess() {
       <>
         {yourTablePlaceOpen() && <SpaceAsksSection />}
         <MakeTable key={user?.email} doors={view.data.doors} />
+        <EarlierTable />
         <HostFoot record />
         {/* No assistant on the page to make a table (Adrian, 2026-12-15: "less is more"); a host who already made a key still sees it, to disconnect it. */}
         {hostTokensOpen() && <HostAssistantSection onlyWithKeys />}
@@ -163,7 +165,6 @@ function HostingWelcome({ returnTo }: { returnTo: string }) {
         <li className={textClass}>Invite your guests with one link.</li>
         <li className={textClass}>Pour. Afterwards, write the recap: the teas, a photo, a few words.</li>
       </ol>
-      <p className={textClass}>Hosting is free, and your record is yours to keep.</p>
       <div className="flex flex-wrap items-center gap-3">
         <Link to={authPagePath('signin', returnTo)} className="btn-primary tap-target">{HOST_WELCOME_ACTION}</Link>
       </div>
