@@ -1,33 +1,33 @@
 import React, { Suspense, useMemo, useState } from 'react';
-import { lazyWithRetry } from '../lib/lazyWithRetry';
+import { lazyWithRetry } from '../../lib/lazyWithRetry';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { api } from '../lib/api';
-import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../lib/publicProductNavigation';
-import type { ProductImpression } from '../components/shop/ProductImpressions';
-import { useShopPrice } from '../components/shop/shopPrice';
-import { quoteForDisplay } from '../lib/teaPricing';
-import { usePublicProducts } from '../hooks/usePublicProducts';
-import { HOST_TABLE_PATH, useMayHost, useSignedIn } from '../hooks/useMayHost';
-import { useSectionReveal } from '../hooks/useSectionReveal';
-import { LogoText } from '../components/Logos/LogoText';
-import { TYPOGRAPHY_CLASSES } from '../designTokens';
-import { StoryEditProvider, useStoryEditOptional, type PhotoVal } from './read/storyEdit';
-import EditablePhoto from './read/EditablePhoto';
+import { api } from '../../lib/api';
+import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../../lib/publicProductNavigation';
+import type { ProductImpression } from '../../components/shop/ProductImpressions';
+import { useShopPrice } from '../../components/shop/shopPrice';
+import { quoteForDisplay } from '../../lib/teaPricing';
+import { usePublicProducts } from '../../hooks/usePublicProducts';
+import { HOST_TABLE_PATH, useMayHost, useSignedIn } from '../../hooks/useMayHost';
+import { useSectionReveal } from '../../hooks/useSectionReveal';
+import { LogoText } from '../../components/Logos/LogoText';
+import { TYPOGRAPHY_CLASSES } from '../../designTokens';
+import { StoryEditProvider, useStoryEditOptional, type PhotoVal } from '../read/storyEdit';
+import EditablePhoto from '../read/EditablePhoto';
 // The editor bar is the owner's; visitors never download it.
-const StoryEditorBar = lazyWithRetry(() => import('./read/StoryEditorBar'));
-import type { PublicProduct } from '../types';
-import { homeBarOpen } from '../lib/homeBar';
-import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TABLE_DOOR, TableDoorArrow, TeaHousesStrip } from './home/HomeLaunchFour';
-import { useTeaSpaceRooms } from '../components/teaSpace/useTeaSpaceRooms';
-import { mediaUrl } from '../lib/mediaUrl';
-import { OFFERINGS_PATH } from '../lib/routes';
-import { BAR_WORDS } from '../components/navSections';
-import { HomeFind } from './home/HomeFind';
-import { HomeYourTeas, type AddToOrder } from './home/HomeWelcomeBack';
-import { PORCELAIN_PIECE } from './home/magazinePiece';
-import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../lib/siteMeta';
+const StoryEditorBar = lazyWithRetry(() => import('../read/StoryEditorBar'));
+import type { PublicProduct } from '../../types';
+import { homeBarOpen } from '../../lib/homeBar';
+import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TABLE_DOOR, TableDoorArrow, TeaHousesStrip } from './HomeLaunchFour';
+import { useTeaSpaceRooms } from '../../components/teaSpace/useTeaSpaceRooms';
+import { mediaUrl } from '../../lib/mediaUrl';
+import { OFFERINGS_PATH } from '../../lib/routes';
+import { BAR_WORDS } from '../../components/navSections';
+import { HomeFind } from './HomeFind';
+import { HomeYourTeas, type AddToOrder } from './HomeWelcomeBack';
+import { PORCELAIN_PIECE } from './magazinePiece';
+import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_TITLE } from '../../lib/siteMeta';
 
 function OwnerEditorBar() {
   if (!useStoryEditOptional()?.isOwner) return null;
@@ -141,7 +141,7 @@ const pickTea = (products: PublicProduct[]): PublicProduct | null => {
   return teas[0];
 };
 
-const HomeV2Page: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
+const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
   // The shop's own hook, so the rows arrive normalised. A raw fetch under the
   // same key showed the tea only when another page had filled the cache first.
   const { data: products } = usePublicProducts();
@@ -584,4 +584,4 @@ const EmailField: React.FC = () => {
   );
 };
 
-export default HomeV2Page;
+export default HomePage;

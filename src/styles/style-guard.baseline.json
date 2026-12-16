@@ -736,7 +736,7 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/pages/HomeV2Page.tsx": {
+    "src/pages/home/HomePage.tsx": {
       "colors": 0,
       "sizes": 1,
       "fonts": 2

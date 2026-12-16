@@ -106,7 +106,7 @@ Content follows Adrian's pace and fills structure that already exists. It never 
 
 | What | How it gets filled |
 |---|---|
-| Shop photographs | Adrian photographs each tea he sells with its T code tag in the frame; each shot is graded to the porcelain look (`todo/photo-grade-porcelain.py`) and placed on that tea. |
+| Shop photographs | Adrian photographs each tea he sells with its T code tag in the frame; each shot is graded to the porcelain look (`scripts/photo-grade-porcelain.py`) and placed on that tea. |
 | Stories | "Just Leaf and Water" (built at `/read/essay`, waiting to publish), then pieces from recorded interviews: Two Rooms in Bali, The Pot That Remembers, Rock Remembers. |
 | Space visions | Adrian talks about each space, the vision it holds and why it was brought together; the words go on its page in his own voice. Enki's photographs and interview join Intaaya's. |
 | Tea table | Shared pieces from his own sits. |

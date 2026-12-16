@@ -12,7 +12,7 @@ last_reviewed: 2026-11-03
 # Teajia — flagship e-commerce + content platform
 
 > **The pillar:** [docs/PILLAR.md](docs/PILLAR.md) is what this site is and how it works in one read; keep it true in the same commit that changes the shape of the site.
-> **Planning:** [Direction](docs/CONSOLIDATED_DIRECTION.md) owns the build sequence. The [document guide](docs/INDEX.md) routes new information. [Launch Validation](docs/LAUNCH_VALIDATION.md) owns real-use evidence.
+> **Planning:** [Direction](docs/CONSOLIDATED_DIRECTION.md) owns the build sequence. The [document guide](docs/INDEX.md) routes new information, and [Where things live](docs/STRUCTURE.md) gives every file one home. [Launch Validation](docs/LAUNCH_VALIDATION.md) owns real-use evidence.
 
 ## The Wisdom Base is one place (Adrian, 2026-11-27)
 All tea knowledge (types, places, grades, marks, processes, producers, named teas) lives in the one Wisdom Base at /wisdom: the records in `data/tea-wisdom-source/` and the written pages in `data/tea-reference/pages/`, joined by shared id. Never start a second library, store or set of pages for it. Before posting or composing a tea, check what it needs in the Wisdom Base and write that first. How: [docs/TEA_WISDOM_BASE.md](docs/TEA_WISDOM_BASE.md#one-wisdom-base-two-layers-read-this-before-adding-anything). A new tea's path from Curate to its entry, step by step with each agent's model and never-list: [docs/agents/TEA-WISDOM-AGENTS.md](docs/agents/TEA-WISDOM-AGENTS.md), run with `/tea-wisdom`.

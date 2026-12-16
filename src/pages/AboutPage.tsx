@@ -1,13 +1,13 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Icons } from './components/Icons';
-import { VideoEmbed } from './components/shared/VideoEmbed';
-import { tableDoor } from './components/navSections';
-import EditablePhoto from './pages/read/EditablePhoto';
-import StoryEditorBar from './pages/read/StoryEditorBar';
-import { StoryEditProvider, useLiveStoryEdit } from './pages/read/storyEdit';
-import { CURATOR } from './lib/curator';
+import { Icons } from '../components/Icons';
+import { VideoEmbed } from '../components/shared/VideoEmbed';
+import { tableDoor } from '../components/navSections';
+import EditablePhoto from './read/EditablePhoto';
+import StoryEditorBar from './read/StoryEditorBar';
+import { StoryEditProvider, useLiveStoryEdit } from './read/storyEdit';
+import { CURATOR } from '../lib/curator';
 
 /** One of the page's photographs, droppable and framed in the shared editor while Adrian edits the page. */
 const AboutPhoto: React.FC<{ name: string; y: number }> = ({ name, y }) => (
