@@ -136,7 +136,8 @@ test('Guest Book submits one consented entry, retries it in place, and withdraws
   state.note.status = 'included';
   state.grants[0].status = 'included';
   await page.reload();
-  await expect(page.getByText('Open the personal link from your host.', { exact: false })).toBeVisible();
+  // The thank-you link is held for this tab (afterSitAccess.ts), so a reload stays on the same sit.
+  await expect(book).toBeVisible();
   await page.goto(`/after-sit#${credential}`);
   const published = book.getByRole('list', { name: 'Entries from session guests' }).getByRole('listitem');
   await expect(published).toHaveCount(1);

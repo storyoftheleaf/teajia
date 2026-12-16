@@ -138,7 +138,7 @@ test('a verified account lookup opens the seat only when it returns a token', as
   await initialLookup;
   await page.getByRole('button', { name: 'Find my seat' }).click();
   const recovery = page.getByRole('dialog', { name: 'Find my seat' });
-  await expect(recovery.getByText('Looking up RSVP for')).toBeVisible();
+  await expect(recovery.getByText('Looking up your seat for')).toBeVisible();
   const find = recovery.getByRole('button', { name: 'Find my seat' });
   await find.click();
   await expect(recovery.getByRole('alert')).toHaveText('Something went wrong. Please try again.');
