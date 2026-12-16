@@ -61,4 +61,21 @@ describe('the sessions a tea was poured at', () => {
     const db = seed();
     expect(await sessions(db, true)).toEqual(['open', 'draft', 'private', 'unlisted', 'archived']);
   });
+
+  it('says which finished sit has a published recap, so the tea opens the recap', async () => {
+    const db = seed();
+    db.sqlite.exec(`
+      UPDATE events SET lifecycle_status = 'completed', recap_status = 'published' WHERE id IN ('open', 'unlisted');
+      INSERT INTO event_post_session (id, account_id, event_id, session_notes) VALUES ('ps-open', '${BALI}', 'open', 'We sat.');
+    `);
+    const response = await worker.fetch(new Request('https://app.test/api/products/tea/events'),
+      { DB: db, JWT_SECRET: SECRET } as never, {} as never);
+    const rows = (await response.json()) as Array<{ id: string; recap_published: number }>;
+    // The unlisted sit stays out of a visitor's list whatever its recap says.
+    expect(rows.map(row => [row.id, row.recap_published])).toEqual([['open', 1]]);
+    db.sqlite.exec(`UPDATE events SET recap_status = 'draft' WHERE id = 'open'`);
+    const later = await worker.fetch(new Request('https://app.test/api/products/tea/events'),
+      { DB: db, JWT_SECRET: SECRET } as never, {} as never);
+    expect(((await later.json()) as Array<{ recap_published: number }>)[0].recap_published).toBe(0);
+  });
 });

@@ -213,7 +213,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 - **Sub-routes:**
   - `/read/leaf-to-liquor` (and `/read/leaf-to-liquor/:template`): From Leaf to Liquor, published, first in the interactive issue
   - `/read/<article>`: one route per immersive article
-  - `/article/:slug`: the editor's articles, full-screen reader
+  - `/article/:slug`: the editor's articles, full-screen reader; the scrolling reader ends on the footer, opened by Read's three shelves
 - **Status:** WIRED
 
 ### /read/lessons (Lessons, once Craft)
@@ -272,7 +272,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 - **Status:** WIRED
 
 ### /wisdom and /wisdom/*
-- Public Tea Wisdom Base for cultivars, regions, producers, marks, styles, and named teas
+- Public Tea Wisdom Base for cultivars, regions, producers, marks, styles, and named teas; a plant, a mark and a style each list the shop's teas that stand on them (`ReferenceTeas`)
 - Approved related teas and writing render on detail pages; explicitly hidden nodes fail closed on direct access
 - **Status:** WIRED
 

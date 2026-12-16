@@ -122,6 +122,15 @@ describe('Wisdom in the shared product page', () => {
     expect(markup).not.toMatch(/Unsupported legacy taste|unverified-descriptor|aria-label="Taste"/i);
   });
 
+  it('carries the mark and the style in the facts box as links, and never who made it', () => {
+    const item = { ...PILOT_FIXTURES.naka.item, name: '2005 Menghai 7572 Ripe Cake', variant: '2005 Menghai 7572 Ripe Cake' };
+    const facts = teaFacts(item, null, teaRegionFields(item), null);
+    expect(facts.find(fact => fact.label === 'Mark')).toMatchObject({ value: '7572', to: '/wisdom/mark/7572' });
+    expect(facts.some(fact => fact.label === 'Made by' || String(fact.to ?? '').startsWith('/wisdom/producer/'))).toBe(false);
+    const mandarin = { ...PILOT_FIXTURES.naka.item, name: 'Xiao Qing Gan mandarin puerh', variant: 'Xiao Qing Gan mandarin puerh' };
+    expect(teaFacts(mandarin, null, teaRegionFields(mandarin), null).find(fact => fact.label === 'Style')?.to).toMatch(/^\/wisdom\/style\//);
+  });
+
   it('links the registered tea family independently of the verified region', () => {
     const item = PILOT_FIXTURES.naka.item;
     const catalogue: TeaReferenceCatalogue = {

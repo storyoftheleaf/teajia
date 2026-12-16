@@ -642,3 +642,38 @@ describe('a tea space page grows from use', () => {
     expect(await atSpace('space-1')).toEqual(['other-sit']);
   });
 });
+
+describe('a tea page shows the sits it was poured at', () => {
+  it('lists only sits on the table that poured this tea, and loses one its host or the owner takes away', async () => {
+    const { db, env } = setup();
+    db.sqlite.exec(`INSERT INTO event_tea_menu (id, event_id, product_id, account_id) VALUES
+      ('menu-1', 'event-1', 'tea-a', '${SHOP}'), ('menu-draft', 'event-draft', 'tea-a', '${SHOP}')`);
+    const withTea = async (tea: string) => (await ok(env, null, `/api/products/${tea}/sits`)).sits.map((sit: any) => sit.slug);
+    // Published but not put on the table by its host: not here either.
+    expect(await withTea('tea-a')).toEqual([]);
+    expect((await putRecap(env, HOST)).status).toBe(200);
+    expect((await putRecap(env, OTHER_HOST, 'event-2')).status).toBe(200);
+    expect(await withTea('tea-a')).toEqual(['autumn-sit']);
+    expect(await withTea('tea-b')).toEqual([]);
+    // A tea the menu has not revealed yet is not said to have been poured.
+    db.sqlite.prepare(`UPDATE event_tea_menu SET reveal_date = '2999-01-01' WHERE id = 'menu-1'`).run();
+    expect(await withTea('tea-a')).toEqual([]);
+    db.sqlite.prepare(`UPDATE event_tea_menu SET reveal_date = NULL WHERE id = 'menu-1'`).run();
+    await ok(env, PLATFORM, '/api/admin/tea-table/hide', { method: 'POST', body: { kind: 'recap', id: 'event-1', hidden: true } });
+    expect(await withTea('tea-a')).toEqual([]);
+  });
+
+  it('carries no vendor or supplier word and no guest', async () => {
+    const { db, env } = setup();
+    db.sqlite.exec(`INSERT INTO event_tea_menu (id, event_id, product_id, account_id) VALUES ('menu-1', 'event-1', 'tea-a', '${SHOP}')`);
+    expect((await putRecap(env, HOST)).status).toBe(200);
+    const text = JSON.stringify(await ok(env, null, '/api/products/tea-a/sits'));
+    expect(text).toContain('autumn-sit');
+    expect(text).not.toMatch(/vendor|supplier|attendee|guest|email/i);
+  });
+
+  it('answers an empty list while the Tea table is closed', async () => {
+    const { env } = setup();
+    expect(await ok({ ...env, TEA_TABLE_OPEN: 'false' }, null, '/api/products/tea-a/sits')).toEqual({ sits: [] });
+  });
+});

@@ -4155,6 +4155,8 @@ const handleGetCatalog: Handler = async (request, env) => {
 // A visitor only sees sessions they could open: the public event page's own
 // conditions (active, on a live public store), listed publicly rather than
 // unlisted, since this is a list and an unlisted event lives by its link.
+// `recap_published` says a finished sit has its public recap, so the tea's
+// page opens that instead of the invitation (the same gate /event/:slug/recap reads).
 const handleGetProductEvents: Handler = async (request, env, params) => {
   const ctx = await requireAccount(request, env);
   const anonymous = 'error' in ctx;
@@ -4166,7 +4168,8 @@ const handleGetProductEvents: Handler = async (request, env, params) => {
   const result = await env.DB.prepare(
     `SELECT e.id, e.slug, e.title, e.subtitle, e.event_date, e.event_end_date,
             e.location_name, e.status, e.flyer_image_url,
-            etm.custom_name, etm.brew_order
+            etm.custom_name, etm.brew_order,
+            CASE WHEN ${publishedSitRecap} THEN 1 ELSE 0 END AS recap_published
      FROM event_tea_menu etm
      JOIN events e ON e.id = etm.event_id
      JOIN accounts a ON a.id = e.account_id
