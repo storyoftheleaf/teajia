@@ -26,3 +26,24 @@ describe('the guest pass tea rows', () => {
     expect(html.match(/<a /g)?.length).toBe(1);
   });
 });
+
+describe('before the day of the table', () => {
+  const html = renderToStaticMarkup(
+    <MemoryRouter>
+      <TeaMenuPreview
+        eventDate="2999-01-01T10:00:00Z"
+        teaMenu={[
+          { ...base, id: 'a', customName: 'Old tree white' },
+          { ...base, id: 'b', brewOrder: 1, customName: 'Held back', revealDate: '2998-12-31T10:00:00Z' },
+        ]}
+      />
+    </MemoryRouter>,
+  );
+  it('names a tea the invitation already names', () => {
+    expect(html).toContain('Old tree white');
+  });
+  it('still holds back a tea the host gave a later reveal date', () => {
+    expect(html).not.toContain('Held back');
+    expect(html).toContain('A special tea awaits');
+  });
+});
