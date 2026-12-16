@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { mediaUrl } from '../../lib/mediaUrl';
+import { Icons } from '../../components/Icons';
 import { recapPath } from '../../lib/publicSitConnections';
 import { teaTableOpen } from '../../lib/teaTable';
 import { teaTableApi } from '../../lib/teaTableApi';
@@ -91,13 +92,27 @@ export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = ''
 
 const STRIP_LINK = 'group block min-w-0 rounded-md border border-tea-border bg-tea-surface p-4 hover:border-tea-gold focus-visible:outline-tea-gold';
 
+/**
+ * The two ways to a table, set as type on a hairline rather than as boxes
+ * (they read as empty form fields): a title, its one italic line, and the
+ * arrow that says it goes somewhere. HomeV2Page sets the pair side by side.
+ */
+export const TABLE_DOOR = 'group flex min-w-0 items-start justify-between gap-4 border-t border-tea-border py-5 focus-visible:outline-tea-gold';
+
+export const TableDoorArrow: React.FC = () => (
+  <Icons.Next aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 text-tea-text-dim transition-transform duration-300 group-hover:translate-x-1 group-hover:text-tea-gold-lt" />
+);
+
 /** The door beside "Host a table": the sessions coming up, at tables and tea houses. */
-export const ComeToATable: React.FC<{ edge: string }> = ({ edge }) => (
-  <div className={`${edge} mt-8 px-6 sm:px-10`} data-testid="home-come-to-a-table">
-    <Link to="/events" className={STRIP_LINK}>
-      <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold`}>Come to a table</h2>
+export const ComeToATable: React.FC = () => (
+  <div data-testid="home-come-to-a-table" className="min-w-0">
+  <Link to="/events" className={TABLE_DOOR}>
+    <div className="min-w-0">
+      <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold-lt`}>Come to a table</h2>
       <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>The sessions coming up, at tables and tea houses.</p>
-    </Link>
+    </div>
+    <TableDoorArrow />
+  </Link>
   </div>
 );
 
