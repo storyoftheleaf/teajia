@@ -45,15 +45,18 @@ Branch `claude/notebook-reference` in `storyoftheleaf/teajia` (not merged, not l
 - **The AR bridge** already links AR Create talks to a tea record: `docs/AR_CREATE_TEA_CONNECTION.md`, `docs/AR_CREATE_TEA_LINK_CONTRACT.md`, `worker/src/curateArBridge.ts`.
 - **The shared word library** (`shared/words.snapshot.json`), already shared one way from AR Create.
 
-## The seam Teajia will build next (its side only)
+## The seam Teajia has built (its side)
 
-So AR Create has somewhere to hand pieces, Teajia will add:
+All on the connector (`https://api.teajia.com/mcp`), signed-in scope, with the key AR Create keeps as `TEAJIA_MCP_TOKEN`.
 
-1. **One "offer a piece" tool** on the connector: a tea note, a photo or film for a tea, a story, a Tea Table piece, with the AR source id and hash it came from. It lands live in Adrian's own view on its page and nowhere else.
-2. **A place in Your Table** (working name "Pieces") where he bumps each piece up to everyone or takes it back off. Nothing rises by itself.
-3. **Film** on a tea page and a Tea Table piece, and photos and film in article drafts.
+- **`keep_this`** (one step, private to the caller): any Claude chat keeps what Adrian said for AR Create. Args: `kind` (`words` | `chat` | `photo` | `film` | `link`), `words`, `media_url` (https), `about` (list of `{type, name, id?}`, type one of tea, person, space, sit, place, teaware, idea), `said_where`, `said_at`. Lands in a transit inbox (`kept_inbox`), never on a page.
+- **`list_kept`** (read only): `{waiting: true (default), limit ≤ 200}`. Waiting items come oldest first, so AR Create pulls in order.
+- **`mark_kept_taken`** (preview, then confirm): `{kept_id, ar_source_id, ar_source_hash}`. Teajia drops its copy of the words and link and keeps only the trace. Pull, never push: AR Create runs `teajia check`, takes, marks.
+- **`offer_photograph`** (preview, then confirm): `{product_id, image_url | image_base64, mime_type, share: offered (default) | private, ar_source_id, ar_source_hash}`. The photo goes to the shop's offered pile in its true colour (full and small sizes made by Teajia), shows on the tea page to the person who offered it, and Adrian places or passes it from the offered photographs place he already has (`set_photograph_use`). That place is his "bump up and off".
+- **`create_article_draft`** gains optional `ar_source_id` and `ar_source_hash`.
+- Every piece AR Create hands over with an AR source is recorded in `ar_handoffs` (`teajia_kind`, `teajia_id`, `ar_source_id`, `ar_source_hash`), so either side can trace a piece back.
 
-The exact tool shape will be written into this file when it ships, so AR Create can call it.
+Still to come on Teajia's side: film on a tea page and a Tea Table piece, and photos and film in article drafts.
 
 ## Rules that travel with his material
 
