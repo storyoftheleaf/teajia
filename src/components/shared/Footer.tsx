@@ -112,13 +112,13 @@ function subscribeOpening(listener: () => void) {
 
 const openingWordClass = `font-display text-ui-22 inline-flex min-h-tap items-center text-[var(--tea-footer-ink)] transition-colors duration-200 hover:text-[var(--tea-footer-ink-bright)] ${focusRing}`;
 
-export function FooterOpening({ label, links }: { label: string; links: { label: string; to: string }[] }) {
+export function FooterOpening({ label, links }: { label: string; links: { label: string; to: string; state?: unknown }[] }) {
   const node = useSyncExternalStore(subscribeOpening, () => openingNode, () => null);
   if (!node || links.length === 0) return null;
   return createPortal(
     <nav aria-label={label} className="flex flex-col items-center pb-9 pt-12 text-center lg:mb-14 lg:flex-row lg:flex-wrap lg:gap-x-10 lg:border-b lg:border-tea-border lg:pb-5 lg:pt-0 lg:text-left">
       <span className={`${TYPOGRAPHY_CLASSES.label} pb-3 text-tea-gold lg:pb-0`}>{label}</span>
-      {links.map(link => <Link key={link.to} to={link.to} className={openingWordClass}>{link.label}</Link>)}
+      {links.map(link => <Link key={link.to} to={link.to} state={link.state} className={openingWordClass}>{link.label}</Link>)}
     </nav>,
     node,
   );

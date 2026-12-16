@@ -18,7 +18,7 @@ import { ProductDetailLayout } from './ProductDetailLayout';
 import { FooterOpening } from '../shared/Footer';
 import { AlcoveShell } from './alcove/AlcoveShell';
 import { AlcoveGallery } from './alcove/AlcoveGallery';
-import { AlcoveIdentityHeader } from './alcove/AlcoveIdentityHeader';
+import { AlcoveIdentityHeader, hasOwnGivenName } from './alcove/AlcoveIdentityHeader';
 import { TeawareProductContent } from './TeawareProductContent';
 import { AlcoveFactsLedger } from './alcove/AlcoveFactsLedger';
 import { AlcoveCharacterBand } from './alcove/AlcoveCharacterBand';
@@ -602,7 +602,8 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
 
   /* The threads open the footer, in the footer's own type (FooterOpening). */
   const threadSection = threads.length > 0
-    ? <FooterOpening label="Follow the thread" links={threads.map(t => ({ label: t.label, to: t.href }))} />
+    // Each link tells the shop where it came from, so the shelf can say what it shows and lead back (Adrian, 2026-12-16).
+    ? <FooterOpening label="Follow the thread" links={threads.map(t => ({ label: t.label, to: t.href, state: { threadFrom: { id: item.id, name: hasOwnGivenName(identity.givenName, identity.productName) ? identity.givenName : identity.productName }, threadLabel: t.label } }))} />
     : null;
 
   // 7. From the table: impression, events, journal, tasting count
